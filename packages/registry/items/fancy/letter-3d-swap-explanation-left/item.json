@@ -1,0 +1,43 @@
+{
+  "name": "letter-3d-swap-explanation-left",
+  "title": "Letter 3d Swap Explanation Left Demo",
+  "description": "Variante de Letter 3d Swap (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "3d"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AxisHelper",
+  "files": [
+    "letter-3d-swap-explanation-left.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/letter-3d-swap",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

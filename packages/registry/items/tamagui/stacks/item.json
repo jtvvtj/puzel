@@ -1,0 +1,110 @@
+{
+  "name": "stacks",
+  "title": "XStack / YStack",
+  "description": "Contenedores flex XStack (horizontal) y YStack (vertical) con gap, alineación, padding y borde.",
+  "library": "tamagui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiStack",
+  "files": [
+    "stacks.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical"
+    },
+    "gap": {
+      "type": "number",
+      "label": "Separación",
+      "default": 12,
+      "min": 0,
+      "max": 64,
+      "step": 2
+    },
+    "padding": {
+      "type": "number",
+      "label": "Padding",
+      "default": 16,
+      "min": 0,
+      "max": 64,
+      "step": 2
+    },
+    "align": {
+      "type": "select",
+      "label": "Alinear",
+      "options": [
+        "stretch",
+        "flex-start",
+        "center",
+        "flex-end"
+      ],
+      "default": "stretch"
+    },
+    "justify": {
+      "type": "select",
+      "label": "Justificar",
+      "options": [
+        "flex-start",
+        "center",
+        "flex-end",
+        "space-between"
+      ],
+      "default": "flex-start"
+    },
+    "bordered": {
+      "type": "boolean",
+      "label": "Borde",
+      "default": true
+    },
+    "wrap": {
+      "type": "boolean",
+      "label": "Envolver",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/stacks",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

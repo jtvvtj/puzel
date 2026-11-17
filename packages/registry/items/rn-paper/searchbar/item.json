@@ -1,0 +1,68 @@
+{
+  "name": "searchbar",
+  "title": "Searchbar",
+  "description": "Barra de búsqueda MD3 con resultados filtrados en vivo.",
+  "library": "rn-paper",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperSearchbar",
+  "files": [
+    "searchbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Buscar restaurantes"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Modo",
+      "options": [
+        "bar",
+        "view"
+      ],
+      "default": "bar"
+    },
+    "loading": {
+      "type": "boolean",
+      "label": "Cargando",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/Searchbar/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

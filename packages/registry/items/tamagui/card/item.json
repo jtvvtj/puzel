@@ -1,0 +1,84 @@
+{
+  "name": "card",
+  "title": "Card",
+  "description": "Tarjeta de producto con imagen, Card.Header y Card.Footer con precio y acción.",
+  "library": "tamagui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiCard",
+  "files": [
+    "card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Reloj Clásico"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Caja de acero, correa de cuero y resistencia al agua de 50 m."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=640&q=80"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$89.990"
+    },
+    "action": {
+      "type": "text",
+      "label": "Acción",
+      "default": "Agregar al carro"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/card",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

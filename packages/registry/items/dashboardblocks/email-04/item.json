@@ -1,0 +1,70 @@
+{
+  "name": "email-04",
+  "title": "Email 04",
+  "description": "A failed payment email with the amount due on a dark panel, the card and the bank's reason, Update card, and when it's tried again.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard",
+    "card"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email4",
+  "files": [
+    "email-04.tsx",
+    "format.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "amount": {
+      "type": "number"
+    },
+    "invoiceUrl": {
+      "type": "text"
+    },
+    "paymentMethod": {
+      "type": "text"
+    },
+    "plan": {
+      "type": "text"
+    },
+    "updateUrl": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "reason": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "calendar-controlled",
+  "title": "Calendar: Controlled month",
+  "description": "The Controlled month example from the Calendar docs.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CalendarControlled",
+  "files": [
+    "calendar-controlled.tsx",
+    "use-today.ts"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/calendar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/calendar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

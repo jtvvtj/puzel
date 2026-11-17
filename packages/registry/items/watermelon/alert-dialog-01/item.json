@@ -1,0 +1,42 @@
+{
+  "name": "alert-dialog-01",
+  "title": "Alert Dialog 01",
+  "description": "Componente Alert Dialog 01 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dialog",
+    "feedback"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlertDialog01",
+  "files": [
+    "alert-dialog-01.tsx"
+  ],
+  "dependencies": [
+    "@aliimam/icons"
+  ],
+  "registryDependencies": [
+    "watermelon/alert-dialog",
+    "watermelon/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

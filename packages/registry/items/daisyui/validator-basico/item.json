@@ -1,0 +1,43 @@
+{
+  "name": "validator-basico",
+  "title": "Validador: Validator",
+  "description": "Validador de daisyUI (Validator). Writing an invalid email address applies error color to the input. Valid email address applies success color.. Validator class changes the color of form elements to error or success based on input's validation rules.",
+  "library": "daisyui",
+  "categories": [
+    "form",
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "validator"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ValidatorBasico",
+  "files": [
+    "validator-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/validator/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

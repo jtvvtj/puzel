@@ -1,0 +1,58 @@
+{
+  "name": "input-group",
+  "title": "Input group",
+  "description": "An input with icons, text, buttons or a keyboard hint attached, sharing one border and focus ring.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "text-animation",
+    "input"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InputGroup",
+  "files": [
+    "input-group.tsx",
+    "motion.ts",
+    "use-autosize.ts",
+    "use-composed-ref.ts",
+    "use-invalid-shake.ts",
+    "use-merged-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/input"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/input-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

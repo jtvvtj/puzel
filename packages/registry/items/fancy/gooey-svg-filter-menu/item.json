@@ -1,0 +1,45 @@
+{
+  "name": "gooey-svg-filter-menu",
+  "title": "Gooey Svg Filter Menu Demo",
+  "description": "Variante de Gooey Svg Filter (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GooeyDemo",
+  "files": [
+    "gooey-svg-filter-menu.tsx",
+    "use-detect-browser.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "fancy/gooey-svg-filter"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/gooey-svg-filter",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

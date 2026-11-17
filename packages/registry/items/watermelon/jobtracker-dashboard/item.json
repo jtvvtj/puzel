@@ -1,0 +1,70 @@
+{
+  "name": "jobtracker-dashboard",
+  "title": "Jobtracker Dashboard",
+  "description": "Componente Jobtracker Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CollapseIcon",
+  "files": [
+    "jobtracker-dashboard.tsx",
+    "app-sidebar.tsx",
+    "customers-content.tsx",
+    "dashboard-shell.tsx",
+    "dashboardView.tsx",
+    "data.ts",
+    "estimates-content.tsx",
+    "job-details-content.tsx",
+    "jobs-content.tsx",
+    "logo.tsx",
+    "navigation.tsx",
+    "sidebar-navigation-item.tsx",
+    "top-navbar.tsx",
+    "use-mobile.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@dnd-kit/core",
+    "@dnd-kit/modifiers",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "watermelon/agndex-dashboard",
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/table",
+    "watermelon/tabs",
+    "watermelon/tooltip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

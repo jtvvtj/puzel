@@ -1,0 +1,48 @@
+{
+  "name": "chat-01",
+  "title": "Chat Basic",
+  "description": "A chat basic block.",
+  "library": "blocks-so",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "chat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Chat01",
+  "files": [
+    "chat-01.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/bubble",
+    "shadcn/button",
+    "shadcn/dropdown-menu",
+    "shadcn/input-group",
+    "shadcn/message",
+    "shadcn/message-scroller",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "button-group-feedback",
+  "title": "Button group: Feedback inside a group",
+  "description": "The Feedback inside a group example from the Button group docs.",
+  "library": "hextaui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonGroupFeedback",
+  "files": [
+    "button-group-feedback.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/button-group"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/button-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

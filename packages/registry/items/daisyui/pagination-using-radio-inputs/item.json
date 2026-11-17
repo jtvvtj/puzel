@@ -1,0 +1,42 @@
+{
+  "name": "pagination-using-radio-inputs",
+  "title": "Paginación: Using radio inputs",
+  "description": "Paginación de daisyUI (Pagination). Pagination is a group of buttons that allow the user to navigate between a set of related content.",
+  "library": "daisyui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "pagination"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "PaginationUsingRadioInputs",
+  "files": [
+    "pagination-using-radio-inputs.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/pagination/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

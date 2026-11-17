@@ -1,0 +1,44 @@
+{
+  "name": "vertical-cut-reveal-scroll",
+  "title": "Vertical Cut Reveal Scroll Demo",
+  "description": "Variante de Vertical Cut Reveal (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "scroll",
+    "effect"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Preview",
+  "files": [
+    "vertical-cut-reveal-scroll.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "fancy/vertical-cut-reveal"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/vertical-cut-reveal",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

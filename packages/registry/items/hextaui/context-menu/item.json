@@ -1,0 +1,49 @@
+{
+  "name": "context-menu",
+  "title": "Context menu",
+  "description": "A menu of actions on right click or long press, with submenus, checkbox and radio items, and hold feedback on touch.",
+  "library": "hextaui",
+  "categories": [
+    "toggle",
+    "menu"
+  ],
+  "tags": [
+    "overlays"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContextMenu",
+  "files": [
+    "context-menu.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/context-menu",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

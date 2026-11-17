@@ -1,0 +1,44 @@
+{
+  "name": "media-between-text-scroll",
+  "title": "Media Between Text Scroll Demo",
+  "description": "Variante de Media Between Text (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "media",
+    "scroll"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MediaBetweenTextScrollDemo",
+  "files": [
+    "media-between-text-scroll.tsx",
+    "use-screen-size.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/media-between-text"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/media-between-text",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

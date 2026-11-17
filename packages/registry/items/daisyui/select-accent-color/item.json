@@ -1,0 +1,42 @@
+{
+  "name": "select-accent-color",
+  "title": "Select: Accent color",
+  "description": "Select de daisyUI (Select). Select is used to pick a value from a list of options.",
+  "library": "daisyui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "select"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SelectAccentColor",
+  "files": [
+    "select-accent-color.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/select/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

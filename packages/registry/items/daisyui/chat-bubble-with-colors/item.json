@@ -1,0 +1,48 @@
+{
+  "name": "chat-bubble-with-colors",
+  "title": "Burbuja de chat: Chat Bubble with colors",
+  "description": "Burbuja de chat de daisyUI (Chat bubble). Chat bubbles are used to show one line of conversation and all its data, including the author image, author name, time, etc.",
+  "library": "daisyui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "chat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ChatBubbleWithColors",
+  "files": [
+    "chat-bubble-with-colors.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "That's never been done in the history of the Jedi."
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/chat/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

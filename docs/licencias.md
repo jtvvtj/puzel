@@ -39,7 +39,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 
 <!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
 
-43 librerías · 8.863 componentes.
+48 librerías · 9.634 componentes.
 
 | Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -47,44 +47,49 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Aceternity UI | `aceternity` | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://ui.aceternity.com> |
 | Animata | `animata` | 202 | MIT | Permisiva | Sí | <https://github.com/codse/animata> |
 | Animate UI | `animate-ui` | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/imskyleen/animate-ui> |
-| Blocks.so | `blocks-so` | 58 | MIT | Permisiva | Sí | <https://github.com/ephraimduncan/blocks> |
+| Blocks.so | `blocks-so` | 79 | MIT | Permisiva | Sí | <https://github.com/ephraimduncan/blocks> |
 | BoldKit | `boldkit` | 90 | MIT | Permisiva | Sí | <https://github.com/ANIBIT14/boldkit> |
 | Cnippet UI | `cnippet` | 163 | MIT | Permisiva | Sí | <https://github.com/cnippet-dev/ui-cnippet> |
 | coss ui | `coss` | 586 | MIT | Permisiva | Sí | <https://github.com/cosscom/ui> |
 | Cult UI | `cult-ui` | 114 | MIT | Permisiva | Sí | <https://github.com/nolly-studio/cult-ui> |
-| Dashboard Blocks | `dashboardblocks` | 335 | MIT | Permisiva | Sí | <https://github.com/LGLabGreg/dashboardblocks> |
-| Dice UI | `diceui` | 139 | MIT | Permisiva | Sí | <https://github.com/sadmann7/diceui> |
+| daisyUI | `daisyui` | 353 | MIT | Permisiva | Sí | <https://github.com/saadeghi/daisyui> |
+| Dashboard Blocks | `dashboardblocks` | 343 | MIT | Permisiva | Sí | <https://github.com/LGLabGreg/dashboardblocks> |
+| Dice UI | `diceui` | 146 | MIT | Permisiva | Sí | <https://github.com/sadmann7/diceui> |
 | Eldora UI | `eldora-ui` | 51 | MIT | Permisiva | Sí | <https://github.com/karthikmudunuri/eldoraui> |
 | EvilCharts | `evilcharts` | 302 | MIT | Permisiva | Sí | <https://github.com/legions-developer/evilcharts> |
-| Fancy Components | `fancy` | 39 | MIT | Permisiva | Sí | <https://github.com/danielpetho/fancy> |
+| Fancy Components | `fancy` | 81 | MIT | Permisiva | Sí | <https://github.com/danielpetho/fancy> |
 | Flowbite | `flowbite` | 554 | MIT | Permisiva | Sí | <https://github.com/themesberg/flowbite> |
 | gluestack-ui | `gluestack` | 44 | MIT | Permisiva | Sí | <https://github.com/gluestack/gluestack-ui> |
-| HextaUI | `hextaui` | 26 | MIT | Permisiva | Sí | <https://github.com/preetsuthar17/hextaui> |
+| HextaUI | `hextaui` | 253 | MIT | Permisiva | Sí | <https://github.com/preetsuthar17/hextaui> |
 | HyperUI | `hyperui` | 289 | MIT | Permisiva | Sí | <https://github.com/markmead/hyperui> |
-| Kibo UI | `kibo-ui` | 87 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
+| Kibo UI | `kibo-ui` | 88 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
 | Kokonut UI | `kokonut-ui` | 116 | MIT | Permisiva | Sí | <https://github.com/kokonut-labs/kokonutui> |
-| Lucide Animated | `lucide-animated` | 468 | MIT | Permisiva | Sí | <https://github.com/pqoqubbw/icons> |
+| Lucide Animated | `lucide-animated` | 469 | MIT | Permisiva | Sí | <https://github.com/pqoqubbw/icons> |
 | Magic UI | `magicui` | 172 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
 | Mamba UI | `mamba` | 141 | MIT | Permisiva | Sí | <https://github.com/Microwawe/mamba-ui> |
 | Motion Primitives | `motion-primitives` | 33 | MIT | Permisiva | Sí | <https://github.com/ibelick/motion-primitives> |
 | React Bits | `reactbits` | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/DavidHDev/react-bits> |
 | RetroUI | `retroui` | 53 | MIT | Permisiva | Sí | <https://github.com/Logging-Studio/RetroUI> |
-| ReUI | `reui` | 23 | MIT | Permisiva | Sí | <https://github.com/keenthemes/reui> |
+| ReUI | `reui` | 27 | MIT | Permisiva | Sí | <https://github.com/keenthemes/reui> |
+| React Native Paper | `rn-paper` | 21 | MIT | Permisiva | Sí | <https://github.com/callstack/react-native-paper> |
 | React Native Reusables | `rn-reusables` | 31 | MIT | Permisiva | Sí | <https://github.com/founded-labs/react-native-reusables> |
-| shadcn/ui | `shadcn` | 193 | MIT | Permisiva | Sí | <https://github.com/shadcn-ui/ui> |
+| shadcn/ui | `shadcn` | 194 | MIT | Permisiva | Sí | <https://github.com/shadcn-ui/ui> |
 | SmoothUI | `smoothui` | 261 | MIT | Permisiva | Sí | <https://github.com/educlopez/smoothui> |
-| Spectrum UI | `spectrumui` | 269 | Apache-2.0 | Permisiva | Sí | <https://github.com/arihantcodes/spectrum-ui> |
+| Spectrum UI | `spectrumui` | 270 | Apache-2.0 | Permisiva | Sí | <https://github.com/arihantcodes/spectrum-ui> |
 | Systaliko UI | `systaliko-ui` | 101 | MIT | Permisiva | Sí | <https://github.com/YoucefBnm/Systaliko-UI> |
 | Tailark | `tailark` | 189 | MIT | Permisiva | Sí | <https://github.com/tailark/blocks> |
 | Tailblocks | `tailblocks` | 126 | MIT | Permisiva | Sí | <https://github.com/mertJF/tailblocks> |
 | TailGrids | `tailgrids` | 102 | MIT | Permisiva | Sí | <https://github.com/TailGrids/tailgrids> |
+| Tamagui | `tamagui` | 17 | MIT | Permisiva | Sí | <https://github.com/tamagui/tamagui> |
+| tgh Lottie | `tgh-lottie` | 8 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
 | tgh Mobile | `tgh-mobile` | 35 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
 | Tremor | `tremor` | 37 | Apache-2.0 | Permisiva | Sí | <https://github.com/tremorlabs/tremor> |
 | UI Layouts | `ui-layouts` | 267 | MIT | Permisiva | Sí | <https://github.com/ui-layouts/uilayouts> |
 | Uiable | `uiable` | 127 | MIT | Permisiva | Sí | <https://github.com/codedthemes/uiable> |
-| UI TripleD | `uitripled` | 152 | MIT | Permisiva | Sí | <https://github.com/moumen-soliman/uitripled> |
+| UI TripleD | `uitripled` | 153 | MIT | Permisiva | Sí | <https://github.com/moumen-soliman/uitripled> |
 | Uiverse | `uiverse` | 1310 | MIT | Permisiva | Sí | <https://github.com/uiverse-io/galaxy> |
-| Watermelon UI | `watermelon` | 927 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
+| Vanta.js | `vanta` | 13 | MIT | Permisiva | Sí | <https://github.com/tengbao/vanta> |
+| Watermelon UI | `watermelon` | 972 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
 | Wigggle UI | `wigggle-ui` | 86 | MIT | Permisiva | Sí | <https://github.com/wigggle-ui/ui> |
 
 <!-- tabla-licencias:fin -->

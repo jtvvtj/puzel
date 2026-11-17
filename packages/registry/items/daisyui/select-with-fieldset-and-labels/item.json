@@ -1,0 +1,48 @@
+{
+  "name": "select-with-fieldset-and-labels",
+  "title": "Select: With fieldset and labels",
+  "description": "Select de daisyUI (Select). Select is used to pick a value from a list of options.",
+  "library": "daisyui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "select"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "SelectWithFieldsetAndLabels",
+  "files": [
+    "select-with-fieldset-and-labels.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Browsers"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/select/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "description": "A row of toggles for one choice or many, with a fill that slides to the picked item, joined or spaced items and arrow-key focus.",
+  "library": "hextaui",
+  "categories": [
+    "toggle",
+    "carousel"
+  ],
+  "tags": [
+    "actions"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ToggleGroup",
+  "files": [
+    "toggle-group.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/toggle"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/toggle-group",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

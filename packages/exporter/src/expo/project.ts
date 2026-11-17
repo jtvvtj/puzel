@@ -12,7 +12,15 @@ import { slugify, type RestrictedUse } from '../project'
 import type { FileMap, LibraryInfo, ManifestEntry, ManifestLike, PuckData } from '../types'
 import { REGISTRY_VERSIONS } from '../versions'
 import { generateExpoAppSource, isNativeItem, type ExpoTheme, type OmittedNode } from './app'
-import { EXPO_DEV_VERSIONS, EXPO_IGNORED_DEPS, EXPO_NATIVE_HINTS, EXPO_RUNTIME_VERSIONS, EXPO_SDK } from './versions'
+import {
+  EXPO_DEV_VERSIONS,
+  EXPO_IGNORED_DEPS,
+  EXPO_LIBRARY_VERSIONS,
+  EXPO_NATIVE_HINTS,
+  EXPO_PEER_DEPENDENCIES,
+  EXPO_RUNTIME_VERSIONS,
+  EXPO_SDK,
+} from './versions'
 
 export interface ExpoExportInput {
   data: PuckData
@@ -174,9 +182,11 @@ export async function exportExpoProject(input: ExpoExportInput): Promise<ExpoExp
   /* ── 3. dependencias npm ── */
   const dependencies: Record<string, string> = { ...EXPO_RUNTIME_VERSIONS }
   const expoInstall: string[] = []
+  // peers de librerías RN (react-native-paper, tamagui…)
+  for (const pkg of [...npm]) for (const peer of EXPO_PEER_DEPENDENCIES[pkg] ?? []) if (!EXPO_IGNORED_DEPS.has(peer)) npm.add(peer)
   for (const pkg of npm) {
     if (pkg in dependencies) continue
-    const v = (EXPO_RUNTIME_VERSIONS as Record<string, string>)[pkg] ?? registryVersions[pkg]
+    const v = (EXPO_RUNTIME_VERSIONS as Record<string, string>)[pkg] ?? EXPO_LIBRARY_VERSIONS[pkg] ?? registryVersions[pkg]
     if (EXPO_NATIVE_HINTS.has(pkg)) expoInstall.push(pkg)
     if (v) dependencies[pkg] = v
     else {

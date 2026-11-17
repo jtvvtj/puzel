@@ -1,0 +1,59 @@
+{
+  "name": "portfolio-dashboard",
+  "title": "Portfolio Dashboard",
+  "description": "Componente Portfolio Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DashboardContent",
+  "files": [
+    "portfolio-dashboard.tsx",
+    "dashboard-layout.tsx",
+    "dashboardView.tsx",
+    "data.ts",
+    "logo-icon.tsx",
+    "lower-panels.tsx",
+    "policy-card.tsx",
+    "sidebar.tsx",
+    "stats.tsx",
+    "theme-toggle.tsx",
+    "topbar.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "next-themes",
+    "react-router-dom"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

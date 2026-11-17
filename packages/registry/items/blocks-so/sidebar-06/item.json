@@ -1,0 +1,48 @@
+{
+  "name": "sidebar-06",
+  "title": "Sidebar Replacement",
+  "description": "A sidebar replacement block.",
+  "library": "blocks-so",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "sidebar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TeamSwitcher",
+  "files": [
+    "sidebar-06.tsx",
+    "app-sidebar.tsx",
+    "page.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/dropdown-menu",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

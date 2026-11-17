@@ -1,0 +1,77 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "Toasts de Tamagui v3: API imperativa toast() con título, descripción y acción, apilados y deslizables.",
+  "library": "tamagui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiToast",
+  "files": [
+    "toast.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Cambios guardados"
+    },
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "Tu perfil se actualizó correctamente."
+    },
+    "buttonLabel": {
+      "type": "text",
+      "label": "Botón",
+      "default": "Mostrar toast"
+    },
+    "position": {
+      "type": "select",
+      "label": "Posición",
+      "options": [
+        "bottom-center",
+        "bottom-right",
+        "bottom-left",
+        "top-center",
+        "top-right",
+        "top-left"
+      ],
+      "default": "bottom-center"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/toast",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

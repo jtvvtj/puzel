@@ -1,0 +1,63 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "A text input with three sizes, invalid and read-only states, native validation styling and a 16px touch font so phones never zoom in.",
+  "library": "hextaui",
+  "categories": [
+    "text-animation",
+    "input",
+    "3d"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Input",
+  "files": [
+    "input.tsx",
+    "motion.ts",
+    "use-autosize.ts",
+    "use-composed-ref.ts",
+    "use-invalid-shake.ts",
+    "use-merged-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/label",
+    "hextaui/number-flow"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "htmlSize": {
+      "type": "number"
+    },
+    "shake": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/input",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

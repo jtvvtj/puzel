@@ -1,0 +1,43 @@
+{
+  "name": "filter-without-html-form",
+  "title": "Filtro: Filter without HTML form",
+  "description": "Filtro de daisyUI (Filter). Use this if you can't use a HTML form for some reason. Filter is a group of radio buttons. Choosing one of the options will hide the others and shows a reset button next to the chosen option.",
+  "library": "daisyui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "filter"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "FilterWithoutHtmlForm",
+  "files": [
+    "filter-without-html-form.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/filter/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

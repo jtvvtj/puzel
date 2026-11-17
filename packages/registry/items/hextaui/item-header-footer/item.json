@@ -1,0 +1,42 @@
+{
+  "name": "item-header-footer",
+  "title": "Item: Header and footer",
+  "description": "The Header and footer example from the Item docs.",
+  "library": "hextaui",
+  "categories": [
+    "footer",
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ItemHeaderFooter",
+  "files": [
+    "item-header-footer.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/badge",
+    "hextaui/item"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/item",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

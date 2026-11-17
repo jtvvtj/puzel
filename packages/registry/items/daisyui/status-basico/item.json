@@ -1,0 +1,43 @@
+{
+  "name": "status-basico",
+  "title": "Estado: Status",
+  "description": "Estado de daisyUI (Status). Status is a really small icon to visually show the current status of an element, like online, offline, error, etc.",
+  "library": "daisyui",
+  "categories": [
+    "badge",
+    "feedback"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "status"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "StatusBasico",
+  "files": [
+    "status-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/status/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

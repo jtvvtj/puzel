@@ -1,0 +1,42 @@
+{
+  "name": "alert-cancel-dismiss",
+  "title": "Alert: Cancel a dismiss",
+  "description": "The Cancel a dismiss example from the Alert docs.",
+  "library": "hextaui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AlertCancelDismiss",
+  "files": [
+    "alert-cancel-dismiss.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/alert"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/alert",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

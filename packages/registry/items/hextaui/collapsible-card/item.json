@@ -1,0 +1,41 @@
+{
+  "name": "collapsible-card",
+  "title": "Collapsible: Inside a card",
+  "description": "The Inside a card example from the Collapsible docs.",
+  "library": "hextaui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CollapsibleCard",
+  "files": [
+    "collapsible-card.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/collapsible"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/collapsible",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

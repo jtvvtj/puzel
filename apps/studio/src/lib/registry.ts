@@ -15,10 +15,6 @@ export const librariesById = new Map(manifest.libraries.map((l) => [l.library, l
 
 type Loader = () => Promise<Record<string, unknown>>
 const modules = import.meta.glob<Record<string, unknown>>('../../../../packages/registry/items/*/*/*.{tsx,jsx,ts}')
-const rawSources = import.meta.glob<string>('../../../../packages/registry/items/*/*/*.{tsx,jsx,ts,css,json}', {
-  query: '?raw',
-  import: 'default',
-})
 
 const PREFIX = '../../../../packages/registry/'
 const keyFor = (item: ManifestEntry, file: string) => `${PREFIX}${item.dir}/${file}`
@@ -44,6 +40,7 @@ export async function loadDemo(item: ManifestEntry): Promise<ComponentType | nul
 }
 
 export async function loadSource(item: ManifestEntry, file: string): Promise<string> {
+  const { rawSources } = await import('./registry-sources')
   const loader = rawSources[keyFor(item, file)]
   if (!loader) throw new Error(`Sin fuente para ${item.dir}/${file}`)
   return loader()

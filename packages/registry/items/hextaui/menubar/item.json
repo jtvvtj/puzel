@@ -1,0 +1,50 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "A desktop-style bar of menus with one highlight that slides between open menus and instant switching as you sweep across.",
+  "library": "hextaui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "overlays"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Menubar",
+  "files": [
+    "menubar.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "hextaui/dropdown-menu",
+    "hextaui/kbd"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/menubar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,84 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Input y TextArea de Tamagui con Label, tamaños y texto de ayuda.",
+  "library": "tamagui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiInput",
+  "files": [
+    "input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Correo electrónico"
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "nombre@correo.com"
+    },
+    "helper": {
+      "type": "text",
+      "label": "Ayuda",
+      "default": "Nunca compartiremos tu correo."
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "secure": {
+      "type": "boolean",
+      "label": "Contraseña",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/inputs",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

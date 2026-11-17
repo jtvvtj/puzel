@@ -1,0 +1,44 @@
+{
+  "name": "onboarding-01",
+  "title": "Onboarding",
+  "description": "A onboarding block.",
+  "library": "blocks-so",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "onboarding"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Onboarding01",
+  "files": [
+    "onboarding-01.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/collapsible",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

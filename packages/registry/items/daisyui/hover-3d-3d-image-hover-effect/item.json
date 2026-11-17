@@ -1,0 +1,43 @@
+{
+  "name": "hover-3d-3d-image-hover-effect",
+  "title": "Hover 3D: 3D image hover effect",
+  "description": "Hover 3D de daisyUI (Hover 3D Card). Hover to see the 3D effect. Hover 3D is a wrapper component that adds a 3D hover effect to its content. When we hover over the component, it tilts and rotates based on the mouse position, creating an interactive 3D effect.",
+  "library": "daisyui",
+  "categories": [
+    "effect",
+    "3d"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "hover-3d"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "Hover3d3dImageHoverEffect",
+  "files": [
+    "hover-3d-3d-image-hover-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/hover-3d/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "navigation-menu-active",
+  "title": "Navigation menu: Current page",
+  "description": "The Current page example from the Navigation menu docs.",
+  "library": "hextaui",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NavigationMenuActive",
+  "files": [
+    "navigation-menu-active.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/navigation-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/navigation-menu",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

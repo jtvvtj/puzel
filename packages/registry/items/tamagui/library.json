@@ -1,0 +1,9 @@
+{
+  "library": "tamagui",
+  "title": "Tamagui",
+  "url": "https://tamagui.dev",
+  "repo": "https://github.com/tamagui/tamagui",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes universales (web + React Native) del paquete npm tamagui en modo runtime (sin compilador), con la config v6 de @tamagui/config. Los íconos de los ejemplos usan glifos de texto para funcionar igual en web y nativo."
+}

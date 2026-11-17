@@ -1,0 +1,48 @@
+{
+  "name": "card-with-badge",
+  "title": "Tarjeta: Card with badge",
+  "description": "Tarjeta de daisyUI (Card). Cards are used to group and display content in a way that is easily readable.",
+  "library": "daisyui",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "card"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CardWithBadge",
+  "files": [
+    "card-with-badge.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "description": {
+      "type": "text",
+      "label": "Descripción",
+      "default": "A card component has a figure, a body part, and inside body there are title and actions parts"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/card/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

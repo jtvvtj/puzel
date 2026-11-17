@@ -1,0 +1,42 @@
+{
+  "name": "dock-extra-small-size",
+  "title": "Dock: Dock Extra Small size",
+  "description": "Dock de daisyUI (Dock). Dock (also know as Bottom navigation or Bottom bar) is a UI element that provides navigation options to the user. Dock sticks to the bottom of the screen.",
+  "library": "daisyui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "dock"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "DockExtraSmallSize",
+  "files": [
+    "dock-extra-small-size.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/dock/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "text-rotate-custom-line-height",
+  "title": "Texto rotativo: Custom line height",
+  "description": "Texto rotativo de daisyUI (Text Rotate). In case you have a tall font or need more vertical spacing between lines. Text Rotate can show up to 6 lines of text, one at a time, with an infinite loop animation. Duration is 10 seconds by default. The animation will pause on hover.",
+  "library": "daisyui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "text-rotate"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TextRotateCustomLineHeight",
+  "files": [
+    "text-rotate-custom-line-height.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "🔧 MAINTAIN"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/text-rotate/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

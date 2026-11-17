@@ -1,0 +1,43 @@
+{
+  "name": "accordion-custom-icon",
+  "title": "Accordion: Custom icon",
+  "description": "The Custom icon example from the Accordion docs.",
+  "library": "hextaui",
+  "categories": [
+    "faq",
+    "icon"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AccordionCustomIcon",
+  "files": [
+    "accordion-custom-icon.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "hextaui/accordion"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/accordion",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

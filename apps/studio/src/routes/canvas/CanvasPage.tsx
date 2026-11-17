@@ -32,6 +32,8 @@ import {
 } from 'lucide-react'
 import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@tgh/exporter'
 import frameCss from '@/lib/canvas/frame.css?inline'
+// Tailwind en el navegador (solo dentro del iframe del canvas): genera las clases escritas a mano que no están en el CSS compilado
+import tailwindBrowserUrl from '@tailwindcss/browser?url'
 import { FrameDocContext } from '@/lib/canvas/frame-context'
 import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config'
 import { buildProject, downloadBlob, pageSource, useExcludeRestricted } from '@/lib/canvas/export'
@@ -74,13 +76,20 @@ const PHONE_DEFAULT = VIEWPORTS[1]!
 
 type Device = 'phone' | 'tablet' | 'desktop'
 const deviceOf = (w: number | '100%'): Device => (w === '100%' ? 'desktop' : w <= 480 ? 'phone' : w <= 1024 ? 'tablet' : 'desktop')
-const viewportFor = (w: CanvasProject['viewport']) => VIEWPORTS.find((v) => v.width === w) ?? DESKTOP
+/** Sin viewport guardado: en pantallas angostas (teléfono) se abre en iPhone, no en escritorio al 28 %. */
+const narrowScreen = () => typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches
+const viewportFor = (w: CanvasProject['viewport']) => VIEWPORTS.find((v) => v.width === w) ?? (w == null && narrowScreen() ? PHONE_DEFAULT : DESKTOP)
 
 const IFRAME = { enabled: true, syncHostStyles: false, waitForStyles: false }
 
 /* ───────────── iframe: CSS propio (Tailwind + tema + registry) sin contaminar con el Studio ───────────── */
 
+/** ¿El proyecto tiene JSX propio o clases escritas a mano? Solo entonces se carga Tailwind en el navegador. */
+const needsRuntimeTailwind = (data: unknown): boolean => /"type":"CustomJSX"|"className":"[^"]/.test(JSON.stringify(data ?? null))
+
 function FrameOverride({ children, document: doc }: { children: ReactNode; document?: Document }) {
+  const data = usePuckSel((s) => s.appState.data)
+  const needTailwind = useMemo(() => needsRuntimeTailwind(data), [data])
   useEffect(() => {
     if (!doc || doc.head.querySelector('style[data-tgh-frame]')) return
     const el = doc.createElement('style')
@@ -88,6 +97,14 @@ function FrameOverride({ children, document: doc }: { children: ReactNode; docum
     el.textContent = frameCss
     doc.head.appendChild(el)
   }, [doc])
+  // una vez cargado se queda: observa el DOM del iframe y agrega las utilidades que falten
+  useEffect(() => {
+    if (!doc || !needTailwind || doc.head.querySelector('script[data-tgh-tailwind]')) return
+    const el = doc.createElement('script')
+    el.dataset.tghTailwind = ''
+    el.src = tailwindBrowserUrl
+    doc.head.appendChild(el)
+  }, [doc, needTailwind])
   return <FrameDocContext.Provider value={doc ?? null}>{children}</FrameDocContext.Provider>
 }
 
@@ -111,13 +128,13 @@ function DrawerOverride() {
 
   return (
     <div className="flex flex-col gap-3 p-3 text-sm">
-      <label className="flex items-center gap-2 rounded-md border bg-white px-2 py-1.5">
+      <label className="flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
         <Search size={14} className="opacity-60" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} componentes…`} className="w-full bg-transparent outline-none" />
       </label>
       {groups.map(([cat, list]) => (
         <section key={cat}>
-          <h3 className="mb-1 text-xs font-semibold tracking-wide text-neutral-500 uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
+          <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
           <Drawer>
             {list.map((p) => (
               <Drawer.Item key={p.name} name={p.name} label={p.label} />
@@ -126,7 +143,7 @@ function DrawerOverride() {
         </section>
       ))}
       <section>
-        <h3 className="mb-1 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+        <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           Del libro {terms.length ? `· ${results.length}${results.length === MAX_RESULTS ? '+' : ''} resultados` : '· probados'}
         </h3>
         {results.length === 0 ? (
@@ -445,6 +462,23 @@ export function CanvasPage() {
     }
   }, [session, busy, openNew, onViewport])
 
+  const ready = !!session && !!actions
+  // accesibilidad: Puck deja su selector de zoom sin nombre y su loader sin rol; se corrigen (y en cada re-render)
+  const canvasRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = canvasRef.current
+    if (!root) return
+    const label = () => {
+      root.querySelectorAll<HTMLSelectElement>('select[class*="zoomSelect"]:not([aria-label])').forEach((s) => s.setAttribute('aria-label', 'Zoom del lienzo'))
+      // el loader de Puck es un <span aria-label="cargando"> sin rol (aria-label no permitido en un genérico)
+      root.querySelectorAll('span[class*="_Loader_"][aria-label]:not([role])').forEach((s) => s.setAttribute('role', 'status'))
+    }
+    label()
+    const mo = new MutationObserver(label)
+    mo.observe(root, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [ready])
+
   if (!session || !actions) {
     return <div className="grid h-[calc(100dvh-57px)] place-items-center text-sm text-muted-foreground">Abriendo proyecto…</div>
   }
@@ -452,7 +486,7 @@ export function CanvasPage() {
   const vp = viewportFor(session.viewport)
 
   return (
-    <div className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device}>
+    <div ref={canvasRef} className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device}>
       <ActionsContext.Provider value={actions}>
         <Puck
           key={session.key}

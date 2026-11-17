@@ -12,6 +12,16 @@ export default defineConfig({
     alias: [
       // runtime "react-native": los items RN se renderizan con react-native-web
       { find: /^react-native$/, replacement: 'react-native-web' },
+      // specs nativas (Flow) de react-native-safe-area-context: en web, un View
+      {
+        find: /^react-native\/Libraries\/Utilities\/codegenNativeComponent$/,
+        replacement: fileURLToPath(new URL('./src/preview/rn-codegen-shim.ts', import.meta.url)),
+      },
+      // react-native-paper: sus íconos MDI internos se dibujan con lucide (no hay paquete de íconos RN)
+      {
+        find: /^@react-native-vector-icons\/material-design-icons$/,
+        replacement: fileURLToPath(new URL('./src/preview/paper-vector-icons.ts', import.meta.url)),
+      },
       { find: /^@reg\/lib\/(.*)$/, replacement: `${reg}/lib/$1` },
       { find: /^@reg\/(.*)$/, replacement: `${reg}/items/$1` },
       { find: /^@\//, replacement: fileURLToPath(new URL('./src/', import.meta.url)) },
@@ -20,7 +30,17 @@ export default defineConfig({
     // react-native-web: prioriza implementaciones .web.* (convención RN)
     extensions: ['.web.tsx', '.web.ts', '.web.jsx', '.web.js', '.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json'],
   },
-  optimizeDeps: { include: ['react-native-web'] },
+  optimizeDeps: {
+    include: [
+      'react-native-web',
+      // librerías RN del registry (rn-paper, tamagui): se pre-empaquetan al arrancar para no
+      // forzar una re-optimización (y recarga) la primera vez que se abre uno de sus items
+      '@tgh/registry > react-native-paper',
+      '@tgh/registry > tamagui',
+      '@tgh/registry > @tamagui/config/v6',
+      '@tgh/registry > @tamagui/config/animations-css',
+    ],
+  },
   // vitest: los specs de Playwright (e2e/) no son tests unitarios
   test: { exclude: ['**/node_modules/**', '**/.git/**', 'e2e/**'] },
   server: { port: 5173, fs: { allow: ['../..'] } },

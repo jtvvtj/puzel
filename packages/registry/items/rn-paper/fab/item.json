@@ -1,0 +1,85 @@
+{
+  "name": "fab",
+  "title": "FAB",
+  "description": "Botón de acción flotante MD3 en 3 tamaños y 4 variantes, extendido con etiqueta.",
+  "library": "rn-paper",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperFab",
+  "files": [
+    "fab.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "icon": {
+      "type": "text",
+      "label": "Ícono (MDI)",
+      "default": "plus"
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Nuevo pedido"
+    },
+    "extended": {
+      "type": "boolean",
+      "label": "Extendido",
+      "default": true
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "medium"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variante",
+      "options": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "surface"
+      ],
+      "default": "primary"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/FAB/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

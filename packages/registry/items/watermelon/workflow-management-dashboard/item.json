@@ -1,0 +1,77 @@
+{
+  "name": "workflow-management-dashboard",
+  "title": "Workflow Management Dashboard",
+  "description": "Componente Workflow Management Dashboard de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AppSidebar",
+  "files": [
+    "workflow-management-dashboard.tsx",
+    "dashboard-layout.tsx",
+    "dashboardView.tsx",
+    "header.tsx",
+    "nav-footer.tsx",
+    "nav-main.tsx",
+    "nav-options.tsx",
+    "nav-products.tsx",
+    "task-detail-header.tsx",
+    "task-detail.tsx",
+    "task-list-header.tsx",
+    "task-list.tsx",
+    "task-store.tsx",
+    "team-switcher.tsx",
+    "theme-provider.tsx",
+    "theme-toggle.tsx",
+    "use-mobile.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cmdk",
+    "lucide-react",
+    "next-themes",
+    "zustand"
+  ],
+  "registryDependencies": [
+    "shadcn/scroll-area",
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/checkbox",
+    "watermelon/dialog",
+    "watermelon/drawer",
+    "watermelon/dropdown-menu",
+    "watermelon/label",
+    "watermelon/popover",
+    "watermelon/select",
+    "watermelon/separator",
+    "watermelon/switch",
+    "watermelon/tabs",
+    "watermelon/textarea",
+    "watermelon/tooltip",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

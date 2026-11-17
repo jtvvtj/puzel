@@ -1,0 +1,56 @@
+{
+  "name": "chat-03",
+  "title": "Chat Application",
+  "description": "A chat application block.",
+  "library": "blocks-so",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "chat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "OpenAILogo",
+  "files": [
+    "chat-03.tsx",
+    "chat-sidebar.tsx",
+    "command-menu.tsx",
+    "composer.tsx",
+    "conversation.tsx",
+    "data.json.tsx",
+    "page.tsx"
+  ],
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "shadcn/avatar",
+    "shadcn/button",
+    "shadcn/collapsible",
+    "shadcn/command",
+    "shadcn/dropdown-menu",
+    "shadcn/kbd",
+    "shadcn/message-scroller",
+    "shadcn/sidebar",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 560,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://blocks.so",
+    "repo": "https://github.com/ephraimduncan/blocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ephraim Duncan"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

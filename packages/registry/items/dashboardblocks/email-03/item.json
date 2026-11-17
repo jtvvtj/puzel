@@ -1,0 +1,66 @@
+{
+  "name": "email-03",
+  "title": "Email 03",
+  "description": "A receipt email with the amount paid on a dark panel, the lines that add up to it and a link to the invoice.",
+  "library": "dashboardblocks",
+  "categories": [
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email3",
+  "files": [
+    "email-03.tsx",
+    "format.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "amount": {
+      "type": "number"
+    },
+    "billingUrl": {
+      "type": "text"
+    },
+    "invoiceUrl": {
+      "type": "text"
+    },
+    "number": {
+      "type": "text"
+    },
+    "paymentMethod": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "currency": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

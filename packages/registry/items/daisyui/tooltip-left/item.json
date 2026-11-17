@@ -1,0 +1,48 @@
+{
+  "name": "tooltip-left",
+  "title": "Tooltip: Left",
+  "description": "Tooltip de daisyUI (Tooltip). Tooltip can be used to show a message when hovering over an element.",
+  "library": "daisyui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "tooltip"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TooltipLeft",
+  "files": [
+    "tooltip-left.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Left start"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/tooltip/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "drawer-responsive-collapsible-icon-only-drawer",
+  "title": "Panel lateral: Responsive collapsible Icon-only drawer sidebar. Using is-drawer-close and is-drawer-open",
+  "description": "Panel lateral de daisyUI (Drawer sidebar). In this example instead of completely hiding the drawer sidebar, we only show the icons when the drawer is closed. To add styles based on the state of the drawer, we use the `is-drawer-open` and `is-drawer-close` variants. For example `is-drawer-close:hidden` or `is-drawer-open:w-80`. Also we have tooltips when the drawer is closed and a switch button to open/close the drawer and rotates the button icon based on the state of the drawer.. Drawer is a grid layout that can show/hide a sidebar on the left or right side of the page.",
+  "library": "daisyui",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "drawer"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "DrawerResponsiveCollapsibleIconOnlyDrawer",
+  "files": [
+    "drawer-responsive-collapsible-icon-only-drawer.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "Homepage"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/drawer/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

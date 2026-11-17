@@ -1,0 +1,42 @@
+{
+  "name": "text-along-path-scroll",
+  "title": "Text Along Path Scroll Demo",
+  "description": "Variante de Text Along Path (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "scroll"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Preview",
+  "files": [
+    "text-along-path-scroll.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/text-along-path"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/text-along-path",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "stacked-images",
+  "title": "Pila: stacked images",
+  "description": "Pila de daisyUI (Stack). Stack visually puts elements on top of each other.",
+  "library": "daisyui",
+  "categories": [
+    "layout",
+    "card"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "stack"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "StackedImages",
+  "files": [
+    "stacked-images.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/stack/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

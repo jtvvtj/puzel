@@ -1,0 +1,44 @@
+{
+  "name": "media-between-text-vertical",
+  "title": "Media Between Text Vertical Demo",
+  "description": "Variante de Media Between Text (Fancy Components).",
+  "library": "fancy",
+  "categories": [
+    "text-animation",
+    "media"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Preview",
+  "files": [
+    "media-between-text-vertical.tsx",
+    "use-screen-size.ts"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [
+    "fancy/media-between-text",
+    "shadcn/button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.fancycomponents.dev/docs/components/media-between-text",
+    "repo": "https://github.com/danielpetho/fancy",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Daniel Petho"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

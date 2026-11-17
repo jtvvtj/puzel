@@ -1,0 +1,61 @@
+{
+  "name": "incident-management",
+  "title": "Incident Management",
+  "description": "Componente Incident Management de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "misc"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ActiveStreamViews",
+  "files": [
+    "incident-management.tsx",
+    "app-sidebar.tsx",
+    "constants.tsx",
+    "dashboardLayout.tsx",
+    "kanban-column.tsx",
+    "search-form.tsx",
+    "stream-card.tsx",
+    "types.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@tabler/icons-react",
+    "lucide-react",
+    "react-router-dom"
+  ],
+  "registryDependencies": [
+    "watermelon/avatar",
+    "watermelon/badge",
+    "watermelon/button",
+    "watermelon/card",
+    "watermelon/collapsible",
+    "watermelon/dialog",
+    "watermelon/dropdown-menu",
+    "watermelon/input",
+    "watermelon/label",
+    "watermelon/select",
+    "watermelon/tabs",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "provider",
+  "title": "PaperProvider",
+  "description": "PaperProvider con tema Material Design 3 claro/oscuro automático e íconos MDI dibujados con lucide-react en web. Base de todos los componentes de Paper.",
+  "library": "rn-paper",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperRoot",
+  "files": [
+    "provider.tsx",
+    "paper-icon.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Tema",
+      "options": [
+        "auto",
+        "light",
+        "dark"
+      ],
+      "default": "auto"
+    },
+    "surface": {
+      "type": "boolean",
+      "label": "Fondo del tema",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/guides/theming",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

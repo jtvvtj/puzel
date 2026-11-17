@@ -1,0 +1,58 @@
+{
+  "name": "email-02",
+  "title": "Email 02",
+  "description": "An invite email naming who invited you, the workspace and your role, with an Accept button and when the invite runs out.",
+  "library": "dashboardblocks",
+  "categories": [
+    "button",
+    "chart",
+    "dashboard"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Email2",
+  "files": [
+    "email-02.tsx",
+    "format.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "dashboardblocks/email"
+  ],
+  "props": {
+    "acceptUrl": {
+      "type": "text"
+    },
+    "email": {
+      "type": "text"
+    },
+    "role": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "timeZone": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 460,
+    "layout": "padded",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://www.dashboardblocks.com",
+    "repo": "https://github.com/LGLabGreg/dashboardblocks",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "LGLabGreg"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

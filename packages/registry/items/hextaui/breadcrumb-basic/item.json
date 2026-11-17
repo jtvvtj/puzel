@@ -1,0 +1,40 @@
+{
+  "name": "breadcrumb-basic",
+  "title": "Breadcrumb: Basic",
+  "description": "The Basic example from the Breadcrumb docs.",
+  "library": "hextaui",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BreadcrumbBasic",
+  "files": [
+    "breadcrumb-basic.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/breadcrumb"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/breadcrumb",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

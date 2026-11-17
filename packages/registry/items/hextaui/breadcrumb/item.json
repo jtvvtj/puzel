@@ -1,0 +1,49 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "A trail of links to the current page that wraps safely, mirrors in right-to-left layouts and expands collapsed segments in place.",
+  "library": "hextaui",
+  "categories": [
+    "navigation",
+    "cursor"
+  ],
+  "tags": [
+    "navigation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Breadcrumb",
+  "files": [
+    "breadcrumb.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/breadcrumb",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

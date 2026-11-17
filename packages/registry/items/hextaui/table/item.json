@@ -1,0 +1,57 @@
+{
+  "name": "table",
+  "title": "Table",
+  "description": "A responsive table with a surface style, wrapping or compact cells, sticky headers, pinned columns and scroll hints.",
+  "library": "hextaui",
+  "categories": [
+    "table",
+    "scroll"
+  ],
+  "tags": [
+    "data-display"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Table",
+  "files": [
+    "table.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/badge"
+  ],
+  "props": {
+    "wrap": {
+      "type": "boolean"
+    },
+    "scrollFade": {
+      "type": "boolean"
+    },
+    "stickyHeader": {
+      "type": "boolean"
+    },
+    "containerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/table",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

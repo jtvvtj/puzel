@@ -1,0 +1,14 @@
+:root {
+  red: #ff5941;
+  orange: #f97316;
+  pink: #e794da;
+  blue: #0015ff;
+  teal: #1f464d;
+  teal-foreground: #3bb6ab;
+  yellow: #eab308;
+  yellow-foreground: #ffd726;
+  primary-red: var(--red);
+  primary-orange: var(--orange);
+  primary-pink: var(--pink);
+  primary-blue: var(--blue);
+}

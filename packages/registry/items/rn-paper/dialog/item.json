@@ -1,0 +1,79 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "Diálogo modal MD3 (Portal + Dialog) con ícono, título, contenido y acciones.",
+  "library": "rn-paper",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "material-design",
+    "md3"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PaperDialog",
+  "files": [
+    "dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web",
+    "react-native-paper"
+  ],
+  "registryDependencies": [
+    "rn-paper/provider"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "¿Eliminar conversación?"
+    },
+    "message": {
+      "type": "textarea",
+      "label": "Mensaje",
+      "default": "Se borrarán todos los mensajes de este chat. Esta acción no se puede deshacer."
+    },
+    "confirmLabel": {
+      "type": "text",
+      "label": "Confirmar",
+      "default": "Eliminar"
+    },
+    "cancelLabel": {
+      "type": "text",
+      "label": "Cancelar",
+      "default": "Cancelar"
+    },
+    "icon": {
+      "type": "text",
+      "label": "Ícono (MDI)",
+      "default": "alert"
+    },
+    "visible": {
+      "type": "boolean",
+      "label": "Abierto",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://callstack.github.io/react-native-paper/docs/components/Dialog/",
+    "repo": "https://github.com/callstack/react-native-paper",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Callstack (React Native Paper)",
+    "attribution": "Usa el paquete npm react-native-paper de Callstack, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

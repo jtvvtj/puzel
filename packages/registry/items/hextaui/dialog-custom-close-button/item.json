@@ -1,0 +1,44 @@
+{
+  "name": "dialog-custom-close-button",
+  "title": "Dialog: Custom close button",
+  "description": "The Custom close button example from the Dialog docs.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "dialog"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DialogCustomCloseButton",
+  "files": [
+    "dialog-custom-close-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/dialog",
+    "hextaui/field",
+    "hextaui/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/dialog",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

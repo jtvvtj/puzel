@@ -1,0 +1,48 @@
+{
+  "name": "text-rotate-rotating-6-words",
+  "title": "Texto rotativo: Rotating 6 words",
+  "description": "Texto rotativo de daisyUI (Text Rotate). Big font size, horizontally centered. Text Rotate can show up to 6 lines of text, one at a time, with an infinite loop animation. Duration is 10 seconds by default. The animation will pause on hover.",
+  "library": "daisyui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "text-rotate"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "TextRotateRotating6Words",
+  "files": [
+    "text-rotate-rotating-6-words.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "MAINTAIN"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/text-rotate/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

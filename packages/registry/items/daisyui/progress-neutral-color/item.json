@@ -1,0 +1,42 @@
+{
+  "name": "progress-neutral-color",
+  "title": "Barra de progreso: Neutral color",
+  "description": "Barra de progreso de daisyUI (Progress). Progress bar can be used to show the progress of a task or to show the passing of time.",
+  "library": "daisyui",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "progress"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "ProgressNeutralColor",
+  "files": [
+    "progress-neutral-color.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/progress/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

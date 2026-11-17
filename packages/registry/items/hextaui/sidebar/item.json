@@ -1,0 +1,93 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "An app sidebar that collapses to icons or off canvas, stays pinned under your header, and becomes a swipeable sheet on phones.",
+  "library": "hextaui",
+  "categories": [
+    "dialog",
+    "navigation",
+    "icon"
+  ],
+  "tags": [
+    "navigation"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sidebar",
+  "files": [
+    "sidebar.tsx",
+    "hotkey.ts",
+    "use-composed-ref.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/breadcrumb",
+    "hextaui/button",
+    "hextaui/collapsible",
+    "hextaui/dropdown-menu",
+    "hextaui/input",
+    "hextaui/number-flow",
+    "hextaui/sheet",
+    "hextaui/skeleton",
+    "hextaui/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "side": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ]
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "sidebar",
+        "floating",
+        "inset",
+        "plain"
+      ]
+    },
+    "collapsible": {
+      "type": "select",
+      "options": [
+        "offcanvas",
+        "icon",
+        "none"
+      ]
+    },
+    "mobile": {
+      "type": "select",
+      "options": [
+        "sheet",
+        "fullscreen"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/sidebar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

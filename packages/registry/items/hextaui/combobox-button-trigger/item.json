@@ -1,0 +1,42 @@
+{
+  "name": "combobox-button-trigger",
+  "title": "Combobox: Trigger rendered as a Button",
+  "description": "The Trigger rendered as a Button example from the Combobox docs.",
+  "library": "hextaui",
+  "categories": [
+    "button",
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ComboboxButtonTrigger",
+  "files": [
+    "combobox-button-trigger.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/combobox"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/combobox",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

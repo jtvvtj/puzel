@@ -1,0 +1,42 @@
+{
+  "name": "carousel-snap-to-end",
+  "title": "Carrusel: Snap to end",
+  "description": "Carrusel de daisyUI (Carousel). Carousel show images or content in a scrollable area.",
+  "library": "daisyui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "carousel"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "CarouselSnapToEnd",
+  "files": [
+    "carousel-snap-to-end.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/carousel/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

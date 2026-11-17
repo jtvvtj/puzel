@@ -1,0 +1,9 @@
+{
+  "library": "tgh-lottie",
+  "title": "tgh Lottie",
+  "url": "https://github.com/jtvvtj/puzel",
+  "repo": "https://github.com/jtvvtj/puzel",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Componentes originales de tgh sobre lottie-react: player, loader, éxito, error, estado vacío, celebración, me gusta y carga de archivos. Todas las animaciones Lottie están escritas a mano en código (lottie-player/lottie-kit.ts), sin JSON de terceros, y aceptan colores por props."
+}

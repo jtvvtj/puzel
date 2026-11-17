@@ -1,0 +1,73 @@
+{
+  "name": "radio-group",
+  "title": "RadioGroup",
+  "description": "RadioGroup de Tamagui (Item + Indicator) vertical u horizontal.",
+  "library": "tamagui",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "tamagui",
+    "universal"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "TamaguiRadioGroup",
+  "files": [
+    "radio-group.tsx"
+  ],
+  "dependencies": [
+    "react-native-web",
+    "tamagui"
+  ],
+  "registryDependencies": [
+    "tamagui/provider"
+  ],
+  "props": {
+    "options": {
+      "type": "text",
+      "label": "Opciones (coma)",
+      "default": "Tarjeta de crédito, Transferencia, Efectivo"
+    },
+    "value": {
+      "type": "text",
+      "label": "Seleccionada",
+      "default": "Transferencia"
+    },
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "horizontal": {
+      "type": "boolean",
+      "label": "Horizontal",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://tamagui.dev/ui/radio-group",
+    "repo": "https://github.com/tamagui/tamagui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Nate Wienert (Tamagui)",
+    "attribution": "Usa el paquete npm tamagui (y @tamagui/config) de Tamagui, licencia MIT."
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

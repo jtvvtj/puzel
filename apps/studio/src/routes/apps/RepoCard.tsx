@@ -43,7 +43,7 @@ export function ScoreBadge({ r, className }: { r: IndexRow; className?: string }
   return (
     <div title={`Score ${r.sc}/100\n${tip}`} className={cn('flex shrink-0 flex-col items-center rounded-lg px-2 py-1 leading-none', scoreTone(r.sc), className)}>
       <span className="font-mono text-base font-bold tabular-nums">{r.sc}</span>
-      <span className="mt-0.5 text-[9px] font-medium tracking-wide uppercase opacity-70">score</span>
+      <span className="mt-0.5 text-[9px] font-medium tracking-wide uppercase">score</span>
     </div>
   )
 }

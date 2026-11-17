@@ -1,0 +1,44 @@
+{
+  "name": "date-picker-6",
+  "title": "DatePicker 6",
+  "description": "DatePicker 6. A date picker component for selecting dates.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DatePicker6",
+  "files": [
+    "date-picker-6.tsx"
+  ],
+  "dependencies": [
+    "little-date",
+    "lucide-react",
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "watermelon/calendar",
+    "watermelon/label",
+    "watermelon/popover"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

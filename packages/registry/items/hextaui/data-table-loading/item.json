@@ -1,0 +1,43 @@
+{
+  "name": "data-table-loading",
+  "title": "Data table: Loading",
+  "description": "The Loading example from the Data table docs.",
+  "library": "hextaui",
+  "categories": [
+    "loader",
+    "table"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTableLoading",
+  "files": [
+    "data-table-loading.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/badge",
+    "hextaui/button",
+    "hextaui/data-table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/data-table",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

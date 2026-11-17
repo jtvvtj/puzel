@@ -1,0 +1,41 @@
+{
+  "name": "field-counter",
+  "title": "Field: Character count",
+  "description": "The Character count example from the Field docs.",
+  "library": "hextaui",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FieldCounterDemo",
+  "files": [
+    "field-counter.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/field",
+    "hextaui/input"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/field",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

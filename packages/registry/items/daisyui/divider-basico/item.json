@@ -1,0 +1,48 @@
+{
+  "name": "divider-basico",
+  "title": "Divisor: Divider",
+  "description": "Divisor de daisyUI (Divider). Divider will be used to separate content vertically or horizontally.",
+  "library": "daisyui",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "divider"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "DividerBasico",
+  "files": [
+    "divider-basico.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "label": "Texto",
+      "default": "content"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/divider/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

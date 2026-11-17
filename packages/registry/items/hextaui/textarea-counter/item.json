@@ -1,0 +1,41 @@
+{
+  "name": "textarea-counter",
+  "title": "Textarea: Character count",
+  "description": "The Character count example from the Textarea docs.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextareaCounter",
+  "files": [
+    "textarea-counter.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/field",
+    "hextaui/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/textarea",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

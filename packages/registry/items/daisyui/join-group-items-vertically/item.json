@@ -1,0 +1,49 @@
+{
+  "name": "join-group-items-vertically",
+  "title": "Grupo unido: Group items vertically",
+  "description": "Grupo unido de daisyUI (Join (group items)). Join is a container for grouping multiple items, it can be used to group buttons, inputs, etc. Join applies border radius to the first and last item. Join can be used to create a horizontal or vertical list of items.",
+  "library": "daisyui",
+  "categories": [
+    "button",
+    "layout"
+  ],
+  "tags": [
+    "daisyui",
+    "tailwind",
+    "join"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "html-css",
+  "exportName": "JoinGroupItemsVertically",
+  "files": [
+    "join-group-items-vertically.tsx"
+  ],
+  "demo": "demo.tsx",
+  "css": "styles.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "buttonText": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Button"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://daisyui.com/components/join/",
+    "repo": "https://github.com/saadeghi/daisyui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Pouya Saadeghi"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

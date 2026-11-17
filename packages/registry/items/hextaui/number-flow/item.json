@@ -1,0 +1,65 @@
+{
+  "name": "number-flow",
+  "title": "Number flow",
+  "description": "Animated numbers where only the changed digits spin, with any Intl format and locale.",
+  "library": "hextaui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "data-display"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NumberFlow",
+  "files": [
+    "number-flow.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "value": {
+      "type": "number"
+    },
+    "prefix": {
+      "type": "text"
+    },
+    "suffix": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "easing": {
+      "type": "text"
+    },
+    "animated": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/number-flow",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

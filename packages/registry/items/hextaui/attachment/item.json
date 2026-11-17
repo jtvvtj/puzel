@@ -1,0 +1,59 @@
+{
+  "name": "attachment",
+  "title": "Attachment",
+  "description": "File and image cards for uploads, with progress, states, actions, a full-card trigger and names that keep their extension.",
+  "library": "hextaui",
+  "categories": [
+    "media",
+    "feedback",
+    "card"
+  ],
+  "tags": [
+    "chat"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Attachment",
+  "files": [
+    "attachment.tsx",
+    "motion.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "hextaui/aspect-ratio",
+    "hextaui/button",
+    "hextaui/progress",
+    "hextaui/scroll-area"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "progress": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/attachment",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

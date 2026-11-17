@@ -1,0 +1,41 @@
+{
+  "name": "video-player-custom-controls",
+  "title": "Video player: Custom controls",
+  "description": "The Custom controls example from the Video player docs.",
+  "library": "hextaui",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "VideoPlayerCustomControls",
+  "files": [
+    "video-player-custom-controls.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/button",
+    "hextaui/video-player"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/video-player",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

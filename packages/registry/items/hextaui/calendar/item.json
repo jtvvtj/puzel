@@ -1,0 +1,55 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A date grid for single, range and multiple selection, with sliding months, range previews and touch-sized days.",
+  "library": "hextaui",
+  "categories": [
+    "testimonial",
+    "input",
+    "layout"
+  ],
+  "tags": [
+    "forms"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Calendar",
+  "files": [
+    "calendar.tsx",
+    "motion.ts",
+    "use-today.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "@tabler/icons-react",
+    "date-fns",
+    "react-day-picker"
+  ],
+  "registryDependencies": [
+    "hextaui/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/calendar",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "textarea-rows",
+  "title": "Textarea: Rows",
+  "description": "The Rows example from the Textarea docs.",
+  "library": "hextaui",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "variante"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextareaRows",
+  "files": [
+    "textarea-rows.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hextaui/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://hextaui.com/docs/components/textarea",
+    "repo": "https://github.com/preetsuthar17/hextaui",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Preet Suthar"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

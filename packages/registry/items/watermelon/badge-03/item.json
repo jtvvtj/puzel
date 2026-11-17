@@ -1,0 +1,41 @@
+{
+  "name": "badge-03",
+  "title": "Badge 03",
+  "description": "Componente Badge 03 de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "badge"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Badge03",
+  "files": [
+    "badge-03.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-router-dom"
+  ],
+  "registryDependencies": [
+    "watermelon/badge"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}
