@@ -396,6 +396,11 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         composeHealthy = false
         note(`no se levanta: configuración riesgosa (${risks.join('; ')})`)
       } else {
+        // imágenes de ESTE compose y cuáles ya existían: al terminar solo se borran las que bajó esta verificación
+        // (nunca imágenes de otros proyectos del usuario)
+        const imgOut = env.exec('docker', ['compose', '-p', proj, '-f', f, 'config', '--images'], { cwd: dir, timeoutSec: 120, env: hostEnv(env) })
+        const images = imgOut.status === 0 ? [...new Set((imgOut.stdout ?? imgOut.out).split('\n').map((l) => l.trim()).filter(Boolean))] : []
+        const preexisting = new Set(images.filter((img) => env.exec('docker', ['image', 'inspect', '--format', '{{.Id}}', img], { timeoutSec: 30, env: hostEnv(env) }).status === 0))
         const up = env.exec('docker', ['compose', '-p', proj, '-f', f, 'up', '-d', '--quiet-pull', '--wait', '--wait-timeout', String(Math.min(opts.timeout, 600))], { cwd: dir, timeoutSec: opts.timeout + 60, env: hostEnv(env) })
         const ps = env.exec('docker', ['compose', '-p', proj, '-f', f, 'ps', '--all', '--format', 'json'], { cwd: dir, timeoutSec: 60, env: hostEnv(env) })
         const h = composeAllHealthy(parseable(ps))
@@ -403,6 +408,12 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         note(`docker compose up --wait: ${composeHealthy ? 'healthy' : 'falló'} (${h.detail})`)
         if (!composeHealthy) logLines.push(...up.out.trim().split('\n').slice(-15))
         env.exec('docker', ['compose', '-p', proj, '-f', f, 'down', '-v', '--remove-orphans', '--rmi', 'local'], { cwd: dir, timeoutSec: 300, env: hostEnv(env) })
+        const pulled = images.filter((img) => !preexisting.has(img))
+        if (pulled.length) {
+          // docker se niega a borrar imágenes en uso por otros contenedores; un fallo aquí no afecta el resultado
+          env.exec('docker', ['image', 'rm', ...pulled], { timeoutSec: 300, env: hostEnv(env) })
+          note(`imágenes descargadas para esta verificación borradas: ${pulled.join(', ')}`)
+        }
       }
     } else if (composeOk) note('compose válido; usa --compose-up para levantarlo con health check (necesario para T2)')
   } else note('sin package.json ni compose en la raíz: no hay estrategia automática')

@@ -249,6 +249,27 @@ describe('verifyTarget (entorno simulado)', () => {
     // siempre se baja el stack al terminar
     expect(b.calls.some((c) => c.args.includes('down'))).toBe(true)
   })
+  it('--compose-up solo borra las imágenes de su compose que no existían antes', () => {
+    const exec: ExecFn = (cmd, args) => {
+      if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+      if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+      if (args.includes('--images')) return { status: 0, out: 'postgres:16\nacme/app:1.0\npostgres:16\n', timedOut: false }
+      if (args.includes('config')) return { status: 0, out: JSON.stringify({ services: { web: { image: 'acme/app:1.0' }, db: { image: 'postgres:16' } } }), timedOut: false }
+      // postgres:16 ya estaba en la máquina (de otro proyecto); acme/app:1.0 la baja esta verificación
+      if (args[0] === 'image' && args[1] === 'inspect') return { status: args.includes('postgres:16') ? 0 : 1, out: '', timedOut: false }
+      if (args.includes('ps')) return { status: 0, out: '[{"Service":"web","State":"running","Health":"healthy"}]', timedOut: false }
+      return { status: 0, out: '', timedOut: false }
+    }
+    const m = mockEnv({ files: ['compose.yaml'], pkg: null, exec })
+    verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, composeUp: true }, m.env)
+    const rm = m.calls.filter((c) => c.args[0] === 'image' && c.args[1] === 'rm')
+    expect(rm).toHaveLength(1)
+    expect(rm[0]!.args.slice(2)).toEqual(['acme/app:1.0'])
+    // el borrado ocurre después de bajar el stack
+    const iDown = m.calls.findIndex((c) => c.args.includes('down'))
+    expect(m.calls.indexOf(rm[0]!)).toBeGreaterThan(iDown)
+  })
+
   it('compose riesgoso no se levanta', () => {
     const { env, calls } = mockEnv({
       files: ['docker-compose.yml'],
