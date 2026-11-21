@@ -410,9 +410,13 @@ function bindInsideClone(src: string, clone: CloneCtx): string | null {
   const root = clone.realPath(clone.dir)
   if (!root) return null
   const inside = (p: string) => p === root || p.startsWith(root.replace(/\/+$/, '') + '/')
-  const abs = resolve(clone.dir, src)
+  // ruta absoluta expresada desde la raíz real del clon; cualquier symlink en el camino (realPath ≠ ruta) se rechaza,
+  // así un bind no puede pasar por un enlace que otro contenedor cambie en medio
+  const rawAbs = resolve(clone.dir, src)
+  const base = resolve(clone.dir)
+  const abs = rawAbs === base || rawAbs.startsWith(base + '/') ? root + rawAbs.slice(base.length) : rawAbs
   const direct = clone.realPath(abs)
-  if (direct) return inside(direct) ? direct : null
+  if (direct) return direct === abs && inside(direct) ? direct : null
   let cur = abs
   for (let i = 0; i < 64; i++) {
     if (clone.lexists?.(cur) !== false) return null // existe sin ruta real: enlace roto
@@ -420,10 +424,10 @@ function bindInsideClone(src: string, clone: CloneCtx): string | null {
     if (parent === cur) return null
     const real = clone.realPath(parent)
     if (real) {
-      if (!inside(real) || !clone.mkdir) return null
+      if (real !== parent || !inside(real) || !clone.mkdir) return null
       clone.mkdir(abs)
       const made = clone.realPath(abs)
-      return made && inside(made) ? made : null
+      return made === abs && inside(made) ? made : null
     }
     cur = parent
   }
