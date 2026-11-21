@@ -9,7 +9,7 @@ import {
   SidebarHeader,
   SidebarMenu,
   useSidebar,
-} from "@reg/watermelon/agndex-dashboard/sidebar";
+} from "@reg/shadcn/sidebar/sidebar";
 
 import {
   type NavigationItem,

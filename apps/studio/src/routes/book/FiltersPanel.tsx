@@ -5,7 +5,7 @@
  *   reflejan el resto de filtros activos.
  */
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, FolderOpen, Heart, LayoutGrid, Plus, Search } from 'lucide-react'
+import { ChevronDown, FolderOpen, Heart, LayoutGrid, Plus, Search } from '@/components/icons'
 import type { LibraryView } from '@/components/book/view'
 import type { ItemCollection } from '@/lib/collections'
 import { createCollection } from '@/lib/collections'

@@ -6,7 +6,9 @@
     <title>preview</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- placeholder estático: existe desde el primer instante (el runtime espera el detalle del item antes de
+         renderizar) y el smoke usa su desaparición como señal de listo; React lo reemplaza al montar -->
+    <div id="root"><div style="display: grid; height: 100%; min-height: 120px; place-items: center; font: 12px system-ui, sans-serif; color: #888">cargando…</div></div>
     <script type="module" src="/src/preview/main.tsx"></script>
   </body>
 </html>

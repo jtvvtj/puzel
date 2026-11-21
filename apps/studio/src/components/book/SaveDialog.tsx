@@ -3,7 +3,7 @@
  * `openSaveDialog([ids])` y se monta una sola vez en el AppShell.
  */
 import { useState } from 'react'
-import { Check, FolderPlus, Heart, Plus } from 'lucide-react'
+import { Check, FolderPlus, Heart, Plus } from '@/components/icons'
 import { createCollection, toggleFavorite, toggleInCollection, useCollections, useFavorites, updateCollection } from '@/lib/collections'
 import { indexById as itemsById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'

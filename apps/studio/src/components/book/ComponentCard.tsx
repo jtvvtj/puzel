@@ -7,7 +7,7 @@
  */
 import { memo, useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { BookmarkPlus, Heart, Radio } from 'lucide-react'
+import { BookmarkPlus, Heart, Radio } from '@/components/icons'
 import { create } from 'zustand'
 import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { toggleFavorite, useIsFavorite } from '@/lib/collections'

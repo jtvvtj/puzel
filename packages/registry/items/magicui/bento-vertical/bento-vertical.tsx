@@ -3,7 +3,7 @@ import {
   CalendarIcon,
   FileTextIcon,
   GlobeIcon,
-  InputIcon,
+  TextCursorInput as InputIcon,
 } from "lucide-react"
 
 import { BentoCard, BentoGrid } from "@reg/magicui/bento-grid/bento-grid"

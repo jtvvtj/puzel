@@ -2,7 +2,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUp, Youtube } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { FaYoutube as Youtube } from "react-icons/fa6";
 
 export type MentionType = "google" | "youtube" | null;
 

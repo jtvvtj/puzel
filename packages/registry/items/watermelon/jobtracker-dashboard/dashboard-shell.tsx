@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-import { SidebarInset, SidebarProvider } from "@reg/watermelon/agndex-dashboard/sidebar";
+import { SidebarInset, SidebarProvider } from "@reg/shadcn/sidebar/sidebar";
 import { TooltipProvider } from "@reg/watermelon/tooltip/tooltip";
 
 import { AppSidebar } from "./app-sidebar";

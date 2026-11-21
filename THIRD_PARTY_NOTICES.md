@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **48 librerías de terceros** (9.642 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **48 librerías de terceros** (9.644 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
@@ -25,7 +25,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Cult UI](#cult-ui) | 114 | MIT | Permisiva | <https://github.com/nolly-studio/cult-ui> |
 | [daisyUI](#daisyui) | 353 | MIT | Permisiva | <https://github.com/saadeghi/daisyui> |
 | [Dashboard Blocks](#dashboard-blocks) | 343 | MIT | Permisiva | <https://github.com/LGLabGreg/dashboardblocks> |
-| [Dice UI](#dice-ui) | 146 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
+| [Dice UI](#dice-ui) | 147 | MIT | Permisiva | <https://github.com/sadmann7/diceui> |
 | [Eldora UI](#eldora-ui) | 51 | MIT | Permisiva | <https://github.com/karthikmudunuri/eldoraui> |
 | [EvilCharts](#evilcharts) | 302 | MIT | Permisiva | <https://github.com/legions-developer/evilcharts> |
 | [Fancy Components](#fancy-components) | 81 | MIT | Permisiva | <https://github.com/danielpetho/fancy> |
@@ -33,7 +33,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [gluestack-ui](#gluestack-ui) | 44 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
 | [HextaUI](#hextaui) | 253 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
 | [HyperUI](#hyperui) | 289 | MIT | Permisiva | <https://github.com/markmead/hyperui> |
-| [Kibo UI](#kibo-ui) | 89 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
+| [Kibo UI](#kibo-ui) | 90 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
 | [Kokonut UI](#kokonut-ui) | 116 | MIT | Permisiva | <https://github.com/kokonut-labs/kokonutui> |
 | [Lucide Animated](#lucide-animated) | 469 | MIT | Permisiva | <https://github.com/pqoqubbw/icons> |
 | [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
@@ -488,7 +488,7 @@ SOFTWARE.
 
 ### Dice UI
 
-- **Carpeta:** `packages/registry/items/diceui/` (146 componentes)
+- **Carpeta:** `packages/registry/items/diceui/` (147 componentes)
 - **Sitio:** <https://www.diceui.com>
 - **Repositorio:** <https://github.com/sadmann7/diceui>
 - **Licencia:** MIT — Permisiva
@@ -791,7 +791,7 @@ SOFTWARE.
 
 ### Kibo UI
 
-- **Carpeta:** `packages/registry/items/kibo-ui/` (89 componentes)
+- **Carpeta:** `packages/registry/items/kibo-ui/` (90 componentes)
 - **Sitio:** <https://www.kibo-ui.com>
 - **Repositorio:** <https://github.com/shadcnblocks/kibo>
 - **Licencia:** MIT — Permisiva
@@ -2277,6 +2277,7 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `cmdk` | 1.1.1 | MIT | <https://github.com/pacocoursey/cmdk> |
 | `cobe` | 2.0.1 | MIT | <shuding/cobe> |
 | `country-flag-icons` | 1.6.20 | MIT | <https://gitlab.com/catamphetamine/country-flag-icons> |
+| `culori` | 4.0.2 | MIT | <git@github.com:Evercoder/culori> |
 | `daisyui` | 5.8.1 | MIT | <https://github.com/saadeghi/daisyui> |
 | `date-fns` | 4.4.0 | MIT | <https://github.com/date-fns/date-fns> |
 | `dotted-map` | 3.1.0 | MIT | <https://github.com/NTag/dotted-map> |
@@ -2299,6 +2300,7 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `ogl` | 1.0.11 | Unlicense | <https://gordonnl@github.com/oframe/ogl> |
 | `papaparse` | 5.7.1 | MIT | <https://github.com/mholt/PapaParse> |
 | `postprocessing` | 6.39.6 | Zlib | <https://github.com/pmndrs/postprocessing> |
+| `qrcode` | 1.5.4 | MIT | <https://github.com/soldair/node-qrcode> |
 | `qrcode.react` | 4.2.0 | ISC | <https://github.com/zpao/qrcode.react> |
 | `radix-ui` | 1.8.1 | MIT | <https://github.com/radix-ui/primitives> |
 | `react` | 19.3.1 | MIT | <https://github.com/react/react> |
