@@ -184,6 +184,9 @@ describe('docker compose', () => {
     // la raíz del clon con escritura contiene a ./data → riesgo; en solo lectura, no
     expect(composeRisks(svc([{ type: 'bind', source: C }, { type: 'bind', source: `${C}/data` }]), clone)).toHaveLength(1)
     expect(composeRisks(svc([{ type: 'bind', source: C, read_only: true }, { type: 'bind', source: `${C}/data` }]), clone)).toEqual([])
+    // un symlink que apunta dentro del propio clon también se rechaza (podría cambiarse en medio)
+    real[`${C}/alias`] = `${C}/data`
+    expect(composeRisks(bind(`${C}/alias`), clone)).toHaveLength(1)
     expect(composeRisks(bind(`${C}/uploads`))).toHaveLength(1)
   })
   it('health check: todos running y healthy', () => {
