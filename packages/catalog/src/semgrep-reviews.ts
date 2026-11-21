@@ -4,16 +4,41 @@ import { parse as parseYaml } from 'yaml'
 import { z } from 'zod'
 
 import { P } from './paths'
-import type { BuildRecipe, SemgrepReview } from './verify'
+import type { BuildRecipe, OsvReview, SemgrepReview } from './verify'
 
 /**
  * `data/semgrep-reviews.yml`: hallazgos Semgrep ERROR que una persona revisó y marcó como falsos positivos.
  * Cada uno se ata a regla + archivo + huella (archivo completo + posición): si el archivo cambia, vuelve a bloquear T2.
  */
+const Verdict = z.enum(['falso-positivo', 'real'])
+/** `real` exige `detail` (lo que se muestra en /apps). */
+const needsDetail = (r: { verdict?: string; detail?: string }) => r.verdict !== 'real' || (r.detail ?? '').length >= 10
+
 const ReviewFile = z.record(
   z.string(),
-  z.array(z.object({ rule: z.string(), path: z.string(), hash: z.string(), reason: z.string().min(10), reviewedAt: z.string() })),
+  z.array(
+    z
+      .object({ rule: z.string(), path: z.string(), hash: z.string(), verdict: Verdict.optional(), reason: z.string().min(10), detail: z.string().optional(), reviewedAt: z.string() })
+      .refine(needsDetail, 'un hallazgo real necesita `detail`'),
+  ),
 )
+
+const OsvReviewFile = z.record(
+  z.string(),
+  z.array(
+    z
+      .object({ id: z.string(), pkg: z.string(), version: z.string(), verdict: Verdict.optional(), reason: z.string().min(10), detail: z.string().optional(), reviewedAt: z.string() })
+      .refine(needsDetail, 'una vulnerabilidad real necesita `detail`'),
+  ),
+)
+
+export function parseOsvReviews(text: string): Record<string, OsvReview[]> {
+  return OsvReviewFile.parse(parseYaml(text) ?? {})
+}
+
+export function readOsvReviews(path = P.osvReviews): Record<string, OsvReview[]> {
+  return existsSync(path) ? parseOsvReviews(readFileSync(path, 'utf8')) : {}
+}
 
 export function parseSemgrepReviews(text: string): Record<string, SemgrepReview[]> {
   return ReviewFile.parse(parseYaml(text) ?? {})
