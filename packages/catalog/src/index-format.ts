@@ -91,8 +91,11 @@ export interface IndexRow {
    * `osv` = [críticas, altas] según OSV sobre el SBOM de GitHub; ausente/null = sin datos.
    */
   sec: { pol: 0 | 1; bot: 'dependabot' | 'renovate' | 'none'; ssf: number | null; osv?: [number, number] | null }
-  /** verificación T2: ok, fecha, gestor, SHA (10) */
-  v: { ok: boolean; at: string; pm: string; sha: string } | null
+  /**
+   * verificación T2: ok, fecha, gestor, SHA (10). `ob` = problemas REALES revisados a mano que no bloquean
+   * («verificado con observaciones»): tipo (semgrep/osv), referencia y explicación.
+   */
+  v: { ok: boolean; at: string; pm: string; sha: string; ob?: { k: 'semgrep' | 'osv'; r: string; d: string }[] } | null
   /** SHA fijado para clonar (top.yml) o HEAD registrado (10 primeros) */
   sha: string | null
   src: SourceName[]
