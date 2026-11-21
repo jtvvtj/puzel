@@ -36,9 +36,9 @@ export const realId = (id: string) => id.split('#')[0]!
 // ---------------------------------------------------------------- thumbnails
 
 const BASE = import.meta.env.BASE_URL
-/** Thumbnail estático generado por el smoke test. En oscuro intenta primero `<name>-dark.png`. */
+/** Thumbnail estático (WebP) generado por el smoke test. En oscuro intenta primero `<name>-dark.webp`. */
 export const thumbUrl = (item: Pick<ManifestEntry, 'library' | 'name'>, variant: 'light' | 'dark' = 'light') =>
-  `${BASE}thumbs/${item.library}/${item.name}${variant === 'dark' ? '-dark' : ''}.png`
+  `${BASE}thumbs/${item.library}/${item.name}${variant === 'dark' ? '-dark' : ''}.webp`
 
 /** Recuerda qué thumbnails no existen para no volver a pedirlos (evita parpadeos al virtualizar). */
 export const missingThumbs = new Set<string>()
