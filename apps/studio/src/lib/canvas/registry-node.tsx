@@ -9,7 +9,7 @@
 import { Component, lazy, Suspense, type ComponentType, type ErrorInfo, type LazyExoticComponent, type ReactNode } from 'react'
 import type { ManifestEntry } from '@tgh/registry/schema'
 import { fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from '@tgh/exporter/registry-node'
-import { loadComponent, loadDemo, loadSource } from '@/lib/registry'
+import { loadComponent, loadDemo, loadSource } from '@/lib/registry-detail'
 import { useFrameStyle } from './frame-context'
 
 type AnyComponent = ComponentType<Record<string, unknown>>

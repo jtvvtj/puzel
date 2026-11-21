@@ -16,12 +16,12 @@ import { Component, useEffect, useState, type ComponentType, type ReactNode } fr
 import * as ReactDOM from 'react-dom'
 import * as JsxRuntime from 'react/jsx-runtime'
 import type { ManifestEntry } from '@tgh/registry/schema'
-import { itemsById, initialProps, loadModule, loadSource } from '../lib/registry'
+import { getItem, initialProps, loadModule, loadSource } from '../lib/registry-detail'
 import type { FromPreview, ToPreview } from './protocol'
 
 const params = new URLSearchParams(location.search)
 const id = params.get('id') ?? ''
-const item = itemsById.get(id)
+const item = await getItem(id)
 const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, location.origin)
 
 type Mod = Record<string, unknown>
@@ -105,7 +105,7 @@ async function evaluate(entryItem: ManifestEntry, files: Record<string, string>,
     }
     if (spec.startsWith('@reg/')) {
       const [lib, name, ...rest] = spec.slice(5).split('/')
-      const other = itemsById.get(`${lib}/${name}`)
+      const other = await getItem(`${lib}/${name}`)
       if (!other) throw new PlaygroundError(`No existe el item ${lib}/${name}`)
       return loadItemFile(other, rest.join('/') || other.files[0]!)
     }

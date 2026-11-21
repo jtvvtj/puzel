@@ -3,8 +3,8 @@
  * relacionados y visitas recientes. Sin React: se puede usar desde cualquier parte.
  */
 import MiniSearch, { type SearchResult } from 'minisearch'
-import type { ManifestEntry } from '@tgh/registry/schema'
-import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry'
+import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
+import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry-index'
 import { normalize } from './text'
 
 // ---------------------------------------------------------------- items
@@ -119,7 +119,7 @@ const collator = new Intl.Collator('es', { sensitivity: 'base', numeric: true })
 
 /** "Relevancia" sin búsqueda: primero los verificados por el smoke test, con demo y con props editables. */
 const curated = (i: ManifestEntry) =>
-  (i.status === 'ok' ? 4 : 0) + (i.demo ? 2 : 0) + (Object.keys(i.props).length ? 1 : 0)
+  (i.status === 'ok' ? 4 : 0) + (i.hasDemo ? 2 : 0) + (i.hasProps ? 1 : 0)
 
 export function sortItems(list: ManifestEntry[], key: SortKey, hits?: Map<string, SearchHit>): ManifestEntry[] {
   const arr = [...list]
@@ -194,7 +194,7 @@ export function installCommand(pm: PackageManager, deps: string[]): string | nul
 }
 
 /** `npx shadcn add <url>` cuando la fuente publica un registry-item JSON (formato shadcn). */
-export function shadcnCommand(pm: PackageManager, item: ManifestEntry): string | null {
+export function shadcnCommand(pm: PackageManager, item: Pick<ManifestEntry, 'library' | 'name' | 'source'>): string | null {
   const url = item.source.url
   const runner = pm === 'pnpm' ? 'pnpm dlx' : pm === 'yarn' ? 'yarn dlx' : pm === 'bun' ? 'bunx --bun' : 'npx'
   // componentes oficiales de shadcn/ui: se agregan por nombre

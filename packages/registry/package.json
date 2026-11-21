@@ -7,6 +7,8 @@
     ".": "./src/index.ts",
     "./schema": "./src/schema.ts",
     "./manifest.json": "./dist/manifest.json",
+    "./manifest-index.json": "./dist/manifest-index.json",
+    "./manifest/*": "./dist/manifest/*",
     "./registry.css": "./dist/registry.css",
     "./lib/*": "./lib/*",
     "./items/*": "./items/*"
