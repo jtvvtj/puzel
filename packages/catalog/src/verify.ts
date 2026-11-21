@@ -7,7 +7,7 @@
  * Ninguna herramienta automática garantiza "100 % seguro": T2 significa "compila y pasó los escáneres".
  */
 import { createHash } from 'node:crypto'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import type { CloneTarget } from './clone'
 import { detectPackageManager } from './pm'
 import type { VerifyResult } from './schema'
@@ -44,6 +44,8 @@ export interface VerifyEnv {
   listDir: (dir: string) => string[]
   readText: (path: string) => string | null
   exists: (path: string) => boolean
+  /** Ruta real (symlinks resueltos) o null si no existe. */
+  realPath?: (path: string) => string | null
   copyFile: (from: string, to: string) => void
   clone: (t: CloneTarget) => string
   uidGid: () => string
@@ -184,6 +186,48 @@ export function dockerRunArgs(name: string, dir: string, uidGid: string, script:
   ]
 }
 
+/** Proyecto Go/.NET en la raíz → imagen oficial del SDK según la versión que declara el repo. */
+export type LangPlan = { lang: 'go' | 'dotnet'; image: string; script: string; env: Record<string, string> }
+
+export function langPlan(files: string[], readRoot: (f: string) => string | null, runTests: boolean, testTimeoutSec = 600): LangPlan | null {
+  const test = (cmd: string) => (runTests ? [`if timeout ${testTimeoutSec} ${cmd} </dev/null; then echo "::test-ok"; else echo "::test-fail"; fi`] : [])
+  if (files.includes('go.mod')) {
+    const m = /^go\s+(\d+)\.(\d+)/m.exec(readRoot('go.mod') ?? '')
+    const ver = m ? `${m[1]}.${m[2]}` : '1'
+    return {
+      lang: 'go',
+      image: `golang:${ver}-bookworm`,
+      // GOTOOLCHAIN=auto: si go.mod pide un parche más nuevo que la imagen, go baja el toolchain exacto
+      env: { GOTOOLCHAIN: 'auto', GOPATH: '/tmp/go', GOCACHE: '/tmp/gocache', GOMODCACHE: '/tmp/gomod', GOFLAGS: '-buildvcs=false' },
+      script: [
+        'set -e',
+        'mkdir -p "$HOME"',
+        'go mod download && echo "::install-ok"',
+        'if go build ./...; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi',
+        ...test('go test -short ./...'),
+      ].join('\n'),
+    }
+  }
+  const sln = files.find((f) => /\.slnx?$/.test(f))
+  if (sln || files.includes('global.json')) {
+    const v = /"version"\s*:\s*"(\d+)\./.exec(readRoot('global.json') ?? '')
+    const target = sln ? ` "${sln}"` : ''
+    return {
+      lang: 'dotnet',
+      image: `mcr.microsoft.com/dotnet/sdk:${v ? v[1] : '10'}.0`,
+      env: { DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1', DOTNET_CLI_HOME: '/tmp/home', NUGET_PACKAGES: '/tmp/nuget' },
+      script: [
+        'set -e',
+        'mkdir -p "$HOME"',
+        `dotnet restore${target} && echo "::install-ok"`,
+        `if dotnet build${target} -c Release --no-restore; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi`,
+        ...test(`dotnet test${target} -c Release --no-build`),
+      ].join('\n'),
+    }
+  }
+  return null
+}
+
 export function parseStages(out: string, hasBuild: boolean, runTests: boolean) {
   const installOk = out.includes('::install-ok')
   const buildOk: boolean | null = out.includes('::build-ok') ? true : out.includes('::build-fail') ? false : !hasBuild ? null : installOk ? false : null
@@ -268,7 +312,7 @@ export function semgrepHash(fileText: string | null, start: number, end: number)
 export const COMPOSE_FILES = ['compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml']
 
 /** Configuraciones peligrosas para levantar en la máquina local: si aparecen, no se hace `up`. */
-export function composeRisks(configJson: string): string[] {
+export function composeRisks(configJson: string, clone?: { dir: string; realPath: (p: string) => string | null }): string[] {
   let cfg: { services?: Record<string, { privileged?: boolean; network_mode?: string; pid?: string; volumes?: ({ source?: string; type?: string } | string)[]; cap_add?: string[] }> }
   try {
     cfg = JSON.parse(configJson.slice(Math.max(0, configJson.indexOf('{'))))
@@ -283,11 +327,19 @@ export function composeRisks(configJson: string): string[] {
     if (s.cap_add?.some((c) => /SYS_ADMIN|ALL|NET_ADMIN|SYS_PTRACE/.test(c))) risks.push(`${name}: cap_add ${s.cap_add.join(',')}`)
     for (const v of s.volumes ?? []) {
       const src = typeof v === 'string' ? v.split(':')[0]! : v.type === 'bind' ? (v.source ?? '') : ''
+      if (src && clone && insideClone(src, clone)) continue
       if (/docker\.sock/.test(src)) risks.push(`${name}: monta docker.sock`)
       else if (src === '/' || /^\/(etc|root|home|proc|sys|dev|var\/lib)(\/|$)/.test(src)) risks.push(`${name}: monta ${src} del host`)
     }
   }
   return risks
+}
+
+/** Un bind dentro del propio clon (p. ej. `./uploads`) no expone el host; se resuelven symlinks para que el repo no apunte afuera. */
+function insideClone(src: string, clone: { dir: string; realPath: (p: string) => string | null }): boolean {
+  const root = (clone.realPath(clone.dir) ?? resolve(clone.dir)).replace(/\/+$/, '')
+  const real = clone.realPath(src) ?? resolve(src)
+  return real === root || real.startsWith(root + '/')
 }
 
 /** `docker compose ps --format json` → todos corriendo y (si tienen healthcheck) healthy. */
@@ -424,6 +476,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
   for (const e of (semgrep.errors ?? []).filter((x) => !x.reviewed).slice(0, 10)) note(`  · ${e.rule} — ${e.path}:${e.line} (huella ${e.hash})`)
 
   let strategy: VerifyResult['strategy'] = 'none'
+  let lang: LangPlan | null = null
   let installOk: boolean | null = null
   let buildOk: boolean | null = null
   let testOk: boolean | null = null
@@ -469,7 +522,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
     note(`docker compose config (${compose}): ${composeOk ? 'válido' : 'inválido'}`)
     if (!composeOk) logLines.push(...cfg.out.trim().split('\n').slice(-10))
     if (composeOk && opts.composeUp) {
-      const risks = composeRisks(cfg.out)
+      const risks = composeRisks(cfg.out, { dir, realPath: (p) => env.realPath?.(p) ?? null })
       if (risks.length) {
         composeHealthy = false
         note(`no se levanta: configuración riesgosa (${risks.join('; ')})`)
@@ -494,7 +547,22 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         }
       }
     } else if (composeOk) note('compose válido; usa --compose-up para levantarlo con health check (necesario para T2)')
-  } else note('sin package.json ni compose en la raíz: no hay estrategia automática')
+  } else if ((lang = langPlan(files, (f) => env.readText(join(dir, f)), opts.runTests)) && useDocker) {
+    strategy = lang.lang
+    // la imagen del SDK se borra al terminar solo si la bajó esta verificación (nunca imágenes de otros proyectos)
+    const hadImage = env.exec('docker', ['image', 'inspect', '--format', '{{.Id}}', lang.image], { timeoutSec: 30, env: hostEnv(env) }).status === 0
+    note(`sandbox docker (${lang.image}), estrategia ${lang.lang}, timeout ${opts.timeout}s`)
+    const res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), lang.script, { image: lang.image, env: { ...lang.env, ...opts.recipe?.env } }), { timeoutSec: opts.timeout, env: hostEnv(env) })
+    if (res.timedOut) env.exec('docker', ['rm', '-f', name], { timeoutSec: 60, env: hostEnv(env) })
+    ;({ installOk, buildOk, testOk } = parseStages(res.out, true, opts.runTests))
+    if (res.timedOut) note(`⏱ timeout tras ${opts.timeout}s`)
+    note(`install: ${installOk ? 'ok' : 'falló'} · build: ${buildOk === null ? 'no ejecutado' : buildOk ? 'ok' : 'falló'} · test: ${testOk === null ? 'no ejecutado' : testOk ? 'ok' : 'falló (informativo)'}`)
+    if (res.status !== 0) logLines.push('--- últimas líneas ---', ...res.out.trim().split('\n').slice(-25))
+    if (!hadImage) {
+      env.exec('docker', ['image', 'rm', lang.image], { timeoutSec: 300, env: hostEnv(env) })
+      note(`imagen ${lang.image} descargada para esta verificación: borrada`)
+    }
+  } else note(lang ? `proyecto ${lang.lang}: requiere el sandbox docker` : 'sin package.json, compose, go.mod ni .sln en la raíz: no hay estrategia automática')
 
   const decision = decideTier({ strategy, buildOk, composeHealthy, osv, gitleaks, semgrep })
   if (decision.tier === 'T1') note(`no sube a T2: ${decision.reasons.join('; ')}`)
