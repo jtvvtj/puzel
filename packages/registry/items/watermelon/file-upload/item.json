@@ -1,0 +1,57 @@
+{
+  "name": "file-upload",
+  "title": "File Upload",
+  "description": "Componente File Upload de Watermelon UI.",
+  "library": "watermelon",
+  "categories": [
+    "input"
+  ],
+  "tags": [],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FileUpload",
+  "files": [
+    "file-upload.tsx"
+  ],
+  "dependencies": [
+    "iconsax-react",
+    "sonner"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "title": {
+      "type": "text",
+      "default": "Sube tus documentos"
+    },
+    "description": {
+      "type": "text",
+      "default": "PDF, PNG o JPG de hasta 5 MB"
+    },
+    "maxFiles": {
+      "type": "number",
+      "default": 5
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 340,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.watermelon.sh",
+    "repo": "https://github.com/WatermelonCorp/watermelon-platform",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Watermelon Platform Contributors"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-21",
+  "demo": "demo.tsx"
+}
