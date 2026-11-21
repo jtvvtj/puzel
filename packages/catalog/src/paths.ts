@@ -24,6 +24,8 @@ export const P = {
   osv: join(CACHE_DIR, 'osv.json'),
   /** Hallazgos Semgrep ERROR revisados a mano como falsos positivos, por app. */
   semgrepReviews: join(ROOT, 'data', 'semgrep-reviews.yml'),
+  /** Ajustes de build por app revisados a mano. */
+  buildRecipes: join(ROOT, 'data', 'build-recipes.yml'),
 }
 
 export function readJson<T>(path: string, fallback: T): T {

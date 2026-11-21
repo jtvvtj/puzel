@@ -4,7 +4,7 @@ import { parse as parseYaml } from 'yaml'
 import { z } from 'zod'
 
 import { P } from './paths'
-import type { SemgrepReview } from './verify'
+import type { BuildRecipe, SemgrepReview } from './verify'
 
 /**
  * `data/semgrep-reviews.yml`: hallazgos Semgrep ERROR que una persona revisó y marcó como falsos positivos.
@@ -21,4 +21,18 @@ export function parseSemgrepReviews(text: string): Record<string, SemgrepReview[
 
 export function readSemgrepReviews(path = P.semgrepReviews): Record<string, SemgrepReview[]> {
   return existsSync(path) ? parseSemgrepReviews(readFileSync(path, 'utf8')) : {}
+}
+
+/** `data/build-recipes.yml`: ajustes de build por app, revisados a mano y con motivo. */
+const RecipeFile = z.record(
+  z.string(),
+  z.object({ build: z.string().optional(), env: z.record(z.string(), z.string()).optional(), reason: z.string().min(10) }),
+)
+
+export function parseBuildRecipes(text: string): Record<string, BuildRecipe> {
+  return RecipeFile.parse(parseYaml(text) ?? {})
+}
+
+export function readBuildRecipes(path = P.buildRecipes): Record<string, BuildRecipe> {
+  return existsSync(path) ? parseBuildRecipes(readFileSync(path, 'utf8')) : {}
 }
