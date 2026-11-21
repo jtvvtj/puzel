@@ -72,7 +72,38 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T21:41:11.576Z
+  sha: 8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93
+  packageManager: none
+  strategy: none
+  sandbox: docker
+  installOk: null
+  buildOk: null
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 29
+  scans:
+    osv:
+      ran: true
+      vulns: 188
+      note: 4 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 13
+      note: 102 hallazgos totales, 13 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 188 vulnerabilidades (4 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 102 hallazgos totales, 13 ERROR fuera de tests · vía docker
+    sin package.json ni compose en la raíz: no hay estrategia automática
+    no sube a T2: sin estrategia de build; 4 vulnerabilidades críticas; 13 hallazgos Semgrep (ERROR)
 score: 68
 scoreBreakdown:
   stars: 25

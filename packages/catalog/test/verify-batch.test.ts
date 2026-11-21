@@ -87,4 +87,12 @@ describe('runVerifyBatch', () => {
     const s = await runVerifyBatch(['nope', 'a__x'], { minFreeBytes: GB }, d)
     expect(s.outcomes.map((o) => o.kind)).toEqual(['error', 'verified'])
   })
+
+  it('limit cuenta solo las apps intentadas: los saltos por tamaño no consumen cupo', async () => {
+    const d = deps({ repoSizeKb: vi.fn(async (t: CloneTarget) => (t.id === 'big__repo' ? 900 * 1024 : 1024)) })
+    const s = await runVerifyBatch(['big__repo', 'a__x', 'b__y', 'c__z'], { minFreeBytes: GB, maxSizeMb: 300, limit: 2 }, d)
+    expect(s.outcomes.map((o) => `${o.id}:${o.kind}`)).toEqual(['big__repo:skipped', 'a__x:verified', 'b__y:verified'])
+    expect(d.verify).toHaveBeenCalledTimes(2)
+  })
+
 })

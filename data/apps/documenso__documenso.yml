@@ -78,7 +78,39 @@ security:
     date: 2026-11-14
 ci:
   state: failure
-verify: null
+verify:
+  at: 2026-11-21T21:36:09.159Z
+  sha: 1e2333d534e151578ffb05394428e2a7efea5f50
+  packageManager: npm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: true
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 576
+  scans:
+    osv:
+      ran: true
+      vulns: 21
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 0
+      note: 95 hallazgos totales, 0 ERROR fuera de tests · vía docker
+  tier: T2
+  log: |-
+    osv: 21 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 95 hallazgos totales, 0 ERROR fuera de tests · vía docker
+    copiado .env.example → .env (valores de ejemplo)
+    sandbox docker (node:24-bookworm-slim), gestor npm, timeout 900s
+    install: ok · build: ok · test: no ejecutado
 score: 75
 scoreBreakdown:
   stars: 20.8
@@ -91,6 +123,6 @@ scoreBreakdown:
   securityPolicy: 5
   dependencyBot: 5
   vulns: -1
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:22:41.915Z

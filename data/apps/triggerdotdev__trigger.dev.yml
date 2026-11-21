@@ -66,7 +66,66 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T21:17:38.447Z
+  sha: 2fbd5c7cf4e9c8e19b88e2b72a7133795611e33d
+  packageManager: pnpm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 199
+  scans:
+    osv:
+      ran: true
+      vulns: 737
+      note: 23 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 16
+      note: 155 hallazgos totales, 16 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 737 vulnerabilidades (23 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 155 hallazgos totales, 16 ERROR fuera de tests · vía docker
+    copiado .env.example → .env (valores de ejemplo)
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+    ::install-ok
+
+    > triggerdotdev@0.0.1 build /app
+    > turbo run build
+
+    • Packages in scope: @internal/alert-contracts, @internal/cache, @internal/clickhouse, @internal/dashboard-agent, @internal/dashboard-agent-contracts, @internal/dashboard-agent-db, @internal/llm-model-catalog, @internal/metrics-pipeline, @internal/observability-map, @internal/redis, @internal/replication, @internal/run-engine, @internal/run-ops-database, @internal/run-store, @internal/schedule-engine, @internal/sdk-compat-tests, @internal/testcontainers, @internal/tracing, @internal/tsql, @internal/webhook-engine, @internal/webhook-sources, @trigger.dev/billing, @trigger.dev/build, @trigger.dev/convex, @trigger.dev/core, @trigger.dev/database, @trigger.dev/linear, @trigger.dev/otlp-importer, @trigger.dev/plugins, @trigger.dev/python, @trigger.dev/rbac, @trigger.dev/react-hooks, @trigger.dev/redis-worker, @trigger.dev/rsc, @trigger.dev/schema-to-json, @trigger.dev/sdk, @trigger.dev/slack, @trigger.dev/sso, docs, emails, supervisor, trigger.dev, webapp
+    • Running build in 43 packages
+    • Remote caching disabled
+    @internal/run-ops-database:build: cache miss, executing 0f2f15407efe4e32
+    @internal/observability-map:build: cache miss, executing eed5b39199e84cc9
+    @trigger.dev/convex:build: cache miss, executing aa7237fe33542a50
+    @trigger.dev/database:build: cache miss, executing 758f57387fc2851d
+      x internal errors encountered: unable to find package manager binary: cannot
+      | find binary path,unable to find package manager binary: cannot find binary
+      | path,unable to find package manager binary: cannot find binary path,unable
+      | to find package manager binary: cannot find binary path
+
+     ELIFECYCLE  Command failed with exit code 1.
+    ::build-fail
+
+    Attention:
+    Turborepo now collects completely anonymous telemetry regarding usage.
+    This information is used to shape the Turborepo roadmap and prioritize features.
+    You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+    https://turbo.build/repo/docs/telemetry
+    no sube a T2: no compila; 23 vulnerabilidades críticas; 16 hallazgos Semgrep (ERROR)
 score: 70
 scoreBreakdown:
   stars: 21
