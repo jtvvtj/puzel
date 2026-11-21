@@ -39,7 +39,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 
 <!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
 
-48 librerías · 9.634 componentes.
+48 librerías · 9.642 componentes.
 
 | Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | gluestack-ui | `gluestack` | 44 | MIT | Permisiva | Sí | <https://github.com/gluestack/gluestack-ui> |
 | HextaUI | `hextaui` | 253 | MIT | Permisiva | Sí | <https://github.com/preetsuthar17/hextaui> |
 | HyperUI | `hyperui` | 289 | MIT | Permisiva | Sí | <https://github.com/markmead/hyperui> |
-| Kibo UI | `kibo-ui` | 88 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
+| Kibo UI | `kibo-ui` | 89 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
 | Kokonut UI | `kokonut-ui` | 116 | MIT | Permisiva | Sí | <https://github.com/kokonut-labs/kokonutui> |
 | Lucide Animated | `lucide-animated` | 469 | MIT | Permisiva | Sí | <https://github.com/pqoqubbw/icons> |
 | Magic UI | `magicui` | 172 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
@@ -89,7 +89,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | UI TripleD | `uitripled` | 153 | MIT | Permisiva | Sí | <https://github.com/moumen-soliman/uitripled> |
 | Uiverse | `uiverse` | 1310 | MIT | Permisiva | Sí | <https://github.com/uiverse-io/galaxy> |
 | Vanta.js | `vanta` | 13 | MIT | Permisiva | Sí | <https://github.com/tengbao/vanta> |
-| Watermelon UI | `watermelon` | 972 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
+| Watermelon UI | `watermelon` | 979 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
 | Wigggle UI | `wigggle-ui` | 86 | MIT | Permisiva | Sí | <https://github.com/wigggle-ui/ui> |
 
 <!-- tabla-licencias:fin -->
