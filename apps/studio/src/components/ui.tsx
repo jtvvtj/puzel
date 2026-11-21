@@ -3,7 +3,7 @@
  * (<dialog> → foco atrapado, Esc y top-layer gratis), popover, resaltado de búsqueda, estados vacíos y toasts.
  */
 import { forwardRef, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@/components/icons'
 import { create } from 'zustand'
 import { cn } from '@/lib/cn'
 import { normalize } from './book/text'

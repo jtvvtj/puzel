@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CodeMirror, { EditorView, type ReactCodeMirrorRef } from '@uiw/react-codemirror'
 import { javascript } from '@codemirror/lang-javascript'
-import { AlertTriangle, CheckCircle2, Loader2, Play, RotateCcw } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Loader2, Play, RotateCcw } from '@/components/icons'
 import type { ManifestEntry } from '@tgh/registry/schema'
 import { loadSource } from '@/lib/registry-detail'
 import { useTheme } from '@/lib/theme'

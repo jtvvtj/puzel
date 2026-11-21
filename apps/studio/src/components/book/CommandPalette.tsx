@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { ArrowRight, BookOpen, Boxes, CornerDownLeft, FolderOpen, Heart, History, LayoutTemplate, Library, Moon, Search, Sun } from 'lucide-react'
+import { ArrowRight, BookOpen, Boxes, CornerDownLeft, FolderOpen, Heart, History, LayoutTemplate, Library, Moon, Search, Sun } from '@/components/icons'
 import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { indexById as itemsById } from '@/lib/registry-index'
 import { useCollections } from '@/lib/collections'
