@@ -1,0 +1,14 @@
+# Hallazgos Semgrep ERROR revisados a mano y marcados como falsos positivos.
+# Cada uno queda atado a regla + archivo + huella (archivo completo + posición; la imprime `apps:verify`):
+# si el archivo cambia en cualquier parte, la huella deja de coincidir y el hallazgo vuelve a bloquear T2.
+# `reason` explica por qué no es un problema real; sin motivo no se acepta.
+
+bookstackapp__bookstack:
+  - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+    path: app/Access/LoginService.php
+    hash: c3eba1c9ff82f459
+    reason: >-
+      Hash bcrypt ficticio (coste 04) que se compara a propósito cuando el usuario no existe, para que un login
+      fallido tarde lo mismo que uno real y no se pueda saber qué usuarios existen midiendo tiempos.
+      No corresponde a ninguna contraseña real. Revisado en el commit 0b6b667e0d.
+    reviewedAt: '2026-11-21'

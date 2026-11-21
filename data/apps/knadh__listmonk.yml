@@ -70,7 +70,39 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T22:29:04.567Z
+  sha: 32078ede6d87c83f4948cc592c76bee91d629f0b
+  packageManager: none
+  strategy: docker-compose
+  sandbox: docker
+  installOk: null
+  buildOk: null
+  composeOk: true
+  testOk: null
+  composeHealthy: false
+  durationSec: 17
+  scans:
+    osv:
+      ran: true
+      vulns: 3
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 8
+      note: 93 hallazgos totales, 8 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 3 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 93 hallazgos totales, 8 ERROR fuera de tests · vía docker
+    docker compose config (docker-compose.yml): válido
+    no se levanta: configuración riesgosa (app: monta /ruta/al/proyecto/vendor-apps/knadh__listmonk/uploads del host)
+    no sube a T2: compose no quedó healthy (o no se levantó: usa --compose-up); 8 hallazgos Semgrep (ERROR)
 score: 83
 scoreBreakdown:
   stars: 22.4

@@ -27,7 +27,17 @@ export const VerifyResult = z.object({
     osv: z.object({ ran: z.boolean(), vulns: z.number().nullable(), note: z.string().optional() }),
     gitleaks: z.object({ ran: z.boolean(), leaks: z.number().nullable(), note: z.string().optional() }),
     /** Semgrep (reglas p/default, sin métricas): hallazgos de severidad ERROR fuera de tests/ejemplos. */
-    semgrep: z.object({ ran: z.boolean(), findings: z.number().nullable(), note: z.string().optional() }).optional(),
+    semgrep: z
+      .object({
+        ran: z.boolean(),
+        /** ERROR pendientes (los revisados a mano no cuentan). */
+        findings: z.number().nullable(),
+        reviewed: z.number().optional(),
+        /** Detalle de cada ERROR: regla, archivo, línea y huella del archivo y la posición (para revisarlos en data/semgrep-reviews.yml). */
+        errors: z.array(z.object({ rule: z.string(), path: z.string(), line: z.number(), hash: z.string(), reviewed: z.boolean() })).optional(),
+        note: z.string().optional(),
+      })
+      .optional(),
   }),
   /** T2 solo si compila (o compose válido) y ningún escáner encontró problemas. */
   tier: z.enum(['T1', 'T2']).nullable(),
