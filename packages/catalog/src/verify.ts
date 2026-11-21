@@ -6,6 +6,7 @@
  * con health check, Y osv-scanner + gitleaks corrieron sin hallazgos bloqueantes (Semgrep si está disponible).
  * Ninguna herramienta automática garantiza "100 % seguro": T2 significa "compila y pasó los escáneres".
  */
+import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import type { CloneTarget } from './clone'
 import { detectPackageManager } from './pm'
@@ -63,6 +64,16 @@ export interface VerifyOpts {
   composeUp: boolean
   /** Correr `test` si existe un script real (informativo). */
   runTests: boolean
+  /** Hallazgos Semgrep ERROR revisados a mano como falsos positivos (data/semgrep-reviews.yml). */
+  semgrepReviewed?: SemgrepReview[]
+}
+
+/** Un hallazgo revisado: regla + archivo + huella del código marcado. Si el código cambia, la huella no coincide y vuelve a bloquear. */
+export interface SemgrepReview {
+  rule: string
+  path: string
+  hash: string
+  reason?: string
 }
 
 export const DEFAULT_VERIFY_OPTS: VerifyOpts = { timeout: 900, host: false, scannersDocker: false, composeUp: false, runTests: true }
@@ -188,17 +199,37 @@ export function parseGitleaks(out: string): { total: number; real: number } | nu
   }
 }
 
-export function parseSemgrep(out: string): { total: number; errors: number } | null {
+export interface SemgrepError {
+  rule: string
+  path: string
+  start: number
+  end: number
+}
+
+/** Salida JSON de semgrep → totales y los ERROR fuera de tests (rutas relativas a la raíz del repo). */
+export function parseSemgrep(out: string, root = '/src'): { total: number; errors: number; errorList: SemgrepError[] } | null {
   const i = out.indexOf('{')
   if (i < 0) return null
   try {
-    const j = JSON.parse(out.slice(i)) as { results?: { path?: string; extra?: { severity?: string } }[] }
+    const j = JSON.parse(out.slice(i)) as {
+      results?: { check_id?: string; path?: string; start?: { line?: number }; end?: { line?: number }; extra?: { severity?: string } }[]
+    }
     const res = j.results ?? []
-    const errors = res.filter((r) => r.extra?.severity === 'ERROR' && !NOISE_PATH.test(r.path ?? '')).length
-    return { total: res.length, errors }
+    const prefix = root.replace(/\/+$/, '') + '/'
+    const errorList = res
+      .map((r) => ({ ...r, path: (r.path ?? '').startsWith(prefix) ? (r.path ?? '').slice(prefix.length) : (r.path ?? '') }))
+      .filter((r) => r.extra?.severity === 'ERROR' && !NOISE_PATH.test(r.path))
+      .map((r) => ({ rule: r.check_id ?? '?', path: r.path, start: r.start?.line ?? 0, end: r.end?.line ?? r.start?.line ?? 0 }))
+    return { total: res.length, errors: errorList.length, errorList }
   } catch {
     return null
   }
+}
+
+/** Huella del código marcado (líneas start..end, sin espacios): estable aunque el archivo cambie de líneas en otro lado. */
+export function semgrepHash(fileText: string | null, start: number, end: number): string {
+  const lines = (fileText ?? '').split('\n').slice(Math.max(0, start - 1), Math.max(start, end))
+  return createHash('sha256').update(lines.join('\n').replace(/\s+/g, '')).digest('hex').slice(0, 16)
 }
 
 // ───────────────────────── docker compose ─────────────────────────
@@ -304,7 +335,7 @@ function scanGitleaks(env: VerifyEnv, dir: string, docker: boolean): Scans['gitl
   return { ran: true, leaks: p.real, note: `${p.total} hallazgos totales, ${p.total - p.real} en tests/ejemplos/docs${via}` }
 }
 
-function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean): NonNullable<Scans['semgrep']> {
+function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean, reviewed: SemgrepReview[] = []): NonNullable<Scans['semgrep']> {
   const args = ['scan', '--config', 'p/default', '--metrics', 'off', '--json', '--quiet', '--timeout', '30', '--max-target-bytes', '1000000']
   let out: string
   let via = ''
@@ -313,9 +344,19 @@ function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean): NonNullable<
     out = parseable(env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, SEMGREP_IMAGE, 'semgrep', ...args, '/src'], { timeoutSec: 900, env: hostEnv(env) }))
     via = ' · vía docker'
   } else return { ran: false, findings: null, note: 'semgrep no instalado en PATH' }
-  const p = parseSemgrep(out)
+  const p = parseSemgrep(out, docker && !env.which('semgrep') ? '/src' : dir)
   if (!p) return { ran: false, findings: null, note: `salida de semgrep ilegible${via}` }
-  return { ran: true, findings: p.errors, note: `${p.total} hallazgos totales, ${p.errors} ERROR fuera de tests${via}` }
+  const errors = p.errorList.map((e) => ({ rule: e.rule, path: e.path, line: e.start, hash: semgrepHash(env.readText(join(dir, e.path)), e.start, e.end) }))
+  const isReviewed = (e: (typeof errors)[number]) => reviewed.some((r) => r.rule === e.rule && r.path === e.path && r.hash === e.hash)
+  const pending = errors.filter((e) => !isReviewed(e))
+  const nReviewed = errors.length - pending.length
+  return {
+    ran: true,
+    findings: pending.length,
+    reviewed: nReviewed,
+    errors: errors.slice(0, 50).map((e) => ({ ...e, reviewed: isReviewed(e) })),
+    note: `${p.total} hallazgos totales, ${p.errors} ERROR fuera de tests${nReviewed ? ` (${nReviewed} revisados a mano como falsos positivos)` : ''}${via}`,
+  }
 }
 
 /** Ejecuta T2 sobre un target ya resuelto. No escribe YAML (eso lo hace el script). */
@@ -344,10 +385,11 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
   const scannersDocker = opts.scannersDocker && useDocker
   const osv = scanOsv(env, dir, scannersDocker)
   const gitleaks = scanGitleaks(env, dir, scannersDocker)
-  const semgrep = scanSemgrep(env, dir, scannersDocker)
+  const semgrep = scanSemgrep(env, dir, scannersDocker, opts.semgrepReviewed)
   note(`osv: ${osv.ran ? `${osv.vulns} vulnerabilidades (${osv.note ?? ''})` : osv.note}`)
   note(`gitleaks: ${gitleaks.ran ? `${gitleaks.leaks} posibles secretos (${gitleaks.note ?? ''})` : gitleaks.note}`)
   note(`semgrep: ${semgrep.note}`)
+  for (const e of (semgrep.errors ?? []).filter((x) => !x.reviewed).slice(0, 10)) note(`  · ${e.rule} — ${e.path}:${e.line} (huella ${e.hash})`)
 
   let strategy: VerifyResult['strategy'] = 'none'
   let installOk: boolean | null = null

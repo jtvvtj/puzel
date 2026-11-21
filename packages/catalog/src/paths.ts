@@ -22,6 +22,8 @@ export const P = {
   examples: join(DATA_DIR, 'examples.json'),
   /** Resultados de OSV por repo (SBOM de GitHub → OSV querybatch) y severidad por vulnerabilidad. */
   osv: join(CACHE_DIR, 'osv.json'),
+  /** Hallazgos Semgrep ERROR revisados a mano como falsos positivos, por app. */
+  semgrepReviews: join(ROOT, 'data', 'semgrep-reviews.yml'),
 }
 
 export function readJson<T>(path: string, fallback: T): T {

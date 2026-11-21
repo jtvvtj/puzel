@@ -14,6 +14,7 @@ import {
   parseSemgrep,
   parseStages,
   pickRotation,
+  semgrepHash,
   verifyTarget,
   DEFAULT_VERIFY_OPTS,
   type ExecFn,
@@ -123,7 +124,16 @@ describe('parsers de escáneres', () => {
   })
   it('semgrep: solo cuenta ERROR fuera de tests', () => {
     const out = JSON.stringify({ results: [{ path: 'src/a.ts', extra: { severity: 'ERROR' } }, { path: 'tests/b.ts', extra: { severity: 'ERROR' } }, { path: 'src/c.ts', extra: { severity: 'WARNING' } }] })
-    expect(parseSemgrep(out)).toEqual({ total: 3, errors: 1 })
+    expect(parseSemgrep(out)).toMatchObject({ total: 3, errors: 1 })
+  })
+  it('semgrep: detalle con rutas relativas a la raíz', () => {
+    const out = JSON.stringify({ results: [{ check_id: 'r.sqli', path: '/src/app/db.php', start: { line: 3 }, end: { line: 4 }, extra: { severity: 'ERROR' } }] })
+    expect(parseSemgrep(out)?.errorList).toEqual([{ rule: 'r.sqli', path: 'app/db.php', start: 3, end: 4 }])
+  })
+  it('semgrepHash: ignora espacios y líneas fuera del hallazgo; cambia si cambia el código', () => {
+    const a = semgrepHash('x\n$q = "SELECT " . $id;\ny', 2, 2)
+    expect(semgrepHash('otra\nlinea\n  $q = "SELECT " .  $id;\nz', 3, 3)).toBe(a)
+    expect(semgrepHash('x\n$q = "SELECT " . $_GET[1];\ny', 2, 2)).not.toBe(a)
   })
 })
 
@@ -301,5 +311,43 @@ describe('tandas rotativas', () => {
     ]
     expect(pickRotation(items, 3)).toEqual(['b', 'd', 'c'])
     expect(pickRotation(items, 0)).toEqual([])
+  })
+})
+
+describe('semgrep revisado a mano', () => {
+  const SEMGREP_OUT = JSON.stringify({ results: [{ check_id: 'r.sqli', path: '/src/app/db.php', start: { line: 1 }, end: { line: 1 }, extra: { severity: 'ERROR' } }] })
+  const run = (fileText: string, reviewed: { rule: string; path: string; hash: string }[]) => {
+    const m = mockEnv({
+      tools: ['osv-scanner', 'gitleaks'],
+      exec: (cmd, args) => {
+        if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        if (cmd === 'docker' && args[0] === 'info') return { status: 0, out: '27.0', timedOut: false }
+        if (cmd === 'docker' && args.includes('semgrep')) return { status: 0, out: SEMGREP_OUT, timedOut: false }
+        if (cmd === 'docker' && args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    const base = m.env.readText
+    m.env.readText = (p) => (p.endsWith('db.php') ? fileText : base(p))
+    return verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, scannersDocker: true, semgrepReviewed: reviewed }, m.env)
+  }
+  const code = '$q = "SELECT 1";'
+  const hash = semgrepHash(code, 1, 1)
+
+  it('sin revisión bloquea T2 y guarda el detalle', () => {
+    const v = run(code, [])
+    expect(v.tier).toBe('T1')
+    expect(v.scans.semgrep?.errors).toEqual([{ rule: 'r.sqli', path: 'app/db.php', line: 1, hash, reviewed: false }])
+  })
+  it('revisado con la misma huella deja de bloquear', () => {
+    const v = run(code, [{ rule: 'r.sqli', path: 'app/db.php', hash }])
+    expect(v.scans.semgrep).toMatchObject({ findings: 0, reviewed: 1 })
+    expect(v.tier).toBe('T2')
+  })
+  it('si el código cambió, la revisión vieja no aplica', () => {
+    const v = run('$q = "SELECT " . $_GET["id"];', [{ rule: 'r.sqli', path: 'app/db.php', hash }])
+    expect(v.scans.semgrep?.findings).toBe(1)
+    expect(v.tier).toBe('T1')
   })
 })
