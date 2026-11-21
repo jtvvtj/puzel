@@ -155,19 +155,35 @@ describe('docker compose', () => {
     expect(r.join()).toContain('docker.sock')
     expect(composeRisks('basura')).toEqual(['config ilegible'])
   })
-  it('un bind dentro del clon no es riesgo; symlinks, enlaces rotos o ../ que salen sí', () => {
-    const bind = (source: string) => JSON.stringify({ services: { app: { volumes: [{ type: 'bind', source }] } } })
+  it('binds: dentro del clon ok (crea los que faltan); fuera, symlinks, enlaces rotos, ../ o solapados con escritura, riesgo', () => {
+    const svc = (vols: unknown[]) => JSON.stringify({ services: { app: { volumes: vols } } })
+    const bind = (source: string, extra = {}) => svc([{ type: 'bind', source, ...extra }])
     const C = '/home/u/tgh/vendor-apps/a'
-    // existentes y su ruta real; `evil` apunta a /etc; `roto` es un enlace roto
-    const real: Record<string, string> = { [C]: C, [`${C}/data`]: `${C}/data`, [`${C}/evil`]: '/etc', '/home/u/tgh/vendor-apps': '/home/u/tgh/vendor-apps' }
+    const real: Record<string, string> = { [C]: C, [`${C}/data`]: `${C}/data`, [`${C}/evil`]: '/etc', '/home/u/tgh/vendor-apps': '/home/u/tgh/vendor-apps', '/mnt/c': '/mnt/c' }
     const lex = new Set([...Object.keys(real), `${C}/roto`])
-    const clone = { dir: C, realPath: (p: string) => real[p] ?? null, lexists: (p: string) => lex.has(p) }
+    const made: string[] = []
+    const clone = {
+      dir: C,
+      realPath: (p: string) => real[p] ?? null,
+      lexists: (p: string) => lex.has(p),
+      mkdir: (p: string) => {
+        made.push(p)
+        real[p] = p
+        lex.add(p)
+      },
+    }
     expect(composeRisks(bind(`${C}/data`), clone)).toEqual([])
-    expect(composeRisks(bind(`${C}/uploads`), clone)).toEqual([]) // no existe: docker lo crea dentro del clon
+    expect(composeRisks(bind(`${C}/uploads`), clone)).toEqual([])
+    expect(made).toEqual([`${C}/uploads`])
+    expect(composeRisks(bind('/mnt/c'), clone)).toHaveLength(1)
     expect(composeRisks(bind(`${C}/evil`), clone)).toHaveLength(1)
     expect(composeRisks(bind(`${C}/roto`), clone)).toHaveLength(1)
     expect(composeRisks(bind(`${C}/evil/passwd`), clone)).toHaveLength(1)
     expect(composeRisks(bind(`${C}/../b`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/nuevo`), { ...clone, mkdir: undefined })).toHaveLength(1)
+    // la raíz del clon con escritura contiene a ./data → riesgo; en solo lectura, no
+    expect(composeRisks(svc([{ type: 'bind', source: C }, { type: 'bind', source: `${C}/data` }]), clone)).toHaveLength(1)
+    expect(composeRisks(svc([{ type: 'bind', source: C, read_only: true }, { type: 'bind', source: `${C}/data` }]), clone)).toEqual([])
     expect(composeRisks(bind(`${C}/uploads`))).toHaveLength(1)
   })
   it('health check: todos running y healthy', () => {

@@ -8,3 +8,10 @@ umami-software__umami:
     el que usa el Dockerfile oficial del proyecto.
   env:
     DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/placeholder
+
+openstatushq__openstatus:
+  command: pnpm turbo run build --filter='!@openstatus/proto'
+  timeout: 1800
+  reason: >-
+    El build de @openstatus/proto es `buf generate`, que necesita el CLI externo buf; el código que genera ya está
+    commiteado en packages/proto/gen, así que se compila todo el monorepo menos ese paso de generación.

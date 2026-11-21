@@ -51,7 +51,13 @@ export function readSemgrepReviews(path = P.semgrepReviews): Record<string, Semg
 /** `data/build-recipes.yml`: ajustes de build por app, revisados a mano y con motivo. */
 const RecipeFile = z.record(
   z.string(),
-  z.object({ build: z.string().optional(), env: z.record(z.string(), z.string()).optional(), reason: z.string().min(10) }),
+  z.object({
+    build: z.string().optional(),
+    command: z.string().optional(),
+    timeout: z.number().int().positive().optional(),
+    env: z.record(z.string(), z.string()).optional(),
+    reason: z.string().min(10),
+  }),
 )
 
 export function parseBuildRecipes(text: string): Record<string, BuildRecipe> {
