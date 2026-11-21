@@ -15,3 +15,15 @@ openstatushq__openstatus:
   reason: >-
     El build de @openstatus/proto es `buf generate`, que necesita el CLI externo buf; el código que genera ya está
     commiteado en packages/proto/gen, así que se compila todo el monorepo menos ese paso de generación.
+
+hoppscotch__hoppscotch:
+  command: >-
+    (cd packages/hoppscotch-backend && pnpm exec prisma generate && pnpm run build)
+    && (cd packages/hoppscotch-selfhost-web && pnpm run generate)
+    && (cd packages/hoppscotch-sh-admin && pnpm run build)
+  timeout: 1800
+  reason: >-
+    La raíz no tiene script `build`; se compilan las tres piezas del self-host igual que el prod.Dockerfile oficial
+    (backend con prisma, web y panel admin). La app de escritorio (Tauri/Rust) no hace falta para usarla.
+  env:
+    DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/placeholder

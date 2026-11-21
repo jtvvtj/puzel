@@ -12,3 +12,32 @@ bookstackapp__bookstack:
       fallido tarde lo mismo que uno real y no se pueda saber qué usuarios existen midiendo tiempos.
       No corresponde a ninguna contraseña real. Revisado en el commit 0b6b667e0d.
     reviewedAt: '2026-11-21'
+
+umami-software__umami:
+  - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+    path: prisma/migrations/01_init/migration.sql
+    hash: 28fdd978df2d77e3
+    reason: >-
+      Hash de la contraseña por defecto del admin («umami», documentada públicamente). No es un secreto filtrado y la
+      app obliga a cambiarla en el primer ingreso (hasDefaultPassword → passwordChangeRequired en src/lib/auth.ts).
+    reviewedAt: '2026-11-21'
+  - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+    path: src/lib/password.ts
+    hash: 0d1b89a81c523b95
+    reason: >-
+      El mismo hash por defecto, usado solo para detectar si el admin sigue con la contraseña inicial y forzar el cambio.
+    reviewedAt: '2026-11-21'
+  - rule: javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length
+    path: src/lib/crypto.ts
+    hash: de9037c02fc8777f
+    reason: >-
+      decrypt() se usa para tokens (src/lib/jwt.ts), y el resultado pasa luego por jwt.verify con el secreto de la app:
+      aunque un tag corto permitiera alterar el cifrado, no alcanza para falsificar un JWT válido. Defensa en
+      profundidad, no explotable.
+    reviewedAt: '2026-11-21'
+  - rule: javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length
+    path: src/lib/two-factor/crypto.ts
+    hash: 27d18f9bd92d4162
+    reason: >-
+      Descifra el secreto TOTP guardado por el propio servidor en su base de datos; el tag no lo controla el usuario.
+    reviewedAt: '2026-11-21'
