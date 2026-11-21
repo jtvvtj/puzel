@@ -65,6 +65,11 @@ Solo T2/T3 cuentan como «verificado». `verify` clona en el SHA fijado, instala
 `--scanners-docker` usa imágenes fijadas de los escáneres. Es costoso: corre en local o por tandas rotativas
 (`--rotate N`), nunca sobre todo el catálogo a la vez.
 
+Las tandas no acumulan disco: cada clon (con `node_modules` y build) se borra al terminar su app (`--keep` lo
+conserva), el espacio libre se mide **antes de cada app** (`--min-free-gb N`, por defecto 2) y la tanda se detiene
+limpia si no alcanza; `--max-size-mb N` salta repos más grandes que N según GitHub (monorepos tipo supabase).
+Ejemplo: `pnpm apps:verify --rotate 10 --scanners-docker --max-size-mb 300 --min-free-gb 6`.
+
 ## Formato
 
 Los esquemas (Zod) están en `packages/catalog/src/schema.ts` e `index-format.ts`. `top.yml` es curado a mano (salvo el
