@@ -14,6 +14,7 @@ import {
   parseSemgrep,
   parseStages,
   pickRotation,
+  pinnedPmVersion,
   semgrepHash,
   verifyTarget,
   DEFAULT_VERIFY_OPTS,
@@ -350,5 +351,20 @@ describe('semgrep revisado a mano', () => {
     const v = run('$q = "SELECT " . $_GET["id"];', [{ rule: 'r.sqli', path: 'app/db.php', hash }])
     expect(v.scans.semgrep?.findings).toBe(1)
     expect(v.tier).toBe('T1')
+  })
+})
+
+describe('gestor de paquetes en el sandbox', () => {
+  it('fija la versión exacta de engines solo si no hay packageManager', () => {
+    expect(pinnedPmVersion('pnpm', { engines: { pnpm: '12.3.4' } })).toBe('12.3.4')
+    expect(pinnedPmVersion('pnpm', { engines: { pnpm: '>=9' } })).toBeNull()
+    expect(pinnedPmVersion('pnpm', { packageManager: 'pnpm@9.0.0', engines: { pnpm: '12.3.4' } })).toBeNull()
+    expect(pinnedPmVersion('npm', { engines: { npm: '10.0.0' } })).toBeNull()
+  })
+  it('el script deja pnpm/yarn en el PATH y activa la versión fijada', () => {
+    const s = buildScript('pnpm', { hasBuild: true, runTests: false, pmVersion: '12.3.4' })
+    expect(s).toContain('corepack enable --install-directory "$HOME/bin" pnpm yarn')
+    expect(s).toContain('corepack prepare pnpm@12.3.4 --activate')
+    expect(s.indexOf('corepack enable')).toBeLessThan(s.indexOf('install --frozen-lockfile'))
   })
 })

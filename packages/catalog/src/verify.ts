@@ -66,6 +66,17 @@ export interface VerifyOpts {
   runTests: boolean
   /** Hallazgos Semgrep ERROR revisados a mano como falsos positivos (data/semgrep-reviews.yml). */
   semgrepReviewed?: SemgrepReview[]
+  /** Receta revisada a mano para esta app (data/build-recipes.yml). */
+  recipe?: BuildRecipe
+}
+
+/** Ajustes de build revisados a mano cuando la detección automática no alcanza. */
+export interface BuildRecipe {
+  /** Script de package.json a usar en vez de `build` (p. ej. el que usa el Dockerfile del proyecto). */
+  build?: string
+  /** Variables extra del sandbox: SOLO valores de ejemplo/placeholder, nunca secretos reales. */
+  env?: Record<string, string>
+  reason: string
 }
 
 /** Un hallazgo revisado: regla + archivo + huella del código marcado. Si el código cambia, la huella no coincide y vuelve a bloquear. */
@@ -109,14 +120,28 @@ export function hasRealTest(scripts: Record<string, string> | undefined): boolea
   return true
 }
 
+/**
+ * Versión exacta del gestor que pide `engines` cuando no hay `packageManager` (corepack ya respeta ese campo).
+ * Sin esto corepack baja la última versión y proyectos con `engines.pnpm` exacto fallan (ERR_PNPM_UNSUPPORTED_ENGINE).
+ */
+export function pinnedPmVersion(pm: PM, pkg: { packageManager?: string; engines?: Record<string, string> } | null): string | null {
+  if (pm !== 'pnpm' && pm !== 'yarn') return null
+  if (pkg?.packageManager) return null
+  const v = pkg?.engines?.[pm]?.trim().replace(/^v?=?/, '')
+  return v && /^\d+\.\d+\.\d+$/.test(v) ? v : null
+}
+
 /** Script bash que corre dentro del sandbox. Marca cada etapa con `::<etapa>-ok|fail` para parsear. */
-export function buildScript(pm: PM, o: { hasBuild: boolean; runTests: boolean; testTimeoutSec?: number }): string {
+export function buildScript(pm: PM, o: { hasBuild: boolean; runTests: boolean; testTimeoutSec?: number; pmVersion?: string | null; buildName?: string }): string {
   const lines = [
     'set -e',
     'mkdir -p "$HOME"',
+    // shims reales de pnpm/yarn en el PATH: turbo y los scripts `prepare` llaman `pnpm` directamente
+    'mkdir -p "$HOME/bin" && corepack enable --install-directory "$HOME/bin" pnpm yarn && export PATH="$HOME/bin:$PATH"',
+    ...(o.pmVersion && (pm === 'pnpm' || pm === 'yarn') ? [`corepack prepare ${pm}@${o.pmVersion} --activate`] : []),
     `(${installCmd(pm, true)}) || (echo "::frozen-lockfile falló, reintentando sin congelar" && ${installCmd(pm, false)})`,
     'echo "::install-ok"',
-    o.hasBuild ? `if ${runScript(pm, 'build')}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi` : 'echo "::no-build-script"',
+    o.hasBuild ? `if ${runScript(pm, o.buildName ?? 'build')}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi` : 'echo "::no-build-script"',
   ]
   if (o.runTests) lines.push(`if timeout ${o.testTimeoutSec ?? 600} ${runScript(pm, 'test')} </dev/null; then echo "::test-ok"; else echo "::test-fail"; fi`)
   return lines.join('\n')
@@ -139,21 +164,23 @@ export const SANDBOX_ENV: Record<string, string> = {
   HUSKY: '0',
   NODE_OPTIONS: '--max-old-space-size=6144',
   COREPACK_ENABLE_DOWNLOAD_PROMPT: '0',
+  // subcarpetas con otro `packageManager` (p. ej. un plugin con yarn) no deben abortar al llamar pnpm
+  COREPACK_ENABLE_STRICT: '0',
   HOME: '/tmp/home',
   COREPACK_HOME: '/tmp/corepack',
   npm_config_cache: '/tmp/npm-cache',
 }
 
 /** Argumentos de `docker run` del sandbox: usuario sin privilegios, sin capacidades, límites de recursos. */
-export function dockerRunArgs(name: string, dir: string, uidGid: string, script: string): string[] {
+export function dockerRunArgs(name: string, dir: string, uidGid: string, script: string, o: { image?: string; env?: Record<string, string> } = {}): string[] {
   return [
     'run', '--rm', '--name', name,
     '--user', uidGid,
     '--memory', '8g', '--cpus', '4', '--pids-limit', '4096',
     '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-    ...Object.entries(SANDBOX_ENV).flatMap(([k, v]) => ['-e', `${k}=${v}`]),
+    ...Object.entries({ ...SANDBOX_ENV, ...o.env }).flatMap(([k, v]) => ['-e', `${k}=${v}`]),
     '-v', `${dir}:/app`, '-w', '/app',
-    NODE_IMAGE, 'bash', '-c', script,
+    o.image ?? NODE_IMAGE, 'bash', '-c', script,
   ]
 }
 
@@ -165,7 +192,9 @@ export function parseStages(out: string, hasBuild: boolean, runTests: boolean) {
 }
 
 // ───────────────────────── escáneres (parsers puros) ─────────────────────────
-const NOISE_PATH = /(^|\/)(test|tests|__tests__|spec|fixtures?|examples?|docs?|e2e|mocks?|\.env\.example|testdata)(\/|$)/i
+const NOISE_PATH = /(^|\/)(test|tests|__tests__|spec|fixtures?|examples?|docs?|e2e|mocks?|\.env\.example|testdata)(\/|$)|\.(test|spec)\.[cm]?[jt]sx?$|_test\.go$/i
+/** Semgrep: además de tests, los workflows de CI del repo (no los ejecutamos: solo corremos la app). */
+const SEMGREP_NOISE = (path: string) => NOISE_PATH.test(path) || /^\.github\//.test(path)
 
 export function parseOsv(out: string): { vulns: number; critical: number } | null {
   const i = out.indexOf('{')
@@ -218,7 +247,7 @@ export function parseSemgrep(out: string, root = '/src'): { total: number; error
     const prefix = root.replace(/\/+$/, '') + '/'
     const errorList = res
       .map((r) => ({ ...r, path: (r.path ?? '').startsWith(prefix) ? (r.path ?? '').slice(prefix.length) : (r.path ?? '') }))
-      .filter((r) => r.extra?.severity === 'ERROR' && !NOISE_PATH.test(r.path))
+      .filter((r) => r.extra?.severity === 'ERROR' && !SEMGREP_NOISE(r.path))
       .map((r) => ({ rule: r.check_id ?? '?', path: r.path, start: r.start?.line ?? 0, end: r.end?.line ?? r.start?.line ?? 0 }))
     return { total: res.length, errors: errorList.length, errorList }
   } catch {
@@ -368,7 +397,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
   const dir = env.clone(t)
   const files = env.listDir(dir)
   const pkgText = files.includes('package.json') ? env.readText(join(dir, 'package.json')) : null
-  let pkg: { packageManager?: string; scripts?: Record<string, string> } | null = null
+  let pkg: { packageManager?: string; scripts?: Record<string, string>; engines?: Record<string, string> } | null = null
   try {
     pkg = pkgText ? JSON.parse(pkgText) : null
   } catch {
@@ -411,17 +440,21 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         break
       }
     }
-    const hasBuild = !!pkg.scripts?.build
+    const buildName = opts.recipe?.build ?? 'build'
+    if (opts.recipe) note(`receta revisada: ${opts.recipe.reason}${opts.recipe.build ? ` (build: ${buildName})` : ''}`)
+    const hasBuild = !!pkg.scripts?.[buildName]
     const runTests = opts.runTests && hasRealTest(pkg.scripts)
-    const script = buildScript(pm, { hasBuild, runTests })
+    const pmVersion = pinnedPmVersion(pm, pkg)
+    if (pmVersion) note(`${pm} fijado a ${pmVersion} (engines del package.json)`)
+    const script = buildScript(pm, { hasBuild, runTests, pmVersion, buildName })
     let res: ExecResult
     if (useDocker) {
       note(`sandbox docker (${NODE_IMAGE}), gestor ${pm}, timeout ${opts.timeout}s`)
-      res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), script), { timeoutSec: opts.timeout, env: hostEnv(env) })
+      res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), script, { env: opts.recipe?.env }), { timeoutSec: opts.timeout, env: hostEnv(env) })
       if (res.timedOut) env.exec('docker', ['rm', '-f', name], { timeoutSec: 60, env: hostEnv(env) })
     } else {
       note(`sandbox host (env vacío, --ignore-scripts), gestor ${pm}`)
-      res = env.exec('bash', ['-c', hostifyScript(script)], { cwd: dir, timeoutSec: opts.timeout, env: { PATH: env.hostEnv.PATH ?? '/usr/bin:/bin', ...SANDBOX_ENV, HOME: join(dir, '.home') } })
+      res = env.exec('bash', ['-c', hostifyScript(script)], { cwd: dir, timeoutSec: opts.timeout, env: { PATH: env.hostEnv.PATH ?? '/usr/bin:/bin', ...SANDBOX_ENV, ...opts.recipe?.env, HOME: join(dir, '.home') } })
     }
     ;({ installOk, buildOk, testOk } = parseStages(res.out, hasBuild, runTests))
     if (res.timedOut) note(`⏱ timeout tras ${opts.timeout}s`)

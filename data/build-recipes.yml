@@ -1,0 +1,10 @@
+# Ajustes de build por app cuando la detección automática no alcanza. Revisados a mano.
+# `env` solo admite valores de ejemplo/placeholder (nunca secretos reales). `reason` es obligatorio.
+
+umami-software__umami:
+  build: build:docker
+  reason: >-
+    `build` exige una base de datos viva (check:env/check:db); `build:docker` es el mismo build sin esos chequeos,
+    el que usa el Dockerfile oficial del proyecto.
+  env:
+    DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/placeholder
