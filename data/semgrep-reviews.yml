@@ -120,3 +120,47 @@ hoppscotch__hoppscotch:
   detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
     conviene fijar `user:` no root en el compose o usar Docker rootless.
   reviewedAt: 2026-11-21
+
+usememos__memos:
+- rule: dockerfile.security.last-user-is-root.last-user-is-root
+  path: scripts/Dockerfile
+  hash: 146e172fddf9c5cf
+  verdict: falso-positivo
+  reason: El contenedor arranca como root solo para ajustar permisos del volumen; scripts/entrypoint.sh hace chown
+    y re-ejecuta con su-exec como MEMOS_UID:MEMOS_GID (no root).
+  reviewedAt: 2026-11-21
+- rule: trailofbits.go.missing-unlock-before-return.missing-unlock-before-return
+  path: server/api/upload_session.go
+  hash: 5bed627ba9c3d49b
+  verdict: falso-positivo
+  reason: 'Intencional y documentado: resume() devuelve la sesión con upload.mu bloqueado («The caller unlocks it»);
+    en la rama de error sí libera el lock.'
+  reviewedAt: 2026-11-21
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: store/seed/sqlite/01__dump.sql
+  hash: cbd1db37b8cdde81
+  verdict: falso-positivo
+  reason: Usuarios de ejemplo de store/seed, que solo se cargan con el modo demo (instanceProfile.Demo en cmd/memos/main.go);
+    una instalación normal no los crea.
+  reviewedAt: 2026-11-21
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: store/seed/sqlite/01__dump.sql
+  hash: 4a64847ac9691a3a
+  verdict: falso-positivo
+  reason: Usuarios de ejemplo de store/seed, que solo se cargan con el modo demo (instanceProfile.Demo en cmd/memos/main.go);
+    una instalación normal no los crea.
+  reviewedAt: 2026-11-21
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: store/seed/sqlite/01__dump.sql
+  hash: e69ca4b8d032cbc9
+  verdict: falso-positivo
+  reason: Usuarios de ejemplo de store/seed, que solo se cargan con el modo demo (instanceProfile.Demo en cmd/memos/main.go);
+    una instalación normal no los crea.
+  reviewedAt: 2026-11-21
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: store/seed/sqlite/01__dump.sql
+  hash: 3e86fe7a727edc40
+  verdict: falso-positivo
+  reason: Usuarios de ejemplo de store/seed, que solo se cargan con el modo demo (instanceProfile.Demo en cmd/memos/main.go);
+    una instalación normal no los crea.
+  reviewedAt: 2026-11-21
