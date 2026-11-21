@@ -56,7 +56,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@reg/watermelon/popover/popover";
+} from "@reg/shadcn/popover/popover";
 import { Badge } from "@reg/watermelon/badge/badge";
 import { ScrollArea } from "@reg/shadcn/scroll-area/scroll-area";
 

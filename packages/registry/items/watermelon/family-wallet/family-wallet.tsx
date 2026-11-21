@@ -12,15 +12,8 @@ import {
   DrawerClose,
 } from '@reg/watermelon/drawer/drawer';
 
-import {
-  ChevronLeft,
-  X,
-  ArrowRight,
-  Fingerprint,
-  Github,
-  Chrome,
-  Twitter,
-} from 'lucide-react';
+import { ChevronLeft, X, ArrowRight, Fingerprint } from 'lucide-react';
+import { FaGithub as Github, FaChrome as Chrome, FaTwitter as Twitter } from 'react-icons/fa6';
 
 import { BsWallet2 } from 'react-icons/bs';
 import { FaApple, FaDiscord } from 'react-icons/fa6';

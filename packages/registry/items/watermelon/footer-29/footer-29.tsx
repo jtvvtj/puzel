@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Input } from '@reg/watermelon/input/input';
 import { Button } from '@reg/watermelon/button/button';
-import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { FaFacebook as Facebook, FaTwitter as Twitter, FaInstagram as Instagram, FaLinkedin as Linkedin } from 'react-icons/fa6';
 import { cn } from '@reg/lib/utils';
 
 export interface FooterLink {
