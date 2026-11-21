@@ -129,7 +129,21 @@ async function test(browser: Browser, url: string, item: Entry) {
     if (notFound) errors.push('no está en el manifest')
     const out = join(studio, 'public', 'thumbs', item.library)
     mkdirSync(out, { recursive: true })
-    await page.screenshot({ path: join(out, `${item.id.split('/')[1]}.png`), type: 'png' })
+    // miniatura en WebP (~30 % de un PNG): se codifica con el propio Chromium, sin dependencias nativas
+    const name = item.id.split('/')[1]
+    const png = await page.screenshot({ type: 'png' })
+    const webp = await page.evaluate(async (b64) => {
+      const img = new Image()
+      img.src = `data:image/png;base64,${b64}`
+      await img.decode()
+      const c = document.createElement('canvas')
+      c.width = img.naturalWidth
+      c.height = img.naturalHeight
+      c.getContext('2d')!.drawImage(img, 0, 0)
+      return c.toDataURL('image/webp', 0.82).split(',')[1]!
+    }, png.toString('base64'))
+    writeFileSync(join(out, `${name}.webp`), Buffer.from(webp, 'base64'))
+    rmSync(join(out, `${name}.png`), { force: true })
   } catch (e) {
     errors.push(String((e as Error).message).split('\n')[0]!.slice(0, 300))
   } finally {

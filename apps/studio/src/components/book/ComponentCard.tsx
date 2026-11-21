@@ -1,6 +1,6 @@
 /**
  * Tarjeta de la grilla del libro.
- * - Muestra el thumbnail estático (public/thumbs/<lib>/<name>.png); si no existe, un placeholder.
+ * - Muestra el thumbnail estático (public/thumbs/<lib>/<name>.webp); si no existe, un placeholder.
  * - Monta el iframe EN VIVO solo con hover/focus (y en táctil con el primer toque); a lo sumo una
  *   tarjeta en vivo a la vez, así 1500 tarjetas no crean 1500 iframes.
  * - Patrón "stretched link": el título es el enlace y cubre la tarjeta; los botones van por encima.
@@ -82,7 +82,7 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && deactivate()}
     >
       <div className="relative overflow-hidden rounded-t-2xl border-b bg-muted/40" style={{ height: CARD_THUMB_H }}>
-        <Thumb item={item} theme={theme} />
+        <Thumb item={item} theme={theme} priority={index !== undefined && index < PRIORITY_THUMBS} />
         {live && (
           <div className={cn('absolute inset-0 bg-background transition-opacity duration-300', rendered ? 'opacity-100' : 'opacity-0')}>
             <PreviewFrame id={id} theme={theme} height={CARD_THUMB_H} lazy={false} decorative onRendered={() => setRendered(true)} onError={() => setRendered(true)} />
@@ -174,7 +174,10 @@ export function CardButton({ label, onClick, children, pressed }: { label: strin
  * los `untested` todavía no tienen captura y pedirla sería un 404 por tarjeta. El smoke solo
  * captura la variante clara, así que en oscuro se usa la misma (atenuada).
  */
-function Thumb({ item, theme }: { item: ManifestEntry; theme: 'light' | 'dark' }) {
+/** Las primeras tarjetas de la grilla (arriba del pliegue) cargan su miniatura sin lazy y con prioridad: son el LCP. */
+const PRIORITY_THUMBS = 8
+
+function Thumb({ item, theme, priority = false }: { item: ManifestEntry; theme: 'light' | 'dark'; priority?: boolean }) {
   const candidates = (item.status === 'ok' ? [thumbUrl(item)] : []).filter((u) => !missingThumbs.has(u))
   const [k, setK] = useState(0)
   const [loaded, setLoaded] = useState(false)
@@ -192,7 +195,8 @@ function Thumb({ item, theme }: { item: ManifestEntry; theme: 'light' | 'dark' }
           key={src}
           src={src}
           alt=""
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           draggable={false}
           onLoad={() => setLoaded(true)}
@@ -201,9 +205,11 @@ function Thumb({ item, theme }: { item: ManifestEntry; theme: 'light' | 'dark' }
             setK((x) => x + 1)
           }}
           className={cn(
-            'absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300',
-            loaded ? 'opacity-100' : 'opacity-0',
-            theme === 'dark' && !src.endsWith('-dark.png') && 'opacity-90',
+            'absolute inset-0 h-full w-full object-cover object-center',
+            // sin fundido en las prioritarias: el LCP cuenta recién cuando la imagen es visible
+            !priority && 'transition-opacity duration-300',
+            loaded || priority ? 'opacity-100' : 'opacity-0',
+            theme === 'dark' && !src.endsWith('-dark.webp') && 'opacity-90',
           )}
         />
       )}
