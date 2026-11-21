@@ -226,10 +226,13 @@ export function parseSemgrep(out: string, root = '/src'): { total: number; error
   }
 }
 
-/** Huella del código marcado (líneas start..end, sin espacios): estable aunque el archivo cambie de líneas en otro lado. */
+/**
+ * Huella de un hallazgo: el archivo COMPLETO (espacios colapsados) + la posición del hallazgo. Cualquier cambio en el
+ * archivo (no solo en las líneas marcadas: también de dónde vienen los datos) invalida la revisión y obliga a revisar de nuevo.
+ */
 export function semgrepHash(fileText: string | null, start: number, end: number): string {
-  const lines = (fileText ?? '').split('\n').slice(Math.max(0, start - 1), Math.max(start, end))
-  return createHash('sha256').update(lines.join('\n').replace(/\s+/g, '')).digest('hex').slice(0, 16)
+  const body = (fileText ?? '').replace(/\s+/g, ' ').trim()
+  return createHash('sha256').update(`${start}-${end}\n${body}`).digest('hex').slice(0, 16)
 }
 
 // ───────────────────────── docker compose ─────────────────────────

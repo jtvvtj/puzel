@@ -8,7 +8,7 @@ import type { SemgrepReview } from './verify'
 
 /**
  * `data/semgrep-reviews.yml`: hallazgos Semgrep ERROR que una persona revisó y marcó como falsos positivos.
- * Cada uno se ata a regla + archivo + huella del código marcado: si el código cambia, vuelve a bloquear T2.
+ * Cada uno se ata a regla + archivo + huella (archivo completo + posición): si el archivo cambia, vuelve a bloquear T2.
  */
 const ReviewFile = z.record(
   z.string(),
