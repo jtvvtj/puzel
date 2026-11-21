@@ -7,7 +7,7 @@ import { Check, Copy, Download, FileCode2, FolderArchive, Scale, Terminal } from
 import { codeOnlyFiles, zipFiles, type ExportResult } from '@tgh/exporter'
 import { isRestricted } from '@tgh/exporter/registry-node'
 import { downloadBlob, downloadZip } from '@/lib/canvas/export'
-import { librariesById } from '@/lib/registry'
+import { librariesById } from '@/lib/registry-index'
 import { Button, Dialog, toast } from '@/components/ui'
 import { CodeView } from '@/components/CodeView'
 import { cn } from '@/lib/cn'

@@ -8,7 +8,7 @@ import CodeMirror, { EditorView, type ReactCodeMirrorRef } from '@uiw/react-code
 import { javascript } from '@codemirror/lang-javascript'
 import { AlertTriangle, CheckCircle2, Loader2, Play, RotateCcw } from 'lucide-react'
 import type { ManifestEntry } from '@tgh/registry/schema'
-import { loadSource } from '@/lib/registry'
+import { loadSource } from '@/lib/registry-detail'
 import { useTheme } from '@/lib/theme'
 import { previewUrl, type FromPreview, type ToPreview } from '@/preview/protocol'
 import { cn } from '@/lib/cn'

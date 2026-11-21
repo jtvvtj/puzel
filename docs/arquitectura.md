@@ -39,7 +39,11 @@ con el texto original (obligatorio).
 `packages/registry/scripts/build-manifest.ts` valida todo (schema, archivos existentes, imports `@reg/*` resolubles,
 paquetes npm instalados en `packages/registry/package.json`) y genera:
 
-- `dist/manifest.json` — lista de items y librerías que consume el Studio.
+- `dist/manifest.json` — manifest completo (lo usan el smoke, `notices` y el exporter).
+- `dist/manifest-index.json` — índice liviano para el libro (título, descripción corta, etiquetas, categorías,
+  estado, plataformas, licencia, `hasDemo`/`hasProps`).
+- `dist/manifest/<library>.json` — entradas completas de cada librería (props, archivos, preview, dependencias).
+- `dist/loaders/<library>.ts` — `import.meta.glob` de los módulos y fuentes `?raw` de esa librería.
 - `dist/registry.css` — concatena los `theme.css` para que Tailwind los compile.
 
 `pnpm --filter @tgh/registry validate` corre el mismo script en modo `--check` (no escribe; falla con errores).
@@ -49,8 +53,16 @@ item). El Studio y el exporter resuelven ese alias; en el proyecto exportado se 
 
 ## Carga perezosa en el Studio
 
-`apps/studio/src/lib/registry.ts` importa el manifest y expone `loadComponent`, `loadDemo` y `loadSource`, que usan
-`import.meta.glob` lazy: con más de 3.700 componentes, ningún componente se descarga hasta que se muestra.
+El acceso al registry está dividido según su costo (`apps/studio/src/lib/`):
+
+| Módulo | Qué carga | Quién lo usa |
+|---|---|---|
+| `registry-index.ts` | solo `manifest-index.json` (~370 KB gzip) | grilla, búsqueda, ⌘K, colecciones, `/resources` |
+| `registry-detail.ts` | `getItem(id)` / `useItem(id)`: el JSON de **una** librería; `loadComponent`, `loadDemo` y `loadSource` vía `dist/loaders/<lib>.ts` | ficha, preview (iframe), playground |
+| `registry-full.ts` | todas las librerías (top-level await) | canvas y exportadores |
+
+Así el libro no descarga props ni archivos de 9.600 componentes, y cada iframe de preview solo carga la librería
+de su item. Ningún componente se descarga hasta que se muestra.
 
 ## Preview aislado (iframe)
 
