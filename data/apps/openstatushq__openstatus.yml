@@ -76,7 +76,7 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T23:20:34.016Z
+  at: 2026-11-21T23:37:23.763Z
   sha: b378d3f05b2cc3f2f1046301e785e66feecd4b28
   packageManager: pnpm
   strategy: node
@@ -86,11 +86,92 @@ verify:
   composeOk: null
   testOk: null
   composeHealthy: null
-  durationSec: 126
+  durationSec: 135
   scans:
     osv:
       ran: true
       vulns: 450
+      criticals:
+        - id: GO-2026-4762
+          pkg: google.golang.org/grpc
+          version: 1.77.0
+          source: apps/private-location/go.mod
+          status: pendiente
+        - id: GO-2026-5005
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GO-2026-5006
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GO-2026-5017
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GO-2026-5019
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GO-2026-5020
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GO-2026-5021
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GO-2026-5023
+          pkg: golang.org/x/crypto
+          version: 0.40.0
+          source: apps/railway-proxy/go.mod
+          status: pendiente
+        - id: GHSA-xjvp-7243-rg9h
+          pkg: github.com/charmbracelet/wish
+          version: 1.4.7
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5005
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5006
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5017
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5019
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5020
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5021
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
+        - id: GO-2026-5023
+          pkg: golang.org/x/crypto
+          version: 0.42.0
+          source: apps/ssh-server/go.mod
+          status: pendiente
       note: 16 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -106,26 +187,31 @@ verify:
           line: 40
           hash: 679b82b163d4b97f
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: apps/checker/private-location.Dockerfile
           line: 29
           hash: c93a9c79f57ed728
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: apps/railway-proxy/Dockerfile
           line: 19
           hash: 7bac471a17d5ac43
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: apps/screenshot-service/Dockerfile
           line: 24
           hash: 84507e10f77a3fcf
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: apps/ssh-server/Dockerfile
           line: 16
           hash: 0e08cccf275ac049
           reviewed: false
+          status: pendiente
       note: 158 hallazgos totales, 5 ERROR fuera de tests · vía docker
   tier: T1
   log: |-
@@ -137,23 +223,25 @@ verify:
       · dockerfile.security.missing-user.missing-user — apps/railway-proxy/Dockerfile:19 (huella 7bac471a17d5ac43)
       · dockerfile.security.missing-user.missing-user — apps/screenshot-service/Dockerfile:24 (huella 84507e10f77a3fcf)
       · dockerfile.security.missing-user.missing-user — apps/ssh-server/Dockerfile:16 (huella 0e08cccf275ac049)
-    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    receta revisada: El build de @openstatus/proto es `buf generate`, que necesita el CLI externo buf; el código que genera ya está commiteado en packages/proto/gen, así que se compila todo el monorepo menos ese paso de generación. (build: pnpm turbo run build --filter='!@openstatus/proto')
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 1800s
     install: ok · build: falló · test: no ejecutado
     --- últimas líneas ---
-    @openstatus/external-status:build: (Use `node --trace-warnings ...` to show where the warning was created)
-    @openstatus/workflows:build: (node:437) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///app/apps/workflows/tsdown.config.ts?no-cache=a57949d3-869a-42cb-9caf-70f1f2020145 is not specified and it doesn't parse as CommonJS.
     @openstatus/workflows:build: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
     @openstatus/workflows:build: To eliminate this warning, add "type": "module" to /app/apps/workflows/package.json.
     @openstatus/workflows:build: (Use `node --trace-warnings ...` to show where the warning was created)
+    @openstatus/external-status:build: (node:459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///app/apps/external-status/tsdown.config.ts?no-cache=ce01181c-8baa-4d61-8591-73a84a9c486c is not specified and it doesn't parse as CommonJS.
+    @openstatus/external-status:build: Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+    @openstatus/external-status:build: To eliminate this warning, add "type": "module" to /app/apps/external-status/package.json.
+    @openstatus/external-status:build: (Use `node --trace-warnings ...` to show where the warning was created)
 
      Tasks:    1 successful, 5 total
     Cached:    0 cached, 5 total
-      Time:    724ms 
+      Time:    598ms 
     Failed:    @openstatus/proto#build
 
     ::build-fail
     Downloading the pnpm 12.3.4 binary for linux-x64...
-    $ turbo run build
 
     Attention:
     Turborepo now collects completely anonymous telemetry regarding usage.
@@ -164,7 +252,6 @@ verify:
     @openstatus/proto#build:  ERROR  command (/app/packages/proto) /tmp/home/bin/pnpm run build exited (1)
      WARNING  no output files found for task @openstatus/ui#build. Please check your `outputs` key in `turbo.json`
      ERROR  run failed: command  exited (1)
-    [ELIFECYCLE] Command failed with exit code 1.
     no sube a T2: no compila; 16 vulnerabilidades críticas; 5 hallazgos Semgrep (ERROR)
 score: 61
 scoreBreakdown:

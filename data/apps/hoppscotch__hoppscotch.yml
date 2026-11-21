@@ -79,21 +79,62 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T23:30:58.253Z
+  at: 2026-11-21T23:50:31.199Z
   sha: 55908a76a1d0555c9bbb5d74244c14173df95b06
   packageManager: pnpm
   strategy: node
   sandbox: docker
   installOk: true
-  buildOk: null
+  buildOk: true
   composeOk: null
   testOk: true
   composeHealthy: null
-  durationSec: 623
+  durationSec: 786
   scans:
     osv:
       ran: true
       vulns: 554
+      criticals:
+        - id: RUSTSEC-2026-0369
+          pkg: zip
+          version: 4.6.1
+          source: packages/hoppscotch-agent/src-tauri/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0548
+          pkg: zip
+          version: 4.6.1
+          source: packages/hoppscotch-agent/src-tauri/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0369
+          pkg: zip
+          version: 2.2.2
+          source: packages/hoppscotch-desktop/crates/webapp-bundler/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0548
+          pkg: zip
+          version: 2.2.2
+          source: packages/hoppscotch-desktop/crates/webapp-bundler/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0369
+          pkg: zip
+          version: 2.6.1
+          source: packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-appload/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0548
+          pkg: zip
+          version: 2.6.1
+          source: packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-appload/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0369
+          pkg: zip
+          version: 2.2.2
+          source: packages/hoppscotch-desktop/src-tauri/Cargo.lock
+          status: pendiente
+        - id: RUSTSEC-2026-0548
+          pkg: zip
+          version: 2.2.2
+          source: packages/hoppscotch-desktop/src-tauri/Cargo.lock
+          status: pendiente
       note: 8 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -109,51 +150,61 @@ verify:
           line: 69
           hash: 01c343d24bfafe2b
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: packages/hoppscotch-backend/Dockerfile
           line: 26
           hash: 8685737fd33b125c
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: packages/hoppscotch-backend/Dockerfile
           line: 35
           hash: 873a4ac92b1f0725
           reviewed: false
+          status: pendiente
         - rule: javascript.lang.security.detect-child-process.detect-child-process
           path: packages/hoppscotch-backend/prod_run.mjs
           line: 50
           hash: 5f713d5dd85a4b8d
           reviewed: false
+          status: pendiente
         - rule: javascript.lang.security.detect-child-process.detect-child-process
           path: packages/hoppscotch-sh-admin/prod_run.mjs
           line: 51
           hash: ff1d32acfa4f6b68
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: prod.Dockerfile
           line: 224
           hash: 6f8eefab73fa4e8a
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: prod.Dockerfile
           line: 267
           hash: b4e85509fe21b18b
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: prod.Dockerfile
           line: 305
           hash: 7b85d39b8e0dd262
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
           path: prod.Dockerfile
           line: 354
           hash: 172b7a90a758b5e5
           reviewed: false
+          status: pendiente
         - rule: dockerfile.security.missing-user.missing-user
           path: prod.Dockerfile
           line: 359
           hash: e015f3a21e5dcc14
           reviewed: false
+          status: pendiente
       note: 177 hallazgos totales, 10 ERROR fuera de tests · vía docker
   tier: T1
   log: |-
@@ -171,9 +222,10 @@ verify:
       · dockerfile.security.missing-user-entrypoint.missing-user-entrypoint — prod.Dockerfile:354 (huella 172b7a90a758b5e5)
       · dockerfile.security.missing-user.missing-user — prod.Dockerfile:359 (huella e015f3a21e5dcc14)
     copiado .env.example → .env (valores de ejemplo)
-    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
-    install: ok · build: sin script build · test: ok
-    no sube a T2: no compila; 8 vulnerabilidades críticas; 10 hallazgos Semgrep (ERROR)
+    receta revisada: La raíz no tiene script `build`; se compilan las tres piezas del self-host igual que el prod.Dockerfile oficial (backend con prisma, web y panel admin). La app de escritorio (Tauri/Rust) no hace falta para usarla. (build: (cd packages/hoppscotch-backend && pnpm exec prisma generate && pnpm run build) && (cd packages/hoppscotch-selfhost-web && pnpm run generate) && (cd packages/hoppscotch-sh-admin && pnpm run build))
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 1800s
+    install: ok · build: ok · test: ok
+    no sube a T2: 8 vulnerabilidades críticas; 10 hallazgos Semgrep (ERROR)
 score: 84
 scoreBreakdown:
   stars: 25

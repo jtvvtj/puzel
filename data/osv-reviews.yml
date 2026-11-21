@@ -1,0 +1,68 @@
+# Vulnerabilidades críticas de osv revisadas a mano, por app. Cada una se ata a id + paquete + versión.
+# verdict: falso-positivo (no aplica: solo dev/build, no alcanzable) o real (queda como observación visible, con detail).
+
+hoppscotch__hoppscotch:
+- id: RUSTSEC-2026-0369
+  pkg: zip
+  version: 4.6.1
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0369 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0548
+  pkg: zip
+  version: 4.6.1
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0548 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0369
+  pkg: zip
+  version: 2.2.2
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0369 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0548
+  pkg: zip
+  version: 2.2.2
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0548 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0369
+  pkg: zip
+  version: 2.6.1
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0369 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0548
+  pkg: zip
+  version: 2.6.1
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0548 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0369
+  pkg: zip
+  version: 2.2.2
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0369 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
+- id: RUSTSEC-2026-0548
+  pkg: zip
+  version: 2.2.2
+  verdict: falso-positivo
+  reason: RUSTSEC-2026-0548 afecta a ZipArchive::extract()/ZipStreamReader del crate zip; solo está en la app de
+    escritorio y el agente (Tauri), que no forman parte del self-host, y su código solo usa ZipArchive para leer
+    entradas (no extract ni ZipStreamReader). No alcanzable en lo que se despliega.
+  reviewedAt: 2026-11-21
