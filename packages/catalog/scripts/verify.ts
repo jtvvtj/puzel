@@ -31,8 +31,9 @@ async function main() {
   let ids = positional
   if (flags.rotate) {
     const top = readTop().apps
-    ids = pickRotation(top.map((a) => ({ id: a.id, verifiedAt: readEntry(a.id)?.verify?.at ?? null })), Number(flags.rotate))
-    log(`▶ tanda rotativa: ${ids.join(', ')}`)
+    // lista completa en orden de rotación: la tanda avanza hasta intentar N apps (los saltos por tamaño no cuentan)
+    ids = pickRotation(top.map((a) => ({ id: a.id, verifiedAt: readEntry(a.id)?.verify?.at ?? null })), top.length)
+    log(`▶ tanda rotativa: ${flags.rotate} apps de ${ids.length} candidatas`)
   }
   if (!ids.length) {
     console.error(USO)
@@ -50,7 +51,12 @@ async function main() {
   const env = realVerifyEnv({ minFreeBytes }, log)
   const { outcomes, stoppedForDisk } = await runVerifyBatch(
     ids,
-    { minFreeBytes, maxSizeMb: flags['max-size-mb'] ? Number(flags['max-size-mb']) : undefined, keep: !!flags.keep },
+    {
+      minFreeBytes,
+      maxSizeMb: flags['max-size-mb'] ? Number(flags['max-size-mb']) : undefined,
+      keep: !!flags.keep,
+      limit: flags.rotate ? Number(flags.rotate) : undefined,
+    },
     {
       resolve: (id) => resolveTarget(id),
       verify: (t) => verifyTarget(t, opts, env),
