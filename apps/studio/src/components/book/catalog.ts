@@ -3,7 +3,7 @@
  * relacionados y visitas recientes. Sin React: se puede usar desde cualquier parte.
  */
 import MiniSearch, { type SearchResult } from 'minisearch'
-import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestEntry as FullEntry, ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry-index'
 import { normalize } from './text'
 
@@ -194,7 +194,7 @@ export function installCommand(pm: PackageManager, deps: string[]): string | nul
 }
 
 /** `npx shadcn add <url>` cuando la fuente publica un registry-item JSON (formato shadcn). */
-export function shadcnCommand(pm: PackageManager, item: Pick<ManifestEntry, 'library' | 'name' | 'source'>): string | null {
+export function shadcnCommand(pm: PackageManager, item: Pick<FullEntry, 'library' | 'name' | 'source'>): string | null {
   const url = item.source.url
   const runner = pm === 'pnpm' ? 'pnpm dlx' : pm === 'yarn' ? 'yarn dlx' : pm === 'bun' ? 'bunx --bun' : 'npx'
   // componentes oficiales de shadcn/ui: se agregan por nombre

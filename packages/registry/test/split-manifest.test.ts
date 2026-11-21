@@ -29,9 +29,9 @@ describe('toIndexEntry', () => {
   it('solo lleva los campos del índice', () => {
     const e = toIndexEntry(entry('magicui', 'shiny', { demo: 'demo.tsx', props: { text: { type: 'text', default: 'Hola' } } } as Partial<ManifestEntry>))
     expect(Object.keys(e).sort()).toEqual(
-      ['addedAt', 'categories', 'description', 'hasDemo', 'hasProps', 'id', 'library', 'name', 'platforms', 'runtime', 'source', 'status', 'tags', 'title'].sort(),
+      ['addedAt', 'categories', 'description', 'hasDemo', 'hasProps', 'id', 'library', 'name', 'platforms', 'source', 'status', 'tags', 'title'].sort(),
     )
-    expect(e.source).toEqual({ license: 'MIT', licenseKind: 'permissive', url: 'https://x.dev' })
+    expect(e.source).toEqual({ license: 'MIT', licenseKind: 'permissive' })
     expect(e.hasDemo).toBe(true)
     expect(e.hasProps).toBe(true)
     expect(e).not.toHaveProperty('files')

@@ -5,13 +5,15 @@
  */
 import { useEffect, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { ChevronDown, Copy, Download, ExternalLink, FileText, GitBranch, Heart, LayoutTemplate, MoreHorizontal, Pencil, Scale, Trash2 } from 'lucide-react'
+import { ChevronDown, Copy, Download, ExternalLink, FileText, GitBranch, Heart, LayoutTemplate, MoreHorizontal, Pencil, Scale, Trash2 } from '@/components/icons'
 import type { LibraryInfo, ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { canvasAddParam, clearFavorites, deleteCollection, downloadText, serializeList, slugify, updateCollection, type ExportFormat, type ItemCollection } from '@/lib/collections'
 import { LicenseBadge, LICENSE_INFO } from '@/components/LicenseBadge'
 import { Button, Dialog, MenuItem, Popover, btn, toast } from '@/components/ui'
 import { hasLicenseText, loadLicenseText } from '@/components/book/licenses'
 import { libTitle } from '@/components/book/catalog'
+import { getItem } from '@/lib/registry-detail'
+import { librariesById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 
 export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number }) {
@@ -89,8 +91,11 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
   const title = kind === 'favorites' ? 'Favoritos' : (collection?.name ?? 'Colección')
   const ids = items.map((i) => i.id)
 
-  const exportAs = (format: ExportFormat) => {
-    const list = items.map((i) => ({ id: i.id, title: i.title, library: libTitle(i.library), license: i.source.license, url: i.source.url }))
+  const exportAs = async (format: ExportFormat) => {
+    // la URL de cada componente está en el detalle de su librería (el índice del libro no la trae)
+    // (copiar ids no la necesita y no debe esperar: el portapapeles exige el gesto del usuario reciente)
+    const full = format === 'ids' ? [] : await Promise.all(items.map((i) => getItem(i.id).catch(() => null)))
+    const list = items.map((i, k) => ({ id: i.id, title: i.title, library: libTitle(i.library), license: i.source.license, url: full[k]?.source.url ?? librariesById.get(i.library)?.url ?? '' }))
     const text = serializeList(title, list, format)
     if (format === 'ids') {
       void navigator.clipboard.writeText(text).then(() => toast('Ids copiados al portapapeles'))
