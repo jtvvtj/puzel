@@ -1,6 +1,6 @@
 /** Diálogo "Proyectos": lista los proyectos guardados y permite abrir, renombrar, duplicar, borrar o crear. */
 import { useEffect, useState } from 'react'
-import { Check, Copy, FolderOpen, Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Check, Copy, FolderOpen, Pencil, Plus, Trash2, X } from '@/components/icons'
 import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { deleteProject, duplicateProject, listProjects, MAX_NAME, updateProject, type ProjectSummary } from './projects'

@@ -9,7 +9,7 @@
  * - Los filtros se recuerdan por pestaña (sessionStorage, opcional: si falla, no pasa nada).
  */
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, PackageSearch, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from 'lucide-react'
+import { AlertTriangle, PackageSearch, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from '@/components/icons'
 import type { IndexFile, IndexRow, Kind, Tier } from '../../../../../packages/catalog/src/index-format'
 import { Button, Dialog, EmptyState } from '@/components/ui'
 import { cn } from '@/lib/cn'

@@ -4,7 +4,7 @@ import {
   PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
-} from "@reg/watermelon/popover/popover";
+} from "@reg/shadcn/popover/popover";
 import { Button } from "@reg/watermelon/button/button";
 import { Badge } from "@reg/watermelon/badge/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";

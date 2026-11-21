@@ -155,9 +155,9 @@ export type Manifest = {
  */
 export type ManifestIndexEntry = Pick<
   ManifestEntry,
-  'id' | 'library' | 'name' | 'title' | 'description' | 'tags' | 'categories' | 'status' | 'platforms' | 'runtime' | 'addedAt'
+  'id' | 'library' | 'name' | 'title' | 'description' | 'tags' | 'categories' | 'status' | 'platforms' | 'addedAt'
 > & {
-  source: Pick<ManifestEntry['source'], 'license' | 'licenseKind' | 'url'>
+  source: Pick<ManifestEntry['source'], 'license' | 'licenseKind'>
   hasDemo: boolean
   hasProps: boolean
 }
@@ -167,7 +167,7 @@ export type ManifestIndex = {
   items: ManifestIndexEntry[]
 }
 
-export const INDEX_DESCRIPTION_MAX = 160
+export const INDEX_DESCRIPTION_MAX = 120
 
 export function toIndexEntry(e: ManifestEntry): ManifestIndexEntry {
   const desc = e.description ?? ''
@@ -181,9 +181,8 @@ export function toIndexEntry(e: ManifestEntry): ManifestIndexEntry {
     categories: e.categories,
     status: e.status,
     platforms: e.platforms,
-    runtime: e.runtime,
     addedAt: e.addedAt,
-    source: { license: e.source.license, licenseKind: e.source.licenseKind, url: e.source.url },
+    source: { license: e.source.license, licenseKind: e.source.licenseKind },
     hasDemo: !!e.demo,
     hasProps: Object.keys(e.props ?? {}).length > 0,
   }

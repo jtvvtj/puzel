@@ -3,7 +3,7 @@
  * y lo descarga en ZIP. Los bloques solo-web se omiten (quedan comentados en App.tsx).
  */
 import { useState } from 'react'
-import { Smartphone } from 'lucide-react'
+import { Smartphone } from '@/components/icons'
 import { exportExpoProject, zipFiles, type ExpoExportResult, type PuckData } from '@tgh/exporter'
 import { loadSource, manifest } from '@/lib/registry-full'
 import { Button, Dialog, toast } from '@/components/ui'

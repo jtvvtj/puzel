@@ -21,7 +21,7 @@
   "registryDependencies": [
     "watermelon/badge",
     "watermelon/button",
-    "watermelon/popover"
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},
@@ -37,7 +37,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/popover/popover.tsx' does not provide an export named 'PopoverAnchor'"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }

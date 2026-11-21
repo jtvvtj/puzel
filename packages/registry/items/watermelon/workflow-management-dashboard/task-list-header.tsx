@@ -21,7 +21,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@reg/watermelon/popover/popover";
+} from "@reg/shadcn/popover/popover";
 import { Label } from "@reg/watermelon/label/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@reg/watermelon/select/select";
 

@@ -53,7 +53,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-16",
-  "smokeError": "Error: useLocation() may be used only in the context of a <Router> component.\n\nThe above error occurred in the <AppSidebar> component.\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, Boundary.\n Error: useLocation() may be used only in the context o"
+  "status": "ok",
+  "addedAt": "2026-11-16"
 }

@@ -49,14 +49,14 @@
     "watermelon/drawer",
     "watermelon/dropdown-menu",
     "watermelon/label",
-    "watermelon/popover",
     "watermelon/select",
     "watermelon/separator",
     "watermelon/switch",
     "watermelon/tabs",
     "watermelon/textarea",
     "watermelon/tooltip",
-    "shadcn/sidebar"
+    "shadcn/sidebar",
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},
@@ -72,7 +72,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-16",
-  "smokeError": "ErrorBoundary: The requested module '/@fs/ruta/al/proyecto/packages/registry/items/watermelon/popover/popover.tsx' does not provide an export named 'PopoverHeader'"
+  "status": "ok",
+  "addedAt": "2026-11-16"
 }

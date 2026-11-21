@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { FolderOpen, Heart, PanelLeftClose, PanelLeftOpen, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
+import { FolderOpen, Heart, PanelLeftClose, PanelLeftOpen, Search, SearchX, SlidersHorizontal, X } from '@/components/icons'
 import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { index as manifest, librariesById } from '@/lib/registry-index'
 import { removeFromCollection, useCollections, useLibrary, startLibrary } from '@/lib/collections'

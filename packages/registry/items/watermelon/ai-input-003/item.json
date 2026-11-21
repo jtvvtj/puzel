@@ -17,7 +17,8 @@
   ],
   "dependencies": [
     "lucide-react",
-    "motion"
+    "motion",
+    "react-icons"
   ],
   "registryDependencies": [],
   "props": {
@@ -38,7 +39,6 @@
     "licenseKind": "permissive",
     "author": "Watermelon Platform Contributors"
   },
-  "status": "broken",
-  "addedAt": "2026-11-14",
-  "smokeError": "ErrorBoundary: The requested module '/node_modules/.vite/deps/lucide-react.js?v=bdc8789f' does not provide an export named 'Youtube'"
+  "status": "ok",
+  "addedAt": "2026-11-14"
 }

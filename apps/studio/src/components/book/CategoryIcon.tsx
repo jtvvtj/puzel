@@ -1,9 +1,5 @@
-import {
-  AppWindow, BadgeCheck, Box, ChartColumn, CircleUser, Command, CreditCard, Footprints, GalleryHorizontal, Grid3x3, HelpCircle,
-  Image, Keyboard, LayoutDashboard, LayoutPanelTop, List, Loader, Lock, Megaphone, Menu, MessageSquareQuote, MousePointer2,
-  MousePointerClick, Navigation, PanelsTopLeft, Rows3, ScrollText, Smartphone, Sparkles, SquareStack, Table, TextCursorInput,
-  ToggleRight, Type, Wallpaper, Bell, Shapes, type LucideIcon,
-} from 'lucide-react'
+import { AppWindow, BadgeCheck, Box, ChartColumn, CircleUser, Command, CreditCard, Footprints, GalleryHorizontal, Grid3x3, HelpCircle, Image, Keyboard, LayoutDashboard, LayoutPanelTop, List, Loader, Lock, Megaphone, Menu, MessageSquareQuote, MousePointer2, MousePointerClick, Navigation, PanelsTopLeft, Rows3, ScrollText, Smartphone, Sparkles, SquareStack, Table, TextCursorInput, ToggleRight, Type, Wallpaper, Bell, Shapes } from '@/components/icons'
+import type { LucideIcon } from 'lucide-react'
 
 const ICONS: Record<string, LucideIcon> = {
   button: MousePointerClick, card: SquareStack, 'text-animation': Type, background: Wallpaper, effect: Sparkles, loader: Loader,
