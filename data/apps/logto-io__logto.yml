@@ -77,7 +77,39 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T21:19:31.883Z
+  sha: 59f7e2782506838fe9df646d5102562c508d8753
+  packageManager: pnpm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: null
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 108
+  scans:
+    osv:
+      ran: true
+      vulns: 20
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 9
+      note: 107 hallazgos totales, 9 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 20 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 107 hallazgos totales, 9 ERROR fuera de tests · vía docker
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    install: ok · build: sin script build · test: no ejecutado
+    no sube a T2: no compila; 9 hallazgos Semgrep (ERROR)
 score: 80
 scoreBreakdown:
   stars: 20.6

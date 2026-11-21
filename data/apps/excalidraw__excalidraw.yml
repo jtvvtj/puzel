@@ -62,7 +62,39 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T21:25:11.570Z
+  sha: 82d5847e57dcb6fb5982833ea9ec2137fe0b2bd5
+  packageManager: yarn
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: true
+  composeOk: null
+  testOk: true
+  composeHealthy: null
+  durationSec: 337
+  scans:
+    osv:
+      ran: true
+      vulns: 518
+      note: 20 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 5
+      note: 43 hallazgos totales, 5 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 518 vulnerabilidades (20 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 43 hallazgos totales, 5 ERROR fuera de tests · vía docker
+    sandbox docker (node:24-bookworm-slim), gestor yarn, timeout 900s
+    install: ok · build: ok · test: ok
+    no sube a T2: 20 vulnerabilidades críticas; 5 hallazgos Semgrep (ERROR)
 score: 73
 scoreBreakdown:
   stars: 25
