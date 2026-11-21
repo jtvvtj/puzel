@@ -81,7 +81,66 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T21:26:29.751Z
+  sha: 290383d7f92fa8995ea2adbd12442220b3b9b525
+  packageManager: pnpm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 75
+  scans:
+    osv:
+      ran: true
+      vulns: 4
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 3
+      note: 96 hallazgos totales, 3 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 4 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 96 hallazgos totales, 3 ERROR fuera de tests · vía docker
+    copiado .env.example → .env (valores de ejemplo)
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+    + react-doctor 0.9.22
+    + turbo 2.10.11
+
+    . prepare$ husky
+    . prepare: HUSKY=0 skip install
+    . prepare: Done
+    Done in 10.5s using pnpm v11.10.0
+    ::install-ok
+
+       • Packages in scope: @plane/blocks, @plane/codemods, @plane/constants, @plane/decorators, @plane/editor, @plane/hooks, @plane/i18n, @plane/logger, @plane/services, @plane/shared-state, @plane/tailwind-config, @plane/types, @plane/typescript-config, @plane/utils, admin, live, space, web
+       • Running build in 18 packages
+       • Remote caching disabled
+
+    [ELIFECYCLE] Command failed with exit code 1.
+    ::build-fail
+    $ turbo run build
+
+    Attention:
+    Turborepo now collects completely anonymous telemetry regarding usage.
+    This information is used to shape the Turborepo roadmap and prioritize features.
+    You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+    https://turborepo.dev/docs/telemetry
+
+      x Unable to find package manager binary: cannot find binary path
+      `-> cannot find binary path
+    no sube a T2: no compila; 3 hallazgos Semgrep (ERROR)
 score: 80
 scoreBreakdown:
   stars: 25

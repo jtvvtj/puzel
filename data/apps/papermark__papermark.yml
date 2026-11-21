@@ -68,7 +68,66 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-11-21T21:40:36.502Z
+  sha: ed19717ec02a1ac79aecf5569159aa9d2d869312
+  packageManager: npm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 190
+  scans:
+    osv:
+      ran: true
+      vulns: 424
+      note: 14 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 2
+      note: 23 hallazgos totales, 2 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 424 vulnerabilidades (14 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 23 hallazgos totales, 2 ERROR fuera de tests · vía docker
+    copiado .env.example → .env (valores de ejemplo)
+    sandbox docker (node:24-bookworm-slim), gestor npm, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+
+    Import trace for requested module:
+    ./pages/datarooms/[id]/document/[documentId].tsx
+
+    ./components/layouts/mobile-dataroom-more-menu.tsx
+    Module not found: Can't resolve '@/ee/features/request-lists/lib/use-request-list-feature'
+
+    https://nextjs.org/docs/messages/module-not-found
+
+    Import trace for requested module:
+    ./components/layouts/mobile-bottom-nav.tsx
+    ./components/layouts/app.tsx
+    ./pages/account/general.tsx
+
+    ./components/layouts/mobile-header.tsx
+    Module not found: Can't resolve '@/ee/features/partners/lib/referrals'
+
+    https://nextjs.org/docs/messages/module-not-found
+
+    Import trace for requested module:
+    ./components/layouts/app.tsx
+    ./pages/account/general.tsx
+
+
+    > Build failed because of webpack errors
+    no sube a T2: no compila; 14 vulnerabilidades críticas; 2 hallazgos Semgrep (ERROR)
 score: 57
 scoreBreakdown:
   stars: 18.9
