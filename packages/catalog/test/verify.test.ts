@@ -14,6 +14,7 @@ import {
   parseSemgrep,
   parseStages,
   pickRotation,
+  langPlan,
   pinnedPmVersion,
   semgrepHash,
   verifyTarget,
@@ -153,6 +154,15 @@ describe('docker compose', () => {
     expect(r).toHaveLength(3)
     expect(r.join()).toContain('docker.sock')
     expect(composeRisks('basura')).toEqual(['config ilegible'])
+  })
+  it('un bind dentro del clon no es riesgo; un symlink o ../ que sale del clon sí', () => {
+    const bind = (source: string) => JSON.stringify({ services: { app: { volumes: [{ type: 'bind', source }] } } })
+    const links: Record<string, string> = { '/home/u/tgh/vendor-apps/a/evil': '/etc' }
+    const clone = { dir: '/home/u/tgh/vendor-apps/a', realPath: (p: string) => links[p] ?? null }
+    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/uploads'), clone)).toEqual([])
+    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/evil'), clone)).toHaveLength(1)
+    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/../b'), clone)).toHaveLength(1)
+    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/uploads'))).toHaveLength(1)
   })
   it('health check: todos running y healthy', () => {
     expect(composeAllHealthy('[{"Service":"db","State":"running","Health":"healthy"},{"Service":"web","State":"running","Health":""}]').healthy).toBe(true)
@@ -297,8 +307,8 @@ describe('verifyTarget (entorno simulado)', () => {
     expect(v.composeHealthy).toBe(false)
     expect(calls.some((c) => c.args.includes('up'))).toBe(false)
   })
-  it('sin package.json ni compose: estrategia none', () => {
-    const { env } = mockEnv({ files: ['main.go', 'go.mod'], pkg: null })
+  it('sin package.json, compose, go.mod ni .sln: estrategia none', () => {
+    const { env } = mockEnv({ files: ['main.rs', 'README.md'], pkg: null })
     expect(verifyTarget(target, DEFAULT_VERIFY_OPTS, env)).toMatchObject({ strategy: 'none', packageManager: 'none', tier: 'T1' })
   })
 })
@@ -366,5 +376,41 @@ describe('gestor de paquetes en el sandbox', () => {
     expect(s).toContain('corepack enable --install-directory "$HOME/bin" pnpm yarn')
     expect(s).toContain('corepack prepare pnpm@12.3.4 --activate')
     expect(s.indexOf('corepack enable')).toBeLessThan(s.indexOf('install --frozen-lockfile'))
+  })
+})
+
+describe('estrategias go y dotnet', () => {
+  it('go: imagen según go.mod y etapas marcadas', () => {
+    const p = langPlan(['go.mod', 'main.go'], (f) => (f === 'go.mod' ? 'module x\n\ngo 1.26.1\n' : null), true)
+    expect(p?.lang).toBe('go')
+    expect(p?.image).toBe('golang:1.26-bookworm')
+    expect(p?.script).toContain('go build ./...')
+    expect(p?.script).toContain('::test-ok')
+  })
+  it('dotnet: SDK de global.json y la solución de la raíz', () => {
+    const p = langPlan(['global.json', 'Jellyfin.sln'], (f) => (f === 'global.json' ? '{"sdk":{"version":"10.0.0"}}' : null), false)
+    expect(p?.image).toBe('mcr.microsoft.com/dotnet/sdk:10.0')
+    expect(p?.script).toContain('dotnet build "Jellyfin.sln" -c Release')
+    expect(p?.script).not.toContain('dotnet test')
+  })
+  it('sin go.mod ni .sln no hay plan', () => {
+    expect(langPlan(['README.md'], () => null, true)).toBeNull()
+  })
+  it('verifyTarget usa la imagen del SDK y la borra si la bajó', () => {
+    const exec: ExecFn = (cmd, args) => {
+      if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+      if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+      if (args[0] === 'info') return { status: 0, out: '27', timedOut: false }
+      if (args[0] === 'image' && args[1] === 'inspect') return { status: 1, out: '', timedOut: false }
+      if (args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+      return { status: 0, out: '', timedOut: false }
+    }
+    const m = mockEnv({ files: ['go.mod'], pkg: null, exec })
+    m.env.readText = (p) => (p.endsWith('go.mod') ? 'module x\ngo 1.27.2\n' : null)
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, m.env)
+    expect(v.strategy).toBe('go')
+    expect(v.buildOk).toBe(true)
+    expect(m.calls.find((c) => c.args[0] === 'run')?.args).toContain('golang:1.27-bookworm')
+    expect(m.calls.some((c) => c.args[0] === 'image' && c.args[1] === 'rm' && c.args[2] === 'golang:1.27-bookworm')).toBe(true)
   })
 })

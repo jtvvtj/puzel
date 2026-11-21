@@ -3,7 +3,7 @@
  * la lógica se testee con mocks sin tocar el sistema.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, readdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { cloneAt, type CloneOpts } from './clone'
 import type { ExecFn, VerifyEnv } from './verify'
 
@@ -34,6 +34,13 @@ export function realVerifyEnv(cloneOpts: CloneOpts = {}, log: (m: string) => voi
     which: (bin) => /^[a-z0-9._-]+$/i.test(bin) && spawnSync('sh', ['-c', `command -v ${bin}`], { stdio: 'ignore' }).status === 0,
     listDir: (dir) => readdirSync(dir),
     readText: (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null),
+    realPath: (p) => {
+      try {
+        return realpathSync(p)
+      } catch {
+        return null
+      }
+    },
     exists: existsSync,
     copyFile: copyFileSync,
     clone: (t) => cloneAt(t, { log, ...cloneOpts }),
