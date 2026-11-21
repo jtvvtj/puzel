@@ -164,3 +164,26 @@ usememos__memos:
   reason: Usuarios de ejemplo de store/seed, que solo se cargan con el modo demo (instanceProfile.Demo en cmd/memos/main.go);
     una instalación normal no los crea.
   reviewedAt: 2026-11-21
+
+miniflux__v2:
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: internal/storage/user.go
+  hash: a09fb4e382794b21
+  verdict: falso-positivo
+  reason: Hash bcrypt ficticio que se compara cuando el usuario no existe (user.go:679) para que un login fallido
+    tarde lo mismo que uno real y no se pueda enumerar usuarios por tiempo. No es una contraseña real.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: packaging/debian/Dockerfile
+  hash: f2fdd70b0d1c54f5
+  verdict: falso-positivo
+  reason: Contenedor efímero que solo construye el paquete .deb (build.sh); no es la imagen con la que corre la
+    app.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: packaging/docker/distroless/Dockerfile
+  hash: 105dca02d048f2ff
+  verdict: falso-positivo
+  reason: La imagen final es gcr.io/distroless/base-debian13:nonroot, cuyo usuario por defecto ya es nonroot; no
+    hace falta USER.
+  reviewedAt: 2026-11-21
