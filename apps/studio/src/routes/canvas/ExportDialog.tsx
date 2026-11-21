@@ -3,7 +3,7 @@
  * proyecto existente), comandos (instalar dependencias / `npx shadcn add`) y licencias.
  */
 import { useState } from 'react'
-import { Check, Copy, Download, FileCode2, FolderArchive, Scale, Terminal } from 'lucide-react'
+import { Check, Copy, Download, FileCode2, FolderArchive, Scale, Terminal } from '@/components/icons'
 import { codeOnlyFiles, zipFiles, type ExportResult } from '@tgh/exporter'
 import { isRestricted } from '@tgh/exporter/registry-node'
 import { downloadBlob, downloadZip } from '@/lib/canvas/export'

@@ -5,7 +5,7 @@
  */
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, Outlet } from '@tanstack/react-router'
-import { BookOpen, Boxes, LayoutTemplate, Library, Moon, Search, Sun } from 'lucide-react'
+import { BookOpen, Boxes, LayoutTemplate, Library, Moon, Search, Sun } from '@/components/icons'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { Kbd, Toaster, modKey } from './ui'

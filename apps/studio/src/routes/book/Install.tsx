@@ -7,7 +7,7 @@
  */
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { FileCode2, Package, Puzzle, Terminal, Wand2 } from 'lucide-react'
+import { FileCode2, Package, Puzzle, Terminal, Wand2 } from '@/components/icons'
 import type { ManifestEntry } from '@tgh/registry/schema'
 import { indexById as itemsById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'

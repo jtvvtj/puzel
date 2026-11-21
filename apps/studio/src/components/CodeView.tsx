@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, Copy, Download, FileCode2 } from 'lucide-react'
+import { Check, Copy, Download, FileCode2 } from '@/components/icons'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 

@@ -1,7 +1,7 @@
 /**
  * Tarjeta de repo (altura fija para la grilla virtualizada) + insignias compartidas con el detalle.
  */
-import { GitFork, ShieldCheck, Sparkles, Star, Funnel, Clock } from 'lucide-react'
+import { GitFork, ShieldCheck, Sparkles, Star, Funnel, Clock } from '@/components/icons'
 import type { IndexRow, Tier } from '../../../../../packages/catalog/src/index-format'
 import { cn } from '@/lib/cn'
 import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc } from './catalog'

@@ -13,23 +13,7 @@ import './canvas.css'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createUsePuck, Drawer, Puck, type Data, type Overrides } from '@puckeditor/core'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import {
-  ChevronDown,
-  Code2,
-  Download,
-  FileJson,
-  FilePlus2,
-  FolderOpen,
-  LayoutDashboard,
-  LayoutTemplate,
-  LogIn,
-  Monitor,
-  Search,
-  Smartphone,
-  Tablet,
-  Trash2,
-  Upload,
-} from 'lucide-react'
+import { ChevronDown, Code2, Download, FileJson, FilePlus2, FolderOpen, LayoutDashboard, LayoutTemplate, LogIn, Monitor, Search, Smartphone, Tablet, Trash2, Upload } from '@/components/icons'
 import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@tgh/exporter'
 import frameCss from '@/lib/canvas/frame.css?inline'
 // Tailwind en el navegador (solo dentro del iframe del canvas): genera las clases escritas a mano que no están en el CSS compilado

@@ -2,7 +2,7 @@
  * Detalle de un repo del catálogo (drawer lateral): enlaces saneados, métricas, desglose
  * del score, señales de seguridad, verificación y comando `pnpm apps:clone <id>`.
  */
-import { Check, Copy, ExternalLink, GitFork, Globe, FolderGit2, ShieldExclamationPoint, ShieldCheck, Star } from 'lucide-react'
+import { Check, Copy, ExternalLink, GitFork, Globe, FolderGit2, ShieldExclamationPoint, ShieldCheck, Star } from '@/components/icons'
 import { useState, type ReactNode } from 'react'
 import type { IndexRow } from '../../../../../packages/catalog/src/index-format'
 import { btn, Button, Dialog, toast } from '@/components/ui'

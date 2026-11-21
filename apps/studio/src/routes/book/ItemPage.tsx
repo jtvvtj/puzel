@@ -1,26 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
-import {
-  AlertTriangle,
-  BookmarkPlus,
-  ChevronLeft,
-  ChevronRight,
-  Code2,
-  ExternalLink,
-  Eye,
-  FlaskConical,
-  Heart,
-  LayoutTemplate,
-  Loader2,
-  Maximize2,
-  Monitor,
-  Moon,
-  RotateCcw,
-  Smartphone,
-  Sun,
-  SunMoon,
-  Tablet,
-} from 'lucide-react'
+import { AlertTriangle, BookmarkPlus, ChevronLeft, ChevronRight, Code2, ExternalLink, Eye, FlaskConical, Heart, LayoutTemplate, Loader2, Maximize2, Monitor, Moon, RotateCcw, Smartphone, Sun, SunMoon, Tablet } from '@/components/icons'
 import type { ManifestEntry, ManifestIndexEntry } from '@tgh/registry/schema'
 import { indexById, librariesById } from '@/lib/registry-index'
 import { initialProps, loadSource, useItem } from '@/lib/registry-detail'

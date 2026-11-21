@@ -1,25 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import {
-  TriangleExclamationPoint,
-  ArrowUpRight,
-  BadgeCheck,
-  BookOpen,
-  Boxes,
-  Clapperboard,
-  Frame,
-  GraduationCap,
-  Image,
-  Info,
-  LayoutTemplate,
-  ListTree,
-  Palette,
-  Scale,
-  Search,
-  Shapes,
-  Type,
-  X,
-} from 'lucide-react'
+import { TriangleExclamationPoint, ArrowUpRight, BadgeCheck, BookOpen, Boxes, Clapperboard, Frame, GraduationCap, Image, Info, LayoutTemplate, ListTree, Palette, Scale, Search, Shapes, Type, X } from '@/components/icons'
 import { items, index as manifest } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import {
