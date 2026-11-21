@@ -42,7 +42,7 @@ function toRow(e: AppEntry): IndexRow {
           at: e.verify.at.slice(0, 10),
           pm: e.verify.packageManager,
           sha: e.verify.sha.slice(0, 10),
-          ...(e.verify.observations?.length ? { ob: e.verify.observations.map((o) => ({ k: o.kind, r: o.ref, d: o.detail })) } : {}),
+          ...(e.verify.observations?.length ? { ob: groupObservations(e.verify.observations) } : {}),
         }
       : null,
     sha: e.metrics.headSha?.slice(0, 10) ?? null,
@@ -139,3 +139,15 @@ function main() {
 }
 
 main()
+
+/** Observaciones con la misma explicación se muestran una sola vez, con todas sus referencias. */
+function groupObservations(obs: { kind: 'semgrep' | 'osv'; ref: string; detail: string }[]) {
+  const groups = new Map<string, { k: 'semgrep' | 'osv'; refs: string[]; d: string }>()
+  for (const o of obs) {
+    const key = `${o.kind}\u0000${o.detail}`
+    const g = groups.get(key) ?? { k: o.kind, refs: [], d: o.detail }
+    g.refs.push(o.ref)
+    groups.set(key, g)
+  }
+  return [...groups.values()].map((g) => ({ k: g.k, r: g.refs.length > 3 ? `${g.refs.slice(0, 3).join(' · ')} (+${g.refs.length - 3})` : g.refs.join(' · '), d: g.d }))
+}

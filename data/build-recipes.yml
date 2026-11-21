@@ -10,11 +10,14 @@ umami-software__umami:
     DATABASE_URL: postgresql://placeholder:placeholder@localhost:5432/placeholder
 
 openstatushq__openstatus:
-  command: pnpm turbo run build --filter='!@openstatus/proto'
+  command: >-
+    (cd packages/proto && npm pkg set scripts.build="echo 'proto: gen/ ya commiteado'")
+    && pnpm turbo run build
   timeout: 1800
   reason: >-
-    El build de @openstatus/proto es `buf generate`, que necesita el CLI externo buf; el código que genera ya está
-    commiteado en packages/proto/gen, así que se compila todo el monorepo menos ese paso de generación.
+    El build de @openstatus/proto es `buf generate`, que necesita el CLI externo buf. El código que genera ya está
+    commiteado en packages/proto/gen, así que en el clon temporal ese paso se reemplaza por un no-op y se compila
+    el resto del monorepo con turbo (excluirlo con --filter no basta: turbo lo corre como dependencia).
 
 hoppscotch__hoppscotch:
   command: >-

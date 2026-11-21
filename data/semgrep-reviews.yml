@@ -41,3 +41,82 @@ umami-software__umami:
     reason: >-
       Descifra el secreto TOTP guardado por el propio servidor en su base de datos; el tag no lo controla el usuario.
     reviewedAt: '2026-11-21'
+
+hoppscotch__hoppscotch:
+- rule: javascript.lang.security.detect-child-process.detect-child-process
+  path: aio_run.mjs
+  hash: 01c343d24bfafe2b
+  verdict: falso-positivo
+  reason: spawn() de comandos fijos del propio runner (caddy, node /dist/backend…, webapp-server) con argumentos
+    constantes o de configuración del operador; no recibe datos de usuarios.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: packages/hoppscotch-backend/Dockerfile
+  hash: 8685737fd33b125c
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: packages/hoppscotch-backend/Dockerfile
+  hash: 873a4ac92b1f0725
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
+- rule: javascript.lang.security.detect-child-process.detect-child-process
+  path: packages/hoppscotch-backend/prod_run.mjs
+  hash: 5f713d5dd85a4b8d
+  verdict: falso-positivo
+  reason: spawn() de comandos fijos del propio runner (caddy, node /dist/backend…, webapp-server) con argumentos
+    constantes o de configuración del operador; no recibe datos de usuarios.
+  reviewedAt: 2026-11-21
+- rule: javascript.lang.security.detect-child-process.detect-child-process
+  path: packages/hoppscotch-sh-admin/prod_run.mjs
+  hash: ff1d32acfa4f6b68
+  verdict: falso-positivo
+  reason: spawn() de comandos fijos del propio runner (caddy, node /dist/backend…, webapp-server) con argumentos
+    constantes o de configuración del operador; no recibe datos de usuarios.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: prod.Dockerfile
+  hash: 6f8eefab73fa4e8a
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: prod.Dockerfile
+  hash: b4e85509fe21b18b
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: prod.Dockerfile
+  hash: 7b85d39b8e0dd262
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
+  path: prod.Dockerfile
+  hash: 172b7a90a758b5e5
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
+- rule: dockerfile.security.missing-user.missing-user
+  path: prod.Dockerfile
+  hash: e015f3a21e5dcc14
+  verdict: real
+  reason: 'El Dockerfile no declara USER: el proceso principal corre como root en el contenedor.'
+  detail: La imagen Docker oficial corre como root dentro del contenedor (sin USER). Riesgo bajo; al desplegarla,
+    conviene fijar `user:` no root en el compose o usar Docker rootless.
+  reviewedAt: 2026-11-21
