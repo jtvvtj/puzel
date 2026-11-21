@@ -6,7 +6,7 @@ Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **españ
 - `apps/studio` — App (Vite 8 + React 19 + Tailwind v4 + TanStack Router). Rutas: `/book`, `/book/$lib/$name`, `/canvas`, `/apps`, `/resources`.
   - `preview.html` + `src/preview/main.tsx` — runtime que renderiza UN componente por iframe (aislamiento CSS). Protocolo en `src/preview/protocol.ts`.
   - `src/lib/registry-index.ts` (índice liviano del libro) · `registry-detail.ts` (`getItem/useItem`, `loadComponent/loadDemo/loadSource` por librería) · `registry-full.ts` (manifest completo, solo canvas/export).
-  - `scripts/smoke.ts` — Playwright: monta cada componente, captura `public/thumbs/<lib>/<name>.png`, marca `status`.
+  - `scripts/smoke.ts` — Playwright: monta cada componente, captura `public/thumbs/<lib>/<name>.webp`, marca `status`.
 - `packages/registry` — los componentes.
   - `items/<library>/library.json` + `items/<library>/LICENSE` (texto de licencia original, obligatorio).
   - `items/<library>/<name>/item.json` (schema: `src/schema.ts`) + archivos del componente + `demo.tsx` opcional + `theme.css` (Tailwind v4: @theme/@keyframes) opcional + `styles.css` (CSS crudo aislado, campo `css`) opcional.
