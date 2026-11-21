@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Card, CardContent, CardFooter } from '@reg/watermelon/card/card';
-import { GithubIcon } from 'lucide-react';
+import { FaGithub as GithubIcon } from 'react-icons/fa6';
 
 const Bento6 = () => {
   return (
