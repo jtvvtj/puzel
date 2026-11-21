@@ -2,7 +2,7 @@
 import { useCallback, useState } from 'react'
 import { exportProject, generatePage, zipFiles, type ExportResult, type PuckData } from '@tgh/exporter'
 import themeCss from '@/styles/theme.css?raw'
-import { loadSource, manifest } from '@/lib/registry'
+import { loadSource, manifest } from '@/lib/registry-full'
 
 const libSources = import.meta.glob<string>('../../../../../packages/registry/lib/*', { query: '?raw', import: 'default' })
 const licenses = import.meta.glob<string>('../../../../../packages/registry/items/*/LICENSE', { query: '?raw', import: 'default' })

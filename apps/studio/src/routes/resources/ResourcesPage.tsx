@@ -20,7 +20,7 @@ import {
   Type,
   X,
 } from 'lucide-react'
-import { items, manifest } from '@/lib/registry'
+import { items, index as manifest } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import {
   CATEGORIES,

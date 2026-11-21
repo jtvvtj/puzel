@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { ChevronDown, Copy, Download, ExternalLink, FileText, GitBranch, Heart, LayoutTemplate, MoreHorizontal, Pencil, Scale, Trash2 } from 'lucide-react'
-import type { LibraryInfo, ManifestEntry } from '@tgh/registry/schema'
+import type { LibraryInfo, ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { canvasAddParam, clearFavorites, deleteCollection, downloadText, serializeList, slugify, updateCollection, type ExportFormat, type ItemCollection } from '@/lib/collections'
 import { LicenseBadge, LICENSE_INFO } from '@/components/LicenseBadge'
 import { Button, Dialog, MenuItem, Popover, btn, toast } from '@/components/ui'

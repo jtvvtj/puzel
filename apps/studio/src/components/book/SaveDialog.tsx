@@ -5,7 +5,7 @@
 import { useState } from 'react'
 import { Check, FolderPlus, Heart, Plus } from 'lucide-react'
 import { createCollection, toggleFavorite, toggleInCollection, useCollections, useFavorites, updateCollection } from '@/lib/collections'
-import { itemsById } from '@/lib/registry'
+import { indexById as itemsById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import { Button, Dialog, toast } from '../ui'
 import { closeSaveDialog, useSave } from './overlays'

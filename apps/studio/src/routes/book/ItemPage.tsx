@@ -21,8 +21,9 @@ import {
   SunMoon,
   Tablet,
 } from 'lucide-react'
-import type { ManifestEntry } from '@tgh/registry/schema'
-import { itemsById, librariesById, initialProps, loadSource } from '@/lib/registry'
+import type { ManifestEntry, ManifestIndexEntry } from '@tgh/registry/schema'
+import { indexById, librariesById } from '@/lib/registry-index'
+import { initialProps, loadSource, useItem } from '@/lib/registry-detail'
 import { toggleFavorite, useIsFavorite } from '@/lib/collections'
 import { useTheme } from '@/lib/theme'
 import { previewUrl } from '@/preview/protocol'
@@ -51,10 +52,24 @@ type Tab = 'preview' | 'code' | 'playground'
 
 export function ItemPage() {
   const { lib, name } = useParams({ from: '/book/$lib/$name' })
-  const item = itemsById.get(`${lib}/${name}`)
-  if (!item) return <NotFound id={`${lib}/${name}`} />
+  const id = `${lib}/${name}`
+  const entry = indexById.get(id)
+  const detail = useItem(id)
+  if (!entry || detail.status === 'missing') return <NotFound id={id} />
+  // el detalle (props, archivos, preview) llega con la librería; mientras tanto, el título del índice
+  if (detail.status === 'loading') return <ItemLoading entry={entry} />
   // key: reinicia todo el estado al navegar entre componentes
-  return <ItemView key={item.id} item={item} />
+  return <ItemView key={detail.item.id} item={detail.item} />
+}
+
+function ItemLoading({ entry }: { entry: ManifestIndexEntry }) {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 py-6" aria-busy="true">
+      <h1 className="text-2xl font-semibold tracking-tight">{entry.title}</h1>
+      <p className="mt-1 text-muted-foreground">{entry.description}</p>
+      <div className="mt-6 h-[420px] animate-pulse rounded-2xl border bg-muted/40" role="status" aria-label="Cargando componente" />
+    </div>
+  )
 }
 
 function ItemView({ item }: { item: ManifestEntry }) {
@@ -80,7 +95,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
     () => [...item.files, ...(item.demo ? [item.demo] : []), ...(item.css ? [item.css] : []), ...(item.tailwindCss ? [item.tailwindCss] : [])],
     [item],
   )
-  const related = useMemo(() => relatedItems(item, 8), [item])
+  const related = useMemo(() => relatedItems(indexById.get(item.id)!, 8), [item])
   const hasProps = Object.keys(item.props).length > 0
 
   useEffect(() => {
@@ -185,10 +200,10 @@ function ItemView({ item }: { item: ManifestEntry }) {
               }}
             >
               <Heart className={cn(fav && 'fill-rose-500 text-rose-500')} />
-              <span className="hidden sm:inline">{fav ? 'En favoritos' : 'Favorito'}</span>
+              <span className="sr-only sm:not-sr-only">{fav ? 'En favoritos' : 'Favorito'}</span>
             </Button>
             <Button size="md" onClick={() => openSaveDialog([item.id])}>
-              <BookmarkPlus /> <span className="hidden sm:inline">Guardar</span>
+              <BookmarkPlus /> <span className="sr-only sm:not-sr-only">Guardar</span>
             </Button>
             <Link to="/canvas" search={{ add: item.id }} className={btn({ variant: 'primary', size: 'md' })}>
               <LayoutTemplate /> Abrir en canvas
@@ -534,7 +549,7 @@ function Segmented<T extends string>({
   )
 }
 
-function NavLink({ to, dir }: { to?: ManifestEntry; dir: 'prev' | 'next' }) {
+function NavLink({ to, dir }: { to?: ManifestIndexEntry; dir: 'prev' | 'next' }) {
   const label = dir === 'prev' ? 'Anterior' : 'Siguiente'
   if (!to)
     return (
@@ -549,7 +564,7 @@ function NavLink({ to, dir }: { to?: ManifestEntry; dir: 'prev' | 'next' }) {
   )
 }
 
-function PagerCard({ item, dir }: { item: ManifestEntry; dir: 'prev' | 'next' }) {
+function PagerCard({ item, dir }: { item: ManifestIndexEntry; dir: 'prev' | 'next' }) {
   return (
     <Link
       to="/book/$lib/$name"
