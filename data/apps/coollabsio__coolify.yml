@@ -80,7 +80,39 @@ security:
     date: 2026-11-14
 ci:
   state: none
-verify: null
+verify:
+  at: 2026-11-21T22:28:10.903Z
+  sha: 93c7e53e9f07bfdb1c776899cb2e559e5a49aa34
+  packageManager: bun
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: true
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 244
+  scans:
+    osv:
+      ran: true
+      vulns: 9
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 111
+      note: 239 hallazgos totales, 111 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 9 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 239 hallazgos totales, 111 ERROR fuera de tests · vía docker
+    sandbox docker (node:24-bookworm-slim), gestor bun, timeout 900s
+    install: ok · build: ok · test: no ejecutado
+    no sube a T2: 111 hallazgos Semgrep (ERROR)
 score: 75
 scoreBreakdown:
   stars: 25
