@@ -36,7 +36,15 @@ function toRow(e: AppEntry): IndexRow {
     top: e.top ? 1 : 0,
     ci: e.ci.state,
     sec: { pol: e.security.securityPolicy ? 1 : 0, bot: e.security.dependencyBot, ssf: e.security.scorecard, ...(e.security.osv ? { osv: [e.security.osv.critical, e.security.osv.high] as [number, number] } : {}) },
-    v: e.verify ? { ok: e.verify.tier === 'T2', at: e.verify.at.slice(0, 10), pm: e.verify.packageManager, sha: e.verify.sha.slice(0, 10) } : null,
+    v: e.verify
+      ? {
+          ok: e.verify.tier === 'T2',
+          at: e.verify.at.slice(0, 10),
+          pm: e.verify.packageManager,
+          sha: e.verify.sha.slice(0, 10),
+          ...(e.verify.observations?.length ? { ob: e.verify.observations.map((o) => ({ k: o.kind, r: o.ref, d: o.detail })) } : {}),
+        }
+      : null,
     sha: e.metrics.headSha?.slice(0, 10) ?? null,
     src: e.sources,
     sb: SCORE_KEYS.map((k) => e.scoreBreakdown[k] ?? 0),
