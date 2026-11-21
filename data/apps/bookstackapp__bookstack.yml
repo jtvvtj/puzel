@@ -62,7 +62,46 @@ security:
     date: 2026-11-14
 ci:
   state: none
-verify: null
+verify:
+  at: 2026-11-21T22:31:51.635Z
+  sha: 0b6b667e0d84ebb3406de6de9fadbf4230c29c0b
+  packageManager: npm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: true
+  composeOk: null
+  testOk: true
+  composeHealthy: null
+  durationSec: 33
+  scans:
+    osv:
+      ran: true
+      vulns: 5
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 0
+      reviewed: 1
+      errors:
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: app/Access/LoginService.php
+          line: 185
+          hash: 2b6cb97b7fb09e65
+          reviewed: true
+      note: 32 hallazgos totales, 1 ERROR fuera de tests (1 revisados a mano como falsos positivos) · vía docker
+  tier: T2
+  log: |-
+    osv: 5 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 32 hallazgos totales, 1 ERROR fuera de tests (1 revisados a mano como falsos positivos) · vía docker
+    copiado .env.example → .env (valores de ejemplo)
+    sandbox docker (node:24-bookworm-slim), gestor npm, timeout 900s
+    install: ok · build: ok · test: ok
 score: 66
 scoreBreakdown:
   stars: 21.5
@@ -75,6 +114,6 @@ scoreBreakdown:
   securityPolicy: 0
   dependencyBot: 0
   vulns: -0
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:22:41.916Z
