@@ -25,6 +25,8 @@ export interface BatchOpts {
   maxSizeMb?: number
   /** Conservar los clones al terminar (por defecto se borran). */
   keep?: boolean
+  /** Máximo de apps intentadas (verificadas o con error); las saltadas por tamaño no cuentan. */
+  limit?: number
 }
 
 export type BatchOutcome =
@@ -42,7 +44,9 @@ const gib = (b: number) => (b / 1024 ** 3).toFixed(2)
 
 export async function runVerifyBatch(ids: string[], opts: BatchOpts, d: BatchDeps): Promise<BatchSummary> {
   const outcomes: BatchOutcome[] = []
+  let attempted = 0
   for (const id of ids) {
+    if (opts.limit != null && attempted >= opts.limit) break
     const free = d.freeBytes()
     if (free != null && free < opts.minFreeBytes) {
       d.log(`⏹ disco insuficiente antes de ${id}: ${gib(free)} GiB libres < ${gib(opts.minFreeBytes)} GiB; tanda detenida`)
@@ -65,6 +69,7 @@ export async function runVerifyBatch(ids: string[], opts: BatchOpts, d: BatchDep
       }
     }
     d.log(`▶ verify ${id}`)
+    attempted++
     try {
       const result = d.verify(t)
       d.persist(t, result)
