@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @tgh/registry notices -->
 
-Este repositorio incluye código de **48 librerías de terceros** (9.634 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **48 librerías de terceros** (9.642 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
@@ -33,7 +33,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [gluestack-ui](#gluestack-ui) | 44 | MIT | Permisiva | <https://github.com/gluestack/gluestack-ui> |
 | [HextaUI](#hextaui) | 253 | MIT | Permisiva | <https://github.com/preetsuthar17/hextaui> |
 | [HyperUI](#hyperui) | 289 | MIT | Permisiva | <https://github.com/markmead/hyperui> |
-| [Kibo UI](#kibo-ui) | 88 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
+| [Kibo UI](#kibo-ui) | 89 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
 | [Kokonut UI](#kokonut-ui) | 116 | MIT | Permisiva | <https://github.com/kokonut-labs/kokonutui> |
 | [Lucide Animated](#lucide-animated) | 469 | MIT | Permisiva | <https://github.com/pqoqubbw/icons> |
 | [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
@@ -60,7 +60,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [UI TripleD](#ui-tripled) | 153 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
 | [Uiverse](#uiverse) | 1310 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
 | [Vanta.js](#vantajs) | 13 | MIT | Permisiva | <https://github.com/tengbao/vanta> |
-| [Watermelon UI](#watermelon-ui) | 972 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
+| [Watermelon UI](#watermelon-ui) | 979 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
 | [Wigggle UI](#wigggle-ui) | 86 | MIT | Permisiva | <https://github.com/wigggle-ui/ui> |
 
 ## Librerías vendorizadas
@@ -791,7 +791,7 @@ SOFTWARE.
 
 ### Kibo UI
 
-- **Carpeta:** `packages/registry/items/kibo-ui/` (88 componentes)
+- **Carpeta:** `packages/registry/items/kibo-ui/` (89 componentes)
 - **Sitio:** <https://www.kibo-ui.com>
 - **Repositorio:** <https://github.com/shadcnblocks/kibo>
 - **Licencia:** MIT — Permisiva
@@ -2177,7 +2177,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Watermelon UI
 
-- **Carpeta:** `packages/registry/items/watermelon/` (972 componentes)
+- **Carpeta:** `packages/registry/items/watermelon/` (979 componentes)
 - **Sitio:** <https://ui.watermelon.sh>
 - **Repositorio:** <https://github.com/WatermelonCorp/watermelon-platform>
 - **Licencia:** MIT — Permisiva
@@ -2245,6 +2245,7 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | Paquete | Versión | Licencia | Repositorio |
 | --- | --- | --- | --- |
 | `@aliimam/icons` | 1.1.3 | MIT | — |
+| `@aliimam/logos` | 1.0.3 | MIT | — |
 | `@base-ui/react` | 1.9.0 | MIT | <https://github.com/mui/base-ui> |
 | `@dnd-kit/core` | 6.3.1 | MIT | <https://github.com/clauderic/dnd-kit> |
 | `@dnd-kit/modifiers` | 9.0.0 | MIT | <https://github.com/clauderic/dnd-kit> |
@@ -2284,6 +2285,7 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `embla-carousel-react` | 8.6.0 | MIT | <https://github.com/davidjerleke/embla-carousel> |
 | `gsap` | 3.15.1 | Standard 'no charge' license: https://gsap.com/standard-license. | <https://github.com/greensock/GSAP> |
 | `hugeicons-react` | 0.4.0 | CC0-1.0 | <ssh://git@github.com:hugeicons/hugeicons-react> |
+| `iconsax-react` | 0.0.8 | MIT | <https://github.com/rendinjast/iconsax-react> |
 | `input-otp` | 1.5.0 | MIT | <https://github.com/guilhermerodz/input-otp> |
 | `little-date` | 1.2.1 | MIT | <vercel/little-date> |
 | `lottie-react` | 3.1.2 | MIT | <https://github.com/Gamote/lottie-react> |
@@ -2292,9 +2294,12 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `marked` | 18.2.0 | MIT | <https://github.com/markedjs/marked> |
 | `matter-js` | 0.20.0 | MIT | <https://github.com/liabru/matter-js> |
 | `motion` | 14.14.0 | MIT | <https://github.com/motiondivision/motion> |
+| `nanoid` | 6.0.2 | MIT | <ai/nanoid> |
 | `next-themes` | 0.4.6 | MIT | <https://github.com/pacocoursey/next-themes> |
 | `ogl` | 1.0.11 | Unlicense | <https://gordonnl@github.com/oframe/ogl> |
+| `papaparse` | 5.7.1 | MIT | <https://github.com/mholt/PapaParse> |
 | `postprocessing` | 6.39.6 | Zlib | <https://github.com/pmndrs/postprocessing> |
+| `qrcode.react` | 4.2.0 | ISC | <https://github.com/zpao/qrcode.react> |
 | `radix-ui` | 1.8.1 | MIT | <https://github.com/radix-ui/primitives> |
 | `react` | 19.3.1 | MIT | <https://github.com/react/react> |
 | `react-aria-components` | 1.22.1 | Apache-2.0 | <https://github.com/adobe/react-spectrum> |
@@ -2318,10 +2323,12 @@ Paquetes que los componentes importan en tiempo de ejecución (`packages/registr
 | `tailwind-merge` | 3.7.0 | MIT | <https://github.com/dcastil/tailwind-merge> |
 | `tamagui` | 3.3.3 | MIT | <https://github.com/tamagui/tamagui> |
 | `three` | 0.187.0 | MIT | <https://github.com/mrdoob/three.js> |
+| `tunnel-rat` | 0.1.2 | MIT | <https://github.com/pmndrs/tunnel-rat> |
 | `tw-animate-css` | ? | desconocida (no instalada) | — |
 | `use-mask-input` | 3.14.4 | MIT | <https://github.com/eduardoborges/use-mask-input> |
 | `vanta` | 0.5.24 | MIT | <https://github.com/tengbao/vanta> |
 | `vaul` | 1.1.2 | MIT | <https://github.com/emilkowalski/vaul> |
 | `wavesurfer.js` | 8.1.0 | BSD-3-Clause | <git@github.com:katspaugh/wavesurfer.js> |
+| `write-excel-file` | 4.1.1 | MIT | <https://gitlab.com/catamphetamine/write-excel-file> |
 | `zod` | 4.6.7 | MIT | <https://github.com/colinhacks/zod> |
 | `zustand` | 5.1.0 | MIT | <https://github.com/pmndrs/zustand> |
