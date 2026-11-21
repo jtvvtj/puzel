@@ -48,6 +48,8 @@ export interface VerifyEnv {
   realPath?: (path: string) => string | null
   /** true si hay algo en la ruta sin seguir symlinks (detecta enlaces rotos). */
   lexists?: (path: string) => boolean
+  /** mkdir -p (para crear binds dentro del clon antes de `compose up`). */
+  mkdir?: (path: string) => void
   copyFile: (from: string, to: string) => void
   clone: (t: CloneTarget) => string
   uidGid: () => string
@@ -80,6 +82,10 @@ export interface VerifyOpts {
 export interface BuildRecipe {
   /** Script de package.json a usar en vez de `build` (p. ej. el que usa el Dockerfile del proyecto). */
   build?: string
+  /** Comando de build completo (shell) en vez de un script; corre en el mismo sandbox, con pnpm/yarn en el PATH. */
+  command?: string
+  /** Timeout propio (segundos) para monorepos grandes. */
+  timeout?: number
   /** Variables extra del sandbox: SOLO valores de ejemplo/placeholder, nunca secretos reales. */
   env?: Record<string, string>
   reason: string
@@ -160,7 +166,7 @@ export function pinnedPmVersion(pm: PM, pkg: { packageManager?: string; engines?
 }
 
 /** Script bash que corre dentro del sandbox. Marca cada etapa con `::<etapa>-ok|fail` para parsear. */
-export function buildScript(pm: PM, o: { hasBuild: boolean; runTests: boolean; testTimeoutSec?: number; pmVersion?: string | null; buildName?: string }): string {
+export function buildScript(pm: PM, o: { hasBuild: boolean; runTests: boolean; testTimeoutSec?: number; pmVersion?: string | null; buildName?: string; buildCommand?: string }): string {
   const lines = [
     'set -e',
     'mkdir -p "$HOME"',
@@ -169,7 +175,7 @@ export function buildScript(pm: PM, o: { hasBuild: boolean; runTests: boolean; t
     ...(o.pmVersion && (pm === 'pnpm' || pm === 'yarn') ? [`corepack prepare ${pm}@${o.pmVersion} --activate`] : []),
     `(${installCmd(pm, true)}) || (echo "::frozen-lockfile falló, reintentando sin congelar" && ${installCmd(pm, false)})`,
     'echo "::install-ok"',
-    o.hasBuild ? `if ${runScript(pm, o.buildName ?? 'build')}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi` : 'echo "::no-build-script"',
+    o.hasBuild ? `if ${o.buildCommand ?? runScript(pm, o.buildName ?? 'build')}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi` : 'echo "::no-build-script"',
   ]
   if (o.runTests) lines.push(`if timeout ${o.testTimeoutSec ?? 600} ${runScript(pm, 'test')} </dev/null; then echo "::test-ok"; else echo "::test-fail"; fi`)
   return lines.join('\n')
@@ -215,7 +221,7 @@ export function dockerRunArgs(name: string, dir: string, uidGid: string, script:
 /** Proyecto Go/.NET en la raíz → imagen oficial del SDK según la versión que declara el repo. */
 export type LangPlan = { lang: 'go' | 'dotnet'; image: string; script: string; env: Record<string, string> }
 
-export function langPlan(files: string[], readRoot: (f: string) => string | null, runTests: boolean, testTimeoutSec = 600): LangPlan | null {
+export function langPlan(files: string[], readRoot: (f: string) => string | null, runTests: boolean, testTimeoutSec = 600, buildCommand?: string): LangPlan | null {
   const test = (cmd: string) => (runTests ? [`if timeout ${testTimeoutSec} ${cmd} </dev/null; then echo "::test-ok"; else echo "::test-fail"; fi`] : [])
   if (files.includes('go.mod')) {
     const m = /^go\s+(\d+)\.(\d+)/m.exec(readRoot('go.mod') ?? '')
@@ -229,7 +235,7 @@ export function langPlan(files: string[], readRoot: (f: string) => string | null
         'set -e',
         'mkdir -p "$HOME"',
         'go mod download && echo "::install-ok"',
-        'if go build ./...; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi',
+        `if ${buildCommand ?? 'go build ./...'}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi`,
         ...test('go test -short ./...'),
       ].join('\n'),
     }
@@ -246,7 +252,7 @@ export function langPlan(files: string[], readRoot: (f: string) => string | null
         'set -e',
         'mkdir -p "$HOME"',
         `dotnet restore${target} && echo "::install-ok"`,
-        `if dotnet build${target} -c Release --no-restore; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi`,
+        `if ${buildCommand ?? `dotnet build${target} -c Release --no-restore`}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi`,
         ...test(`dotnet test${target} -c Release --no-build`),
       ].join('\n'),
     }
@@ -355,49 +361,73 @@ export function semgrepHash(fileText: string | null, start: number, end: number)
 export const COMPOSE_FILES = ['compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml']
 
 /** Configuraciones peligrosas para levantar en la máquina local: si aparecen, no se hace `up`. */
-export function composeRisks(configJson: string, clone?: { dir: string; realPath: (p: string) => string | null; lexists?: (p: string) => boolean }): string[] {
-  let cfg: { services?: Record<string, { privileged?: boolean; network_mode?: string; pid?: string; volumes?: ({ source?: string; type?: string } | string)[]; cap_add?: string[] }> }
+type CloneCtx = { dir: string; realPath: (p: string) => string | null; lexists?: (p: string) => boolean; mkdir?: (p: string) => void }
+
+export function composeRisks(configJson: string, clone?: CloneCtx): string[] {
+  type Vol = { source?: string; type?: string; read_only?: boolean } | string
+  let cfg: { services?: Record<string, { privileged?: boolean; network_mode?: string; pid?: string; volumes?: Vol[]; cap_add?: string[] }> }
   try {
     cfg = JSON.parse(configJson.slice(Math.max(0, configJson.indexOf('{'))))
   } catch {
     return ['config ilegible']
   }
   const risks: string[] = []
+  const binds: { svc: string; real: string; rw: boolean }[] = []
   for (const [name, s] of Object.entries(cfg.services ?? {})) {
     if (s.privileged) risks.push(`${name}: privileged`)
     if (s.network_mode === 'host') risks.push(`${name}: network_mode host`)
     if (s.pid === 'host') risks.push(`${name}: pid host`)
     if (s.cap_add?.some((c) => /SYS_ADMIN|ALL|NET_ADMIN|SYS_PTRACE/.test(c))) risks.push(`${name}: cap_add ${s.cap_add.join(',')}`)
     for (const v of s.volumes ?? []) {
-      const src = typeof v === 'string' ? v.split(':')[0]! : v.type === 'bind' ? (v.source ?? '') : ''
-      if (src && clone && insideClone(src, clone)) continue
-      if (/docker\.sock/.test(src)) risks.push(`${name}: monta docker.sock`)
-      else if (src === '/' || /^\/(etc|root|home|proc|sys|dev|var\/lib)(\/|$)/.test(src)) risks.push(`${name}: monta ${src} del host`)
+      const src = typeof v === 'string' ? (v.includes(':') && /^[./~]/.test(v) ? v.split(':')[0]! : '') : v.type === 'bind' ? (v.source ?? '') : ''
+      if (!src) continue
+      if (/docker\.sock/.test(src)) {
+        risks.push(`${name}: monta docker.sock`)
+        continue
+      }
+      if (clone) {
+        // falla cerrado: cualquier bind fuera del clon (incluidos /mnt/c, /opt…) es riesgo
+        const real = bindInsideClone(src, clone)
+        if (!real) risks.push(`${name}: monta ${src} fuera del clon`)
+        else binds.push({ svc: name, real, rw: typeof v === 'string' ? !/:ro(,|$)/.test(v) : !v.read_only })
+      } else if (src === '/' || /^\/(etc|root|home|proc|sys|dev|var\/lib|mnt)(\/|$)/.test(src)) risks.push(`${name}: monta ${src} del host`)
     }
   }
-  return risks
+  // un bind con escritura que contiene a otro permitiría cambiar la carpeta de abajo por un symlink antes de que arranque
+  for (const a of binds)
+    for (const b of binds)
+      if (a !== b && a.rw && (b.real === a.real ? a.svc !== b.svc : b.real.startsWith(a.real + '/')))
+        risks.push(`${a.svc}: bind con escritura ${a.real} contiene el bind de ${b.svc}`)
+  return [...new Set(risks)]
 }
 
 /**
- * Un bind dentro del propio clon (p. ej. `./uploads`) no expone el host. Falla cerrado: se resuelven symlinks, un enlace
- * roto cuenta como riesgo, y si la ruta no existe se exige que su carpeta padre real esté dentro del clon.
- * (Entre esta revisión y `compose up` no corre código del repo, así que el contenido no puede cambiar en medio.)
+ * Ruta real del bind si queda dentro del clon; si no, null (falla cerrado). Se resuelven symlinks y un enlace roto
+ * es riesgo. Si la ruta no existe, su carpeta existente más cercana debe estar dentro del clon y se crea aquí mismo
+ * (con `mkdir`) para que docker no la cree después siguiendo un symlink puesto en medio; sin `mkdir`, es riesgo.
  */
-function insideClone(src: string, clone: { dir: string; realPath: (p: string) => string | null; lexists?: (p: string) => boolean }): boolean {
+function bindInsideClone(src: string, clone: CloneCtx): string | null {
   const root = clone.realPath(clone.dir)
-  if (!root) return false
+  if (!root) return null
   const inside = (p: string) => p === root || p.startsWith(root.replace(/\/+$/, '') + '/')
-  let cur = resolve(src)
+  const abs = resolve(clone.dir, src)
+  const direct = clone.realPath(abs)
+  if (direct) return inside(direct) ? direct : null
+  let cur = abs
   for (let i = 0; i < 64; i++) {
-    const real = clone.realPath(cur)
-    if (real) return inside(real)
-    // no existe: si hay algo con lstat es un symlink roto → riesgo
-    if (clone.lexists?.(cur) !== false) return false
+    if (clone.lexists?.(cur) !== false) return null // existe sin ruta real: enlace roto
     const parent = dirname(cur)
-    if (parent === cur) return false
+    if (parent === cur) return null
+    const real = clone.realPath(parent)
+    if (real) {
+      if (!inside(real) || !clone.mkdir) return null
+      clone.mkdir(abs)
+      const made = clone.realPath(abs)
+      return made && inside(made) ? made : null
+    }
     cur = parent
   }
-  return false
+  return null
 }
 
 /** `docker compose ps --format json` → todos corriendo y (si tienen healthcheck) healthy. */
@@ -574,23 +604,24 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
       }
     }
     const buildName = opts.recipe?.build ?? 'build'
-    if (opts.recipe) note(`receta revisada: ${opts.recipe.reason}${opts.recipe.build ? ` (build: ${buildName})` : ''}`)
-    const hasBuild = !!pkg.scripts?.[buildName]
+    if (opts.recipe) note(`receta revisada: ${opts.recipe.reason}${opts.recipe.command ? ` (build: ${opts.recipe.command})` : opts.recipe.build ? ` (build: ${buildName})` : ''}`)
+    const hasBuild = !!opts.recipe?.command || !!pkg.scripts?.[buildName]
     const runTests = opts.runTests && hasRealTest(pkg.scripts)
     const pmVersion = pinnedPmVersion(pm, pkg)
     if (pmVersion) note(`${pm} fijado a ${pmVersion} (engines del package.json)`)
-    const script = buildScript(pm, { hasBuild, runTests, pmVersion, buildName })
+    const script = buildScript(pm, { hasBuild, runTests, pmVersion, buildName, buildCommand: opts.recipe?.command })
+    const timeout = opts.recipe?.timeout ?? opts.timeout
     let res: ExecResult
     if (useDocker) {
-      note(`sandbox docker (${NODE_IMAGE}), gestor ${pm}, timeout ${opts.timeout}s`)
-      res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), script, { env: opts.recipe?.env }), { timeoutSec: opts.timeout, env: hostEnv(env) })
+      note(`sandbox docker (${NODE_IMAGE}), gestor ${pm}, timeout ${timeout}s`)
+      res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), script, { env: opts.recipe?.env }), { timeoutSec: timeout, env: hostEnv(env) })
       if (res.timedOut) env.exec('docker', ['rm', '-f', name], { timeoutSec: 60, env: hostEnv(env) })
     } else {
       note(`sandbox host (env vacío, --ignore-scripts), gestor ${pm}`)
-      res = env.exec('bash', ['-c', hostifyScript(script)], { cwd: dir, timeoutSec: opts.timeout, env: { PATH: env.hostEnv.PATH ?? '/usr/bin:/bin', ...SANDBOX_ENV, ...opts.recipe?.env, HOME: join(dir, '.home') } })
+      res = env.exec('bash', ['-c', hostifyScript(script)], { cwd: dir, timeoutSec: timeout, env: { PATH: env.hostEnv.PATH ?? '/usr/bin:/bin', ...SANDBOX_ENV, ...opts.recipe?.env, HOME: join(dir, '.home') } })
     }
     ;({ installOk, buildOk, testOk } = parseStages(res.out, hasBuild, runTests))
-    if (res.timedOut) note(`⏱ timeout tras ${opts.timeout}s`)
+    if (res.timedOut) note(`⏱ timeout tras ${timeout}s`)
     note(`install: ${installOk ? 'ok' : 'falló'} · build: ${buildOk === null ? (hasBuild ? 'no ejecutado' : 'sin script build') : buildOk ? 'ok' : 'falló'} · test: ${testOk === null ? 'no ejecutado' : testOk ? 'ok' : 'falló (informativo)'}`)
     if (res.status !== 0) logLines.push('--- últimas líneas ---', ...res.out.trim().split('\n').slice(-25))
   } else if (compose) {
@@ -602,7 +633,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
     note(`docker compose config (${compose}): ${composeOk ? 'válido' : 'inválido'}`)
     if (!composeOk) logLines.push(...cfg.out.trim().split('\n').slice(-10))
     if (composeOk && opts.composeUp) {
-      const risks = composeRisks(cfg.out, { dir, realPath: (p) => env.realPath?.(p) ?? null, lexists: env.lexists })
+      const risks = composeRisks(cfg.out, { dir, realPath: (p) => env.realPath?.(p) ?? null, lexists: env.lexists, mkdir: env.mkdir })
       if (risks.length) {
         composeHealthy = false
         note(`no se levanta: configuración riesgosa (${risks.join('; ')})`)
@@ -627,15 +658,16 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         }
       }
     } else if (composeOk) note('compose válido; usa --compose-up para levantarlo con health check (necesario para T2)')
-  } else if ((lang = langPlan(files, (f) => env.readText(join(dir, f)), opts.runTests)) && useDocker) {
+  } else if ((lang = langPlan(files, (f) => env.readText(join(dir, f)), opts.runTests, 600, opts.recipe?.command)) && useDocker) {
     strategy = lang.lang
+    const timeout = opts.recipe?.timeout ?? opts.timeout
     // la imagen del SDK se borra al terminar solo si la bajó esta verificación (nunca imágenes de otros proyectos)
     const hadImage = env.exec('docker', ['image', 'inspect', '--format', '{{.Id}}', lang.image], { timeoutSec: 30, env: hostEnv(env) }).status === 0
-    note(`sandbox docker (${lang.image}), estrategia ${lang.lang}, timeout ${opts.timeout}s`)
-    const res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), lang.script, { image: lang.image, env: { ...lang.env, ...opts.recipe?.env } }), { timeoutSec: opts.timeout, env: hostEnv(env) })
+    note(`sandbox docker (${lang.image}), estrategia ${lang.lang}, timeout ${timeout}s`)
+    const res = env.exec('docker', dockerRunArgs(name, dir, env.uidGid(), lang.script, { image: lang.image, env: { ...lang.env, ...opts.recipe?.env } }), { timeoutSec: timeout, env: hostEnv(env) })
     if (res.timedOut) env.exec('docker', ['rm', '-f', name], { timeoutSec: 60, env: hostEnv(env) })
     ;({ installOk, buildOk, testOk } = parseStages(res.out, true, opts.runTests))
-    if (res.timedOut) note(`⏱ timeout tras ${opts.timeout}s`)
+    if (res.timedOut) note(`⏱ timeout tras ${timeout}s`)
     note(`install: ${installOk ? 'ok' : 'falló'} · build: ${buildOk === null ? 'no ejecutado' : buildOk ? 'ok' : 'falló'} · test: ${testOk === null ? 'no ejecutado' : testOk ? 'ok' : 'falló (informativo)'}`)
     if (res.status !== 0) logLines.push('--- últimas líneas ---', ...res.out.trim().split('\n').slice(-25))
     if (!hadImage) {
