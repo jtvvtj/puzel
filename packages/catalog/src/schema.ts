@@ -33,7 +33,7 @@ export const VerifyResult = z.object({
         /** ERROR pendientes (los revisados a mano no cuentan). */
         findings: z.number().nullable(),
         reviewed: z.number().optional(),
-        /** Detalle de cada ERROR: regla, archivo, línea y huella del código (para revisarlos en data/semgrep-reviews.yml). */
+        /** Detalle de cada ERROR: regla, archivo, línea y huella del archivo y la posición (para revisarlos en data/semgrep-reviews.yml). */
         errors: z.array(z.object({ rule: z.string(), path: z.string(), line: z.number(), hash: z.string(), reviewed: z.boolean() })).optional(),
         note: z.string().optional(),
       })

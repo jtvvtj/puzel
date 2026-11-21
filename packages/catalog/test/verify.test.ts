@@ -130,10 +130,11 @@ describe('parsers de escáneres', () => {
     const out = JSON.stringify({ results: [{ check_id: 'r.sqli', path: '/src/app/db.php', start: { line: 3 }, end: { line: 4 }, extra: { severity: 'ERROR' } }] })
     expect(parseSemgrep(out)?.errorList).toEqual([{ rule: 'r.sqli', path: 'app/db.php', start: 3, end: 4 }])
   })
-  it('semgrepHash: ignora espacios y líneas fuera del hallazgo; cambia si cambia el código', () => {
+  it('semgrepHash: cubre el archivo completo y la posición', () => {
     const a = semgrepHash('x\n$q = "SELECT " . $id;\ny', 2, 2)
-    expect(semgrepHash('otra\nlinea\n  $q = "SELECT " .  $id;\nz', 3, 3)).toBe(a)
-    expect(semgrepHash('x\n$q = "SELECT " . $_GET[1];\ny', 2, 2)).not.toBe(a)
+    expect(semgrepHash('x\n$q  =  "SELECT " . $id;\n  y', 2, 2)).toBe(a) // solo espacios
+    expect(semgrepHash('$id = $_GET[1];\n$q = "SELECT " . $id;\ny', 2, 2)).not.toBe(a) // cambia otra línea del archivo
+    expect(semgrepHash('x\n$q = "SELECT " . $id;\ny', 3, 3)).not.toBe(a) // otro hallazgo en el mismo archivo
   })
 })
 
