@@ -19,6 +19,7 @@ import { ghRest } from '../src/github'
 import { VENDOR_DIR, log, parseArgs } from '../src/paths'
 import { computeTier } from '../src/score'
 import { DEFAULT_VERIFY_OPTS, pickRotation, verifyTarget, type VerifyOpts } from '../src/verify'
+import { readSemgrepReviews } from '../src/semgrep-reviews'
 import { runVerifyBatch } from '../src/verify-batch'
 import { realVerifyEnv } from '../src/verify-env'
 
@@ -49,6 +50,7 @@ async function main() {
   }
   const minFreeBytes = flags['min-free-gb'] ? Number(flags['min-free-gb']) * 1024 ** 3 : DEFAULT_MIN_FREE
   const env = realVerifyEnv({ minFreeBytes }, log)
+  const reviews = readSemgrepReviews()
   const { outcomes, stoppedForDisk } = await runVerifyBatch(
     ids,
     {
@@ -59,7 +61,7 @@ async function main() {
     },
     {
       resolve: (id) => resolveTarget(id),
-      verify: (t) => verifyTarget(t, opts, env),
+      verify: (t) => verifyTarget(t, { ...opts, semgrepReviewed: reviews[t.id] ?? [] }, env),
       persist: (t, v) => {
         const entry = readEntry(t.id)
         if (!entry) return log(`  ⚠ ${t.id} no tiene YAML (no está indexado): resultado no persistido`)
