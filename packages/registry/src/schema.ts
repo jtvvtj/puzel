@@ -148,3 +148,54 @@ export type Manifest = {
   libraries: LibraryInfo[]
   items: ManifestEntry[]
 }
+
+/**
+ * Entrada del índice liviano del libro (`dist/manifest-index.json`): solo lo que necesitan la grilla,
+ * la búsqueda y ⌘K. El detalle completo va por librería en `dist/manifest/<library>.json`.
+ */
+export type ManifestIndexEntry = Pick<
+  ManifestEntry,
+  'id' | 'library' | 'name' | 'title' | 'description' | 'tags' | 'categories' | 'status' | 'platforms' | 'runtime' | 'addedAt'
+> & {
+  source: Pick<ManifestEntry['source'], 'license' | 'licenseKind' | 'url'>
+  hasDemo: boolean
+  hasProps: boolean
+}
+export type ManifestIndex = {
+  generatedAt: string
+  libraries: LibraryInfo[]
+  items: ManifestIndexEntry[]
+}
+
+export const INDEX_DESCRIPTION_MAX = 160
+
+export function toIndexEntry(e: ManifestEntry): ManifestIndexEntry {
+  const desc = e.description ?? ''
+  return {
+    id: e.id,
+    library: e.library,
+    name: e.name,
+    title: e.title,
+    description: desc.length > INDEX_DESCRIPTION_MAX ? `${desc.slice(0, INDEX_DESCRIPTION_MAX - 1).trimEnd()}…` : desc,
+    tags: e.tags,
+    categories: e.categories,
+    status: e.status,
+    platforms: e.platforms,
+    runtime: e.runtime,
+    addedAt: e.addedAt,
+    source: { license: e.source.license, licenseKind: e.source.licenseKind, url: e.source.url },
+    hasDemo: !!e.demo,
+    hasProps: Object.keys(e.props ?? {}).length > 0,
+  }
+}
+
+/** Separa el manifest en índice liviano + detalle por librería. */
+export function splitManifest(m: Manifest): { index: ManifestIndex; byLibrary: Map<string, ManifestEntry[]> } {
+  const byLibrary = new Map<string, ManifestEntry[]>()
+  for (const i of m.items) {
+    const list = byLibrary.get(i.library) ?? []
+    list.push(i)
+    byLibrary.set(i.library, list)
+  }
+  return { index: { generatedAt: m.generatedAt, libraries: m.libraries, items: m.items.map(toIndexEntry) }, byLibrary }
+}

@@ -1,10 +1,11 @@
 /**
  * Recorre items/<library>/library.json + items/<library>/<name>/item.json,
- * valida con Zod, verifica archivos y licencias, y escribe dist/manifest.json.
+ * valida con Zod, verifica archivos y licencias, y escribe dist/manifest.json (completo),
+ * dist/manifest-index.json (índice liviano del libro) y dist/manifest/<library>.json (detalle por librería).
  *   tsx scripts/build-manifest.ts          → valida + escribe
  *   tsx scripts/build-manifest.ts --check  → solo valida (exit 1 si hay errores)
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync as writeRaw } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync as writeRaw } from 'node:fs'
 
 /** escritura atómica (varios agentes regeneran el manifest en paralelo) */
 const writeFileSync = (p: string, data: string) => {
@@ -14,7 +15,7 @@ const writeFileSync = (p: string, data: string) => {
 }
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { itemSchema, libraryLicenseSchema, type Manifest, type ManifestEntry, type LibraryInfo } from '../src/schema'
+import { itemSchema, libraryLicenseSchema, splitManifest, type Manifest, type ManifestEntry, type LibraryInfo } from '../src/schema'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const itemsDir = join(root, 'items')
@@ -118,6 +119,27 @@ const manifest: Manifest = { generatedAt: new Date().toISOString(), libraries, i
 if (!check) {
   mkdirSync(join(root, 'dist'), { recursive: true })
   writeFileSync(join(root, 'dist', 'manifest.json'), JSON.stringify(manifest))
+  // el Studio carga un índice liviano (grilla, búsqueda, ⌘K) y el detalle de cada librería bajo demanda
+  const { index, byLibrary } = splitManifest(manifest)
+  writeFileSync(join(root, 'dist', 'manifest-index.json'), JSON.stringify(index))
+  const libDir = join(root, 'dist', 'manifest')
+  rmSync(libDir, { recursive: true, force: true })
+  mkdirSync(libDir, { recursive: true })
+  for (const [lib, entries] of byLibrary) writeFileSync(join(libDir, `${lib}.json`), JSON.stringify(entries))
+  // loaders de módulos y fuentes por librería: el preview de un item no carga el mapa de las 48 librerías
+  const loadersDir = join(root, 'dist', 'loaders')
+  rmSync(loadersDir, { recursive: true, force: true })
+  mkdirSync(loadersDir, { recursive: true })
+  for (const lib of byLibrary.keys())
+    writeFileSync(
+      join(loadersDir, `${lib}.ts`),
+      [
+        '// generado por build-manifest.ts — no editar',
+        `export const modules = import.meta.glob('../../items/${lib}/*/*.{tsx,jsx,ts}')`,
+        `export const sources = import.meta.glob('../../items/${lib}/*/*.{tsx,jsx,ts,css,json}', { query: '?raw', import: 'default' })`,
+        '',
+      ].join('\n'),
+    )
   // CSS global para Tailwind v4: escanea las clases de todos los items + importa sus theme.css
   const css = [
     '/* generado por build-manifest.ts — no editar */',
