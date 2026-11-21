@@ -115,8 +115,8 @@ describe('comandos del sandbox', () => {
 
 describe('parsers de escáneres', () => {
   it('osv: cuenta vulnerabilidades y críticas (CVSS ≥ 9)', () => {
-    expect(parseOsv(OSV_CRIT)).toEqual({ vulns: 2, critical: 1 })
-    expect(parseOsv(`Scanning...\n${OSV_CLEAN}`)).toEqual({ vulns: 0, critical: 0 })
+    expect(parseOsv(OSV_CRIT)).toMatchObject({ vulns: 2, critical: 1 })
+    expect(parseOsv(`Scanning...\n${OSV_CLEAN}`)).toMatchObject({ vulns: 0, critical: 0 })
     expect(parseOsv('No package sources found')).toBeNull()
   })
   it('gitleaks: separa hallazgos en tests/ejemplos', () => {
@@ -155,14 +155,20 @@ describe('docker compose', () => {
     expect(r.join()).toContain('docker.sock')
     expect(composeRisks('basura')).toEqual(['config ilegible'])
   })
-  it('un bind dentro del clon no es riesgo; un symlink o ../ que sale del clon sí', () => {
+  it('un bind dentro del clon no es riesgo; symlinks, enlaces rotos o ../ que salen sí', () => {
     const bind = (source: string) => JSON.stringify({ services: { app: { volumes: [{ type: 'bind', source }] } } })
-    const links: Record<string, string> = { '/home/u/tgh/vendor-apps/a/evil': '/etc' }
-    const clone = { dir: '/home/u/tgh/vendor-apps/a', realPath: (p: string) => links[p] ?? null }
-    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/uploads'), clone)).toEqual([])
-    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/evil'), clone)).toHaveLength(1)
-    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/../b'), clone)).toHaveLength(1)
-    expect(composeRisks(bind('/home/u/tgh/vendor-apps/a/uploads'))).toHaveLength(1)
+    const C = '/home/u/tgh/vendor-apps/a'
+    // existentes y su ruta real; `evil` apunta a /etc; `roto` es un enlace roto
+    const real: Record<string, string> = { [C]: C, [`${C}/data`]: `${C}/data`, [`${C}/evil`]: '/etc', '/home/u/tgh/vendor-apps': '/home/u/tgh/vendor-apps' }
+    const lex = new Set([...Object.keys(real), `${C}/roto`])
+    const clone = { dir: C, realPath: (p: string) => real[p] ?? null, lexists: (p: string) => lex.has(p) }
+    expect(composeRisks(bind(`${C}/data`), clone)).toEqual([])
+    expect(composeRisks(bind(`${C}/uploads`), clone)).toEqual([]) // no existe: docker lo crea dentro del clon
+    expect(composeRisks(bind(`${C}/evil`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/roto`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/evil/passwd`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/../b`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/uploads`))).toHaveLength(1)
   })
   it('health check: todos running y healthy', () => {
     expect(composeAllHealthy('[{"Service":"db","State":"running","Health":"healthy"},{"Service":"web","State":"running","Health":""}]').healthy).toBe(true)
@@ -350,7 +356,7 @@ describe('semgrep revisado a mano', () => {
   it('sin revisión bloquea T2 y guarda el detalle', () => {
     const v = run(code, [])
     expect(v.tier).toBe('T1')
-    expect(v.scans.semgrep?.errors).toEqual([{ rule: 'r.sqli', path: 'app/db.php', line: 1, hash, reviewed: false }])
+    expect(v.scans.semgrep?.errors).toEqual([{ rule: 'r.sqli', path: 'app/db.php', line: 1, hash, reviewed: false, status: 'pendiente' }])
   })
   it('revisado con la misma huella deja de bloquear', () => {
     const v = run(code, [{ rule: 'r.sqli', path: 'app/db.php', hash }])
@@ -412,5 +418,42 @@ describe('estrategias go y dotnet', () => {
     expect(v.buildOk).toBe(true)
     expect(m.calls.find((c) => c.args[0] === 'run')?.args).toContain('golang:1.27-bookworm')
     expect(m.calls.some((c) => c.args[0] === 'image' && c.args[1] === 'rm' && c.args[2] === 'golang:1.27-bookworm')).toBe(true)
+  })
+})
+
+describe('hallazgos reales: verificado con observaciones', () => {
+  const OSV_CRIT = JSON.stringify({
+    results: [{ source: { path: '/src/pnpm-lock.yaml' }, packages: [{ package: { name: 'lodash', version: '4.17.0' }, vulnerabilities: [{}], groups: [{ ids: ['GHSA-x'], max_severity: '9.8' }] }] }],
+  })
+  const run = (osvReviewed: { id: string; pkg: string; version: string; verdict?: 'falso-positivo' | 'real'; detail?: string }[]) => {
+    const m = mockEnv({
+      tools: ['gitleaks'],
+      exec: (cmd, args) => {
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        if (cmd === 'docker' && args[0] === 'info') return { status: 0, out: '27', timedOut: false }
+        if (cmd === 'docker' && args.some((a) => a.includes('osv-scanner'))) return { status: 0, out: OSV_CRIT, timedOut: false }
+        if (cmd === 'docker' && args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    return verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, scannersDocker: true, osvReviewed }, m.env)
+  }
+  it('una crítica sin revisar bloquea', () => {
+    const v = run([])
+    expect(v.tier).toBe('T1')
+    expect(v.scans.osv.criticals).toEqual([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.0', source: 'pnpm-lock.yaml', status: 'pendiente' }])
+  })
+  it('falso positivo revisado: T2 limpio', () => {
+    const v = run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.0' }])
+    expect(v.tier).toBe('T2')
+    expect(v.observations).toBeUndefined()
+  })
+  it('real revisado: T2 con observación visible', () => {
+    const v = run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.0', verdict: 'real', detail: 'prototype pollution en runtime' }])
+    expect(v.tier).toBe('T2')
+    expect(v.observations).toEqual([{ kind: 'osv', ref: 'GHSA-x · lodash@4.17.0', detail: 'prototype pollution en runtime' }])
+  })
+  it('otra versión del paquete no hereda la revisión', () => {
+    expect(run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.1' }]).tier).toBe('T1')
   })
 })

@@ -7,7 +7,7 @@
  * Ninguna herramienta automática garantiza "100 % seguro": T2 significa "compila y pasó los escáneres".
  */
 import { createHash } from 'node:crypto'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import type { CloneTarget } from './clone'
 import { detectPackageManager } from './pm'
 import type { VerifyResult } from './schema'
@@ -46,6 +46,8 @@ export interface VerifyEnv {
   exists: (path: string) => boolean
   /** Ruta real (symlinks resueltos) o null si no existe. */
   realPath?: (path: string) => string | null
+  /** true si hay algo en la ruta sin seguir symlinks (detecta enlaces rotos). */
+  lexists?: (path: string) => boolean
   copyFile: (from: string, to: string) => void
   clone: (t: CloneTarget) => string
   uidGid: () => string
@@ -68,6 +70,8 @@ export interface VerifyOpts {
   runTests: boolean
   /** Hallazgos Semgrep ERROR revisados a mano como falsos positivos (data/semgrep-reviews.yml). */
   semgrepReviewed?: SemgrepReview[]
+  /** Críticas de osv revisadas a mano (data/osv-reviews.yml). */
+  osvReviewed?: OsvReview[]
   /** Receta revisada a mano para esta app (data/build-recipes.yml). */
   recipe?: BuildRecipe
 }
@@ -86,7 +90,29 @@ export interface SemgrepReview {
   rule: string
   path: string
   hash: string
+  /** falso-positivo (no cuenta) o real (no bloquea, pero queda como observación visible). */
+  verdict?: Verdict
   reason?: string
+  /** Para `real`: explicación corta del problema, en español (se muestra en /apps). */
+  detail?: string
+}
+
+export type Verdict = 'falso-positivo' | 'real'
+
+/** Vulnerabilidad crítica de osv revisada: se ata a id + paquete + versión. */
+export interface OsvReview {
+  id: string
+  pkg: string
+  version: string
+  verdict?: Verdict
+  reason?: string
+  detail?: string
+}
+
+export interface Observation {
+  kind: 'semgrep' | 'osv'
+  ref: string
+  detail: string
 }
 
 export const DEFAULT_VERIFY_OPTS: VerifyOpts = { timeout: 900, host: false, scannersDocker: false, composeUp: false, runTests: true }
@@ -240,19 +266,36 @@ const NOISE_PATH = /(^|\/)(test|tests|__tests__|spec|fixtures?|examples?|docs?|e
 /** Semgrep: además de tests, los workflows de CI del repo (no los ejecutamos: solo corremos la app). */
 const SEMGREP_NOISE = (path: string) => NOISE_PATH.test(path) || /^\.github\//.test(path)
 
-export function parseOsv(out: string): { vulns: number; critical: number } | null {
+export interface OsvCritical {
+  id: string
+  pkg: string
+  version: string
+  source: string
+}
+
+export function parseOsv(out: string, root = '/src'): { vulns: number; critical: number; criticalList: OsvCritical[] } | null {
   const i = out.indexOf('{')
   if (i < 0) return null
   try {
-    const j = JSON.parse(out.slice(i)) as { results?: { packages?: { vulnerabilities?: unknown[]; groups?: { max_severity?: string }[] }[] }[] }
+    const j = JSON.parse(out.slice(i)) as {
+      results?: {
+        source?: { path?: string }
+        packages?: { package?: { name?: string; version?: string }; vulnerabilities?: unknown[]; groups?: { ids?: string[]; max_severity?: string }[] }[]
+      }[]
+    }
+    const prefix = root.replace(/\/+$/, '') + '/'
     let vulns = 0
-    let critical = 0
-    for (const r of j.results ?? [])
+    const criticalList: OsvCritical[] = []
+    for (const r of j.results ?? []) {
+      const src = r.source?.path ?? ''
       for (const p of r.packages ?? []) {
         vulns += p.vulnerabilities?.length ?? 0
-        for (const g of p.groups ?? []) if (Number(g.max_severity) >= 9) critical++
+        for (const g of p.groups ?? [])
+          if (Number(g.max_severity) >= 9)
+            criticalList.push({ id: g.ids?.[0] ?? '?', pkg: p.package?.name ?? '?', version: p.package?.version ?? '?', source: src.startsWith(prefix) ? src.slice(prefix.length) : src })
       }
-    return { vulns, critical }
+    }
+    return { vulns, critical: criticalList.length, criticalList }
   } catch {
     return null
   }
@@ -312,7 +355,7 @@ export function semgrepHash(fileText: string | null, start: number, end: number)
 export const COMPOSE_FILES = ['compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml']
 
 /** Configuraciones peligrosas para levantar en la máquina local: si aparecen, no se hace `up`. */
-export function composeRisks(configJson: string, clone?: { dir: string; realPath: (p: string) => string | null }): string[] {
+export function composeRisks(configJson: string, clone?: { dir: string; realPath: (p: string) => string | null; lexists?: (p: string) => boolean }): string[] {
   let cfg: { services?: Record<string, { privileged?: boolean; network_mode?: string; pid?: string; volumes?: ({ source?: string; type?: string } | string)[]; cap_add?: string[] }> }
   try {
     cfg = JSON.parse(configJson.slice(Math.max(0, configJson.indexOf('{'))))
@@ -335,11 +378,26 @@ export function composeRisks(configJson: string, clone?: { dir: string; realPath
   return risks
 }
 
-/** Un bind dentro del propio clon (p. ej. `./uploads`) no expone el host; se resuelven symlinks para que el repo no apunte afuera. */
-function insideClone(src: string, clone: { dir: string; realPath: (p: string) => string | null }): boolean {
-  const root = (clone.realPath(clone.dir) ?? resolve(clone.dir)).replace(/\/+$/, '')
-  const real = clone.realPath(src) ?? resolve(src)
-  return real === root || real.startsWith(root + '/')
+/**
+ * Un bind dentro del propio clon (p. ej. `./uploads`) no expone el host. Falla cerrado: se resuelven symlinks, un enlace
+ * roto cuenta como riesgo, y si la ruta no existe se exige que su carpeta padre real esté dentro del clon.
+ * (Entre esta revisión y `compose up` no corre código del repo, así que el contenido no puede cambiar en medio.)
+ */
+function insideClone(src: string, clone: { dir: string; realPath: (p: string) => string | null; lexists?: (p: string) => boolean }): boolean {
+  const root = clone.realPath(clone.dir)
+  if (!root) return false
+  const inside = (p: string) => p === root || p.startsWith(root.replace(/\/+$/, '') + '/')
+  let cur = resolve(src)
+  for (let i = 0; i < 64; i++) {
+    const real = clone.realPath(cur)
+    if (real) return inside(real)
+    // no existe: si hay algo con lstat es un symlink roto → riesgo
+    if (clone.lexists?.(cur) !== false) return false
+    const parent = dirname(cur)
+    if (parent === cur) return false
+    cur = parent
+  }
+  return false
 }
 
 /** `docker compose ps --format json` → todos corriendo y (si tienen healthcheck) healthy. */
@@ -392,18 +450,35 @@ function dockerAvailable(env: VerifyEnv): boolean {
 
 const hostEnv = (env: VerifyEnv) => env.hostEnv
 
-function scanOsv(env: VerifyEnv, dir: string, docker: boolean): Scans['osv'] & { critical: number } {
+function scanOsv(env: VerifyEnv, dir: string, docker: boolean, reviewed: OsvReview[] = []): Scans['osv'] & { critical: number; observed: Observation[] } {
   let out: string
   let via = ''
+  const viaDocker = !env.which('osv-scanner') && docker
   if (env.which('osv-scanner')) out = parseable(env.exec('osv-scanner', ['scan', 'source', '-r', '--format', 'json', dir], { timeoutSec: 600, env: hostEnv(env) }))
   else if (docker) {
     out = parseable(env.exec('docker', ['run', '--rm', '-v', `${dir}:/src:ro`, OSV_IMAGE, 'scan', 'source', '-r', '--format', 'json', '/src'], { timeoutSec: 600, env: hostEnv(env) }))
     via = ' · vía docker'
-  } else return { ran: false, vulns: null, critical: 0, note: 'osv-scanner no instalado en PATH' }
-  const p = parseOsv(out)
-  if (!p) return { ran: true, vulns: 0, critical: 0, note: `sin manifiestos/lockfiles reconocidos${via}` }
-  return { ran: true, vulns: p.vulns, critical: p.critical, note: `${p.critical} críticas (CVSS ≥ 9)${via}` }
+  } else return { ran: false, vulns: null, critical: 0, observed: [], note: 'osv-scanner no instalado en PATH' }
+  const p = parseOsv(out, viaDocker ? '/src' : dir)
+  if (!p) return { ran: true, vulns: 0, critical: 0, observed: [], note: `sin manifiestos/lockfiles reconocidos${via}` }
+  const match = (c: OsvCritical) => reviewed.find((r) => r.id === c.id && r.pkg === c.pkg && r.version === c.version)
+  const criticals = p.criticalList.map((c) => ({ ...c, status: statusOf(match(c)) }))
+  const pending = criticals.filter((c) => c.status === 'pendiente').length
+  const observed: Observation[] = criticals
+    .filter((c) => c.status === 'real')
+    .map((c) => ({ kind: 'osv', ref: `${c.id} · ${c.pkg}@${c.version}`, detail: match(c)?.detail ?? match(c)?.reason ?? '' }))
+  const fp = criticals.filter((c) => c.status === 'falso-positivo').length
+  return {
+    ran: true,
+    vulns: p.vulns,
+    critical: pending,
+    observed,
+    criticals: criticals.slice(0, 200),
+    note: `${p.critical} críticas (CVSS ≥ 9)${fp || observed.length ? ` (revisadas: ${fp} no aplican, ${observed.length} reales)` : ''}${via}`,
+  }
 }
+
+const statusOf = (r: { verdict?: Verdict } | undefined): 'pendiente' | Verdict => (r ? (r.verdict ?? 'falso-positivo') : 'pendiente')
 
 function scanGitleaks(env: VerifyEnv, dir: string, docker: boolean): Scans['gitleaks'] {
   const args = ['--no-banner', '--report-format', 'json', '--report-path', '/dev/stdout', '--exit-code', '0']
@@ -419,7 +494,7 @@ function scanGitleaks(env: VerifyEnv, dir: string, docker: boolean): Scans['gitl
   return { ran: true, leaks: p.real, note: `${p.total} hallazgos totales, ${p.total - p.real} en tests/ejemplos/docs${via}` }
 }
 
-function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean, reviewed: SemgrepReview[] = []): NonNullable<Scans['semgrep']> {
+function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean, reviewed: SemgrepReview[] = []): NonNullable<Scans['semgrep']> & { observed?: Observation[] } {
   const args = ['scan', '--config', 'p/default', '--metrics', 'off', '--json', '--quiet', '--timeout', '30', '--max-target-bytes', '1000000']
   let out: string
   let via = ''
@@ -431,15 +506,20 @@ function scanSemgrep(env: VerifyEnv, dir: string, docker: boolean, reviewed: Sem
   const p = parseSemgrep(out, docker && !env.which('semgrep') ? '/src' : dir)
   if (!p) return { ran: false, findings: null, note: `salida de semgrep ilegible${via}` }
   const errors = p.errorList.map((e) => ({ rule: e.rule, path: e.path, line: e.start, hash: semgrepHash(env.readText(join(dir, e.path)), e.start, e.end) }))
-  const isReviewed = (e: (typeof errors)[number]) => reviewed.some((r) => r.rule === e.rule && r.path === e.path && r.hash === e.hash)
-  const pending = errors.filter((e) => !isReviewed(e))
-  const nReviewed = errors.length - pending.length
+  const match = (e: (typeof errors)[number]) => reviewed.find((r) => r.rule === e.rule && r.path === e.path && r.hash === e.hash)
+  const rows = errors.map((e) => ({ ...e, status: statusOf(match(e)) }))
+  const pending = rows.filter((e) => e.status === 'pendiente').length
+  const observed: Observation[] = rows
+    .filter((e) => e.status === 'real')
+    .map((e) => ({ kind: 'semgrep', ref: `${e.rule.split('.').pop()} · ${e.path}:${e.line}`, detail: match(e)?.detail ?? match(e)?.reason ?? '' }))
+  const fp = rows.filter((e) => e.status === 'falso-positivo').length
   return {
     ran: true,
-    findings: pending.length,
-    reviewed: nReviewed,
-    errors: errors.slice(0, 50).map((e) => ({ ...e, reviewed: isReviewed(e) })),
-    note: `${p.total} hallazgos totales, ${p.errors} ERROR fuera de tests${nReviewed ? ` (${nReviewed} revisados a mano como falsos positivos)` : ''}${via}`,
+    findings: pending,
+    reviewed: fp + observed.length,
+    observed,
+    errors: rows.slice(0, 200).map((e) => ({ rule: e.rule, path: e.path, line: e.line, hash: e.hash, reviewed: e.status !== 'pendiente', status: e.status })),
+    note: `${p.total} hallazgos totales, ${p.errors} ERROR fuera de tests${fp || observed.length ? ` (revisados a mano: ${fp} falsos positivos, ${observed.length} reales)` : ''}${via}`,
   }
 }
 
@@ -467,13 +547,13 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
 
   env.log(`  🔎 escaneando ${t.id}`)
   const scannersDocker = opts.scannersDocker && useDocker
-  const osv = scanOsv(env, dir, scannersDocker)
+  const osv = scanOsv(env, dir, scannersDocker, opts.osvReviewed)
   const gitleaks = scanGitleaks(env, dir, scannersDocker)
   const semgrep = scanSemgrep(env, dir, scannersDocker, opts.semgrepReviewed)
   note(`osv: ${osv.ran ? `${osv.vulns} vulnerabilidades (${osv.note ?? ''})` : osv.note}`)
   note(`gitleaks: ${gitleaks.ran ? `${gitleaks.leaks} posibles secretos (${gitleaks.note ?? ''})` : gitleaks.note}`)
   note(`semgrep: ${semgrep.note}`)
-  for (const e of (semgrep.errors ?? []).filter((x) => !x.reviewed).slice(0, 10)) note(`  · ${e.rule} — ${e.path}:${e.line} (huella ${e.hash})`)
+  for (const e of (semgrep.errors ?? []).filter((x) => !x.reviewed).slice(0, 15)) note(`  · ${e.rule} — ${e.path}:${e.line} (huella ${e.hash})`)
 
   let strategy: VerifyResult['strategy'] = 'none'
   let lang: LangPlan | null = null
@@ -522,7 +602,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
     note(`docker compose config (${compose}): ${composeOk ? 'válido' : 'inválido'}`)
     if (!composeOk) logLines.push(...cfg.out.trim().split('\n').slice(-10))
     if (composeOk && opts.composeUp) {
-      const risks = composeRisks(cfg.out, { dir, realPath: (p) => env.realPath?.(p) ?? null })
+      const risks = composeRisks(cfg.out, { dir, realPath: (p) => env.realPath?.(p) ?? null, lexists: env.lexists })
       if (risks.length) {
         composeHealthy = false
         note(`no se levanta: configuración riesgosa (${risks.join('; ')})`)
@@ -566,7 +646,10 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
 
   const decision = decideTier({ strategy, buildOk, composeHealthy, osv, gitleaks, semgrep })
   if (decision.tier === 'T1') note(`no sube a T2: ${decision.reasons.join('; ')}`)
-  const { critical: _c, ...osvOut } = osv
+  const { critical: _c, observed: osvObserved, ...osvOut } = osv
+  const { observed: semgrepObserved, ...semgrepOut } = semgrep
+  const observations = [...osvObserved, ...(semgrepObserved ?? [])]
+  if (decision.tier === 'T2' && observations.length) note(`verificado con ${observations.length} observación(es): problemas reales revisados a mano, ver /apps`)
   return {
     at: new Date(env.now()).toISOString(),
     sha: t.sha,
@@ -579,8 +662,9 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
     testOk,
     composeHealthy,
     durationSec: Math.round((env.now() - t0) / 1000),
-    scans: { osv: osvOut, gitleaks, semgrep },
+    scans: { osv: osvOut, gitleaks, semgrep: semgrepOut },
     tier: decision.tier,
+    ...(observations.length ? { observations } : {}),
     log: logLines.join('\n').slice(-4000),
   }
 }
