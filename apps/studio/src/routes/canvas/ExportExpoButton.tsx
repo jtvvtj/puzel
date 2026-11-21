@@ -5,7 +5,7 @@
 import { useState } from 'react'
 import { Smartphone } from 'lucide-react'
 import { exportExpoProject, zipFiles, type ExpoExportResult, type PuckData } from '@tgh/exporter'
-import { loadSource, manifest } from '@/lib/registry'
+import { loadSource, manifest } from '@/lib/registry-full'
 import { Button, Dialog, toast } from '@/components/ui'
 import { useExcludeRestricted } from '@/lib/canvas/export'
 import { ExcludeRestrictedToggle } from './ExportDialog'

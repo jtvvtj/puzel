@@ -6,7 +6,7 @@
 import '../styles/preview.css'
 import { Component, StrictMode, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { itemsById, initialProps, loadComponent, loadDemo, loadSource, sanitizeProps } from '../lib/registry'
+import { getItem, initialProps, loadComponent, loadDemo, loadSource, sanitizeProps } from '../lib/registry-detail'
 import type { FromPreview, ToPreview, PreviewMode } from './protocol'
 // modo playground (editor en vivo del libro): runtime aparte, cargado bajo demanda
 import { lazy, Suspense } from 'react'
@@ -18,7 +18,8 @@ const PlaygroundRoot = lazy(() => import('./playground'))
 const params = new URLSearchParams(location.search)
 const id = params.get('id') ?? ''
 const mode = (params.get('mode') as PreviewMode) ?? 'demo'
-const item = itemsById.get(id)
+// solo se carga el detalle de la librería del item (no el manifest completo)
+const item = await getItem(id)
 
 const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, location.origin)
 const setTheme = (t: string) => document.documentElement.classList.toggle('dark', t === 'dark')

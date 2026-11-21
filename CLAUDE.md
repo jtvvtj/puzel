@@ -5,12 +5,12 @@ Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **españ
 ## Estructura
 - `apps/studio` — App (Vite 8 + React 19 + Tailwind v4 + TanStack Router). Rutas: `/book`, `/book/$lib/$name`, `/canvas`, `/apps`, `/resources`.
   - `preview.html` + `src/preview/main.tsx` — runtime que renderiza UN componente por iframe (aislamiento CSS). Protocolo en `src/preview/protocol.ts`.
-  - `src/lib/registry.ts` — manifest + `loadComponent/loadDemo/loadSource` (import.meta.glob lazy).
+  - `src/lib/registry-index.ts` (índice liviano del libro) · `registry-detail.ts` (`getItem/useItem`, `loadComponent/loadDemo/loadSource` por librería) · `registry-full.ts` (manifest completo, solo canvas/export).
   - `scripts/smoke.ts` — Playwright: monta cada componente, captura `public/thumbs/<lib>/<name>.png`, marca `status`.
 - `packages/registry` — los componentes.
   - `items/<library>/library.json` + `items/<library>/LICENSE` (texto de licencia original, obligatorio).
   - `items/<library>/<name>/item.json` (schema: `src/schema.ts`) + archivos del componente + `demo.tsx` opcional + `theme.css` (Tailwind v4: @theme/@keyframes) opcional + `styles.css` (CSS crudo aislado, campo `css`) opcional.
-  - `scripts/build-manifest.ts` — valida TODO (schema, archivos, imports `@reg/*`, paquetes npm instalados) y genera `dist/manifest.json` + `dist/registry.css`.
+  - `scripts/build-manifest.ts` — valida TODO (schema, archivos, imports `@reg/*`, paquetes npm instalados) y genera `dist/manifest.json`, `dist/manifest-index.json`, `dist/manifest/<lib>.json`, `dist/loaders/<lib>.ts` y `dist/registry.css`.
   - `scripts/importers/shadcn-registry.ts` — importer genérico para registries formato shadcn (`importRegistryItem`).
 - `packages/exporter` — JSON de Puck → TSX + proyecto descargable.
 - `packages/html2jsx` — HTML/CSS → JSX.
