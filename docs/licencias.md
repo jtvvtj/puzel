@@ -39,7 +39,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 
 <!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
 
-48 librerías · 9.642 componentes.
+48 librerías · 9.644 componentes.
 
 | Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Cult UI | `cult-ui` | 114 | MIT | Permisiva | Sí | <https://github.com/nolly-studio/cult-ui> |
 | daisyUI | `daisyui` | 353 | MIT | Permisiva | Sí | <https://github.com/saadeghi/daisyui> |
 | Dashboard Blocks | `dashboardblocks` | 343 | MIT | Permisiva | Sí | <https://github.com/LGLabGreg/dashboardblocks> |
-| Dice UI | `diceui` | 146 | MIT | Permisiva | Sí | <https://github.com/sadmann7/diceui> |
+| Dice UI | `diceui` | 147 | MIT | Permisiva | Sí | <https://github.com/sadmann7/diceui> |
 | Eldora UI | `eldora-ui` | 51 | MIT | Permisiva | Sí | <https://github.com/karthikmudunuri/eldoraui> |
 | EvilCharts | `evilcharts` | 302 | MIT | Permisiva | Sí | <https://github.com/legions-developer/evilcharts> |
 | Fancy Components | `fancy` | 81 | MIT | Permisiva | Sí | <https://github.com/danielpetho/fancy> |
@@ -62,7 +62,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | gluestack-ui | `gluestack` | 44 | MIT | Permisiva | Sí | <https://github.com/gluestack/gluestack-ui> |
 | HextaUI | `hextaui` | 253 | MIT | Permisiva | Sí | <https://github.com/preetsuthar17/hextaui> |
 | HyperUI | `hyperui` | 289 | MIT | Permisiva | Sí | <https://github.com/markmead/hyperui> |
-| Kibo UI | `kibo-ui` | 89 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
+| Kibo UI | `kibo-ui` | 90 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
 | Kokonut UI | `kokonut-ui` | 116 | MIT | Permisiva | Sí | <https://github.com/kokonut-labs/kokonutui> |
 | Lucide Animated | `lucide-animated` | 469 | MIT | Permisiva | Sí | <https://github.com/pqoqubbw/icons> |
 | Magic UI | `magicui` | 172 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
