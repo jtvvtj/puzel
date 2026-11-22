@@ -50,17 +50,17 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T22:28:28.445Z
+  at: 2026-11-22T00:01:24.660Z
   sha: 96003befcfa451e466767a2cfb01b6f3a7a78367
   packageManager: none
-  strategy: none
+  strategy: dotnet
   sandbox: docker
-  installOk: null
-  buildOk: null
+  installOk: true
+  buildOk: true
   composeOk: null
-  testOk: null
+  testOk: false
   composeHealthy: null
-  durationSec: 16
+  durationSec: 284
   scans:
     osv:
       ran: true
@@ -72,15 +72,54 @@ verify:
       note: sin hallazgos · vía docker
     semgrep:
       ran: true
-      findings: 7
-      note: 10 hallazgos totales, 7 ERROR fuera de tests · vía docker
+      findings: 5
+      reviewed: 0
+      errors:
+        - rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+          path: Emby.Server.Implementations/Data/SqliteExtensions.cs
+          line: 62
+          hash: 4095e46b10718395
+          reviewed: false
+          status: pendiente
+        - rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+          path: Emby.Server.Implementations/Data/SqliteExtensions.cs
+          line: 75
+          hash: 34ca20315a02ec95
+          reviewed: false
+          status: pendiente
+        - rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+          path: Emby.Server.Implementations/Data/SqliteExtensions.cs
+          line: 267
+          hash: e47487f406fbffba
+          reviewed: false
+          status: pendiente
+        - rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+          path: Jellyfin.Server/Migrations/Routines/20250420193000_MigrateLibraryDbCompatibilityCheck.cs
+          line: 63
+          hash: 32befd98a59aed7e
+          reviewed: false
+          status: pendiente
+        - rule: generic.secrets.security.detected-generic-api-key.detected-generic-api-key
+          path: MediaBrowser.Providers/Plugins/Tmdb/TmdbUtils.cs
+          line: 35
+          hash: 68474f8a0fd36e1f
+          reviewed: false
+          status: pendiente
+      note: 10 hallazgos totales, 5 ERROR fuera de tests · vía docker
   tier: T1
   log: |-
     osv: 0 vulnerabilidades (sin manifiestos/lockfiles reconocidos · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
-    semgrep: 10 hallazgos totales, 7 ERROR fuera de tests · vía docker
-    sin package.json ni compose en la raíz: no hay estrategia automática
-    no sube a T2: sin estrategia de build; 7 hallazgos Semgrep (ERROR)
+    semgrep: 10 hallazgos totales, 5 ERROR fuera de tests · vía docker
+      · csharp.lang.security.sqli.csharp-sqli.csharp-sqli — Emby.Server.Implementations/Data/SqliteExtensions.cs:62 (huella 4095e46b10718395)
+      · csharp.lang.security.sqli.csharp-sqli.csharp-sqli — Emby.Server.Implementations/Data/SqliteExtensions.cs:75 (huella 34ca20315a02ec95)
+      · csharp.lang.security.sqli.csharp-sqli.csharp-sqli — Emby.Server.Implementations/Data/SqliteExtensions.cs:267 (huella e47487f406fbffba)
+      · csharp.lang.security.sqli.csharp-sqli.csharp-sqli — Jellyfin.Server/Migrations/Routines/20250420193000_MigrateLibraryDbCompatibilityCheck.cs:63 (huella 32befd98a59aed7e)
+      · generic.secrets.security.detected-generic-api-key.detected-generic-api-key — MediaBrowser.Providers/Plugins/Tmdb/TmdbUtils.cs:35 (huella 68474f8a0fd36e1f)
+    sandbox docker (mcr.microsoft.com/dotnet/sdk:10.0), estrategia dotnet, timeout 900s
+    install: ok · build: ok · test: falló (informativo)
+    imagen mcr.microsoft.com/dotnet/sdk:10.0 descargada para esta verificación: borrada
+    no sube a T2: 5 hallazgos Semgrep (ERROR)
 score: 94
 scoreBreakdown:
   stars: 25
