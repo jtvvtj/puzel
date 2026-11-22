@@ -50,8 +50,11 @@ export interface VerifyEnv {
   lexists?: (path: string) => boolean
   /** mkdir -p (para crear binds dentro del clon antes de `compose up`). */
   mkdir?: (path: string) => void
-  /** Escribe un archivo de texto (override de compose dentro del clon). */
-  writeText?: (path: string, text: string) => void
+  /**
+   * Escribe un archivo temporal en una carpeta privada FUERA del clon (el repo no controla esa ruta) y devuelve su
+   * ruta y cómo borrarlo. Para el override de compose.
+   */
+  writePrivateTemp?: (name: string, text: string) => { path: string; cleanup: () => void }
   copyFile: (from: string, to: string) => void
   clone: (t: CloneTarget) => string
   uidGid: () => string
@@ -670,10 +673,11 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         // (nunca imágenes de otros proyectos del usuario)
         const override = composeIsolationOverride(cfg.out)
         const files = ['-f', f]
-        if (override && env.writeText) {
-          const ov = join(dir, '.tgh-verify.override.yml')
-          env.writeText(ov, override)
-          files.push('-f', ov)
+        const ovFile = override && env.writePrivateTemp ? env.writePrivateTemp('override.yml', override) : null
+        if (ovFile) {
+          // --project-directory: las rutas relativas del compose se siguen resolviendo contra el clon
+          files.unshift('--project-directory', dir)
+          files.push('-f', ovFile.path)
           note('compose aislado: sin puertos publicados en el host ni container_name fijos')
         }
         const imgOut = env.exec('docker', ['compose', '-p', proj, ...files, 'config', '--images'], { cwd: dir, timeoutSec: 120, env: hostEnv(env) })
@@ -686,6 +690,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
         note(`docker compose up --wait: ${composeHealthy ? 'healthy' : 'falló'} (${h.detail})`)
         if (!composeHealthy) logLines.push(...up.out.trim().split('\n').slice(-15))
         env.exec('docker', ['compose', '-p', proj, ...files, 'down', '-v', '--remove-orphans', '--rmi', 'local'], { cwd: dir, timeoutSec: 300, env: hostEnv(env) })
+        ovFile?.cleanup()
         const pulled = images.filter((img) => !preexisting.has(img))
         if (pulled.length) {
           // docker se niega a borrar imágenes en uso por otros contenedores; un fallo aquí no afecta el resultado
