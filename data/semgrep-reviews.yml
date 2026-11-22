@@ -1258,3 +1258,62 @@ coollabsio__coolify:
   reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
     no expuesta); el TLS lo pone el proxy de Coolify.
   reviewedAt: 2026-11-22
+
+knadh__listmonk:
+- rule: dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
+  path: Dockerfile
+  hash: dfead74c99e4b4fb
+  verdict: real
+  reason: La imagen oficial no declara USER y el entrypoint mantiene root salvo que se defina PUID.
+  detail: Por defecto la imagen oficial corre como root (docker-entrypoint.sh usa PUID=0 si no se define). Al desplegarla,
+    define PUID y PGID (por ejemplo 1000) en el compose para que baje a un usuario sin privilegios con su-exec.
+  reviewedAt: 2026-11-22
+- rule: dockerfile.security.missing-user.missing-user
+  path: Dockerfile
+  hash: 447ece1898e99e69
+  verdict: real
+  reason: La imagen oficial no declara USER y el entrypoint mantiene root salvo que se defina PUID.
+  detail: Por defecto la imagen oficial corre como root (docker-entrypoint.sh usa PUID=0 si no se define). Al desplegarla,
+    define PUID y PGID (por ejemplo 1000) en el compose para que baje a un usuario sin privilegios con su-exec.
+  reviewedAt: 2026-11-22
+- rule: go.lang.security.audit.dangerous-syscall-exec.dangerous-syscall-exec
+  path: cmd/init.go
+  hash: a5af102f36ca77df
+  verdict: falso-positivo
+  reason: syscall.Exec(os.Args[0], os.Args, …) relanza el mismo binario con sus mismos argumentos para reiniciarse;
+    no ejecuta nada externo.
+  reviewedAt: 2026-11-22
+- rule: dockerfile.security.missing-user.missing-user
+  path: dev/app.Dockerfile
+  hash: e452212e2841a96a
+  verdict: falso-positivo
+  reason: Contenedor de desarrollo (sleep infinity) para trabajar en el código; no es la imagen con la que corre
+    la app.
+  reviewedAt: 2026-11-22
+- rule: python.lang.security.use-defused-xml-parse.use-defused-xml-parse
+  path: scripts/build-icons.py
+  hash: ce0841134bc6ce02
+  verdict: falso-positivo
+  reason: Script de build que parsea SVG locales de Feather incluidos en el repo; no procesa XML de usuarios.
+  reviewedAt: 2026-11-22
+- rule: python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
+  path: scripts/populate-dummy.py
+  hash: 6b75800d465550a0
+  verdict: falso-positivo
+  reason: Script de desarrollo que llena la base con datos de prueba; los valores van como parámetros %s y format()
+    solo inserta marcadores o constantes (DEFAULT, 1).
+  reviewedAt: 2026-11-22
+- rule: python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
+  path: scripts/populate-dummy.py
+  hash: 181b24171ac8c588
+  verdict: falso-positivo
+  reason: Script de desarrollo que llena la base con datos de prueba; los valores van como parámetros %s y format()
+    solo inserta marcadores o constantes (DEFAULT, 1).
+  reviewedAt: 2026-11-22
+- rule: python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
+  path: scripts/populate-dummy.py
+  hash: 2270b7186d27119f
+  verdict: falso-positivo
+  reason: Script de desarrollo que llena la base con datos de prueba; los valores van como parámetros %s y format()
+    solo inserta marcadores o constantes (DEFAULT, 1).
+  reviewedAt: 2026-11-22

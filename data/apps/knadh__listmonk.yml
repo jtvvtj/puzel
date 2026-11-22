@@ -71,7 +71,7 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-22T00:02:05.337Z
+  at: 2026-11-22T00:19:04.839Z
   sha: 32078ede6d87c83f4948cc592c76bee91d629f0b
   packageManager: none
   strategy: docker-compose
@@ -80,8 +80,8 @@ verify:
   buildOk: null
   composeOk: true
   testOk: null
-  composeHealthy: false
-  durationSec: 40
+  composeHealthy: true
+  durationSec: 43
   scans:
     osv:
       ran: true
@@ -160,23 +160,10 @@ verify:
       · python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query — scripts/populate-dummy.py:195 (huella 181b24171ac8c588)
       · python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query — scripts/populate-dummy.py:201 (huella 2270b7186d27119f)
     docker compose config (docker-compose.yml): válido
-    docker compose up --wait: falló (app=created, db=created)
-    Image postgres:17-alpine Pulling 
-     Image listmonk/listmonk:latest Pulling 
-     Image listmonk/listmonk:latest Pulled 
-     Image postgres:17-alpine Pulled 
-     Network tgh-verify-knadh--listmonk-85732_listmonk Creating 
-     Network tgh-verify-knadh--listmonk-85732_listmonk Created 
-     Volume tgh-verify-knadh--listmonk-85732_listmonk-data Creating 
-     Volume tgh-verify-knadh--listmonk-85732_listmonk-data Created 
-     Container listmonk_db Creating 
-     Container listmonk_db Created 
-     Container listmonk_app Creating 
-     Container listmonk_app Created 
-     Container listmonk_db Starting 
-    Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint listmonk_db (95a33174db897e50944cf43c3cd9ab9f8e6c4ccf5010e32910ec3acc477431cc): failed to bind host port 127.0.0.1:5432/tcp: address already in use
-    imágenes descargadas para esta verificación borradas: listmonk/listmonk:latest, postgres:17-alpine
-    no sube a T2: compose no quedó healthy (o no se levantó: usa --compose-up); 8 hallazgos Semgrep (ERROR)
+    compose aislado: sin puertos publicados en el host ni container_name fijos
+    docker compose up --wait: healthy (2 servicios ok)
+    imágenes descargadas para esta verificación borradas: postgres:17-alpine, listmonk/listmonk:latest
+    no sube a T2: 8 hallazgos Semgrep (ERROR)
 score: 83
 scoreBreakdown:
   stars: 22.4

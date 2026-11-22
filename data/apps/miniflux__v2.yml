@@ -64,7 +64,7 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T23:56:40.154Z
+  at: 2026-11-22T00:14:05.016Z
   sha: fb043227ef6ad98569c848e8cdade0d237dab87e
   packageManager: none
   strategy: go
@@ -74,7 +74,7 @@ verify:
   composeOk: null
   testOk: true
   composeHealthy: null
-  durationSec: 95
+  durationSec: 91
   scans:
     osv:
       ran: true
@@ -87,40 +87,36 @@ verify:
       note: sin hallazgos · vía docker
     semgrep:
       ran: true
-      findings: 3
-      reviewed: 0
+      findings: 0
+      reviewed: 3
       errors:
         - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
           path: internal/storage/user.go
           line: 19
           hash: a09fb4e382794b21
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: dockerfile.security.missing-user.missing-user
           path: packaging/debian/Dockerfile
           line: 11
           hash: f2fdd70b0d1c54f5
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: dockerfile.security.missing-user.missing-user
           path: packaging/docker/distroless/Dockerfile
           line: 19
           hash: 105dca02d048f2ff
-          reviewed: false
-          status: pendiente
-      note: 132 hallazgos totales, 3 ERROR fuera de tests · vía docker
-  tier: T1
+          reviewed: true
+          status: falso-positivo
+      note: "132 hallazgos totales, 3 ERROR fuera de tests (revisados a mano: 3 falsos positivos, 0 reales) · vía docker"
+  tier: T2
   log: |-
     osv: 49 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
-    semgrep: 132 hallazgos totales, 3 ERROR fuera de tests · vía docker
-      · generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash — internal/storage/user.go:19 (huella a09fb4e382794b21)
-      · dockerfile.security.missing-user.missing-user — packaging/debian/Dockerfile:11 (huella f2fdd70b0d1c54f5)
-      · dockerfile.security.missing-user.missing-user — packaging/docker/distroless/Dockerfile:19 (huella 105dca02d048f2ff)
+    semgrep: 132 hallazgos totales, 3 ERROR fuera de tests (revisados a mano: 3 falsos positivos, 0 reales) · vía docker
     sandbox docker (golang:1.26-bookworm), estrategia go, timeout 900s
     install: ok · build: ok · test: ok
     imagen golang:1.26-bookworm descargada para esta verificación: borrada
-    no sube a T2: 3 hallazgos Semgrep (ERROR)
 score: 89
 scoreBreakdown:
   stars: 19.2
@@ -133,6 +129,6 @@ scoreBreakdown:
   securityPolicy: 5
   dependencyBot: 5
   vulns: -0
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:22:52.225Z
