@@ -81,7 +81,7 @@ security:
 ci:
   state: none
 verify:
-  at: 2026-11-21T22:28:10.903Z
+  at: 2026-11-22T00:06:16.191Z
   sha: 93c7e53e9f07bfdb1c776899cb2e559e5a49aa34
   packageManager: bun
   strategy: node
@@ -91,11 +91,12 @@ verify:
   composeOk: null
   testOk: null
   composeHealthy: null
-  durationSec: 244
+  durationSec: 251
   scans:
     osv:
       ran: true
       vulns: 9
+      criticals: []
       note: 0 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -104,12 +105,695 @@ verify:
     semgrep:
       ran: true
       findings: 111
+      reviewed: 0
+      errors:
+        - rule: generic.secrets.security.detected-private-key.detected-private-key
+          path: .dev/testing-host-key
+          line: 1
+          hash: fc76e50c3a60275e
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/CleanupNames.php
+          line: 205
+          hash: be3fe9cf93eafed3
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/Cloud/RestoreDatabase.php
+          line: 107
+          hash: c13b86d198a6d213
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/Cloud/RestoreDatabase.php
+          line: 139
+          hash: 4359c81f97f045fa
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/Cloud/RestoreDatabase.php
+          line: 162
+          hash: 3dd2b22986ea3968
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 60
+          hash: 33622d8d3e088795
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 62
+          hash: e85a1304e36df5f5
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 69
+          hash: 1789621c9873beea
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 71
+          hash: ceb91d73e112e022
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 83
+          hash: 8aefcb9fddb89974
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 85
+          hash: 9eadc453b465354e
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 92
+          hash: ebe110f39274b1dc
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Console/Commands/ViewScheduledLogs.php
+          line: 94
+          hash: f723b3f67dd5ad8f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 773
+          hash: 0f34d991221dcba1
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 911
+          hash: c262273b8a78b348
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1065
+          hash: 48bc9d15f898dcc6
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1095
+          hash: 7e82df8ed2f474c8
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1198
+          hash: fbf8ecc2a2496d17
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1287
+          hash: c2cfbbcddd860495
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1332
+          hash: 2383b9b5eb67f536
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1351
+          hash: 67f0cc357e157c15
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1614
+          hash: df2cb0043a5443a2
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 1623
+          hash: 51f7945cb1425cbf
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 2307
+          hash: 83a7bcbac7c4151e
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 2375
+          hash: f034dd1133840430
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 2989
+          hash: cb86630344d70d9c
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 2999
+          hash: 5cb7b657fa51674c
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3032
+          hash: 1d9bf9cd37384f3f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3038
+          hash: 4fd78d8be3fa44d5
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3109
+          hash: 7a98c62abdb2e487
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3403
+          hash: 99458007f9caad73
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3412
+          hash: 350babdbc631c4df
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3488
+          hash: 27b315873bed0c6f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3719
+          hash: 2289c41ec484598d
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3738
+          hash: f8cc4b08852e9407
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3850
+          hash: 244166103c53b01f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3889
+          hash: c030a693e2fc5d76
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 3961
+          hash: c675acb41f5680f5
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4017
+          hash: af623487cc30efd4
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4027
+          hash: f65870bef85811df
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4412
+          hash: 19ea6cd55a68f1e6
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4419
+          hash: cef714351593caca
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4450
+          hash: 81217a51dacb7322
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4504
+          hash: 53cd9d0598d3e2e0
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4529
+          hash: 0ec04b00a0f2bc75
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4568
+          hash: 6fd669a6c29ef998
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4612
+          hash: 61249ce23b176def
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 4826
+          hash: 3a8944f7d80f0a64
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5179
+          hash: 4b0d887ee666c083
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5218
+          hash: 9df8e25396a8b5a8
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5297
+          hash: 0c5957e53fcfc570
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5299
+          hash: 986ef2319250b72d
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5318
+          hash: d43b97d23d3427fa
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5339
+          hash: 0b7b21bba1eec653
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5353
+          hash: 75b0a4a42620d3e9
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5381
+          hash: 8e09ed3b03544a01
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5418
+          hash: e8d49391b17ea213
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5466
+          hash: 5261ca6f7517ddaa
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5483
+          hash: 3092a6eaeb0f2d21
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5485
+          hash: 684fe8659d0d3755
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5504
+          hash: 4bf845c719522e76
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5524
+          hash: b10eebc5ae02d5b0
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5538
+          hash: d127f7042f397bb0
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5567
+          hash: 5fbe627c5d79c830
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5724
+          hash: 4b2e4196e97ef75e
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5730
+          hash: dfa8772ff8f2bcfe
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 5743
+          hash: 10e5f6e33cf40116
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6041
+          hash: 2bfa9d5120b7fa0d
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6136
+          hash: f26b85eb91f05c23
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6152
+          hash: 1314b4dc736461f7
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6211
+          hash: e767e360dfe55f3d
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6262
+          hash: c11ba3cfbfa406ce
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6277
+          hash: 6feb7022916cfdea
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Jobs/ApplicationDeploymentJob.php
+          line: 6364
+          hash: e74c81ff67cef838
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 1872
+          hash: 395ce3b8ff03073e
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 1901
+          hash: bada5bee4c42e63f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 1926
+          hash: 5d07200ff5cc6a3e
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 1943
+          hash: 05c96e67b375bd2f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 1972
+          hash: fbd0f9887c0683b0
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 1998
+          hash: 6ecfe4bcae0f18a1
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2204
+          hash: d7e125051708ea5f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2229
+          hash: 587b84a986cab030
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2241
+          hash: 29c27af8ea1aadab
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2279
+          hash: c5bc3821b3af7c06
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2289
+          hash: 56f0e0e0c0b6395a
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2318
+          hash: f60fbcc588434dac
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2326
+          hash: c73891be6e09da96
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2345
+          hash: 6044ee0a2c7334b1
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2375
+          hash: 57b0969fb2e9e062
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2383
+          hash: f63e8047b5de78a1
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2390
+          hash: 0997da78b3d3bbc5
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2399
+          hash: 988d623a035d1877
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2425
+          hash: f60d424c9eb74fec
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2433
+          hash: a53df81d5845d091
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2440
+          hash: 92f89b1ea7ca743f
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Models/Application.php
+          line: 2449
+          hash: 52d281bd97d2e8b8
+          reviewed: false
+          status: pendiente
+        - rule: php.lang.security.exec-use.exec-use
+          path: app/Services/ContainerFilesystemService.php
+          line: 405
+          hash: e9e1ea2b92e03ce1
+          reviewed: false
+          status: pendiente
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: database/factories/UserFactory.php
+          line: 23
+          hash: d98e070fe3795966
+          reviewed: false
+          status: pendiente
+        - rule: dockerfile.security.last-user-is-root.last-user-is-root
+          path: docker/development/Dockerfile
+          line: 35
+          hash: 89b3feda88f8294c
+          reviewed: false
+          status: pendiente
+        - rule: dockerfile.security.last-user-is-root.last-user-is-root
+          path: docker/development/Dockerfile
+          line: 145
+          hash: e4dadea348aa9d20
+          reviewed: false
+          status: pendiente
+        - rule: dockerfile.security.last-user-is-root.last-user-is-root
+          path: docker/testing-host/Dockerfile
+          line: 17
+          hash: ea5242150819fc87
+          reviewed: false
+          status: pendiente
+        - rule: generic.secrets.security.detected-private-key.detected-private-key
+          path: scripts/transfer-test/seed-inventory.php
+          line: 49
+          hash: a6104736100273c2
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/changedetection.yaml
+          line: 18
+          hash: 8b638dbed918cf9e
+          reviewed: false
+          status: pendiente
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: templates/compose/dozzle-with-auth.yaml
+          line: 26
+          hash: 828af8bb2a615ecf
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/huly.yaml
+          line: 55
+          hash: 10639af761b0a395
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/huly.yaml
+          line: 56
+          hash: 647f77d421aeaf3a
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/huly.yaml
+          line: 77
+          hash: 5587148eb6f38a2c
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/huly.yaml
+          line: 79
+          hash: 15bc3554da362e06
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/huly.yaml
+          line: 94
+          hash: f3cf28fb028be849
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/signoz.yaml
+          line: 392
+          hash: a69a7216a5f8911f
+          reviewed: false
+          status: pendiente
+        - rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+          path: templates/compose/supabase.yaml
+          line: 277
+          hash: 3e8fe69dd48511b3
+          reviewed: false
+          status: pendiente
       note: 239 hallazgos totales, 111 ERROR fuera de tests · vía docker
   tier: T1
   log: |-
     osv: 9 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
     semgrep: 239 hallazgos totales, 111 ERROR fuera de tests · vía docker
+      · generic.secrets.security.detected-private-key.detected-private-key — .dev/testing-host-key:1 (huella fc76e50c3a60275e)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/CleanupNames.php:205 (huella be3fe9cf93eafed3)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/Cloud/RestoreDatabase.php:107 (huella c13b86d198a6d213)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/Cloud/RestoreDatabase.php:139 (huella 4359c81f97f045fa)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/Cloud/RestoreDatabase.php:162 (huella 3dd2b22986ea3968)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:60 (huella 33622d8d3e088795)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:62 (huella e85a1304e36df5f5)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:69 (huella 1789621c9873beea)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:71 (huella ceb91d73e112e022)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:83 (huella 8aefcb9fddb89974)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:85 (huella 9eadc453b465354e)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:92 (huella ebe110f39274b1dc)
+      · php.lang.security.exec-use.exec-use — app/Console/Commands/ViewScheduledLogs.php:94 (huella f723b3f67dd5ad8f)
+      · php.lang.security.exec-use.exec-use — app/Jobs/ApplicationDeploymentJob.php:773 (huella 0f34d991221dcba1)
+      · php.lang.security.exec-use.exec-use — app/Jobs/ApplicationDeploymentJob.php:911 (huella c262273b8a78b348)
     sandbox docker (node:24-bookworm-slim), gestor bun, timeout 900s
     install: ok · build: ok · test: no ejecutado
     no sube a T2: 111 hallazgos Semgrep (ERROR)

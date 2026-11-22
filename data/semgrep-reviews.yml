@@ -227,3 +227,1034 @@ jellyfin__jellyfin:
   reason: Clave pública de cliente de TMDb incluida a propósito para consultar metadatos de películas; no es un
     secreto de la instalación ni da acceso a datos del usuario.
   reviewedAt: 2026-11-22
+
+coollabsio__coolify:
+- rule: generic.secrets.security.detected-private-key.detected-private-key
+  path: .dev/testing-host-key
+  hash: fc76e50c3a60275e
+  verdict: falso-positivo
+  reason: Clave SSH de prueba para el host de testing local (.dev, scripts/transfer-test); no da acceso a ningún
+    servidor real.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/CleanupNames.php
+  hash: be3fe9cf93eafed3
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/Cloud/RestoreDatabase.php
+  hash: c13b86d198a6d213
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/Cloud/RestoreDatabase.php
+  hash: 4359c81f97f045fa
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/Cloud/RestoreDatabase.php
+  hash: 3dd2b22986ea3968
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: 33622d8d3e088795
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: e85a1304e36df5f5
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: 1789621c9873beea
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: ceb91d73e112e022
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: 8aefcb9fddb89974
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: 9eadc453b465354e
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: ebe110f39274b1dc
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Console/Commands/ViewScheduledLogs.php
+  hash: f723b3f67dd5ad8f
+  verdict: falso-positivo
+  reason: Comando de consola artisan que solo corre el operador en el servidor; los argumentos pasan por escapeshellarg
+    o vienen de la configuración de la base de datos.
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 0f34d991221dcba1
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: c262273b8a78b348
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 48bc9d15f898dcc6
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 7e82df8ed2f474c8
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: fbf8ecc2a2496d17
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: c2cfbbcddd860495
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 2383b9b5eb67f536
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 67f0cc357e157c15
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: df2cb0043a5443a2
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 51f7945cb1425cbf
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 83a7bcbac7c4151e
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: f034dd1133840430
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: cb86630344d70d9c
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 5cb7b657fa51674c
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 1d9bf9cd37384f3f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 4fd78d8be3fa44d5
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 7a98c62abdb2e487
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 99458007f9caad73
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 350babdbc631c4df
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 27b315873bed0c6f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 2289c41ec484598d
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: f8cc4b08852e9407
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 244166103c53b01f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: c030a693e2fc5d76
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: c675acb41f5680f5
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: af623487cc30efd4
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: f65870bef85811df
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 19ea6cd55a68f1e6
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: cef714351593caca
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 81217a51dacb7322
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 53cd9d0598d3e2e0
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 0ec04b00a0f2bc75
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 6fd669a6c29ef998
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 61249ce23b176def
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 3a8944f7d80f0a64
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 4b0d887ee666c083
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 9df8e25396a8b5a8
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 0c5957e53fcfc570
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 986ef2319250b72d
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: d43b97d23d3427fa
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 0b7b21bba1eec653
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 75b0a4a42620d3e9
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 8e09ed3b03544a01
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: e8d49391b17ea213
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 5261ca6f7517ddaa
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 3092a6eaeb0f2d21
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 684fe8659d0d3755
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 4bf845c719522e76
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: b10eebc5ae02d5b0
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: d127f7042f397bb0
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 5fbe627c5d79c830
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 4b2e4196e97ef75e
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: dfa8772ff8f2bcfe
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 10e5f6e33cf40116
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 2bfa9d5120b7fa0d
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: f26b85eb91f05c23
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 1314b4dc736461f7
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: e767e360dfe55f3d
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: c11ba3cfbfa406ce
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: 6feb7022916cfdea
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Jobs/ApplicationDeploymentJob.php
+  hash: e74c81ff67cef838
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 395ce3b8ff03073e
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: bada5bee4c42e63f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 5d07200ff5cc6a3e
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 05c96e67b375bd2f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: fbd0f9887c0683b0
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 6ecfe4bcae0f18a1
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: d7e125051708ea5f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 587b84a986cab030
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 29c27af8ea1aadab
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: c5bc3821b3af7c06
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 56f0e0e0c0b6395a
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: f60fbcc588434dac
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: c73891be6e09da96
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 6044ee0a2c7334b1
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 57b0969fb2e9e062
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: f63e8047b5de78a1
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 0997da78b3d3bbc5
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 988d623a035d1877
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: f60d424c9eb74fec
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: a53df81d5845d091
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 92f89b1ea7ca743f
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Models/Application.php
+  hash: 52d281bd97d2e8b8
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: php.lang.security.exec-use.exec-use
+  path: app/Services/ContainerFilesystemService.php
+  hash: e9e1ea2b92e03ce1
+  verdict: real
+  reason: Construye y ejecuta comandos de shell/SSH en el servidor gestionado; es la función central de Coolify.
+  detail: 'Coolify ejecuta comandos de shell en tus servidores por diseño (despliegues por SSH/docker). Las entradas
+    se validan o escapan (ValidGitBranch, escapeshellarg), pero con ~85 rutas así no se puede descartar todo a mano:
+    cualquiera con permiso para editar un proyecto puede ejecutar comandos en el servidor. Úsalo solo con usuarios
+    de confianza.'
+  reviewedAt: 2026-11-22
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: database/factories/UserFactory.php
+  hash: d98e070fe3795966
+  verdict: falso-positivo
+  reason: Factory de tests de Laravel (contraseña «password»); no se usa en producción.
+  reviewedAt: 2026-11-22
+- rule: dockerfile.security.last-user-is-root.last-user-is-root
+  path: docker/development/Dockerfile
+  hash: 89b3feda88f8294c
+  verdict: falso-positivo
+  reason: Dockerfile de desarrollo/pruebas (docker/development, docker/testing-host); la imagen de producción es
+    docker/production.
+  reviewedAt: 2026-11-22
+- rule: dockerfile.security.last-user-is-root.last-user-is-root
+  path: docker/development/Dockerfile
+  hash: e4dadea348aa9d20
+  verdict: falso-positivo
+  reason: Dockerfile de desarrollo/pruebas (docker/development, docker/testing-host); la imagen de producción es
+    docker/production.
+  reviewedAt: 2026-11-22
+- rule: dockerfile.security.last-user-is-root.last-user-is-root
+  path: docker/testing-host/Dockerfile
+  hash: ea5242150819fc87
+  verdict: falso-positivo
+  reason: Dockerfile de desarrollo/pruebas (docker/development, docker/testing-host); la imagen de producción es
+    docker/production.
+  reviewedAt: 2026-11-22
+- rule: generic.secrets.security.detected-private-key.detected-private-key
+  path: scripts/transfer-test/seed-inventory.php
+  hash: a6104736100273c2
+  verdict: falso-positivo
+  reason: Clave SSH de prueba para el host de testing local (.dev, scripts/transfer-test); no da acceso a ningún
+    servidor real.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/changedetection.yaml
+  hash: 8b638dbed918cf9e
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+  path: templates/compose/dozzle-with-auth.yaml
+  hash: 828af8bb2a615ecf
+  verdict: real
+  reason: Plantilla con credenciales por defecto.
+  detail: La plantilla «Dozzle con auth» trae un usuario admin con un hash de contraseña fijo; Dozzle monta docker.sock.
+    Cambia la contraseña antes de desplegar esa plantilla.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/huly.yaml
+  hash: 10639af761b0a395
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/huly.yaml
+  hash: 647f77d421aeaf3a
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/huly.yaml
+  hash: 5587148eb6f38a2c
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/huly.yaml
+  hash: 15bc3554da362e06
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/huly.yaml
+  hash: f3cf28fb028be849
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/signoz.yaml
+  hash: a69a7216a5f8911f
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
+- rule: javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket
+  path: templates/compose/supabase.yaml
+  hash: 3e8fe69dd48511b3
+  verdict: falso-positivo
+  reason: URL ws:// entre servicios dentro de la red interna de docker compose de la plantilla (nombre de servicio,
+    no expuesta); el TLS lo pone el proxy de Coolify.
+  reviewedAt: 2026-11-22
