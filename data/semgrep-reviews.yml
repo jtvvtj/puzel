@@ -187,3 +187,43 @@ miniflux__v2:
   reason: La imagen final es gcr.io/distroless/base-debian13:nonroot, cuyo usuario por defecto ya es nonroot; no
     hace falta USER.
   reviewedAt: 2026-11-21
+
+jellyfin__jellyfin:
+- rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+  path: Emby.Server.Implementations/Data/SqliteExtensions.cs
+  hash: 4095e46b10718395
+  verdict: falso-positivo
+  reason: Helper genérico de SqliteExtensions (Query/Execute/PrepareStatement); todos sus llamadores pasan SQL constante
+    (const string o literales en las migraciones), sin datos del usuario. Los valores variables van como parámetros
+    (@Id).
+  reviewedAt: 2026-11-22
+- rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+  path: Emby.Server.Implementations/Data/SqliteExtensions.cs
+  hash: 34ca20315a02ec95
+  verdict: falso-positivo
+  reason: Helper genérico de SqliteExtensions (Query/Execute/PrepareStatement); todos sus llamadores pasan SQL constante
+    (const string o literales en las migraciones), sin datos del usuario. Los valores variables van como parámetros
+    (@Id).
+  reviewedAt: 2026-11-22
+- rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+  path: Emby.Server.Implementations/Data/SqliteExtensions.cs
+  hash: e47487f406fbffba
+  verdict: falso-positivo
+  reason: Helper genérico de SqliteExtensions (Query/Execute/PrepareStatement); todos sus llamadores pasan SQL constante
+    (const string o literales en las migraciones), sin datos del usuario. Los valores variables van como parámetros
+    (@Id).
+  reviewedAt: 2026-11-22
+- rule: csharp.lang.security.sqli.csharp-sqli.csharp-sqli
+  path: Jellyfin.Server/Migrations/Routines/20250420193000_MigrateLibraryDbCompatibilityCheck.cs
+  hash: 32befd98a59aed7e
+  verdict: falso-positivo
+  reason: CheckColumnExistance solo se llama con nombres de tabla y columna fijos en el código ("TypedBaseItems",
+    "lufs", …); no hay entrada externa.
+  reviewedAt: 2026-11-22
+- rule: generic.secrets.security.detected-generic-api-key.detected-generic-api-key
+  path: MediaBrowser.Providers/Plugins/Tmdb/TmdbUtils.cs
+  hash: 68474f8a0fd36e1f
+  verdict: falso-positivo
+  reason: Clave pública de cliente de TMDb incluida a propósito para consultar metadatos de películas; no es un
+    secreto de la instalación ni da acceso a datos del usuario.
+  reviewedAt: 2026-11-22
