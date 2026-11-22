@@ -50,6 +50,8 @@ export interface VerifyEnv {
   lexists?: (path: string) => boolean
   /** mkdir -p (para crear binds dentro del clon antes de `compose up`). */
   mkdir?: (path: string) => void
+  /** Escribe un archivo de texto (override de compose dentro del clon). */
+  writeText?: (path: string, text: string) => void
   copyFile: (from: string, to: string) => void
   clone: (t: CloneTarget) => string
   uidGid: () => string
@@ -434,6 +436,28 @@ function bindInsideClone(src: string, clone: CloneCtx): string | null {
   return null
 }
 
+/**
+ * Override de aislamiento para `compose up`: ningún servicio publica puertos en el host (no choca con otros proyectos
+ * del usuario ni queda expuesto) y ninguno usa `container_name` fijo (nombres globales que podrían pisar contenedores
+ * ajenos). El health check no necesita puertos del host.
+ */
+export function composeIsolationOverride(configJson: string): string | null {
+  let cfg: { services?: Record<string, { ports?: unknown[]; container_name?: string }> }
+  try {
+    cfg = JSON.parse(configJson.slice(Math.max(0, configJson.indexOf('{'))))
+  } catch {
+    return null
+  }
+  const lines = ['services:']
+  for (const [name, svc] of Object.entries(cfg.services ?? {})) {
+    if (!svc.ports?.length && !svc.container_name) continue
+    lines.push(`  ${JSON.stringify(name)}:`)
+    if (svc.ports?.length) lines.push('    ports: !reset []')
+    if (svc.container_name) lines.push('    container_name: !reset null')
+  }
+  return lines.length > 1 ? lines.join('\n') + '\n' : null
+}
+
 /** `docker compose ps --format json` → todos corriendo y (si tienen healthcheck) healthy. */
 export function composeAllHealthy(psOut: string): { healthy: boolean; detail: string } {
   const rows: { Service?: string; State?: string; Health?: string }[] = []
@@ -644,16 +668,24 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
       } else {
         // imágenes de ESTE compose y cuáles ya existían: al terminar solo se borran las que bajó esta verificación
         // (nunca imágenes de otros proyectos del usuario)
-        const imgOut = env.exec('docker', ['compose', '-p', proj, '-f', f, 'config', '--images'], { cwd: dir, timeoutSec: 120, env: hostEnv(env) })
+        const override = composeIsolationOverride(cfg.out)
+        const files = ['-f', f]
+        if (override && env.writeText) {
+          const ov = join(dir, '.tgh-verify.override.yml')
+          env.writeText(ov, override)
+          files.push('-f', ov)
+          note('compose aislado: sin puertos publicados en el host ni container_name fijos')
+        }
+        const imgOut = env.exec('docker', ['compose', '-p', proj, ...files, 'config', '--images'], { cwd: dir, timeoutSec: 120, env: hostEnv(env) })
         const images = imgOut.status === 0 ? [...new Set((imgOut.stdout ?? imgOut.out).split('\n').map((l) => l.trim()).filter(Boolean))] : []
         const preexisting = new Set(images.filter((img) => env.exec('docker', ['image', 'inspect', '--format', '{{.Id}}', img], { timeoutSec: 30, env: hostEnv(env) }).status === 0))
-        const up = env.exec('docker', ['compose', '-p', proj, '-f', f, 'up', '-d', '--quiet-pull', '--wait', '--wait-timeout', String(Math.min(opts.timeout, 600))], { cwd: dir, timeoutSec: opts.timeout + 60, env: hostEnv(env) })
-        const ps = env.exec('docker', ['compose', '-p', proj, '-f', f, 'ps', '--all', '--format', 'json'], { cwd: dir, timeoutSec: 60, env: hostEnv(env) })
+        const up = env.exec('docker', ['compose', '-p', proj, ...files, 'up', '-d', '--quiet-pull', '--wait', '--wait-timeout', String(Math.min(opts.timeout, 600))], { cwd: dir, timeoutSec: opts.timeout + 60, env: hostEnv(env) })
+        const ps = env.exec('docker', ['compose', '-p', proj, ...files, 'ps', '--all', '--format', 'json'], { cwd: dir, timeoutSec: 60, env: hostEnv(env) })
         const h = composeAllHealthy(parseable(ps))
         composeHealthy = up.status === 0 && h.healthy
         note(`docker compose up --wait: ${composeHealthy ? 'healthy' : 'falló'} (${h.detail})`)
         if (!composeHealthy) logLines.push(...up.out.trim().split('\n').slice(-15))
-        env.exec('docker', ['compose', '-p', proj, '-f', f, 'down', '-v', '--remove-orphans', '--rmi', 'local'], { cwd: dir, timeoutSec: 300, env: hostEnv(env) })
+        env.exec('docker', ['compose', '-p', proj, ...files, 'down', '-v', '--remove-orphans', '--rmi', 'local'], { cwd: dir, timeoutSec: 300, env: hostEnv(env) })
         const pulled = images.filter((img) => !preexisting.has(img))
         if (pulled.length) {
           // docker se niega a borrar imágenes en uso por otros contenedores; un fallo aquí no afecta el resultado

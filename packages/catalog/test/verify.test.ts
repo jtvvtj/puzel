@@ -14,6 +14,7 @@ import {
   parseSemgrep,
   parseStages,
   pickRotation,
+  composeIsolationOverride,
   langPlan,
   pinnedPmVersion,
   semgrepHash,
@@ -474,5 +475,13 @@ describe('hallazgos reales: verificado con observaciones', () => {
   })
   it('otra versión del paquete no hereda la revisión', () => {
     expect(run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.1' }]).tier).toBe('T1')
+  })
+})
+
+describe('compose aislado', () => {
+  it('quita puertos del host y container_name fijos', () => {
+    const cfg = JSON.stringify({ services: { db: { ports: [{ published: '5432', target: 5432 }], container_name: 'listmonk_db' }, app: { image: 'x' } } })
+    expect(composeIsolationOverride(cfg)).toBe('services:\n  "db":\n    ports: !reset []\n    container_name: !reset null\n')
+    expect(composeIsolationOverride(JSON.stringify({ services: { app: { image: 'x' } } }))).toBeNull()
   })
 })

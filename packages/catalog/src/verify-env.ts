@@ -3,7 +3,7 @@
  * la lógica se testee con mocks sin tocar el sistema.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, readdirSync, lstatSync, mkdirSync, readFileSync, realpathSync } from 'node:fs'
+import { copyFileSync, existsSync, readdirSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { cloneAt, type CloneOpts } from './clone'
 import type { ExecFn, VerifyEnv } from './verify'
 
@@ -35,6 +35,7 @@ export function realVerifyEnv(cloneOpts: CloneOpts = {}, log: (m: string) => voi
     listDir: (dir) => readdirSync(dir),
     readText: (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null),
     mkdir: (p) => void mkdirSync(p, { recursive: true }),
+    writeText: (p, t) => writeFileSync(p, t),
     lexists: (p) => {
       try {
         lstatSync(p)
