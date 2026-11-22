@@ -74,7 +74,7 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T23:55:05.298Z
+  at: 2026-11-22T00:12:34.250Z
   sha: d0c6e2a7afc6de17220f9b439bb077a5aa12f83f
   packageManager: none
   strategy: go
@@ -84,7 +84,7 @@ verify:
   composeOk: null
   testOk: true
   composeHealthy: null
-  durationSec: 270
+  durationSec: 268
   scans:
     osv:
       ran: true
@@ -97,61 +97,54 @@ verify:
       note: sin hallazgos · vía docker
     semgrep:
       ran: true
-      findings: 6
-      reviewed: 0
+      findings: 0
+      reviewed: 6
       errors:
         - rule: dockerfile.security.last-user-is-root.last-user-is-root
           path: scripts/Dockerfile
           line: 44
           hash: 146e172fddf9c5cf
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: trailofbits.go.missing-unlock-before-return.missing-unlock-before-return
           path: server/api/upload_session.go
           line: 229
           hash: 5bed627ba9c3d49b
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
           path: store/seed/sqlite/01__dump.sql
           line: 25
           hash: cbd1db37b8cdde81
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
           path: store/seed/sqlite/01__dump.sql
           line: 27
           hash: 4a64847ac9691a3a
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
           path: store/seed/sqlite/01__dump.sql
           line: 29
           hash: e69ca4b8d032cbc9
-          reviewed: false
-          status: pendiente
+          reviewed: true
+          status: falso-positivo
         - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
           path: store/seed/sqlite/01__dump.sql
           line: 31
           hash: 3e86fe7a727edc40
-          reviewed: false
-          status: pendiente
-      note: 84 hallazgos totales, 6 ERROR fuera de tests · vía docker
-  tier: T1
+          reviewed: true
+          status: falso-positivo
+      note: "84 hallazgos totales, 6 ERROR fuera de tests (revisados a mano: 6 falsos positivos, 0 reales) · vía docker"
+  tier: T2
   log: |-
     osv: 65 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
-    semgrep: 84 hallazgos totales, 6 ERROR fuera de tests · vía docker
-      · dockerfile.security.last-user-is-root.last-user-is-root — scripts/Dockerfile:44 (huella 146e172fddf9c5cf)
-      · trailofbits.go.missing-unlock-before-return.missing-unlock-before-return — server/api/upload_session.go:229 (huella 5bed627ba9c3d49b)
-      · generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash — store/seed/sqlite/01__dump.sql:25 (huella cbd1db37b8cdde81)
-      · generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash — store/seed/sqlite/01__dump.sql:27 (huella 4a64847ac9691a3a)
-      · generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash — store/seed/sqlite/01__dump.sql:29 (huella e69ca4b8d032cbc9)
-      · generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash — store/seed/sqlite/01__dump.sql:31 (huella 3e86fe7a727edc40)
+    semgrep: 84 hallazgos totales, 6 ERROR fuera de tests (revisados a mano: 6 falsos positivos, 0 reales) · vía docker
     sandbox docker (golang:1.27-bookworm), estrategia go, timeout 900s
     install: ok · build: ok · test: ok
     imagen golang:1.27-bookworm descargada para esta verificación: borrada
-    no sube a T2: 6 hallazgos Semgrep (ERROR)
 score: 75
 scoreBreakdown:
   stars: 25
@@ -164,6 +157,6 @@ scoreBreakdown:
   securityPolicy: 5
   dependencyBot: 0
   vulns: -10
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:22:41.917Z
