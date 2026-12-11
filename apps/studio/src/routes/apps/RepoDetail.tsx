@@ -91,7 +91,7 @@ function DetailBody({ r }: { r: IndexRow }) {
     <div className="divide-y">
       <div className="space-y-3 px-5 pb-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          <TierBadge tier={r.t} />
+          <TierBadge tier={r.t} observations={r.v?.ob?.length ?? 0} />
           {r.top === 1 && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-200">Top curado</span>}
           {platformGroupsOf(r.p).map((p) => (
             <span key={p} className="rounded-full border px-2 py-0.5 text-[11px]">
@@ -193,6 +193,24 @@ function DetailBody({ r }: { r: IndexRow }) {
           </Row>
         </dl>
       </Section>
+
+      {r.v?.ob?.length ? (
+        <Section title="Observaciones de seguridad">
+          <p className="mb-2 text-sm text-muted-foreground">
+            Problemas reales encontrados en la revisión manual. No impiden usarla, pero conviene tenerlos en cuenta.
+          </p>
+          <ul className="space-y-2">
+            {r.v.ob.map((o) => (
+              <li key={`${o.k}-${o.r}`} className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-sm">
+                <div className="font-mono text-xs text-amber-800 dark:text-amber-300">
+                  {o.k === 'osv' ? 'Dependencia' : 'Código'} · {o.r}
+                </div>
+                <div>{o.d}</div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
 
       {(r.s.length > 0 || r.c.length > 0) && (
         <Section title="Stack y categorías">

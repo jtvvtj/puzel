@@ -1,15 +1,18 @@
 /**
  * Tarjeta de repo (altura fija para la grilla virtualizada) + insignias compartidas con el detalle.
  */
-import { GitFork, ShieldCheck, Sparkles, Star, Funnel, Clock } from '@/components/icons'
+import { GitFork, ShieldAlert, ShieldCheck, Sparkles, Star, Funnel, Clock } from '@/components/icons'
 import type { IndexRow, Tier } from '../../../../../packages/catalog/src/index-format'
 import { cn } from '@/lib/cn'
 import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc } from './catalog'
 
 export const CARD_H = 216
 
-/** "Verificado" SOLO para T2/T3; "Auto-filtrado" para T1; T0 sin insignia de confianza. */
-export function TierBadge({ tier, className }: { tier: Tier; className?: string }) {
+/**
+ * "Verificado" SOLO para T2/T3; "Auto-filtrado" para T1; T0 sin insignia de confianza.
+ * Con `observations` > 0: «Verificado · con observaciones» (compila y todo se revisó, pero hay problemas reales).
+ */
+export function TierBadge({ tier, observations = 0, className }: { tier: Tier; observations?: number; className?: string }) {
   const info = TIER_INFO[tier]
   if (tier === 'T0')
     return (
@@ -21,6 +24,15 @@ export function TierBadge({ tier, className }: { tier: Tier; className?: string 
     return (
       <span title={info.hint} className={cn('inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300', className)}>
         <Funnel className="size-3" aria-hidden /> Auto-filtrado
+      </span>
+    )
+  if (observations > 0)
+    return (
+      <span
+        title={`Compila y pasó la revisión, pero tiene ${observations} problema(s) real(es) revisados a mano. Míralos en la ficha antes de usarla.`}
+        className={cn('inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300', className)}
+      >
+        <ShieldAlert className="size-3" aria-hidden /> Verificado · con observaciones
       </span>
     )
   return (
@@ -105,7 +117,7 @@ export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onO
       {r.n ? <p className="line-clamp-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-xs text-amber-800 dark:text-amber-200">{r.n}</p> : <ScoreBar r={r} />}
 
       <footer className="mt-auto flex flex-nowrap items-center gap-1.5 overflow-hidden">
-        <TierBadge tier={r.t} />
+        <TierBadge tier={r.t} observations={r.v?.ob?.length ?? 0} />
         {r.top === 1 && (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-200">
             <Sparkles className="size-3" aria-hidden /> Top

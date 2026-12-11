@@ -64,21 +64,22 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T22:29:19.825Z
+  at: 2026-11-22T00:14:05.016Z
   sha: fb043227ef6ad98569c848e8cdade0d237dab87e
   packageManager: none
-  strategy: none
+  strategy: go
   sandbox: docker
-  installOk: null
-  buildOk: null
+  installOk: true
+  buildOk: true
   composeOk: null
-  testOk: null
+  testOk: true
   composeHealthy: null
-  durationSec: 15
+  durationSec: 91
   scans:
     osv:
       ran: true
       vulns: 49
+      criticals: []
       note: 0 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -86,15 +87,36 @@ verify:
       note: sin hallazgos · vía docker
     semgrep:
       ran: true
-      findings: 3
-      note: 132 hallazgos totales, 3 ERROR fuera de tests · vía docker
-  tier: T1
+      findings: 0
+      reviewed: 3
+      errors:
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: internal/storage/user.go
+          line: 19
+          hash: a09fb4e382794b21
+          reviewed: true
+          status: falso-positivo
+        - rule: dockerfile.security.missing-user.missing-user
+          path: packaging/debian/Dockerfile
+          line: 11
+          hash: f2fdd70b0d1c54f5
+          reviewed: true
+          status: falso-positivo
+        - rule: dockerfile.security.missing-user.missing-user
+          path: packaging/docker/distroless/Dockerfile
+          line: 19
+          hash: 105dca02d048f2ff
+          reviewed: true
+          status: falso-positivo
+      note: "132 hallazgos totales, 3 ERROR fuera de tests (revisados a mano: 3 falsos positivos, 0 reales) · vía docker"
+  tier: T2
   log: |-
     osv: 49 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
-    semgrep: 132 hallazgos totales, 3 ERROR fuera de tests · vía docker
-    sin package.json ni compose en la raíz: no hay estrategia automática
-    no sube a T2: sin estrategia de build; 3 hallazgos Semgrep (ERROR)
+    semgrep: 132 hallazgos totales, 3 ERROR fuera de tests (revisados a mano: 3 falsos positivos, 0 reales) · vía docker
+    sandbox docker (golang:1.26-bookworm), estrategia go, timeout 900s
+    install: ok · build: ok · test: ok
+    imagen golang:1.26-bookworm descargada para esta verificación: borrada
 score: 89
 scoreBreakdown:
   stars: 19.2
@@ -107,6 +129,6 @@ scoreBreakdown:
   securityPolicy: 5
   dependencyBot: 5
   vulns: -0
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:22:52.225Z

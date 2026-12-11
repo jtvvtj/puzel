@@ -68,21 +68,22 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T22:20:24.946Z
+  at: 2026-11-21T23:35:06.859Z
   sha: b18d5144dfe7342edeeca6f61d13ba3baabed9ad
   packageManager: pnpm
   strategy: node
   sandbox: docker
-  installOk: false
-  buildOk: null
+  installOk: true
+  buildOk: true
   composeOk: null
-  testOk: null
+  testOk: true
   composeHealthy: null
-  durationSec: 29
+  durationSec: 209
   scans:
     osv:
       ran: true
       vulns: 8
+      criticals: []
       note: 0 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -90,28 +91,43 @@ verify:
       note: sin hallazgos · vía docker
     semgrep:
       ran: true
-      findings: 9
-      note: 35 hallazgos totales, 9 ERROR fuera de tests · vía docker
-  tier: T1
+      findings: 0
+      reviewed: 4
+      errors:
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: prisma/migrations/01_init/migration.sql
+          line: 199
+          hash: 28fdd978df2d77e3
+          reviewed: true
+          status: falso-positivo
+        - rule: javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length
+          path: src/lib/crypto.ts
+          line: 42
+          hash: de9037c02fc8777f
+          reviewed: true
+          status: falso-positivo
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: src/lib/password.ts
+          line: 5
+          hash: 0d1b89a81c523b95
+          reviewed: true
+          status: falso-positivo
+        - rule: javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length
+          path: src/lib/two-factor/crypto.ts
+          line: 42
+          hash: 27d18f9bd92d4162
+          reviewed: true
+          status: falso-positivo
+      note: "35 hallazgos totales, 4 ERROR fuera de tests (revisados a mano: 4 falsos positivos, 0 reales) · vía docker"
+  tier: T2
   log: |-
     osv: 8 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
-    semgrep: 35 hallazgos totales, 9 ERROR fuera de tests · vía docker
+    semgrep: 35 hallazgos totales, 4 ERROR fuera de tests (revisados a mano: 4 falsos positivos, 0 reales) · vía docker
+    receta revisada: `build` exige una base de datos viva (check:env/check:db); `build:docker` es el mismo build sin esos chequeos, el que usa el Dockerfile oficial del proyecto. (build: build:docker)
+    pnpm fijado a 12.3.4 (engines del package.json)
     sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
-    install: falló · build: no ejecutado · test: no ejecutado
-    --- últimas líneas ---
-    ::frozen-lockfile falló, reintentando sin congelar
-    Downloading the pnpm 12.21.0 binary for linux-x64...
-    Error: ERR_PNPM_UNSUPPORTED_ENGINE
-
-      × Unsupported engine for /app: wanted: {"pnpm":"12.3.4"} (current:
-      │ {"node":"","pnpm":"12.21.0"})
-
-    Error: ERR_PNPM_UNSUPPORTED_ENGINE
-
-      × Unsupported engine for /app: wanted: {"pnpm":"12.3.4"} (current:
-      │ {"node":"","pnpm":"12.21.0"})
-    no sube a T2: no compila; 9 hallazgos Semgrep (ERROR)
+    install: ok · build: ok · test: ok
 score: 79
 scoreBreakdown:
   stars: 24.2
@@ -124,6 +140,6 @@ scoreBreakdown:
   securityPolicy: 0
   dependencyBot: 0
   vulns: -0
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:23:05.841Z
