@@ -74,21 +74,22 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T22:19:50.593Z
+  at: 2026-11-22T00:12:34.250Z
   sha: d0c6e2a7afc6de17220f9b439bb077a5aa12f83f
   packageManager: none
-  strategy: none
+  strategy: go
   sandbox: docker
-  installOk: null
-  buildOk: null
+  installOk: true
+  buildOk: true
   composeOk: null
-  testOk: null
+  testOk: true
   composeHealthy: null
-  durationSec: 53
+  durationSec: 268
   scans:
     osv:
       ran: true
       vulns: 65
+      criticals: []
       note: 0 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -96,15 +97,54 @@ verify:
       note: sin hallazgos · vía docker
     semgrep:
       ran: true
-      findings: 6
-      note: 84 hallazgos totales, 6 ERROR fuera de tests · vía docker
-  tier: T1
+      findings: 0
+      reviewed: 6
+      errors:
+        - rule: dockerfile.security.last-user-is-root.last-user-is-root
+          path: scripts/Dockerfile
+          line: 44
+          hash: 146e172fddf9c5cf
+          reviewed: true
+          status: falso-positivo
+        - rule: trailofbits.go.missing-unlock-before-return.missing-unlock-before-return
+          path: server/api/upload_session.go
+          line: 229
+          hash: 5bed627ba9c3d49b
+          reviewed: true
+          status: falso-positivo
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: store/seed/sqlite/01__dump.sql
+          line: 25
+          hash: cbd1db37b8cdde81
+          reviewed: true
+          status: falso-positivo
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: store/seed/sqlite/01__dump.sql
+          line: 27
+          hash: 4a64847ac9691a3a
+          reviewed: true
+          status: falso-positivo
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: store/seed/sqlite/01__dump.sql
+          line: 29
+          hash: e69ca4b8d032cbc9
+          reviewed: true
+          status: falso-positivo
+        - rule: generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash
+          path: store/seed/sqlite/01__dump.sql
+          line: 31
+          hash: 3e86fe7a727edc40
+          reviewed: true
+          status: falso-positivo
+      note: "84 hallazgos totales, 6 ERROR fuera de tests (revisados a mano: 6 falsos positivos, 0 reales) · vía docker"
+  tier: T2
   log: |-
     osv: 65 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
-    semgrep: 84 hallazgos totales, 6 ERROR fuera de tests · vía docker
-    sin package.json ni compose en la raíz: no hay estrategia automática
-    no sube a T2: sin estrategia de build; 6 hallazgos Semgrep (ERROR)
+    semgrep: 84 hallazgos totales, 6 ERROR fuera de tests (revisados a mano: 6 falsos positivos, 0 reales) · vía docker
+    sandbox docker (golang:1.27-bookworm), estrategia go, timeout 900s
+    install: ok · build: ok · test: ok
+    imagen golang:1.27-bookworm descargada para esta verificación: borrada
 score: 75
 scoreBreakdown:
   stars: 25
@@ -117,6 +157,6 @@ scoreBreakdown:
   securityPolicy: 5
   dependencyBot: 0
   vulns: -10
-tier: T1
+tier: T2
 top: true
 updatedAt: 2026-11-14T00:22:41.917Z

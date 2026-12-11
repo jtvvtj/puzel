@@ -71,7 +71,7 @@ security:
 ci:
   state: success
 verify:
-  at: 2026-11-21T22:29:04.567Z
+  at: 2026-11-22T00:19:04.839Z
   sha: 32078ede6d87c83f4948cc592c76bee91d629f0b
   packageManager: none
   strategy: docker-compose
@@ -80,12 +80,13 @@ verify:
   buildOk: null
   composeOk: true
   testOk: null
-  composeHealthy: false
-  durationSec: 17
+  composeHealthy: true
+  durationSec: 43
   scans:
     osv:
       ran: true
       vulns: 3
+      criticals: []
       note: 0 críticas (CVSS ≥ 9) · vía docker
     gitleaks:
       ran: true
@@ -94,15 +95,75 @@ verify:
     semgrep:
       ran: true
       findings: 8
+      reviewed: 0
+      errors:
+        - rule: dockerfile.security.missing-user-entrypoint.missing-user-entrypoint
+          path: Dockerfile
+          line: 23
+          hash: dfead74c99e4b4fb
+          reviewed: false
+          status: pendiente
+        - rule: dockerfile.security.missing-user.missing-user
+          path: Dockerfile
+          line: 26
+          hash: 447ece1898e99e69
+          reviewed: false
+          status: pendiente
+        - rule: go.lang.security.audit.dangerous-syscall-exec.dangerous-syscall-exec
+          path: cmd/init.go
+          line: 1264
+          hash: a5af102f36ca77df
+          reviewed: false
+          status: pendiente
+        - rule: dockerfile.security.missing-user.missing-user
+          path: dev/app.Dockerfile
+          line: 13
+          hash: e452212e2841a96a
+          reviewed: false
+          status: pendiente
+        - rule: python.lang.security.use-defused-xml-parse.use-defused-xml-parse
+          path: scripts/build-icons.py
+          line: 61
+          hash: ce0841134bc6ce02
+          reviewed: false
+          status: pendiente
+        - rule: python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
+          path: scripts/populate-dummy.py
+          line: 111
+          hash: 6b75800d465550a0
+          reviewed: false
+          status: pendiente
+        - rule: python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
+          path: scripts/populate-dummy.py
+          line: 195
+          hash: 181b24171ac8c588
+          reviewed: false
+          status: pendiente
+        - rule: python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query
+          path: scripts/populate-dummy.py
+          line: 201
+          hash: 2270b7186d27119f
+          reviewed: false
+          status: pendiente
       note: 93 hallazgos totales, 8 ERROR fuera de tests · vía docker
   tier: T1
   log: |-
     osv: 3 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
     gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
     semgrep: 93 hallazgos totales, 8 ERROR fuera de tests · vía docker
+      · dockerfile.security.missing-user-entrypoint.missing-user-entrypoint — Dockerfile:23 (huella dfead74c99e4b4fb)
+      · dockerfile.security.missing-user.missing-user — Dockerfile:26 (huella 447ece1898e99e69)
+      · go.lang.security.audit.dangerous-syscall-exec.dangerous-syscall-exec — cmd/init.go:1264 (huella a5af102f36ca77df)
+      · dockerfile.security.missing-user.missing-user — dev/app.Dockerfile:13 (huella e452212e2841a96a)
+      · python.lang.security.use-defused-xml-parse.use-defused-xml-parse — scripts/build-icons.py:61 (huella ce0841134bc6ce02)
+      · python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query — scripts/populate-dummy.py:111 (huella 6b75800d465550a0)
+      · python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query — scripts/populate-dummy.py:195 (huella 181b24171ac8c588)
+      · python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query — scripts/populate-dummy.py:201 (huella 2270b7186d27119f)
     docker compose config (docker-compose.yml): válido
-    no se levanta: configuración riesgosa (app: monta /ruta/al/proyecto/vendor-apps/knadh__listmonk/uploads del host)
-    no sube a T2: compose no quedó healthy (o no se levantó: usa --compose-up); 8 hallazgos Semgrep (ERROR)
+    compose aislado: sin puertos publicados en el host ni container_name fijos
+    docker compose up --wait: healthy (2 servicios ok)
+    imágenes descargadas para esta verificación borradas: postgres:17-alpine, listmonk/listmonk:latest
+    no sube a T2: 8 hallazgos Semgrep (ERROR)
 score: 83
 scoreBreakdown:
   stars: 22.4

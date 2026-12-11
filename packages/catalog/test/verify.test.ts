@@ -14,6 +14,9 @@ import {
   parseSemgrep,
   parseStages,
   pickRotation,
+  composeIsolationOverride,
+  langPlan,
+  pinnedPmVersion,
   semgrepHash,
   verifyTarget,
   DEFAULT_VERIFY_OPTS,
@@ -113,8 +116,8 @@ describe('comandos del sandbox', () => {
 
 describe('parsers de escáneres', () => {
   it('osv: cuenta vulnerabilidades y críticas (CVSS ≥ 9)', () => {
-    expect(parseOsv(OSV_CRIT)).toEqual({ vulns: 2, critical: 1 })
-    expect(parseOsv(`Scanning...\n${OSV_CLEAN}`)).toEqual({ vulns: 0, critical: 0 })
+    expect(parseOsv(OSV_CRIT)).toMatchObject({ vulns: 2, critical: 1 })
+    expect(parseOsv(`Scanning...\n${OSV_CLEAN}`)).toMatchObject({ vulns: 0, critical: 0 })
     expect(parseOsv('No package sources found')).toBeNull()
   })
   it('gitleaks: separa hallazgos en tests/ejemplos', () => {
@@ -152,6 +155,40 @@ describe('docker compose', () => {
     expect(r).toHaveLength(3)
     expect(r.join()).toContain('docker.sock')
     expect(composeRisks('basura')).toEqual(['config ilegible'])
+  })
+  it('binds: dentro del clon ok (crea los que faltan); fuera, symlinks, enlaces rotos, ../ o solapados con escritura, riesgo', () => {
+    const svc = (vols: unknown[]) => JSON.stringify({ services: { app: { volumes: vols } } })
+    const bind = (source: string, extra = {}) => svc([{ type: 'bind', source, ...extra }])
+    const C = '/home/u/tgh/vendor-apps/a'
+    const real: Record<string, string> = { [C]: C, [`${C}/data`]: `${C}/data`, [`${C}/evil`]: '/etc', '/home/u/tgh/vendor-apps': '/home/u/tgh/vendor-apps', '/mnt/c': '/mnt/c' }
+    const lex = new Set([...Object.keys(real), `${C}/roto`])
+    const made: string[] = []
+    const clone = {
+      dir: C,
+      realPath: (p: string) => real[p] ?? null,
+      lexists: (p: string) => lex.has(p),
+      mkdir: (p: string) => {
+        made.push(p)
+        real[p] = p
+        lex.add(p)
+      },
+    }
+    expect(composeRisks(bind(`${C}/data`), clone)).toEqual([])
+    expect(composeRisks(bind(`${C}/uploads`), clone)).toEqual([])
+    expect(made).toEqual([`${C}/uploads`])
+    expect(composeRisks(bind('/mnt/c'), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/evil`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/roto`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/evil/passwd`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/../b`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/nuevo`), { ...clone, mkdir: undefined })).toHaveLength(1)
+    // la raíz del clon con escritura contiene a ./data → riesgo; en solo lectura, no
+    expect(composeRisks(svc([{ type: 'bind', source: C }, { type: 'bind', source: `${C}/data` }]), clone)).toHaveLength(1)
+    expect(composeRisks(svc([{ type: 'bind', source: C, read_only: true }, { type: 'bind', source: `${C}/data` }]), clone)).toEqual([])
+    // un symlink que apunta dentro del propio clon también se rechaza (podría cambiarse en medio)
+    real[`${C}/alias`] = `${C}/data`
+    expect(composeRisks(bind(`${C}/alias`), clone)).toHaveLength(1)
+    expect(composeRisks(bind(`${C}/uploads`))).toHaveLength(1)
   })
   it('health check: todos running y healthy', () => {
     expect(composeAllHealthy('[{"Service":"db","State":"running","Health":"healthy"},{"Service":"web","State":"running","Health":""}]').healthy).toBe(true)
@@ -296,8 +333,8 @@ describe('verifyTarget (entorno simulado)', () => {
     expect(v.composeHealthy).toBe(false)
     expect(calls.some((c) => c.args.includes('up'))).toBe(false)
   })
-  it('sin package.json ni compose: estrategia none', () => {
-    const { env } = mockEnv({ files: ['main.go', 'go.mod'], pkg: null })
+  it('sin package.json, compose, go.mod ni .sln: estrategia none', () => {
+    const { env } = mockEnv({ files: ['main.rs', 'README.md'], pkg: null })
     expect(verifyTarget(target, DEFAULT_VERIFY_OPTS, env)).toMatchObject({ strategy: 'none', packageManager: 'none', tier: 'T1' })
   })
 })
@@ -339,7 +376,7 @@ describe('semgrep revisado a mano', () => {
   it('sin revisión bloquea T2 y guarda el detalle', () => {
     const v = run(code, [])
     expect(v.tier).toBe('T1')
-    expect(v.scans.semgrep?.errors).toEqual([{ rule: 'r.sqli', path: 'app/db.php', line: 1, hash, reviewed: false }])
+    expect(v.scans.semgrep?.errors).toEqual([{ rule: 'r.sqli', path: 'app/db.php', line: 1, hash, reviewed: false, status: 'pendiente' }])
   })
   it('revisado con la misma huella deja de bloquear', () => {
     const v = run(code, [{ rule: 'r.sqli', path: 'app/db.php', hash }])
@@ -350,5 +387,101 @@ describe('semgrep revisado a mano', () => {
     const v = run('$q = "SELECT " . $_GET["id"];', [{ rule: 'r.sqli', path: 'app/db.php', hash }])
     expect(v.scans.semgrep?.findings).toBe(1)
     expect(v.tier).toBe('T1')
+  })
+})
+
+describe('gestor de paquetes en el sandbox', () => {
+  it('fija la versión exacta de engines solo si no hay packageManager', () => {
+    expect(pinnedPmVersion('pnpm', { engines: { pnpm: '12.3.4' } })).toBe('12.3.4')
+    expect(pinnedPmVersion('pnpm', { engines: { pnpm: '>=9' } })).toBeNull()
+    expect(pinnedPmVersion('pnpm', { packageManager: 'pnpm@9.0.0', engines: { pnpm: '12.3.4' } })).toBeNull()
+    expect(pinnedPmVersion('npm', { engines: { npm: '10.0.0' } })).toBeNull()
+  })
+  it('el script deja pnpm/yarn en el PATH y activa la versión fijada', () => {
+    const s = buildScript('pnpm', { hasBuild: true, runTests: false, pmVersion: '12.3.4' })
+    expect(s).toContain('corepack enable --install-directory "$HOME/bin" pnpm yarn')
+    expect(s).toContain('corepack prepare pnpm@12.3.4 --activate')
+    expect(s.indexOf('corepack enable')).toBeLessThan(s.indexOf('install --frozen-lockfile'))
+  })
+})
+
+describe('estrategias go y dotnet', () => {
+  it('go: imagen según go.mod y etapas marcadas', () => {
+    const p = langPlan(['go.mod', 'main.go'], (f) => (f === 'go.mod' ? 'module x\n\ngo 1.26.1\n' : null), true)
+    expect(p?.lang).toBe('go')
+    expect(p?.image).toBe('golang:1.26-bookworm')
+    expect(p?.script).toContain('go build ./...')
+    expect(p?.script).toContain('::test-ok')
+  })
+  it('dotnet: SDK de global.json y la solución de la raíz', () => {
+    const p = langPlan(['global.json', 'Jellyfin.sln'], (f) => (f === 'global.json' ? '{"sdk":{"version":"10.0.0"}}' : null), false)
+    expect(p?.image).toBe('mcr.microsoft.com/dotnet/sdk:10.0')
+    expect(p?.script).toContain('dotnet build "Jellyfin.sln" -c Release')
+    expect(p?.script).not.toContain('dotnet test')
+  })
+  it('sin go.mod ni .sln no hay plan', () => {
+    expect(langPlan(['README.md'], () => null, true)).toBeNull()
+  })
+  it('verifyTarget usa la imagen del SDK y la borra si la bajó', () => {
+    const exec: ExecFn = (cmd, args) => {
+      if (cmd === 'osv-scanner') return { status: 0, out: OSV_CLEAN, timedOut: false }
+      if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+      if (args[0] === 'info') return { status: 0, out: '27', timedOut: false }
+      if (args[0] === 'image' && args[1] === 'inspect') return { status: 1, out: '', timedOut: false }
+      if (args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+      return { status: 0, out: '', timedOut: false }
+    }
+    const m = mockEnv({ files: ['go.mod'], pkg: null, exec })
+    m.env.readText = (p) => (p.endsWith('go.mod') ? 'module x\ngo 1.27.2\n' : null)
+    const v = verifyTarget(target, DEFAULT_VERIFY_OPTS, m.env)
+    expect(v.strategy).toBe('go')
+    expect(v.buildOk).toBe(true)
+    expect(m.calls.find((c) => c.args[0] === 'run')?.args).toContain('golang:1.27-bookworm')
+    expect(m.calls.some((c) => c.args[0] === 'image' && c.args[1] === 'rm' && c.args[2] === 'golang:1.27-bookworm')).toBe(true)
+  })
+})
+
+describe('hallazgos reales: verificado con observaciones', () => {
+  const OSV_CRIT = JSON.stringify({
+    results: [{ source: { path: '/src/pnpm-lock.yaml' }, packages: [{ package: { name: 'lodash', version: '4.17.0' }, vulnerabilities: [{}], groups: [{ ids: ['GHSA-x'], max_severity: '9.8' }] }] }],
+  })
+  const run = (osvReviewed: { id: string; pkg: string; version: string; verdict?: 'falso-positivo' | 'real'; detail?: string }[]) => {
+    const m = mockEnv({
+      tools: ['gitleaks'],
+      exec: (cmd, args) => {
+        if (cmd === 'gitleaks') return { status: 0, out: '[]', timedOut: false }
+        if (cmd === 'docker' && args[0] === 'info') return { status: 0, out: '27', timedOut: false }
+        if (cmd === 'docker' && args.some((a) => a.includes('osv-scanner'))) return { status: 0, out: OSV_CRIT, timedOut: false }
+        if (cmd === 'docker' && args[0] === 'run') return { status: 0, out: '::install-ok\n::build-ok\n::test-ok', timedOut: false }
+        return { status: 0, out: '', timedOut: false }
+      },
+    })
+    return verifyTarget(target, { ...DEFAULT_VERIFY_OPTS, scannersDocker: true, osvReviewed }, m.env)
+  }
+  it('una crítica sin revisar bloquea', () => {
+    const v = run([])
+    expect(v.tier).toBe('T1')
+    expect(v.scans.osv.criticals).toEqual([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.0', source: 'pnpm-lock.yaml', status: 'pendiente' }])
+  })
+  it('falso positivo revisado: T2 limpio', () => {
+    const v = run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.0' }])
+    expect(v.tier).toBe('T2')
+    expect(v.observations).toBeUndefined()
+  })
+  it('real revisado: T2 con observación visible', () => {
+    const v = run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.0', verdict: 'real', detail: 'prototype pollution en runtime' }])
+    expect(v.tier).toBe('T2')
+    expect(v.observations).toEqual([{ kind: 'osv', ref: 'GHSA-x · lodash@4.17.0', detail: 'prototype pollution en runtime' }])
+  })
+  it('otra versión del paquete no hereda la revisión', () => {
+    expect(run([{ id: 'GHSA-x', pkg: 'lodash', version: '4.17.1' }]).tier).toBe('T1')
+  })
+})
+
+describe('compose aislado', () => {
+  it('quita puertos del host y container_name fijos', () => {
+    const cfg = JSON.stringify({ services: { db: { ports: [{ published: '5432', target: 5432 }], container_name: 'listmonk_db' }, app: { image: 'x' } } })
+    expect(composeIsolationOverride(cfg)).toBe('services:\n  "db":\n    ports: !reset []\n    container_name: !reset null\n')
+    expect(composeIsolationOverride(JSON.stringify({ services: { app: { image: 'x' } } }))).toBeNull()
   })
 })

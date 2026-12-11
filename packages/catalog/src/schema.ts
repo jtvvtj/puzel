@@ -12,7 +12,7 @@ export const VerifyResult = z.object({
   sha: z.string(),
   /** Cómo se intentó: gestor detectado + estrategia. */
   packageManager: z.enum(['pnpm', 'npm', 'yarn', 'bun', 'none']),
-  strategy: z.enum(['node', 'docker-compose', 'none']),
+  strategy: z.enum(['node', 'docker-compose', 'go', 'dotnet', 'none']),
   sandbox: z.enum(['docker', 'host']),
   installOk: z.boolean().nullable(),
   buildOk: z.boolean().nullable(),
@@ -24,7 +24,15 @@ export const VerifyResult = z.object({
   durationSec: z.number(),
   /** Escáneres: null = herramienta no disponible en PATH. */
   scans: z.object({
-    osv: z.object({ ran: z.boolean(), vulns: z.number().nullable(), note: z.string().optional() }),
+    osv: z.object({
+      ran: z.boolean(),
+      vulns: z.number().nullable(),
+      /** Críticas (CVSS ≥ 9) con su estado de revisión (data/osv-reviews.yml). */
+      criticals: z
+        .array(z.object({ id: z.string(), pkg: z.string(), version: z.string(), source: z.string(), status: z.enum(['pendiente', 'falso-positivo', 'real']) }))
+        .optional(),
+      note: z.string().optional(),
+    }),
     gitleaks: z.object({ ran: z.boolean(), leaks: z.number().nullable(), note: z.string().optional() }),
     /** Semgrep (reglas p/default, sin métricas): hallazgos de severidad ERROR fuera de tests/ejemplos. */
     semgrep: z
@@ -34,13 +42,17 @@ export const VerifyResult = z.object({
         findings: z.number().nullable(),
         reviewed: z.number().optional(),
         /** Detalle de cada ERROR: regla, archivo, línea y huella del archivo y la posición (para revisarlos en data/semgrep-reviews.yml). */
-        errors: z.array(z.object({ rule: z.string(), path: z.string(), line: z.number(), hash: z.string(), reviewed: z.boolean() })).optional(),
+        errors: z
+          .array(z.object({ rule: z.string(), path: z.string(), line: z.number(), hash: z.string(), reviewed: z.boolean(), status: z.enum(['pendiente', 'falso-positivo', 'real']).optional() }))
+          .optional(),
         note: z.string().optional(),
       })
       .optional(),
   }),
   /** T2 solo si compila (o compose válido) y ningún escáner encontró problemas. */
   tier: z.enum(['T1', 'T2']).nullable(),
+  /** Problemas REALES revisados a mano que no bloquean T2 («verificado con observaciones»). */
+  observations: z.array(z.object({ kind: z.enum(['semgrep', 'osv']), ref: z.string(), detail: z.string() })).optional(),
   log: z.string().optional(),
 })
 export type VerifyResult = z.infer<typeof VerifyResult>
