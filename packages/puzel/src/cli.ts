@@ -7,7 +7,7 @@
  *   puzel show <id>
  *   puzel add <id...> [--dir d] [--dry-run] [--allow-restricted]
  *   puzel base "<pedido>" [--dir d]
- *   puzel mcp [--http puerto --root carpeta]
+ *   puzel mcp [--http puerto --root carpeta [--allow-host host-del-túnel]]
  *   puzel agents [--out carpeta]       escribe agente/config para Claude Code, OpenCode, AGENTS.md y ChatGPT
  *   puzel build-index                   regenera el índice desde el registry
  */
@@ -33,7 +33,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel show <id>                      ficha de una pieza
   puzel add <id...> [--dir d]          encaja piezas (--dry-run, --allow-restricted)
   puzel base "<pedido>"                apps del catálogo para partir
-  puzel mcp [--http 8787 --root dir]   servidor MCP (stdio por defecto)
+  puzel mcp [--http 8787 --root dir]   servidor MCP (stdio por defecto; --allow-host para un túnel)
   puzel agents [--out dir]             agente y config para Claude Code, OpenCode, AGENTS.md y ChatGPT
   puzel build-index                    regenera el índice`
 
@@ -46,7 +46,8 @@ async function main() {
     if (!http) return void (await serveStdio())
     const root = flag('root')
     if (!root) throw new Error('En modo HTTP indica --root <carpeta>: Puzel solo escribirá dentro de ella.')
-    return void (await serveHttp(Number(http === 'true' ? 8787 : http), root))
+    const allow = rest.flatMap((a, i) => (rest[i - 1] === '--allow-host' ? [a] : []))
+    return void (await serveHttp(Number(http === 'true' ? 8787 : http), root, { allowHosts: allow }))
   }
   if (cmd === 'agents') {
     const out = resolve(flag('out') ?? '.')

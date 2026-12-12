@@ -2,10 +2,11 @@
  * Servidor MCP de Puzel. MCP es el protocolo que entienden Claude Code, OpenCode, Codex, Cursor y ChatGPT, así que
  * el mismo servidor sirve en todos.
  * - stdio (por defecto): el cliente lo lanza como proceso local.
- * - HTTP (`--http [puerto]`): para clientes remotos como ChatGPT (con un túnel). Escucha solo en 127.0.0.1 y únicamente
- *   escribe dentro de `--root` (obligatorio en este modo). Con `PUZEL_TOKEN` exige `Authorization: Bearer <token>`.
+ * - HTTP (`--http [puerto]`): para clientes remotos como ChatGPT (con un túnel). Escucha solo en 127.0.0.1, únicamente
+ *   escribe dentro de `--root` (obligatorio), exige `Authorization: Bearer <token>` (PUZEL_TOKEN o uno al azar que se
+ *   muestra al iniciar) y solo acepta el Host de localhost o los de `--allow-host` (contra DNS rebinding).
  */
-import { timingSafeEqual } from 'node:crypto'
+import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { createServer } from 'node:http'
 import { resolve, sep } from 'node:path'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
@@ -85,11 +86,14 @@ function sameSecret(a: string, b: string): boolean {
   return x.length === y.length && timingSafeEqual(x, y)
 }
 
-export async function serveHttp(port: number, root: string, pz = new Puzel()) {
-  const token = process.env.PUZEL_TOKEN
+export async function serveHttp(port: number, root: string, opts: { allowHosts?: string[] } = {}, pz = new Puzel()) {
+  const token = process.env.PUZEL_TOKEN || randomBytes(24).toString('base64url')
+  const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`, ...(opts.allowHosts ?? [])].map((h) => h.toLowerCase()))
   const http = createServer(async (req, res) => {
     if (req.url !== '/mcp') return void res.writeHead(404).end()
-    if (token && !sameSecret(req.headers.authorization ?? '', `Bearer ${token}`)) return void res.writeHead(401).end()
+    // DNS rebinding: una página web no puede hablarle al servidor con su propio dominio
+    if (!hosts.has(String(req.headers.host ?? '').toLowerCase())) return void res.writeHead(421).end()
+    if (!sameSecret(req.headers.authorization ?? '', `Bearer ${token}`)) return void res.writeHead(401).end()
     // sin sesiones: un servidor y un transporte por pedido
     const server = createPuzelServer(pz, { root })
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })
@@ -98,13 +102,24 @@ export async function serveHttp(port: number, root: string, pz = new Puzel()) {
     let body: unknown
     if (req.method === 'POST') {
       const chunks: Buffer[] = []
-      for await (const c of req) chunks.push(c as Buffer)
-      body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : undefined
+      let size = 0
+      for await (const c of req) {
+        size += (c as Buffer).length
+        if (size > 1_000_000) return void res.writeHead(413).end()
+        chunks.push(c as Buffer)
+      }
+      try {
+        body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : undefined
+      } catch {
+        return void res.writeHead(400).end()
+      }
     }
     await transport.handleRequest(req, res, body)
   })
   await new Promise<void>((ok) => http.listen(port, '127.0.0.1', ok))
-  console.error(`Puzel MCP (HTTP) en http://127.0.0.1:${port}/mcp · raíz ${resolve(root)}${token ? ' · con token' : ''}`)
+  console.error(`Puzel MCP (HTTP) en http://127.0.0.1:${port}/mcp · raíz ${resolve(root)}`)
+  console.error(process.env.PUZEL_TOKEN ? 'Token: el de PUZEL_TOKEN' : `Token (Authorization: Bearer …): ${token}`)
+  if (opts.allowHosts?.length) console.error(`Hosts permitidos además de localhost: ${opts.allowHosts.join(', ')}`)
   return http
 }
 

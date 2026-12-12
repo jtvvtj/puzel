@@ -27,8 +27,10 @@ pnpm puzel agents --out <tu-proyecto>   # agente + config MCP para Claude Code, 
 ```
 
 - **Claude Code / Codex / Cursor / OpenCode**: servidor MCP por stdio (`node packages/puzel/bin/puzel.mjs mcp`).
-- **ChatGPT**: `puzel mcp --http 8787 --root <carpeta>` + un túnel HTTPS. Solo escucha en 127.0.0.1, solo escribe
-  dentro de `--root` y con `PUZEL_TOKEN` exige `Authorization: Bearer`.
+- **ChatGPT**: `puzel mcp --http 8787 --root <carpeta> --allow-host <host-del-túnel>` + un túnel HTTPS. Solo escucha
+  en 127.0.0.1, solo escribe dentro de `--root`, siempre exige `Authorization: Bearer <token>` (`PUZEL_TOKEN` o uno al
+  azar que muestra al iniciar) y rechaza otros `Host` (DNS rebinding).
+- `add` nunca escribe fuera del proyecto ni a través de enlaces simbólicos.
 - **Sin MCP**: el CLI (`puzel scan|plan|find|show|add|base`).
 
 ## Índice
