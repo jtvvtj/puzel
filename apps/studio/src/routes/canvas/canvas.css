@@ -133,3 +133,16 @@
   --puck-color-interactive: #7cb4ff;
   --puck-color-interactive-subtle: #1b2a40;
 }
+
+/*
+ * Cabecera de Puck: trae `overflow: auto`, así que los menús del header (Archivo, Plantillas…) quedaban
+ * recortados y la cabecera se desplazaba al abrirlos. Desde tablet cabe entera: se deja visible y por encima
+ * del lienzo. En pantallas angostas se mantiene el scroll horizontal (los botones no caben).
+ */
+@media (min-width: 768px) {
+  .tgh-canvas [class*='_PuckLayout-header_'] {
+    overflow: visible;
+    position: relative;
+    z-index: 40;
+  }
+}

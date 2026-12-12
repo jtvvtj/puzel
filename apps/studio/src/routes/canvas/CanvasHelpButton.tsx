@@ -1,12 +1,13 @@
 /**
- * Botón «Ayuda» del canvas. El tutorial (con motion) se descarga recién al abrirlo. Hasta la primera vez que se abre,
- * un punto lo destaca para que se note.
+ * Botón «Ayuda» del canvas. Abre el centro de ayuda (video guiado, tour, atajos y preguntas) o el tour sobre la
+ * pantalla real; ambos se descargan recién al usarlos. Hasta la primera vez que se abre, un punto lo destaca.
  */
 import { lazy, Suspense, useState } from 'react'
 import { HelpCircle } from '@/components/icons'
 import { Button } from '@/components/ui'
 
-const CanvasHelp = lazy(() => import('./CanvasHelp'))
+const HelpCenter = lazy(() => import('./help/HelpCenter'))
+const Tour = lazy(() => import('./help/Tour'))
 const SEEN = 'tgh-canvas-help-seen'
 
 const wasSeen = () => {
@@ -18,10 +19,10 @@ const wasSeen = () => {
 }
 
 export function CanvasHelpButton() {
-  const [open, setOpen] = useState(false)
+  const [mode, setMode] = useState<null | 'center' | 'tour'>(null)
   const [seen, setSeen] = useState(wasSeen)
-  const show = () => {
-    setOpen(true)
+  const open = () => {
+    setMode('center')
     if (!seen) {
       setSeen(true)
       try {
@@ -29,9 +30,10 @@ export function CanvasHelpButton() {
       } catch {}
     }
   }
+  const close = () => setMode(null)
   return (
     <>
-      <Button size="sm" variant="ghost" onClick={show} title="Cómo usar el canvas" data-testid="canvas-help" className="relative">
+      <Button size="sm" variant="ghost" onClick={open} title="Cómo usar el canvas" data-testid="canvas-help" className="relative">
         <HelpCircle size={14} /> Ayuda
         {!seen && (
           <span className="absolute top-1 right-1 flex size-2" aria-hidden>
@@ -40,11 +42,10 @@ export function CanvasHelpButton() {
           </span>
         )}
       </Button>
-      {open && (
-        <Suspense fallback={null}>
-          <CanvasHelp open={open} onClose={() => setOpen(false)} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        {mode === 'center' && <HelpCenter onClose={close} onTour={() => setMode('tour')} />}
+        {mode === 'tour' && <Tour onClose={close} onVideo={() => setMode('center')} />}
+      </Suspense>
     </>
   )
 }

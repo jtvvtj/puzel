@@ -114,13 +114,13 @@ function DrawerOverride() {
 
   return (
     <div className="flex flex-col gap-3 p-3 text-sm">
-      <label className="flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
+      <label data-tour="search" className="flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
         <Search size={14} className="opacity-60" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} componentes…`} className="w-full bg-transparent outline-none" />
       </label>
       <BlockHoverPreview />
-      {groups.map(([cat, list]) => (
-        <section key={cat}>
+      {groups.map(([cat, list], gi) => (
+        <section key={cat} data-tour={gi === 0 ? 'primitives' : undefined}>
           <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
           <Drawer>
             {list.map((p) => (
@@ -131,7 +131,7 @@ function DrawerOverride() {
           </Drawer>
         </section>
       ))}
-      <section>
+      <section data-tour="book">
         <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           Del libro {terms.length ? `· ${results.length}${results.length === MAX_RESULTS ? '+' : ''} resultados` : '· probados'}
         </h3>
@@ -203,7 +203,7 @@ function HeaderActions() {
       <Popover
         label="Archivo"
         trigger={({ toggle, props }) => (
-          <Button size="sm" variant="ghost" onClick={toggle} {...props}>
+          <Button size="sm" variant="ghost" onClick={toggle} data-tour="file" {...props}>
             Archivo <ChevronDown size={12} />
           </Button>
         )}
@@ -232,7 +232,7 @@ function HeaderActions() {
         label="Plantillas"
         className="w-80"
         trigger={({ toggle, props }) => (
-          <Button size="sm" variant="ghost" onClick={toggle} {...props}>
+          <Button size="sm" variant="ghost" onClick={toggle} data-tour="templates" {...props}>
             <LayoutTemplate size={14} /> Plantillas <ChevronDown size={12} />
           </Button>
         )}
@@ -251,13 +251,15 @@ function HeaderActions() {
           </>
         )}
       </Popover>
-      <Button size="sm" variant="outline" onClick={a.showCode}>
-        <Code2 size={14} /> Código
-      </Button>
-      <ExportExpoButton getData={a.getData} projectName={slugify(a.projectName)} />
-      <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy} data-testid="canvas-export">
-        <Download size={14} /> {a.busy ? 'Preparando…' : 'Exportar'}
-      </Button>
+      <div data-tour="export" className="flex items-center gap-1.5">
+        <Button size="sm" variant="outline" onClick={a.showCode}>
+          <Code2 size={14} /> Código
+        </Button>
+        <ExportExpoButton getData={a.getData} projectName={slugify(a.projectName)} />
+        <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy} data-testid="canvas-export">
+          <Download size={14} /> {a.busy ? 'Preparando…' : 'Exportar'}
+        </Button>
+      </div>
     </div>
   )
 }
