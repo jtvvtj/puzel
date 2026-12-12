@@ -9,7 +9,7 @@ import { ArrowRight, ChevronDown, Compass, Film, Keyboard, Lightbulb, X } from '
 import { Kbd, modKey } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { Player } from './Player'
-import { TOUR_STEPS } from './Tour'
+import { tourSteps } from './Tour'
 
 export type HelpTab = 'video' | 'tour' | 'faq'
 
@@ -100,6 +100,7 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
 }
 
 function TourIntro({ onTour }: { onTour: () => void }) {
+  const [TOUR_STEPS] = useState(tourSteps)
   return (
     <div className="mx-auto grid max-w-5xl items-center gap-10 py-6 lg:grid-cols-[1fr_1.1fr]">
       <div>

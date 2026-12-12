@@ -10,10 +10,10 @@
  */
 import '@puckeditor/core/puck.css'
 import './canvas.css'
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createUsePuck, Drawer, Puck, type Data, type Overrides } from '@puckeditor/core'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { ChevronDown, Code2, Download, FileJson, FilePlus2, FolderOpen, LayoutDashboard, LayoutTemplate, LogIn, Monitor, Search, Smartphone, Tablet, Trash2, Upload } from '@/components/icons'
+import { Monitor, Search, Shapes, Smartphone, Tablet } from '@/components/icons'
 import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@tgh/exporter'
 import frameCss from '@/lib/canvas/frame.css?inline'
 // Tailwind en el navegador (solo dentro del iframe del canvas): genera las clases escritas a mano que no están en el CSS compilado
@@ -28,7 +28,10 @@ import { ExportExpoButton } from './ExportExpoButton'
 import { ExportDialog } from './ExportDialog'
 import { ProjectsDialog } from './ProjectsDialog'
 import { BlockHoverPreview, BookBlockCard, PrimitiveBlockCard } from './BlockPreview'
-import { CanvasHelpButton } from './CanvasHelpButton'
+import { ActionsContext, HeaderMenus, type Actions, type CanvasMode } from './header'
+import { FreeEditor } from './free/FreeEditor'
+import { toPuck } from './free/convert'
+import { emptyDoc, sanitizeFree, type FreeDoc } from './free/model'
 import { PUCK_ES } from './dictionary'
 import { TEMPLATES, type PageTemplate } from './templates'
 import { cleanName, createProject, getProject, openInitialProject, setCurrentProjectId, updateProject, type CanvasProject } from './projects'
@@ -152,29 +155,7 @@ function DrawerOverride() {
   )
 }
 
-/* ───────────── acciones del header (componente estable; lee el estado por contexto) ───────────── */
-
-type Actions = {
-  projectName: string
-  busy: boolean
-  getData: () => Data
-  openProjects: () => void
-  newBlank: () => void
-  fromTemplate: (t: PageTemplate) => void
-  importJson: () => void
-  exportJson: () => void
-  showCode: () => void
-  prepareExport: () => void
-  onViewport: (width: number | '100%') => void
-}
-const ActionsContext = createContext<Actions | null>(null)
-
-const TEMPLATE_ICONS: Record<PageTemplate['icon'], ReactNode> = {
-  'layout-template': <LayoutTemplate />,
-  'layout-dashboard': <LayoutDashboard />,
-  'log-in': <LogIn />,
-  smartphone: <Smartphone />,
-}
+/* ───────────── acciones del header (modo estructura) ───────────── */
 
 /** Informa el viewport actual de Puck (para el marco de dispositivo y recordarlo por proyecto). */
 function ViewportSync() {
@@ -196,70 +177,10 @@ function HeaderActions() {
   return (
     <div className="flex items-center gap-1.5">
       <ViewportSync />
-      <CanvasHelpButton />
-      <Button size="sm" variant="ghost" onClick={a.openProjects} title="Proyectos guardados" className="max-w-48">
-        <FolderOpen size={14} /> <span className="truncate">{a.projectName}</span>
+      <Button size="sm" variant="ghost" onClick={() => a.switchMode('free')} title={a.hasFree ? 'Volver al diseño libre' : 'Empezar un diseño libre'} data-testid="to-free">
+        <Shapes size={14} /> Modo libre
       </Button>
-      <Popover
-        label="Archivo"
-        trigger={({ toggle, props }) => (
-          <Button size="sm" variant="ghost" onClick={toggle} data-tour="file" {...props}>
-            Archivo <ChevronDown size={12} />
-          </Button>
-        )}
-      >
-        {(close) => (
-          <>
-            <MenuItem icon={<FolderOpen />} onClick={() => (close(), a.openProjects())}>
-              Proyectos…
-            </MenuItem>
-            <MenuItem icon={<FilePlus2 />} onClick={() => (close(), a.newBlank())}>
-              Nuevo en blanco
-            </MenuItem>
-            <MenuItem icon={<Upload />} onClick={() => (close(), a.importJson())}>
-              Importar JSON…
-            </MenuItem>
-            <MenuItem icon={<FileJson />} onClick={() => (close(), a.exportJson())}>
-              Descargar JSON
-            </MenuItem>
-            <MenuItem icon={<Trash2 />} danger onClick={() => (close(), clear())}>
-              Vaciar canvas
-            </MenuItem>
-          </>
-        )}
-      </Popover>
-      <Popover
-        label="Plantillas"
-        className="w-80"
-        trigger={({ toggle, props }) => (
-          <Button size="sm" variant="ghost" onClick={toggle} data-tour="templates" {...props}>
-            <LayoutTemplate size={14} /> Plantillas <ChevronDown size={12} />
-          </Button>
-        )}
-      >
-        {(close) => (
-          <>
-            <p className="px-2.5 pt-1.5 pb-1 text-[11px] text-muted-foreground">Se abre como proyecto nuevo (no pisa el actual).</p>
-            {TEMPLATES.map((t) => (
-              <MenuItem key={t.id} icon={TEMPLATE_ICONS[t.icon]} hint={t.viewport === 'phone' ? 'móvil' : undefined} onClick={() => (close(), a.fromTemplate(t))}>
-                <span className="flex flex-col items-start text-left">
-                  <span>{t.name}</span>
-                  <span className="text-[11px] font-normal text-muted-foreground">{t.description}</span>
-                </span>
-              </MenuItem>
-            ))}
-          </>
-        )}
-      </Popover>
-      <div data-tour="export" className="flex items-center gap-1.5">
-        <Button size="sm" variant="outline" onClick={a.showCode}>
-          <Code2 size={14} /> Código
-        </Button>
-        <ExportExpoButton getData={a.getData} projectName={slugify(a.projectName)} />
-        <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy} data-testid="canvas-export">
-          <Download size={14} /> {a.busy ? 'Preparando…' : 'Exportar'}
-        </Button>
-      </div>
+      <HeaderMenus onClear={clear} />
     </div>
   )
 }
@@ -268,7 +189,7 @@ const OVERRIDES: Partial<Overrides> = { iframe: FrameOverride, drawer: DrawerOve
 
 /* ───────────── página ───────────── */
 
-type Session = { id: string; name: string; data: Data; viewport: number | '100%'; key: number }
+type Session = { id: string; name: string; data: Data; viewport: number | '100%'; key: number; mode: CanvasMode; free: FreeDoc | null }
 
 export function CanvasPage() {
   const config = useMemo(() => buildConfig(), [])
@@ -289,7 +210,7 @@ export function CanvasPage() {
   const started = useRef(false)
 
   /* ── autoguardado con debounce ── */
-  const pending = useRef<{ data?: Data; viewport?: number | '100%' }>({})
+  const pending = useRef<{ data?: Data; viewport?: number | '100%'; free?: FreeDoc; mode?: CanvasMode }>({})
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const flush = useCallback(async () => {
     if (timer.current) clearTimeout(timer.current)
@@ -305,7 +226,7 @@ export function CanvasPage() {
     }
   }, [])
   const schedule = useCallback(
-    (patch: { data?: Data; viewport?: number | '100%' }) => {
+    (patch: { data?: Data; viewport?: number | '100%'; free?: FreeDoc; mode?: CanvasMode }) => {
       pending.current = { ...pending.current, ...patch }
       if (timer.current) clearTimeout(timer.current)
       timer.current = setTimeout(() => void flush(), 400)
@@ -325,16 +246,20 @@ export function CanvasPage() {
 
   /** Abre un proyecto ya cargado (saneando sus datos) y reinicia Puck (y su historial). */
   const show = useCallback(
-    (p: Pick<CanvasProject, 'id' | 'name' | 'viewport'>, data: Data) => {
+    (p: Pick<CanvasProject, 'id' | 'name' | 'viewport' | 'free' | 'mode'>, data: Data) => {
       const vp = viewportFor(p.viewport)
-      const s: Session = { id: p.id, name: p.name, data, viewport: vp.width, key: (sessionRef.current?.key ?? 0) + 1 }
+      const free = sanitizeFree(p.free, (id) => itemsById.has(id))
+      // proyectos viejos sin modo: libre si tienen diseño libre o están vacíos; si no, estructura
+      const mode: CanvasMode = p.mode ?? (free || !data.content?.length ? 'free' : 'structure')
+      const s: Session = { id: p.id, name: p.name, data, viewport: vp.width, key: (sessionRef.current?.key ?? 0) + 1, mode, free: free ?? (mode === 'free' ? emptyDoc(deviceOf(vp.width)) : null) }
       sessionRef.current = s
-      latest.current = data
+      // en modo libre, el código y la exportación usan la conversión al vuelo
+      latest.current = mode === 'free' && s.free ? (sanitizeData(toPuck(s.free, p.name) as Data, config) as Data) : data
       setCurrentProjectId(p.id)
       setDevice(deviceOf(vp.width))
       setSession(s)
     },
-    [],
+    [config],
   )
 
   const openById = useCallback(
@@ -348,10 +273,12 @@ export function CanvasPage() {
   )
 
   const openNew = useCallback(
-    async (name: string, data: Data, extra: { viewport?: number; template?: string } = {}) => {
+    async (name: string, data: Data, extra: { viewport?: number; template?: string; mode?: CanvasMode } = {}) => {
       await flush()
       const clean = sanitizeData(data, config)
-      const p = await createProject(name, clean, extra)
+      // los proyectos nuevos en blanco abren en modo libre; las plantillas e importados, en estructura
+      const mode = extra.mode ?? (clean.content?.length ? 'structure' : 'free')
+      const p = await createProject(name, clean, { ...extra, mode, ...(mode === 'free' && { free: emptyDoc(extra.viewport && extra.viewport <= 480 ? 'phone' : 'desktop') }) })
       show(p, clean)
       return p
     },
@@ -383,6 +310,41 @@ export function CanvasPage() {
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  /* ── modo libre ── */
+  const onFreeChange = useCallback(
+    (d: FreeDoc) => {
+      const s = sessionRef.current
+      if (s) s.free = d
+      latest.current = sanitizeData(toPuck(d, s?.name) as Data, config) as Data
+      schedule({ free: d })
+    },
+    [schedule, config],
+  )
+
+  const onConvert = useCallback(
+    async (d: FreeDoc) => {
+      const s = sessionRef.current
+      if (!s) return
+      const data = sanitizeData(toPuck(d, s.name) as Data, config) as Data
+      schedule({ data, free: d, mode: 'structure' })
+      await flush()
+      show({ id: s.id, name: s.name, viewport: s.viewport, free: d, mode: 'structure' }, data)
+      toast('Listo: tu diseño quedó como página. Afínalo aquí o vuelve con «Modo libre».')
+    },
+    [config, schedule, flush, show],
+  )
+
+  const switchMode = useCallback(
+    async (to: CanvasMode) => {
+      const s = sessionRef.current
+      if (!s || s.mode === to) return
+      schedule({ mode: to })
+      await flush()
+      show({ id: s.id, name: s.name, viewport: s.viewport, free: s.free, mode: to }, s.mode === 'structure' ? (latest.current as Data) : s.data)
+    },
+    [schedule, flush, show],
+  )
 
   /* ── acciones ── */
   const onChange = useCallback(
@@ -430,9 +392,12 @@ export function CanvasPage() {
     return {
       projectName: session.name,
       busy,
+      mode: session.mode,
+      hasFree: !!session.free?.elements.length,
+      switchMode: (to) => void switchMode(to),
       getData: () => latest.current,
       openProjects: () => setProjectsOpen(true),
-      newBlank: () => void openNew('Sin título', EMPTY).then(() => toast('Proyecto nuevo')),
+      newBlank: () => void openNew('Sin título', EMPTY, { mode: 'free' }).then(() => toast('Proyecto nuevo')),
       fromTemplate: (t) => {
         let data: Data
         try {
@@ -455,7 +420,7 @@ export function CanvasPage() {
       },
       onViewport,
     }
-  }, [session, busy, openNew, onViewport])
+  }, [session, busy, openNew, onViewport, switchMode])
 
   const ready = !!session && !!actions
   // accesibilidad: Puck deja su selector de zoom sin nombre y su loader sin rol; se corrigen (y en cada re-render)
@@ -481,8 +446,11 @@ export function CanvasPage() {
   const vp = viewportFor(session.viewport)
 
   return (
-    <div ref={canvasRef} className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device}>
+    <div ref={canvasRef} className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device} data-mode={session.mode}>
       <ActionsContext.Provider value={actions}>
+        {session.mode === 'free' && session.free ? (
+          <FreeEditor key={session.key} initial={session.free} projectName={session.name} onChange={onFreeChange} onConvert={(d) => void onConvert(d)} />
+        ) : (
         <Puck
           key={session.key}
           config={config}
@@ -496,6 +464,7 @@ export function CanvasPage() {
           dictionary={PUCK_ES}
           overrides={OVERRIDES}
         />
+        )}
       </ActionsContext.Provider>
       <input
         ref={fileRef}

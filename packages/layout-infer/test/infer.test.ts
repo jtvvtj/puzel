@@ -46,6 +46,10 @@ describe('infer', () => {
     const t = infer([b('a', 0, 0, 200, 100), b('b', 100, 50, 200, 100)])
     expect(shape(t)).toMatchObject({ column: ['a', 'b'] })
   })
+  it('alineaciones mezcladas → la de cada hijo', () => {
+    const t = infer([b('titulo', 0, 0, 300, 40), b('foto', 250, 80, 500, 300), b('boton', 850, 420, 150, 40)])
+    expect(t && t.kind === 'group' && t.selfAlign).toEqual(['start', 'center', 'end'])
+  })
   it('vacío → null', () => {
     expect(infer([])).toBeNull()
   })

@@ -11,6 +11,20 @@ import { cn } from '@/lib/cn'
 
 type Step = { sel: string; title: string; text: string }
 
+/** Paradas del modo libre (el que se abre por defecto). */
+export const FREE_TOUR_STEPS: Step[] = [
+  { sel: "[data-tour='free-add']", title: 'Agregar', text: 'Títulos, textos, imágenes (también puedes soltarlas o pegarlas con Ctrl+V), formas, botones y, más abajo, todos los componentes del libro.' },
+  { sel: "[data-free-board]", title: 'La mesa', text: 'Acomoda todo donde quieras: arrastra para mover, usa las esquinas para cambiar el tamaño y doble clic en un texto para escribir. Las guías rosadas te ayudan a alinear.' },
+  { sel: "[data-testid='free-tidy']", title: 'Ordenar', text: 'Empareja los espacios y alinea lo que está casi alineado, respetando cómo lo dejaste. Si no te gusta, «Deshacer orden».' },
+  { sel: "[data-testid='free-convert']", title: 'Convertir en página', text: 'Deduce filas, columnas y fondos desde tu diseño y lo abre como página adaptable (en el teléfono las filas se apilan), lista para exportar.' },
+  { sel: "aside[aria-label='Propiedades']", title: 'Propiedades', text: 'Con algo elegido: textos, colores, tamaños, capas y, con varios elegidos, alinear y repartir el espacio.' },
+  { sel: "[data-tour='export']", title: 'Código y exportación', text: '«Código» muestra el page.tsx; «Exportar» descarga un proyecto Vite listo para correr y «Exportar Expo», uno para el teléfono.' },
+  { sel: "[data-testid='canvas-help']", title: 'Ayuda, cuando quieras', text: 'El video y este tour siempre están aquí. ¡A construir!' },
+]
+
+/** Paradas según el modo que está abierto. */
+export const tourSteps = (): Step[] => (document.querySelector('[data-mode="free"]') ? FREE_TOUR_STEPS : TOUR_STEPS)
+
 export const TOUR_STEPS: Step[] = [
   { sel: "[class*='_PuckLayout-nav_']", title: 'Bloques y Estructura', text: '«Bloques» es el catálogo para arrastrar. «Estructura» muestra el árbol de la página para seleccionar y reordenar.' },
   { sel: "[data-tour='search']", title: 'Busca entre todo el libro', text: 'Escribe un nombre, una categoría («pricing», «hero») o una librería. Busca en 9.000+ componentes.' },
@@ -51,12 +65,13 @@ function place(r: Rect | null, cardH: number) {
 }
 
 export default function Tour({ onClose, onVideo }: { onClose: () => void; onVideo: () => void }) {
+  const [STEPS] = useState(tourSteps)
   const [k, setK] = useState(0)
   const [rect, setRect] = useState<Rect | null>(null)
   const card = useRef<HTMLDivElement>(null)
   const [cardH, setCardH] = useState(220)
-  const step = TOUR_STEPS[k]!
-  const last = k === TOUR_STEPS.length - 1
+  const step = STEPS[k]!
+  const last = k === STEPS.length - 1
 
   // si la zona está fuera de la vista (p. ej. más abajo en el panel), se desplaza hasta ella
   useEffect(() => {
@@ -143,7 +158,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
       >
         <div className="flex items-center justify-between">
           <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary tabular-nums">
-            Paso {k + 1} de {TOUR_STEPS.length}
+            Paso {k + 1} de {STEPS.length}
           </span>
           <button type="button" onClick={onClose} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Salir del tour">
             <X className="size-4" />
@@ -159,7 +174,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
           </motion.div>
         </AnimatePresence>
         <div className="mt-4 flex gap-1">
-          {TOUR_STEPS.map((s, i) => (
+          {STEPS.map((s, i) => (
             <button key={s.title} type="button" onClick={() => setK(i)} aria-label={`Ir al paso ${i + 1}: ${s.title}`} className={cn('h-1.5 flex-1 rounded-full transition-colors', i <= k ? 'bg-primary' : 'bg-muted hover:bg-muted-foreground/30')} />
           ))}
         </div>
