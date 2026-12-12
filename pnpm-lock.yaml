@@ -59,6 +59,9 @@ importers:
       '@tgh/html2jsx':
         specifier: workspace:*
         version: link:../../packages/html2jsx
+      '@tgh/layout-infer':
+        specifier: workspace:*
+        version: link:../../packages/layout-infer
       '@tgh/registry':
         specifier: workspace:*
         version: link:../../packages/registry

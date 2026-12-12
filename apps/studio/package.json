@@ -23,6 +23,7 @@
     "@tanstack/react-router": "^1.170.46",
     "@tgh/exporter": "workspace:*",
     "@tgh/html2jsx": "workspace:*",
+    "@tgh/layout-infer": "workspace:*",
     "@tgh/registry": "workspace:*",
     "@uiw/react-codemirror": "^4.25.12",
     "clsx": "^2.1.1",

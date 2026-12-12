@@ -18,11 +18,15 @@ export interface CanvasProject {
   /** ancho del viewport con que se dejó (para reabrir igual) */
   viewport?: number | '100%'
   template?: string
+  /** diseño del canvas libre (sin sanear) */
+  free?: unknown
+  /** modo con que se dejó: libre (por defecto en proyectos nuevos) o estructura */
+  mode?: 'free' | 'structure'
   createdAt: number
   updatedAt: number
 }
 
-export type ProjectSummary = Omit<CanvasProject, 'data'> & { blocks: number }
+export type ProjectSummary = Omit<CanvasProject, 'data' | 'free'> & { blocks: number }
 
 const LEGACY_KEY = 'tgh:canvas:v1'
 const CURRENT_KEY = 'tgh:canvas:current'
@@ -152,7 +156,12 @@ export async function listProjects(): Promise<ProjectSummary[]> {
   const all = (await (await getBackend()).all()).filter(isProject)
   return all
     .sort((a, b) => b.updatedAt - a.updatedAt)
-    .map(({ data, ...rest }) => ({ ...rest, name: cleanName(rest.name), blocks: countBlocks((data as { content?: unknown })?.content) }))
+    .map(({ data, free, ...rest }) => ({
+      ...rest,
+      name: cleanName(rest.name),
+      // en modo libre cuenta los elementos de la mesa
+      blocks: rest.mode === 'free' ? ((free as { elements?: unknown[] })?.elements?.length ?? 0) : countBlocks((data as { content?: unknown })?.content),
+    }))
 }
 
 export async function getProject(id: string): Promise<CanvasProject | null> {
@@ -160,7 +169,7 @@ export async function getProject(id: string): Promise<CanvasProject | null> {
   return isProject(p) ? { ...p, name: cleanName(p.name) } : null
 }
 
-export async function createProject(name: string, data: unknown, extra: Partial<Pick<CanvasProject, 'viewport' | 'template'>> = {}): Promise<CanvasProject> {
+export async function createProject(name: string, data: unknown, extra: Partial<Pick<CanvasProject, 'viewport' | 'template' | 'free' | 'mode'>> = {}): Promise<CanvasProject> {
   const now = Date.now()
   const p: CanvasProject = { id: newId(), name: cleanName(name), data, createdAt: now, updatedAt: now, ...extra }
   await (await getBackend()).put(p)
@@ -168,8 +177,8 @@ export async function createProject(name: string, data: unknown, extra: Partial<
   return p
 }
 
-/** Guarda cambios de un proyecto existente (data, nombre o viewport). */
-export async function updateProject(id: string, patch: Partial<Pick<CanvasProject, 'data' | 'name' | 'viewport'>>): Promise<void> {
+/** Guarda cambios de un proyecto existente (data, diseño libre, modo, nombre o viewport). */
+export async function updateProject(id: string, patch: Partial<Pick<CanvasProject, 'data' | 'name' | 'viewport' | 'free' | 'mode'>>): Promise<void> {
   const b = await getBackend()
   const prev = await b.get(id)
   if (!isProject(prev)) return
@@ -179,7 +188,7 @@ export async function updateProject(id: string, patch: Partial<Pick<CanvasProjec
 export async function duplicateProject(id: string): Promise<CanvasProject | null> {
   const p = await getProject(id)
   if (!p) return null
-  return createProject(`${p.name} (copia)`.slice(0, MAX_NAME), p.data, { viewport: p.viewport, template: p.template })
+  return createProject(`${p.name} (copia)`.slice(0, MAX_NAME), p.data, { viewport: p.viewport, template: p.template, free: p.free, mode: p.mode })
 }
 
 export async function deleteProject(id: string): Promise<void> {

@@ -29,7 +29,16 @@ export type Align = 'start' | 'center' | 'end' | 'stretch'
 
 export type LNode =
   | { kind: 'leaf'; id: string; rect: Rect }
-  | { kind: 'group'; dir: 'row' | 'column'; gap: number; align: Align; children: LNode[]; rect: Rect }
+  | {
+      kind: 'group'
+      dir: 'row' | 'column'
+      gap: number
+      align: Align
+      /** sin alineación común: la de cada hijo (p. ej. un título a la izquierda y una imagen centrada) */
+      selfAlign?: Align[]
+      children: LNode[]
+      rect: Rect
+    }
   | { kind: 'layer'; id: string; rect: Rect; padding: number; align: 'start' | 'center' | 'end'; hAlign: Align; content: LNode | null }
 
 export interface InferOptions {
@@ -112,6 +121,18 @@ function crossAlign(rects: Rect[], dir: 'row' | 'column', tol: number): Align {
   return 'start'
 }
 
+/** Alineación de cada hijo dentro del grupo; undefined si todos van al inicio. */
+function selfAligns(rects: Rect[], g: Rect, dir: 'row' | 'column', tol: number): Align[] | undefined {
+  const out = rects.map((r): Align => {
+    const [s, e, gs, ge] = dir === 'column' ? [r.x, r.x + r.w, g.x, g.x + g.w] : [r.y, r.y + r.h, g.y, g.y + g.h]
+    if (Math.abs(s - gs) <= tol) return 'start'
+    if (Math.abs((s + e) / 2 - (gs + ge) / 2) <= tol) return 'center'
+    if (Math.abs(e - ge) <= tol) return 'end'
+    return 'start'
+  })
+  return out.some((a) => a !== 'start') ? out : undefined
+}
+
 function layoutSet(items: TNode[], tol: number): LNode | null {
   if (!items.length) return null
   if (items.length === 1) return nodeOf(items[0]!, tol)
@@ -122,7 +143,10 @@ function layoutSet(items: TNode[], tol: number): LNode | null {
     const children = bs.map((b) => layoutSet(b, tol)!).filter(Boolean)
     const rects = children.map(rectOf)
     const gaps = rects.slice(1).map((r, k) => (axis === 'y' ? r.y - (rects[k]!.y + rects[k]!.h) : r.x - (rects[k]!.x + rects[k]!.w)))
-    return { kind: 'group', dir, gap: Math.max(0, Math.round(median(gaps))), align: crossAlign(rects, dir, tol), children, rect: bbox(rects) }
+    const rect = bbox(rects)
+    const align = crossAlign(rects, dir, tol)
+    const selfAlign = align === 'start' && rects.length > 1 ? selfAligns(rects, rect, dir, tol) : undefined
+    return { kind: 'group', dir, gap: Math.max(0, Math.round(median(gaps))), align, ...(selfAlign && { selfAlign }), children, rect }
   }
   // superpuestos sin contención: columna de arriba a abajo
   const sorted = [...items].sort((a, b) => a.box.y - b.box.y || a.box.x - b.box.x)
