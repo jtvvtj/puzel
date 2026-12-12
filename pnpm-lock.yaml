@@ -80,6 +80,9 @@ importers:
       minisearch:
         specifier: ^7.2.0
         version: 7.2.0
+      motion:
+        specifier: ^14.14.0
+        version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
