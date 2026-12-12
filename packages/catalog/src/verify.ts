@@ -223,8 +223,8 @@ export function dockerRunArgs(name: string, dir: string, uidGid: string, script:
   ]
 }
 
-/** Proyecto Go/.NET en la raíz → imagen oficial del SDK según la versión que declara el repo. */
-export type LangPlan = { lang: 'go' | 'dotnet'; image: string; script: string; env: Record<string, string> }
+/** Proyecto Go/Rust/.NET en la raíz → imagen oficial del SDK según la versión que declara el repo. */
+export type LangPlan = { lang: 'go' | 'cargo' | 'dotnet'; image: string; script: string; env: Record<string, string> }
 
 export function langPlan(files: string[], readRoot: (f: string) => string | null, runTests: boolean, testTimeoutSec = 600, buildCommand?: string): LangPlan | null {
   const test = (cmd: string) => (runTests ? [`if timeout ${testTimeoutSec} ${cmd} </dev/null; then echo "::test-ok"; else echo "::test-fail"; fi`] : [])
@@ -242,6 +242,25 @@ export function langPlan(files: string[], readRoot: (f: string) => string | null
         'go mod download && echo "::install-ok"',
         `if ${buildCommand ?? 'go build ./...'}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi`,
         ...test('go test -short ./...'),
+      ].join('\n'),
+    }
+  }
+  if (files.includes('Cargo.toml')) {
+    // rust-toolchain(.toml) con versión fija → esa imagen; si no, la estable más nueva. El sandbox corre sin root:
+    // rustup no puede instalar otro toolchain (nightly), así que esos repos necesitan receta.
+    const tc = readRoot('rust-toolchain.toml') ?? readRoot('rust-toolchain') ?? ''
+    const m = /(?:channel\s*=\s*")?(\d+\.\d+(?:\.\d+)?)"?/.exec(tc)
+    const locked = files.includes('Cargo.lock') ? ' --locked' : ''
+    return {
+      lang: 'cargo',
+      image: `rust:${m ? m[1] : '1'}-bookworm`,
+      env: { CARGO_HOME: '/tmp/cargo', CARGO_TERM_COLOR: 'never', CARGO_INCREMENTAL: '0' },
+      script: [
+        'set -e',
+        'mkdir -p "$HOME"',
+        `cargo fetch${locked} && echo "::install-ok"`,
+        `if ${buildCommand ?? `cargo build${locked}`}; then echo "::build-ok"; else echo "::build-fail"; exit 1; fi`,
+        ...test(`cargo test${locked}`),
       ].join('\n'),
     }
   }
@@ -715,7 +734,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
       env.exec('docker', ['image', 'rm', lang.image], { timeoutSec: 300, env: hostEnv(env) })
       note(`imagen ${lang.image} descargada para esta verificación: borrada`)
     }
-  } else note(lang ? `proyecto ${lang.lang}: requiere el sandbox docker` : 'sin package.json, compose, go.mod ni .sln en la raíz: no hay estrategia automática')
+  } else note(lang ? `proyecto ${lang.lang}: requiere el sandbox docker` : 'sin package.json, compose, go.mod, Cargo.toml ni .sln en la raíz: no hay estrategia automática')
 
   const decision = decideTier({ strategy, buildOk, composeHealthy, osv, gitleaks, semgrep })
   if (decision.tier === 'T1') note(`no sube a T2: ${decision.reasons.join('; ')}`)

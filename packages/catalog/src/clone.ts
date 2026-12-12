@@ -71,12 +71,28 @@ export function freeBytesAt(p: string): number | null {
   }
 }
 
+/**
+ * Disco del anfitrión que de verdad se llena. En WSL2 el ext4.vhdx de Linux (y el de Docker Desktop) viven en C: y
+ * crecen sin achicarse: `statfs` de /home puede decir cientos de GB libres con C: casi lleno. `TGH_HOST_DISK`
+ * lo fija a mano; vacío ("") lo desactiva. Por defecto, /mnt/c si existe.
+ */
+export function hostDiskPath(env: NodeJS.ProcessEnv = process.env, exists: (p: string) => boolean = existsSync): string | null {
+  if (env.TGH_HOST_DISK !== undefined) return env.TGH_HOST_DISK || null
+  return exists('/mnt/c') ? '/mnt/c' : null
+}
+
+/** Lo más chico entre el disco de `p` y el del anfitrión (null = ninguno se pudo medir). */
+export function effectiveFreeBytes(p: string, host: string | null = hostDiskPath(), measure: (p: string) => number | null = freeBytesAt): number | null {
+  const vals = [measure(p), host ? measure(host) : null].filter((v): v is number => v != null)
+  return vals.length ? Math.min(...vals) : null
+}
+
 const defaultDeps: CloneDeps = {
   git: realGit,
   exists: existsSync,
   mkdir: (p) => mkdirSync(p, { recursive: true }),
   vendorDir: VENDOR_DIR,
-  freeBytes: freeBytesAt,
+  freeBytes: (p) => effectiveFreeBytes(p),
 }
 
 export interface CloneOpts {

@@ -11,9 +11,10 @@
  * problemas bloqueantes. Ninguna herramienta automática garantiza "100 % seguro".
  * Toda la lógica vive en src/verify.ts (testeada con mocks); este script solo conecta el entorno real.
  */
-import { rmSync } from 'node:fs'
+import { existsSync, mkdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { DEFAULT_MIN_FREE, freeBytesAt, resolveTarget } from '../src/clone'
+import { DEFAULT_MIN_FREE, effectiveFreeBytes, hostDiskPath, resolveTarget } from '../src/clone'
+import { startDiskWatchdog, watchdogLimit } from '../src/disk-watchdog'
 import { readEntry, readTop, writeEntry } from '../src/entry'
 import { ghRest } from '../src/github'
 import { VENDOR_DIR, log, parseArgs } from '../src/paths'
@@ -21,7 +22,7 @@ import { computeTier } from '../src/score'
 import { DEFAULT_VERIFY_OPTS, pickRotation, verifyTarget, type VerifyOpts } from '../src/verify'
 import { readBuildRecipes, readOsvReviews, readSemgrepReviews } from '../src/semgrep-reviews'
 import { runVerifyBatch } from '../src/verify-batch'
-import { realVerifyEnv } from '../src/verify-env'
+import { minimalHostEnv, realVerifyEnv } from '../src/verify-env'
 
 const USO =
   'Uso: pnpm apps:verify <id|owner/repo> … [--timeout 900] [--host] [--scanners-docker] [--compose-up] [--no-tests]\n' +
@@ -50,6 +51,12 @@ async function main() {
   }
   const minFreeBytes = flags['min-free-gb'] ? Number(flags['min-free-gb']) * 1024 ** 3 : DEFAULT_MIN_FREE
   const env = realVerifyEnv({ minFreeBytes }, log)
+  // vigía durante los builds: el disco del clon y el del anfitrión (C: en WSL), que es el que se llena de verdad
+  mkdirSync(VENDOR_DIR, { recursive: true })
+  const watched = [VENDOR_DIR, hostDiskPath()].filter((p): p is string => !!p && existsSync(p))
+  const stopWatchdog = startDiskWatchdog(watched, minFreeBytes, minimalHostEnv())
+  process.on('exit', stopWatchdog)
+  log(`▶ vigía de disco: ${watched.join(' y ')} (detiene los contenedores de verify bajo ${(watchdogLimit(minFreeBytes) / 1024 ** 3).toFixed(1)} GiB)`)
   const reviews = readSemgrepReviews()
   const recipes = readBuildRecipes()
   const osvReviews = readOsvReviews()
@@ -74,7 +81,7 @@ async function main() {
       },
       // el sandbox corre con el uid del usuario, así que el clon (node_modules incluidos) se puede borrar
       removeClone: (t) => rmSync(join(VENDOR_DIR, t.id), { recursive: true, force: true }),
-      freeBytes: () => freeBytesAt(VENDOR_DIR) ?? freeBytesAt('.'),
+      freeBytes: () => effectiveFreeBytes(VENDOR_DIR) ?? effectiveFreeBytes('.'),
       repoSizeKb: async (t) => (await ghRest<{ size: number }>(`/repos/${t.repo}`).catch(() => null))?.data.size ?? null,
       log,
     },

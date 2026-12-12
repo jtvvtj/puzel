@@ -405,7 +405,7 @@ describe('gestor de paquetes en el sandbox', () => {
   })
 })
 
-describe('estrategias go y dotnet', () => {
+describe('estrategias go, cargo y dotnet', () => {
   it('go: imagen según go.mod y etapas marcadas', () => {
     const p = langPlan(['go.mod', 'main.go'], (f) => (f === 'go.mod' ? 'module x\n\ngo 1.26.1\n' : null), true)
     expect(p?.lang).toBe('go')
@@ -418,6 +418,23 @@ describe('estrategias go y dotnet', () => {
     expect(p?.image).toBe('mcr.microsoft.com/dotnet/sdk:10.0')
     expect(p?.script).toContain('dotnet build "Jellyfin.sln" -c Release')
     expect(p?.script).not.toContain('dotnet test')
+  })
+  it('cargo: toolchain fijo de rust-toolchain.toml, --locked con Cargo.lock', () => {
+    const p = langPlan(['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml'], (f) => (f === 'rust-toolchain.toml' ? '[toolchain]\nchannel = "1.85.0"\n' : null), true)
+    expect(p?.lang).toBe('cargo')
+    expect(p?.image).toBe('rust:1.85.0-bookworm')
+    expect(p?.script).toContain('cargo build --locked')
+    expect(p?.script).toContain('::test-ok')
+  })
+  it('cargo: sin toolchain fijo usa la estable y sin Cargo.lock no exige --locked', () => {
+    const p = langPlan(['Cargo.toml'], () => null, false)
+    expect(p?.image).toBe('rust:1-bookworm')
+    expect(p?.script).toContain('cargo build;')
+    expect(p?.script).not.toContain('--locked')
+    expect(p?.script).not.toContain('cargo test')
+  })
+  it('cargo: rust-toolchain con nightly no inventa versión', () => {
+    expect(langPlan(['Cargo.toml'], (f) => (f === 'rust-toolchain' ? 'nightly-2025-01-01\n' : null), false)?.image).toBe('rust:1-bookworm')
   })
   it('sin go.mod ni .sln no hay plan', () => {
     expect(langPlan(['README.md'], () => null, true)).toBeNull()
