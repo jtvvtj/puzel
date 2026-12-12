@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cloneAt, resolveTarget, toId, type CatalogLookup, type CloneTarget, type GitFn } from '../src/clone'
+import { cloneAt, effectiveFreeBytes, hostDiskPath, resolveTarget, toId, type CatalogLookup, type CloneTarget, type GitFn } from '../src/clone'
 import type { AppEntry } from '../src/schema'
 
 const SHA = 'b'.repeat(40)
@@ -75,5 +75,20 @@ describe('cloneAt (git simulado)', () => {
   })
   it('rechaza SHA no completo', () => {
     expect(() => cloneAt({ ...t, sha: 'abc' }, { log: () => {} })).toThrow(/SHA inválido/)
+  })
+})
+
+describe('disco efectivo (WSL: C: manda)', () => {
+  it('toma el mínimo entre el disco del clon y el del anfitrión', () => {
+    const m = (p: string) => (p === '/mnt/c' ? 5 : 700)
+    expect(effectiveFreeBytes('/home/x', '/mnt/c', m)).toBe(5)
+    expect(effectiveFreeBytes('/home/x', null, m)).toBe(700)
+    expect(effectiveFreeBytes('/home/x', '/mnt/c', () => null)).toBeNull()
+  })
+  it('TGH_HOST_DISK fija o desactiva el disco del anfitrión', () => {
+    expect(hostDiskPath({ TGH_HOST_DISK: '/mnt/d' }, () => false)).toBe('/mnt/d')
+    expect(hostDiskPath({ TGH_HOST_DISK: '' }, () => true)).toBeNull()
+    expect(hostDiskPath({}, (p) => p === '/mnt/c')).toBe('/mnt/c')
+    expect(hostDiskPath({}, () => false)).toBeNull()
   })
 })

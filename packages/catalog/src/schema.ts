@@ -12,7 +12,7 @@ export const VerifyResult = z.object({
   sha: z.string(),
   /** Cómo se intentó: gestor detectado + estrategia. */
   packageManager: z.enum(['pnpm', 'npm', 'yarn', 'bun', 'none']),
-  strategy: z.enum(['node', 'docker-compose', 'go', 'dotnet', 'none']),
+  strategy: z.enum(['node', 'docker-compose', 'go', 'cargo', 'dotnet', 'none']),
   sandbox: z.enum(['docker', 'host']),
   installOk: z.boolean().nullable(),
   buildOk: z.boolean().nullable(),
