@@ -7,7 +7,10 @@
  *   pnpm smoke -- --only untested    # solo los no probados
  *   pnpm smoke -- --id magicui/x     # uno
  *   pnpm smoke -- --url http://localhost:5173   # usar un servidor ya levantado
+ *   pnpm smoke -- --ids-file lista.txt   # ids (lib/nombre), uno por línea
  *   --no-write  no modifica item.json · --concurrency 6
+ * Si la miniatura sale en blanco (componente que aparece con animación, al pasar el cursor o al hacer scroll),
+ * se espera más, se pasa el cursor por el centro y se vuelve a capturar.
  */
 import { chromium, type Browser } from '@playwright/test'
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -47,7 +50,8 @@ const manifest = JSON.parse(readFileSync(join(reg, 'dist', 'manifest.json'), 'ut
 let list = manifest.items
 const libs = all('--lib')
 if (libs.length) list = list.filter((i) => libs.includes(i.library))
-const ids = all('--id')
+const idsFile = one('--ids-file')
+const ids = [...all('--id'), ...(idsFile ? readFileSync(idsFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean) : [])]
 if (ids.length) list = list.filter((i) => ids.includes(i.id))
 const only = one('--only')
 if (only) list = list.filter((i) => i.status === only)
@@ -131,17 +135,38 @@ async function test(browser: Browser, url: string, item: Entry) {
     mkdirSync(out, { recursive: true })
     // miniatura en WebP (~30 % de un PNG): se codifica con el propio Chromium, sin dependencias nativas
     const name = item.id.split('/')[1]
-    const png = await page.screenshot({ type: 'png' })
-    const webp = await page.evaluate(async (b64) => {
-      const img = new Image()
-      img.src = `data:image/png;base64,${b64}`
-      await img.decode()
-      const c = document.createElement('canvas')
-      c.width = img.naturalWidth
-      c.height = img.naturalHeight
-      c.getContext('2d')!.drawImage(img, 0, 0)
-      return c.toDataURL('image/webp', 0.82).split(',')[1]!
-    }, png.toString('base64'))
+    // miniatura: si sale en blanco, más tiempo y el cursor encima (hover/whileInView), hasta 3 intentos
+    let webp = ''
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const png = await page.screenshot({ type: 'png' })
+      const shot = await page.evaluate(async (b64) => {
+        const img = new Image()
+        img.src = `data:image/png;base64,${b64}`
+        await img.decode()
+        const c = document.createElement('canvas')
+        c.width = img.naturalWidth
+        c.height = img.naturalHeight
+        const g = c.getContext('2d', { willReadFrequently: true })!
+        g.drawImage(img, 0, 0)
+        // en blanco = sin variación visible (todos los píxeles casi del mismo tono)
+        const px = g.getImageData(0, 0, c.width, c.height).data
+        let lo = 255
+        let hi = 0
+        for (let i = 0; i < px.length; i += 4 * 7) {
+          const l = (px[i]! * 299 + px[i + 1]! * 587 + px[i + 2]! * 114) / 1000
+          if (l < lo) lo = l
+          if (l > hi) hi = l
+        }
+        return { webp: c.toDataURL('image/webp', 0.82).split(',')[1]!, blank: hi - lo < 8 }
+      }, png.toString('base64'))
+      webp = shot.webp
+      if (!shot.blank) break
+      const vp = page.viewportSize()
+      if (vp) await page.mouse.move(vp.width / 2, vp.height / 2, { steps: 4 })
+      await page.mouse.wheel(0, 200).catch(() => {})
+      await page.mouse.wheel(0, -200).catch(() => {})
+      await page.waitForTimeout(attempt === 0 ? 2000 : 3500)
+    }
     writeFileSync(join(out, `${name}.webp`), Buffer.from(webp, 'base64'))
     rmSync(join(out, `${name}.png`), { force: true })
   } catch (e) {
