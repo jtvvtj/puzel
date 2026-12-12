@@ -81,7 +81,62 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-12-12T00:03:53.744Z
+  sha: 1793ce9f58c4690034e19d1548e6de8e4cc13154
+  packageManager: npm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: null
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 36
+  scans:
+    osv:
+      ran: true
+      vulns: 148
+      criticals:
+        - id: GHSA-26w7-cxv4-gfx2
+          pkg: astro
+          version: 7.1.0
+          source: opensaas-sh/blog/package-lock.json
+          status: pendiente
+        - id: GHSA-ghv9-86vm-4v8m
+          pkg: cross-spawn
+          version: 7.0.6
+          source: opensaas-sh/blog/package-lock.json
+          status: pendiente
+        - id: GHSA-ghv9-86vm-4v8m
+          pkg: cross-spawn
+          version: 7.0.6
+          source: package-lock.json
+          status: pendiente
+        - id: GHSA-26w7-cxv4-gfx2
+          pkg: astro
+          version: 7.1.0
+          source: template/blog/package-lock.json
+          status: pendiente
+      note: 4 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 0
+      reviewed: 0
+      errors: []
+      note: 23 hallazgos totales, 0 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 148 vulnerabilidades (4 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 23 hallazgos totales, 0 ERROR fuera de tests · vía docker
+    sandbox docker (node:24-bookworm-slim), gestor npm, timeout 900s
+    install: ok · build: sin script build · test: no ejecutado
+    no sube a T2: no compila; 4 vulnerabilidades críticas
 score: 65
 scoreBreakdown:
   stars: 20.9

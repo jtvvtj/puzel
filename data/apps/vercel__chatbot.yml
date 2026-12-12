@@ -61,7 +61,69 @@ security:
     date: 2026-11-14
 ci:
   state: success
-verify: null
+verify:
+  at: 2026-12-12T00:03:14.446Z
+  sha: a8989b522fa3672a2ae52f053105e40993b36ca1
+  packageManager: pnpm
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 74
+  scans:
+    osv:
+      ran: true
+      vulns: 0
+      criticals: []
+      note: 0 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 0
+      reviewed: 0
+      errors: []
+      note: 7 hallazgos totales, 0 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 0 vulnerabilidades (0 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 7 hallazgos totales, 0 ERROR fuera de tests · vía docker
+    copiado .env.example → .env (valores de ejemplo)
+    sandbox docker (node:24-bookworm-slim), gestor pnpm, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+      ✓ cachedNavigations
+      ✓ inlineCss
+      ✓ prefetchInlining
+
+      Creating an optimized production build ...
+    ✓ Compiled successfully in 30.6s
+      Running TypeScript ...
+      Finished TypeScript in 11.1s ...
+      Collecting page data using 15 workers ...
+    ::build-fail
+    Downloading the pnpm 12.17.0 binary for linux-x64...
+    $ tsx lib/db/migrate && next build
+    TypeError: Invalid URL
+        at module evaluation (lib/db/queries.ts:36:16)
+        at module evaluation (app/(auth)/api/auth/guest/route.ts:3:1) {
+      code: 'ERR_INVALID_URL',
+      input: '****'
+    }
+
+    > Build error occurred
+    Error: Failed to collect page data for /api/auth/guest
+        at ignore-listed frames {
+      type: 'Error'
+    }
+    [ELIFECYCLE] Command failed with exit code 1.
+    no sube a T2: no compila
 score: 60
 scoreBreakdown:
   stars: 21.9

@@ -72,7 +72,195 @@ security:
     date: 2026-11-14
 ci:
   state: failure
-verify: null
+verify:
+  at: 2026-12-12T00:15:45.010Z
+  sha: f189de79ceef7c1ef69f61f12e272f99b4cdb699
+  packageManager: bun
+  strategy: node
+  sandbox: docker
+  installOk: true
+  buildOk: false
+  composeOk: null
+  testOk: null
+  composeHealthy: null
+  durationSec: 710
+  scans:
+    osv:
+      ran: true
+      vulns: 673
+      criticals:
+        - id: GHSA-vqx2-fgx2-5wq9
+          pkg: "@clerk/nextjs"
+          version: 7.0.1
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-vqx2-fgx2-5wq9
+          pkg: "@clerk/shared"
+          version: 3.47.2
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-vqx2-fgx2-5wq9
+          pkg: "@clerk/shared"
+          version: 4.0.0
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-vqx2-fgx2-5wq9
+          pkg: "@clerk/shared"
+          version: 4.0.0
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-vqx2-fgx2-5wq9
+          pkg: "@clerk/shared"
+          version: 4.0.0
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-mchm-gjx6-7h55
+          pkg: "@sentry/nextjs"
+          version: 10.42.0
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-ghv9-86vm-4v8m
+          pkg: cross-spawn
+          version: 7.0.6
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-2w6w-674q-4c4q
+          pkg: handlebars
+          version: 4.7.8
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-8r5x-fm3f-whwj
+          pkg: handlebars
+          version: 4.7.8
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-p8wg-vrv2-v86f
+          pkg: handlebars
+          version: 4.7.8
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-2464-fhr4-w9xw
+          pkg: next
+          version: 16.1.6
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-2xp9-vwfh-vxw4
+          pkg: next
+          version: 16.1.6
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-673q-mjm6-r5xr
+          pkg: next
+          version: 16.1.6
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-p293-qw3h-jr36
+          pkg: next
+          version: 16.1.6
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-xq3m-2v4x-88gg
+          pkg: protobufjs
+          version: 7.5.4
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-jqcg-44mw-7w3h
+          pkg: proxy-addr
+          version: 2.0.7
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-w7jw-789q-3m8p
+          pkg: shell-quote
+          version: 1.8.3
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-f2ph-cmg5-wxc8
+          pkg: storybook
+          version: 10.2.16
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-3qcw-2rhx-2726
+          pkg: turbo
+          version: 2.8.14
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-5xrq-8626-4rwp
+          pkg: vitest
+          version: 4.0.18
+          source: bun.lock
+          status: pendiente
+        - id: GHSA-2464-fhr4-w9xw
+          pkg: next
+          version: 16.0.10
+          source: docs/bun.lock
+          status: pendiente
+        - id: GHSA-2xp9-vwfh-vxw4
+          pkg: next
+          version: 16.0.10
+          source: docs/bun.lock
+          status: pendiente
+        - id: GHSA-673q-mjm6-r5xr
+          pkg: next
+          version: 16.0.10
+          source: docs/bun.lock
+          status: pendiente
+        - id: GHSA-p293-qw3h-jr36
+          pkg: next
+          version: 16.0.10
+          source: docs/bun.lock
+          status: pendiente
+      note: 24 críticas (CVSS ≥ 9) · vía docker
+    gitleaks:
+      ran: true
+      leaks: 0
+      note: sin hallazgos · vía docker
+    semgrep:
+      ran: true
+      findings: 1
+      reviewed: 0
+      errors:
+        - rule: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
+          path: scripts/utils.ts
+          line: 17
+          hash: ba3eb2a8daa539f4
+          reviewed: false
+          status: pendiente
+      note: 8 hallazgos totales, 1 ERROR fuera de tests · vía docker
+  tier: T1
+  log: |-
+    osv: 673 vulnerabilidades (24 críticas (CVSS ≥ 9) · vía docker)
+    gitleaks: 0 posibles secretos (sin hallazgos · vía docker)
+    semgrep: 8 hallazgos totales, 1 ERROR fuera de tests · vía docker
+      · javascript.lang.security.audit.spawn-shell-true.spawn-shell-true — scripts/utils.ts:17 (huella ba3eb2a8daa539f4)
+    sandbox docker (node:24-bookworm-slim), gestor bun, timeout 900s
+    install: ok · build: falló · test: no ejecutado
+    --- últimas líneas ---
+    @repo/cms:build: $ basehub build
+    @repo/database:build: $ prisma generate --no-hints --schema=./prisma/schema.prisma
+    storybook:build: $ storybook build
+    app:test: $ NODE_ENV=test vitest run
+    @repo/cms:build: 🔴 Token not found. Make sure to include the BASEHUB_TOKEN env var.
+    @repo/cms:build: error: script "build" exited with code 1
+
+     Tasks:    0 successful, 6 total
+    Cached:    0 cached, 6 total
+      Time:    1.228s 
+    Failed:    @repo/cms#build
+
+    ::build-fail
+    $ turbo build
+
+    Attention:
+    Turborepo now collects completely anonymous telemetry regarding usage.
+    This information is used to shape the Turborepo roadmap and prioritize features.
+    You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+    https://turborepo.dev/docs/telemetry
+
+    @repo/cms:build: ERROR: command finished with error: command (/app/packages/cms) /tmp/npm-cache/_npx/cc824c289362a44e/node_modules/.bin/bun run build exited (1)
+    @repo/cms#build: command (/app/packages/cms) /tmp/npm-cache/_npx/cc824c289362a44e/node_modules/.bin/bun run build exited (1)
+     ERROR  run failed: command  exited (1)
+    error: script "build" exited with code 1
+    no sube a T2: no compila; 24 vulnerabilidades críticas; 1 hallazgos Semgrep (ERROR)
 score: 56
 scoreBreakdown:
   stars: 18.3
