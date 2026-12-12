@@ -27,6 +27,8 @@ import { CodeView } from '@/components/CodeView'
 import { ExportExpoButton } from './ExportExpoButton'
 import { ExportDialog } from './ExportDialog'
 import { ProjectsDialog } from './ProjectsDialog'
+import { BlockHoverPreview, BookBlockCard, PrimitiveBlockCard } from './BlockPreview'
+import { CanvasHelpButton } from './CanvasHelpButton'
 import { PUCK_ES } from './dictionary'
 import { TEMPLATES, type PageTemplate } from './templates'
 import { cleanName, createProject, getProject, openInitialProject, setCurrentProjectId, updateProject, type CanvasProject } from './projects'
@@ -116,12 +118,15 @@ function DrawerOverride() {
         <Search size={14} className="opacity-60" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} componentes…`} className="w-full bg-transparent outline-none" />
       </label>
+      <BlockHoverPreview />
       {groups.map(([cat, list]) => (
         <section key={cat}>
           <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
           <Drawer>
             {list.map((p) => (
-              <Drawer.Item key={p.name} name={p.name} label={p.label} />
+              <Drawer.Item key={p.name} name={p.name} label={p.label}>
+                {() => <PrimitiveBlockCard label={p.label} description={p.description} />}
+              </Drawer.Item>
             ))}
           </Drawer>
         </section>
@@ -130,12 +135,15 @@ function DrawerOverride() {
         <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           Del libro {terms.length ? `· ${results.length}${results.length === MAX_RESULTS ? '+' : ''} resultados` : '· probados'}
         </h3>
+        <p className="mb-2 text-[11px] leading-4 text-muted-foreground">Pasa el cursor para verlo en vivo; arrástralo al lienzo para usarlo.</p>
         {results.length === 0 ? (
           <p className="text-xs text-neutral-500">Sin resultados.</p>
         ) : (
           <Drawer>
             {results.map((i) => (
-              <Drawer.Item key={i.id} name={i.id} label={`${i.title} · ${librariesById.get(i.library)?.title ?? i.library}`} />
+              <Drawer.Item key={i.id} name={i.id} label={`${i.title} · ${librariesById.get(i.library)?.title ?? i.library}`}>
+                {() => <BookBlockCard item={i} libTitle={librariesById.get(i.library)?.title ?? i.library} />}
+              </Drawer.Item>
             ))}
           </Drawer>
         )}
@@ -188,6 +196,7 @@ function HeaderActions() {
   return (
     <div className="flex items-center gap-1.5">
       <ViewportSync />
+      <CanvasHelpButton />
       <Button size="sm" variant="ghost" onClick={a.openProjects} title="Proyectos guardados" className="max-w-48">
         <FolderOpen size={14} /> <span className="truncate">{a.projectName}</span>
       </Button>
