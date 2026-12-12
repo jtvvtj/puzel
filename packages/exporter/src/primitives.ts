@@ -44,7 +44,7 @@ export interface ElementSpec {
 
 export type SpecChild = string | ElementSpec | { iconify: IconSpec }
 
-export type PrimitiveCategory = 'layout' | 'content' | 'advanced'
+export type PrimitiveCategory = 'layout' | 'content' | 'advanced' | 'free'
 
 export interface PrimitiveDef {
   name: string
@@ -592,6 +592,174 @@ export const PRIMITIVES: PrimitiveDef[] = [
   },
 ]
 
+/* ───────────────────────── primitivas del modo libre ─────────────────────────
+ * Las genera «Convertir en página» desde el canvas libre: medidas exactas en px (estilos en línea) para respetar
+ * la disposición que armó la persona. No aparecen en el panel de bloques (categoría `free`).
+ */
+const num = (v: unknown, d: number, min = 0, max = 4000) => {
+  const n = typeof v === 'number' ? v : Number(v)
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : d
+}
+const px = (v: unknown, d = 0) => `${num(v, d)}px`
+/** Solo colores literales (sin url(), var() ni expresiones): nada que inyectar en el estilo. */
+export const safeColor = (v: unknown): string => {
+  const c = str(v).trim()
+  return /^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.]+%?\s*,\s*[\d.]+%?\s*,\s*[\d.]+%?\s*(,\s*[\d.]+\s*)?\)|transparent)$/.test(c) ? c : ''
+}
+const sizeStyle = (p: Record<string, unknown>): Record<string, string> => {
+  const out: Record<string, string> = {}
+  if (num(p.width, 0) > 0) Object.assign(out, { width: px(p.width), maxWidth: '100%' })
+  return out
+}
+const FLEX = { start: 'flex-start', center: 'center', end: 'flex-end', stretch: 'stretch', between: 'space-between' } as Record<string, string>
+const flexOpts = (keys: string[]): Option[] => keys.map((k) => ({ label: { start: 'Inicio', center: 'Centro', end: 'Final', stretch: 'Estirar', between: 'Separados' }[k] ?? k, value: k }))
+
+const FREE_PRIMITIVES: PrimitiveDef[] = [
+  {
+    name: 'FreeGroup',
+    label: 'Grupo',
+    description: 'Fila o columna con la separación y alineación exactas que tenían los elementos.',
+    category: 'free',
+    icon: 'rows-3',
+    fields: {
+      items: { type: 'slot', label: 'Elementos' },
+      direction: { type: 'radio', label: 'Dirección', options: [{ label: 'Fila', value: 'row' }, { label: 'Columna', value: 'column' }] },
+      gap: { type: 'number', label: 'Separación (px)', min: 0, max: 400 },
+      padding: { type: 'number', label: 'Relleno (px)', min: 0, max: 400 },
+      align: { type: 'select', label: 'Alinear', options: flexOpts(['start', 'center', 'end', 'stretch']) },
+      justify: { type: 'select', label: 'Distribuir', options: flexOpts(['start', 'center', 'end', 'between']) },
+      stackOnMobile: { type: 'radio', label: 'Apilar en móvil', options: BOOL },
+      width: { type: 'number', label: 'Ancho (px, 0 = automático)', min: 0, max: 4000 },
+    },
+    defaultProps: { items: [], direction: 'column', gap: 16, padding: 0, align: 'start', justify: 'start', stackOnMobile: true, width: 0 },
+    spec: (p) => {
+      const row = p.direction === 'row'
+      return {
+        tag: 'div',
+        className: cx('flex min-w-0', row ? (p.stackOnMobile === false ? 'flex-row' : 'flex-col sm:flex-row') : 'flex-col'),
+        style: { gap: px(p.gap, 16), padding: px(p.padding), alignItems: FLEX[str(p.align)] ?? 'flex-start', justifyContent: FLEX[str(p.justify)] ?? 'flex-start', ...sizeStyle(p) },
+        slot: 'items',
+      }
+    },
+  },
+  {
+    name: 'FreeLayer',
+    label: 'Capa',
+    description: 'Caja con fondo (color o imagen) que contiene otros elementos encima.',
+    category: 'free',
+    icon: 'layers',
+    fields: {
+      children: { type: 'slot', label: 'Contenido' },
+      width: { type: 'number', label: 'Ancho (px, 0 = todo)', min: 0, max: 4000 },
+      minHeight: { type: 'number', label: 'Alto mínimo (px)', min: 0, max: 4000 },
+      padding: { type: 'number', label: 'Relleno (px)', min: 0, max: 400 },
+      background: { type: 'color', label: 'Color de fondo' },
+      image: { type: 'text', label: 'Imagen de fondo (URL)' },
+      radius: { type: 'number', label: 'Bordes redondeados (px)', min: 0, max: 999 },
+      align: { type: 'select', label: 'Contenido vertical', options: flexOpts(['start', 'center', 'end']) },
+    },
+    defaultProps: { children: [], width: 0, minHeight: 0, padding: 24, background: '', image: '', radius: 0, align: 'start' },
+    spec: (p) => {
+      const img = safeUrl(p.image, 'src')
+      const style: Record<string, string> = { padding: px(p.padding, 24), borderRadius: px(p.radius), justifyContent: FLEX[str(p.align)] ?? 'flex-start', ...sizeStyle(p) }
+      if (num(p.minHeight, 0) > 0) style.minHeight = px(p.minHeight)
+      const bg = safeColor(p.background)
+      if (bg) style.backgroundColor = bg
+      if (img) Object.assign(style, { backgroundImage: `url(${JSON.stringify(img)})`, backgroundSize: 'cover', backgroundPosition: 'center' })
+      return { tag: 'div', className: 'relative flex min-w-0 flex-col overflow-hidden', style, slot: 'children' }
+    },
+  },
+  {
+    name: 'FreeText',
+    label: 'Texto libre',
+    description: 'Texto con tamaño, peso y color exactos.',
+    category: 'free',
+    icon: 'type',
+    fields: {
+      text: { type: 'textarea', label: 'Texto' },
+      tag: { type: 'select', label: 'Etiqueta', options: ['h1', 'h2', 'h3', 'p'].map((v) => ({ label: `<${v}>`, value: v })) },
+      size: { type: 'number', label: 'Tamaño (px)', min: 8, max: 200 },
+      weight: { type: 'select', label: 'Peso', options: ['400', '500', '600', '700', '800'].map((v) => ({ label: v, value: v })) },
+      color: { type: 'color', label: 'Color' },
+      align: { type: 'radio', label: 'Alineación', options: opts(TEXT_ALIGN, TEXT_ALIGN_LABELS) },
+      width: { type: 'number', label: 'Ancho (px, 0 = automático)', min: 0, max: 4000 },
+    },
+    defaultProps: { text: 'Texto', tag: 'p', size: 16, weight: '400', color: '', align: 'left', width: 0 },
+    spec: (p) => {
+      const tag = ['h1', 'h2', 'h3', 'p'].includes(str(p.tag)) ? str(p.tag) : 'p'
+      const style: Record<string, string> = { margin: '0', fontSize: px(p.size, 16), fontWeight: String(num(p.weight, 400, 100, 900)), lineHeight: num(p.size, 16) >= 28 ? '1.15' : '1.5', textAlign: ['left', 'center', 'right'].includes(str(p.align)) ? str(p.align) : 'left', whiteSpace: 'pre-wrap', ...sizeStyle(p) }
+      const c = safeColor(p.color)
+      if (c) style.color = c
+      return { tag, style, children: [str(p.text)] }
+    },
+  },
+  {
+    name: 'FreeImage',
+    label: 'Imagen libre',
+    description: 'Imagen con ancho, alto y bordes exactos.',
+    category: 'free',
+    icon: 'image',
+    fields: {
+      src: { type: 'text', label: 'URL de la imagen' },
+      alt: { type: 'text', label: 'Texto alternativo' },
+      width: { type: 'number', label: 'Ancho (px)', min: 1, max: 4000 },
+      height: { type: 'number', label: 'Alto (px)', min: 1, max: 4000 },
+      radius: { type: 'number', label: 'Bordes redondeados (px)', min: 0, max: 999 },
+      fit: { type: 'radio', label: 'Ajuste', options: [{ label: 'Cubrir', value: 'cover' }, { label: 'Contener', value: 'contain' }] },
+    },
+    defaultProps: { src: PLACEHOLDER_IMAGE, alt: '', width: 320, height: 200, radius: 0, fit: 'cover' },
+    spec: (p) => ({
+      tag: 'img',
+      attrs: { src: safeUrl(p.src, 'src') || PLACEHOLDER_IMAGE, alt: str(p.alt), loading: 'lazy' },
+      style: { display: 'block', width: px(p.width, 320), maxWidth: '100%', height: 'auto', aspectRatio: `${num(p.width, 320, 1)} / ${num(p.height, 200, 1)}`, objectFit: p.fit === 'contain' ? 'contain' : 'cover', borderRadius: px(p.radius) },
+    }),
+  },
+  {
+    name: 'FreeShape',
+    label: 'Forma',
+    description: 'Rectángulo o círculo de color.',
+    category: 'free',
+    icon: 'square',
+    fields: {
+      width: { type: 'number', label: 'Ancho (px)', min: 1, max: 4000 },
+      height: { type: 'number', label: 'Alto (px)', min: 1, max: 4000 },
+      fill: { type: 'color', label: 'Relleno' },
+      radius: { type: 'number', label: 'Bordes redondeados (px, 999 = círculo)', min: 0, max: 999 },
+    },
+    defaultProps: { width: 160, height: 160, fill: '#f97316', radius: 16 },
+    spec: (p) => ({ tag: 'div', attrs: { 'aria-hidden': true }, style: { width: px(p.width, 160), maxWidth: '100%', height: px(p.height, 160), borderRadius: px(p.radius, 16), backgroundColor: safeColor(p.fill) || '#f97316', flexShrink: '0' } }),
+  },
+  {
+    name: 'FreeButton',
+    label: 'Botón libre',
+    description: 'Botón o enlace con colores y medidas exactas.',
+    category: 'free',
+    icon: 'mouse-pointer-click',
+    fields: {
+      label: { type: 'text', label: 'Texto' },
+      href: { type: 'text', label: 'Enlace (vacío = <button>)' },
+      background: { type: 'color', label: 'Fondo' },
+      color: { type: 'color', label: 'Texto' },
+      size: { type: 'number', label: 'Tamaño de letra (px)', min: 8, max: 64 },
+      radius: { type: 'number', label: 'Bordes redondeados (px)', min: 0, max: 999 },
+      width: { type: 'number', label: 'Ancho (px, 0 = automático)', min: 0, max: 4000 },
+      height: { type: 'number', label: 'Alto (px)', min: 16, max: 400 },
+    },
+    defaultProps: { label: 'Comenzar', href: '', background: '#18181b', color: '#ffffff', size: 15, radius: 10, width: 0, height: 44 },
+    spec: (p) => {
+      const href = safeUrl(p.href)
+      return {
+        tag: href ? 'a' : 'button',
+        attrs: href ? { href } : { type: 'button' },
+        className: 'inline-flex items-center justify-center font-semibold transition-opacity hover:opacity-90',
+        style: { backgroundColor: safeColor(p.background) || '#18181b', color: safeColor(p.color) || '#ffffff', fontSize: px(p.size, 15), borderRadius: px(p.radius, 10), height: px(p.height, 44), padding: `0 ${Math.round(num(p.height, 44) * 0.5)}px`, ...sizeStyle(p) },
+        children: [str(p.label)],
+      }
+    },
+  },
+]
+PRIMITIVES.push(...FREE_PRIMITIVES)
+
 export const PRIMITIVES_BY_NAME = new Map(PRIMITIVES.map((p) => [p.name, p]))
 export const isPrimitive = (type: string) => PRIMITIVES_BY_NAME.has(type)
 
@@ -599,6 +767,7 @@ export const PRIMITIVE_CATEGORY_LABELS: Record<PrimitiveCategory, string> = {
   layout: 'Layout',
   content: 'Contenido',
   advanced: 'Avanzado',
+  free: 'Libre',
 }
 
 /** Crea un nodo Text en línea (para convertir defaults string → slot). */

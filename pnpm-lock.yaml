@@ -181,6 +181,8 @@ importers:
         specifier: ^7.2.1
         version: 7.2.1
 
+  packages/layout-infer: {}
+
   packages/registry:
     dependencies:
       '@aliimam/icons':
