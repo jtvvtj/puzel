@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest'
+import { buildIndex, propSummary, usageSnippet, type Manifest, type ManifestItem } from '../src/build'
+import { normalizeTitle } from '../src/groups'
+import { expandQuery } from '../src/lexicon'
+import { slotsFor } from '../src/plan'
+import { Finder } from '../src/search'
+
+const item = (over: Partial<ManifestItem>): ManifestItem => ({
+  id: 'lib/x',
+  name: 'x',
+  title: 'X',
+  description: '',
+  library: 'lib',
+  categories: ['button'],
+  tags: [],
+  runtime: 'react',
+  exportName: 'X',
+  files: ['x.tsx'],
+  demo: null,
+  dependencies: [],
+  registryDependencies: [],
+  props: {},
+  source: { license: 'MIT', licenseKind: 'permissive' },
+  status: 'ok',
+  dir: 'items/lib/x',
+  ...over,
+})
+const manifest = (items: ManifestItem[]): Manifest => ({ libraries: [{ library: 'lib', title: 'Lib UI', license: 'MIT', licenseKind: 'permissive' }], items })
+
+describe('índice', () => {
+  it('resume props y arma el uso sin código', () => {
+    expect(propSummary('v', { type: 'select', options: ['a', 'b'] })).toBe('v:a|b')
+    const u = usageSnippet(item({ props: { title: { type: 'text' }, children: { type: 'slot' } }, defaultProps: { title: 'Hola' } }))
+    expect(u).toBe('import { X } from "@/components/lib/x/x"\n<X title="Hola">…</X>')
+    expect(usageSnippet(item({ exportName: 'default', name: 'my-card' }))).toContain('import MyCard from')
+  })
+  it('descarta las rotas, cuenta líneas y calcula calidad', () => {
+    const idx = buildIndex(manifest([item({}), item({ id: 'lib/y', name: 'y', status: 'broken' })]), () => 'a\nb\nc')
+    expect(idx.pieces.map((p) => p.id)).toEqual(['lib/x'])
+    expect(idx.pieces[0]!.loc).toBe(3)
+    expect(idx.pieces[0]!.quality).toBeGreaterThan(50)
+  })
+  it('agrupa casi-iguales: sin librería, números ni paréntesis', () => {
+    expect(normalizeTitle('Hero 38', 'Watermelon UI')).toBe('hero')
+    expect(normalizeTitle('Hero 9 (Dusk)')).toBe('hero')
+    expect(normalizeTitle('8-bit Accordion')).toBe('accordion')
+    const idx = buildIndex(manifest([item({ id: 'lib/a', title: 'Hero 1', categories: ['hero'] }), item({ id: 'lib/b', title: 'Hero 2', categories: ['hero'] })]), () => '')
+    expect(idx.groups[0]!.pieces).toHaveLength(2)
+  })
+})
+
+describe('léxico y plan', () => {
+  it('sinónimos es→en con plurales', () => {
+    expect(expandQuery('selector de fechas')).toContain('date picker')
+    expect(expandQuery('precios')).toContain('pricing')
+  })
+  it('detecta planos y piezas sueltas con palabras completas', () => {
+    const ids = slotsFor('landing con precios y un kanban').map((s) => s.slot.id)
+    expect(ids).toContain('hero')
+    expect(ids).toContain('kanban')
+    expect(ids).not.toContain('mobile-screen') // «precios» no es «ios»
+    expect(slotsFor('una tienda e-commerce').some((s) => s.blueprint === 'ecommerce')).toBe(true)
+  })
+})
+
+describe('find', () => {
+  const idx = buildIndex(
+    manifest([
+      item({ id: 'lib/pricing-1', title: 'Pricing 1', categories: ['pricing'], dependencies: ['motion'] }),
+      item({ id: 'lib/pricing-2', title: 'Pricing 2', categories: ['pricing'] }),
+      item({ id: 'lib/btn', title: 'Button', categories: ['button'], source: { license: 'x', licenseKind: 'restricted' } }),
+      item({ id: 'lib/rn', title: 'Pricing RN', categories: ['pricing'], runtime: 'react-native' }),
+    ]),
+    () => 'x',
+  )
+  const f = new Finder(idx)
+  it('una pieza por grupo, con variantes; castiga dependencias que faltan', () => {
+    const hits = f.find('precios', { runtime: 'web' })
+    expect(hits).toHaveLength(1)
+    expect(hits[0]!.piece.id).toBe('lib/pricing-2')
+    expect(hits[0]!.variants).toBe(1)
+  })
+  it('excluye restringidas y runtimes que no calzan', () => {
+    expect(f.find('button')).toHaveLength(0)
+    expect(f.find('pricing', { runtime: 'react-native' }).map((h) => h.piece.id)).toEqual(['lib/rn'])
+  })
+})

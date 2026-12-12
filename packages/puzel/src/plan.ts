@@ -1,0 +1,69 @@
+/**
+ * `plan`: ve la app como un puzzle. Descompone el pedido (y/o lo que ya tiene el proyecto) en ranuras con el léxico,
+ * busca 1 pieza + alternativas por ranura y las hace calzar entre sí: si una librería cubre varias ranuras con
+ * calidad parecida, se prefiere (un «kit» coherente en estilo en vez de un collage).
+ */
+import { BLUEPRINTS, LOOSE_SLOTS, fold, type Slot } from './lexicon'
+import type { Finder, Hit } from './search'
+import type { Fingerprint } from './types'
+
+export interface PlannedSlot {
+  slot: Slot
+  blueprint: string | null
+  pick: Hit | null
+  alternatives: Hit[]
+}
+
+export interface Plan {
+  blueprints: string[]
+  slots: PlannedSlot[]
+  kit: { library: string; covers: number } | null
+  /** ranuras que ya existen en el proyecto (por nombre de archivo) y se saltan */
+  alreadyThere: string[]
+}
+
+/** Ranuras del pedido: planos completos detectados + piezas sueltas mencionadas, sin repetir. */
+export function slotsFor(request: string): { slot: Slot; blueprint: string | null }[] {
+  // palabras completas: «precios» no debe activar «ios»
+  const text = ` ${fold(request).replace(/[^a-z0-9]+/g, ' ')} `
+  const said = (t: string) => text.includes(` ${t.replace(/[^a-z0-9]+/g, ' ')} `)
+  const out = new Map<string, { slot: Slot; blueprint: string | null }>()
+  for (const b of BLUEPRINTS) if (b.triggers.some(said)) for (const s of b.slots) if (!out.has(s.id)) out.set(s.id, { slot: s, blueprint: b.id })
+  for (const l of LOOSE_SLOTS) if (l.triggers.some(said) && !out.has(l.slot.id)) out.set(l.slot.id, { slot: l.slot, blueprint: null })
+  return [...out.values()]
+}
+
+const QUALITY_SLACK = 12
+const SCORE_SLACK = 14
+
+export function plan(request: string, finder: Finder, project: Fingerprint | null): Plan {
+  const wanted = slotsFor(request)
+  const existing = new Set((project?.components ?? []).map((c) => fold(c).replace(/[^a-z]/g, '')))
+  const alreadyThere: string[] = []
+  const rows: { slot: Slot; blueprint: string | null; hits: Hit[] }[] = []
+  for (const w of wanted) {
+    if (existing.has(w.slot.id.replace(/[^a-z]/g, ''))) {
+      alreadyThere.push(w.slot.id)
+      continue
+    }
+    let hits = finder.find(w.slot.query, { categories: w.slot.categories, project, limit: 8 })
+    if (!hits.length) hits = finder.find(w.slot.query, { project, limit: 8 })
+    rows.push({ ...w, hits })
+  }
+
+  // kit: librería presente entre las 4 mejores de más ranuras
+  const votes = new Map<string, number>()
+  for (const r of rows) for (const lib of new Set(r.hits.slice(0, 4).map((h) => h.piece.library))) votes.set(lib, (votes.get(lib) ?? 0) + 1)
+  const [kitLib, covers] = [...votes.entries()].sort((a, b) => b[1] - a[1])[0] ?? [null, 0]
+  const kit = kitLib && covers >= 2 ? { library: kitLib, covers } : null
+
+  const slots = rows.map((r): PlannedSlot => {
+    let pick = r.hits[0] ?? null
+    if (pick && kit && pick.piece.library !== kit.library) {
+      const alt = r.hits.find((h) => h.piece.library === kit.library && h.piece.quality >= pick!.piece.quality - QUALITY_SLACK && h.score >= pick!.score - SCORE_SLACK)
+      if (alt) pick = alt
+    }
+    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2) }
+  })
+  return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere }
+}

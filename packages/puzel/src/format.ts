@@ -1,0 +1,108 @@
+/**
+ * Texto compacto de cada respuesta de Puzel. Lo lee un modelo: cada línea vale tokens, así que va lo justo para
+ * decidir y nada de código de las piezas. Cada respuesta se corta a ~1,5 k tokens (≈6.000 caracteres).
+ */
+import type { AddResult } from './add'
+import { cloneCommand, type BaseHit } from './base'
+import type { Plan } from './plan'
+import type { Hit } from './search'
+import type { Fingerprint, Piece } from './types'
+
+export const MAX_CHARS = 6000
+
+export function clip(text: string, max = MAX_CHARS): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  return cut.slice(0, cut.lastIndexOf('\n')) + '\n… (recortado; pide menos resultados o una búsqueda más precisa)'
+}
+
+const lic = (p: Piece) => (p.licenseKind === 'permissive' ? p.license : `${p.license} · ${p.licenseKind === 'attribution' ? 'requiere atribución' : 'restringida'}`)
+
+export function pieceLine(h: Hit, k?: number): string {
+  const p = h.piece
+  const deps = p.deps.length ? ` · deps: ${p.deps.join(', ')}` : ''
+  const miss = h.missingDeps.length ? ` (faltan: ${h.missingDeps.join(', ')})` : ''
+  const vars = h.variants ? ` · +${h.variants} variantes${h.alternatives.length ? ` (${h.alternatives.join(', ')})` : ''}` : ''
+  return `${k != null ? `${k}. ` : ''}${p.id} — ${p.title} (${p.libraryTitle} · ${lic(p)}) · calidad ${p.quality} · ${p.loc} líneas${deps}${miss}${vars}`
+}
+
+export function formatFind(query: string, hits: Hit[]): string {
+  if (!hits.length) return `Sin piezas para «${query}». Prueba otras palabras (en inglés suele haber más) o escríbela tú.`
+  return clip([`Piezas para «${query}» (una por grupo de casi-iguales; instala con puzel_add):`, ...hits.map((h, k) => pieceLine(h, k + 1))].join('\n'))
+}
+
+export function formatPiece(p: Piece): string {
+  return clip(
+    [
+      `${p.id} — ${p.title} (${p.libraryTitle} · ${lic(p)})`,
+      p.description && `Qué es: ${p.description}`,
+      `Categorías: ${p.categories.join(', ')}${p.tags.length ? ` · etiquetas: ${p.tags.slice(0, 6).join(', ')}` : ''}`,
+      `Runtime: ${p.runtime} · estilos: ${p.styling} · ${p.loc} líneas · calidad ${p.quality}`,
+      p.deps.length ? `Dependencias npm: ${p.deps.join(', ')}` : 'Sin dependencias npm extra',
+      p.pieceDeps.length && `Trae además: ${p.pieceDeps.join(', ')}`,
+      p.props.length ? `Props: ${p.props.join(', ')}` : 'Sin props editables (se usa tal cual)',
+      'Uso:',
+      p.usage,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  )
+}
+
+export function formatScan(fp: Fingerprint): string {
+  if (!fp.exists || fp.framework === 'none')
+    return [`Proyecto: ${fp.dir} — nuevo (sin package.json).`, 'Sugerencia: puzel_base para partir de una plantilla, o crea un proyecto Vite + React + Tailwind v4 con alias @/.', ...fp.notes].join('\n')
+  return clip(
+    [
+      `Proyecto: ${fp.dir}`,
+      `Stack: ${fp.framework} · ${fp.runtime ?? 'sin React'} · ${fp.typescript ? 'TypeScript' : 'JavaScript'} · Tailwind ${fp.tailwind ?? 'no'} · shadcn ${fp.shadcn ? 'sí' : 'no'} · alias @/ ${fp.alias ? `→ ${fp.alias}` : 'no'}`,
+      `Dependencias (${fp.deps.length}): ${fp.deps.slice(0, 40).join(', ')}${fp.deps.length > 40 ? ', …' : ''}`,
+      fp.routes.length ? `Rutas/páginas: ${fp.routes.slice(0, 20).join(', ')}` : 'Rutas/páginas: ninguna detectada',
+      fp.components.length ? `Componentes propios: ${fp.components.slice(0, 40).join(', ')}` : '',
+      fp.installed.length ? `Piezas de tgh ya instaladas: ${fp.installed.join(', ')}` : '',
+      ...fp.notes,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  )
+}
+
+export function formatPlan(request: string, pl: Plan, bases: BaseHit[]): string {
+  if (!pl.slots.length && !bases.length) return `No reconocí piezas en «${request}». Nombra las partes (p. ej. «landing con precios y FAQ», «dashboard con tabla y gráfico») o usa puzel_find.`
+  const lines = [`Puzzle de «${request}»${pl.blueprints.length ? ` (${pl.blueprints.join(' + ')})` : ''}:`]
+  if (pl.kit) lines.push(`Kit coherente: ${pl.kit.library} cubre ${pl.kit.covers} ranuras (se prefirió cuando la calidad era parecida).`)
+  for (const s of pl.slots) {
+    if (!s.pick) {
+      lines.push(`- ${s.slot.label}: sin pieza → escríbela tú`)
+      continue
+    }
+    const alts = s.alternatives.map((a) => a.piece.id).join(', ')
+    lines.push(`- ${s.slot.label}: ${pieceLine(s.pick)}${alts ? `\n    alternativas: ${alts}` : ''}`)
+  }
+  if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)
+  if (bases.length) {
+    lines.push('', 'Bases para partir (apps/plantillas del catálogo):')
+    for (const b of bases) lines.push(`- ${b.app.r} — ${b.app.d.slice(0, 110)} · ${b.app.l ?? 'sin licencia'} · ★${b.app.st} · ${b.app.t}${b.why.length ? ` · ${b.why.join(', ')}` : ''}\n    ${cloneCommand(b.app)}`)
+  }
+  const ids = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece.id)
+  if (ids.length) lines.push('', `Para encajar todo: puzel_add con ids = ${JSON.stringify(ids)}`)
+  return clip(lines.join('\n'))
+}
+
+export function formatBase(request: string, hits: BaseHit[]): string {
+  if (!hits.length) return `Sin bases en el catálogo para «${request}».`
+  return clip([`Bases para «${request}»:`, ...hits.map((b, k) => `${k + 1}. ${b.app.r} (${b.app.k}) — ${b.app.d.slice(0, 140)}\n   ${b.app.l ?? 'sin licencia'} · ★${b.app.st} · puntaje ${b.app.sc} · ${b.app.t} · stack: ${b.app.s.join(', ')}\n   ${cloneCommand(b.app)}`)].join('\n'))
+}
+
+export function formatAdd(r: AddResult, wrote: boolean): string {
+  const lines: string[] = []
+  if (r.added.length) lines.push(`${wrote ? 'Encajadas' : 'Se encajarían'}: ${r.added.join(', ')}${r.transitive.length ? ` (+ dependencias: ${r.transitive.join(', ')})` : ''}`)
+  for (const s of r.skipped) lines.push(`Saltada ${s.id}: ${s.reason}`)
+  if (r.written.length) lines.push(`${wrote ? 'Archivos escritos' : 'Archivos'} (${r.written.length}): ${r.written.slice(0, 12).join(', ')}${r.written.length > 12 ? ', …' : ''}`)
+  if (r.existing.length) lines.push(`Ya existían (no se tocaron): ${r.existing.slice(0, 8).join(', ')}${r.existing.length > 8 ? ', …' : ''}`)
+  if (r.install) lines.push(`Instala: ${r.install}`)
+  if (r.css) lines.push(`CSS: ${r.css.hint}`)
+  if (r.usage.length) lines.push('Uso (no abras los archivos de las piezas salvo que necesites cambiarlas):', ...r.usage)
+  for (const w of r.warnings) lines.push(`Aviso: ${w}`)
+  return clip(lines.join('\n') || 'Nada que encajar.')
+}
