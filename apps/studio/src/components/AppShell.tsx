@@ -3,8 +3,8 @@
  * No importa el registry: la paleta y el diálogo de colecciones se montan bajo demanda
  * (en un chunk aparte) para que el bundle principal no cargue el manifest de miles de items.
  */
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { Link, Outlet } from '@tanstack/react-router'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
+import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { BookOpen, Boxes, LayoutTemplate, Library, Moon, Search, Sun } from '@/components/icons'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
@@ -28,6 +28,12 @@ export function AppShell() {
   const paletteOpen = usePalette((s) => s.open)
   const saving = useSave((s) => !!s.ids)
   const [overlays, setOverlays] = useState(false)
+
+  // tarjetas estáticas del libro (index.html): si se navega a otra ruta antes de que monte la grilla, se quitan
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  useLayoutEffect(() => {
+    if (!/^\/(book\/?)?$/.test(pathname)) document.getElementById('tgh-book-head')?.remove()
+  }, [pathname])
 
   // atajos globales
   useEffect(() => {

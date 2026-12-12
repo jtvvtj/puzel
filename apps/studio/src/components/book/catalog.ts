@@ -6,6 +6,7 @@ import MiniSearch, { type SearchResult } from 'minisearch'
 import type { ManifestEntry as FullEntry, ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry-index'
 import { normalize } from './text'
+import { collator, relevanceCompare } from './order'
 
 // ---------------------------------------------------------------- items
 
@@ -115,11 +116,6 @@ export const SORT_LABELS: Record<SortKey, string> = {
   recent: 'Recientes',
 }
 
-const collator = new Intl.Collator('es', { sensitivity: 'base', numeric: true })
-
-/** "Relevancia" sin búsqueda: primero los verificados por el smoke test, con demo y con props editables. */
-const curated = (i: ManifestEntry) =>
-  (i.status === 'ok' ? 4 : 0) + (i.hasDemo ? 2 : 0) + (i.hasProps ? 1 : 0)
 
 export function sortItems(list: ManifestEntry[], key: SortKey, hits?: Map<string, SearchHit>): ManifestEntry[] {
   const arr = [...list]
@@ -132,7 +128,7 @@ export function sortItems(list: ManifestEntry[], key: SortKey, hits?: Map<string
       return arr.sort((a, b) => (b.addedAt ?? '').localeCompare(a.addedAt ?? '') || collator.compare(a.title, b.title))
     default:
       if (hits?.size) return arr.sort((a, b) => (hits.get(b.id)?.score ?? 0) - (hits.get(a.id)?.score ?? 0))
-      return arr.sort((a, b) => curated(b) - curated(a) || collator.compare(a.title, b.title))
+      return arr.sort(relevanceCompare)
   }
 }
 

@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { FolderOpen, Heart, PanelLeftClose, PanelLeftOpen, Search, SearchX, SlidersHorizontal, X } from '@/components/icons'
 import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
@@ -74,6 +74,9 @@ export function BookPage() {
     return () => clearTimeout(t)
   }, [q, s.q, navigate])
   const dq = useDeferredValue(q)
+
+  // la grilla real ya está: fuera las tarjetas estáticas de index.html (src/lib/book-head.ts), antes de pintar
+  useLayoutEffect(() => document.getElementById('tgh-book-head')?.remove(), [])
 
   useEffect(() => {
     startLibrary()

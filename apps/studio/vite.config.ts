@@ -3,11 +3,32 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+import { existsSync, readFileSync } from 'node:fs'
+import type { Plugin } from 'vite'
+import { BOOK_HEAD_GATE, bookHeadHtml } from './src/lib/book-head'
 
 const reg = fileURLToPath(new URL('../../packages/registry', import.meta.url))
 
+/** Pinta las primeras tarjetas de /book en index.html (ver src/lib/book-head.ts). Sin índice, deja «Cargando…». */
+function bookHead(): Plugin {
+  let base = '/'
+  return {
+    name: 'tgh-book-head',
+    configResolved: (c) => void (base = c.base),
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        if (!html.includes('<!--tgh-book-head-->') || ctx.path.includes('preview')) return html
+        const file = `${reg}/dist/manifest-index.json`
+        const head = existsSync(file) ? bookHeadHtml(JSON.parse(readFileSync(file, 'utf8')), { base }) + `<script>${BOOK_HEAD_GATE}</script>` : ''
+        return html.replace('<!--tgh-book-head-->', head)
+      },
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), bookHead()],
   resolve: {
     alias: [
       // runtime "react-native": los items RN se renderizan con react-native-web
