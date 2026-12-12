@@ -19,7 +19,8 @@
     "catalog:refresh": "pnpm --filter @tgh/catalog refresh",
     "apps:clone": "pnpm --filter @tgh/catalog clone",
     "apps:verify": "pnpm --filter @tgh/catalog verify",
-    "apps:review": "pnpm --filter @tgh/catalog review"
+    "apps:review": "pnpm --filter @tgh/catalog review",
+    "puzel": "node packages/puzel/bin/puzel.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
