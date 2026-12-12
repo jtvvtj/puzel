@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Puzel: ve tu app como un puzzle y la arma con piezas de la biblioteca de tgh para gastar menos tokens.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./agent": "./src/agent.ts"
   },
   "bin": {
     "puzel": "./bin/puzel.mjs"

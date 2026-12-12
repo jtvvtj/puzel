@@ -1,0 +1,18 @@
+{
+  "name": "@tgh/bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark de tokens: la misma batería de tareas con un agente solo y con Puzel.",
+  "scripts": {
+    "run": "tsx src/run.ts",
+    "report": "tsx src/report.ts",
+    "list": "tsx src/run.ts --list",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tgh/puzel": "workspace:*"
+  }
+}
