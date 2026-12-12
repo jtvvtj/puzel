@@ -3,8 +3,8 @@
  * reglas que «Exportar» del canvas: dependencias transitivas, imports reescritos, CSS y licencias) y escribe solo
  * lo que falta. Nunca pisa archivos existentes. Devuelve lo mínimo para usarlas: rutas, comando de instalación y uso.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, posix } from 'node:path'
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { dirname, join, posix, resolve, sep } from 'node:path'
 import { codeOnlyFiles, exportProject, type ManifestLike, type ManifestEntry } from '@tgh/exporter'
 import { VIEW_PROP } from '@tgh/exporter/registry-node'
 import { REGISTRY_DIR, TGH_ROOT } from './paths'
@@ -41,6 +41,33 @@ export function relativizeImports(code: string, fromFile: string, srcDir: string
     if (!rel.startsWith('.')) rel = `./${rel}`
     return `${q}${rel}${q}`
   })
+}
+
+/**
+ * Ruta de escritura confinada al proyecto: sin `..`, sin escribir a través de symlinks (el archivo ni ninguna
+ * carpeta intermedia existente) y con la ruta real dentro de la ruta real del proyecto.
+ */
+export function safeTarget(projectDir: string, rel: string): string {
+  const root = realpathSync(projectDir)
+  const abs = resolve(root, rel)
+  if (abs !== root && !abs.startsWith(root + sep)) throw new Error(`Ruta fuera del proyecto: ${rel}`)
+  let p = abs
+  while (p !== root) {
+    if (existsSync(p) || isLink(p)) {
+      if (isLink(p)) throw new Error(`No escribo a través de un enlace simbólico: ${posix.relative(root, p) || rel}`)
+      const real = realpathSync(p)
+      if (real !== root && !real.startsWith(root + sep)) throw new Error(`Ruta fuera del proyecto: ${rel}`)
+    }
+    p = dirname(p)
+  }
+  return abs
+}
+const isLink = (p: string) => {
+  try {
+    return lstatSync(p).isSymbolicLink()
+  } catch {
+    return false
+  }
 }
 
 let manifestCache: ManifestLike | null = null
@@ -86,14 +113,15 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const written: string[] = []
   const existing: string[] = []
   const put = (rel: string, content: string, overwrite = false) => {
-    const abs = join(fp.dir, rel)
+    const abs = safeTarget(fp.dir, rel)
     if (existsSync(abs) && !overwrite) {
       existing.push(rel)
       return
     }
     if (write) {
       mkdirSync(dirname(abs), { recursive: true })
-      writeFileSync(abs, content)
+      safeTarget(fp.dir, rel) // otra vez: mkdir pudo atravesar algo creado entretanto
+      writeFileSync(abs, content, { flag: existsSync(abs) ? 'w' : 'wx' })
     }
     written.push(rel)
   }
@@ -113,7 +141,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     cssOut = { file: cssRel, hint: `importa "${cssRel}" en tu CSS principal (después de @import "tailwindcss")` }
   }
   put('THIRD_PARTY_NOTICES.puzel.md', files['THIRD_PARTY_NOTICES.md'] ?? '', true)
-  if (write) writeFileSync(manifestPath, JSON.stringify({ pieces: all, note: 'Piezas instaladas con Puzel (tgh)' }, null, 2) + '\n')
+  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ pieces: all, note: 'Piezas instaladas con Puzel (tgh)' }, null, 2) + '\n')
 
   const have = new Set(fp.deps)
   const missing = Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')

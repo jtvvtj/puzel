@@ -62,3 +62,19 @@ describe('add', () => {
 })
 
 void dirname
+
+describe('confinamiento de add', async () => {
+  const { safeTarget } = await import('../src/add')
+  const { symlinkSync } = await import('node:fs')
+  it('rechaza .. y symlinks hacia afuera', () => {
+    const d = project(true)
+    const out = mkdtempSync(join(tmpdir(), 'puzel-out-'))
+    dirs.push(out)
+    expect(() => safeTarget(d, '../x.ts')).toThrow(/fuera/)
+    symlinkSync(out, join(d, 'src/components'))
+    expect(() => safeTarget(d, 'src/components/a/b.tsx')).toThrow(/enlace simbólico/)
+    symlinkSync(join(out, 'nada.md'), join(d, 'THIRD_PARTY_NOTICES.puzel.md'))
+    expect(() => safeTarget(d, 'THIRD_PARTY_NOTICES.puzel.md')).toThrow(/enlace simbólico/)
+    expect(safeTarget(d, 'src/lib/nuevo.ts')).toBe(join(d, 'src/lib/nuevo.ts'))
+  })
+})
