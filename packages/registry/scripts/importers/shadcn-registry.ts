@@ -82,6 +82,15 @@ export async function fetchJson<T>(url: string, tries = 3): Promise<T> {
   throw last
 }
 
+/**
+ * Rutas del árbol de un repo público de GitHub. Usa la API pública (sin `gh` ni login: 60 consultas por hora alcanzan,
+ * es una por librería). Así el importer corre en la máquina de cualquier usuario («Descargar librería»).
+ */
+export async function githubTree(repo: string, ref = 'main'): Promise<string[]> {
+  const tree = await fetchJson<{ tree: { path: string; type: string }[]; truncated?: boolean }>(`https://api.github.com/repos/${repo}/git/trees/${ref}?recursive=1`)
+  return tree.tree.map((t) => t.path)
+}
+
 /** Reescribe specifiers de import al esquema @reg/... */
 export function rewriteImports(code: string, library: string, localNames: Set<string>): string {
   return code.replace(/(from\s+|import\s+|import\()(['"])([^'"]+)\2/g, (m, pre: string, q: string, spec: string) => {

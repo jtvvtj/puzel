@@ -15,7 +15,7 @@ for (const m of loaded) for (const [id, e] of m) byId.set(id, e)
 const all: ManifestEntry[] = index.items.map((i) => byId.get(i.id)).filter((e): e is ManifestEntry => !!e)
 
 export const manifest: Manifest = { generatedAt: index.generatedAt, libraries: index.libraries, items: all }
-export const items: ManifestEntry[] = all.filter((i) => i.status !== 'broken')
+export const items: ManifestEntry[] = all.filter((i) => i.status !== 'broken' && !i.remote)
 export const itemsById = new Map(all.map((i) => [i.id, i]))
 export { librariesById }
 export { initialProps, loadComponent, loadDemo, loadSource } from './registry-detail'

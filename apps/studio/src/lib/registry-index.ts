@@ -8,7 +8,7 @@ import indexJson from '@tgh/registry/manifest-index.json'
 
 export const index = indexJson as unknown as ManifestIndex
 /** Items visibles (status ≠ broken). */
-export const items: ManifestIndexEntry[] = index.items.filter((i) => i.status !== 'broken')
+export const items: ManifestIndexEntry[] = index.items.filter((i) => i.status !== 'broken' && !i.remote)
 export const indexById = new Map(index.items.map((i) => [i.id, i]))
 export const librariesById = new Map(index.libraries.map((l) => [l.library, l]))
 
