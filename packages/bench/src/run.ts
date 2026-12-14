@@ -2,8 +2,8 @@
  * Runner del benchmark: corre cada tarea con un agente solo («base») y con Puzel («puzel»), en carpetas limpias,
  * mide tokens/costo/turnos/herramientas, corre las pruebas de aceptación y guarda una línea JSON por corrida.
  *
- *   pnpm --filter @tgh/bench run --task saas --mode both --runs 3
- *   pnpm --filter @tgh/bench run --task all --mode base --runs 1 --model sonnet
+ *   pnpm --filter @tgh/bench exec tsx src/run.ts --task saas --mode both --runs 3
+ *   pnpm --filter @tgh/bench exec tsx src/run.ts --task all --mode base --runs 1 --model sonnet
  *   pnpm --filter @tgh/bench list
  *
  * Aislamiento (Claude Code): carpeta temporal nueva, sin sesión guardada, sin skills, solo la configuración del
@@ -49,11 +49,18 @@ const all = (k: string) => argv.flatMap((a, i) => (a === `--${k}` && argv[i + 1]
 const one = (k: string) => all(k)[0]
 const has = (k: string) => argv.includes(`--${k}`)
 
+const TMPFS = 0x01021994
+
+/**
+ * GB libres en el disco más lleno (en WSL, C:). Si TMPDIR es un tmpfs (p. ej. /dev/shm, en RAM) no cuenta como disco:
+ * solo se exige que le queden 2 GB para la instalación de una corrida.
+ */
 function freeGb(): number {
   const paths = ['/mnt/c', tmpdir()].filter((p) => existsSync(p))
   return Math.min(...paths.map((p) => {
     const s = statfsSync(p)
-    return (Number(s.bavail) * Number(s.bsize)) / 1024 ** 3
+    const gb = (Number(s.bavail) * Number(s.bsize)) / 1024 ** 3
+    return Number(s.type) === TMPFS ? (gb >= 2 ? Infinity : 0) : gb
   }))
 }
 

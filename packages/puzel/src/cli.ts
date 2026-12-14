@@ -7,6 +7,7 @@
  *   puzel show <id>
  *   puzel add <id...> [--dir d] [--dry-run] [--allow-restricted]
  *   puzel base "<pedido>" [--dir d]
+ *   puzel credits [--dir d] [--print]   regenera CREDITS.md (o lo muestra)
  *   puzel mcp [--http puerto --root carpeta [--allow-host host-del-túnel]]
  *   puzel agents [--out carpeta]       escribe agente/config para Claude Code, OpenCode, AGENTS.md y ChatGPT
  *   puzel build-index                   regenera el índice desde el registry
@@ -23,7 +24,7 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !['--dry-run', '--allow-restricted'].includes(rest[i - 1]!)))
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !['--dry-run', '--allow-restricted', '--print'].includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
 
@@ -33,6 +34,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel show <id>                      ficha de una pieza
   puzel add <id...> [--dir d]          encaja piezas (--dry-run, --allow-restricted)
   puzel base "<pedido>"                apps del catálogo para partir
+  puzel credits [--dir d] [--print]    regenera CREDITS.md con autor, licencia y enlace de cada pieza
   puzel mcp [--http 8787 --root dir]   servidor MCP (stdio por defecto; --allow-host para un túnel)
   puzel agents [--out dir]             agente y config para Claude Code, OpenCode, AGENTS.md y ChatGPT
   puzel build-index                    regenera el índice`
@@ -72,6 +74,8 @@ async function main() {
       return console.log(pz.showText(positional[0] ?? ''))
     case 'base':
       return console.log(pz.baseText(positional.join(' '), dir))
+    case 'credits':
+      return console.log(pz.creditsText(dir ?? '.', { write: !flag('print') }))
     case 'add':
       return console.log(await pz.addText(positional, dir ?? '.', { write: !flag('dry-run'), allowRestricted: !!flag('allow-restricted') }))
     default:

@@ -18,9 +18,9 @@ Las pruebas de aceptación compilan el proyecto, lo levantan con `vite preview` 
 ## Correr
 
 ```bash
-pnpm --filter @tgh/bench run --task saas --mode both --runs 3          # una tarea, ambos modos, 3 veces
-pnpm --filter @tgh/bench run --task micro --mode both --runs 3 --model sonnet
-pnpm --filter @tgh/bench report packages/bench/results/<archivo>.jsonl
+pnpm --filter @tgh/bench exec tsx src/run.ts --task saas --mode both --runs 3          # una tarea, ambos modos, 3 veces
+pnpm --filter @tgh/bench exec tsx src/run.ts --task micro --mode both --runs 3 --model sonnet
+pnpm --filter @tgh/bench exec tsx src/report.ts packages/bench/results/<archivo>.jsonl
 ```
 
 - Cada corrida gasta tokens reales del agente (Claude Code con tu sesión, o `ANTHROPIC_API_KEY`).
@@ -29,7 +29,8 @@ pnpm --filter @tgh/bench report packages/bench/results/<archivo>.jsonl
   agrega `--bare` (sin hooks, memoria ni CLAUDE.md del usuario).
 - Los modos se alternan en cada corrida para no favorecer a ninguno.
 - Disco: cada corrida instala dependencias (~150–400 MB) y se borra al terminar; el runner se detiene si quedan menos
-  de `--min-free-gb` (5 por defecto) en el disco más lleno (en WSL, C:).
+  de `--min-free-gb` (5 por defecto) en el disco más lleno (en WSL, C:). En WSL conviene `TMPDIR=/dev/shm`: las
+  instalaciones van a RAM y el disco virtual no crece (un tmpfs solo necesita 2 GB libres).
 
 ## Métricas por corrida (`results/*.jsonl`)
 
