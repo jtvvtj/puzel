@@ -50,7 +50,7 @@ export interface FitOptions {
   maxLevel?: 0 | 1 | 2
   /** para pruebas: reemplaza el typecheck y la llamada al agente */
   typecheck?: (dir: string) => TsError[] | null
-  runAgent?: (agent: AgentName, dir: string, prompt: string, model?: string) => boolean
+  runAgent?: (agent: AgentName, dir: string, prompt: string, model?: string, file?: string) => boolean
 }
 
 const ERR = /^(.+?)\((\d+),(\d+)\): error (TS\d+): (.*)$/
@@ -72,7 +72,8 @@ export function runTypecheck(dir: string): TsError[] | null {
   if (!existsSync(join(dir, 'node_modules'))) return null
   const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc')
   const cfg = ['tsconfig.app.json', 'tsconfig.json'].find((f) => existsSync(join(dir, f)))
-  const r = spawnSync(process.execPath, [tsc, '--noEmit', '--pretty', 'false', ...(cfg ? ['-p', cfg] : [])], { cwd: dir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+  // sin archivos de salida: ni .tsbuildinfo (incremental/composite) ni nada que la config del proyecto apunte afuera
+  const r = spawnSync(process.execPath, [tsc, '--noEmit', '--incremental', 'false', '--composite', 'false', '--pretty', 'false', ...(cfg ? ['-p', cfg] : [])], { cwd: dir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
   return parseTsc(`${r.stdout ?? ''}\n${r.stderr ?? ''}`, dir)
 }
 
@@ -130,20 +131,24 @@ export const validModel = (m?: string) => (m && /^[A-Za-z0-9][\w.:/@-]{0,80}$/.t
  * - OpenCode: permisos por config en línea (bash y webfetch denegados).
  * - Codex: sandbox de solo escritura en la carpeta y aprobación «never» (nada fuera del sandbox).
  */
-export function agentFixArgs(agent: AgentName, prompt: string, model?: string): string[] {
+export function agentFixArgs(agent: AgentName, prompt: string, model?: string, file?: string): string[] {
   const m = validModel(model)
-  if (agent === 'claude') return ['-p', prompt, '--allowedTools', 'Read,Edit', '--disallowedTools', 'Bash,WebFetch,WebSearch', '--permission-mode', 'acceptEdits', ...(m ? ['--model', m] : [])]
+  // Claude Code: sin la configuración del proyecto (hooks, MCP, permisos) y con permiso de editar solo ese archivo
+  if (agent === 'claude')
+    return ['-p', prompt, '--setting-sources', 'user', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}', '--allowedTools', `Read,Edit(${file ? `./${file}` : '*'})`, '--disallowedTools', 'Bash,WebFetch,WebSearch', ...(m ? ['--model', m] : [])]
   if (agent === 'opencode') return ['run', ...(m ? ['-m', m] : []), prompt]
   return ['exec', '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '-c', 'sandbox_workspace_write.network_access=false', ...(m ? ['-m', m] : []), prompt]
 }
 
 /** Entorno del agente: en OpenCode, permisos que niegan la terminal y la web para esta corrida. */
 export function agentFixEnv(agent: AgentName): Record<string, string> {
-  return agent === 'opencode' ? { OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { edit: 'allow', bash: 'deny', webfetch: 'deny' } }) } : {}
+  // OpenCode: sin la config del proyecto (plugins, MCP) y sin terminal ni web
+  return agent === 'opencode' ? { OPENCODE_DISABLE_PROJECT_CONFIG: '1', OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { edit: 'allow', bash: 'deny', webfetch: 'deny' } }) } : {}
 }
 
-function runAgentDefault(agent: AgentName, dir: string, prompt: string, model?: string): boolean {
-  const r = spawnSync(agent, agentFixArgs(agent, prompt, model), { cwd: dir, env: { ...process.env, ...agentFixEnv(agent) }, stdio: ['ignore', 'ignore', 'pipe'], encoding: 'utf8', timeout: 5 * 60_000 })
+function runAgentDefault(agent: AgentName, dir: string, prompt: string, model?: string, file?: string): boolean {
+  // PWD también: OpenCode toma la carpeta del proyecto de PWD, no del cwd del proceso
+  const r = spawnSync(agent, agentFixArgs(agent, prompt, model, file), { cwd: dir, env: { ...process.env, PWD: dir, ...agentFixEnv(agent) }, stdio: ['ignore', 'ignore', 'pipe'], encoding: 'utf8', timeout: 5 * 60_000 })
   return r.status === 0
 }
 
@@ -178,7 +183,7 @@ export function fit(dirIn: string, o: FitOptions = {}): FitResult {
     for (const e of fixable(errors)) byFile.set(e.file, [...(byFile.get(e.file) ?? []), e])
     for (const [file, es] of byFile) {
       if (!existsSync(join(dir, file))) continue
-      const ok = run(agent, dir, fitPrompt(dir, file, es), model)
+      const ok = run(agent, dir, fitPrompt(dir, file, es), model, file)
       did.push(`${file}: ${es.length} error(es) → ${agent}${model ? ` (${model})` : ''}${ok ? '' : ' (falló)'}`)
     }
     errors = tc(dir) ?? errors
