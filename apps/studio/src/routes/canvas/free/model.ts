@@ -99,3 +99,17 @@ export function sanitizeFree(raw: unknown, isItem: (id: string) => boolean): Fre
 
 /** Alto necesario: lo más bajo de los elementos + un margen. */
 export const contentBottom = (d: FreeDoc) => Math.max(DEVICES[d.device].height, ...d.elements.map((e) => e.y + e.h + 80))
+
+/**
+ * Al agregar con clic (sin punto de soltado), baja el elemento hasta que no tape a ninguno de los existentes:
+ * así lo nuevo no queda encima de lo anterior y se puede seguir tomando con el mouse.
+ */
+export function freeSpot<T extends Pick<FreeEl, 'x' | 'y' | 'w' | 'h'>>(el: T, existing: readonly Pick<FreeEl, 'x' | 'y' | 'w' | 'h'>[], gap = 24): T {
+  let y = el.y
+  for (let i = 0; i <= existing.length; i++) {
+    const hit = existing.filter((o) => el.x < o.x + o.w && el.x + el.w > o.x && y < o.y + o.h && y + el.h > o.y)
+    if (!hit.length) break
+    y = Math.max(...hit.map((o) => o.y + o.h)) + gap
+  }
+  return { ...el, y }
+}
