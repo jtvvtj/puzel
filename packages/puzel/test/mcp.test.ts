@@ -5,14 +5,14 @@ import { createPuzelServer } from '../src/mcp'
 import { Puzel } from '../src/index'
 
 describe('servidor MCP', () => {
-  it('expone las 6 herramientas, el prompt y respuestas compactas', async () => {
+  it('expone las 7 herramientas, el prompt y respuestas compactas', async () => {
     const pz = new Puzel()
     const server = createPuzelServer(pz, { root: process.cwd() })
     const [a, b] = InMemoryTransport.createLinkedPair()
     const client = new Client({ name: 'test', version: '0' })
     await Promise.all([server.connect(a), client.connect(b)])
     const tools = (await client.listTools()).tools.map((t) => t.name).sort()
-    expect(tools).toEqual(['puzel_add', 'puzel_base', 'puzel_find', 'puzel_plan', 'puzel_scan', 'puzel_show'])
+    expect(tools).toEqual(['puzel_add', 'puzel_base', 'puzel_find', 'puzel_fit', 'puzel_plan', 'puzel_scan', 'puzel_show'])
     const plan = await client.callTool({ name: 'puzel_plan', arguments: { request: 'landing con precios y testimonios' } })
     const txt = (plan.content as { text: string }[])[0]!.text
     expect(txt).toContain('Precios')

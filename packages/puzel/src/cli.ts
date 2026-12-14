@@ -8,11 +8,13 @@
  *   puzel add <id...> [--dir d] [--dry-run] [--allow-restricted]
  *   puzel base "<pedido>" [--dir d]
  *   puzel credits [--dir d] [--print]   regenera CREDITS.md (o lo muestra)
+ *   puzel [open] [claude|opencode|codex] [--dir d] [--model m]   abre tu agente ya conectado a Puzel
+ *   puzel fit [--dir d] [--agent a] [--level 0|1|2]               deja compilando las piezas (reglas → modelo barato → fuerte)
  *   puzel mcp [--http puerto --root carpeta [--allow-host host-del-túnel]]
  *   puzel agents [--out carpeta]       escribe agente/config para Claude Code, OpenCode, AGENTS.md y ChatGPT
  *   puzel build-index                   regenera el índice desde el registry
  */
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { agentFiles } from './agent'
@@ -28,6 +30,9 @@ const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
 
+  puzel [open] [agente] [--dir d]      abre Claude Code, OpenCode o Codex ya conectado a Puzel
+  puzel fit [--dir d] [--level 0|1|2]  deja compilando las piezas: reglas fijas → modelo barato → fuerte
+
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
   puzel find "<búsqueda>" [--dir d]    busca piezas (--category, --limit)
@@ -39,8 +44,47 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel agents [--out dir]             agente y config para Claude Code, OpenCode, AGENTS.md y ChatGPT
   puzel build-index                    regenera el índice`
 
+const mcpCommand = () => ['node', resolve(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'puzel.mjs'), 'mcp']
+
+async function openAgent(wanted: string | undefined, dir: string) {
+  const { AGENT_LABEL, AGENTS, detectAgents, launch, prepareProject, readConfig, writeConfig } = await import('./open')
+  if (!existsSync(dir)) throw new Error(`No existe la carpeta ${dir}.`)
+  const installed = detectAgents()
+  if (!installed.length) throw new Error('No encontré Claude Code, OpenCode ni Codex. Instala uno (p. ej. «npm i -g opencode-ai») y vuelve a correr puzel.')
+  const cfg = readConfig(dir)
+  let agent = (AGENTS as readonly string[]).includes(wanted ?? '') ? (wanted as (typeof AGENTS)[number]) : cfg.agent && installed.includes(cfg.agent) ? cfg.agent : null
+  if (!agent && installed.length === 1) agent = installed[0]!
+  if (!agent) {
+    if (!process.stdin.isTTY) throw new Error(`Elige un agente: puzel open ${installed.join('|')}`)
+    const { createInterface } = await import('node:readline/promises')
+    const rl = createInterface({ input: process.stdin, output: process.stdout })
+    console.log('¿Con qué agente trabajas?')
+    installed.forEach((a, i) => console.log(`  ${i + 1}. ${AGENT_LABEL[a]}`))
+    const n = Number(await rl.question(`Número [1]: `)) || 1
+    rl.close()
+    agent = installed[Math.min(Math.max(n, 1), installed.length) - 1]!
+  }
+  if (!installed.includes(agent)) throw new Error(`${AGENT_LABEL[agent]} no está instalado. Tienes: ${installed.map((a) => AGENT_LABEL[a]).join(', ')}.`)
+  const touched = prepareProject(dir, agent, mcpCommand())
+  if (cfg.agent !== agent) writeConfig(dir, { agent })
+  if (touched.length) console.log(`Preparé ${touched.join(', ')} para ${AGENT_LABEL[agent]}.`)
+  console.log(`Abriendo ${AGENT_LABEL[agent]} con Puzel en ${dir}…`)
+  process.exitCode = await launch(agent, dir, mcpCommand(), flag('model'))
+}
+
 async function main() {
-  if (!cmd || cmd === 'help' || cmd === '--help') return console.log(USAGE)
+  if (cmd === 'help' || cmd === '--help') return console.log(USAGE)
+  if (!cmd || cmd.startsWith('--')) {
+    if (!process.stdin.isTTY) return console.log(USAGE)
+    return openAgent(undefined, resolve(flag('dir') ?? '.'))
+  }
+  if (cmd === 'open') return openAgent(positional[0], resolve(flag('dir') ?? '.'))
+  if (cmd === 'fit') {
+    const { fit, formatFit } = await import('./fit')
+    const level = flag('level')
+    const agent = flag('agent') as 'claude' | 'opencode' | 'codex' | undefined
+    return console.log(formatFit(fit(flag('dir') ?? '.', { agent, maxLevel: level ? (Number(level) as 0 | 1 | 2) : undefined })))
+  }
   if (cmd === 'build-index') return void (await import('../scripts/build-index'))
   if (cmd === 'mcp') {
     const { serveHttp, serveStdio } = await import('./mcp')
@@ -53,8 +97,7 @@ async function main() {
   }
   if (cmd === 'agents') {
     const out = resolve(flag('out') ?? '.')
-    const bin = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'puzel.mjs')
-    const files = agentFiles(['node', bin, 'mcp'])
+    const files = agentFiles(mcpCommand())
     for (const [p, c] of Object.entries(files)) {
       mkdirSync(dirname(join(out, p)), { recursive: true })
       writeFileSync(join(out, p), c)

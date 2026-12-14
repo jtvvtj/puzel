@@ -89,6 +89,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     const it = byId.get(id)
     if (!it) skipped.push({ id, reason: 'no existe en la biblioteca' })
     else if (it.status === 'broken') skipped.push({ id, reason: 'marcada como rota en el smoke test' })
+    else if ((it as { remote?: true }).remote) skipped.push({ id, reason: `se descarga desde su autor: corre «pnpm registry:fetch ${it.library}» (o «Descargar librería» en el Studio) y vuelve a intentar` })
     else if (!o.allowRestricted && (it.source.licenseKind === 'restricted' || libs.get(it.library)?.licenseKind === 'restricted')) skipped.push({ id, reason: `licencia restringida (${it.source.license}): no se puede redistribuir` })
     else chosen.push(it)
   }
@@ -152,7 +153,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   put(CREDITS_FILE, credits + '\n', true)
   const warnings = result.warnings.slice(0, 8)
   if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(`${LEGACY_NOTICES_FILE} quedó reemplazado por ${CREDITS_FILE}; puedes borrarlo.`)
-  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
+  // se conserva lo demás de puzel.json (agente y modelos elegidos con `puzel open`)
+  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
 
   const have = new Set(fp.deps)
   const missing = Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')
