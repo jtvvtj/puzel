@@ -19,12 +19,11 @@
  *   - `@hugeicons/*`                   → shim local `./icons.tsx` que mapea a lucide-react
  *   - `vgpu`                           → no instalado: el componente se salta
  */
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Category, ItemInput, PropField } from '../../src/schema'
-import { ITEMS_DIR, detectProps, fetchJson, importRegistryItem } from './shadcn-registry'
+import { ITEMS_DIR, detectProps, fetchJson, githubTree, importRegistryItem } from './shadcn-registry'
 
 const LIB = 'reactbits'
 const BASE = 'https://reactbits.dev'
@@ -195,11 +194,9 @@ const FILL_EXTRA = new Set([
   'MagicBento', 'ScrollExpand', 'OrbitImages', 'ShapeBlur',
 ])
 
-function getRepoCategories(): Map<string, string> {
-  const out = execFileSync('gh', ['api', 'repos/DavidHDev/react-bits/git/trees/main?recursive=1'], { maxBuffer: 64 * 1024 * 1024 }).toString()
-  const tree = JSON.parse(out) as { tree: { path: string }[] }
+async function getRepoCategories(): Promise<Map<string, string>> {
   const map = new Map<string, string>()
-  for (const { path } of tree.tree) {
+  for (const path of await githubTree('DavidHDev/react-bits')) {
     const s = path.split('/')
     if (s.length === 4 && s[0] === 'src' && s[1] === 'ts-tailwind') map.set(s[3]!, s[2]!)
   }
@@ -479,7 +476,7 @@ async function main() {
   const only = args.includes('--only') && onlyArg ? new Set(onlyArg.split(',')) : null
 
   const index = await fetchJson<RegIndex>(`${BASE}/r/registry.json`)
-  const repoCats = getRepoCategories()
+  const repoCats = await getRepoCategories()
   const list = index.items.filter((i) => i.name.endsWith('-TS-TW'))
   console.log(`React Bits: ${list.length} componentes TS-TW`)
 
@@ -488,7 +485,7 @@ async function main() {
   let added = 0
   for (const entry of list) {
     const Name = entry.name.replace(/-TS-TW$/, '')
-    if (only && !only.has(Name)) continue
+    if (only && !only.has(Name) && !only.has(kebab(Name))) continue
     const name = kebab(Name)
     const dir = join(ITEMS_DIR, LIB, name)
     if ((entry.dependencies ?? []).some((d) => SKIP_DEPS.some((s) => d.startsWith(s)))) {

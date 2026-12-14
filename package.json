@@ -20,7 +20,8 @@
     "apps:clone": "pnpm --filter @tgh/catalog clone",
     "apps:verify": "pnpm --filter @tgh/catalog verify",
     "apps:review": "pnpm --filter @tgh/catalog review",
-    "puzel": "node packages/puzel/bin/puzel.mjs"
+    "puzel": "node packages/puzel/bin/puzel.mjs",
+    "registry:fetch": "pnpm --filter @tgh/registry fetch"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

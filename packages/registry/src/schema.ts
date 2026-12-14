@@ -135,6 +135,27 @@ export const libraryLicenseSchema = z.object({
   license: z.string(),
   licenseKind: z.enum(LICENSE_KINDS),
   notes: z.string().optional(),
+  /**
+   * `vendored` (por defecto): el código vive en el repo. `download`: la licencia prohíbe redistribuirlo; el repo
+   * lleva solo las fichas (item.json) y cada usuario baja el código desde la fuente oficial del autor
+   * (`pnpm registry:fetch <librería>` o el botón «Descargar librería» del Studio).
+   */
+  distribution: z.enum(['vendored', 'download']).optional(),
+  /** invitación a descargarla en el Studio (solo `download`) */
+  download: z
+    .object({
+      /** importer que baja y adapta el código (scripts/importers/<importer>.ts) */
+      importer: z.string(),
+      /** fuente oficial de la que se descarga */
+      registry: z.string().url(),
+      /** frase corta para la tarjeta */
+      tagline: z.string(),
+      /** qué trae (animaciones, fondos, texto animado…) */
+      highlights: z.array(z.string()).optional(),
+      /** página del autor para la vista previa en vivo */
+      showcase: z.string().url(),
+    })
+    .optional(),
 })
 export type LibraryInfo = z.infer<typeof libraryLicenseSchema>
 
@@ -142,7 +163,12 @@ export type LibraryInfo = z.infer<typeof libraryLicenseSchema>
 export type ManifestEntry = Item & {
   id: string // "<library>/<name>"
   dir: string // "items/<library>/<name>"
+  /** librería `download` sin descargar: hay ficha pero no código (oculta del libro hasta descargarla) */
+  remote?: true
 }
+
+/** Se puede mostrar y usar: no está rota y su código está en la máquina. */
+export const isUsable = (i: { status: string; remote?: true }) => i.status !== 'broken' && !i.remote
 export type Manifest = {
   generatedAt: string
   libraries: LibraryInfo[]
@@ -155,7 +181,7 @@ export type Manifest = {
  */
 export type ManifestIndexEntry = Pick<
   ManifestEntry,
-  'id' | 'library' | 'name' | 'title' | 'description' | 'tags' | 'categories' | 'status' | 'platforms' | 'addedAt'
+  'id' | 'library' | 'name' | 'title' | 'description' | 'tags' | 'categories' | 'status' | 'platforms' | 'addedAt' | 'remote'
 > & {
   source: Pick<ManifestEntry['source'], 'license' | 'licenseKind'>
   hasDemo: boolean
@@ -182,6 +208,7 @@ export function toIndexEntry(e: ManifestEntry): ManifestIndexEntry {
     status: e.status,
     platforms: e.platforms,
     addedAt: e.addedAt,
+    ...(e.remote && { remote: true as const }),
     source: { license: e.source.license, licenseKind: e.source.licenseKind },
     hasDemo: !!e.demo,
     hasProps: Object.keys(e.props ?? {}).length > 0,

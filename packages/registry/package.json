@@ -19,7 +19,8 @@
     "validate": "tsx scripts/build-manifest.ts --check",
     "notices": "tsx scripts/notices.ts",
     "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "fetch": "tsx scripts/fetch-lib.ts"
   },
   "dependencies": {
     "@aliimam/icons": "^1.1.3",

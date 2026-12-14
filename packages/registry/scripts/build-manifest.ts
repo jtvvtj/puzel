@@ -65,7 +65,13 @@ for (const lib of readdirSync(itemsDir).sort()) {
     const item = parsed.data
     if (item.library !== lib) errors.push(`${lib}/${name}: library="${item.library}" no coincide con la carpeta`)
     if (item.name !== name) errors.push(`${lib}/${name}: name="${item.name}" no coincide con la carpeta`)
-    for (const f of [...item.files, item.demo, item.css, item.tailwindCss].filter(Boolean) as string[]) {
+    const own = [...item.files, item.demo, item.css, item.tailwindCss].filter(Boolean) as string[]
+    // librería descargable sin descargar: la ficha sola es válida (el código lo baja cada usuario desde el autor)
+    if (libParsed.data.distribution === 'download' && !existsSync(join(dir, item.files[0]!))) {
+      items.push({ ...item, id: `${lib}/${name}`, dir: relative(root, dir), remote: true })
+      continue
+    }
+    for (const f of own) {
       if (!existsSync(join(dir, f))) errors.push(`${lib}/${name}: archivo inexistente ${f}`)
     }
     items.push({ ...item, id: `${lib}/${name}`, dir: relative(root, dir) })
@@ -82,6 +88,7 @@ const resolveReg = (spec: string) => {
 }
 const missingPkgs = new Map<string, string[]>()
 for (const it of items) {
+  if (it.remote) continue
   for (const f of [...it.files, it.demo].filter(Boolean) as string[]) {
     if (!/\.(t|j)sx?$/.test(f)) continue
     const code = readFileSync(join(root, it.dir, f), 'utf8')
@@ -108,7 +115,7 @@ for (const [name, users] of missingPkgs)
 const ids = new Set(items.map((i) => i.id))
 for (const it of items)
   for (const dep of it.registryDependencies)
-    if (!ids.has(dep)) errors.push(`${it.id}: registryDependency inexistente ${dep}`)
+    if (!ids.has(dep) && !it.remote) errors.push(`${it.id}: registryDependency inexistente ${dep}`)
 
 if (errors.length) {
   console.error(`✖ ${errors.length} error(es) en el registry:\n  - ` + errors.join('\n  - '))
@@ -146,10 +153,14 @@ if (!check) {
     '@source "../items";',
     '@source "../lib";',
     ...items
-      .filter((i) => i.tailwindCss && i.status !== 'broken')
+      .filter((i) => i.tailwindCss && i.status !== 'broken' && !i.remote)
       .map((i) => `@import "../${i.dir}/${i.tailwindCss}";`),
   ].join('\n')
   writeFileSync(join(root, 'dist', 'registry.css'), css + '\n')
 }
-const byStatus = items.reduce<Record<string, number>>((a, i) => ((a[i.status] = (a[i.status] ?? 0) + 1), a), {})
+const byStatus = items.reduce<Record<string, number>>((a, i) => {
+  const k = i.remote ? 'remote' : i.status
+  a[k] = (a[k] ?? 0) + 1
+  return a
+}, {})
 console.log(`✔ ${items.length} componentes · ${libraries.length} librerías · ${JSON.stringify(byStatus)}${check ? ' (check)' : ' → dist/manifest.json'}`)

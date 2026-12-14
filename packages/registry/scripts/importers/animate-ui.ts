@@ -17,12 +17,11 @@
  *  - demo-<name>: export default con los valores de meta.demoProps del registry como defaults
  *  - paquete npm no instalado (shiki, @headlessui/react, @floating-ui/react) → se salta el item
  */
-import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Category, ItemInput, PropField } from '../../src/schema'
-import { detectExportName, detectProps, registryCssToTailwind } from './shadcn-registry'
+import { detectExportName, detectProps, githubTree, registryCssToTailwind } from './shadcn-registry'
 
 const REG_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const LIB = 'animate-ui'
@@ -288,9 +287,7 @@ async function pool<T>(xs: T[], n: number, fn: (x: T) => Promise<void>) {
 }
 
 async function main() {
-  const tree = execFileSync('gh', ['api', `repos/${REPO}/git/trees/main?recursive=1`, '--jq', '.tree[].path'], { encoding: 'utf8', maxBuffer: 64 << 20 })
-  const all = tree
-    .split('\n')
+  const all = (await githubTree(REPO))
     .filter((p) => p.startsWith(TREE_PREFIX) && p.endsWith('.json'))
     .map((p) => p.slice(TREE_PREFIX.length, -5))
     .filter((n) => n !== 'index' && n !== 'registry' && !n.startsWith('icons-'))

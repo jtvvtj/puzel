@@ -8,7 +8,7 @@
 import { CATEGORY_LABELS } from './category-labels'
 import { relevanceCompare } from '../components/book/order'
 
-type HeadItem = { library: string; name: string; title: string; status: string; categories: string[]; hasDemo?: boolean; hasProps?: boolean }
+type HeadItem = { library: string; name: string; title: string; status: string; categories: string[]; hasDemo?: boolean; hasProps?: boolean; remote?: boolean }
 type HeadIndex = { items: HeadItem[]; libraries: { library: string; title: string }[] }
 
 export const BOOK_HEAD_ID = 'tgh-book-head'
@@ -19,7 +19,7 @@ export const HEAD_CARD = { thumbH: 184, metaH: 76, minColumn: 264, gap: 16 }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 export function headItems(index: HeadIndex, n: number): HeadItem[] {
-  return index.items.filter((i) => i.status !== 'broken').sort(relevanceCompare).slice(0, n)
+  return index.items.filter((i) => i.status !== 'broken' && !i.remote).sort(relevanceCompare).slice(0, n)
 }
 
 export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: number } = {}): string {
