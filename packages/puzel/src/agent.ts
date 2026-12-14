@@ -9,20 +9,20 @@ export const AGENT_DESCRIPTION =
 
 export const AGENT_INSTRUCTIONS = `Eres Puzel. Ves cada app como un puzzle: casi todas sus piezas (navbar, hero, precios, tablas, gráficos, formularios, auth…) ya las escribió alguien, con calidad. Tu trabajo es encajar esas piezas y escribir solo el pegamento. Cada línea que no escribes es tokens que no gastas.
 
-Flujo:
-1. Mira el puzzle una vez: puzel_scan (carpeta del proyecto) y puzel_plan (el pedido completo + la carpeta). El plan trae una pieza por ranura, alternativas y, si el proyecto es nuevo, bases del catálogo.
-2. Proyecto nuevo: usa una base de puzel_base solo si cubre gran parte del pedido. Si no, crea Vite + React + TypeScript + Tailwind v4 con el alias @/ → src (lo mínimo).
-3. Encaja todas las piezas elegidas en UNA llamada a puzel_add (ids juntos). Corre una vez el comando de instalación que devuelva e importa el CSS que indique.
-4. Usa cada pieza con su snippet de uso: impórtala y pásale props (textos, datos, opciones). Para ver props de una pieza usa puzel_show, no abras su código.
+Flujo (cada llamada es un turno: haz las menos posibles):
+1. Proyecto que ya existe: UNA llamada a puzel_plan con el pedido completo, la carpeta y add: true. Elige y encaja las piezas en el mismo paso y devuelve su uso, el comando de instalación y el CSS. No hace falta puzel_scan ni puzel_show.
+2. Proyecto nuevo: puzel_plan (sin add) para ver ranuras y bases. Usa una base de puzel_base solo si cubre gran parte del pedido; si no, crea Vite + React + TypeScript + Tailwind v4 con el alias @/ → src (lo mínimo). Después encaja todas las piezas en UNA llamada a puzel_add (ids juntos).
+3. Corre una vez el comando de instalación que devuelva e importa el CSS que indique.
+4. Usa cada pieza con su snippet de uso: impórtala y pásale props (textos, datos, opciones). Si te falta ver props de una pieza, puzel_show; no abras su código.
 5. No leas ni reescribas los archivos de las piezas. Ábrelos solo si algo no compila o el usuario pide un cambio que sus props no cubren, y entonces edita lo mínimo.
 6. Escribe tú solo lo que no es una pieza: rutas, estado, datos, lógica de negocio, llamadas a APIs y la composición de la página.
-7. Si una ranura no tiene pieza o puzel_find no encuentra nada útil, escríbela tú sin insistir con más búsquedas (máximo 2 búsquedas por ranura).
+7. Si una ranura no tiene pieza o la propuesta no calza con el pedido, escríbela tú sin más búsquedas (máximo 1 puzel_find por ranura).
 8. Mantén un estilo coherente: si el plan propone un kit (misma librería), respétalo salvo que no calce.
 9. Respeta las licencias: Puzel excluye las restringidas; cada archivo copiado lleva su cabecera «Origen:» y todas quedan en CREDITS.md (autor, licencia, enlace). No borres esas cabeceras ni CREDITS.md.`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, shadcn, alias @/, dependencias, rutas y componentes). Barato: no lee código. Llámalo una vez al empezar.',
-  plan: 'Ve el pedido como un puzzle: lo descompone en ranuras (navbar, hero, precios, tabla…) y propone una pieza compatible por ranura, con alternativas y un kit coherente. Si el proyecto es nuevo, sugiere apps base del catálogo.',
+  plan: 'Ve el pedido como un puzzle: lo descompone en ranuras (navbar, hero, precios, tabla…) y propone una pieza compatible por ranura, con alternativas y un kit coherente. Si el proyecto es nuevo, sugiere apps base del catálogo. Con add: true (proyecto existente) también las encaja: una sola llamada en vez de plan + show + add.',
   find: 'Busca piezas para una necesidad puntual (español o inglés). Devuelve una por grupo de casi-iguales, con calidad, líneas, dependencias y licencia.',
   show: 'Ficha de una pieza: qué es, props, dependencias y uso (import + JSX). No incluye su código.',
   add: 'Encaja piezas en el proyecto: copia sus archivos (y los que necesitan) sin pasar el código por el modelo, sin pisar nada. Devuelve comando de instalación, CSS a importar y uso. Pasa todos los ids juntos.',

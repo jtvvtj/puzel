@@ -71,11 +71,28 @@ export class Puzel {
   }
 
   planText(request: string, dir?: string) {
+    const { pl, bases } = this.planOf(request, dir)
+    return formatPlan(request, pl, bases)
+  }
+
+  /**
+   * Plan + encaje en una sola llamada (menos turnos = menos tokens): propone las piezas y, si el proyecto ya existe,
+   * las copia de una vez. En un proyecto nuevo solo planifica (primero hay que crear la base).
+   */
+  async planAndAddText(request: string, dir: string, o: AddOptions = {}) {
+    const { pl, bases, fp } = this.planOf(request, dir)
+    const ids = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece.id)
+    if (!fp?.exists || fp.framework === 'none' || !ids.length) return formatPlan(request, pl, bases)
+    const r = await addPieces(ids, scan(resolve(dir), this.libraries), o)
+    return `${formatPlan(request, pl, bases, { added: true })}\n\n${formatAdd(r, o.write ?? true)}`
+  }
+
+  private planOf(request: string, dir?: string) {
     const fp = this.fingerprint(dir)
     const pl = plan(request, this.finder, fp)
     const fresh = !fp || !fp.exists || fp.framework === 'none'
     const bases = fresh ? (this.appFinder()?.find(request, fp, 3) ?? []) : []
-    return formatPlan(request, pl, bases)
+    return { pl, bases, fp }
   }
 
   baseText(request: string, dir?: string, limit = 3) {

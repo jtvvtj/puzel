@@ -67,7 +67,7 @@ export function formatScan(fp: Fingerprint): string {
   )
 }
 
-export function formatPlan(request: string, pl: Plan, bases: BaseHit[]): string {
+export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { added?: boolean } = {}): string {
   if (!pl.slots.length && !bases.length) return `No reconocí piezas en «${request}». Nombra las partes (p. ej. «landing con precios y FAQ», «dashboard con tabla y gráfico») o usa puzel_find.`
   const lines = [`Puzzle de «${request}»${pl.blueprints.length ? ` (${pl.blueprints.join(' + ')})` : ''}:`]
   if (pl.kit) lines.push(`Kit coherente: ${pl.kit.library} cubre ${pl.kit.covers} ranuras (se prefirió cuando la calidad era parecida).`)
@@ -84,8 +84,11 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[]): string 
     lines.push('', 'Bases para partir (apps/plantillas del catálogo):')
     for (const b of bases) lines.push(`- ${b.app.r} — ${b.app.d.slice(0, 110)} · ${b.app.l ?? 'sin licencia'} · ★${b.app.st} · ${b.app.t}${b.why.length ? ` · ${b.why.join(', ')}` : ''}\n    ${cloneCommand(b.app)}`)
   }
-  const ids = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece.id)
-  if (ids.length) lines.push('', `Para encajar todo: puzel_add con ids = ${JSON.stringify(ids)}`)
+  const picks = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece)
+  const ids = picks.map((p) => p.id)
+  // pedidos chicos: el uso de cada pieza va aquí mismo, así no hace falta puzel_show
+  if (picks.length && picks.length <= 3 && !opts.added) lines.push('', 'Uso:', ...picks.map((p) => p.usage))
+  if (ids.length && !opts.added) lines.push('', `Para encajar todo: puzel_add con ids = ${JSON.stringify(ids)} (o puzel_plan con add: true)`)
   return clip(lines.join('\n'))
 }
 

@@ -31,8 +31,16 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
   server.registerTool('puzel_scan', { title: 'Ver el proyecto', description: TOOL_DOCS.scan, inputSchema: { dir: dirArg } }, async ({ dir }) => text(pz.scanText(dirOf(dir))))
   server.registerTool(
     'puzel_plan',
-    { title: 'Ver el puzzle', description: TOOL_DOCS.plan, inputSchema: { request: z.string().describe('El pedido completo, en palabras del usuario'), dir: dirArg } },
-    async ({ request, dir }) => text(pz.planText(request, dirOf(dir))),
+    {
+      title: 'Ver el puzzle',
+      description: TOOL_DOCS.plan,
+      inputSchema: {
+        request: z.string().describe('El pedido completo, en palabras del usuario'),
+        dir: dirArg,
+        add: z.boolean().optional().describe('Encajar de una vez las piezas propuestas (proyecto existente). Ahorra una llamada a puzel_add.'),
+      },
+    },
+    async ({ request, dir, add }) => text(add ? await pz.planAndAddText(request, dirOf(dir)) : pz.planText(request, dirOf(dir))),
   )
   server.registerTool(
     'puzel_find',
