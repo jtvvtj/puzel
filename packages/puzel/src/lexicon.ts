@@ -184,6 +184,7 @@ export const BLUEPRINTS: { id: string; label: string; triggers: string[]; slots:
 /** Piezas sueltas mencionadas en el pedido (además de los planos): «con un kanban», «un calendario»… */
 export const LOOSE_SLOTS: { triggers: string[]; slot: Slot }[] = [
   { triggers: ['kanban'], slot: S('kanban', 'Tablero kanban', 'kanban board sortable') },
+  { triggers: ['selector de fechas', 'selector de fecha', 'rango de fechas', 'rango de fecha', 'date picker', 'datepicker', 'date range'], slot: S('datepicker', 'Selector de fechas', 'date range picker calendar popover', ['input']) },
   { triggers: ['calendario', 'calendar', 'agenda'], slot: S('calendar', 'Calendario', 'calendar date picker', ['input']) },
   { triggers: ['chat', 'mensajes', 'mensajeria'], slot: S('chat', 'Chat', 'chat message') },
   { triggers: ['paleta de comandos', 'command palette', 'cmd k', 'buscador'], slot: S('command', 'Buscador / paleta de comandos', 'command palette search', ['menu', 'input']) },

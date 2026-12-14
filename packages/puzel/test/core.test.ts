@@ -61,6 +61,12 @@ describe('léxico y plan', () => {
     expect(ids).not.toContain('mobile-screen') // «precios» no es «ios»
     expect(slotsFor('una tienda e-commerce').some((s) => s.blueprint === 'ecommerce')).toBe(true)
   })
+  it('«en la página de inicio» es un lugar, no un pedido de landing', () => {
+    const ids = slotsFor('En la página de inicio agrega un selector de rango de fechas con un calendario').map((s) => s.slot.id)
+    expect(ids).toEqual(['datepicker'])
+    expect(slotsFor('agrega un gráfico al dashboard').some((s) => s.blueprint)).toBe(false)
+    expect(slotsFor('quiero una página de inicio con precios').some((s) => s.blueprint === 'landing')).toBe(true)
+  })
 })
 
 describe('find', () => {

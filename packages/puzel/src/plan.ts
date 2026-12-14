@@ -27,9 +27,14 @@ export function slotsFor(request: string): { slot: Slot; blueprint: string | nul
   // palabras completas: «precios» no debe activar «ios»
   const text = ` ${fold(request).replace(/[^a-z0-9]+/g, ' ')} `
   const said = (t: string) => text.includes(` ${t.replace(/[^a-z0-9]+/g, ' ')} `)
+  // «en la página de inicio», «al dashboard»: es el lugar donde va la pieza, no un pedido de la app entera
+  const asPlace = (t: string) => / (en|a|al|del|de|desde|dentro de)( la| el| mi| tu)? $/.test(text.slice(0, text.indexOf(` ${t.replace(/[^a-z0-9]+/g, ' ')} `) + 1))
+  const asked = (t: string) => said(t) && !asPlace(t)
   const out = new Map<string, { slot: Slot; blueprint: string | null }>()
-  for (const b of BLUEPRINTS) if (b.triggers.some(said)) for (const s of b.slots) if (!out.has(s.id)) out.set(s.id, { slot: s, blueprint: b.id })
+  for (const b of BLUEPRINTS) if (b.triggers.some(asked)) for (const s of b.slots) if (!out.has(s.id)) out.set(s.id, { slot: s, blueprint: b.id })
   for (const l of LOOSE_SLOTS) if (l.triggers.some(said) && !out.has(l.slot.id)) out.set(l.slot.id, { slot: l.slot, blueprint: null })
+  // el selector de fechas ya trae su calendario: no se pide otro aparte
+  if (out.has('datepicker')) out.delete('calendar')
   return [...out.values()]
 }
 
