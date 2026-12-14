@@ -1,7 +1,7 @@
 {
   "name": "creative-imagemasking",
   "title": "Creative Imagemasking",
-  "description": "",
+  "description": "Sección que recorta su fondo con una máscara SVG aplicada por CSS, mostrando un color o imagen dentro de una forma personalizada.",
   "library": "ui-layouts",
   "categories": [
     "effect",

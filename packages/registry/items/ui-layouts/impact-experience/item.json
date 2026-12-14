@@ -1,7 +1,7 @@
 {
   "name": "impact-experience",
   "title": "Impact Experience",
-  "description": "",
+  "description": "Lista de experiencia profesional en la que cada entrada muestra empresa, cargo, periodo, ubicación y descripción junto a una imagen opcional.",
   "library": "ui-layouts",
   "categories": [
     "feature",

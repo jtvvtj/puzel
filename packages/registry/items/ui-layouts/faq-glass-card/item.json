@@ -1,7 +1,7 @@
 {
   "name": "faq-glass-card",
   "title": "Faq Glass Card",
-  "description": "",
+  "description": "Acordeón de preguntas frecuentes en estilo cristal, agrupado por categorías como general, técnica, facturación o cuenta.",
   "library": "ui-layouts",
   "categories": [
     "faq"

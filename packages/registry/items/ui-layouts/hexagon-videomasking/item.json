@@ -1,7 +1,7 @@
 {
   "name": "hexagon-videomasking",
   "title": "Hexagon Videomasking",
-  "description": "",
+  "description": "Video en bucle recortado con forma de hexágono mediante máscara CSS, para dar un marco visual llamativo.",
   "library": "ui-layouts",
   "categories": [
     "effect",

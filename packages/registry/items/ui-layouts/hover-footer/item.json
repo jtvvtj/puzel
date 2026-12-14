@@ -1,7 +1,7 @@
 {
   "name": "hover-footer",
   "title": "Hover Footer",
-  "description": "",
+  "description": "Pie de página con bloque azul superior, texto de marca y fondo degradado que se adapta al modo oscuro.",
   "library": "ui-layouts",
   "categories": [
     "footer"

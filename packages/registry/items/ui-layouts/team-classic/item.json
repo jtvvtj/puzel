@@ -1,7 +1,7 @@
 {
   "name": "team-classic",
   "title": "Team Classic",
-  "description": "",
+  "description": "Sección de equipo con tarjetas de miembros que muestran foto, cargo y enlaces a redes sociales mediante iconos SVG.",
   "library": "ui-layouts",
   "categories": [
     "feature",

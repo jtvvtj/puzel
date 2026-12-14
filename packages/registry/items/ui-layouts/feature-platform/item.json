@@ -1,7 +1,7 @@
 {
   "name": "feature-platform",
   "title": "Feature Platform",
-  "description": "",
+  "description": "Cuadrícula de funciones con un título lateral y celdas tipo bento que muestran herramientas financieras de la plataforma con iconos.",
   "library": "ui-layouts",
   "categories": [
     "feature"

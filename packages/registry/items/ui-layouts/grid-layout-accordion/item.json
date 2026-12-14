@@ -1,7 +1,7 @@
 {
   "name": "grid-layout-accordion",
   "title": "Grid Layout Accordion",
-  "description": "",
+  "description": "Lista de preguntas frecuentes en cuadrícula de dos columnas que expande y contrae sus respuestas al hacer clic.",
   "library": "ui-layouts",
   "categories": [
     "faq",

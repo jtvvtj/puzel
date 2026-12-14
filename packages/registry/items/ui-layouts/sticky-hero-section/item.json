@@ -1,7 +1,7 @@
 {
   "name": "sticky-hero-section",
   "title": "Sticky Hero Section",
-  "description": "",
+  "description": "Hero fijo que avanza con el scroll mediante dos secciones animadas y un pie con texto grande, para presentar un producto.",
   "library": "ui-layouts",
   "categories": [
     "hero",

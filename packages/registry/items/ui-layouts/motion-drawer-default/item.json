@@ -1,7 +1,7 @@
 {
   "name": "motion-drawer-default",
   "title": "Motion Drawer Default",
-  "description": "",
+  "description": "Panel lateral deslizante con valores predeterminados para abrirse por la izquierda o derecha, con superposición y botón de apertura.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

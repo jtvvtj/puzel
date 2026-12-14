@@ -1,7 +1,7 @@
 {
   "name": "faq-journey",
   "title": "Faq Journey",
-  "description": "",
+  "description": "Sección de preguntas frecuentes en acordeón, agrupada por categorías como general, técnica, facturación y cuenta, con acceso a un asistente de IA.",
   "library": "ui-layouts",
   "categories": [
     "faq"

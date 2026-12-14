@@ -1,7 +1,7 @@
 {
   "name": "linear-modal-standalone",
   "title": "Linear Modal Standalone",
-  "description": "",
+  "description": "Diálogo de tarjetas con carrusel y etiquetas que muestra imagen, título y descripción de cada elemento de forma autónoma.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

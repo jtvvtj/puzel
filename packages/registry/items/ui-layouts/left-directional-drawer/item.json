@@ -1,7 +1,7 @@
 {
   "name": "left-directional-drawer",
   "title": "Left Directional Drawer",
-  "description": "",
+  "description": "Panel lateral que se desliza desde la izquierda para editar un perfil, con vista previa de avatar y cierre al hacer clic fuera.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

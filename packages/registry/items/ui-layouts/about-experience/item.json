@@ -1,7 +1,7 @@
 {
   "name": "about-experience",
   "title": "About Experience",
-  "description": "",
+  "description": "Cabecera de página Sobre nosotros con imagen de fondo oscurecida y título animado, pensada para presentar la empresa.",
   "library": "ui-layouts",
   "categories": [
     "feature",

@@ -1,7 +1,7 @@
 {
   "name": "footer-detailed",
   "title": "Footer Detailed",
-  "description": "",
+  "description": "Pie de página oscuro con columnas de enlaces agrupados en producto, empresa, recursos y redes sociales, además del logotipo.",
   "library": "ui-layouts",
   "categories": [
     "footer"

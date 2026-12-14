@@ -1,7 +1,7 @@
 {
   "name": "scroll-animation-text",
   "title": "Scroll Animation Text",
-  "description": "",
+  "description": "Bloques de texto que aparecen con desplazamiento lateral alterno al hacer scroll, a modo de narrativa visual.",
   "library": "ui-layouts",
   "categories": [
     "scroll"

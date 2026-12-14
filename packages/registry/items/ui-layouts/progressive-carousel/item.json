@@ -1,7 +1,7 @@
 {
   "name": "progressive-carousel",
   "title": "Progressive Carousel",
-  "description": "",
+  "description": "Carrusel con barra de progreso que avanza por diapositivas y permite saltar a una concreta mediante botones.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

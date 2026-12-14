@@ -1,7 +1,7 @@
 {
   "name": "feature-hero",
   "title": "Feature Hero",
-  "description": "",
+  "description": "Sección destacada que enumera funciones de IA para campañas publicitarias, resaltando una de ellas con un estilo diferenciado.",
   "library": "ui-layouts",
   "categories": [
     "feature"

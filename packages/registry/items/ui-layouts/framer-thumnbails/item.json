@@ -1,7 +1,7 @@
 {
   "name": "framer-thumnbails",
   "title": "Framer Thumnbails",
-  "description": "",
+  "description": "Carrusel con miniaturas que sincroniza una vista principal con una tira de imágenes pequeñas seleccionables.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

@@ -1,7 +1,7 @@
 {
   "name": "responsive-modal",
   "title": "Responsive Modal",
-  "description": "",
+  "description": "Ventana emergente que adapta su presentación según el tamaño de pantalla, usando modal en escritorio y cajón en móvil.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

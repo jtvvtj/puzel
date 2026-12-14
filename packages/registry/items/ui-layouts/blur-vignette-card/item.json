@@ -1,7 +1,7 @@
 {
   "name": "blur-vignette-card",
   "title": "Blur Vignette Card",
-  "description": "",
+  "description": "Tarjeta con imagen y texto superpuesto sobre un borde difuminado que se desvanece hacia el centro.",
   "library": "ui-layouts",
   "categories": [
     "effect",

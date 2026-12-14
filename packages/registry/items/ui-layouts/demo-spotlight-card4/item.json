@@ -1,7 +1,7 @@
 {
   "name": "demo-spotlight-card4",
   "title": "Demo Spotlight Card4",
-  "description": "",
+  "description": "Variante de tarjeta con foco luminoso que responde al movimiento del ratón, con estado de hover controlado en React.",
   "library": "ui-layouts",
   "categories": [
     "card",

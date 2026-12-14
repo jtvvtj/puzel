@@ -1,7 +1,7 @@
 {
   "name": "stats-banner",
   "title": "Stats Banner",
-  "description": "",
+  "description": "Sección de estadísticas con título centrado y animaciones de aparición al hacer scroll, para mostrar cifras de confianza de una marca.",
   "library": "ui-layouts",
   "categories": [
     "dashboard",

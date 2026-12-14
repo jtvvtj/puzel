@@ -1,7 +1,7 @@
 {
   "name": "fluid-hover-highlight",
   "title": "Fluid Hover Highlight",
-  "description": "",
+  "description": "Resaltado animado que se desliza fluidamente entre elementos de una lista al pasar el cursor por ellos.",
   "library": "smoothui",
   "categories": [
     "misc"

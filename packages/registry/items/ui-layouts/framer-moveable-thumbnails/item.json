@@ -1,7 +1,7 @@
 {
   "name": "framer-moveable-thumbnails",
   "title": "Framer Moveable Thumbnails",
-  "description": "",
+  "description": "Galería de imágenes con miniaturas móviles que siguen el cursor con resortes y transiciones animadas de entrada y salida.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

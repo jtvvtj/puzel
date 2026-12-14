@@ -1,7 +1,7 @@
 {
   "name": "hovercard2",
   "title": "Hovercard2",
-  "description": "",
+  "description": "Tarjeta de perfil con imagen en escala de grises que se colorea y desplaza su texto al pasar el cursor.",
   "library": "ui-layouts",
   "categories": [
     "card"

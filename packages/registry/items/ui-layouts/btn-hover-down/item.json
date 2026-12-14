@@ -1,7 +1,7 @@
 {
   "name": "btn-hover-down",
   "title": "Button Hover Down",
-  "description": "",
+  "description": "Botón con sombra desplazada que se mueve hacia abajo y a la derecha al pasar el cursor, reduciendo su sombra.",
   "library": "ui-layouts",
   "categories": [
     "button"

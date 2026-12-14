@@ -1,7 +1,7 @@
 {
   "name": "media-modal-default",
   "title": "Media Modal Default",
-  "description": "",
+  "description": "Cuadrícula de dos elementos que abre cada imagen o vídeo en un modal de medios al hacerse clic.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

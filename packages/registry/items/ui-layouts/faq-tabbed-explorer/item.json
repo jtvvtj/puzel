@@ -1,7 +1,7 @@
 {
   "name": "faq-tabbed-explorer",
   "title": "Faq Tabbed Explorer",
-  "description": "",
+  "description": "Preguntas frecuentes organizadas en pestañas por categoría, donde cada pestaña despliega sus respuestas en un acordeón.",
   "library": "ui-layouts",
   "categories": [
     "faq"

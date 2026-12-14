@@ -1,7 +1,7 @@
 {
   "name": "sparkles-title4",
   "title": "Sparkles Title4",
-  "description": "",
+  "description": "Cabecera centrada con cuadrícula y bloque blanco decorativo, que muestra solo una descripción bajo el icono, sin título.",
   "library": "ui-layouts",
   "categories": [
     "misc"

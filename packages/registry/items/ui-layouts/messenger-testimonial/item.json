@@ -1,7 +1,7 @@
 {
   "name": "messenger-testimonial",
   "title": "Messenger Testimonial",
-  "description": "",
+  "description": "Testimonio con apariencia de chat de mensajería, donde los comentarios alternan lados con avatar, hora y reacciones con emojis.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

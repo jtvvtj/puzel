@@ -1,7 +1,7 @@
 {
   "name": "timeline-animation-default",
   "title": "Timeline Animation Default",
-  "description": "",
+  "description": "Lista de secciones de una landing con imagen, nombre, número de bloques y descripción, pensada para navegar entre apartados.",
   "library": "ui-layouts",
   "categories": [
     "scroll",

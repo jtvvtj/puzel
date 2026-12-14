@@ -1,7 +1,7 @@
 {
   "name": "card-globe",
   "title": "Card Globe",
-  "description": "",
+  "description": "Tarjeta de tema oscuro con título degradado sobre rejilla de puntos y un globo terráqueo 3D animado.",
   "library": "ui-layouts",
   "categories": [
     "3d",

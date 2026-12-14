@@ -1,7 +1,7 @@
 {
   "name": "btn-hover-outline",
   "title": "Button Hover Outline",
-  "description": "",
+  "description": "Enlace en forma de píldora negra con icono de doble flecha que invierte sus colores al pasar el cursor.",
   "library": "ui-layouts",
   "categories": [
     "button"

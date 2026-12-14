@@ -1,7 +1,7 @@
 {
   "name": "btn-arrow-right",
   "title": "Button Arrow Right",
-  "description": "",
+  "description": "Botón redondeado con una flecha dentro de un círculo que se expande al pasar el cursor para dar énfasis a la acción.",
   "library": "ui-layouts",
   "categories": [
     "button"

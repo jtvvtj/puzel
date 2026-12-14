@@ -1,7 +1,7 @@
 {
   "name": "text-scroll-animation",
   "title": "Text Scroll Animation",
-  "description": "",
+  "description": "Animación de texto que aparece con desenfoque y desplazamiento al hacer scroll, con variantes para titulares y párrafos.",
   "library": "ui-layouts",
   "categories": [
     "text-animation"

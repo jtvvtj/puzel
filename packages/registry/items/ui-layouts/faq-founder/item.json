@@ -1,7 +1,7 @@
 {
   "name": "faq-founder",
   "title": "Faq Founder",
-  "description": "",
+  "description": "Preguntas frecuentes en tarjetas desplegables con entrada animada en secuencia mediante una línea de tiempo.",
   "library": "ui-layouts",
   "categories": [
     "faq"

@@ -1,7 +1,7 @@
 {
   "name": "image-mousetrail-disappear",
   "title": "Image Mousetrail Disappear",
-  "description": "",
+  "description": "Rastro de imágenes que siguen al cursor y van desapareciendo gradualmente tras aparecer.",
   "library": "ui-layouts",
   "categories": [
     "cursor",

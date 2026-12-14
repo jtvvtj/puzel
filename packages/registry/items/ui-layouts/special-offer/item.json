@@ -1,7 +1,7 @@
 {
   "name": "special-offer",
   "title": "Special Offer",
-  "description": "",
+  "description": "Contador regresivo hasta una fecha fija que muestra días, horas, minutos y segundos, para resaltar una oferta con tiempo limitado.",
   "library": "ui-layouts",
   "categories": [
     "text-animation"

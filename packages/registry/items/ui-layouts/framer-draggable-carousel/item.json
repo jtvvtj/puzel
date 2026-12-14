@@ -1,7 +1,7 @@
 {
   "name": "framer-draggable-carousel",
   "title": "Framer Draggable Carousel",
-  "description": "",
+  "description": "Carrusel de imágenes arrastrables con títulos, donde las tarjetas se mueven libremente con gestos del usuario.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

@@ -1,7 +1,7 @@
 {
   "name": "sparkles-title3",
   "title": "Sparkles Title3",
-  "description": "",
+  "description": "Variante de cabecera con más margen superior y un cuadrado blanco decorativo sobre cuadrícula, para presentar una descripción centrada.",
   "library": "ui-layouts",
   "categories": [
     "misc"

@@ -1,7 +1,7 @@
 {
   "name": "nested-vaul-drawer",
   "title": "Nested Vaul Drawer",
-  "description": "",
+  "description": "Cajón inferior basado en Vaul que escala el fondo al abrirse, permite anidar cajones y se activa desde un botón animado.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

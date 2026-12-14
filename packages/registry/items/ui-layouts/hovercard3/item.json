@@ -1,7 +1,7 @@
 {
   "name": "hovercard3",
   "title": "Hovercard3",
-  "description": "",
+  "description": "Tarjeta de imagen que, al pasar el cursor, muestra una capa de color con texto deslizándose desde abajo.",
   "library": "ui-layouts",
   "categories": [
     "card"

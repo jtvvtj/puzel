@@ -1,7 +1,7 @@
 {
   "name": "spotlight-card3",
   "title": "Spotlight Card3",
-  "description": "",
+  "description": "Tarjeta con fondo de rejilla y foco de luz que se activa al pasar el cursor, con imagen decorativa y texto centrado.",
   "library": "ui-layouts",
   "categories": [
     "card",

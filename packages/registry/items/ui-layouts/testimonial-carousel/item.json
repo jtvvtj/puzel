@@ -1,7 +1,7 @@
 {
   "name": "testimonial-carousel",
   "title": "Testimonial Carousel",
-  "description": "",
+  "description": "Carrusel de testimonios de clientes con foto, cargo, cita, valoración y miniatura de vídeo, navegable con botones anterior y siguiente.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

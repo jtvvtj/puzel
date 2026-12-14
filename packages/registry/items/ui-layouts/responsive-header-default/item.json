@@ -1,7 +1,7 @@
 {
   "name": "responsive-header-default",
   "title": "Responsive Header Default",
-  "description": "",
+  "description": "Cabecera que se convierte en menú lateral deslizable en móviles y se muestra de forma fija en escritorio.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

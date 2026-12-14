@@ -1,7 +1,7 @@
 {
   "name": "gradient-border",
   "title": "Gradient Border",
-  "description": "",
+  "description": "Tarjeta con borde degradado animado que muestra una imagen y un título centrado sobre fondo oscuro.",
   "library": "ui-layouts",
   "categories": [
     "card"

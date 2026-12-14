@@ -1,7 +1,7 @@
 {
   "name": "tabs",
   "title": "Tabs",
-  "description": "",
+  "description": "Sistema de pestañas con contexto React que gestiona la pestaña activa, el orden y efectos opcionales de animación al cambiar.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

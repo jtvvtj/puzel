@@ -1,7 +1,7 @@
 {
   "name": "scale-slider",
   "title": "Scale Slider",
-  "description": "",
+  "description": "Carrusel con diapositivas que se escalan según su posición, con navegación por botones y puntos.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

@@ -1,7 +1,7 @@
 {
   "name": "horizontal-progressive-carousel",
   "title": "Horizontal Progressive Carousel",
-  "description": "",
+  "description": "Carrusel horizontal con títulos, descripciones y barra de progreso que avanza entre diapositivas por sección.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

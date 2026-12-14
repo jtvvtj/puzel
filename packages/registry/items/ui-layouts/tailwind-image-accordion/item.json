@@ -1,7 +1,7 @@
 {
   "name": "tailwind-image-accordion",
   "title": "Tailwind Image Accordion",
-  "description": "",
+  "description": "Acordeón de imágenes horizontal que expande una tarjeta con título, cargo y etiquetas, apilándose en vertical en pantallas pequeñas.",
   "library": "ui-layouts",
   "categories": [
     "faq",

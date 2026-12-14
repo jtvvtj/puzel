@@ -1,7 +1,7 @@
 {
   "name": "responsive-header",
   "title": "Responsive Header",
-  "description": "",
+  "description": "Cabecera adaptable que cambia a un cajón lateral en pantallas pequeñas y mantiene la navegación visible en escritorio.",
   "library": "ui-layouts",
   "categories": [
     "navigation"

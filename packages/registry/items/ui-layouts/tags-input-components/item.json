@@ -1,7 +1,7 @@
 {
   "name": "tags-input-components",
   "title": "Tags Input Components",
-  "description": "",
+  "description": "Ejemplo de uso del campo de etiquetas TagsInput con estado de React, ajustado a un ancho responsive dentro de un contenedor centrado.",
   "library": "ui-layouts",
   "categories": [
     "input"

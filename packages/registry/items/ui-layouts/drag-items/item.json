@@ -1,7 +1,7 @@
 {
   "name": "drag-items",
   "title": "Drag Items",
-  "description": "",
+  "description": "Lista de tarjetas reordenables arrastrándolas, con imagen, título, subtítulo, fecha y enlace animados mediante motion.",
   "library": "ui-layouts",
   "categories": [
     "effect"

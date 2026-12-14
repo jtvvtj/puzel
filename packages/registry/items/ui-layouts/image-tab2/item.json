@@ -1,7 +1,7 @@
 {
   "name": "image-tab2",
   "title": "Image Tab2",
-  "description": "",
+  "description": "Variante de pestañas con imagen y texto por ítem, útil para alternar entre secciones de contenido visual con su descripción.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

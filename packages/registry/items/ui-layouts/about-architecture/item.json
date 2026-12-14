@@ -1,7 +1,7 @@
 {
   "name": "about-architecture",
   "title": "About Architecture",
-  "description": "",
+  "description": "Sección de presentación de un estudio de arquitectura con encabezado en mayúsculas y bloques de texto animados.",
   "library": "ui-layouts",
   "categories": [
     "feature",

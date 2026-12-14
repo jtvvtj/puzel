@@ -1,7 +1,7 @@
 {
   "name": "team-synth",
   "title": "Team Synth",
-  "description": "",
+  "description": "Sección oscura de equipo con fondo de neón y tarjetas de miembros con foto y cargo, con estética futurista.",
   "library": "ui-layouts",
   "categories": [
     "feature",

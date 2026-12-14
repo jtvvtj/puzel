@@ -1,7 +1,7 @@
 {
   "name": "textoverlay-videomasking",
   "title": "Textoverlay Videomasking",
-  "description": "",
+  "description": "Efecto de texto con máscara SVG donde el contenido de vídeo se muestra recortado dentro de las letras de un título.",
   "library": "ui-layouts",
   "categories": [
     "effect",

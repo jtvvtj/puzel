@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-notification",
   "title": "Liquid Glass Notification",
-  "description": "",
+  "description": "Notificación con efecto de cristal líquido que se puede expandir al interactuar, mostrada sobre una imagen de fondo.",
   "library": "ui-layouts",
   "categories": [
     "effect",

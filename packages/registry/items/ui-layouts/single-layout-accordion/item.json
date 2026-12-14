@@ -1,7 +1,7 @@
 {
   "name": "single-layout-accordion",
   "title": "Single Layout Accordion",
-  "description": "",
+  "description": "Acordeón de preguntas frecuentes con paneles desplegables y algunos abiertos por defecto.",
   "library": "ui-layouts",
   "categories": [
     "faq",

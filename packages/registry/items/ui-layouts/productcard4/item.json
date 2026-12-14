@@ -1,7 +1,7 @@
 {
   "name": "productcard4",
   "title": "Productcard4",
-  "description": "",
+  "description": "Tarjeta de producto con botón de favorito animado, imagen y bordes redondeados, en un formato de tarjeta compacta.",
   "library": "ui-layouts",
   "categories": [
     "card"

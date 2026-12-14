@@ -1,7 +1,7 @@
 {
   "name": "blur-vignette",
   "title": "Blur Vignette",
-  "description": "",
+  "description": "Contenedor reutilizable que aplica una viñeta difuminada en los bordes de su contenido, con radio, márgenes y desenfoque configurables.",
   "library": "ui-layouts",
   "categories": [
     "effect"

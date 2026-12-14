@@ -1,7 +1,7 @@
 {
   "name": "linear-modal",
   "title": "Linear Modal",
-  "description": "",
+  "description": "Sistema base de diálogos con contexto compartido, disparador, contenido y animaciones para construir modales con imágenes.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

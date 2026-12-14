@@ -1,7 +1,7 @@
 {
   "name": "productcard1",
   "title": "Productcard1",
-  "description": "",
+  "description": "Tarjeta de producto con selector de colores que cambia la imagen mostrada y botón para marcar como favorito.",
   "library": "ui-layouts",
   "categories": [
     "card"

@@ -1,7 +1,7 @@
 {
   "name": "imagemodals",
   "title": "Imagemodals",
-  "description": "",
+  "description": "Diálogo modal que muestra una lista de imágenes o vídeos, con bloqueo del scroll de fondo y cierre con la tecla Escape.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

@@ -1,7 +1,7 @@
 {
   "name": "bottom-directional-drawer",
   "title": "Bottom Directional Drawer",
-  "description": "",
+  "description": "Panel deslizante que aparece desde la parte inferior de la pantalla, por ejemplo para actualizar la imagen de perfil.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

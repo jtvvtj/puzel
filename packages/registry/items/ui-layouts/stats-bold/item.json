@@ -1,7 +1,7 @@
 {
   "name": "stats-bold",
   "title": "Stats Bold",
-  "description": "",
+  "description": "Sección con cifras muy grandes en tipografía de titular, cada una con etiqueta y descripción, para destacar métricas de impacto.",
   "library": "ui-layouts",
   "categories": [
     "dashboard",

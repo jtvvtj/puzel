@@ -1,7 +1,7 @@
 {
   "name": "btn-creative-right",
   "title": "Button Creative Right",
-  "description": "",
+  "description": "Píldora que al pasar el cursor expulsa su texto hacia la derecha y revela la etiqueta con una flecha sobre un fondo de color.",
   "library": "ui-layouts",
   "categories": [
     "button"

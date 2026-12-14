@@ -1,7 +1,7 @@
 {
   "name": "image-mousetrail-without-component",
   "title": "Image Mousetrail Without Component",
-  "description": "",
+  "description": "Versión del rastro de imágenes con cursor implementada directamente con lógica propia, sin componentes auxiliares.",
   "library": "ui-layouts",
   "categories": [
     "cursor",

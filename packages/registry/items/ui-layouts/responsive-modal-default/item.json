@@ -1,7 +1,7 @@
 {
   "name": "responsive-modal-default",
   "title": "Responsive Modal Default",
-  "description": "",
+  "description": "Diálogo modal que se muestra como panel lateral en escritorio y como cajón inferior en dispositivos móviles.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

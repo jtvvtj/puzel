@@ -1,7 +1,7 @@
 {
   "name": "tags-input",
   "title": "Tags Input",
-  "description": "",
+  "description": "Campo de entrada que convierte texto en etiquetas al pulsar Enter o coma, con opción de editar y eliminar cada etiqueta.",
   "library": "ui-layouts",
   "categories": [
     "input",

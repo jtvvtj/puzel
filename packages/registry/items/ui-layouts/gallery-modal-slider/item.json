@@ -1,7 +1,7 @@
 {
   "name": "gallery-modal-slider",
   "title": "Gallery Modal Slider",
-  "description": "",
+  "description": "Cuadrícula de imágenes que abre un modal con control deslizante para recorrer las fotos a pantalla completa.",
   "library": "ui-layouts",
   "categories": [
     "dialog",

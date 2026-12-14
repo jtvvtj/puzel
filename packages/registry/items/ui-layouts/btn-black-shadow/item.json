@@ -1,7 +1,7 @@
 {
   "name": "btn-black-shadow",
   "title": "Button Black Shadow",
-  "description": "",
+  "description": "Botón compacto de estilo minimalista con sombras interiores que simulan un relieve sutil, tanto en modo claro como oscuro.",
   "library": "ui-layouts",
   "categories": [
     "button"

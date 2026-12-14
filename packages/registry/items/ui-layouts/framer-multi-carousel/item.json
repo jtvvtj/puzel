@@ -1,7 +1,7 @@
 {
   "name": "framer-multi-carousel",
   "title": "Framer Multi Carousel",
-  "description": "",
+  "description": "Carrusel que muestra varias imágenes a la vez con títulos, pensado para recorrer colecciones de forma horizontal.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

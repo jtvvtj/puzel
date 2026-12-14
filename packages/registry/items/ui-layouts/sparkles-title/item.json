@@ -1,7 +1,7 @@
 {
   "name": "sparkles-title",
   "title": "Sparkles Title",
-  "description": "",
+  "description": "Cabecera oscura con resplandor azul y arco elíptico decorativo, pensada para presentar un título llamativo al inicio de una página.",
   "library": "ui-layouts",
   "categories": [
     "text-animation"

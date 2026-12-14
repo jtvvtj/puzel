@@ -1,7 +1,7 @@
 {
   "name": "faq-interactive-preview",
   "title": "Faq Interactive Preview",
-  "description": "",
+  "description": "Preguntas frecuentes por categorías con vista previa de imagen que cambia según la pregunta seleccionada en el acordeón.",
   "library": "ui-layouts",
   "categories": [
     "faq"

@@ -1,7 +1,7 @@
 {
   "name": "footer-bento",
   "title": "Footer Bento",
-  "description": "",
+  "description": "Pie de página en cuadrícula bento con una tarjeta de llamada a la acción y bloques de enlaces de navegación y contacto.",
   "library": "ui-layouts",
   "categories": [
     "footer"

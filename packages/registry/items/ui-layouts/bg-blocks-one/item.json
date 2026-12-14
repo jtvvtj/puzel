@@ -1,7 +1,7 @@
 {
   "name": "bg-blocks-one",
   "title": "Bg Blocks One",
-  "description": "",
+  "description": "Fondo decorativo formado por una cuadrícula de bloques que se iluminan de forma animada, con degradado en la parte inferior.",
   "library": "ui-layouts",
   "categories": [
     "background"

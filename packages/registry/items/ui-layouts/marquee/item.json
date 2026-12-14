@@ -1,7 +1,7 @@
 {
   "name": "marquee",
   "title": "Marquee",
-  "description": "",
+  "description": "Componente de desplazamiento continuo que repite su contenido en horizontal o vertical, con velocidad, sentido y pausa al pasar el cursor configurables.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

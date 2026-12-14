@@ -1,7 +1,7 @@
 {
   "name": "tools-tab",
   "title": "Tools Tab",
-  "description": "",
+  "description": "Pestañas con estilo de segmento para cambiar entre cuatro secciones (diseño, colaborar, compartir, publicar) con valor por defecto.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

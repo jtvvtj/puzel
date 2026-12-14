@@ -1,7 +1,7 @@
 {
   "name": "feature-highlights",
   "title": "Feature Highlights",
-  "description": "",
+  "description": "Sección oscura con tres tarjetas que destacan ventajas del producto: diseño responsivo, componentes editables y fácil escalado.",
   "library": "ui-layouts",
   "categories": [
     "feature"

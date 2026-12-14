@@ -1,7 +1,7 @@
 {
   "name": "productcard5",
   "title": "Productcard5",
-  "description": "",
+  "description": "Tarjeta de producto con favorito animado y selector de talla que marca la opción elegida al hacer clic.",
   "library": "ui-layouts",
   "categories": [
     "card"

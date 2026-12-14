@@ -1,7 +1,7 @@
 {
   "name": "framer-autoplay-carousel",
   "title": "Framer Autoplay Carousel",
-  "description": "",
+  "description": "Carrusel de imágenes con títulos que avanza automáticamente, implementado con animaciones de Framer Motion.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

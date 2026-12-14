@@ -1,7 +1,7 @@
 {
   "name": "stats-details",
   "title": "Stats Details",
-  "description": "",
+  "description": "Tres tarjetas de estadísticas con icono, valor grande y descripción, para mostrar indicadores clave de un negocio o producto.",
   "library": "ui-layouts",
   "categories": [
     "dashboard",

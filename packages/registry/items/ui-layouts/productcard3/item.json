@@ -1,7 +1,7 @@
 {
   "name": "productcard3",
   "title": "Productcard3",
-  "description": "",
+  "description": "Tarjeta de producto con carrusel de imágenes en bucle y botón animado para añadir a favoritos.",
   "library": "ui-layouts",
   "categories": [
     "card"

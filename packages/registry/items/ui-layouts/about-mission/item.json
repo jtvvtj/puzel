@@ -1,7 +1,7 @@
 {
   "name": "about-mission",
   "title": "About Mission",
-  "description": "",
+  "description": "Sección de misión con fondo degradado, titular grande sobre visión de futuro sostenible, botón de desplazamiento y rejilla decorativa de fondo.",
   "library": "ui-layouts",
   "categories": [
     "feature",

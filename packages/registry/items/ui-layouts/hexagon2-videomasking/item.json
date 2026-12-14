@@ -1,7 +1,7 @@
 {
   "name": "hexagon2-videomasking",
   "title": "Hexagon2 Videomasking",
-  "description": "",
+  "description": "Variante del video enmascarado en hexágono, usando un segundo archivo SVG como forma de recorte.",
   "library": "ui-layouts",
   "categories": [
     "effect",

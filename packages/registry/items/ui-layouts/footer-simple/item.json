@@ -1,7 +1,7 @@
 {
   "name": "footer-simple",
   "title": "Footer Simple",
-  "description": "",
+  "description": "Pie de página simple con nombre de marca, frase breve y grupos de enlaces, como los de redes sociales.",
   "library": "ui-layouts",
   "categories": [
     "footer"

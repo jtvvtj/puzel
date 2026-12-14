@@ -1,7 +1,7 @@
 {
   "name": "spotlight-testimonial",
   "title": "Spotlight Testimonial",
-  "description": "",
+  "description": "Bloque de testimonios con foto, cita con una parte destacada y nombre y cargo del autor, para generar confianza en una página.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

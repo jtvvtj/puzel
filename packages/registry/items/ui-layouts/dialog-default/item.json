@@ -1,7 +1,7 @@
 {
   "name": "dialog-default",
   "title": "Dialog Default",
-  "description": "",
+  "description": "Botón con degradado azul que abre un diálogo modal de demostración con título y contenido de ejemplo.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

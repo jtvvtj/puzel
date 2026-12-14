@@ -1,7 +1,7 @@
 {
   "name": "image-reveal",
   "title": "Image Reveal",
-  "description": "",
+  "description": "Imagen que cambia con fade al pasar el cursor sobre una lista de etiquetas, mostrando un texto y categoría por cada elemento.",
   "library": "ui-layouts",
   "categories": [
     "media",

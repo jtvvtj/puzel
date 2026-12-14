@@ -1,7 +1,7 @@
 {
   "name": "portfolio-experience",
   "title": "Portfolio Experience",
-  "description": "",
+  "description": "Sección de experiencia profesional con línea temporal, empresa, cargo, métricas y tecnologías, con animación al entrar en pantalla.",
   "library": "ui-layouts",
   "categories": [
     "feature",

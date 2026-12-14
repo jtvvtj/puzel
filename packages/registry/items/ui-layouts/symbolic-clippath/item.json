@@ -1,7 +1,7 @@
 {
   "name": "symbolic-clippath",
   "title": "Symbolic Clippath",
-  "description": "",
+  "description": "Componente que define una máscara SVG con clipPath de forma orgánica para recortar elementos visuales con formas personalizadas.",
   "library": "ui-layouts",
   "categories": [
     "effect",

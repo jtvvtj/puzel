@@ -1,7 +1,7 @@
 {
   "name": "infintyband",
   "title": "Infintyband",
-  "description": "",
+  "description": "Banda horizontal con desplazamiento infinito de enlaces o logotipos, con máscara de degradado en los extremos para un efecto fluido.",
   "library": "ui-layouts",
   "categories": [
     "carousel",

@@ -1,7 +1,7 @@
 {
   "name": "blur-vignette-video",
   "title": "Blur Vignette Video",
-  "description": "",
+  "description": "Vídeo en bucle silenciado dentro de un contenedor con viñeta difuminada y zoom al pasar el ratón.",
   "library": "ui-layouts",
   "categories": [
     "effect",

@@ -1,7 +1,7 @@
 {
   "name": "animated-tabs",
   "title": "Animated Tabs",
-  "description": "",
+  "description": "Pestañas con un indicador deslizante animado y tres efectos seleccionables: básico, al pasar el ratón y oscilante.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

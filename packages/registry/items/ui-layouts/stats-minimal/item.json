@@ -1,7 +1,7 @@
 {
   "name": "stats-minimal",
   "title": "Stats Minimal",
-  "description": "",
+  "description": "Fila minimalista de cuatro cifras con su etiqueta, con textos configurables por props, para mostrar métricas clave sin decoración.",
   "library": "ui-layouts",
   "categories": [
     "dashboard",

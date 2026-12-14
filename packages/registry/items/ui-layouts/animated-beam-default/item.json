@@ -1,7 +1,7 @@
 {
   "name": "animated-beam-default",
   "title": "Animated Beam Default",
-  "description": "",
+  "description": "Diagrama de siete nodos conectados por haces animados que muestra un flujo de datos entre iconos.",
   "library": "ui-layouts",
   "categories": [
     "effect",

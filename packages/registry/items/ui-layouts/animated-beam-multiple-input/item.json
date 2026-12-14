@@ -1,7 +1,7 @@
 {
   "name": "animated-beam-multiple-input",
   "title": "Animated Beam Multiple Input",
-  "description": "",
+  "description": "Diagrama con varias entradas a la izquierda que convergen en un nodo central mediante haces animados.",
   "library": "ui-layouts",
   "categories": [
     "effect",

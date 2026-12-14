@@ -1,7 +1,7 @@
 {
   "name": "spotlight",
   "title": "Spotlight",
-  "description": "",
+  "description": "Contenedor que aplica un foco de luz siguiendo el cursor a sus elementos hijos, con opciones de proximidad, enfoque al pasar y gradiente.",
   "library": "ui-layouts",
   "categories": [
     "effect"

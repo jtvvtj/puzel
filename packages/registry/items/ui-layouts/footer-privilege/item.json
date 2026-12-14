@@ -1,7 +1,7 @@
 {
   "name": "footer-privilege",
   "title": "Footer Privilege",
-  "description": "",
+  "description": "Pie de página minimalista con un titular grande y un logotipo en SVG, que cambia entre versión clara y oscura según el tema.",
   "library": "ui-layouts",
   "categories": [
     "footer"

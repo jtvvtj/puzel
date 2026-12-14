@@ -1,7 +1,7 @@
 {
   "name": "segmented-control",
   "title": "Segmented Control",
-  "description": "",
+  "description": "Control segmentado tipo conmutador donde se elige una opción entre varias con un indicador deslizante.",
   "library": "coss",
   "categories": [
     "tabs"

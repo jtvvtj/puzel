@@ -1,7 +1,7 @@
 {
   "name": "stack-testimonial",
   "title": "Stack Testimonial",
-  "description": "",
+  "description": "Bloque de testimonios con nombre, cargo, valoración en estrellas y cita de cada persona, para mostrar opiniones de clientes.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

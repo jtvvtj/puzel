@@ -1,7 +1,7 @@
 {
   "name": "image-reveal2",
   "title": "Image Reveal2",
-  "description": "",
+  "description": "Galería de imágenes con revelado interactivo: al elegir una foto se muestra a pantalla completa, con distinto comportamiento en escritorio y móvil.",
   "library": "ui-layouts",
   "categories": [
     "media",

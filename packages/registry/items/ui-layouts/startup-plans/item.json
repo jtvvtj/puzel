@@ -1,7 +1,7 @@
 {
   "name": "startup-plans",
   "title": "Startup Plans",
-  "description": "",
+  "description": "Sección de planes de precios con títulos y textos que aparecen animados al hacer scroll, para presentar opciones de suscripción.",
   "library": "ui-layouts",
   "categories": [
     "pricing"

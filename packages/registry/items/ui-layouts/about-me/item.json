@@ -1,7 +1,7 @@
 {
   "name": "about-me",
   "title": "About Me",
-  "description": "",
+  "description": "Presentación personal con foto a un lado, firma manuscrita decorativa y texto descriptivo, pensada para perfiles de autor o freelancers.",
   "library": "ui-layouts",
   "categories": [
     "feature",

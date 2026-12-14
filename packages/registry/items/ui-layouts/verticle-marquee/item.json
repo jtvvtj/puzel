@@ -1,7 +1,7 @@
 {
   "name": "verticle-marquee",
   "title": "Verticle Marquee",
-  "description": "",
+  "description": "Franja de tarjetas de reseñas con desplazamiento automático vertical en dos filas que se mueven en sentido opuesto.",
   "library": "ui-layouts",
   "categories": [
     "carousel",

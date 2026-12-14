@@ -1,7 +1,7 @@
 {
   "name": "center-imagemasking",
   "title": "Center Imagemasking",
-  "description": "",
+  "description": "Imagen recortada mediante una máscara SVG centrada, que deja visible solo la forma definida en el archivo de máscara.",
   "library": "ui-layouts",
   "categories": [
     "effect",

@@ -1,7 +1,7 @@
 {
   "name": "multi-selector-default",
   "title": "Multi Selector Default",
-  "description": "",
+  "description": "Selector múltiple de frameworks con valores iniciales, opciones deshabilitadas y un máximo de etiquetas visibles antes de contraer.",
   "library": "ui-layouts",
   "categories": [
     "form",
