@@ -89,8 +89,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     const it = byId.get(id)
     if (!it) skipped.push({ id, reason: 'no existe en la biblioteca' })
     else if (it.status === 'broken') skipped.push({ id, reason: 'marcada como rota en el smoke test' })
-    else if ((it as { remote?: true }).remote) skipped.push({ id, reason: `se descarga desde su autor: corre «pnpm registry:fetch ${it.library}» (o «Descargar librería» en el Studio) y vuelve a intentar` })
     else if (!o.allowRestricted && (it.source.licenseKind === 'restricted' || libs.get(it.library)?.licenseKind === 'restricted')) skipped.push({ id, reason: `licencia restringida (${it.source.license}): no se puede redistribuir` })
+    else if ((it as { remote?: true }).remote) skipped.push({ id, reason: `se descarga desde su autor: corre «pnpm registry:fetch ${it.library}» (o «Descargar librería» en el Studio) y vuelve a intentar` })
     else chosen.push(it)
   }
   const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, css: null, usage: [], warnings: [] }
