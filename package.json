@@ -21,7 +21,8 @@
     "apps:verify": "pnpm --filter @tgh/catalog verify",
     "apps:review": "pnpm --filter @tgh/catalog review",
     "puzel": "node packages/puzel/bin/puzel.mjs",
-    "registry:fetch": "pnpm --filter @tgh/registry fetch"
+    "registry:fetch": "pnpm --filter @tgh/registry fetch",
+    "export:public": "tsx scripts/export-public.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
