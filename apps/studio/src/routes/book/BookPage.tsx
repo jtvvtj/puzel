@@ -24,6 +24,7 @@ import {
   type SortKey,
 } from '@/components/book/catalog'
 import { FiltersPanel, facetLabel, type FacetKey, type FacetOption } from './FiltersPanel'
+import { MoreLibraries } from '@/components/libraries/MoreLibraries'
 import { VirtualGrid } from './VirtualGrid'
 import { CollectionHeader, LibraryHeader } from './Headers'
 
@@ -297,6 +298,7 @@ export function BookPage() {
           </div>
         </div>
 
+        {!q && !chips.length && view.kind === 'all' && <MoreLibraries variant="banner" />}
         {singleLib && <LibraryHeader lib={singleLib} count={facets.lib.find((o) => o.value === singleLib.library)?.count ?? 0} />}
         {view.kind === 'favorites' && <CollectionHeader kind="favorites" items={base} />}
         {activeCollection && <CollectionHeader kind="collection" collection={activeCollection} items={base} />}

@@ -8,5 +8,5 @@
       "@reg/*": ["../../packages/registry/items/*"]
     }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "vite.config.ts", "lib-fetch-plugin.ts"]
 }

@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { TriangleExclamationPoint, ArrowUpRight, BadgeCheck, BookOpen, Boxes, Clapperboard, Frame, GraduationCap, Image, Info, LayoutTemplate, ListTree, Palette, Scale, Search, Shapes, Type, X } from '@/components/icons'
 import { items, index as manifest } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
+import { MoreLibraries } from '@/components/libraries/MoreLibraries'
 import {
   CATEGORIES,
   LICENSE_KIND_INFO,
@@ -351,6 +352,7 @@ export function ResourcesPage() {
 
         {/* Contenido */}
         <main className="min-w-0 flex-1">
+          <MoreLibraries variant="full" />
           <p className="mb-4 text-xs text-muted-foreground" aria-live="polite">
             {filtered.length === RESOURCES.length ? `${filtered.length} recursos` : `${filtered.length} de ${RESOURCES.length} recursos`}
           </p>
