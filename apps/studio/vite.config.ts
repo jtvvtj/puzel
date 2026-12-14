@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { existsSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { BOOK_HEAD_GATE, bookHeadHtml } from './src/lib/book-head'
+import { libFetch } from './lib-fetch-plugin'
 
 const reg = fileURLToPath(new URL('../../packages/registry', import.meta.url))
 
@@ -28,7 +29,7 @@ function bookHead(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), bookHead()],
+  plugins: [react(), tailwindcss(), bookHead(), libFetch(reg, fileURLToPath(new URL('.', import.meta.url)))],
   resolve: {
     alias: [
       // runtime "react-native": los items RN se renderizan con react-native-web

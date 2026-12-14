@@ -23,7 +23,7 @@ const json = args.includes('--json')
 const all = args.includes('--all')
 const onlyArg = args.includes('--only') ? args[args.indexOf('--only') + 1]?.split(',') : null
 
-type Event = { type: 'start' | 'log' | 'warn' | 'done' | 'error'; message: string; total?: number; fetched?: number; missing?: string[] }
+type Event = { type: 'start' | 'log' | 'warn' | 'done' | 'error'; message: string; total?: number; fetched?: number; missing?: string[]; ids?: string[] }
 const emit = (e: Event) => {
   if (json) console.log(JSON.stringify(e))
   else console[e.type === 'error' || e.type === 'warn' ? 'error' : 'log'](`${e.type === 'error' ? '✖ ' : e.type === 'warn' ? '⚠ ' : e.type === 'done' ? '✔ ' : ''}${e.message}`)
@@ -75,6 +75,7 @@ async function main() {
   // la ficha manda en lo descriptivo; del autor vienen el código y sus dependencias
   let fetched = 0
   const missing: string[] = []
+  const ids: string[] = []
   for (const [n, { item, demo }] of fichas) {
     const p = join(libDir, n, 'item.json')
     const fresh = existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as ItemInput) : null
@@ -83,6 +84,7 @@ async function main() {
     if (ok) {
       for (const k of FROM_SOURCE) (merged as Record<string, unknown>)[k] = (fresh as Record<string, unknown>)[k]
       fetched++
+      ids.push(`${lib}/${n}`)
     } else missing.push(n)
     // demo propia (de tgh) que el importer pudo pisar: se restaura
     if (demo && item.demo) writeFileSync(join(libDir, n, item.demo), demo)
@@ -102,6 +104,7 @@ async function main() {
     total: fichas.size,
     fetched,
     missing,
+    ids,
   })
 }
 
