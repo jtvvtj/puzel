@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { agentFixArgs, fit, fitPrompt, parseTsc, type TsError } from '../src/fit'
+import { agentFixArgs, agentFixEnv, fit, fitPrompt, parseTsc, type TsError } from '../src/fit'
 import { launchArgs, prepareProject } from '../src/open'
 
 const dirs: string[] = []
@@ -67,9 +67,12 @@ describe('fit', () => {
   })
 
   it('argumentos no interactivos por agente', () => {
-    expect(agentFixArgs('claude', 'p', 'haiku')).toEqual(['-p', 'p', '--allowedTools', 'Read,Edit', '--permission-mode', 'acceptEdits', '--model', 'haiku'])
-    expect(agentFixArgs('opencode', 'p', 'a/b')).toEqual(['run', 'p', '-m', 'a/b'])
-    expect(agentFixArgs('codex', 'p')).toEqual(['exec', '--sandbox', 'workspace-write', 'p'])
+    expect(agentFixArgs('claude', 'p', 'haiku')).toEqual(['-p', 'p', '--allowedTools', 'Read,Edit', '--disallowedTools', 'Bash,WebFetch,WebSearch', '--permission-mode', 'acceptEdits', '--model', 'haiku'])
+    expect(agentFixArgs('opencode', 'p', 'a/b')).toEqual(['run', '-m', 'a/b', 'p'])
+    expect(agentFixArgs('codex', 'p')).toEqual(['exec', '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '-c', 'sandbox_workspace_write.network_access=false', 'p'])
+    // un modelo de puzel.json con opciones disfrazadas no pasa
+    expect(agentFixArgs('claude', 'p', '--dangerously-skip-permissions')).not.toContain('--dangerously-skip-permissions')
+    expect(JSON.parse(agentFixEnv('opencode').OPENCODE_CONFIG_CONTENT!).permission.bash).toBe('deny')
   })
 })
 
