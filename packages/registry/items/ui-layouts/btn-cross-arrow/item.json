@@ -1,7 +1,7 @@
 {
   "name": "btn-cross-arrow",
   "title": "Button Cross Arrow",
-  "description": "",
+  "description": "Botón ancho con una flecha en círculo que se desplaza en diagonal al pasar el cursor, dejando la etiqueta a la izquierda.",
   "library": "ui-layouts",
   "categories": [
     "button"

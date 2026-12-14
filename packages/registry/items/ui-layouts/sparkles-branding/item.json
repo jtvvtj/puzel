@@ -1,7 +1,7 @@
 {
   "name": "sparkles-branding",
   "title": "Sparkles Branding",
-  "description": "",
+  "description": "Sección de portada oscura con fondo degradado y espacio para la marca o el titular principal.",
   "library": "ui-layouts",
   "categories": [
     "misc"

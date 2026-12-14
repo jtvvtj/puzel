@@ -1,7 +1,7 @@
 {
   "name": "unsplash-grid",
   "title": "Unsplash Grid",
-  "description": "",
+  "description": "Cuadrícula en columnas de imágenes que aparecen con animación al entrar en vista y reaccionan al toque con un efecto de escala.",
   "library": "ui-layouts",
   "categories": [
     "layout",

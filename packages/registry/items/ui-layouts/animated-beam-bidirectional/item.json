@@ -1,7 +1,7 @@
 {
   "name": "animated-beam-bidirectional",
   "title": "Animated Beam Bidirectional",
-  "description": "",
+  "description": "Diagrama con haces de luz animados que circulan en ambos sentidos entre varios nodos circulares con iconos.",
   "library": "ui-layouts",
   "categories": [
     "effect",

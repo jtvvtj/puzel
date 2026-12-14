@@ -1,7 +1,7 @@
 {
   "name": "team-vr",
   "title": "Team Vr",
-  "description": "",
+  "description": "Sección de equipo con tarjetas que incluyen foto, cargo y una cita personal de cada miembro, con estilo inmersivo.",
   "library": "ui-layouts",
   "categories": [
     "feature",

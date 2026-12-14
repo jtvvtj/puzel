@@ -1,7 +1,7 @@
 {
   "name": "tags-input-no-edit",
   "title": "Tags Input No Edit",
-  "description": "",
+  "description": "Campo de etiquetas en modo solo lectura que impide editar las etiquetas existentes, útil para mostrar o añadir sin modificar.",
   "library": "ui-layouts",
   "categories": [
     "input"

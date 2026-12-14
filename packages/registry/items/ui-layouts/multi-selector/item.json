@@ -1,7 +1,7 @@
 {
   "name": "multi-selector",
   "title": "Multi Selector",
-  "description": "",
+  "description": "Selector desplegable de opciones múltiples con búsqueda, iconos, límite de elementos visibles y valores controlados por el padre.",
   "library": "ui-layouts",
   "categories": [
     "misc"

@@ -1,7 +1,7 @@
 {
   "name": "hovercard4",
   "title": "Hovercard4",
-  "description": "",
+  "description": "Tarjeta de artículo con imagen, fecha y título que se amplía ligeramente al pasar el cursor.",
   "library": "ui-layouts",
   "categories": [
     "card"

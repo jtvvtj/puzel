@@ -1,7 +1,7 @@
 {
   "name": "normal-grid",
   "title": "Normal Grid",
-  "description": "",
+  "description": "Cuadrícula de tarjetas de proyectos con imagen, título y descripción para presentar trabajos en una disposición uniforme.",
   "library": "ui-layouts",
   "categories": [
     "layout",

@@ -1,7 +1,7 @@
 {
   "name": "multi-layout-accordion",
   "title": "Multi Layout Accordion",
-  "description": "",
+  "description": "Acordeón de preguntas frecuentes con varios paneles, que puede permitir abrir más de un ítem a la vez y mostrar distintos diseños.",
   "library": "ui-layouts",
   "categories": [
     "faq",

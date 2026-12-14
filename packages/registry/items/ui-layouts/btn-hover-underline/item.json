@@ -1,7 +1,7 @@
 {
   "name": "btn-hover-underline",
   "title": "Button Hover Underline",
-  "description": "",
+  "description": "Texto con un subrayado que se dibuja de izquierda a derecha al pasar el cursor, con transición suave.",
   "library": "ui-layouts",
   "categories": [
     "button"

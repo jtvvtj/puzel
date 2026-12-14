@@ -1,7 +1,7 @@
 {
   "name": "blur-vignette-img",
   "title": "Blur Vignette Img",
-  "description": "",
+  "description": "Par de imágenes con el mismo efecto de viñeta difuminada en los bordes, dispuestas en fila.",
   "library": "ui-layouts",
   "categories": [
     "effect",

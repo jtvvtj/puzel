@@ -1,7 +1,7 @@
 {
   "name": "framer-carousel1",
   "title": "Framer Carousel1",
-  "description": "",
+  "description": "Carrusel de imágenes con un título sobre cada una, animado con transiciones de Framer Motion.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

@@ -1,7 +1,7 @@
 {
   "name": "thumbnail-slider",
   "title": "Thumbnail Slider",
-  "description": "",
+  "description": "Carrusel de imágenes con miniaturas de navegación basado en Embla, para explorar galerías de fotos.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

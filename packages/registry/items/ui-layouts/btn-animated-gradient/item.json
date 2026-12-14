@@ -1,7 +1,7 @@
 {
   "name": "btn-animated-gradient",
   "title": "Button Animated Gradient",
-  "description": "",
+  "description": "Botón cuyo degradado luminoso sigue la posición del cursor sobre él y se muestra al pasar el ratón o enfocarlo.",
   "library": "ui-layouts",
   "categories": [
     "button"

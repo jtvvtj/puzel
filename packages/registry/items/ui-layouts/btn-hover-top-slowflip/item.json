@@ -1,7 +1,7 @@
 {
   "name": "btn-hover-top-slowflip",
   "title": "Button Hover Top Slowflip",
-  "description": "",
+  "description": "Variante más lenta del botón de cambio vertical, donde un color se desliza sesgado hasta cubrir el texto original.",
   "library": "ui-layouts",
   "categories": [
     "button"

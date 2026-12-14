@@ -1,7 +1,7 @@
 {
   "name": "animated-beam",
   "title": "Animated Beam",
-  "description": "",
+  "description": "Conjunto de iconos SVG reutilizables, como usuario y logotipo de Claude, para usar en los diagramas de haces animados.",
   "library": "ui-layouts",
   "categories": [
     "background",

@@ -1,7 +1,7 @@
 {
   "name": "about-whyus",
   "title": "About Whyus",
-  "description": "",
+  "description": "Sección de razones para elegir la empresa, con titular grande, lista en cuadrícula de ventajas con iconos y fondo de rayas diagonales.",
   "library": "ui-layouts",
   "categories": [
     "feature",

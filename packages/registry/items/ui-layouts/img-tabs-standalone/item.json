@@ -1,7 +1,7 @@
 {
   "name": "img-tabs-standalone",
   "title": "Img Tabs Standalone",
-  "description": "",
+  "description": "Pestañas independientes que presentan una imagen y una descripción por cada pregunta o tema, sin depender de otros componentes.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

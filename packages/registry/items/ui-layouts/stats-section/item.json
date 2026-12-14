@@ -1,7 +1,7 @@
 {
   "name": "stats-section",
   "title": "Stats Section",
-  "description": "",
+  "description": "Sección oscura con etiqueta, titular y cuatro datos clave sobre fondo degradado, para presentar cifras generales de una empresa.",
   "library": "ui-layouts",
   "categories": [
     "dashboard",

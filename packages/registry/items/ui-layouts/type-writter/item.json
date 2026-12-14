@@ -1,7 +1,7 @@
 {
   "name": "type-writter",
   "title": "Type Writter",
-  "description": "",
+  "description": "Texto que se escribe carácter a carácter con una pausa configurable entre letras y un callback al terminar la animación.",
   "library": "ui-layouts",
   "categories": [
     "text-animation"

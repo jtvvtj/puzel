@@ -1,7 +1,7 @@
 {
   "name": "randomized-text-unveil",
   "title": "Randomized Text Unveil",
-  "description": "",
+  "description": "Título centrado que aplica el efecto de texto aleatorio que se revela progresivamente al mostrarse en la página.",
   "library": "ui-layouts",
   "categories": [
     "text-animation"

@@ -1,7 +1,7 @@
 {
   "name": "interactive-hover-button",
   "title": "Interactive Hover Button",
-  "description": "",
+  "description": "Botón redondeado que, al pasar el cursor, expande un círculo de color y cambia el texto con animación.",
   "library": "magicui",
   "categories": [
     "button"

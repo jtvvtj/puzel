@@ -1,7 +1,7 @@
 {
   "name": "top-directional-drawer",
   "title": "Top Directional Drawer",
-  "description": "",
+  "description": "Panel que se desliza desde la parte superior de la pantalla para mostrar contenido, como un formulario de actualización de imagen de perfil.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

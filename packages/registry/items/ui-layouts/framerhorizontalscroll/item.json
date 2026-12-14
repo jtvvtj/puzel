@@ -1,7 +1,7 @@
 {
   "name": "framerhorizontalscroll",
   "title": "Framerhorizontalscroll",
-  "description": "",
+  "description": "Sección de scroll horizontal que desplaza una lista de imágenes al avanzar la página verticalmente, usando movimiento animado.",
   "library": "ui-layouts",
   "categories": [
     "scroll"

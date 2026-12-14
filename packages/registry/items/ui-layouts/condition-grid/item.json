@@ -1,7 +1,7 @@
 {
   "name": "condition-grid",
   "title": "Condition Grid",
-  "description": "",
+  "description": "Cuadrícula de tarjetas de proyectos con imagen, número, título y descripción para presentar trabajos o servicios de una empresa.",
   "library": "ui-layouts",
   "categories": [
     "layout",

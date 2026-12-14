@@ -1,7 +1,7 @@
 {
   "name": "animated-beam-multiple-output",
   "title": "Animated Beam Multiple Output",
-  "description": "",
+  "description": "Diagrama con un nodo central que distribuye haces animados hacia varias salidas a la derecha.",
   "library": "ui-layouts",
   "categories": [
     "effect",

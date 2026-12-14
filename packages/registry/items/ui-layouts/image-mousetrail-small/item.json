@@ -1,7 +1,7 @@
 {
   "name": "image-mousetrail-small",
   "title": "Image Mousetrail Small",
-  "description": "",
+  "description": "Rastro de miniaturas de imágenes que acompañan al cursor con un tamaño reducido al moverse por la pantalla.",
   "library": "ui-layouts",
   "categories": [
     "cursor",

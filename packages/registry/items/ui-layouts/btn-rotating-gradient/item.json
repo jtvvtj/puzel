@@ -1,7 +1,7 @@
 {
   "name": "btn-rotating-gradient",
   "title": "Button Rotating Gradient",
-  "description": "",
+  "description": "Botón cuyo borde está formado por un degradado cónico que gira continuamente alrededor del texto.",
   "library": "ui-layouts",
   "categories": [
     "button"

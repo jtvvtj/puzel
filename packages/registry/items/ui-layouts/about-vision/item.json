@@ -1,7 +1,7 @@
 {
   "name": "about-vision",
   "title": "About Vision",
-  "description": "",
+  "description": "Cabecera de página Sobre nosotros con imagen de fondo oscurecida y desenfocada, similar a la de experiencia, orientada a comunicar visión.",
   "library": "ui-layouts",
   "categories": [
     "feature",

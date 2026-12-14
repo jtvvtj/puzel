@@ -1,7 +1,7 @@
 {
   "name": "pass-strength-hover-indicator",
   "title": "Pass Strength Hover Indicator",
-  "description": "",
+  "description": "Indicador de fortaleza de contraseña que muestra la lista de requisitos al pasar el cursor y colorea el texto según el nivel.",
   "library": "ui-layouts",
   "categories": [
     "input",

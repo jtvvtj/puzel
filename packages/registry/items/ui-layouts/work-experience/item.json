@@ -1,7 +1,7 @@
 {
   "name": "work-experience",
   "title": "Work Experience",
-  "description": "",
+  "description": "Lista de experiencia laboral que muestra empresa, cargo, periodo, ubicación, descripción, habilidades y logo de cada puesto.",
   "library": "ui-layouts",
   "categories": [
     "feature",

@@ -1,7 +1,7 @@
 {
   "name": "sparkles-globe",
   "title": "Sparkles Globe",
-  "description": "",
+  "description": "Globo terráqueo 3D interactivo renderizado en canvas con marcadores y brillo configurables.",
   "library": "ui-layouts",
   "categories": [
     "3d"

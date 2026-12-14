@@ -1,7 +1,7 @@
 {
   "name": "feature-flow",
   "title": "Feature Flow",
-  "description": "",
+  "description": "Carrusel deslizable que presenta las funciones de una herramienta de prospección comercial, con icono, título y descripción por cada una.",
   "library": "ui-layouts",
   "categories": [
     "feature"

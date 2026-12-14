@@ -1,7 +1,7 @@
 {
   "name": "vertical-slider",
   "title": "Vertical Slider",
-  "description": "",
+  "description": "Carrusel de imágenes que se desplaza en vertical con bucle infinito, construido sobre Embla y controlado con botones y puntos.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

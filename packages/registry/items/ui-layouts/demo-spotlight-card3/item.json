@@ -1,7 +1,7 @@
 {
   "name": "demo-spotlight-card3",
   "title": "Demo Spotlight Card3",
-  "description": "",
+  "description": "Tarjeta con resaltado radial que sigue al ratón en toda la ventana y se activa al situar el cursor sobre ella.",
   "library": "ui-layouts",
   "categories": [
     "card",

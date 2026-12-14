@@ -1,7 +1,7 @@
 {
   "name": "btn-bg-shine",
   "title": "Button Bg Shine",
-  "description": "",
+  "description": "Botón con un reflejo de brillo que recorre el fondo de forma continua, útil para llamar la atención sobre una acción.",
   "library": "ui-layouts",
   "categories": [
     "button"

@@ -1,7 +1,7 @@
 {
   "name": "scroll-text",
   "title": "Scroll Text",
-  "description": "",
+  "description": "Texto que aparece palabra a palabra con efecto de desenfoque y desplazamiento al hacer scroll.",
   "library": "ui-layouts",
   "categories": [
     "text-animation",

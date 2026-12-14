@@ -1,7 +1,7 @@
 {
   "name": "corporate-clippath",
   "title": "Corporate Clippath",
-  "description": "",
+  "description": "Conjunto de máscaras SVG con formas rectangulares y angulares de estilo corporativo, pensadas para recortar imágenes o contenedores.",
   "library": "ui-layouts",
   "categories": [
     "effect",

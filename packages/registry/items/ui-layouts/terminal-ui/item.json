@@ -1,7 +1,7 @@
 {
   "name": "terminal-ui",
   "title": "Terminal Ui",
-  "description": "",
+  "description": "Secuencia animada de terminal que muestra barras de progreso, líneas de texto y mensajes en orden, con callback al terminar.",
   "library": "ui-layouts",
   "categories": [
     "misc"

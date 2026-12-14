@@ -1,7 +1,7 @@
 {
   "name": "noise-effect",
   "title": "Noise Effect",
-  "description": "",
+  "description": "Sección con textura de ruido superpuesta cuya opacidad se ajusta con un control deslizante, útil como fondo sutil.",
   "library": "ui-layouts",
   "categories": [
     "background",

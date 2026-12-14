@@ -1,7 +1,7 @@
 {
   "name": "stripecard",
   "title": "Stripecard",
-  "description": "",
+  "description": "Tarjeta de producto con imagen que se desplaza y se resalta con degradado azul al pasar el cursor, para mostrar un artículo.",
   "library": "ui-layouts",
   "categories": [
     "card"

@@ -1,7 +1,7 @@
 {
   "name": "randomized-text-effect",
   "title": "Randomized Text Effect",
-  "description": "",
+  "description": "Texto que muestra caracteres aleatorios y se va revelando letra a letra hasta formar el mensaje final.",
   "library": "ui-layouts",
   "categories": [
     "text-animation",

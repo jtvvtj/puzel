@@ -1,7 +1,7 @@
 {
   "name": "mesh-gradient-background3",
   "title": "Mesh Gradient Background3",
-  "description": "",
+  "description": "Fondo animado en 3D con geometría de icosaedro y un shader de ruido Perlin que deforma la superficie con el tiempo.",
   "library": "ui-layouts",
   "categories": [
     "background"

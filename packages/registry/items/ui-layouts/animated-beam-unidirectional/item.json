@@ -1,7 +1,7 @@
 {
   "name": "animated-beam-unidirectional",
   "title": "Animated Beam Unidirectional",
-  "description": "",
+  "description": "Diagrama sencillo de dos nodos con un haz animado que va en un único sentido entre ellos.",
   "library": "ui-layouts",
   "categories": [
     "effect",

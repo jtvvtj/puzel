@@ -1,7 +1,7 @@
 {
   "name": "vertical-thumbnail-slider",
   "title": "Vertical Thumbnail Slider",
-  "description": "",
+  "description": "Carrusel vertical de imágenes con miniaturas laterales que permiten navegar directamente a cada diapositiva.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

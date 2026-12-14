@@ -1,7 +1,7 @@
 {
   "name": "spotlight-card1",
   "title": "Spotlight Card1",
-  "description": "",
+  "description": "Cuadrícula de tarjetas con gráficos en imagen que se iluminan al pasar el cursor, con columnas de distinto ancho para mostrar métricas.",
   "library": "ui-layouts",
   "categories": [
     "card",

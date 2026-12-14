@@ -1,7 +1,7 @@
 {
   "name": "creative-clippath",
   "title": "Creative Clippath",
-  "description": "",
+  "description": "Conjunto de máscaras SVG con recortes orgánicos tipo trazo ondulado, para dar forma no convencional a imágenes o bloques.",
   "library": "ui-layouts",
   "categories": [
     "effect",

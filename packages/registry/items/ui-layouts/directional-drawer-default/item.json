@@ -1,7 +1,7 @@
 {
   "name": "directional-drawer-default",
   "title": "Directional Drawer Default",
-  "description": "",
+  "description": "Foto de perfil con botón de edición que abre un panel lateral deslizable desde la derecha con contenido de ejemplo.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

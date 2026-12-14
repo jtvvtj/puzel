@@ -1,7 +1,7 @@
 {
   "name": "creative-experience",
   "title": "Creative Experience",
-  "description": "",
+  "description": "Acordeón de experiencia laboral en el que cada empresa, periodo y cargo se despliega para mostrar sus logros y responsabilidades.",
   "library": "ui-layouts",
   "categories": [
     "feature",

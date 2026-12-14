@@ -1,7 +1,7 @@
 {
   "name": "sticky-hero-scroll",
   "title": "Sticky Hero Scroll",
-  "description": "",
+  "description": "Cabecera de doble altura que fija su contenido mientras se hace scroll y cambia de sección, con un pie grande de texto degradado.",
   "library": "ui-layouts",
   "categories": [
     "scroll"

@@ -1,7 +1,7 @@
 {
   "name": "product-packs",
   "title": "Product Packs",
-  "description": "",
+  "description": "Sección de precios con planes de producto y encabezado animado según el desplazamiento de la página.",
   "library": "ui-layouts",
   "categories": [
     "pricing"

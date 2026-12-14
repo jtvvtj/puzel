@@ -1,7 +1,7 @@
 {
   "name": "spotlight-card-cruip",
   "title": "Spotlight Card Cruip",
-  "description": "",
+  "description": "Sección de tarjetas con foco de luz que sigue al cursor sobre fondo negro, para destacar características en una cuadrícula.",
   "library": "ui-layouts",
   "categories": [
     "card",

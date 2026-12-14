@@ -1,7 +1,7 @@
 {
   "name": "flipcountdown",
   "title": "Flipcountdown",
-  "description": "",
+  "description": "Cuenta regresiva con dígitos tipo tablero de aletas que muestra días, horas, minutos y segundos hasta una fecha fijada.",
   "library": "ui-layouts",
   "categories": [
     "text-animation"

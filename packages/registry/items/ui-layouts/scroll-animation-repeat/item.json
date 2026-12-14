@@ -1,7 +1,7 @@
 {
   "name": "scroll-animation-repeat",
   "title": "Scroll Animation Repeat",
-  "description": "",
+  "description": "Imágenes que se animan desde la izquierda al hacer scroll y se repiten cada vez que vuelven a entrar en pantalla.",
   "library": "ui-layouts",
   "categories": [
     "scroll"

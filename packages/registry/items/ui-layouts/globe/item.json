@@ -1,7 +1,7 @@
 {
   "name": "globe",
   "title": "Globe",
-  "description": "",
+  "description": "Globo terráqueo 3D interactivo renderizado en canvas, con colores y marcadores personalizables y rotación automática.",
   "library": "ui-layouts",
   "categories": [
     "3d"

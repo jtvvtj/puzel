@@ -1,7 +1,7 @@
 {
   "name": "framer-drag-sliding-carousel",
   "title": "Framer Drag Sliding Carousel",
-  "description": "",
+  "description": "Carrusel de imágenes con títulos que se desplaza arrastrando con el ratón o el dedo, con animaciones suaves.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

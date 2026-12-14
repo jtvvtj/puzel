@@ -1,7 +1,7 @@
 {
   "name": "sparkles",
   "title": "Sparkles",
-  "description": "",
+  "description": "Fondo de partículas animadas tipo chispas, configurable en densidad, velocidad, color y reacción al ratón, para decorar secciones.",
   "library": "ui-layouts",
   "categories": [
     "misc"

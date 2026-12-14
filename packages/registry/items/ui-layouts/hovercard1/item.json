@@ -1,7 +1,7 @@
 {
   "name": "hovercard1",
   "title": "Hovercard1",
-  "description": "",
+  "description": "Tarjeta con imagen y etiqueta de título superpuesta, con un botón circular que aparece al pasar el cursor.",
   "library": "ui-layouts",
   "categories": [
     "card"

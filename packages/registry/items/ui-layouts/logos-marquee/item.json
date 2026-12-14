@@ -1,7 +1,7 @@
 {
   "name": "logos-marquee",
   "title": "Logos Marquee",
-  "description": "",
+  "description": "Carrusel horizontal que muestra logotipos de marcas en desplazamiento continuo sobre un fondo redondeado.",
   "library": "ui-layouts",
   "categories": [
     "carousel",

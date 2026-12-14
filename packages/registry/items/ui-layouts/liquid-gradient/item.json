@@ -1,7 +1,7 @@
 {
   "name": "liquid-gradient",
   "title": "Liquid Gradient",
-  "description": "",
+  "description": "Fondo animado de degradado líquido generado con SVG y una paleta de colores configurable, usado como base visual.",
   "library": "ui-layouts",
   "categories": [
     "background"

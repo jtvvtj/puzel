@@ -1,7 +1,7 @@
 {
   "name": "about-business",
   "title": "About Business",
-  "description": "",
+  "description": "Sección con dos columnas que combina un bloque de cifras destacadas, como años de trayectoria, con el texto descriptivo de la empresa.",
   "library": "ui-layouts",
   "categories": [
     "feature",

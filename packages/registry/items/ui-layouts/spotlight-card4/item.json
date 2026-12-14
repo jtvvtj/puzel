@@ -1,7 +1,7 @@
 {
   "name": "spotlight-card4",
   "title": "Spotlight Card4",
-  "description": "",
+  "description": "Tarjeta compacta de ancho ajustado con fondo de rejilla y foco de luz según la proximidad del cursor, para resaltar un elemento.",
   "library": "ui-layouts",
   "categories": [
     "card",

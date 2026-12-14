@@ -1,7 +1,7 @@
 {
   "name": "watersplash-clippath",
   "title": "Watersplash Clippath",
-  "description": "",
+  "description": "Recorte con forma de salpicadura de agua aplicado a elementos mediante un clipPath SVG definido en el componente.",
   "library": "ui-layouts",
   "categories": [
     "effect",

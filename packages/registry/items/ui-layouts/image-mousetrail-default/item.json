@@ -1,7 +1,7 @@
 {
   "name": "image-mousetrail-default",
   "title": "Image Mousetrail Default",
-  "description": "",
+  "description": "Efecto donde las imágenes aparecen siguiendo el movimiento del cursor sobre una zona de la página.",
   "library": "ui-layouts",
   "categories": [
     "cursor",

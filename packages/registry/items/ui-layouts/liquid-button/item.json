@@ -1,7 +1,7 @@
 {
   "name": "liquid-button",
   "title": "Liquid Button",
-  "description": "",
+  "description": "Botón de enlace a GitHub con un fondo animado de degradado líquido que reacciona al pasar el cursor.",
   "library": "ui-layouts",
   "categories": [
     "background"

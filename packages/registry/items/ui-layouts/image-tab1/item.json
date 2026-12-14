@@ -1,7 +1,7 @@
 {
   "name": "image-tab1",
   "title": "Image Tab1",
-  "description": "",
+  "description": "Pestañas con título, descripción e imagen asociada por cada ítem, pensadas para presentar contenido informativo en pares texto-imagen.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

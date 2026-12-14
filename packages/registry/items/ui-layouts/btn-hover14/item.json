@@ -1,7 +1,7 @@
 {
   "name": "btn-hover14",
   "title": "Button Hover14",
-  "description": "",
+  "description": "Botón de acción con flecha a la derecha que se desplaza un poco al pasar el ratón, pensado para agendar o contactar.",
   "library": "ui-layouts",
   "categories": [
     "button"

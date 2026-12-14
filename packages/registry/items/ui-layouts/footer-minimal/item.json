@@ -1,7 +1,7 @@
 {
   "name": "footer-minimal",
   "title": "Footer Minimal",
-  "description": "",
+  "description": "Pie de página sencillo con marca, breve descripción y columnas de enlaces sobre fondo blanco y bordes discretos.",
   "library": "ui-layouts",
   "categories": [
     "footer"

@@ -1,7 +1,7 @@
 {
   "name": "carousel",
   "title": "Carousel",
-  "description": "",
+  "description": "Componente de carrusel basado en Embla con contexto, botones anterior y siguiente, miniaturas y escala opcional.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

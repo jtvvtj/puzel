@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass",
   "title": "Liquid Glass",
-  "description": "",
+  "description": "Tarjeta contenedora con efecto de cristal líquido configurable en desenfoque, sombra, brillo y radio, con opción de arrastre y expansión.",
   "library": "ui-layouts",
   "categories": [
     "effect"

@@ -1,7 +1,7 @@
 {
   "name": "faq-accordion",
   "title": "Faq Accordion",
-  "description": "",
+  "description": "Acordeón de preguntas frecuentes sobre componentes de interfaz, con respuesta desplegable e imagen asociada por cada pestaña.",
   "library": "ui-layouts",
   "categories": [
     "faq",

@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-sidebar-menu",
   "title": "Liquid Glass Sidebar Menu",
-  "description": "",
+  "description": "Menú lateral de navegación con efecto de cristal líquido, arrastrable y con botones de acción sobre una imagen de fondo.",
   "library": "ui-layouts",
   "categories": [
     "effect",

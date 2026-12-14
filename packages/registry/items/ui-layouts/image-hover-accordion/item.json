@@ -1,7 +1,7 @@
 {
   "name": "image-hover-accordion",
   "title": "Image Hover Accordion",
-  "description": "",
+  "description": "Lista de imágenes con descripción y etiquetas que se expande al pasar el cursor o hacer clic sobre cada elemento.",
   "library": "ui-layouts",
   "categories": [
     "faq",

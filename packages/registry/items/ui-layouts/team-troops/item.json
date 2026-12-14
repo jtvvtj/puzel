@@ -1,7 +1,7 @@
 {
   "name": "team-troops",
   "title": "Team Troops",
-  "description": "",
+  "description": "Sección de equipo con fondo oscuro y tarjetas de miembros con foto y cargo, reutilizando los mismos datos de Team Synth.",
   "library": "ui-layouts",
   "categories": [
     "feature",

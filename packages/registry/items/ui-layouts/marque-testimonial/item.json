@@ -1,7 +1,7 @@
 {
   "name": "marque-testimonial",
   "title": "Marque Testimonial",
-  "description": "",
+  "description": "Carrusel de testimonios con nombre, cargo, empresa, avatar inicial y valoración en estrellas, en desplazamiento continuo.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

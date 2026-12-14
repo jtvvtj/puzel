@@ -1,7 +1,7 @@
 {
   "name": "button-hover-right",
   "title": "Button Hover Right",
-  "description": "",
+  "description": "Botón circular que al pasar el cursor se ensancha en una píldora y muestra su etiqueta junto a una flecha.",
   "library": "ui-layouts",
   "categories": [
     "button"

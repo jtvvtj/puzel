@@ -1,7 +1,7 @@
 {
   "name": "framer-normal-carousel",
   "title": "Framer Normal Carousel",
-  "description": "",
+  "description": "Carrusel de imágenes con títulos que muestra tarjetas de fotos y permite navegar entre ellas con animaciones.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

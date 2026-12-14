@@ -1,7 +1,7 @@
 {
   "name": "stripecard2",
   "title": "Stripecard2",
-  "description": "",
+  "description": "Tarjeta de producto con imagen a pantalla completa que se tiñe de verde al pasar el ratón y muestra un panel de información inferior.",
   "library": "ui-layouts",
   "categories": [
     "card"

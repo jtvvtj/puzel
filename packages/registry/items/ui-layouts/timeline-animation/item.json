@@ -1,7 +1,7 @@
 {
   "name": "timeline-animation",
   "title": "Timeline Animation",
-  "description": "",
+  "description": "Componente de animación de línea de tiempo que revela su contenido con desenfoque y desplazamiento según su posición en pantalla.",
   "library": "ui-layouts",
   "categories": [
     "list"

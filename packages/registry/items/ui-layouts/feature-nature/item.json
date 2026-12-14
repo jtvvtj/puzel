@@ -1,7 +1,7 @@
 {
   "name": "feature-nature",
   "title": "Feature Nature",
-  "description": "",
+  "description": "Tarjeta de característica en tonos verdes que cambia entre un estado activo oscuro y otro inactivo claro, con icono, título y descripción.",
   "library": "ui-layouts",
   "categories": [
     "feature"

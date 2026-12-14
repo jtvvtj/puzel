@@ -1,7 +1,7 @@
 {
   "name": "mousetrail",
   "title": "Mousetrail",
-  "description": "",
+  "description": "Contenedor que deja una estela de imágenes que siguen al cursor, con distancia, límite de elementos y desvanecimiento opcional.",
   "library": "ui-layouts",
   "categories": [
     "misc"

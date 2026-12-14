@@ -1,7 +1,7 @@
 {
   "name": "gallery-modal-unsplash",
   "title": "Gallery Modal Unsplash",
-  "description": "",
+  "description": "Cuadrícula de fotos en columnas con animación de aparición que abre cada imagen en un modal al hacer clic.",
   "library": "ui-layouts",
   "categories": [
     "dialog",

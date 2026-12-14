@@ -1,7 +1,7 @@
 {
   "name": "number-slider",
   "title": "Number Slider",
-  "description": "",
+  "description": "Carrusel horizontal con diapositivas de anchos variables y navegación sin bucle, construido sobre Embla Carousel.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

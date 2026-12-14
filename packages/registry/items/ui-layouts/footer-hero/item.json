@@ -1,7 +1,7 @@
 {
   "name": "footer-hero",
   "title": "Footer Hero",
-  "description": "",
+  "description": "Pie de página con una tarjeta de llamada a la acción flotante sobre una imagen y un titular que invita a iniciar un proyecto.",
   "library": "ui-layouts",
   "categories": [
     "footer"

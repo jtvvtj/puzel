@@ -1,7 +1,7 @@
 {
   "name": "btn-click-down",
   "title": "Button Click Down",
-  "description": "",
+  "description": "Botón con sombra desplazada que se hunde al presionarlo, imitando el efecto físico de un pulsador real.",
   "library": "ui-layouts",
   "categories": [
     "button"

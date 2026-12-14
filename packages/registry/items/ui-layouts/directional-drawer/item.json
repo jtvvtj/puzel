@@ -1,7 +1,7 @@
 {
   "name": "directional-drawer",
   "title": "Directional Drawer",
-  "description": "",
+  "description": "Panel deslizable que entra desde izquierda, derecha, arriba o abajo, con cierre al hacer clic fuera y estado controlable.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

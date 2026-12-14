@@ -1,7 +1,7 @@
 {
   "name": "btn-creative-top",
   "title": "Button Creative Top",
-  "description": "",
+  "description": "Píldora en la que, al pasar el cursor, el texto sube y aparece un panel verde con la misma etiqueta desde abajo.",
   "library": "ui-layouts",
   "categories": [
     "button"

@@ -1,7 +1,7 @@
 {
   "name": "vertical-progressive-carousel",
   "title": "Vertical Progressive Carousel",
-  "description": "",
+  "description": "Carrusel vertical de diapositivas con título y descripción, controlado por botones y una barra de progreso.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

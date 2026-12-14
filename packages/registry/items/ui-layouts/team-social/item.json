@@ -1,7 +1,7 @@
 {
   "name": "team-social",
   "title": "Team Social",
-  "description": "",
+  "description": "Sección de equipo con tarjetas de miembros, fotos y cargos, pensada para presentar a las personas de una empresa.",
   "library": "ui-layouts",
   "categories": [
     "feature",

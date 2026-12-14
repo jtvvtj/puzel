@@ -1,7 +1,7 @@
 {
   "name": "confirm-pass-check",
   "title": "Confirm Pass Check",
-  "description": "",
+  "description": "Campo para confirmar contraseña que mide su fortaleza con colores y muestra qué requisitos de longitud, números y símbolos cumple.",
   "library": "ui-layouts",
   "categories": [
     "input",

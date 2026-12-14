@@ -1,7 +1,7 @@
 {
   "name": "scroll-text-marquee-unidirectional",
   "title": "Scroll Text Marquee Unidirectional",
-  "description": "",
+  "description": "Dos líneas de texto en marquesina que se desplazan en direcciones opuestas de forma continua.",
   "library": "ui-layouts",
   "categories": [
     "text-animation",

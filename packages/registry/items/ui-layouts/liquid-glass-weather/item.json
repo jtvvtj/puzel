@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-weather",
   "title": "Liquid Glass Weather",
-  "description": "",
+  "description": "Tarjetas de previsión meteorológica con efecto de cristal líquido, mostrando pronóstico por horas y datos sobre una imagen.",
   "library": "ui-layouts",
   "categories": [
     "effect",

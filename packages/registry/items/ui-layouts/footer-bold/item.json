@@ -1,7 +1,7 @@
 {
   "name": "footer-bold",
   "title": "Footer Bold",
-  "description": "",
+  "description": "Pie de página con un titular grande de contacto, enlace de correo y columnas de navegación sobre fondo blanco.",
   "library": "ui-layouts",
   "categories": [
     "footer"

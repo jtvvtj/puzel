@@ -1,7 +1,7 @@
 {
   "name": "pass-strength-dotted-indicator",
   "title": "Pass Strength Dotted Indicator",
-  "description": "",
+  "description": "Indicador de fortaleza de contraseña con puntos de color que muestra los requisitos cumplidos y un texto según la puntuación.",
   "library": "ui-layouts",
   "categories": [
     "input",

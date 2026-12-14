@@ -1,7 +1,7 @@
 {
   "name": "team-magic",
   "title": "Team Magic",
-  "description": "",
+  "description": "Sección de equipo con tres miembros, sus fotos y roles, con iconos de redes sociales para presentar a las personas.",
   "library": "ui-layouts",
   "categories": [
     "feature",

@@ -1,7 +1,7 @@
 {
   "name": "accordion",
   "title": "Accordion",
-  "description": "",
+  "description": "Componente de acordeón con contexto de React que permite desplegar y plegar paneles, con opción de abrir uno o varios a la vez.",
   "library": "ui-layouts",
   "categories": [
     "faq"

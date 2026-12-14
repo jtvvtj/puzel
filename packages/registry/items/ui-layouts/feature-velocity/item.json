@@ -1,7 +1,7 @@
 {
   "name": "feature-velocity",
   "title": "Feature Velocity",
-  "description": "",
+  "description": "Cabecera oscura con textura de rejilla y un titular tipográfico grande en mayúsculas para anunciar una propuesta de distribución.",
   "library": "ui-layouts",
   "categories": [
     "feature"

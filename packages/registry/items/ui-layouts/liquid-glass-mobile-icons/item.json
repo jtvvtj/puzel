@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-mobile-icons",
   "title": "Liquid Glass Mobile Icons",
-  "description": "",
+  "description": "Cuadrícula de iconos de control al estilo móvil con efecto de cristal líquido sobre una imagen de fondo.",
   "library": "ui-layouts",
   "categories": [
     "effect",

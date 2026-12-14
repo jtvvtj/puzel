@@ -1,7 +1,7 @@
 {
   "name": "align-slider",
   "title": "Align Slider",
-  "description": "",
+  "description": "Carrusel horizontal con diapositivas de anchos responsivos alineadas al inicio, sin bucle, sobre la librería Embla.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

@@ -1,7 +1,7 @@
 {
   "name": "feature-bento",
   "title": "Feature Bento",
-  "description": "",
+  "description": "Cuadrícula tipo bento que destaca funcionalidades con una tarjeta principal grande con imagen de fondo y tarjetas secundarias.",
   "library": "ui-layouts",
   "categories": [
     "feature"

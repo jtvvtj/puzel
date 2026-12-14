@@ -1,7 +1,7 @@
 {
   "name": "chat-interface-testimonial",
   "title": "Chat Interface Testimonial",
-  "description": "",
+  "description": "Testimonio con forma de chat donde los mensajes se alternan a izquierda y derecha, con avatar, hora y reacciones con emojis.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

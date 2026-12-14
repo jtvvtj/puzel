@@ -1,7 +1,7 @@
 {
   "name": "productcard6",
   "title": "Productcard6",
-  "description": "",
+  "description": "Tarjeta de producto con efecto de capas apiladas detrás y selector de colores que cambia la imagen principal.",
   "library": "ui-layouts",
   "categories": [
     "card"

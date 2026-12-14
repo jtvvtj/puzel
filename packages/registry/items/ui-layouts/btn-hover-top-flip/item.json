@@ -1,7 +1,7 @@
 {
   "name": "btn-hover-top-flip",
   "title": "Button Hover Top Flip",
-  "description": "",
+  "description": "Botón donde, al pasar el cursor, una segunda etiqueta sube desde abajo y reemplaza a la original con un fondo azul.",
   "library": "ui-layouts",
   "categories": [
     "button"

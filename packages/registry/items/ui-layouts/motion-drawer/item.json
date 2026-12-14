@@ -1,7 +1,7 @@
 {
   "name": "motion-drawer",
   "title": "Motion Drawer",
-  "description": "",
+  "description": "Panel lateral animado y configurable con dirección, color, arrastre táctil y variantes de comportamiento del botón de apertura.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

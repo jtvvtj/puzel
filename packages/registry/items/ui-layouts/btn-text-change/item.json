@@ -1,7 +1,7 @@
 {
   "name": "btn-text-change",
   "title": "Button Text Change",
-  "description": "",
+  "description": "Botón cuyo texto se inclina y sube al pasar el cursor, dejando ver una segunda copia de la misma etiqueta.",
   "library": "ui-layouts",
   "categories": [
     "button"

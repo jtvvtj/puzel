@@ -1,7 +1,7 @@
 {
   "name": "about-sass",
   "title": "About Sass",
-  "description": "",
+  "description": "Página de producto SaaS con tres características destacadas con iconos, un bloque de historia de marca y una lista de integraciones con servicios conocidos.",
   "library": "ui-layouts",
   "categories": [
     "feature",

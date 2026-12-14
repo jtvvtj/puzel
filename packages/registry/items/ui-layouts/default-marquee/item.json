@@ -1,7 +1,7 @@
 {
   "name": "default-marquee",
   "title": "Default Marquee",
-  "description": "",
+  "description": "Franja de reseñas de usuarios con nombre, usuario y texto que se desplaza en bucle continuo a modo de marquesina.",
   "library": "ui-layouts",
   "categories": [
     "carousel",

@@ -1,7 +1,7 @@
 {
   "name": "creative-hover-card",
   "title": "Creative Hover Card",
-  "description": "",
+  "description": "Tres tarjetas oscuras con degradado que cambian de color al pasar el cursor y muestran un rótulo y estadísticas.",
   "library": "ui-layouts",
   "categories": [
     "card"

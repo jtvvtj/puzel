@@ -1,7 +1,7 @@
 {
   "name": "register-tab",
   "title": "Register Tab",
-  "description": "",
+  "description": "Pestañas de login y registro con un formulario de inicio de sesión dentro de un contenedor centrado.",
   "library": "ui-layouts",
   "categories": [
     "tabs"

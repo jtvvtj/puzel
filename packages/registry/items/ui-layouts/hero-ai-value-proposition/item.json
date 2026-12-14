@@ -1,7 +1,7 @@
 {
   "name": "hero-ai-value-proposition",
   "title": "Hero Ai Value Proposition",
-  "description": "",
+  "description": "Sección hero de página de inicio con cabecera, titular y animaciones de entrada sobre fondo claro para presentar una propuesta de valor.",
   "library": "ui-layouts",
   "categories": [
     "hero"

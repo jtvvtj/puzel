@@ -1,7 +1,7 @@
 {
   "name": "video-blur-vignette",
   "title": "Video Blur Vignette",
-  "description": "",
+  "description": "Video en bucle silenciado con un marco difuminado en los bordes que aporta un efecto de viñeta suave.",
   "library": "ui-layouts",
   "categories": [
     "effect",

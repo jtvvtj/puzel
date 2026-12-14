@@ -1,7 +1,7 @@
 {
   "name": "dialog",
   "title": "Dialog",
-  "description": "",
+  "description": "Componente base de modal con contexto propio, control de apertura, bloqueo del scroll del fondo y animaciones de entrada y salida.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

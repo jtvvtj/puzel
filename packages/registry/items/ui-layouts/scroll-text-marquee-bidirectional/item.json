@@ -1,7 +1,7 @@
 {
   "name": "scroll-text-marquee-bidirectional",
   "title": "Scroll Text Marquee Bidirectional",
-  "description": "",
+  "description": "Texto en bucle horizontal que se acelera o invierte según la velocidad del scroll de la página.",
   "library": "ui-layouts",
   "categories": [
     "text-animation",

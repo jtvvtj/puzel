@@ -1,7 +1,7 @@
 {
   "name": "liquid-gradient-components",
   "title": "Liquid Gradient Components",
-  "description": "",
+  "description": "Tarjeta con fondo de degradado líquido animado que enlaza a GitHub, con colores configurables mediante una paleta.",
   "library": "ui-layouts",
   "categories": [
     "background"

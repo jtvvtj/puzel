@@ -1,7 +1,7 @@
 {
   "name": "team-modern",
   "title": "Team Modern",
-  "description": "",
+  "description": "Sección de equipo con línea de tiempo animada que muestra a cada miembro con su foto, cargo y una curiosidad opcional.",
   "library": "ui-layouts",
   "categories": [
     "feature",

@@ -1,7 +1,7 @@
 {
   "name": "button-active",
   "title": "Button Active",
-  "description": "",
+  "description": "Botón con sombra desplazada que se resetea al pasar el cursor y se hunde al pulsarlo, con modo oscuro compatible.",
   "library": "ui-layouts",
   "categories": [
     "button"

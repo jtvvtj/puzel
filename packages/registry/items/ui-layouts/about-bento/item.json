@@ -1,7 +1,7 @@
 {
   "name": "about-bento",
   "title": "About Bento",
-  "description": "",
+  "description": "Sección con cuadrícula tipo bento que muestra estadísticas e impacto con tarjetas de distintos tamaños.",
   "library": "ui-layouts",
   "categories": [
     "feature",

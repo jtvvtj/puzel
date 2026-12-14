@@ -1,7 +1,7 @@
 {
   "name": "magnified-doc",
   "title": "Magnified Doc",
-  "description": "",
+  "description": "Tooltip con estilo de tarjeta translúcida y animaciones de entrada y salida, pensado para mostrar información contextual al pasar el cursor.",
   "library": "ui-layouts",
   "categories": [
     "misc"

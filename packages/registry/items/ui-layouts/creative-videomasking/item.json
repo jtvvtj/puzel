@@ -1,7 +1,7 @@
 {
   "name": "creative-videomasking",
   "title": "Creative Videomasking",
-  "description": "",
+  "description": "Sección con máscara SVG en CSS que recorta un video dentro de una forma personalizada, con la misma técnica que la máscara de imagen.",
   "library": "ui-layouts",
   "categories": [
     "effect",

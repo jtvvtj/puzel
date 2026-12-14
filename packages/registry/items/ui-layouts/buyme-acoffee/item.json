@@ -1,7 +1,7 @@
 {
   "name": "buyme-acoffee",
   "title": "Buyme Acoffee",
-  "description": "",
+  "description": "Tarjeta con animación decorativa en SVG que enlaza a una página para invitar a donar un café al autor.",
   "library": "ui-layouts",
   "categories": [
     "misc"

@@ -1,7 +1,7 @@
 {
   "name": "team-clippath",
   "title": "Team Clippath",
-  "description": "",
+  "description": "Galería de miembros del equipo con fotos recortadas en formas personalizadas mediante clip-path y datos de cargo y etiquetas.",
   "library": "ui-layouts",
   "categories": [
     "feature",

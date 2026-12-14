@@ -1,7 +1,7 @@
 {
   "name": "message-scroller",
   "title": "Message Scroller",
-  "description": "",
+  "description": "Contenedor de scroll para listas de mensajes, con viewport y utilidades para detectar desplazamiento y visibilidad.",
   "library": "shadcn",
   "categories": [
     "misc"

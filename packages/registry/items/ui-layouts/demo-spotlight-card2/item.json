@@ -1,7 +1,7 @@
 {
   "name": "demo-spotlight-card2",
   "title": "Demo Spotlight Card2",
-  "description": "",
+  "description": "Tarjeta con un foco de luz radial que sigue el cursor sobre el área, iluminando el contenido al pasar el ratón por encima.",
   "library": "ui-layouts",
   "categories": [
     "card",

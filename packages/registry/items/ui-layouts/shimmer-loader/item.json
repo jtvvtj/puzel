@@ -1,7 +1,7 @@
 {
   "name": "shimmer-loader",
   "title": "Shimmer Loader",
-  "description": "",
+  "description": "Indicador de carga con un brillo que recorre una barra mediante un degradado calculado en canvas.",
   "library": "ui-layouts",
   "categories": [
     "loader",

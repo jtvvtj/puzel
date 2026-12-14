@@ -1,7 +1,7 @@
 {
   "name": "about-creative",
   "title": "About Creative",
-  "description": "",
+  "description": "Sección de presentación que muestra cuatro bloques numerados sobre quiénes somos, qué hacemos, cómo ayudamos y qué resultados buscamos.",
   "library": "ui-layouts",
   "categories": [
     "feature",

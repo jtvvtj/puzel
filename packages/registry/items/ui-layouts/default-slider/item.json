@@ -1,7 +1,7 @@
 {
   "name": "default-slider",
   "title": "Default Slider",
-  "description": "",
+  "description": "Carrusel de imágenes con botones de anterior y siguiente y puntos indicadores, construido sobre Embla para navegar entre diapositivas.",
   "library": "ui-layouts",
   "categories": [
     "carousel"

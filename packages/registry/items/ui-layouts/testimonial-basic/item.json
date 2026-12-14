@@ -1,7 +1,7 @@
 {
   "name": "testimonial-basic",
   "title": "Testimonial Basic",
-  "description": "",
+  "description": "Lista de testimonios con foto, cargo, cita, valoración en estrellas y miniatura de vídeo para mostrar opiniones de clientes.",
   "library": "ui-layouts",
   "categories": [
     "testimonial"

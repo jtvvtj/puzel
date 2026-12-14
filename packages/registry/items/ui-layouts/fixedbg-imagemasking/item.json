@@ -1,7 +1,7 @@
 {
   "name": "fixedbg-imagemasking",
   "title": "Fixedbg Imagemasking",
-  "description": "",
+  "description": "Bloque con imagen de fondo fija recortada mediante una máscara SVG, útil para dar forma creativa a una foto dentro de una sección.",
   "library": "ui-layouts",
   "categories": [
     "effect",

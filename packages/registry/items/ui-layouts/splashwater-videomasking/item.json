@@ -1,7 +1,7 @@
 {
   "name": "splashwater-videomasking",
   "title": "Splashwater Videomasking",
-  "description": "",
+  "description": "Vídeo en bucle sin audio recortado con máscara SVG de salpicadura, como elemento visual decorativo dentro de una sección.",
   "library": "ui-layouts",
   "categories": [
     "effect",

@@ -1,7 +1,7 @@
 {
   "name": "customer-experience",
   "title": "Customer Experience",
-  "description": "",
+  "description": "Lista de tarjetas fotográficas con etiqueta, título y descripción para presentar categorías visuales como ciudad o naturaleza.",
   "library": "ui-layouts",
   "categories": [
     "feature",

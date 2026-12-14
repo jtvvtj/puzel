@@ -1,7 +1,7 @@
 {
   "name": "team-expert",
   "title": "Team Expert",
-  "description": "",
+  "description": "Sección de equipo para expertos con nombre, foto y descripción breve de su especialidad, pensada para perfiles de autoridad.",
   "library": "ui-layouts",
   "categories": [
     "feature",

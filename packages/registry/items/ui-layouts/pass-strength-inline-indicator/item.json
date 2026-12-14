@@ -1,7 +1,7 @@
 {
   "name": "pass-strength-inline-indicator",
   "title": "Pass Strength Inline Indicator",
-  "description": "",
+  "description": "Indicador de fortaleza de contraseña que colorea el borde del campo según el nivel y lista los requisitos cumplidos.",
   "library": "ui-layouts",
   "categories": [
     "input",

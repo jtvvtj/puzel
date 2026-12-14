@@ -1,7 +1,7 @@
 {
   "name": "r3f-blob",
   "title": "R3f Blob",
-  "description": "",
+  "description": "Esfera deformada con ruido procedural animado en Three.js mediante React Three Fiber, útil como fondo o elemento visual 3D.",
   "library": "ui-layouts",
   "categories": [
     "misc"

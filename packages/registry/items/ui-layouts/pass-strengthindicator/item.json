@@ -1,7 +1,7 @@
 {
   "name": "pass-strengthindicator",
   "title": "Pass Strengthindicator",
-  "description": "",
+  "description": "Medidor de fortaleza de contraseña en barra de colores que evalúa requisitos de longitud, números, mayúsculas y símbolos.",
   "library": "ui-layouts",
   "categories": [
     "input",

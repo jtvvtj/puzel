@@ -1,7 +1,7 @@
 {
   "name": "right-motion-drawer",
   "title": "Right Motion Drawer",
-  "description": "",
+  "description": "Panel lateral derecho animado que se despliega con un menú de enlaces, con ancho configurable.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

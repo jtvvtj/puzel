@@ -1,7 +1,7 @@
 {
   "name": "btn-hover-multiple",
   "title": "Button Hover Multiple",
-  "description": "",
+  "description": "Botón con varias capas de sombra apiladas que se desplazan al pasar el cursor, creando un efecto de profundidad.",
   "library": "ui-layouts",
   "categories": [
     "button"

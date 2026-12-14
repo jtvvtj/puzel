@@ -1,7 +1,7 @@
 {
   "name": "scroll-text-marquee",
   "title": "Scroll Text Marquee",
-  "description": "",
+  "description": "Marquesina de texto cuyo desplazamiento responde al scroll y a una velocidad base configurable.",
   "library": "ui-layouts",
   "categories": [
     "text-animation",

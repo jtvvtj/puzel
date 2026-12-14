@@ -1,7 +1,7 @@
 {
   "name": "img-ripple-effect",
   "title": "Img Ripple Effect",
-  "description": "",
+  "description": "Escena con efecto de ondas sobre imágenes, cargada de forma diferida y con un indicador de carga mientras se inicializa.",
   "library": "ui-layouts",
   "categories": [
     "media",

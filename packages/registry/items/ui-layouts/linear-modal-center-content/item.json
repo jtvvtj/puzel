@@ -1,7 +1,7 @@
 {
   "name": "linear-modal-center-content",
   "title": "Linear Modal Center Content",
-  "description": "",
+  "description": "Modal centrado con transición fluida que muestra título, descripción e imagen de cada elemento de una galería.",
   "library": "ui-layouts",
   "categories": [
     "dialog"

@@ -1,7 +1,7 @@
 {
   "name": "spotlight-card2",
   "title": "Spotlight Card2",
-  "description": "",
+  "description": "Tarjeta oscura con luz que sigue al cursor, que muestra una imagen, un título y un texto breve centrado para presentar una función.",
   "library": "ui-layouts",
   "categories": [
     "card",

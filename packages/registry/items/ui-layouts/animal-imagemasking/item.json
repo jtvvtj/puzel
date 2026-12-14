@@ -1,7 +1,7 @@
 {
   "name": "animal-imagemasking",
   "title": "Animal Imagemasking",
-  "description": "",
+  "description": "Galería de dos imágenes recortadas con máscaras SVG en forma de animal, usando la propiedad CSS mask-image.",
   "library": "ui-layouts",
   "categories": [
     "effect",

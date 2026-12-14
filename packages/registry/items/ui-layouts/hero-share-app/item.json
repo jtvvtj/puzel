@@ -1,7 +1,7 @@
 {
   "name": "hero-share-app",
   "title": "Hero Share App",
-  "description": "",
+  "description": "Sección hero para presentar una app, con menú lateral desplegable en móvil y animaciones de entrada.",
   "library": "ui-layouts",
   "categories": [
     "hero"

@@ -1,7 +1,7 @@
 {
   "name": "stats-bento",
   "title": "Stats Bento",
-  "description": "",
+  "description": "Cuadrícula asimétrica tipo bento con una estadística principal grande y varias tarjetas secundarias, para resaltar métricas en un panel.",
   "library": "ui-layouts",
   "categories": [
     "dashboard",

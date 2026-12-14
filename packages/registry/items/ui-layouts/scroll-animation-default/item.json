@@ -1,7 +1,7 @@
 {
   "name": "scroll-animation-default",
   "title": "Scroll Animation Default",
-  "description": "",
+  "description": "Galería de imágenes que aparece con animación al entrar en el viewport mientras se hace scroll.",
   "library": "ui-layouts",
   "categories": [
     "scroll"

@@ -1,7 +1,7 @@
 {
   "name": "about-agency",
   "title": "About Agency",
-  "description": "",
+  "description": "Sección de presentación de una agencia con título grande y texto que aparece con animaciones suaves.",
   "library": "ui-layouts",
   "categories": [
     "feature",

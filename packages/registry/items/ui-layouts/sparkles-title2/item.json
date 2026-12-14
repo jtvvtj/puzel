@@ -1,7 +1,7 @@
 {
   "name": "sparkles-title2",
   "title": "Sparkles Title2",
-  "description": "",
+  "description": "Cabecera con cuadrícula de fondo y un cuadrado blanco destacado sobre ella, útil para encabezar una sección con un icono o logotipo.",
   "library": "ui-layouts",
   "categories": [
     "misc"

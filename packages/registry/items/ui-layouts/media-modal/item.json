@@ -1,7 +1,7 @@
 {
   "name": "media-modal",
   "title": "Media Modal",
-  "description": "",
+  "description": "Modal de diálogo que muestra una imagen o un video en pantalla completa, con bloqueo del scroll y cierre con la tecla Escape.",
   "library": "ui-layouts",
   "categories": [
     "dialog",

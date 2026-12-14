@@ -1,7 +1,7 @@
 {
   "name": "gallery-modal-accordion",
   "title": "Gallery Modal Accordion",
-  "description": "",
+  "description": "Galería de imágenes con descripción y etiquetas que abre cada elemento en un modal con acordeón expandible.",
   "library": "ui-layouts",
   "categories": [
     "dialog",

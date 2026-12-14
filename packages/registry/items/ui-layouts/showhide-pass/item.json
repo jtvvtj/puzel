@@ -1,7 +1,7 @@
 {
   "name": "showhide-pass",
   "title": "Showhide Pass",
-  "description": "",
+  "description": "Campo de contraseña con un icono para mostrar u ocultar el texto introducido.",
   "library": "ui-layouts",
   "categories": [
     "input",

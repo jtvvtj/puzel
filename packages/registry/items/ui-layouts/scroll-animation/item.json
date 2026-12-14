@@ -1,7 +1,7 @@
 {
   "name": "scroll-animation",
   "title": "Scroll Animation",
-  "description": "",
+  "description": "Contenedor reutilizable que anima su contenido con desenfoque y desplazamiento al entrar en el viewport.",
   "library": "ui-layouts",
   "categories": [
     "scroll"

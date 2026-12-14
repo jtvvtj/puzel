@@ -1,7 +1,7 @@
 {
   "name": "feature-service",
   "title": "Feature Service",
-  "description": "",
+  "description": "Sección de servicios con etiqueta, título y texto introductorio, acompañada de una lista de servicios con iconos y enlaces de acción.",
   "library": "ui-layouts",
   "categories": [
     "feature"
