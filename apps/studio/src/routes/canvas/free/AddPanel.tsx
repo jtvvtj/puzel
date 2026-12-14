@@ -75,9 +75,9 @@ export function AddPanel({ onAdd, onAddItem }: { onAdd: (k: AddKind) => void; on
               }}
               onClick={() => onAddItem(i.id)}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onAddItem(i.id))}
-              aria-label={`Agregar ${i.title}`}
               className="cursor-grab rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:cursor-grabbing"
             >
+              <span className="sr-only">Agregar </span>
               <BookBlockCard item={i} libTitle={librariesById.get(i.library)?.title ?? i.library} />
             </div>
           ))}

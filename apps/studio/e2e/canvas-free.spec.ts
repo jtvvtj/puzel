@@ -24,9 +24,12 @@ test('canvas libre: armar, ordenar y convertir en página', async ({ page }) => 
   // mover el botón con el mouse
   const btn = page.locator('[data-el][data-type="button"]')
   const before = await btn.boundingBox()
-  await btn.hover()
+  // se arrastra desde el centro del botón (donde lo toma hover) 80 px a la derecha y 60 hacia arriba
+  const cx = before!.x + before!.width / 2
+  const cy = before!.y + before!.height / 2
+  await page.mouse.move(cx, cy)
   await page.mouse.down()
-  await page.mouse.move(before!.x + 80, before!.y - 60, { steps: 6 })
+  await page.mouse.move(cx + 80, cy - 60, { steps: 6 })
   await page.mouse.up()
   expect((await btn.boundingBox())!.x).toBeGreaterThan(before!.x + 40)
 
@@ -43,7 +46,7 @@ test('canvas libre: armar, ordenar y convertir en página', async ({ page }) => 
 
   await page.getByRole('button', { name: /Código/ }).first().click()
   const code = page.locator('dialog[open]')
-  await expect(code).toContainText('"fontSize":"48px"')
+  await expect(code).toContainText('fontSize: "48px"')
   await expect(code).toContainText('data:image/webp')
   await page.keyboard.press('Escape')
 

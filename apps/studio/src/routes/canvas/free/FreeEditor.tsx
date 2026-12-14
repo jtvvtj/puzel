@@ -19,7 +19,7 @@ import { boxesOf } from './convert'
 import { useFreeHistory } from './history'
 import { fileToImage, fitSize } from './image'
 import { Inspector, type AlignOp } from './Inspector'
-import { DEFAULTS, DEVICES, TEXT_PRESETS, contentBottom, newId, type FreeDevice, type FreeDoc, type FreeEl } from './model'
+import { DEFAULTS, DEVICES, TEXT_PRESETS, contentBottom, freeSpot, newId, type FreeDevice, type FreeDoc, type FreeEl } from './model'
 import { FreeStage } from './Stage'
 
 type Props = {
@@ -62,9 +62,10 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
   }, [W, scale])
 
   const place = useCallback(
-    (els: FreeEl[]) => {
+    (els: FreeEl[], avoid = true) => {
       commit((d) => {
-        const n = { ...d, elements: [...d.elements, ...els] }
+        const add = avoid ? els.map((e) => freeSpot(e, d.elements)) : els
+        const n = { ...d, elements: [...d.elements, ...add] }
         return { ...n, height: Math.max(n.height, contentBottom(n)) }
       })
       setSel(els.map((e) => e.id))
@@ -86,7 +87,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
       const w = fill ? W : Math.min(560, W - 32)
       const hh = Math.min(900, item.preview?.height ?? 320)
       const props = Object.fromEntries(Object.entries(itemDefaultProps(item)).filter(([, v]) => ['string', 'number', 'boolean'].includes(typeof v)))
-      place([{ id: newId('comp'), type: 'component', ...centered(w, hh, at), ...(fill && { x: 0 }), props: { item: id, props } }])
+      place([{ id: newId('comp'), type: 'component', ...centered(w, hh, at), ...(fill && { x: 0 }), props: { item: id, props } }], !at)
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [W, place, viewCenter],
@@ -102,7 +103,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
             continue
           }
           const s = fitSize(img.w, img.h, Math.min(W - 32, 720))
-          place([{ id: newId('image'), type: 'image', ...centered(s.w, s.h, at), props: { ...DEFAULTS.image.props, src: img.src, alt: f.name.replace(/\.\w+$/, '') } }])
+          place([{ id: newId('image'), type: 'image', ...centered(s.w, s.h, at), props: { ...DEFAULTS.image.props, src: img.src, alt: f.name.replace(/\.\w+$/, '') } }], !at)
         } catch (e) {
           toast(`No se pudo agregar «${f.name}»: ${(e as Error).message}`)
         }
@@ -141,7 +142,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
   }, [sel, commit])
   const duplicate = useCallback(() => {
     const copies = doc.elements.filter((e) => sel.includes(e.id)).map((e) => ({ ...e, id: newId(e.type), x: e.x + 24, y: e.y + 24, props: { ...e.props } }))
-    if (copies.length) place(copies)
+    if (copies.length) place(copies, false)
   }, [doc.elements, sel, place])
   const reorder = (front: boolean) =>
     commit((d) => {
