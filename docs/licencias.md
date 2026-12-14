@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `permissive` | MIT, ISC, Apache-2.0, BSD | Sí, con su LICENSE | Sí; el proyecto exportado incluye `THIRD_PARTY_NOTICES.md` |
 | `attribution` | CC BY 4.0 y similares | Sí, con crédito | Sí, manteniendo el crédito visible |
-| `restricted` | MIT + Commons Clause, licencias propias («no redistribuir») | Solo en este repo **privado** | No: el canvas advierte y marca esos componentes como «uso privado» |
+| `restricted` | MIT + Commons Clause, licencias propias («no redistribuir») | No: el repo lleva solo sus fichas (`distribution: download`) y cada usuario baja el código desde el autor | Uso dentro de la app del usuario, sí; redistribuir su código, no: el canvas advierte y Puzel lo anota en `CREDITS.md` |
 
 Nunca se vendoriza contenido Pro/pago ni repos **sin licencia** (sin licencia = todos los derechos reservados). Esas
 fuentes aparecen solo como link en `/resources`, marcadas como excluidas.
@@ -19,7 +19,24 @@ fuentes aparecen solo como link en `/resources`, marcadas como excluidas.
 - Cada `item.json` declara `source.license` y `source.licenseKind`; si difiere de la librería, se lista aparte en
   `THIRD_PARTY_NOTICES.md`.
 - El Studio muestra un badge de licencia en cada tarjeta y en la ficha (`LicenseBadge`), y el filtro «Licencia» del libro.
-- **Este repo es privado y no debe publicarse** mientras incluya librerías `restricted`.
+- **El repo actual es privado y no debe publicarse tal cual:** su historial de git tiene vendorizado el código de las
+  librerías `restricted`. La versión de código abierto sale en un repo nuevo y limpio, solo con sus fichas.
+
+## Librerías descargables (`distribution: download`)
+
+Para las librerías `restricted` (React Bits, Animate UI, Aceternity) la diferencia clave es **usar** contra
+**redistribuir**: sus licencias permiten usarlas dentro de una app, un sitio o un producto, pero no republicar su
+código como colección. Por eso:
+
+- El repo lleva solo la **ficha** de cada pieza: `item.json` con descripción propia, props, categorías y enlace. Sin
+  código. `validate` la acepta como `remote` y el libro la oculta hasta descargarla.
+- Cada usuario la descarga en su máquina desde la **fuente oficial del autor**: `pnpm registry:fetch <librería>` o el
+  botón «Descargar librería» del Studio (libro y Recursos), que además genera las miniaturas localmente.
+- La versión queda fijada: la primera descarga graba el sha256 de cada respuesta en `items/<librería>/fetch-lock.json`
+  y las siguientes avisan si el autor la cambió.
+- Puzel no las agrega con `add` hasta que estén descargadas, y al agregarlas escribe la cabecera `Origen:` en cada
+  archivo y su entrada en `CREDITS.md` del proyecto, con el aviso de que se pueden usar pero no redistribuir.
+- Nada Pro ni de pago, nunca.
 
 ## Avisos de terceros
 
