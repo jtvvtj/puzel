@@ -71,6 +71,19 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     async ({ ids, dir, dryRun }) => text(await pz.addText(ids, dirOf(dir), { write: !dryRun })),
   )
   server.registerTool(
+    'puzel_fit',
+    {
+      title: 'Encajar (compilar)',
+      description: TOOL_DOCS.fit,
+      inputSchema: { dir: dirArg },
+    },
+    async ({ dir }) => {
+      const { fit, formatFit } = await import('./fit')
+      // dentro de una sesión el modelo que arregla es el del propio agente: aquí solo el escalón 0 (reglas, 0 tokens)
+      return text(formatFit(fit(dirOf(dir), { maxLevel: 0 })))
+    },
+  )
+  server.registerTool(
     'puzel_base',
     { title: 'Bases para partir', description: TOOL_DOCS.base, inputSchema: { request: z.string(), dir: dirArg, limit: z.number().int().min(1).max(8).optional() } },
     async ({ request, dir, limit }) => text(pz.baseText(request, dirOf(dir), limit)),

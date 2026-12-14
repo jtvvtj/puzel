@@ -22,6 +22,32 @@ Cada respuesta se limita a ~1,5 k tokens. Las piezas con licencia restringida se
 
 `puzel credits [--dir d] [--print]` regenera `CREDITS.md` desde `puzel.json` (piezas instaladas y fecha de cada una).
 
+## Abrir tu agente con Puzel
+
+Puzel no trae modelo propio: usa el agente que ya tienes.
+
+```bash
+puzel                       # detecta Claude Code, OpenCode o Codex, te deja elegir y lo abre ya conectado
+puzel open opencode         # o directo con uno; la elección queda en puzel.json
+```
+
+Prepara el proyecto sin pisar tu configuración: agrega la entrada «puzel» a `.mcp.json` (Claude Code) u
+`opencode.json`, escribe el agente `puzel` si falta y, para Codex, una sección marcada en `AGENTS.md` (el servidor MCP
+se le pasa por `-c`, sin tocar `~/.codex/config.toml`).
+
+## Encajar: `puzel fit`
+
+Las piezas casi nunca calzan al 100 %. `puzel fit` las deja compilando gastando lo mínimo:
+
+1. **Reglas fijas (0 tokens):** typecheck del proyecto, imports `@/` → relativos si no hay alias, paquetes que faltan.
+2. **Modelo barato:** tu agente en modo no interactivo recibe solo el archivo, las líneas con error y el mensaje.
+3. **Modelo fuerte:** solo si el barato no lo dejó compilando.
+
+Después de cada escalón vuelve a correr el typecheck: decide el compilador, no el modelo. Los modelos se eligen en
+`puzel.json` (`"models": { "cheap": "…", "strong": "…" }`); por defecto, Claude Code usa haiku → sonnet y OpenCode
+un modelo gratuito de su catálogo. Dentro de una sesión, la herramienta MCP `puzel_fit` hace solo el escalón 0 y deja
+el resto al propio agente.
+
 ## Usarlo en cualquier cliente
 
 ```bash

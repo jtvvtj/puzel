@@ -67,7 +67,7 @@ function freeGb(): number {
 /** Argumentos de `claude -p` para una corrida. */
 export function claudeArgs(task: Task, mode: Mode, model: string, mcpConfig: string, bare: boolean): string[] {
   const tools = ['Bash', 'Read', 'Write', 'Edit', 'MultiEdit', 'Glob', 'Grep', 'TodoWrite']
-  if (mode === 'puzel') tools.push('mcp__puzel__puzel_scan', 'mcp__puzel__puzel_plan', 'mcp__puzel__puzel_find', 'mcp__puzel__puzel_show', 'mcp__puzel__puzel_add', 'mcp__puzel__puzel_base')
+  if (mode === 'puzel') tools.push('mcp__puzel__puzel_scan', 'mcp__puzel__puzel_plan', 'mcp__puzel__puzel_find', 'mcp__puzel__puzel_show', 'mcp__puzel__puzel_add', 'mcp__puzel__puzel_fit', 'mcp__puzel__puzel_base')
   return [
     '-p',
     task.prompt,
