@@ -122,6 +122,16 @@ export function fitPrompt(dir: string, file: string, errors: TsError[]): string 
   ].join('\n')
 }
 
+/** Ruta relativa simple, dentro del proyecto y existente (sin `..`, absolutas ni caracteres de las reglas de permisos). */
+export function safeFile(dir: string, file: string): boolean {
+  if (!/^[\w./@-]+$/.test(file) || file.startsWith('/') || file.split('/').includes('..')) return false
+  try {
+    return existsSync(safeTarget(dir, file))
+  } catch {
+    return false
+  }
+}
+
 /** Nombre de modelo aceptable (viene de puzel.json, que es del proyecto): sin espacios ni opciones disfrazadas. */
 export const validModel = (m?: string) => (m && /^[A-Za-z0-9][\w.:/@-]{0,80}$/.test(m) ? m : undefined)
 
@@ -182,7 +192,11 @@ export function fit(dirIn: string, o: FitOptions = {}): FitResult {
     const byFile = new Map<string, TsError[]>()
     for (const e of fixable(errors)) byFile.set(e.file, [...(byFile.get(e.file) ?? []), e])
     for (const [file, es] of byFile) {
-      if (!existsSync(join(dir, file))) continue
+      // la ruta viene del compilador y termina en un permiso de edición: solo rutas simples dentro del proyecto
+      if (!safeFile(dir, file)) {
+        did.push(`${file}: ruta fuera del proyecto o con caracteres no permitidos; no se le pasa al modelo`)
+        continue
+      }
       const ok = run(agent, dir, fitPrompt(dir, file, es), model, file)
       did.push(`${file}: ${es.length} error(es) → ${agent}${model ? ` (${model})` : ''}${ok ? '' : ' (falló)'}`)
     }

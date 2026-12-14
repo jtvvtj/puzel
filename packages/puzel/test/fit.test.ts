@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { agentFixArgs, agentFixEnv, fit, fitPrompt, parseTsc, type TsError } from '../src/fit'
+import { agentFixArgs, agentFixEnv, fit, safeFile, fitPrompt, parseTsc, type TsError } from '../src/fit'
 import { launchArgs, prepareProject } from '../src/open'
 
 const dirs: string[] = []
@@ -59,6 +59,14 @@ describe('fit', () => {
     expect(r.steps.map((s) => s.level)).toEqual([0, 1, 2])
   })
 
+  it('solo rutas simples dentro del proyecto llegan al permiso de edición', () => {
+    const d = project({ 'src/a.tsx': 'x' })
+    expect(safeFile(d, 'src/a.tsx')).toBe(true)
+    expect(safeFile(d, '../x.ts')).toBe(false)
+    expect(safeFile(d, '/etc/passwd')).toBe(false)
+    expect(safeFile(d, 'src/a.tsx),Bash(*')).toBe(false)
+    expect(safeFile(d, 'src/no-existe.ts')).toBe(false)
+  })
   it('sin agente se queda en el escalón 0', () => {
     const d = project({ 'src/a.tsx': 'x' })
     const r = fit(d, { typecheck: () => [err('src/a.tsx', 1, 'TS2304', "Cannot find name 'x'.")], runAgent: () => true })
