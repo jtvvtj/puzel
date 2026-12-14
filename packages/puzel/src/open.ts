@@ -123,7 +123,7 @@ export function launchArgs(agent: AgentName, dir: string, mcpCommand: string[], 
 /** Abre el agente heredando la terminal. Resuelve con su código de salida. */
 export function launch(agent: AgentName, dir: string, mcpCommand: string[], model?: string): Promise<number> {
   return new Promise((res, rej) => {
-    const child = spawn(agent, launchArgs(agent, dir, mcpCommand, model), { cwd: dir, stdio: 'inherit' })
+    const child = spawn(agent, launchArgs(agent, dir, mcpCommand, model), { cwd: dir, env: { ...process.env, PWD: dir }, stdio: 'inherit' })
     child.on('error', rej)
     child.on('exit', (code) => res(code ?? 0))
   })

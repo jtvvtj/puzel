@@ -67,12 +67,13 @@ describe('fit', () => {
   })
 
   it('argumentos no interactivos por agente', () => {
-    expect(agentFixArgs('claude', 'p', 'haiku')).toEqual(['-p', 'p', '--allowedTools', 'Read,Edit', '--disallowedTools', 'Bash,WebFetch,WebSearch', '--permission-mode', 'acceptEdits', '--model', 'haiku'])
+    expect(agentFixArgs('claude', 'p', 'haiku', 'src/a.tsx')).toEqual(['-p', 'p', '--setting-sources', 'user', '--strict-mcp-config', '--mcp-config', '{"mcpServers":{}}', '--allowedTools', 'Read,Edit(./src/a.tsx)', '--disallowedTools', 'Bash,WebFetch,WebSearch', '--model', 'haiku'])
     expect(agentFixArgs('opencode', 'p', 'a/b')).toEqual(['run', '-m', 'a/b', 'p'])
     expect(agentFixArgs('codex', 'p')).toEqual(['exec', '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '-c', 'sandbox_workspace_write.network_access=false', 'p'])
     // un modelo de puzel.json con opciones disfrazadas no pasa
     expect(agentFixArgs('claude', 'p', '--dangerously-skip-permissions')).not.toContain('--dangerously-skip-permissions')
     expect(JSON.parse(agentFixEnv('opencode').OPENCODE_CONFIG_CONTENT!).permission.bash).toBe('deny')
+    expect(agentFixEnv('opencode').OPENCODE_DISABLE_PROJECT_CONFIG).toBe('1')
   })
 })
 
