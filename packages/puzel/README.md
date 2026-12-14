@@ -15,10 +15,12 @@ el modelo del cliente que lo use.
 | `plan` | Descompone el pedido en ranuras (navbar, hero, precios, tabla…), propone una pieza compatible por ranura, alternativas y un kit coherente; si el proyecto es nuevo, bases del catálogo. |
 | `find` | Búsqueda (español/inglés) con encaje: runtime, dependencias que faltan, licencia. Una pieza por grupo de casi-iguales. |
 | `show` | Ficha de una pieza (props, dependencias, uso). Sin código. |
-| `add` | Copia piezas y sus dependencias al proyecto sin pisar nada; devuelve comando de instalación, CSS y uso. |
+| `add` | Copia piezas y sus dependencias al proyecto sin pisar nada; devuelve comando de instalación, CSS y uso. Cada archivo lleva una cabecera `Origen:` (autor, licencia, enlace) y `CREDITS.md` acumula los créditos. |
 | `base` | Apps/plantillas del catálogo para partir de cero. |
 
 Cada respuesta se limita a ~1,5 k tokens. Las piezas con licencia restringida se excluyen por defecto.
+
+`puzel credits [--dir d] [--print]` regenera `CREDITS.md` desde `puzel.json` (piezas instaladas y fecha de cada una).
 
 ## Usarlo en cualquier cliente
 

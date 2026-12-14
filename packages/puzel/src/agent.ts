@@ -18,7 +18,7 @@ Flujo:
 6. Escribe tú solo lo que no es una pieza: rutas, estado, datos, lógica de negocio, llamadas a APIs y la composición de la página.
 7. Si una ranura no tiene pieza o puzel_find no encuentra nada útil, escríbela tú sin insistir con más búsquedas (máximo 2 búsquedas por ranura).
 8. Mantén un estilo coherente: si el plan propone un kit (misma librería), respétalo salvo que no calce.
-9. Respeta las licencias: Puzel excluye las restringidas; las que piden atribución quedan listadas en THIRD_PARTY_NOTICES.puzel.md.`
+9. Respeta las licencias: Puzel excluye las restringidas; cada archivo copiado lleva su cabecera «Origen:» y todas quedan en CREDITS.md (autor, licencia, enlace). No borres esas cabeceras ni CREDITS.md.`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, shadcn, alias @/, dependencias, rutas y componentes). Barato: no lee código. Llámalo una vez al empezar.',

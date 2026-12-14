@@ -9,6 +9,7 @@ import { codeOnlyFiles, exportProject, type ManifestLike, type ManifestEntry } f
 import { VIEW_PROP } from '@tgh/exporter/registry-node'
 import { REGISTRY_DIR, TGH_ROOT } from './paths'
 import { usageSnippet } from './build'
+import { CREDITS_FILE, LEGACY_NOTICES_FILE, creditsMd, pieceOfPath, withOrigin } from './credits'
 import type { Fingerprint } from './types'
 
 export interface AddOptions {
@@ -96,7 +97,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
 
   // piezas ya instaladas con Puzel antes: se incluyen para regenerar los avisos de licencia completos
   const manifestPath = join(fp.dir, MANIFEST_FILE)
-  const prev = (JSON.parse(readOr(manifestPath) ?? '{"pieces":[]}') as { pieces: string[] }).pieces
+  const saved = JSON.parse(readOr(manifestPath) ?? '{"pieces":[]}') as { pieces: string[]; added?: Record<string, string> }
+  const prev = saved.pieces
   const all = [...new Set([...prev, ...chosen.map((c) => c.id)])].filter((id) => byId.has(id))
 
   const result = await exportProject({
@@ -128,7 +130,10 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   for (const [path, content] of Object.entries(files)) {
     if (!path.startsWith('src/components/') && !path.startsWith('src/lib/')) continue
     const rel = posix.join(src, path.slice('src/'.length))
-    put(rel, fp.alias || !/\.(tsx?|jsx?)$/.test(rel) ? content : relativizeImports(content, rel, src || '.'))
+    const code = fp.alias || !/\.(tsx?|jsx?)$/.test(rel) ? content : relativizeImports(content, rel, src || '.')
+    // cabecera de origen: autor, licencia y enlace de la pieza a la que pertenece el archivo
+    const owner = byId.get(pieceOfPath(path) ?? '')
+    put(rel, owner ? withOrigin(rel, code, owner, libs.get(owner.library)) : code)
   }
   // CSS: con tema shadcn propio, solo el CSS de las piezas; si no, el tema de tgh completo
   const css = files['src/tgh-styles.css'] ?? ''
@@ -140,8 +145,14 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     put(cssRel, cssContent + '\n', true)
     cssOut = { file: cssRel, hint: `importa "${cssRel}" en tu CSS principal (después de @import "tailwindcss")` }
   }
-  put('THIRD_PARTY_NOTICES.puzel.md', files['THIRD_PARTY_NOTICES.md'] ?? '', true)
-  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ pieces: all, note: 'Piezas instaladas con Puzel (tgh)' }, null, 2) + '\n')
+  // créditos acumulativos: todas las piezas instaladas con Puzel (también las de antes), con la fecha en que llegaron
+  const today = new Date().toISOString().slice(0, 10)
+  const added = Object.fromEntries(all.map((id) => [id, saved.added?.[id] ?? today]))
+  const credits = creditsMd(all.map((id) => ({ id, addedAt: added[id]! })), manifest, (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')))
+  put(CREDITS_FILE, credits + '\n', true)
+  const warnings = result.warnings.slice(0, 8)
+  if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(`${LEGACY_NOTICES_FILE} quedó reemplazado por ${CREDITS_FILE}; puedes borrarlo.`)
+  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
 
   const have = new Set(fp.deps)
   const missing = Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')
@@ -158,7 +169,21 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     install,
     css: cssOut,
     usage,
-    warnings: result.warnings.slice(0, 8),
+    warnings,
   }
 }
 
+
+/**
+ * `puzel credits`: regenera CREDITS.md desde puzel.json (piezas instaladas y fecha de cada una) y devuelve su texto.
+ * Sirve si el archivo se borró o quedó de una versión anterior de Puzel.
+ */
+export function regenerateCredits(projectDir: string, o: { write?: boolean } = {}, manifest: ManifestLike = loadManifest()): string {
+  const raw = readOr(join(projectDir, MANIFEST_FILE))
+  if (!raw) throw new Error(`No hay ${MANIFEST_FILE} en ${projectDir}: todavía no agregaste piezas con Puzel.`)
+  const saved = JSON.parse(raw) as { pieces: string[]; added?: Record<string, string> }
+  const today = new Date().toISOString().slice(0, 10)
+  const md = creditsMd(saved.pieces.map((id) => ({ id, addedAt: saved.added?.[id] ?? today })), manifest, (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')))
+  if (o.write ?? true) writeFileSync(safeTarget(projectDir, CREDITS_FILE), md + '\n')
+  return md
+}

@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { addPieces, type AddOptions } from './add'
+import { addPieces, regenerateCredits, type AddOptions } from './add'
 import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
 import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan } from './format'
@@ -88,5 +88,11 @@ export class Puzel {
     const fp = scan(resolve(dir), this.libraries)
     const r = await addPieces(ids, fp, o)
     return formatAdd(r, o.write ?? true)
+  }
+
+  /** Regenera CREDITS.md del proyecto (o solo lo muestra con write: false). */
+  creditsText(dir: string, o: { write?: boolean } = {}) {
+    const md = regenerateCredits(resolve(dir), o)
+    return o.write === false ? md : `CREDITS.md actualizado en ${resolve(dir)}.`
   }
 }

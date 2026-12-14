@@ -49,7 +49,15 @@ describe('add', () => {
     expect(brokenImports(d, r.written, alias)).toEqual([])
     expect(r.install).not.toContain('clsx@')
     expect(r.usage[0]).toContain(alias ? '"@/components/shadcn/button/' : '"./components/shadcn/button/')
-    expect(JSON.parse(readFileSync(join(d, 'puzel.json'), 'utf8')).pieces).toHaveLength(3)
+    const saved = JSON.parse(readFileSync(join(d, 'puzel.json'), 'utf8'))
+    expect(saved.pieces).toHaveLength(3)
+    expect(Object.keys(saved.added)).toEqual(saved.pieces)
+    // créditos: cabecera de origen en cada archivo copiado y CREDITS.md con cada librería y su licencia
+    expect(readFileSync(join(d, 'src/components/shadcn/button/button.tsx'), 'utf8')).toMatch(/Origen: .*shadcn/i)
+    const credits = readFileSync(join(d, 'CREDITS.md'), 'utf8')
+    expect(credits).toContain('`shadcn/button`')
+    expect(credits).toContain('`magicui/marquee`')
+    expect(credits).toMatch(/Texto de la licencia/)
   })
   it('excluye licencias restringidas y el modo dry-run no escribe', async () => {
     const d = project(true)
