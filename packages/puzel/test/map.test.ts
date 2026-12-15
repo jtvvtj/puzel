@@ -1,4 +1,3 @@
-import { spawnSync } from 'node:child_process'
 import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -64,15 +63,11 @@ describe('puzel mapa', () => {
     expect(slot(d, 'faq').sugerencias.length).toBeGreaterThan(0)
   })
 
-  it('con git cuenta las líneas cambiadas', async () => {
+  it('cuenta las líneas cambiadas sin git (contra la copia original)', async () => {
     const d = project()
     pz.map(d, { request: 'landing con precios' })
     const pick = slot(d, 'pricing').sugerencias[0]!
     await addPieces([pick], scan(d, libs))
-    const git = (...a: string[]) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: d })
-    git('init', '-q')
-    git('add', '-A')
-    git('commit', '-qm', 'base')
     const [rel] = Object.entries(readEstado(d)!.archivos).find(([, f]) => f.pieza === pick)!
     appendFileSync(join(d, rel!), '// a\n// b\n')
     expect(slot(d, 'pricing').cambios).toMatchObject({ mas: 2, menos: 0 })

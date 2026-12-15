@@ -10,7 +10,7 @@ import { VIEW_PROP } from '@tgh/exporter/registry-node'
 import { REGISTRY_DIR, TGH_ROOT } from './paths'
 import { propSummary, usageSnippet } from './build'
 import { CREDITS_FILE, LEGACY_NOTICES_FILE, creditsMd, pieceOfPath, withOrigin } from './credits'
-import { sha, updateEstado } from './estado'
+import { saveOriginal, sha, updateEstado } from './estado'
 import type { Fingerprint } from './types'
 
 export interface AddOptions {
@@ -130,14 +130,14 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const written: string[] = []
   const existing: string[] = []
   // archivos de pieza escritos ahora → sha256, para que `puzel mapa` sepa después qué cambió
-  const hashes: Record<string, { pieza: string; sha: string }> = {}
+  const hashes: Record<string, { pieza: string; sha: string; content: string }> = {}
   const put = (rel: string, content: string, overwrite = false, pieza?: string) => {
     const abs = safeTarget(fp.dir, rel)
     if (existsSync(abs) && !overwrite) {
       existing.push(rel)
       return
     }
-    if (pieza) hashes[rel] = { pieza, sha: sha(content) }
+    if (pieza) hashes[rel] = { pieza, sha: sha(content), content }
     if (write) {
       mkdirSync(dirname(abs), { recursive: true })
       safeTarget(fp.dir, rel) // otra vez: mkdir pudo atravesar algo creado entretanto
@@ -176,7 +176,12 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(`${LEGACY_NOTICES_FILE} quedó reemplazado por ${CREDITS_FILE}; puedes borrarlo.`)
   // se conserva lo demás de puzel.json (agente y modelos elegidos con `puzel open`)
   if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
-  if (write && Object.keys(hashes).length) updateEstado(fp.dir, (e) => Object.assign(e.archivos, hashes))
+  if (write && Object.keys(hashes).length) {
+    for (const h of Object.values(hashes)) saveOriginal(fp.dir, h.content)
+    updateEstado(fp.dir, (e) => {
+      for (const [rel, h] of Object.entries(hashes)) e.archivos[rel] = { pieza: h.pieza, sha: h.sha }
+    })
+  }
 
   const have = new Set(fp.deps)
   const missing = scaffold ? [] : Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')
