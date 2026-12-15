@@ -68,26 +68,51 @@ function readPieces(dir: string): string[] {
   }
 }
 
-/** +/− de git para unos archivos (solo lectura). undefined si no hay git o no están versionados. */
+/**
+ * +/− respecto del último commit, para unos archivos. undefined si no hay git o no están versionados.
+ * git solo entrega la versión guardada (`cat-file blob`, que no aplica filtros ni mira el árbol de trabajo); la
+ * comparación se hace aquí. Así ningún filtro, diff externo ni fsmonitor configurado por el proyecto se ejecuta.
+ */
 function gitNumstat(dir: string, files: string[]): { mas: number; menos: number } | undefined {
   if (!files.length || !existsSync(join(dir, '.git'))) return undefined
-  // la config del repo es del proyecto: nada de fsmonitor, diff externo, textconv ni paginador (Puzel no ejecuta
-  // código del proyecto)
-  const safe = ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-c', 'diff.external=', '--no-pager']
-  const r = spawnSync('git', [...safe, 'diff', '--no-ext-diff', '--no-textconv', '--numstat', 'HEAD', '--', ...files], {
-    cwd: dir,
-    encoding: 'utf8',
-    env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_PAGER: 'cat', GIT_EXTERNAL_DIFF: '' },
-  })
-  if (r.status !== 0 || !r.stdout.trim()) return undefined
   let mas = 0
   let menos = 0
-  for (const line of r.stdout.trim().split('\n')) {
-    const [a, d] = line.split('\t')
-    mas += Number(a) || 0
-    menos += Number(d) || 0
+  for (const f of files) {
+    const r = spawnSync('git', ['-c', 'core.fsmonitor=false', '--no-pager', 'cat-file', 'blob', `HEAD:${f}`], {
+      cwd: dir,
+      encoding: 'utf8',
+      maxBuffer: 8 * 1024 * 1024,
+      env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_PAGER: 'cat' },
+    })
+    if (r.status !== 0) return undefined
+    const d = lineDiff(r.stdout, readFileSync(join(dir, f), 'utf8'))
+    if (!d) return undefined
+    mas += d.mas
+    menos += d.menos
   }
   return { mas, menos }
+}
+
+/** Líneas agregadas/quitadas (por subsecuencia común más larga). undefined si los archivos son muy grandes. */
+export function lineDiff(before: string, after: string): { mas: number; menos: number } | undefined {
+  const a = before.split('\n')
+  const b = after.split('\n')
+  // recorta lo igual al principio y al final: lo habitual es un cambio chico en un archivo chico
+  let s = 0
+  while (s < a.length && s < b.length && a[s] === b[s]) s++
+  let e = 0
+  while (e < a.length - s && e < b.length - s && a[a.length - 1 - e] === b[b.length - 1 - e]) e++
+  const x = a.slice(s, a.length - e)
+  const y = b.slice(s, b.length - e)
+  if (x.length * y.length > 4_000_000) return undefined
+  let prev = new Array<number>(y.length + 1).fill(0)
+  for (let i = 1; i <= x.length; i++) {
+    const cur = new Array<number>(y.length + 1).fill(0)
+    for (let j = 1; j <= y.length; j++) cur[j] = x[i - 1] === y[j - 1] ? prev[j - 1]! + 1 : Math.max(prev[j]!, cur[j - 1]!)
+    prev = cur
+  }
+  const lcs = prev[y.length]!
+  return { mas: y.length - lcs, menos: x.length - lcs }
 }
 
 /** ¿La pieza llena la ranura? Misma búsqueda que usa `plan` para elegirla (por grupo de casi-iguales). */

@@ -6,6 +6,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { addPieces } from '../src/add'
 import { ESTADO_FILE, readEstado } from '../src/estado'
 import { Puzel } from '../src/index'
+import { lineDiff } from '../src/map'
 import { renderMap } from '../src/map-view'
 import { scan } from '../src/scan'
 
@@ -112,5 +113,9 @@ describe('puzel mapa', () => {
     const txt = renderMap(pz.map(d, { request: 'landing con precios' }), { color: false })
     expect(txt).not.toMatch(/[\x00-\x08\x0b-\x1f\x7f]/)
     expect(txt).toContain('app]0;hackeado[2J')
+  })
+  it('cuenta líneas sin ayuda de git', () => {
+    expect(lineDiff('a\nb\nc\n', 'a\nB\nc\nd\n')).toEqual({ mas: 2, menos: 1 })
+    expect(lineDiff('x', 'x')).toEqual({ mas: 0, menos: 0 })
   })
 })
