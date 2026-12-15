@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AnimatedGradientTextDemo",
+  "exportName": "default",
   "files": [
     "animated-gradient-text-2.tsx"
   ],

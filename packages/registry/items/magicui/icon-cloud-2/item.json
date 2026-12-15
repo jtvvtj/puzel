@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "IconCloudDemo",
+  "exportName": "default",
   "files": [
     "icon-cloud-2.tsx"
   ],

@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "GridPatternLinearGradient",
+  "exportName": "default",
   "files": [
     "grid-pattern-linear-gradient.tsx"
   ],

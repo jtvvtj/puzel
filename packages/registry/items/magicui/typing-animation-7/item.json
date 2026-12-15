@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "Component",
+  "exportName": "default",
   "files": [
     "typing-animation-7.tsx"
   ],

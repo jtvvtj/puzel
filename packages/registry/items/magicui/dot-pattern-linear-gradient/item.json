@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DotPatternLinearGradient",
+  "exportName": "default",
   "files": [
     "dot-pattern-linear-gradient.tsx"
   ],

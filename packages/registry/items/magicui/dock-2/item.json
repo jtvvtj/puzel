@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DockDemo",
+  "exportName": "default",
   "files": [
     "dock-2.tsx"
   ],

@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "InteractiveGridPatternDemo",
+  "exportName": "default",
   "files": [
     "interactive-grid-pattern-2.tsx"
   ],

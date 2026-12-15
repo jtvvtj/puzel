@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "NumberTickerDemo",
+  "exportName": "default",
   "files": [
     "number-ticker-decimal.tsx"
   ],

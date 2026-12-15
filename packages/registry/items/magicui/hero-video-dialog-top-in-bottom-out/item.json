@@ -17,7 +17,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "HeroVideoDialogDemoTopInBottomOut",
+  "exportName": "default",
   "files": [
     "hero-video-dialog-top-in-bottom-out.tsx"
   ],

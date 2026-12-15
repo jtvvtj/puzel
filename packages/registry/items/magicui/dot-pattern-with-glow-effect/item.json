@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DotPatternWithGlowEffectDemo",
+  "exportName": "default",
   "files": [
     "dot-pattern-with-glow-effect.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DitherFieldColorsDemo",
+  "exportName": "default",
   "files": [
     "dither-field-colors.tsx"
   ],

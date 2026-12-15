@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "HexagonPatternDashed",
+  "exportName": "default",
   "files": [
     "hexagon-pattern-dashed.tsx"
   ],

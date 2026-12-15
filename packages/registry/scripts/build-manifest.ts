@@ -74,6 +74,15 @@ for (const lib of readdirSync(itemsDir).sort()) {
     for (const f of own) {
       if (!existsSync(join(dir, f))) errors.push(`${lib}/${name}: archivo inexistente ${f}`)
     }
+    // exportName con nombre que en realidad es `export default function X`: el Studio lo tolera (cae a default) pero
+    // el exportador y Puzel generarían `import { X }`, que no compila
+    const main = item.files[0] && /\.(t|j)sx?$/.test(item.files[0]) && existsSync(join(dir, item.files[0])) ? readFileSync(join(dir, item.files[0]), 'utf8') : null
+    if (main && item.exportName !== 'default') {
+      const en = item.exportName.replace(/[$]/g, '\\$')
+      const named = new RegExp(`export\\s+(?:declare\\s+)?(?:async\\s+)?(?:function\\*?|const|let|var|class)\\s+${en}\\b|export\\s*\\{[^}]*\\b${en}\\b`).test(main)
+      if (!named && new RegExp(`export\\s+default\\s+(?:async\\s+)?(?:function|class)\\s+${en}\\b`).test(main))
+        errors.push(`${lib}/${name}: «${item.exportName}» es el export default de ${item.files[0]}: usa "exportName": "default"`)
+    }
     items.push({ ...item, id: `${lib}/${name}`, dir: relative(root, dir) })
   }
 }

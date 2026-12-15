@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "Component",
+  "exportName": "default",
   "files": [
     "border-beam-4.tsx"
   ],

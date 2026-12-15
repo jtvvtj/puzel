@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DiaTextRevealDemo3",
+  "exportName": "default",
   "files": [
     "dia-text-reveal-3.tsx"
   ],

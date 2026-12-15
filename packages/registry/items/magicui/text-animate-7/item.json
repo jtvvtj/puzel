@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "TextAnimateDemo7",
+  "exportName": "default",
   "files": [
     "text-animate-7.tsx"
   ],

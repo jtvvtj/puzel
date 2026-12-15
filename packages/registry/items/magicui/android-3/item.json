@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AndroidDemo",
+  "exportName": "default",
   "files": [
     "android-3.tsx"
   ],

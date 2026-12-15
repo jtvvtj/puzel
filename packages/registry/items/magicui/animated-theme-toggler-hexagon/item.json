@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AnimatedThemeTogglerHexagonDemo",
+  "exportName": "default",
   "files": [
     "animated-theme-toggler-hexagon.tsx"
   ],

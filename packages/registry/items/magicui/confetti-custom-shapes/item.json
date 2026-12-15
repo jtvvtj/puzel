@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ConfettiCustomShapes",
+  "exportName": "default",
   "files": [
     "confetti-custom-shapes.tsx"
   ],
