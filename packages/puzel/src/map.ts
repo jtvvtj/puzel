@@ -3,10 +3,9 @@
  * se escribió a mano, y sugiere piezas para los huecos. Es puro (no imprime): la vista de terminal está en
  * map-view.ts y lo mismo servirá para la extensión del editor y el MCP.
  */
-import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, join, relative } from 'node:path'
-import { readEstado, sha, type Ranura } from './estado'
+import { originalOf, readEstado, sha, type Ranura } from './estado'
 import { BLUEPRINTS, fold } from './lexicon'
 import { scan, walk } from './scan'
 import type { Finder } from './search'
@@ -17,7 +16,7 @@ export type SlotState = 'encajada' | 'cambiada' | 'a-mano' | 'falta'
 export interface Cambios {
   /** archivos de la pieza distintos a como se encajaron */
   archivos: string[]
-  /** líneas agregadas/quitadas según git (si el proyecto es un repo y los archivos están versionados) */
+  /** líneas agregadas/quitadas respecto de como Puzel la encajó (de la copia en .puzel/originales/) */
   mas?: number
   menos?: number
 }
@@ -66,32 +65,6 @@ function readPieces(dir: string): string[] {
   } catch {
     return []
   }
-}
-
-/**
- * +/− respecto del último commit, para unos archivos. undefined si no hay git o no están versionados.
- * git solo entrega la versión guardada (`cat-file blob`, que no aplica filtros ni mira el árbol de trabajo); la
- * comparación se hace aquí. Así ningún filtro, diff externo ni fsmonitor configurado por el proyecto se ejecuta.
- */
-function gitNumstat(dir: string, files: string[]): { mas: number; menos: number } | undefined {
-  if (!files.length || !existsSync(join(dir, '.git'))) return undefined
-  let mas = 0
-  let menos = 0
-  for (const f of files) {
-    const r = spawnSync('git', ['-c', 'core.fsmonitor=false', '-c', 'protocol.allow=never', '-c', 'core.sshCommand=false', '--no-pager', 'cat-file', 'blob', `HEAD:${f}`], {
-      cwd: dir,
-      encoding: 'utf8',
-      maxBuffer: 8 * 1024 * 1024,
-      // sin descargas (clones parciales): nada de red ni comandos ssh/transporte configurados por el proyecto
-      env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_PAGER: 'cat', GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' },
-    })
-    if (r.status !== 0) return undefined
-    const d = lineDiff(r.stdout, readFileSync(join(dir, f), 'utf8'))
-    if (!d) return undefined
-    mas += d.mas
-    menos += d.menos
-  }
-  return { mas, menos }
 }
 
 /** Líneas agregadas/quitadas (por subsecuencia común más larga). undefined si los archivos son muy grandes. */
@@ -155,7 +128,18 @@ export function buildMap(dir: string, finder: Finder, libraries: Set<string>, o:
   const installed = readPieces(dir).filter((id) => !(trackedBy.get(id) && missingBy.get(id) === trackedBy.get(id)))
   const cambios = (id: string): Cambios | undefined => {
     const files = changedBy.get(id)
-    return files?.length ? { archivos: files, ...gitNumstat(dir, files) } : undefined
+    if (!files?.length) return undefined
+    // sin git: la comparación es contra la copia que Puzel guardó al encajar (nada del proyecto se ejecuta)
+    let mas = 0
+    let menos = 0
+    for (const f of files) {
+      const orig = originalOf(dir, estado!.archivos[f]!.sha)
+      const d = orig == null ? undefined : lineDiff(orig, readFileSync(join(dir, f), 'utf8'))
+      if (!d) return { archivos: files }
+      mas += d.mas
+      menos += d.menos
+    }
+    return { archivos: files, mas, menos }
   }
   const pieceState = (id: string) => (changedBy.get(id)?.length ? ('cambiada' as const) : ('encajada' as const))
 

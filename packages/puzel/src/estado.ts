@@ -33,6 +33,28 @@ export interface Estado {
 
 export const sha = (content: string | Buffer) => createHash('sha256').update(content).digest('hex')
 
+/** Copia de cada archivo tal como se encajó, por su sha (para contar líneas cambiadas sin git). */
+export const ORIGINALES_DIR = '.puzel/originales'
+
+export function saveOriginal(dir: string, content: string) {
+  const rel = `${ORIGINALES_DIR}/${sha(content)}`
+  const abs = safeTarget(dir, rel)
+  if (existsSync(abs)) return
+  mkdirSync(dirname(abs), { recursive: true })
+  safeTarget(dir, rel)
+  writeFileSync(abs, content)
+}
+
+export function originalOf(dir: string, hash: string): string | null {
+  if (!/^[a-f0-9]{64}$/.test(hash)) return null
+  const p = join(dir, ORIGINALES_DIR, hash)
+  try {
+    return readFileSync(p, 'utf8')
+  } catch {
+    return null
+  }
+}
+
 export function readEstado(dir: string): Estado | null {
   const p = join(dir, ESTADO_FILE)
   if (!existsSync(p)) return null
