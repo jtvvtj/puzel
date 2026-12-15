@@ -104,6 +104,7 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     { title: 'Bases para partir', description: TOOL_DOCS.base, inputSchema: { request: z.string(), dir: dirArg, limit: z.number().int().min(1).max(8).optional() } },
     async ({ request, dir, limit }) => text(pz.baseText(request, dirOf(dir), limit)),
   )
+  server.registerTool('puzel_infra', { title: 'Dónde publicar la app', description: TOOL_DOCS.infra, inputSchema: { dir: dirArg } }, async ({ dir }) => text(pz.infraText(dirOf(dir))))
   server.registerPrompt(
     'puzel',
     { title: 'Trabajar como Puzel', description: 'Convierte al asistente en Puzel: arma la app con piezas de la biblioteca.', argsSchema: { pedido: z.string().optional() } },

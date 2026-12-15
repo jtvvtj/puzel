@@ -8,6 +8,7 @@ import { addPieces, regenerateCredits, type AddOptions, type AddResult } from '.
 import { mergeRanuras, updateEstado, type Ranura } from './estado'
 import { buildMap, type PuzzleMap } from './map'
 import { renderMap, type ViewOptions } from './map-view'
+import { formatInfra, loadRecetas, recommend } from './infra'
 import { installDeps } from './install'
 import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
@@ -151,6 +152,13 @@ export class Puzel {
 
   mapText(dir: string, o: Parameters<Puzel['map']>[1] & ViewOptions = {}) {
     return renderMap(this.map(dir, o), o)
+  }
+
+  /** Dónde publicar la app: recetas de infraestructura con precio (data/infra/recetas.yml). */
+  infraText(dir: string) {
+    const d = resolve(dir)
+    const recetas = loadRecetas()
+    return formatInfra(d, recetas, recommend(d, recetas))
   }
 
   baseText(request: string, dir?: string, limit = 3) {

@@ -30,7 +30,35 @@ export interface BaseHit {
   why: string[]
 }
 
-const PERMISSIVE = /^(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|0BSD|Unlicense|CC0-1\.0|MPL-2\.0)$/
+/**
+ * Solo licencias permisivas: tgh + Puzel es un proyecto abierto y lo que sugiere termina en apps de otros. Las copyleft
+ * (GPL/AGPL) y las de licencia propia o sin licencia siguen en el catálogo (nunca se borran); se decide al final qué
+ * hacer con ellas.
+ */
+export const PERMISSIVE = /^(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|0BSD|Unlicense|CC0-1\.0)$/
+
+/** Palabras del pedido → categorías del catálogo (un blog quiere apps de blog/CMS, no un PaaS que «publica» blogs). */
+const WANT: [RegExp, string][] = [
+  [/\b(blog|articulos?|noticias|revista|cms|contenido)\b/, 'blog-cms'],
+  [/\b(tienda|ecommerce|e-commerce|carrito|checkout|productos)\b/, 'ecommerce'],
+  [/\b(dashboard|panel|admin|backoffice|metricas|kpi)\b/, 'dashboard'],
+  [/\b(landing|pagina de inicio|marketing)\b/, 'landing'],
+  [/\b(saas|suscripcion|suscripciones)\b/, 'saas'],
+  [/\b(chat|mensajes|mensajeria)\b/, 'chat'],
+  [/\b(crm|clientes|erp|facturas?|facturacion)\b/, 'crm-erp'],
+  [/\b(docs|documentacion|wiki)\b/, 'docs'],
+  [/\b(finanzas|gastos|presupuesto|contabilidad)\b/, 'finance'],
+  [/\b(login|registro|autenticacion|auth)\b/, 'auth'],
+  [/\b(formulario|formularios|encuesta)\b/, 'forms'],
+  [/\b(reservas?|agenda|citas|turnos|calendario)\b/, 'productivity'],
+  [/\b(curso|cursos|educacion|escuela)\b/, 'education'],
+  [/\b(salud|clinica|pacientes|gimnasio|entrenamiento)\b/, 'health'],
+]
+
+export function wantedCategories(request: string): string[] {
+  const t = ` ${fold(request)} `
+  return [...new Set(WANT.filter(([re]) => re.test(t)).map(([, c]) => c))]
+}
 
 export class AppFinder {
   private readonly ms: MiniSearch<AppRow>
@@ -52,19 +80,24 @@ export class AppFinder {
     const raw = this.ms.search(expandQuery(request), { combineWith: 'OR' })
     const max = raw[0]?.score ?? 1
     const wantRn = project?.runtime === 'react-native' || /\b(expo|react native|movil|mobile)\b/.test(fold(request))
+    const wanted = wantedCategories(request)
     const hits: BaseHit[] = []
     for (const r of raw.slice(0, 400)) {
       const a = this.byId.get(String(r.id))
-      if (!a || a.k === 'example') continue
+      if (!a || a.k === 'example' || !a.l || !PERMISSIVE.test(a.l)) continue
       const why: string[] = []
       let s = (r.score / max) * 45 + a.sc * 0.35
       if (a.k === 'template' || a.k === 'boilerplate') ((s += 8), why.push(a.k === 'template' ? 'plantilla' : 'boilerplate'))
       if (a.t === 'T2' || a.t === 'T3') ((s += 10), why.push('verificada por tgh (compila y pasa escáneres)'))
-      if (a.l && PERMISSIVE.test(a.l)) s += 6
-      else s -= 15
-      const react = a.s.some((x) => ['react', 'nextjs', 'vite', 'remix'].includes(x))
+      if (wanted.length) {
+        const hit = wanted.filter((c) => a.c.includes(c))
+        if (hit.length) ((s += 20), why.push(hit.join(', ')))
+        else s -= 12
+      }
+      const react = a.s.some((x) => ['react', 'nextjs', 'remix'].includes(x))
       const rn = a.s.some((x) => ['react-native', 'expo'].includes(x))
       if (wantRn ? rn : react) ((s += 10), why.push(wantRn ? 'React Native/Expo' : 'React'))
+      else s -= 15 // otro stack: sirve de inspiración, no de base para encajar piezas
       if (a.s.includes('tailwind')) ((s += 4), why.push('Tailwind'))
       if (a.s.includes('shadcn')) s += 3
       hits.push({ app: a, score: s, why })

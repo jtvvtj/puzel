@@ -2,6 +2,7 @@
  * CLI de Puzel: lo mismo que el servidor MCP, para usar a mano o desde clientes sin MCP.
  *
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii]   el puzzle: piezas, huecos y cambios
+ *   puzel infra [--dir d]              dónde publicar la app: recetas de infraestructura con precio
  *   puzel scan [dir]
  *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add encaja, instala y compila (en carpeta vacía crea la base)
  *   puzel find "<búsqueda>" [--dir d] [--category c] [--limit n]
@@ -42,6 +43,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel mapa [--dir d]                 el puzzle de tu app: piezas encajadas, cambiadas, a mano y huecos
                                        "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
                                        --check: compila también · --json · --ascii (sin símbolos Unicode)
+  puzel infra [--dir d]                dónde publicar la app: 1–3 recetas (Cloudflare, Vercel, Supabase, VPS…) con precio
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
                                        --add: las encaja, instala y compila (carpeta vacía: crea el proyecto)
@@ -86,7 +88,11 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
   const typecheck = flag('check') ? (await import('./fit')).runTypecheck : undefined
   if (flag('json')) return console.log(JSON.stringify(pz.map(dir, { request, typecheck }), null, 2))
   const view = () => ({ color: !!process.stdout.isTTY && !process.env.NO_COLOR, ascii: !!flag('ascii'), width: process.stdout.columns || 100 })
-  if (!flag('watch')) return console.log(pz.mapText(dir, { request, typecheck, ...view() }))
+  if (!flag('watch')) {
+    const { infraLine } = await import('./infra')
+    const line = infraLine(dir)
+    return console.log(pz.mapText(dir, { request, typecheck, ...view() }) + (line ? `\n${line}` : ''))
+  }
 
   // --watch: se redibuja al cambiar archivos del proyecto (no en node_modules, .git ni salidas de build)
   const { watch } = await import('node:fs')
@@ -172,6 +178,8 @@ async function main() {
   const dir = flag('dir')
   if (cmd === 'mapa' || cmd === 'map') return mapa(pz, resolve(dir ?? '.'), positional.join(' ') || undefined)
   switch (cmd) {
+    case 'infra':
+      return console.log(pz.infraText(positional[0] ?? dir ?? '.'))
     case 'scan':
       return console.log(pz.scanText(positional[0] ?? dir ?? '.'))
     case 'plan':
