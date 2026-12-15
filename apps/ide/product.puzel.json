@@ -1,0 +1,29 @@
+{
+  "nameShort": "Puzel",
+  "nameLong": "Puzel",
+  "applicationName": "puzel-ide",
+  "dataFolderName": ".puzel-ide",
+  "sharedDataFolderName": ".puzel-ide-shared",
+  "serverApplicationName": "puzel-ide-server",
+  "serverDataFolderName": ".puzel-ide-server",
+  "tunnelApplicationName": "puzel-ide-tunnel",
+  "urlProtocol": "puzel-ide",
+  "linuxDesktopName": "dev.puzel.Ide",
+  "linuxIconName": "puzel-ide",
+  "darwinBundleIdentifier": "dev.puzel.ide",
+  "win32DirName": "Puzel",
+  "win32NameVersion": "Puzel",
+  "win32RegValueName": "PuzelIde",
+  "win32AppUserModelId": "Puzel.Ide",
+  "win32ShellNameShort": "&Puzel",
+  "win32MutexName": "puzelide",
+  "reportIssueUrl": "",
+  "extensionsGallery": {
+    "serviceUrl": "https://open-vsx.org/vscode/gallery",
+    "itemUrl": "https://open-vsx.org/vscode/item",
+    "extensionUrlTemplate": "https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest",
+    "resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
+    "controlUrl": "",
+    "nlsBaseUrl": ""
+  }
+}

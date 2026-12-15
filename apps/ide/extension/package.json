@@ -1,0 +1,58 @@
+{
+  "name": "puzel",
+  "displayName": "Puzel",
+  "description": "Libro de piezas, canvas y agente de Puzel integrados en el IDE.",
+  "version": "0.1.0",
+  "publisher": "puzel",
+  "license": "MIT",
+  "private": true,
+  "engines": { "vscode": "^1.100.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "configuration": {
+      "title": "Puzel",
+      "properties": {
+        "puzel.tghRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Carpeta del repo de tgh (libro + Puzel). Vacío: la que se fijó al compilar el IDE o la variable TGH_ROOT."
+        },
+        "puzel.studioUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:5173",
+          "description": "Dirección del Studio local (libro, canvas, recursos)."
+        },
+        "puzel.previewPort": {
+          "type": "number",
+          "default": 5180,
+          "description": "Puerto de la vista previa en vivo de tu proyecto."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "telemetry.telemetryLevel": "off"
+    },
+    "commands": [
+      { "command": "puzel.book", "title": "Abrir libro de piezas", "category": "Puzel", "icon": "$(book)" },
+      { "command": "puzel.canvas", "title": "Abrir canvas", "category": "Puzel", "icon": "$(layout)" },
+      { "command": "puzel.resources", "title": "Abrir recursos y librerías", "category": "Puzel" },
+      { "command": "puzel.agent", "title": "Abrir agente con Puzel", "category": "Puzel", "icon": "$(terminal)" },
+      { "command": "puzel.newApp", "title": "Crear app con Puzel", "category": "Puzel", "icon": "$(add)" },
+      { "command": "puzel.preview", "title": "Vista previa en vivo", "category": "Puzel", "icon": "$(open-preview)" },
+      { "command": "puzel.stopStudio", "title": "Detener el Studio", "category": "Puzel" }
+    ],
+    "viewsContainers": {
+      "activitybar": [{ "id": "puzel", "title": "Puzel", "icon": "media/puzel-mono.svg" }]
+    },
+    "views": {
+      "puzel": [{ "id": "puzel.home", "name": "Inicio" }]
+    },
+    "viewsWelcome": [
+      {
+        "view": "puzel.home",
+        "contents": "Arma tu app con piezas ya hechas: el agente escribe solo lo que falta.\n[Crear app con Puzel](command:puzel.newApp)\n[Abrir agente con Puzel](command:puzel.agent)\n[Abrir libro de piezas](command:puzel.book)\n[Abrir canvas](command:puzel.canvas)\n[Vista previa en vivo](command:puzel.preview)\nEn el libro, «Pedir a Puzel» encaja una pieza en la carpeta abierta sin gastar tokens."
+      }
+    ]
+  }
+}

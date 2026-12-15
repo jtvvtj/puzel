@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
-import { AlertTriangle, BookmarkPlus, ChevronLeft, ChevronRight, Code2, ExternalLink, Eye, FlaskConical, Heart, LayoutTemplate, Loader2, Maximize2, Monitor, Moon, RotateCcw, Smartphone, Sun, SunMoon, Tablet } from '@/components/icons'
+import { AlertTriangle, BookmarkPlus, ChevronLeft, ChevronRight, Code2, ExternalLink, Eye, FlaskConical, Heart, LayoutTemplate, Loader2, Maximize2, Monitor, Moon, Puzzle, RotateCcw, Smartphone, Sun, SunMoon, Tablet } from '@/components/icons'
 import type { ManifestEntry, ManifestIndexEntry } from '@tgh/registry/schema'
 import { indexById, librariesById } from '@/lib/registry-index'
 import { initialProps, loadSource, useItem } from '@/lib/registry-detail'
@@ -18,6 +18,7 @@ import { openSaveDialog } from '@/components/book/overlays'
 import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { catLabel, libTitle, neighbors, pushRecent, readPref, relatedItems, writePref } from '@/components/book/catalog'
 import { InstallSteps } from './Install'
+import { askPuzel, inIde } from '@/lib/ide-host'
 
 const LiveEditor = lazy(() => import('@/components/playground/LiveEditor'))
 
@@ -188,6 +189,11 @@ function ItemView({ item }: { item: ManifestEntry }) {
             <Link to="/canvas" search={{ add: item.id }} className={btn({ variant: 'primary', size: 'md' })}>
               <LayoutTemplate /> Abrir en canvas
             </Link>
+            {inIde() && (
+              <Button size="md" variant="primary" onClick={() => (askPuzel(item.id), toast('Pedido a Puzel: encajando en tu proyecto…'))}>
+                <Puzzle /> Pedir a Puzel
+              </Button>
+            )}
           </div>
         </header>
 

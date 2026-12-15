@@ -11,6 +11,7 @@
  *   puzel [open] [claude|opencode|codex] [--dir d] [--model m]   abre tu agente ya conectado a Puzel
  *   puzel fit [--dir d] [--agent a] [--level 0|1|2]               deja compilando las piezas (reglas → modelo barato → fuerte)
  *   puzel studio                        levanta el Studio local de tgh (pnpm dev en la raíz del repo)
+ *   puzel ide [carpeta]                 abre el IDE Puzel (fork de VS Code, ver apps/ide)
  *   puzel mcp [--http puerto --root carpeta [--allow-host host-del-túnel]]
  *   puzel agents [--out carpeta]       escribe agente/config para Claude Code, OpenCode, AGENTS.md y ChatGPT
  *   puzel build-index                   regenera el índice desde el registry
@@ -34,6 +35,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel [open] [agente] [--dir d]      abre Claude Code, OpenCode o Codex ya conectado a Puzel
   puzel fit [--dir d] [--level 0|1|2]  deja compilando las piezas: reglas fijas → modelo barato → fuerte
   puzel studio                         abre el libro, el canvas y el catálogo (Studio local en el navegador)
+  puzel ide [carpeta]                  abre el IDE Puzel: editor + libro + agente en una ventana
 
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
@@ -89,6 +91,16 @@ async function main() {
     console.log(`Abriendo el Studio de tgh desde ${TGH_ROOT} (http://localhost:5173)…`)
     const child = spawn('pnpm', ['dev'], { cwd: TGH_ROOT, stdio: 'inherit', env: { ...process.env, PWD: TGH_ROOT } })
     return void (await new Promise((res) => child.on('exit', (code) => res((process.exitCode = code ?? 0)))))
+  }
+  if (cmd === 'ide') {
+    // el IDE Puzel (fork liviano de VS Code) compilado con apps/ide/build.sh
+    const { spawn } = await import('node:child_process')
+    const { homedir } = await import('node:os')
+    const bin = process.env.PUZEL_IDE ?? join(homedir(), 'puzel-ide-build', 'VSCode-linux-x64', 'bin', 'puzel-ide')
+    if (!existsSync(bin)) throw new Error(`No encontré el IDE en ${bin}. Compílalo con apps/ide/build.sh (o indica su ruta en PUZEL_IDE).`)
+    const target = resolve(positional[0] ?? flag('dir') ?? '.')
+    spawn(bin, [target], { detached: true, stdio: 'ignore' }).unref()
+    return console.log(`Abriendo Puzel en ${target}…`)
   }
   if (cmd === 'fit') {
     const { fit, formatFit } = await import('./fit')
