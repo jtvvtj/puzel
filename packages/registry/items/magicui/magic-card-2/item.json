@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "MagicCardDemo",
+  "exportName": "default",
   "files": [
     "magic-card-2.tsx"
   ],

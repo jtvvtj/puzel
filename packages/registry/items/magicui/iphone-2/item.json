@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "Demo",
+  "exportName": "default",
   "files": [
     "iphone-2.tsx"
   ],

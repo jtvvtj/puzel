@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "BacklightVideoDemo",
+  "exportName": "default",
   "files": [
     "backlight-video.tsx"
   ],

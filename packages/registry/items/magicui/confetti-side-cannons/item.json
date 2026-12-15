@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ConfettiSideCannons",
+  "exportName": "default",
   "files": [
     "confetti-side-cannons.tsx"
   ],

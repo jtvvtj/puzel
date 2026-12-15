@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ConfettiFireworks",
+  "exportName": "default",
   "files": [
     "confetti-fireworks.tsx"
   ],

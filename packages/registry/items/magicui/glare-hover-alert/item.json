@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "Alerts",
+  "exportName": "default",
   "files": [
     "glare-hover-alert.tsx"
   ],

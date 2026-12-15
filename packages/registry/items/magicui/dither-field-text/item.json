@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DitherFieldTextDemo",
+  "exportName": "default",
   "files": [
     "dither-field-text.tsx"
   ],

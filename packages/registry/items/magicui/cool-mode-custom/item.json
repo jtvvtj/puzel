@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "CoolModeCustom",
+  "exportName": "default",
   "files": [
     "cool-mode-custom.tsx"
   ],

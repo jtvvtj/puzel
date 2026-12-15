@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DitherFieldPointerDemo",
+  "exportName": "default",
   "files": [
     "dither-field-pointer.tsx"
   ],

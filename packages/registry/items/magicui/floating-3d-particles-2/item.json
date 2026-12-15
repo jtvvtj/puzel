@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "Component",
+  "exportName": "default",
   "files": [
     "floating-3d-particles-2.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "BlurFadeTextDemo",
+  "exportName": "default",
   "files": [
     "blur-fade-text.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AnimatedThemeTogglerStarDemo",
+  "exportName": "default",
   "files": [
     "animated-theme-toggler-star.tsx"
   ],

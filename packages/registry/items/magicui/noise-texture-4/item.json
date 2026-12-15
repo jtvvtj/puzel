@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "NoiseTextureDemo4",
+  "exportName": "default",
   "files": [
     "noise-texture-4.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ConfettiButtonDemo",
+  "exportName": "default",
   "files": [
     "confetti-basic-cannon.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "DitherFieldCardDemo",
+  "exportName": "default",
   "files": [
     "dither-field-card.tsx"
   ],

@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "GridPatternDashed",
+  "exportName": "default",
   "files": [
     "grid-pattern-dashed.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "ConfettiStars",
+  "exportName": "default",
   "files": [
     "confetti-stars.tsx"
   ],

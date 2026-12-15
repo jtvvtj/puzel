@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "FlickeringGridRoundedDemo",
+  "exportName": "default",
   "files": [
     "flickering-grid-rounded.tsx"
   ],

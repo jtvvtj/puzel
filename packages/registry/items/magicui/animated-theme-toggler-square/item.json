@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AnimatedThemeTogglerSquareDemo",
+  "exportName": "default",
   "files": [
     "animated-theme-toggler-square.tsx"
   ],

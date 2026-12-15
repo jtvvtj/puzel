@@ -15,7 +15,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "HexagonPatternLinearGradient",
+  "exportName": "default",
   "files": [
     "hexagon-pattern-linear-gradient.tsx"
   ],

@@ -16,7 +16,7 @@
     "web"
   ],
   "runtime": "react",
-  "exportName": "AnimatedBeamDemo",
+  "exportName": "default",
   "files": [
     "animated-beam-bidirectional.tsx"
   ],
