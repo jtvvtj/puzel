@@ -59,7 +59,7 @@ export type ImportOptions = {
   resolveRegistryDep?: (dep: string) => string | null
 }
 
-const kebab = (s: string) =>
+export const kebab = (s: string) =>
   s
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .replace(/[^a-zA-Z0-9]+/g, '-')
