@@ -31,6 +31,20 @@ describe('métricas', () => {
     expect(s.isError).toBe(false)
     expect(parseClaudeStream('').isError).toBe(true)
   })
+  it('arma el paso a paso: un turno por mensaje, con sus tokens, acciones y el peso de los resultados', () => {
+    const usage = { input_tokens: 5, cache_creation_input_tokens: 100, cache_read_input_tokens: 2000, output_tokens: 50 }
+    const out = [
+      JSON.stringify({ type: 'assistant', message: { id: 'm1', usage, content: [{ type: 'tool_use', id: 't1', name: 'mcp__puzel__puzel_plan', input: { request: 'landing', dir: '/x', add: true } }] } }),
+      JSON.stringify({ type: 'assistant', message: { id: 'm1', usage, content: [{ type: 'tool_use', id: 't2', name: 'Bash', input: { command: 'npm install' } }] } }),
+      JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 't1', content: 'x'.repeat(400) }] } }),
+      JSON.stringify({ type: 'assistant', message: { id: 'm2', usage: { ...usage, output_tokens: 900 }, content: [{ type: 'tool_use', id: 't3', name: 'Write', input: { file_path: '/dev/shm/tgh-bench-saas-puzel-abc/src/App.tsx', content: 'y'.repeat(800) } }] } }),
+    ].join('\n')
+    const steps = parseClaudeStream(out).steps!
+    expect(steps).toHaveLength(2)
+    expect(steps[0]).toMatchObject({ actions: ['puzel_plan {"request":"landing","add":true}', 'Bash: npm install'], cacheRead: 2000, fresh: 105, output: 50, resultTokens: 100 })
+    expect(steps[1]!.actions).toEqual(['Write src/App.tsx (~200 tok)'])
+    expect(steps[1]!.output).toBe(900)
+  })
   it('separa líneas instaladas por Puzel de las escritas', () => {
     const d = mkdtempSync(join(tmpdir(), 'bench-loc-'))
     mkdirSync(join(d, 'src/components/shadcn/button'), { recursive: true })
