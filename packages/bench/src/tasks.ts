@@ -4,7 +4,8 @@
  * que pasan sus pruebas.
  */
 
-export type Step = { press: string } | { click: { role: 'button' | 'link' | 'tab' | 'menuitem'; name: string } } | { fill: { label: string; value: string } } | { wait: number }
+/** `nav`: navegación dentro de la app (pushState + popstate), sin recargar: conserva el estado (p. ej. el carrito) */
+export type Step = { press: string } | { nav: string } | { click: { role: 'button' | 'link' | 'tab' | 'menuitem'; name: string } } | { fill: { label: string; value: string } } | { wait: number }
 export type Expect = { text: string } | { selector: string; min?: number } | { role: string; name?: string; min?: number }
 
 export type Check =
@@ -66,7 +67,8 @@ Tienda «Café Andino» de café de especialidad.
       { kind: 'build' },
       { kind: 'page', name: 'catálogo', path: '/', expect: [{ text: 'Café Andino' }, { role: 'button', name: 'Agregar al carrito', min: 8 }, { text: 'Granos' }] },
       { kind: 'page', name: 'agregar', path: '/', steps: [{ click: { role: 'button', name: 'Agregar al carrito' } }, { wait: 300 }], expect: [{ text: '1' }] },
-      { kind: 'page', name: 'checkout', path: '/checkout', expect: [{ role: 'textbox', min: 3 }, { text: 'Comuna' }] },
+      // con un producto en el carrito (con el carrito vacío, mostrar «carrito vacío» en vez del formulario es correcto)
+      { kind: 'page', name: 'checkout', path: '/', steps: [{ click: { role: 'button', name: 'Agregar al carrito' } }, { wait: 300 }, { nav: '/checkout' }, { wait: 500 }], expect: [{ role: 'textbox', min: 3 }, { text: 'Comuna' }] },
     ],
   },
   {
