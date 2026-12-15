@@ -8,7 +8,8 @@
  */
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { createServer } from 'node:http'
-import { resolve, sep } from 'node:path'
+import { existsSync, realpathSync } from 'node:fs'
+import { dirname, resolve, sep } from 'node:path'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
@@ -23,6 +24,15 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
   const dirOf = (dir?: string) => {
     const d = resolve(dir ?? root ?? process.cwd())
     if (root && d !== root && !d.startsWith(root + sep)) throw new Error(`La carpeta ${d} está fuera de la raíz permitida (${root}).`)
+    // también por la ruta real: un enlace simbólico dentro de la raíz no puede llevar a escribir (ni a crear la base
+    // de un proyecto nuevo) fuera de ella. Se mira el ancestro existente más profundo.
+    if (root) {
+      const realRoot = realpathSync(root)
+      let p = d
+      while (!existsSync(p) && dirname(p) !== p) p = dirname(p)
+      const real = realpathSync(p)
+      if (real !== realRoot && !real.startsWith(realRoot + sep)) throw new Error(`La carpeta ${d} está fuera de la raíz permitida (${root}).`)
+    }
     return d
   }
   const server = new McpServer({ name: 'puzel', version: '0.1.0' }, { instructions: AGENT_INSTRUCTIONS })

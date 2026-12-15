@@ -1,3 +1,6 @@
+import { existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
@@ -22,5 +25,21 @@ describe('servidor MCP', () => {
     expect((await client.listPrompts()).prompts.map((p) => p.name)).toEqual(['puzel'])
     expect(client.getInstructions()).toContain('Puzel')
     await client.close()
+  })
+
+  it('no sale de la raíz por un enlace simbólico (ni para crear un proyecto nuevo)', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'puzel-root-'))
+    const outside = mkdtempSync(join(tmpdir(), 'puzel-out-'))
+    symlinkSync(outside, join(root, 'link'))
+    const server = createPuzelServer(new Puzel(), { root })
+    const [a, b] = InMemoryTransport.createLinkedPair()
+    const client = new Client({ name: 'test', version: '0' })
+    await Promise.all([server.connect(a), client.connect(b)])
+    const out = await client.callTool({ name: 'puzel_plan', arguments: { request: 'landing con precios', dir: join(root, 'link', 'nueva'), add: true } })
+    expect(out.isError).toBe(true)
+    expect(existsSync(join(outside, 'nueva'))).toBe(false)
+    await client.close()
+    rmSync(root, { recursive: true, force: true })
+    rmSync(outside, { recursive: true, force: true })
   })
 })
