@@ -10,6 +10,7 @@ import { VIEW_PROP } from '@tgh/exporter/registry-node'
 import { REGISTRY_DIR, TGH_ROOT } from './paths'
 import { propSummary, usageSnippet } from './build'
 import { CREDITS_FILE, LEGACY_NOTICES_FILE, creditsMd, pieceOfPath, withOrigin } from './credits'
+import { sha, updateEstado } from './estado'
 import type { Fingerprint } from './types'
 
 export interface AddOptions {
@@ -128,12 +129,15 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const alias = scaffold ? 'src' : fp.alias
   const written: string[] = []
   const existing: string[] = []
-  const put = (rel: string, content: string, overwrite = false) => {
+  // archivos de pieza escritos ahora → sha256, para que `puzel mapa` sepa después qué cambió
+  const hashes: Record<string, { pieza: string; sha: string }> = {}
+  const put = (rel: string, content: string, overwrite = false, pieza?: string) => {
     const abs = safeTarget(fp.dir, rel)
     if (existsSync(abs) && !overwrite) {
       existing.push(rel)
       return
     }
+    if (pieza) hashes[rel] = { pieza, sha: sha(content) }
     if (write) {
       mkdirSync(dirname(abs), { recursive: true })
       safeTarget(fp.dir, rel) // otra vez: mkdir pudo atravesar algo creado entretanto
@@ -149,7 +153,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     const code = alias || !/\.(tsx?|jsx?)$/.test(rel) ? content : relativizeImports(content, rel, src || '.')
     // cabecera de origen: autor, licencia y enlace de la pieza a la que pertenece el archivo
     const owner = byId.get(pieceOfPath(path) ?? '')
-    put(rel, owner ? withOrigin(rel, code, owner, libs.get(owner.library)) : code)
+    put(rel, owner ? withOrigin(rel, code, owner, libs.get(owner.library)) : code, false, owner?.id)
   }
   // CSS: con tema shadcn propio, solo el CSS de las piezas; si no, el tema de tgh completo
   const css = files['src/tgh-styles.css'] ?? ''
@@ -172,6 +176,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(`${LEGACY_NOTICES_FILE} quedó reemplazado por ${CREDITS_FILE}; puedes borrarlo.`)
   // se conserva lo demás de puzel.json (agente y modelos elegidos con `puzel open`)
   if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
+  if (write && Object.keys(hashes).length) updateEstado(fp.dir, (e) => Object.assign(e.archivos, hashes))
 
   const have = new Set(fp.deps)
   const missing = scaffold ? [] : Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')

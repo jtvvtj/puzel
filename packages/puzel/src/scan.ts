@@ -18,7 +18,7 @@ const readJson = (p: string): Record<string, unknown> | null => {
 
 const IGNORE = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.expo', 'coverage', '.turbo', 'out'])
 
-function walk(dir: string, max: number, out: string[] = [], depth = 0): string[] {
+export function walk(dir: string, max: number, out: string[] = [], depth = 0): string[] {
   if (out.length >= max || depth > 6 || !existsSync(dir)) return out
   let entries: string[] = []
   try {

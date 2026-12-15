@@ -1,6 +1,7 @@
 /**
  * CLI de Puzel: lo mismo que el servidor MCP, para usar a mano o desde clientes sin MCP.
  *
+ *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii]   el puzzle: piezas, huecos y cambios
  *   puzel scan [dir]
  *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add encaja, instala y compila (en carpeta vacía crea la base)
  *   puzel find "<búsqueda>" [--dir d] [--category c] [--limit n]
@@ -28,7 +29,8 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !['--dry-run', '--allow-restricted', '--print', '--add', '--no-install'].includes(rest[i - 1]!)))
+const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii']
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
 
@@ -37,6 +39,9 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel studio                         abre el libro, el canvas y el catálogo (Studio local en el navegador)
   puzel ide [carpeta]                  abre el IDE Puzel: editor + libro + agente en una ventana
 
+  puzel mapa [--dir d]                 el puzzle de tu app: piezas encajadas, cambiadas, a mano y huecos
+                                       "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
+                                       --check: compila también · --json · --ascii (sin símbolos Unicode)
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
                                        --add: las encaja, instala y compila (carpeta vacía: crea el proyecto)
@@ -75,6 +80,42 @@ async function openAgent(wanted: string | undefined, dir: string) {
   if (touched.length) console.log(`Preparé ${touched.join(', ')} para ${AGENT_LABEL[agent]}.`)
   console.log(`Abriendo ${AGENT_LABEL[agent]} con Puzel en ${dir}…`)
   process.exitCode = await launch(agent, dir, mcpCommand(), flag('model'))
+}
+
+async function mapa(pz: Puzel, dir: string, request: string | undefined) {
+  const typecheck = flag('check') ? (await import('./fit')).runTypecheck : undefined
+  if (flag('json')) return console.log(JSON.stringify(pz.map(dir, { request, typecheck }), null, 2))
+  const view = () => ({ color: !!process.stdout.isTTY && !process.env.NO_COLOR, ascii: !!flag('ascii'), width: process.stdout.columns || 100 })
+  if (!flag('watch')) return console.log(pz.mapText(dir, { request, typecheck, ...view() }))
+
+  // --watch: se redibuja al cambiar archivos del proyecto (no en node_modules, .git ni salidas de build)
+  const { watch } = await import('node:fs')
+  const IGNORED = /(^|[\\/])(node_modules|\.git|dist|build|\.next|\.turbo|coverage)([\\/]|$)/
+  const draw = () => {
+    let body: string
+    try {
+      body = pz.mapText(dir, { typecheck, ...view() })
+    } catch (e) {
+      body = `✖ ${e instanceof Error ? e.message : String(e)}`
+    }
+    process.stdout.write(`\x1b[2J\x1b[H${body}\n\n${new Date().toLocaleTimeString()} · mirando ${dir} · Ctrl+C para salir\n`)
+  }
+  if (request) pz.map(dir, { request })
+  draw()
+  let timer: ReturnType<typeof setTimeout> | null = null
+  const later = () => {
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(draw, 300)
+  }
+  try {
+    watch(dir, { recursive: true }, (_ev, file) => {
+      if (!file || !IGNORED.test(String(file))) later()
+    })
+  } catch {
+    setInterval(draw, 2000) // sin fs.watch recursivo: sondeo
+  }
+  process.stdout.on('resize', later)
+  await new Promise(() => {})
 }
 
 async function main() {
@@ -129,6 +170,7 @@ async function main() {
   }
   const pz = new Puzel()
   const dir = flag('dir')
+  if (cmd === 'mapa' || cmd === 'map') return mapa(pz, resolve(dir ?? '.'), positional.join(' ') || undefined)
   switch (cmd) {
     case 'scan':
       return console.log(pz.scanText(positional[0] ?? dir ?? '.'))

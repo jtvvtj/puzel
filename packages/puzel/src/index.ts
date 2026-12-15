@@ -5,12 +5,15 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { addPieces, regenerateCredits, type AddOptions, type AddResult } from './add'
+import { mergeRanuras, updateEstado, type Ranura } from './estado'
+import { buildMap, type PuzzleMap } from './map'
+import { renderMap, type ViewOptions } from './map-view'
 import { installDeps } from './install'
 import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
 import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan } from './format'
 import { APPS_INDEX_PATH, INDEX_PATH, MANIFEST_PATH, REGISTRY_DIR, assertLibrary } from './paths'
-import { plan } from './plan'
+import { plan, slotsFor, type Plan } from './plan'
 import { scan } from './scan'
 import { Finder, type FindOptions } from './search'
 import type { PuzelIndex, Runtime } from './types'
@@ -21,6 +24,8 @@ export { Finder } from './search'
 export { scan } from './scan'
 export { plan, slotsFor } from './plan'
 export { addPieces } from './add'
+export { buildMap, type PuzzleMap, type MapSlot } from './map'
+export { renderMap } from './map-view'
 
 function loadIndex(): PuzelIndex {
   if (existsSync(INDEX_PATH)) return JSON.parse(readFileSync(INDEX_PATH, 'utf8')) as PuzelIndex
@@ -96,6 +101,8 @@ export class Puzel {
     // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
     if (fresh && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
     const r = await addPieces(picks.map((p) => p.id), fresh ? fp : scan(resolve(dir), this.libraries), { ...o, scaffold: fresh })
+    // el pedido y sus ranuras quedan guardados: `puzel mapa` muestra luego qué falta y qué cambió
+    if ((o.write ?? true) && existsSync(resolve(dir))) this.savePedido(resolve(dir), request, ranurasOf(request, pl, new Set(r.added)))
     // con base creada, las bases del catálogo ya no hacen falta
     return `${formatPlan(request, pl, fresh ? [] : bases, { added: true })}\n\n${await this.finish(r, resolve(dir), o)}`
   }
@@ -122,6 +129,30 @@ export class Puzel {
     return { pl, bases, fp }
   }
 
+  /** Guarda (suma) el pedido y sus ranuras en .puzel/estado.json. */
+  private savePedido(dir: string, request: string, ranuras: Ranura[]) {
+    updateEstado(dir, (e) => {
+      if (!e.pedidos.includes(request)) e.pedidos.push(request)
+      mergeRanuras(e, ranuras)
+    })
+  }
+
+  /** El puzzle del proyecto. Con pedido, primero suma sus ranuras (no instala nada). */
+  map(dir: string, o: { request?: string; typecheck?: (dir: string) => { length: number } | null } = {}): PuzzleMap {
+    const d = resolve(dir)
+    if (o.request) {
+      if (!existsSync(d)) throw new Error(`No existe la carpeta ${d}.`)
+      const ranuras = ranurasOf(o.request)
+      if (!ranuras.length) throw new Error(`No reconocí piezas en «${o.request}». Nombra las partes (p. ej. «landing con precios, login y panel con tabla»).`)
+      this.savePedido(d, o.request, ranuras)
+    }
+    return buildMap(d, this.finder, this.libraries, { typecheck: o.typecheck })
+  }
+
+  mapText(dir: string, o: Parameters<Puzel['map']>[1] & ViewOptions = {}) {
+    return renderMap(this.map(dir, o), o)
+  }
+
   baseText(request: string, dir?: string, limit = 3) {
     const af = this.appFinder()
     if (!af) return 'El catálogo de apps no está disponible (falta data/apps/index.json).'
@@ -139,4 +170,13 @@ export class Puzel {
     const md = regenerateCredits(resolve(dir), o)
     return o.write === false ? md : `CREDITS.md actualizado en ${resolve(dir)}.`
   }
+}
+
+/** Ranuras del pedido (también las que el plan saltó por existir ya); la pieza elegida solo si quedó encajada. */
+function ranurasOf(request: string, pl?: Plan, added = new Set<string>()): Ranura[] {
+  const picked = new Map(pl?.slots.map((s) => [s.slot.id, s.pick?.piece.id]))
+  return slotsFor(request).map(({ slot, blueprint }) => {
+    const id = picked.get(slot.id)
+    return { id: slot.id, label: slot.label, plano: blueprint, pieza: id && added.has(id) ? id : null, query: slot.query, ...(slot.categories ? { categories: slot.categories } : {}) }
+  })
 }

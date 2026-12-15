@@ -1,0 +1,189 @@
+/**
+ * `puzel mapa`: el puzzle de la app. Junta el pedido (ranuras), las piezas encajadas, lo que cambió después y lo que
+ * se escribió a mano, y sugiere piezas para los huecos. Es puro (no imprime): la vista de terminal está en
+ * map-view.ts y lo mismo servirá para la extensión del editor y el MCP.
+ */
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, join, relative } from 'node:path'
+import { readEstado, sha, type Ranura } from './estado'
+import { BLUEPRINTS, fold } from './lexicon'
+import { scan, walk } from './scan'
+import type { Finder } from './search'
+import type { Fingerprint } from './types'
+
+export type SlotState = 'encajada' | 'cambiada' | 'a-mano' | 'falta'
+
+export interface Cambios {
+  /** archivos de la pieza distintos a como se encajaron */
+  archivos: string[]
+  /** líneas agregadas/quitadas según git (si el proyecto es un repo y los archivos están versionados) */
+  mas?: number
+  menos?: number
+}
+
+export interface MapSlot {
+  id: string
+  label: string
+  plano: string | null
+  planoLabel: string
+  state: SlotState
+  pieza: string | null
+  /** componente propio que ocupa la ranura (a mano) */
+  archivo?: string
+  cambios?: Cambios
+  /** piezas de la biblioteca para llenarla (huecos) o reemplazar lo escrito a mano */
+  sugerencias: string[]
+}
+
+export interface PuzzleMap {
+  dir: string
+  nombre: string
+  pedidos: string[]
+  total: number
+  llenas: number
+  slots: MapSlot[]
+  /** piezas instaladas que no llenan ninguna ranura del pedido */
+  extras: { pieza: string; state: 'encajada' | 'cambiada'; cambios?: Cambios }[]
+  /** archivos que Puzel encajó y ya no están */
+  borrados: string[]
+  compila: { ok: boolean; errores: number } | null
+  sinEstado: boolean
+  avisos: string[]
+}
+
+export interface MapOptions {
+  /** compilar y mostrar el resultado: `runTypecheck` de fit.ts (se pasa desde afuera para no cargarlo siempre) */
+  typecheck?: (dir: string) => { length: number } | null
+}
+
+const key = (s: string) => fold(s).replace(/[^a-z]/g, '')
+const PLANO_LABEL = new Map(BLUEPRINTS.map((b) => [b.id, b.label]))
+
+function readPieces(dir: string): string[] {
+  try {
+    return (JSON.parse(readFileSync(join(dir, 'puzel.json'), 'utf8')) as { pieces?: string[] }).pieces ?? []
+  } catch {
+    return []
+  }
+}
+
+/** +/− de git para unos archivos (solo lectura). undefined si no hay git o no están versionados. */
+function gitNumstat(dir: string, files: string[]): { mas: number; menos: number } | undefined {
+  if (!files.length || !existsSync(join(dir, '.git'))) return undefined
+  const r = spawnSync('git', ['diff', '--numstat', 'HEAD', '--', ...files], { cwd: dir, encoding: 'utf8' })
+  if (r.status !== 0 || !r.stdout.trim()) return undefined
+  let mas = 0
+  let menos = 0
+  for (const line of r.stdout.trim().split('\n')) {
+    const [a, d] = line.split('\t')
+    mas += Number(a) || 0
+    menos += Number(d) || 0
+  }
+  return { mas, menos }
+}
+
+/** ¿La pieza llena la ranura? Misma búsqueda que usa `plan` para elegirla (por grupo de casi-iguales). */
+export function fitsSlot(finder: Finder, slot: Pick<Ranura, 'query' | 'categories'>, pieceId: string, project: Fingerprint | null): boolean {
+  const p = finder.byId.get(pieceId)
+  if (!p) return false
+  if (slot.categories?.length && !p.categories.some((c) => slot.categories!.includes(c))) return false
+  const hits = finder.find(slot.query, { categories: slot.categories, project, limit: 30, licenses: ['permissive', 'attribution', 'restricted'] })
+  return hits.some((h) => h.piece.group === p.group)
+}
+
+export function suggest(finder: Finder, slot: Pick<Ranura, 'query' | 'categories'>, project: Fingerprint | null, n = 2): string[] {
+  let hits = finder.find(slot.query, { categories: slot.categories, project, limit: n })
+  if (!hits.length) hits = finder.find(slot.query, { project, limit: n })
+  return hits.map((h) => h.piece.id)
+}
+
+export function buildMap(dir: string, finder: Finder, libraries: Set<string>, o: MapOptions = {}): PuzzleMap {
+  const fp = scan(dir, libraries)
+  const estado = readEstado(dir)
+  const avisos: string[] = []
+
+  // estado de cada archivo encajado
+  const changedBy = new Map<string, string[]>()
+  const trackedBy = new Map<string, number>()
+  const missingBy = new Map<string, number>()
+  const borrados: string[] = []
+  for (const [rel, f] of Object.entries(estado?.archivos ?? {})) {
+    trackedBy.set(f.pieza, (trackedBy.get(f.pieza) ?? 0) + 1)
+    const abs = join(dir, rel)
+    if (!existsSync(abs)) {
+      borrados.push(rel)
+      missingBy.set(f.pieza, (missingBy.get(f.pieza) ?? 0) + 1)
+      continue
+    }
+    if (sha(readFileSync(abs)) !== f.sha) changedBy.set(f.pieza, [...(changedBy.get(f.pieza) ?? []), rel])
+  }
+  // instalada: está en puzel.json y no se borraron todos sus archivos
+  const installed = readPieces(dir).filter((id) => !(trackedBy.get(id) && missingBy.get(id) === trackedBy.get(id)))
+  const cambios = (id: string): Cambios | undefined => {
+    const files = changedBy.get(id)
+    return files?.length ? { archivos: files, ...gitNumstat(dir, files) } : undefined
+  }
+  const pieceState = (id: string) => (changedBy.get(id)?.length ? ('cambiada' as const) : ('encajada' as const))
+
+  // componentes propios (no encajados por Puzel ni dentro de components/<librería>/)
+  const tracked = new Set(Object.keys(estado?.archivos ?? {}))
+  const own = walk(join(dir, fp.srcDir), 4000)
+    .map((p) => relative(dir, p))
+    .filter((f) => /\.(tsx|jsx)$/.test(f) && !/\.(test|spec|stories)\./.test(f) && !tracked.has(f))
+    .filter((f) => {
+      const m = /components\/([^/]+)\/[^/]+\//.exec(f)
+      return !(m && libraries.has(m[1]!))
+    })
+
+  const used = new Set<string>()
+  const slots: MapSlot[] = []
+  for (const r of estado?.ranuras ?? []) {
+    const base = { id: r.id, label: r.label, plano: r.plano, planoLabel: (r.plano && PLANO_LABEL.get(r.plano)) ?? 'Otras', sugerencias: [] as string[] }
+    let pieza = r.pieza && installed.includes(r.pieza) && !used.has(r.pieza) ? r.pieza : null
+    pieza ??= installed.find((id) => !used.has(id) && fitsSlot(finder, r, id, fp)) ?? null
+    if (pieza) {
+      used.add(pieza)
+      slots.push({ ...base, state: pieceState(pieza), pieza, cambios: cambios(pieza) })
+      continue
+    }
+    const k = key(r.id)
+    const words = [k, key(r.label.split(/\s+/)[0] ?? '')].filter((w) => w.length >= 4)
+    const hand = own.find((f) => {
+      const n = key(basename(f).replace(/\.(tsx|jsx)$/, ''))
+      return n === k || words.some((w) => n.includes(w))
+    })
+    slots.push({ ...base, state: hand ? 'a-mano' : 'falta', pieza: null, ...(hand ? { archivo: hand } : {}), sugerencias: suggest(finder, r, fp) })
+  }
+
+  const extras = installed.filter((id) => !used.has(id)).map((id) => ({ pieza: id, state: pieceState(id), ...(cambios(id) ? { cambios: cambios(id) } : {}) }))
+
+  let compila: PuzzleMap['compila'] = null
+  if (o.typecheck) {
+    const errs = o.typecheck(dir)
+    if (errs) compila = { ok: errs.length === 0, errores: errs.length }
+    else avisos.push('No compilé: faltan las dependencias (npm install).')
+  }
+  if (!estado?.ranuras.length) avisos.push('Sin pedido guardado: no sé qué falta. Corre puzel mapa "<lo que quieres armar>" para ver los huecos.')
+  if (borrados.length) avisos.push(`${borrados.length} archivo(s) de piezas ya no están.`)
+
+  let nombre = basename(dir)
+  try {
+    nombre = (JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { name?: string }).name || nombre
+  } catch {
+    /* sin package.json */
+  }
+  return {
+    dir,
+    nombre,
+    pedidos: estado?.pedidos ?? [],
+    total: slots.length,
+    llenas: slots.filter((s) => s.state !== 'falta').length,
+    slots,
+    extras,
+    borrados,
+    compila,
+    sinEstado: !estado?.ranuras.length,
+    avisos,
+  }
+}
