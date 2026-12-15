@@ -35,6 +35,11 @@ const rx = (s: string) => new RegExp(s, 'i')
 
 async function doStep(page: Page, s: Step) {
   if ('press' in s) await page.keyboard.press(s.press)
+  else if ('nav' in s)
+    await page.evaluate((path) => {
+      history.pushState({}, '', path)
+      dispatchEvent(new PopStateEvent('popstate'))
+    }, s.nav)
   else if ('click' in s) await page.getByRole(s.click.role, { name: rx(s.click.name) }).first().click({ timeout: 4000 })
   else if ('fill' in s) await page.getByLabel(rx(s.fill.label)).first().fill(s.fill.value)
   else await page.waitForTimeout(s.wait)
