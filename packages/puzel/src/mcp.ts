@@ -37,7 +37,7 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
       inputSchema: {
         request: z.string().describe('El pedido completo, en palabras del usuario'),
         dir: dirArg,
-        add: z.boolean().optional().describe('Encajar de una vez las piezas propuestas (proyecto existente). Ahorra una llamada a puzel_add.'),
+        add: z.boolean().optional().describe('Encajar, instalar y compilar en esta misma llamada. En carpeta vacía también crea el proyecto.'),
       },
     },
     async ({ request, dir, add }) => text(add ? await pz.planAndAddText(request, dirOf(dir)) : pz.planText(request, dirOf(dir))),

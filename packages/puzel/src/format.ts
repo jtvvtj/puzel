@@ -77,7 +77,8 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
       continue
     }
     const alts = s.alternatives.map((a) => a.piece.id).join(', ')
-    lines.push(`- ${s.slot.label}: ${pieceLine(s.pick)}${alts ? `\n    alternativas: ${alts}` : ''}`)
+    // ya encajadas: sin alternativas (el agente no va a cambiar de pieza y cada línea se relee en cada turno)
+    lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
   if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)
   if (bases.length) {
@@ -97,15 +98,20 @@ export function formatBase(request: string, hits: BaseHit[]): string {
   return clip([`Bases para «${request}»:`, ...hits.map((b, k) => `${k + 1}. ${b.app.r} (${b.app.k}) — ${b.app.d.slice(0, 140)}\n   ${b.app.l ?? 'sin licencia'} · ★${b.app.st} · puntaje ${b.app.sc} · ${b.app.t} · stack: ${b.app.s.join(', ')}\n   ${cloneCommand(b.app)}`)].join('\n'))
 }
 
-export function formatAdd(r: AddResult, wrote: boolean): string {
+export function formatAdd(r: AddResult, wrote: boolean, extra: { install?: string; fit?: string } = {}): string {
   const lines: string[] = []
+  if (r.scaffolded && wrote) lines.push('Proyecto creado: Vite + React + TypeScript + Tailwind v4, alias @/ → src. Edita src/page.tsx (ya importa las piezas) y agrega lo que falte.')
   if (r.added.length) lines.push(`${wrote ? 'Encajadas' : 'Se encajarían'}: ${r.added.join(', ')}${r.transitive.length ? ` (+ dependencias: ${r.transitive.join(', ')})` : ''}`)
   for (const s of r.skipped) lines.push(`Saltada ${s.id}: ${s.reason}`)
-  if (r.written.length) lines.push(`${wrote ? 'Archivos escritos' : 'Archivos'} (${r.written.length}): ${r.written.slice(0, 12).join(', ')}${r.written.length > 12 ? ', …' : ''}`)
-  if (r.existing.length) lines.push(`Ya existían (no se tocaron): ${r.existing.slice(0, 8).join(', ')}${r.existing.length > 8 ? ', …' : ''}`)
-  if (r.install) lines.push(`Instala: ${r.install}`)
-  if (r.css) lines.push(`CSS: ${r.css.hint}`)
-  if (r.usage.length) lines.push('Uso (no abras los archivos de las piezas salvo que necesites cambiarlas):', ...r.usage)
+  // solo cuántos: la lista de rutas no le sirve al modelo y se relee en cada turno
+  if (r.written.length) lines.push(`${wrote ? 'Archivos escritos' : 'Archivos'}: ${r.written.length}${r.scaffolded ? '' : ' (en components/ y lib/)'}`)
+  if (r.existing.length) lines.push(`Ya existían (no se tocaron): ${r.existing.length}`)
+  if (extra.install) lines.push(extra.install)
+  else if (r.install) lines.push(`Instala: ${r.install}`)
+  if (r.css?.imported) lines.push(`CSS: ${r.css.file} importado en ${r.css.imported}.`)
+  else if (r.css) lines.push(`CSS: ${r.css.hint}`)
+  if (extra.fit) lines.push(extra.fit)
+  if (r.usage.length) lines.push('Uso (no abras los archivos de las piezas):', ...r.usage)
   for (const w of r.warnings) lines.push(`Aviso: ${w}`)
   return clip(lines.join('\n') || 'Nada que encajar.')
 }
