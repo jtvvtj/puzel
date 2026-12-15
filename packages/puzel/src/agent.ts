@@ -15,13 +15,15 @@ export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya he
 4. Escribe tú lo que no es una pieza (rutas, estado, datos, lógica, composición) y las ranuras sin pieza, sin más búsquedas (máx. 1 puzel_find por ranura).
 5. Si el pedido es una sola pieza simple que escribes en pocas líneas, escríbela directo sin Puzel.
 6. Tras tus cambios, si no compila, puzel_fit arregla lo típico (0 tokens) y te deja solo los errores reales.
-7. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).`
+7. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).
+8. Si preguntan dónde o cómo publicar la app, o cuánto cuesta, puzel_infra (recetas con precio; no las inventes).`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, alias @/, dependencias, rutas). No lee código.',
   plan: 'Descompone el pedido en ranuras (navbar, hero, precios, tabla…) y propone una pieza por ranura. Con add: true las encaja, instala y compila en la misma llamada; en carpeta vacía crea también el proyecto web.',
   find: 'Busca piezas para una necesidad puntual (español o inglés).',
   show: 'Ficha de una pieza: props, dependencias y uso. Sin código.',
+  infra: 'Dónde publicar la app: 1–3 recetas de infraestructura (Cloudflare, Vercel, Supabase, Render, VPS…) que calzan con el proyecto, con precio aproximado en 3 escalas, por qué y trampas conocidas.',
   add: 'Encaja piezas por id (todas juntas): copia sus archivos sin pisar nada, instala dependencias, importa el CSS y compila. Devuelve el uso de cada una.',
   fit: 'Corre el typecheck y arregla con reglas fijas (0 tokens) lo típico (alias @/, paquetes faltantes). Devuelve solo los errores que quedan.',
   base: 'Apps/plantillas del catálogo de tgh que ya resuelven buena parte del pedido, con su comando de clonado.',
@@ -30,7 +32,7 @@ export const TOOL_DOCS = {
 /** Archivos de agente para cada cliente. `mcpCommand` = cómo lanzar el servidor MCP de Puzel. */
 export function agentFiles(mcpCommand: string[]): Record<string, string> {
   const [cmd, ...args] = mcpCommand
-  const tools = ['puzel_scan', 'puzel_plan', 'puzel_find', 'puzel_show', 'puzel_add', 'puzel_fit', 'puzel_base']
+  const tools = ['puzel_scan', 'puzel_plan', 'puzel_find', 'puzel_show', 'puzel_add', 'puzel_fit', 'puzel_base', 'puzel_infra']
   return {
     '.mcp.json': JSON.stringify({ mcpServers: { puzel: { command: cmd, args } } }, null, 2) + '\n',
     '.claude/agents/puzel.md': `---\nname: puzel\ndescription: ${AGENT_DESCRIPTION}\ntools: Read, Write, Edit, Bash, Glob, Grep, ${tools.map((t) => `mcp__puzel__${t}`).join(', ')}\n---\n\n${AGENT_INSTRUCTIONS}\n`,

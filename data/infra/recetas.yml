@@ -1,0 +1,153 @@
+# Recetas de infraestructura que Puzel recomienda (`puzel infra`).
+#
+# Escritas por nosotros (no copian código de nadie). Una receta = una forma probada de publicar un tipo de app.
+# `para` dice a qué apps calza y `evitar_si` cuándo NO recomendarla: si la app no calza, la receta no aparece.
+# Precios en US$ al mes, aproximados, en 3 escalas: prototipo (poco tráfico) · ~25 mil visitas/mes · ~250 mil.
+# LOS PRECIOS CAMBIAN: cada receta lleva su fecha de revisión y sus fuentes. Revisa antes de contratar.
+# `catalogo` = ids de infra (packages/catalog/src/infra.ts) con que se reconocen las apps del catálogo que la usan.
+#
+# Rasgos que entiende `para`/`evitar_si`: estatica, servidor, db, docker, tiempo-real, nextjs, vite, astro, expo,
+# muchos-archivos (subidas/archivos pesados), escritura-intensa.
+
+revisado: 2026-12-15
+
+recetas:
+  - id: pages-estatico
+    nombre: Sitio estático en Cloudflare Pages
+    servicios: [Cloudflare Pages, Cloudflare DNS]
+    para: [estatica, vite, astro]
+    evitar_si: [servidor, db, nextjs]
+    sirve_para: Apps que compilan a HTML/JS (Vite, Astro) sin backend propio.
+    no_sirve_para: Apps con servidor o base de datos propia.
+    precio: { prototipo: 0, medio: 0, alto: 0 }
+    extra: Dominio aparte (~US$10-11 al año). Sin límite de ancho de banda publicado.
+    trampas:
+      - Las rutas de una SPA necesitan el archivo `_redirects` (`/* /index.html 200`) o dan 404 al recargar.
+    catalogo: [cloudflare]
+    fuentes: [https://developers.cloudflare.com/pages/]
+
+  - id: contenido-cloudflare-render-supabase
+    nombre: Sitio de contenido con API chica (Pages + R2 + Render + Supabase, Cloudflare delante)
+    servicios: [Cloudflare Pages, Cloudflare R2, Render (plan gratis), Supabase Postgres, Cloudflare caché + Worker con cron]
+    para: [estatica, servidor, db, muchos-archivos]
+    evitar_si: [tiempo-real, escritura-intensa]
+    sirve_para: >-
+      Sitios de contenido o catálogos de mucha lectura y poca escritura, con una API chica y archivos pesados
+      (PDFs, imágenes). Probada en producción en un proyecto propio desde agosto de 2026.
+    no_sirve_para: Apps con mucha escritura, tiempo real, colas o sesiones pesadas (el backend gratis duerme).
+    precio: { prototipo: 0, medio: 0, alto: 32 }
+    extra: >-
+      Dominio aparte (~US$11 al año). «alto» = Render Starter (US$7) + Supabase Pro (US$25), cuando el egreso pase
+      los 5 GB del plan gratis de Supabase.
+    trampas:
+      - Render gratis apaga el servicio a los 15 min sin tráfico y tarda ~1 min en volver; Cloudflare corta antes (504). Un Worker con Cron Trigger que lo llame cada pocos minutos lo mantiene despierto (cuidando las 750 h/mes).
+      - Lo que tumba el sitio no es la factura sino agotar los 5 GB de egreso de Supabase. Regla de caché en /api/* en Cloudflare, y comprobar que da HIT antes de lanzar.
+      - R2 y Render piden tarjeta aunque no cobren.
+      - Cloudflare no importa los registros DNS existentes al crear la zona (el correo se puede caer).
+      - Archivos en R2 servidos a otro origen necesitan CORS en el bucket.
+    catalogo: [cloudflare, render, supabase]
+    fuentes: [https://developers.cloudflare.com/r2/pricing/, https://render.com/pricing, https://supabase.com/pricing]
+
+  - id: spa-supabase
+    nombre: SPA en Cloudflare Pages + Supabase (base de datos, login y archivos)
+    servicios: [Cloudflare Pages, Supabase]
+    para: [vite, estatica, db]
+    evitar_si: [servidor, nextjs, docker]
+    sirve_para: Apps React/Vite que guardan datos y usuarios sin escribir un backend propio.
+    no_sirve_para: Lógica pesada en servidor o trabajos en segundo plano largos.
+    precio: { prototipo: 0, medio: 0, alto: 25 }
+    extra: Supabase gratis pausa el proyecto tras 1 semana sin uso; máximo 2 proyectos activos.
+    trampas:
+      - Activa Row Level Security en cada tabla, porque la clave pública va en el navegador.
+    catalogo: [supabase, cloudflare]
+    fuentes: [https://supabase.com/pricing]
+
+  - id: nextjs-vercel-supabase
+    nombre: Next.js en Vercel + Supabase
+    servicios: [Vercel, Supabase]
+    para: [nextjs, db, servidor]
+    evitar_si: [docker, tiempo-real]
+    sirve_para: Apps Next.js con login y base de datos.
+    no_sirve_para: Procesos largos o WebSockets propios (las funciones tienen límite de tiempo).
+    precio: { prototipo: 0, medio: 20, alto: 45 }
+    extra: >-
+      El plan gratis (Hobby) de Vercel es solo para uso no comercial: un proyecto con ingresos necesita Pro
+      (US$20/mes por asiento, con US$20 de uso incluido). «alto» suma Supabase Pro (US$25) + uso.
+    catalogo: [vercel, supabase]
+    fuentes: [https://vercel.com/docs/plans/pro-plan, https://supabase.com/pricing]
+
+  - id: workers-d1
+    nombre: Todo en Cloudflare Workers (D1 + R2)
+    servicios: [Cloudflare Workers, D1 (SQLite), R2]
+    para: [servidor, db, vite, astro, nextjs]
+    evitar_si: [docker, tiempo-real]
+    sirve_para: APIs y apps full-stack livianas en el borde; Next.js vía OpenNext.
+    no_sirve_para: Apps que necesitan Postgres específicamente o procesos largos.
+    precio: { prototipo: 0, medio: 0, alto: 5 }
+    extra: Gratis hasta 100 mil peticiones al día; el plan pago (US$5/mes) incluye 10 millones de peticiones y D1 con 25 mil millones de lecturas.
+    catalogo: [cloudflare]
+    fuentes: [https://developers.cloudflare.com/workers/platform/pricing/, https://developers.cloudflare.com/d1/platform/pricing/]
+
+  - id: netlify
+    nombre: Netlify (estático + funciones)
+    servicios: [Netlify]
+    para: [estatica, vite, astro, nextjs]
+    evitar_si: [docker, db, tiempo-real]
+    sirve_para: Sitios estáticos o con funciones chicas (formularios, webhooks).
+    no_sirve_para: Backends con base de datos propia.
+    precio: { prototipo: 0, medio: 9, alto: 20 }
+    extra: Planes por créditos (gratis 300/mes; Personal y Pro con más créditos). Los créditos y precios cambiaron varias veces en 2025-2026.
+    catalogo: [netlify]
+    fuentes: [https://www.netlify.com/pricing/, https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/]
+
+  - id: docker-vps
+    nombre: Docker Compose en un VPS (Hetzner)
+    servicios: [VPS Hetzner Cloud, Docker Compose, Caddy (HTTPS)]
+    para: [docker, servidor, db, tiempo-real, escritura-intensa]
+    evitar_si: []
+    sirve_para: Apps que ya traen docker-compose (autohospedadas), con servidor, base de datos y tiempo real.
+    no_sirve_para: Quien no quiere administrar un servidor (actualizaciones, respaldos, seguridad).
+    precio: { prototipo: 7, medio: 7, alto: 15 }
+    extra: CX23 ~€5,99/mes con IPv4 (tras las alzas de abril y junio de 2026); 20 TB de tráfico incluidos en la UE.
+    trampas:
+      - Los respaldos de la base de datos son tu responsabilidad.
+    catalogo: [docker]
+    fuentes: [https://www.hetzner.com/cloud/cost-optimized]
+
+  - id: render-postgres
+    nombre: Backend en Render + Postgres administrado
+    servicios: [Render Web Service, Render Postgres o Supabase]
+    para: [servidor, db]
+    evitar_si: [estatica]
+    sirve_para: APIs y apps con servidor propio (Node, Python, Rust) sin administrar máquinas.
+    no_sirve_para: Apps que no pueden tener arranque en frío en el plan gratis.
+    precio: { prototipo: 0, medio: 7, alto: 32 }
+    extra: El plan gratis duerme a los 15 min; Starter (US$7) no duerme. «alto» con Supabase Pro como base de datos.
+    catalogo: [render]
+    fuentes: [https://render.com/pricing]
+
+  - id: fly
+    nombre: Fly.io (máquinas cerca del usuario)
+    servicios: [Fly.io Machines]
+    para: [servidor, docker, tiempo-real]
+    evitar_si: []
+    sirve_para: Apps con servidor que conviene correr en varias regiones (incluye Santiago y São Paulo).
+    no_sirve_para: Quien busca plan gratis (Fly.io lo eliminó en 2024).
+    precio: { prototipo: 2, medio: 5, alto: 20 }
+    extra: ~US$2/mes por máquina chica, más la base de datos.
+    catalogo: [fly]
+    fuentes: [https://fly.io/docs/about/pricing/]
+
+  - id: railway
+    nombre: Railway (servicios + base de datos en un panel)
+    servicios: [Railway]
+    para: [servidor, db, docker]
+    evitar_si: []
+    sirve_para: Prototipos con servidor y base de datos, sin configurar nada.
+    no_sirve_para: Proyectos que deben costar US$0 (no hay plan gratis permanente).
+    precio: { prototipo: 5, medio: 5, alto: 20 }
+    extra: Plan Hobby US$5/mes con US$5 de uso incluido.
+    catalogo: [railway]
+    fuentes: [https://railway.com/pricing]
+
+revisado_por: tgh (fuentes oficiales de cada proveedor; las de Cloudflare, Render, Supabase, Fly.io y Railway también verificadas el 1-ago-2026 en un proyecto propio)
