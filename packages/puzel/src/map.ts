@@ -78,11 +78,12 @@ function gitNumstat(dir: string, files: string[]): { mas: number; menos: number 
   let mas = 0
   let menos = 0
   for (const f of files) {
-    const r = spawnSync('git', ['-c', 'core.fsmonitor=false', '--no-pager', 'cat-file', 'blob', `HEAD:${f}`], {
+    const r = spawnSync('git', ['-c', 'core.fsmonitor=false', '-c', 'protocol.allow=never', '-c', 'core.sshCommand=false', '--no-pager', 'cat-file', 'blob', `HEAD:${f}`], {
       cwd: dir,
       encoding: 'utf8',
       maxBuffer: 8 * 1024 * 1024,
-      env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_PAGER: 'cat' },
+      // sin descargas (clones parciales): nada de red ni comandos ssh/transporte configurados por el proyecto
+      env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_PAGER: 'cat', GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' },
     })
     if (r.status !== 0) return undefined
     const d = lineDiff(r.stdout, readFileSync(join(dir, f), 'utf8'))
