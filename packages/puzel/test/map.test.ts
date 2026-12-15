@@ -107,4 +107,10 @@ describe('puzel mapa', () => {
     expect(JSON.parse(JSON.stringify(m)).slots).toHaveLength(m.total)
     expect(readFileSync(join(d, ESTADO_FILE), 'utf8')).toContain('"pedidos"')
   })
+  it('vista: no deja pasar secuencias de escape del proyecto a la terminal', () => {
+    const d = project('app\x1b]0;hackeado\x07\x1b[2J')
+    const txt = renderMap(pz.map(d, { request: 'landing con precios' }), { color: false })
+    expect(txt).not.toMatch(/[\x00-\x08\x0b-\x1f\x7f]/)
+    expect(txt).toContain('app]0;hackeado[2J')
+  })
 })

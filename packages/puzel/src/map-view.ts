@@ -14,7 +14,16 @@ export interface ViewOptions {
 const ESC = '\x1b['
 const paint = (on: boolean) => (code: string, s: string) => (on ? `${ESC}${code}m${s}${ESC}0m` : s)
 
-export function renderMap(m: PuzzleMap, o: ViewOptions = {}): string {
+/** Quita caracteres de control (secuencias de escape de terminal) de todo texto que viene del proyecto. */
+// eslint-disable-next-line no-control-regex
+const CONTROL = /[\u0000-\u001f\u007f-\u009f]/g
+export function sanitizeMap(m: PuzzleMap): PuzzleMap {
+  return JSON.parse(JSON.stringify(m), (_k, v: unknown) => (typeof v === 'string' ? v.replace(CONTROL, '') : v)) as PuzzleMap
+}
+
+export function renderMap(raw: PuzzleMap, o: ViewOptions = {}): string {
+  // primero limpiar, después colorear: nombre, pedidos, rutas e ids salen de archivos del proyecto
+  const m = sanitizeMap(raw)
   const c = paint(!!o.color)
   const sym = o.ascii
     ? { encajada: '[x]', cambiada: '[~]', 'a-mano': '[m]', falta: '[ ]', full: '#', empty: '.', ok: 'ok', bad: 'x', arrow: '->', dot: '|' }

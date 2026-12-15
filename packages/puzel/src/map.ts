@@ -71,7 +71,14 @@ function readPieces(dir: string): string[] {
 /** +/− de git para unos archivos (solo lectura). undefined si no hay git o no están versionados. */
 function gitNumstat(dir: string, files: string[]): { mas: number; menos: number } | undefined {
   if (!files.length || !existsSync(join(dir, '.git'))) return undefined
-  const r = spawnSync('git', ['diff', '--numstat', 'HEAD', '--', ...files], { cwd: dir, encoding: 'utf8' })
+  // la config del repo es del proyecto: nada de fsmonitor, diff externo, textconv ni paginador (Puzel no ejecuta
+  // código del proyecto)
+  const safe = ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-c', 'diff.external=', '--no-pager']
+  const r = spawnSync('git', [...safe, 'diff', '--no-ext-diff', '--no-textconv', '--numstat', 'HEAD', '--', ...files], {
+    cwd: dir,
+    encoding: 'utf8',
+    env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_PAGER: 'cat', GIT_EXTERNAL_DIFF: '' },
+  })
   if (r.status !== 0 || !r.stdout.trim()) return undefined
   let mas = 0
   let menos = 0
