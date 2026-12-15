@@ -2,10 +2,10 @@
  * CLI de Puzel: lo mismo que el servidor MCP, para usar a mano o desde clientes sin MCP.
  *
  *   puzel scan [dir]
- *   puzel plan "<pedido>" [--dir d]
+ *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add encaja, instala y compila (en carpeta vacía crea la base)
  *   puzel find "<búsqueda>" [--dir d] [--category c] [--limit n]
  *   puzel show <id>
- *   puzel add <id...> [--dir d] [--dry-run] [--allow-restricted]
+ *   puzel add <id...> [--dir d] [--dry-run] [--allow-restricted] [--no-install]
  *   puzel base "<pedido>" [--dir d]
  *   puzel credits [--dir d] [--print]   regenera CREDITS.md (o lo muestra)
  *   puzel [open] [claude|opencode|codex] [--dir d] [--model m]   abre tu agente ya conectado a Puzel
@@ -27,7 +27,7 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !['--dry-run', '--allow-restricted', '--print'].includes(rest[i - 1]!)))
+const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !['--dry-run', '--allow-restricted', '--print', '--add', '--no-install'].includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
 
@@ -37,9 +37,10 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
 
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
+                                       --add: las encaja, instala y compila (carpeta vacía: crea el proyecto)
   puzel find "<búsqueda>" [--dir d]    busca piezas (--category, --limit)
   puzel show <id>                      ficha de una pieza
-  puzel add <id...> [--dir d]          encaja piezas (--dry-run, --allow-restricted)
+  puzel add <id...> [--dir d]          encaja piezas, instala y compila (--dry-run, --no-install, --allow-restricted)
   puzel base "<pedido>"                apps del catálogo para partir
   puzel credits [--dir d] [--print]    regenera CREDITS.md con autor, licencia y enlace de cada pieza
   puzel mcp [--http 8787 --root dir]   servidor MCP (stdio por defecto; --allow-host para un túnel)
@@ -120,7 +121,7 @@ async function main() {
     case 'scan':
       return console.log(pz.scanText(positional[0] ?? dir ?? '.'))
     case 'plan':
-      return console.log(pz.planText(positional.join(' '), dir ?? '.'))
+      return console.log(flag('add') ? await pz.planAndAddText(positional.join(' '), dir ?? '.', { install: !flag('no-install') }) : pz.planText(positional.join(' '), dir ?? '.'))
     case 'find':
       return console.log(pz.findText(positional.join(' '), { dir: dir ?? '.', category: flag('category'), limit: flag('limit') ? Number(flag('limit')) : undefined, allowRestricted: !!flag('allow-restricted') }))
     case 'show':
@@ -130,7 +131,7 @@ async function main() {
     case 'credits':
       return console.log(pz.creditsText(dir ?? '.', { write: !flag('print') }))
     case 'add':
-      return console.log(await pz.addText(positional, dir ?? '.', { write: !flag('dry-run'), allowRestricted: !!flag('allow-restricted') }))
+      return console.log(await pz.addText(positional, dir ?? '.', { write: !flag('dry-run'), allowRestricted: !!flag('allow-restricted'), install: !flag('no-install') }))
     default:
       console.error(`Comando desconocido: ${cmd}\n\n${USAGE}`)
       process.exitCode = 2

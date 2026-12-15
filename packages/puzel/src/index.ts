@@ -4,7 +4,8 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { addPieces, regenerateCredits, type AddOptions } from './add'
+import { addPieces, regenerateCredits, type AddOptions, type AddResult } from './add'
+import { installDeps } from './install'
 import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
 import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan } from './format'
@@ -26,6 +27,13 @@ function loadIndex(): PuzelIndex {
   assertLibrary()
   const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as Manifest
   return buildIndex(manifest, (rel) => (existsSync(resolve(REGISTRY_DIR, rel)) ? readFileSync(resolve(REGISTRY_DIR, rel), 'utf8') : null))
+}
+
+export interface FinishOptions extends AddOptions {
+  /** instalar dependencias y comprobar que compila (por defecto sí, salvo con write: false) */
+  install?: boolean
+  /** para tests */
+  installer?: typeof installDeps
 }
 
 export class Puzel {
@@ -76,15 +84,34 @@ export class Puzel {
   }
 
   /**
-   * Plan + encaje en una sola llamada (menos turnos = menos tokens): propone las piezas y, si el proyecto ya existe,
-   * las copia de una vez. En un proyecto nuevo solo planifica (primero hay que crear la base).
+   * Plan + encaje en una sola llamada (menos turnos = menos tokens): propone las piezas y las copia de una vez. En una
+   * carpeta sin proyecto (web) crea además la base configurada. Luego instala y compila aquí mismo, para que el
+   * agente reciba solo «compila» o los errores que quedan, no la salida de npm ni de tsc.
    */
-  async planAndAddText(request: string, dir: string, o: AddOptions = {}) {
+  async planAndAddText(request: string, dir: string, o: FinishOptions = {}) {
     const { pl, bases, fp } = this.planOf(request, dir)
-    const ids = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece.id)
-    if (!fp?.exists || fp.framework === 'none' || !ids.length) return formatPlan(request, pl, bases)
-    const r = await addPieces(ids, scan(resolve(dir), this.libraries), o)
-    return `${formatPlan(request, pl, bases, { added: true })}\n\n${formatAdd(r, o.write ?? true)}`
+    const picks = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece)
+    if (!fp || !picks.length) return formatPlan(request, pl, bases)
+    const fresh = !fp.exists || fp.framework === 'none'
+    // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
+    if (fresh && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
+    const r = await addPieces(picks.map((p) => p.id), fresh ? fp : scan(resolve(dir), this.libraries), { ...o, scaffold: fresh })
+    // con base creada, las bases del catálogo ya no hacen falta
+    return `${formatPlan(request, pl, fresh ? [] : bases, { added: true })}\n\n${await this.finish(r, resolve(dir), o)}`
+  }
+
+  /** Instala lo que falte y comprueba que compile (escalón 0 de fit: reglas, 0 tokens). */
+  private async finish(r: AddResult, dir: string, o: FinishOptions) {
+    const wrote = o.write ?? true
+    if (!wrote || o.install === false || (!r.scaffolded && !r.installPkgs.length && !r.written.length)) return formatAdd(r, wrote)
+    let install: string | undefined
+    if (r.scaffolded || r.installPkgs.length) {
+      const res = (o.installer ?? installDeps)(dir, r.scaffolded ? null : r.installPkgs)
+      install = res.summary
+      if (!res.ok) return formatAdd(r, wrote, { install })
+    }
+    const { fit, formatFit } = await import('./fit')
+    return formatAdd(r, wrote, { install, fit: formatFit(fit(dir, { maxLevel: 0 })) })
   }
 
   private planOf(request: string, dir?: string) {
@@ -101,10 +128,10 @@ export class Puzel {
     return formatBase(request, af.find(request, this.fingerprint(dir), Math.min(limit, 8)))
   }
 
-  async addText(ids: string[], dir: string, o: AddOptions = {}) {
+  async addText(ids: string[], dir: string, o: FinishOptions = {}) {
     const fp = scan(resolve(dir), this.libraries)
     const r = await addPieces(ids, fp, o)
-    return formatAdd(r, o.write ?? true)
+    return this.finish(r, resolve(dir), o)
   }
 
   /** Regenera CREDITS.md del proyecto (o solo lo muestra con write: false). */

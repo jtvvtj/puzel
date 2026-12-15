@@ -1,0 +1,106 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
+import { addPieces, importCss } from '../src/add'
+import { formatAdd } from '../src/format'
+import { Puzel } from '../src/index'
+import { detectManager, installArgs, installDeps, validSpec } from '../src/install'
+import { scan } from '../src/scan'
+
+const dirs: string[] = []
+const tmp = () => {
+  const d = mkdtempSync(join(tmpdir(), 'puzel-scaffold-'))
+  dirs.push(d)
+  return d
+}
+afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })))
+
+describe('install', () => {
+  it('rechaza especificadores que parecen opciones o comandos', () => {
+    expect(validSpec('clsx@^2.1.1')).toBe(true)
+    expect(validSpec('@radix-ui/react-slot@^1.2.0')).toBe(true)
+    expect(validSpec('--registry=http://x')).toBe(false)
+    expect(validSpec('a;rm -rf /')).toBe(false)
+  })
+  it('elige el gestor por el lockfile y no imprime de más', () => {
+    const d = tmp()
+    expect(detectManager(d)).toBe('npm')
+    writeFileSync(join(d, 'pnpm-lock.yaml'), '')
+    expect(detectManager(d)).toBe('pnpm')
+    expect(installArgs('npm', ['a@1'])).toEqual(['install', '--no-audit', '--no-fund', '--loglevel=error', 'a@1'])
+    expect(installArgs('pnpm', null)).toEqual(['install', '--reporter=silent'])
+  })
+  it('resume el resultado en una línea o en el final del error', () => {
+    const d = tmp()
+    expect(installDeps(d, ['a@1', 'b'], () => ({ status: 0, output: 'mucho texto\n'.repeat(500) })).summary).toBe('Instaladas 2 dependencias con npm.')
+    const bad = installDeps(d, null, () => ({ status: 1, output: Array.from({ length: 50 }, (_, i) => `línea ${i}`).join('\n') }))
+    expect(bad.ok).toBe(false)
+    expect(bad.summary.split('\n')).toHaveLength(7)
+    expect(bad.summary).toContain('línea 49')
+    expect(installDeps(d, ['--evil'], () => ({ status: 0, output: '' })).ok).toBe(false)
+  })
+})
+
+describe('importCss', () => {
+  it('importa después de tailwindcss y una sola vez', () => {
+    const d = tmp()
+    mkdirSync(join(d, 'src'))
+    writeFileSync(join(d, 'src/index.css'), '@import "tailwindcss";\nbody { margin: 0 }\n')
+    expect(importCss(d, 'src', 'src/puzel.css')).toBe('src/index.css')
+    expect(importCss(d, 'src', 'src/puzel.css')).toBe('src/index.css')
+    expect(readFileSync(join(d, 'src/index.css'), 'utf8')).toBe('@import "tailwindcss";\n@import "./puzel.css";\nbody { margin: 0 }\n')
+  })
+  it('sin CSS principal no toca nada', () => {
+    expect(importCss(tmp(), 'src', 'src/puzel.css')).toBeNull()
+  })
+})
+
+describe('scaffold', () => {
+  it('crea el proyecto completo en una carpeta vacía, sin pisar lo que haya', async () => {
+    const d = join(tmp(), 'app')
+    mkdirSync(d)
+    writeFileSync(join(d, 'README.md'), 'mío\n')
+    const r = await addPieces(['shadcn/button', 'shadcn/card'], scan(d), { scaffold: true })
+    expect(r.scaffolded).toBe(true)
+    for (const f of ['package.json', 'vite.config.ts', 'tsconfig.json', 'index.html', 'src/main.tsx', 'src/page.tsx', 'src/index.css', 'src/vite-env.d.ts', 'CREDITS.md'])
+      expect(existsSync(join(d, f)), f).toBe(true)
+    expect(existsSync(join(d, 'THIRD_PARTY_NOTICES.md'))).toBe(false)
+    expect(readFileSync(join(d, 'README.md'), 'utf8')).toBe('mío\n')
+    expect(JSON.parse(readFileSync(join(d, 'tsconfig.json'), 'utf8')).compilerOptions.paths['@/*']).toEqual(['./src/*'])
+    expect(readFileSync(join(d, 'src/page.tsx'), 'utf8')).toContain('@/components/shadcn/button/')
+    // todo en package.json: no hay comando de instalación aparte
+    expect(r.install).toBeNull()
+    expect(r.usage[0]).toMatch(/props: /)
+  })
+
+  it('plan con add instala y compila dentro de Puzel, y responde corto', async () => {
+    const pz = new Puzel()
+    const d = join(tmp(), 'nueva')
+    const calls: (string[] | null)[] = []
+    const out = await pz.planAndAddText('landing con hero y precios', d, {
+      installer: (_dir, pkgs) => {
+        calls.push(pkgs)
+        return { ok: true, summary: 'Dependencias instaladas con npm.' }
+      },
+    })
+    expect(calls).toEqual([null])
+    expect(out).toContain('Proyecto creado')
+    expect(out).toContain('Dependencias instaladas con npm.')
+    expect(out).not.toContain('Instala:')
+    expect(out).not.toContain('src/components/')
+    expect(existsSync(join(d, 'package.json'))).toBe(true)
+  })
+})
+
+describe('formatAdd', () => {
+  it('no lista rutas: solo cuántos archivos', () => {
+    const txt = formatAdd(
+      { added: ['a/b'], transitive: [], skipped: [], written: Array.from({ length: 30 }, (_, i) => `src/components/a/b/f${i}.tsx`), existing: [], install: null, installPkgs: [], scaffolded: false, css: { file: 'src/puzel.css', hint: 'x', imported: 'src/index.css' }, usage: ['<B />'], warnings: [] },
+      true,
+    )
+    expect(txt).toContain('Archivos escritos: 30')
+    expect(txt).not.toContain('f12.tsx')
+    expect(txt).toContain('importado en src/index.css')
+  })
+})

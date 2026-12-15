@@ -12,10 +12,10 @@ el modelo del cliente que lo use.
 | Herramienta | Qué hace |
 |---|---|
 | `scan` | Huella del proyecto: framework, Tailwind, shadcn, alias `@/`, dependencias, rutas, componentes. |
-| `plan` | Descompone el pedido en ranuras (navbar, hero, precios, tabla…), propone una pieza compatible por ranura, alternativas y un kit coherente; si el proyecto es nuevo, bases del catálogo. |
+| `plan` | Descompone el pedido en ranuras (navbar, hero, precios, tabla…), propone una pieza compatible por ranura, alternativas y un kit coherente; si el proyecto es nuevo, bases del catálogo. Con `add: true` (CLI: `--add`) hace todo en una llamada: en carpeta vacía crea el proyecto (Vite + React + TS + Tailwind v4, alias `@/`), encaja las piezas, instala dependencias, importa el CSS y comprueba que compila; responde corto (sin salida de npm ni lista de archivos). |
 | `find` | Búsqueda (español/inglés) con encaje: runtime, dependencias que faltan, licencia. Una pieza por grupo de casi-iguales. |
 | `show` | Ficha de una pieza (props, dependencias, uso). Sin código. |
-| `add` | Copia piezas y sus dependencias al proyecto sin pisar nada; devuelve comando de instalación, CSS y uso. Cada archivo lleva una cabecera `Origen:` (autor, licencia, enlace) y `CREDITS.md` acumula los créditos. |
+| `add` | Copia piezas y sus dependencias al proyecto sin pisar nada, instala lo que falte (`--no-install` para no), importa su CSS en el CSS principal y comprueba que compila; devuelve el uso y las props de cada pieza. Cada archivo lleva una cabecera `Origen:` (autor, licencia, enlace) y `CREDITS.md` acumula los créditos. |
 | `base` | Apps/plantillas del catálogo para partir de cero. |
 
 Cada respuesta se limita a ~1,5 k tokens. Las piezas con licencia restringida se excluyen por defecto.

@@ -8,7 +8,7 @@ import { dirname, join, posix, resolve, sep } from 'node:path'
 import { codeOnlyFiles, exportProject, type ManifestLike, type ManifestEntry } from '@tgh/exporter'
 import { VIEW_PROP } from '@tgh/exporter/registry-node'
 import { REGISTRY_DIR, TGH_ROOT } from './paths'
-import { usageSnippet } from './build'
+import { propSummary, usageSnippet } from './build'
 import { CREDITS_FILE, LEGACY_NOTICES_FILE, creditsMd, pieceOfPath, withOrigin } from './credits'
 import type { Fingerprint } from './types'
 
@@ -17,6 +17,11 @@ export interface AddOptions {
   write?: boolean
   /** permitir piezas con licencia restringida (por defecto no) */
   allowRestricted?: boolean
+  /**
+   * Carpeta sin proyecto: crear también la base (Vite + React + TypeScript + Tailwind v4, alias `@/` → src,
+   * `src/page.tsx` con las piezas) en el mismo paso. Ahorra al agente crear y configurar el proyecto turno a turno.
+   */
+  scaffold?: boolean
 }
 
 export interface AddResult {
@@ -26,9 +31,13 @@ export interface AddResult {
   skipped: { id: string; reason: string }[]
   written: string[]
   existing: string[]
-  /** dependencias npm que el proyecto no tiene */
+  /** dependencias npm que el proyecto no tiene (comando) */
   install: string | null
-  css: { file: string; hint: string } | null
+  /** las mismas, como especificadores «paquete@versión» */
+  installPkgs: string[]
+  /** se creó la base del proyecto (scaffold) */
+  scaffolded: boolean
+  css: { file: string; hint: string; imported?: string } | null
   usage: string[]
   warnings: string[]
 }
@@ -93,7 +102,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     else if ((it as { remote?: true }).remote) skipped.push({ id, reason: `se descarga desde su autor: corre «pnpm registry:fetch ${it.library}» (o «Descargar librería» en el Studio) y vuelve a intentar` })
     else chosen.push(it)
   }
-  const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, css: null, usage: [], warnings: [] }
+  const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, installPkgs: [], scaffolded: false, css: null, usage: [], warnings: [] }
   if (!chosen.length) return empty
 
   // piezas ya instaladas con Puzel antes: se incluyen para regenerar los avisos de licencia completos
@@ -103,7 +112,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const all = [...new Set([...prev, ...chosen.map((c) => c.id)])].filter((id) => byId.has(id))
 
   const result = await exportProject({
-    data: { root: { props: {} }, content: all.map((id, k) => ({ type: id, props: { id: `puzel-${k}`, [VIEW_PROP]: 'component' } })) },
+    // base nueva: la página inicial usa las demos (datos de ejemplo, compilan y se ven bien solas); el agente la reescribe
+    data: { root: { props: {} }, content: all.map((id, k) => ({ type: id, props: { id: `puzel-${k}`, [VIEW_PROP]: o.scaffold && byId.get(id)?.demo ? 'demo' : 'component' } })) },
     manifest,
     loadSource: async (item, file) => readFileSync(join(REGISTRY_DIR, item.dir, file), 'utf8'),
     loadLibSource: async (p) => readOr(join(REGISTRY_DIR, 'lib', p)),
@@ -111,8 +121,11 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     themeCss: readOr(join(TGH_ROOT, 'apps', 'studio', 'src', 'styles', 'theme.css')) ?? '',
     excludeRestricted: !o.allowRestricted,
   })
-  const files = codeOnlyFiles(result)
-  const src = fp.srcDir === '.' ? '' : fp.srcDir
+  const scaffold = !!o.scaffold
+  if (scaffold && write) mkdirSync(fp.dir, { recursive: true })
+  const files = scaffold ? result.files : codeOnlyFiles(result)
+  const src = scaffold ? 'src' : fp.srcDir === '.' ? '' : fp.srcDir
+  const alias = scaffold ? 'src' : fp.alias
   const written: string[] = []
   const existing: string[] = []
   const put = (rel: string, content: string, overwrite = false) => {
@@ -128,10 +141,12 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     }
     written.push(rel)
   }
+  // base del proyecto: todo lo del exportador menos sus avisos (los reemplaza CREDITS.md)
+  if (scaffold) for (const [path, content] of Object.entries(files)) if (!path.startsWith('src/components/') && !path.startsWith('src/lib/') && path !== 'THIRD_PARTY_NOTICES.md') put(path, content)
   for (const [path, content] of Object.entries(files)) {
     if (!path.startsWith('src/components/') && !path.startsWith('src/lib/')) continue
     const rel = posix.join(src, path.slice('src/'.length))
-    const code = fp.alias || !/\.(tsx?|jsx?)$/.test(rel) ? content : relativizeImports(content, rel, src || '.')
+    const code = alias || !/\.(tsx?|jsx?)$/.test(rel) ? content : relativizeImports(content, rel, src || '.')
     // cabecera de origen: autor, licencia y enlace de la pieza a la que pertenece el archivo
     const owner = byId.get(pieceOfPath(path) ?? '')
     put(rel, owner ? withOrigin(rel, code, owner, libs.get(owner.library)) : code)
@@ -142,9 +157,11 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const cssRel = posix.join(src, 'puzel.css')
   const cssContent = fp.shadcn ? pieceCss : css.replace(/^@import "tailwindcss";\n?/m, fp.tailwind ? '' : '@import "tailwindcss";\n')
   let cssOut: AddResult['css'] = null
-  if (cssContent.trim()) {
+  // en la base nueva, src/index.css del exportador ya trae el tema y el CSS de las piezas
+  if (!scaffold && cssContent.trim()) {
     put(cssRel, cssContent + '\n', true)
-    cssOut = { file: cssRel, hint: `importa "${cssRel}" en tu CSS principal (después de @import "tailwindcss")` }
+    const imported = write ? importCss(fp.dir, src, cssRel) : null
+    cssOut = { file: cssRel, hint: `importa "${cssRel}" en tu CSS principal (después de @import "tailwindcss")`, ...(imported ? { imported } : {}) }
   }
   // créditos acumulativos: todas las piezas instaladas con Puzel (también las de antes), con la fecha en que llegaron
   const today = new Date().toISOString().slice(0, 10)
@@ -157,11 +174,17 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
 
   const have = new Set(fp.deps)
-  const missing = Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')
-  const install = missing.length ? `npm install ${missing.map(([k, v]) => (v === 'latest' ? k : `${k}@${v}`)).join(' ')}` : null
+  const missing = scaffold ? [] : Object.entries(result.dependencies).filter(([k]) => !have.has(k) && k !== 'react' && k !== 'react-dom')
+  const installPkgs = missing.map(([k, v]) => (v === 'latest' ? k : `${k}@${v}`))
+  const install = installPkgs.length ? `npm install ${installPkgs.join(' ')}` : null
   const direct = new Set(chosen.map((c) => c.id))
-  // sin alias `@/`: la ruta queda relativa a la carpeta de código (src/ o la raíz)
-  const usage = chosen.map((it) => (fp.alias ? usageSnippet(it as never) : usageSnippet(it as never).replace('"@/components/', '"./components/')))
+  // sin alias `@/`: la ruta queda relativa a la carpeta de código (src/ o la raíz). Con las props a la vista, el
+  // agente no necesita abrir el archivo de la pieza para saber cómo usarla.
+  const usage = chosen.map((it) => {
+    const snip = alias ? usageSnippet(it as never) : usageSnippet(it as never).replace('"@/components/', '"./components/')
+    const props = Object.entries(it.props ?? {}).map(([k, p]) => propSummary(k, p as never))
+    return props.length ? `${snip}\n  props: ${props.slice(0, 8).join(', ')}${props.length > 8 ? ', …' : ''}` : snip
+  })
   return {
     added: chosen.map((c) => c.id),
     transitive: result.items.map((i) => i.id).filter((id) => !direct.has(id) && !prev.includes(id)),
@@ -169,12 +192,42 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     written,
     existing,
     install,
+    installPkgs,
+    scaffolded: scaffold,
     css: cssOut,
     usage,
     warnings,
   }
 }
 
+
+/** CSS principal habitual de un proyecto (Vite, Next, Remix). */
+const MAIN_CSS = ['index.css', 'main.css', 'globals.css', 'app/globals.css', 'styles/globals.css', 'app.css', 'App.css', 'styles.css']
+
+/**
+ * Importa el CSS de las piezas en el CSS principal del proyecto (una sola vez). Va después de `@import "tailwindcss"`
+ * (o al principio: los @import deben ir antes que cualquier regla). Devuelve el archivo tocado, o null si no lo hay.
+ */
+export function importCss(dir: string, src: string, cssRel: string): string | null {
+  const roots = src ? [src, ''] : ['']
+  for (const r of roots)
+    for (const c of MAIN_CSS) {
+      const rel = posix.join(r, c)
+      if (rel === cssRel) continue
+      const abs = join(dir, rel)
+      if (!existsSync(abs)) continue
+      const css = readFileSync(abs, 'utf8')
+      let spec = posix.relative(posix.dirname(rel), cssRel)
+      if (!spec.startsWith('.')) spec = `./${spec}`
+      if (css.includes(posix.basename(cssRel))) return rel
+      const line = `@import "${spec}";`
+      const tw = /^@import\s+["']tailwindcss["'][^\n]*\n?/m.exec(css)
+      const next = tw ? css.slice(0, tw.index + tw[0].length) + (tw[0].endsWith('\n') ? '' : '\n') + line + '\n' + css.slice(tw.index + tw[0].length) : `${line}\n${css}`
+      writeFileSync(safeTarget(dir, rel), next)
+      return rel
+    }
+  return null
+}
 
 /**
  * `puzel credits`: regenera CREDITS.md desde puzel.json (piezas instaladas y fecha de cada una) y devuelve su texto.
