@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { buildIndex, propSummary, usageSnippet, type Manifest, type ManifestItem } from '../src/build'
+import { buildIndex, propSummary, takesNothing, usageSnippet, type Manifest, type ManifestItem } from '../src/build'
 import { normalizeTitle } from '../src/groups'
 import { expandQuery } from '../src/lexicon'
-import { slotsFor } from '../src/plan'
+import { plan, slotsFor, wantsRouter } from '../src/plan'
 import { Finder } from '../src/search'
 
 const item = (over: Partial<ManifestItem>): ManifestItem => ({
@@ -89,5 +89,41 @@ describe('find', () => {
   it('excluye restringidas y runtimes que no calzan', () => {
     expect(f.find('button')).toHaveLength(0)
     expect(f.find('pricing', { runtime: 'react-native' }).map((h) => h.piece.id)).toEqual(['lib/rn'])
+  })
+})
+
+describe('contenido fijo y router', () => {
+  it('detecta componentes que no reciben nada', () => {
+    expect(takesNothing('export function A() { return null }', 'A')).toBe(true)
+    expect(takesNothing('export function A({ title }: P) {}', 'A')).toBe(false)
+    expect(takesNothing('export function Otro() {}\nexport default function A(props: P) {}', 'default')).toBe(false)
+    expect(takesNothing('export default function A() {}', 'default')).toBe(true)
+    expect(takesNothing('export const A = () => null', 'A')).toBe(true)
+    expect(takesNothing('export const A: FC<AProps> = () => null', 'A')).toBeNull()
+    expect(takesNothing('const x = 1', 'A')).toBeNull()
+  })
+  it('las props que el componente no recibe no se ofrecen', () => {
+    const idx = buildIndex(manifest([item({ props: { children: { type: 'slot' } } })]), () => 'export function X() { return null }')
+    expect(idx.pieces[0]).toMatchObject({ fixed: true, props: [] })
+    expect(idx.pieces[0]!.usage).toContain('<X />')
+  })
+  it('pide router con rutas, «páginas» o varias pantallas', () => {
+    expect(wantsRouter('blog con el artículo en /articulo/:slug')).toBe(true)
+    expect(wantsRouter('una tienda con varias páginas')).toBe(true)
+    expect(wantsRouter('landing con precios', ['landing'])).toBe(false)
+    expect(wantsRouter('landing y login', ['landing', 'auth'])).toBe(true)
+  })
+  it('una pieza no llena dos ranuras, y en ranuras de contenido se prefiere la que lo recibe', () => {
+    const items = [
+      item({ id: 'lib/card', name: 'card', title: 'Blog card', categories: ['card'], props: { title: { type: 'text' } } }),
+      item({ id: 'lib/prose', name: 'prose', title: 'Blog article prose typography', categories: ['card'], props: { children: { type: 'slot' } } }),
+      item({ id: 'lib/article', name: 'article', title: 'Article typography', categories: ['card'], props: { title: { type: 'text' } } }),
+    ]
+    const src: Record<string, string> = { 'items/lib/prose/x.tsx': 'export function X() {}', 'items/lib/card/x.tsx': 'export function X({ title }) {}', 'items/lib/article/x.tsx': 'export function X({ title }) {}' }
+    const f = new Finder(buildIndex(manifest(items.map((i) => ({ ...i, dir: `items/${i.id}` }))), (p) => src[p] ?? null))
+    const pl = plan('un blog', f, null)
+    const ids = pl.slots.map((s) => s.pick?.piece.id).filter(Boolean)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(pl.slots.find((s) => s.slot.id === 'article')?.pick?.piece.id).not.toBe('lib/prose')
   })
 })

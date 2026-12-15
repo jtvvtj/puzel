@@ -109,9 +109,13 @@ export type Slot = {
   query: string
   /** categorías del registry que la cubren (filtra resultados) */
   categories?: string[]
+  /** aquí va contenido propio (artículos, productos, filas): mejor una pieza que lo reciba que una de contenido fijo */
+  content?: boolean
 }
 
-const S = (id: string, label: string, query: string, categories?: string[]): Slot => ({ id, label, query, categories })
+/** Ranuras de contenido propio: una pieza con el contenido escrito adentro obliga a reescribirla. */
+const CONTENT_SLOTS = new Set(['post-list', 'article', 'product-grid', 'product-detail', 'cart', 'table', 'chart', 'kpis', 'activity', 'profile'])
+const S = (id: string, label: string, query: string, categories?: string[]): Slot => ({ id, label, query, categories, ...(CONTENT_SLOTS.has(id) ? { content: true } : {}) })
 
 /** Tipos de pantalla/app → piezas. Claves en minúsculas sin acentos; se detectan por palabras del pedido. */
 export const BLUEPRINTS: { id: string; label: string; triggers: string[]; slots: Slot[] }[] = [

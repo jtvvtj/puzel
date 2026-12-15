@@ -23,7 +23,8 @@ export function pieceLine(h: Hit, k?: number): string {
   const deps = p.deps.length ? ` · deps: ${p.deps.join(', ')}` : ''
   const miss = h.missingDeps.length ? ` (faltan: ${h.missingDeps.join(', ')})` : ''
   const vars = h.variants ? ` · +${h.variants} variantes${h.alternatives.length ? ` (${h.alternatives.join(', ')})` : ''}` : ''
-  return `${k != null ? `${k}. ` : ''}${p.id} — ${p.title} (${p.libraryTitle} · ${lic(p)}) · calidad ${p.quality} · ${p.loc} líneas${deps}${miss}${vars}`
+  const fixed = p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''
+  return `${k != null ? `${k}. ` : ''}${p.id} — ${p.title} (${p.libraryTitle} · ${lic(p)}) · calidad ${p.quality} · ${p.loc} líneas${fixed}${deps}${miss}${vars}`
 }
 
 export function formatFind(query: string, hits: Hit[]): string {
@@ -40,7 +41,7 @@ export function formatPiece(p: Piece): string {
       `Runtime: ${p.runtime} · estilos: ${p.styling} · ${p.loc} líneas · calidad ${p.quality}`,
       p.deps.length ? `Dependencias npm: ${p.deps.join(', ')}` : 'Sin dependencias npm extra',
       p.pieceDeps.length && `Trae además: ${p.pieceDeps.join(', ')}`,
-      p.props.length ? `Props: ${p.props.join(', ')}` : 'Sin props editables (se usa tal cual)',
+      p.props.length ? `Props: ${p.props.join(', ')}` : p.fixed ? 'Contenido fijo: no recibe props; sus textos y datos se editan en su archivo' : 'Sin props editables (se usa tal cual)',
       'Uso:',
       p.usage,
     ]
@@ -78,7 +79,7 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
     }
     const alts = s.alternatives.map((a) => a.piece.id).join(', ')
     // ya encajadas: sin alternativas (el agente no va a cambiar de pieza y cada línea se relee en cada turno)
-    lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${alts ? `\n    alternativas: ${alts}` : ''}`)
+    lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}${s.pick.piece.fixed ? ' (contenido fijo)' : ''}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
   if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)
   if (bases.length) {
@@ -101,6 +102,7 @@ export function formatBase(request: string, hits: BaseHit[]): string {
 export function formatAdd(r: AddResult, wrote: boolean, extra: { install?: string; fit?: string } = {}): string {
   const lines: string[] = []
   if (r.scaffolded && wrote) lines.push('Proyecto creado: Vite + React + TypeScript + Tailwind v4, alias @/ → src. Edita src/page.tsx (ya importa las piezas) y agrega lo que falte.')
+  if (r.router && wrote) lines.push('React Router instalado: main.tsx ya envuelve la app en <BrowserRouter>; define <Routes>/<Route> en src/page.tsx (no lo instales de nuevo).')
   if (r.added.length) lines.push(`${wrote ? 'Encajadas' : 'Se encajarían'}: ${r.added.join(', ')}${r.transitive.length ? ` (+ dependencias: ${r.transitive.join(', ')})` : ''}`)
   for (const s of r.skipped) lines.push(`Saltada ${s.id}: ${s.reason}`)
   // solo cuántos: la lista de rutas no le sirve al modelo y se relee en cada turno

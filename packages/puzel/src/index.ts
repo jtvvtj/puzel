@@ -13,7 +13,7 @@ import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
 import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan } from './format'
 import { APPS_INDEX_PATH, INDEX_PATH, MANIFEST_PATH, REGISTRY_DIR, assertLibrary } from './paths'
-import { plan, slotsFor, type Plan } from './plan'
+import { plan, slotsFor, wantsRouter, type Plan } from './plan'
 import { scan } from './scan'
 import { Finder, type FindOptions } from './search'
 import type { PuzelIndex, Runtime } from './types'
@@ -100,7 +100,7 @@ export class Puzel {
     const fresh = !fp.exists || fp.framework === 'none'
     // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
     if (fresh && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
-    const r = await addPieces(picks.map((p) => p.id), fresh ? fp : scan(resolve(dir), this.libraries), { ...o, scaffold: fresh })
+    const r = await addPieces(picks.map((p) => p.id), fresh ? fp : scan(resolve(dir), this.libraries), { ...o, scaffold: fresh, router: fresh && wantsRouter(request, pl.blueprints) })
     // el pedido y sus ranuras quedan guardados: `puzel mapa` muestra luego qué falta y qué cambió
     if ((o.write ?? true) && existsSync(resolve(dir))) this.savePedido(resolve(dir), request, ranurasOf(request, pl, new Set(r.added)))
     // con base creada, las bases del catálogo ya no hacen falta

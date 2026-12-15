@@ -37,6 +37,9 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
   }
   const server = new McpServer({ name: 'puzel', version: '0.1.0' }, { instructions: AGENT_INSTRUCTIONS })
   const dirArg = z.string().optional().describe('Carpeta del proyecto (por defecto, la actual)')
+  // las que se usan en casi toda tarea van cargadas desde el inicio: si el cliente las difiere detrás de su búsqueda
+  // de herramientas, el agente gasta un turno entero (y su relectura) solo en pedirlas. Las demás siguen diferidas.
+  const ALWAYS = { _meta: { 'anthropic/alwaysLoad': true } }
 
   server.registerTool('puzel_scan', { title: 'Ver el proyecto', description: TOOL_DOCS.scan, inputSchema: { dir: dirArg } }, async ({ dir }) => text(pz.scanText(dirOf(dir))))
   server.registerTool(
@@ -44,6 +47,7 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     {
       title: 'Ver el puzzle',
       description: TOOL_DOCS.plan,
+      ...ALWAYS,
       inputSchema: {
         request: z.string().describe('El pedido completo, en palabras del usuario'),
         dir: dirArg,
@@ -57,6 +61,7 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     {
       title: 'Buscar piezas',
       description: TOOL_DOCS.find,
+      ...ALWAYS,
       inputSchema: {
         query: z.string().describe('Qué pieza necesitas, p. ej. «tabla con filtros», «pricing», «date picker»'),
         dir: dirArg,
@@ -66,12 +71,13 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     },
     async ({ query, dir, category, limit }) => text(pz.findText(query, { dir: dirOf(dir), category, limit })),
   )
-  server.registerTool('puzel_show', { title: 'Ficha de una pieza', description: TOOL_DOCS.show, inputSchema: { id: z.string().describe('id «librería/nombre»') } }, async ({ id }) => text(pz.showText(id)))
+  server.registerTool('puzel_show', { title: 'Ficha de una pieza', description: TOOL_DOCS.show, ...ALWAYS, inputSchema: { id: z.string().describe('id «librería/nombre»') } }, async ({ id }) => text(pz.showText(id)))
   server.registerTool(
     'puzel_add',
     {
       title: 'Encajar piezas',
       description: TOOL_DOCS.add,
+      ...ALWAYS,
       inputSchema: {
         ids: z.array(z.string()).min(1).max(40).describe('ids «librería/nombre», todos juntos'),
         dir: dirArg,

@@ -35,6 +35,8 @@ export interface Piece {
   quality: number
   /** grupo de piezas casi iguales (ver groups.ts) */
   group: string
+  /** el componente no recibe props: su contenido (textos, datos) está escrito adentro y se edita en el archivo */
+  fixed?: boolean
 }
 
 export interface Group {

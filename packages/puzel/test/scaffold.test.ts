@@ -90,13 +90,25 @@ describe('scaffold', () => {
     expect(out).not.toContain('Instala:')
     expect(out).not.toContain('src/components/')
     expect(existsSync(join(d, 'package.json'))).toBe(true)
+    // una sola página: sin router
+    expect(readFileSync(join(d, 'package.json'), 'utf8')).not.toContain('react-router-dom')
+  })
+  it('app con varias páginas: la base trae React Router listo', async () => {
+    const pz = new Puzel()
+    const d = join(tmp(), 'blog')
+    const out = await pz.planAndAddText('blog con portada en / y el artículo en /articulo/:slug', d, { installer: () => ({ ok: true, summary: 'ok' }) })
+    expect(out).toContain('React Router instalado')
+    expect(JSON.parse(readFileSync(join(d, 'package.json'), 'utf8')).dependencies['react-router-dom']).toBeTruthy()
+    const main = readFileSync(join(d, 'src/main.tsx'), 'utf8')
+    expect(main).toContain('import { BrowserRouter } from "react-router-dom"')
+    expect(main).toMatch(/<BrowserRouter>\s*<Page \/>\s*<\/BrowserRouter>/)
   })
 })
 
 describe('formatAdd', () => {
   it('no lista rutas: solo cuántos archivos', () => {
     const txt = formatAdd(
-      { added: ['a/b'], transitive: [], skipped: [], written: Array.from({ length: 30 }, (_, i) => `src/components/a/b/f${i}.tsx`), existing: [], install: null, installPkgs: [], scaffolded: false, css: { file: 'src/puzel.css', hint: 'x', imported: 'src/index.css' }, usage: ['<B />'], warnings: [] },
+      { added: ['a/b'], transitive: [], skipped: [], written: Array.from({ length: 30 }, (_, i) => `src/components/a/b/f${i}.tsx`), existing: [], install: null, installPkgs: [], scaffolded: false, router: false, css: { file: 'src/puzel.css', hint: 'x', imported: 'src/index.css' }, usage: ['<B />'], warnings: [] },
       true,
     )
     expect(txt).toContain('Archivos escritos: 30')
