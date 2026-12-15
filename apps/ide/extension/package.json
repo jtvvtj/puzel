@@ -6,9 +6,13 @@
   "publisher": "puzel",
   "license": "MIT",
   "private": true,
-  "engines": { "vscode": "^1.100.0" },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
   "main": "./extension.js",
-  "activationEvents": ["onStartupFinished"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "configuration": {
       "title": "Puzel",
@@ -16,12 +20,14 @@
         "puzel.tghRoot": {
           "type": "string",
           "default": "",
-          "description": "Carpeta del repo de tgh (libro + Puzel). Vacío: la que se fijó al compilar el IDE o la variable TGH_ROOT."
+          "description": "Carpeta del repo de tgh (libro + Puzel). Vacío: la que se fijó al compilar el IDE o la variable TGH_ROOT.",
+          "scope": "machine"
         },
         "puzel.studioUrl": {
           "type": "string",
           "default": "http://127.0.0.1:5173",
-          "description": "Dirección del Studio local (libro, canvas, recursos)."
+          "description": "Dirección del Studio local (libro, canvas, recursos). Solo se aceptan direcciones de esta máquina (127.0.0.1 o localhost).",
+          "scope": "machine"
         },
         "puzel.previewPort": {
           "type": "number",
@@ -34,19 +40,63 @@
       "telemetry.telemetryLevel": "off"
     },
     "commands": [
-      { "command": "puzel.book", "title": "Abrir libro de piezas", "category": "Puzel", "icon": "$(book)" },
-      { "command": "puzel.canvas", "title": "Abrir canvas", "category": "Puzel", "icon": "$(layout)" },
-      { "command": "puzel.resources", "title": "Abrir recursos y librerías", "category": "Puzel" },
-      { "command": "puzel.agent", "title": "Abrir agente con Puzel", "category": "Puzel", "icon": "$(terminal)" },
-      { "command": "puzel.newApp", "title": "Crear app con Puzel", "category": "Puzel", "icon": "$(add)" },
-      { "command": "puzel.preview", "title": "Vista previa en vivo", "category": "Puzel", "icon": "$(open-preview)" },
-      { "command": "puzel.stopStudio", "title": "Detener el Studio", "category": "Puzel" }
+      {
+        "command": "puzel.book",
+        "title": "Abrir libro de piezas",
+        "category": "Puzel",
+        "icon": "$(book)"
+      },
+      {
+        "command": "puzel.canvas",
+        "title": "Abrir canvas",
+        "category": "Puzel",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "puzel.resources",
+        "title": "Abrir recursos y librerías",
+        "category": "Puzel"
+      },
+      {
+        "command": "puzel.agent",
+        "title": "Abrir agente con Puzel",
+        "category": "Puzel",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "puzel.newApp",
+        "title": "Crear app con Puzel",
+        "category": "Puzel",
+        "icon": "$(add)"
+      },
+      {
+        "command": "puzel.preview",
+        "title": "Vista previa en vivo",
+        "category": "Puzel",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "puzel.stopStudio",
+        "title": "Detener el Studio",
+        "category": "Puzel"
+      }
     ],
     "viewsContainers": {
-      "activitybar": [{ "id": "puzel", "title": "Puzel", "icon": "media/puzel-mono.svg" }]
+      "activitybar": [
+        {
+          "id": "puzel",
+          "title": "Puzel",
+          "icon": "media/puzel-mono.svg"
+        }
+      ]
     },
     "views": {
-      "puzel": [{ "id": "puzel.home", "name": "Inicio" }]
+      "puzel": [
+        {
+          "id": "puzel.home",
+          "name": "Inicio"
+        }
+      ]
     },
     "viewsWelcome": [
       {
@@ -54,5 +104,16 @@
         "contents": "Arma tu app con piezas ya hechas: el agente escribe solo lo que falta.\n[Crear app con Puzel](command:puzel.newApp)\n[Abrir agente con Puzel](command:puzel.agent)\n[Abrir libro de piezas](command:puzel.book)\n[Abrir canvas](command:puzel.canvas)\n[Vista previa en vivo](command:puzel.preview)\nEn el libro, «Pedir a Puzel» encaja una pieza en la carpeta abierta sin gastar tokens."
       }
     ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "En carpetas no confiables Puzel no ejecuta comandos en el proyecto.",
+      "restrictedConfigurations": [
+        "puzel.tghRoot",
+        "puzel.studioUrl"
+      ]
+    },
+    "virtualWorkspaces": false
   }
 }

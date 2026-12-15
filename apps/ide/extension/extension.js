@@ -20,8 +20,17 @@ let studio = null
 let out
 const ID = /^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9._-]*$/
 
+/**
+ * Ajuste solo del usuario (nunca del proyecto abierto): una carpeta descargada no puede cambiar qué programa corre
+ * Puzel ni a qué dirección habla el panel del Studio.
+ */
+function userSetting(key) {
+  const i = vscode.workspace.getConfiguration('puzel').inspect(key)
+  return i?.globalValue ?? i?.defaultValue
+}
+
 function tghRoot() {
-  const cfg = vscode.workspace.getConfiguration('puzel').get('tghRoot')
+  const cfg = userSetting('tghRoot')
   if (typeof cfg === 'string' && cfg) return cfg
   if (process.env.TGH_ROOT) return process.env.TGH_ROOT
   // el script de compilación del IDE deja aquí la carpeta del repo con el que se armó
@@ -62,7 +71,30 @@ function runPuzel(args, cwd) {
   })
 }
 
-const studioUrl = () => String(vscode.workspace.getConfiguration('puzel').get('studioUrl') || 'http://127.0.0.1:5173')
+const DEFAULT_STUDIO = 'http://127.0.0.1:5173'
+/** Solo direcciones de esta máquina: el panel del Studio puede pedir que se encajen piezas. */
+function studioUrl() {
+  const v = String(userSetting('studioUrl') || DEFAULT_STUDIO)
+  try {
+    const u = new URL(v)
+    if (u.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(u.hostname)) return u.origin
+  } catch {}
+  return DEFAULT_STUDIO
+}
+
+/** ids de la biblioteca (índice de Puzel), para no encajar nada que no exista. */
+let knownIds = null
+function isKnownId(id) {
+  if (!knownIds) {
+    const p = join(tghRoot(), 'packages', 'puzel', 'dist', 'index.json')
+    try {
+      knownIds = new Set(JSON.parse(readFileSync(p, 'utf8')).pieces.map((x) => x.id))
+    } catch {
+      return false
+    }
+  }
+  return knownIds.has(id)
+}
 
 async function isUp(url) {
   try {
@@ -134,8 +166,13 @@ window.addEventListener('message', (e) => {
 </script></body></html>`
   panel.webview.onDidReceiveMessage(async (m) => {
     if (!m || m.type !== 'add' || typeof m.id !== 'string' || !ID.test(m.id)) return
+    if (!vscode.workspace.isTrusted) return vscode.window.showWarningMessage('Puzel no escribe en carpetas no confiables. Confía en la carpeta para encajar piezas.')
+    if (!isKnownId(m.id)) return vscode.window.showWarningMessage(`«${m.id}» no está en la biblioteca de Puzel.`)
     const dir = folder()
     if (!dir) return
+    // siempre lo confirma la persona: el panel solo propone
+    const ok = await vscode.window.showInformationMessage(`¿Encajar ${m.id} en ${dir}?`, { modal: true, detail: 'Puzel copia sus archivos (sin pisar nada), instala lo que falte y comprueba que compile.' }, 'Encajar')
+    if (ok !== 'Encajar') return
     const res = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: `Puzel: encajando ${m.id}…` }, () => runPuzel(['add', m.id, '--dir', dir], dir))
     if (res == null) return
     out.appendLine(`\n$ puzel add ${m.id}\n${res}`)
@@ -144,7 +181,14 @@ window.addEventListener('message', (e) => {
   })
 }
 
+function trusted() {
+  if (vscode.workspace.isTrusted) return true
+  vscode.window.showWarningMessage('Puzel no ejecuta nada en carpetas no confiables. Confía en la carpeta primero.')
+  return false
+}
+
 function openAgent() {
+  if (!trusted()) return
   const bin = puzelBin()
   const dir = folder()
   if (!bin || !dir) return
@@ -154,6 +198,7 @@ function openAgent() {
 }
 
 async function newApp() {
+  if (!trusted()) return
   const dir = folder()
   if (!dir) return
   const request = await vscode.window.showInputBox({ title: 'Crear app con Puzel', prompt: '¿Qué quieres armar? Puzel crea el proyecto, encaja las piezas, instala y compila.', placeHolder: 'landing con precios y dashboard con gráfico' })
@@ -167,10 +212,12 @@ async function newApp() {
 }
 
 function preview() {
+  if (!trusted()) return
   const dir = folder()
   if (!dir) return
   if (!existsSync(join(dir, 'package.json'))) return vscode.window.showWarningMessage('La carpeta no tiene package.json: crea la app primero («Crear app con Puzel»).')
-  const port = Number(vscode.workspace.getConfiguration('puzel').get('previewPort') || 5180)
+  const raw = Number(vscode.workspace.getConfiguration('puzel').get('previewPort'))
+  const port = Number.isInteger(raw) && raw >= 1024 && raw <= 65535 ? raw : 5180
   const t = vscode.window.createTerminal({ name: 'Puzel · vista previa', cwd: dir, shellPath: 'npx', shellArgs: ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'] })
   t.show(true)
   const url = `http://127.0.0.1:${port}/`
