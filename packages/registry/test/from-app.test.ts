@@ -32,3 +32,22 @@ describe('piezas desde apps', () => {
     expect(categorize('src/components/Foo.tsx')).toBe('misc')
   })
 })
+
+describe('seguridad del importer', async () => {
+  const { mkdtempSync, writeFileSync, symlinkSync, mkdirSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  const { componentFiles, isRegularInside } = await import('../scripts/importers/from-app')
+  it('no sigue enlaces simbólicos (LICENSE ni componentes que apunten fuera del repo)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'from-app-'))
+    const fuera = mkdtempSync(join(tmpdir(), 'secreto-'))
+    writeFileSync(join(fuera, 'clave'), 'secreto')
+    symlinkSync(join(fuera, 'clave'), join(root, 'LICENSE'))
+    mkdirSync(join(root, 'src/components'), { recursive: true })
+    writeFileSync(join(root, 'src/components/Ok.tsx'), 'export function Ok() {}')
+    symlinkSync(join(fuera, 'clave'), join(root, 'src/components/Malo.tsx'))
+    expect(isRegularInside(join(root, 'LICENSE'), root)).toBe(false)
+    expect(isRegularInside(join(root, 'src/components/Ok.tsx'), root)).toBe(true)
+    expect(componentFiles(root)).toEqual(['src/components/Ok.tsx'])
+  })
+})

@@ -13,8 +13,8 @@
  * Seguridad: el repo solo se clona (sin hooks ni LFS) en una carpeta de trabajo y se lee; nunca se ejecuta nada suyo.
  */
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join, relative, resolve } from 'node:path'
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { detectExportName, detectProps, kebab } from './shadcn-registry'
 import type { Category } from '../../src/schema'
@@ -154,12 +154,13 @@ export function componentFiles(root: string): string[] {
       const p = join(d, e)
       let st
       try {
-        st = statSync(p)
+        st = lstatSync(p) // lstat: un enlace simbólico no se sigue (podría apuntar fuera del repo)
       } catch {
         continue
       }
-      if (st.isSymbolicLink?.()) continue
+      if (st.isSymbolicLink()) continue
       if (st.isDirectory()) walk(p, depth + 1)
+      else if (!st.isFile()) continue
       else if (/\.tsx$/.test(e) && !/\.(test|spec|stories)\.tsx$/.test(e)) {
         const rel = relative(root, p)
         if (/(^|\/)components\//.test(rel) && !/(^|\/)components\/ui\//.test(rel)) out.push(rel)
@@ -170,10 +171,24 @@ export function componentFiles(root: string): string[] {
   return out.sort()
 }
 
+/** Archivo normal (no enlace, no dispositivo) cuya ruta real está dentro de `root`. */
+export function isRegularInside(p: string, root: string): boolean {
+  try {
+    const st = lstatSync(p)
+    if (!st.isFile()) return false
+    const real = realpathSync(p)
+    const base = realpathSync(root)
+    return real.startsWith(base + sep)
+  } catch {
+    return false
+  }
+}
+
 const LICENSE_FILES = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENCE', 'license', 'License.md', 'COPYING']
 
 function git(args: string[], cwd: string) {
-  return spawnSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'protocol.file.allow=never', ...args], {
+  // core.symlinks=false: los enlaces del repo se escriben como archivos de texto, nunca como enlaces reales
+  return spawnSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'protocol.file.allow=never', '-c', 'core.symlinks=false', ...args], {
     cwd,
     encoding: 'utf8',
     env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' },
@@ -205,13 +220,14 @@ export function importApp(app: AppSpec, work: string, o: { write: boolean; insta
       const r = git(args, dir)
       if (r.status !== 0) return { ...rep, error: `git ${args[0]}: ${(r.stderr || '').trim().slice(0, 160)}` }
     }
-    const lic = LICENSE_FILES.map((f) => join(dir, f)).find((p) => existsSync(p))
+    const lic = LICENSE_FILES.map((f) => join(dir, f)).find((p) => isRegularInside(p, dir))
     if (!lic) return { ...rep, error: 'sin archivo LICENSE en la raíz' }
     const files = componentFiles(dir)
     rep.files = files.length
     const used = new Set<string>()
     const outDir = join(ITEMS_DIR, library)
     for (const rel of files) {
+      if (!isRegularInside(join(dir, rel), dir)) continue
       const code = readFileSync(join(dir, rel), 'utf8')
       const loc = code.split('\n').length
       let v: Verdict
