@@ -38,6 +38,18 @@ export function slotsFor(request: string): { slot: Slot; blueprint: string | nul
   return [...out.values()]
 }
 
+/**
+ * ¿La app pide varias páginas? Rutas escritas («/articulo/:slug»), «páginas», «rutas», «router», o pedidos que juntan
+ * varias pantallas completas (landing + login + panel). Así la base trae React Router y el agente no gasta un turno
+ * en instalarlo.
+ */
+export function wantsRouter(request: string, blueprints: string[] = []): boolean {
+  const t = ` ${fold(request)} `
+  if (/(^|\s)\/[a-z:][\w:-]*/.test(t)) return true
+  if (/\b(paginas|rutas?|router|multipagina|varias pantallas|routes?|pages)\b/.test(t)) return true
+  return blueprints.length >= 2
+}
+
 const QUALITY_SLACK = 12
 const SCORE_SLACK = 14
 
@@ -62,12 +74,18 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
   const [kitLib, covers] = [...votes.entries()].sort((a, b) => b[1] - a[1])[0] ?? [null, 0]
   const kit = kitLib && covers >= 2 ? { library: kitLib, covers } : null
 
+  // una pieza llena una sola ranura: repetida (p. ej. la misma tarjeta como «lista» y como «artículo») no sirve
+  const used = new Set<string>()
   const slots = rows.map((r): PlannedSlot => {
-    let pick = r.hits[0] ?? null
+    const free = r.hits.filter((h) => !used.has(h.piece.id))
+    let pick = free[0] ?? null
     if (pick && kit && pick.piece.library !== kit.library) {
-      const alt = r.hits.find((h) => h.piece.library === kit.library && h.piece.quality >= pick!.piece.quality - QUALITY_SLACK && h.score >= pick!.score - SCORE_SLACK)
+      const alt = free.find((h) => h.piece.library === kit.library && h.piece.quality >= pick!.piece.quality - QUALITY_SLACK && h.score >= pick!.score - SCORE_SLACK)
       if (alt) pick = alt
     }
+    // contenido propio: si la elegida trae el contenido escrito adentro, mejor una que lo reciba (si la hay)
+    if (pick?.piece.fixed && r.slot.content) pick = free.find((h) => !h.piece.fixed) ?? pick
+    if (pick) used.add(pick.piece.id)
     return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2) }
   })
   return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere }

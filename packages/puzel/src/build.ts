@@ -95,18 +95,40 @@ export function qualityScore(item: ManifestItem, loc: number, licenseKind: Licen
   return Math.min(100, q)
 }
 
+/**
+ * ¿El componente principal no recibe nada? (`export function X()`, `export const X = () =>`). Entonces su contenido
+ * es fijo: las props del item.json no le llegan y hay que editar el archivo para cambiar textos o datos. Sin esto el
+ * agente lo descubre abriendo el archivo (turnos y relectura). null si no se encuentra el export.
+ */
+export function takesNothing(src: string, exportName: string): boolean | null {
+  const name = exportName.replace(/[$]/g, '\\$')
+  const fn = exportName === 'default' ? /export\s+default\s+function\s*\w*\s*(?:<[^>]*>)?\s*\(([^)]*)\)/ : new RegExp(`export\\s+function\\s+${name}\\s*(?:<[^>]*>)?\\s*\\(([^)]*)\\)`)
+  // `export const X: FC<XProps> = () => null`: las props las lee el padre (componentes de configuración), no es fijo
+  const arrow = exportName === 'default' ? null : new RegExp(`export\\s+const\\s+${name}\\s*(:[^=]+)?=\\s*(?:React\\.memo\\()?\\s*(?:function\\s*\\w*)?\\s*\\(([^)]*)\\)`)
+  const f = fn.exec(src)
+  if (f) return f[1]!.trim() === ''
+  const a = arrow?.exec(src)
+  if (!a) return null
+  if (a[1] && /<\s*\w/.test(a[1])) return null
+  return a[2]!.trim() === ''
+}
+
 export function buildIndex(manifest: Manifest, readFile: (relPath: string) => string | null, now = new Date()): PuzelIndex {
   const libs = new Map(manifest.libraries.map((l) => [l.library, l]))
   const pieces: Piece[] = []
-  for (const item of manifest.items) {
+  for (let item of manifest.items) {
     if (item.status === 'broken') continue
     const lib = libs.get(item.library)
     const licenseKind: LicenseKind = lib?.licenseKind === 'restricted' ? 'restricted' : item.source.licenseKind
     let loc = 0
-    for (const f of item.files) {
+    let fixed = false
+    for (const [k, f] of item.files.entries()) {
       const src = readFile(`${item.dir}/${f}`)
       if (src) loc += src.split('\n').length
+      if (src && k === 0) fixed = takesNothing(src, item.exportName) === true
     }
+    // contenido fijo: sus props no existen de verdad (no se ofrecen, ni suman calidad)
+    if (fixed) item = { ...item, props: {}, defaultProps: undefined }
     const runtime: Runtime = item.runtime === 'react-native' ? 'react-native' : 'web'
     pieces.push({
       id: item.id,
@@ -128,6 +150,7 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
       loc,
       quality: qualityScore(item, loc, licenseKind),
       group: '',
+      ...(fixed ? { fixed: true } : {}),
     })
   }
   const libTitles = new Map(manifest.libraries.map((l) => [l.library, l.title]))

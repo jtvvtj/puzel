@@ -23,6 +23,8 @@ export interface AddOptions {
    * `src/page.tsx` con las piezas) en el mismo paso. Ahorra al agente crear y configurar el proyecto turno a turno.
    */
   scaffold?: boolean
+  /** con scaffold: la app tiene varias páginas → React Router instalado y `<BrowserRouter>` en main.tsx */
+  router?: boolean
 }
 
 export interface AddResult {
@@ -38,12 +40,32 @@ export interface AddResult {
   installPkgs: string[]
   /** se creó la base del proyecto (scaffold) */
   scaffolded: boolean
+  /** la base trae React Router */
+  router: boolean
   css: { file: string; hint: string; imported?: string } | null
   usage: string[]
   warnings: string[]
 }
 
 const MANIFEST_FILE = 'puzel.json'
+const ROUTER_PKG = 'react-router-dom'
+const ROUTER_VERSION = '^7.18.7'
+
+/** Base con React Router: la dependencia en package.json y la página envuelta en `<BrowserRouter>`. */
+export function withRouter(files: Record<string, string>): Record<string, string> {
+  const out = { ...files }
+  if (out['package.json']) {
+    const pkg = JSON.parse(out['package.json']) as { dependencies?: Record<string, string> }
+    pkg.dependencies = Object.fromEntries(Object.entries({ ...pkg.dependencies, [ROUTER_PKG]: ROUTER_VERSION }).sort(([a], [b]) => a.localeCompare(b)))
+    out['package.json'] = JSON.stringify(pkg, null, 2) + '\n'
+  }
+  const main = out['src/main.tsx']
+  if (main && !main.includes('BrowserRouter'))
+    out['src/main.tsx'] = main
+      .replace('import Page from "./page"', `import { BrowserRouter } from "${ROUTER_PKG}"\nimport Page from "./page"`)
+      .replace('<Page />', '<BrowserRouter>\n      <Page />\n    </BrowserRouter>')
+  return out
+}
 
 /** `@/components/...` → ruta relativa desde `fromFile` (proyectos sin alias `@/`). */
 export function relativizeImports(code: string, fromFile: string, srcDir: string): string {
@@ -103,7 +125,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     else if ((it as { remote?: true }).remote) skipped.push({ id, reason: `se descarga desde su autor: corre «pnpm registry:fetch ${it.library}» (o «Descargar librería» en el Studio) y vuelve a intentar` })
     else chosen.push(it)
   }
-  const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, installPkgs: [], scaffolded: false, css: null, usage: [], warnings: [] }
+  const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, installPkgs: [], scaffolded: false, router: false, css: null, usage: [], warnings: [] }
   if (!chosen.length) return empty
 
   // piezas ya instaladas con Puzel antes: se incluyen para regenerar los avisos de licencia completos
@@ -124,7 +146,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   })
   const scaffold = !!o.scaffold
   if (scaffold && write) mkdirSync(fp.dir, { recursive: true })
-  const files = scaffold ? result.files : codeOnlyFiles(result)
+  const router = scaffold && !!o.router
+  const files = scaffold ? (router ? withRouter(result.files) : result.files) : codeOnlyFiles(result)
   const src = scaffold ? 'src' : fp.srcDir === '.' ? '' : fp.srcDir
   const alias = scaffold ? 'src' : fp.alias
   const written: string[] = []
@@ -204,6 +227,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     install,
     installPkgs,
     scaffolded: scaffold,
+    router,
     css: cssOut,
     usage,
     warnings,
