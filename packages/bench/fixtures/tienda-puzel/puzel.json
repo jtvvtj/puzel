@@ -1,0 +1,11 @@
+{
+  "pieces": [
+    "hyperui/product-cards-1",
+    "daisyui/hover-gallery-basico"
+  ],
+  "added": {
+    "hyperui/product-cards-1": "2026-12-16",
+    "daisyui/hover-gallery-basico": "2026-12-16"
+  },
+  "note": "Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md"
+}

@@ -19,7 +19,7 @@ import { gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { AGENT_INSTRUCTIONS } from '@tgh/puzel/agent'
-import { acceptance, type CheckResult } from './accept'
+import { acceptance, finalChecks, type CheckResult } from './accept'
 import { countLoc, parseClaudeStream, parseOpencodeJson, totalTokens, type AgentStats } from './metrics'
 import { TASKS, type Task } from './tasks'
 
@@ -234,7 +234,7 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       stats.final = `(se cortó a los ${task.timeoutMin} min)\n${stats.final}`
     }
     const reg = saveDir ? join(saveDir, task.id, `${agent}-${model.replace(/[^\w.-]+/g, '_')}`, mode, `corrida-${n}`) : undefined
-    const checks = await acceptance(dir, task.checks, port, reg ? join(reg, 'capturas') : undefined)
+    const checks = [...(await acceptance(dir, task.checks, port, reg ? join(reg, 'capturas') : undefined)), ...finalChecks(task.checks, stats.final)]
     const rec: RunRecord = {
       at: new Date().toISOString(),
       task: task.id,

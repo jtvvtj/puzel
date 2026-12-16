@@ -4,7 +4,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { chromium, type Page } from '@playwright/test'
 import type { Check, Expect, Step } from './tasks'
 
@@ -65,11 +65,35 @@ function globFiles(dir: string, ext: RegExp, out: string[] = []): string[] {
   return out
 }
 
+/** Todos los archivos (también en carpetas ocultas como .puzel), sin node_modules ni .git. */
+function allFiles(dir: string, out: string[] = []): string[] {
+  for (const e of readdirSync(dir)) {
+    if (e === 'node_modules' || e === '.git' || e === 'dist') continue
+    const p = join(dir, e)
+    const st = statSync(p)
+    if (st.isDirectory()) allFiles(p, out)
+    else if (st.size < 2_000_000) out.push(p)
+  }
+  return out
+}
+
+/** El mensaje final del agente nombra lo pedido (se evalúa en el runner, que tiene el mensaje). */
+export function finalChecks(checks: Check[], final: string): CheckResult[] {
+  return checks
+    .filter((c): c is Extract<Check, { kind: 'final' }> => c.kind === 'final')
+    .map((c) => {
+      const miss = c.patterns.filter((p) => !new RegExp(p, 'i').test(final))
+      return { name: c.name, ok: !miss.length, detail: miss.length ? `el mensaje final no menciona ${miss.map((p) => `/${p}/`).join(', ')}` : undefined }
+    })
+}
+
 /** `shotsDir`: guarda una captura (JPEG, página completa) de cada página revisada, para comparar después. */
 export async function acceptance(dir: string, checks: Check[], port: number, shotsDir?: string): Promise<CheckResult[]> {
   const results: CheckResult[] = []
   if (!existsSync(join(dir, 'package.json'))) return [{ name: 'proyecto', ok: false, detail: 'no hay package.json' }]
-  if (!existsSync(join(dir, 'node_modules'))) run('npm install --no-audit --no-fund', dir, 10 * 60_000)
+  // dependencias solo si alguna prueba compila, corre tests o abre páginas
+  const needsDeps = checks.some((c) => c.kind === 'build' || c.kind === 'page' || c.kind === 'vitest')
+  if (needsDeps && !existsSync(join(dir, 'node_modules'))) run('npm install --no-audit --no-fund', dir, 10 * 60_000)
 
   let built = false
   for (const c of checks.filter((x) => x.kind === 'build')) {
@@ -83,6 +107,15 @@ export async function acceptance(dir: string, checks: Check[], port: number, sho
       const ext = /\.(tsx?|jsx?)$/
       const hit = globFiles(dir, ext).some((f) => new RegExp(c.pattern).test(readFileSync(f, 'utf8')))
       results.push({ name: c.name, ok: hit, detail: hit ? undefined : `ningún archivo contiene /${c.pattern}/` })
+    }
+    if (c.kind === 'file') {
+      const re = new RegExp(c.path)
+      const files = allFiles(dir).filter((f) => re.test(relative(dir, f)))
+      const hit = files.find((f) => {
+        const t = readFileSync(f, 'utf8')
+        return c.patterns.every((p) => new RegExp(p, 'i').test(t))
+      })
+      results.push({ name: c.name, ok: !!hit, detail: hit ? undefined : files.length ? `ningún archivo /${c.path}/ contiene ${c.patterns.map((p) => `/${p}/`).join(' y ')}` : `no hay archivos /${c.path}/` })
     }
     if (c.kind === 'vitest') {
       const f = join(dir, c.file)

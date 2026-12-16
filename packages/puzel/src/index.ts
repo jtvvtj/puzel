@@ -9,7 +9,7 @@ import { mergeRanuras, updateEstado, type Ranura } from './estado'
 import { analyze, formatAnalisis, type Analisis, type AnalyzeOptions } from './analyze'
 import { buildMap, type PuzzleMap } from './map'
 import { renderMap, type ViewOptions } from './map-view'
-import { formatInfra, loadInfraData, mcpSetup, recommend } from './infra'
+import { formatInfra, loadInfraData, mcpSetup, recommend, writeGuias } from './infra'
 import { installDeps } from './install'
 import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
@@ -174,13 +174,20 @@ export class Puzel {
   }
 
   /** Dónde publicar la app: arquetipos del catálogo, precio con sus servicios reales y MCP de cada pieza. */
-  infraText(dir: string, mcpFor?: 'claude' | 'opencode' | 'codex') {
+  infraText(dir: string, mcpFor?: 'claude' | 'opencode' | 'codex', o: { guia?: boolean; opcion?: number } = {}) {
     const d = resolve(dir)
     const data = loadInfraData()
     const res = recommend(d, data)
-    const txt = formatInfra(d, data, res)
+    let txt = formatInfra(d, data, res)
     const ids = res.picks[0]?.mcp ?? []
-    return mcpFor && ids.length ? `${txt}\n\nConectar los MCP de la opción 1 a ${mcpFor}:\n${mcpSetup(ids, data, mcpFor).lines.join('\n')}` : txt
+    if (mcpFor && ids.length) txt += `\n\nConectar los MCP de la opción 1 a ${mcpFor}:\n${mcpSetup(ids, data, mcpFor).lines.join('\n')}`
+    if (o.guia) {
+      // tareas para un agente que maneja el computador, para lo que no tiene MCP (se escriben en .puzel/activar/)
+      const g = writeGuias(d, data, res, o.opcion ?? 1)
+      txt += g.files.length ? `\n\nGuías escritas (opción ${o.opcion ?? 1}): ${g.files.join(', ')}` : '\n\nNo hace falta guía: lo de esta opción tiene MCP o viene en el hosting.'
+      if (g.saltadas.length) txt += `\nSin guía: ${g.saltadas.join('; ')}`
+    }
+    return txt
   }
 
   baseText(request: string, dir?: string, limit = 3) {

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "pedidos": [
+    "una tienda de café con grilla de productos, detalle de producto, carrito y checkout"
+  ],
+  "ranuras": [
+    {
+      "id": "product-grid",
+      "label": "Grilla de productos",
+      "plano": "ecommerce",
+      "pieza": null,
+      "query": "product card grid",
+      "categories": [
+        "card",
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "product-detail",
+      "label": "Detalle de producto",
+      "plano": "ecommerce",
+      "pieza": null,
+      "query": "product detail gallery"
+    },
+    {
+      "id": "cart",
+      "label": "Carrito",
+      "plano": "ecommerce",
+      "pieza": null,
+      "query": "cart shopping",
+      "categories": [
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "plano": "ecommerce",
+      "pieza": null,
+      "query": "checkout payment form",
+      "categories": [
+        "form"
+      ]
+    }
+  ],
+  "archivos": {
+    "src/components/daisyui/hover-gallery-basico/hover-gallery-basico.tsx": {
+      "pieza": "daisyui/hover-gallery-basico",
+      "sha": "0d375792cdf0443a1d77824f95659e6f5cf4fa4ef69861db0d95ed0d8703e759"
+    },
+    "src/components/daisyui/hover-gallery-basico/styles.css": {
+      "pieza": "daisyui/hover-gallery-basico",
+      "sha": "92dea8f32924af7896075255f8f2858d6d70112c48ecb8736ffe9306be19d811"
+    },
+    "src/components/hyperui/product-cards-1/product-cards-1.tsx": {
+      "pieza": "hyperui/product-cards-1",
+      "sha": "a6b7f0a56c42888f1fa1c1c26f1642e5ea3e589cf0ccf138df9f543b0164dcd4"
+    }
+  }
+}

@@ -133,9 +133,11 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
       inputSchema: {
         dir: dirArg,
         mcp: z.enum(['claude', 'opencode', 'codex']).optional().describe('Devuelve además cómo conectar los MCP de la opción 1 a este agente (no escribe nada)'),
+        guia: z.boolean().optional().describe('Escribe en .puzel/activar/ los pasos para activar lo que no tiene MCP (para un agente que maneje el computador o para la persona)'),
+        opcion: z.number().int().min(1).max(3).optional().describe('Con guia: para qué opción (1 por defecto)'),
       },
     },
-    async ({ dir, mcp }) => text(pz.infraText(dirOf(dir), mcp)),
+    async ({ dir, mcp, guia, opcion }) => text(pz.infraText(dirOf(dir), mcp, { guia, opcion })),
   )
   server.registerPrompt(
     'puzel',

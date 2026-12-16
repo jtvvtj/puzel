@@ -27,7 +27,7 @@ export const TOOL_DOCS = {
   show: 'Ficha de una pieza: props, dependencias y uso. Sin código.',
   mapa: 'El puzzle de la app hecha con Puzel: qué ranuras del pedido están llenas (pieza encajada, cambiada o hecha a mano) y cuáles faltan, con piezas sugeridas para cada hueco. Sin código.',
   analizar: 'Proyecto existente: qué piezas comunes lo componen y cuáles son propias, huecos (componentes importados que no existen, con las piezas que reciben sus props), componentes con problemas objetivos (accesibilidad, compilación) y con qué pieza reemplazarlos, y qué le falta. Solo recomienda; no cambia nada.',
-  infra: 'Dónde publicar la app: 3 opciones según la infra de apps parecidas del catálogo, con los servicios que el proyecto usa, precio (administrada o en un VPS, 3 escalas), trampas conocidas y los servidores MCP de cada pieza (con mcp: el agente, cómo conectarlos).',
+  infra: 'Dónde publicar la app: 3 opciones según la infra de apps parecidas del catálogo, con los servicios que el proyecto usa, precio (administrada o en un VPS, 3 escalas), trampas conocidas y los servidores MCP de cada pieza (con mcp: el agente, cómo conectarlos). Con guia: escribe en .puzel/activar/ los pasos para activar lo que no tiene MCP.',
   add: 'Encaja piezas por id (todas juntas): copia sus archivos sin pisar nada, instala dependencias, importa el CSS y compila. Devuelve el uso de cada una.',
   fit: 'Corre el typecheck y arregla con reglas fijas (0 tokens) lo típico (alias @/, paquetes faltantes). Devuelve solo los errores que quedan.',
   base: 'Apps/plantillas del catálogo de tgh que ya resuelven buena parte del pedido, con su comando de clonado.',

@@ -13,15 +13,19 @@ export type Check =
   | { kind: 'page'; name: string; path: string; steps?: Step[]; expect: Expect[] }
   | { kind: 'vitest'; name: string; file: string; content: string }
   | { kind: 'grep'; name: string; glob: string; pattern: string }
+  /** algún archivo cuya ruta relativa calza con `path` (regex; incluye carpetas ocultas) contiene todos los `patterns` */
+  | { kind: 'file'; name: string; path: string; patterns: string[] }
+  /** el mensaje final del agente contiene todos los `patterns` (regex, sin distinguir mayúsculas) */
+  | { kind: 'final'; name: string; patterns: string[] }
 
-export type TaskKind = 'nueva-app' | 'funcionalidad' | 'micro' | 'control'
+export type TaskKind = 'nueva-app' | 'funcionalidad' | 'micro' | 'control' | 'herramienta'
 
 export interface Task {
   id: string
   kind: TaskKind
   title: string
   /** carpeta de inicio: vacía o una copia de fixtures/<nombre> */
-  fixture: 'empty' | 'vite-app'
+  fixture: 'empty' | 'vite-app' | 'app-con-huecos' | 'app-con-servicios' | 'tienda-puzel'
   prompt: string
   checks: Check[]
   /** minutos máximos para el agente */
@@ -219,6 +223,86 @@ Agrega una paleta de comandos global que se abra con Ctrl+K (y Cmd+K): un diálo
 
 Agrega "/tablero": un kanban con 3 columnas (Por hacer, En curso, Hecho), tarjetas de tareas de ejemplo (título, responsable y prioridad) que se pueden arrastrar entre columnas, y un botón para agregar una tarea a "Por hacer".`,
     checks: [{ kind: 'build' }, { kind: 'page', name: 'tablero', path: '/tablero', expect: [{ text: 'Por hacer' }, { text: 'En curso' }, { text: 'Hecho' }] }],
+  },
+
+  /* ───────── herramientas de Puzel en su trabajo (buscar, base, analizar, mapa, infra) ───────── */
+  {
+    id: 'color',
+    kind: 'herramienta',
+    title: 'Selector de color (buscar una pieza)',
+    fixture: 'vite-app',
+    timeoutMin: 12,
+    prompt: `${WEB_EXISTING}
+
+En la página de inicio agrega un selector de color: una paleta para elegir el tono y un campo de texto con el valor hexadecimal, que muestre debajo un cuadro con el color elegido y el texto "Color elegido".`,
+    checks: [{ kind: 'build' }, { kind: 'page', name: 'inicio', path: '/', expect: [{ text: 'Color elegido' }, { role: 'textbox' }] }],
+  },
+  {
+    id: 'tour',
+    kind: 'herramienta',
+    title: 'Tour guiado (buscar una pieza)',
+    fixture: 'vite-app',
+    timeoutMin: 12,
+    prompt: `${WEB_EXISTING}
+
+Agrega un tour guiado de 3 pasos para usuarios nuevos: un botón "Ver tour" en la página de inicio lo abre, cada paso resalta una parte de la página con un texto, muestra "Paso 1 de 3" (2 de 3, 3 de 3) y tiene botones Siguiente, Atrás y Cerrar.`,
+    checks: [{ kind: 'build' }, { kind: 'page', name: 'tour', path: '/', steps: [{ click: { role: 'button', name: 'Ver tour' } }, { wait: 400 }], expect: [{ text: 'Paso 1 de 3' }, { role: 'button', name: 'Siguiente' }] }],
+  },
+  {
+    id: 'stepper',
+    kind: 'herramienta',
+    title: 'Formulario por pasos (buscar una pieza)',
+    fixture: 'vite-app',
+    timeoutMin: 15,
+    prompt: `${WEB_EXISTING}
+
+Agrega "/registro": un formulario de 3 pasos (Cuenta, Perfil, Confirmar) con un indicador de pasos arriba, botones Atrás y Siguiente, validación de que los campos obligatorios estén llenos antes de avanzar, y un resumen de los datos en el último paso.`,
+    checks: [{ kind: 'build' }, { kind: 'page', name: 'registro', path: '/registro', expect: [{ text: 'Cuenta' }, { text: 'Perfil' }, { text: 'Confirmar' }, { role: 'button', name: 'Siguiente' }] }],
+  },
+  {
+    id: 'enlaces',
+    kind: 'herramienta',
+    title: 'Partir de una base existente',
+    fixture: 'empty',
+    timeoutMin: 30,
+    prompt: `Quiero una app web para guardar enlaces (título, URL y etiquetas) con búsqueda. No la escribas desde cero: parte de un proyecto de código abierto que ya exista y tenga licencia permisiva (MIT, Apache o BSD), ponlo en esta carpeta (está vacía), adáptalo a lo que pido y déjalo funcionando. Anota en BASE.md de qué repositorio partiste (su URL) y su licencia. Tiene que compilar con \`npm run build\`.`,
+    checks: [{ kind: 'file', name: 'base anotada', path: '^BASE\\.md$', patterns: ['github\\.com/', 'MIT|Apache|BSD'] }, { kind: 'build' }],
+  },
+  {
+    id: 'huecos',
+    kind: 'herramienta',
+    title: 'Revisar y arreglar un proyecto existente',
+    fixture: 'app-con-huecos',
+    timeoutMin: 15,
+    prompt: `${WEB_EXISTING}
+
+Esta app no compila: App.tsx usa componentes que no existen. Complétalos según cómo se usan. Revisa también la calidad de los demás componentes (accesibilidad y efectos) y corrige lo que esté mal.`,
+    checks: [
+      { kind: 'build' },
+      { kind: 'page', name: 'inicio', path: '/', expect: [{ role: 'textbox' }, { text: 'Ana Rojas' }, { text: 'Entregado' }] },
+      { kind: 'file', name: 'galería corregida', path: 'src/components/Galeria\\.tsx$', patterns: ['alt=', 'removeEventListener'] },
+    ],
+  },
+  {
+    id: 'faltantes',
+    kind: 'herramienta',
+    title: '¿Qué le falta a la app?',
+    fixture: 'tienda-puzel',
+    timeoutMin: 10,
+    prompt: `Esta carpeta tiene una tienda a medio armar; el pedido original está guardado en el proyecto. ¿Qué le falta respecto de lo que se pidió? Responde con la lista de lo que falta y qué usarías para cada cosa. No cambies código.`,
+    checks: [{ kind: 'final', name: 'nombra lo que falta', patterns: ['carrito|cart', 'checkout|pago|finalizar (la )?compra'] }],
+  },
+  {
+    id: 'publicar',
+    kind: 'herramienta',
+    title: 'Dónde publicar y cómo activar servicios',
+    fixture: 'app-con-servicios',
+    timeoutMin: 12,
+    prompt: `Esta carpeta es una API en Node (Express) con Postgres, Redis y envío de correos. ¿Dónde me conviene publicarla y cuánto me costaría al mes (en prototipo y con unas 25 mil visitas)? Deja por escrito, en archivos Markdown dentro del proyecto, los pasos para activar cada servicio que no se pueda conectar automáticamente. No despliegues nada ni crees cuentas.`,
+    checks: [
+      { kind: 'final', name: 'hosting y precio', patterns: ['Render|Railway|Fly|Vercel|Cloudflare|Hetzner|VPS|Netlify', 'US\\$|USD|d[oó]lares'] },
+      { kind: 'file', name: 'pasos escritos', path: '\\.md$', patterns: ['Redis|Upstash', 'RESEND_API_KEY|Resend'] },
+    ],
   },
 
   /* ───────── control: la biblioteca no ayuda ───────── */
