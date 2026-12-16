@@ -192,29 +192,46 @@ export function classify(names: string[]): Kind | null {
   return best && best.len >= 100 ? best.kind : null
 }
 
-/** Patrones `exclude` del tsconfig (globs simples) → regex sobre rutas relativas al proyecto. */
-export function excludes(dir: string): RegExp[] {
-  const out: RegExp[] = []
+/** Un segmento con `*` y `?` contra un nombre, por programación dinámica (tiempo acotado, sin regex). */
+function segMatch(pat: string, name: string): boolean {
+  let prev = new Array<boolean>(name.length + 1).fill(false)
+  prev[0] = true
+  for (let i = 1; i <= pat.length; i++) {
+    const c = pat[i - 1]!
+    const cur = new Array<boolean>(name.length + 1).fill(false)
+    cur[0] = c === '*' && prev[0]!
+    for (let j = 1; j <= name.length; j++) cur[j] = c === '*' ? cur[j - 1]! || prev[j]! : (c === '?' || c === name[j - 1]) && prev[j - 1]!
+    prev = cur
+  }
+  return prev[name.length]!
+}
+
+/** Ruta contra un glob con `**`, `*` y `?`: el patrón calza con la ruta o con una carpeta que la contiene. */
+export function globMatch(glob: string, path: string): boolean {
+  const ps = glob.replace(/^\.\//, '').split('/').filter(Boolean).filter((x, i, a) => !(x === '**' && a[i - 1] === '**'))
+  if (!ps.length) return false
+  const fs = path.split('/').filter(Boolean)
+  // dp[i][j]: los primeros i segmentos del patrón calzan con los primeros j de la ruta
+  let prev = new Array<boolean>(fs.length + 1).fill(false)
+  prev[0] = true
+  for (let i = 1; i <= ps.length; i++) {
+    const p = ps[i - 1]!
+    const cur = new Array<boolean>(fs.length + 1).fill(false)
+    cur[0] = p === '**' && prev[0]!
+    for (let j = 1; j <= fs.length; j++) cur[j] = p === '**' ? cur[j - 1]! || prev[j]! : prev[j - 1]! && segMatch(p, fs[j - 1]!)
+    prev = cur
+  }
+  // calza un prefijo (la carpeta excluida) o la ruta entera
+  return prev.some(Boolean)
+}
+
+/** Patrones `exclude` del tsconfig (globs) del proyecto analizado: pocos y cortos, comparados sin regex. */
+export function excludes(dir: string): { test: (path: string) => boolean }[] {
+  const out: { test: (path: string) => boolean }[] = []
   for (const f of ['tsconfig.app.json', 'tsconfig.json']) {
     const raw = readJson(join(dir, f))?.exclude
     const ex: unknown[] = Array.isArray(raw) ? raw : []
-    // el tsconfig es del proyecto analizado (puede ser de cualquiera): pocos patrones, cortos, todo escapado
-    for (const g of ex.filter((x): x is string => typeof x === 'string' && x.length <= 200).slice(0, 50)) {
-      const re = g
-        .replace(/^\.\//, '')
-        .replace(/(\*\*\/)+/g, '**/')
-        .replace(/[.+^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*\*\//g, '\u0000')
-        .replace(/\*\*/g, '.*')
-        .replace(/\*/g, '[^/]*')
-        .replace(/\?/g, '[^/]')
-        .replace(/\u0000/g, '(?:[^/]+/)*')
-      try {
-        out.push(new RegExp(`^${re}(/|$)`))
-      } catch {
-        /* patrón inválido: se ignora */
-      }
-    }
+    for (const g of ex.filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 200).slice(0, 50)) out.push({ test: (path) => globMatch(g, path) })
   }
   return out
 }
