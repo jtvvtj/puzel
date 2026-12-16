@@ -14,13 +14,13 @@ import { join } from 'node:path'
 import { parse } from 'yaml'
 import { CORE, FAMILY, HOST_LABEL, SVC_LABEL, type Arquetipo } from '../../catalog/src/infra-cluster'
 import { CONFIG_FILE } from '../../catalog/src/infra-fetch'
-import { extractFeatures } from '../../catalog/src/infra-features'
+import { envFeatureVars, extractFeatures } from '../../catalog/src/infra-features'
 import { loadPrecios, priceOf, type Precios, type Price } from '../../catalog/src/infra-price'
 import { safeTarget } from './add'
 import { clip } from './format'
 import { mergeJson } from './open'
 import { TGH_ROOT } from './paths'
-import { scan } from './scan'
+import { scan, walk } from './scan'
 
 const INFRA_DIR = join(TGH_ROOT, 'data', 'infra')
 
@@ -74,6 +74,8 @@ const SERVER_DEPS: Record<string, string> = { express: 'express', hono: 'hono', 
 
 export interface ProjectInfra {
   features: string[]
+  /** declarados en .env.example pero que el código no usa: no se cuentan (rasgo → variables) */
+  sinUsar: Record<string, string[]>
   evidence: Record<string, string>
   family: string
   /** rasgos al estilo de las recetas curadas (estatica, servidor, db, docker, tiempo-real) */
@@ -98,7 +100,29 @@ export function projectInfra(dir: string): ProjectInfra {
     }
   }
   const stack = [FW_OF[fp.framework], ...fp.deps.map((d) => SERVER_DEPS[d])].filter((x): x is string => !!x)
-  const { features, evidence } = extractFeatures({ rootFiles, deps: fp.deps, stack, files })
+  const all = extractFeatures({ rootFiles, deps: fp.deps, stack, files })
+  // .env.example es una plantilla: suele declarar opciones que nadie activó (p. ej. «Donaciones (opcional)»).
+  // Un rasgo que SOLO sale de ahí se cuenta si el código usa alguna de sus variables.
+  const envFiles = Object.keys(files).filter((f) => /\.env|env\./i.test(f))
+  const sinEnv = new Set(extractFeatures({ rootFiles, deps: fp.deps, stack, files: Object.fromEntries(Object.entries(files).filter(([f]) => !envFiles.includes(f))) }).features)
+  const sinUsar: Record<string, string[]> = {}
+  const envOnly = all.features.filter((f) => !sinEnv.has(f) && /\.env|env\./i.test(all.evidence[f] ?? ''))
+  if (envOnly.length) {
+    const vars = new Map<string, string[]>()
+    for (const f of envFiles) for (const [feat, ks] of envFeatureVars(files[f]!)) vars.set(feat, [...new Set([...(vars.get(feat) ?? []), ...ks])])
+    const code = codeText(dir)
+    for (const f of envOnly) {
+      const ks = vars.get(f) ?? []
+      const used = ks.filter((k) => code.includes(k))
+      if (ks.length && !used.length) sinUsar[f] = ks
+      // la explicación nombra la variable que el código usa de verdad, no la primera del archivo
+      else if (used.length) all.evidence[f] = `${envFiles[0]}: ${used[0]} (usada en el código)`
+    }
+  }
+  // Supabase trae Postgres y login: si Supabase no se usa, tampoco lo que vino con él
+  if (sinUsar['svc:supabase']) for (const f of ['svc:postgres', 'svc:auth']) if (all.evidence[f] === all.evidence['svc:supabase']) sinUsar[f] = sinUsar['svc:supabase']!
+  const features = all.features.filter((f) => !sinUsar[f])
+  const evidence = Object.fromEntries(Object.entries(all.evidence).filter(([f]) => !sinUsar[f]))
   const fw = features.find((f) => f.startsWith('fw:'))?.slice(3)
   const family = (fw && FAMILY[fw]) || 'otro'
   const svc = (s: string) => features.includes(`svc:${s}`)
@@ -111,7 +135,30 @@ export function projectInfra(dir: string): ProjectInfra {
   if (svc('s3')) traits.add('muchos-archivos')
   if (fw) traits.add(fw === 'nextjs' ? 'nextjs' : fw)
   if (!server && !traits.has('docker') && family === 'js-static') traits.add('estatica')
-  return { features, evidence, family, traits }
+  return { features, evidence, sinUsar, family, traits }
+}
+
+const CODE_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|vue|svelte|astro|py|rs|go|rb|php|java|kt|cs|ex|exs|toml|ya?ml)$/
+
+/** Texto del código del proyecto (sin node_modules, salidas de build ni .env*), para ver qué variables usa. */
+function codeText(dir: string): string {
+  const parts: string[] = []
+  let size = 0
+  for (const f of walk(dir, 6000)) {
+    // sin pruebas ni código archivado (`_apartado/`, `legacy/`, `archive/`…): lo que cuenta es lo que corre
+    const rel = f.slice(dir.length)
+    if (!CODE_EXT.test(f) || /(^|\/)\.env/.test(rel) || /\.(test|spec)\.\w+$/.test(rel) || /\/(_[^/]+|legacy|archive|archived|deprecated|old)\//i.test(rel)) continue
+    try {
+      const t = readFileSync(f, 'utf8')
+      if (t.length > 400_000) continue
+      parts.push(t)
+      size += t.length
+      if (size > 60_000_000) break
+    } catch {
+      /* ilegible */
+    }
+  }
+  return parts.join('\n')
 }
 
 export interface InfraPick {
@@ -180,7 +227,8 @@ const label = (f: string) => SVC_LABEL[f] ?? f.replace(/^(svc|cf):/, '')
 export function formatInfra(dir: string, data: InfraData, res: ReturnType<typeof recommend>): string {
   const p = res.project
   const needs = p.features.filter((f) => f.startsWith('svc:') || f.startsWith('cf:'))
-  const lines = [`Infra para ${dir}`, needs.length ? `Tu app usa: ${needs.map((f) => `${label(f)} (${p.evidence[f]})`).join('; ')}` : 'No encontré servicios (base de datos, colas, archivos…): se trata como app sin backend propio.']
+  const unused = Object.entries(p.sinUsar)
+  const lines = [`Infra para ${dir}`, ...(unused.length ? [`En .env.example pero sin usar en el código (no se cuentan): ${unused.map(([f, ks]) => `${label(f)} (${ks.slice(0, 2).join(', ')})`).join('; ')}`] : []), needs.length ? `Tu app usa: ${needs.map((f) => `${label(f)} (${p.evidence[f]})`).join('; ')}` : 'No encontré servicios (base de datos, colas, archivos…): se trata como app sin backend propio.']
   if (!res.picks.length) lines.push('No hay arquetipos cargados: corre «pnpm --filter @tgh/catalog exec tsx src/infra-cluster.ts».')
   res.picks.forEach((pk, k) => {
     const a = pk.arquetipo
