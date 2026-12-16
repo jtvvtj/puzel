@@ -34,8 +34,23 @@ describe('puzel infra (arquetipos)', () => {
   it('lee los servicios del proyecto: .env.example, docker-compose y dependencias, con su origen', () => {
     const d = project({ dependencies: { express: '5', ioredis: '5' } }, { '.env.example': 'DATABASE_URL=postgres://u:p@localhost/db\nSTRIPE_SECRET_KEY=\n', 'docker-compose.yml': 'services:\n  db:\n    image: postgres:16\n  search:\n    image: getmeili/meilisearch:v1\n' })
     const p = projectInfra(d)
-    expect(p.features).toEqual(expect.arrayContaining(['svc:postgres', 'svc:redis', 'svc:payments', 'svc:search', 'host:vps']))
+    expect(p.features).toEqual(expect.arrayContaining(['svc:postgres', 'svc:redis', 'svc:search', 'host:vps']))
+    // STRIPE_SECRET_KEY está en la plantilla pero ningún código la usa
+    expect(p.sinUsar['svc:payments']).toEqual(['STRIPE_SECRET_KEY'])
     expect(p.evidence['svc:postgres']).toMatch(/DATABASE_URL|postgres/)
+  })
+  it('.env.example es una plantilla: lo que el código no usa no se cuenta (ni el código archivado)', () => {
+    const d = project({ dependencies: { express: '5' } }, { '.env.example': '# Donaciones (opcional)\nSTRIPE_SECRET_KEY=\nMERCADOPAGO_ACCESS_TOKEN=\nSENTRY_DSN=\nRESEND_API_KEY=\n' })
+    const { mkdirSync } = require('node:fs') as typeof import('node:fs')
+    mkdirSync(join(d, 'src'), { recursive: true })
+    mkdirSync(join(d, '_apartado'), { recursive: true })
+    writeFileSync(join(d, 'src/pagos.ts'), 'const t = process.env.MERCADOPAGO_ACCESS_TOKEN\nconst r = process.env.RESEND_API_KEY\n')
+    writeFileSync(join(d, '_apartado/viejo.ts'), 'process.env.SENTRY_DSN')
+    const p = projectInfra(d)
+    expect(p.features).toEqual(expect.arrayContaining(['svc:payments', 'svc:email']))
+    expect(p.features).not.toContain('svc:observability')
+    expect(p.sinUsar['svc:observability']).toEqual(['SENTRY_DSN'])
+    expect(p.evidence['svc:payments']).toMatch(/MERCADOPAGO_ACCESS_TOKEN/)
   })
   it('una SPA de Vite: Cloudflare primero, nunca un VPS primero', () => {
     const d = project({ dependencies: { react: '19' }, devDependencies: { vite: '8' } })

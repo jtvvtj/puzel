@@ -44,11 +44,11 @@ const IMAGE_SVC: [RegExp, string][] = [
   [/(^|\/)(grafana|prometheus|loki|jaeger|otel)/, 'observability'],
 ]
 
-const ENV_SVC: [RegExp, string][] = [
+export const ENV_SVC: [RegExp, string][] = [
   [/^(REDIS|UPSTASH_REDIS|KV_REST|VALKEY)/, 'redis'],
   [/^(S3_|AWS_S3|AWS_BUCKET|R2_|MINIO_|STORAGE_(BUCKET|ENDPOINT)|BUCKET_NAME|BLOB_READ_WRITE)/, 's3'],
   [/^(SMTP_|RESEND_|SENDGRID_|POSTMARK_|MAILGUN_|EMAIL_SERVER|MAIL_HOST)/, 'email'],
-  [/^(STRIPE_|LEMONSQUEEZY_|LEMON_SQUEEZY|PADDLE_|POLAR_)/, 'payments'],
+  [/^(STRIPE_|LEMONSQUEEZY_|LEMON_SQUEEZY|PADDLE_|POLAR_|MERCADOPAGO_|MP_ACCESS_TOKEN|PAYPAL_)/, 'payments'],
   [/^(OPENAI_|ANTHROPIC_|GEMINI_|GOOGLE_GENERATIVE|GROQ_|MISTRAL_|OPENROUTER_|DEEPSEEK_|AZURE_OPENAI)/, 'ai'],
   [/^(OLLAMA_)/, 'ai-local'],
   [/^(CLERK_|AUTH0_|NEXTAUTH_|BETTER_AUTH|AUTH_SECRET|KINDE_|WORKOS_|LUCIA_)/, 'auth'],
@@ -68,7 +68,7 @@ const DEP_SVC: [RegExp, string][] = [
   [/^(bullmq|bull|bee-queue|@upstash\/qstash|amqplib|kafkajs)$/, 'queue'],
   [/^(@aws-sdk\/client-s3|minio|@vercel\/blob|uploadthing)$/, 's3'],
   [/^(socket\.io|ws|pusher|ably|@liveblocks\/client|partysocket|y-websocket)$/, 'realtime'],
-  [/^(stripe|@stripe\/stripe-js|@lemonsqueezy\/lemonsqueezy\.js)$/, 'payments'],
+  [/^(stripe|@stripe\/stripe-js|@lemonsqueezy\/lemonsqueezy\.js|mercadopago|@mercadopago\/sdk-react|@paypal\/react-paypal-js)$/, 'payments'],
   [/^(openai|@anthropic-ai\/sdk|ai|@ai-sdk\/openai|@google\/generative-ai|langchain|@langchain\/core)$/, 'ai'],
   [/^(resend|nodemailer|@sendgrid\/mail|postmark)$/, 'email'],
   [/^(next-auth|@auth\/core|better-auth|@clerk\/nextjs|@clerk\/clerk-react|lucia)$/, 'auth'],
@@ -184,4 +184,18 @@ export function extractFeatures(src: InfraSources): InfraFeatures {
     add('svc:auth', evidence['svc:supabase'])
   }
   return { features: Object.keys(evidence).sort(), evidence }
+}
+
+/** Variables de un .env.example agrupadas por el rasgo que producen (`svc:redis` → [REDIS_URL, …]). */
+export function envFeatureVars(text: string): Map<string, string[]> {
+  const out = new Map<string, string[]>()
+  const push = (f: string, k: string) => out.set(f, [...(out.get(f) ?? []), k])
+  for (const [k, v] of envVars(text)) {
+    if (/^(DATABASE_URL|DB_URL|POSTGRES_URL|MONGO(DB)?_URI|MONGO_URL|MYSQL_URL)$/.test(k)) {
+      const db = dbFromUrl(v) ?? (/POSTGRES/.test(k) ? 'postgres' : /MONGO/.test(k) ? 'mongodb' : /MYSQL/.test(k) ? 'mysql' : null)
+      if (db) push(`svc:${db}`, k)
+    }
+    for (const [re, svc] of ENV_SVC) if (re.test(k)) push(`svc:${svc}`, k)
+  }
+  return out
 }
