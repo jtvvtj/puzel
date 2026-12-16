@@ -3,7 +3,7 @@
  * busca 1 pieza + alternativas por ranura y las hace calzar entre sí: si una librería cubre varias ranuras con
  * calidad parecida, se prefiere (un «kit» coherente en estilo en vez de un collage).
  */
-import { BLUEPRINTS, FIELD_WORDS, LOOSE_SLOTS, PROP_FIELDS, fold, type Field, type Slot } from './lexicon'
+import { BLUEPRINTS, FIELD_WORDS, LOOSE_SLOTS, PROP_FIELDS, SLOT_PROP_FIELDS, fold, type Field, type Slot } from './lexicon'
 import type { Finder, Hit } from './search'
 import type { Fingerprint, Piece } from './types'
 
@@ -76,18 +76,29 @@ export function neededFields(request: string, slot: Slot): Field[] {
   return [...new Set([...implied, ...named])]
 }
 
-/** Campos que la pieza recibe por props (`title:text`, `coverImage:text`, `children:slot`). */
-export function pieceFields(piece: Pick<Piece, 'props'>): Set<Field> {
+/**
+ * Campos que la pieza recibe por props (`title:text`, `coverImage:text`, `children:slot`) o dentro de una lista
+ * (`blogPosts:list(title|image|date)`: cada elemento trae esos campos). Con `slot`, los nombres se leen como en esa
+ * ranura (en testimonios `text` es la cita).
+ */
+export function pieceFields(piece: Pick<Piece, 'props'>, slot?: string): Set<Field> {
   const out = new Set<Field>()
-  for (const p of piece.props) {
-    const name = p.split(':')[0] ?? ''
+  const aliases = (slot && SLOT_PROP_FIELDS[slot]) || {}
+  const read = (name: string) => {
     for (const [f, re] of Object.entries(PROP_FIELDS) as [Field, RegExp][]) if (re.test(name)) out.add(f)
+    for (const [f, re] of Object.entries(aliases) as [Field, RegExp][]) if (re.test(name)) out.add(f)
+  }
+  for (const p of piece.props) {
+    const [name = '', type = ''] = p.split(/:(.*)/s)
+    const list = /^list\((.*)\)$/.exec(type)
+    if (list) for (const k of list[1]!.split('|')) read(k)
+    else read(name)
   }
   return out
 }
 
-export function fitOf(piece: Pick<Piece, 'props'>, needed: Field[]): SlotFit {
-  const has = pieceFields(piece)
+export function fitOf(piece: Pick<Piece, 'props'>, needed: Field[], slot?: string): SlotFit {
+  const has = pieceFields(piece, slot)
   const covered = needed.filter((f) => has.has(f))
   return { needed, covered, missing: needed.filter((f) => !has.has(f)) }
 }
@@ -121,7 +132,7 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     if (sameRuntime.length) hits = sameRuntime
     let fit: SlotFit | undefined
     if (needed.length && hits.length) {
-      const scored = hits.map((h) => ({ h, f: fitOf(h.piece, needed) }))
+      const scored = hits.map((h) => ({ h, f: fitOf(h.piece, needed, w.slot.id) }))
       const best = scored.reduce((a, b) => (ratio(b.f) > ratio(a.f) ? b : a))
       const ok = scored.filter((x) => ratio(x.f) >= FIT_MIN).sort((a, b) => b.h.score + ratio(b.f) * FIT_WEIGHT - (a.h.score + ratio(a.f) * FIT_WEIGHT))
       fit = ok.length ? undefined : { ...best.f, none: true }
@@ -148,7 +159,7 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     // contenido propio: si la elegida trae el contenido escrito adentro, mejor una que lo reciba (si la hay)
     if (pick?.piece.fixed && r.slot.content) pick = free.find((h) => !h.piece.fixed) ?? pick
     if (pick) used.add(pick.piece.id)
-    const fit = r.fit ?? (pick && r.needed.length ? fitOf(pick.piece, r.needed) : undefined)
+    const fit = r.fit ?? (pick && r.needed.length ? fitOf(pick.piece, r.needed, r.slot.id) : undefined)
     return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}) }
   })
   return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere }
