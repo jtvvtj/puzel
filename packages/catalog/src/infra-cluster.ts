@@ -102,32 +102,36 @@ export const keyOf = (a: Pick<AppInfra, 'host' | 'family' | 'core'>) => `${a.hos
 
 /**
  * Agrupa por (hosting, familia, servicios). Un grupo de menos de `min` apps se funde con el grupo grande más parecido
- * **del mismo hosting y la misma familia** (o, si no hay, del mismo hosting con familia «otro»), prefiriendo uno que
- * ya tenga todos sus servicios. Nunca cambia dónde corre ni con qué está hecha una app. Si no hay dónde fundirlo:
- * con `minPropio`+ apps queda como arquetipo propio; si es más chico, queda sin arquetipo (`sueltas`).
+ * **del mismo hosting**: primero de la misma familia (o «otro»), y si no hay, de cualquier familia (el nombre del
+ * arquetipo sale de la mayoría, así que no se tergiversa). Si su hosting no tiene ningún grupo grande, queda como
+ * arquetipo propio aunque sea chico. Nunca cambia dónde corre una app y ninguna app con infra real queda afuera.
  */
-export function cluster(apps: AppInfra[], min = 5, minPropio = 3): Map<string, AppInfra[]> & { sueltas?: AppInfra[] } {
+export function cluster(apps: AppInfra[], min = 5): Map<string, AppInfra[]> & { sueltas?: AppInfra[] } {
   const groups = new Map<string, AppInfra[]>()
   for (const a of apps) groups.set(keyOf(a), [...(groups.get(keyOf(a)) ?? []), a])
   const big = [...groups.entries()].filter(([, v]) => v.length >= min).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
   const out: Map<string, AppInfra[]> & { sueltas?: AppInfra[] } = new Map(big)
   out.sueltas = []
-  for (const [k, members] of [...groups.entries()].filter(([, v]) => v.length < min).sort((a, b) => a[0].localeCompare(b[0]))) {
+  const small = [...groups.entries()].filter(([, v]) => v.length < min).sort((a, b) => a[0].localeCompare(b[0]))
+  // los chicos de un hosting sin grupos grandes se juntan entre ellos (un arquetipo por hosting y familia)
+  for (const [k, members] of small) {
     const [host, family, coreStr] = k.split('|') as [string, string, string]
     const core = coreStr ? coreStr.split('+') : []
     let best: string | null = null
     let bestScore = -Infinity
     for (const [bk, bv] of big) {
       const [bh, bf, bc] = bk.split('|') as [string, string, string]
-      if (bh !== host || (bf !== family && bf !== 'otro')) continue
+      if (bh !== host) continue
       const bcore = bc ? bc.split('+') : []
       const superset = core.every((c) => bcore.includes(c))
-      const score = (bf === family ? 60 : 0) + (superset ? 50 : 0) + jaccard(core, bcore) * 20 + Math.min(bv.length, 500) / 1000
+      const score = (bf === family ? 60 : bf === 'otro' ? 30 : 0) + (superset ? 50 : 0) + jaccard(core, bcore) * 20 + Math.min(bv.length, 500) / 1000
       if (score > bestScore) ((bestScore = score), (best = bk))
     }
     if (best) out.set(best, [...out.get(best)!, ...members])
-    else if (members.length >= minPropio) out.set(k, members)
-    else out.sueltas.push(...members)
+    else {
+      const own = `${host}|${family}|`
+      out.set(own, [...(out.get(own) ?? []), ...members])
+    }
   }
   return out
 }
