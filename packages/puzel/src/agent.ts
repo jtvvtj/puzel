@@ -16,14 +16,14 @@ export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya he
 5. Si el pedido es una sola pieza simple que escribes en pocas líneas, escríbela directo sin Puzel.
 6. Tras tus cambios, si no compila, puzel_fit arregla lo típico (0 tokens) y te deja solo los errores reales.
 7. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).
-8. Si preguntan dónde o cómo publicar la app, o cuánto cuesta, puzel_infra (recetas con precio; no las inventes).`
+8. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP).`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, alias @/, dependencias, rutas). No lee código.',
   plan: 'Descompone el pedido en ranuras (navbar, hero, precios, tabla…) y propone una pieza por ranura. Con add: true las encaja, instala y compila en la misma llamada; en carpeta vacía crea también el proyecto web.',
   find: 'Busca piezas para una necesidad puntual (español o inglés).',
   show: 'Ficha de una pieza: props, dependencias y uso. Sin código.',
-  infra: 'Dónde publicar la app: 1–3 recetas de infraestructura (Cloudflare, Vercel, Supabase, Render, VPS…) que calzan con el proyecto, con precio aproximado en 3 escalas, por qué y trampas conocidas.',
+  infra: 'Dónde publicar la app: 3 opciones según la infra de apps parecidas del catálogo, con los servicios que el proyecto usa, precio (administrada o en un VPS, 3 escalas), trampas conocidas y los servidores MCP de cada pieza (con mcp: el agente, cómo conectarlos).',
   add: 'Encaja piezas por id (todas juntas): copia sus archivos sin pisar nada, instala dependencias, importa el CSS y compila. Devuelve el uso de cada una.',
   fit: 'Corre el typecheck y arregla con reglas fijas (0 tokens) lo típico (alias @/, paquetes faltantes). Devuelve solo los errores que quedan.',
   base: 'Apps/plantillas del catálogo de tgh que ya resuelven buena parte del pedido, con su comando de clonado.',

@@ -2,7 +2,7 @@
  * CLI de Puzel: lo mismo que el servidor MCP, para usar a mano o desde clientes sin MCP.
  *
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii]   el puzzle: piezas, huecos y cambios
- *   puzel infra [--dir d]              dónde publicar la app: recetas de infraestructura con precio
+ *   puzel infra [--dir d] [--mcp agente [--write]] [--json]   dónde publicar la app, con precio y MCP
  *   puzel scan [dir]
  *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add encaja, instala y compila (en carpeta vacía crea la base)
  *   puzel find "<búsqueda>" [--dir d] [--category c] [--limit n]
@@ -30,7 +30,7 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii']
+const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write']
 const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
@@ -43,7 +43,8 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel mapa [--dir d]                 el puzzle de tu app: piezas encajadas, cambiadas, a mano y huecos
                                        "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
                                        --check: compila también · --json · --ascii (sin símbolos Unicode)
-  puzel infra [--dir d]                dónde publicar la app: 1–3 recetas (Cloudflare, Vercel, Supabase, VPS…) con precio
+  puzel infra [--dir d]                dónde publicar la app: 3 opciones según apps parecidas del catálogo, con precio
+                                       --mcp claude|opencode|codex [--write] [--opcion n]: conecta los MCP de esa infra
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
                                        --add: las encaja, instala y compila (carpeta vacía: crea el proyecto)
@@ -178,8 +179,25 @@ async function main() {
   const dir = flag('dir')
   if (cmd === 'mapa' || cmd === 'map') return mapa(pz, resolve(dir ?? '.'), positional.join(' ') || undefined)
   switch (cmd) {
-    case 'infra':
-      return console.log(pz.infraText(positional[0] ?? dir ?? '.'))
+    case 'infra': {
+      const target = resolve(positional[0] ?? dir ?? '.')
+      const agent = flag('mcp') as 'claude' | 'opencode' | 'codex' | 'true' | undefined
+      if (!agent && !flag('json')) return console.log(pz.infraText(target))
+      const { loadInfraData, mcpSetup, recommend, writeMcp } = await import('./infra')
+      const data = loadInfraData()
+      const res = recommend(target, data)
+      if (flag('json')) return console.log(JSON.stringify({ proyecto: { ...res.project, traits: [...res.project.traits] }, opciones: res.picks }, null, 2))
+      if (!['claude', 'opencode', 'codex'].includes(agent!)) throw new Error('Indica el agente: puzel infra --mcp claude|opencode|codex [--write]')
+      const pick = res.picks[Number(flag('opcion') ?? 1) - 1] ?? res.picks[0]
+      if (!pick?.mcp.length) return console.log('La opción recomendada no tiene servidores MCP conocidos.')
+      const setup = mcpSetup(pick.mcp, data, agent as 'claude' | 'opencode' | 'codex')
+      console.log(`MCP para «${pick.arquetipo.nombre}»:\n\n${setup.lines.join('\n')}`)
+      if (flag('write')) {
+        const file = writeMcp(target, agent as 'claude' | 'opencode' | 'codex', setup)
+        console.log(file ? `\nAgregados a ${file} (las claves quedan como \${VARIABLE}: defínelas en tu entorno, no en el archivo).` : '\nCodex usa su config global: copia los comandos de arriba.')
+      }
+      return
+    }
     case 'scan':
       return console.log(pz.scanText(positional[0] ?? dir ?? '.'))
     case 'plan':

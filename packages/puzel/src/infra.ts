@@ -1,19 +1,28 @@
 /**
- * `puzel infra`: 1–3 formas de publicar la app, con precio aproximado. Determinista (0 tokens del modelo):
- * - rasgos del proyecto (framework, servidor, base de datos, Docker, tiempo real) por su package.json y su raíz,
- * - recetas curadas (`data/infra/recetas.yml`, con `para` / `evitar_si`, precios en 3 escalas, fecha y fuentes),
- * - lo que usan las apps parecidas del catálogo (`data/apps/infra.json`, todas las apps: solo se mira qué archivos
- *   tienen, no se copia código).
- * Una receta con un rasgo de `evitar_si` presente no se recomienda nunca (p. ej. la de contenido estático para una
- * app de tiempo real).
+ * `puzel infra`: dónde publicar TU app, personalizado. Determinista (0 tokens del modelo):
+ * 1. Rasgos del proyecto con la misma extracción que el catálogo (`infra-features.ts`): su package.json,
+ *    .env.example, docker-compose, wrangler, vercel.json… → hosting que ya usa, framework y servicios que necesita.
+ * 2. Los arquetipos más parecidos (`data/infra/arquetipos.json`: infra de las apps del catálogo agrupada).
+ * 3. Precio con los servicios reales de tu app (`infra-price.ts` + `data/infra/precios.yml`), en 2 variantes
+ *    (administrada / un VPS) y 3 escalas.
+ * 4. Cómo conectar a tu agente el MCP de cada pieza (`data/infra/mcp.yml`).
+ * 5. Consejos y trampas de las recetas curadas (`data/infra/recetas.yml`); la de contenido estático nunca para
+ *    tiempo real ni escritura intensa.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
-import { detectInfra, INFRA_LABEL, type InfraId } from '../../catalog/src/infra'
+import { CORE, FAMILY, HOST_LABEL, SVC_LABEL, type Arquetipo } from '../../catalog/src/infra-cluster'
+import { CONFIG_FILE } from '../../catalog/src/infra-fetch'
+import { extractFeatures } from '../../catalog/src/infra-features'
+import { loadPrecios, priceOf, type Precios, type Price } from '../../catalog/src/infra-price'
+import { safeTarget } from './add'
 import { clip } from './format'
+import { mergeJson } from './open'
 import { TGH_ROOT } from './paths'
 import { scan } from './scan'
+
+const INFRA_DIR = join(TGH_ROOT, 'data', 'infra')
 
 export interface Receta {
   id: string
@@ -22,127 +31,227 @@ export interface Receta {
   para: string[]
   evitar_si: string[]
   sirve_para: string
-  no_sirve_para: string
   precio: { prototipo: number; medio: number; alto: number }
-  extra?: string
   trampas?: string[]
-  catalogo: InfraId[]
+  catalogo: string[]
   fuentes: string[]
 }
 
-export interface Recetas {
-  revisado: string
+/** Lo que una receta supone que la app tiene: sus consejos no sirven a una app sin eso. */
+const NEEDS = ['servidor', 'db', 'muchos-archivos']
+export const recetaCalza = (r: Receta, traits: Set<string>) => !r.evitar_si.some((t) => traits.has(t)) && r.para.filter((t) => NEEDS.includes(t)).every((t) => traits.has(t))
+export interface McpServer {
+  nombre: string
+  tipo: 'remote' | 'local'
+  url?: string
+  comando?: string[]
+  env?: string[]
+  header?: Record<string, string>
+  auth: string
+  verificado: boolean
+  extra?: string
+  fuente: string
+}
+export interface InfraData {
+  arquetipos: Arquetipo[]
+  precios: Precios
   recetas: Receta[]
+  mcp: Record<string, McpServer>
+  porPieza: Record<string, string[]>
+  revisado: string
 }
 
-export const RECETAS_PATH = join(TGH_ROOT, 'data', 'infra', 'recetas.yml')
-const INFRA_INDEX = join(TGH_ROOT, 'data', 'apps', 'infra.json')
-const APPS_INDEX = join(TGH_ROOT, 'data', 'apps', 'index.json')
-
-export function loadRecetas(path = RECETAS_PATH): Recetas {
-  return parse(readFileSync(path, 'utf8')) as Recetas
+export function loadInfraData(dir = INFRA_DIR): InfraData {
+  const arq = existsSync(join(dir, 'arquetipos.json')) ? (JSON.parse(readFileSync(join(dir, 'arquetipos.json'), 'utf8')) as { arquetipos: Arquetipo[] }).arquetipos : []
+  const precios = loadPrecios(join(dir, 'precios.yml'))
+  const recetas = (parse(readFileSync(join(dir, 'recetas.yml'), 'utf8')) as { recetas: Receta[] }).recetas
+  const m = parse(readFileSync(join(dir, 'mcp.yml'), 'utf8')) as { mcp: Record<string, McpServer>; por_pieza: Record<string, string[]>; revisado: string }
+  return { arquetipos: arq, precios, recetas, mcp: m.mcp, porPieza: m.por_pieza, revisado: precios.revisado }
 }
 
-const has = (deps: Set<string>, ...names: (string | RegExp)[]) => names.some((n) => (typeof n === 'string' ? deps.has(n) : [...deps].some((d) => n.test(d))))
+const FW_OF: Record<string, string> = { next: 'nextjs', vite: 'vite', astro: 'astro', remix: 'remix', expo: 'expo', 'react-native': 'react-native' }
+const SERVER_DEPS: Record<string, string> = { express: 'express', hono: 'hono', fastify: 'fastify', '@nestjs/core': 'nestjs' }
 
-/** Rasgos del proyecto, con el mismo vocabulario que `para` / `evitar_si` de las recetas. */
-export function traitsOf(dir: string): { traits: Set<string>; deps: string[]; rootFiles: string[]; framework: string } {
+export interface ProjectInfra {
+  features: string[]
+  evidence: Record<string, string>
+  family: string
+  /** rasgos al estilo de las recetas curadas (estatica, servidor, db, docker, tiempo-real) */
+  traits: Set<string>
+}
+
+/** Rasgos de infra del proyecto, con la misma extracción que se usó en el catálogo. */
+export function projectInfra(dir: string): ProjectInfra {
   const fp = scan(dir)
-  const deps = new Set(fp.deps)
   let rootFiles: string[] = []
   try {
     rootFiles = readdirSync(dir)
   } catch {
     /* carpeta inexistente */
   }
-  const t = new Set<string>()
-  if (fp.framework === 'next') t.add('nextjs')
-  if (fp.framework === 'vite') t.add('vite')
-  if (fp.framework === 'astro') t.add('astro')
-  if (fp.framework === 'expo') t.add('expo')
-  const server = fp.framework === 'next' || has(deps, 'express', 'hono', 'fastify', 'koa', 'elysia', '@nestjs/core', '@trpc/server') || rootFiles.some((f) => /^(server|backend|api)$/.test(f))
-  if (server) t.add('servidor')
-  if (has(deps, 'prisma', '@prisma/client', 'drizzle-orm', 'pg', 'postgres', 'mysql2', 'mongoose', 'mongodb', 'better-sqlite3', 'kysely', /^@supabase\//, 'firebase')) t.add('db')
-  if (rootFiles.some((f) => /^(docker-)?compose\.ya?ml$/i.test(f))) t.add('docker')
-  if (has(deps, 'socket.io', 'socket.io-client', 'ws', 'pusher', 'pusher-js', 'ably', 'partykit', 'y-websocket')) t.add('tiempo-real')
-  if (has(deps, 'multer', 'uploadthing', '@uploadthing/react', 'react-dropzone', '@aws-sdk/client-s3')) t.add('muchos-archivos')
-  if (!server && !t.has('docker') && (t.has('vite') || t.has('astro'))) t.add('estatica')
-  return { traits: t, deps: [...deps], rootFiles, framework: fp.framework }
-}
-
-/** De las apps del catálogo con el mismo framework, qué parte usa cada infra (0–1). */
-export function similarShare(framework: string): Map<InfraId, { share: number; n: number }> {
-  const out = new Map<InfraId, { share: number; n: number }>()
-  if (!existsSync(INFRA_INDEX) || !existsSync(APPS_INDEX)) return out
-  const stackKey = framework === 'next' ? 'nextjs' : framework
-  const rows = (JSON.parse(readFileSync(APPS_INDEX, 'utf8')) as { rows: { id: string; s?: string[] }[] }).rows.filter((r) => r.s?.includes(stackKey))
-  const infra = (JSON.parse(readFileSync(INFRA_INDEX, 'utf8')) as { apps: Record<string, InfraId[]> }).apps
-  const count = new Map<InfraId, number>()
-  for (const r of rows) for (const i of infra[r.id] ?? []) count.set(i, (count.get(i) ?? 0) + 1)
-  for (const [i, n] of count) out.set(i, { share: rows.length ? n / rows.length : 0, n })
-  return out
+  const files: Record<string, string> = {}
+  for (const f of rootFiles.filter((f) => CONFIG_FILE.test(f))) {
+    try {
+      files[f] = readFileSync(join(dir, f), 'utf8').slice(0, 20_000)
+    } catch {
+      /* ilegible */
+    }
+  }
+  const stack = [FW_OF[fp.framework], ...fp.deps.map((d) => SERVER_DEPS[d])].filter((x): x is string => !!x)
+  const { features, evidence } = extractFeatures({ rootFiles, deps: fp.deps, stack, files })
+  const fw = features.find((f) => f.startsWith('fw:'))?.slice(3)
+  const family = (fw && FAMILY[fw]) || 'otro'
+  const svc = (s: string) => features.includes(`svc:${s}`)
+  const traits = new Set<string>()
+  const server = family === 'nextjs' || family === 'node-api' || family === 'js-ssr' || stack.some((s) => Object.values(SERVER_DEPS).includes(s)) || rootFiles.some((f) => /^(server|backend|api)$/.test(f))
+  if (server) traits.add('servidor')
+  if (['postgres', 'mysql', 'mongodb', 'sqlite', 'supabase'].some(svc)) traits.add('db')
+  if (features.includes('host:vps')) traits.add('docker')
+  if (svc('realtime')) traits.add('tiempo-real')
+  if (svc('s3')) traits.add('muchos-archivos')
+  if (fw) traits.add(fw === 'nextjs' ? 'nextjs' : fw)
+  if (!server && !traits.has('docker') && family === 'js-static') traits.add('estatica')
+  return { features, evidence, family, traits }
 }
 
 export interface InfraPick {
-  receta: Receta
+  arquetipo: Arquetipo
   score: number
-  why: string[]
+  /** servicios que tu app necesita (núcleo) y que el arquetipo no trae: igual se suman al precio */
+  faltan: string[]
+  precio: Price
+  mcp: string[]
+  consejos: string[]
 }
 
-export function recommend(dir: string, recetas: Recetas, o: { similar?: Map<InfraId, { share: number; n: number }>; limit?: number } = {}): { picks: InfraPick[]; traits: Set<string>; current: InfraId[]; framework: string } {
-  const { traits, deps, rootFiles, framework } = traitsOf(dir)
-  const current = detectInfra(rootFiles, deps)
-  const similar = o.similar ?? similarShare(framework)
-  const picks: InfraPick[] = []
-  for (const r of recetas.recetas) {
-    if (r.evitar_si.some((x) => traits.has(x))) continue
-    const why: string[] = []
-    const matched = r.para.filter((p) => traits.has(p))
-    let score = matched.length * 3
-    // lo que la app necesita y la receta no cubre: servidor o base de datos
-    if (traits.has('servidor') && !r.para.includes('servidor')) score -= 6
-    if (traits.has('db') && !r.para.includes('db')) score -= 4
-    if (matched.length) why.push(`calza con tu app (${matched.join(', ')})`)
-    const used = r.catalogo.filter((i) => current.includes(i))
-    if (used.length) {
-      score += 6
-      why.push(`ya tienes archivos de ${used.map((i) => INFRA_LABEL[i]).join(' y ')}`)
-    }
-    const best = r.catalogo.map((i) => ({ i, s: similar.get(i) })).filter((x) => x.s && x.s.n >= 3).sort((a, b) => b.s!.n - a.s!.n)[0]
-    if (best) {
-      score += Math.min(4, best.s!.share * 40)
-      why.push(`${best.s!.n} apps parecidas del catálogo usan ${INFRA_LABEL[best.i]}`)
-    }
-    // a igualdad, la más barata
-    score -= r.precio.medio / 50
-    picks.push({ receta: r, score, why })
-  }
-  picks.sort((a, b) => b.score - a.score)
-  return { picks: picks.filter((p) => p.score > 0).slice(0, o.limit ?? 3), traits, current, framework }
+const jaccard = (a: string[], b: string[]) => {
+  const u = new Set([...a, ...b])
+  return u.size ? a.filter((x) => b.includes(x)).length / u.size : 1
 }
 
-const usd = (n: number) => (n === 0 ? '0' : `${n}`)
-
-export function formatInfra(dir: string, recetas: Recetas, res: ReturnType<typeof recommend>): string {
-  const t = [...res.traits]
-  const lines = [`Infra para ${dir} (${res.framework === 'none' ? 'sin framework detectado' : res.framework}${t.length ? ` · ${t.join(', ')}` : ''}):`]
-  if (!res.picks.length) lines.push('Ninguna receta calza con seguridad. Describe qué necesita la app (servidor, base de datos, tiempo real) o revisa data/infra/recetas.yml.')
-  res.picks.forEach((p, k) => {
-    const r = p.receta
-    lines.push(`${k + 1}. ${r.nombre} — US$ ${usd(r.precio.prototipo)} / ${usd(r.precio.medio)} / ${usd(r.precio.alto)} al mes (prototipo · ~25 mil · ~250 mil visitas)`)
-    lines.push(`   Servicios: ${r.servicios.join(', ')}`)
-    if (p.why.length) lines.push(`   Por qué: ${p.why.join('; ')}`)
-    lines.push(`   No sirve para: ${r.no_sirve_para}`)
-    if (r.extra) lines.push(`   Nota: ${r.extra.trim()}`)
-    if (r.trampas?.length) lines.push(`   Ojo: ${r.trampas[0]}`)
+export function recommend(dir: string, data: InfraData, o: { limit?: number } = {}): { project: ProjectInfra; picks: InfraPick[]; probadas: { receta: Receta; calza: string[] }[] } {
+  const project = projectInfra(dir)
+  const core = project.features.filter((f) => CORE.has(f))
+  const hosts = project.features.filter((f) => f.startsWith('host:')).map((f) => f.slice(5))
+  const scored = data.arquetipos.map((a) => {
+    let s = jaccard(core, a.servicios) * 50
+    const faltan = core.filter((c) => !a.servicios.includes(c))
+    s -= faltan.length * 15
+    s -= a.servicios.filter((c) => !core.includes(c)).length * 6
+    if (a.familia === project.family) s += 20
+    if (hosts.includes(a.host)) s += 25
+    if (project.traits.has('estatica') && (a.host === 'vps' || a.host === 'k8s')) s -= 15
+    if (project.traits.has('tiempo-real') && ['vercel', 'netlify'].includes(a.host)) s -= 10
+    s += Math.log10(a.apps + 1) * 3
+    const feats = [...new Set([...project.features.filter((f) => f.startsWith('svc:') || f.startsWith('cf:')), ...a.servicios])]
+    const precio = priceOf(a.host, feats, data.precios)
+    // a igualdad de calce, la más barata (escala media de la variante administrada)
+    s -= precio.administrada.total[1] / 4
+    return { a, s, faltan, feats, precio }
   })
-  if (res.current.length) lines.push(`Infra que ya trae el proyecto: ${res.current.map((i) => INFRA_LABEL[i]).join(', ')}`)
-  lines.push(`Precios aproximados al ${recetas.revisado}; cambian seguido: revisa las fuentes en data/infra/recetas.yml antes de contratar.`)
+  scored.sort((x, y) => y.s - x.s || y.a.apps - x.a.apps)
+  // un arquetipo por hosting: 3 opciones distintas de verdad
+  const seen = new Set<string>()
+  const picks: InfraPick[] = []
+  for (const { a, s, faltan, feats, precio } of scored) {
+    if (seen.has(a.host)) continue
+    seen.add(a.host)
+    const pieces = [`host:${a.host}`, ...feats]
+    const mcp = [...new Set(pieces.flatMap((p) => data.porPieza[p] ?? []))].filter((id) => data.mcp[id])
+    const consejos = data.recetas
+      .filter((r) => r.catalogo.includes(a.host === 'vps' ? 'docker' : a.host) && recetaCalza(r, project.traits) && r.para.some((t) => project.traits.has(t)))
+      .flatMap((r) => r.trampas ?? [])
+      .slice(0, 2)
+    picks.push({ arquetipo: a, score: s, faltan, precio, mcp, consejos })
+    if (picks.length >= (o.limit ?? 3)) break
+  }
+  // recetas probadas (curadas a mano, como la de contenido) que calzan de verdad: 3+ rasgos y nada de lo que evitan
+  const probadas = data.recetas
+    .filter((r) => recetaCalza(r, project.traits) && r.para.filter((t) => project.traits.has(t)).length >= 3)
+    .map((r) => ({ receta: r, calza: r.para.filter((t) => project.traits.has(t)) }))
+    .sort((a, b) => b.calza.length - a.calza.length)
+    .slice(0, 1)
+  return { project, picks, probadas }
+}
+
+const money = (t: [number, number, number]) => `US$ ${t.join(' / ')}`
+const label = (f: string) => SVC_LABEL[f] ?? f.replace(/^(svc|cf):/, '')
+
+export function formatInfra(dir: string, data: InfraData, res: ReturnType<typeof recommend>): string {
+  const p = res.project
+  const needs = p.features.filter((f) => f.startsWith('svc:') || f.startsWith('cf:'))
+  const lines = [`Infra para ${dir}`, needs.length ? `Tu app usa: ${needs.map((f) => `${label(f)} (${p.evidence[f]})`).join('; ')}` : 'No encontré servicios (base de datos, colas, archivos…): se trata como app sin backend propio.']
+  if (!res.picks.length) lines.push('No hay arquetipos cargados: corre «pnpm --filter @tgh/catalog exec tsx src/infra-cluster.ts».')
+  res.picks.forEach((pk, k) => {
+    const a = pk.arquetipo
+    lines.push('', `${k + 1}. ${a.nombre} — como ${a.apps} apps del catálogo (p. ej. ${a.ejemplos.slice(0, 3).map((e) => e.repo).join(', ')})`)
+    if (pk.faltan.length) lines.push(`   Además necesitas: ${pk.faltan.map(label).join(', ')} (ya sumado al precio)`)
+    const admin = pk.precio.administrada
+    lines.push(`   Administrada: ${money(admin.total)} al mes (${admin.lineas.map((l) => l.pieza).join(' + ')})${pk.precio.estimado ? ' · parte estimada' : ''}`)
+    lines.push(`   En un VPS:    ${money(pk.precio.vps.total)} al mes (${pk.precio.vps.lineas.map((l) => l.pieza).join(' + ')})`)
+    if (pk.mcp.length) lines.push(`   MCP: ${pk.mcp.map((id) => `${data.mcp[id]!.nombre} (${data.mcp[id]!.tipo === 'remote' ? 'remoto' : 'local'}${data.mcp[id]!.verificado ? '' : ', sin verificar'})`).join(', ')}`)
+    for (const c of pk.consejos) lines.push(`   Ojo: ${c}`)
+  })
+  for (const { receta: r, calza } of res.probadas) {
+    lines.push('', `Receta probada: ${r.nombre} — US$ ${r.precio.prototipo} / ${r.precio.medio} / ${r.precio.alto} al mes (calza: ${calza.join(', ')})`, `   ${r.sirve_para.trim()}`)
+    if (r.trampas?.length) lines.push(`   Ojo: ${r.trampas[0]}`)
+  }
+  lines.push('', '(prototipo / ~25 mil / ~250 mil visitas al mes)', `Precios aproximados al ${data.revisado}; fuentes en data/infra/precios.yml. Conectar los MCP: puzel infra --mcp claude|opencode|codex [--write]`)
   return clip(lines.join('\n'))
 }
 
 /** Una línea para `puzel mapa`. */
-export function infraLine(dir: string, recetas: Recetas = loadRecetas()): string | null {
-  const best = recommend(dir, recetas, { limit: 1 }).picks[0]
-  return best ? `Infra sugerida: ${best.receta.nombre} (~US$${best.receta.precio.prototipo}–${best.receta.precio.medio}/mes) · más en «puzel infra»` : null
+export function infraLine(dir: string, data: InfraData = loadInfraData()): string | null {
+  const best = recommend(dir, data, { limit: 1 }).picks[0]
+  if (!best) return null
+  const t = best.precio.administrada.total
+  return `Infra sugerida: ${HOST_LABEL[best.arquetipo.host] ?? best.arquetipo.host} (~US$${t[0]}–${t[1]}/mes) · detalle y MCP en «puzel infra»`
+}
+
+export type Agent = 'claude' | 'opencode' | 'codex'
+
+/** Cómo conectar cada MCP a un agente: comandos para copiar y, para Claude Code/OpenCode, el bloque de config. */
+export function mcpSetup(ids: string[], data: InfraData, agent: Agent): { lines: string[]; claude: Record<string, unknown>; opencode: Record<string, unknown> } {
+  const lines: string[] = []
+  const claude: Record<string, unknown> = {}
+  const opencode: Record<string, unknown> = {}
+  for (const id of ids) {
+    const m = data.mcp[id]
+    if (!m) continue
+    const note = `${m.nombre} — ${m.auth}${m.verificado ? '' : ' · SIN VERIFICAR: confírmalo en ' + m.fuente}`
+    if (m.tipo === 'remote') {
+      const hdr = Object.entries(m.header ?? {})
+      claude[id] = { type: 'http', url: m.url, ...(hdr.length ? { headers: m.header } : {}) }
+      opencode[id] = { type: 'remote', url: m.url, enabled: true, ...(hdr.length ? { headers: m.header } : {}) }
+      if (agent === 'claude') lines.push(`# ${note}`, `claude mcp add --transport http ${id} ${m.url}${hdr.map(([k, v]) => ` --header "${k}: ${v.replace(/\$\{(\w+)\}/g, '$$$1')}"`).join('')}`)
+      if (agent === 'codex') lines.push(`# ${note}`, `# en ~/.codex/config.toml:`, `[mcp_servers.${id}]`, `url = "${m.url}"`, ...(hdr.length ? [`# encabezado ${hdr[0]![0]}: usa la variable de entorno, no la escribas aquí`] : []))
+    } else {
+      const [cmd, ...args] = m.comando!
+      const env = Object.fromEntries((m.env ?? []).map((e) => [e, `\${${e}}`]))
+      claude[id] = { command: cmd, args, ...(m.env?.length ? { env } : {}) }
+      opencode[id] = { type: 'local', command: m.comando, enabled: true, ...(m.env?.length ? { environment: env } : {}) }
+      if (agent === 'claude') lines.push(`# ${note}`, `claude mcp add ${id}${(m.env ?? []).map((e) => ` -e ${e}=$${e}`).join('')} -- ${m.comando!.join(' ')}`)
+      if (agent === 'codex') lines.push(`# ${note}`, `codex mcp add ${id}${(m.env ?? []).map((e) => ` --env ${e}=$${e}`).join('')} -- ${m.comando!.join(' ')}`)
+    }
+    if (agent === 'opencode') lines.push(`# ${note}`)
+  }
+  if (agent === 'opencode' && ids.length) lines.push('# en opencode.json, dentro de "mcp":', JSON.stringify(opencode, null, 2))
+  return { lines, claude, opencode }
+}
+
+/**
+ * Escribe los MCP en la config del proyecto (`.mcp.json` para Claude Code, `opencode.json` para OpenCode), sin pisar
+ * lo que haya. Las claves quedan como ${VARIABLE} (nunca se escriben secretos). Codex usa su config global: solo
+ * se imprimen los comandos.
+ */
+export function writeMcp(dir: string, agent: Agent, setup: ReturnType<typeof mcpSetup>): string | null {
+  const file = agent === 'claude' ? '.mcp.json' : agent === 'opencode' ? 'opencode.json' : null
+  if (!file) return null
+  const abs = safeTarget(dir, file)
+  const next =
+    agent === 'claude'
+      ? mergeJson(abs, (c) => ({ ...c, mcpServers: { ...((c.mcpServers as object) ?? {}), ...setup.claude } }))
+      : mergeJson(abs, (c) => ({ $schema: 'https://opencode.ai/config.json', ...c, mcp: { ...((c.mcp as object) ?? {}), ...setup.opencode } }))
+  writeFileSync(abs, next)
+  return file
 }
