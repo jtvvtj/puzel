@@ -5,6 +5,7 @@
 import type { AddResult } from './add'
 import { cloneCommand, type BaseHit } from './base'
 import type { Plan } from './plan'
+import { RULE_LABEL, type RuleId } from './rules'
 import { FIELD_LABEL, type Field } from './lexicon'
 import type { Hit } from './search'
 import type { Fingerprint, Piece } from './types'
@@ -17,6 +18,9 @@ export function clip(text: string, max = MAX_CHARS): string {
   return cut.slice(0, cut.lastIndexOf('\n')) + '\n… (recortado; pide menos resultados o una búsqueda más precisa)'
 }
 
+/** « · falla: tema, latencia» (reglas de calidad de código que no cumple). */
+export const rulesNote = (p: Pick<Piece, 'rules'>) => (p.rules?.length ? ` · falla: ${p.rules.map((r) => RULE_LABEL[r as RuleId] ?? r).join(', ')}` : '')
+
 const lic = (p: Piece) => (p.licenseKind === 'permissive' ? p.license : `${p.license} · ${p.licenseKind === 'attribution' ? 'requiere atribución' : 'restringida'}`)
 
 export function pieceLine(h: Hit, k?: number): string {
@@ -25,7 +29,7 @@ export function pieceLine(h: Hit, k?: number): string {
   const miss = h.missingDeps.length ? ` (faltan: ${h.missingDeps.join(', ')})` : ''
   const vars = h.variants ? ` · +${h.variants} variantes${h.alternatives.length ? ` (${h.alternatives.join(', ')})` : ''}` : ''
   const fixed = p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''
-  return `${k != null ? `${k}. ` : ''}${p.id} — ${p.title} (${p.libraryTitle} · ${lic(p)}) · calidad ${p.quality} · ${p.loc} líneas${fixed}${deps}${miss}${vars}`
+  return `${k != null ? `${k}. ` : ''}${p.id} — ${p.title} (${p.libraryTitle} · ${lic(p)}) · calidad ${p.quality} · ${p.loc} líneas${fixed}${rulesNote(p)}${deps}${miss}${vars}`
 }
 
 export function formatFind(query: string, hits: Hit[]): string {
@@ -96,7 +100,7 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
     if (opts.added) lines.push(`- ${s.slot.label}: ${p.id}${p.fixed ? ' (contenido fijo)' : ''}${fit}`)
     else if (opts.base) {
       const usage = p.usage.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('import ')).join(' ')
-      lines.push(`- ${s.slot.label}: ${p.id} · ${p.loc} líneas${size}${p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''}${fit}\n    uso: ${usage.slice(0, 220)}`)
+      lines.push(`- ${s.slot.label}: ${p.id} · ${p.loc} líneas${size}${p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''}${rulesNote(p)}${fit}\n    uso: ${usage.slice(0, 220)}`)
     } else lines.push(`- ${s.slot.label}: ${pieceLine(s.pick)}${size}${fit}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
   if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)

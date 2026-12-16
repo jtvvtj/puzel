@@ -9,17 +9,15 @@
  * Sin IA y sin ejecutar nada del proyecto: lee los archivos y los recorre con el parser de TypeScript. Solo recomienda.
  */
 import { existsSync, readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { basename, dirname, join, posix, relative } from 'node:path'
+import { ts } from './ast'
 import { BLUEPRINTS, FIELD_WORDS, LOOSE_SLOTS, PROP_FIELDS, fold, type Field, type Slot } from './lexicon'
 import { pieceFields } from './plan'
+import { RULE_LABEL, checkRules } from './rules'
 import { readJson, scan, walk } from './scan'
 import type { Finder } from './search'
 import type { Fingerprint, Piece } from './types'
 
-type TS = typeof import('typescript')
-let tsMod: TS | null = null
-const ts = (): TS => (tsMod ??= createRequire(import.meta.url)('typescript') as TS)
 
 /** Una pieza común que el proyecto ya tiene (o que le falta). */
 export interface Kind {
@@ -378,7 +376,8 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
   const own = all.filter((f) => !isPuzel(f))
   const piezasPuzel = new Set(all.filter(isPuzel).map((f) => /components\/([^/]+\/[^/]+)\//.exec(f)![1]!)).size
 
-  const infos = own.map((f) => readFile(f, readFileSync(join(dir, f), 'utf8')))
+  const codeOf = new Map(own.map((f) => [f, readFileSync(join(dir, f), 'utf8')]))
+  const infos = own.map((f) => readFile(f, codeOf.get(f)!))
   const errorsBy = new Map<string, number>()
   let compila: Analisis['compila'] = null
   if (o.typecheck) {
@@ -396,6 +395,8 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
     if (!/\.(tsx|jsx)$/.test(i.rel) || isPage(i.rel) || !i.exports.length) continue
     const kind = classify([basename(i.rel).replace(/\.\w+$/, ''), ...i.exports])
     const problemas = [...i.problemas]
+    // reglas de calidad de código (las de accesibilidad ya están arriba, una por línea)
+    for (const r of checkRules([{ path: i.rel, code: codeOf.get(i.rel)! }])) if (!r.ok && r.id !== 'accesible') problemas.push(`${RULE_LABEL[r.id]}: ${r.detalle[0]!.replace(`${i.rel}:`, 'línea ')}`)
     const errs = errorsBy.get(i.rel)
     if (errs) problemas.unshift(`${errs} error${errs > 1 ? 'es' : ''} de compilación`)
     // reemplazo solo para secciones (barra, tabla, carrusel…): una tarjeta o un botón propios se arreglan, no se cambian

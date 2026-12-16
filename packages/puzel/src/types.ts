@@ -37,6 +37,8 @@ export interface Piece {
   group: string
   /** el componente no recibe props: su contenido (textos, datos) está escrito adentro y se edita en el archivo */
   fixed?: boolean
+  /** reglas de calidad de código que no cumple (rules.ts): idempotente, pura, tema, latencia, keys, accesible, tipada */
+  rules?: string[]
 }
 
 export interface Group {

@@ -234,9 +234,16 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
   const slots = rows.map((r): PlannedSlot => {
     const free = r.hits.filter((h) => !used.has(h.piece.id))
     let pick = free[0] ?? null
-    // con suficientes enteras manda la rotación (variedad entre proyectos); el kit solo ordena las demás ranuras
+    // código: si la primera falla reglas de calidad y hay otra de puntaje parecido que las cumple todas, va esa
+    const fails = (h: Hit) => h.piece.rules?.length ?? 0
+    if (pick && fails(pick)) {
+      const clean = free.find((h) => !fails(h) && h.score >= pick!.score - SCORE_SLACK)
+      if (clean) pick = clean
+    }
+    // con suficientes enteras manda la rotación (variedad entre proyectos); el kit solo ordena las demás ranuras, y
+    // nunca a cambio de una pieza que falle más reglas
     if (pick && kit && !r.full && pick.piece.library !== kit.library) {
-      const alt = free.find((h) => h.piece.library === kit.library && h.piece.quality >= pick!.piece.quality - QUALITY_SLACK && h.score >= pick!.score - SCORE_SLACK)
+      const alt = free.find((h) => h.piece.library === kit.library && fails(h) <= fails(pick!) && h.piece.quality >= pick!.piece.quality - QUALITY_SLACK && h.score >= pick!.score - SCORE_SLACK)
       if (alt) pick = alt
     }
     // contenido propio: si la elegida trae el contenido escrito adentro, mejor una que lo reciba (si la hay)
