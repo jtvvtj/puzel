@@ -111,11 +111,80 @@ export type Slot = {
   categories?: string[]
   /** aquí va contenido propio (artículos, productos, filas): mejor una pieza que lo reciba que una de contenido fijo */
   content?: boolean
+  /** campos que una pieza de esta ranura puede recibir (ver FIELDS): con ellos se mide si calza con lo que pide el texto */
+  fields?: Field[]
+}
+
+/** Campos de contenido que un pedido puede exigir de una pieza («tarjetas con imagen, autor y fecha»). */
+export type Field = 'title' | 'description' | 'image' | 'author' | 'date' | 'tags' | 'href' | 'price' | 'readTime' | 'quote' | 'body' | 'buttonText' | 'role' | 'avatar' | 'rating'
+
+export const FIELD_LABEL: Record<Field, string> = {
+  title: 'título', description: 'extracto', image: 'imagen', author: 'autor', date: 'fecha', tags: 'etiquetas', href: 'enlace',
+  price: 'precio', readTime: 'tiempo de lectura', quote: 'cita', body: 'cuerpo', buttonText: 'botón', role: 'cargo', avatar: 'avatar', rating: 'valoración',
+}
+
+/** Cómo se nombra cada campo en el pedido (minúsculas sin acentos, palabras completas). */
+export const FIELD_WORDS: Record<Field, string[]> = {
+  title: ['titulo', 'titulos', 'title', 'titular'],
+  description: ['extracto', 'extractos', 'resumen', 'descripcion', 'excerpt', 'bajada', 'description'],
+  image: ['imagen', 'imagenes', 'foto', 'fotos', 'portada de articulo', 'image', 'images', 'miniatura', 'thumbnail'],
+  author: ['autor', 'autores', 'autora', 'author', 'firma'],
+  date: ['fecha', 'fechas', 'date', 'publicado el'],
+  tags: ['etiqueta', 'etiquetas', 'tags', 'tag', 'categoria', 'categorias'],
+  href: ['enlace', 'enlaces', 'link', 'links'],
+  price: ['precio', 'precios', 'price', 'monto'],
+  readTime: ['tiempo de lectura', 'minutos de lectura', 'read time', 'reading time'],
+  quote: ['cita', 'citas', 'quote', 'blockquote'],
+  body: ['subtitulos', 'subtitulo', 'parrafos', 'cuerpo', 'contenido completo', 'articulo completo'],
+  buttonText: ['boton', 'botones', 'button'],
+  role: ['cargo', 'rol', 'puesto', 'role'],
+  avatar: ['avatar', 'avatares'],
+  rating: ['valoracion', 'estrellas', 'rating', 'calificacion'],
+}
+
+/** Qué nombres de prop cubren cada campo (`coverImage` → imagen, `children:slot` → cuerpo). */
+export const PROP_FIELDS: Record<Field, RegExp> = {
+  title: /^(title|heading|headline|name)$/i,
+  description: /^(description|excerpt|summary|subtitle|text|intro)$/i,
+  image: /(image|img|src|cover|photo|thumbnail|picture)/i,
+  author: /(author|writer|byline)/i,
+  date: /(date|published|time$)/i,
+  tags: /(tags?|categor|label|badge)/i,
+  href: /(href|link|url)$/i,
+  price: /(price|amount|cost)/i,
+  readTime: /(read.?time|reading)/i,
+  quote: /(quote|testimonial)/i,
+  body: /^(children|content|body|markdown|html)$/i,
+  buttonText: /(button|cta|action)(text|label)?$/i,
+  role: /^(role|position|job|jobtitle)$/i,
+  avatar: /avatar/i,
+  rating: /(rating|stars)/i,
+}
+
+const SLOT_FIELDS: Record<string, Field[]> = {
+  'post-list': ['title', 'description', 'image', 'author', 'date', 'tags', 'href', 'readTime'],
+  article: ['title', 'body', 'author', 'date', 'readTime', 'quote', 'image', 'tags'],
+  'product-grid': ['title', 'description', 'image', 'price', 'rating', 'href'],
+  'product-detail': ['title', 'description', 'image', 'price', 'rating', 'buttonText'],
+  newsletter: ['title', 'description', 'buttonText'],
+  team: ['title', 'image', 'role', 'avatar'],
+  testimonials: ['quote', 'author', 'role', 'avatar', 'rating'],
+  pricing: ['title', 'price', 'description', 'buttonText'],
+  profile: ['title', 'description', 'avatar', 'role'],
+  hero: ['title', 'description', 'image', 'buttonText'],
+  cta: ['title', 'description', 'buttonText'],
 }
 
 /** Ranuras de contenido propio: una pieza con el contenido escrito adentro obliga a reescribirla. */
 const CONTENT_SLOTS = new Set(['post-list', 'article', 'product-grid', 'product-detail', 'cart', 'table', 'chart', 'kpis', 'activity', 'profile'])
-const S = (id: string, label: string, query: string, categories?: string[]): Slot => ({ id, label, query, categories, ...(CONTENT_SLOTS.has(id) ? { content: true } : {}) })
+const S = (id: string, label: string, query: string, categories?: string[]): Slot => ({
+  id,
+  label,
+  query,
+  categories,
+  ...(CONTENT_SLOTS.has(id) ? { content: true } : {}),
+  ...(SLOT_FIELDS[id] ? { fields: SLOT_FIELDS[id] } : {}),
+})
 
 /** Tipos de pantalla/app → piezas. Claves en minúsculas sin acentos; se detectan por palabras del pedido. */
 export const BLUEPRINTS: { id: string; label: string; triggers: string[]; slots: Slot[] }[] = [

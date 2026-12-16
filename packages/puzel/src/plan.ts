@@ -3,15 +3,27 @@
  * busca 1 pieza + alternativas por ranura y las hace calzar entre sí: si una librería cubre varias ranuras con
  * calidad parecida, se prefiere (un «kit» coherente en estilo en vez de un collage).
  */
-import { BLUEPRINTS, LOOSE_SLOTS, fold, type Slot } from './lexicon'
+import { BLUEPRINTS, FIELD_WORDS, LOOSE_SLOTS, PROP_FIELDS, fold, type Field, type Slot } from './lexicon'
 import type { Finder, Hit } from './search'
-import type { Fingerprint } from './types'
+import type { Fingerprint, Piece } from './types'
 
 export interface PlannedSlot {
   slot: Slot
   blueprint: string | null
   pick: Hit | null
   alternatives: Hit[]
+  /** campos que el pedido exige en esta ranura y cuáles recibe la pieza elegida (o la mejor que había) */
+  fit?: SlotFit
+  /** había piezas que calzaban, pero ya llenan otra ranura */
+  taken?: boolean
+}
+
+export interface SlotFit {
+  needed: Field[]
+  covered: Field[]
+  missing: Field[]
+  /** ninguna pieza recibe al menos la mitad: mejor escribirla a mano que instalar una que no se usará */
+  none?: boolean
 }
 
 export interface Plan {
@@ -50,6 +62,41 @@ export function wantsRouter(request: string, blueprints: string[] = []): boolean
   return blueprints.length >= 2
 }
 
+/** Campos que el pedido nombra y que esta ranura puede recibir. Vacío = el pedido no exige nada en particular. */
+export function neededFields(request: string, slot: Slot): Field[] {
+  if (!slot.fields?.length) return []
+  const text = ` ${fold(request).replace(/[^a-z0-9]+/g, ' ')} `
+  // la palabra que nombra la ranura no es un campo exigido: «precios» pide la sección, no un campo «precio» aparte
+  const own = ` ${fold(`${slot.label} ${slot.query}`).replace(/[^a-z0-9]+/g, ' ')} `
+  const named = slot.fields.filter((f) => FIELD_WORDS[f].some((w) => text.includes(` ${w} `) && !own.includes(` ${w} `)))
+  if (!named.length) return []
+  const implied: Field[] = []
+  if (slot.fields.includes('title')) implied.push('title')
+  if (slot.id === 'article') implied.push('body')
+  return [...new Set([...implied, ...named])]
+}
+
+/** Campos que la pieza recibe por props (`title:text`, `coverImage:text`, `children:slot`). */
+export function pieceFields(piece: Pick<Piece, 'props'>): Set<Field> {
+  const out = new Set<Field>()
+  for (const p of piece.props) {
+    const name = p.split(':')[0] ?? ''
+    for (const [f, re] of Object.entries(PROP_FIELDS) as [Field, RegExp][]) if (re.test(name)) out.add(f)
+  }
+  return out
+}
+
+export function fitOf(piece: Pick<Piece, 'props'>, needed: Field[]): SlotFit {
+  const has = pieceFields(piece)
+  const covered = needed.filter((f) => has.has(f))
+  return { needed, covered, missing: needed.filter((f) => !has.has(f)) }
+}
+
+/** Mínimo para que una pieza «calce»: recibe al menos la mitad de los campos que pide el texto. */
+export const FIT_MIN = 0.5
+const FIT_WEIGHT = 30
+const ratio = (f: SlotFit) => (f.needed.length ? f.covered.length / f.needed.length : 1)
+
 const QUALITY_SLACK = 12
 const SCORE_SLACK = 14
 
@@ -57,15 +104,30 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
   const wanted = slotsFor(request)
   const existing = new Set((project?.components ?? []).map((c) => fold(c).replace(/[^a-z]/g, '')))
   const alreadyThere: string[] = []
-  const rows: { slot: Slot; blueprint: string | null; hits: Hit[] }[] = []
+  // web o móvil: una pieza de React Native no sirve en una app web (ni al revés); se decide por el proyecto o el pedido
+  const runtime = project?.runtime ?? (wanted.some((w) => w.blueprint === 'mobile') ? 'react-native' : 'web')
+  const rows: { slot: Slot; blueprint: string | null; hits: Hit[]; needed: Field[]; fit?: SlotFit }[] = []
   for (const w of wanted) {
     if (existing.has(w.slot.id.replace(/[^a-z]/g, ''))) {
       alreadyThere.push(w.slot.id)
       continue
     }
-    let hits = finder.find(w.slot.query, { categories: w.slot.categories, project, limit: 8 })
-    if (!hits.length) hits = finder.find(w.slot.query, { project, limit: 8 })
-    rows.push({ ...w, hits })
+    const needed = neededFields(request, w.slot)
+    // con campos exigidos se miran más candidatos: la que los recibe puede no estar entre las 8 primeras por nombre
+    const limit = needed.length ? 16 : 8
+    let hits = finder.find(w.slot.query, { categories: w.slot.categories, project, limit })
+    if (!hits.length) hits = finder.find(w.slot.query, { project, limit })
+    const sameRuntime = hits.filter((h) => h.piece.runtime === runtime)
+    if (sameRuntime.length) hits = sameRuntime
+    let fit: SlotFit | undefined
+    if (needed.length && hits.length) {
+      const scored = hits.map((h) => ({ h, f: fitOf(h.piece, needed) }))
+      const best = scored.reduce((a, b) => (ratio(b.f) > ratio(a.f) ? b : a))
+      const ok = scored.filter((x) => ratio(x.f) >= FIT_MIN).sort((a, b) => b.h.score + ratio(b.f) * FIT_WEIGHT - (a.h.score + ratio(a.f) * FIT_WEIGHT))
+      fit = ok.length ? undefined : { ...best.f, none: true }
+      hits = ok.map((x) => x.h).slice(0, 8)
+    } else hits = hits.slice(0, 8)
+    rows.push({ ...w, hits, needed, fit })
   }
 
   // kit: librería presente entre las 4 mejores de más ranuras
@@ -86,7 +148,8 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     // contenido propio: si la elegida trae el contenido escrito adentro, mejor una que lo reciba (si la hay)
     if (pick?.piece.fixed && r.slot.content) pick = free.find((h) => !h.piece.fixed) ?? pick
     if (pick) used.add(pick.piece.id)
-    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2) }
+    const fit = r.fit ?? (pick && r.needed.length ? fitOf(pick.piece, r.needed) : undefined)
+    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}) }
   })
   return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere }
 }

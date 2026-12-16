@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { buildIndex, type Manifest, type ManifestItem } from '../src/build'
+import { formatPlan } from '../src/format'
+import { BLUEPRINTS } from '../src/lexicon'
+import { fitOf, neededFields, pieceFields, plan } from '../src/plan'
+import { Finder } from '../src/search'
+
+const slot = (id: string) => BLUEPRINTS.flatMap((b) => b.slots).find((s) => s.id === id)!
+const item = (id: string, title: string, props: Record<string, { type: string }>, over: Partial<ManifestItem> = {}): ManifestItem => ({
+  id: `lib/${id}`, name: id, title, description: '', library: 'lib', categories: ['card'], tags: [], runtime: 'react', exportName: 'X',
+  files: ['x.tsx'], demo: null, dependencies: [], registryDependencies: [], props, source: { license: 'MIT', licenseKind: 'permissive' },
+  status: 'ok', dir: `items/lib/${id}`, ...over,
+})
+const finder = (items: ManifestItem[]) => {
+  const m: Manifest = { libraries: [{ library: 'lib', title: 'Lib', license: 'MIT', licenseKind: 'permissive' }], items }
+  return new Finder(buildIndex(m, () => 'export function X({ a }) {}'))
+}
+const BLOG = 'Blog con grilla de tarjetas de artículo (imagen, título, extracto, autor, fecha, etiquetas) y newsletter (email + botón).'
+
+describe('campos que pide el texto', () => {
+  it('saca los campos nombrados que la ranura puede recibir', () => {
+    expect(neededFields(BLOG, slot('post-list'))).toEqual(['title', 'description', 'image', 'author', 'date', 'tags'])
+    // los campos se leen de todo el pedido: el «extracto» de las tarjetas también se le pide al newsletter (lo recibe igual)
+    expect(neededFields(BLOG, slot('newsletter'))).toEqual(['title', 'description', 'buttonText'])
+    expect(neededFields('un blog', slot('post-list'))).toEqual([])
+    // la palabra de la propia ranura no cuenta: «precios» pide la sección
+    expect(neededFields('landing con precios', slot('pricing'))).toEqual([])
+  })
+  it('lee los campos desde los nombres de las props', () => {
+    expect([...pieceFields({ props: ['title:text', 'coverImage:text', 'publishedAt:text', 'children:slot'] })].sort()).toEqual(['body', 'date', 'image', 'title'])
+    expect(fitOf({ props: ['title:text', 'description:text'] }, ['title', 'image', 'author', 'date'])).toEqual({
+      needed: ['title', 'image', 'author', 'date'], covered: ['title'], missing: ['image', 'author', 'date'],
+    })
+  })
+  it('elige la tarjeta que recibe los campos aunque otra se llame más parecido', () => {
+    const f = finder([
+      item('blog-post-card', 'Blog post card list', { title: { type: 'text' }, description: { type: 'text' } }),
+      item('rich', 'Card', { title: { type: 'text' }, excerpt: { type: 'text' }, image: { type: 'text' }, date: { type: 'text' }, author: { type: 'text' } }, { tags: ['blog', 'post'] }),
+    ])
+    const s = plan(BLOG, f, null).slots.find((x) => x.slot.id === 'post-list')!
+    expect(s.pick?.piece.id).toBe('lib/rich')
+    expect(s.fit?.missing).toEqual(['tags'])
+  })
+  it('si ninguna recibe la mitad, la ranura queda sin pieza y lo dice', () => {
+    const f = finder([item('blog-post-card', 'Blog post card list', { title: { type: 'text' }, description: { type: 'text' } })])
+    const pl = plan(BLOG, f, null)
+    const s = pl.slots.find((x) => x.slot.id === 'post-list')!
+    expect(s.pick).toBeNull()
+    expect(s.fit?.none).toBe(true)
+    expect(formatPlan(BLOG, pl, [])).toContain('sin pieza → escríbela tú (ninguna pieza recibe imagen, autor, fecha, etiquetas)')
+  })
+  it('sin campos nombrados la elección no cambia', () => {
+    const f = finder([item('blog-post-card', 'Blog post card list', { title: { type: 'text' } })])
+    expect(plan('un blog', f, null).slots.find((x) => x.slot.id === 'post-list')?.pick?.piece.id).toBe('lib/blog-post-card')
+  })
+  it('un pedido web no recibe piezas de React Native', () => {
+    const f = finder([
+      item('rn-card', 'Blog post card list', { title: { type: 'text' } }, { runtime: 'react-native' }),
+      item('web-card', 'Blog card', { title: { type: 'text' } }),
+    ])
+    expect(plan('un blog', f, null).slots.find((x) => x.slot.id === 'post-list')?.pick?.piece.id).toBe('lib/web-card')
+  })
+})
