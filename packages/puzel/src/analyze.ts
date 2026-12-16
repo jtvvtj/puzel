@@ -193,19 +193,27 @@ export function classify(names: string[]): Kind | null {
 }
 
 /** Patrones `exclude` del tsconfig (globs simples) → regex sobre rutas relativas al proyecto. */
-function excludes(dir: string): RegExp[] {
+export function excludes(dir: string): RegExp[] {
   const out: RegExp[] = []
   for (const f of ['tsconfig.app.json', 'tsconfig.json']) {
-    const ex = (readJson(join(dir, f))?.exclude as string[] | undefined) ?? []
-    for (const g of ex) {
+    const raw = readJson(join(dir, f))?.exclude
+    const ex: unknown[] = Array.isArray(raw) ? raw : []
+    // el tsconfig es del proyecto analizado (puede ser de cualquiera): pocos patrones, cortos, todo escapado
+    for (const g of ex.filter((x): x is string => typeof x === 'string' && x.length <= 200).slice(0, 50)) {
       const re = g
         .replace(/^\.\//, '')
+        .replace(/(\*\*\/)+/g, '**/')
         .replace(/[.+^${}()|[\]\\]/g, '\\$&')
         .replace(/\*\*\//g, '\u0000')
         .replace(/\*\*/g, '.*')
         .replace(/\*/g, '[^/]*')
-        .replace(/\u0000/g, '(.*/)?')
-      out.push(new RegExp(`^${re}(/|$)`))
+        .replace(/\?/g, '[^/]')
+        .replace(/\u0000/g, '(?:[^/]+/)*')
+      try {
+        out.push(new RegExp(`^${re}(/|$)`))
+      } catch {
+        /* patrón inválido: se ignora */
+      }
     }
   }
   return out

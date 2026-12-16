@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { analyze, classify, formatAnalisis, readFile, words } from '../src/analyze'
+import { analyze, classify, excludes, formatAnalisis, readFile, words } from '../src/analyze'
 import { Puzel } from '../src/index'
 import { stripJsonComments } from '../src/scan'
 
@@ -49,6 +49,15 @@ describe('analizar', () => {
   })
   it('los comentarios de tsconfig se quitan sin romper los globs', () => {
     expect(JSON.parse(stripJsonComments('{ /* a */ "exclude": ["src/**/*.test.ts", "**/_apartado"] // b\n}')).exclude).toEqual(['src/**/*.test.ts', '**/_apartado'])
+  })
+  it('los exclude del tsconfig ajeno no rompen ni cuelgan el análisis', () => {
+    const d = project({ 'tsconfig.json': JSON.stringify({ exclude: ['**/_apartado', 'src/a?b.tsx', 'x(', `${'**/'.repeat(40)}y`, 'z'.repeat(500), 3] }) })
+    const t = Date.now()
+    const res = excludes(d)
+    expect(res.some((r) => r.test('src/_apartado/v.tsx'))).toBe(true)
+    expect(res.some((r) => r.test('src/acb.tsx'))).toBe(true)
+    expect(res.some((r) => r.test(`${'a/'.repeat(30)}!`))).toBe(false)
+    expect(Date.now() - t).toBeLessThan(500)
   })
   it('encuentra huecos (imports que no existen) con las props que les pasan y respeta el exclude del tsconfig', () => {
     const d = project({
