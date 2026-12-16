@@ -13,7 +13,7 @@ import {
   Smartphone,
 } from "lucide-react";
 
-const services = [
+const defaultServices = [
   {
     icon: Code,
     title: "Web Development",
@@ -58,7 +58,7 @@ const services = [
   },
 ];
 
-export function OurServicesSection() {
+export function OurServicesSection({ services = defaultServices }: { services?: Array<(typeof defaultServices)[number]> } = {}) {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {

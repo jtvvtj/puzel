@@ -4,7 +4,7 @@ import { Card } from '@reg/tailark/veil-card/card'
 import { Check, Minus } from 'lucide-react'
 import { cn } from '@reg/lib/utils'
 
-const plans = [
+const defaultPlans = [
     {
         name: 'Starter',
         price: '$0',
@@ -69,7 +69,7 @@ const FeatureRow = ({ label, value }: { label: string; value: boolean | string }
     </div>
 )
 
-export default function Comparator() {
+export default function Comparator({ plans = defaultPlans }: { plans?: Array<(typeof defaultPlans)[number]> } = {}) {
     return (
         <section className="bg-background @container py-24">
             <div className="mx-auto max-w-2xl px-6">

@@ -21,7 +21,7 @@ interface CardData {
   readTime: string;
 }
 
-const cards: CardData[] = [
+const defaultCards: CardData[] = [
   {
     id: 1,
     title: "Liquid Motion",
@@ -84,7 +84,7 @@ const cards: CardData[] = [
   },
 ];
 
-export function CardsSlider() {
+export function CardsSlider({ cards = defaultCards }: { cards?: CardData[] } = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const x = useMotionValue(0);

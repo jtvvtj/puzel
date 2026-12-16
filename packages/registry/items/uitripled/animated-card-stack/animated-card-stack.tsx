@@ -9,13 +9,13 @@ import {
 } from "@reg/shadcn/card/card";
 import { motion, useReducedMotion } from "motion/react";
 
-const cards = [
+const defaultCards = [
   { title: "Card 1", description: "First card" },
   { title: "Card 2", description: "Second card" },
   { title: "Card 3", description: "Third card" },
 ];
 
-export function AnimatedCardStack() {
+export function AnimatedCardStack({ cards = defaultCards }: { cards?: Array<(typeof defaultCards)[number]> } = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (

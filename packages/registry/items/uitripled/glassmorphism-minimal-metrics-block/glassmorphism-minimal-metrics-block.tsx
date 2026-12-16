@@ -7,7 +7,7 @@ import { Button } from "@reg/shadcn/button/button";
 import { Card } from "@reg/shadcn/card/card";
 import { ArrowUpRight, Users, Zap } from "lucide-react";
 
-const metrics = [
+const defaultMetrics = [
   {
     label: "Activated teams",
     value: "1.2k",
@@ -39,7 +39,7 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
-export function GlassmorphismMinimalMetricsBlock() {
+export function GlassmorphismMinimalMetricsBlock({ metrics = defaultMetrics }: { metrics?: Array<(typeof defaultMetrics)[number]> } = {}) {
   return (
     <section className="relative overflow-hidden px-6 py-24 lg:py-32">
       <div className="absolute inset-0 -z-10">

@@ -11,7 +11,7 @@ import {
   TooltipTrigger,
 } from "@reg/coss/tooltip/tooltip";
 
-const people = [
+const defaultPeople = [
   {
     initials: "FK",
     name: "Frida Kahlo",
@@ -29,7 +29,7 @@ const people = [
   },
 ];
 
-export function Avatar21() {
+export function Avatar21({ people = defaultPeople }: { people?: Array<(typeof defaultPeople)[number]> } = {}) {
   return (
     <AvatarGroup>
       {people.map((person) => (

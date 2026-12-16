@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react'
 import Image from './next-image'
 import Link from './next-link'
 
-const members = [
+const defaultMembers = [
     { src: 'https://avatars.githubusercontent.com/u/47919550?v=4', name: 'Meschac Irung', role: 'Frontend Engineer' },
     { src: 'https://avatars.githubusercontent.com/u/31113941?v=4', name: 'Bernard Ngandu', role: 'Backend Developer' },
     { src: 'https://avatars.githubusercontent.com/u/68236786?v=4', name: 'Theo Balick', role: 'UI/UX Designer' },
@@ -15,7 +15,7 @@ const members = [
     { src: 'https://avatars.githubusercontent.com/u/56789012?v=4', name: 'Emma Wilson', role: 'Content Strategist' },
 ]
 
-export default function TeamSection() {
+export default function TeamSection({ members = defaultMembers }: { members?: Array<(typeof defaultMembers)[number]> } = {}) {
     return (
         <section>
             <div className="bg-muted/50 py-24">

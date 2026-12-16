@@ -16,7 +16,7 @@ import {
 // third-party
 import { cn } from "@reg/lib/utils"
 
-const users = [
+const defaultUsers = [
   {
     id: 1,
     name: "Sarah Connor",
@@ -209,7 +209,7 @@ const socialLinks = [
 
 //  ------------------------------ | TEAM 3 | ------------------------------  //
 
-export default function Team3() {
+export default function Team3({ users = defaultUsers }: { users?: Array<(typeof defaultUsers)[number]> } = {}) {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
 

@@ -8,7 +8,7 @@ import { Textarea } from "@reg/shadcn/textarea/textarea";
 import { motion } from "motion/react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 
-const contactInfo = [
+const defaultContactInfo = [
   {
     icon: Mail,
     label: "Email",
@@ -29,7 +29,7 @@ const contactInfo = [
   },
 ];
 
-export function ContactBlock() {
+export function ContactBlock({ contactInfo = defaultContactInfo }: { contactInfo?: Array<(typeof defaultContactInfo)[number]> } = {}) {
   return (
     <section className="relative w-full overflow-hidden bg-background px-4 py-12 sm:py-16 md:py-20 lg:py-24">
       {/* Background Pattern */}

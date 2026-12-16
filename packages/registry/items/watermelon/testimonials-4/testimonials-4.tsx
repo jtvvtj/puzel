@@ -11,7 +11,7 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 import { Quote } from "lucide-react";
 
-const testimonials = [
+const defaultTestimonials = [
   {
     name: "Guillermo Rauch",
     role: "CEO, Vercel",
@@ -56,7 +56,7 @@ const testimonials = [
   },
 ];
 
-export default function Testimonials2() {
+export default function Testimonials2({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   const plugin = React.useMemo(
     () =>
       Autoplay({

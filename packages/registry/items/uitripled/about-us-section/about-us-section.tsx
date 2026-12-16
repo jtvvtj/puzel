@@ -5,7 +5,7 @@ import { Card } from "@reg/shadcn/card/card";
 import { motion, Variants } from "motion/react";
 import { Award, Heart, Target, Users } from "lucide-react";
 
-const values = [
+const defaultValues = [
   {
     icon: Target,
     title: "Our Mission",
@@ -32,7 +32,7 @@ const values = [
   },
 ];
 
-export function AboutUsSection() {
+export function AboutUsSection({ values = defaultValues }: { values?: Array<(typeof defaultValues)[number]> } = {}) {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {

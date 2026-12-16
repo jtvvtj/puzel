@@ -6,7 +6,7 @@ import { motion, useInView } from "motion/react";
 import { Calendar, CheckCircle2 } from "lucide-react";
 import { useRef } from "react";
 
-const timelineEvents = [
+const defaultTimelineEvents = [
   {
     year: "2020",
     title: "Company Founded",
@@ -44,7 +44,7 @@ const timelineEvents = [
   },
 ];
 
-export function TimelineBlock() {
+export function TimelineBlock({ timelineEvents = defaultTimelineEvents }: { timelineEvents?: Array<(typeof defaultTimelineEvents)[number]> } = {}) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 

@@ -15,7 +15,7 @@ import {
 // third-party
 import { motion, type Variants } from "motion/react"
 
-const testimonials = [
+const defaultTestimonials = [
   {
     name: "Sarah Connor",
     avatar: "https://cdn.uiable.com/block/profile-1.png",
@@ -82,7 +82,7 @@ const itemVariants: Variants = {
   },
 }
 
-export default function Testimonial5() {
+export default function Testimonial5({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   const carouselRef = useRef<HTMLDivElement>(null)
   const [api, setApi] = useState<CarouselApi>()
   const [active, setActive] = useState(0)

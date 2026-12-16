@@ -75,6 +75,12 @@ export function usageSnippet(item: ManifestItem): string {
   return `${imp}\n${jsx}`
 }
 
+/** El uso muestra la lista: `<BlogBlock blogPosts={[{ title, excerpt, date, … }]} />` */
+function withLists(usage: string, lists: { name: string; keys: string[] }[]): string {
+  const attrs = lists.map((l) => `${l.name}={[{ ${l.keys.slice(0, 5).join(', ')}${l.keys.length > 5 ? ', …' : ''} }]}`).join(' ')
+  return usage.replace(/\n<(\w+)/, (_m, n: string) => `\n<${n} ${attrs}`)
+}
+
 export function styling(item: ManifestItem): Styling {
   if (item.runtime === 'react-native') return 'react-native'
   if (item.runtime === 'html-css' || item.css) return 'css'
@@ -113,6 +119,55 @@ export function takesNothing(src: string, exportName: string): boolean | null {
   return a[2]!.trim() === ''
 }
 
+/** Claves del primer objeto literal que empieza en `src[open]` (`{`), sin entrar en objetos anidados ni strings. */
+function objectKeys(src: string, open: number): string[] {
+  const keys: string[] = []
+  let depth = 0
+  let token = ''
+  for (let i = open; i < src.length; i++) {
+    const c = src[i]!
+    if (c === '"' || c === "'" || c === '`') {
+      const end = src.indexOf(c, i + 1)
+      if (end < 0) break
+      if (depth === 1) token = src.slice(i + 1, end)
+      i = end
+      continue
+    }
+    if (c === '{' || c === '[' || c === '(') depth++
+    else if (c === '}' || c === ']' || c === ')') {
+      depth--
+      if (depth === 0) break
+    } else if (depth === 1) {
+      if (c === ':' && token) {
+        keys.push(token)
+        token = ''
+      } else if (/[\w$]/.test(c)) token += c
+      else if (!/\s/.test(c)) token = ''
+    }
+    if (depth !== 1) token = ''
+  }
+  return keys
+}
+
+/**
+ * Listas que el componente recibe con la original de default (`blogPosts = defaultBlogPosts`, ver
+ * registry/scripts/importers/fields-from-data.ts): nombre de la prop y claves de cada elemento.
+ */
+export function listProps(src: string): { name: string; keys: string[] }[] {
+  const out: { name: string; keys: string[] }[] = []
+  for (const m of src.matchAll(/\b([a-z]\w*) = default(\w+)\b/g)) {
+    const [, name, rest] = m as unknown as [string, string, string]
+    if (rest !== name.charAt(0).toUpperCase() + name.slice(1) || out.some((o) => o.name === name)) continue
+    const decl = new RegExp(`const default${rest}\\b[^=]*=\\s*\\[`).exec(src)
+    if (!decl) continue
+    const open = src.indexOf('{', decl.index + decl[0].length)
+    if (open < 0) continue
+    const keys = objectKeys(src, open)
+    if (keys.length) out.push({ name, keys })
+  }
+  return out
+}
+
 export function buildIndex(manifest: Manifest, readFile: (relPath: string) => string | null, now = new Date()): PuzelIndex {
   const libs = new Map(manifest.libraries.map((l) => [l.library, l]))
   const pieces: Piece[] = []
@@ -122,10 +177,14 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
     const licenseKind: LicenseKind = lib?.licenseKind === 'restricted' ? 'restricted' : item.source.licenseKind
     let loc = 0
     let fixed = false
+    let lists: { name: string; keys: string[] }[] = []
     for (const [k, f] of item.files.entries()) {
       const src = readFile(`${item.dir}/${f}`)
       if (src) loc += src.split('\n').length
-      if (src && k === 0) fixed = takesNothing(src, item.exportName) === true
+      if (src && k === 0) {
+        fixed = takesNothing(src, item.exportName) === true
+        lists = listProps(src)
+      }
     }
     // contenido fijo: sus props no existen de verdad (no se ofrecen, ni suman calidad)
     if (fixed) item = { ...item, props: {}, defaultProps: undefined }
@@ -145,8 +204,8 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
       license: item.source.license,
       licenseKind,
       exportName: item.exportName,
-      props: Object.entries(item.props).map(([k, p]) => propSummary(k, p)),
-      usage: usageSnippet(item),
+      props: [...Object.entries(item.props).map(([k, p]) => propSummary(k, p)), ...lists.map((l) => `${l.name}:list(${l.keys.join('|')})`)],
+      usage: lists.length ? withLists(usageSnippet(item), lists) : usageSnippet(item),
       loc,
       quality: qualityScore(item, loc, licenseKind),
       group: '',

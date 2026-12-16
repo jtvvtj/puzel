@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from "@reg/hextaui/card/card"
 
-const projects = [
+const defaultProjects = [
   {
     name: "Acme website",
     description: "Marketing site and docs, deployed on every push.",
@@ -29,7 +29,7 @@ const projects = [
   },
 ]
 
-export function CardClickable() {
+export function CardClickable({ projects = defaultProjects }: { projects?: Array<(typeof defaultProjects)[number]> } = {}) {
   const [starred, setStarred] = React.useState<string[]>([])
 
   return (

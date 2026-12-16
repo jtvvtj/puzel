@@ -7,7 +7,7 @@ import { Openai } from '@reg/tailark/brand-logos/openai'
 import { useState, type ComponentType, type SVGProps } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
-const testimonials: {
+const defaultTestimonials: {
     quote: string
     highlight: string
     author: string
@@ -37,7 +37,13 @@ const testimonials: {
     },
 ]
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials = defaultTestimonials }: { testimonials?: {
+    quote: string
+    highlight: string
+    author: string
+    role: string
+    Logo: ComponentType
+}[] } = {}) {
     const [activeIndex, setActiveIndex] = useState(0)
     const activeTestimonial = testimonials[activeIndex]
     const Logo = activeTestimonial.Logo

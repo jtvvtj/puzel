@@ -18,7 +18,7 @@ function XLogoIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const TESTIMONIALS = [
+const defaultTestimonials = [
   {
     name: "Dan Abramov",
     username: "@dan_abramov",
@@ -111,7 +111,7 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function Testimonials3() {
+export default function Testimonials3({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   return (
     <section className="theme-injected bg-background py-16">
       <div className="container mx-auto px-4 md:px-6">
@@ -125,7 +125,7 @@ export default function Testimonials3() {
         </div>
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
-          {TESTIMONIALS.map((t, idx) => (
+          {testimonials.map((t, idx) => (
             <Card
               key={idx}
               className="bg-muted/50 flex flex-col rounded-xl pb-4 shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,1),0px_0px_0px_1px_rgba(0,0,0,0.08),0px_1px_2px_-1px_rgba(0,0,0,0.08),0px_2px_4px_0px_rgba(0,0,0,0.06)] ring-0 transition-all duration-200 hover:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,1),0px_0px_0px_1px_rgba(0,0,0,0.08),0px_6px_8px_0px_rgba(0,0,0,0.1)] dark:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.06),0px_0px_0px_1px_rgba(255,255,255,0.08),0px_1px_2px_-1px_rgba(0,0,0,0.4),0px_2px_4px_0px_rgba(0,0,0,0.3)] dark:hover:shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.06),0px_0px_0px_1px_rgba(255,255,255,0.1),0px_6px_8px_0px_rgba(0,0,0,0.5)]"

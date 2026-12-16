@@ -33,7 +33,7 @@ const highlights = [
   },
 ];
 
-const plans = [
+const defaultPlans = [
   {
     name: 'Creator',
     features: [
@@ -73,7 +73,7 @@ const plans = [
   },
 ];
 
-export default function FormLayout05() {
+export default function FormLayout05({ plans = defaultPlans }: { plans?: Array<(typeof defaultPlans)[number]> } = {}) {
   const [selected, setSelected] = useState(plans[0]);
 
   return (

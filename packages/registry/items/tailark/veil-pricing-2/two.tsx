@@ -4,7 +4,7 @@ import { Card } from '@reg/tailark/veil-card/card'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@reg/lib/utils'
 
-const tiers = [
+const defaultTiers = [
     {
         name: 'Hobby',
         description: 'For personal projects',
@@ -36,7 +36,7 @@ const tiers = [
     },
 ]
 
-export default function Pricing() {
+export default function Pricing({ tiers = defaultTiers }: { tiers?: Array<(typeof defaultTiers)[number]> } = {}) {
     return (
         <section className="bg-background @container py-24">
             <div className="mx-auto max-w-3xl px-6">

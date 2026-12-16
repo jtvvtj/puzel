@@ -12,7 +12,7 @@ import { SpotlightCard } from "./PortfolioSpotlightCard"
 // assets
 import { Star, CheckCircle2 } from "lucide-react"
 
-const reviews = [
+const defaultReviews = [
   {
     name: "Sarah Chen",
     role: "Founder & CEO, Synthetix AI",
@@ -78,7 +78,7 @@ const pressLogos = [
   "Yahoo Finance",
 ]
 
-export function Testimonials21() {
+export function Testimonials21({ reviews = defaultReviews }: { reviews?: Array<(typeof defaultReviews)[number]> } = {}) {
   return (
     <section
       id="testimonials"

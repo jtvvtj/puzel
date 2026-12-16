@@ -4,7 +4,7 @@ import { Card, CardContent } from "@reg/watermelon/card/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";
 import { ChevronRight, Star } from "lucide-react";
 
-const testimonials = [
+const defaultTestimonials = [
   {
     text: "Setting up smart spend limits and approvals took minutes — now our team moves faster.",
     name: "Guillermo Rauch",
@@ -43,7 +43,7 @@ const testimonials = [
   },
 ];
 
-export default function Testimonials2() {
+export default function Testimonials2({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   return (
     <section className="theme-injected bg-background px-4 py-16 md:px-8">
       <div className="mx-auto max-w-6xl text-center">

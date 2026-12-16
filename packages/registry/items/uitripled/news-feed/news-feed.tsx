@@ -45,7 +45,7 @@ interface NewsItem {
 // DUMMY DATA
 // ============================================================================
 
-const NEWS_ITEMS: NewsItem[] = [
+const defaultNewsItems: NewsItem[] = [
   {
     id: "1",
     title: "The Future of AI in Modern Interface Design",
@@ -240,11 +240,11 @@ function NewsCard({ item, index }: { item: NewsItem; index: number }) {
   );
 }
 
-export function NewsFeed() {
+export function NewsFeed({ newsItems = defaultNewsItems }: { newsItems?: NewsItem[] } = {}) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredNews = NEWS_ITEMS.filter((item) => {
+  const filteredNews = newsItems.filter((item) => {
     const matchesCategory =
       activeCategory === "All" || item.category === activeCategory;
     const matchesSearch =

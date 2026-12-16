@@ -7,7 +7,7 @@ import { cn } from "@reg/lib/utils"
 // assets
 import { Check } from "lucide-react"
 
-const plans = [
+const defaultPlans = [
   {
     recommended: false,
     title: "Basic plan",
@@ -113,13 +113,14 @@ const themes = {
 
 // types
 interface Pricing3Props {
+  plans?: Array<(typeof defaultPlans)[number]>
   /** "light" = cyan accent on card surfaces, "dark" = pink accent on slate-900 cards with a raised recommended plan */
   theme?: "light" | "dark"
 }
 
 //  ------------------------------ | PRICING 3 | ------------------------------  //
 
-export default function Pricing3({ theme = "light" }: Pricing3Props) {
+export default function Pricing3({ plans = defaultPlans, theme = "light" }: Pricing3Props) {
   const t = themes[theme]
   return (
     <section className={t.section}>

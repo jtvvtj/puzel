@@ -53,7 +53,7 @@ interface Asset {
   cap: string;
 }
 
-const ASSETS: Asset[] = [
+const defaultAssets: Asset[] = [
   {
     id: 'a1',
     symbol: 'NVX',
@@ -185,11 +185,11 @@ const columns: DataTableColumn<Asset>[] = [
   { id: 'cap', header: 'Market cap', numeric: true, hideBelow: 'md', value: (row) => row.cap },
 ];
 
-export function MarketTable({ variant = 'Comfortable' }: { variant?: 'Comfortable' | 'Dense' }) {
+export function MarketTable({ assets = defaultAssets, variant = 'Comfortable' }: { assets?: Asset[]; variant?: 'Comfortable' | 'Dense' }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <DataTable
-        data={ASSETS}
+        data={assets}
         columns={columns}
         rowId={(row) => row.id}
         rowLabel={(row) => row.name}

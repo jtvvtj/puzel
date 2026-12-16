@@ -5,7 +5,7 @@ import {
   RadioGroupCardTitle,
 } from "@reg/hextaui/radio-group/radio-group"
 
-const plans = [
+const defaultPlans = [
   {
     value: "hobby",
     title: "Hobby",
@@ -26,7 +26,7 @@ const plans = [
   },
 ]
 
-export function RadioGroupCards() {
+export function RadioGroupCards({ plans = defaultPlans }: { plans?: Array<(typeof defaultPlans)[number]> } = {}) {
   return (
     <RadioGroup
       variant="card"

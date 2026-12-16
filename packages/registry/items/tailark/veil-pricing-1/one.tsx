@@ -4,7 +4,7 @@ import { Card } from '@reg/tailark/veil-card/card'
 import { Check } from 'lucide-react'
 import { cn } from '@reg/lib/utils'
 
-const plans = [
+const defaultPlans = [
     {
         name: 'Starter',
         description: 'Perfect for individuals and small projects.',
@@ -34,7 +34,7 @@ const plans = [
     },
 ]
 
-export default function Pricing() {
+export default function Pricing({ plans = defaultPlans }: { plans?: Array<(typeof defaultPlans)[number]> } = {}) {
     return (
         <section className="bg-background @container py-24">
             <div className="mx-auto max-w-2xl px-6">

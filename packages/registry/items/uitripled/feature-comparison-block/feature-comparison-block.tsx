@@ -11,7 +11,7 @@ import { cn } from "@reg/lib/utils";
 
 type PlanKey = "free" | "pro" | "enterprise";
 
-const plans = [
+const defaultPlans = [
   {
     key: "free" as PlanKey,
     name: "Free",
@@ -106,7 +106,7 @@ function Availability({ included }: { included: boolean }) {
   );
 }
 
-export function FeatureComparisonBlock() {
+export function FeatureComparisonBlock({ plans = defaultPlans }: { plans?: Array<(typeof defaultPlans)[number]> } = {}) {
   const [hoveredPlan, setHoveredPlan] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const tableId = useId();

@@ -23,7 +23,7 @@ type Plan = {
   promise: string;
 };
 
-const plans: Plan[] = [
+const defaultPlans: Plan[] = [
   {
     id: "essential",
     title: "Essential",
@@ -61,7 +61,7 @@ const highlights = [
   },
 ];
 
-export function EcommerceHighlightCard() {
+export function EcommerceHighlightCard({ plans = defaultPlans }: { plans?: Plan[] } = {}) {
   const [activePlan, setActivePlan] = useState<Plan>(plans[1]);
   const shouldReduceMotion = useReducedMotion();
 

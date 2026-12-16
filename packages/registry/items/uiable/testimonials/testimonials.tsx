@@ -21,7 +21,7 @@ interface Testimonial {
 }
 
 // data
-const testimonials: Testimonial[] = [
+const defaultTestimonials: Testimonial[] = [
   {
     name: "Ali",
     avatar: "https://cdn.uiable.com/block/ali.png",
@@ -231,7 +231,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 
 //  ------------------------------ | TESTIMONIALS | ------------------------------  //
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials = defaultTestimonials }: { testimonials?: Testimonial[] } = {}) {
   return (
     <section className="mx-auto flex w-full flex-col gap-8 px-4 py-17.5 sm:px-8">
       <SectionHeader

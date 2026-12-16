@@ -7,7 +7,7 @@ import { Button } from "@reg/shadcn/button/button"
 // third-party
 import { motion, type Variants } from "motion/react"
 
-const testimonials = [
+const defaultTestimonials = [
   {
     name: "Sarah Connor",
     avatar: "https://cdn.uiable.com/block/profile-1.png",
@@ -125,7 +125,7 @@ const itemVariants: Variants = {
   },
 }
 
-export default function Testimonial8() {
+export default function Testimonial8({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
       <motion.div
