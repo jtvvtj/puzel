@@ -34,7 +34,9 @@ describe('puzel infra (arquetipos)', () => {
   it('lee los servicios del proyecto: .env.example, docker-compose y dependencias, con su origen', () => {
     const d = project({ dependencies: { express: '5', ioredis: '5' } }, { '.env.example': 'DATABASE_URL=postgres://u:p@localhost/db\nSTRIPE_SECRET_KEY=\n', 'docker-compose.yml': 'services:\n  db:\n    image: postgres:16\n  search:\n    image: getmeili/meilisearch:v1\n' })
     const p = projectInfra(d)
-    expect(p.features).toEqual(expect.arrayContaining(['svc:postgres', 'svc:redis', 'svc:search', 'host:vps']))
+    expect(p.features).toEqual(expect.arrayContaining(['svc:postgres', 'svc:redis', 'svc:search']))
+    // el compose solo levanta dependencias (no construye la app): sirve para programar, no dice dónde se publica
+    expect(p.features).not.toContain('host:vps')
     // STRIPE_SECRET_KEY está en la plantilla pero ningún código la usa
     expect(p.sinUsar['svc:payments']).toEqual(['STRIPE_SECRET_KEY'])
     expect(p.evidence['svc:postgres']).toMatch(/DATABASE_URL|postgres/)

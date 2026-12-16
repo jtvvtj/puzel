@@ -15,7 +15,23 @@ import { INFRA_FILES } from './infra-fetch'
 import { loadPrecios, priceOf, type Precios, type Price } from './infra-price'
 import { CACHE_DIR, DATA_DIR, ROOT, readJson } from './paths'
 
-export const HOST_PRIORITY = ['vercel', 'cloudflare', 'netlify', 'fly', 'render', 'railway', 'aws', 'gcp', 'firebase', 'heroku', 'k8s', 'vps'] as const
+/**
+ * Si una app trae varias formas de publicarse, cuál la define: las plataformas primero; un VPS con compose antes
+ * que Heroku (muchos `app.json` son botones de antes de que Heroku quitara su plan gratis) y que Kubernetes (que
+ * suele ser una opción extra para equipos grandes).
+ */
+export const HOST_PRIORITY = ['vercel', 'cloudflare', 'netlify', 'fly', 'render', 'railway', 'aws', 'gcp', 'firebase', 'vps', 'heroku', 'k8s'] as const
+
+/** Repos que son solo infraestructura (charts de Helm, providers de Terraform, homelabs, recetas de compose): no son apps. */
+export const DEPLOY_ONLY = /(^|[-_.])(terraform-provider|gitops|ansible)([-_.]|$)|^homelab$|^docker-compose-|-deployment$/i
+/** «charts» solo si además el repo es de Kubernetes (si no, suele ser una librería de gráficos). */
+export const HELM_CHARTS = /(^|[-_.])(helm-charts?|charts)$|-helm-chart$/i
+/** Repos de configuración de servidores propios y de ejemplos de despliegue (por el nombre). */
+const INFRA_REPO = /(^|[-_.])home-?(ops|lab|cluster)$|^(cluster|iac|dockerized|dockerfiles|docker|utils|lnmp|infra|infrastructure|dotfiles)$|-(cluster|k3s|examples)$|^examples$|boilerplates/i
+/** Para Kubernetes, también por la descripción: GitOps, Flux, Talos, un clúster casero. */
+const INFRA_DESC = /\b(gitops|flux(cd)?|talos|ansible)\b|home ?lab\b.*\b(cluster|kubernetes|k8s|k3s)|\b(kubernetes|k8s|k3s) cluster\b|deployment examples/i
+export const isDeployOnly = (name: string, features: string[], description = '') =>
+  DEPLOY_ONLY.test(name) || INFRA_REPO.test(name) || (features.includes('host:k8s') && (HELM_CHARTS.test(name) || INFRA_DESC.test(description)))
 export const HOST_LABEL: Record<string, string> = { vercel: 'Vercel', cloudflare: 'Cloudflare', netlify: 'Netlify', fly: 'Fly.io', render: 'Render', railway: 'Railway', aws: 'AWS', gcp: 'Google Cloud', firebase: 'Firebase', heroku: 'Heroku', k8s: 'Kubernetes', vps: 'un VPS (Docker Compose)' }
 
 /** Familia del framework (lo que importa para dónde corre). */
@@ -57,11 +73,16 @@ export interface Arquetipo {
   servicios: string[]
   frecuentes: { rasgo: string; parte: number }[]
   apps: number
+  /** cuántas apps son exactamente así (el resto se fundió por parecido) */
+  exactas: number
   ejemplos: { repo: string; estrellas: number; licencia: string | null }[]
   precio: Price
 }
 
-export function appInfra(row: { id: string; r: string; st: number; l: string | null; s?: string[] }, features: string[]): AppInfra | null {
+export function appInfra(row: { id: string; r: string; st: number; l: string | null; s?: string[]; p?: string[]; d?: string }, features: string[]): AppInfra | null {
+  // solo apps web o de servidor: la config web de una CLI, app de escritorio o móvil suele ser la de su sitio
+  if (row.p?.length && !row.p.some((x) => x === 'web' || x === 'server')) return null
+  if (isDeployOnly(row.r.split('/')[1] ?? '', features, row.d)) return null
   const hosts = features.filter((f) => f.startsWith('host:')).map((f) => f.slice(5))
   const host = HOST_PRIORITY.find((h) => hosts.includes(h))
   if (!host) return null
@@ -80,28 +101,33 @@ const jaccard = (a: string[], b: string[]) => {
 export const keyOf = (a: Pick<AppInfra, 'host' | 'family' | 'core'>) => `${a.host}|${a.family}|${a.core.join('+')}`
 
 /**
- * Agrupa por (hosting, familia, servicios). Los grupos de menos de `min` apps se funden con el grupo grande más
- * parecido: mismo hosting primero, y que ya tenga todos sus servicios (así la recomendación no olvida ninguno).
+ * Agrupa por (hosting, familia, servicios). Un grupo de menos de `min` apps se funde con el grupo grande más parecido
+ * **del mismo hosting y la misma familia** (o, si no hay, del mismo hosting con familia «otro»), prefiriendo uno que
+ * ya tenga todos sus servicios. Nunca cambia dónde corre ni con qué está hecha una app. Si no hay dónde fundirlo:
+ * con `minPropio`+ apps queda como arquetipo propio; si es más chico, queda sin arquetipo (`sueltas`).
  */
-export function cluster(apps: AppInfra[], min = 5): Map<string, AppInfra[]> {
+export function cluster(apps: AppInfra[], min = 5, minPropio = 3): Map<string, AppInfra[]> & { sueltas?: AppInfra[] } {
   const groups = new Map<string, AppInfra[]>()
   for (const a of apps) groups.set(keyOf(a), [...(groups.get(keyOf(a)) ?? []), a])
   const big = [...groups.entries()].filter(([, v]) => v.length >= min).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-  const out = new Map(big)
-  if (!big.length) return out
+  const out: Map<string, AppInfra[]> & { sueltas?: AppInfra[] } = new Map(big)
+  out.sueltas = []
   for (const [k, members] of [...groups.entries()].filter(([, v]) => v.length < min).sort((a, b) => a[0].localeCompare(b[0]))) {
     const [host, family, coreStr] = k.split('|') as [string, string, string]
     const core = coreStr ? coreStr.split('+') : []
-    let best = big[0]![0]
+    let best: string | null = null
     let bestScore = -Infinity
     for (const [bk, bv] of big) {
       const [bh, bf, bc] = bk.split('|') as [string, string, string]
+      if (bh !== host || (bf !== family && bf !== 'otro')) continue
       const bcore = bc ? bc.split('+') : []
       const superset = core.every((c) => bcore.includes(c))
-      const score = (bh === host ? 100 : 0) + (bf === family ? 60 : 0) + (superset ? 50 : 0) + jaccard(core, bcore) * 20 + Math.min(bv.length, 500) / 1000
+      const score = (bf === family ? 60 : 0) + (superset ? 50 : 0) + jaccard(core, bcore) * 20 + Math.min(bv.length, 500) / 1000
       if (score > bestScore) ((bestScore = score), (best = bk))
     }
-    out.set(best, [...out.get(best)!, ...members])
+    if (best) out.set(best, [...out.get(best)!, ...members])
+    else if (members.length >= minPropio) out.set(k, members)
+    else out.sueltas.push(...members)
   }
   return out
 }
@@ -123,7 +149,10 @@ export function buildArquetipos(apps: AppInfra[], precios: Precios, min = 5): Ar
     const count = new Map<string, number>()
     for (const m of members) for (const f of m.features) if (f.startsWith('svc:') && !CORE.has(f)) count.set(f, (count.get(f) ?? 0) + 1)
     const frecuentes = [...count.entries()].map(([rasgo, n]) => ({ rasgo, parte: Math.round((n / members.length) * 100) / 100 })).filter((x) => x.parte >= 0.25).sort((a, b) => b.parte - a.parte)
-    const ejemplos = [...members].sort((a, b) => b.stars - a.stars).slice(0, 5).map((m) => ({ repo: m.repo, estrellas: m.stars, licencia: m.license }))
+    // ejemplos: primero las apps que son exactamente así (no fundidas), luego por estrellas
+    const exact = (m: AppInfra) => keyOf(m) === k
+    const ejemplos = [...members].sort((a, b) => Number(exact(b)) - Number(exact(a)) || b.stars - a.stars).slice(0, 5).map((m) => ({ repo: m.repo, estrellas: m.stars, licencia: m.license }))
+    const exactas = members.filter(exact).length
     return {
       id: k.replace(/[|+:]/g, '-').replace(/-+/g, '-').replace(/-$/, ''),
       nombre: nombre(host, family, core),
@@ -132,6 +161,7 @@ export function buildArquetipos(apps: AppInfra[], precios: Precios, min = 5): Ar
       servicios: core,
       frecuentes,
       apps: members.length,
+      exactas,
       ejemplos,
       precio: priceOf(host, [...core, ...frecuentes.filter((f) => f.parte >= 0.5).map((f) => f.rasgo)], precios),
     }
@@ -139,7 +169,7 @@ export function buildArquetipos(apps: AppInfra[], precios: Precios, min = 5): Ar
 }
 
 async function main() {
-  const rows = readJson<{ rows: { id: string; r: string; st: number; l: string | null; s?: string[]; lang?: string | null }[] }>(join(DATA_DIR, 'index.json'), { rows: [] }).rows
+  const rows = readJson<{ rows: { id: string; r: string; st: number; l: string | null; s?: string[]; p?: string[]; d?: string; lang?: string | null }[] }>(join(DATA_DIR, 'index.json'), { rows: [] }).rows
   const enriched = readJson<{ repos: Record<string, { rootFiles?: string[] | null; deps?: string[] | null }> }>(join(CACHE_DIR, 'enriched.json'), { repos: {} })
   const byLower = new Map(Object.entries(enriched.repos).map(([k, v]) => [k.toLowerCase(), v]))
   const texts = readJson<Record<string, Record<string, string>>>(INFRA_FILES, {})
@@ -147,7 +177,7 @@ async function main() {
   const appOf: Record<string, string> = {}
   for (const r of rows) {
     const e = byLower.get(r.r.toLowerCase())
-    const feats = extractFeatures({ rootFiles: e?.rootFiles, deps: e?.deps, stack: r.s, language: r.lang, files: texts[r.id] }).features
+    const feats = extractFeatures({ rootFiles: e?.rootFiles, deps: e?.deps, stack: r.s, language: r.lang, files: texts[r.id] }, { skipOptionalEnv: true }).features
     const a = appInfra(r, feats)
     if (a) apps.push(a)
   }

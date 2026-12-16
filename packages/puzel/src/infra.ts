@@ -180,7 +180,8 @@ export function recommend(dir: string, data: InfraData, o: { limit?: number } = 
   const project = projectInfra(dir)
   const core = project.features.filter((f) => CORE.has(f))
   const hosts = project.features.filter((f) => f.startsWith('host:')).map((f) => f.slice(5))
-  const scored = data.arquetipos.map((a) => {
+  // arquetipos chicos (3–4 apps, de hostings poco usados) solo si el proyecto ya usa ese hosting
+  const scored = data.arquetipos.filter((a) => a.apps >= 5 || hosts.includes(a.host)).map((a) => {
     let s = jaccard(core, a.servicios) * 50
     const faltan = core.filter((c) => !a.servicios.includes(c))
     s -= faltan.length * 15
