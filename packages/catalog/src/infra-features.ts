@@ -27,7 +27,8 @@ export interface InfraFeatures {
   evidence: Record<string, string>
 }
 
-export const FRAMEWORKS = ['nextjs', 'nuxt', 'sveltekit', 'remix', 'astro', 'angular', 'vite', 'expo', 'react-native', 'flutter', 'electron', 'tauri', 'nestjs', 'hono', 'express', 'fastify', 'django', 'fastapi', 'flask', 'rails', 'laravel', 'symfony', 'phoenix', 'spring', 'dotnet', 'go', 'rust'] as const
+/** Orden = prioridad: full-stack primero, luego el backend (decide dónde corre la app), y el frontend al final. */
+export const FRAMEWORKS = ['nextjs', 'nuxt', 'sveltekit', 'remix', 'nestjs', 'hono', 'express', 'fastify', 'django', 'fastapi', 'flask', 'rails', 'laravel', 'symfony', 'phoenix', 'spring', 'dotnet', 'go', 'rust', 'expo', 'react-native', 'flutter', 'electron', 'tauri', 'astro', 'angular', 'vite'] as const
 
 const LANG_FW: Record<string, string> = { Go: 'go', Rust: 'rust', Python: 'fastapi', PHP: 'laravel', Ruby: 'rails', Java: 'spring', Kotlin: 'spring', 'C#': 'dotnet', Elixir: 'phoenix', TypeScript: 'express', JavaScript: 'express' }
 

@@ -98,7 +98,7 @@ export function cluster(apps: AppInfra[], min = 5): Map<string, AppInfra[]> {
       const [bh, bf, bc] = bk.split('|') as [string, string, string]
       const bcore = bc ? bc.split('+') : []
       const superset = core.every((c) => bcore.includes(c))
-      const score = (bh === host ? 100 : 0) + (superset ? 50 : 0) + jaccard(core, bcore) * 20 + (bf === family ? 10 : 0) + Math.min(bv.length, 500) / 1000
+      const score = (bh === host ? 100 : 0) + (bf === family ? 60 : 0) + (superset ? 50 : 0) + jaccard(core, bcore) * 20 + Math.min(bv.length, 500) / 1000
       if (score > bestScore) ((bestScore = score), (best = bk))
     }
     out.set(best, [...out.get(best)!, ...members])
@@ -113,8 +113,13 @@ export function nombre(host: string, family: string, core: string[]): string {
 
 export function buildArquetipos(apps: AppInfra[], precios: Precios, min = 5): Arquetipo[] {
   return [...cluster(apps, min).entries()].map(([k, members]) => {
-    const [host, family, coreStr] = k.split('|') as [string, string, string]
+    const [host, , coreStr] = k.split('|') as [string, string, string]
     const core = coreStr ? coreStr.split('+') : []
+    // el nombre sale de la mayoría de sus apps (un grupo chico fundido no le cambia el nombre a nadie)
+    const fam = new Map<string, number>()
+    for (const m of members) fam.set(m.family, (fam.get(m.family) ?? 0) + 1)
+    const [topFam, topN] = [...fam.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]!
+    const family = topN / members.length > 0.5 ? topFam : 'otro'
     const count = new Map<string, number>()
     for (const m of members) for (const f of m.features) if (f.startsWith('svc:') && !CORE.has(f)) count.set(f, (count.get(f) ?? 0) + 1)
     const frecuentes = [...count.entries()].map(([rasgo, n]) => ({ rasgo, parte: Math.round((n / members.length) * 100) / 100 })).filter((x) => x.parte >= 0.25).sort((a, b) => b.parte - a.parte)

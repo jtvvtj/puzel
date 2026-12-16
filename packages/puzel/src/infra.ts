@@ -186,6 +186,8 @@ export function recommend(dir: string, data: InfraData, o: { limit?: number } = 
     s -= faltan.length * 15
     s -= a.servicios.filter((c) => !core.includes(c)).length * 6
     if (a.familia === project.family) s += 20
+    // otro lenguaje de backend (PHP para una app en Node): mismo hosting quizá, pero no es «como tu app»
+    else if (a.familia !== 'otro' && project.family !== 'otro') s -= 12
     if (hosts.includes(a.host)) s += 25
     if (project.traits.has('estatica') && (a.host === 'vps' || a.host === 'k8s')) s -= 15
     if (project.traits.has('tiempo-real') && ['vercel', 'netlify'].includes(a.host)) s -= 10
