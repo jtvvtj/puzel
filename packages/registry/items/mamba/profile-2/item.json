@@ -33,6 +33,11 @@
       "type": "text",
       "label": "Descripción",
       "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, eligendi dolorum sequi illum qui unde aspernatur non deserunt"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba67/200/200"
     }
   },
   "defaultProps": {},

@@ -33,6 +33,16 @@
       "type": "text",
       "label": "Descripción",
       "default": "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque."
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "April 1, 2025"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

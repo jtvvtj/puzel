@@ -1,11 +1,15 @@
 export interface TestimonialAProps {
   /** Título */
   title?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function TestimonialA({ title = "Testimonials", className }: TestimonialAProps) {
+export function TestimonialA({ title = "Testimonials", author = "Holden Caulfield", role = "UI DEVELOPER", className }: TestimonialAProps) {
   return (
     <section className={className ? "text-gray-600 body-font " + className : "text-gray-600 body-font"}>
       <div className="container px-5 py-24 mx-auto">
@@ -32,9 +36,9 @@ export function TestimonialA({ title = "Testimonials", className }: TestimonialA
                 />
                 {" "}
                 <span className="grow flex flex-col pl-4">
-                  <span className="title-font font-medium text-gray-900">Holden Caulfield</span>
+                  <span className="title-font font-medium text-gray-900">{author}</span>
                   {" "}
-                  <span className="text-gray-500 text-sm">UI DEVELOPER</span>
+                  <span className="text-gray-500 text-sm">{role}</span>
                 </span>
               </a>
             </div>

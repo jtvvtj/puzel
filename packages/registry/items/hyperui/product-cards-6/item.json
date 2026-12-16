@@ -33,6 +33,21 @@
       "type": "text",
       "label": "Texto del botón",
       "default": "Add to Cart"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1599481238640-4c1288750d7a?auto=format&fit=crop&q=80&w=1160"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$14.99"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

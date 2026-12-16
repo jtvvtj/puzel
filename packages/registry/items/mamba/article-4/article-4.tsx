@@ -1,17 +1,19 @@
 export interface Article4Props {
   /** Texto */
   text?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Article4({ text = "The Best Activewear from the Nordstrom Anniversary Sale", className }: Article4Props) {
+export function Article4({ text = "The Best Activewear from the Nordstrom Anniversary Sale", image = "https://picsum.photos/seed/mamba3/480/360", className }: Article4Props) {
   return (
     <div className={className ? "p-5 mx-auto sm:p-10 md:p-16 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 " + className : "p-5 mx-auto sm:p-10 md:p-16 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"}>
       <div className="flex flex-col max-w-3xl mx-auto overflow-hidden rounded-sm">
         <img
           className="w-full h-60 sm:h-96 bg-gray-500"
-          src="https://picsum.photos/seed/mamba3/480/360"
+          src={image}
           alt=""
         />
         <div className="p-6 pb-12 m-4 mx-auto -mt-16 space-y-6 lg:max-w-2xl sm:px-10 sm:mx-12 lg:rounded-md bg-gray-50 dark:bg-gray-900">

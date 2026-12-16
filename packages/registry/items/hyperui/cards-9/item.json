@@ -28,6 +28,11 @@
       "type": "text",
       "label": "Descripción",
       "default": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Accusamus, accusantium temporibus iure delectus ut totam natus nesciunt ex? Ducimus, enim."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=1160"
     }
   },
   "defaultProps": {},

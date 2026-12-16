@@ -28,6 +28,16 @@
       "type": "text",
       "label": "Título",
       "default": "How to center an element using JavaScript and jQuery"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "10th Oct 2022"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

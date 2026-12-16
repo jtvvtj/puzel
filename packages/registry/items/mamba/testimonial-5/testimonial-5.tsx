@@ -3,11 +3,15 @@ export interface Testimonial5Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Testimonial5({ title = "Duo assum utroque appetere an", description = "Pri ex magna scaevola moderatius. Nullam accommodare no vix, est ei diceret alienum, et sit cetero malorum. Et sea iudico consequat, est sanctus adipisci ex.", className }: Testimonial5Props) {
+export function Testimonial5({ title = "Duo assum utroque appetere an", description = "Pri ex magna scaevola moderatius. Nullam accommodare no vix, est ei diceret alienum, et sit cetero malorum. Et sea iudico consequat, est sanctus adipisci ex.", author = "Leroy Jenkins", role = "Leroy Jenkins", className }: Testimonial5Props) {
   return (
     <section className={className ? "bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 " + className : "bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"}>
       <div className="container px-6 py-12 mx-auto">
@@ -30,7 +34,7 @@ export function Testimonial5({ title = "Duo assum utroque appetere an", descript
                       alt=""
                     />
                     <div className="">
-                      <p className="text-lg font-semibold">Leroy Jenkins</p>
+                      <p className="text-lg font-semibold">{author}</p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">CTO of Company Co.</p>
                     </div>
                   </div>
@@ -46,7 +50,7 @@ export function Testimonial5({ title = "Duo assum utroque appetere an", descript
                       alt=""
                     />
                     <div className="">
-                      <p className="text-lg font-semibold">Leroy Jenkins</p>
+                      <p className="text-lg font-semibold">{role}</p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">CTO of Company Co.</p>
                     </div>
                   </div>

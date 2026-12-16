@@ -1,11 +1,15 @@
 export interface TeamADarkProps {
   /** Título */
   title?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function TeamADark({ title = "Our Team", className }: TeamADarkProps) {
+export function TeamADark({ title = "Our Team", author = "UI Designer", role = "CTO", className }: TeamADarkProps) {
   return (
     <section className={className ? "text-gray-400 bg-gray-900 body-font " + className : "text-gray-400 bg-gray-900 body-font"}>
       <div className="container px-5 py-24 mx-auto">
@@ -25,7 +29,7 @@ export function TeamADark({ title = "Our Team", className }: TeamADarkProps) {
               />
               <div className="grow">
                 <h2 className="text-white title-font font-medium">Holden Caulfield</h2>
-                <p className="text-gray-600">UI Designer</p>
+                <p className="text-gray-600">{author}</p>
               </div>
             </div>
           </div>
@@ -38,7 +42,7 @@ export function TeamADark({ title = "Our Team", className }: TeamADarkProps) {
               />
               <div className="grow">
                 <h2 className="text-white title-font font-medium">Henry Letham</h2>
-                <p className="text-gray-600">CTO</p>
+                <p className="text-gray-600">{role}</p>
               </div>
             </div>
           </div>

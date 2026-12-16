@@ -1,5 +1,5 @@
 import { TestimonialA } from "./testimonial-a"
 
 export default function Demo() {
-  return <TestimonialA />
+  return <TestimonialA  author="Ana Torres" role="Directora de diseño" />
 }

@@ -32,6 +32,16 @@
       "type": "text",
       "label": "Descripción",
       "default": "Pri ex magna scaevola moderatius. Nullam accommodare no vix, est ei diceret alienum, et sit cetero malorum. Et sea iudico consequat, est sanctus adipisci ex."
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Leroy Jenkins"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "Leroy Jenkins"
     }
   },
   "defaultProps": {},

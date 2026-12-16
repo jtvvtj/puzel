@@ -5,14 +5,20 @@ export interface ProductCards8Props {
   description?: string
   /** Texto del botón */
   buttonText?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Precio */
+  price?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function ProductCards8({ title = "Wireless Headphones", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore nobis iure obcaecati pariatur. Officiis qui, enim cupiditate aliquam corporis iste.", buttonText = "Add to Cart", className }: ProductCards8Props) {
+export function ProductCards8({ title = "Wireless Headphones", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore nobis iure obcaecati pariatur. Officiis qui, enim cupiditate aliquam corporis iste.", buttonText = "Add to Cart", image = "https://images.unsplash.com/photo-1628202926206-c63a34b1618f?auto=format&fit=crop&q=80&w=1160", price = "$80", href = "#", className }: ProductCards8Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="group relative block overflow-hidden">
+      <a href={href} className="group relative block overflow-hidden">
         <button className="absolute end-4 top-4 z-10 rounded-full bg-white p-1.5 text-gray-900 transition hover:text-gray-900/75">
           <span className="sr-only">Wishlist</span>
           {" "}
@@ -34,14 +40,14 @@ export function ProductCards8({ title = "Wireless Headphones", description = "Lo
         </button>
         {" "}
         <img
-          src="https://images.unsplash.com/photo-1628202926206-c63a34b1618f?auto=format&fit=crop&q=80&w=1160"
+          src={image}
           alt=""
           className="h-64 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-72"
         />
         <div className="relative border border-gray-100 bg-white p-6">
           <p className="text-gray-700">
             $49.99{" "}
-            <span className="text-gray-600 line-through">$80</span>
+            <span className="text-gray-600 line-through">{price}</span>
           </p>
           <h3 className="mt-1.5 text-lg font-medium text-gray-900">{title}</h3>
           <p className="mt-1.5 line-clamp-3 text-gray-700">{description}</p>

@@ -28,6 +28,16 @@
       "type": "text",
       "label": "Texto",
       "default": "Founder, Northwind Studio"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Marcus Boyle"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "Priya Natarajan"
     }
   },
   "defaultProps": {},

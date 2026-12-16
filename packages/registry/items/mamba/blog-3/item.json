@@ -33,6 +33,21 @@
       "type": "text",
       "label": "Texto del botón",
       "default": "Javascript"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://picsum.photos/seed/mamba14/50/50"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "Jun 1, 2020"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Leroy Jenkins"
     }
   },
   "defaultProps": {},

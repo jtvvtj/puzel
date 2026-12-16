@@ -61,3 +61,10 @@ describe('campos que pide el texto', () => {
     expect(plan('un blog', f, null).slots.find((x) => x.slot.id === 'post-list')?.pick?.piece.id).toBe('lib/web-card')
   })
 })
+
+describe('nombres de props', () => {
+  it('readTime no cuenta como fecha', () => {
+    expect([...pieceFields({ props: ['readTime:text'] })]).toEqual(['readTime'])
+    expect([...pieceFields({ props: ['time:text'] })]).toEqual(['date'])
+  })
+})

@@ -33,6 +33,11 @@
       "type": "text",
       "label": "Descripción",
       "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, a!"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba13/640/480"
     }
   },
   "defaultProps": {},

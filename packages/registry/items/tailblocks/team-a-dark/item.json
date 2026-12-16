@@ -28,6 +28,16 @@
       "type": "text",
       "label": "Título",
       "default": "Our Team"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "UI Designer"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "CTO"
     }
   },
   "defaultProps": {},

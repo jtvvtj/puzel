@@ -33,6 +33,11 @@
       "type": "text",
       "label": "Texto del botón",
       "default": "Go to checkout"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

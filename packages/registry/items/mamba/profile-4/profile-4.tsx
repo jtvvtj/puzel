@@ -1,17 +1,19 @@
 export interface Profile4Props {
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Profile4({ description = "Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh.", className }: Profile4Props) {
+export function Profile4({ description = "Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh.", image = "https://picsum.photos/seed/mamba69/75/75", className }: Profile4Props) {
   return (
     <div className={className ? "p-6 sm:p-12 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "p-6 sm:p-12 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <div className="flex flex-col space-y-4 md:space-y-0 md:space-x-6 md:flex-row">
         <img
           className="self-center shrink-0 w-24 h-24 border rounded-full md:justify-self-start bg-gray-500 border-gray-300 dark:border-gray-700"
-          src="https://picsum.photos/seed/mamba69/75/75"
+          src={image}
           alt=""
         />
         <div className="flex flex-col">

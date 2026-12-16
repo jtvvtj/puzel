@@ -148,7 +148,7 @@ export const PROP_FIELDS: Record<Field, RegExp> = {
   description: /^(description|excerpt|summary|subtitle|text|intro)$/i,
   image: /(image|img|src|cover|photo|thumbnail|picture)/i,
   author: /(author|writer|byline)/i,
-  date: /(date|published|time$)/i,
+  date: /(date|published)|^time$/i,
   tags: /(tags?|categor|label|badge)/i,
   href: /(href|link|url)$/i,
   price: /(price|amount|cost)/i,

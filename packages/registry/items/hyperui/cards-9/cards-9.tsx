@@ -1,11 +1,13 @@
 export interface Cards9Props {
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Cards9({ description = "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Accusamus, accusantium temporibus iure delectus ut totam natus nesciunt ex? Ducimus, enim.", className }: Cards9Props) {
+export function Cards9({ description = "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Accusamus, accusantium temporibus iure delectus ut totam natus nesciunt ex? Ducimus, enim.", image = "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=1160", className }: Cards9Props) {
   return (
     <div className={className ? "mx-auto max-w-3xl w-full " + className : "mx-auto max-w-3xl w-full"}>
       <article className="rounded-xl border-2 border-gray-100 bg-white">
@@ -13,7 +15,7 @@ export function Cards9({ description = "Lorem ipsum dolor, sit amet consectetur 
           <a href="#" className="block shrink-0">
             <img
               alt=""
-              src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=1160"
+              src={image}
               className="size-14 rounded-lg object-cover"
             />
           </a>

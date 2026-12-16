@@ -1,11 +1,15 @@
 export interface TestimonialADarkProps {
   /** Título */
   title?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function TestimonialADark({ title = "Testimonials", className }: TestimonialADarkProps) {
+export function TestimonialADark({ title = "Testimonials", author = "Holden Caulfield", role = "UI DEVELOPER", className }: TestimonialADarkProps) {
   return (
     <section className={className ? "text-gray-400 bg-gray-900 body-font " + className : "text-gray-400 bg-gray-900 body-font"}>
       <div className="container px-5 py-24 mx-auto">
@@ -32,9 +36,9 @@ export function TestimonialADark({ title = "Testimonials", className }: Testimon
                 />
                 {" "}
                 <span className="grow flex flex-col pl-4">
-                  <span className="title-font font-medium text-white">Holden Caulfield</span>
+                  <span className="title-font font-medium text-white">{author}</span>
                   {" "}
-                  <span className="text-gray-500 text-sm">UI DEVELOPER</span>
+                  <span className="text-gray-500 text-sm">{role}</span>
                 </span>
               </a>
             </div>

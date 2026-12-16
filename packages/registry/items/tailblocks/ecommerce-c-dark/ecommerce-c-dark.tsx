@@ -5,11 +5,15 @@ export interface EcommerceCDarkProps {
   description?: string
   /** Texto del botón */
   buttonText?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Precio */
+  price?: string
   /** Clase CSS */
   className?: string
 }
 
-export function EcommerceCDark({ title = "BRAND NAME", description = "Fam locavore kickstarter distillery. Mixtape chillwave tumeric sriracha taximy chia microdosing tilde DIY. XOXO fam iligo juiceramps cornhole raw denim forage brooklyn. Everyday carry +1 seitan poutine tumeric. Gastropub blue bottle austin listicle pour-over, neutra jean.", buttonText = "Button", className }: EcommerceCDarkProps) {
+export function EcommerceCDark({ title = "BRAND NAME", description = "Fam locavore kickstarter distillery. Mixtape chillwave tumeric sriracha taximy chia microdosing tilde DIY. XOXO fam iligo juiceramps cornhole raw denim forage brooklyn. Everyday carry +1 seitan poutine tumeric. Gastropub blue bottle austin listicle pour-over, neutra jean.", buttonText = "Button", image = "https://dummyimage.com/400x400", price = "$58.00", className }: EcommerceCDarkProps) {
   return (
     <section className={className ? "text-gray-400 bg-gray-900 body-font overflow-hidden " + className : "text-gray-400 bg-gray-900 body-font overflow-hidden"}>
       <div className="container px-5 py-24 mx-auto">
@@ -48,7 +52,7 @@ export function EcommerceCDark({ title = "BRAND NAME", description = "Fam locavo
               <span className="ml-auto text-white">4</span>
             </div>
             <div className="flex">
-              <span className="title-font font-medium text-2xl text-white">$58.00</span>
+              <span className="title-font font-medium text-2xl text-white">{price}</span>
               {" "}
               <button className="flex ml-auto text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-hidden hover:bg-indigo-600 rounded-sm">
                 {buttonText}
@@ -71,7 +75,7 @@ export function EcommerceCDark({ title = "BRAND NAME", description = "Fam locavo
           <img
             alt="ecommerce"
             className="lg:w-1/2 w-full lg:h-auto h-64 object-cover object-center rounded-sm"
-            src="https://dummyimage.com/400x400"
+            src={image}
           />
         </div>
       </div>

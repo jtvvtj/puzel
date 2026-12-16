@@ -5,17 +5,19 @@ export interface Pricing5Props {
   description?: string
   /** Texto del botón */
   buttonText?: string
+  /** Etiqueta */
+  label?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Pricing5({ title = "Choose your best plan", description = "Etiam ac convallis enim, eget euismod dolor.", buttonText = "Get Started", className }: Pricing5Props) {
+export function Pricing5({ title = "Choose your best plan", description = "Etiam ac convallis enim, eget euismod dolor.", buttonText = "Get Started", label = "Pricing", className }: Pricing5Props) {
   return (
     <section className={className ? "py-20 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 " + className : "py-20 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"}>
       <div className="container px-4 mx-auto">
         <div className="max-w-2xl mx-auto mb-16 text-center">
           <span className="font-bold tracking-wider uppercase text-violet-600 dark:text-violet-400">
-            Pricing
+            {label}
           </span>
           <h2 className="text-4xl font-bold lg:text-5xl">{title}</h2>
         </div>

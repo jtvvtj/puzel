@@ -1,17 +1,19 @@
 export interface Profile1Props {
   /** Título */
   title?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Profile1({ title = "Leroy Jenkins", className }: Profile1Props) {
+export function Profile1({ title = "Leroy Jenkins", image = "https://picsum.photos/seed/mamba66/100/100", className }: Profile1Props) {
   return (
     <div className={className ? "max-w-md p-8 sm:flex sm:space-x-6 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "max-w-md p-8 sm:flex sm:space-x-6 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <div className="shrink-0 w-full mb-6 h-44 sm:h-32 sm:w-32 sm:mb-0">
         <img
           className="object-cover object-center w-full h-full rounded-sm bg-gray-500"
-          src="https://picsum.photos/seed/mamba66/100/100"
+          src={image}
           alt=""
         />
       </div>

@@ -3,11 +3,13 @@ export interface ContentFProps {
   title?: string
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function ContentF({ title = "Phoebe Caulfield", description = "Raclette knausgaard hella meggs normcore williamsburg enamel pin sartorial venmo tbh hot chicken gentrify portland.", className }: ContentFProps) {
+export function ContentF({ title = "Phoebe Caulfield", description = "Raclette knausgaard hella meggs normcore williamsburg enamel pin sartorial venmo tbh hot chicken gentrify portland.", image = "https://dummyimage.com/1200x500", className }: ContentFProps) {
   return (
     <section className={className ? "text-gray-600 body-font " + className : "text-gray-600 body-font"}>
       <div className="container px-5 py-24 mx-auto flex flex-col">
@@ -16,7 +18,7 @@ export function ContentF({ title = "Phoebe Caulfield", description = "Raclette k
             <img
               alt="content"
               className="object-cover object-center h-full w-full"
-              src="https://dummyimage.com/1200x500"
+              src={image}
             />
           </div>
           <div className="flex flex-col sm:flex-row mt-10">

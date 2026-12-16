@@ -32,6 +32,16 @@
       "type": "text",
       "label": "Texto del botón",
       "default": "#MambaUI"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://picsum.photos/seed/mamba2/75/75"
+    },
+    "readTime": {
+      "type": "text",
+      "label": "Tiempo de lectura",
+      "default": "4 min read • 1,570 views"
     }
   },
   "defaultProps": {},

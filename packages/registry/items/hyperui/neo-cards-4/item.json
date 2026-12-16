@@ -33,6 +33,11 @@
       "type": "text",
       "label": "Descripción",
       "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam nihil, sit quod quos quibusdam quam ducimus dolore necessitatibus delectus perspiciatis."
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "System Message"
     }
   },
   "defaultProps": {},
