@@ -48,11 +48,6 @@
       "label": "Autor",
       "default": "Leroy Jenkins"
     },
-    "role": {
-      "type": "text",
-      "label": "Cargo",
-      "default": "4 hours ago"
-    },
     "href": {
       "type": "text",
       "label": "Enlace",

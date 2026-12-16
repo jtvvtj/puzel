@@ -56,6 +56,23 @@ describe('campos desde contenido fijo', () => {
     expect(out.added.map((a) => a.name)).toEqual(['href'])
     expect(out.code).toContain('<span>$19</span>')
   })
+  it('varias personas (equipo, testimonios) no dan autor ni cargo; «UI DEVELOPER» es cargo, no nombre', () => {
+    const two = `<img src="https://x.dev/a.jpg" className="size-10 rounded-full" />
+<span className="font-medium">Holden Caulfield</span><span className="text-sm">UI DEVELOPER</span>
+<img src="https://x.dev/b.jpg" className="size-10 rounded-full" />
+<span className="font-medium">Alper Kamu</span><span className="text-sm">DESIGNER</span>`
+    expect(transformFields(wrap(two), 'C', ['title'])).toBeNull()
+  })
+  it('un cargo no es un email ni una hora; un chip no es un botón ni «Most popular»', () => {
+    const out = transformFields(
+      wrap(`<img src="https://x.dev/p.jpg" className="size-8 rounded-full" />
+<span className="font-medium">Eric Frusciante</span><span>eric@x.com</span>
+<span className="rounded-full">Order Now</span><span className="rounded-full">Most popular</span>`),
+      'C',
+      ['title'],
+    )!
+    expect(out.added.map((a) => a.name)).toEqual(['avatar', 'author'])
+  })
   it('no repite props existentes ni toca archivos con otra forma', () => {
     expect(transformFields(wrap('<a href="#">x</a>'), 'C', ['href'])).toBeNull()
     expect(transformFields('export const C = () => <img src="https://x.dev/a.jpg" />', 'C', [])).toBeNull()

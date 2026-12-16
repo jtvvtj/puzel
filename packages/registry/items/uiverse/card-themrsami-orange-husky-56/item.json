@@ -28,6 +28,16 @@
       "type": "text",
       "label": "Texto",
       "default": "Start 7-days Trial"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$20"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

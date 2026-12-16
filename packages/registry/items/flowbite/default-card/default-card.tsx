@@ -1,14 +1,16 @@
 export interface DefaultCardProps {
   /** Texto */
   text?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function DefaultCard({ text = "Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.", className }: DefaultCardProps) {
+export function DefaultCard({ text = "Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.", href = "#", className }: DefaultCardProps) {
   return (
     <a
-      href="#"
+      href={href}
       className={className ? "block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700 " + className : "block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700"}
     >
       <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">

@@ -1,17 +1,21 @@
 export interface CardEcommerceProps {
   /** Texto */
   text?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Precio */
+  price?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardEcommerce({ text = "Apple Watch Series 7 GPS, Aluminium Case, Starlight Sport", className }: CardEcommerceProps) {
+export function CardEcommerce({ text = "Apple Watch Series 7 GPS, Aluminium Case, Starlight Sport", image = "https://flowbite.com/docs/images/products/apple-watch.png", price = "$599", className }: CardEcommerceProps) {
   return (
     <div className={className ? "w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700 " + className : "w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700"}>
       <a href="#">
         <img
           className="p-8 rounded-t-lg"
-          src="https://flowbite.com/docs/images/products/apple-watch.png"
+          src={image}
           alt="product image"
         />
       </a>
@@ -76,7 +80,7 @@ export function CardEcommerce({ text = "Apple Watch Series 7 GPS, Aluminium Case
           </span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-3xl font-bold text-gray-900 dark:text-white">$599</span>
+          <span className="text-3xl font-bold text-gray-900 dark:text-white">{price}</span>
           {" "}
           <a
             href="#"

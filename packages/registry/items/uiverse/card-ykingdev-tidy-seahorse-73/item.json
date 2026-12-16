@@ -32,6 +32,11 @@
       "type": "text",
       "label": "Texto",
       "default": "Great Experience!"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "June 1, 2000"
     }
   },
   "defaultProps": {},

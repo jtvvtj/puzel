@@ -28,6 +28,11 @@
       "type": "text",
       "label": "Texto",
       "default": "5430 4900 3232 9755"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "2/14/2024"
     }
   },
   "defaultProps": {},

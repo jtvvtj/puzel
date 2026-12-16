@@ -9,15 +9,13 @@ export interface Cards1Props {
   date?: string
   /** Autor */
   author?: string
-  /** Cargo */
-  role?: string
   /** Enlace */
   href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Cards1({ title = "How I built my first website with Nuxt, Tailwind CSS and Vercel", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque.", avatar = "https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=1160", date = "31/06/2025", author = "By John Doe", role = "Published on", href = "#", className }: Cards1Props) {
+export function Cards1({ title = "How I built my first website with Nuxt, Tailwind CSS and Vercel", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque.", avatar = "https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=1160", date = "31/06/2025", author = "By John Doe", href = "#", className }: Cards1Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
       <a href={href} className="block rounded-md border border-gray-300 p-4 shadow-sm sm:p-6">
@@ -38,7 +36,7 @@ export function Cards1({ title = "How I built my first website with Nuxt, Tailwi
         <dl className="mt-6 flex gap-4 lg:gap-6">
           <div className="flex items-center gap-2">
             <dt className="text-gray-700">
-              <span className="sr-only">{role}</span>
+              <span className="sr-only">Published on</span>
               {" "}
               <svg
                 aria-hidden="true"

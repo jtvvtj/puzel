@@ -1,11 +1,13 @@
 export interface CardSmookydevPolitePuma22Props {
   /** Texto */
   text?: string
+  /** Precio */
+  price?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardSmookydevPolitePuma22({ text = "One of Kind & Unique Plants Collection Here at SMKY.", className }: CardSmookydevPolitePuma22Props) {
+export function CardSmookydevPolitePuma22({ text = "One of Kind & Unique Plants Collection Here at SMKY.", price = "$21.00", className }: CardSmookydevPolitePuma22Props) {
   return (
     <div className={className ? "m-2 group px-10 py-5 bg-white/10 rounded-lg flex flex-col items-center justify-center gap-2 relative after:absolute after:h-full after:bg-[#abd373] z-20 shadow-lg after:-z-20 after:w-full after:inset-0 after:rounded-lg transition-all duration-300 hover:transition-all hover:duration-300 after:transition-all after:duration-500 after:hover:transition-all after:hover:duration-500 overflow-hidden cursor-pointer after:-translate-y-full after:hover:translate-y-0 [&_p]:delay-200 [&_p]:transition-all " + className : "m-2 group px-10 py-5 bg-white/10 rounded-lg flex flex-col items-center justify-center gap-2 relative after:absolute after:h-full after:bg-[#abd373] z-20 shadow-lg after:-z-20 after:w-full after:inset-0 after:rounded-lg transition-all duration-300 hover:transition-all hover:duration-300 after:transition-all after:duration-500 after:hover:transition-all after:hover:duration-500 overflow-hidden cursor-pointer after:-translate-y-full after:hover:translate-y-0 [&_p]:delay-200 [&_p]:transition-all"}>
       <svg
@@ -55,7 +57,7 @@ export function CardSmookydevPolitePuma22({ text = "One of Kind & Unique Plants 
       </p>
       <p className="blueberry font-semibold text-gray-600 text-xs">{text}</p>
       <div className="ordernow flex flex-row justify-between items-center w-full">
-        <p className="ordernow-text text-[#abd373] font-semibold group-hover:text-gray-800">$21.00</p>
+        <p className="ordernow-text text-[#abd373] font-semibold group-hover:text-gray-800">{price}</p>
         <p className="btun4 lg:inline-flex items-center gap-3 group-hover:bg-white/10 bg-[#abd373] shadow-[10px_10px_150px_#ff9f0d] cursor-pointer py-2 px-4 text-sm font-semibold rounded-full butn">
           Order Now
         </p>

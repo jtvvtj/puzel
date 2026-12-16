@@ -1,17 +1,19 @@
 export interface CardYkingdevTidySeahorse73Props {
   /** Texto */
   text?: string
+  /** Fecha */
+  date?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardYkingdevTidySeahorse73({ text = "Great Experience!", className }: CardYkingdevTidySeahorse73Props) {
+export function CardYkingdevTidySeahorse73({ text = "Great Experience!", date = "June 1, 2000", className }: CardYkingdevTidySeahorse73Props) {
   return (
     <div className={className ? "flex flex-col gap-2 dark:text-white max-w-md w-full bg-white dark:bg-neutral-900 p-5 rounded-md mt-8 shadow-md hover:scale-105 hover:duration-150 duration-150 " + className : "flex flex-col gap-2 dark:text-white max-w-md w-full bg-white dark:bg-neutral-900 p-5 rounded-md mt-8 shadow-md hover:scale-105 hover:duration-150 duration-150"}>
       <div className="flex flex-row justify-between w-full">
         <div className="flex flex-row justify-between w-full">
           <p className="text-xs">John Doe</p>
-          <p className="text-xs">June 1, 2000</p>
+          <p className="text-xs">{date}</p>
         </div>
       </div>
       <div className="flex flex-row justify-between w-full">

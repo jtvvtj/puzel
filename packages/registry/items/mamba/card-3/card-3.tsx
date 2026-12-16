@@ -3,15 +3,11 @@ export interface Card3Props {
   title?: string
   /** Imagen (URL) */
   image?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Card3({ title = "leroy_jenkins72", image = "https://picsum.photos/seed/mamba25/301/301", author = "Mamba UI", role = "86 others", className }: Card3Props) {
+export function Card3({ title = "leroy_jenkins72", image = "https://picsum.photos/seed/mamba25/301/301", className }: Card3Props) {
   return (
     <div className={className ? "rounded-md shadow-md sm:w-96 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "rounded-md shadow-md sm:w-96 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <div className="flex items-center justify-between p-3">
@@ -111,9 +107,9 @@ export function Card3({ title = "leroy_jenkins72", image = "https://picsum.photo
             </div>
             <span className="text-sm">
               Liked by{" "}
-              <span className="font-semibold">{author}</span>
+              <span className="font-semibold">Mamba UI</span>
               {" "}and{" "}
-              <span className="font-semibold">{role}</span>
+              <span className="font-semibold">86 others</span>
             </span>
           </div>
         </div>

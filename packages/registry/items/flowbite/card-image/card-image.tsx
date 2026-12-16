@@ -1,15 +1,17 @@
 export interface CardImageProps {
   /** Texto */
   text?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardImage({ text = "Noteworthy technology acquisitions 2021", className }: CardImageProps) {
+export function CardImage({ text = "Noteworthy technology acquisitions 2021", image = "https://flowbite.com/docs/images/blog/image-1.jpg", className }: CardImageProps) {
   return (
     <div className={className ? "max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700 " + className : "max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700"}>
       <a href="#">
-        <img className="rounded-t-lg" src="https://flowbite.com/docs/images/blog/image-1.jpg" alt="" />
+        <img className="rounded-t-lg" src={image} alt="" />
       </a>
       <div className="p-5">
         <a href="#">

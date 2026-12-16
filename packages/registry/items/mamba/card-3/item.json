@@ -32,16 +32,6 @@
       "type": "text",
       "label": "Imagen (URL)",
       "default": "https://picsum.photos/seed/mamba25/301/301"
-    },
-    "author": {
-      "type": "text",
-      "label": "Autor",
-      "default": "Mamba UI"
-    },
-    "role": {
-      "type": "text",
-      "label": "Cargo",
-      "default": "86 others"
     }
   },
   "defaultProps": {},

@@ -1,18 +1,20 @@
 export interface CardListProps {
   /** Texto */
   text?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardList({ text = "View all", className }: CardListProps) {
+export function CardList({ text = "View all", href = "#", className }: CardListProps) {
   return (
     <div className={className ? "w-full max-w-md p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8 dark:bg-gray-800 dark:border-gray-700 " + className : "w-full max-w-md p-4 bg-white border border-gray-200 rounded-lg shadow-sm sm:p-8 dark:bg-gray-800 dark:border-gray-700"}>
       <div className="flex items-center justify-between mb-4">
         <h5 className="text-xl font-bold leading-none text-gray-900 dark:text-white">
           Latest Customers
         </h5>
-        <a href="#" className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-500">
+        <a href={href} className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-500">
           {text}
         </a>
       </div>

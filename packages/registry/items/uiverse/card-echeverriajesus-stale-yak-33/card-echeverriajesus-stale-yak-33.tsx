@@ -1,19 +1,23 @@
 export interface CardEcheverriajesusStaleYak33Props {
   /** Texto */
   text?: string
+  /** Fecha */
+  date?: string
+  /** Precio */
+  price?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardEcheverriajesusStaleYak33({ text = "Delete", className }: CardEcheverriajesusStaleYak33Props) {
+export function CardEcheverriajesusStaleYak33({ text = "Delete", date = "14/08/2023", price = "$300.00", className }: CardEcheverriajesusStaleYak33Props) {
   return (
     <div className={className ? "flex flex-col bg-white w-72 h-48 rounded-md py-4 px-6 border " + className : "flex flex-col bg-white w-72 h-48 rounded-md py-4 px-6 border"}>
-      <h3 className="text-center font-bold text-xl text-gray-800 pb-2">$300.00</h3>
+      <h3 className="text-center font-bold text-xl text-gray-800 pb-2">{price}</h3>
       <h3 className="text-base font-semibold text-gray-900">Product Name</h3>
       <p className="text-sm text-gray-500 pb-3">Product Description</p>
       <div className="flex gap-2 text-sm text-gray-500 border-b pb-2">
         <p className="">last update:</p>
-        <p>14/08/2023</p>
+        <p>{date}</p>
       </div>
       <div className="flex justify-around items-center py-3">
         <div className="flex gap-2 text-gray-600 hover:scale-110 duration-200 hover:cursor-pointer">

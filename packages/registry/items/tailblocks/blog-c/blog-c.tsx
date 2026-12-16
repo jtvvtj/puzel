@@ -3,15 +3,11 @@ export interface BlogCProps {
   title?: string
   /** Descripción */
   description?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function BlogC({ title = "Roof party normcore before they sold out, cornhole vape", description = "Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90's, slow-carb etsy tumeric. Cray pug you probably haven't heard of them hexagon kickstarter craft beer pork chic.", author = "Holden Caulfield", role = "UI DEVELOPER", className }: BlogCProps) {
+export function BlogC({ title = "Roof party normcore before they sold out, cornhole vape", description = "Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90's, slow-carb etsy tumeric. Cray pug you probably haven't heard of them hexagon kickstarter craft beer pork chic.", className }: BlogCProps) {
   return (
     <section className={className ? "text-gray-600 body-font overflow-hidden " + className : "text-gray-600 body-font overflow-hidden"}>
       <div className="container px-5 py-24 mx-auto">
@@ -80,9 +76,9 @@ export function BlogC({ title = "Roof party normcore before they sold out, cornh
               />
               {" "}
               <span className="grow flex flex-col pl-4">
-                <span className="title-font font-medium text-gray-900">{author}</span>
+                <span className="title-font font-medium text-gray-900">Holden Caulfield</span>
                 {" "}
-                <span className="text-gray-400 text-xs tracking-widest mt-0.5">{role}</span>
+                <span className="text-gray-400 text-xs tracking-widest mt-0.5">UI DEVELOPER</span>
               </span>
             </a>
           </div>

@@ -9,15 +9,13 @@ export interface Card5Props {
   avatar?: string
   /** Autor */
   author?: string
-  /** Cargo */
-  role?: string
   /** Enlace */
   href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Card5({ title = "Nam cu platonem posidonium sanctus debitis te", description = "Eu qualisque aliquando mel, id lorem detraxit nec, ad elit minimum pri. Illum ipsum detracto ne cum. Mundi nemore te ius, vim ad illud atqui apeirian...", image = "https://picsum.photos/seed/mamba31/100/100", avatar = "https://picsum.photos/seed/mamba30/100/100", author = "Leroy Jenkins", role = "4 hours ago", href = "#", className }: Card5Props) {
+export function Card5({ title = "Nam cu platonem posidonium sanctus debitis te", description = "Eu qualisque aliquando mel, id lorem detraxit nec, ad elit minimum pri. Illum ipsum detracto ne cum. Mundi nemore te ius, vim ad illud atqui apeirian...", image = "https://picsum.photos/seed/mamba31/100/100", avatar = "https://picsum.photos/seed/mamba30/100/100", author = "Leroy Jenkins", href = "#", className }: Card5Props) {
   return (
     <div className={className ? "flex flex-col max-w-lg p-6 space-y-6 overflow-hidden rounded-lg shadow-md bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "flex flex-col max-w-lg p-6 space-y-6 overflow-hidden rounded-lg shadow-md bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <div className="flex space-x-4">
@@ -29,7 +27,7 @@ export function Card5({ title = "Nam cu platonem posidonium sanctus debitis te",
         <div className="flex flex-col space-y-1">
           <a rel="noopener noreferrer" href={href} className="text-sm font-semibold">{author}</a>
           {" "}
-          <span className="text-xs text-gray-600 dark:text-gray-400">{role}</span>
+          <span className="text-xs text-gray-600 dark:text-gray-400">4 hours ago</span>
         </div>
       </div>
       <div className="">

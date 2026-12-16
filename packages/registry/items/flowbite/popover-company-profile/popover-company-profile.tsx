@@ -3,11 +3,13 @@ import { FlowbiteScope } from "@reg/flowbite/flowbite-scope/flowbite-scope"
 export interface PopoverCompanyProfileProps {
   /** Texto */
   text?: string
+  /** Etiqueta */
+  label?: string
   /** Clase CSS */
   className?: string
 }
 
-export function PopoverCompanyProfile({ text = "Company profile", className }: PopoverCompanyProfileProps) {
+export function PopoverCompanyProfile({ text = "Company profile", label = "+3", className }: PopoverCompanyProfileProps) {
   return (
     <FlowbiteScope
       className={className ? "flex justify-center pt-80 " + className : "flex justify-center pt-80"}
@@ -107,7 +109,7 @@ export function PopoverCompanyProfile({ text = "Company profile", className }: P
                   className="flex items-center justify-center w-8 h-8 text-xs font-medium text-white bg-gray-400 border-2 border-white rounded-full hover:bg-gray-500 dark:border-gray-800"
                   href="#"
                 >
-                  +3
+                  {label}
                 </a>
               </div>
               <div className="flex">

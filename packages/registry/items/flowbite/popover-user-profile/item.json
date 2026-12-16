@@ -28,6 +28,16 @@
       "type": "text",
       "label": "Texto",
       "default": "User profile"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://flowbite.com/docs/images/people/profile-picture-1.jpg"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Jese Leos"
     }
   },
   "defaultProps": {},

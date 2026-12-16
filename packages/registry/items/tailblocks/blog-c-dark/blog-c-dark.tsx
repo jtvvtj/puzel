@@ -3,15 +3,11 @@ export interface BlogCDarkProps {
   title?: string
   /** Descripción */
   description?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function BlogCDark({ title = "Roof party normcore before they sold out, cornhole vape", description = "Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90's, slow-carb etsy tumeric. Cray pug you probably haven't heard of them hexagon kickstarter craft beer pork chic.", author = "Holden Caulfield", role = "UI DEVELOPER", className }: BlogCDarkProps) {
+export function BlogCDark({ title = "Roof party normcore before they sold out, cornhole vape", description = "Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90's, slow-carb etsy tumeric. Cray pug you probably haven't heard of them hexagon kickstarter craft beer pork chic.", className }: BlogCDarkProps) {
   return (
     <section className={className ? "text-gray-400 bg-gray-900 body-font overflow-hidden " + className : "text-gray-400 bg-gray-900 body-font overflow-hidden"}>
       <div className="container px-5 py-24 mx-auto">
@@ -80,9 +76,9 @@ export function BlogCDark({ title = "Roof party normcore before they sold out, c
               />
               {" "}
               <span className="grow flex flex-col pl-4">
-                <span className="title-font font-medium text-white">{author}</span>
+                <span className="title-font font-medium text-white">Holden Caulfield</span>
                 {" "}
-                <span className="text-gray-500 text-xs tracking-widest mt-0.5">{role}</span>
+                <span className="text-gray-500 text-xs tracking-widest mt-0.5">UI DEVELOPER</span>
               </span>
             </a>
           </div>

@@ -25,6 +25,16 @@
       "type": "text",
       "label": "Texto",
       "default": "Apple Watch Series 7 GPS, Aluminium Case, Starlight Sport"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://flowbite.com/docs/images/products/apple-watch.png"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$599"
     }
   },
   "defaultProps": {},

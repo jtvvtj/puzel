@@ -1,15 +1,11 @@
 export interface Testimonials2Props {
   /** Texto */
   text?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Testimonials2({ text = "Founder, Northwind Studio", author = "Marcus Boyle", role = "Priya Natarajan", className }: Testimonials2Props) {
+export function Testimonials2({ text = "Founder, Northwind Studio", className }: Testimonials2Props) {
   return (
     <div className={className ? "w-full " + className : "w-full"}>
       <ul className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -24,7 +20,7 @@ export function Testimonials2({ text = "Founder, Northwind Studio", author = "Ma
               className="size-9 rounded-full object-cover"
             />
             <div>
-              <p className="text-sm font-medium text-gray-900">{author}</p>
+              <p className="text-sm font-medium text-gray-900">Marcus Boyle</p>
               <p className="text-xs text-gray-500">{text}</p>
             </div>
           </div>
@@ -40,7 +36,7 @@ export function Testimonials2({ text = "Founder, Northwind Studio", author = "Ma
               className="size-9 rounded-full object-cover"
             />
             <div>
-              <p className="text-sm font-medium text-gray-900">{role}</p>
+              <p className="text-sm font-medium text-gray-900">Priya Natarajan</p>
               <p className="text-xs text-gray-500">Ops Lead, Orbitly</p>
             </div>
           </div>

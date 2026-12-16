@@ -3,11 +3,15 @@ import { FlowbiteScope } from "@reg/flowbite/flowbite-scope/flowbite-scope"
 export interface PopoverUserProfileProps {
   /** Texto */
   text?: string
+  /** Avatar (URL) */
+  avatar?: string
+  /** Autor */
+  author?: string
   /** Clase CSS */
   className?: string
 }
 
-export function PopoverUserProfile({ text = "User profile", className }: PopoverUserProfileProps) {
+export function PopoverUserProfile({ text = "User profile", avatar = "https://flowbite.com/docs/images/people/profile-picture-1.jpg", author = "Jese Leos", className }: PopoverUserProfileProps) {
   return (
     <FlowbiteScope
       className={className ? "flex justify-center pt-52 " + className : "flex justify-center pt-52"}
@@ -30,7 +34,7 @@ export function PopoverUserProfile({ text = "User profile", className }: Popover
             <a href="#">
               <img
                 className="w-10 h-10 rounded-full"
-                src="https://flowbite.com/docs/images/people/profile-picture-1.jpg"
+                src={avatar}
                 alt="Jese Leos"
               />
             </a>
@@ -44,7 +48,7 @@ export function PopoverUserProfile({ text = "User profile", className }: Popover
             </div>
           </div>
           <p className="text-base font-semibold leading-none text-gray-900 dark:text-white">
-            <a href="#">Jese Leos</a>
+            <a href="#">{author}</a>
           </p>
           <p className="mb-3 text-sm font-normal">
             <a href="#" className="hover:underline">@jeseleos</a>
