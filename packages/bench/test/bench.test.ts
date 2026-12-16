@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -10,7 +10,7 @@ import { TASKS } from '../src/tasks'
 describe('tareas', () => {
   it('ids únicos, todos los tipos y cada tarea con al menos una prueba que no sea solo compilar', () => {
     expect(new Set(TASKS.map((t) => t.id)).size).toBe(TASKS.length)
-    expect(new Set(TASKS.map((t) => t.kind))).toEqual(new Set(['nueva-app', 'funcionalidad', 'micro', 'control']))
+    expect(new Set(TASKS.map((t) => t.kind))).toEqual(new Set(['nueva-app', 'funcionalidad', 'micro', 'control', 'herramienta']))
     for (const t of TASKS) expect(t.checks.some((c) => c.kind !== 'build')).toBe(true)
   })
   it('los pedidos no mencionan tgh ni Puzel (el agente base no debe saber de ellos)', () => {
@@ -104,5 +104,29 @@ describe('OpenCode', () => {
     expect(s.toolCalls).toEqual({ mcp__puzel__puzel_plan: 1 })
     expect(s.steps![0]!.actions[0]).toBe('puzel_plan {"request":"landing"}')
     expect(s.usage.output).toBe(6)
+  })
+})
+
+describe('comprobaciones nuevas', () => {
+  it('file: algún archivo (también en carpetas ocultas) contiene todo lo pedido; final: el mensaje del agente', async () => {
+    const { acceptance, finalChecks } = await import('../src/accept')
+    const d = mkdtempSync(join(tmpdir(), 'bench-checks-'))
+    mkdirSync(join(d, '.puzel', 'activar'), { recursive: true })
+    writeFileSync(join(d, 'package.json'), '{}')
+    writeFileSync(join(d, '.puzel', 'activar', 'svc-redis.md'), 'Abre Upstash y copia REDIS_URL. Para el correo, RESEND_API_KEY.')
+    writeFileSync(join(d, 'BASE.md'), 'Partí de https://github.com/a/b (MIT).')
+    const ok = await acceptance(d, [
+      { kind: 'file', name: 'pasos', path: '\\.md$', patterns: ['Redis|Upstash', 'RESEND_API_KEY'] },
+      { kind: 'file', name: 'base', path: '^BASE\\.md$', patterns: ['github\\.com/', 'MIT|Apache|BSD'] },
+      { kind: 'file', name: 'no está', path: '^NADA\\.md$', patterns: ['x'] },
+      { kind: 'file', name: 'falta texto', path: '^BASE\\.md$', patterns: ['GPL'] },
+    ], 4999)
+    expect(ok.map((r) => [r.name, r.ok])).toEqual([['pasos', true], ['base', true], ['no está', false], ['falta texto', false]])
+    // sin build ni páginas no instala dependencias
+    expect(existsSync(join(d, 'node_modules'))).toBe(false)
+    const fin = finalChecks([{ kind: 'final', name: 'falta', patterns: ['carrito', 'checkout|pago'] }, { kind: 'build' }], 'Le falta el Carrito y el pago.')
+    expect(fin).toEqual([{ name: 'falta', ok: true, detail: undefined }])
+    expect(finalChecks([{ kind: 'final', name: 'falta', patterns: ['carrito', 'checkout'] }], 'Le falta el carrito.')[0]!.ok).toBe(false)
+    rmSync(d, { recursive: true, force: true })
   })
 })
