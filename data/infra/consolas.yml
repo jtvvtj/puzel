@@ -1,0 +1,102 @@
+# Dónde se activa cada pieza de infra que NO tiene servidor MCP (ver mcp.yml). Con esto `puzel infra --guia` escribe
+# una tarea para un agente que maneja el computador (Skydive de ChatGPT, Claude en Chrome, computer use…): qué crear,
+# dónde empezar, qué copiar al .env y dónde detenerse a pedir confirmación.
+#
+# Sin pasos clic a clic: las consolas cambian seguido y el agente las resuelve viendo la página.
+# `pago: true` = no hay plan gratis: el agente siempre se detiene antes de crear el recurso.
+# `verificado: false` = la dirección sale de la documentación conocida y no se revisó a mano en esta fecha.
+
+revisado: 2026-12-16
+
+consolas:
+  svc:redis:
+    proveedor: Upstash
+    url: https://console.upstash.com/
+    crear: una base de datos Redis
+    gratis: "plan Free (256 MB y 500 mil comandos al mes)"
+    variables: [UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, REDIS_URL]
+    verificar: "la base aparece como activa en el panel y la pestaña de detalles muestra el endpoint"
+    verificado: false
+  svc:email:
+    proveedor: Resend
+    url: https://resend.com/api-keys
+    crear: una clave de API con permiso de envío
+    gratis: "plan Free (3 mil correos al mes); para enviar desde tu dominio hay que verificarlo con registros DNS"
+    variables: [RESEND_API_KEY]
+    verificar: "la clave aparece en la lista de API Keys; si se pidió dominio, figura como verificado"
+    verificado: false
+  svc:search:
+    proveedor: Meilisearch Cloud
+    url: https://cloud.meilisearch.com/
+    crear: un proyecto de búsqueda
+    gratis: "prueba gratis por tiempo limitado; después desde US$20 al mes"
+    variables: [MEILI_HOST, MEILI_MASTER_KEY, MEILISEARCH_HOST, MEILISEARCH_API_KEY]
+    verificar: "el proyecto está en estado Running y muestra su URL y claves"
+    verificado: false
+  svc:queue:
+    proveedor: Upstash QStash
+    url: https://console.upstash.com/qstash
+    crear: el acceso a QStash (colas y tareas diferidas)
+    gratis: "plan Free (mil mensajes al día)"
+    variables: [QSTASH_URL, QSTASH_TOKEN, QSTASH_CURRENT_SIGNING_KEY, QSTASH_NEXT_SIGNING_KEY]
+    verificar: "la página de QStash muestra el token y las claves de firma"
+    verificado: false
+  svc:mysql:
+    proveedor: TiDB Cloud (compatible con MySQL)
+    url: https://tidbcloud.com/
+    crear: un clúster Serverless (Starter)
+    gratis: "plan Starter gratis con límite de almacenamiento y uso mensual"
+    variables: [DATABASE_URL, MYSQL_URL]
+    verificar: "el clúster aparece disponible y el botón Connect muestra la cadena de conexión"
+    verificado: false
+  svc:clickhouse:
+    proveedor: ClickHouse Cloud
+    url: https://console.clickhouse.cloud/
+    crear: un servicio de ClickHouse
+    gratis: "prueba con crédito inicial; después se paga por uso"
+    variables: [CLICKHOUSE_URL, CLICKHOUSE_HOST, CLICKHOUSE_USER, CLICKHOUSE_PASSWORD]
+    verificar: "el servicio está en estado Running y muestra host, usuario y contraseña"
+    verificado: false
+  svc:realtime:
+    proveedor: Pusher Channels
+    url: https://dashboard.pusher.com/
+    crear: una app de Channels
+    gratis: "plan Sandbox (200 mil mensajes al día, 100 conexiones)"
+    variables: [PUSHER_APP_ID, PUSHER_KEY, PUSHER_SECRET, PUSHER_CLUSTER]
+    verificar: "la app aparece en el panel y la pestaña App Keys muestra sus claves"
+    verificado: false
+  svc:auth:
+    proveedor: Clerk
+    url: https://dashboard.clerk.com/
+    crear: una aplicación con inicio de sesión por correo
+    gratis: "plan Free (hasta decenas de miles de usuarios activos al mes)"
+    variables: [CLERK_SECRET_KEY, VITE_CLERK_PUBLISHABLE_KEY, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY]
+    verificar: "la aplicación aparece en el panel y la sección API Keys muestra la clave pública y la secreta"
+    verificado: false
+  host:gcp:
+    proveedor: Google Cloud Run
+    url: https://console.cloud.google.com/run
+    crear: un proyecto con Cloud Run habilitado
+    gratis: "capa gratis por uso, pero exige una cuenta de facturación con tarjeta"
+    pago: true
+    variables: []
+    verificar: "Cloud Run está habilitado en el proyecto y la cuenta de facturación está asociada"
+    verificado: false
+  host:k8s:
+    proveedor: DigitalOcean Kubernetes
+    url: https://cloud.digitalocean.com/kubernetes/clusters
+    crear: un clúster de Kubernetes chico (2 nodos)
+    gratis: "no tiene plan gratis (desde ~US$24 al mes); para apps chicas conviene k3s en un VPS"
+    pago: true
+    variables: []
+    verificar: "el clúster aparece como Running y se puede descargar su kubeconfig"
+    verificado: false
+  host:vps:
+    proveedor: Hetzner Cloud
+    url: https://console.hetzner.cloud/
+    crear: un servidor CX23 (2 vCPU, 4 GB) con Ubuntu y tu clave SSH
+    gratis: "no tiene plan gratis (desde ~US$7 al mes)"
+    pago: true
+    variables: []
+    verificar: "el servidor aparece encendido con su IP pública"
+    verificado: false
