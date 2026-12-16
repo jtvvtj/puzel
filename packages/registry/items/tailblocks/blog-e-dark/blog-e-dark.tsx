@@ -3,15 +3,11 @@ export interface BlogEDarkProps {
   title?: string
   /** Descripción */
   description?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function BlogEDark({ title = "CATEGORY", description = "Photo booth fam kinfolk cold-pressed sriracha leggings jianbing microdosing tousled waistcoat.", author = "Alper Kamu", role = "Jul", className }: BlogEDarkProps) {
+export function BlogEDark({ title = "CATEGORY", description = "Photo booth fam kinfolk cold-pressed sriracha leggings jianbing microdosing tousled waistcoat.", className }: BlogEDarkProps) {
   return (
     <section className={className ? "text-gray-400 bg-gray-900 body-font " + className : "text-gray-400 bg-gray-900 body-font"}>
       <div className="container px-5 py-24 mx-auto">
@@ -37,7 +33,7 @@ export function BlogEDark({ title = "CATEGORY", description = "Photo booth fam k
                   />
                   {" "}
                   <span className="grow flex flex-col pl-3">
-                    <span className="title-font font-medium text-white">{author}</span>
+                    <span className="title-font font-medium text-white">Alper Kamu</span>
                   </span>
                 </a>
               </div>
@@ -46,7 +42,7 @@ export function BlogEDark({ title = "CATEGORY", description = "Photo booth fam k
           <div className="py-8 px-4 lg:w-1/3">
             <div className="h-full flex items-start">
               <div className="w-12 shrink-0 flex flex-col text-center leading-none">
-                <span className="text-gray-400 pb-2 mb-2 border-b-2 border-gray-700">{role}</span>
+                <span className="text-gray-400 pb-2 mb-2 border-b-2 border-gray-700">Jul</span>
                 {" "}
                 <span className="font-medium text-lg leading-none text-gray-300 title-font">18</span>
               </div>

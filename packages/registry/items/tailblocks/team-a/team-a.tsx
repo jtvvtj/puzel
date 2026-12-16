@@ -1,15 +1,11 @@
 export interface TeamAProps {
   /** Título */
   title?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function TeamA({ title = "Our Team", author = "UI Designer", role = "CTO", className }: TeamAProps) {
+export function TeamA({ title = "Our Team", className }: TeamAProps) {
   return (
     <section className={className ? "text-gray-600 body-font " + className : "text-gray-600 body-font"}>
       <div className="container px-5 py-24 mx-auto">
@@ -29,7 +25,7 @@ export function TeamA({ title = "Our Team", author = "UI Designer", role = "CTO"
               />
               <div className="grow">
                 <h2 className="text-gray-900 title-font font-medium">Holden Caulfield</h2>
-                <p className="text-gray-500">{author}</p>
+                <p className="text-gray-500">UI Designer</p>
               </div>
             </div>
           </div>
@@ -42,7 +38,7 @@ export function TeamA({ title = "Our Team", author = "UI Designer", role = "CTO"
               />
               <div className="grow">
                 <h2 className="text-gray-900 title-font font-medium">Henry Letham</h2>
-                <p className="text-gray-500">{role}</p>
+                <p className="text-gray-500">CTO</p>
               </div>
             </div>
           </div>

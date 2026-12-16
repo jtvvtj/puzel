@@ -1,15 +1,11 @@
 export interface Testimonial2Props {
   /** Título */
   title?: string
-  /** Autor */
-  author?: string
-  /** Cargo */
-  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Testimonial2({ title = "What our customers are saying about us", author = "Distinctio Animi", role = "Aliquam illum", className }: Testimonial2Props) {
+export function Testimonial2({ title = "What our customers are saying about us", className }: Testimonial2Props) {
   return (
     <section className={className ? "my-8 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 " + className : "my-8 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"}>
       <div className="container flex flex-col items-center mx-auto mb-12 md:p-10 md:px-12">
@@ -46,8 +42,8 @@ export function Testimonial2({ title = "What our customers are saying about us",
               src="https://picsum.photos/seed/mamba99/50/50"
               alt=""
             />
-            <p className="text-xl font-semibold leading-tight">{author}</p>
-            <p className="text-sm uppercase">{role}</p>
+            <p className="text-xl font-semibold leading-tight">Distinctio Animi</p>
+            <p className="text-sm uppercase">Aliquam illum</p>
           </div>
         </div>
         <div className="flex flex-col max-w-sm mx-4 my-6 shadow-lg">

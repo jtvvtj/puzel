@@ -28,16 +28,6 @@
       "type": "text",
       "label": "Título",
       "default": "Testimonials"
-    },
-    "author": {
-      "type": "text",
-      "label": "Autor",
-      "default": "Holden Caulfield"
-    },
-    "role": {
-      "type": "text",
-      "label": "Cargo",
-      "default": "UI DEVELOPER"
     }
   },
   "defaultProps": {},

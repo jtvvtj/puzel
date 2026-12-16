@@ -49,11 +49,6 @@
       "label": "Autor",
       "default": "By John Doe"
     },
-    "role": {
-      "type": "text",
-      "label": "Cargo",
-      "default": "Published on"
-    },
     "href": {
       "type": "text",
       "label": "Enlace",

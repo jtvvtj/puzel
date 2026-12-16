@@ -38,11 +38,6 @@
       "type": "text",
       "label": "Autor",
       "default": "Leroy Jenkins"
-    },
-    "role": {
-      "type": "text",
-      "label": "Cargo",
-      "default": "2 days ago"
     }
   },
   "defaultProps": {},

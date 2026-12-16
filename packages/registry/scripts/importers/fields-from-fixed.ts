@@ -7,7 +7,7 @@
  * Solo toca el componente principal si tiene la forma que genera html2jsx (`export interface XProps` + `export
  * function X({ …, className }: XProps)`); si no, lo salta. El `status` del smoke y `addedAt` se conservan.
  *
- * Uso: tsx scripts/importers/fields-from-fixed.ts [--dry] [--lib hyperui,mamba,tailblocks]
+ * Uso: tsx scripts/importers/fields-from-fixed.ts [--dry] [--lib hyperui,mamba,…] (por defecto: todas)
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -46,8 +46,15 @@ const DATE = /^(\d{1,2}(st|nd|rd|th)?\s+[A-Z][a-z]{2,8},?\s+\d{4}|[A-Z][a-z]{2,8
 const READ = /\b\d+\s*(min|mins|minutes?)\s*read\b/i
 const BY = /^(by|por)\s+([A-Z][\p{L}.'-]+(\s+[A-Z][\p{L}.'-]+){0,3})$/u
 const PRICE = /^[$€£]\s?\d[\d.,]*(\s*\/\s*[a-z]+)?$|^\d[\d.,]*\s?[$€£]$/i
-const PERSON = /^[A-Z][\p{L}.'-]+(\s+[A-Z][\p{L}.'-]+){1,3}$/u
+/** «Ana Torres»: mayúscula inicial y el resto en minúsculas («UI DEVELOPER» es un cargo, no un nombre) */
+const PERSON = /^[A-Z][\p{Ll}.'-]+(\s+[A-Z][\p{Ll}.'-]+){1,3}$/u
 const CHIP = /\b(rounded-full|badge|uppercase)\b/
+/** un cargo no es un email, una hora ni «hace 5 minutos» */
+const NOT_ROLE = /@|\d{1,2}:\d{2}|\bago\b|\bhace\b|^\d/i
+/** un chip no es un botón: «Order now», «Contact», «Read more» */
+/** «Most popular», «Recommended», «Plan»: destacan un plan, no son una etiqueta de categoría */
+const HIGHLIGHT = /\b(popular|recommended|best|plans?|pricing|save|off|new)\b/i
+const ACTION = /^(order|buy|shop|contact|hello|hi|learn|read|view|see|get|sign|subscribe|join|start|try|download|add|book|follow|more|click|go)\b/i
 
 const classOf = (el: ts.JsxOpeningLikeElement): string => {
   for (const a of el.attributes.properties) {
@@ -100,6 +107,8 @@ export function transformFields(src: string, exportName: string, existing: strin
 
   let avatarSeen = false
   let authorAt = -1
+  /** contenedores de cada autor encontrado: el cargo va junto al nombre (mismo padre) */
+  const authorParents = new Set<ts.Node>()
   const visit = (n: ts.Node) => {
     if (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) {
       const tag = tagOf(n)
@@ -137,14 +146,14 @@ export function transformFields(src: string, exportName: string, existing: strin
       if (only && text) {
         if (tag === 'time' || DATE.test(text)) claimText('date', only, only.text.trim())
         else if (BY.test(text)) {
-          if (claimText('author', only, only.text.trim(), BY.exec(text)![2]!)) authorAt = n.getStart()
+          if (claimText('author', only, only.text.trim(), BY.exec(text)![2]!)) (authorAt = n.getStart()), authorParents.add(n.parent)
         } else if (READ.test(text) && text.length <= 24) claimText('readTime', only, only.text.trim())
         else if (PRICE.test(text)) claimText('price', only, only.text.trim())
-        else if (avatarSeen && !seen('author') && PERSON.test(text) && /^(p|span|h3|h4|h5|strong|div|a|dt|dd|cite)$/.test(tag)) {
-          if (claimText('author', only, only.text.trim())) authorAt = n.getStart()
-        } else if (authorAt >= 0 && !seen('role') && n.getStart() > authorAt && text.length <= 40 && !/[.!?]$/.test(text) && /^(p|span|dd|div|small)$/.test(tag)) {
+        else if (avatarSeen && PERSON.test(text) && !ACTION.test(text) && !HIGHLIGHT.test(text) && /^(p|span|h3|h4|h5|strong|div|a|dt|dd|cite)$/.test(tag)) {
+          if (claimText('author', only, only.text.trim())) (authorAt = n.getStart()), authorParents.add(n.parent)
+        } else if (authorAt >= 0 && n.getStart() > authorAt && authorParents.has(n.parent) && !CHIP.test(cls) && !HIGHLIGHT.test(text) && !ACTION.test(text) && !PERSON.test(text) && text.length <= 40 && !/[.!?]$/.test(text) && !NOT_ROLE.test(text) && /^(p|span|dd|div|small)$/.test(tag)) {
           claimText('role', only, only.text.trim())
-        } else if (CHIP.test(cls) && text.length <= 24 && text.split(' ').length <= 3 && /^(span|p|a|div|strong|small)$/.test(tag)) claimText('label', only, only.text.trim())
+        } else if (CHIP.test(cls) && !ACTION.test(text) && !HIGHLIGHT.test(text) && !/[!?]$/.test(text) && text.length <= 24 && text.split(' ').length <= 3 && /^(span|p|a|div|strong|small)$/.test(tag)) claimText('label', only, only.text.trim())
       }
       // «28 Jan 2026 · 8 min read» o «… · 3 min read»: el tiempo de lectura dentro de un texto mixto
       for (const c of n.children) {
@@ -198,15 +207,29 @@ export function demoWithFields(demo: string, exportName: string, added: FieldEdi
   return re.test(demo) ? demo.replace(re, (_m, rest: string | undefined) => `<${exportName}${rest ?? ''} ${attrs.join(' ')} />`) : demo
 }
 
-/** Grupos con contenido propio (tarjetas, artículos, equipo, precios, testimonios, perfil, productos). */
-export const SCOPE: Record<string, RegExp> = {
-  hyperui: /^(blog-cards|product-cards|product-collections|cards|testimonials|pricing|team-sections|neo-cards)-\d+$/,
-  mamba: /^(blog|article|card|testimonial|team|pricing|profile|review|shopping-cart)-\d+$/,
-  tailblocks: /^(blog|ecommerce|testimonial|team|pricing|content)-[a-z](-dark)?$/,
+/** Piezas con contenido propio (tarjetas, artículos, equipo, precios, testimonios, perfil, productos), en cualquier librería. */
+export const CONTENT = /\b(blog|posts?|articles?|news|product|products|ecommerce|shop|cart|testimonials?|reviews?|team|members?|pricing|plans?|profile|cards?)\b/i
+
+export function isContentItem(name: string, item: Pick<ItemJson, 'title' | 'categories' | 'runtime'>): boolean {
+  if (item.runtime && item.runtime !== 'react') return false
+  // chats, menús, métricas y clima traen nombres, horas o cifras que no son contenido de una tarjeta
+  if (/\b(chat|message|messages|menu|nav|navbar|sidebar|stats?|weather|kpi)\b/i.test(name.replace(/-/g, ' '))) return false
+  return CONTENT.test(`${name.replace(/-/g, ' ')} ${item.title ?? ''} ${(item.categories ?? []).join(' ')}`)
+}
+
+/** Librerías a recorrer: todas menos las del piloto de piezas sacadas de apps (`app-*`, aún sin probar). */
+export function allLibs(itemsRoot: string): string[] {
+  return readdirSync(itemsRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('app-'))
+    .map((d) => d.name)
+    .sort()
 }
 
 interface ItemJson {
   exportName: string
+  title?: string
+  categories?: string[]
+  runtime?: string
   files: string[]
   demo?: string | null
   props: Record<string, { type: string; label?: string; default?: unknown }>
@@ -215,19 +238,19 @@ interface ItemJson {
 export function run(itemsRoot: string, libs: string[], dry: boolean) {
   const report: Record<string, { items: number; changed: number; fields: Record<string, number> }> = {}
   for (const lib of libs) {
-    const re = SCOPE[lib]
-    if (!re) continue
-    const r = (report[lib] = { items: 0, changed: 0, fields: {} as Record<string, number> })
-    for (const name of readdirSync(join(itemsRoot, lib)).filter((n) => re.test(n)).sort()) {
+    const r = { items: 0, changed: 0, fields: {} as Record<string, number> }
+    for (const name of readdirSync(join(itemsRoot, lib)).sort()) {
       const dir = join(itemsRoot, lib, name)
       const itemPath = join(dir, 'item.json')
       if (!existsSync(itemPath)) continue
-      r.items++
       const item = JSON.parse(readFileSync(itemPath, 'utf8')) as ItemJson
+      if (!isContentItem(name, item) || !item.files?.[0]) continue
+      r.items++
       const file = join(dir, item.files[0]!)
       const out = transformFields(readFileSync(file, 'utf8'), item.exportName, Object.keys(item.props))
       if (!out) continue
       r.changed++
+      report[lib] = r
       for (const a of out.added) {
         r.fields[a.name] = (r.fields[a.name] ?? 0) + 1
         item.props[a.name] = { type: 'text', label: FIELD_PROP_LABEL[a.name], default: a.default }
@@ -244,9 +267,9 @@ export function run(itemsRoot: string, libs: string[], dry: boolean) {
 
 if (process.argv[1] && resolve(process.argv[1]).endsWith('fields-from-fixed.ts')) {
   const args = process.argv.slice(2)
-  const libArg = args[args.indexOf('--lib') + 1]
-  const libs = args.includes('--lib') && libArg ? libArg.split(',') : Object.keys(SCOPE)
   const root = resolve(import.meta.dirname, '../../items')
+  const libArg = args[args.indexOf('--lib') + 1]
+  const libs = args.includes('--lib') && libArg ? libArg.split(',') : allLibs(root)
   const rep = run(root, libs, args.includes('--dry'))
   for (const [lib, r] of Object.entries(rep)) console.log(`${lib}: ${r.changed}/${r.items} piezas con campos nuevos · ${JSON.stringify(r.fields)}`)
 }

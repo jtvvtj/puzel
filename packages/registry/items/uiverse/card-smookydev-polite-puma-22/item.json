@@ -32,6 +32,11 @@
       "type": "text",
       "label": "Texto",
       "default": "One of Kind & Unique Plants Collection Here at SMKY."
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$21.00"
     }
   },
   "defaultProps": {},

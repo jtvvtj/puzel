@@ -25,6 +25,16 @@
       "type": "text",
       "label": "Texto",
       "default": "Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://flowbite.com/docs/images/blog/image-4.jpg"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

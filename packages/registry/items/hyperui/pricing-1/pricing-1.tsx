@@ -1,13 +1,11 @@
 export interface Pricing1Props {
   /** Texto del botón */
   buttonText?: string
-  /** Etiqueta */
-  label?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Pricing1({ buttonText = "Get Started", label = "Get Started", className }: Pricing1Props) {
+export function Pricing1({ buttonText = "Get Started", className }: Pricing1Props) {
   return (
     <div className={className ? "w-full " + className : "w-full"}>
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
@@ -201,7 +199,7 @@ export function Pricing1({ buttonText = "Get Started", label = "Get Started", cl
               href="#"
               className="mt-8 block rounded-full border border-indigo-600 bg-white px-12 py-3 text-center text-sm font-medium text-indigo-600 hover:ring-1 hover:ring-indigo-600"
             >
-              {label}
+              Get Started
             </a>
           </div>
         </div>

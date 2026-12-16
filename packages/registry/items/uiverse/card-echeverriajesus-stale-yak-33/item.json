@@ -27,6 +27,16 @@
       "type": "text",
       "label": "Texto",
       "default": "Delete"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "14/08/2023"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$300.00"
     }
   },
   "defaultProps": {},

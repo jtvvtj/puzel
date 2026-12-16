@@ -1,22 +1,26 @@
 export interface CardThemrsamiOrangeHusky56Props {
   /** Texto */
   text?: string
+  /** Precio */
+  price?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardThemrsamiOrangeHusky56({ text = "Start 7-days Trial", className }: CardThemrsamiOrangeHusky56Props) {
+export function CardThemrsamiOrangeHusky56({ text = "Start 7-days Trial", price = "$20", href = "#", className }: CardThemrsamiOrangeHusky56Props) {
   return (
     <div className={className ? "max-w-[300px] w-full pt-10 px-10 pb-8 bg-gray-900 rounded-3xl " + className : "max-w-[300px] w-full pt-10 px-10 pb-8 bg-gray-900 rounded-3xl"}>
       <div className="text-center mb-6">
         <h5 className="text-2xl font-semibold text-white mb-3">Deluxe</h5>
-        <span className="block text-5xl font-bold text-white mb-3">$20</span>
+        <span className="block text-5xl font-bold text-white mb-3">{price}</span>
         {" "}
         <span className="block text-gray-300 font-medium mb-6">per user, per month</span>
         {" "}
         <a
           className="relative group inline-block w-full py-4 px-6 text-center text-gray-50 hover:text-gray-900 bg-yellow-600 font-semibold rounded-full overflow-hidden transition duration-200"
-          href="#"
+          href={href}
         >
           <div className="absolute top-0 right-full w-full h-full bg-white transform group-hover:translate-x-full group-hover:scale-102 transition duration-500" />
           <span className="relative">{text}</span>

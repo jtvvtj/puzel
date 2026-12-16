@@ -25,6 +25,11 @@
       "type": "text",
       "label": "Texto",
       "default": "Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order."
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

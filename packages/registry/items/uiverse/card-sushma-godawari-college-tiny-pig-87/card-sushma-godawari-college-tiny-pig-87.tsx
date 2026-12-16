@@ -1,15 +1,17 @@
 export interface CardSushmaGodawariCollegeTinyPig87Props {
   /** Texto */
   text?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardSushmaGodawariCollegeTinyPig87({ text = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate, praesentium voluptatem omnis atque culpa repellendus.", className }: CardSushmaGodawariCollegeTinyPig87Props) {
+export function CardSushmaGodawariCollegeTinyPig87({ text = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate, praesentium voluptatem omnis atque culpa repellendus.", href = "#", className }: CardSushmaGodawariCollegeTinyPig87Props) {
   // From Uiverse.io by sushma-godawari-college - Tags: card
   return (
     <a
-      href="#"
+      href={href}
       className={className ? "group relative block max-w-screen-sm mx-auto h-64 sm:h-80 lg:h-96 " + className : "group relative block max-w-screen-sm mx-auto h-64 sm:h-80 lg:h-96"}
     >
       <span className="absolute inset-0 border-2 border-dashed border-black" />

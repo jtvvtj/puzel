@@ -25,6 +25,11 @@
       "type": "text",
       "label": "Texto",
       "default": "Noteworthy technology acquisitions 2021"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://flowbite.com/docs/images/blog/image-1.jpg"
     }
   },
   "defaultProps": {},

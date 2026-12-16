@@ -34,16 +34,6 @@
       "type": "text",
       "label": "Descripción",
       "default": "Photo booth fam kinfolk cold-pressed sriracha leggings jianbing microdosing tousled waistcoat."
-    },
-    "author": {
-      "type": "text",
-      "label": "Autor",
-      "default": "Alper Kamu"
-    },
-    "role": {
-      "type": "text",
-      "label": "Cargo",
-      "default": "Jul"
     }
   },
   "defaultProps": {},

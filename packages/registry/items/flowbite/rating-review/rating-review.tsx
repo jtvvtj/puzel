@@ -1,22 +1,28 @@
 export interface RatingReviewProps {
   /** Texto */
   text?: string
+  /** Avatar (URL) */
+  avatar?: string
+  /** Fecha */
+  date?: string
+  /** Autor */
+  author?: string
   /** Clase CSS */
   className?: string
 }
 
-export function RatingReview({ text = "Not helpful", className }: RatingReviewProps) {
+export function RatingReview({ text = "Not helpful", avatar = "https://flowbite.com/docs/images/people/profile-picture-5.jpg", date = "January 20, 2022", author = "Jese Leos", className }: RatingReviewProps) {
   return (
     <article className={className ? "md:gap-8 md:grid md:grid-cols-3 " + className : "md:gap-8 md:grid md:grid-cols-3"}>
       <div>
         <div className="flex items-center mb-6">
           <img
             className="w-10 h-10 rounded-full"
-            src="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+            src={avatar}
             alt=""
           />
           <div className="ms-4 font-medium dark:text-white">
-            <p>Jese Leos</p>
+            <p>{author}</p>
             <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
               <svg
                 aria-hidden="true"
@@ -154,7 +160,7 @@ export function RatingReview({ text = "Not helpful", className }: RatingReviewPr
             <footer>
               <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
                 Reviewed:{" "}
-                <time dateTime="2022-01-20 19:00">January 20, 2022</time>
+                <time dateTime="2022-01-20 19:00">{date}</time>
               </p>
             </footer>
             <h4 className="text-xl font-bold text-gray-900 dark:text-white">

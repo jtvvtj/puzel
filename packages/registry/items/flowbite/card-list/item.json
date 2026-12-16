@@ -25,6 +25,11 @@
       "type": "text",
       "label": "Texto",
       "default": "View all"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

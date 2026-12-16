@@ -25,6 +25,16 @@
       "type": "text",
       "label": "Texto",
       "default": "Do you want to get notified when a new component is added to Flowbite?"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/content/content-gallery-3.png"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

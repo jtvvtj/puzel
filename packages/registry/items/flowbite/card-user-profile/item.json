@@ -28,6 +28,11 @@
       "type": "text",
       "label": "Texto",
       "default": "Open dropdown"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://flowbite.com/docs/images/people/profile-picture-3.jpg"
     }
   },
   "defaultProps": {},

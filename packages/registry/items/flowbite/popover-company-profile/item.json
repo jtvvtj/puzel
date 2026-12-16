@@ -28,6 +28,11 @@
       "type": "text",
       "label": "Texto",
       "default": "Company profile"
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "+3"
     }
   },
   "defaultProps": {},

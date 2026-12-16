@@ -1,19 +1,23 @@
 export interface CardHorizontalProps {
   /** Texto */
   text?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function CardHorizontal({ text = "Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.", className }: CardHorizontalProps) {
+export function CardHorizontal({ text = "Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.", image = "https://flowbite.com/docs/images/blog/image-4.jpg", href = "#", className }: CardHorizontalProps) {
   return (
     <a
-      href="#"
+      href={href}
       className={className ? "flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-sm md:flex-row md:max-w-xl hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 " + className : "flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-sm md:flex-row md:max-w-xl hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"}
     >
       <img
         className="object-cover w-full rounded-t-lg h-96 md:h-auto md:w-48 md:rounded-none md:rounded-s-lg"
-        src="https://flowbite.com/docs/images/blog/image-4.jpg"
+        src={image}
         alt=""
       />
       <div className="flex flex-col justify-between p-4 leading-normal">

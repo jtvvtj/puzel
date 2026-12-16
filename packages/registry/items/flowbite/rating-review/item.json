@@ -25,6 +25,21 @@
       "type": "text",
       "label": "Texto",
       "default": "Not helpful"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "January 20, 2022"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Jese Leos"
     }
   },
   "defaultProps": {},
