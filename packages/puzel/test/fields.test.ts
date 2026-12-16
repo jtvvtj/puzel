@@ -85,3 +85,28 @@ describe('listas y nombres por ranura', () => {
     expect(pieceFields(piece).has('quote')).toBe(false)
   })
 })
+
+describe('solo enteras cuando hay suficientes, rotando por proyecto', () => {
+  const fp = (dir: string) => ({ dir, exists: false, framework: 'none', runtime: null, react: false, typescript: false, tailwind: null, shadcn: false, alias: null, srcDir: 'src', deps: [], routes: [], components: [], installed: [], notes: [] }) as const
+  const many = (n: number, full: boolean) =>
+    Array.from({ length: n }, (_, i) =>
+      item(`${full ? 'full' : 'half'}-${i}`, `Testimonials ${full ? 'pro' : 'lite'} ${i}`, full ? { text: { type: 'text' }, name: { type: 'text' }, title: { type: 'text' }, image: { type: 'text' } } : { text: { type: 'text' }, name: { type: 'text' } }, { categories: ['testimonial'] }),
+    )
+  const REQ = 'landing con testimonios con la cita, el autor, su cargo y su avatar'
+  const pickIn = (f: Finder, dir: string) => plan(REQ, f, fp(dir) as never).slots.find((s) => s.slot.id === 'testimonials')!
+
+  it('con 10+ enteras elige solo enteras y lo dice; mismo proyecto, misma pieza; proyectos distintos varían', () => {
+    const f = finder([...many(12, true), ...many(5, false)])
+    const a = pickIn(f, '/p/a')
+    expect(a.full).toBe(12)
+    expect(a.pick?.piece.id).toMatch(/^lib\/full-/)
+    expect(pickIn(f, '/p/a').pick?.piece.id).toBe(a.pick?.piece.id)
+    const picks = new Set(['/p/a', '/p/b', '/p/c', '/p/d', '/p/e', '/p/f'].map((d) => pickIn(f, d).pick?.piece.id))
+    expect(picks.size).toBeGreaterThan(1)
+  })
+  it('con pocas enteras sigue aceptando las que calzan a medias', () => {
+    const s = pickIn(finder([...many(3, true), ...many(5, false)]), '/p/a')
+    expect(s.full).toBeUndefined()
+    expect(s.pick).not.toBeNull()
+  })
+})

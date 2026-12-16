@@ -16,6 +16,8 @@ export interface PlannedSlot {
   fit?: SlotFit
   /** había piezas que calzaban, pero ya llenan otra ranura */
   taken?: boolean
+  /** cuántas candidatas calzaban enteras: con suficientes se eligió solo entre ellas, rotando por proyecto */
+  full?: number
 }
 
 export interface SlotFit {
@@ -106,6 +108,15 @@ export function fitOf(piece: Pick<Piece, 'props'>, needed: Field[], slot?: strin
 /** Mínimo para que una pieza «calce»: recibe al menos la mitad de los campos que pide el texto. */
 export const FIT_MIN = 0.5
 const FIT_WEIGHT = 30
+/** Con al menos tantas piezas que calzan enteras, se elige solo entre ellas (y se rota para que no salgan todas iguales). */
+export const FULL_SUPPLY = 10
+
+/** Hash estable (FNV-1a) del pedido + carpeta: el mismo proyecto recibe siempre la misma pieza, otro proyecto otra. */
+export function seedOf(text: string): number {
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0
+  return h
+}
 const ratio = (f: SlotFit) => (f.needed.length ? f.covered.length / f.needed.length : 1)
 
 const QUALITY_SLACK = 12
@@ -117,7 +128,7 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
   const alreadyThere: string[] = []
   // web o móvil: una pieza de React Native no sirve en una app web (ni al revés); se decide por el proyecto o el pedido
   const runtime = project?.runtime ?? (wanted.some((w) => w.blueprint === 'mobile') ? 'react-native' : 'web')
-  const rows: { slot: Slot; blueprint: string | null; hits: Hit[]; needed: Field[]; fit?: SlotFit }[] = []
+  const rows: { slot: Slot; blueprint: string | null; hits: Hit[]; needed: Field[]; fit?: SlotFit; full?: number }[] = []
   for (const w of wanted) {
     if (existing.has(w.slot.id.replace(/[^a-z]/g, ''))) {
       alreadyThere.push(w.slot.id)
@@ -125,20 +136,32 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     }
     const needed = neededFields(request, w.slot)
     // con campos exigidos se miran más candidatos: la que los recibe puede no estar entre las 8 primeras por nombre
-    const limit = needed.length ? 16 : 8
-    let hits = finder.find(w.slot.query, { categories: w.slot.categories, project, limit })
-    if (!hits.length) hits = finder.find(w.slot.query, { project, limit })
+    const limit = needed.length ? 60 : 8
+    const ungrouped = needed.length > 0
+    let hits = finder.find(w.slot.query, { categories: w.slot.categories, project, limit, ungrouped })
+    if (!hits.length) hits = finder.find(w.slot.query, { project, limit, ungrouped })
     const sameRuntime = hits.filter((h) => h.piece.runtime === runtime)
     if (sameRuntime.length) hits = sameRuntime
     let fit: SlotFit | undefined
+    let full: number | undefined
     if (needed.length && hits.length) {
       const scored = hits.map((h) => ({ h, f: fitOf(h.piece, needed, w.slot.id) }))
       const best = scored.reduce((a, b) => (ratio(b.f) > ratio(a.f) ? b : a))
-      const ok = scored.filter((x) => ratio(x.f) >= FIT_MIN).sort((a, b) => b.h.score + ratio(b.f) * FIT_WEIGHT - (a.h.score + ratio(a.f) * FIT_WEIGHT))
-      fit = ok.length ? undefined : { ...best.f, none: true }
-      hits = ok.map((x) => x.h).slice(0, 8)
+      const whole = scored.filter((x) => ratio(x.f) === 1).sort((a, b) => b.h.score - a.h.score)
+      if (whole.length >= FULL_SUPPLY) {
+        // suficientes enteras: solo esas; entre las de puntaje parecido, una según el proyecto (variedad reproducible)
+        full = whole.length
+        const top = whole[0]!.h.score
+        const band = whole.filter((x) => x.h.score >= top - SCORE_SLACK)
+        const chosen = band[seedOf(`${request}|${project?.dir ?? ''}|${w.slot.id}`) % band.length]!
+        hits = [chosen, ...whole.filter((x) => x !== chosen)].map((x) => x.h).slice(0, 8)
+      } else {
+        const ok = scored.filter((x) => ratio(x.f) >= FIT_MIN).sort((a, b) => b.h.score + ratio(b.f) * FIT_WEIGHT - (a.h.score + ratio(a.f) * FIT_WEIGHT))
+        fit = ok.length ? undefined : { ...best.f, none: true }
+        hits = ok.map((x) => x.h).slice(0, 8)
+      }
     } else hits = hits.slice(0, 8)
-    rows.push({ ...w, hits, needed, fit })
+    rows.push({ ...w, hits, needed, fit, full })
   }
 
   // kit: librería presente entre las 4 mejores de más ranuras
@@ -152,7 +175,8 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
   const slots = rows.map((r): PlannedSlot => {
     const free = r.hits.filter((h) => !used.has(h.piece.id))
     let pick = free[0] ?? null
-    if (pick && kit && pick.piece.library !== kit.library) {
+    // con suficientes enteras manda la rotación (variedad entre proyectos); el kit solo ordena las demás ranuras
+    if (pick && kit && !r.full && pick.piece.library !== kit.library) {
       const alt = free.find((h) => h.piece.library === kit.library && h.piece.quality >= pick!.piece.quality - QUALITY_SLACK && h.score >= pick!.score - SCORE_SLACK)
       if (alt) pick = alt
     }
@@ -160,7 +184,7 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     if (pick?.piece.fixed && r.slot.content) pick = free.find((h) => !h.piece.fixed) ?? pick
     if (pick) used.add(pick.piece.id)
     const fit = r.fit ?? (pick && r.needed.length ? fitOf(pick.piece, r.needed, r.slot.id) : undefined)
-    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}) }
+    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}), ...(r.full ? { full: r.full } : {}) }
   })
   return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere }
 }

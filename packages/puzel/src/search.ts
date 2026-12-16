@@ -18,6 +18,9 @@ export interface FindOptions {
   /** preferir piezas de estas librerías (kits coherentes) */
   preferLibraries?: string[]
   limit?: number
+  /** sin juntar variantes: cada pieza compite sola (el plan lo usa al exigir campos: dos «Testimonials» de librerías
+   * distintas comparten grupo pero no reciben los mismos datos) */
+  ungrouped?: boolean
 }
 
 export interface Hit {
@@ -72,8 +75,9 @@ export class Finder {
       if (o.categories?.length && !p.categories.some((c) => o.categories!.includes(c))) continue
       const missingDeps = o.project ? p.deps.filter((d) => !projectDeps.has(d)) : []
       const score = (r.score / max) * 60 + p.quality * 0.35 - missingDeps.length * 3 + (prefer.has(p.library) ? 8 : 0)
-      const prev = best.get(p.group)
-      if (!prev || score > prev.score) best.set(p.group, { piece: p, score, missingDeps, variants: 0, alternatives: [] })
+      const key = o.ungrouped ? p.id : p.group
+      const prev = best.get(key)
+      if (!prev || score > prev.score) best.set(key, { piece: p, score, missingDeps, variants: 0, alternatives: [] })
     }
     const hits = [...best.values()].sort((a, b) => b.score - a.score).slice(0, limit)
     for (const h of hits) {
