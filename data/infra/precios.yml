@@ -1,0 +1,56 @@
+# Precio por pieza de infraestructura, en US$ al mes, en 3 escalas:
+#   prototipo (poco tráfico) · medio (~25 mil visitas/mes) · alto (~250 mil visitas/mes)
+# El precio de cada arquetipo (data/infra/arquetipos.json) es la suma de sus piezas, en 2 variantes:
+#   administrada = la plataforma de hosting + servicios gestionados
+#   vps          = todo en un servidor propio con docker compose (tamaño según los servicios)
+# `estimado: true` = no hay precio fijo publicado (cobro por uso) o no lo pude verificar: es un orden de magnitud.
+# LOS PRECIOS CAMBIAN: revisa la fuente antes de contratar.
+
+revisado: 2026-12-15
+
+hosting:
+  vercel: { nombre: Vercel, precio: [0, 20, 20], nota: "Hobby gratis solo para uso no comercial; Pro US$20/asiento con US$20 de uso incluido; luego se paga por uso", fuente: https://vercel.com/docs/plans/pro-plan }
+  cloudflare: { nombre: Cloudflare (Pages/Workers), precio: [0, 0, 5], nota: "Gratis hasta 100 mil peticiones/día; plan pago US$5 con 10 millones de peticiones, D1, KV y Durable Objects", fuente: https://developers.cloudflare.com/workers/platform/pricing/ }
+  netlify: { nombre: Netlify, precio: [0, 9, 20], nota: "Planes por créditos (gratis 300/mes); cambiaron varias veces en 2025-2026", fuente: https://www.netlify.com/pricing/ }
+  render: { nombre: Render, precio: [0, 7, 14], nota: "Gratis duerme a los 15 min (~1 min en despertar); Starter US$7 (512 MB) no duerme", fuente: https://render.com/pricing }
+  fly: { nombre: Fly.io, precio: [2, 5, 20], nota: "Sin plan gratis desde 2024; ~US$2/mes por máquina chica", fuente: https://fly.io/docs/about/pricing/ }
+  railway: { nombre: Railway, precio: [5, 5, 20], nota: "Hobby US$5/mes con US$5 de uso incluido", fuente: https://railway.com/pricing }
+  heroku: { nombre: Heroku, precio: [5, 7, 25], estimado: true, nota: "Eco/Basic; sin plan gratis", fuente: https://www.heroku.com/pricing }
+  aws: { nombre: AWS (Lambda/S3/CloudFront), precio: [0, 5, 30], estimado: true, nota: "Cobro por uso con capa gratis; depende mucho de la arquitectura", fuente: https://aws.amazon.com/lambda/pricing/ }
+  gcp: { nombre: Google Cloud Run, precio: [0, 5, 30], estimado: true, nota: "Cobro por uso con capa gratis", fuente: https://cloud.google.com/run/pricing }
+  firebase: { nombre: Firebase, precio: [0, 0, 25], estimado: true, nota: "Spark gratis; Blaze por uso", fuente: https://firebase.google.com/pricing }
+  k8s: { nombre: Kubernetes administrado, precio: [24, 48, 96], estimado: true, nota: "Plano de control + 2 nodos chicos; para apps chicas conviene k3s en un VPS", fuente: https://www.digitalocean.com/pricing/kubernetes }
+
+# Servidor propio (variante vps). Hetzner cloud, precios en € convertidos (~1,16 US$/€) + IPv4.
+vps:
+  chico: { nombre: "VPS 2 vCPU / 4 GB (Hetzner CX23)", precio: 7, fuente: https://www.hetzner.com/cloud/cost-optimized }
+  medio: { nombre: "VPS 4 vCPU / 8 GB (Hetzner CX33)", precio: 11, fuente: https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ }
+  grande: { nombre: "VPS 8 vCPU / 16 GB (Hetzner CX43)", precio: 20, fuente: https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/ }
+
+# Servicios gestionados (variante administrada). En la variante vps van dentro del compose (US$0 extra, más VPS).
+servicios:
+  postgres: { nombre: "Postgres (Supabase o Neon)", precio: [0, 0, 25], nota: "Supabase gratis: 500 MB, 5 GB de egreso, pausa tras 1 semana sin uso; Pro US$25. Neon Launch ~US$15 por uso", fuente: https://supabase.com/pricing }
+  mysql: { nombre: "MySQL administrado", precio: [0, 10, 30], estimado: true, nota: "TiDB/PlanetScale/Railway; varía mucho", fuente: https://railway.com/pricing }
+  mongodb: { nombre: "MongoDB Atlas", precio: [0, 8, 30], nota: "M0 gratis (512 MB); Flex de US$8 a US$30 (tope)", fuente: https://www.mongodb.com/pricing }
+  sqlite: { nombre: "SQLite (archivo, o Turso/D1 en serverless)", precio: [0, 0, 0], nota: "En plataformas sin disco persistente usa Turso o D1", fuente: https://developers.cloudflare.com/d1/platform/pricing/ }
+  redis: { nombre: "Redis (Upstash)", precio: [0, 10, 20], nota: "Gratis 256 MB y 500 mil comandos/mes; Fixed 250 MB US$10, 1 GB US$20", fuente: https://upstash.com/pricing/redis }
+  s3: { nombre: "Archivos (Cloudflare R2)", precio: [0, 0, 2], estimado: true, nota: "10 GB y egreso gratis; luego por GB", fuente: https://developers.cloudflare.com/r2/pricing/ }
+  search: { nombre: "Búsqueda (Meilisearch Cloud)", precio: [0, 20, 30], estimado: true, nota: "Build por uso (50 mil búsquedas/mes incluidas) o desde US$20 por recursos", fuente: https://www.meilisearch.com/pricing }
+  queue: { nombre: "Colas (Upstash QStash / CloudAMQP)", precio: [0, 0, 10], estimado: true, nota: "Capas gratis generosas para apps chicas", fuente: https://upstash.com/pricing }
+  clickhouse: { nombre: "ClickHouse Cloud", precio: [50, 70, 150], estimado: true, nota: "Analítica pesada: suele salir más barato en el VPS", fuente: https://clickhouse.com/pricing }
+  email: { nombre: "Correo (Resend)", precio: [0, 0, 20], nota: "Gratis 3 mil correos/mes", fuente: https://resend.com/pricing }
+  realtime: { nombre: "Tiempo real (Pusher/Ably/Liveblocks)", precio: [0, 0, 49], estimado: true, nota: "En plataformas serverless hace falta un servicio aparte; en un VPS va en tu servidor", fuente: https://pusher.com/channels/pricing/ }
+  worker: { nombre: "Proceso en segundo plano", precio: [0, 7, 7], estimado: true, nota: "Otra instancia en la misma plataforma (Render/Railway/Fly)", fuente: https://render.com/pricing }
+  cron: { nombre: "Tareas programadas", precio: [0, 0, 0], nota: "Incluidas en casi todas las plataformas (Vercel Cron, Workers Cron, Render Cron)", fuente: https://vercel.com/docs/cron-jobs }
+  auth: { nombre: "Login (Supabase Auth / Clerk / Better Auth)", precio: [0, 0, 0], nota: "Gratis hasta decenas de miles de usuarios activos; Clerk cobra desde cierto volumen", fuente: https://supabase.com/pricing }
+  ai: { nombre: "Modelos de IA por API", precio: [0, 0, 0], estimado: true, nota: "Se paga por uso del modelo (tokens): no entra en el total", fuente: https://www.anthropic.com/pricing }
+  ai-local: { nombre: "Modelos de IA locales (Ollama)", precio: [0, 0, 0], estimado: true, nota: "Necesitan GPU: no entran en un VPS chico (no se suma)", fuente: https://ollama.com }
+  payments: { nombre: "Pagos (Stripe)", precio: [0, 0, 0], nota: "Comisión por venta, sin mensualidad", fuente: https://stripe.com/pricing }
+  observability: { nombre: "Errores y métricas (Sentry/PostHog)", precio: [0, 0, 0], nota: "Capas gratis suficientes para apps chicas", fuente: https://sentry.io/pricing/ }
+  supabase: { nombre: "Supabase", precio: [0, 0, 0], nota: "Incluido en postgres", fuente: https://supabase.com/pricing }
+
+# Lo que ya viene dentro del hosting (no se suma aparte)
+incluido_en:
+  cloudflare: [cf:d1, cf:kv, cf:r2, cf:durable-objects, cf:queues, cf:static, svc:cron, svc:sqlite]
+  vercel: [svc:cron]
+  firebase: [svc:auth, svc:sqlite]

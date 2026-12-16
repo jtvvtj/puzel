@@ -1,0 +1,136 @@
+# Servidores MCP oficiales de los proveedores de infraestructura, para conectarlos a tu agente
+# (Claude Code, OpenCode, Codex) y que pueda crear y operar la infra por ti.
+#
+# tipo remote = el proveedor lo aloja (se conecta por URL, casi siempre con OAuth: no hay que guardar claves)
+# tipo local  = corre en tu máquina con npx/uvx/CLI; si pide una clave va como variable de entorno (${VAR}),
+#               nunca escrita en un archivo del proyecto.
+# verificado: true  = dirección confirmada en la documentación del proveedor (fecha en `revisado`)
+# verificado: false = la vimos en directorios o guías de terceros: confírmala en su documentación antes de usarla.
+
+revisado: 2026-12-15
+
+mcp:
+  vercel:
+    nombre: Vercel
+    tipo: remote
+    url: https://mcp.vercel.com
+    auth: OAuth
+    verificado: true
+    fuente: https://vercel.com/docs/mcp/vercel-mcp
+  supabase:
+    nombre: Supabase
+    tipo: remote
+    url: https://mcp.supabase.com/mcp
+    auth: OAuth
+    verificado: true
+    fuente: https://supabase.com/changelog/39434-supabase-remote-mcp-server
+  render:
+    nombre: Render
+    tipo: remote
+    url: https://mcp.render.com/mcp
+    auth: "Clave de API en el encabezado Authorization"
+    header: { Authorization: "Bearer ${RENDER_API_KEY}" }
+    verificado: true
+    fuente: https://render.com/changelog/connect-to-the-official-render-mcp-server-over-http
+  cloudflare:
+    nombre: Cloudflare (Workers, D1, KV, R2)
+    tipo: remote
+    url: https://bindings.mcp.cloudflare.com/mcp
+    auth: OAuth
+    verificado: true
+    extra: "Hay más servidores por producto (observability.mcp.cloudflare.com/mcp para logs) y uno general en mcp.cloudflare.com"
+    fuente: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare
+  neon:
+    nombre: Neon (Postgres)
+    tipo: remote
+    url: https://mcp.neon.tech/mcp
+    auth: OAuth
+    verificado: true
+    fuente: https://github.com/neondatabase/mcp-server-neon
+  stripe:
+    nombre: Stripe
+    tipo: remote
+    url: https://mcp.stripe.com
+    auth: OAuth
+    verificado: true
+    fuente: https://docs.stripe.com/mcp
+  netlify:
+    nombre: Netlify
+    tipo: local
+    comando: [npx, -y, "@netlify/mcp"]
+    auth: "Inicia sesión con la CLI de Netlify"
+    verificado: true
+    fuente: https://github.com/netlify/netlify-mcp
+  heroku:
+    nombre: Heroku
+    tipo: local
+    comando: [npx, -y, "@heroku/mcp-server"]
+    env: [HEROKU_API_KEY]
+    auth: "Clave de API de Heroku"
+    verificado: true
+    fuente: https://devcenter.heroku.com/articles/heroku-mcp-server
+  fly:
+    nombre: Fly.io
+    tipo: local
+    comando: [fly, mcp, server]
+    auth: "Sesión de flyctl (fly auth login)"
+    verificado: false
+    fuente: https://fly.io/docs/flyctl/mcp-server/
+  aws:
+    nombre: AWS
+    tipo: local
+    comando: [uvx, "awslabs.core-mcp-server@latest"]
+    auth: "Credenciales de AWS de tu máquina (perfil)"
+    verificado: true
+    extra: "AWS Labs publica un servidor por servicio; el Core ayuda a instalar los demás"
+    fuente: https://awslabs.github.io/mcp/servers
+  railway:
+    nombre: Railway
+    tipo: local
+    comando: [railway, mcp]
+    auth: "Sesión de la CLI de Railway"
+    verificado: false
+    fuente: https://railway.com/guides/best-cloud-platform-mcps-2026
+  mongodb:
+    nombre: MongoDB Atlas
+    tipo: local
+    comando: [npx, -y, mongodb-mcp-server]
+    env: [MDB_MCP_CONNECTION_STRING]
+    auth: "Cadena de conexión (o credenciales de la API de Atlas)"
+    verificado: false
+    fuente: https://hub.docker.com/mcp/server/mongodb/config
+  sentry:
+    nombre: Sentry
+    tipo: remote
+    url: https://mcp.sentry.dev/mcp
+    auth: OAuth
+    verificado: false
+    fuente: https://docs.sentry.io/product/sentry-mcp/
+  firebase:
+    nombre: Firebase
+    tipo: local
+    comando: [npx, -y, "firebase-tools@latest", mcp]
+    auth: "Sesión de firebase-tools"
+    verificado: false
+    fuente: https://firebase.google.com/docs/cli/mcp-server
+
+# Qué MCP corresponde a cada pieza de un arquetipo (hosting y servicios administrados de data/infra/precios.yml)
+por_pieza:
+  host:vercel: [vercel]
+  host:cloudflare: [cloudflare]
+  host:netlify: [netlify]
+  host:render: [render]
+  host:fly: [fly]
+  host:railway: [railway]
+  host:heroku: [heroku]
+  host:aws: [aws]
+  host:firebase: [firebase]
+  host:vps: [render]
+  host:k8s: []
+  svc:postgres: [supabase]
+  svc:supabase: [supabase]
+  svc:mongodb: [mongodb]
+  svc:payments: [stripe]
+  svc:observability: [sentry]
+  svc:s3: [cloudflare]
+  cf:d1: [cloudflare]

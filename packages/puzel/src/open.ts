@@ -63,7 +63,7 @@ export function writeConfig(dir: string, patch: PuzelConfig) {
 }
 
 /** Combina un JSON existente con la entrada de Puzel (sin perder lo demás). */
-function mergeJson(path: string, add: (cur: Record<string, unknown>) => Record<string, unknown>): string {
+export function mergeJson(path: string, add: (cur: Record<string, unknown>) => Record<string, unknown>): string {
   let cur: Record<string, unknown> = {}
   if (existsSync(path)) {
     try {
