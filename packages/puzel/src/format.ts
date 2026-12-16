@@ -5,6 +5,7 @@
 import type { AddResult } from './add'
 import { cloneCommand, type BaseHit } from './base'
 import type { Plan } from './plan'
+import { FIELD_LABEL, type Field } from './lexicon'
 import type { Hit } from './search'
 import type { Fingerprint, Piece } from './types'
 
@@ -68,18 +69,22 @@ export function formatScan(fp: Fingerprint): string {
   )
 }
 
+const labels = (fs: Field[]) => fs.map((f) => FIELD_LABEL[f]).join(', ')
+
 export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { added?: boolean } = {}): string {
   if (!pl.slots.length && !bases.length) return `No reconocí piezas en «${request}». Nombra las partes (p. ej. «landing con precios y FAQ», «dashboard con tabla y gráfico») o usa puzel_find.`
   const lines = [`Puzzle de «${request}»${pl.blueprints.length ? ` (${pl.blueprints.join(' + ')})` : ''}:`]
   if (pl.kit) lines.push(`Kit coherente: ${pl.kit.library} cubre ${pl.kit.covers} ranuras (se prefirió cuando la calidad era parecida).`)
   for (const s of pl.slots) {
     if (!s.pick) {
-      lines.push(`- ${s.slot.label}: sin pieza → escríbela tú`)
+      const why = s.fit?.none ? ` (ninguna pieza recibe ${labels(s.fit.missing)})` : s.taken ? ' (la que calzaba ya llena otra ranura)' : ''
+      lines.push(`- ${s.slot.label}: sin pieza → escríbela tú${why}`)
       continue
     }
     const alts = s.alternatives.map((a) => a.piece.id).join(', ')
+    const fit = s.fit ? `\n    recibe: ${labels(s.fit.covered) || '—'}${s.fit.missing.length ? ` · falta (agrégalo tú): ${labels(s.fit.missing)}` : ''}` : ''
     // ya encajadas: sin alternativas (el agente no va a cambiar de pieza y cada línea se relee en cada turno)
-    lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}${s.pick.piece.fixed ? ' (contenido fijo)' : ''}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${alts ? `\n    alternativas: ${alts}` : ''}`)
+    lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}${s.pick.piece.fixed ? ' (contenido fijo)' : ''}${fit}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${fit}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
   if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)
   if (bases.length) {
