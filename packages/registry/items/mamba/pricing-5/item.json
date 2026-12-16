@@ -37,6 +37,11 @@
       "type": "text",
       "label": "Texto del botón",
       "default": "Get Started"
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Pricing"
     }
   },
   "defaultProps": {},

@@ -38,6 +38,16 @@
       "type": "text",
       "label": "Texto del botón",
       "default": "javascript"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://picsum.photos/seed/mamba16/100/100"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "April 03, 2021"
     }
   },
   "defaultProps": {},

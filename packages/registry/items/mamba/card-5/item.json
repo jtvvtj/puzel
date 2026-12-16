@@ -32,6 +32,31 @@
       "type": "text",
       "label": "Descripción",
       "default": "Eu qualisque aliquando mel, id lorem detraxit nec, ad elit minimum pri. Illum ipsum detracto ne cum. Mundi nemore te ius, vim ad illud atqui apeirian..."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba31/100/100"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://picsum.photos/seed/mamba30/100/100"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Leroy Jenkins"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "4 hours ago"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

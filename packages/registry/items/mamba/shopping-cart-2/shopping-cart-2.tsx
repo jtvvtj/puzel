@@ -3,11 +3,13 @@ export interface ShoppingCart2Props {
   title?: string
   /** Texto del botón */
   buttonText?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function ShoppingCart2({ title = "Order items", buttonText = "Go to checkout", className }: ShoppingCart2Props) {
+export function ShoppingCart2({ title = "Order items", buttonText = "Go to checkout", href = "#", className }: ShoppingCart2Props) {
   return (
     <div className={className ? "flex flex-col max-w-md p-6 space-y-4 divide-y sm:w-96 sm:p-10 divide-gray-300 dark:divide-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "flex flex-col max-w-md p-6 space-y-4 divide-y sm:w-96 sm:p-10 divide-gray-300 dark:divide-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <h2 className="text-2xl font-semibold">{title}</h2>
@@ -91,7 +93,7 @@ export function ShoppingCart2({ title = "Order items", buttonText = "Go to check
           </div>
           <a
             rel="noopener noreferrer"
-            href="#"
+            href={href}
             className="text-xs hover:underline text-violet-600 dark:text-violet-400"
           >
             How do our fees work?

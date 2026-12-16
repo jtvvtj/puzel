@@ -1,11 +1,15 @@
 export interface Testimonial3Props {
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Testimonial3({ description = "\"Veniam quidem animi ea maxime odit fugiat architecto perferendis ipsum perspiciatis iusto, provident qui nam dolorum corporis.\"", className }: Testimonial3Props) {
+export function Testimonial3({ description = "\"Veniam quidem animi ea maxime odit fugiat architecto perferendis ipsum perspiciatis iusto, provident qui nam dolorum corporis.\"", image = "https://picsum.photos/seed/mamba103/80/80", href = "#", className }: Testimonial3Props) {
   return (
     <section className={className ? "my-8 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 " + className : "my-8 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"}>
       <div className="container flex flex-col items-center p-4 mx-auto space-y-6 md:p-8">
@@ -24,14 +28,14 @@ export function Testimonial3({ description = "\"Veniam quidem animi ea maxime od
         <div className="flex justify-center space-x-3">
           <img
             className="w-20 h-20 bg-center bg-cover rounded-md bg-gray-500 bg-gray-300 dark:bg-gray-700"
-            src="https://picsum.photos/seed/mamba103/80/80"
+            src={image}
             alt=""
           />
           <div>
             <p className="leading-tight">Leroy Jenkins</p>
             <p className="text-sm leading-tight text-gray-700 dark:text-gray-300">Founder, Company</p>
             <a
-              href="#"
+              href={href}
               className="flex items-center py-2 space-x-1 text-sm text-violet-600 dark:text-violet-400"
             >
               <span>Read full story</span>

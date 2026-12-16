@@ -27,6 +27,11 @@
       "type": "text",
       "label": "Título",
       "default": "Interdum et malesuada fames ac ante ipsum primis in faucibus?"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "Feb 12th 2021"
     }
   },
   "defaultProps": {},

@@ -1,25 +1,31 @@
 export interface Review1Props {
   /** Descripción */
   description?: string
+  /** Avatar (URL) */
+  avatar?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Review1({ description = "Vivamus sit amet turpis leo. Praesent varius eleifend elit, eu dictum lectus consequat vitae. Etiam ut dolor id justo fringilla finibus.", className }: Review1Props) {
+export function Review1({ description = "Vivamus sit amet turpis leo. Praesent varius eleifend elit, eu dictum lectus consequat vitae. Etiam ut dolor id justo fringilla finibus.", avatar = "https://picsum.photos/seed/mamba70/100/100", author = "Leroy Jenkins", role = "2 days ago", className }: Review1Props) {
   return (
     <div className={className ? "container flex flex-col w-full max-w-lg p-6 mx-auto divide-y rounded-md divide-gray-300 dark:divide-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "container flex flex-col w-full max-w-lg p-6 mx-auto divide-y rounded-md divide-gray-300 dark:divide-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <div className="flex justify-between p-4">
         <div className="flex space-x-4">
           <div>
             <img
-              src="https://picsum.photos/seed/mamba70/100/100"
+              src={avatar}
               alt=""
               className="object-cover w-12 h-12 rounded-full bg-gray-500"
             />
           </div>
           <div>
-            <h4 className="font-bold">Leroy Jenkins</h4>
-            <span className="text-xs text-gray-600 dark:text-gray-400">2 days ago</span>
+            <h4 className="font-bold">{author}</h4>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{role}</span>
           </div>
         </div>
         <div className="flex items-center space-x-2 text-yellow-500">

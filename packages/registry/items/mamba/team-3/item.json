@@ -27,6 +27,11 @@
       "type": "text",
       "label": "Título",
       "default": "The talented people behind the scenes"
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "Development team"
     }
   },
   "defaultProps": {},

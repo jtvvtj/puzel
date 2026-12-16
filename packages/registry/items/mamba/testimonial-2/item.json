@@ -27,6 +27,16 @@
       "type": "text",
       "label": "Título",
       "default": "What our customers are saying about us"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Distinctio Animi"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "Aliquam illum"
     }
   },
   "defaultProps": {},

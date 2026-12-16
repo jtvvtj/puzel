@@ -1,15 +1,17 @@
 export interface Team3Props {
   /** Título */
   title?: string
+  /** Etiqueta */
+  label?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Team3({ title = "The talented people behind the scenes", className }: Team3Props) {
+export function Team3({ title = "The talented people behind the scenes", label = "Development team", className }: Team3Props) {
   return (
     <section className={className ? "py-6 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 " + className : "py-6 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100"}>
       <div className="container flex flex-col items-center justify-center p-4 mx-auto sm:p-10">
-        <p className="p-2 text-sm font-medium tracking-wider text-center uppercase">Development team</p>
+        <p className="p-2 text-sm font-medium tracking-wider text-center uppercase">{label}</p>
         <h1 className="text-4xl font-bold leading-none text-center sm:text-5xl">{title}</h1>
         <div className="flex flex-row flex-wrap-reverse justify-center mt-8">
           <div className="flex flex-col justify-center w-full px-8 mx-6 my-12 text-center rounded-md md:w-96 lg:w-80 xl:w-64 bg-gray-800 dark:bg-gray-100 text-gray-100 dark:text-gray-800">

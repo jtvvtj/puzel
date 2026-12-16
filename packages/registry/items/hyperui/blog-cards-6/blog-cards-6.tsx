@@ -5,11 +5,13 @@ export interface BlogCards6Props {
   description?: string
   /** Texto del botón */
   buttonText?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function BlogCards6({ title = "Finding the right guitar for your style - 5 tips", description = "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae dolores, possimus pariatur animi temporibus nesciunt praesentium dolore sed nulla ipsum eveniet corporis quidem, mollitia itaque minus soluta, voluptates neque explicabo tempora nisi culpa eius atque dignissimos. Molestias explicabo corporis voluptatem?", buttonText = "Read Blog", className }: BlogCards6Props) {
+export function BlogCards6({ title = "Finding the right guitar for your style - 5 tips", description = "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae dolores, possimus pariatur animi temporibus nesciunt praesentium dolore sed nulla ipsum eveniet corporis quidem, mollitia itaque minus soluta, voluptates neque explicabo tempora nisi culpa eius atque dignissimos. Molestias explicabo corporis voluptatem?", buttonText = "Read Blog", image = "https://images.unsplash.com/photo-1609557927087-f9cf8e88de18?auto=format&fit=crop&q=80&w=1160", className }: BlogCards6Props) {
   return (
     <div className={className ? "mx-auto max-w-3xl w-full " + className : "mx-auto max-w-3xl w-full"}>
       <article className="flex bg-white transition hover:shadow-xl dark:bg-gray-900 dark:shadow-gray-800/25">
@@ -28,7 +30,7 @@ export function BlogCards6({ title = "Finding the right guitar for your style - 
         <div className="hidden sm:block sm:basis-56">
           <img
             alt=""
-            src="https://images.unsplash.com/photo-1609557927087-f9cf8e88de18?auto=format&fit=crop&q=80&w=1160"
+            src={image}
             className="aspect-square h-full w-full object-cover"
           />
         </div>

@@ -33,6 +33,21 @@
       "type": "text",
       "label": "Descripción",
       "default": "Morbi porttitor mi in diam scelerisque commodo. Proin sed laoreet libero. Fusce faucibus porttitor lacus, at blandit mauris blandit eget. Donec facilisis lorem et risus commodo, quis auctor nulla varius. Pellentesque facilisis feugiat turpis, id molestie augue semper quis. Nunc ornare eget est sit amet elementum."
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://picsum.photos/seed/mamba15/100/100"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "Feb 18th 2021"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Leroy Jenkins"
     }
   },
   "defaultProps": {},

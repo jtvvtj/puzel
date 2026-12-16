@@ -3,14 +3,20 @@ export interface ProductCards6Props {
   title?: string
   /** Texto del botón */
   buttonText?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Precio */
+  price?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function ProductCards6({ title = "Robot Toy", buttonText = "Add to Cart", className }: ProductCards6Props) {
+export function ProductCards6({ title = "Robot Toy", buttonText = "Add to Cart", image = "https://images.unsplash.com/photo-1599481238640-4c1288750d7a?auto=format&fit=crop&q=80&w=1160", price = "$14.99", href = "#", className }: ProductCards6Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="group relative block overflow-hidden">
+      <a href={href} className="group relative block overflow-hidden">
         <button className="absolute end-4 top-4 z-10 rounded-full bg-white p-1.5 text-gray-900 transition hover:text-gray-900/75">
           <span className="sr-only">Wishlist</span>
           {" "}
@@ -32,14 +38,14 @@ export function ProductCards6({ title = "Robot Toy", buttonText = "Add to Cart",
         </button>
         {" "}
         <img
-          src="https://images.unsplash.com/photo-1599481238640-4c1288750d7a?auto=format&fit=crop&q=80&w=1160"
+          src={image}
           alt=""
           className="h-64 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-72"
         />
         <div className="relative border border-gray-100 bg-white p-6">
           <span className="bg-yellow-400 px-3 py-1.5 text-xs font-medium whitespace-nowrap">New</span>
           <h3 className="mt-4 text-lg font-medium text-gray-900">{title}</h3>
-          <p className="mt-1.5 text-sm text-gray-700">$14.99</p>
+          <p className="mt-1.5 text-sm text-gray-700">{price}</p>
           <form className="mt-4">
             <button className="block w-full rounded-sm bg-yellow-400 p-4 text-sm font-medium transition hover:scale-105">
               {buttonText}

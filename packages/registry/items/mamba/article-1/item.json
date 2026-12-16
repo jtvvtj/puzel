@@ -32,6 +32,21 @@
       "type": "text",
       "label": "Descripción",
       "default": "Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba1/75/75"
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "#TailwindCSS"
+    },
+    "date": {
+      "type": "text",
+      "label": "Fecha",
+      "default": "Feb 12th 2021"
     }
   },
   "defaultProps": {},

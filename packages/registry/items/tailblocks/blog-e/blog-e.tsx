@@ -3,11 +3,15 @@ export interface BlogEProps {
   title?: string
   /** Descripción */
   description?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function BlogE({ title = "CATEGORY", description = "Photo booth fam kinfolk cold-pressed sriracha leggings jianbing microdosing tousled waistcoat.", className }: BlogEProps) {
+export function BlogE({ title = "CATEGORY", description = "Photo booth fam kinfolk cold-pressed sriracha leggings jianbing microdosing tousled waistcoat.", author = "Alper Kamu", role = "Jul", className }: BlogEProps) {
   return (
     <section className={className ? "text-gray-600 body-font " + className : "text-gray-600 body-font"}>
       <div className="container px-5 py-24 mx-auto">
@@ -33,7 +37,7 @@ export function BlogE({ title = "CATEGORY", description = "Photo booth fam kinfo
                   />
                   {" "}
                   <span className="grow flex flex-col pl-3">
-                    <span className="title-font font-medium text-gray-900">Alper Kamu</span>
+                    <span className="title-font font-medium text-gray-900">{author}</span>
                   </span>
                 </a>
               </div>
@@ -42,7 +46,7 @@ export function BlogE({ title = "CATEGORY", description = "Photo booth fam kinfo
           <div className="py-8 px-4 lg:w-1/3">
             <div className="h-full flex items-start">
               <div className="w-12 shrink-0 flex flex-col text-center leading-none">
-                <span className="text-gray-500 pb-2 mb-2 border-b-2 border-gray-200">Jul</span>
+                <span className="text-gray-500 pb-2 mb-2 border-b-2 border-gray-200">{role}</span>
                 {" "}
                 <span className="font-medium text-lg text-gray-800 title-font leading-none">18</span>
               </div>

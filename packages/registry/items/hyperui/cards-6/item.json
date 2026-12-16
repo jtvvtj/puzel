@@ -33,6 +33,11 @@
       "type": "text",
       "label": "Descripción",
       "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime consequuntur deleniti, unde ab ut in!"
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://images.unsplash.com/photo-1614644147724-2d4785d69962?auto=format&fit=crop&q=80&w=1160"
     }
   },
   "defaultProps": {},

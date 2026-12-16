@@ -5,16 +5,18 @@ export interface Card2Props {
   description?: string
   /** Texto del botón */
   buttonText?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Card2({ title = "Donec lectus leo", description = "Curabitur luctus erat nunc, sed ullamcorper erat vestibulum eget.", buttonText = "Read more", className }: Card2Props) {
+export function Card2({ title = "Donec lectus leo", description = "Curabitur luctus erat nunc, sed ullamcorper erat vestibulum eget.", buttonText = "Read more", image = "https://picsum.photos/seed/mamba23/300/300", className }: Card2Props) {
   return (
     <div className={className ? "max-w-xs rounded-md shadow-md bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "max-w-xs rounded-md shadow-md bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <img
         className="object-cover object-center w-full rounded-t-md h-72 bg-gray-500"
-        src="https://picsum.photos/seed/mamba23/300/300"
+        src={image}
         alt=""
       />
       <div className="flex flex-col justify-between p-6 space-y-8">

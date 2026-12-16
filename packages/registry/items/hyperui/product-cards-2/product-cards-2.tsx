@@ -1,14 +1,20 @@
 export interface ProductCards2Props {
   /** Título */
   title?: string
+  /** Etiqueta */
+  label?: string
+  /** Precio */
+  price?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function ProductCards2({ title = "Limited Edition Sports Trainer", className }: ProductCards2Props) {
+export function ProductCards2({ title = "Limited Edition Sports Trainer", label = "6 Colors", price = "$189.99", href = "#", className }: ProductCards2Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="group block overflow-hidden">
+      <a href={href} className="group block overflow-hidden">
         <div className="relative h-87.5 sm:h-112.5">
           <img
             src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=1160"
@@ -27,8 +33,8 @@ export function ProductCards2({ title = "Limited Edition Sports Trainer", classN
             {title}
           </h3>
           <div className="mt-1.5 flex items-center justify-between text-gray-900">
-            <p className="tracking-wide">$189.99</p>
-            <p className="text-xs tracking-wide uppercase">6 Colors</p>
+            <p className="tracking-wide">{price}</p>
+            <p className="text-xs tracking-wide uppercase">{label}</p>
           </div>
         </div>
       </a>

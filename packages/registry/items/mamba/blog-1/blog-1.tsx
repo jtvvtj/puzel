@@ -3,29 +3,39 @@ export interface Blog1Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Etiqueta */
+  label?: string
+  /** Tiempo de lectura */
+  readTime?: string
+  /** Autor */
+  author?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Blog1({ title = "Lorem ipsum dolor sit.", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, reprehenderit adipisci tempore voluptas laborum quod.", className }: Blog1Props) {
+export function Blog1({ title = "Lorem ipsum dolor sit.", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste, reprehenderit adipisci tempore voluptas laborum quod.", image = "https://picsum.photos/seed/mamba12/640/480", label = "Label", readTime = "3 min read", author = "Leroy Jenkins", href = "#", className }: Blog1Props) {
   return (
     <div className={className ? "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50 " + className : "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"}>
       <div className="container grid grid-cols-12 mx-auto bg-gray-50 dark:bg-gray-900">
         <div
           className="bg-no-repeat bg-cover bg-gray-700 col-span-full lg:col-span-4"
-          style={{ backgroundImage: "url('https://picsum.photos/seed/mamba12/640/480')", backgroundPosition: "center center", backgroundBlendMode: "multiply", backgroundSize: "cover" }}
+          style={{ backgroundImage: `url('${image}')`, backgroundPosition: "center center", backgroundBlendMode: "multiply", backgroundSize: "cover" }}
         />
         <div className="flex flex-col p-6 col-span-full row-span-full lg:col-span-8 lg:p-10">
           <div className="flex justify-start">
             <span className="px-2 py-1 text-xs rounded-full bg-violet-600 dark:bg-violet-400 text-gray-50 dark:text-gray-900">
-              Label
+              {label}
             </span>
           </div>
           <h1 className="text-3xl font-semibold">{title}</h1>
           <p className="flex-1 pt-2">{description}</p>
           <a
             rel="noopener noreferrer"
-            href="#"
+            href={href}
             className="inline-flex items-center pt-2 pb-6 space-x-2 text-sm text-violet-600 dark:text-violet-400"
           >
             <span className="">Read more</span>
@@ -58,9 +68,9 @@ export function Blog1({ title = "Lorem ipsum dolor sit.", description = "Lorem i
                 />
               </svg>
               {" "}
-              <span className="self-center text-sm">by Leroy Jenkins</span>
+              <span className="self-center text-sm">{author}</span>
             </div>
-            <span className="text-xs">3 min read</span>
+            <span className="text-xs">{readTime}</span>
           </div>
         </div>
       </div>

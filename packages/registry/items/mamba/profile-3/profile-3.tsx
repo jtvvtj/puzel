@@ -1,16 +1,18 @@
 export interface Profile3Props {
   /** Título */
   title?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Profile3({ title = "Leroy Jenkins", className }: Profile3Props) {
+export function Profile3({ title = "Leroy Jenkins", image = "https://picsum.photos/seed/mamba68/150/150", className }: Profile3Props) {
   return (
     <div className={className ? "flex flex-col justify-center max-w-xs p-6 shadow-md rounded-xl sm:px-12 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 " + className : "flex flex-col justify-center max-w-xs p-6 shadow-md rounded-xl sm:px-12 bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100"}>
       <img
         className="w-32 h-32 mx-auto rounded-full bg-gray-500 aspect-square"
-        src="https://picsum.photos/seed/mamba68/150/150"
+        src={image}
         alt=""
       />
       <div className="space-y-4 text-center divide-y divide-gray-300 dark:divide-gray-700">

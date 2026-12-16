@@ -1,11 +1,13 @@
 export interface Article3Props {
   /** Título */
   title?: string
+  /** Fecha */
+  date?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Article3({ title = "Interdum et malesuada fames ac ante ipsum primis in faucibus?", className }: Article3Props) {
+export function Article3({ title = "Interdum et malesuada fames ac ante ipsum primis in faucibus?", date = "Feb 12th 2021", className }: Article3Props) {
   return (
     <article className={className ? "max-w-2xl px-6 py-24 mx-auto space-y-16 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50 " + className : "max-w-2xl px-6 py-24 mx-auto space-y-16 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"}>
       <div className="w-full mx-auto space-y-4">
@@ -28,7 +30,7 @@ export function Article3({ title = "Interdum et malesuada fames ac ante ipsum pr
             <span>Leroy Jenkins</span>
           </a>
           {" "}on{" "}
-          <time dateTime="2021-02-12 15:34:18-0200">Feb 12th 2021</time>
+          <time dateTime="2021-02-12 15:34:18-0200">{date}</time>
         </p>
       </div>
       <div className="text-gray-800 dark:text-gray-100">

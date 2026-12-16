@@ -1,14 +1,18 @@
 export interface ProductCards1Props {
   /** Título */
   title?: string
+  /** Precio */
+  price?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function ProductCards1({ title = "Limited Edition Sports Trainer", className }: ProductCards1Props) {
+export function ProductCards1({ title = "Limited Edition Sports Trainer", price = "$189.99", href = "#", className }: ProductCards1Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="group block overflow-hidden">
+      <a href={href} className="group block overflow-hidden">
         <div className="relative h-87.5 sm:h-112.5">
           <img
             src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=1160"
@@ -26,7 +30,7 @@ export function ProductCards1({ title = "Limited Edition Sports Trainer", classN
           <h3 className="text-sm text-gray-700 group-hover:underline group-hover:underline-offset-4">
             {title}
           </h3>
-          <p className="mt-1.5 tracking-wide text-gray-900">$189.99</p>
+          <p className="mt-1.5 tracking-wide text-gray-900">{price}</p>
         </div>
       </a>
     </div>

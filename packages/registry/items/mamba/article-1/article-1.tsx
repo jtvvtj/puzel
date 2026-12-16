@@ -3,15 +3,21 @@ export interface Article1Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Etiqueta */
+  label?: string
+  /** Fecha */
+  date?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Article1({ title = "Interdum et malesuada fames ac ante ipsum primis in faucibus?", description = "Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh.", className }: Article1Props) {
+export function Article1({ title = "Interdum et malesuada fames ac ante ipsum primis in faucibus?", description = "Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh.", image = "https://picsum.photos/seed/mamba1/75/75", label = "#TailwindCSS", date = "Feb 12th 2021", className }: Article1Props) {
   return (
     <article className={className ? "max-w-2xl px-6 py-24 mx-auto space-y-12 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50 " + className : "max-w-2xl px-6 py-24 mx-auto space-y-12 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"}>
       <div className="w-full mx-auto space-y-4 text-center">
-        <p className="text-xs font-semibold tracking-wider uppercase">#TailwindCSS</p>
+        <p className="text-xs font-semibold tracking-wider uppercase">{label}</p>
         <h1 className="text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
         <p className="text-sm text-gray-600 dark:text-gray-400">
           by{" "}
@@ -24,7 +30,7 @@ export function Article1({ title = "Interdum et malesuada fames ac ante ipsum pr
             <span itemProp="name">Leroy Jenkins</span>
           </a>
           {" "}on{" "}
-          <time dateTime="2021-02-12 15:34:18-0200">Feb 12th 2021</time>
+          <time dateTime="2021-02-12 15:34:18-0200">{date}</time>
         </p>
       </div>
       <div className="text-gray-800 dark:text-gray-100">
@@ -34,7 +40,7 @@ export function Article1({ title = "Interdum et malesuada fames ac ante ipsum pr
         <div className="flex flex-col space-y-4 md:space-y-0 md:space-x-6 md:flex-row">
           <img
             className="self-center shrink-0 w-24 h-24 border rounded-full md:justify-self-start bg-gray-500 border-gray-300 dark:border-gray-700"
-            src="https://picsum.photos/seed/mamba1/75/75"
+            src={image}
             alt=""
           />
           <div className="flex flex-col">

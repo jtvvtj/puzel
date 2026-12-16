@@ -34,6 +34,16 @@
       "type": "text",
       "label": "Descripción",
       "default": "Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90's, slow-carb etsy tumeric. Cray pug you probably haven't heard of them hexagon kickstarter craft beer pork chic."
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Holden Caulfield"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "UI DEVELOPER"
     }
   },
   "defaultProps": {},

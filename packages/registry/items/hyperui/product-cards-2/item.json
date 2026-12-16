@@ -28,6 +28,21 @@
       "type": "text",
       "label": "Título",
       "default": "Limited Edition Sports Trainer"
+    },
+    "label": {
+      "type": "text",
+      "label": "Etiqueta",
+      "default": "6 Colors"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$189.99"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace",
+      "default": "#"
     }
   },
   "defaultProps": {},

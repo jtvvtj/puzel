@@ -34,6 +34,11 @@
       "type": "text",
       "label": "Descripción",
       "default": "Raclette knausgaard hella meggs normcore williamsburg enamel pin sartorial venmo tbh hot chicken gentrify portland."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://dummyimage.com/1200x500"
     }
   },
   "defaultProps": {},

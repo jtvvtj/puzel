@@ -3,17 +3,21 @@ export interface Cards2Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Cards2({ title = "Lorem, ipsum dolor.", description = "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magni reiciendis sequi ipsam incidunt.", className }: Cards2Props) {
+export function Cards2({ title = "Lorem, ipsum dolor.", description = "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Magni reiciendis sequi ipsam incidunt.", image = "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&q=80&w=1160", href = "#", className }: Cards2Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="block">
+      <a href={href} className="block">
         <img
           alt=""
-          src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?auto=format&fit=crop&q=80&w=1160"
+          src={image}
           className="h-64 w-full object-cover sm:h-80 lg:h-96"
         />
         <h3 className="mt-4 text-lg font-bold text-gray-900 sm:text-xl">{title}</h3>

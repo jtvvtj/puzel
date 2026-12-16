@@ -1,11 +1,17 @@
 export interface Testimonials1Props {
   /** Texto */
   text?: string
+  /** Avatar (URL) */
+  avatar?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Testimonials1({ text = "We moved our entire onboarding flow over in an afternoon. Support tickets about “how do I find X” dropped by half in the first week.", className }: Testimonials1Props) {
+export function Testimonials1({ text = "We moved our entire onboarding flow over in an afternoon. Support tickets about “how do I find X” dropped by half in the first week.", avatar = "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=200", author = "Dana Whitfield", role = "Head of Support, Loopline", className }: Testimonials1Props) {
   return (
     <div className={className ? "w-full " + className : "w-full"}>
       <figure className="mx-auto max-w-2xl text-center">
@@ -24,12 +30,12 @@ export function Testimonials1({ text = "We moved our entire onboarding flow over
         <figcaption className="mt-6 flex items-center justify-center gap-3">
           <img
             alt=""
-            src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=200"
+            src={avatar}
             className="size-10 rounded-full object-cover"
           />
           <div className="text-left ltr:text-left rtl:text-right">
-            <p className="text-sm font-medium text-gray-900">Dana Whitfield</p>
-            <p className="text-sm text-gray-500">Head of Support, Loopline</p>
+            <p className="text-sm font-medium text-gray-900">{author}</p>
+            <p className="text-sm text-gray-500">{role}</p>
           </div>
         </figcaption>
       </figure>

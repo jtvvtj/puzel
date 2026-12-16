@@ -27,6 +27,11 @@
       "type": "text",
       "label": "Texto",
       "default": "CEO of Company Co."
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba104/100/100"
     }
   },
   "defaultProps": {},

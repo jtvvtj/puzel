@@ -3,11 +3,15 @@ export interface Article2Props {
   title?: string
   /** Texto del botón */
   buttonText?: string
+  /** Avatar (URL) */
+  avatar?: string
+  /** Tiempo de lectura */
+  readTime?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Article2({ title = "Suspendisse ut magna et ipsum sodales accumsan.", buttonText = "#MambaUI", className }: Article2Props) {
+export function Article2({ title = "Suspendisse ut magna et ipsum sodales accumsan.", buttonText = "#MambaUI", avatar = "https://picsum.photos/seed/mamba2/75/75", readTime = "4 min read • 1,570 views", className }: Article2Props) {
   return (
     <div className={className ? "max-w-2xl px-6 py-16 mx-auto space-y-12 " + className : "max-w-2xl px-6 py-16 mx-auto space-y-12"}>
       <article className="space-y-8 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50">
@@ -17,12 +21,12 @@ export function Article2({ title = "Suspendisse ut magna et ipsum sodales accums
             <div className="flex items-center md:space-x-2">
               <img
                 className="w-4 h-4 border rounded-full bg-gray-500 border-gray-300 dark:border-gray-700"
-                src="https://picsum.photos/seed/mamba2/75/75"
+                src={avatar}
                 alt=""
               />
               <p className="text-sm">Leroy Jenkins • July 19th, 2021</p>
             </div>
-            <p className="shrink-0 mt-3 text-sm md:mt-0">4 min read • 1,570 views</p>
+            <p className="shrink-0 mt-3 text-sm md:mt-0">{readTime}</p>
           </div>
         </div>
         <div className="text-gray-800 dark:text-gray-100">

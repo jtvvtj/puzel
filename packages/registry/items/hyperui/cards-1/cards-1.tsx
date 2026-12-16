@@ -3,32 +3,42 @@ export interface Cards1Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Avatar (URL) */
+  avatar?: string
+  /** Fecha */
+  date?: string
+  /** Autor */
+  author?: string
+  /** Cargo */
+  role?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Cards1({ title = "How I built my first website with Nuxt, Tailwind CSS and Vercel", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque.", className }: Cards1Props) {
+export function Cards1({ title = "How I built my first website with Nuxt, Tailwind CSS and Vercel", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque.", avatar = "https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=1160", date = "31/06/2025", author = "By John Doe", role = "Published on", href = "#", className }: Cards1Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="block rounded-md border border-gray-300 p-4 shadow-sm sm:p-6">
+      <a href={href} className="block rounded-md border border-gray-300 p-4 shadow-sm sm:p-6">
         <div className="sm:flex sm:justify-between sm:gap-4 lg:gap-6">
           <div className="sm:order-last sm:shrink-0">
             <img
               alt=""
-              src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=1160"
+              src={avatar}
               className="size-16 rounded-full object-cover sm:size-18"
             />
           </div>
           <div className="mt-4 sm:mt-0">
             <h3 className="text-lg font-medium text-pretty text-gray-900">{title}</h3>
-            <p className="mt-1 text-sm text-gray-700">By John Doe</p>
+            <p className="mt-1 text-sm text-gray-700">{author}</p>
             <p className="mt-4 line-clamp-2 text-sm text-pretty text-gray-700">{description}</p>
           </div>
         </div>
         <dl className="mt-6 flex gap-4 lg:gap-6">
           <div className="flex items-center gap-2">
             <dt className="text-gray-700">
-              <span className="sr-only">Published on</span>
+              <span className="sr-only">{role}</span>
               {" "}
               <svg
                 aria-hidden="true"
@@ -46,7 +56,7 @@ export function Cards1({ title = "How I built my first website with Nuxt, Tailwi
                 />
               </svg>
             </dt>
-            <dd className="text-xs text-gray-700">31/06/2025</dd>
+            <dd className="text-xs text-gray-700">{date}</dd>
           </div>
           <div className="flex items-center gap-2">
             <dt className="text-gray-700">

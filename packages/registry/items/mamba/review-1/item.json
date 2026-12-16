@@ -28,6 +28,21 @@
       "type": "text",
       "label": "Descripción",
       "default": "Vivamus sit amet turpis leo. Praesent varius eleifend elit, eu dictum lectus consequat vitae. Etiam ut dolor id justo fringilla finibus."
+    },
+    "avatar": {
+      "type": "text",
+      "label": "Avatar (URL)",
+      "default": "https://picsum.photos/seed/mamba70/100/100"
+    },
+    "author": {
+      "type": "text",
+      "label": "Autor",
+      "default": "Leroy Jenkins"
+    },
+    "role": {
+      "type": "text",
+      "label": "Cargo",
+      "default": "2 days ago"
     }
   },
   "defaultProps": {},

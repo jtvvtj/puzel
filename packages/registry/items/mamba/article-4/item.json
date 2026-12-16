@@ -27,6 +27,11 @@
       "type": "text",
       "label": "Texto",
       "default": "The Best Activewear from the Nordstrom Anniversary Sale"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba3/480/360"
     }
   },
   "defaultProps": {},

@@ -3,17 +3,19 @@ export interface Blog2Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Imagen (URL) */
+  image?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Blog2({ title = "Lorem, ipsum dolor sit amet consectetur adipisicing.", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, a!", className }: Blog2Props) {
+export function Blog2({ title = "Lorem, ipsum dolor sit amet consectetur adipisicing.", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, a!", image = "https://picsum.photos/seed/mamba13/640/480", className }: Blog2Props) {
   return (
     <div className={className ? "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50 " + className : "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-50"}>
       <div className="container grid grid-cols-12 mx-auto">
         <div
           className="flex flex-col justify-center col-span-12 align-middle bg-gray-700 bg-no-repeat bg-cover lg:col-span-6 lg:h-auto"
-          style={{ backgroundImage: "url('https://picsum.photos/seed/mamba13/640/480')", backgroundPosition: "center center", backgroundBlendMode: "multiply", backgroundSize: "cover" }}
+          style={{ backgroundImage: `url('${image}')`, backgroundPosition: "center center", backgroundBlendMode: "multiply", backgroundSize: "cover" }}
         >
           <div className="flex flex-col items-center p-8 py-12 text-center text-custom-light">
             <span>12 June</span>

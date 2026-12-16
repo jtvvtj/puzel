@@ -28,6 +28,11 @@
       "type": "text",
       "label": "Título",
       "default": "Leroy Jenkins"
+    },
+    "image": {
+      "type": "text",
+      "label": "Imagen (URL)",
+      "default": "https://picsum.photos/seed/mamba68/150/150"
     }
   },
   "defaultProps": {},

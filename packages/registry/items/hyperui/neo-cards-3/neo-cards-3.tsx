@@ -3,18 +3,22 @@ export interface NeoCards3Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Fecha */
+  date?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function NeoCards3({ title = "How I built my first website with Nuxt, Tailwind CSS and Vercel", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque.", className }: NeoCards3Props) {
+export function NeoCards3({ title = "How I built my first website with Nuxt, Tailwind CSS and Vercel", description = "Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa maiores deleniti consectetur nobis et eaque.", date = "April 1, 2025", href = "#", className }: NeoCards3Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
       <div className="group/card relative">
         <span className="absolute inset-0 border-2 border-dashed border-black bg-white dark:border-white dark:bg-gray-900" />
         {" "}
         <a
-          href="#"
+          href={href}
           className="group/link relative flex h-72 flex-col justify-end border-2 border-black bg-white p-4 text-black group-hover/card:-translate-2 after:absolute hover:bg-yellow-200 focus:ring-2 focus:ring-yellow-300 focus:outline-hidden sm:p-6 dark:border-white dark:bg-gray-900 dark:text-white dark:hover:bg-yellow-700 dark:focus:ring-yellow-600"
         >
           <span className="inline-flex items-center gap-1.5">
@@ -33,7 +37,7 @@ export function NeoCards3({ title = "How I built my first website with Nuxt, Tai
             </svg>
             {" "}
             <time dateTime="2025-04-01" className="text-xs/none font-semibold uppercase">
-              April 1, 2025
+              {date}
             </time>
           </span>
           <h3 className="mt-1 text-xl font-semibold">{title}</h3>

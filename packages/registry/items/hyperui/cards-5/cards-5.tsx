@@ -1,24 +1,30 @@
 export interface Cards5Props {
   /** Texto */
   text?: string
+  /** Imagen (URL) */
+  image?: string
+  /** Precio */
+  price?: string
+  /** Enlace */
+  href?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Cards5({ text = "123 Wallaby Avenue, Park Road", className }: Cards5Props) {
+export function Cards5({ text = "123 Wallaby Avenue, Park Road", image = "https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&q=80&w=1160", price = "$240,000", href = "#", className }: Cards5Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
-      <a href="#" className="block rounded-lg p-4 shadow-xs shadow-indigo-100">
+      <a href={href} className="block rounded-lg p-4 shadow-xs shadow-indigo-100">
         <img
           alt=""
-          src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&q=80&w=1160"
+          src={image}
           className="h-56 w-full rounded-md object-cover"
         />
         <div className="mt-2">
           <dl>
             <div>
               <dt className="sr-only">Price</dt>
-              <dd className="text-sm text-gray-500">$240,000</dd>
+              <dd className="text-sm text-gray-500">{price}</dd>
             </div>
             <div><dt className="sr-only">Address</dt><dd className="font-medium">{text}</dd></div>
           </dl>

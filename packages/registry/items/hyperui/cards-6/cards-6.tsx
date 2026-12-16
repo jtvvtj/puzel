@@ -3,18 +3,20 @@ export interface Cards6Props {
   title?: string
   /** Descripción */
   description?: string
+  /** Avatar (URL) */
+  avatar?: string
   /** Clase CSS */
   className?: string
 }
 
-export function Cards6({ title = "Claire Mac", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime consequuntur deleniti, unde ab ut in!", className }: Cards6Props) {
+export function Cards6({ title = "Claire Mac", description = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime consequuntur deleniti, unde ab ut in!", avatar = "https://images.unsplash.com/photo-1614644147724-2d4785d69962?auto=format&fit=crop&q=80&w=1160", className }: Cards6Props) {
   return (
     <div className={className ? "mx-auto max-w-md w-full " + className : "mx-auto max-w-md w-full"}>
       <article className="rounded-xl border border-gray-700 bg-gray-800 p-4">
         <div className="flex items-center gap-4">
           <img
             alt=""
-            src="https://images.unsplash.com/photo-1614644147724-2d4785d69962?auto=format&fit=crop&q=80&w=1160"
+            src={avatar}
             className="size-16 rounded-full object-cover"
           />
           <div>
