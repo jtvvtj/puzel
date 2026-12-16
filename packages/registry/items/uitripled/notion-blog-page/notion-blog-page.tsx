@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { BookOpen, ChevronDown, Clock, Quote } from "lucide-react";
 import { useState } from "react";
 
-const toggleSections = [
+const defaultToggleSections = [
   {
     title: "Morning focus ritual",
     summary: "Anchor your attention before anything else.",
@@ -59,7 +59,7 @@ const cadence = [
   { label: "Friday", detail: "Edit, ship, reflect" },
 ];
 
-export function NotionBlogPage() {
+export function NotionBlogPage({ toggleSections = defaultToggleSections }: { toggleSections?: Array<(typeof defaultToggleSections)[number]> } = {}) {
   const [openToggle, setOpenToggle] = useState<number | null>(0);
 
   const handleToggle = (index: number) => {

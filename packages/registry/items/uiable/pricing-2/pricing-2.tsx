@@ -4,7 +4,7 @@ import { Button } from "@reg/shadcn/button/button"
 // assets
 import { ChevronRight } from "lucide-react"
 
-const plans = [
+const defaultPlans = [
   {
     recommended: false,
     title: "Starter",
@@ -98,6 +98,7 @@ const themes = {
 
 // types
 interface Pricing2Props {
+  plans?: Array<(typeof defaultPlans)[number]>
   /** "light" = sky accent on the page background, "dark" = purple accent on slate-900 */
   theme?: "light" | "dark"
   /** Show the Start Free Trial / Compare Plans buttons */
@@ -107,7 +108,7 @@ interface Pricing2Props {
 //  ------------------------------ | PRICING 2 | ------------------------------  //
 
 export default function Pricing2({
-  theme = "light",
+  plans = defaultPlans, theme = "light",
   showActions = true,
 }: Pricing2Props) {
   const t = themes[theme]

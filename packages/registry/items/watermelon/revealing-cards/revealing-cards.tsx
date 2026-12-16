@@ -12,7 +12,7 @@ type CardData = {
   accentColor: string;
 };
 
-const INITIAL_CARDS: CardData[] = [
+const defaultInitialCards: CardData[] = [
   {
     id: 1,
     z: 4,
@@ -67,8 +67,8 @@ function Card({ children, updatePosition }: CardProps) {
   );
 }
 
-export default function SwipeableStackCards() {
-  const [cards, setCards] = useState<CardData[]>(INITIAL_CARDS);
+export default function SwipeableStackCards({ initialCards = defaultInitialCards }: { initialCards?: CardData[] } = {}) {
+  const [cards, setCards] = useState<CardData[]>(initialCards);
 
   const updatePosition = (id: number) => {
     setCards((prev) => {

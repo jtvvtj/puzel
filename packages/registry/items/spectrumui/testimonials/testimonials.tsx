@@ -13,7 +13,7 @@ const mainTestimonial = {
   videoUrl: '/placeholder-video.mp4',
 };
 
-const testimonials = [
+const defaultTestimonials = [
   {
     id: 1,
     quote: 'With Spectrum UI, we built a clean dashboard in just a few hours.',
@@ -51,7 +51,7 @@ const testimonials = [
   },
 ];
 
-export default function Testimonial() {
+export default function Testimonial({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   const cardWidth = 320;
   const gap = 24;
   const totalWidth = testimonials.length * (cardWidth + gap);

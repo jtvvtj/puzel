@@ -4,7 +4,7 @@ import { Card } from "@reg/shadcn/card/card";
 import { motion } from "motion/react";
 import { Quote, Star } from "lucide-react";
 
-const testimonials = [
+const defaultTestimonials = [
   {
     name: "Sarah Johnson",
     role: "CEO at TechStart",
@@ -52,7 +52,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-export function TestimonialsBlock() {
+export function TestimonialsBlock({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   return (
     <section className="w-full">
       <div className="mx-auto">

@@ -5,7 +5,7 @@ import {
   ContainerScrollRotatedCards,
 } from '@reg/systaliko-ui/cards-stack-rotated/cards-stack-rotated';
 
-const RECOGNITIONS = [
+const defaultRecognitions = [
   {
     id: 'recognition-1',
     icon: '🏆',
@@ -40,7 +40,7 @@ const RECOGNITIONS = [
   },
 ];
 
-export function CardsStackRotatedRecognitionsDemo() {
+export function CardsStackRotatedRecognitionsDemo({ recognitions = defaultRecognitions }: { recognitions?: Array<(typeof defaultRecognitions)[number]> } = {}) {
   return (
     <section className="px-8 py-12">
       <div>
@@ -53,9 +53,9 @@ export function CardsStackRotatedRecognitionsDemo() {
       <ContainerScrollRotatedCards className="container h-[300vh] ">
         <div className="sticky left-0 top-0 h-svh w-full py-12">
           <CardsContainer className="mx-auto size-full h-72 w-[440px]">
-            {RECOGNITIONS.map((recognition, index) => (
+            {recognitions.map((recognition, index) => (
               <CardTransformed
-                arrayLength={RECOGNITIONS.length}
+                arrayLength={recognitions.length}
                 key={recognition.id}
                 index={index + 1}
               >

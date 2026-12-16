@@ -42,7 +42,7 @@ type TeamMember = {
   social: { twitter?: string; linkedin?: string; github?: string; email?: string };
 };
 
-const teamMembers: TeamMember[] = [
+const defaultTeamMembers: TeamMember[] = [
   {
     name: "Sarah Johnson",
     role: "CEO & Founder",
@@ -197,7 +197,7 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT } },
 };
 
-export function TeamSectionBlock() {
+export function TeamSectionBlock({ teamMembers = defaultTeamMembers }: { teamMembers?: TeamMember[] } = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   const reveal = shouldReduceMotion

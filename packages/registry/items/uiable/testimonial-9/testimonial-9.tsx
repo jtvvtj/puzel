@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@reg/shadcn/avatar/avatar"
 // third-party
 import { motion, type Variants } from "motion/react"
 
-const testimonials = [
+const defaultTestimonials = [
   {
     name: "Sarah Connor",
     avatar: "https://cdn.uiable.com/block/profile-1.png",
@@ -103,7 +103,7 @@ const itemVariants: Variants = {
   },
 }
 
-export default function Testimonial9() {
+export default function Testimonial9({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   return (
     <section className="bg-slate-100 pb-24 sm:pb-32 dark:bg-slate-900">
       <div className="bg-amber-500 py-24 sm:py-32">

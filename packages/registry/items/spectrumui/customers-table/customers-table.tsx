@@ -16,7 +16,7 @@ interface Customer {
   since: string;
 }
 
-const CUSTOMERS: Customer[] = [
+const defaultCustomers: Customer[] = [
   {
     id: 'c1',
     company: 'Driftlab',
@@ -172,14 +172,14 @@ const columns: DataTableColumn<Customer>[] = [
 ];
 
 export function CustomersTable({
-  variant = 'Comfortable',
-}: {
+  customers = defaultCustomers, variant = 'Comfortable',
+}: { customers?: Customer[];
   variant?: 'Comfortable' | 'Compact';
 }) {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <DataTable
-        data={CUSTOMERS}
+        data={customers}
         columns={columns}
         rowId={(row) => row.id}
         rowLabel={(row) => row.company}

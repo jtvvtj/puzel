@@ -6,7 +6,7 @@ import { Card } from "@reg/shadcn/card/card";
 import { motion } from "motion/react";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 
-const blogPosts = [
+const defaultBlogPosts = [
   {
     title: "Building Scalable React Applications",
     excerpt:
@@ -52,7 +52,7 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-export function BlogBlock() {
+export function BlogBlock({ blogPosts = defaultBlogPosts }: { blogPosts?: Array<(typeof defaultBlogPosts)[number]> } = {}) {
   return (
     <section className="bg-background px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">

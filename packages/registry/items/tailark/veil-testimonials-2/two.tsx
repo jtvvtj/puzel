@@ -1,7 +1,7 @@
 import Image from './next-image'
 import { Card } from '@reg/tailark/veil-card/card'
 
-const testimonials = [
+const defaultTestimonials = [
     {
         avatar: 'https://avatars.githubusercontent.com/u/47919550?v=4',
         name: 'Meschac Irung',
@@ -28,7 +28,7 @@ const testimonials = [
     },
 ]
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
     return (
         <section className="bg-background @container py-24">
             <div className="mx-auto max-w-2xl px-6">

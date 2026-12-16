@@ -1,7 +1,7 @@
 import { Card } from '@reg/systaliko-ui/card/card';
 import { CardSticky, CardsStackContainer } from '@reg/systaliko-ui/cards-stack/cards-stack';
 
-const ACHIEVEMENTS = [
+const defaultAchievements = [
   {
     id: 'achivement-1',
     title: '4',
@@ -28,10 +28,10 @@ const ACHIEVEMENTS = [
   },
 ];
 
-export function CardsStackAchievementsDemo() {
+export function CardsStackAchievementsDemo({ achievements = defaultAchievements }: { achievements?: Array<(typeof defaultAchievements)[number]> } = {}) {
   return (
     <CardsStackContainer className="min-h-[400vh] place-items-center space-y-8 p-12 text-center ">
-      {ACHIEVEMENTS.map((achievement, index) => (
+      {achievements.map((achievement, index) => (
         <CardSticky
           key={achievement.id}
           incrementY={20}

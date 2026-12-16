@@ -1,6 +1,6 @@
 import Image from './next-image'
 
-const members = [
+const defaultMembers = [
     {
         avatar: 'https://avatars.githubusercontent.com/u/47919550?v=4',
         name: 'Meschac Irung',
@@ -15,7 +15,7 @@ const members = [
     },
 ]
 
-export default function Team() {
+export default function Team({ members = defaultMembers }: { members?: Array<(typeof defaultMembers)[number]> } = {}) {
     return (
         <section className="bg-background @container py-24">
             <div className="mx-auto max-w-2xl px-6">

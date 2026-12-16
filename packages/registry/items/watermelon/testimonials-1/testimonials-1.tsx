@@ -8,7 +8,7 @@ import {
 } from "@reg/shadcn/carousel/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";
 
-const testimonials = [
+const defaultTestimonials = [
   {
     id: 1,
     heading: '"Ship faster without chaos"',
@@ -99,7 +99,7 @@ const testimonials = [
   },
 ];
 
-export default function Testimonials1() {
+export default function Testimonials1({ testimonials = defaultTestimonials }: { testimonials?: Array<(typeof defaultTestimonials)[number]> } = {}) {
   return (
     <section className="bg-background w-full py-16 h-full items-center justify-center">
       <div className="container mx-auto px-4 md:px-6 my-auto">

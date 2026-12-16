@@ -8,7 +8,7 @@ import { Card } from "@reg/shadcn/card/card";
 import { Check, Zap } from "lucide-react";
 import { Github } from "./brand-icons";
 
-const updates = [
+const defaultUpdates = [
   {
     title: "Focus view for shipping squads",
     description:
@@ -35,7 +35,7 @@ const badges: Record<string, string> = {
   preview: "bg-amber-400/10 text-amber-400 border-amber-400/40",
 };
 
-export function GlassmorphismProductUpdateBlock() {
+export function GlassmorphismProductUpdateBlock({ updates = defaultUpdates }: { updates?: Array<(typeof defaultUpdates)[number]> } = {}) {
   return (
     <section className="relative overflow-hidden px-6 py-24 lg:py-32">
       <div className="absolute inset-0 -z-10">

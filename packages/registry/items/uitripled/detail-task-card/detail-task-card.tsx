@@ -43,7 +43,7 @@ type TeamMember = {
   accent: string;
 };
 
-const allMembers: TeamMember[] = [
+const defaultAllMembers: TeamMember[] = [
   {
     id: "sophia",
     name: "Sophia Williams",
@@ -112,7 +112,7 @@ const defaultDescription =
   "The goal is to update the current design system with the latest components and styles. This includes reviewing existing elements, identifying areas for improvement, and implementing changes to ensure consistency and usability across all platforms.";
 const maxDescriptionLength = 200;
 
-export function DetailTaskCard() {
+export function DetailTaskCard({ allMembers = defaultAllMembers }: { allMembers?: TeamMember[] } = {}) {
   const [title, setTitle] = useState("Edit Design System");
   const [priority, setPriority] = useState<Priority>("high");
   const [assignees, setAssignees] = useState<TeamMember[]>(

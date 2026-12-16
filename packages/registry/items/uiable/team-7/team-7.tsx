@@ -117,7 +117,7 @@ const socialIcons = [
     ),
   },
 ]
-const users = [
+const defaultUsers = [
   {
     name: "Sarah Connor",
     avatar: "https://cdn.uiable.com/block/profile-1.png",
@@ -202,12 +202,13 @@ const users = [
 
 // types
 interface Team7Props {
+  users?: Array<(typeof defaultUsers)[number]>
   variant?: "static" | "hover-reveal"
 }
 
 //  ------------------------------ | TEAM 7 | ------------------------------  //
 
-export default function Team7({ variant = "static" }: Team7Props) {
+export default function Team7({ users = defaultUsers, variant = "static" }: Team7Props) {
   const isReveal = variant === "hover-reveal"
 
   return (

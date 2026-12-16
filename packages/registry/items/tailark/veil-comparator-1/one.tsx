@@ -3,7 +3,7 @@ import { Button } from '@reg/tailark/veil-button/button'
 import { Card } from '@reg/tailark/veil-card/card'
 import { Check, Minus } from 'lucide-react'
 
-const plans = [
+const defaultPlans = [
     {
         name: 'Basic',
         price: '$9',
@@ -36,7 +36,7 @@ const features = [
     { name: 'Audit Logs', basic: false, pro: false, team: true },
 ]
 
-export default function Comparator() {
+export default function Comparator({ plans = defaultPlans }: { plans?: Array<(typeof defaultPlans)[number]> } = {}) {
     return (
         <section className="bg-background @container py-24">
             <div className="mx-auto max-w-3xl px-6">

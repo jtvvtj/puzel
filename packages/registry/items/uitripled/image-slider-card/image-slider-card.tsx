@@ -16,7 +16,7 @@ interface Slide {
   description: string;
 }
 
-const slides: Slide[] = [
+const defaultSlides: Slide[] = [
   {
     id: 1,
     image:
@@ -40,7 +40,7 @@ const slides: Slide[] = [
   },
 ];
 
-export function ImageSliderCard() {
+export function ImageSliderCard({ slides = defaultSlides }: { slides?: Slide[] } = {}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
 

@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { TimelineAnimation } from './timeline-animation'
 
-const items = [
+const defaultItems = [
   {
     id: '1',
     url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=880&auto=format&fit=crop',
@@ -38,7 +38,7 @@ const items = [
   },
 ]
 
-export function TeamClipPath() {
+export function TeamClipPath({ items = defaultItems }: { items?: Array<(typeof defaultItems)[number]> } = {}) {
   const timelineRef = React.useRef<HTMLDivElement>(null)
   const [hoveredId, setHoveredId] = useState(null)
 

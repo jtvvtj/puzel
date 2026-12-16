@@ -2,7 +2,7 @@ import Link from './next-link'
 import Image from './next-image'
 import { Button } from '@reg/tailark/dusk-button/button'
 
-const members = [
+const defaultMembers = [
     {
         name: 'Marcus Chen',
         role: 'Head of Product',
@@ -45,7 +45,7 @@ const members = [
     },
 ]
 
-export default function TeamSection() {
+export default function TeamSection({ members = defaultMembers }: { members?: Array<(typeof defaultMembers)[number]> } = {}) {
     return (
         <section className="py-16 md:py-20">
             <div className="mx-auto max-w-7xl px-6">

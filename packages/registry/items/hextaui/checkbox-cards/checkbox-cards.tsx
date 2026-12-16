@@ -1,11 +1,11 @@
 import { Checkbox, CheckboxGroup } from "@reg/hextaui/checkbox/checkbox"
 
-const addOns = [
+const defaultAddOns = [
   { value: "analytics", title: "Analytics", text: "Dashboards and exports." },
   { value: "backups", title: "Backups", text: "Daily snapshots, 30 days." },
 ]
 
-export function CheckboxCards() {
+export function CheckboxCards({ addOns = defaultAddOns }: { addOns?: Array<(typeof defaultAddOns)[number]> } = {}) {
   return (
     <CheckboxGroup
       aria-label="Add-ons"
