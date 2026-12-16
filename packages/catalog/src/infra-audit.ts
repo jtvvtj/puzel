@@ -80,7 +80,7 @@ async function main() {
     '## Resumen',
     '',
     `- Apps del catálogo: ${rows.length}. Con hosting detectado y web/servidor: **${apps.length}**, en **${groups.size} arquetipos**.`,
-    `- Fundidas con un grupo parecido (mismo hosting y familia): ${fused}. Sin arquetipo (grupos de menos de 3 sin dónde fundirse): ${groups.sueltas?.length ?? 0}.`,
+    `- Fundidas con un grupo parecido (mismo hosting y familia): ${fused}. Sin arquetipo: ${groups.sueltas?.length ?? 0} (toda app con infra real entra en alguno; un hosting sin grupos grandes forma el suyo).`,
     `- Con hosting pero que no son web ni servidor (CLI, escritorio, móvil), fuera de los arquetipos: ${noWeb}. Siguen en el catálogo.`,
     `- Repos solo de infraestructura (charts de Helm, providers de Terraform, GitOps, recetas de compose), fuera de los arquetipos: ${deployOnly}.`,
     '- Ninguna app se borra del catálogo: las reglas solo deciden qué cuenta como infraestructura de la app.',

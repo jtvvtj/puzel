@@ -116,6 +116,10 @@ describe('ruido de infra (casos reales)', () => {
     ]
     const g = cluster(apps)
     for (const [k, members] of g) for (const m of members) expect(k.split('|')[0]).toBe(m.host)
-    expect(g.sueltas!.map((a) => a.id).sort()).toEqual(['x__150', 'x__151', 'x__50', 'x__51'])
+    // ninguna app con infra real queda afuera: Go con MongoDB entra al grupo de VPS + MongoDB (mismo hosting),
+    // y las de Google Cloud, sin grupo de su hosting, forman el suyo aunque sean 2
+    expect(g.sueltas).toEqual([])
+    expect(g.get('vps|node-api|svc:mongodb')!.map((a) => a.id)).toEqual(expect.arrayContaining(['x__150', 'x__151']))
+    expect(g.get('gcp|js-ssr|')!.length).toBe(2)
   })
 })

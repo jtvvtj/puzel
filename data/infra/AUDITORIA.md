@@ -4,8 +4,8 @@ Generada el 2026-12-16 con `pnpm --filter @tgh/catalog exec tsx src/infra-audit.
 
 ## Resumen
 
-- Apps del catálogo: 11605. Con hosting detectado y web/servidor: **3335**, en **131 arquetipos**.
-- Fundidas con un grupo parecido (mismo hosting y familia): 767. Sin arquetipo (grupos de menos de 3 sin dónde fundirse): 137.
+- Apps del catálogo: 11605. Con hosting detectado y web/servidor: **3335**, en **143 arquetipos**.
+- Fundidas con un grupo parecido (mismo hosting y familia): 916. Sin arquetipo: 0 (toda app con infra real entra en alguno; un hosting sin grupos grandes forma el suyo).
 - Con hosting pero que no son web ni servidor (CLI, escritorio, móvil), fuera de los arquetipos: 117. Siguen en el catálogo.
 - Repos solo de infraestructura (charts de Helm, providers de Terraform, GitOps, recetas de compose), fuera de los arquetipos: 41.
 - Ninguna app se borra del catálogo: las reglas solo deciden qué cuenta como infraestructura de la app.
@@ -23,8 +23,8 @@ Generada el 2026-12-16 con `pnpm --filter @tgh/catalog exec tsx src/infra-audit.
 
 ## Antes y después
 
-- Arquetipos: 123 → 131.
-- Apps agrupadas: 3618 → 3198 (420 salieron de los arquetipos; 415 cambiaron de arquetipo).
+- Arquetipos: 123 → 143.
+- Apps agrupadas: 3618 → 3335 (283 salieron de los arquetipos; 427 cambiaron de arquetipo).
 
 ## Casos revisados a mano
 
@@ -56,9 +56,9 @@ Generada el 2026-12-16 con `pnpm --filter @tgh/catalog exec tsx src/infra-audit.
 | ruixenui/ruixen.com | vps|nextjs|svc:worker | host:vps ← archivos de docker en la raíz; svc:worker ← docker-compose.yml: 2 servicios propios; svc:observability ← dependencia posthog-js |
 | sharu725/online-cv | vps|node-api| | host:vps ← archivos de docker en la raíz |
 | ulsklyc/yuvomi | vps|node-api| | host:vps ← archivos de docker en la raíz; svc:cron ← dependencia node-cron; svc:email ← dependencia nodemailer |
-| Teycir/Timeseal | cloudflare|nextjs| | host:cloudflare ← archivos de cloudflare en la raíz; cf:d1 ← wrangler.jsonc: d1_databases; cf:static ← wrangler.jsonc: estáticos |
+| Teycir/Timeseal | cloudflare|node-api|cf:d1 | host:cloudflare ← archivos de cloudflare en la raíz; cf:d1 ← wrangler.jsonc: d1_databases; cf:static ← wrangler.jsonc: estáticos |
 | passwordcockpit/passwordcockpit | vps|otro|svc:mysql | host:vps ← archivos de docker en la raíz; svc:mysql ← docker-compose.yml: imagen mariadb:10 |
-| hoangtien2k3/shopapp-backend | vps|jvm| | host:vps ← Dockerfile en la raíz (el compose solo levanta dependencias); svc:mysql ← docker-compose.yml: imagen mysql:${mysql_tag}; svc:redis ← docker-compose.yml: imagen redis:${redis_tag} |
+| hoangtien2k3/shopapp-backend | vps|node-api|svc:mysql+svc:redis | host:vps ← Dockerfile en la raíz (el compose solo levanta dependencias); svc:mysql ← docker-compose.yml: imagen mysql:${mysql_tag}; svc:redis ← docker-compose.yml: imagen redis:${redis_tag} |
 | saisilinus/node-express-mongoose-typescript-boilerplate | vps|node-api|svc:mongodb | host:vps ← archivos de docker en la raíz; svc:email ← .env.example: SMTP_HOST; svc:mongodb ← docker-compose.yml: imagen mongo:4.2.1-bionic |
 | xinity-ai/xinity-ai | vps|node-api|svc:postgres+svc:redis+svc:s3 | host:vps ← archivos de docker en la raíz; svc:redis ← compose.yaml: imagen redis:7-alpine; svc:postgres ← compose.yaml: imagen postgres:17.4-alpine; svc:s3 ← compose.yaml: imagen chrislusf/seaweedfs:3.75 |
 | convex/convex-saas | netlify|js-static| | host:netlify ← archivos de netlify en la raíz; svc:auth ← dependencia @auth/core; svc:email ← dependencia resend; svc:payments ← dependencia stripe |
