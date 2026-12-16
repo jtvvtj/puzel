@@ -196,7 +196,32 @@ const jaccard = (a: string[], b: string[]) => {
 }
 
 export function recommend(dir: string, data: InfraData, o: { limit?: number } = {}): { project: ProjectInfra; picks: InfraPick[]; probadas: { receta: Receta; calza: string[] }[] } {
-  const project = projectInfra(dir)
+  return recommendFor(projectInfra(dir), data, o)
+}
+
+/**
+ * Proyecto desde rasgos ya extraídos (sin leer una carpeta): para el benchmark, que oculta el hosting de cada app del
+ * catálogo y mira si la recomendación lo adivina. `server` = la app tiene backend propio (si no se sabe, se deduce
+ * de la familia).
+ */
+export function projectFromFeatures(features: string[], o: { server?: boolean } = {}): ProjectInfra {
+  const fw = features.find((f) => f.startsWith('fw:'))?.slice(3)
+  const family = (fw && FAMILY[fw]) || 'otro'
+  const svc = (s: string) => features.includes(`svc:${s}`)
+  const traits = new Set<string>()
+  const server = o.server ?? (family === 'nextjs' || family === 'node-api' || family === 'js-ssr')
+  if (server) traits.add('servidor')
+  if (['postgres', 'mysql', 'mongodb', 'sqlite', 'supabase'].some(svc)) traits.add('db')
+  if (features.includes('host:vps')) traits.add('docker')
+  if (svc('realtime')) traits.add('tiempo-real')
+  if (svc('s3')) traits.add('muchos-archivos')
+  if (fw) traits.add(fw === 'nextjs' ? 'nextjs' : fw)
+  if (!server && !traits.has('docker') && family === 'js-static') traits.add('estatica')
+  return { features, evidence: {}, sinUsar: {}, family, traits, envVars: {} }
+}
+
+/** Las opciones para un proyecto ya leído: arquetipos más parecidos, uno por hosting, con precio, MCP y consejos. */
+export function recommendFor(project: ProjectInfra, data: InfraData, o: { limit?: number } = {}): { project: ProjectInfra; picks: InfraPick[]; probadas: { receta: Receta; calza: string[] }[] } {
   const core = project.features.filter((f) => CORE.has(f))
   const hosts = project.features.filter((f) => f.startsWith('host:')).map((f) => f.slice(5))
   // arquetipos chicos (3–4 apps, de hostings poco usados) solo si el proyecto ya usa ese hosting
