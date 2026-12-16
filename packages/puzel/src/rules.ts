@@ -122,7 +122,9 @@ function scanFile(sf: SourceFile, at: (n: Node) => string) {
         // setState suelto en el cuerpo (no dentro de un if: «ajustar estado cuando cambia una prop» es un patrón válido)
         if (/^set[A-Z]\w*$/.test(callee) && T.isExpressionStatement(n.parent) && n.parent.parent === body) add('pura', `${at(n)} ${callee}() en el render`)
       }
-      if (T.isNewExpression(n) && n.expression.getText(sf) === 'Date' && !n.arguments?.length) add('pura', `${at(n)} new Date() en el render`)
+      // el año del copyright (new Date().getFullYear()) es estable: no cuenta
+      const yearOnly = T.isPropertyAccessExpression(n.parent) && n.parent.name.text === 'getFullYear'
+      if (T.isNewExpression(n) && n.expression.getText(sf) === 'Date' && !n.arguments?.length && !yearOnly) add('pura', `${at(n)} new Date() en el render`)
       if (T.isPropertyAccessExpression(n) && T.isIdentifier(n.expression) && /^(window|document|localStorage|sessionStorage|navigator)$/.test(n.expression.text) && !guarded(n) && !T.isTypeOfExpression(n.parent))
         add('pura', `${at(n)} ${n.expression.text}. en el render`)
       T.forEachChild(n, visit)

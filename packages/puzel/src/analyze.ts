@@ -353,12 +353,13 @@ function holeSuggestions(finder: Finder, query: string, kind: Kind | null, props
     const recibe = need.filter((p) => receives(h.piece, p))
     return { h, recibe, falta: need.filter((p) => !recibe.includes(p)) }
   })
-  scored.sort((a, b) => b.recibe.length - a.recibe.length || b.h.score - a.h.score)
+  scored.sort((a, b) => b.recibe.length - a.recibe.length || (a.h.piece.rules?.length ?? 0) - (b.h.piece.rules?.length ?? 0) || b.h.score - a.h.score)
   return scored.slice(0, 3).map((s) => ({ id: s.h.piece.id, recibe: s.recibe, falta: s.falta, loc: s.h.piece.loc }))
 }
 
 function bestPiece(finder: Finder, kind: Kind, fp: Fingerprint, minQuality = 70): string | null {
-  const hits = finder.find(kind.query, { categories: kind.categories, project: fp, limit: 8 }).filter((h) => h.piece.runtime === (fp.runtime ?? 'web') && h.piece.quality >= minQuality && !h.piece.fixed)
+  // la recomendada cumple todas las reglas de calidad (si no, no es una mejora)
+  const hits = finder.find(kind.query, { categories: kind.categories, project: fp, limit: 20 }).filter((h) => h.piece.runtime === (fp.runtime ?? 'web') && h.piece.quality >= minQuality && !h.piece.fixed && !h.piece.rules?.length)
   return hits[0]?.piece.id ?? null
 }
 
@@ -395,12 +396,16 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
     if (!/\.(tsx|jsx)$/.test(i.rel) || isPage(i.rel) || !i.exports.length) continue
     const kind = classify([basename(i.rel).replace(/\.\w+$/, ''), ...i.exports])
     const problemas = [...i.problemas]
+    const serious = problemas.length > 0 // accesibilidad
     // reglas de calidad de código (las de accesibilidad ya están arriba, una por línea)
-    for (const r of checkRules([{ path: i.rel, code: codeOf.get(i.rel)! }])) if (!r.ok && r.id !== 'accesible') problemas.push(`${RULE_LABEL[r.id]}: ${r.detalle[0]!.replace(`${i.rel}:`, 'línea ')}`)
+    const failed = checkRules([{ path: i.rel, code: codeOf.get(i.rel)! }]).filter((r) => !r.ok && r.id !== 'accesible')
+    for (const r of failed) problemas.push(`${RULE_LABEL[r.id]}: ${r.detalle[0]!.replace(`${i.rel}:`, 'línea ')}`)
     const errs = errorsBy.get(i.rel)
     if (errs) problemas.unshift(`${errs} error${errs > 1 ? 'es' : ''} de compilación`)
     // reemplazo solo para secciones (barra, tabla, carrusel…): una tarjeta o un botón propios se arreglan, no se cambian
-    const reemplazo = problemas.length && kind && !PRIMITIVE_IDS.has(kind.id) ? [bestPiece(finder, kind, fp)].filter((x): x is string => !!x) : []
+    // y solo por algo de peso (accesibilidad, compilación o 2+ reglas): por un detalle se arregla, no se cambia
+    const weighty = serious || !!errs || failed.length >= 2
+    const reemplazo = weighty && kind && !PRIMITIVE_IDS.has(kind.id) ? [bestPiece(finder, kind, fp)].filter((x): x is string => !!x) : []
     componentes.push({ archivo: i.rel, nombres: i.exports, kind, problemas, reemplazo })
   }
 
