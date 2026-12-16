@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { addPieces, regenerateCredits, type AddOptions, type AddResult } from './add'
 import { mergeRanuras, updateEstado, type Ranura } from './estado'
+import { analyze, formatAnalisis, type Analisis, type AnalyzeOptions } from './analyze'
 import { buildMap, type PuzzleMap } from './map'
 import { renderMap, type ViewOptions } from './map-view'
 import { formatInfra, loadInfraData, mcpSetup, recommend } from './infra'
@@ -159,6 +160,17 @@ export class Puzel {
 
   mapText(dir: string, o: Parameters<Puzel['map']>[1] & ViewOptions = {}) {
     return renderMap(this.map(dir, o), o)
+  }
+
+  /** Qué piezas componen un proyecto existente, sus huecos, las que tienen problemas y qué le falta. Solo recomienda. */
+  analyze(dir: string, o: AnalyzeOptions = {}): Analisis {
+    const d = resolve(dir)
+    if (!existsSync(d)) throw new Error(`No existe la carpeta ${d}.`)
+    return analyze(d, this.finder, this.libraries, o)
+  }
+
+  analyzeText(dir: string, o: AnalyzeOptions & { all?: boolean } = {}) {
+    return formatAnalisis(this.analyze(dir, o), o)
   }
 
   /** Dónde publicar la app: arquetipos del catálogo, precio con sus servicios reales y MCP de cada pieza. */

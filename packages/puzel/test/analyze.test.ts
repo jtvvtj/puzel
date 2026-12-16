@@ -1,0 +1,71 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { analyze, classify, formatAnalisis, readFile, words } from '../src/analyze'
+import { Puzel } from '../src/index'
+import { stripJsonComments } from '../src/scan'
+
+const project = (files: Record<string, string>) => {
+  const d = mkdtempSync(join(tmpdir(), 'puzel-analizar-'))
+  for (const [f, c] of Object.entries(files)) {
+    mkdirSync(dirname(join(d, f)), { recursive: true })
+    writeFileSync(join(d, f), c)
+  }
+  return d
+}
+
+describe('analizar', () => {
+  it('nombres a palabras y a piezas comunes (el archivo manda; la clave va al principio o al final)', () => {
+    expect(words('PreuCarousel')).toEqual(['preu', 'carousel'])
+    expect(classify(['preu-carousel', 'PreuCarousel'])?.id).toBe('carousel')
+    expect(classify(['header-dumur', 'HeaderDumur'])?.id).toBe('navbar')
+    expect(classify(['preu-card', 'PreuCard', 'PreuCardListSkeleton'])?.id).toBe('card')
+    expect(classify(['contact-form'])?.id).toBe('contact')
+    expect(classify(['ensayo-sesion', 'EnsayoSesion'])).toBeNull()
+    expect(classify(['table-of-contents'])).toBeNull()
+  })
+  it('accesibilidad básica sin falsos positivos en el fondo de un modal', () => {
+    const i = readFile(
+      'x.tsx',
+      `export function X() {
+        return <div>
+          <img src="a.png" />
+          <button><Icon /></button>
+          <button aria-label="Cerrar"><Icon /></button>
+          <a href="/ig"><Instagram className="h-4" /></a>
+          <a href="/">Inicio</a>
+          <div onClick={() => go()}>hola</div>
+          <div className="fixed inset-0 bg-black/50" onClick={() => close()} />
+          <div onClick={(e) => e.stopPropagation()}>contenido</div>
+        </div>
+      }`,
+    )
+    expect(i.exports).toEqual(['X'])
+    expect(i.problemas.join(' | ')).toMatch(/imagen sin alt/)
+    expect(i.problemas.join(' | ')).toMatch(/botón sin texto/)
+    expect(i.problemas.join(' | ')).toMatch(/enlace sin texto/)
+    expect(i.problemas.filter((p) => p.includes('onClick'))).toEqual(['<div> con onClick sin rol ni teclado (línea 8)'])
+  })
+  it('los comentarios de tsconfig se quitan sin romper los globs', () => {
+    expect(JSON.parse(stripJsonComments('{ /* a */ "exclude": ["src/**/*.test.ts", "**/_apartado"] // b\n}')).exclude).toEqual(['src/**/*.test.ts', '**/_apartado'])
+  })
+  it('encuentra huecos (imports que no existen) con las props que les pasan y respeta el exclude del tsconfig', () => {
+    const d = project({
+      'package.json': JSON.stringify({ name: 'demo', dependencies: { react: '19.0.0', vite: '7.0.0' } }),
+      'tsconfig.json': JSON.stringify({ files: [], references: [{ path: './tsconfig.app.json' }] }),
+      'tsconfig.app.json': '{ "compilerOptions": { "paths": { "@/*": ["./src/*"] } }, /* viejo */ "exclude": ["**/_apartado"] }',
+      'src/pages/precios.tsx': `import { PricingTable } from '@/components/pricing-table'\nimport { Footer } from '@/components/footer'\nexport default function P() { return <><PricingTable plans={[]} title="Planes" className="x" onPick={() => {}} /><Footer /></> }`,
+      'src/components/footer.tsx': 'export function Footer() { return <footer>pie</footer> }',
+      'src/_apartado/viejo.tsx': `import { Nada } from '@/components/nada'\nexport function Viejo() { return <Nada /> }`,
+    })
+    const a = analyze(d, new Puzel()['finder'], new Set())
+    expect(a.huecos.map((h) => h.componente)).toEqual(['PricingTable'])
+    expect(a.huecos[0]!.props).toEqual(['plans', 'title'])
+    expect(a.huecos[0]!.kind?.id).toBe('pricing')
+    expect(a.componentes.map((c) => c.kind?.id)).toEqual(['footer'])
+    const txt = formatAnalisis(a)
+    expect(txt).toContain('Huecos')
+    expect(txt).toContain('PricingTable (Precios) en src/pages/precios.tsx · recibe plans, title')
+  })
+})
