@@ -92,6 +92,11 @@ describe('scaffold', () => {
     expect(existsSync(join(d, 'package.json'))).toBe(true)
     // una sola página: sin router
     expect(readFileSync(join(d, 'package.json'), 'utf8')).not.toContain('react-router-dom')
+    // la base sola: las piezas se encajan después con puzel_add, solo las que el agente vaya a usar
+    expect(JSON.parse(readFileSync(join(d, 'puzel.json'), 'utf8')).pieces).toEqual([])
+    expect(existsSync(join(d, 'src/components'))).toBe(false)
+    expect(out).toContain('puzel_add con sus ids')
+    expect(out).toMatch(/uso: </)
   })
   it('app con varias páginas: la base trae React Router listo', async () => {
     const pz = new Puzel()

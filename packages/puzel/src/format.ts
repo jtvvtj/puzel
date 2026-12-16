@@ -71,9 +71,13 @@ export function formatScan(fp: Fingerprint): string {
 
 const labels = (fs: Field[]) => fs.map((f) => FIELD_LABEL[f]).join(', ')
 
-export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { added?: boolean } = {}): string {
+/**
+ * `opts.base`: la base ya se creó y las piezas NO se encajaron; el agente elige cuáles encajar con puzel_add. Por eso
+ * cada ranura trae su tamaño y su uso en una línea: decide sin abrir nada.
+ */
+export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { added?: boolean; base?: boolean } = {}): string {
   if (!pl.slots.length && !bases.length) return `No reconocí piezas en «${request}». Nombra las partes (p. ej. «landing con precios y FAQ», «dashboard con tabla y gráfico») o usa puzel_find.`
-  const lines = [`Puzzle de «${request}»${pl.blueprints.length ? ` (${pl.blueprints.join(' + ')})` : ''}:`]
+  const lines = [`Puzzle de «${request.length > 140 ? `${request.slice(0, 140)}…` : request}»${pl.blueprints.length ? ` (${pl.blueprints.join(' + ')})` : ''}:`]
   if (pl.kit) lines.push(`Kit coherente: ${pl.kit.library} cubre ${pl.kit.covers} ranuras (se prefirió cuando la calidad era parecida).`)
   for (const s of pl.slots) {
     if (!s.pick) {
@@ -81,16 +85,22 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
       lines.push(`- ${s.slot.label}: sin pieza → escríbela tú${why}`)
       continue
     }
+    const p = s.pick.piece
     const alts = s.alternatives.map((a) => a.piece.id).join(', ')
     const fit = s.fit
       ? s.full && !s.fit.missing.length
         ? `\n    recibe todo lo pedido (${labels(s.fit.covered)}) · elegida entre ${s.full} que calzan enteras`
         : `\n    recibe: ${labels(s.fit.covered) || '—'}${s.fit.missing.length ? ` · falta (agrégalo tú): ${labels(s.fit.missing)}` : ''}`
       : ''
-    // ya encajadas: sin alternativas (el agente no va a cambiar de pieza y cada línea se relee en cada turno)
-    lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}${s.pick.piece.fixed ? ' (contenido fijo)' : ''}${fit}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${fit}${alts ? `\n    alternativas: ${alts}` : ''}`)
+    const size = s.size && s.size > p.loc ? ` (${s.size} con sus dependencias)` : ''
+    if (opts.added) lines.push(`- ${s.slot.label}: ${p.id}${p.fixed ? ' (contenido fijo)' : ''}${fit}`)
+    else if (opts.base) {
+      const usage = p.usage.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('import ')).join(' ')
+      lines.push(`- ${s.slot.label}: ${p.id} · ${p.loc} líneas${size}${p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''}${fit}\n    uso: ${usage.slice(0, 220)}`)
+    } else lines.push(`- ${s.slot.label}: ${pieceLine(s.pick)}${size}${fit}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
   if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)
+  if (pl.optional?.length) lines.push(`También suelen llevar (no propuestas, pídelas si las quieres): ${pl.optional.map((o) => o.label).join(', ')}`)
   if (bases.length) {
     lines.push('', 'Bases para partir (apps/plantillas del catálogo):')
     for (const b of bases) lines.push(`- ${b.app.r} — ${b.app.d.slice(0, 110)} · ${b.app.l ?? 'sin licencia'} · ★${b.app.st} · ${b.app.t}${b.why.length ? ` · ${b.why.join(', ')}` : ''}\n    ${cloneCommand(b.app)}`)
@@ -98,8 +108,9 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
   const picks = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece)
   const ids = picks.map((p) => p.id)
   // pedidos chicos: el uso de cada pieza va aquí mismo, así no hace falta puzel_show
-  if (picks.length && picks.length <= 3 && !opts.added) lines.push('', 'Uso:', ...picks.map((p) => p.usage))
-  if (ids.length && !opts.added) lines.push('', `Para encajar todo: puzel_add con ids = ${JSON.stringify(ids)} (o puzel_plan con add: true)`)
+  if (picks.length && picks.length <= 3 && !opts.added && !opts.base) lines.push('', 'Uso:', ...picks.map((p) => p.usage))
+  if (ids.length && !opts.added)
+    lines.push('', `Encaja de una sola vez solo las que vas a usar tal cual o por props: puzel_add con sus ids (de ${JSON.stringify(ids)}). Las que reescribirías, no las agregues: escríbelas tú.`)
   return clip(lines.join('\n'))
 }
 
@@ -110,7 +121,7 @@ export function formatBase(request: string, hits: BaseHit[]): string {
 
 export function formatAdd(r: AddResult, wrote: boolean, extra: { install?: string; fit?: string } = {}): string {
   const lines: string[] = []
-  if (r.scaffolded && wrote) lines.push('Proyecto creado: Vite + React + TypeScript + Tailwind v4, alias @/ → src. Edita src/page.tsx (ya importa las piezas) y agrega lo que falte.')
+  if (r.scaffolded && wrote) lines.push(`Proyecto creado: Vite + React + TypeScript + Tailwind v4, alias @/ → src. ${r.added.length ? 'Edita src/page.tsx (ya importa las piezas) y agrega lo que falte.' : 'Escribe la app en src/page.tsx; las piezas se encajan con puzel_add.'}`)
   if (r.router && wrote) lines.push('React Router instalado: main.tsx ya envuelve la app en <BrowserRouter>; define <Routes>/<Route> en src/page.tsx (no lo instales de nuevo).')
   if (r.added.length) lines.push(`${wrote ? 'Encajadas' : 'Se encajarían'}: ${r.added.join(', ')}${r.transitive.length ? ` (+ dependencias: ${r.transitive.join(', ')})` : ''}`)
   for (const s of r.skipped) lines.push(`Saltada ${s.id}: ${s.reason}`)

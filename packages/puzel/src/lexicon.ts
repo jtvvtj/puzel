@@ -113,6 +113,10 @@ export type Slot = {
   content?: boolean
   /** campos que una pieza de esta ranura puede recibir (ver FIELDS): con ellos se mide si calza con lo que pide el texto */
   fields?: Field[]
+  /** cómo se la nombra en un pedido (minúsculas, sin acentos): dentro de un plano, solo entran las nombradas y las `core` */
+  words?: string[]
+  /** imprescindible en su plano: entra aunque el pedido no la nombre («una landing» trae barra, portada y pie) */
+  core?: boolean
 }
 
 /** Campos de contenido que un pedido puede exigir de una pieza («tarjetas con imagen, autor y fecha»). */
@@ -197,6 +201,40 @@ const SLOT_FIELDS: Record<string, Field[]> = {
   cta: ['title', 'description', 'buttonText'],
 }
 
+/** Cómo se nombra cada ranura en un pedido. */
+const SLOT_WORDS: Record<string, string[]> = {
+  navbar: ['barra de navegacion', 'navegacion', 'navbar', 'menu de navegacion', 'menu principal', 'header', 'encabezado', 'cabecera'],
+  hero: ['hero', 'portada', 'banner principal', 'seccion principal'],
+  features: ['caracteristicas', 'features', 'beneficios', 'funcionalidades', 'ventajas'],
+  logos: ['logos', 'marcas', 'clientes que confian', 'logo cloud'],
+  testimonials: ['testimonios', 'testimonials', 'resenas', 'opiniones'],
+  pricing: ['precios', 'pricing', 'planes', 'tarifas'],
+  faq: ['preguntas frecuentes', 'faq'],
+  cta: ['llamado a la accion', 'llamada a la accion', 'call to action', 'cta'],
+  footer: ['pie de pagina', 'footer'],
+  sidebar: ['barra lateral', 'sidebar', 'menu lateral'],
+  kpis: ['tarjetas de metricas', 'metricas', 'kpi', 'kpis', 'indicadores', 'estadisticas'],
+  chart: ['grafico', 'graficos', 'chart', 'charts'],
+  table: ['tabla', 'tablas', 'table'],
+  activity: ['actividad', 'actividad reciente', 'feed'],
+  'user-menu': ['menu de usuario', 'menu del usuario', 'avatar'],
+  login: ['login', 'inicio de sesion', 'iniciar sesion', 'sign in', 'ingresar'],
+  signup: ['registro', 'sign up', 'crear cuenta', 'registrarse'],
+  'product-grid': ['productos', 'grilla de productos', 'catalogo', 'listado de productos'],
+  'product-detail': ['detalle de producto', 'ficha de producto', 'pagina de producto', 'detalle'],
+  cart: ['carrito', 'cart'],
+  checkout: ['checkout', 'pago', 'pagar'],
+  'post-list': ['articulos', 'posts', 'entradas', 'lista de articulos', 'noticias'],
+  article: ['articulo', 'post', 'entrada'],
+  newsletter: ['newsletter', 'suscripcion', 'suscribirse', 'boletin'],
+  profile: ['perfil', 'profile'],
+  'settings-form': ['ajustes', 'configuracion', 'settings', 'preferencias'],
+  'mobile-screen': ['pantalla', 'pantallas'],
+  'tab-bar': ['pestanas', 'tab bar', 'tabs', 'barra inferior'],
+}
+/** Ranuras imprescindibles de su plano. */
+const CORE_SLOTS = new Set(['navbar', 'hero', 'footer', 'sidebar', 'kpis', 'login', 'signup', 'product-grid', 'product-detail', 'cart', 'post-list', 'article', 'profile', 'settings-form', 'mobile-screen', 'tab-bar'])
+
 /** Ranuras de contenido propio: una pieza con el contenido escrito adentro obliga a reescribirla. */
 const CONTENT_SLOTS = new Set(['post-list', 'article', 'product-grid', 'product-detail', 'cart', 'table', 'chart', 'kpis', 'activity', 'profile'])
 const S = (id: string, label: string, query: string, categories?: string[]): Slot => ({
@@ -206,6 +244,8 @@ const S = (id: string, label: string, query: string, categories?: string[]): Slo
   categories,
   ...(CONTENT_SLOTS.has(id) ? { content: true } : {}),
   ...(SLOT_FIELDS[id] ? { fields: SLOT_FIELDS[id] } : {}),
+  ...(SLOT_WORDS[id] ? { words: SLOT_WORDS[id] } : {}),
+  ...(CORE_SLOTS.has(id) ? { core: true } : {}),
 })
 
 /** Tipos de pantalla/app → piezas. Claves en minúsculas sin acentos; se detectan por palabras del pedido. */

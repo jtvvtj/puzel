@@ -90,9 +90,10 @@ export class Puzel {
   }
 
   /**
-   * Plan + encaje en una sola llamada (menos turnos = menos tokens): propone las piezas y las copia de una vez. En una
-   * carpeta sin proyecto (web) crea además la base configurada. Luego instala y compila aquí mismo, para que el
-   * agente reciba solo «compila» o los errores que quedan, no la salida de npm ni de tsc.
+   * Plan + base en una sola llamada. En una carpeta sin proyecto (web) crea la base configurada, instala y compila
+   * aquí mismo (el agente recibe solo «compila» o los errores, no la salida de npm ni de tsc). Las piezas NO se
+   * encajan: el plan trae tamaño y uso de cada una y el agente encaja con puzel_add solo las que va a usar (instalar
+   * todo hacía copiar miles de líneas que luego reescribía a mano).
    */
   async planAndAddText(request: string, dir: string, o: FinishOptions = {}) {
     const { pl, bases, fp } = this.planOf(request, dir)
@@ -101,11 +102,17 @@ export class Puzel {
     const fresh = !fp.exists || fp.framework === 'none'
     // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
     if (fresh && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
-    const r = await addPieces(picks.map((p) => p.id), fresh ? fp : scan(resolve(dir), this.libraries), { ...o, scaffold: fresh, router: fresh && wantsRouter(request, pl.blueprints) })
     // el pedido y sus ranuras quedan guardados: `puzel mapa` muestra luego qué falta y qué cambió
-    if ((o.write ?? true) && existsSync(resolve(dir))) this.savePedido(resolve(dir), request, ranurasOf(request, pl, new Set(r.added)))
-    // con base creada, las bases del catálogo ya no hacen falta
-    return `${formatPlan(request, pl, fresh ? [] : bases, { added: true })}\n\n${await this.finish(r, resolve(dir), o)}`
+    const save = () => {
+      if ((o.write ?? true) && existsSync(resolve(dir))) this.savePedido(resolve(dir), request, ranurasOf(request, pl))
+    }
+    if (!fresh) {
+      save()
+      return formatPlan(request, pl, [], { base: true })
+    }
+    const r = await addPieces([], fp, { ...o, scaffold: true, router: wantsRouter(request, pl.blueprints) })
+    save()
+    return `${formatPlan(request, pl, [], { base: true })}\n\n${await this.finish(r, resolve(dir), o)}`
   }
 
   /** Instala lo que falte y comprueba que compile (escalón 0 de fit: reglas, 0 tokens). */
