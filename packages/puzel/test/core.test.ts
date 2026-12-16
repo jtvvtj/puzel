@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildIndex, propSummary, takesNothing, usageSnippet, type Manifest, type ManifestItem } from '../src/build'
 import { normalizeTitle } from '../src/groups'
 import { expandQuery } from '../src/lexicon'
-import { plan, slotsFor, wantsRouter } from '../src/plan'
+import { namedSlots, plan, slotSplit, slotsFor, wantsRouter } from '../src/plan'
 import { Finder } from '../src/search'
 
 const item = (over: Partial<ManifestItem>): ManifestItem => ({
@@ -66,6 +66,21 @@ describe('léxico y plan', () => {
     expect(ids).toEqual(['datepicker'])
     expect(slotsFor('agrega un gráfico al dashboard').some((s) => s.blueprint)).toBe(false)
     expect(slotsFor('quiero una página de inicio con precios').some((s) => s.blueprint === 'landing')).toBe(true)
+  })
+  it('de un plano entran solo las ranuras que el pedido nombra y las imprescindibles', () => {
+    const finly = `- En "/" una landing con: barra de navegación, portada (hero) con llamado a la acción, sección de características (al menos 3), testimonios, precios con 3 planes (Básico, Pro y Empresa), preguntas frecuentes y pie de página.
+- En "/dashboard" un panel con barra lateral, 4 tarjetas de métricas (ingresos, gastos, clientes y margen), un gráfico de ingresos mensuales y una tabla de clientes con al menos 8 filas.`
+    const s = slotSplit(finly)
+    expect(s.wanted.map((w) => w.slot.id)).toEqual(['navbar', 'hero', 'features', 'testimonials', 'pricing', 'faq', 'footer', 'sidebar', 'kpis', 'chart', 'table'])
+    // no pedidas: se sugieren, no se buscan
+    expect(s.optional.map((o) => o.id)).toEqual(['logos', 'cta', 'activity', 'user-menu'])
+    expect(slotsFor('una landing para mi cafetería').map((w) => w.slot.id)).toEqual(['navbar', 'hero', 'footer'])
+    expect(slotsFor('una tienda con carrito').map((w) => w.slot.id)).toEqual(['product-grid', 'product-detail', 'cart'])
+  })
+  it('lo que va tras «con» después de otra ranura es un detalle de ella, no una ranura', () => {
+    expect(namedSlots('landing con hero con llamado a la acción').has('cta')).toBe(false)
+    expect(namedSlots('landing con hero con llamado a la acción y precios').has('pricing')).toBe(true)
+    expect(namedSlots('landing con llamado a la acción').has('cta')).toBe(true)
   })
 })
 

@@ -126,7 +126,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     else chosen.push(it)
   }
   const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, installPkgs: [], scaffolded: false, router: false, css: null, usage: [], warnings: [] }
-  if (!chosen.length) return empty
+  // base sola (sin piezas): el agente encaja después solo las que va a usar
+  if (!chosen.length && !o.scaffold) return empty
 
   // piezas ya instaladas con Puzel antes: se incluyen para regenerar los avisos de licencia completos
   const manifestPath = join(fp.dir, MANIFEST_FILE)
@@ -182,7 +183,9 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const css = files['src/tgh-styles.css'] ?? ''
   const pieceCss = css.split('\n').filter((l) => l.startsWith('@import "./components/')).join('\n')
   const cssRel = posix.join(src, 'puzel.css')
-  const cssContent = fp.shadcn ? pieceCss : css.replace(/^@import "tailwindcss";\n?/m, fp.tailwind ? '' : '@import "tailwindcss";\n')
+  // tema propio (shadcn) o la base que creó Puzel (su index.css ya trae el tema de tgh): solo el CSS de las piezas
+  const themed = fp.shadcn || hasTghTheme(fp.dir, src)
+  const cssContent = themed ? pieceCss : css.replace(/^@import "tailwindcss";\n?/m, fp.tailwind ? '' : '@import "tailwindcss";\n')
   let cssOut: AddResult['css'] = null
   // en la base nueva, src/index.css del exportador ya trae el tema y el CSS de las piezas
   if (!scaffold && cssContent.trim()) {
@@ -242,6 +245,13 @@ const MAIN_CSS = ['index.css', 'main.css', 'globals.css', 'app/globals.css', 'st
  * Importa el CSS de las piezas en el CSS principal del proyecto (una sola vez). Va después de `@import "tailwindcss"`
  * (o al principio: los @import deben ir antes que cualquier regla). Devuelve el archivo tocado, o null si no lo hay.
  */
+/** ¿El CSS principal ya trae el tema de tgh? (la base que crea Puzel lo incluye en src/index.css) */
+function hasTghTheme(dir: string, src: string): boolean {
+  for (const r of src ? [src, ''] : ['']) for (const c of MAIN_CSS) if (readOr(join(dir, r, c))?.includes(TGH_THEME_MARK)) return true
+  return false
+}
+const TGH_THEME_MARK = 'Compartidos por el Studio y el runtime de preview'
+
 export function importCss(dir: string, src: string, cssRel: string): string | null {
   const roots = src ? [src, ''] : ['']
   for (const r of roots)

@@ -4,7 +4,7 @@
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii]   el puzzle: piezas, huecos y cambios
  *   puzel infra [--dir d] [--mcp agente [--write]] [--json]   dónde publicar la app, con precio y MCP
  *   puzel scan [dir]
- *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add encaja, instala y compila (en carpeta vacía crea la base)
+ *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add en carpeta vacía crea la base (las piezas van con add)
  *   puzel find "<búsqueda>" [--dir d] [--category c] [--limit n]
  *   puzel show <id>
  *   puzel add <id...> [--dir d] [--dry-run] [--allow-restricted] [--no-install]
@@ -47,7 +47,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
                                        --mcp claude|opencode|codex [--write] [--opcion n]: conecta los MCP de esa infra
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
-                                       --add: las encaja, instala y compila (carpeta vacía: crea el proyecto)
+                                       --add: carpeta vacía → crea el proyecto; piezas con puzel add
   puzel find "<búsqueda>" [--dir d]    busca piezas (--category, --limit)
   puzel show <id>                      ficha de una pieza
   puzel add <id...> [--dir d]          encaja piezas, instala y compila (--dry-run, --no-install, --allow-restricted)

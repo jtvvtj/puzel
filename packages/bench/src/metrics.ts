@@ -140,10 +140,13 @@ export function countLoc(dir: string, baseline = 0): { total: number; installed:
   let total = 0
   let installed = 0
   for (const f of codeFiles(dir)) {
-    const n = readFileSync(f, 'utf8').split('\n').length
+    const txt = readFileSync(f, 'utf8')
+    const n = txt.split('\n').length
     total += n
     const rel = relative(dir, f).replace(/\\/g, '/')
-    if (pieceDirs.some((p) => rel.includes(p)) || rel.endsWith('lib/utils.ts') && pieces.length) installed += n
+    // también las dependencias de las piezas (no están en puzel.json): Puzel les pone la cabecera «Origen:»
+    const copied = pieceDirs.some((p) => rel.includes(p)) || (rel.endsWith('lib/utils.ts') && pieces.length > 0) || /^\s*(\/\/|\/\*|\*).*Origen:/m.test(txt.split('\n').slice(0, 4).join('\n'))
+    if (copied) installed += n
   }
   return { total, installed, written: Math.max(0, total - installed - baseline) }
 }

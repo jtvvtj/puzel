@@ -18,6 +18,8 @@ export interface PlannedSlot {
   taken?: boolean
   /** cuántas candidatas calzaban enteras: con suficientes se eligió solo entre ellas, rotando por proyecto */
   full?: number
+  /** líneas que se copian al encajar la elegida: las suyas más las de las piezas de las que depende */
+  size?: number
 }
 
 export interface SlotFit {
@@ -34,22 +36,67 @@ export interface Plan {
   kit: { library: string; covers: number } | null
   /** ranuras que ya existen en el proyecto (por nombre de archivo) y se saltan */
   alreadyThere: string[]
+  /** ranuras que los planos suelen llevar y el pedido no nombró: se mencionan, sin buscar piezas */
+  optional: Slot[]
 }
 
-/** Ranuras del pedido: planos completos detectados + piezas sueltas mencionadas, sin repetir. */
+const norm = (s: string) => ` ${fold(s).replace(/[^a-z0-9]+/g, ' ').trim()} `
+const ALL_SLOT_WORDS = BLUEPRINTS.flatMap((b) => b.slots.flatMap((s) => (s.words ?? []).map((w) => ({ id: s.id, w: norm(w) }))))
+
+/**
+ * Ranuras que el pedido nombra de verdad: la palabra aparece y no es un detalle de otra ranura («portada con llamado a
+ * la acción» pide una portada que tenga botón, no una sección de llamado a la acción aparte). El detalle es lo que va
+ * tras «con» en el mismo trozo (entre comas o «y») después de nombrar otra ranura.
+ */
+export function namedSlots(request: string): Set<string> {
+  const out = new Set<string>()
+  for (const part of fold(request).split(/[,.;:\n]| y | e /)) {
+    const t = norm(part)
+    for (const { id, w } of ALL_SLOT_WORDS) {
+      const at = t.indexOf(w)
+      if (at < 0) continue
+      const before = t.slice(0, at + 1)
+      const con = before.lastIndexOf(' con ')
+      const detail = con >= 0 && ALL_SLOT_WORDS.some((o) => o.id !== id && before.slice(0, con + 1).includes(o.w))
+      if (!detail) out.add(id)
+    }
+  }
+  return out
+}
+
+/**
+ * Ranuras del pedido. De cada plano detectado entran solo las que el pedido nombra más las imprescindibles (`core`):
+ * proponer secciones que nadie pidió (logos, CTA, actividad…) hace instalar piezas que no se usan. Luego las piezas
+ * sueltas mencionadas, sin repetir.
+ */
 export function slotsFor(request: string): { slot: Slot; blueprint: string | null }[] {
+  return slotSplit(request).wanted
+}
+
+/** Las ranuras del pedido y, aparte, las que sus planos suelen llevar pero no se pidieron (solo para sugerirlas). */
+export function slotSplit(request: string): { wanted: { slot: Slot; blueprint: string | null }[]; optional: Slot[] } {
   // palabras completas: «precios» no debe activar «ios»
   const text = ` ${fold(request).replace(/[^a-z0-9]+/g, ' ')} `
   const said = (t: string) => text.includes(` ${t.replace(/[^a-z0-9]+/g, ' ')} `)
   // «en la página de inicio», «al dashboard»: es el lugar donde va la pieza, no un pedido de la app entera
   const asPlace = (t: string) => / (en|a|al|del|de|desde|dentro de)( la| el| mi| tu)? $/.test(text.slice(0, text.indexOf(` ${t.replace(/[^a-z0-9]+/g, ' ')} `) + 1))
   const asked = (t: string) => said(t) && !asPlace(t)
+  const named = namedSlots(request)
   const out = new Map<string, { slot: Slot; blueprint: string | null }>()
-  for (const b of BLUEPRINTS) if (b.triggers.some(asked)) for (const s of b.slots) if (!out.has(s.id)) out.set(s.id, { slot: s, blueprint: b.id })
+  const optional = new Map<string, Slot>()
+  for (const b of BLUEPRINTS) {
+    if (!b.triggers.some(asked)) continue
+    for (const s of b.slots) {
+      if (s.core || named.has(s.id)) {
+        if (!out.has(s.id)) out.set(s.id, { slot: s, blueprint: b.id })
+      } else optional.set(s.id, s)
+    }
+  }
   for (const l of LOOSE_SLOTS) if (l.triggers.some(said) && !out.has(l.slot.id)) out.set(l.slot.id, { slot: l.slot, blueprint: null })
   // el selector de fechas ya trae su calendario: no se pide otro aparte
   if (out.has('datepicker')) out.delete('calendar')
-  return [...out.values()]
+  for (const id of out.keys()) optional.delete(id)
+  return { wanted: [...out.values()], optional: [...optional.values()] }
 }
 
 /**
@@ -117,13 +164,25 @@ export function seedOf(text: string): number {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0
   return h
 }
+/** Líneas propias + las de sus dependencias de piezas (transitivas, sin repetir). */
+export function totalLoc(finder: Finder, id: string): number {
+  const seen = new Set<string>()
+  const go = (x: string): number => {
+    if (seen.has(x)) return 0
+    seen.add(x)
+    const p = finder.byId.get(x)
+    return p ? p.loc + p.pieceDeps.reduce((n, d) => n + go(d), 0) : 0
+  }
+  return go(id)
+}
+
 const ratio = (f: SlotFit) => (f.needed.length ? f.covered.length / f.needed.length : 1)
 
 const QUALITY_SLACK = 12
 const SCORE_SLACK = 14
 
 export function plan(request: string, finder: Finder, project: Fingerprint | null): Plan {
-  const wanted = slotsFor(request)
+  const { wanted, optional } = slotSplit(request)
   const existing = new Set((project?.components ?? []).map((c) => fold(c).replace(/[^a-z]/g, '')))
   const alreadyThere: string[] = []
   // web o móvil: una pieza de React Native no sirve en una app web (ni al revés); se decide por el proyecto o el pedido
@@ -183,8 +242,9 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     // contenido propio: si la elegida trae el contenido escrito adentro, mejor una que lo reciba (si la hay)
     if (pick?.piece.fixed && r.slot.content) pick = free.find((h) => !h.piece.fixed) ?? pick
     if (pick) used.add(pick.piece.id)
+    const size = pick ? totalLoc(finder, pick.piece.id) : undefined
     const fit = r.fit ?? (pick && r.needed.length ? fitOf(pick.piece, r.needed, r.slot.id) : undefined)
-    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}), ...(r.full ? { full: r.full } : {}) }
+    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}), ...(r.full ? { full: r.full } : {}), ...(size ? { size } : {}) }
   })
-  return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere }
+  return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere, optional }
 }
