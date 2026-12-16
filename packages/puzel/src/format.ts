@@ -82,7 +82,11 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
       continue
     }
     const alts = s.alternatives.map((a) => a.piece.id).join(', ')
-    const fit = s.fit ? `\n    recibe: ${labels(s.fit.covered) || '—'}${s.fit.missing.length ? ` · falta (agrégalo tú): ${labels(s.fit.missing)}` : ''}` : ''
+    const fit = s.fit
+      ? s.full && !s.fit.missing.length
+        ? `\n    recibe todo lo pedido (${labels(s.fit.covered)}) · elegida entre ${s.full} que calzan enteras`
+        : `\n    recibe: ${labels(s.fit.covered) || '—'}${s.fit.missing.length ? ` · falta (agrégalo tú): ${labels(s.fit.missing)}` : ''}`
+      : ''
     // ya encajadas: sin alternativas (el agente no va a cambiar de pieza y cada línea se relee en cada turno)
     lines.push(opts.added ? `- ${s.slot.label}: ${s.pick.piece.id}${s.pick.piece.fixed ? ' (contenido fijo)' : ''}${fit}` : `- ${s.slot.label}: ${pieceLine(s.pick)}${fit}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
