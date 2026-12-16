@@ -1,7 +1,7 @@
 /**
  * CLI de Puzel: lo mismo que el servidor MCP, para usar a mano o desde clientes sin MCP.
  *
- *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii]   el puzzle: piezas, huecos y cambios
+ *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii] [--web [--port p]]   el puzzle: piezas, huecos y cambios (--web: en el navegador)
  *   puzel analizar [--dir d] [--compilar] [--all] [--json]   qué piezas tiene un proyecto, huecos, problemas y qué le falta
  *   puzel infra [--dir d] [--mcp agente [--write]] [--json]   dónde publicar la app, con precio y MCP
  *   puzel scan [dir]
@@ -42,6 +42,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel ide [carpeta]                  abre el IDE Puzel: editor + libro + agente en una ventana
 
   puzel mapa [--dir d]                 el puzzle de tu app: piezas encajadas, cambiadas, a mano y huecos
+                                       (--web: el rompecabezas en el navegador)
   puzel analizar [--dir d]             proyecto existente: qué piezas tiene, huecos, problemas y qué le falta
                                        (--compilar: también errores de tsc · --all: sin recortar · --json)
                                        "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
@@ -91,6 +92,14 @@ async function openAgent(wanted: string | undefined, dir: string) {
 async function mapa(pz: Puzel, dir: string, request: string | undefined) {
   const typecheck = flag('check') ? (await import('./fit')).runTypecheck : undefined
   if (flag('json')) return console.log(JSON.stringify(pz.map(dir, { request, typecheck }), null, 2))
+  if (flag('web')) {
+    if (request) pz.map(dir, { request })
+    const { serveMapa } = await import('./web')
+    const port = flag('port')
+    const { url } = await serveMapa(pz, dir, { port: port && port !== 'true' ? Number(port) : undefined })
+    console.log(`El rompecabezas de ${dir}:\n\n  ${url}\n\nÁbrelo en el navegador (se actualiza solo al cambiar archivos). Ctrl+C para cerrar.`)
+    return void (await new Promise(() => {}))
+  }
   const view = () => ({ color: !!process.stdout.isTTY && !process.env.NO_COLOR, ascii: !!flag('ascii'), width: process.stdout.columns || 100 })
   if (!flag('watch')) {
     const { infraLine } = await import('./infra')

@@ -28,7 +28,9 @@ export function Reloj({ title }: { title: string }) {
   })
   it('render puro: azar, hora o window en el render; no en manejadores, ni protegido con typeof', () => {
     expect(fails(`export function A() { const r = Math.random(); return <p>{r}</p> }`)).toContain('pura')
-    expect(fails(`export const A = () => <p>{new Date().getFullYear()}</p>`)).toContain('pura')
+    expect(fails(`export const A = () => <p>{new Date().toLocaleTimeString()}</p>`)).toContain('pura')
+    // el año del copyright es estable
+    expect(fails(`export const A = () => <p>© {new Date().getFullYear()}</p>`)).not.toContain('pura')
     expect(fails(`export function A() { const w = window.innerWidth; return <p>{w}</p> }`)).toContain('pura')
     expect(fails(`export function A() { return <button onClick={() => console.log(Math.random(), window.scrollY)}>x</button> }`)).not.toContain('pura')
     expect(fails(`export function A() { const w = typeof window !== 'undefined' ? window.innerWidth : 0; return <p>{w}</p> }`)).not.toContain('pura')

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzel · rompecabezas</title>
+<style>
+:root {
+  --mat: #d9e4e8;
+  --mat-line: #c3d2d8;
+  --mat-line-strong: #aebfc6;
+  --panel: #f6f9fa;
+  --ink: #1b2a33;
+  --ink-soft: #4d6370;
+  --ink-faint: #8aa0ab;
+  --hole: #b7c8cf;
+  --warn: #c2410c;
+  --ok: #2e8b57;
+  --radius-panel: 14px;
+  --display: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Quicksand", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --mat: #13212b;
+  --mat-line: #1c2f3c;
+  --mat-line-strong: #27404f;
+  --panel: #192a35;
+  --ink: #e4edf1;
+  --ink-soft: #a6bac4;
+  --ink-faint: #6d8592;
+  --hole: #3a5464;
+  --warn: #fb923c;
+  --ok: #5fd39a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: 15px/1.5 var(--body);
+  color: var(--ink);
+  background-color: var(--mat);
+  /* plancha de armado: cuadrícula fina y una más marcada cada 5 */
+  background-image:
+    linear-gradient(var(--mat-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  min-height: 100vh;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #1b6ca8; outline-offset: 2px; border-radius: 6px; }
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 24px;
+  align-items: end;
+  padding: 28px clamp(16px, 4vw, 48px) 18px;
+}
+.top h1 {
+  font: 800 clamp(30px, 4.4vw, 52px)/1.02 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.top .pedido { color: var(--ink-soft); margin: 6px 0 0; max-width: 72ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+@media (max-width: 640px) { .top { grid-template-columns: 1fr; } }
+.tools { display: flex; gap: 8px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--mat-line-strong);
+  font-size: 13px; color: var(--ink-soft); white-space: nowrap;
+}
+.chip[hidden] { display: none; }
+.chip.ok { color: var(--ok); }
+.chip.bad { color: var(--warn); }
+.icon-btn { cursor: pointer; }
+
+.studs-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.studs { display: flex; flex-wrap: wrap; gap: 5px; }
+.stud { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 -2px 0 rgba(0,0,0,.22), inset 0 2px 0 rgba(255,255,255,.35); }
+.stud.falta { background: transparent; box-shadow: inset 0 0 0 2px var(--hole); }
+.stud.a-mano { background: repeating-linear-gradient(45deg, var(--ink-faint) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 2px var(--ink-faint); }
+.studs-label { font: 700 15px var(--display); }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  padding: 0 clamp(16px, 4vw, 48px) 48px;
+  align-items: start;
+}
+@media (max-width: 980px) { main { grid-template-columns: 1fr; } .box { position: static !important; max-height: none !important; } }
+
+.board { margin-bottom: 30px; }
+.board-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
+.board-head h2 { font: 800 22px/1.2 var(--display); margin: 0; }
+.board-head span { color: var(--ink-soft); font-size: 14px; }
+.board svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+.tile { cursor: pointer; outline: none; }
+.tile .shape { transition: stroke-width .15s, filter .15s; }
+.tile:hover .shape, .tile:focus-visible .shape { stroke-width: 5; }
+.tile:focus-visible .shape { filter: drop-shadow(0 0 0 #1b6ca8) drop-shadow(0 0 6px #1b6ca8); }
+.tile.selected .shape { stroke-width: 6; }
+.tile.target .shape { stroke: #1b6ca8 !important; stroke-width: 6; stroke-dasharray: none !important; filter: drop-shadow(0 0 10px rgba(27,108,168,.6)); }
+.tile .label-bg { fill: var(--panel); opacity: .94; }
+.tile .label { font: 700 15px var(--display); fill: var(--ink); }
+.tile .sub { font: 12px var(--body); fill: var(--ink-soft); }
+.tile .badge { font: 700 12px var(--body); fill: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile.drop { animation: snap .5s cubic-bezier(.2,.9,.3,1.25) both; }
+  @keyframes snap { from { transform: translateY(-26px) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+.box {
+  position: sticky; top: 16px;
+  max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--mat-line-strong);
+  padding: 18px 18px 8px;
+}
+.box h2 { font: 800 22px/1.2 var(--display); margin: 0 0 2px; }
+.box .hint { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; }
+.sets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+.sets li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.sets i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.group { margin: 0 0 16px; }
+.group h3 { font: 700 15px var(--display); margin: 0 0 8px; }
+.brick {
+  display: grid; grid-template-columns: 64px 1fr; gap: 10px;
+  padding: 8px; margin: 0 0 8px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--set) 10%, var(--panel));
+  border: 2px solid color-mix(in oklab, var(--set) 55%, transparent);
+  position: relative;
+}
+.brick::before { /* los studs del ladrillo */
+  content: ""; position: absolute; top: -7px; left: 14px; width: 40px; height: 7px;
+  background: radial-gradient(circle at 6px 7px, var(--set) 5px, transparent 5.5px) 0 0 / 14px 7px repeat-x;
+}
+.brick img, .brick .noimg { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: var(--mat); }
+.brick .noimg { display: grid; place-items: center; color: var(--ink-faint); font-size: 11px; text-align: center; }
+.brick strong { display: block; font: 700 14px/1.25 var(--display); }
+.brick .meta { font-size: 12px; color: var(--ink-soft); }
+.brick .falla { font-size: 12px; color: var(--warn); }
+.brick button {
+  margin-top: 6px; padding: 3px 9px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--mat-line-strong); background: var(--panel); font-size: 12px;
+}
+.detail { border-bottom: 1px solid var(--mat-line-strong); margin: 0 0 16px; padding: 0 0 12px; }
+.detail h3 { font: 800 18px/1.2 var(--display); margin: 0 0 4px; }
+.detail p { margin: 4px 0; color: var(--ink-soft); font-size: 14px; overflow-wrap: anywhere; }
+.detail ul { margin: 6px 0; padding-left: 18px; font-size: 13px; color: var(--warn); }
+.empty { padding: 48px 0; max-width: 60ch; }
+.empty h2 { font: 800 26px var(--display); margin: 0 0 8px; }
+code { font-size: 13px; background: var(--panel); padding: 1px 5px; border-radius: 5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1 id="nombre">Cargando el rompecabezas…</h1>
+    <p class="pedido" id="pedido"></p>
+  </div>
+  <div class="tools">
+    <span class="chip" id="compila" hidden></span>
+    <button class="chip icon-btn" id="tema" type="button" aria-label="Cambiar entre claro y oscuro">Claro / oscuro</button>
+  </div>
+  <div class="studs-row">
+    <span class="studs-label" id="avance"></span>
+    <div class="studs" id="studs" aria-hidden="true"></div>
+  </div>
+</header>
+<main>
+  <section id="tableros" aria-label="Tableros"></section>
+  <aside class="box" id="caja" aria-label="Caja de piezas"></aside>
+</main>
+<p class="sr" aria-live="polite" id="aviso"></p>
+<script>
+'use strict'
+const T = new URLSearchParams(location.search).get('t') || ''
+const q = (p) => `${p}${p.includes('?') ? '&' : '?'}t=${encodeURIComponent(T)}`
+const SVG = 'http://www.w3.org/2000/svg'
+const $ = (id) => document.getElementById(id)
+
+// colores de ladrillo: cada set (librería o app de origen) uno, estable por nombre
+const BRICKS = ['#d7263d', '#f2b705', '#1b6ca8', '#2e9f5b', '#f26b1d', '#7b4fb5', '#1aa39a', '#e0569b', '#8c5a2b', '#5b7f12']
+// por orden de cantidad de piezas: los 10 sets más usados no repiten color; los demás, por nombre
+let setOrder = new Map()
+const colorOf = (set) => {
+  if (setOrder.has(set)) return BRICKS[setOrder.get(set) % BRICKS.length]
+  let h = 0; for (const c of set) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return BRICKS[h % BRICKS.length]
+}
+
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v)
+  for (const k of kids) if (k != null) e.append(k)
+  return e
+}
+const svg = (tag, attrs = {}, ...kids) => {
+  const e = document.createElementNS(SVG, tag)
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, String(v))
+  for (const k of kids) if (k != null) e.append(k)
+  return e
+}
+
+// tema: el del sistema, o el que eligió la persona
+const saved = localStorage.getItem('puzel-tema')
+document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+$('tema').onclick = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  document.documentElement.dataset.theme = t
+  localStorage.setItem('puzel-tema', t)
+}
+
+// ---------- fichas de rompecabezas ----------
+const W = 220, H = 156, K = 34 // ancho, alto y tamaño de la pestaña
+// signo de cada borde compartido: +1 la ficha de la izquierda/arriba lleva la pestaña, -1 el hueco
+const sign = (a, b, c) => ((a * 73856093) ^ (b * 19349663) ^ (c * 83492791)) & 1 ? 1 : -1
+
+function edge(x0, y0, x1, y1, s) {
+  const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L
+  const vx = uy * s, vy = -ux * s // normal hacia afuera (sentido horario, y hacia abajo)
+  const P = (t, h) => `${(x0 + ux * t + vx * h).toFixed(1)} ${(y0 + uy * t + vy * h).toFixed(1)}`
+  if (!s) return `L ${P(L, 0)}`
+  const a = L / 2
+  return `L ${P(a - 0.25 * K, 0)} C ${P(a - 0.05 * K, 0.35 * K)} ${P(a - 0.62 * K, 0.95 * K)} ${P(a, 0.95 * K)} C ${P(a + 0.62 * K, 0.95 * K)} ${P(a + 0.05 * K, 0.35 * K)} ${P(a + 0.25 * K, 0)} L ${P(L, 0)}`
+}
+function piecePath(x, y, e) {
+  return `M ${x} ${y} ${edge(x, y, x + W, y, e.top)} ${edge(x + W, y, x + W, y + H, e.right)} ${edge(x + W, y + H, x, y + H, e.bottom)} ${edge(x, y + H, x, y, e.left)} Z`
+}
+
+let data = null
+let selected = null
+let first = true
+const tiles = new Map() // id de ficha → <g>
+
+const fileName = (p) => (p || '').split('/').pop()
+const stateText = { encajada: 'encajada', cambiada: 'cambiada después', 'a-mano': 'hecha a mano', falta: 'falta' }
+
+function renderBoard(t, bi) {
+  const wrap = el('section', { class: 'board' })
+  const puestas = t.fichas.filter((f) => f.estado !== 'falta').length
+  wrap.append(el('div', { class: 'board-head' }, el('h2', {}, t.label), el('span', {}, `${puestas} de ${t.fichas.length}`)))
+  const avail = Math.max(1, Math.floor((($('tableros').clientWidth || 900) - 2 * K) / W))
+  const cols = Math.min(avail, t.fichas.length)
+  const rows = Math.ceil(t.fichas.length / cols)
+  const pad = K + 4
+  const vw = cols * W + 2 * pad
+  const root = svg('svg', { viewBox: `0 0 ${vw} ${rows * H + 2 * pad}`, role: 'list', 'aria-label': t.label })
+  root.style.maxWidth = `${vw}px` // un tablero de 1 o 2 fichas no se agranda
+  const defs = svg('defs')
+  const hatch = svg('pattern', { id: `hatch-${bi}`, width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, svg('rect', { width: 9, height: 9, fill: 'var(--panel)' }), svg('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: 'var(--mat-line-strong)', 'stroke-width': 3 }))
+  defs.append(hatch)
+  root.append(defs)
+  t.fichas.forEach((f, i) => {
+    const r = Math.floor(i / cols), c = i % cols
+    const has = (rr, cc) => rr >= 0 && cc >= 0 && cc < cols && rr * cols + cc < t.fichas.length
+    const e = {
+      top: has(r - 1, c) ? -sign(bi, r - 1, c * 2) : 0,
+      bottom: has(r + 1, c) ? sign(bi, r, c * 2) : 0,
+      left: has(r, c - 1) ? -sign(bi, r, c * 2 - 1) : 0,
+      right: has(r, c + 1) ? sign(bi, r, c * 2 + 1) : 0,
+    }
+    const x = pad + c * W, y = pad + r * H
+    const d = piecePath(x, y, e)
+    const cid = `clip-${bi}-${i}`
+    defs.append(svg('clipPath', { id: cid }, svg('path', { d })))
+    const p = f.pieza
+    const color = p ? colorOf(p.set) : null
+    const g = svg('g', { class: `tile ${first ? 'drop' : ''}`, tabindex: 0, role: 'listitem', 'aria-label': `${f.label}: ${stateText[f.estado]}${p ? `, ${p.titulo} de ${p.setLabel}` : ''}` })
+    if (first) g.style.animationDelay = `${(bi * 4 + i) * 45}ms`
+    g.style.transformOrigin = `${x + W / 2}px ${y + H / 2}px`
+    if (f.estado === 'falta') {
+      g.append(svg('path', { class: 'shape', d, fill: 'transparent', stroke: 'var(--hole)', 'stroke-width': 3, 'stroke-dasharray': '9 7' }))
+    } else if (p) {
+      g.append(svg('path', { d, fill: 'var(--panel)' }))
+      if (p.thumb) g.append(svg('image', { href: q(p.thumb), x: x - K, y: y - K, width: W + 2 * K, height: H + 2 * K, preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${cid})` }))
+      g.append(svg('path', { class: 'shape', d, fill: 'none', stroke: color, 'stroke-width': 4 }))
+    } else {
+      g.append(svg('path', { class: 'shape', d, fill: `url(#hatch-${bi})`, stroke: 'var(--ink-faint)', 'stroke-width': 3 }))
+    }
+    // texto: etiqueta de la ranura y, debajo, de dónde viene
+    const sub = f.estado === 'falta' ? (f.sugerencias.length ? `${f.sugerencias.length} pieza${f.sugerencias.length > 1 ? 's' : ''} en la caja` : 'escríbela tú') : p ? p.setLabel : fileName(f.archivo)
+    const labelY = y + H - 46
+    g.append(svg('rect', { class: 'label-bg', x: x + 10, y: labelY, width: W - 20, height: 38, rx: 8, 'clip-path': `url(#${cid})` }))
+    g.append(svg('text', { class: 'label', x: x + 20, y: labelY + 17 }, fit(f.label, 22)))
+    g.append(svg('text', { class: 'sub', x: x + 20, y: labelY + 32 }, fit(sub || '', 30)))
+    if (color) g.append(svg('circle', { cx: x + 22, cy: y + 22, r: 9, fill: color, stroke: 'rgba(0,0,0,.25)', 'stroke-width': 1.5 }))
+    if (f.estado === 'cambiada') g.append(svg('text', { class: 'sub', x: x + W - 14, y: y + 26, 'text-anchor': 'end' }, f.cambios ? `cambiada ${f.cambios}` : 'cambiada'))
+    if (f.problemas.length && f.estado !== 'falta') {
+      g.append(svg('circle', { cx: x + W - 22, cy: y + H - 62, r: 11, fill: 'var(--warn)' }))
+      g.append(svg('text', { class: 'badge', x: x + W - 22, y: y + H - 58, 'text-anchor': 'middle' }, String(f.problemas.length)))
+    }
+    g.addEventListener('click', () => select(f))
+    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(f) } })
+    tiles.set(f.id, g)
+    root.append(g)
+  })
+  wrap.append(root)
+  return wrap
+}
+const fit = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
+
+// ---------- caja de piezas ----------
+function brick(p, target) {
+  const b = el('div', { class: 'brick' })
+  b.style.setProperty('--set', colorOf(p.set))
+  const img = p.thumb ? el('img', { src: q(p.thumb), alt: '', loading: 'lazy' }) : el('div', { class: 'noimg' }, 'sin vista')
+  const info = el('div', {}, el('strong', {}, p.titulo), el('div', { class: 'meta' }, `${p.setLabel} · calidad ${p.calidad} · ${p.lineas} líneas`))
+  if (p.reglas.length) info.append(el('div', { class: 'falla' }, `No cumple: ${p.reglas.join(', ')}`))
+  const btn = el('button', { type: 'button', title: p.comando }, 'Copiar comando')
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(p.comando); btn.textContent = 'Copiado'; $('aviso').textContent = `Copiado: ${p.comando}` }
+    catch { btn.textContent = p.comando }
+    setTimeout(() => (btn.textContent = 'Copiar comando'), 1800)
+  }
+  info.append(btn)
+  b.append(img, info)
+  if (target) {
+    const on = () => tiles.get(target)?.classList.add('target')
+    const off = () => tiles.get(target)?.classList.remove('target')
+    b.addEventListener('mouseenter', on); b.addEventListener('mouseleave', off)
+    b.addEventListener('focusin', on); b.addEventListener('focusout', off)
+  }
+  return b
+}
+
+function renderBox() {
+  const box = $('caja')
+  box.replaceChildren()
+  if (selected) {
+    const f = selected
+    const d = el('div', { class: 'detail' }, el('h3', {}, f.label), el('p', {}, stateText[f.estado]))
+    if (f.pieza) d.append(el('p', {}, `${f.pieza.titulo} · ${f.pieza.setLabel} · calidad ${f.pieza.calidad}`))
+    if (f.pieza?.reglas.length) d.append(el('p', {}, `No cumple: ${f.pieza.reglas.join(', ')}`))
+    if (f.archivo) d.append(el('p', {}, f.archivo))
+    if (f.cambios) d.append(el('p', {}, `Cambios desde que se encajó: ${f.cambios}`))
+    if (f.problemas.length) d.append(el('ul', {}, ...f.problemas.map((x) => el('li', {}, x))))
+    const back = el('button', { class: 'chip icon-btn', type: 'button' }, 'Ver toda la caja')
+    back.onclick = () => select(null)
+    d.append(back)
+    box.append(d)
+    if (f.sugerencias.length) {
+      box.append(el('div', { class: 'group' }, el('h3', {}, f.estado === 'falta' ? 'Piezas que calzan aquí' : 'Podría reemplazarla'), ...f.sugerencias.map((p) => brick(p, f.id))))
+    }
+    return
+  }
+  box.append(el('h2', {}, 'Caja de piezas'))
+  const nSets = data.sets.length
+  box.append(el('p', { class: 'hint' }, nSets ? `Tu app se arma con piezas de ${nSets} set${nSets > 1 ? 's' : ''} distintos, como un Lego hecho con piezas de varias cajas.` : 'Aquí aparecen las piezas recomendadas para los huecos.'))
+  if (nSets) box.append(el('ul', { class: 'sets' }, ...data.sets.slice(0, 14).map((s) => {
+    const i = el('i'); i.style.background = colorOf(s.id)
+    return el('li', {}, i, `${s.label} (${s.piezas})`)
+  })))
+  const groups = data.tableros.flatMap((t) => t.fichas).filter((f) => f.sugerencias.length)
+  if (!groups.length) box.append(el('p', { class: 'hint' }, 'No hay huecos ni reemplazos sugeridos: el rompecabezas está completo.'))
+  for (const f of groups.sort((a, b) => (a.estado === 'falta' ? 0 : 1) - (b.estado === 'falta' ? 0 : 1)))
+    box.append(el('div', { class: 'group' }, el('h3', {}, f.estado === 'falta' ? `Para el hueco «${f.label}»` : `Para reemplazar «${f.label}»`), ...f.sugerencias.slice(0, 3).map((p) => brick(p, f.id))))
+}
+
+function select(f) {
+  selected = f
+  for (const [id, g] of tiles) g.classList.toggle('selected', !!f && id === f.id)
+  renderBox()
+  if (f) $('caja').scrollTop = 0
+}
+
+function render() {
+  setOrder = new Map(data.sets.map((s, i) => [s.id, i]))
+  $('nombre').textContent = data.nombre
+  $('pedido').title = data.pedidos.join(' + ')
+  $('pedido').textContent = data.pedidos.length ? `«${data.pedidos.join('» + «')}»` : data.fuente === 'analisis' ? 'Sin pedido guardado: esto sale de analizar el código.' : ''
+  const comp = $('compila')
+  comp.hidden = !data.compila
+  if (data.compila) { comp.textContent = data.compila.ok ? 'Compila' : `No compila: ${data.compila.errores} error${data.compila.errores === 1 ? '' : 'es'}`; comp.className = `chip ${data.compila.ok ? 'ok' : 'bad'}` }
+  $('avance').textContent = `${data.llenas} de ${data.total} piezas puestas`
+  const studs = $('studs')
+  studs.replaceChildren(...data.tableros.flatMap((t) => t.fichas).map((f) => {
+    const s = el('span', { class: `stud ${f.estado === 'falta' ? 'falta' : !f.pieza ? 'a-mano' : ''}` })
+    if (f.pieza) s.style.background = colorOf(f.pieza.set)
+    return s
+  }))
+  tiles.clear()
+  const boards = $('tableros')
+  if (!data.total) {
+    boards.replaceChildren(el('div', { class: 'empty' }, el('h2', {}, 'Todavía no hay piezas'), el('p', {}, 'Pide un plan para tu app y vuelve a abrir esta página:'), el('p', {}, el('code', {}, 'puzel mapa "landing con precios y un panel con tabla"'))))
+  } else boards.replaceChildren(...data.tableros.map(renderBoard))
+  first = false
+  if (selected) selected = data.tableros.flatMap((t) => t.fichas).find((f) => f.id === selected.id) || null
+  select(selected)
+}
+
+async function load() {
+  try {
+    const r = await fetch(q('/datos.json'))
+    const j = await r.json()
+    if (!r.ok) throw new Error(j.error || r.statusText)
+    data = j
+    render()
+  } catch (e) {
+    $('nombre').textContent = 'No pude leer el proyecto'
+    $('pedido').textContent = String(e.message || e)
+  }
+}
+load()
+let resizeT
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => data && render(), 200) })
+try { new EventSource(q('/eventos')).onmessage = () => { load(); $('aviso').textContent = 'El rompecabezas se actualizó' } } catch {}
+</script>
+</body>
+</html>
