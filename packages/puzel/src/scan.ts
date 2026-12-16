@@ -6,10 +6,30 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import type { Fingerprint } from './types'
 
-const readJson = (p: string): Record<string, unknown> | null => {
+/** Quita comentarios de un JSON con comentarios (tsconfig) sin tocar los strings («src/**\/*.ts» no es un comentario). */
+export function stripJsonComments(src: string): string {
+  let out = ''
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i]!
+    if (c === '"') {
+      const start = i
+      for (i++; i < src.length && src[i] !== '"'; i++) if (src[i] === '\\') i++
+      out += src.slice(start, i + 1)
+    } else if (c === '/' && src[i + 1] === '/') {
+      while (i < src.length && src[i] !== '\n') i++
+      out += '\n'
+    } else if (c === '/' && src[i + 1] === '*') {
+      const end = src.indexOf('*/', i + 2)
+      i = end < 0 ? src.length : end + 1
+    } else out += c
+  }
+  return out
+}
+
+export const readJson = (p: string): Record<string, unknown> | null => {
   try {
     // tsconfig admite comentarios y comas finales
-    const txt = readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:"'])\/\/.*$/gm, '$1').replace(/,(\s*[}\]])/g, '$1')
+    const txt = stripJsonComments(readFileSync(p, 'utf8')).replace(/,(\s*[}\]])/g, '$1')
     return JSON.parse(txt) as Record<string, unknown>
   } catch {
     return null
@@ -82,9 +102,10 @@ export function scan(dir: string, libraries: Set<string> = new Set()): Fingerpri
   fp.shadcn = existsSync(join(dir, 'components.json'))
 
   fp.srcDir = existsSync(join(dir, 'src')) ? 'src' : '.'
-  const ts = readJson(join(dir, 'tsconfig.json')) ?? readJson(join(dir, 'tsconfig.app.json')) ?? readJson(join(dir, 'jsconfig.json'))
-  const paths = (ts?.compilerOptions as { paths?: Record<string, string[]> } | undefined)?.paths
-  const at = paths?.['@/*']?.[0]
+  // Vite pone los alias en tsconfig.app.json (tsconfig.json solo tiene referencias)
+  const at = ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json']
+    .map((f) => (readJson(join(dir, f))?.compilerOptions as { paths?: Record<string, string[]> } | undefined)?.paths?.['@/*']?.[0])
+    .find(Boolean)
   if (at) fp.alias = at.replace(/^\.\//, '').replace(/\/\*$/, '') || '.'
 
   const files = walk(join(dir, fp.srcDir), 4000).map((p) => relative(dir, p))

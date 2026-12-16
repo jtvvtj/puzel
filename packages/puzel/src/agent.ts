@@ -17,13 +17,15 @@ export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya he
 6. Si el pedido es una sola pieza simple que escribes en pocas líneas, escríbela directo sin Puzel.
 7. Tras tus cambios, si no compila, puzel_fit arregla lo típico (0 tokens) y te deja solo los errores reales.
 8. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).
-9. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP).`
+9. Proyecto que ya existe y piden revisarlo, mejorarlo o completar lo que falta: puzel_analizar primero (una llamada).
+10. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP).`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, alias @/, dependencias, rutas). No lee código.',
   plan: 'Descompone el pedido en ranuras (solo las que nombra, más las imprescindibles) y propone una pieza por ranura con su tamaño y uso. Con add: true en carpeta vacía crea el proyecto web, lo instala y compila; las piezas se encajan después con puzel_add (solo las que vayas a usar).',
   find: 'Busca piezas para una necesidad puntual (español o inglés).',
   show: 'Ficha de una pieza: props, dependencias y uso. Sin código.',
+  analizar: 'Proyecto existente: qué piezas comunes lo componen y cuáles son propias, huecos (componentes importados que no existen, con las piezas que reciben sus props), componentes con problemas objetivos (accesibilidad, compilación) y con qué pieza reemplazarlos, y qué le falta. Solo recomienda; no cambia nada.',
   infra: 'Dónde publicar la app: 3 opciones según la infra de apps parecidas del catálogo, con los servicios que el proyecto usa, precio (administrada o en un VPS, 3 escalas), trampas conocidas y los servidores MCP de cada pieza (con mcp: el agente, cómo conectarlos).',
   add: 'Encaja piezas por id (todas juntas): copia sus archivos sin pisar nada, instala dependencias, importa el CSS y compila. Devuelve el uso de cada una.',
   fit: 'Corre el typecheck y arregla con reglas fijas (0 tokens) lo típico (alias @/, paquetes faltantes). Devuelve solo los errores que quedan.',
@@ -33,7 +35,7 @@ export const TOOL_DOCS = {
 /** Archivos de agente para cada cliente. `mcpCommand` = cómo lanzar el servidor MCP de Puzel. */
 export function agentFiles(mcpCommand: string[]): Record<string, string> {
   const [cmd, ...args] = mcpCommand
-  const tools = ['puzel_scan', 'puzel_plan', 'puzel_find', 'puzel_show', 'puzel_add', 'puzel_fit', 'puzel_base', 'puzel_infra']
+  const tools = ['puzel_scan', 'puzel_plan', 'puzel_find', 'puzel_show', 'puzel_add', 'puzel_fit', 'puzel_base', 'puzel_infra', 'puzel_analizar']
   return {
     '.mcp.json': JSON.stringify({ mcpServers: { puzel: { command: cmd, args } } }, null, 2) + '\n',
     '.claude/agents/puzel.md': `---\nname: puzel\ndescription: ${AGENT_DESCRIPTION}\ntools: Read, Write, Edit, Bash, Glob, Grep, ${tools.map((t) => `mcp__puzel__${t}`).join(', ')}\n---\n\n${AGENT_INSTRUCTIONS}\n`,

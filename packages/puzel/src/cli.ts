@@ -2,6 +2,7 @@
  * CLI de Puzel: lo mismo que el servidor MCP, para usar a mano o desde clientes sin MCP.
  *
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii]   el puzzle: piezas, huecos y cambios
+ *   puzel analizar [--dir d] [--compilar] [--all] [--json]   qué piezas tiene un proyecto, huecos, problemas y qué le falta
  *   puzel infra [--dir d] [--mcp agente [--write]] [--json]   dónde publicar la app, con precio y MCP
  *   puzel scan [dir]
  *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add en carpeta vacía crea la base (las piezas van con add)
@@ -41,6 +42,8 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel ide [carpeta]                  abre el IDE Puzel: editor + libro + agente en una ventana
 
   puzel mapa [--dir d]                 el puzzle de tu app: piezas encajadas, cambiadas, a mano y huecos
+  puzel analizar [--dir d]             proyecto existente: qué piezas tiene, huecos, problemas y qué le falta
+                                       (--compilar: también errores de tsc · --all: sin recortar · --json)
                                        "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
                                        --check: compila también · --json · --ascii (sin símbolos Unicode)
   puzel infra [--dir d]                dónde publicar la app: 3 opciones según apps parecidas del catálogo, con precio
@@ -179,6 +182,13 @@ async function main() {
   const dir = flag('dir')
   if (cmd === 'mapa' || cmd === 'map') return mapa(pz, resolve(dir ?? '.'), positional.join(' ') || undefined)
   switch (cmd) {
+    case 'analizar':
+    case 'analyze': {
+      const target = resolve(positional[0] ?? dir ?? '.')
+      const typecheck = flag('compilar') ? (await import('./fit')).runTypecheck : undefined
+      if (flag('json')) return console.log(JSON.stringify(pz.analyze(target, { typecheck }), null, 2))
+      return console.log(pz.analyzeText(target, { typecheck, all: !!flag('all') }))
+    }
     case 'infra': {
       const target = resolve(positional[0] ?? dir ?? '.')
       const agent = flag('mcp') as 'claude' | 'opencode' | 'codex' | 'true' | undefined

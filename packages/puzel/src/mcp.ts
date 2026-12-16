@@ -100,6 +100,15 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     },
   )
   server.registerTool(
+    'puzel_analizar',
+    {
+      title: 'Analizar el proyecto',
+      description: TOOL_DOCS.analizar,
+      inputSchema: { dir: dirArg, compilar: z.boolean().optional().describe('Además corre el typecheck y marca los archivos con errores (más lento)') },
+    },
+    async ({ dir, compilar }) => text(pz.analyzeText(dirOf(dir), { typecheck: compilar ? (await import('./fit')).runTypecheck : undefined })),
+  )
+  server.registerTool(
     'puzel_base',
     { title: 'Bases para partir', description: TOOL_DOCS.base, inputSchema: { request: z.string(), dir: dirArg, limit: z.number().int().min(1).max(8).optional() } },
     async ({ request, dir, limit }) => text(pz.baseText(request, dirOf(dir), limit)),
