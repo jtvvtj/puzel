@@ -3,7 +3,7 @@
  *
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii] [--web [--port p]]   el puzzle: piezas, huecos y cambios (--web: en el navegador)
  *   puzel analizar [--dir d] [--compilar] [--all] [--json]   qué piezas tiene un proyecto, huecos, problemas y qué le falta
- *   puzel infra [--dir d] [--mcp agente [--write]] [--json]   dónde publicar la app, con precio y MCP
+ *   puzel infra [--dir d] [--mcp agente [--write]] [--guia [--opcion n]] [--json]   dónde publicar la app, con precio, MCP y guías para lo que no tiene MCP
  *   puzel scan [dir]
  *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add en carpeta vacía crea la base (las piezas van con add)
  *   puzel find "<búsqueda>" [--dir d] [--category c] [--limit n]
@@ -48,6 +48,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
                                        "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
                                        --check: compila también · --json · --ascii (sin símbolos Unicode)
   puzel infra [--dir d]                dónde publicar la app: 3 opciones según apps parecidas del catálogo, con precio
+                                       (--guia: tareas para Skydive/Claude en Chrome con lo que no tiene MCP)
                                        --mcp claude|opencode|codex [--write] [--opcion n]: conecta los MCP de esa infra
   puzel scan [dir]                     huella del proyecto
   puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
@@ -201,6 +202,17 @@ async function main() {
     case 'infra': {
       const target = resolve(positional[0] ?? dir ?? '.')
       const agent = flag('mcp') as 'claude' | 'opencode' | 'codex' | 'true' | undefined
+      if (flag('guia')) {
+        const { loadInfraData, recommend, writeGuias } = await import('./infra')
+        const data = loadInfraData()
+        const { files, saltadas } = writeGuias(target, data, recommend(target, data), Number(flag('opcion') ?? 1))
+        if (saltadas.length) console.log(`Sin guía:\n${saltadas.map((x) => `  ${x}`).join('\n')}\n`)
+        return console.log(
+          files.length
+            ? `Escribí ${files.length} tarea(s) para un agente que maneje el computador (Skydive, Claude en Chrome…):\n${files.map((f) => `  ${f}`).join('\n')}\n\nDale cada archivo al agente. Se detiene antes de pagar, crear cuentas, publicar o borrar, y pega las claves solo en .env.`
+            : 'Todas las piezas de esta opción tienen MCP o vienen incluidas en el hosting: no hace falta guía (puzel infra --mcp claude|opencode|codex).',
+        )
+      }
       if (!agent && !flag('json')) return console.log(pz.infraText(target))
       const { loadInfraData, mcpSetup, recommend, writeMcp } = await import('./infra')
       const data = loadInfraData()

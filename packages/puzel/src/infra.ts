@@ -9,7 +9,7 @@
  * 5. Consejos y trampas de las recetas curadas (`data/infra/recetas.yml`); la de contenido estático nunca para
  *    tiempo real ni escritura intensa.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 import { CORE, FAMILY, HOST_LABEL, SVC_LABEL, type Arquetipo } from '../../catalog/src/infra-cluster'
@@ -52,7 +52,19 @@ export interface McpServer {
   extra?: string
   fuente: string
 }
+/** Dónde se activa una pieza sin MCP (data/infra/consolas.yml). */
+export interface Consola {
+  proveedor: string
+  url: string
+  crear: string
+  gratis: string
+  pago?: boolean
+  variables: string[]
+  verificar: string
+  verificado: boolean
+}
 export interface InfraData {
+  consolas: Record<string, Consola>
   arquetipos: Arquetipo[]
   precios: Precios
   recetas: Receta[]
@@ -66,7 +78,8 @@ export function loadInfraData(dir = INFRA_DIR): InfraData {
   const precios = loadPrecios(join(dir, 'precios.yml'))
   const recetas = (parse(readFileSync(join(dir, 'recetas.yml'), 'utf8')) as { recetas: Receta[] }).recetas
   const m = parse(readFileSync(join(dir, 'mcp.yml'), 'utf8')) as { mcp: Record<string, McpServer>; por_pieza: Record<string, string[]>; revisado: string }
-  return { arquetipos: arq, precios, recetas, mcp: m.mcp, porPieza: m.por_pieza, revisado: precios.revisado }
+  const consolas = existsSync(join(dir, 'consolas.yml')) ? ((parse(readFileSync(join(dir, 'consolas.yml'), 'utf8')) as { consolas: Record<string, Consola> }).consolas ?? {}) : {}
+  return { consolas, arquetipos: arq, precios, recetas, mcp: m.mcp, porPieza: m.por_pieza, revisado: precios.revisado }
 }
 
 const FW_OF: Record<string, string> = { next: 'nextjs', vite: 'vite', astro: 'astro', remix: 'remix', expo: 'expo', 'react-native': 'react-native' }
@@ -80,6 +93,8 @@ export interface ProjectInfra {
   family: string
   /** rasgos al estilo de las recetas curadas (estatica, servidor, db, docker, tiempo-real) */
   traits: Set<string>
+  /** variables de .env.example por rasgo (svc:redis → [REDIS_URL]) */
+  envVars: Record<string, string[]>
 }
 
 /** Rasgos de infra del proyecto, con la misma extracción que se usó en el catálogo. */
@@ -104,6 +119,8 @@ export function projectInfra(dir: string): ProjectInfra {
   // .env.example es una plantilla: suele declarar opciones que nadie activó (p. ej. «Donaciones (opcional)»).
   // Un rasgo que SOLO sale de ahí se cuenta si el código usa alguna de sus variables.
   const envFiles = Object.keys(files).filter((f) => /\.env|env\./i.test(f))
+  const envVars: Record<string, string[]> = {}
+  for (const f of envFiles) for (const [feat, ks] of envFeatureVars(files[f]!)) envVars[feat] = [...new Set([...(envVars[feat] ?? []), ...ks])]
   const sinEnv = new Set(extractFeatures({ rootFiles, deps: fp.deps, stack, files: Object.fromEntries(Object.entries(files).filter(([f]) => !envFiles.includes(f))) }).features)
   const sinUsar: Record<string, string[]> = {}
   const envOnly = all.features.filter((f) => !sinEnv.has(f) && /\.env|env\./i.test(all.evidence[f] ?? ''))
@@ -135,7 +152,7 @@ export function projectInfra(dir: string): ProjectInfra {
   if (svc('s3')) traits.add('muchos-archivos')
   if (fw) traits.add(fw === 'nextjs' ? 'nextjs' : fw)
   if (!server && !traits.has('docker') && family === 'js-static') traits.add('estatica')
-  return { features, evidence, sinUsar, family, traits }
+  return { features, evidence, sinUsar, family, traits, envVars }
 }
 
 const CODE_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|vue|svelte|astro|py|rs|go|rb|php|java|kt|cs|ex|exs|toml|ya?ml)$/
@@ -168,6 +185,8 @@ export interface InfraPick {
   faltan: string[]
   precio: Price
   mcp: string[]
+  /** piezas de esta opción (hosting + servicios) */
+  piezas: string[]
   consejos: string[]
 }
 
@@ -212,7 +231,7 @@ export function recommend(dir: string, data: InfraData, o: { limit?: number } = 
       .filter((r) => r.catalogo.includes(a.host === 'vps' ? 'docker' : a.host) && recetaCalza(r, project.traits) && r.para.some((t) => project.traits.has(t)))
       .flatMap((r) => r.trampas ?? [])
       .slice(0, 2)
-    picks.push({ arquetipo: a, score: s, faltan, precio, mcp, consejos })
+    picks.push({ arquetipo: a, score: s, faltan, precio, mcp, piezas: pieces, consejos })
     if (picks.length >= (o.limit ?? 3)) break
   }
   // recetas probadas (curadas a mano, como la de contenido) que calzan de verdad: 3+ rasgos y nada de lo que evitan
@@ -241,6 +260,8 @@ export function formatInfra(dir: string, data: InfraData, res: ReturnType<typeof
     lines.push(`   Administrada: ${money(admin.total)} al mes (${admin.lineas.map((l) => l.pieza).join(' + ')})${pk.precio.estimado ? ' · parte estimada' : ''}`)
     lines.push(`   En un VPS:    ${money(pk.precio.vps.total)} al mes (${pk.precio.vps.lineas.map((l) => l.pieza).join(' + ')})`)
     if (pk.mcp.length) lines.push(`   MCP: ${pk.mcp.map((id) => `${data.mcp[id]!.nombre} (${data.mcp[id]!.tipo === 'remote' ? 'remoto' : 'local'}${data.mcp[id]!.verificado ? '' : ', sin verificar'})`).join(', ')}`)
+    const sin = sinMcp(pk, data).filter((x) => otroProveedor(x, data, p) === null)
+    if (sin.length) lines.push(`   Sin MCP: ${sin.map((x) => data.consolas[x]!.proveedor).join(', ')} → puzel infra --guia${k ? ` --opcion ${k + 1}` : ''} (tarea para Skydive, Claude en Chrome u otro agente que maneje el computador)`)
     for (const c of pk.consejos) lines.push(`   Ojo: ${c}`)
   })
   for (const { receta: r, calza } of res.probadas) {
@@ -249,6 +270,100 @@ export function formatInfra(dir: string, data: InfraData, res: ReturnType<typeof
   }
   lines.push('', '(prototipo / ~25 mil / ~250 mil visitas al mes)', `Precios aproximados al ${data.revisado}; fuentes en data/infra/precios.yml. Conectar los MCP: puzel infra --mcp claude|opencode|codex [--write]`)
   return clip(lines.join('\n'))
+}
+
+/** Piezas de la opción que no tienen servidor MCP pero sí consola conocida (se activan a mano o con un agente). */
+export function sinMcp(pick: InfraPick, data: InfraData): string[] {
+  const incluido = new Set(data.precios.incluido_en?.[pick.arquetipo.host] ?? [])
+  return [...new Set(pick.piezas)].filter((p) => !incluido.has(p) && !(data.porPieza[p] ?? []).some((id) => data.mcp[id]) && data.consolas[p])
+}
+
+/** Motivo para no guiar una pieza: el proyecto declara sus variables y ninguna es del proveedor de la guía. */
+function otroProveedor(p: string, data: InfraData, project: ProjectInfra): string | null {
+  const own = project.envVars[p] ?? []
+  const c = data.consolas[p]
+  if (!c || !own.length || own.some((v) => c.variables.includes(v))) return null
+  return `${label(p)}: tu app usa ${own.slice(0, 2).join(', ')} (otro proveedor o propio, no ${c.proveedor})`
+}
+
+/**
+ * Tarea para un agente que maneja el computador (Skydive, Claude en Chrome, computer use): activar una pieza sin MCP
+ * en la consola del proveedor y dejar sus claves en el .env local. Con paradas obligatorias antes de pagar, crear la
+ * cuenta, publicar o borrar, y sin escribir claves en el chat.
+ */
+export function guia(pieza: string, c: Consola, o: { app: string; dir: string; vars: string[]; precio?: [number, number, number]; revisado: string; envIgnorado: boolean }): string {
+  // lo que viene del proyecto va dentro de una tarea para un agente: solo nombres de variable y un nombre de app simple
+  const vars = (o.vars.length ? o.vars : c.variables).filter((v) => /^[A-Z][A-Z0-9_]{0,63}$/.test(v)).slice(0, 8)
+  const lines = [
+    `# Activar ${label(pieza)} para ${o.app} (${c.proveedor})`,
+    '',
+    'Tarea para un agente que maneja el computador (Skydive de ChatGPT, Claude en Chrome u otro). Hazla en orden. Donde dice **PARA**, detente y pregunta a la persona antes de seguir.',
+    '',
+    `**Objetivo:** crear ${c.crear} en ${c.proveedor}${c.pago ? '' : ' con el plan gratis'} y dejar sus datos de conexión en el archivo \`.env\` de \`${o.dir}\`.`,
+    '',
+    '## Pasos',
+    '',
+    `1. Abre ${c.url}. Si no hay una sesión iniciada, **PARA**: pide a la persona que inicie sesión o cree la cuenta. No crees cuentas tú.`,
+    c.pago
+      ? `2. Este servicio no tiene plan gratis (${c.gratis}). **PARA** antes de crear nada: muestra a la persona el precio y espera su confirmación.`
+      : `2. Crea ${c.crear} en el plan gratis: ${c.gratis}. Si la página pide tarjeta, un plan de pago o una prueba que después cobra, **PARA** y pregunta.`,
+    vars.length
+      ? `3. Copia ${vars.length > 1 ? 'estos valores y pégalos' : 'este valor y pégalo'} solo en el archivo \`.env\` de la carpeta del proyecto, ${vars.length > 1 ? 'uno por línea, ' : ''}con la forma \`NOMBRE=valor\`: ${vars.map((v) => `\`${v}\``).join(', ')}.${vars.length > 1 ? ' Usa solo los que el proveedor entregue.' : ''} No escribas las claves en el chat, en notas ni en ningún otro archivo.`
+      : '3. No hay claves que copiar: anota el nombre del recurso creado y su dirección para la persona.',
+    `4. Comprueba que quedó: ${c.verificar}.`,
+    '',
+    '## Nunca sin confirmación explícita de la persona',
+    '',
+    '- pagar, ingresar o cambiar una tarjeta, o pasar a un plan de pago;',
+    '- crear cuentas u organizaciones;',
+    '- publicar, desplegar o cambiar permisos o miembros;',
+    '- borrar o reemplazar recursos que ya existen.',
+    '',
+  ]
+  if (!o.envIgnorado) lines.push(`> Ojo: \`.env\` no está en el \`.gitignore\` de ${o.app}. Agrégalo antes de pegar claves, para que no terminen en git.`, '')
+  if (o.precio) lines.push(`Precio de referencia: US$ ${o.precio.join(' / ')} al mes (prototipo / ~25 mil / ~250 mil visitas), revisado el ${o.revisado}. Confírmalo en la página del proveedor.`)
+  if (!c.verificado) lines.push(`La dirección de la consola sale de la documentación de ${c.proveedor} y no se revisó a mano: si cambió, búscala desde su sitio.`)
+  return lines.join('\n') + '\n'
+}
+
+/**
+ * Escribe `.puzel/activar/<pieza>.md` para cada pieza sin MCP de la opción elegida. Si el proyecto ya declara variables
+ * de esa pieza y ninguna es del proveedor de la guía (p. ej. login propio con AUTH_SECRET, no Clerk), no la escribe:
+ * usa otro proveedor o lo resuelve en su código. Devuelve las rutas escritas y las saltadas con su motivo.
+ */
+export function writeGuias(dir: string, data: InfraData, res: ReturnType<typeof recommend>, opcion = 1): { files: string[]; saltadas: string[] } {
+  const pick = res.picks[opcion - 1] ?? res.picks[0]
+  const saltadas: string[] = []
+  if (!pick) return { files: [], saltadas }
+  let app = dir.split(/[\\/]/).filter(Boolean).pop() ?? 'tu app'
+  try {
+    app = (JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { name?: string }).name || app
+  } catch {
+    /* sin package.json */
+  }
+  let envIgnorado = false
+  try {
+    envIgnorado = readFileSync(join(dir, '.gitignore'), 'utf8').split('\n').some((l) => /^\/?\.env(\*|\.\*|\.local)?\s*$/.test(l.trim()) || l.trim() === '.env*')
+  } catch {
+    /* sin .gitignore */
+  }
+  app = app.replace(/[^\w@./ -]/g, '').slice(0, 60) || 'tu app'
+  const out: string[] = []
+  for (const p of sinMcp(pick, data)) {
+    const otro = otroProveedor(p, data, res.project)
+    if (otro) {
+      saltadas.push(otro)
+      continue
+    }
+    const [kind, id] = p.split(':') as [string, string]
+    const precio = (kind === 'host' ? data.precios.hosting[id] : data.precios.servicios[id])?.precio
+    const rel = `.puzel/activar/${p.replace(/[^a-z0-9-]+/gi, '-')}.md`
+    const abs = safeTarget(dir, rel)
+    mkdirSync(join(abs, '..'), { recursive: true })
+    writeFileSync(abs, guia(p, data.consolas[p]!, { app, dir, vars: res.project.envVars[p] ?? [], precio, revisado: data.revisado, envIgnorado }))
+    out.push(rel)
+  }
+  return { files: out, saltadas }
 }
 
 /** Una línea para `puzel mapa`. */
