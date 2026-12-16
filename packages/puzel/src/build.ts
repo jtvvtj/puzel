@@ -4,6 +4,7 @@
  */
 import type { LicenseKind, Piece, PuzelIndex, Runtime, Styling } from './types'
 import { buildGroups, groupKey } from './groups'
+import { RULE_IDS, checkRules, failedRules, type RuleId } from './rules'
 
 /** Lo mínimo del manifest que usa Puzel (compatible con ManifestEntry del registry). */
 export interface ManifestItem {
@@ -87,19 +88,26 @@ export function styling(item: ManifestItem): Styling {
   return 'tailwind'
 }
 
-/** Calidad 0–100 a partir de señales objetivas del registry. */
-export function qualityScore(item: ManifestItem, loc: number, licenseKind: LicenseKind): number {
+/**
+ * Calidad 0–100 a partir de señales objetivas:
+ * funciona en el navegador 30 · reglas de código cumplidas 30 (rules.ts) · contenido que recibe por props 15 ·
+ * licencia 10 · demo 5 · pocas dependencias 5 · descripción 5. El tamaño no suma: corta no es mejor.
+ */
+export function qualityScore(item: ManifestItem, licenseKind: LicenseKind, o: { failedRules?: number; contentProps?: number } = {}): number {
   let q = 0
-  if (item.status === 'ok') q += 40
-  if (item.demo) q += 12
-  if (Object.keys(item.props).length) q += 12
-  if (item.description.trim()) q += 6
-  q += licenseKind === 'permissive' ? 15 : licenseKind === 'attribution' ? 8 : 0
+  if (item.status === 'ok') q += 30
+  q += Math.round((30 * (RULE_IDS.length - Math.min(RULE_IDS.length, o.failedRules ?? 0))) / RULE_IDS.length)
+  q += Math.min(15, 5 * (o.contentProps ?? 0))
+  q += licenseKind === 'permissive' ? 10 : licenseKind === 'attribution' ? 5 : 0
+  if (item.demo) q += 5
   const deps = item.dependencies.length + item.registryDependencies.length
-  q += deps === 0 ? 10 : deps <= 2 ? 6 : deps <= 4 ? 2 : 0
-  q += loc === 0 ? 0 : loc <= 250 ? 5 : loc <= 600 ? 3 : 0
+  q += deps === 0 ? 5 : deps <= 2 ? 3 : deps <= 4 ? 1 : 0
+  if (item.description.trim()) q += 5
   return Math.min(100, q)
 }
+
+/** Props de contenido (textos, listas, hijos), no de apariencia (variante, tamaño, color). */
+const contentPropCount = (props: ManifestItem['props'], lists: number) => Object.values(props).filter((p) => /^(text|textarea|slot|image|url)$/.test(p.type)).length + lists
 
 /**
  * ¿El componente principal no recibe nada? (`export function X()`, `export const X = () =>`). Entonces su contenido
@@ -178,8 +186,10 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
     let loc = 0
     let fixed = false
     let lists: { name: string; keys: string[] }[] = []
+    const code: { path: string; code: string }[] = []
     for (const [k, f] of item.files.entries()) {
       const src = readFile(`${item.dir}/${f}`)
+      if (src) code.push({ path: f, code: src })
       if (src) loc += src.split('\n').length
       if (src && k === 0) {
         fixed = takesNothing(src, item.exportName) === true
@@ -189,6 +199,8 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
     // contenido fijo: sus props no existen de verdad (no se ofrecen, ni suman calidad)
     if (fixed) item = { ...item, props: {}, defaultProps: undefined }
     const runtime: Runtime = item.runtime === 'react-native' ? 'react-native' : 'web'
+    const deps = [...new Set(item.dependencies.map(depName))].filter((d) => d !== 'react' && d !== 'react-dom').sort()
+    const failed: RuleId[] = code.length ? failedRules(checkRules(code, deps)) : []
     pieces.push({
       id: item.id,
       title: item.title,
@@ -199,7 +211,7 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
       tags: item.tags.filter((t) => t !== item.library),
       runtime,
       styling: styling(item),
-      deps: [...new Set(item.dependencies.map(depName))].filter((d) => d !== 'react' && d !== 'react-dom').sort(),
+      deps,
       pieceDeps: item.registryDependencies,
       license: item.source.license,
       licenseKind,
@@ -207,7 +219,8 @@ export function buildIndex(manifest: Manifest, readFile: (relPath: string) => st
       props: [...Object.entries(item.props).map(([k, p]) => propSummary(k, p)), ...lists.map((l) => `${l.name}:list(${l.keys.join('|')})`)],
       usage: lists.length ? withLists(usageSnippet(item), lists) : usageSnippet(item),
       loc,
-      quality: qualityScore(item, loc, licenseKind),
+      quality: qualityScore(item, licenseKind, { failedRules: failed.length, contentProps: contentPropCount(item.props, lists.length) }),
+      ...(failed.length ? { rules: failed } : {}),
       group: '',
       ...(fixed ? { fixed: true } : {}),
     })
