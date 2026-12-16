@@ -145,20 +145,42 @@ export const FIELD_WORDS: Record<Field, string[]> = {
 /** Qué nombres de prop cubren cada campo (`coverImage` → imagen, `children:slot` → cuerpo). */
 export const PROP_FIELDS: Record<Field, RegExp> = {
   title: /^(title|heading|headline|name)$/i,
-  description: /^(description|excerpt|summary|subtitle|text|intro)$/i,
+  description: /^(description|excerpt|summary|subtitle|subheading|text|intro|caption|bio)$/i,
   image: /(image|img|src|cover|photo|thumbnail|picture)/i,
   author: /(author|writer|byline)/i,
-  date: /(date|published)|^time$/i,
-  tags: /(tags?|categor|label|badge)/i,
+  date: /(date|published|timeago)|^time$/i,
+  tags: /(tags?|categor|label|badge|eyebrow)/i,
   href: /(href|link|url)$/i,
   price: /(price|amount|cost)/i,
   readTime: /(read.?time|reading)/i,
   quote: /(quote|testimonial)/i,
   body: /^(children|content|body|markdown|html)$/i,
   buttonText: /(button|cta|action)(text|label)?$/i,
-  role: /^(role|position|job|jobtitle)$/i,
+  role: /^(role|position|job|jobtitle|occupation)$/i,
   avatar: /avatar/i,
   rating: /(rating|stars)/i,
+}
+
+/**
+ * El mismo nombre significa otra cosa según la ranura: en un testimonio `text` es la cita y `name` el autor; en un
+ * equipo `name` es la persona (su «título») y `photo` su imagen; en precios `plan` es el título.
+ */
+export const SLOT_PROP_FIELDS: Record<string, Partial<Record<Field, RegExp>>> = {
+  testimonials: {
+    quote: /^(text|content|description|body|review|message|comment)$/i,
+    author: /^(name|fullname|author|user|username)$/i,
+    role: /^(title|company|position|job|jobtitle|handle)$/i,
+    avatar: /^(image|img|photo|src|picture|avatarurl)$/i,
+  },
+  team: {
+    title: /^(name|fullname)$/i,
+    role: /^(title|position|job|jobtitle)$/i,
+    avatar: /^(image|img|photo|src|picture)$/i,
+  },
+  pricing: { title: /^(name|plan|tier|label)$/i, description: /^(features|about)$/i },
+  'product-grid': { title: /^(name|product)$/i },
+  'product-detail': { title: /^(name|product)$/i },
+  profile: { title: /^(name|fullname|username)$/i, description: /^(bio|about)$/i },
 }
 
 const SLOT_FIELDS: Record<string, Field[]> = {

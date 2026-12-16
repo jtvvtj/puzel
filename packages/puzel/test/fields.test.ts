@@ -68,3 +68,20 @@ describe('nombres de props', () => {
     expect([...pieceFields({ props: ['time:text'] })]).toEqual(['date'])
   })
 })
+
+describe('listas y nombres por ranura', () => {
+  it('lee las listas que el componente recibe', async () => {
+    const { listProps } = await import('../src/build')
+    const src = `const defaultBlogPosts = [\n  { title: "a", excerpt: "b, c", image: { src: "x" }, "date": "d" },\n  { title: "e" },\n]\nexport function B({ blogPosts = defaultBlogPosts }: { blogPosts?: X } = {}) {}`
+    expect(listProps(src)).toEqual([{ name: 'blogPosts', keys: ['title', 'excerpt', 'image', 'date'] }])
+    expect(listProps('export function B({ x = defaultY }) {}')).toEqual([])
+  })
+  it('las claves de una lista cuentan como campos', () => {
+    expect([...pieceFields({ props: ['blogPosts:list(title|excerpt|date|category|image)'] })].sort()).toEqual(['date', 'description', 'image', 'tags', 'title'])
+  })
+  it('en testimonios «text» es la cita y «name» el autor; fuera de ahí no', () => {
+    const piece = { props: ['testimonials:list(text|name|title|image)'] }
+    expect([...pieceFields(piece, 'testimonials')]).toEqual(expect.arrayContaining(['quote', 'author', 'role', 'avatar']))
+    expect(pieceFields(piece).has('quote')).toBe(false)
+  })
+})
