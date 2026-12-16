@@ -65,7 +65,8 @@ function globFiles(dir: string, ext: RegExp, out: string[] = []): string[] {
   return out
 }
 
-export async function acceptance(dir: string, checks: Check[], port: number): Promise<CheckResult[]> {
+/** `shotsDir`: guarda una captura (JPEG, página completa) de cada página revisada, para comparar después. */
+export async function acceptance(dir: string, checks: Check[], port: number, shotsDir?: string): Promise<CheckResult[]> {
   const results: CheckResult[] = []
   if (!existsSync(join(dir, 'package.json'))) return [{ name: 'proyecto', ok: false, detail: 'no hay package.json' }]
   if (!existsSync(join(dir, 'node_modules'))) run('npm install --no-audit --no-fund', dir, 10 * 60_000)
@@ -115,6 +116,10 @@ export async function acceptance(dir: string, checks: Check[], port: number): Pr
             for (const s of p.steps ?? []) await doStep(page, s)
             const fails = (await Promise.all(p.expect.map((e) => check(page, e)))).filter((x): x is string => !!x)
             if (errors.length) fails.push(`errores en la página: ${errors.slice(0, 2).join(' | ')}`)
+            if (shotsDir) {
+              mkdirSync(shotsDir, { recursive: true })
+              await page.screenshot({ path: join(shotsDir, `${p.name.replace(/[^\w-]+/g, '-')}.jpg`), fullPage: true, type: 'jpeg', quality: 70 }).catch(() => {})
+            }
             results.push({ name: p.name, ok: !fails.length, detail: fails.join('; ') || undefined })
           } catch (e) {
             results.push({ name: p.name, ok: false, detail: (e as Error).message.split('\n')[0] })

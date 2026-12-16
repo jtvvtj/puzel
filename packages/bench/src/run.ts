@@ -13,13 +13,14 @@
  * entre /tmp y C: (WSL), y borra la carpeta al terminar (salvo --keep).
  */
 import { spawn } from 'node:child_process'
-import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, statfsSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, statfsSync, symlinkSync, writeFileSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
+import { gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { AGENT_INSTRUCTIONS } from '@tgh/puzel/agent'
 import { acceptance, type CheckResult } from './accept'
-import { countLoc, parseClaudeStream, totalTokens, type AgentStats } from './metrics'
+import { countLoc, parseClaudeStream, parseOpencodeJson, totalTokens, type AgentStats } from './metrics'
 import { TASKS, type Task } from './tasks'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -28,13 +29,14 @@ const PUZEL_BIN = resolve(ROOT, '..', 'puzel', 'bin', 'puzel.mjs')
 const RESULTS = join(ROOT, 'results')
 
 export type Mode = 'base' | 'puzel'
+export type Agent = 'claude' | 'opencode'
 export interface RunRecord {
   at: string
   task: string
   kind: Task['kind']
   mode: Mode
   model: string
-  agent: 'claude'
+  agent: Agent
   run: number
   stats: AgentStats
   tokens: number
@@ -42,6 +44,12 @@ export interface RunRecord {
   checks: CheckResult[]
   passed: boolean
   wallMs: number
+  /** cómo usó Puzel: herramientas en orden y cuántas veces cada una (las instrucciones piden una sola plan y una sola add) */
+  usoPuzel?: { secuencia: string[]; veces: Record<string, number> }
+  /** piezas que Puzel encajó y cuáles importa de verdad el código del agente */
+  piezas?: { encajadas: string[]; usadas: string[] }
+  /** carpeta con el registro completo (eventos, resumen, código, capturas) */
+  registro?: string
 }
 
 const argv = process.argv.slice(2)
@@ -67,7 +75,7 @@ function freeGb(): number {
 /** Argumentos de `claude -p` para una corrida. */
 export function claudeArgs(task: Task, mode: Mode, model: string, mcpConfig: string, bare: boolean): string[] {
   const tools = ['Bash', 'Read', 'Write', 'Edit', 'MultiEdit', 'Glob', 'Grep', 'TodoWrite']
-  if (mode === 'puzel') tools.push('mcp__puzel__puzel_scan', 'mcp__puzel__puzel_plan', 'mcp__puzel__puzel_find', 'mcp__puzel__puzel_show', 'mcp__puzel__puzel_add', 'mcp__puzel__puzel_fit', 'mcp__puzel__puzel_base')
+  if (mode === 'puzel') tools.push('mcp__puzel__puzel_scan', 'mcp__puzel__puzel_plan', 'mcp__puzel__puzel_find', 'mcp__puzel__puzel_show', 'mcp__puzel__puzel_add', 'mcp__puzel__puzel_fit', 'mcp__puzel__puzel_base', 'mcp__puzel__puzel_analizar', 'mcp__puzel__puzel_infra', 'mcp__puzel__puzel_mapa')
   return [
     '-p',
     task.prompt,
@@ -92,9 +100,103 @@ export function claudeArgs(task: Task, mode: Mode, model: string, mcpConfig: str
   ]
 }
 
-function runAgent(args: string[], cwd: string, timeoutMin: number): Promise<{ out: string; timedOut: boolean }> {
+/** Argumentos de `opencode run` para una corrida (la config y el agente Puzel van en un XDG temporal, ver runOne). */
+export function opencodeArgs(task: Task, mode: Mode, model: string): string[] {
+  return ['run', task.prompt, '--format', 'json', '--model', model, '--auto', '--pure', ...(mode === 'puzel' ? ['--agent', 'puzel'] : [])]
+}
+
+/**
+ * Config aislada de OpenCode: XDG_CONFIG_HOME y XDG_DATA_HOME temporales. Solo la credencial del usuario entra, por
+ * enlace (no se copia ni se toca su config ni su historial). En «puzel», el MCP de Puzel y el agente con sus
+ * instrucciones; en «base», nada.
+ */
+function opencodeEnv(cfgDir: string, mode: Mode): Record<string, string> {
+  const conf = join(cfgDir, 'config', 'opencode')
+  const data = join(cfgDir, 'data', 'opencode')
+  mkdirSync(join(conf, 'agent'), { recursive: true })
+  mkdirSync(data, { recursive: true })
+  const auth = join(homedir(), '.local', 'share', 'opencode', 'auth.json')
+  if (existsSync(auth)) symlinkSync(auth, join(data, 'auth.json'))
+  const cfg: Record<string, unknown> = { $schema: 'https://opencode.ai/config.json' }
+  if (mode === 'puzel') {
+    cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true } }
+    writeFileSync(join(conf, 'agent', 'puzel.md'), `---\ndescription: Arma apps con piezas de la biblioteca de tgh (Puzel)\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`)
+  }
+  writeFileSync(join(conf, 'opencode.json'), JSON.stringify(cfg, null, 2))
+  return {
+    XDG_CONFIG_HOME: join(cfgDir, 'config'),
+    XDG_DATA_HOME: join(cfgDir, 'data'),
+    XDG_STATE_HOME: join(cfgDir, 'state'),
+    // sin reglas ni skills de Claude Code del usuario (OpenCode las lee por compatibilidad)
+    OPENCODE_DISABLE_CLAUDE_CODE: '1',
+    OPENCODE_DISABLE_CLAUDE_CODE_PROMPT: '1',
+    OPENCODE_DISABLE_CLAUDE_CODE_SKILLS: '1',
+    OPENCODE_DISABLE_AUTOUPDATE: '1',
+  }
+}
+
+/** Herramientas de Puzel en el orden en que se llamaron (de los pasos ya resumidos: «puzel_plan {...}»). */
+export function puzelUse(stats: AgentStats): { secuencia: string[]; veces: Record<string, number> } {
+  const secuencia = (stats.steps ?? []).flatMap((st) => st.actions.map((a) => /^(puzel_\w+)/.exec(a)?.[1]).filter((x): x is string => !!x))
+  const veces: Record<string, number> = {}
+  for (const t of secuencia) veces[t] = (veces[t] ?? 0) + 1
+  return { secuencia, veces }
+}
+
+/** Piezas de puzel.json y las que el código del agente importa de verdad (fuera de las carpetas de las piezas). */
+export function piecesUsed(dir: string): { encajadas: string[]; usadas: string[] } {
+  let encajadas: string[] = []
+  try {
+    encajadas = (JSON.parse(readFileSync(join(dir, 'puzel.json'), 'utf8')) as { pieces?: string[] }).pieces ?? []
+  } catch {
+    return { encajadas, usadas: [] }
+  }
+  const own: string[] = []
+  const walk = (d: string) => {
+    for (const e of existsSync(d) ? readdirSyncSafe(d) : []) {
+      if (e === 'node_modules' || e === 'dist' || e.startsWith('.')) continue
+      const p = join(d, e)
+      if (/\/components\/[^/]+\/[^/]+$/.test(p) && encajadas.some((id) => p.endsWith(`components/${id}`))) continue
+      if (statSafe(p)?.isDirectory()) walk(p)
+      else if (/\.(tsx?|jsx?)$/.test(e)) own.push(readFileSync(p, 'utf8'))
+    }
+  }
+  walk(join(dir, 'src'))
+  const code = own.join('\n')
+  return { encajadas, usadas: encajadas.filter((id) => code.includes(`components/${id}/`)) }
+}
+const readdirSyncSafe = (d: string) => {
+  try {
+    return readdirSync(d)
+  } catch {
+    return []
+  }
+}
+const statSafe = (p: string) => {
+  try {
+    return statSync(p)
+  } catch {
+    return null
+  }
+}
+
+const CSV_HEAD = 'fecha,tarea,tipo,agente,modelo,modo,corrida,paso,tokens,entrada,salida,cache_leida,costo_usd,turnos,segundos,lineas_escritas,lineas_instaladas,piezas_encajadas,piezas_usadas,herramientas_puzel,fallas,carpeta'
+const csvCell = (v: unknown) => {
+  const t = v == null ? '' : String(v)
+  return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t
+}
+export function csvRow(r: RunRecord): string {
+  return [
+    r.at, r.task, r.kind, r.agent, r.model, r.mode, r.run, r.passed ? 'si' : 'no', r.tokens, r.stats.usage.input, r.stats.usage.output, r.stats.usage.cacheRead,
+    r.stats.costUsd?.toFixed(4) ?? '', r.stats.turns ?? '', Math.round(r.wallMs / 1000), r.loc.written, r.loc.installed,
+    r.piezas?.encajadas.length ?? 0, r.piezas?.usadas.length ?? 0, (r.usoPuzel?.secuencia ?? []).map((t) => t.replace(/^puzel_/, '')).join(' > '), r.checks.filter((c) => !c.ok).map((c) => c.name).join(' | '), r.registro ?? '',
+  ].map(csvCell).join(',')
+}
+const keyOf = (task: string, agent: string, model: string, mode: string, run: number) => `${task}|${agent}|${model}|${mode}|${run}`
+
+function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
   return new Promise((ok) => {
-    const child = spawn('claude', args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' }, stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn(cmd, args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
     child.stdout.on('data', (d) => (out += String(d)))
     child.stderr.on('data', (d) => (out += String(d)))
@@ -107,28 +209,37 @@ function runAgent(args: string[], cwd: string, timeoutMin: number): Promise<{ ou
   })
 }
 
-async function runOne(task: Task, mode: Mode, model: string, n: number, port: number): Promise<RunRecord> {
+async function runOne(task: Task, mode: Mode, model: string, n: number, port: number, agent: Agent = 'claude', saveDir?: string): Promise<RunRecord> {
   const dir = mkdtempSync(join(tmpdir(), `tgh-bench-${task.id}-${mode}-`))
   const cfgDir = mkdtempSync(join(tmpdir(), 'tgh-bench-cfg-'))
   try {
     if (task.fixture !== 'empty') cpSync(join(ROOT, 'fixtures', task.fixture), dir, { recursive: true })
     const baseline = task.fixture === 'empty' ? 0 : countLoc(dir).total
-    const mcp = mode === 'puzel' ? { mcpServers: { puzel: { command: 'node', args: [PUZEL_BIN, 'mcp'] } } } : { mcpServers: {} }
-    const cfg = join(cfgDir, 'mcp.json')
-    writeFileSync(cfg, JSON.stringify(mcp))
-    const bare = !!process.env.ANTHROPIC_API_KEY
     const t0 = Date.now()
-    const { out, timedOut } = await runAgent(claudeArgs(task, mode, model, cfg, bare), dir, task.timeoutMin)
-    const stats = parseClaudeStream(out)
-    if (timedOut) stats.isError = true
-    const checks = await acceptance(dir, task.checks, port)
+    let out: string
+    let timedOut: boolean
+    if (agent === 'opencode') {
+      ;({ out, timedOut } = await runAgent('opencode', opencodeArgs(task, mode, model), dir, task.timeoutMin, opencodeEnv(cfgDir, mode)))
+    } else {
+      const mcp = mode === 'puzel' ? { mcpServers: { puzel: { command: 'node', args: [PUZEL_BIN, 'mcp'] } } } : { mcpServers: {} }
+      const cfg = join(cfgDir, 'mcp.json')
+      writeFileSync(cfg, JSON.stringify(mcp))
+      ;({ out, timedOut } = await runAgent('claude', claudeArgs(task, mode, model, cfg, !!process.env.ANTHROPIC_API_KEY), dir, task.timeoutMin))
+    }
+    const stats = agent === 'opencode' ? parseOpencodeJson(out) : parseClaudeStream(out)
+    if (timedOut) {
+      stats.isError = true
+      stats.final = `(se cortó a los ${task.timeoutMin} min)\n${stats.final}`
+    }
+    const reg = saveDir ? join(saveDir, task.id, `${agent}-${model.replace(/[^\w.-]+/g, '_')}`, mode, `corrida-${n}`) : undefined
+    const checks = await acceptance(dir, task.checks, port, reg ? join(reg, 'capturas') : undefined)
     const rec: RunRecord = {
       at: new Date().toISOString(),
       task: task.id,
       kind: task.kind,
       mode,
       model,
-      agent: 'claude',
+      agent,
       run: n,
       stats,
       tokens: totalTokens(stats.usage),
@@ -136,6 +247,16 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       checks,
       passed: !stats.isError && checks.every((c) => c.ok),
       wallMs: Date.now() - t0,
+      piezas: piecesUsed(dir),
+      usoPuzel: puzelUse(stats),
+      ...(reg ? { registro: reg } : {}),
+    }
+    if (reg) {
+      // registro completo para analizar después: salida cruda del agente, resumen y el código final (sin dependencias)
+      mkdirSync(reg, { recursive: true })
+      writeFileSync(join(reg, 'eventos.jsonl.gz'), gzipSync(out))
+      writeFileSync(join(reg, 'resumen.json'), JSON.stringify({ pedido: task.prompt, ...rec }, null, 2))
+      cpSync(dir, join(reg, 'codigo'), { recursive: true, filter: (src) => !/(^|\/)(node_modules|dist|\.git)(\/|$)/.test(src.slice(dir.length)) })
     }
     if (has('keep')) console.log(`  carpeta conservada: ${dir}`)
     return rec
@@ -156,26 +277,46 @@ async function main() {
   const modeArg = one('mode') ?? 'both'
   const modes: Mode[] = modeArg === 'both' ? ['base', 'puzel'] : [modeArg as Mode]
   const runs = Number(one('runs') ?? 1)
-  const model = one('model') ?? 'sonnet'
+  const agent = (one('agent') ?? 'claude') as Agent
+  if (agent !== 'claude' && agent !== 'opencode') throw new Error('--agent claude|opencode')
+  const models = all('model').length ? all('model') : [agent === 'claude' ? 'sonnet' : 'opencode/deepseek-v4.1-flash-free']
+  // registro: por defecto en ~/comparaciones/benchmarks (código, eventos, capturas e índice corridas.csv)
+  const saveDir = has('no-save') ? undefined : resolve(one('save-dir') ?? join(homedir(), 'comparaciones', 'benchmarks'))
+  const csv = saveDir ? join(saveDir, 'corridas.csv') : undefined
+  if (csv && !existsSync(csv)) {
+    mkdirSync(saveDir!, { recursive: true })
+    writeFileSync(csv, CSV_HEAD + '\n')
+  }
+  // retomar: lo que ya está en el índice no se repite
+  const done = new Set<string>()
+  if (csv && has('resume'))
+    for (const line of readFileSync(csv, 'utf8').split('\n').slice(1)) {
+      const c = line.split(',')
+      if (c.length > 6) done.add(keyOf(c[1]!, c[3]!, c[4]!, c[5]!, Number(c[6])))
+    }
   const minFree = Number(one('min-free-gb') ?? 5)
   mkdirSync(RESULTS, { recursive: true })
   const file = join(RESULTS, `${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`)
-  console.log(`▶ ${tasks.length} tareas × ${modes.join('+')} × ${runs} corridas · modelo ${model} → ${file}`)
-  let port = 4600
+  console.log(`▶ ${tasks.length} tareas × ${modes.join('+')} × ${models.length} modelo(s) × ${runs} corridas · ${agent}: ${models.join(', ')} → ${file}${saveDir ? ` · registro en ${saveDir}` : ''}`)
+  // varios procesos a la vez (uno por modelo): cada uno con su rango de puertos (--port 4700, 4800…)
+  let port = Number(one('port') ?? 4600)
   for (let n = 1; n <= runs; n++) {
     for (const task of tasks) {
+      for (const model of models)
       // alterna el orden de los modos para no favorecer a ninguno (cachés, red)
       for (const mode of n % 2 ? modes : [...modes].reverse()) {
+        if (done.has(keyOf(task.id, agent, model, mode, n))) continue
         const free = freeGb()
         if (free < minFree) {
           console.error(`⏹ disco: ${free.toFixed(1)} GB libres < ${minFree} GB; benchmark detenido`)
           return
         }
-        console.log(`· ${task.id} · ${mode} · corrida ${n}`)
-        const rec = await runOne(task, mode, model, n, port++)
+        console.log(`· ${task.id} · ${model} · ${mode} · corrida ${n}`)
+        const rec = await runOne(task, mode, model, n, port++, agent, saveDir)
         appendFileSync(file, JSON.stringify(rec) + '\n')
+        if (csv) appendFileSync(csv, csvRow(rec) + '\n')
         const fails = rec.checks.filter((c) => !c.ok).map((c) => c.name)
-        console.log(`  ${rec.passed ? '✔' : '✖'} ${rec.tokens.toLocaleString('es')} tokens · $${rec.stats.costUsd?.toFixed(3) ?? '?'} · ${rec.stats.turns ?? '?'} turnos · ${rec.loc.written} líneas escritas / ${rec.loc.installed} instaladas${fails.length ? ` · falló: ${fails.join(', ')}` : ''}`)
+        console.log(`  ${rec.passed ? '✔' : '✖'} ${rec.tokens.toLocaleString('es')} tokens · $${rec.stats.costUsd?.toFixed(3) ?? '?'} · ${rec.stats.turns ?? '?'} turnos · ${Math.round(rec.wallMs / 1000)} s · ${rec.loc.written} líneas escritas / ${rec.loc.installed} instaladas · piezas ${rec.piezas?.usadas.length ?? 0}/${rec.piezas?.encajadas.length ?? 0}${fails.length ? ` · falló: ${fails.join(', ')}` : ''}`)
       }
     }
   }

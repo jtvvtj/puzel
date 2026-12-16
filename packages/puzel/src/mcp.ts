@@ -100,6 +100,18 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     },
   )
   server.registerTool(
+    'puzel_mapa',
+    {
+      title: 'Ver el puzzle',
+      description: TOOL_DOCS.mapa,
+      inputSchema: {
+        dir: dirArg,
+        request: z.string().optional().describe('Opcional: un pedido nuevo cuyas ranuras se suman al puzzle (no instala nada)'),
+      },
+    },
+    async ({ dir, request }) => text(pz.mapText(dirOf(dir), { request, color: false, ascii: false, width: 100 })),
+  )
+  server.registerTool(
     'puzel_analizar',
     {
       title: 'Analizar el proyecto',

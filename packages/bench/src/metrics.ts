@@ -109,6 +109,98 @@ export function parseClaudeStream(out: string): AgentStats {
   }
 }
 
+/** Resumen legible de una herramienta de OpenCode (bash, write, edit, read, y las MCP como «puzel_puzel_plan»). */
+export function describeOpencodeTool(name: string, input: Record<string, unknown>): string {
+  const str = (k: string) => (typeof input[k] === 'string' ? (input[k] as string) : '')
+  const file = str('filePath').replace(/^.*?\/tgh-bench-[^/]+\//, '')
+  if (name === 'bash') return `Bash: ${short(str('command'))}`
+  if (name === 'write') return `Write ${file} (~${Math.round(str('content').length / 4)} tok)`
+  if (name === 'edit' || name === 'read' || name === 'multiedit') return `${name[0]!.toUpperCase()}${name.slice(1)} ${file}`
+  const m = /^puzel_(puzel_\w+)$/.exec(name)
+  if (m) {
+    const { dir: _dir, ...rest } = input
+    return `${m[1]} ${short(JSON.stringify(rest), 110)}`
+  }
+  return name
+}
+
+/**
+ * Eventos de `opencode run --format json` (uno por línea): step_start, tool_use (part.tool, part.state.input/output),
+ * step_finish (part.tokens {input, output, reasoning, cache {read, write}} y part.cost), text y error.
+ * Las herramientas MCP se normalizan a los nombres de Claude Code (mcp__puzel__puzel_plan) para comparar.
+ */
+export function parseOpencodeJson(out: string): AgentStats {
+  const toolCalls: Record<string, number> = {}
+  const steps: Step[] = []
+  const usage: Usage = { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 }
+  let cost = 0
+  let hasCost = false
+  let first: number | null = null
+  let last: number | null = null
+  let final = ''
+  let error = ''
+  let cur: Step | null = null
+  for (const line of out.split('\n')) {
+    if (!line.trim().startsWith('{')) continue
+    let ev: { type?: string; timestamp?: number; part?: Record<string, unknown>; error?: unknown }
+    try {
+      ev = JSON.parse(line)
+    } catch {
+      continue
+    }
+    if (typeof ev.timestamp === 'number') {
+      first ??= ev.timestamp
+      last = ev.timestamp
+    }
+    const part = ev.part ?? {}
+    if (ev.type === 'step_start') {
+      cur = { actions: [], cacheRead: 0, fresh: 0, output: 0, resultTokens: 0 }
+      steps.push(cur)
+    }
+    if (ev.type === 'tool_use') {
+      const tool = String(part.tool ?? '')
+      const state = (part.state ?? {}) as { input?: Record<string, unknown>; output?: unknown }
+      const name = /^puzel_puzel_/.test(tool) ? `mcp__puzel__${tool.slice('puzel_'.length)}` : tool
+      toolCalls[name] = (toolCalls[name] ?? 0) + 1
+      cur ??= (steps.push({ actions: [], cacheRead: 0, fresh: 0, output: 0, resultTokens: 0 }), steps[steps.length - 1]!)
+      cur.actions.push(describeOpencodeTool(tool, state.input ?? {}))
+      cur.resultTokens += Math.round((typeof state.output === 'string' ? state.output : JSON.stringify(state.output ?? '')).length / 4)
+    }
+    if (ev.type === 'text' && typeof part.text === 'string') {
+      final = part.text
+      if (cur && !cur.actions.length) cur.actions.push('texto')
+    }
+    if (ev.type === 'step_finish') {
+      const t = (part.tokens ?? {}) as { input?: number; output?: number; reasoning?: number; cache?: { read?: number; write?: number } }
+      usage.input += t.input ?? 0
+      usage.output += (t.output ?? 0) + (t.reasoning ?? 0)
+      usage.cacheRead += t.cache?.read ?? 0
+      usage.cacheWrite += t.cache?.write ?? 0
+      if (typeof part.cost === 'number') {
+        cost += part.cost
+        hasCost = true
+      }
+      if (cur) {
+        cur.cacheRead = t.cache?.read ?? 0
+        cur.fresh = (t.input ?? 0) + (t.cache?.write ?? 0)
+        cur.output = (t.output ?? 0) + (t.reasoning ?? 0)
+      }
+      cur = null
+    }
+    if (ev.type === 'error') error = JSON.stringify(ev.error ?? part).slice(0, 500)
+  }
+  return {
+    usage,
+    costUsd: hasCost ? cost : null,
+    turns: steps.length || null,
+    durationMs: first != null && last != null ? last - first : null,
+    toolCalls,
+    steps,
+    isError: !!error || !steps.length,
+    final: (error ? `error: ${error}\n` : '') + final.slice(-1500),
+  }
+}
+
 /** Tokens totales que «pasaron» por el modelo (entrada + escritura/lectura de caché + salida). */
 export const totalTokens = (u: Usage) => u.input + u.cacheWrite + u.cacheRead + u.output
 

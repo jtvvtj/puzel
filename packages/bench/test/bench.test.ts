@@ -77,3 +77,32 @@ describe('runner y reporte', () => {
     expect(median([3, 1, 2])).toBe(2)
   })
 })
+
+describe('OpenCode', () => {
+  it('lee los eventos de `opencode run --format json` (tokens, costo, turnos, herramientas y mensaje final)', async () => {
+    const { readFileSync } = await import('node:fs')
+    const { parseOpencodeJson } = await import('../src/metrics')
+    const s = parseOpencodeJson(readFileSync(new URL('./fixtures/opencode-eventos.jsonl', import.meta.url), 'utf8'))
+    expect(s.turns).toBe(3)
+    expect(s.toolCalls).toEqual({ write: 1, bash: 1 })
+    expect(s.usage.input).toBeGreaterThan(16_000)
+    expect(s.usage.cacheRead).toBeGreaterThan(16_000)
+    expect(s.costUsd).toBeGreaterThan(0)
+    expect(s.isError).toBe(false)
+    expect(s.final).toContain('hola')
+    expect(s.steps![0]!.actions[0]).toMatch(/^Write .*hola\.txt/)
+  })
+  it('las herramientas de Puzel por MCP quedan con el mismo nombre que en Claude Code', async () => {
+    const { parseOpencodeJson } = await import('../src/metrics')
+    const ev = (o: object) => JSON.stringify(o)
+    const out = [
+      ev({ type: 'step_start', timestamp: 1, part: {} }),
+      ev({ type: 'tool_use', timestamp: 2, part: { tool: 'puzel_puzel_plan', state: { input: { request: 'landing', dir: '/x' }, output: 'ok' } } }),
+      ev({ type: 'step_finish', timestamp: 3, part: { tokens: { input: 10, output: 5, reasoning: 1, cache: { read: 0, write: 0 } }, cost: 0 } }),
+    ].join('\n')
+    const s = parseOpencodeJson(out)
+    expect(s.toolCalls).toEqual({ mcp__puzel__puzel_plan: 1 })
+    expect(s.steps![0]!.actions[0]).toBe('puzel_plan {"request":"landing"}')
+    expect(s.usage.output).toBe(6)
+  })
+})
