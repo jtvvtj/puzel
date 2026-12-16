@@ -101,8 +101,8 @@ export function claudeArgs(task: Task, mode: Mode, model: string, mcpConfig: str
 }
 
 /** Argumentos de `opencode run` para una corrida (la config y el agente Puzel van en un XDG temporal, ver runOne). */
-export function opencodeArgs(task: Task, mode: Mode, model: string): string[] {
-  return ['run', task.prompt, '--format', 'json', '--model', model, '--auto', '--pure', ...(mode === 'puzel' ? ['--agent', 'puzel'] : [])]
+export function opencodeArgs(task: Task, mode: Mode, model: string, dir?: string): string[] {
+  return ['run', task.prompt, '--format', 'json', '--model', model, '--auto', '--pure', ...(dir ? ['--dir', dir] : []), ...(mode === 'puzel' ? ['--agent', 'puzel'] : [])]
 }
 
 /**
@@ -110,7 +110,7 @@ export function opencodeArgs(task: Task, mode: Mode, model: string): string[] {
  * enlace (no se copia ni se toca su config ni su historial). En «puzel», el MCP de Puzel y el agente con sus
  * instrucciones; en «base», nada.
  */
-function opencodeEnv(cfgDir: string, mode: Mode): Record<string, string> {
+function opencodeEnv(cfgDir: string, mode: Mode, dir: string): Record<string, string> {
   const conf = join(cfgDir, 'config', 'opencode')
   const data = join(cfgDir, 'data', 'opencode')
   mkdirSync(join(conf, 'agent'), { recursive: true })
@@ -119,7 +119,8 @@ function opencodeEnv(cfgDir: string, mode: Mode): Record<string, string> {
   if (existsSync(auth)) symlinkSync(auth, join(data, 'auth.json'))
   const cfg: Record<string, unknown> = { $schema: 'https://opencode.ai/config.json' }
   if (mode === 'puzel') {
-    cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true } }
+    // la carpeta del proyecto va explícita: OpenCode no lanza el MCP desde ella, y Puzel no escribe fuera
+    cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true, environment: { PUZEL_ROOT: dir } } }
     writeFileSync(join(conf, 'agent', 'puzel.md'), `---\ndescription: Arma apps con piezas de la biblioteca de tgh (Puzel)\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`)
   }
   writeFileSync(join(conf, 'opencode.json'), JSON.stringify(cfg, null, 2))
@@ -132,6 +133,7 @@ function opencodeEnv(cfgDir: string, mode: Mode): Record<string, string> {
     OPENCODE_DISABLE_CLAUDE_CODE_PROMPT: '1',
     OPENCODE_DISABLE_CLAUDE_CODE_SKILLS: '1',
     OPENCODE_DISABLE_AUTOUPDATE: '1',
+    PWD: dir,
   }
 }
 
@@ -196,7 +198,7 @@ const keyOf = (task: string, agent: string, model: string, mode: string, run: nu
 
 function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
   return new Promise((ok) => {
-    const child = spawn(cmd, args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn(cmd, args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', PWD: cwd, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
     child.stdout.on('data', (d) => (out += String(d)))
     child.stderr.on('data', (d) => (out += String(d)))
@@ -219,9 +221,9 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
     let out: string
     let timedOut: boolean
     if (agent === 'opencode') {
-      ;({ out, timedOut } = await runAgent('opencode', opencodeArgs(task, mode, model), dir, task.timeoutMin, opencodeEnv(cfgDir, mode)))
+      ;({ out, timedOut } = await runAgent('opencode', opencodeArgs(task, mode, model, dir), dir, task.timeoutMin, opencodeEnv(cfgDir, mode, dir)))
     } else {
-      const mcp = mode === 'puzel' ? { mcpServers: { puzel: { command: 'node', args: [PUZEL_BIN, 'mcp'] } } } : { mcpServers: {} }
+      const mcp = mode === 'puzel' ? { mcpServers: { puzel: { command: 'node', args: [PUZEL_BIN, 'mcp'], env: { PUZEL_ROOT: dir } } } } : { mcpServers: {} }
       const cfg = join(cfgDir, 'mcp.json')
       writeFileSync(cfg, JSON.stringify(mcp))
       ;({ out, timedOut } = await runAgent('claude', claudeArgs(task, mode, model, cfg, !!process.env.ANTHROPIC_API_KEY), dir, task.timeoutMin))

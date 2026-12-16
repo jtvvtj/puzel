@@ -145,8 +145,13 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
   return server
 }
 
+/**
+ * Por stdio. Con PUZEL_ROOT, esa carpeta es la del proyecto por defecto y Puzel no escribe fuera de ella (el cliente
+ * puede lanzar el servidor desde cualquier carpeta: sin esto, «la carpeta actual» sería la de quien lo lanzó).
+ */
 export async function serveStdio(pz = new Puzel()) {
-  await createPuzelServer(pz).connect(new StdioServerTransport())
+  const root = process.env.PUZEL_ROOT
+  await createPuzelServer(pz, root ? { root } : {}).connect(new StdioServerTransport())
 }
 
 /** Comparación en tiempo constante (no deja adivinar el token midiendo tiempos de respuesta). */

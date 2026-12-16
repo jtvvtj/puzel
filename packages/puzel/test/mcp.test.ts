@@ -46,3 +46,20 @@ describe('servidor MCP', () => {
     rmSync(outside, { recursive: true, force: true })
   })
 })
+
+describe('raíz del servidor MCP', () => {
+  it('con raíz, la carpeta por defecto es la raíz (no la de quien lanzó el servidor) y no escribe fuera', async () => {
+    const { mkdtempSync } = await import('node:fs')
+    const { tmpdir } = await import('node:os')
+    const { join } = await import('node:path')
+    const root = mkdtempSync(join(tmpdir(), 'puzel-root-'))
+    const server = createPuzelServer(new Puzel(), { root })
+    const [a, b] = InMemoryTransport.createLinkedPair()
+    const client = new Client({ name: 'test', version: '0' })
+    await Promise.all([server.connect(a), client.connect(b)])
+    const scan = (await client.callTool({ name: 'puzel_scan', arguments: {} })).content as { text: string }[]
+    expect(scan[0]!.text).toContain(root)
+    const out = await client.callTool({ name: 'puzel_add', arguments: { ids: ['shadcn/button'], dir: '/tmp' } })
+    expect(JSON.stringify(out)).toMatch(/fuera de la raíz permitida/)
+  })
+})
