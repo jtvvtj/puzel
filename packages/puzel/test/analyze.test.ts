@@ -82,5 +82,10 @@ describe('analizar', () => {
     const txt = formatAnalisis(a)
     expect(txt).toContain('Huecos')
     expect(txt).toContain('PricingTable (Precios) en src/pages/precios.tsx · recibe plans, title')
+    // cada problema trae cómo arreglarlo
+    const d2 = project({ 'package.json': '{"name":"x"}', 'src/components/galeria.tsx': 'import { useEffect } from "react"\nexport function Galeria() { useEffect(() => { window.addEventListener("resize", () => {}) }, []); return <img src="a.png" /> }' })
+    const t2 = formatAnalisis(analyze(d2, new Puzel()['finder'], new Set()))
+    expect(t2).toMatch(/cómo: .*alt descriptivo/)
+    expect(t2).toMatch(/devuelve la limpieza/)
   })
 })

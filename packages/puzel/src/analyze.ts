@@ -456,6 +456,22 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
   return { dir, nombre, framework: fp.framework, componentes, huecos, mejoras, piezasPuzel, compila, avisos }
 }
 
+/** Cómo se arregla cada problema (para que el agente lo corrija sin buscar). */
+function arreglo(p: string): string | null {
+  if (/imagen sin alt/.test(p)) return 'alt descriptivo en cada <img> (alt="" si es decorativa)'
+  if (/botón sin texto|enlace sin texto/.test(p)) return 'aria-label en el botón o enlace que solo tiene ícono'
+  if (/onClick sin rol/.test(p)) return 'usa <button> (o role="button" + tabIndex={0} + onKeyDown)'
+  if (/enlace sin href/.test(p)) return 'usa <button> para acciones'
+  if (/^idempotencia/.test(p)) return 'el useEffect devuelve la limpieza (removeEventListener, clearInterval, disconnect)'
+  if (/^render puro/.test(p)) return 'mueve azar, fecha o window a un useEffect (o un useState con función)'
+  if (/^tema/.test(p)) return 'colores del tema (bg-primary, text-foreground, border-border) en vez de fijos'
+  if (/^latencia/.test(p)) return 'listeners con { passive: true } o requestAnimationFrame; anima transform/opacity'
+  if (/^keys/.test(p)) return 'key estable en cada elemento del .map'
+  if (/^tipos/.test(p)) return 'tipo concreto en vez de any; sin @ts-ignore'
+  if (/error(es)? de compilación/.test(p)) return 'corre puzel_fit o el typecheck y corrige esos errores'
+  return null
+}
+
 /** Texto corto para la terminal y el agente (≤ ~40 líneas). */
 export function formatAnalisis(a: Analisis, o: { all?: boolean } = {}): string {
   const known = a.componentes.filter((c) => c.kind)
@@ -485,7 +501,10 @@ export function formatAnalisis(a: Analisis, o: { all?: boolean } = {}): string {
   const bad = a.componentes.filter((c) => c.problemas.length)
   if (bad.length) {
     lines.push('', `Con problemas (${bad.length}):`)
-    for (const c of o.all ? bad : bad.slice(0, 10)) lines.push(`- ${c.archivo}: ${c.problemas.join('; ')}${c.reemplazo.length ? `\n    o reemplázalo por ${c.reemplazo.join(', ')}` : ''}`)
+    for (const c of o.all ? bad : bad.slice(0, 10)) {
+      const como = [...new Set(c.problemas.map(arreglo).filter((x): x is string => !!x))]
+      lines.push(`- ${c.archivo}: ${c.problemas.join('; ')}${como.length ? `\n    cómo: ${como.join('; ')}` : ''}${c.reemplazo.length ? `\n    o reemplázalo por ${c.reemplazo.join(', ')}` : ''}`)
+    }
     if (!o.all && bad.length > 10) lines.push(`  … y ${bad.length - 10} más (--all)`)
   }
   if (a.mejoras.length) {
