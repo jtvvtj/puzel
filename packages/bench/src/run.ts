@@ -356,7 +356,7 @@ async function main() {
         if (done.has(etapaN ? keyOf(task.id, agent, model, mode, n, etapaN) : keyOf(task.id, agent, model, mode, n))) continue
         const free = freeGb()
         if (free < minFree) {
-          console.error(`⏹ disco: ${free.toFixed(1)} GB libres < ${minFree} GB; benchmark detenido`)
+          console.error(`⏹ espacio: ${free.toFixed(1)} GB libres < ${minFree} GB (C: o, si marca 0, menos de 2 GB en ${tmpdir()}); benchmark detenido`)
           return
         }
         console.log(`· ${task.id} · ${model} · ${mode} · corrida ${n}`)
