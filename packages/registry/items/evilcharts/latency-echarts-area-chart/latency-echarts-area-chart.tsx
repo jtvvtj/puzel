@@ -11,7 +11,7 @@ const SERIES = [
   { key: "p50", label: "P50", color: "#007292", latest: 21 },
 ] as const;
 
-const chartData = [
+const defaultChartData = [
   { time: "Today 13:06", p99: 188, p95: 92, p75: 44, p50: 20 },
   { time: "Today 13:07", p99: 196, p95: 95, p75: 46, p50: 21 },
   { time: "Today 13:08", p99: 181, p95: 89, p75: 43, p50: 20 },
@@ -50,7 +50,7 @@ const chartConfig = {
   p50: { label: "P50", colors: { light: ["#93c5fd"], dark: ["#007292"] } },
 } satisfies ChartConfig;
 
-export function EChartsLatencyAreaChart() {
+export function EChartsLatencyAreaChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   const [selected, setSelected] = useState<string | null>(null);
 
   return (

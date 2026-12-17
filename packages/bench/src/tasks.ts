@@ -13,7 +13,7 @@ export type Check =
   | { kind: 'page'; name: string; path: string; steps?: Step[]; expect: Expect[] }
   | { kind: 'vitest'; name: string; file: string; content: string }
   | { kind: 'grep'; name: string; glob: string; pattern: string }
-  /** algún archivo cuya ruta relativa calza con `path` (regex; incluye carpetas ocultas) contiene todos los `patterns` */
+  /** cada uno de los `patterns` aparece en algún archivo cuya ruta relativa calza con `path` (regex; incluye carpetas ocultas) */
   | { kind: 'file'; name: string; path: string; patterns: string[] }
   /** el mensaje final del agente contiene todos los `patterns` (regex, sin distinguir mayúsculas) */
   | { kind: 'final'; name: string; patterns: string[] }

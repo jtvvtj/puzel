@@ -3,7 +3,7 @@
 import { EChartsBarChart, type ChartConfig } from "@reg/evilcharts/echarts-bar-chart/echarts-bar-chart";
 import { Monitor, Smartphone } from "lucide-react";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 342, mobile: 184 },
   { month: "February", desktop: 876, mobile: 491 },
   { month: "March", desktop: 512, mobile: 290 },
@@ -37,7 +37,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExampleBarChart() {
+export function EChartsExampleBarChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsBarChart data={data} config={chartConfig} className="h-full w-full p-4">
       <EChartsBarChart.Grid />

@@ -2,7 +2,7 @@
 
 import { EChartsAreaChart, type ChartConfig } from "@reg/evilcharts/echarts-area-chart/echarts-area-chart";
 
-const data = [
+const defaultData = [
   { month: "January", visitors: 342 },
   { month: "February", visitors: 876 },
   { month: "March", visitors: 512 },
@@ -21,7 +21,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsSvgRendererAreaChart() {
+export function EChartsSvgRendererAreaChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsAreaChart
       renderer="svg" // [!code highlight]

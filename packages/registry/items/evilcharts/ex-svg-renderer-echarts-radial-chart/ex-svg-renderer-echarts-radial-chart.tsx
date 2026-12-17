@@ -2,7 +2,7 @@
 
 import { EChartsRadialChart, type ChartConfig } from "@reg/evilcharts/echarts-radial-chart/echarts-radial-chart";
 
-const data = [
+const defaultData = [
   { browser: "chrome", visitors: 275 },
   { browser: "safari", visitors: 200 },
   { browser: "firefox", visitors: 187 },
@@ -48,7 +48,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsSvgRendererRadialChart() {
+export function EChartsSvgRendererRadialChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsRadialChart
       renderer="svg" // [!code highlight]

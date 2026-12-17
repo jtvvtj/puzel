@@ -2,7 +2,7 @@
 
 import { EChartsBarChart, type ChartConfig } from "@reg/evilcharts/echarts-bar-chart/echarts-bar-chart";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 342 },
   { month: "February", desktop: 876 },
   { month: "March", desktop: 512 },
@@ -27,7 +27,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExampleBarChart() {
+export function EChartsExampleBarChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsBarChart
       data={data}

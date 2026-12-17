@@ -31,7 +31,7 @@ import {
 
 export const description = "An interactive pie chart"
 
-const desktopData = [
+const defaultDesktopData = [
   { month: "january", desktop: 186, fill: "var(--color-january)" },
   { month: "february", desktop: 305, fill: "var(--color-february)" },
   { month: "march", desktop: 237, fill: "var(--color-march)" },
@@ -71,7 +71,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartPieInteractive() {
+export function ChartPieInteractive({ desktopData = defaultDesktopData }: { desktopData?: Array<(typeof defaultDesktopData)[number]> } = {}) {
   const id = "pie-interactive"
   const [activeMonth, setActiveMonth] = React.useState(desktopData[0].month)
 

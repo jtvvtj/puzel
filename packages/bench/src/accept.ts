@@ -117,11 +117,10 @@ export async function acceptance(dir: string, checks: Check[], port: number, sho
     if (c.kind === 'file') {
       const re = new RegExp(c.path)
       const files = allFiles(dir).filter((f) => re.test(relative(dir, f)))
-      const hit = files.find((f) => {
-        const t = readFileSync(f, 'utf8')
-        return c.patterns.every((p) => new RegExp(p, 'i').test(t))
-      })
-      results.push({ name: c.name, ok: !!hit, detail: hit ? undefined : files.length ? `ningún archivo /${c.path}/ contiene ${c.patterns.map((p) => `/${p}/`).join(' y ')}` : `no hay archivos /${c.path}/` })
+      // cada texto pedido tiene que estar en alguno de esos archivos (una guía por servicio también vale)
+      const texts = files.map((f) => readFileSync(f, 'utf8'))
+      const miss = c.patterns.filter((p) => !texts.some((t) => new RegExp(p, 'i').test(t)))
+      results.push({ name: c.name, ok: files.length > 0 && !miss.length, detail: !files.length ? `no hay archivos /${c.path}/` : miss.length ? `ningún archivo /${c.path}/ contiene ${miss.map((p) => `/${p}/`).join(' ni ')}` : undefined })
     }
     if (c.kind === 'vitest') {
       const f = join(dir, c.file)

@@ -2,7 +2,7 @@
 
 import { EChartsLineChart, type ChartConfig } from "@reg/evilcharts/echarts-line-chart/echarts-line-chart";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 342, mobile: 245 },
   { month: "February", desktop: 876, mobile: 654 },
   { month: "March", desktop: 512, mobile: 387 },
@@ -34,7 +34,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExampleLineChart() {
+export function EChartsExampleLineChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsLineChart
       data={data}

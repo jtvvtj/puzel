@@ -11,7 +11,7 @@ import {
 
 export const description = "A multiple bar chart";
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186, mobile: 80 },
   { month: "February", desktop: 305, mobile: 200 },
   { month: "March", desktop: 237, mobile: 120 },
@@ -31,7 +31,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export default function ChartBarMultiple() {
+export default function ChartBarMultiple({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <ChartContainer config={chartConfig}>
       <BarChart data={chartData}>

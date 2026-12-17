@@ -11,7 +11,7 @@ import {
   type ChartConfig,
 } from "@reg/hextaui/chart/chart"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186, mobile: 80 },
   { month: "February", desktop: 305, mobile: 200 },
   { month: "March", desktop: 237, mobile: 120 },
@@ -31,7 +31,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartBar() {
+export function ChartBar({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <ChartContainer
       aria-label="Bar chart of desktop and mobile visitors by month"

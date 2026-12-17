@@ -36,7 +36,7 @@ interface Player {
   moved: number;
 }
 
-const PLAYERS: Player[] = [
+const defaultPlayers: Player[] = [
   {
     id: 'l1',
     rank: 1,
@@ -211,14 +211,14 @@ const columns: DataTableColumn<Player>[] = [
 ];
 
 export function LeaderboardTable({
-  variant = 'Comfortable',
-}: {
+  players = defaultPlayers, variant = 'Comfortable',
+}: { players?: Player[];
   variant?: 'Comfortable' | 'Striped';
 }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <DataTable
-        data={PLAYERS}
+        data={players}
         columns={columns}
         rowId={(row) => row.id}
         rowLabel={(row) => row.name}

@@ -30,7 +30,14 @@ export interface DataResult {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-export function transformData(src: string, exportName: string): DataResult | null {
+/** Nombres de lista que un gráfico o una tabla muestran (chartData, series, rows, invoices…). */
+const CHART_LIST = /(data|series|points|values|stats|metrics|rows|items|invoices|orders|users|customers|transactions|payments|products|employees|records)$/i
+
+/**
+ * `charts`: modo gráficos. Acepta la lista que el gráfico dibuja aunque sus claves no sean «contenido» (month,
+ * desktop, value…): por el nombre de la lista o porque sus elementos traen cifras.
+ */
+export function transformData(src: string, exportName: string, o: { charts?: boolean } = {}): DataResult | null {
   const sf = ts.createSourceFile('x.tsx', src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const fn = sf.statements.find((s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === exportName)
   if (!fn?.body) return null
@@ -47,7 +54,13 @@ export function transformData(src: string, exportName: string): DataResult | nul
     const keys = (els[0] as ts.ObjectLiteralExpression).properties
       .map((p) => (p.name && (ts.isIdentifier(p.name) || ts.isStringLiteral(p.name)) ? p.name.text : ''))
       .filter(Boolean)
-    const score = keys.filter((k) => CONTENT_KEY.test(k)).length
+    let score = keys.filter((k) => CONTENT_KEY.test(k)).length
+    // definiciones de columnas de una tabla (cell, header, accessorKey) no son los datos
+    if (o.charts && keys.some((k) => /^(cell|header|accessorKey|accessorFn)$/.test(k))) continue
+    if (o.charts) {
+      const numeric = (els[0] as ts.ObjectLiteralExpression).properties.some((p) => ts.isPropertyAssignment(p) && ts.isNumericLiteral(p.initializer))
+      if (CHART_LIST.test(d.name.text) || numeric) score = Math.max(score, 2) + (CHART_LIST.test(d.name.text) ? 1 : 0)
+    }
     if (score >= 2) lists.push({ decl: d, stmt: st, name: d.name.text, keys, score })
   }
   if (!lists.length) return null
@@ -129,16 +142,19 @@ interface ItemJson {
   files: string[]
 }
 
-export function run(itemsRoot: string, libs: string[], dry: boolean) {
+export function run(itemsRoot: string, libs: string[], dry: boolean, o: { charts?: boolean } = {}) {
   const report: Record<string, { changed: number; props: string[] }> = {}
   for (const lib of libs) {
     for (const name of readdirSync(join(itemsRoot, lib)).sort()) {
       const itemPath = join(itemsRoot, lib, name, 'item.json')
       if (!existsSync(itemPath)) continue
       const item = JSON.parse(readFileSync(itemPath, 'utf8')) as ItemJson
-      if (!isContentItem(name, item) || !item.files?.[0]) continue
+      // modo gráficos: solo piezas de la categoría chart (React); si no, las de contenido
+      // gráficos y tablas: una pieza que muestra todo el conjunto de datos (filas, series)
+      const isChart = (item.categories ?? []).some((c) => c === 'chart' || c === 'table') && (!item.runtime || item.runtime === 'react')
+      if ((o.charts ? !isChart : !isContentItem(name, item)) || !item.files?.[0]) continue
       const file = join(itemsRoot, lib, name, item.files[0])
-      const out = transformData(readFileSync(file, 'utf8'), item.exportName)
+      const out = transformData(readFileSync(file, 'utf8'), item.exportName, o)
       if (!out) continue
       const r = (report[lib] ??= { changed: 0, props: [] })
       r.changed++
@@ -154,7 +170,7 @@ if (process.argv[1] && resolve(process.argv[1]).endsWith('fields-from-data.ts'))
   const root = resolve(import.meta.dirname, '../../items')
   const libArg = args[args.indexOf('--lib') + 1]
   const libs = args.includes('--lib') && libArg ? libArg.split(',') : allLibs(root)
-  const rep = run(root, libs, args.includes('--dry'))
+  const rep = run(root, libs, args.includes('--dry'), { charts: args.includes('--charts') })
   let total = 0
   for (const [lib, r] of Object.entries(rep)) {
     total += r.changed

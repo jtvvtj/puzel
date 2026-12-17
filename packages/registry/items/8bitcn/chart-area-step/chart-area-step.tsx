@@ -12,7 +12,7 @@ import {
 
 export const description = "A step area chart";
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 99 },
   { month: "February", desktop: 204 },
   { month: "March", desktop: 180 },
@@ -29,7 +29,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export default function ChartAreaStep() {
+export default function ChartAreaStep({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <ChartContainer config={chartConfig}>
       <AreaChart

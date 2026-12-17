@@ -4,7 +4,7 @@ import { type ChartConfig, ChartContainer } from "@reg/evilcharts/recharts-chart
 import { Bar, BarChart, Rectangle, XAxis } from "recharts";
 import { motion, AnimatePresence } from "motion/react";
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 342 },
   { month: "February", desktop: 876 },
   { month: "March", desktop: 512 },
@@ -41,7 +41,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilMonospaceBarChart() {
+export function EvilMonospaceBarChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <div className="flex h-full flex-col p-4">
       <div className="flex flex-row justify-between">

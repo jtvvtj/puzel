@@ -20,7 +20,7 @@ import {
 
 export const description = "A line chart with dots and colors"
 
-const chartData = [
+const defaultChartData = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
   { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
   { browser: "firefox", visitors: 187, fill: "var(--color-firefox)" },
@@ -55,7 +55,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartLineDotsColors() {
+export function ChartLineDotsColors({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader>

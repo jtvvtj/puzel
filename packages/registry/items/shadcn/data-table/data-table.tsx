@@ -60,7 +60,7 @@ const features = tableFeatures({
 
 const columnHelper = createColumnHelper<typeof features, Payment>()
 
-const data: Payment[] = [
+const defaultData: Payment[] = [
   {
     id: "m5gr84i9",
     amount: 316,
@@ -188,7 +188,7 @@ export const columns = columnHelper.columns([
   }),
 ])
 
-export function DataTable() {
+export function DataTable({ data = defaultData }: { data?: Payment[] } = {}) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []

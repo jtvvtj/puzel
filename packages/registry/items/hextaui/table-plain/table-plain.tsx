@@ -8,13 +8,13 @@ import {
   TableRow,
 } from "@reg/hextaui/table/table"
 
-const releases = [
+const defaultReleases = [
   { version: "2.4.0", date: "Oct 2, 2026", changes: 18 },
   { version: "2.3.1", date: "Sep 21, 2026", changes: 4 },
   { version: "2.3.0", date: "Sep 12, 2026", changes: 23 },
 ]
 
-export function TablePlain() {
+export function TablePlain({ releases = defaultReleases }: { releases?: Array<(typeof defaultReleases)[number]> } = {}) {
   return (
     <Table>
       <TableCaption>Recent releases.</TableCaption>

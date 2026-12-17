@@ -29,7 +29,7 @@ type Project = {
   budget: number;
 };
 
-const data: Project[] = [
+const defaultData: Project[] = [
   {
     budget: 12500,
     id: "1",
@@ -163,7 +163,7 @@ const getColumns = (): ColumnDef<typeof features, Project>[] => [
 
 const columns = getColumns();
 
-export function Table6() {
+export function Table6({ data = defaultData }: { data?: Project[] } = {}) {
   const table = useTable(
     {
       columns,

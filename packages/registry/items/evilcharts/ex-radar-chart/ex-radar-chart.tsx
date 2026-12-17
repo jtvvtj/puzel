@@ -3,7 +3,7 @@
 import { EvilRadarChart } from "@reg/evilcharts/recharts-radar-chart/recharts-radar-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { skill: "JavaScript", desktop: 186, mobile: 80 },
   { skill: "TypeScript", desktop: 305, mobile: 200 },
   { skill: "React", desktop: 237, mobile: 120 },
@@ -29,7 +29,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleRadarChart() {
+export function EvilExampleRadarChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilRadarChart data={data} config={chartConfig} className="h-full w-full p-4">
       <EvilRadarChart.PolarGrid />

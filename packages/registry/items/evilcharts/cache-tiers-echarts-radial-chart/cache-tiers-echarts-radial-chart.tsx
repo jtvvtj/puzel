@@ -33,7 +33,7 @@ const TIERS = [
   },
 ];
 
-const STATS = [
+const defaultStats = [
   { name: "warm", label: "Served Warm", value: 9150 },
   { name: "revalidated", label: "Revalidated", value: 1280 },
   { name: "evictions", label: "Evictions", value: 412 },
@@ -67,7 +67,7 @@ function useCompactRings() {
   return compact;
 }
 
-export function EChartsCacheTiersRadialChart() {
+export function EChartsCacheTiersRadialChart({ stats = defaultStats }: { stats?: Array<(typeof defaultStats)[number]> } = {}) {
   const compact = useCompactRings();
 
   return (
@@ -93,7 +93,7 @@ export function EChartsCacheTiersRadialChart() {
         </div>
 
         <div className="grid shrink-0 grid-cols-2 content-center gap-x-4 gap-y-5 sm:w-[40%] sm:max-w-64">
-          {STATS.map(({ name, label, value }) => (
+          {stats.map(({ name, label, value }) => (
             <div key={name} className="flex flex-col gap-1">
               <span className="text-muted-foreground truncate text-xs sm:text-sm">{label}</span>
               <span className="text-primary text-lg leading-none font-medium tabular-nums sm:text-xl">

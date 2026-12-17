@@ -3,7 +3,7 @@
 import { EvilBarChart } from "@reg/evilcharts/recharts-bar-chart/recharts-bar-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 186 },
   { month: "February", desktop: 305 },
   { month: "March", desktop: 237 },
@@ -22,7 +22,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleBarChart() {
+export function EvilExampleBarChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilBarChart
       data={data}

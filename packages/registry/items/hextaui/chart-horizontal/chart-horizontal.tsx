@@ -9,7 +9,7 @@ import {
   type ChartConfig,
 } from "@reg/hextaui/chart/chart"
 
-const chartData = [
+const defaultChartData = [
   { page: "Pricing", views: 4821 },
   { page: "Docs", views: 3902 },
   { page: "Changelog", views: 2214 },
@@ -24,7 +24,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartHorizontal() {
+export function ChartHorizontal({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <ChartContainer
       aria-label="Horizontal bar chart of page views"

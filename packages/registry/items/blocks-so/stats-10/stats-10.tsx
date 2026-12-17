@@ -5,7 +5,7 @@ import { Card, CardContent } from '@reg/shadcn/card/card';
 import { ChartContainer } from '@reg/shadcn/chart/chart';
 import { cn } from '@reg/lib/utils';
 
-const data = [
+const defaultData = [
   {
     date: 'Nov 24, 2023',
     'Alpha Corp': 142.87,
@@ -132,7 +132,7 @@ const sanitizeName = (name: string) => {
     .toLowerCase();
 };
 
-export default function Stats10() {
+export default function Stats10({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <div className="flex w-full items-center justify-center p-10">
       <dl className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -20,7 +20,7 @@ import {
 
 export const description = "A radar chart with lines only"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186, mobile: 160 },
   { month: "February", desktop: 185, mobile: 170 },
   { month: "March", desktop: 207, mobile: 180 },
@@ -40,7 +40,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartRadarLinesOnly() {
+export function ChartRadarLinesOnly({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader className="items-center pb-4">

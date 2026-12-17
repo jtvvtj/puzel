@@ -16,6 +16,8 @@ export interface PlannedSlot {
   fit?: SlotFit
   /** había piezas que calzaban, pero ya llenan otra ranura */
   taken?: boolean
+  /** por qué no se propone pieza aunque había candidatas (contenido fijo, no reciben datos, muy pesadas) */
+  reason?: string
   /** cuántas candidatas calzaban enteras: con suficientes se eligió solo entre ellas, rotando por proyecto */
   full?: number
   /** líneas que se copian al encajar la elegida: las suyas más las de las piezas de las que depende */
@@ -184,6 +186,20 @@ export function totalLoc(finder: Finder, id: string): number {
 
 const ratio = (f: SlotFit) => (f.needed.length ? f.covered.length / f.needed.length : 1)
 
+/**
+ * Ranuras donde UNA pieza muestra todo el conjunto de datos (filas, series, columnas): tiene que recibirlos.
+ * En listas y grillas de tarjetas no: una tarjeta que recibe título e imagen se repite por cada dato.
+ */
+const DATA_SLOTS = new Set(['table', 'chart', 'kanban', 'activity', 'timeline'])
+/** Más que esto (con dependencias) el agente la descartaba por pesada. */
+const MAX_LINES = 2500
+export function receivesData(p: Pick<Piece, 'props'>): boolean {
+  return p.props.some((s) => {
+    const [name = '', type = ''] = s.split(/:(.*)/s)
+    return /^list\(/.test(type) || /^(data|rows|items|columns|series|values|posts|products|tasks|cards|events|stats|metrics|entries|records)$/i.test(name)
+  })
+}
+
 const QUALITY_SLACK = 12
 const SCORE_SLACK = 14
 
@@ -238,7 +254,20 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
   // una pieza llena una sola ranura: repetida (p. ej. la misma tarjeta como «lista» y como «artículo») no sirve
   const used = new Set<string>()
   const slots = rows.map((r): PlannedSlot => {
-    const free = r.hits.filter((h) => !used.has(h.piece.id))
+    // solo piezas que el agente pueda usar por props: en el benchmark rechazaba las de contenido fijo, las que no
+    // reciben los datos (una tabla cuyas props son solo título y periodo) y las muy pesadas, y gastaba turnos en
+    // revisarlas. Sin ninguna usable, la ranura queda para escribirla, con el motivo.
+    const reachable = r.hits.filter((h) => !used.has(h.piece.id))
+    const why = (h: Hit) =>
+      r.slot.content && h.piece.fixed
+        ? 'traen el contenido fijo (no lo reciben por props)'
+        : DATA_SLOTS.has(r.slot.id) && !receivesData(h.piece)
+          ? 'no reciben los datos por props'
+          : totalLoc(finder, h.piece.id) > MAX_LINES
+            ? `pesan más de ${MAX_LINES} líneas con sus dependencias`
+            : null
+    const free = reachable.filter((h) => !why(h))
+    const reason = !free.length && reachable.length ? `las de la biblioteca ${why(reachable[0]!)}` : undefined
     let pick = free[0] ?? null
     // código: si la primera falla reglas de calidad y hay otra de puntaje parecido que las cumple todas, va esa
     const fails = (h: Hit) => h.piece.rules?.length ?? 0
@@ -257,7 +286,7 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
     if (pick) used.add(pick.piece.id)
     const size = pick ? totalLoc(finder, pick.piece.id) : undefined
     const fit = r.fit ?? (pick && r.needed.length ? fitOf(pick.piece, r.needed, r.slot.id) : undefined)
-    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length ? { taken: true } : {}), ...(r.full ? { full: r.full } : {}), ...(size ? { size } : {}) }
+    return { slot: r.slot, blueprint: r.blueprint, pick, alternatives: r.hits.filter((h) => h !== pick).slice(0, 2), ...(fit ? { fit } : {}), ...(!pick && r.hits.length && !reason ? { taken: true } : {}), ...(reason ? { reason } : {}), ...(r.full ? { full: r.full } : {}), ...(size ? { size } : {}) }
   })
   return { blueprints: [...new Set(wanted.map((w) => w.blueprint).filter((b): b is string => !!b))], slots, kit, alreadyThere, optional }
 }

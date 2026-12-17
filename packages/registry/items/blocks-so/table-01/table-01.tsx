@@ -23,7 +23,7 @@ interface TableRowData {
   children?: TableRowData[];
 }
 
-const sampleData: TableRowData[] = [
+const defaultSampleData: TableRowData[] = [
   {
     id: '001',
     name: 'Project Alpha',
@@ -239,7 +239,7 @@ function AccordionRow({ row, defaultOpen = false }: AccordionRowProps) {
   );
 }
 
-export default function Table01() {
+export default function Table01({ sampleData = defaultSampleData }: { sampleData?: TableRowData[] } = {}) {
   return (
     <div className="max-w-fit overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div className="overflow-x-auto">

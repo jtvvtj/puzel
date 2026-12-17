@@ -21,7 +21,7 @@ import {
 
 export const description = "A pie chart with stacked sections"
 
-const desktopData = [
+const defaultDesktopData = [
   { month: "january", desktop: 186, fill: "var(--color-january)" },
   { month: "february", desktop: 305, fill: "var(--color-february)" },
   { month: "march", desktop: 237, fill: "var(--color-march)" },
@@ -29,7 +29,7 @@ const desktopData = [
   { month: "may", desktop: 209, fill: "var(--color-may)" },
 ]
 
-const mobileData = [
+const defaultMobileData = [
   { month: "january", mobile: 80, fill: "var(--color-january)" },
   { month: "february", mobile: 200, fill: "var(--color-february)" },
   { month: "march", mobile: 120, fill: "var(--color-march)" },
@@ -69,7 +69,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartPieStacked() {
+export function ChartPieStacked({ mobileData = defaultMobileData, desktopData = defaultDesktopData }: { mobileData?: Array<(typeof defaultMobileData)[number]>; desktopData?: Array<(typeof defaultDesktopData)[number]> } = {}) {
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">

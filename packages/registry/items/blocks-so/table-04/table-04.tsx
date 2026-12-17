@@ -117,7 +117,7 @@ function StatusBadge({
   );
 }
 
-const data: TaskGroup[] = [
+const defaultData: TaskGroup[] = [
   {
     name: 'Engineering',
     items: [
@@ -219,7 +219,7 @@ function getStatusVariant(status: string): StatusVariant {
   }
 }
 
-export default function Table04() {
+export default function Table04({ data = defaultData }: { data?: TaskGroup[] } = {}) {
   return (
     <div className="rounded-lg border">
       <Table>

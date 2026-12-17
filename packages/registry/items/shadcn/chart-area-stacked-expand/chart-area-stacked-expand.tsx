@@ -20,7 +20,7 @@ import {
 
 export const description = "A stacked area chart with expand stacking"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186, mobile: 80, other: 45 },
   { month: "February", desktop: 305, mobile: 200, other: 100 },
   { month: "March", desktop: 237, mobile: 120, other: 150 },
@@ -44,7 +44,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartAreaStackedExpand() {
+export function ChartAreaStackedExpand({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader>

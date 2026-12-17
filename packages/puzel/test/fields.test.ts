@@ -110,3 +110,12 @@ describe('solo enteras cuando hay suficientes, rotando por proyecto', () => {
     expect(s.pick).not.toBeNull()
   })
 })
+
+describe('piezas que reciben los datos (tablas, gráficos)', () => {
+  it('una lista o una prop de datos cuenta; solo título y periodo, no', async () => {
+    const { receivesData } = await import('../src/plan')
+    expect(receivesData({ props: ['chartData:list(month|desktop)'] })).toBe(true)
+    expect(receivesData({ props: ['rows:text'] })).toBe(true)
+    expect(receivesData({ props: ['title:text', 'description:text', 'period:text'] })).toBe(false)
+  })
+})

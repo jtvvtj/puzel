@@ -21,7 +21,7 @@ export const iframeHeight = "600px"
 export const containerClassName =
   "[&>div]:w-full [&>div]:max-w-md flex items-center justify-center min-h-svh"
 
-const chartData = [
+const defaultChartData = [
   { date: "2024-07-15", running: 450, swimming: 300 },
   { date: "2024-07-16", running: 380, swimming: 420 },
   { date: "2024-07-17", running: 520, swimming: 120 },
@@ -41,7 +41,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartTooltipDefault() {
+export function ChartTooltipDefault({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader>

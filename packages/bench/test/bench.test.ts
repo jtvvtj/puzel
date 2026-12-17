@@ -113,7 +113,9 @@ describe('comprobaciones nuevas', () => {
     const d = mkdtempSync(join(tmpdir(), 'bench-checks-'))
     mkdirSync(join(d, '.puzel', 'activar'), { recursive: true })
     writeFileSync(join(d, 'package.json'), '{}')
-    writeFileSync(join(d, '.puzel', 'activar', 'svc-redis.md'), 'Abre Upstash y copia REDIS_URL. Para el correo, RESEND_API_KEY.')
+    // una guía por servicio: los textos pedidos están repartidos en dos archivos
+    writeFileSync(join(d, '.puzel', 'activar', 'svc-redis.md'), 'Abre Upstash y copia REDIS_URL.')
+    writeFileSync(join(d, '.puzel', 'activar', 'svc-email.md'), 'Crea la clave RESEND_API_KEY.')
     writeFileSync(join(d, 'BASE.md'), 'Partí de https://github.com/a/b (MIT).')
     const ok = await acceptance(d, [
       { kind: 'file', name: 'pasos', path: '\\.md$', patterns: ['Redis|Upstash', 'RESEND_API_KEY'] },

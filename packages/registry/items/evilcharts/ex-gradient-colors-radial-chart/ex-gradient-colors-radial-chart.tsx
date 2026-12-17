@@ -3,7 +3,7 @@
 import { EvilRadialChart } from "@reg/evilcharts/recharts-radial-chart/recharts-radial-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { browser: "chrome", visitors: 275 },
   { browser: "safari", visitors: 200 },
   { browser: "firefox", visitors: 187 },
@@ -49,7 +49,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleRadialChart() {
+export function EvilExampleRadialChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilRadialChart className="h-full w-full p-4" data={data} nameKey="browser" config={chartConfig}>
       <EvilRadialChart.Legend />

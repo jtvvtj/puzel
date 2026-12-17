@@ -6,7 +6,7 @@ const SQUARE_SIZE = 10;
 const GAP = 2;
 const CELL_SIZE = SQUARE_SIZE + GAP;
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186 },
   { month: "February", desktop: 305 },
   { month: "March", desktop: 237 },
@@ -111,7 +111,7 @@ const GridBarShape = (props: GridBarProps) => {
   );
 };
 
-export function EvilGridBarChart() {
+export function EvilGridBarChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   const total = chartData.reduce((sum, item) => sum + item.desktop, 0);
   const maxData = chartData.reduce(
     (max, item, index) =>

@@ -3,7 +3,7 @@
 import { EvilPieChart } from "@reg/evilcharts/recharts-pie-chart/recharts-pie-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { browser: "chrome", visitors: 275 },
   { browser: "safari", visitors: 200 },
   { browser: "firefox", visitors: 187 },
@@ -49,7 +49,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExamplePieChart() {
+export function EvilExamplePieChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilPieChart
       className="h-full w-full p-4"

@@ -85,7 +85,7 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
   if (pl.kit) lines.push(`Kit coherente: ${pl.kit.library} cubre ${pl.kit.covers} ranuras (se prefirió cuando la calidad era parecida).`)
   for (const s of pl.slots) {
     if (!s.pick) {
-      const why = s.fit?.none ? ` (ninguna pieza recibe ${labels(s.fit.missing)})` : s.taken ? ' (la que calzaba ya llena otra ranura)' : ''
+      const why = s.fit?.none ? ` (ninguna pieza recibe ${labels(s.fit.missing)})` : s.reason ? ` (${s.reason})` : s.taken ? ' (la que calzaba ya llena otra ranura)' : ''
       lines.push(`- ${s.slot.label}: sin pieza → escríbela tú${why}`)
       continue
     }

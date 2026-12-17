@@ -4,7 +4,7 @@ import { EvilBarChart } from "@reg/evilcharts/recharts-bar-chart/recharts-bar-ch
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 import { Monitor, Smartphone } from "lucide-react";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 342, mobile: 184 },
   { month: "February", desktop: 876, mobile: 491 },
   { month: "March", desktop: 512, mobile: 290 },
@@ -38,7 +38,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleChartConfigIconsBarChart() {
+export function EvilExampleChartConfigIconsBarChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilBarChart data={data} config={chartConfig} className="h-full w-full p-4">
       <EvilBarChart.Grid />

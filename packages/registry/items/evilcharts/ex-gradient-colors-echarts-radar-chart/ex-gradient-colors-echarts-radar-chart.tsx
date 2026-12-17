@@ -2,7 +2,7 @@
 
 import { EChartsRadarChart, type ChartConfig } from "@reg/evilcharts/echarts-radar-chart/echarts-radar-chart";
 
-const data = [
+const defaultData = [
   { skill: "JavaScript", desktop: 186, mobile: 80 },
   { skill: "TypeScript", desktop: 305, mobile: 200 },
   { skill: "React", desktop: 237, mobile: 120 },
@@ -28,7 +28,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExampleRadarChart() {
+export function EChartsExampleRadarChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsRadarChart data={data} config={chartConfig} className="h-full w-full p-4">
       <EChartsRadarChart.PolarGrid />

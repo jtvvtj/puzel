@@ -2,7 +2,7 @@
 
 import { EChartsComposedChart, type ChartConfig } from "@reg/evilcharts/echarts-composed-chart/echarts-composed-chart";
 
-const data = [
+const defaultData = [
   { month: "January", revenue: 4200, profit: 1800 },
   { month: "February", revenue: 5800, profit: 2400 },
   { month: "March", revenue: 4100, profit: 1600 },
@@ -28,7 +28,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExampleComposedChart() {
+export function EChartsExampleComposedChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsComposedChart
       isLoading // [!code highlight]
