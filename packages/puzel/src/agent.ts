@@ -17,8 +17,8 @@ export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya he
 6. Si el pedido es una sola sección en una app que ya existe (un selector, un tablero, una página), UNA puzel_find; si ninguna pieza calza por props, escríbela directo. Si se escribe en pocas líneas, sin Puzel.
 7. Tras tus cambios, si no compila, puzel_fit arregla lo típico (0 tokens) y te deja solo los errores reales.
 8. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).
-9. Solo si piden revisar o arreglar un proyecto que ya existe (no compila, faltan componentes, problemas de calidad): puzel_analizar primero (una llamada). Para agregar algo nuevo no hace falta. Si la app se armó con Puzel y preguntan qué falta de lo pedido, puzel_mapa.
-10. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP).`
+9. Solo si piden revisar o arreglar un proyecto que ya existe (no compila, faltan componentes, problemas de calidad): puzel_analizar primero (una llamada) y corrige también cada problema que marque (trae el cómo). Para agregar algo nuevo no hace falta. Si la app se armó con Puzel y preguntan qué falta de lo pedido, puzel_mapa.
+10. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP). Si además piden pasos para activar servicios, puzel_infra con guia: true (los deja escritos en .puzel/activar/).`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, alias @/, dependencias, rutas). No lee código.',
