@@ -28,7 +28,9 @@ const resumen = (r: Record<string, string>): Res | null => {
 const out: string[] = [`# Etapa ${etapa}: análisis (${all.length} corridas)`, '']
 
 // 1. fallas por origen
-const prov = all.filter((r) => r.paso !== 'si' && (r.tokens === '0' || (resumen(r)?.stats.final ?? '').startsWith('error:')))
+// del proveedor: no respondió (0 tokens, error del servidor) o quedó colgado (casi sin turnos ni tokens, nada escrito)
+const colgado = (r: Record<string, string>) => Number(r.tokens) < 60_000 && Number(r.turnos || 0) <= 2 && Number(r.lineas_escritas || 0) === 0
+const prov = all.filter((r) => r.paso !== 'si' && (r.tokens === '0' || colgado(r) || (resumen(r)?.stats.final ?? '').startsWith('error:')))
 const fails = all.filter((r) => r.paso !== 'si' && !prov.includes(r))
 const bench = fails.filter((r) => (resumen(r)?.checks ?? []).some((c) => !c.ok && /vite preview no respondió|net::ERR|Timeout \d+ms exceeded/.test(c.detail ?? '')))
 const agente = fails.filter((r) => !bench.includes(r))
