@@ -59,6 +59,17 @@ describe('add', () => {
     expect(credits).toContain('`magicui/marquee`')
     expect(credits).toMatch(/Texto de la licencia/)
   })
+  it('en una app Expo no escribe puzel.css ni pide importarlo (React Native no usa CSS)', async () => {
+    const d = mkdtempSync(join(tmpdir(), 'puzel-expo-'))
+    dirs.push(d)
+    writeFileSync(join(d, 'package.json'), JSON.stringify({ dependencies: { expo: '~55.0.0', react: '19.2.0', 'react-native': '0.83.0' }, devDependencies: { typescript: '^5.9.0' } }))
+    const fp = scan(d, new Set(['tgh-mobile']))
+    expect(fp.runtime).toBe('react-native')
+    const r = await addPieces(['tgh-mobile/profile'], fp)
+    expect(r.added).toEqual(['tgh-mobile/profile'])
+    expect(r.css).toBeNull()
+    expect(r.written.some((f) => f.endsWith('puzel.css'))).toBe(false)
+  })
   it('excluye licencias restringidas y el modo dry-run no escribe', async () => {
     const d = project(true)
     const r = await addPieces(['aceternity/3d-card', 'shadcn/badge'], scan(d), { write: false })

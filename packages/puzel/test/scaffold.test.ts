@@ -53,6 +53,18 @@ describe('install', () => {
     installDeps(d, ['a@1'], (_c, args) => (once.push(args), { status: 1, output: 'error TS2304: otra cosa' }))
     expect(once).toHaveLength(1)
   })
+  it('un conflicto de peerDependencies (ERESOLVE, típico de Expo) se reintenta con --legacy-peer-deps', () => {
+    const d = tmp()
+    const calls: string[][] = []
+    const r = installDeps(d, ['react-native-web@^0.21.4'], (_c, args) => {
+      calls.push(args)
+      return calls.length === 1 ? { status: 1, output: 'npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree' } : { status: 0, output: '' }
+    })
+    expect(r.ok).toBe(true)
+    expect(calls).toHaveLength(2)
+    expect(calls[1]).toContain('--legacy-peer-deps')
+    expect(r.summary).toContain('--legacy-peer-deps')
+  })
 })
 
 describe('importCss', () => {
