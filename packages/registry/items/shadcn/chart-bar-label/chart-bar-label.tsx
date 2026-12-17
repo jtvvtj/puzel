@@ -20,7 +20,7 @@ import {
 
 export const description = "A bar chart with a label"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186 },
   { month: "February", desktop: 305 },
   { month: "March", desktop: 237 },
@@ -36,7 +36,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartBarLabel() {
+export function ChartBarLabel({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader>

@@ -21,7 +21,7 @@ import {
 
 export const description = "A donut chart with text"
 
-const chartData = [
+const defaultChartData = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
   { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
   { browser: "firefox", visitors: 287, fill: "var(--color-firefox)" },
@@ -55,7 +55,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartPieDonutText() {
+export function ChartPieDonutText({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   const totalVisitors = React.useMemo(() => {
     return chartData.reduce((acc, curr) => acc + curr.visitors, 0)
   }, [])

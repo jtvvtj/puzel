@@ -2,7 +2,7 @@ import { Button } from '@reg/tailark/mist-button/button'
 import { Check, Sparkles, Star } from 'lucide-react'
 import Link from './next-link'
 
-const tableData = [
+const defaultTableData = [
     {
         feature: 'Feature 1',
         free: true,
@@ -47,7 +47,7 @@ const tableData = [
     },
 ]
 
-export default function PricingComparator() {
+export default function PricingComparator({ tableData = defaultTableData }: { tableData?: Array<(typeof defaultTableData)[number]> } = {}) {
     return (
         <section className="bg-muted py-16 md:py-20">
             <div className="mx-auto max-w-5xl px-6">

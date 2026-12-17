@@ -42,3 +42,16 @@ export function C() { return <div>{posts.map((p) => p.title)}</div> }`
     expect(transformData(`const v = [{ opacity: 0, y: 1 }, { opacity: 1, y: 0 }]\nexport function C() { return <div>{v.length}</div> }`, 'C')).toBeNull()
   })
 })
+
+describe('modo gráficos y tablas (--charts)', () => {
+  it('convierte la lista que el gráfico dibuja aunque sus claves sean cifras, y no las definiciones de columnas', () => {
+    const chart = `const chartData = [\n  { month: "Enero", desktop: 186 },\n  { month: "Febrero", desktop: 305 },\n]\nexport function Grafico() {\n  return <Area data={chartData} />\n}\n`
+    expect(transformData(chart, 'Grafico')).toBeNull()
+    const out = transformData(chart, 'Grafico', { charts: true })!
+    expect(out.prop).toBe('chartData')
+    expect(out.code).toContain('const defaultChartData = [')
+    expect(out.code).toContain('{ chartData = defaultChartData }')
+    const cols = `const columns = [\n  { accessorKey: "a", header: "A" },\n  { accessorKey: "b", header: "B" },\n]\nexport function T() {\n  return <Tabla columns={columns} />\n}\n`
+    expect(transformData(cols, 'T', { charts: true })).toBeNull()
+  })
+})

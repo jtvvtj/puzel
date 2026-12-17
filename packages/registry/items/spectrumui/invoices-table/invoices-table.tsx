@@ -27,7 +27,7 @@ interface Invoice {
   amount: number;
 }
 
-const INVOICES: Invoice[] = [
+const defaultInvoices: Invoice[] = [
   {
     id: 'i1',
     number: 'INV-2041',
@@ -130,11 +130,11 @@ const columns: DataTableColumn<Invoice>[] = [
   },
 ];
 
-export function InvoicesTable({ variant = 'Panel' }: { variant?: 'Panel' | 'Minimal' }) {
+export function InvoicesTable({ invoices = defaultInvoices, variant = 'Panel' }: { invoices?: Invoice[]; variant?: 'Panel' | 'Minimal' }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <DataTable
-        data={INVOICES}
+        data={invoices}
         columns={columns}
         rowId={(row) => row.id}
         rowLabel={(row) => `invoice ${row.number}`}

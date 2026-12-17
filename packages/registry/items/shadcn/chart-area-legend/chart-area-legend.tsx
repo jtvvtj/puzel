@@ -22,7 +22,7 @@ import {
 
 export const description = "An area chart with a legend"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186, mobile: 80 },
   { month: "February", desktop: 305, mobile: 200 },
   { month: "March", desktop: 237, mobile: 120 },
@@ -42,7 +42,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartAreaLegend() {
+export function ChartAreaLegend({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader>

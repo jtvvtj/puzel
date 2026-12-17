@@ -3,7 +3,7 @@
 import { EChartsPieChart, type ChartConfig } from "@reg/evilcharts/echarts-pie-chart/echarts-pie-chart";
 import { cn } from "@reg/lib/utils";
 
-const chartData = [
+const defaultChartData = [
   {
     channel: "direct",
     label: "Direct",
@@ -53,7 +53,7 @@ const ORDERS = 1284;
 
 const money = (value: number) => value.toLocaleString("en-US");
 
-export function EChartsRevenueMixPieChart() {
+export function EChartsRevenueMixPieChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <div className="flex h-full w-full items-center gap-3 p-4 sm:gap-6">
       <div className="relative aspect-square w-[40%] max-w-72 shrink-0">

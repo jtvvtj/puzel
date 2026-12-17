@@ -21,7 +21,7 @@ import {
 
 export const description = "A donut chart with an active sector"
 
-const chartData = [
+const defaultChartData = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
   { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
   { browser: "firefox", visitors: 187, fill: "var(--color-firefox)" },
@@ -57,7 +57,7 @@ const chartConfig = {
 
 const ACTIVE_INDEX = 0
 
-export function ChartPieDonutActive() {
+export function ChartPieDonutActive({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">

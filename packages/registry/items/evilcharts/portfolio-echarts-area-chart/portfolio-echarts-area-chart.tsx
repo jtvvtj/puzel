@@ -7,7 +7,7 @@ const SERIES = [
   { key: "coinbase", label: "Coinbase", color: "#2f6bff", pct: 1.15, delta: 617.22 },
 ] as const;
 
-const chartData = [
+const defaultChartData = [
   { date: "Dec 22", robinhood: 53916, coinbase: 53670 },
   { date: "Dec 23", robinhood: 54380, coinbase: 53080 },
   { date: "Dec 24", robinhood: 54760, coinbase: 52460 },
@@ -45,7 +45,7 @@ const chartConfig = {
 const money = (value: number) =>
   Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function EChartsPortfolioAreaChart() {
+export function EChartsPortfolioAreaChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <div className="flex h-full w-full flex-col pt-4">
       <div className="grid grid-cols-2 gap-x-8 px-4">

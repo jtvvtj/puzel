@@ -3,7 +3,7 @@
 import { EvilAreaChart } from "@reg/evilcharts/recharts-area-chart/recharts-area-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 342, mobile: 245 },
   { month: "February", desktop: 876, mobile: 654 },
   { month: "March", desktop: 512, mobile: 387 },
@@ -35,7 +35,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleAreaChart() {
+export function EvilExampleAreaChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilAreaChart
       data={data}

@@ -99,7 +99,7 @@ function MoonIcon({ className }: { className?: string }) {
 
 const RIDE = { distance: 18.4, goal: 25, unit: "km" };
 
-const METRICS = [
+const defaultMetrics = [
   {
     name: "elevation",
     value: 312,
@@ -126,7 +126,7 @@ const METRICS = [
   },
 ];
 
-const SPLITS = [
+const defaultSplits = [
   {
     name: "sprints",
     label: "Sprints",
@@ -162,7 +162,7 @@ const chartConfig = {
 
 const share = (value: number, goal: number) => Math.round((value / goal) * 100);
 
-export function EChartsRideRadialChart() {
+export function EChartsRideRadialChart({ splits = defaultSplits, metrics = defaultMetrics }: { splits?: Array<(typeof defaultSplits)[number]>; metrics?: Array<(typeof defaultMetrics)[number]> } = {}) {
   return (
     <div className="flex h-full w-full flex-col gap-2 p-2 sm:flex-row sm:gap-5 sm:p-4">
       <div className="flex min-h-0 flex-1 flex-col gap-2 sm:gap-4">
@@ -185,7 +185,7 @@ export function EChartsRideRadialChart() {
         </div>
 
         <div className="grid min-h-0 flex-1 grid-cols-3 gap-2 border-t pt-1.5 sm:pt-3">
-          {METRICS.map(({ name, value, goal, unit, icon: Icon, tint }) => (
+          {metrics.map(({ name, value, goal, unit, icon: Icon, tint }) => (
             <div
               key={name}
               className="flex min-h-0 flex-col items-center justify-center gap-1 sm:gap-2"
@@ -225,7 +225,7 @@ export function EChartsRideRadialChart() {
       </div>
 
       <div className="flex shrink-0 gap-3 border-t pt-2 sm:w-[34%] sm:max-w-60 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-        {SPLITS.map(({ name, label, value, unit, icon: Icon, tint }, index) => (
+        {splits.map(({ name, label, value, unit, icon: Icon, tint }, index) => (
           <div
             key={name}
             className={cn(

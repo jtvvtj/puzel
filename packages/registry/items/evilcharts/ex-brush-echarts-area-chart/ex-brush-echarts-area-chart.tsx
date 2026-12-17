@@ -2,7 +2,7 @@
 
 import { EChartsAreaChart, type ChartConfig } from "@reg/evilcharts/echarts-area-chart/echarts-area-chart";
 
-const data = [
+const defaultData = [
   { date: "June 1", desktop: 412, mobile: 268 },
   { date: "June 2", desktop: 468, mobile: 301 },
   { date: "June 3", desktop: 501, mobile: 334 },
@@ -52,7 +52,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExampleBrushAreaChart() {
+export function EChartsExampleBrushAreaChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsAreaChart
       data={data}

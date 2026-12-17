@@ -7,12 +7,12 @@ import {
   TableRow,
 } from "@reg/hextaui/table/table"
 
-const rows = [
+const defaultRows = [
   { name: "التصميم", members: 8, budget: "١٢٬٠٠٠" },
   { name: "الهندسة", members: 21, budget: "٤٨٬٥٠٠" },
 ]
 
-export function TableRtl() {
+export function TableRtl({ rows = defaultRows }: { rows?: Array<(typeof defaultRows)[number]> } = {}) {
   return (
     <div dir="rtl" className="w-full">
       <Table variant="surface">

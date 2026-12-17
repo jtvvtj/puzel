@@ -3,7 +3,7 @@
 import { EChartsLineChart, type ChartConfig } from "@reg/evilcharts/echarts-line-chart/echarts-line-chart";
 import { cn } from "@reg/lib/utils";
 
-const chartData = [
+const defaultChartData = [
   { month: "Jan", payouts: 312, pending: 548 },
   { month: "Feb", payouts: 388, pending: 502 },
   { month: "Mar", payouts: 342, pending: 561 },
@@ -35,7 +35,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-const STATS = [
+const defaultStats = [
   {
     key: "month",
     label: "Monthly",
@@ -59,7 +59,7 @@ const CITIES = [
   { city: "Toronto", amount: "61,940" },
 ];
 
-export function EChartsPayoutsLineChart() {
+export function EChartsPayoutsLineChart({ stats = defaultStats, chartData = defaultChartData }: { stats?: Array<(typeof defaultStats)[number]>; chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <div className="flex h-full w-full flex-col px-3 pt-2 pb-1 sm:px-4 sm:pt-4 sm:pb-2">
       <div className="min-h-24 w-full flex-1 sm:min-h-0">
@@ -83,7 +83,7 @@ export function EChartsPayoutsLineChart() {
       </div>
 
       <div className="mt-2 grid shrink-0 grid-cols-2 gap-3 sm:mt-3 sm:gap-4">
-        {STATS.map(({ key, label, value, delta, sub, swatch }) => (
+        {stats.map(({ key, label, value, delta, sub, swatch }) => (
           <div key={key} className="flex flex-col gap-0.5">
             <span className="text-primary flex items-center gap-1.5 text-[10px] leading-3.5 font-medium sm:text-[11px] sm:leading-normal">
               <span className={cn("size-2 shrink-0 rounded-[3px]", swatch)} />

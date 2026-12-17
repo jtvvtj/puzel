@@ -17,7 +17,7 @@ import * as React from "react";
 
 const CHART_MARGIN = 38;
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 342 },
   { month: "February", desktop: 676 },
   { month: "March", desktop: 512 },
@@ -46,7 +46,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilHoverTraceBarChart() {
+export function EvilHoverTraceBarChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
   const maxData = React.useMemo(

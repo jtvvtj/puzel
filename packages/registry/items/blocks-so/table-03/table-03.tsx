@@ -31,7 +31,7 @@ interface Product {
   lastRestocked: string;
 }
 
-const data: Product[] = [
+const defaultData: Product[] = [
   {
     sku: 'SKU-8472',
     productName: 'Wireless Mouse Pro',
@@ -140,7 +140,7 @@ function getStatusBadge(status: Status) {
   }
 }
 
-export default function Table03() {
+export default function Table03({ data = defaultData }: { data?: Product[] } = {}) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const filteredData = data.filter((item) => {

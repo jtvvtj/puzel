@@ -20,7 +20,7 @@ import {
 
 export const description = "A radar chart with a grid and circle fill"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", desktop: 186 },
   { month: "February", desktop: 285 },
   { month: "March", desktop: 237 },
@@ -36,7 +36,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartRadarGridCircleFill() {
+export function ChartRadarGridCircleFill({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader className="items-center pb-4">

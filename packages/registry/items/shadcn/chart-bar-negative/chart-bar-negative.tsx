@@ -20,7 +20,7 @@ import {
 
 export const description = "A bar chart with negative values"
 
-const chartData = [
+const defaultChartData = [
   { month: "January", visitors: 186 },
   { month: "February", visitors: 205 },
   { month: "March", visitors: -207 },
@@ -35,7 +35,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartBarNegative() {
+export function ChartBarNegative({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   return (
     <Card>
       <CardHeader>

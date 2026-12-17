@@ -3,7 +3,7 @@
 import { EvilLineChart } from "@reg/evilcharts/recharts-line-chart/recharts-line-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { month: "January", desktop: 342, mobile: 184 },
   { month: "February", desktop: 876, mobile: 491 },
   { month: "March", desktop: 512, mobile: 290 },
@@ -35,7 +35,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleLegendSquareLineChart() {
+export function EvilExampleLegendSquareLineChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilLineChart data={data} config={chartConfig} className="h-full w-full p-4">
       <EvilLineChart.XAxis dataKey="month" tickFormatter={(value) => value.substring(0, 3)} />

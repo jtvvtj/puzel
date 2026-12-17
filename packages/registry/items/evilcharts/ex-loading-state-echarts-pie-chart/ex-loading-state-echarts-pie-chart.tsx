@@ -2,7 +2,7 @@
 
 import { EChartsPieChart, type ChartConfig } from "@reg/evilcharts/echarts-pie-chart/echarts-pie-chart";
 
-const data = [
+const defaultData = [
   { browser: "chrome", visitors: 275 },
   { browser: "safari", visitors: 200 },
   { browser: "firefox", visitors: 187 },
@@ -48,7 +48,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EChartsExamplePieChart() {
+export function EChartsExamplePieChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EChartsPieChart
       className="h-full w-full p-4"

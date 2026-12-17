@@ -166,7 +166,7 @@ const columns: ColumnDef<Item>[] = [
   },
 ];
 
-const data: Item[] = [
+const defaultData: Item[] = [
   {
     id: '1',
     name: 'Project Alpha',
@@ -225,7 +225,7 @@ const data: Item[] = [
   },
 ];
 
-export default function Table05() {
+export default function Table05({ data = defaultData }: { data?: Item[] } = {}) {
   const [globalFilter, setGlobalFilter] = useState('');
 
   const table = useReactTable({

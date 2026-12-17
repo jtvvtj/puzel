@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { type ChartConfig, ChartContainer } from "@reg/evilcharts/recharts-chart/recharts-chart";
 import { ChartTooltip, ChartTooltipContent } from "@reg/evilcharts/recharts-tooltip/recharts-tooltip";
 
-const chartData = [
+const defaultChartData = [
   { month: "January", revenue: 28 },
   { month: "February", revenue: 34 },
   { month: "March", revenue: 22 },
@@ -186,7 +186,7 @@ function IsoBarDefs({ idPrefix }: { idPrefix: string }) {
   );
 }
 
-export function EvilIsometricBarChart() {
+export function EvilIsometricBarChart({ chartData = defaultChartData }: { chartData?: Array<(typeof defaultChartData)[number]> } = {}) {
   // Namespaces this instance's <defs> ids so several charts can coexist on a page.
   const idPrefix = React.useId().replace(/:/g, "");
 

@@ -3,7 +3,7 @@
 import { EvilComposedChart } from "@reg/evilcharts/recharts-composed-chart/recharts-composed-chart";
 import { type ChartConfig } from "@reg/evilcharts/recharts-chart/recharts-chart";
 
-const data = [
+const defaultData = [
   { month: "January", revenue: 4200, profit: 1800 },
   { month: "February", revenue: 5800, profit: 2400 },
   { month: "March", revenue: 4100, profit: 1600 },
@@ -29,7 +29,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function EvilExampleComposedChart() {
+export function EvilExampleComposedChart({ data = defaultData }: { data?: Array<(typeof defaultData)[number]> } = {}) {
   return (
     <EvilComposedChart
       isLoading // [!code highlight]

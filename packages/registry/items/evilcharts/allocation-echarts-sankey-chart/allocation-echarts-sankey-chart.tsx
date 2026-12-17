@@ -36,13 +36,13 @@ const chartConfig = {
   Reserve: { label: "Reserve", colors: { light: ["#4f46e5"], dark: ["#818cf8"] } },
 } satisfies ChartConfig;
 
-const STATS = [
+const defaultStats = [
   { key: "positions", label: "Open positions", value: "204" },
   { key: "aum", label: "Assets under management", value: "$65,430" },
   { key: "hedged", label: "Hedged", value: "87%" },
 ];
 
-export function EChartsAllocationSankeyChart() {
+export function EChartsAllocationSankeyChart({ stats = defaultStats }: { stats?: Array<(typeof defaultStats)[number]> } = {}) {
   return (
     <div className="flex h-full w-full flex-col p-4">
       <div className="flex items-baseline justify-between gap-4">
@@ -74,13 +74,13 @@ export function EChartsAllocationSankeyChart() {
       </div>
 
       <div className="mt-3 grid shrink-0 grid-cols-3 gap-4">
-        {STATS.map(({ key, label, value }, i) => (
+        {stats.map(({ key, label, value }, i) => (
           <div
             key={key}
             className={cn(
               "flex flex-col gap-0.5",
               i === 1 && "items-center text-center",
-              i === STATS.length - 1 && "items-end text-right",
+              i === stats.length - 1 && "items-end text-right",
             )}
           >
             <span className="text-muted-foreground truncate text-[10px] tracking-wide uppercase sm:text-[11px]">
