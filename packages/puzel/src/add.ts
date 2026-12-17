@@ -188,7 +188,8 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const cssContent = themed ? pieceCss : css.replace(/^@import "tailwindcss";\n?/m, fp.tailwind ? '' : '@import "tailwindcss";\n')
   let cssOut: AddResult['css'] = null
   // en la base nueva, src/index.css del exportador ya trae el tema y el CSS de las piezas
-  if (!scaffold && cssContent.trim()) {
+  // React Native no usa CSS: ni puzel.css ni el aviso de importarlo (el agente lo intentaba en una app Expo)
+  if (!scaffold && cssContent.trim() && fp.runtime !== 'react-native') {
     put(cssRel, cssContent + '\n', true)
     const imported = write ? importCss(fp.dir, src, cssRel) : null
     cssOut = { file: cssRel, hint: `importa "${cssRel}" en tu CSS principal (después de @import "tailwindcss")`, ...(imported ? { imported } : {}) }

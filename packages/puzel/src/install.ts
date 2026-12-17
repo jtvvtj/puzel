@@ -55,7 +55,14 @@ export function installDeps(dir: string, pkgs: string[] | null, run: Runner = de
   // un 404 o un error de red suele ser un índice de npm desactualizado en el caché: se reintenta una vez pidiendo
   // datos frescos al registro (el agente gastaba varios turnos peleando con eso)
   if (r.status !== 0 && mgr === 'npm' && /E404|ETARGET|ECONNRESET|ETIMEDOUT|EAI_AGAIN|404 Not Found/.test(r.output)) r = run(mgr, [...installArgs(mgr, pkgs), '--prefer-online'], dir)
-  if (r.status === 0) return { ok: true, summary: pkgs?.length ? `Instaladas ${pkgs.length} dependencias con ${mgr}.` : `Dependencias instaladas con ${mgr}.` }
+  // conflicto de peerDependencies (típico en Expo: react-native-web pide otra versión de react-dom): npm lo resuelve
+  // con --legacy-peer-deps, como hace el propio `npx expo install`. Antes `add` fallaba y las piezas quedaban sin usar.
+  let legacy = false
+  if (r.status !== 0 && mgr === 'npm' && /ERESOLVE/.test(r.output)) {
+    r = run(mgr, [...installArgs(mgr, pkgs), '--legacy-peer-deps'], dir)
+    legacy = true
+  }
+  if (r.status === 0) return { ok: true, summary: `${pkgs?.length ? `Instaladas ${pkgs.length} dependencias con ${mgr}` : `Dependencias instaladas con ${mgr}`}${legacy ? ' (con --legacy-peer-deps: había un conflicto de versiones entre dependencias)' : ''}.` }
   const tail = r.output
     .split('\n')
     .map((l) => l.trimEnd())
