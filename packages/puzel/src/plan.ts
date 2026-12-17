@@ -92,7 +92,13 @@ export function slotSplit(request: string): { wanted: { slot: Slot; blueprint: s
       } else optional.set(s.id, s)
     }
   }
-  for (const l of LOOSE_SLOTS) if (l.triggers.some(said) && !out.has(l.slot.id)) out.set(l.slot.id, { slot: l.slot, blueprint: null })
+  // «tabla comparativa» (de planes o funciones) es parte de la sección que compara, no una tabla de datos aparte
+  const comparativa = / tabla(s)? (comparativa|de comparacion|comparando)/.test(text)
+  for (const l of LOOSE_SLOTS) {
+    if (!l.triggers.some(said) || out.has(l.slot.id)) continue
+    if (l.slot.id === 'table' && comparativa && !/ tabla(s)? (de|con) (datos|pedidos|clientes|usuarios|productos|registros)/.test(text)) continue
+    out.set(l.slot.id, { slot: l.slot, blueprint: null })
+  }
   // el selector de fechas ya trae su calendario: no se pide otro aparte
   if (out.has('datepicker')) out.delete('calendar')
   for (const id of out.keys()) optional.delete(id)
