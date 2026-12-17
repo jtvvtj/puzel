@@ -130,3 +130,13 @@ describe('comprobaciones nuevas', () => {
     rmSync(d, { recursive: true, force: true })
   })
 })
+
+describe('etapas', () => {
+  it('migra un corridas.csv viejo agregando etapa y versión (filas previas = etapa 1)', async () => {
+    const { migrateCsv } = await import('../src/run')
+    const old = 'fecha,tarea,modo\n2026,a,base\n2026,b,puzel\n'
+    expect(migrateCsv(old, 'abc')).toBe('fecha,tarea,modo,etapa,version\n2026,a,base,1,abc\n2026,b,puzel,1,abc\n')
+    // ya migrado: no cambia
+    expect(migrateCsv(migrateCsv(old, 'abc'), 'abc')).toBe(migrateCsv(old, 'abc'))
+  })
+})

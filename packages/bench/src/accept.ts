@@ -46,12 +46,18 @@ async function doStep(page: Page, s: Step) {
 }
 
 async function check(page: Page, e: Expect): Promise<string | null> {
+  if ('anyOf' in e) {
+    const fails = await Promise.all(e.anyOf.map((x) => check(page, x)))
+    return fails.some((f) => f === null) ? null : `ninguna de: ${fails.join(' / ')}`
+  }
   if ('text' in e) return (await page.getByText(rx(e.text)).count()) ? null : `no aparece el texto /${e.text}/`
   if ('selector' in e) {
     const n = await page.locator(e.selector).count()
     return n >= (e.min ?? 1) ? null : `«${e.selector}»: ${n} (se esperaban ≥ ${e.min ?? 1})`
   }
-  const n = await page.getByRole(e.role as Parameters<Page['getByRole']>[0], e.name ? { name: rx(e.name) } : undefined).count()
+  const byRole = (role: string) => page.getByRole(role as Parameters<Page['getByRole']>[0], e.name ? { name: rx(e.name) } : undefined).count()
+  // un buscador (input type="search") tiene rol searchbox: para «hay un campo de texto» cuenta igual
+  const n = (await byRole(e.role)) + (e.role === 'textbox' ? await byRole('searchbox') : 0)
   return n >= (e.min ?? 1) ? null : `rol ${e.role}${e.name ? ` «${e.name}»` : ''}: ${n} (se esperaban ≥ ${e.min ?? 1})`
 }
 

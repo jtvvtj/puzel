@@ -6,7 +6,7 @@
 
 /** `nav`: navegación dentro de la app (pushState + popstate), sin recargar: conserva el estado (p. ej. el carrito) */
 export type Step = { press: string } | { nav: string } | { click: { role: 'button' | 'link' | 'tab' | 'menuitem'; name: string } } | { fill: { label: string; value: string } } | { wait: number }
-export type Expect = { text: string } | { selector: string; min?: number } | { role: string; name?: string; min?: number }
+export type Expect = { text: string } | { selector: string; min?: number } | { role: string; name?: string; min?: number } | { anyOf: Expect[] }
 
 export type Check =
   | { kind: 'build'; command?: string }
@@ -171,7 +171,9 @@ Agrega "/login" y "/registro". Login: email, contraseña, "recordarme", enlace "
     checks: [
       { kind: 'build' },
       { kind: 'page', name: 'login', path: '/login', expect: [{ role: 'textbox', min: 1 }, { selector: 'input[type="password"]' }, { text: 'Google' }, { text: 'GitHub' }] },
-      { kind: 'page', name: 'validación', path: '/login', steps: [{ click: { role: 'button', name: '^(Entrar|Iniciar sesión|Ingresar)$' } }, { wait: 300 }], expect: [{ text: '(obligatori|requerid|válid)' }] },
+      { kind: 'page', name: 'validación', path: '/login', steps: [{ click: { role: 'button', name: '^\\s*(Entrar|Iniciar sesión|Ingresar|Acceder)' } }, { wait: 300 }],
+        // el error puede decirse de muchas formas («Introduce tu correo», «es obligatorio»…) o marcarse en el campo
+        expect: [{ anyOf: [{ text: '(obligatori|requerid|válid|introduce|ingresa|escribe|falta|necesari|completa|debe)' }, { selector: '[aria-invalid="true"], input:invalid, [role="alert"]' }] }] },
       { kind: 'page', name: 'registro', path: '/registro', expect: [{ selector: 'input[type="password"]', min: 2 }] },
     ],
   },
