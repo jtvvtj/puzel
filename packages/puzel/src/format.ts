@@ -100,7 +100,7 @@ export function formatPlan(request: string, pl: Plan, bases: BaseHit[], opts: { 
     if (opts.added) lines.push(`- ${s.slot.label}: ${p.id}${p.fixed ? ' (contenido fijo)' : ''}${fit}`)
     else if (opts.base) {
       const usage = p.usage.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('import ')).join(' ')
-      lines.push(`- ${s.slot.label}: ${p.id} · ${p.loc} líneas${size}${p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''}${rulesNote(p)}${fit}\n    uso: ${usage.slice(0, 220)}`)
+      lines.push(`- ${s.slot.label}: ${p.id} · ${p.loc} líneas${size}${p.fixed ? ' · contenido fijo (se edita en su archivo)' : ''}${rulesNote(p)}${fit}\n    uso: ${usage.slice(0, 220)}${p.props.length ? `\n    props: ${p.props.join(', ').slice(0, 260)}` : ''}`)
     } else lines.push(`- ${s.slot.label}: ${pieceLine(s.pick)}${size}${fit}${alts ? `\n    alternativas: ${alts}` : ''}`)
   }
   if (pl.alreadyThere.length) lines.push(`Ya existen en el proyecto (se saltan): ${pl.alreadyThere.join(', ')}`)

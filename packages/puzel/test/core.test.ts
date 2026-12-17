@@ -77,6 +77,11 @@ describe('léxico y plan', () => {
     expect(slotsFor('una landing para mi cafetería').map((w) => w.slot.id)).toEqual(['navbar', 'hero', 'footer'])
     expect(slotsFor('una tienda con carrito').map((w) => w.slot.id)).toEqual(['product-grid', 'product-detail', 'cart'])
   })
+  it('«tabla comparativa» es parte de la sección de precios, no una tabla de datos', () => {
+    const req = 'Agrega la página /precios: 3 planes con precio y botón, un selector mensual/anual y una tabla comparativa de funciones debajo.'
+    expect(slotsFor(req).map((w) => w.slot.id)).toEqual(['pricing'])
+    expect(slotsFor('un panel con una tabla de pedidos y una tabla comparativa').map((w) => w.slot.id)).toContain('table')
+  })
   it('lo que va tras «con» después de otra ranura es un detalle de ella, no una ranura', () => {
     expect(namedSlots('landing con hero con llamado a la acción').has('cta')).toBe(false)
     expect(namedSlots('landing con hero con llamado a la acción y precios').has('pricing')).toBe(true)

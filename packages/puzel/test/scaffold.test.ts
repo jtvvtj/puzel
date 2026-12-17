@@ -40,6 +40,19 @@ describe('install', () => {
     expect(bad.summary).toContain('línea 49')
     expect(installDeps(d, ['--evil'], () => ({ status: 0, output: '' })).ok).toBe(false)
   })
+  it('un 404 de npm se reintenta una vez con --prefer-online; otro error no', () => {
+    const d = tmp()
+    const calls: string[][] = []
+    const r = installDeps(d, ['a@1'], (_c, args) => {
+      calls.push(args)
+      return calls.length === 1 ? { status: 1, output: 'npm error 404 Not Found - GET https://registry.npmjs.org/x.tgz' } : { status: 0, output: '' }
+    })
+    expect(r.ok).toBe(true)
+    expect(calls[1]).toContain('--prefer-online')
+    const once: string[][] = []
+    installDeps(d, ['a@1'], (_c, args) => (once.push(args), { status: 1, output: 'error TS2304: otra cosa' }))
+    expect(once).toHaveLength(1)
+  })
 })
 
 describe('importCss', () => {

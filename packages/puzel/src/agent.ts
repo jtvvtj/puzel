@@ -12,12 +12,12 @@ export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya he
 1. Interfaz web (proyecto nuevo o existente): UNA llamada a puzel_plan con el pedido completo, la carpeta y add: true. En carpeta vacía crea el proyecto (Vite + React + TS + Tailwind v4, alias @/), instala dependencias y comprueba que compila. No crees el proyecto tú ni corras la instalación. El plan propone una pieza por ranura con su tamaño y su uso, pero no la encaja.
 2. Luego UNA sola llamada a puzel_add con las piezas que vas a usar tal cual o pasándoles props (instala y compila). Las que reescribirías o que pesan más de lo que aportan, no las agregues: escríbelas tú.
 3. App nativa (Expo/React Native): crea el proyecto tú y luego puzel_plan y puzel_add.
-4. Usa cada pieza con el uso y las props que devuelve; no abras sus archivos salvo que algo no compile o haga falta un cambio que sus props no cubren.
+4. El plan ya trae el uso y las props de cada pieza: no llames puzel_show para ellas. Úsalas solo por props; no abras ni edites sus archivos (salvo que no compile). Si una pieza no te sirve así, no la agregues y escribe tú esa parte.
 5. Escribe tú lo que no es una pieza (rutas, estado, datos, lógica, composición) y las ranuras sin pieza, sin más búsquedas (máx. 1 puzel_find por ranura).
-6. Si el pedido es una sola pieza simple que escribes en pocas líneas, escríbela directo sin Puzel.
+6. Si el pedido es una sola sección en una app que ya existe (un selector, un tablero, una página), UNA puzel_find; si ninguna pieza calza por props, escríbela directo. Si se escribe en pocas líneas, sin Puzel.
 7. Tras tus cambios, si no compila, puzel_fit arregla lo típico (0 tokens) y te deja solo los errores reales.
 8. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).
-9. Proyecto que ya existe y piden revisarlo, mejorarlo o completar lo que falta: puzel_analizar primero (una llamada). Si la app se armó con Puzel y preguntan qué falta de lo pedido, puzel_mapa.
+9. Solo si piden revisar o arreglar un proyecto que ya existe (no compila, faltan componentes, problemas de calidad): puzel_analizar primero (una llamada). Para agregar algo nuevo no hace falta. Si la app se armó con Puzel y preguntan qué falta de lo pedido, puzel_mapa.
 10. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP).`
 
 export const TOOL_DOCS = {

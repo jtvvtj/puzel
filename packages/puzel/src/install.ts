@@ -51,7 +51,10 @@ export function installDeps(dir: string, pkgs: string[] | null, run: Runner = de
   const bad = (pkgs ?? []).filter((p) => !validSpec(p))
   if (bad.length) return { ok: false, summary: `No instalé: nombres de paquete no válidos (${bad.join(', ')}).` }
   const mgr = detectManager(dir)
-  const r = run(mgr, installArgs(mgr, pkgs), dir)
+  let r = run(mgr, installArgs(mgr, pkgs), dir)
+  // un 404 o un error de red suele ser un índice de npm desactualizado en el caché: se reintenta una vez pidiendo
+  // datos frescos al registro (el agente gastaba varios turnos peleando con eso)
+  if (r.status !== 0 && mgr === 'npm' && /E404|ETARGET|ECONNRESET|ETIMEDOUT|EAI_AGAIN|404 Not Found/.test(r.output)) r = run(mgr, [...installArgs(mgr, pkgs), '--prefer-online'], dir)
   if (r.status === 0) return { ok: true, summary: pkgs?.length ? `Instaladas ${pkgs.length} dependencias con ${mgr}.` : `Dependencias instaladas con ${mgr}.` }
   const tail = r.output
     .split('\n')
