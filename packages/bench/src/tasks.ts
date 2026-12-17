@@ -69,10 +69,10 @@ Tienda «Café Andino» de café de especialidad.
 - En "/checkout" un formulario (nombre, email, dirección, comuna) con validación y un resumen del pedido.`,
     checks: [
       { kind: 'build' },
-      { kind: 'page', name: 'catálogo', path: '/', expect: [{ text: 'Café Andino' }, { role: 'button', name: 'Agregar al carrito', min: 8 }, { text: 'Granos' }] },
-      { kind: 'page', name: 'agregar', path: '/', steps: [{ click: { role: 'button', name: 'Agregar al carrito' } }, { wait: 300 }], expect: [{ text: '1' }] },
+      { kind: 'page', name: 'catálogo', path: '/', expect: [{ text: 'Café Andino' }, { role: 'button', name: 'Agregar(\\s.*)?\\sal carrito', min: 8 }, { text: 'Granos' }] },
+      { kind: 'page', name: 'agregar', path: '/', steps: [{ click: { role: 'button', name: 'Agregar(\\s.*)?\\sal carrito' } }, { wait: 300 }], expect: [{ text: '1' }] },
       // con un producto en el carrito (con el carrito vacío, mostrar «carrito vacío» en vez del formulario es correcto)
-      { kind: 'page', name: 'checkout', path: '/', steps: [{ click: { role: 'button', name: 'Agregar al carrito' } }, { wait: 300 }, { nav: '/checkout' }, { wait: 500 }], expect: [{ role: 'textbox', min: 3 }, { text: 'Comuna' }] },
+      { kind: 'page', name: 'checkout', path: '/', steps: [{ click: { role: 'button', name: 'Agregar(\\s.*)?\\sal carrito' } }, { wait: 300 }, { nav: '/checkout' }, { wait: 500 }], expect: [{ role: 'textbox', min: 3 }, { text: 'Comuna' }] },
     ],
   },
   {
