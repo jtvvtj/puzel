@@ -73,3 +73,11 @@ describe('base', () => {
     expect(text.filter((t) => /bookmark|link/.test(t)).length).toBeGreaterThanOrEqual(2)
   })
 })
+
+describe('instrucciones del agente', () => {
+  it('partir de un proyecto existente: base, clonar dentro de la carpeta y sin plan con add', async () => {
+    const { AGENT_INSTRUCTIONS } = await import('../src/agent')
+    expect(AGENT_INSTRUCTIONS).toMatch(/Trabaja solo dentro de la carpeta del proyecto/)
+    expect(AGENT_INSTRUCTIONS).toMatch(/partir de un proyecto que ya existe[^\n]*puzel_base[^\n]*dentro de la carpeta[^\n]*No llames puzel_plan con add/)
+  })
+})
