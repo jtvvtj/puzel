@@ -12,8 +12,8 @@
  * Guardia de disco: antes de cada corrida exige --min-free-gb libres (por defecto 5) en el disco más lleno
  * entre /tmp y C: (WSL), y borra la carpeta al terminar (salvo --keep).
  */
-import { spawn } from 'node:child_process'
-import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, statfsSync, symlinkSync, writeFileSync } from 'node:fs'
+import { spawn, spawnSync } from 'node:child_process'
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, statSync, statfsSync, symlinkSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url'
 import { AGENT_INSTRUCTIONS } from '@tgh/puzel/agent'
 import { acceptance, finalChecks, type CheckResult } from './accept'
 import { countLoc, parseClaudeStream, parseOpencodeJson, totalTokens, type AgentStats } from './metrics'
+import { parseCsv } from './tablas'
 import { TASKS, type Task } from './tasks'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -50,6 +51,9 @@ export interface RunRecord {
   piezas?: { encajadas: string[]; usadas: string[] }
   /** carpeta con el registro completo (eventos, resumen, código, capturas) */
   registro?: string
+  /** etapa de la fase escalonada y commit de tgh con que se corrió */
+  etapa?: number
+  version?: string
 }
 
 const argv = process.argv.slice(2)
@@ -182,7 +186,7 @@ const statSafe = (p: string) => {
   }
 }
 
-const CSV_HEAD = 'fecha,tarea,tipo,agente,modelo,modo,corrida,paso,tokens,entrada,salida,cache_leida,costo_usd,turnos,segundos,lineas_escritas,lineas_instaladas,piezas_encajadas,piezas_usadas,herramientas_puzel,fallas,carpeta'
+const CSV_HEAD = 'fecha,tarea,tipo,agente,modelo,modo,corrida,paso,tokens,entrada,salida,cache_leida,costo_usd,turnos,segundos,lineas_escritas,lineas_instaladas,piezas_encajadas,piezas_usadas,herramientas_puzel,fallas,carpeta,etapa,version'
 const csvCell = (v: unknown) => {
   const t = v == null ? '' : String(v)
   return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t
@@ -191,10 +195,31 @@ export function csvRow(r: RunRecord): string {
   return [
     r.at, r.task, r.kind, r.agent, r.model, r.mode, r.run, r.passed ? 'si' : 'no', r.tokens, r.stats.usage.input, r.stats.usage.output, r.stats.usage.cacheRead,
     r.stats.costUsd?.toFixed(4) ?? '', r.stats.turns ?? '', Math.round(r.wallMs / 1000), r.loc.written, r.loc.installed,
-    r.piezas?.encajadas.length ?? 0, r.piezas?.usadas.length ?? 0, (r.usoPuzel?.secuencia ?? []).map((t) => t.replace(/^puzel_/, '')).join(' > '), r.checks.filter((c) => !c.ok).map((c) => c.name).join(' | '), r.registro ?? '',
+    r.piezas?.encajadas.length ?? 0, r.piezas?.usadas.length ?? 0, (r.usoPuzel?.secuencia ?? []).map((t) => t.replace(/^puzel_/, '')).join(' > '), r.checks.filter((c) => !c.ok).map((c) => c.name).join(' | '), r.registro ?? '', r.etapa ?? '', r.version ?? '',
   ].map(csvCell).join(',')
 }
-const keyOf = (task: string, agent: string, model: string, mode: string, run: number) => `${task}|${agent}|${model}|${mode}|${run}`
+/** Clave de --resume: con etapa, una corrida por (tarea, agente, modelo, modo, etapa); sin etapa, por número de corrida. */
+const keyOf = (task: string, agent: string, model: string, mode: string, run: number | string, etapa?: number | string) =>
+  etapa ? `${task}|${agent}|${model}|${mode}|e${etapa}` : `${task}|${agent}|${model}|${mode}|${run}`
+
+/** Agrega las columnas etapa y version a un corridas.csv viejo (las filas previas quedan como etapa 1). */
+export function migrateCsv(text: string, version = 'previa'): string {
+  const [head, ...rest] = text.split('\n')
+  if (!head || head.includes(',etapa,version')) return text
+  return [`${head},etapa,version`, ...rest.map((l) => (l.trim() ? `${l},1,${version}` : l))].join('\n')
+}
+
+/** Cierra lo que el agente dejó corriendo dentro de la carpeta de la corrida (p. ej. su propio vite preview). */
+function killStrays(dir: string) {
+  for (const pid of readdirSyncSafe('/proc').filter((x) => /^\d+$/.test(x))) {
+    try {
+      const cwd = readlinkSync(`/proc/${pid}/cwd`)
+      if ((cwd === dir || cwd.startsWith(dir + '/')) && Number(pid) !== process.pid) process.kill(Number(pid), 'SIGTERM')
+    } catch {
+      /* proceso que ya terminó o de otro usuario */
+    }
+  }
+}
 
 function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
   return new Promise((ok) => {
@@ -211,7 +236,7 @@ function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, 
   })
 }
 
-async function runOne(task: Task, mode: Mode, model: string, n: number, port: number, agent: Agent = 'claude', saveDir?: string): Promise<RunRecord> {
+async function runOne(task: Task, mode: Mode, model: string, n: number, port: number, agent: Agent = 'claude', saveDir?: string, etapa?: { n: number; version: string }): Promise<RunRecord> {
   const dir = mkdtempSync(join(tmpdir(), `tgh-bench-${task.id}-${mode}-`))
   const cfgDir = mkdtempSync(join(tmpdir(), 'tgh-bench-cfg-'))
   try {
@@ -228,12 +253,13 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       writeFileSync(cfg, JSON.stringify(mcp))
       ;({ out, timedOut } = await runAgent('claude', claudeArgs(task, mode, model, cfg, !!process.env.ANTHROPIC_API_KEY), dir, task.timeoutMin))
     }
+    killStrays(dir)
     const stats = agent === 'opencode' ? parseOpencodeJson(out) : parseClaudeStream(out)
     if (timedOut) {
       stats.isError = true
       stats.final = `(se cortó a los ${task.timeoutMin} min)\n${stats.final}`
     }
-    const reg = saveDir ? join(saveDir, task.id, `${agent}-${model.replace(/[^\w.-]+/g, '_')}`, mode, `corrida-${n}`) : undefined
+    const reg = saveDir ? join(saveDir, task.id, `${agent}-${model.replace(/[^\w.-]+/g, '_')}`, mode, etapa ? `etapa-${etapa.n}` : `corrida-${n}`) : undefined
     const checks = [...(await acceptance(dir, task.checks, port, reg ? join(reg, 'capturas') : undefined)), ...finalChecks(task.checks, stats.final)]
     const rec: RunRecord = {
       at: new Date().toISOString(),
@@ -250,6 +276,7 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       passed: !stats.isError && checks.every((c) => c.ok),
       wallMs: Date.now() - t0,
       piezas: piecesUsed(dir),
+      ...(etapa ? { etapa: etapa.n, version: etapa.version } : {}),
       usoPuzel: puzelUse(stats),
       ...(reg ? { registro: reg } : {}),
     }
@@ -260,6 +287,7 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       writeFileSync(join(reg, 'resumen.json'), JSON.stringify({ pedido: task.prompt, ...rec }, null, 2))
       cpSync(dir, join(reg, 'codigo'), { recursive: true, filter: (src) => !/(^|\/)(node_modules|dist|\.git)(\/|$)/.test(src.slice(dir.length)) })
     }
+    killStrays(dir)
     if (has('keep')) console.log(`  carpeta conservada: ${dir}`)
     return rec
   } finally {
@@ -288,14 +316,15 @@ async function main() {
   if (csv && !existsSync(csv)) {
     mkdirSync(saveDir!, { recursive: true })
     writeFileSync(csv, CSV_HEAD + '\n')
-  }
+  } else if (csv) writeFileSync(csv, migrateCsv(readFileSync(csv, 'utf8')))
+  const etapaN = one('etapa') ? Number(one('etapa')) : undefined
+  const version = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim() || 'desconocida'
+  const etapa = etapaN ? { n: etapaN, version } : undefined
   // retomar: lo que ya está en el índice no se repite
   const done = new Set<string>()
   if (csv && has('resume'))
-    for (const line of readFileSync(csv, 'utf8').split('\n').slice(1)) {
-      const c = line.split(',')
-      if (c.length > 6) done.add(keyOf(c[1]!, c[3]!, c[4]!, c[5]!, Number(c[6])))
-    }
+    for (const r of parseCsv(readFileSync(csv, 'utf8')))
+      done.add(etapaN ? keyOf(r.tarea!, r.agente!, r.modelo!, r.modo!, r.corrida!, r.etapa) : keyOf(r.tarea!, r.agente!, r.modelo!, r.modo!, Number(r.corrida)))
   const minFree = Number(one('min-free-gb') ?? 5)
   mkdirSync(RESULTS, { recursive: true })
   const file = join(RESULTS, `${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`)
@@ -307,14 +336,14 @@ async function main() {
       for (const model of models)
       // alterna el orden de los modos para no favorecer a ninguno (cachés, red)
       for (const mode of n % 2 ? modes : [...modes].reverse()) {
-        if (done.has(keyOf(task.id, agent, model, mode, n))) continue
+        if (done.has(etapaN ? keyOf(task.id, agent, model, mode, n, etapaN) : keyOf(task.id, agent, model, mode, n))) continue
         const free = freeGb()
         if (free < minFree) {
           console.error(`⏹ disco: ${free.toFixed(1)} GB libres < ${minFree} GB; benchmark detenido`)
           return
         }
         console.log(`· ${task.id} · ${model} · ${mode} · corrida ${n}`)
-        const rec = await runOne(task, mode, model, n, port++, agent, saveDir)
+        const rec = await runOne(task, mode, model, n, port++, agent, saveDir, etapa)
         appendFileSync(file, JSON.stringify(rec) + '\n')
         if (csv) appendFileSync(csv, csvRow(rec) + '\n')
         const fails = rec.checks.filter((c) => !c.ok).map((c) => c.name)
