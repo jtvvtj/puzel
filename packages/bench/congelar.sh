@@ -41,8 +41,9 @@ while IFS= read -r nm; do
   rel="${nm#"$REPO"/}"
   [[ -e "$DEST/$rel" || -L "$DEST/$rel" ]] || ln -s "$nm" "$DEST/$rel"
 done < <(find "$REPO" -maxdepth 3 -name node_modules -type d -not -path '*/node_modules/*/*' -prune)
-# índices compilados (no están en git): se copian, para que regenerarlos en el repo no cambie la etapa
-for d in packages/puzel/dist packages/registry/dist; do
-  [[ -e "$DEST/$d" ]] || cp -r "$REPO/$d" "$DEST/$d"
-done
+# índices compilados (no están en git): se generan DENTRO de la copia, desde su propio commit (copiarlos del repo
+# metería en una etapa vieja las piezas transformadas después)
+if [[ ! -e "$DEST/packages/puzel/dist/index.json" ]]; then
+  (cd "$DEST" && pnpm --filter @tgh/registry build >/dev/null && pnpm --filter @tgh/puzel build-index >/dev/null) || { echo "✖ no pude generar los índices en $DEST" >&2; exit 4; }
+fi
 echo "$DEST"
