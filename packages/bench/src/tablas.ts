@@ -56,12 +56,13 @@ function group<T>(xs: T[], key: (x: T) => string): Map<string, T[]> {
   return m
 }
 
-export function tablas(csvText: string): string {
+export function tablas(csvText: string, o: { porEtapa?: boolean } = {}): string {
   // se descartan las corridas de 0 tokens que no pasaron: el modelo no respondió (error del proveedor)
   const R = parseCsv(csvText).filter((r) => r.tokens !== '0' || r.paso === 'si')
   const out: string[] = [`Corridas válidas: ${R.length} (sin las de 0 tokens: el modelo no respondió).`, '']
+  const etapaDe = (r: Record<string, string>) => (o.porEtapa ? `e${r.etapa || '1'} ` : '')
   out.push('| Modelo | Modo | Corridas | Pasan | Tokens (mediana) | Tiempo (mediana) | Costo lista (mediana) | Piezas usadas / encajadas |', '|---|---|---|---|---|---|---|---|')
-  for (const [key, v] of [...group(R, (r) => `${short(r.modelo!)}|${r.modo}`)].sort()) {
+  for (const [key, v] of [...group(R, (r) => `${etapaDe(r)}${short(r.modelo!)}|${r.modo}`)].sort()) {
     const [m, modo] = key.split('|')
     const usadas = v.reduce((n, r) => n + Number(r.piezas_usadas || 0), 0)
     const encajadas = v.reduce((n, r) => n + Number(r.piezas_encajadas || 0), 0)
@@ -88,6 +89,6 @@ export function tablas(csvText: string): string {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const file = process.argv[2] ?? join(homedir(), 'comparaciones', 'benchmarks', 'corridas.csv')
-  console.log(tablas(readFileSync(file, 'utf8')))
+  const file = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? join(homedir(), 'comparaciones', 'benchmarks', 'corridas.csv')
+  console.log(tablas(readFileSync(file, 'utf8'), { porEtapa: process.argv.includes('--por-etapa') }))
 }
