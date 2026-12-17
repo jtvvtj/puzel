@@ -12,12 +12,13 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { salioDeCarpeta } from './metrics'
 import { parseCsv } from './tablas'
 
 const argv = process.argv.slice(2)
 const etapa = argv[argv.indexOf('--etapa') + 1] ?? '1'
 const dir = join(homedir(), 'comparaciones', 'benchmarks')
-const all = parseCsv(readFileSync(join(dir, 'corridas.csv'), 'utf8')).filter((r) => (r.etapa || '1') === etapa)
+const enEtapa = parseCsv(readFileSync(join(dir, 'corridas.csv'), 'utf8')).filter((r) => (r.etapa || '1') === etapa)
 const short = (m: string) => m.split('/').pop()!
 type Res = { stats: { final: string; steps?: { actions: string[] }[] }; checks: { name: string; ok: boolean; detail?: string }[] }
 const resumen = (r: Record<string, string>): Res | null => {
@@ -25,7 +26,11 @@ const resumen = (r: Record<string, string>): Res | null => {
   return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Res) : null
 }
 
+// las que salieron de su carpeta (leyeron la copia de tgh o el benchmark) no son comparables: se listan y se excluyen
+const fuera = enEtapa.filter((r) => salioDeCarpeta(resumen(r)?.stats.steps))
+const all = enEtapa.filter((r) => !fuera.includes(r))
 const out: string[] = [`# Etapa ${etapa}: análisis (${all.length} corridas)`, '']
+if (fuera.length) out.push(`Excluidas por salir de su carpeta (${fuera.length}): ${fuera.map((r) => `${r.tarea}/${short(r.modelo!)}/${r.modo}`).join(', ')}.`, '')
 
 // 1. fallas por origen
 // del proveedor: no respondió (0 tokens, error del servidor) o quedó colgado (casi sin turnos ni tokens, nada escrito)

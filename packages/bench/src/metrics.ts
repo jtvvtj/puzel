@@ -36,6 +36,12 @@ export interface AgentStats {
   final: string
 }
 
+/**
+ * Tope del mensaje final guardado. Las pruebas `final` lo leen entero: con 1.500 caracteres se perdía el principio de
+ * respuestas largas (una tabla de precios «en USD/mes» al comienzo quedaba fuera y la prueba fallaba).
+ */
+export const FINAL_MAX = 20_000
+
 /** Stream JSON de `claude -p --output-format stream-json --verbose`: un evento por línea. */
 const short = (s: string, n = 90) => (s.length > n ? s.slice(0, n - 1) + '…' : s).replace(/\s+/g, ' ')
 
@@ -105,7 +111,7 @@ export function parseClaudeStream(out: string): AgentStats {
     toolCalls,
     steps,
     isError: !result || result.is_error === true || result.subtype !== 'success',
-    final: typeof result?.result === 'string' ? result.result.slice(-1500) : '',
+    final: typeof result?.result === 'string' ? result.result.slice(-FINAL_MAX) : '',
   }
 }
 
@@ -138,6 +144,8 @@ export function parseOpencodeJson(out: string): AgentStats {
   let first: number | null = null
   let last: number | null = null
   let final = ''
+  // textos del turno en curso: el mensaje final son todos los del último turno que escribió texto
+  let turnTexts: string[] = []
   let error = ''
   let cur: Step | null = null
   for (const line of out.split('\n')) {
@@ -156,6 +164,7 @@ export function parseOpencodeJson(out: string): AgentStats {
     if (ev.type === 'step_start') {
       cur = { actions: [], cacheRead: 0, fresh: 0, output: 0, resultTokens: 0 }
       steps.push(cur)
+      turnTexts = []
     }
     if (ev.type === 'tool_use') {
       const tool = String(part.tool ?? '')
@@ -167,7 +176,8 @@ export function parseOpencodeJson(out: string): AgentStats {
       cur.resultTokens += Math.round((typeof state.output === 'string' ? state.output : JSON.stringify(state.output ?? '')).length / 4)
     }
     if (ev.type === 'text' && typeof part.text === 'string') {
-      final = part.text
+      turnTexts.push(part.text)
+      final = turnTexts.join('\n\n')
       if (cur && !cur.actions.length) cur.actions.push('texto')
     }
     if (ev.type === 'step_finish') {
@@ -197,7 +207,7 @@ export function parseOpencodeJson(out: string): AgentStats {
     toolCalls,
     steps,
     isError: !!error || !steps.length,
-    final: (error ? `error: ${error}\n` : '') + final.slice(-1500),
+    final: (error ? `error: ${error}\n` : '') + final.slice(-FINAL_MAX),
   }
 }
 
@@ -241,4 +251,13 @@ export function countLoc(dir: string, baseline = 0): { total: number; installed:
     if (copied) installed += n
   }
   return { total, installed, written: Math.max(0, total - installed - baseline) }
+}
+
+/**
+ * ¿El agente salió de la carpeta del proyecto? (leyó la copia de tgh, el código de Puzel, la config aislada o las
+ * tareas del benchmark). Esas corridas no son comparables: se listan aparte y no entran en las tablas.
+ */
+export const FUERA_DE_CARPETA = /tgh-etapas-|\/home\/[^/\s]+\/tgh(\/|\b)|tgh-bench-cfg-|\/packages\/(bench|puzel)\//
+export function salioDeCarpeta(steps: Pick<Step, 'actions'>[] | undefined): boolean {
+  return (steps ?? []).some((s) => s.actions.some((a) => FUERA_DE_CARPETA.test(a)))
 }

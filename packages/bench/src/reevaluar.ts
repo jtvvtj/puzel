@@ -8,7 +8,10 @@
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { acceptance, finalChecks, type CheckResult } from './accept'
+import { parseClaudeStream, parseOpencodeJson } from './metrics'
+import { exigirSinRunner } from './guardia'
 import { parseCsv } from './tablas'
 import { TASKS } from './tasks'
 
@@ -18,12 +21,26 @@ const one = (k: string) => {
   return i >= 0 ? argv[i + 1] : undefined
 }
 const dry = argv.includes('--dry-run')
+exigirSinRunner(dry)
 const saveDir = one('save-dir') ?? join(homedir(), 'comparaciones', 'benchmarks')
 const csvFile = join(saveDir, 'corridas.csv')
 const text = readFileSync(csvFile, 'utf8')
 const head = text.split('\n')[0]!.split(',')
 const rows = parseCsv(text)
 const cell = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
+
+/**
+ * Mensaje final completo, sacado otra vez de los eventos crudos: los resumen.json viejos lo guardaban recortado a
+ * 1.500 caracteres. Si se cortó por tiempo, se conserva ese aviso.
+ */
+function fullFinal(carpeta: string, resumen: { agent?: string; stats: { final: string } }): string {
+  const ev = join(carpeta, 'eventos.jsonl.gz')
+  if (!existsSync(ev)) return resumen.stats.final
+  const out = gunzipSync(readFileSync(ev)).toString('utf8')
+  const parsed = (resumen.agent === 'claude' ? parseClaudeStream(out) : parseOpencodeJson(out)).final
+  const cut = /^\(se cortó a los \d+ min\)\n/.exec(resumen.stats.final)?.[0] ?? ''
+  return cut + parsed
+}
 
 let port = 50000
 let changed = 0
@@ -35,17 +52,18 @@ for (const r of rows) {
   const code = join(r.carpeta ?? '', 'codigo')
   const resumenFile = join(r.carpeta ?? '', 'resumen.json')
   if (!task || !existsSync(code) || !existsSync(resumenFile)) continue
-  const resumen = JSON.parse(readFileSync(resumenFile, 'utf8')) as { checks: CheckResult[]; passed: boolean; stats: { final: string; isError: boolean } }
+  const resumen = JSON.parse(readFileSync(resumenFile, 'utf8')) as { agent?: string; checks: CheckResult[]; passed: boolean; stats: { final: string; isError: boolean } }
   const tmp = mkdtempSync('/dev/shm/bench-tmp/reevaluar-')
   try {
     cpSync(code, tmp, { recursive: true })
-    const checks = [...(await acceptance(tmp, task.checks, port++, join(r.carpeta!, 'capturas'))), ...finalChecks(task.checks, resumen.stats.final)]
+    const final = fullFinal(r.carpeta!, resumen)
+    const checks = [...(await acceptance(tmp, task.checks, port++, join(r.carpeta!, 'capturas'))), ...finalChecks(task.checks, final)]
     const passed = !resumen.stats.isError && checks.every((c) => c.ok)
     const before = (r.fallas ?? '') || '—'
     const after = checks.filter((c) => !c.ok).map((c) => c.name).join(' | ') || '—'
     console.log(`${passed ? '✔' : '✖'} ${r.tarea} · ${r.modelo} · ${r.modo} · e${r.etapa ?? '?'}: antes falló ${before} → ahora ${after}`)
     if (!dry && (passed || after !== before)) {
-      writeFileSync(resumenFile, JSON.stringify({ ...resumen, checks, passed, reevaluado: new Date().toISOString() }, null, 2))
+      writeFileSync(resumenFile, JSON.stringify({ ...resumen, stats: { ...resumen.stats, final }, checks, passed, reevaluado: new Date().toISOString() }, null, 2))
       r.paso = passed ? 'si' : 'no'
       r.fallas = checks.filter((c) => !c.ok).map((c) => c.name).join(' | ')
       changed++
