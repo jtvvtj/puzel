@@ -211,14 +211,31 @@ export function migrateCsv(text: string, version = 'previa'): string {
 
 /** Cierra lo que el agente dejó corriendo dentro de la carpeta de la corrida (p. ej. su propio vite preview). */
 function killStrays(dir: string) {
-  for (const pid of readdirSyncSafe('/proc').filter((x) => /^\d+$/.test(x))) {
-    try {
-      const cwd = readlinkSync(`/proc/${pid}/cwd`)
-      if ((cwd === dir || cwd.startsWith(dir + '/')) && Number(pid) !== process.pid) process.kill(Number(pid), 'SIGTERM')
-    } catch {
-      /* proceso que ya terminó o de otro usuario */
-    }
+  const inside = () =>
+    readdirSyncSafe('/proc')
+      .filter((x) => /^\d+$/.test(x) && Number(x) !== process.pid)
+      .filter((pid) => {
+        try {
+          const cwd = readlinkSync(`/proc/${pid}/cwd`).replace(/ \(deleted\)$/, '')
+          return cwd === dir || cwd.startsWith(dir + '/')
+        } catch {
+          return false // ya terminó o es de otro usuario
+        }
+      })
+  const signal = (pids: string[], s: NodeJS.Signals) => {
+    for (const pid of pids)
+      try {
+        process.kill(Number(pid), s)
+      } catch {
+        /* ya terminó */
+      }
   }
+  const first = inside()
+  if (!first.length) return
+  signal(first, 'SIGTERM')
+  // lo que ignora la señal (un opencode colgado, un navegador que lanzó el agente) se cierra a la fuerza
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1500)
+  signal(inside(), 'SIGKILL')
 }
 
 function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
