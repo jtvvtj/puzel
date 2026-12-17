@@ -142,3 +142,57 @@ describe('etapas', () => {
     expect(migrateCsv(migrateCsv(old, 'abc'), 'abc')).toBe(migrateCsv(old, 'abc'))
   })
 })
+
+describe('medición (etapa 3 → 4)', () => {
+  it('el mensaje final es el último turno con texto, entero (no los últimos 1.500 caracteres)', async () => {
+    const { parseOpencodeJson } = await import('../src/metrics')
+    const { finalChecks } = await import('../src/accept')
+    const ev = (o: object) => JSON.stringify(o)
+    const largo = 'Precios en USD/mes para tres escalas.\n' + 'fila de la tabla | $10 | $20\n'.repeat(120)
+    const out = [
+      ev({ type: 'step_start', timestamp: 1, part: {} }),
+      ev({ type: 'text', timestamp: 2, part: { text: 'Primero reviso la carpeta.' } }),
+      ev({ type: 'step_finish', timestamp: 3, part: { tokens: { input: 1, output: 1 } } }),
+      ev({ type: 'step_start', timestamp: 4, part: {} }),
+      ev({ type: 'text', timestamp: 5, part: { text: largo } }),
+      ev({ type: 'text', timestamp: 6, part: { text: 'Opción 1: Render.' } }),
+      ev({ type: 'step_finish', timestamp: 7, part: { tokens: { input: 1, output: 1 } } }),
+    ].join('\n')
+    const s = parseOpencodeJson(out)
+    expect(s.final.length).toBeGreaterThan(1500)
+    expect(s.final).toMatch(/^Precios en USD/)
+    expect(s.final).toContain('Opción 1: Render.')
+    expect(s.final).not.toContain('Primero reviso')
+    const [c] = finalChecks([{ kind: 'final', name: 'hosting y precio', patterns: ['Render|Vercel', 'US\\$|USD'] }], s.final)
+    expect(c!.ok).toBe(true)
+  })
+
+  it('piezas usadas: cuenta el código fuera de src/ (Expo: app/) y no el de las piezas copiadas', async () => {
+    const { piecesUsed } = await import('../src/run')
+    const d = mkdtempSync(join(tmpdir(), 'bench-piezas-'))
+    writeFileSync(join(d, 'puzel.json'), JSON.stringify({ pieces: ['tgh-mobile/profile', 'tgh-mobile/settings'] }))
+    mkdirSync(join(d, 'app'), { recursive: true })
+    writeFileSync(join(d, 'app', 'perfil.tsx'), `import { Profile } from '../components/tgh-mobile/profile/profile'\nexport default () => <Profile name="Ana" />\n`)
+    // una dependencia arrastrada (con cabecera Origen:) que importa otra pieza no cuenta como uso del agente
+    mkdirSync(join(d, 'components', 'tgh-mobile', 'kit'), { recursive: true })
+    writeFileSync(join(d, 'components', 'tgh-mobile', 'kit', 'kit.tsx'), `/*\n * Origen: tgh Mobile — Kit · tgh\n */\nimport '../settings/settings'\nexport const x = 'components/tgh-mobile/settings/'\n`)
+    mkdirSync(join(d, 'node_modules', 'x'), { recursive: true })
+    writeFileSync(join(d, 'node_modules', 'x', 'i.js'), `require('components/tgh-mobile/settings/settings')`)
+    expect(piecesUsed(d)).toEqual({ encajadas: ['tgh-mobile/profile', 'tgh-mobile/settings'], usadas: ['tgh-mobile/profile'] })
+    rmSync(d, { recursive: true, force: true })
+  })
+
+  it('marca las corridas que salieron de la carpeta del proyecto', async () => {
+    const { salioDeCarpeta } = await import('../src/metrics')
+    expect(salioDeCarpeta([{ actions: ['Bash: ls -la', 'Read src/App.tsx', 'puzel_plan {"request":"x"}'] }])).toBe(false)
+    expect(salioDeCarpeta([{ actions: ['Read /dev/shm/tgh-etapas-1000/etapa-3/packages/puzel/src/plan.ts'] }])).toBe(true)
+    expect(salioDeCarpeta([{ actions: ['Bash: grep -n enlaces /home/ana/tgh/packages/bench/src/tasks.ts'] }])).toBe(true)
+    expect(salioDeCarpeta([{ actions: ['Bash: cat /dev/shm/bench-tmp/tgh-bench-cfg-epHLJD/config/opencode/opencode.json'] }])).toBe(true)
+    expect(salioDeCarpeta(undefined)).toBe(false)
+  })
+
+  it('la guardia no se cuenta a sí misma como runner activo', async () => {
+    const { runnersActivos } = await import('../src/guardia')
+    expect(runnersActivos()).not.toContain(process.pid)
+  })
+})

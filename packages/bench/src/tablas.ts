@@ -4,9 +4,10 @@
  *
  *   pnpm --filter @tgh/bench exec tsx src/tablas.ts [~/comparaciones/benchmarks/corridas.csv]
  */
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+import { salioDeCarpeta } from './metrics'
 
 /** CSV con comillas dobles (los campos con comas o comillas vienen entre comillas). */
 export function parseCsv(text: string): Record<string, string>[] {
@@ -56,10 +57,13 @@ function group<T>(xs: T[], key: (x: T) => string): Map<string, T[]> {
   return m
 }
 
-export function tablas(csvText: string, o: { porEtapa?: boolean } = {}): string {
-  // se descartan las corridas de 0 tokens que no pasaron: el modelo no respondió (error del proveedor)
-  const R = parseCsv(csvText).filter((r) => r.tokens !== '0' || r.paso === 'si')
-  const out: string[] = [`Corridas válidas: ${R.length} (sin las de 0 tokens: el modelo no respondió).`, '']
+export function tablas(csvText: string, o: { porEtapa?: boolean; fuera?: (r: Record<string, string>) => boolean } = {}): string {
+  // se descartan las corridas de 0 tokens que no pasaron: el modelo no respondió (error del proveedor); y las que
+  // salieron de su carpeta (leyeron la copia de tgh o el benchmark): no son comparables
+  const todas = parseCsv(csvText).filter((r) => r.tokens !== '0' || r.paso === 'si')
+  const fuera = todas.filter((r) => o.fuera?.(r))
+  const R = todas.filter((r) => !fuera.includes(r))
+  const out: string[] = [`Corridas válidas: ${R.length} (sin las de 0 tokens: el modelo no respondió${fuera.length ? `; sin ${fuera.length} que salieron de su carpeta: ${fuera.map((r) => `${r.tarea}/${short(r.modelo!)}/${r.modo}/e${r.etapa || '1'}`).join(', ')}` : ''}).`, '']
   const etapaDe = (r: Record<string, string>) => (o.porEtapa ? `e${r.etapa || '1'} ` : '')
   out.push('| Modelo | Modo | Corridas | Pasan | Tokens (mediana) | Tiempo (mediana) | Costo lista (mediana) | Piezas usadas / encajadas |', '|---|---|---|---|---|---|---|---|')
   for (const [key, v] of [...group(R, (r) => `${etapaDe(r)}${short(r.modelo!)}|${r.modo}`)].sort()) {
@@ -90,5 +94,9 @@ export function tablas(csvText: string, o: { porEtapa?: boolean } = {}): string 
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const file = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? join(homedir(), 'comparaciones', 'benchmarks', 'corridas.csv')
-  console.log(tablas(readFileSync(file, 'utf8'), { porEtapa: process.argv.includes('--por-etapa') }))
+  const fuera = (r: Record<string, string>) => {
+    const f = join(r.carpeta ?? '', 'resumen.json')
+    return existsSync(f) && salioDeCarpeta((JSON.parse(readFileSync(f, 'utf8')) as { stats?: { steps?: { actions: string[] }[] } }).stats?.steps)
+  }
+  console.log(tablas(readFileSync(file, 'utf8'), { porEtapa: process.argv.includes('--por-etapa'), fuera }))
 }

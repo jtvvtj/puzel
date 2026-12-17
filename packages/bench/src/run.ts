@@ -121,7 +121,10 @@ function opencodeEnv(cfgDir: string, mode: Mode, dir: string): Record<string, st
   mkdirSync(data, { recursive: true })
   const auth = join(homedir(), '.local', 'share', 'opencode', 'auth.json')
   if (existsSync(auth)) symlinkSync(auth, join(data, 'auth.json'))
-  const cfg: Record<string, unknown> = { $schema: 'https://opencode.ai/config.json' }
+  // sin salir de la carpeta del proyecto: algunas corridas leían la copia de tgh (el código de Puzel y hasta las tareas
+  // del benchmark). OpenCode lo hace cumplir en sus herramientas de archivos; en bash es solo un aviso, por eso además
+  // `salioDeCarpeta` marca esas corridas para dejarlas fuera de las comparaciones.
+  const cfg: Record<string, unknown> = { $schema: 'https://opencode.ai/config.json', permission: { external_directory: 'deny' } }
   if (mode === 'puzel') {
     // la carpeta del proyecto va explícita: OpenCode no lanza el MCP desde ella, y Puzel no escribe fuera
     cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true, environment: { PUZEL_ROOT: dir } } }
@@ -157,17 +160,22 @@ export function piecesUsed(dir: string): { encajadas: string[]; usadas: string[]
   } catch {
     return { encajadas, usadas: [] }
   }
+  // todo el proyecto (Expo Router usa app/, otras apps la raíz), sin las piezas copiadas: las encajadas por carpeta y
+  // las arrastradas como dependencia por su cabecera «Origen:»
   const own: string[] = []
   const walk = (d: string) => {
     for (const e of existsSync(d) ? readdirSyncSafe(d) : []) {
-      if (e === 'node_modules' || e === 'dist' || e.startsWith('.')) continue
+      if (e === 'node_modules' || e === 'dist' || e === 'build' || e.startsWith('.')) continue
       const p = join(d, e)
       if (/\/components\/[^/]+\/[^/]+$/.test(p) && encajadas.some((id) => p.endsWith(`components/${id}`))) continue
       if (statSafe(p)?.isDirectory()) walk(p)
-      else if (/\.(tsx?|jsx?)$/.test(e)) own.push(readFileSync(p, 'utf8'))
+      else if (/\.(tsx?|jsx?)$/.test(e)) {
+        const text = readFileSync(p, 'utf8')
+        if (!/^\/\*[\s\S]{0,40}\* Origen: /.test(text)) own.push(text)
+      }
     }
   }
-  walk(join(dir, 'src'))
+  walk(dir)
   const code = own.join('\n')
   return { encajadas, usadas: encajadas.filter((id) => code.includes(`components/${id}/`)) }
 }
