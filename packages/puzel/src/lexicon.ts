@@ -98,6 +98,31 @@ export const SYNONYMS: Record<string, string[]> = {
   paleta: ['command palette'],
   comandos: ['command'],
   selector: ['picker', 'select'],
+  // dominios de app (sobre todo para `base`: el catálogo de apps está descrito en inglés, y «guardar enlaces» no
+  // encontraba los gestores de marcadores)
+  enlace: ['link', 'bookmark'],
+  marcador: ['bookmark'],
+  favoritos: ['bookmark', 'favorites'],
+  buscar: ['search'],
+  notas: ['notes', 'note taking'],
+  tareas: ['todo', 'task'],
+  pendientes: ['todo', 'task'],
+  gastos: ['expense', 'budget', 'finance'],
+  presupuesto: ['budget', 'finance'],
+  finanzas: ['finance', 'budget'],
+  recetas: ['recipe', 'cooking'],
+  reservas: ['booking', 'reservation'],
+  citas: ['appointment', 'booking', 'scheduling'],
+  facturas: ['invoice', 'billing'],
+  factura: ['invoice', 'billing'],
+  inventario: ['inventory', 'stock'],
+  habitos: ['habit', 'tracker'],
+  encuestas: ['survey', 'poll'],
+  clientes: ['customer', 'crm'],
+  pedidos: ['orders'],
+  empleados: ['employee', 'hr'],
+  foro: ['forum', 'community'],
+  wiki: ['wiki', 'knowledge base'],
 }
 
 export type Slot = {
@@ -232,11 +257,18 @@ const SLOT_WORDS: Record<string, string[]> = {
   'mobile-screen': ['pantalla', 'pantallas'],
   'tab-bar': ['pestanas', 'tab bar', 'tabs', 'barra inferior'],
 }
-/** Ranuras imprescindibles de su plano. */
-const CORE_SLOTS = new Set(['navbar', 'hero', 'footer', 'sidebar', 'kpis', 'login', 'signup', 'product-grid', 'product-detail', 'cart', 'post-list', 'article', 'profile', 'settings-form', 'mobile-screen', 'tab-bar'])
+/**
+ * Ranuras imprescindibles de su plano. Sin barra lateral, métricas ni «pantalla móvil»: en el benchmark se proponían
+ * sin que el pedido las nombrara (admin de usuarios, gráficos en una app con barra superior, una app de hábitos) y los
+ * agentes las descartaban siempre. Si el pedido las nombra, entran igual.
+ */
+const CORE_SLOTS = new Set(['navbar', 'hero', 'footer', 'login', 'signup', 'product-grid', 'product-detail', 'cart', 'post-list', 'article', 'profile', 'settings-form', 'tab-bar'])
 
-/** Ranuras de contenido propio: una pieza con el contenido escrito adentro obliga a reescribirla. */
-const CONTENT_SLOTS = new Set(['post-list', 'article', 'product-grid', 'product-detail', 'cart', 'table', 'chart', 'kpis', 'activity', 'profile'])
+/**
+ * Ranuras de contenido propio: una pieza con el contenido escrito adentro obliga a reescribirla. Login y registro
+ * también: sus campos, enlaces y botones cambian en cada app (un login de contenido fijo se descartaba).
+ */
+const CONTENT_SLOTS = new Set(['post-list', 'article', 'product-grid', 'product-detail', 'cart', 'table', 'chart', 'kpis', 'activity', 'profile', 'login', 'signup'])
 const S = (id: string, label: string, query: string, categories?: string[]): Slot => ({
   id,
   label,
@@ -299,7 +331,8 @@ export const BLUEPRINTS: { id: string; label: string; triggers: string[]; slots:
   {
     id: 'blog',
     label: 'Blog / contenido',
-    triggers: ['blog', 'articulos', 'noticias', 'revista', 'contenido', 'docs', 'documentacion'],
+    // sin «contenido»: «contenido de ejemplo realista» (en casi todo pedido) colaba un blog en admin, tienda y saas
+    triggers: ['blog', 'articulos', 'noticias', 'revista', 'docs', 'documentacion'],
     slots: [S('post-list', 'Lista de artículos', 'blog post card list'), S('article', 'Artículo', 'article typography prose blog'), S('newsletter', 'Suscripción', 'newsletter subscribe email')],
   },
   {
@@ -321,7 +354,8 @@ export const LOOSE_SLOTS: { triggers: string[]; slot: Slot }[] = [
   { triggers: ['kanban'], slot: S('kanban', 'Tablero kanban', 'kanban board sortable') },
   { triggers: ['selector de fechas', 'selector de fecha', 'rango de fechas', 'rango de fecha', 'date picker', 'datepicker', 'date range'], slot: S('datepicker', 'Selector de fechas', 'date range picker calendar popover', ['input']) },
   { triggers: ['calendario', 'calendar', 'agenda'], slot: S('calendar', 'Calendario', 'calendar date picker', ['input']) },
-  { triggers: ['chat', 'mensajes', 'mensajeria'], slot: S('chat', 'Chat', 'chat message') },
+  // sin «mensajes» suelto: «mensajes de error bajo cada campo» no es un chat
+  { triggers: ['chat', 'mensajeria', 'mensajes entre', 'mensajes directos', 'bandeja de mensajes'], slot: S('chat', 'Chat', 'chat message') },
   { triggers: ['paleta de comandos', 'command palette', 'cmd k', 'buscador'], slot: S('command', 'Buscador / paleta de comandos', 'command palette search', ['menu', 'input']) },
   { triggers: ['subir archivos', 'upload', 'dropzone', 'adjuntar'], slot: S('upload', 'Subir archivos', 'file upload dropzone', ['input']) },
   { triggers: ['grafico', 'graficos', 'chart', 'charts'], slot: S('chart', 'Gráfico', 'chart', ['chart']) },

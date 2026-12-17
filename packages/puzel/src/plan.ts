@@ -216,13 +216,25 @@ export function plan(request: string, finder: Finder, project: Fingerprint | nul
       continue
     }
     const needed = neededFields(request, w.slot)
-    // con campos exigidos se miran más candidatos: la que los recibe puede no estar entre las 8 primeras por nombre
-    const limit = needed.length ? 60 : 8
-    const ungrouped = needed.length > 0
-    let hits = finder.find(w.slot.query, { categories: w.slot.categories, project, limit, ungrouped })
-    if (!hits.length) hits = finder.find(w.slot.query, { project, limit, ungrouped })
-    const sameRuntime = hits.filter((h) => h.piece.runtime === runtime)
-    if (sameRuntime.length) hits = sameRuntime
+    // con campos exigidos, o en ranuras donde la pieza tiene que recibir los datos, se miran más candidatos: la que
+    // sirve puede no estar entre las 8 primeras por nombre (había 18 tablas que reciben filas y el plan decía «sin pieza»)
+    // solo con categoría (tabla, gráfico): sin ella, ampliar traía cualquier cosa que recibiera una lista (un «text
+    // flipping board» como kanban)
+    const data = DATA_SLOTS.has(w.slot.id) && !!w.slot.categories?.length
+    const limit = needed.length || data ? 60 : 8
+    const ungrouped = needed.length > 0 || data
+    const search = (n: number) => {
+      const h = finder.find(w.slot.query, { categories: w.slot.categories, project, limit: n, ungrouped })
+      return h.length ? h : finder.find(w.slot.query, { project, limit: n, ungrouped })
+    }
+    // web o nativa, nunca mezcladas: si entre las primeras no hay de este runtime, se busca más hondo; sin ninguna,
+    // la ranura queda sin pieza (antes una app Expo recibía piezas web)
+    let hits = search(limit).filter((h) => h.piece.runtime === runtime)
+    if (!hits.length && limit < 60) hits = search(60).filter((h) => h.piece.runtime === runtime)
+    if (data) {
+      const withData = hits.filter((h) => receivesData(h.piece))
+      if (withData.length) hits = withData
+    }
     let fit: SlotFit | undefined
     let full: number | undefined
     if (needed.length && hits.length) {

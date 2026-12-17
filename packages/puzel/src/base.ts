@@ -60,6 +60,18 @@ export function wantedCategories(request: string): string[] {
   return [...new Set(WANT.filter(([re]) => re.test(t)).map(([, c]) => c))]
 }
 
+/**
+ * Palabras que no dicen de qué trata la app: con OR pesaban más que lo importante («para», «con» y «web» ganaban a
+ * «bookmark», y un pedido de enlaces devolvía un starter de i18n).
+ */
+const BASE_STOP = new Set(['app', 'apps', 'aplicacion', 'aplicaciones', 'web', 'sitio', 'pagina', 'paginas', 'para', 'con', 'sin', 'y', 'o', 'e', 'de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'que', 'en', 'al', 'a', 'mi', 'mis', 'tu', 'su', 'por', 'como', 'quiero', 'necesito', 'crear', 'crea', 'hacer', 'haz', 'armar', 'nueva', 'nuevo', 'simple', 'sencilla', 'the', 'an', 'for', 'with', 'and', 'of', 'to', 'my', 'command'])
+
+/** Búsqueda de `base`: el pedido con sinónimos en inglés, sin las palabras de relleno. */
+export function baseQuery(request: string): string {
+  const words = expandQuery(request).split(' ').filter((w) => w && !BASE_STOP.has(w))
+  return words.length ? words.join(' ') : expandQuery(request)
+}
+
 export class AppFinder {
   private readonly ms: MiniSearch<AppRow>
   private readonly byId: Map<string, AppRow>
@@ -77,7 +89,7 @@ export class AppFinder {
   }
 
   find(request: string, project: Fingerprint | null, limit = 3): BaseHit[] {
-    const raw = this.ms.search(expandQuery(request), { combineWith: 'OR' })
+    const raw = this.ms.search(baseQuery(request), { combineWith: 'OR' })
     const max = raw[0]?.score ?? 1
     const wantRn = project?.runtime === 'react-native' || /\b(expo|react native|movil|mobile)\b/.test(fold(request))
     const wanted = wantedCategories(request)
