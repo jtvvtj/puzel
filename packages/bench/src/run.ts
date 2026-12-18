@@ -252,6 +252,15 @@ function killStrays(dir: string) {
   signal(inside(), 'SIGKILL')
 }
 
+/**
+ * Cada agente con sus propios procesos: no ve los de otras corridas ni los del usuario. Un `pkill node` del agente
+ * mataba las apps que se estaban comprobando al lado; y al terminar se cierra todo lo que dejó abierto.
+ */
+function propios(cmd: string, args: string[]): [string, string[]] {
+  const u = ['--map-current-user', '-pf', '--kill-child', '--mount-proc']
+  return spawnSync('unshare', [...u, 'true'], { stdio: 'ignore' }).status === 0 ? ['unshare', [...u, cmd, ...args]] : [cmd, args]
+}
+
 function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
   return new Promise((ok) => {
     const child = spawn(cmd, args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', PWD: cwd, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -277,7 +286,7 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
     let out: string
     let timedOut: boolean
     if (agent === 'opencode') {
-      ;({ out, timedOut } = await runAgent('opencode', opencodeArgs(task, mode, model, dir), dir, task.timeoutMin, opencodeEnv(cfgDir, mode, dir)))
+      ;({ out, timedOut } = await runAgent(...propios('opencode', opencodeArgs(task, mode, model, dir)), dir, task.timeoutMin, opencodeEnv(cfgDir, mode, dir)))
     } else {
       const mcp = mode === 'puzel' ? { mcpServers: { puzel: { command: 'node', args: [PUZEL_BIN, 'mcp'], env: { PUZEL_ROOT: dir } } } } : { mcpServers: {} }
       const cfg = join(cfgDir, 'mcp.json')

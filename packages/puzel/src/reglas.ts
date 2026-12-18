@@ -80,7 +80,7 @@ export async function listaReglas(pedido: string, conBase: boolean): Promise<str
   return [
     `Reglas de calidad para esta app (${probadas.length} se comprueban solas). Tenlas en cuenta desde el diseño de las tablas:`,
     ...propias.map(linea),
-    ...(conBase ? (deBase.length ? [`Ya resueltas en servidor/base, no las rehagas: ${deBase.map((r) => `${r.n} ${r.regla.toLowerCase()}`).join('; ')}.`] : []) : probadas.filter((r) => !GUIAS[r.n]).map(linea)),
+    ...(conBase ? (deBase.length ? [`Otras ${deBase.length} ya vienen resueltas en la base (cuentas, sesiones, permisos de administración, ataques comunes, secretos, errores, límites, cola, correos, respaldos, privacidad, publicación): no las rehagas ni las desarmes.`] : []) : probadas.filter((r) => !GUIAS[r.n]).map(linea)),
     ...(otras.length ? [`Otras ${otras.length} aplican y por ahora se revisan a mano (puzel reglas --todas).`] : []),
     'Cuando la app compile y arranque, llama puzel_reglas con comprobar: true: la prueba de verdad y te devuelve solo lo que falla, de a 4.',
   ].join('\n')

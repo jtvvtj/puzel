@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { correrSondas } from '../src/comprobar/arnes'
 import { SONDAS } from '../src/comprobar/indice'
 import { aplicables, formatComprobacion, listaReglas, pideServidor, rasgosDe, reglas, tipoDe } from '../src/reglas'
+import { GENERALES } from '../src/comprobar/generales'
+import { FALLAS_GENERALES } from './apps/fallas-generales'
 import { FALLAS, armar, probarFallas } from './apps/probar'
 
 beforeAll(() => void (process.env.PUZEL_SIN_ENCIERRO = '1'))
@@ -23,7 +25,7 @@ describe('reglas de calidad', () => {
   })
   it('la lista separa lo que ya trae la base', async () => {
     const con = await listaReglas('tienda con servidor, cuentas y pagos', true)
-    expect(con).toContain('Ya resueltas en servidor/base')
+    expect(con).toMatch(/Otras \d+ ya vienen resueltas en la base/)
     expect(con).toMatch(/^37\. /m)
   })
   it('devuelve las fallas de a 4, primero lo que se rompió, y junta la causa común', () => {
@@ -37,13 +39,24 @@ describe('reglas de calidad', () => {
   })
 })
 
+describe('comprobaciones generales', () => {
+  // con páginas compiladas y las 73 fallas: tsx test/apps/completa.ts <proyecto> [--fallas] (unos 2 minutos)
+  it('cada una tiene su falla a propósito', () => expect(Object.keys(FALLAS_GENERALES)).toEqual(Object.keys(GENERALES)))
+  it('las que no necesitan páginas compiladas pasan en la base', async () => {
+    const conProyecto = [20, 24, 33, 84, 86, 88, 91, 92, 94, 96, 102, 110, 111, 113, 115, 116, 117, 119, 120]
+    const rs = await correrSondas(Object.entries(GENERALES).filter(([n]) => !conProyecto.includes(Number(n))).map(([n, s]) => [Number(n), s]), armar('tienda'), { aLaVez: 5 })
+    expect(rs.filter((r) => r.estado !== 'cumple')).toEqual([])
+  }, 240_000)
+})
+
 describe.each(Object.keys(FALLAS))('comprobaciones de %s', (tipo) => {
   it('la app de referencia cumple todas', async () => {
-    const rs = await correrSondas(Object.entries(SONDAS[tipo]!).map(([n, s]) => [Number(n), s]), armar(tipo))
+    const rs = await correrSondas(Object.entries(SONDAS[tipo]!).filter(([n]) => FALLAS[tipo]![Number(n)]).map(([n, s]) => [Number(n), s]), armar(tipo))
     expect(rs.filter((r) => r.estado !== 'cumple')).toEqual([])
   }, 240_000)
   it('cada regla tiene su falla a propósito y la detecta', async () => {
-    expect(Object.keys(FALLAS[tipo]!).sort()).toEqual(Object.keys(SONDAS[tipo]!).sort())
+    const todas = [...Object.keys(FALLAS[tipo]!), ...Object.keys(FALLAS_GENERALES)].sort()
+    expect(todas).toEqual(Object.keys(SONDAS[tipo]!).sort())
     expect(await probarFallas(tipo)).toEqual([])
   }, 400_000)
 })

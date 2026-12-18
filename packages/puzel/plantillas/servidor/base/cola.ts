@@ -1,9 +1,10 @@
 /**
  * Trabajo en segundo plano, guardado en la base: si se encola dentro de una `transaccion`, queda guardado junto con el
  * cambio (nunca uno sin el otro) y sobrevive a un reinicio. Se reintenta cada vez más lento y con azar; lo que falla
- * siempre queda apartado en estado «muerto» y avisa en el registro.
+ * siempre queda apartado en estado «muerto» y avisa en el registro. Los datos se guardan cifrados (pueden llevar enlaces o correos).
  */
 import { randomUUID } from 'node:crypto'
+import { cifrar, descifrar } from './cifrado.ts'
 import { correr, migrar, todos, uno } from './db.ts'
 import { contar, registro } from './registro.ts'
 
@@ -24,7 +25,7 @@ export const ultimoLatido = () => latido
 /** `clave`: el mismo trabajo con la misma clave se guarda una sola vez (p. ej. `correo:pedido:12`). */
 export function encolar(tipo: string, datos: unknown, o: { clave?: string; enSegundos?: number } = {}) {
   const ahora = Date.now()
-  correr('INSERT INTO trabajos (tipo, datos, clave, proximo, creado) VALUES (?, ?, ?, ?, ?) ON CONFLICT (clave) DO NOTHING', tipo, JSON.stringify(datos), o.clave ?? null, ahora + (o.enSegundos ?? 0) * 1000, ahora)
+  correr('INSERT INTO trabajos (tipo, datos, clave, proximo, creado) VALUES (?, ?, ?, ?, ?) ON CONFLICT (clave) DO NOTHING', tipo, cifrar(JSON.stringify(datos)), o.clave ?? null, ahora + (o.enSegundos ?? 0) * 1000, ahora)
   setTimeout(() => void trabajar(), 5)
 }
 /** Qué hacer con cada tipo de trabajo. Puede correr más de una vez (si la app se cae a la mitad): que repetirlo no haga daño. */
@@ -43,8 +44,8 @@ async function trabajar() {
     enCurso.add(t.id)
     void (async () => {
       try {
-        await obreros.get(t.tipo)!(JSON.parse(t.datos), t.id)
-        correr("UPDATE trabajos SET estado = 'listo', datos = '{}' WHERE id = ?", t.id)
+        await obreros.get(t.tipo)!(JSON.parse(descifrar(t.datos)), t.id)
+        correr("UPDATE trabajos SET estado = 'listo', datos = '' WHERE id = ?", t.id)
       } catch (e) {
         const n = t.intentos + 1
         const espera = Math.min(2 ** n * 1000, 3_600_000) * (0.5 + Math.random())
