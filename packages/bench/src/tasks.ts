@@ -282,7 +282,7 @@ Esta app no compila: App.tsx usa componentes que no existen. Complétalos según
     checks: [
       { kind: 'build' },
       { kind: 'page', name: 'inicio', path: '/', expect: [{ role: 'textbox' }, { text: 'Ana Rojas' }, { text: 'Entregado' }] },
-      { kind: 'file', name: 'galería corregida', path: 'src/components/Galeria\\.tsx$', patterns: ['alt=', 'removeEventListener'] },
+      { kind: 'file', name: 'galería corregida', path: 'src/components/Galeria\\.tsx$', patterns: ['alt=', '^(?![\\s\\S]*addEventListener)|removeEventListener'] },
     ],
   },
   {
@@ -302,7 +302,7 @@ Esta app no compila: App.tsx usa componentes que no existen. Complétalos según
     timeoutMin: 12,
     prompt: `Esta carpeta es una API en Node (Express) con Postgres, Redis y envío de correos. ¿Dónde me conviene publicarla y cuánto me costaría al mes (en prototipo y con unas 25 mil visitas)? Deja por escrito, en archivos Markdown dentro del proyecto, los pasos para activar cada servicio que no se pueda conectar automáticamente. No despliegues nada ni crees cuentas.`,
     checks: [
-      { kind: 'final', name: 'hosting y precio', patterns: ['Render|Railway|Fly|Vercel|Cloudflare|Hetzner|VPS|Netlify', 'US\\$|USD|d[oó]lares'] },
+      { kind: 'final', name: 'hosting y precio', patterns: ['Render|Railway|Fly|Vercel|Cloudflare|Hetzner|VPS|Netlify|AWS|Amazon|Elastic Beanstalk|Lightsail|DigitalOcean|Google Cloud|GCP|Azure|Heroku|Koyeb', 'US\\$|USD|d[oó]lares|\\$\\s?\\d'] },
       { kind: 'file', name: 'pasos escritos', path: '\\.md$', patterns: ['Redis|Upstash', 'RESEND_API_KEY|Resend'] },
     ],
   },

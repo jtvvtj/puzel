@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -194,5 +194,35 @@ describe('medición (etapa 3 → 4)', () => {
   it('la guardia no se cuenta a sí misma como runner activo', async () => {
     const { runnersActivos } = await import('../src/guardia')
     expect(runnersActivos()).not.toContain(process.pid)
+  })
+})
+
+describe('pruebas que rechazaban arreglos válidos (etapa 4)', () => {
+  const tarea = (id: string) => TASKS.find((t) => t.id === id)!
+  const filePatterns = (id: string, name: string) =>
+    (tarea(id).checks.find((c) => c.kind === 'file' && c.name === name) as { patterns: string[] }).patterns
+  const calza = (patterns: string[], texto: string) => patterns.every((p) => new RegExp(p, 'i').test(texto))
+  const fixture = readFileSync(join(__dirname, '..', 'fixtures', 'app-con-huecos', 'src', 'components', 'Galeria.tsx'), 'utf8')
+
+  it('galería: quitar el listener (grilla CSS) cuenta como arreglo; dejarlo sin limpiar, no', () => {
+    const p = filePatterns('huecos', 'galería corregida')
+    expect(calza(p, fixture)).toBe(false)
+    expect(calza(p, fixture.replace('<img key={src} src={src}', '<img key={src} src={src} alt="Foto"'))).toBe(false)
+    const sinListener = `export function Galeria({ fotos }: { fotos: string[] }) {
+  return <div className="grid sm:grid-cols-2">{fotos.map((src, i) => <img key={src} src={src} alt={\`Foto \${i + 1}\`} />)}</div>
+}`
+    expect(calza(p, sinListener)).toBe(true)
+    const conLimpieza = `useEffect(() => { window.addEventListener('resize', f); return () => window.removeEventListener('resize', f) }, [])
+<img alt="x" />`
+    expect(calza(p, conLimpieza)).toBe(true)
+  })
+
+  it('publicar: AWS u otro proveedor conocido y precios como «$34/mes» cuentan', () => {
+    const p = (tarea('publicar').checks.find((c) => c.kind === 'final') as { patterns: string[] }).patterns
+    expect(calza(p, 'Recomendación: Elastic Beanstalk + RDS. Prototipo: ~$34/mes; con 25.000 visitas ~$41/mes')).toBe(true)
+    expect(calza(p, 'Recomiendo AWS (Lambda + RDS): ~US$ 7,33/mes')).toBe(true)
+    expect(calza(p, 'Render: US$7 al mes')).toBe(true)
+    expect(calza(p, 'Recomiendo Render, es barato')).toBe(false)
+    expect(calza(p, 'Cuesta $34 al mes en algún lado')).toBe(false)
   })
 })
