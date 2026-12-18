@@ -256,12 +256,12 @@ function killStrays(dir: string) {
  * Cada agente con sus propios procesos: no ve los de otras corridas ni los del usuario. Un `pkill node` del agente
  * mataba las apps que se estaban comprobando al lado; y al terminar se cierra todo lo que dejó abierto.
  */
-function propios(cmd: string, args: string[]): [string, string[]] {
+export function propios(cmd: string, args: string[]): [string, string[]] {
   const u = ['--map-current-user', '-pf', '--kill-child', '--mount-proc']
   return spawnSync('unshare', [...u, 'true'], { stdio: 'ignore' }).status === 0 ? ['unshare', [...u, cmd, ...args]] : [cmd, args]
 }
 
-function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
+export function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
   return new Promise((ok) => {
     const child = spawn(cmd, args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', PWD: cwd, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
@@ -270,7 +270,8 @@ function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, 
     let timedOut = false
     const t = setTimeout(() => {
       timedOut = true
-      child.kill('SIGTERM')
+      // `unshare --fork` ignora SIGTERM; con SIGKILL, --kill-child cierra todo lo de adentro
+      child.kill(cmd === 'unshare' ? 'SIGKILL' : 'SIGTERM')
     }, timeoutMin * 60_000)
     child.on('close', () => (clearTimeout(t), ok({ out, timedOut })))
   })

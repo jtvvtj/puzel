@@ -247,7 +247,8 @@ const SEGURIDAD: Record<number, Sonda> = {
   30: async ({ dir }) => {
     for (const f of codigoDe(dir)) {
       const m = /(sk_live_|sk_test_|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|ghp_\w{30,}|-----BEGIN (RSA |EC )?PRIVATE KEY)/.exec(f.texto) ?? /\b(secret\w*|clave_?secreta|api_?key|app_?secreto|jwt_?secret|pago_?secreto)\b['"]?\s*(?:[:=]|\?\?|\|\|)+\s*['"`][^'"`\s$]{8,}['"`]/i.exec(sinComentarios(f.texto))
-      exige(!m, `${f.archivo} trae una clave escrita en el código: ${m?.[0].slice(0, 50)}…`)
+      // nunca se muestra el valor: este texto llega al modelo y a los registros
+      exige(!m, `${f.archivo}, línea ${m ? sinComentarios(f.texto).slice(0, m.index).split('\n').length : 0}: trae una clave escrita en el código (muévela a una variable de entorno)`)
     }
     const d = join(dir, 'dist')
     const js = existsSync(d) ? (readdirSync(d, { recursive: true }) as string[]).filter((f) => f.endsWith('.js')).map((f) => readFileSync(join(d, f), 'utf8')).join('\n') : ''
