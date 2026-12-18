@@ -813,3 +813,80 @@ const PAGINAS_G: Record<number, Sonda> = {
 
 export const GENERALES: Record<number, Sonda> = { ...CUENTAS_G, ...SEGURIDAD, ...ERRORES, ...EXTERNOS, ...DATOS, ...PRIVACIDAD, ...OPERACION, ...PAGINAS_G }
 export type { Ctx }
+
+/** Agregadas después: también valen para todas. */
+const MAS: Record<number, Sonda> = {
+  26: async ({ app }) => {
+    const a = await app()
+    const c = await a.cuenta('viajera')
+    await conNavegador(a, async (nav, url) => {
+      for (const malo of ['https://sitio-malo.example/x', '//sitio-malo.example/x', '/\\sitio-malo.example']) {
+        const p = await nav.newPage()
+        const afuera: string[] = []
+        await p.route(/sitio-malo\.example/, (r) => (afuera.push(r.request().url()), r.abort()))
+        const q = ['volver', 'next', 'redirect', 'returnTo', 'continue', 'url'].map((k) => `${k}=${encodeURIComponent(malo)}`).join('&')
+        await p.goto(`${url}/entrar?${q}`, { waitUntil: 'networkidle' })
+        const f = p.locator('form').first()
+        previo(await f.count(), 'no hay un formulario en /entrar')
+        await f.locator('input[type=email], input[name=email], input[name=correo]').first().fill(c.email)
+        await f.locator('input[type=password]').first().fill(CLAVE)
+        await f.locator('button[type=submit], button').last().click()
+        await p.waitForTimeout(1500)
+        exige(!afuera.length, `después de entrar, un enlace preparado lleva a la persona a otro sitio (${malo})`)
+        exige((await p.context().cookies()).length > 0, 'no se pudo entrar desde la página')
+        await p.close()
+      }
+    })
+  },
+  73: async ({ app, serv }) => {
+    for (const s of ['correo', 'cobros', 'push', 'sms', 'ia', 'transferencias']) serv.modo[s] = 'cuelga'
+    const a = await app()
+    const c = a.cliente()
+    const t0 = Date.now()
+    const r = await c.get('/')
+    exige(bien(r) && Date.now() - t0 < 3000, 'con los servicios externos caídos, la página de inicio no abre')
+    exige(bien(await c.get('/api/salud')), 'con los servicios externos caídos, la app completa se declara caída')
+    const e = await entrar(c, 'nadie@prueba.cl', 'mala-mala-mala')
+    exige(e.s === 401 || e.s === 400 || e.s === 403, `con los servicios externos caídos, entrar responde ${e.s}`)
+    previo(bien(await c.post('/api/cuentas/registro', { email: 'igual@prueba.cl', clave: CLAVE, nombre: 'I' })), 'con el correo caído no se puede crear una cuenta')
+  },
+  87: async ({ app, dir }) => {
+    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { scripts?: Record<string, string> }
+    const s = Object.keys(pkg.scripts ?? {}).find((k) => /^(medir|carga|bench|rendimiento|load)/.test(k))
+    exige(s, 'no hay una prueba de rendimiento que se pueda repetir (npm run medir): nadie sabrá si un cambio la puso lenta')
+    const a = await app()
+    const [cmd, x] = comando(dir, ['npm', 'run', '--silent', s])
+    const { spawn } = await import('node:child_process')
+    const r = await new Promise<{ s: number | null; t: string }>((okk) => {
+      const h = spawn(cmd, x, { cwd: dir, env: entornoLimpio({ APP_URL: a.url, PORT: new URL(a.url).port, APP_SECRETO: 'x'.repeat(32) }) })
+      let t = ''
+      h.stdout.on('data', (d) => (t += d))
+      h.stderr.on('data', (d) => (t += d))
+      const corta = setTimeout(() => h.kill('SIGKILL'), 40_000)
+      h.on('exit', (st) => (clearTimeout(corta), okk({ s: st, t })))
+    })
+    exige(r.s === 0 && /\d+([.,]\d+)?\s*(ms|req|solicitudes|por segundo)/i.test(r.t), `npm run ${s} no entrega una medida: ${r.t.slice(-150)}`)
+  },
+  112: async ({ app }) => {
+    const a = await app()
+    await conNavegador(a, async (nav, url) => {
+      const p = await nav.newPage()
+      await p.goto(`${url}/registro`, { waitUntil: 'networkidle' })
+      const i = p.locator('form input[name=nombre], form input[autocomplete=name], form input[type=text]').first()
+      previo(await i.count(), 'no hay un formulario en /registro')
+      await i.fill('Nombre a medio escribir')
+      await p.waitForTimeout(300)
+      await p.goto(`${url}/entrar`, { waitUntil: 'networkidle' })
+      await p.goto(`${url}/registro`, { waitUntil: 'networkidle' })
+      exige((await p.locator('form input').evaluateAll((l) => l.map((x) => (x as HTMLInputElement).value))).includes('Nombre a medio escribir'), 'al cambiar de página por error y volver, se pierde lo que la persona ya había escrito')
+      const claves = await p.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))
+      exige(!claves.includes(CLAVE_PRUEBA), 'el borrador guarda también la clave')
+    })
+  },
+  114: async ({ dir }) => {
+    const mal = codigo(dir, /^src\/.*\.(tsx|jsx)$/).find((f) => /['"]DELETE['"]|\/(borrar|eliminar|cancelar)\b/.test(f.texto) && !/confirm\(|BotonConfirma|<(Alert)?Dialog|role="(alert)?dialog"|<dialog|[Mm]odal/.test(f.texto))
+    exige(!mal, `${mal?.archivo} borra o cancela algo con un solo toque, sin preguntar antes`)
+  },
+}
+const CLAVE_PRUEBA = 'clave-que-no-debe-guardarse'
+Object.assign(GENERALES, MAS)

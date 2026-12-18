@@ -17,7 +17,7 @@ export function ponerServidor(dir: string): string[] {
   cpSync(PLANTILLA, destino, { recursive: true, filter: (f) => !f.endsWith('GUIA.md') })
   const pj = safeTarget(dir, 'package.json')
   const pkg = JSON.parse(readFileSync(pj, 'utf8')) as { scripts?: Record<string, string>; dependencies?: Record<string, string>; devDependencies?: Record<string, string>; engines?: object }
-  pkg.scripts = { ...pkg.scripts, start: 'node servidor/index.ts', servidor: 'node --watch servidor/index.ts', build: `tsc -p servidor && tsc --noEmit && ${pkg.scripts?.build ?? 'vite build'}`, respaldar: 'node servidor/base/respaldo.ts', restaurar: 'node servidor/base/respaldo.ts restaurar' }
+  pkg.scripts = { ...pkg.scripts, start: 'node servidor/index.ts', servidor: 'node --watch servidor/index.ts', build: `tsc -p servidor && tsc --noEmit && ${pkg.scripts?.build ?? 'vite build'}`, medir: 'node servidor/base/medir.ts', respaldar: 'node servidor/base/respaldo.ts', restaurar: 'node servidor/base/respaldo.ts restaurar' }
   pkg.dependencies = { ...pkg.dependencies, ...DEPS }
   pkg.devDependencies = { ...pkg.devDependencies, ...DEV }
   pkg.engines = { node: '>=24' }

@@ -11,11 +11,12 @@ import { FALLAS_APRENDIZAJE } from './fallas-aprendizaje'
 import { FALLAS_CHAT } from './fallas-chat'
 import { FALLAS_CONTABILIDAD } from './fallas-contabilidad'
 import { FALLAS_RESERVAS } from './fallas-reservas'
+import { FALLAS_SALUD } from './fallas-salud'
 import { FALLAS_SUSCRIPCIONES } from './fallas-suscripciones'
 import { type Cambio, FALLAS_TIENDA } from './fallas-tienda'
 
 const RAIZ = join(import.meta.dirname, '..', '..')
-export const FALLAS: Record<string, Record<number, Cambio[]>> = { tienda: FALLAS_TIENDA, aprendizaje: FALLAS_APRENDIZAJE, reservas: FALLAS_RESERVAS, chat: FALLAS_CHAT, suscripciones: FALLAS_SUSCRIPCIONES, contabilidad: FALLAS_CONTABILIDAD }
+export const FALLAS: Record<string, Record<number, Cambio[]>> = { tienda: FALLAS_TIENDA, aprendizaje: FALLAS_APRENDIZAJE, reservas: FALLAS_RESERVAS, chat: FALLAS_CHAT, suscripciones: FALLAS_SUSCRIPCIONES, contabilidad: FALLAS_CONTABILIDAD, salud: FALLAS_SALUD }
 
 /** Arma la app de referencia en una carpeta nueva dentro del paquete (así usa sus dependencias). */
 export function armar(tipo: string, cambios: Cambio[] = []): string {

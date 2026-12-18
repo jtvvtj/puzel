@@ -90,4 +90,9 @@ export const FALLAS_GENERALES: Record<number, Cambio[]> = {
   117: [inicioTonto('<div style={{ width: 900 }}>ancho fijo</div>')],
   119: [['src/lib/api.ts', /export const pesos = .*/, 'export const pesos = (n: number) => `$${n}`']],
   120: [[PAG, '<Route path="*" element={<NoExiste />} />', ''], [PAG, 'NoExiste, ', '']],
+  26: [['src/base/paginas-cuentas.tsx', /const destino = .*/, 'const destino = (d: string | null) => d ?? "/"'], ['src/base/paginas-cuentas.tsx', 'ir(destino(q.get("volver")), { replace: true })', 'location.href = destino(q.get("volver"))']],
+  73: [[APP, '  await crearAdmin()', "  await fetch(config.correoUrl || 'http://127.0.0.1:1').catch(() => {})\n  await crearAdmin()"], [APP, "app.get('/api/salud'", "app.use(async (_c, next) => { await fetch(config.correoUrl, { signal: AbortSignal.timeout(6000) }).catch(() => {}); await next() })\n  app.get('/api/salud'"], [APP, '  await fetch(config.correoUrl || \'http://127.0.0.1:1\').catch(() => {})\n', '']],
+  87: [['package.json', '"medir"', '"nada"']],
+  112: [['src/base/paginas-cuentas.tsx', 'guardar="registro" ', '']],
+  114: [[PAG, '{persona ?', '<button type="button" onClick={() => void api("/api/pedidos/1", { metodo: "DELETE" })}>Borrar</button>{persona ?']],
 }
