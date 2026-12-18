@@ -18,7 +18,7 @@ export type Check =
   /** el mensaje final del agente contiene todos los `patterns` (regex, sin distinguir mayúsculas) */
   | { kind: 'final'; name: string; patterns: string[] }
 
-export type TaskKind = 'nueva-app' | 'funcionalidad' | 'micro' | 'control' | 'herramienta'
+export type TaskKind = 'app-completa' | 'nueva-app' | 'funcionalidad' | 'micro' | 'control' | 'herramienta'
 
 export interface Task {
   id: string
@@ -30,6 +30,10 @@ export interface Task {
   checks: Check[]
   /** minutos máximos para el agente */
   timeoutMin: number
+  /** app completa: tipo cuyas reglas de calidad se comprueban al final (packages/puzel/src/comprobar) */
+  reglas?: string
+  /** páginas a capturar con la app levantada (nombre, ruta) */
+  paginas?: [string, string][]
 }
 
 const WEB_NEW = `Crea la app en esta carpeta (está vacía) con Vite + React + TypeScript + Tailwind CSS v4, usando npm. Usa React Router para las rutas. Tiene que compilar con \`npm run build\` y funcionar con \`npm run preview\` (también al entrar directo a cada ruta). Textos en español y contenido de ejemplo realista. No hace falta backend: usa datos de ejemplo en el código.`
