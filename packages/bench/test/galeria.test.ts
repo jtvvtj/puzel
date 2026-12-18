@@ -1,0 +1,76 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { request, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { Apps, html, pares, servidor } from '../src/galeria'
+
+let raiz: string
+let srv: Server
+let port: number
+const pedir = (method: string, path: string, o: { body?: unknown; headers?: Record<string, string> } = {}) =>
+  new Promise<{ status: number; text: string }>((ok, mal) => {
+    const r = request({ host: '127.0.0.1', port, method, path, headers: o.headers }, (res) => {
+      let t = ''
+      res.on('data', (d) => (t += String(d)))
+      res.on('end', () => ok({ status: res.statusCode!, text: t }))
+    })
+    r.on('error', mal)
+    r.end(o.body === undefined ? undefined : JSON.stringify(o.body))
+  })
+
+beforeAll(async () => {
+  raiz = mkdtempSync(join(tmpdir(), 'galeria-test-'))
+  const filas = ['tarea,modelo,modo,corrida,paso,tokens,segundos,fallas,carpeta,etapa']
+  for (const modo of ['base', 'puzel']) {
+    const dir = join(raiz, 'benchmarks', 'tabla', 'm', modo, 'etapa-4')
+    mkdirSync(join(dir, 'capturas'), { recursive: true })
+    mkdirSync(join(dir, 'codigo'))
+    writeFileSync(join(dir, 'capturas', 'pedidos.jpg'), 'jpg')
+    writeFileSync(join(dir, 'codigo', 'package.json'), '{"devDependencies":{"vite":"8"}}')
+    writeFileSync(join(dir, 'resumen.json'), JSON.stringify({ stats: { final: '</script><img src=x onerror=alert(1)>' }, piezas: { usadas: [], encajadas: [] } }))
+    filas.push(`tabla,prov/m,${modo},1,si,1000,60,,${dir},4`)
+  }
+  filas.push(`fecha,prov/m,base,1,no,0,1700,se cortó,${raiz}/nada,4`)
+  writeFileSync(join(raiz, 'benchmarks', 'corridas.csv'), filas.join('\n') + '\n')
+  srv = servidor(raiz, new Apps())
+  await new Promise<void>((ok) => srv.listen(0, '127.0.0.1', ok))
+  port = (srv.address() as AddressInfo).port
+})
+afterAll(() => {
+  srv.close()
+  rmSync(raiz, { recursive: true, force: true })
+})
+
+describe('galería', () => {
+  it('junta sin y con Puzel de la misma corrida y deja fuera las que no respondieron', () => {
+    const d = pares(raiz)
+    expect(d.pares).toHaveLength(1)
+    expect(d.pares[0]).toMatchObject({ tarea: 'tabla', modelo: 'm', etapa: '4', sin: { paso: true }, con: { paso: true } })
+    expect(d.pares[0]!.con!.capturas[0]!.src).toBe('benchmarks/tabla/m/puzel/etapa-4/capturas/pedidos.jpg')
+    expect([...d.carpetas.values()][0]!.ruta).toBe('/pedidos')
+  })
+  it('el texto de un modelo no puede cerrar el script de la página', () => {
+    expect(html(pares(raiz).pares)).not.toContain('</script><img')
+  })
+  it('sirve solo las capturas del índice', async () => {
+    expect((await pedir('GET', '/benchmarks/tabla/m/base/etapa-4/capturas/pedidos.jpg')).status).toBe(200)
+    expect((await pedir('GET', '/benchmarks/corridas.csv')).status).toBe(404)
+    expect((await pedir('GET', '/..%2f..%2f..%2fetc%2fpasswd')).status).toBe(404)
+  })
+  it('rechaza otros orígenes y apps que no están en el índice', async () => {
+    expect((await pedir('GET', '/', { headers: { host: 'malo.com' } })).status).toBe(403)
+    expect((await pedir('POST', '/abrir', { body: { id: 'x' } })).status).toBe(403)
+    expect((await pedir('POST', '/abrir', { body: { id: '../../x' }, headers: { 'x-galeria': '1' } })).status).toBe(404)
+  })
+  it('guarda y borra el voto', async () => {
+    const headers = { 'x-galeria': '1' }
+    const id = 'tabla|m|4|1'
+    expect((await pedir('POST', '/voto', { body: { id, voto: 'con', ciego: true }, headers })).status).toBe(200)
+    expect(JSON.parse(readFileSync(join(raiz, 'votos.json'), 'utf8'))[id]).toMatchObject({ voto: 'con', ciego: true })
+    expect((await pedir('POST', '/voto', { body: { id, voto: 'otro' }, headers })).status).toBe(400)
+    await pedir('POST', '/voto', { body: { id, voto: null }, headers })
+    expect(JSON.parse(readFileSync(join(raiz, 'votos.json'), 'utf8'))).toEqual({})
+  })
+})

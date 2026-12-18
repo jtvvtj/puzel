@@ -19,7 +19,7 @@ const run = (cmd: string, cwd: string, timeoutMs: number) => {
   return { ok: r.status === 0, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.slice(-2000) }
 }
 
-async function waitPort(port: number, ms: number) {
+export async function waitPort(port: number, ms: number) {
   const end = Date.now() + ms
   while (Date.now() < end) {
     try {
