@@ -493,7 +493,7 @@ const DATOS: Record<number, Sonda> = {
     exige(!donde(dir, /DROP TABLE (IF EXISTS )?\w+;?\s*CREATE TABLE/i), 'al arrancar se borra y recrea una tabla: se pierden los datos')
   },
   58: async ({ dir }) => {
-    const mal = codigo(dir, /servidor\/|server\//).find((f) => /toLocaleString\(|toLocaleDateString\(|getTimezoneOffset|'localtime'/.test(f.texto) && /INSERT|UPDATE/i.test(f.texto))
+    const mal = codigo(dir, /servidor\/|server\//).find((f) => /(INSERT|UPDATE|correr\(|\.run\()[^;]{0,400}(toLocaleDateString\(|new Date\([^)]*\)\.toLocaleString\(|new Date\([^)]*\)\.toString\(|getTimezoneOffset)|'localtime'/i.test(f.texto))
     exige(!mal, `${mal?.archivo} guarda la hora local del servidor: al cambiar la hora o el país, las fechas quedan mal (guarda UTC)`)
     exige(donde(dir, /Date\.now\(\)|toISOString|unixepoch|CURRENT_TIMESTAMP|datetime\('now'\)/), 'no encontré dónde se guarda la fecha de las cosas')
   },
