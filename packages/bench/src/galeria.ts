@@ -7,7 +7,7 @@
  *   pnpm --filter @tgh/bench exec tsx src/galeria.ts --capturar enlaces --etapa 4 → capturas que faltan de esa tarea
  */
 import { spawn, type ChildProcess } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, statfsSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, statfsSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { homedir, tmpdir } from 'node:os'
@@ -142,23 +142,28 @@ const RAM = existsSync('/dev/shm') ? '/dev/shm' : tmpdir()
 const CACHE = join(RAM, 'npm-cache')
 const NODO = resolve(process.execPath, '..', '..')
 /**
+ * Sin dependencias de git: al clonarlas, npm podría ejecutar lo que diga la configuración del repo clonado.
  * El código lo escribió un modelo: corre sin las variables de la sesión (claves, tokens) y encerrado, sin ver la carpeta
  * personal ni el resto del disco del usuario (encierro.sh).
  */
-const entorno = () => ({ PATH: `${join(NODO, 'bin')}:/usr/local/bin:/usr/bin:/bin`, HOME: '/tmp/casa', LANG: 'C.UTF-8', CI: '1', npm_config_cache: CACHE, npm_config_ignore_scripts: 'true' }) as NodeJS.ProcessEnv
+export const entorno = () => ({ PATH: `${join(NODO, 'bin')}:/usr/local/bin:/usr/bin:/bin`, HOME: '/tmp/casa', LANG: 'C.UTF-8', CI: '1', npm_config_cache: CACHE, npm_config_ignore_scripts: 'true', npm_config_git: '/bin/false', npm_config_allow_git: 'none' }) as NodeJS.ProcessEnv
 export function encerrado(dir: string, cmd: string, args: string[], o: { red?: boolean } = {}): [string, string[]] {
   // con red solo instala (sin scripts: no corre código de la app) y ahí sí usa la caché; compilar va sin red ni caché
   if (o.red) mkdirSync(CACHE, { recursive: true })
   return ['unshare', ['-Urmpi', ...(o.red ? [] : ['-n']), '--fork', '--kill-child', '--mount-proc', join(import.meta.dirname, 'encierro.sh'), dir, NODO, o.red ? CACHE : '-', String(process.getuid!()), String(process.getgid!()), cmd, ...args]]
 }
 
+/** solo pedidos a este computador por su nombre (otro dominio que apunte a 127.0.0.1 no entra) */
+const LOCAL = /^(127\.0\.0\.1|localhost)(:\d+)?$/
 const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.json': 'application/json', '.woff': 'font/woff', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8' }
 /**
  * Sirve lo compilado (rutas sin extensión → index.html, como `vite preview`): no queda ningún proceso de la app. Un enlace
  * simbólico que la compilación haya dejado hacia afuera no se sigue.
  */
-export function estatico(dist: string): Server {
-  const base = realpathSync(dist)
+export function estatico(app: string): Server {
+  // la carpeta la creó la compilación: si `dist` es un enlace, la raíz servida quedaría fuera de la app
+  const base = join(realpathSync(app), 'dist')
+  if (!lstatSync(base).isDirectory()) throw new Error('la compilación no dejó una carpeta dist')
   const archivo = (ruta: string): string | null => {
     try {
       const f = realpathSync(join(base, ruta))
@@ -169,6 +174,7 @@ export function estatico(dist: string): Server {
   }
   return createServer((req, res) => {
     try {
+      if (!LOCAL.test(req.headers.host ?? '')) return void res.writeHead(403).end()
       const ruta = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)
       const f = archivo(ruta) ?? (extname(ruta) ? null : archivo('index.html'))
       if (!f) return void res.writeHead(404).end()
@@ -239,7 +245,7 @@ export class Apps {
       if (!r.ok) throw new Error(`no se pudo instalar: ${r.out.slice(-500)}`)
       r = await this.correr('npx', ['vite', 'build', '--outDir', 'dist'], dir, 4 * 60_000)
       if (!r.ok) throw new Error(`no compila: ${r.out.slice(-500)}`)
-      const srv = estatico(join(dir, 'dist'))
+      const srv = estatico(dir)
       await new Promise<void>((ok, mal) => srv.once('error', mal).listen(0, '127.0.0.1', ok))
       const url = `http://127.0.0.1:${(srv.address() as AddressInfo).port}${ruta}`
       this.abiertas.set(id, { dir, url, srv, at: Date.now() })
@@ -298,7 +304,7 @@ export function servidor(raiz: string, apps: Apps): Server {
   return createServer(async (req, res) => {
     try {
       // solo desde este computador, y las acciones solo desde la galería: otra página no puede mandar la cabecera
-      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host ?? '')) return json(res, 403, { error: 'host' })
+      if (!LOCAL.test(req.headers.host ?? '')) return json(res, 403, { error: 'host' })
       const ruta = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)
       if (req.method === 'GET') {
         if (ruta === '/') {
