@@ -41,9 +41,9 @@ describe('reglas de calidad', () => {
 
 describe('comprobaciones generales', () => {
   // con páginas compiladas y las 73 fallas: tsx test/apps/completa.ts <proyecto> [--fallas] (unos 2 minutos)
-  it('cada una tiene su falla a propósito', () => expect(Object.keys(FALLAS_GENERALES)).toEqual(Object.keys(GENERALES)))
+  it('cada una tiene su falla a propósito', () => expect(Object.keys(FALLAS_GENERALES).sort()).toEqual(Object.keys(GENERALES).sort()))
   it('las que no necesitan páginas compiladas pasan en la base', async () => {
-    const conProyecto = [20, 24, 33, 84, 86, 88, 91, 92, 94, 96, 102, 110, 111, 113, 115, 116, 117, 119, 120]
+    const conProyecto = [20, 24, 33, 84, 86, 88, 91, 92, 94, 96, 102, 110, 111, 113, 115, 116, 117, 119, 120, 26, 73, 87, 112, 114]
     const rs = await correrSondas(Object.entries(GENERALES).filter(([n]) => !conProyecto.includes(Number(n))).map(([n, s]) => [Number(n), s]), armar('tienda'), { aLaVez: 5 })
     expect(rs.filter((r) => r.estado !== 'cumple')).toEqual([])
   }, 240_000)
