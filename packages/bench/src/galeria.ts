@@ -150,8 +150,17 @@ const puertoLibre = () =>
     })
   })
 
-/** El código lo escribió un modelo: corre sin las variables de la sesión (claves, tokens). */
-const entorno = () => ({ PATH: process.env.PATH, HOME: process.env.HOME, LANG: process.env.LANG ?? 'C.UTF-8', CI: '1', npm_config_cache: join(RAM, 'npm-cache') }) as NodeJS.ProcessEnv
+const CACHE = join(RAM, 'npm-cache')
+const NODO = resolve(process.execPath, '..', '..')
+/**
+ * El código lo escribió un modelo: corre sin las variables de la sesión (claves, tokens) y encerrado, sin ver la carpeta
+ * personal ni el resto del disco del usuario (encierro.sh).
+ */
+const entorno = () => ({ PATH: `${join(NODO, 'bin')}:/usr/local/bin:/usr/bin:/bin`, HOME: '/tmp/casa', LANG: 'C.UTF-8', CI: '1', npm_config_cache: CACHE, npm_config_ignore_scripts: 'true' }) as NodeJS.ProcessEnv
+export function encerrado(dir: string, cmd: string, args: string[]): [string, string[]] {
+  mkdirSync(CACHE, { recursive: true })
+  return ['unshare', ['-Urm', join(import.meta.dirname, 'encierro.sh'), dir, NODO, CACHE, String(process.getuid!()), String(process.getgid!()), cmd, ...args]]
+}
 
 const matar = (p: ChildProcess) => {
   try {
@@ -171,7 +180,7 @@ export class Apps {
 
   private correr(cmd: string, args: string[], cwd: string, ms: number): Promise<{ ok: boolean; out: string }> {
     return new Promise((ok) => {
-      const p = spawn(cmd, args, { cwd, env: entorno(), detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+      const p = spawn(...encerrado(cwd, cmd, args), { cwd, env: entorno(), detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
       this.procesos.add(p)
       let out = ''
       const junta = (d: Buffer) => (out = (out + String(d)).slice(-4000))
@@ -213,7 +222,7 @@ export class Apps {
       r = await this.correr('npx', ['vite', 'build', '--outDir', 'dist'], dir, 4 * 60_000)
       if (!r.ok) throw new Error(`no compila: ${r.out.slice(-500)}`)
       const port = await puertoLibre()
-      const proc = spawn('npx', ['vite', 'preview', '--outDir', 'dist', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: dir, env: entorno(), detached: true, stdio: 'ignore' })
+      const proc = spawn(...encerrado(dir, 'npx', ['vite', 'preview', '--outDir', 'dist', '--port', String(port), '--strictPort', '--host', '127.0.0.1']), { cwd: dir, env: entorno(), detached: true, stdio: 'ignore' })
       this.procesos.add(proc)
       proc.on('error', () => {})
       proc.on('close', () => this.procesos.delete(proc))
