@@ -22,7 +22,11 @@ import { AGENT_INSTRUCTIONS } from '@tgh/puzel/agent'
 import { acceptance, finalChecks, type CheckResult } from './accept'
 import { countLoc, parseClaudeStream, parseOpencodeJson, totalTokens, type AgentStats } from './metrics'
 import { parseCsv } from './tablas'
-import { TASKS, type Task } from './tasks'
+import { juzgar, type Juicio } from './juez'
+import { TASKS as BASE_TASKS, type Task } from './tasks'
+import { TAREAS_REGLAS } from './tareas-reglas'
+
+const TASKS = [...BASE_TASKS, ...TAREAS_REGLAS]
 
 const here = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(here, '..')
@@ -49,6 +53,8 @@ export interface RunRecord {
   usoPuzel?: { secuencia: string[]; veces: Record<string, number> }
   /** piezas que Puzel encajó y cuáles importa de verdad el código del agente */
   piezas?: { encajadas: string[]; usadas: string[] }
+  /** apps completas: qué reglas de calidad cumple */
+  juicio?: Juicio
   /** carpeta con el registro completo (eventos, resumen, código, capturas) */
   registro?: string
   /** etapa de la fase escalonada y commit de tgh con que se corrió */
@@ -79,7 +85,7 @@ function freeGb(): number {
 /** Argumentos de `claude -p` para una corrida. */
 export function claudeArgs(task: Task, mode: Mode, model: string, mcpConfig: string, bare: boolean): string[] {
   const tools = ['Bash', 'Read', 'Write', 'Edit', 'MultiEdit', 'Glob', 'Grep', 'TodoWrite']
-  if (mode === 'puzel') tools.push('mcp__puzel__puzel_scan', 'mcp__puzel__puzel_plan', 'mcp__puzel__puzel_find', 'mcp__puzel__puzel_show', 'mcp__puzel__puzel_add', 'mcp__puzel__puzel_fit', 'mcp__puzel__puzel_base', 'mcp__puzel__puzel_analizar', 'mcp__puzel__puzel_infra', 'mcp__puzel__puzel_mapa')
+  if (mode === 'puzel') tools.push('mcp__puzel__puzel_scan', 'mcp__puzel__puzel_plan', 'mcp__puzel__puzel_find', 'mcp__puzel__puzel_show', 'mcp__puzel__puzel_add', 'mcp__puzel__puzel_fit', 'mcp__puzel__puzel_base', 'mcp__puzel__puzel_analizar', 'mcp__puzel__puzel_infra', 'mcp__puzel__puzel_mapa', 'mcp__puzel__puzel_reglas')
   return [
     '-p',
     task.prompt,
@@ -286,6 +292,8 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
     }
     const reg = saveDir ? join(saveDir, task.id, `${agent}-${model.replace(/[^\w.-]+/g, '_')}`, mode, etapa ? `etapa-${etapa.n}` : `corrida-${n}`) : undefined
     const checks = [...(await acceptance(dir, task.checks, port, reg ? join(reg, 'capturas') : undefined)), ...finalChecks(task.checks, stats.final)]
+    const juicio = task.reglas ? await juzgar(dir, task, reg ? join(reg, 'capturas') : undefined) : undefined
+    if (juicio) checks.push({ name: 'arranca', ok: juicio.arranca, detail: juicio.arranca ? undefined : juicio.reglas[0]?.detalle })
     const rec: RunRecord = {
       at: new Date().toISOString(),
       task: task.id,
@@ -301,6 +309,7 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       passed: !stats.isError && checks.every((c) => c.ok),
       wallMs: Date.now() - t0,
       piezas: piecesUsed(dir),
+      ...(juicio ? { juicio } : {}),
       ...(etapa ? { etapa: etapa.n, version: etapa.version } : {}),
       usoPuzel: puzelUse(stats),
       ...(reg ? { registro: reg } : {}),
@@ -310,7 +319,7 @@ async function runOne(task: Task, mode: Mode, model: string, n: number, port: nu
       mkdirSync(reg, { recursive: true })
       writeFileSync(join(reg, 'eventos.jsonl.gz'), gzipSync(out))
       writeFileSync(join(reg, 'resumen.json'), JSON.stringify({ pedido: task.prompt, ...rec }, null, 2))
-      cpSync(dir, join(reg, 'codigo'), { recursive: true, filter: (src) => !/(^|\/)(node_modules|dist|\.git)(\/|$)/.test(src.slice(dir.length)) })
+      cpSync(dir, join(reg, 'codigo'), { recursive: true, filter: (src) => !/(^|\/)(node_modules|dist|\.git|datos|tmp)(\/|$)/.test(src.slice(dir.length)) })
     }
     killStrays(dir)
     if (has('keep')) console.log(`  carpeta conservada: ${dir}`)
@@ -327,7 +336,7 @@ async function main() {
     return
   }
   const ids = all('task')
-  const tasks = !ids.length || ids.includes('all') ? TASKS : TASKS.filter((t) => ids.includes(t.id) || ids.includes(t.kind))
+  const tasks = !ids.length || ids.includes('all') ? BASE_TASKS : TASKS.filter((t) => ids.includes(t.id) || ids.includes(t.kind))
   if (!tasks.length) throw new Error(`Ninguna tarea coincide con ${ids.join(', ')} (usa --list).`)
   const modeArg = one('mode') ?? 'both'
   const modes: Mode[] = modeArg === 'both' ? ['base', 'puzel'] : [modeArg as Mode]
@@ -372,7 +381,7 @@ async function main() {
         appendFileSync(file, JSON.stringify(rec) + '\n')
         if (csv) appendFileSync(csv, csvRow(rec) + '\n')
         const fails = rec.checks.filter((c) => !c.ok).map((c) => c.name)
-        console.log(`  ${rec.passed ? '✔' : '✖'} ${rec.tokens.toLocaleString('es')} tokens · $${rec.stats.costUsd?.toFixed(3) ?? '?'} · ${rec.stats.turns ?? '?'} turnos · ${Math.round(rec.wallMs / 1000)} s · ${rec.loc.written} líneas escritas / ${rec.loc.installed} instaladas · piezas ${rec.piezas?.usadas.length ?? 0}/${rec.piezas?.encajadas.length ?? 0}${fails.length ? ` · falló: ${fails.join(', ')}` : ''}`)
+        console.log(`  ${rec.passed ? '✔' : '✖'} ${rec.tokens.toLocaleString('es')} tokens · $${rec.stats.costUsd?.toFixed(3) ?? '?'} · ${rec.stats.turns ?? '?'} turnos · ${Math.round(rec.wallMs / 1000)} s · ${rec.loc.written} líneas escritas / ${rec.loc.installed} instaladas · piezas ${rec.piezas?.usadas.length ?? 0}/${rec.piezas?.encajadas.length ?? 0}${rec.juicio ? ` · reglas ${rec.juicio.cumple}/${rec.juicio.total} · ocultas ${rec.juicio.ocultas.filter((o) => o.estado === 'cumple').length}/${rec.juicio.ocultas.length}` : ''}${fails.length ? ` · falló: ${fails.join(', ')}` : ''}`)
       }
     }
   }
