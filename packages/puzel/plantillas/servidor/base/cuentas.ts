@@ -21,11 +21,11 @@ migrar(
   'base_cuentas',
   `CREATE TABLE cuentas (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE COLLATE NOCASE, nombre TEXT NOT NULL, clave TEXT NOT NULL, rol TEXT NOT NULL DEFAULT 'persona',
      confirmada INTEGER NOT NULL DEFAULT 0, activa INTEGER NOT NULL DEFAULT 1, creada INTEGER NOT NULL);
-   CREATE TABLE sesiones (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, codigo TEXT, fallos INTEGER NOT NULL DEFAULT 0, clave_vista INTEGER NOT NULL, vence INTEGER NOT NULL);
-   CREATE INDEX sesiones_cuenta ON sesiones (cuenta_id);
-   CREATE TABLE enlaces (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, tipo TEXT NOT NULL, vence INTEGER NOT NULL);
-   CREATE INDEX enlaces_cuenta ON enlaces (cuenta_id);
-   CREATE TABLE intentos (quien TEXT PRIMARY KEY, fallos INTEGER NOT NULL, hasta INTEGER NOT NULL);
+   CREATE TABLE base_sesiones (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, codigo TEXT, fallos INTEGER NOT NULL DEFAULT 0, clave_vista INTEGER NOT NULL, vence INTEGER NOT NULL);
+   CREATE INDEX sesiones_cuenta ON base_sesiones (cuenta_id);
+   CREATE TABLE base_enlaces (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, tipo TEXT NOT NULL, vence INTEGER NOT NULL);
+   CREATE INDEX enlaces_cuenta ON base_enlaces (cuenta_id);
+   CREATE TABLE base_intentos (quien TEXT PRIMARY KEY, fallos INTEGER NOT NULL, hasta INTEGER NOT NULL);
    CREATE TABLE bitacora (id INTEGER PRIMARY KEY, cuenta_id INTEGER, accion TEXT NOT NULL, detalle TEXT NOT NULL, ip TEXT, hora INTEGER NOT NULL);
    CREATE TRIGGER bitacora_fija_u BEFORE UPDATE ON bitacora BEGIN SELECT RAISE(ABORT, 'la bitácora no se cambia'); END;
    CREATE TRIGGER bitacora_fija_d BEFORE DELETE ON bitacora BEGIN SELECT RAISE(ABORT, 'la bitácora no se borra'); END;`,
@@ -83,7 +83,7 @@ interface Sesion {
 function sesion(c: Context): (Sesion & Persona) | null {
   const t = getCookie(c, GALLETA)
   if (!t) return null
-  return uno<Sesion & Persona>('SELECT s.token, s.codigo, s.clave_vista, u.id, u.email, u.nombre, u.rol FROM sesiones s JOIN cuentas u ON u.id = s.cuenta_id WHERE s.token = ? AND s.vence > ? AND u.activa = 1', sha(t), Date.now()) ?? null
+  return uno<Sesion & Persona>('SELECT s.token, s.codigo, s.clave_vista, u.id, u.email, u.nombre, u.rol FROM base_sesiones s JOIN cuentas u ON u.id = s.cuenta_id WHERE s.token = ? AND s.vence > ? AND u.activa = 1', sha(t), Date.now()) ?? null
 }
 /** Quién está usando la app, según su sesión (nunca según lo que diga el cuerpo o la dirección). */
 export function persona(c: Context): Persona | null {
@@ -110,7 +110,7 @@ export async function exigirClave(c: Context, clave?: string) {
     usar(`clave:${s.id}`, 10, 900)
     const u = uno<Cuenta>('SELECT * FROM cuentas WHERE id = ?', s.id)!
     if (!(await claveCorrecta(clave, u.clave))) throw new ErrorApp(403, 'clave_incorrecta', 'La clave no es correcta.', { clave: 'No es correcta.' })
-    correr('UPDATE sesiones SET clave_vista = ? WHERE token = ?', Date.now(), s.token)
+    correr('UPDATE base_sesiones SET clave_vista = ? WHERE token = ?', Date.now(), s.token)
   } else if (s.clave_vista < Date.now() - 600_000) throw new ErrorApp(403, 'pide_clave', 'Por seguridad, escribe tu clave de nuevo.')
   return s
 }
@@ -120,9 +120,9 @@ export const anotar = (c: Context, accion: string, detalle: object = {}) => void
 function abrirSesion(c: Context, u: Persona, codigo: string | null) {
   // sesión nueva en cada entrada; la anterior de este navegador deja de servir
   const vieja = getCookie(c, GALLETA)
-  if (vieja) correr('DELETE FROM sesiones WHERE token = ?', sha(vieja))
+  if (vieja) correr('DELETE FROM base_sesiones WHERE token = ?', sha(vieja))
   const t = randomBytes(32).toString('base64url')
-  correr('INSERT INTO sesiones (token, cuenta_id, codigo, clave_vista, vence) VALUES (?, ?, ?, ?, ?)', sha(t), u.id, codigo && sha(codigo), Date.now(), Date.now() + (codigo ? 600_000 : 30 * DIA))
+  correr('INSERT INTO base_sesiones (token, cuenta_id, codigo, clave_vista, vence) VALUES (?, ?, ?, ?, ?)', sha(t), u.id, codigo && sha(codigo), Date.now(), Date.now() + (codigo ? 600_000 : 30 * DIA))
   galleta(c, GALLETA, t, 30)
   if (!codigo) {
     contar('entradas')
@@ -130,16 +130,16 @@ function abrirSesion(c: Context, u: Persona, codigo: string | null) {
     if (v) for (const f of alEntrarF) f(u, v)
   }
 }
-export const cerrarSesiones = (cuentaId: number) => void correr('DELETE FROM sesiones WHERE cuenta_id = ?', cuentaId)
+export const cerrarSesiones = (cuentaId: number) => void correr('DELETE FROM base_sesiones WHERE cuenta_id = ?', cuentaId)
 function enlace(cuentaId: number, tipo: string, minutos: number) {
   const t = randomBytes(32).toString('base64url')
-  correr('DELETE FROM enlaces WHERE cuenta_id = ? AND tipo = ?', cuentaId, tipo)
-  correr('INSERT INTO enlaces VALUES (?, ?, ?, ?)', sha(t), cuentaId, tipo, Date.now() + minutos * 60_000)
+  correr('DELETE FROM base_enlaces WHERE cuenta_id = ? AND tipo = ?', cuentaId, tipo)
+  correr('INSERT INTO base_enlaces VALUES (?, ?, ?, ?)', sha(t), cuentaId, tipo, Date.now() + minutos * 60_000)
   return t
 }
 /** Un enlace sirve una sola vez y vence. */
 function gastarEnlace(token: string, tipo: string): number {
-  const e = uno<{ cuenta_id: number }>('DELETE FROM enlaces WHERE token = ? AND tipo = ? AND vence > ? RETURNING cuenta_id', sha(token), tipo, Date.now())
+  const e = uno<{ cuenta_id: number }>('DELETE FROM base_enlaces WHERE token = ? AND tipo = ? AND vence > ? RETURNING cuenta_id', sha(token), tipo, Date.now())
   if (!e) throw new ErrorApp(400, 'enlace_vencido', 'El enlace ya se usó o venció. Pide uno nuevo.')
   return e.cuenta_id
 }
@@ -174,10 +174,10 @@ cuentas.post('/entrar', async (c) => {
   const quien = `${d.email}|${ip(c)}`
   // el intento se anota antes de revisar la clave (que demora): así cuentan también los que llegan a la vez
   const f = transaccion(() => {
-    const antes = uno<{ fallos: number; hasta: number }>('SELECT fallos, hasta FROM intentos WHERE quien = ?', quien)
+    const antes = uno<{ fallos: number; hasta: number }>('SELECT fallos, hasta FROM base_intentos WHERE quien = ?', quien)
     if (antes && antes.hasta > Date.now()) return antes
     const n = (antes?.fallos ?? 0) + 1
-    correr('INSERT INTO intentos VALUES (?, ?, ?) ON CONFLICT (quien) DO UPDATE SET fallos = excluded.fallos, hasta = excluded.hasta', quien, n, n < 5 ? 0 : Date.now() + Math.min(2 ** (n - 5) * 5000, 3_600_000))
+    correr('INSERT INTO base_intentos VALUES (?, ?, ?) ON CONFLICT (quien) DO UPDATE SET fallos = excluded.fallos, hasta = excluded.hasta', quien, n, n < 5 ? 0 : Date.now() + Math.min(2 ** (n - 5) * 5000, 3_600_000))
     return null
   })
   if (f) throw new ErrorApp(429, 'demasiados_intentos', 'Demasiados intentos seguidos. Espera un momento.', { espera: String(Math.ceil((f.hasta - Date.now()) / 1000)) })
@@ -185,7 +185,7 @@ cuentas.post('/entrar', async (c) => {
   // se calcula igual aunque la cuenta no exista: el tiempo de respuesta no delata nada
   const ok = await claveCorrecta(d.clave, u?.clave ?? NINGUNA)
   if (!u || !ok || !u.activa) throw new ErrorApp(401, 'datos_incorrectos', 'El correo o la clave no son correctos.')
-  correr('DELETE FROM intentos WHERE quien = ?', quien)
+  correr('DELETE FROM base_intentos WHERE quien = ?', quien)
   if (!u.confirmada) throw new ErrorApp(403, 'sin_confirmar', 'Primero confirma tu correo: te enviamos un enlace.')
   if (u.rol === 'admin') {
     const codigo = String(randomInt(100_000, 1_000_000))
@@ -202,7 +202,7 @@ cuentas.post('/codigo', async (c) => {
   if (!s?.codigo) throw new ErrorApp(401, 'sin_sesion', 'Inicia sesión de nuevo.')
   usar(`codigo:${s.id}`, 10, 3600) // por cuenta, no por sesión: abrir otra sesión no da más intentos
   if (s.codigo !== sha(codigo)) {
-    if (!correr('UPDATE sesiones SET fallos = fallos + 1 WHERE token = ? AND fallos < 4', s.token).cambios) correr('DELETE FROM sesiones WHERE token = ?', s.token)
+    if (!correr('UPDATE base_sesiones SET fallos = fallos + 1 WHERE token = ? AND fallos < 4', s.token).cambios) correr('DELETE FROM base_sesiones WHERE token = ?', s.token)
     throw new ErrorApp(401, 'codigo_incorrecto', 'El código no es correcto.')
   }
   abrirSesion(c, s, null)
@@ -210,7 +210,7 @@ cuentas.post('/codigo', async (c) => {
 })
 cuentas.post('/salir', (c) => {
   const t = getCookie(c, GALLETA)
-  if (t) correr('DELETE FROM sesiones WHERE token = ?', sha(t))
+  if (t) correr('DELETE FROM base_sesiones WHERE token = ?', sha(t))
   deleteCookie(c, GALLETA, { path: '/' })
   c.header('Clear-Site-Data', '"cache", "storage"')
   return c.json({ ok: true })
@@ -254,7 +254,7 @@ cuentas.delete('/yo', async (c) => {
   const s = await exigirClave(c, clave)
   transaccion(() => {
     for (const f of borradores) f(s.id)
-    correr('DELETE FROM intentos WHERE quien LIKE ?', `${s.email}|%`)
+    correr('DELETE FROM base_intentos WHERE quien LIKE ?', `${s.email}|%`)
     correr('DELETE FROM cuentas WHERE id = ?', s.id)
   })
   deleteCookie(c, GALLETA, { path: '/' })
@@ -284,7 +284,7 @@ administracion.post('/cuentas/:id/desactivar', async (c) => {
 export async function crearAdmin() {
   if (config.adminEmail && config.adminClave && !uno('SELECT 1 FROM cuentas WHERE email = ?', config.adminEmail)) correr("INSERT INTO cuentas (email, nombre, clave, rol, confirmada, creada) VALUES (?, 'Administración', ?, 'admin', 1, ?)", config.adminEmail.toLowerCase(), await cifrarClave(config.adminClave), Date.now())
   cada(3600, 'limpiar_sesiones', () => {
-    for (const t of ['sesiones', 'enlaces']) correr(`DELETE FROM ${t} WHERE vence < ?`, Date.now())
-    correr('DELETE FROM intentos WHERE hasta < ?', Date.now() - DIA)
+    for (const t of ['base_sesiones', 'base_enlaces']) correr(`DELETE FROM ${t} WHERE vence < ?`, Date.now())
+    correr('DELETE FROM base_intentos WHERE hasta < ?', Date.now() - DIA)
   })
 }

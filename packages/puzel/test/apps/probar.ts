@@ -7,10 +7,13 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'nod
 import { join } from 'node:path'
 import { correrSonda, correrSondas } from '../../src/comprobar/arnes'
 import { SONDAS } from '../../src/comprobar/indice'
+import { FALLAS_APRENDIZAJE } from './fallas-aprendizaje'
+import { FALLAS_CHAT } from './fallas-chat'
+import { FALLAS_RESERVAS } from './fallas-reservas'
 import { type Cambio, FALLAS_TIENDA } from './fallas-tienda'
 
 const RAIZ = join(import.meta.dirname, '..', '..')
-export const FALLAS: Record<string, Record<number, Cambio[]>> = { tienda: FALLAS_TIENDA }
+export const FALLAS: Record<string, Record<number, Cambio[]>> = { tienda: FALLAS_TIENDA, aprendizaje: FALLAS_APRENDIZAJE, reservas: FALLAS_RESERVAS, chat: FALLAS_CHAT }
 
 /** Arma la app de referencia en una carpeta nueva dentro del paquete (así usa sus dependencias). */
 export function armar(tipo: string, cambios: Cambio[] = []): string {
@@ -55,7 +58,7 @@ if (process.argv[1]?.endsWith('probar.ts')) {
     console.log(mal.length ? `${mal.length} sin detectar` : 'todas detectadas')
   } else {
     const t0 = Date.now()
-    const lista = Object.entries(SONDAS[tipo]!).filter(([n]) => !solo.length || solo.includes(n))
+    const lista = Object.entries(SONDAS[tipo]!).filter(([n]) => (solo.length ? solo.includes(n) : FALLAS[tipo]![Number(n)]))
     const rs = await correrSondas(lista.map(([n, s]) => [Number(n), s]), armar(tipo))
     for (const r of rs) console.log(r.estado === 'cumple' ? '✔' : r.estado === 'falta' ? '✖' : '?', r.regla, `${r.ms} ms`, r.detalle)
     console.log(`${rs.filter((r) => r.estado === 'cumple').length}/${rs.length} en ${Math.round((Date.now() - t0) / 1000)} s`)

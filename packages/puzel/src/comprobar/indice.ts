@@ -1,7 +1,12 @@
-/** Comprobaciones por tipo de app. */
+/** Comprobaciones por tipo de app: las suyas más las que valen para todas. */
+import { APRENDIZAJE } from './aprendizaje'
 import type { Sonda } from './arnes'
+import { CHAT } from './chat'
 import { CUENTAS } from './cuentas'
 import { GENERALES } from './generales'
+import { RESERVAS } from './reservas'
 import { TIENDA } from './tienda'
 
-export const SONDAS: Record<string, Record<number, Sonda>> = { tienda: { ...GENERALES, ...CUENTAS, ...TIENDA } }
+/** Solo las propias de cada tipo. */
+export const PROPIAS: Record<string, Record<number, Sonda>> = { tienda: TIENDA, aprendizaje: APRENDIZAJE, reservas: RESERVAS, chat: CHAT }
+export const SONDAS: Record<string, Record<number, Sonda>> = Object.fromEntries(Object.entries(PROPIAS).map(([t, s]) => [t, { ...GENERALES, ...CUENTAS, ...s }]))
