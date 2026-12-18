@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Con y sin Puzel</title>
+<style>
+:root{--fondo:#f4f5f3;--panel:#fff;--tinta:#1c211e;--suave:#5f6963;--linea:#d9ddd8;--acento:#1d5c45;--mal:#a3261b;--velo:#e9ebe7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fondo:#151816;--panel:#1e2220;--tinta:#e8ebe7;--suave:#a0aaa3;--linea:#343a36;--acento:#7cc7a5;--mal:#f08a7e;--velo:#272c29;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.5 system-ui,sans-serif}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--linea);border-radius:6px;padding:6px 12px;min-height:36px}
+button{cursor:pointer}button:hover{border-color:var(--suave)}button:disabled{opacity:.6;cursor:wait}
+button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:var(--fondo)}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+header{max-width:1500px;margin:auto;padding:28px 24px 12px}
+h1{font-size:26px;margin:0 0 4px;text-wrap:balance}h2{font-size:18px;margin:0}
+p{margin:0}.suave{color:var(--suave)}
+.barra{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--linea)}
+.barra>div{max-width:1500px;margin:auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.barra select{max-width:100%;min-width:0}.barra label{min-width:0;max-width:100%;display:flex;gap:6px;align-items:center;color:var(--suave)}
+#cuenta{margin-left:auto;font-variant-numeric:tabular-nums}
+main{max-width:1500px;margin:auto;padding:20px 24px 80px;display:grid;gap:28px}
+article{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:18px;min-width:0}
+.cab{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:10px}
+details{margin-bottom:12px}summary{cursor:pointer;color:var(--suave)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 system-ui,sans-serif;max-height:320px;overflow:auto;margin:8px 0 0;padding:12px;background:var(--velo);border-radius:6px}
+.pesta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lados>section{min-width:0}
+.lados h3{font-size:15px;margin:0 0 6px}
+.foto{display:block;width:100%;height:420px;padding:0;overflow:hidden;background:var(--velo);cursor:zoom-in}
+.foto img{display:block;width:100%}
+.vacio{height:120px;display:grid;place-items:center;background:var(--velo);border-radius:6px;color:var(--suave);padding:12px;text-align:center}
+.datos{margin:8px 0;font-size:13.5px;color:var(--suave);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mal{color:var(--mal)}
+.voto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--linea)}
+dialog{width:96vw;max-width:none;height:94vh;max-height:none;padding:0;border:1px solid var(--linea);border-radius:10px;background:var(--panel);color:var(--tinta)}
+dialog::backdrop{background:#000a}
+dialog[open]{display:flex;flex-direction:column}
+.dcab{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--linea)}
+.dcuerpo{overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;align-items:start}.dcuerpo img{width:100%;display:block}
+.dcuerpo h3{position:sticky;top:-12px;margin:0;padding:6px 0;background:var(--panel);font-size:15px}
+@media(max-width:760px){.lados{grid-template-columns:1fr}.foto{height:300px}header,main,.barra>div{padding-left:14px;padding-right:14px}.barra{position:static}#cuenta{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>Lo creado con y sin Puzel</h1>
+<p class="suave">El mismo pedido y el mismo modelo, una vez solo y otra con Puzel. Haz clic en una captura para verlas completas lado a lado.</p>
+<p class="suave" id="aviso" hidden>Abriste el archivo directo: se pueden ver las capturas y votar (los votos quedan en este navegador). Para abrir las apps hay que levantar el servidor de la galería.</p>
+</header>
+<div class="barra"><div>
+<label>Tarea <select id="f-tarea"></select></label>
+<label>Modelo <select id="f-modelo"></select></label>
+<label>Etapa <select id="f-etapa"></select></label>
+<button id="ciego" aria-pressed="false" title="Mezcla los lados y esconde cuál es cuál hasta que votes">Votar a ciegas</button>
+<span id="cuenta" role="status"></span>
+</div></div>
+<main id="lista"></main>
+<dialog id="zoom" aria-label="Capturas completas"><div class="dcab"><strong id="z-titulo"></strong><button id="z-cerrar">Cerrar</button></div><div class="dcuerpo" id="z-cuerpo"></div></dialog>
+<script>
+const DATOS = "__DATOS__"
+const servido = location.protocol.startsWith('http')
+const $ = (s) => document.querySelector(s)
+// todo el texto entra con textContent: viene de modelos
+const el = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos.filter((h) => h != null)); return e }
+let votos = {}, abiertas = {}, ciego = false
+const guardados = () => { try { return JSON.parse(localStorage.getItem('votos-galeria') || '{}') } catch { return {} } }
+const post = async (ruta, cuerpo) => {
+  const r = await fetch(ruta, { method: 'POST', headers: { 'content-type': 'application/json', 'x-galeria': '1' }, body: JSON.stringify(cuerpo) })
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j
+}
+const miles = (n) => n >= 1e6 ? (n / 1e6).toLocaleString('es', { maximumFractionDigits: 1 }) + ' M' : Math.round(n / 1000) + ' mil'
+const tiempo = (s) => s < 90 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min'
+const NOMBRE = { sin: 'Sin Puzel', con: 'Con Puzel' }
+// orden al azar pero estable por comparación (FNV-1a y mezcla final: el último bit solo dependía de la paridad)
+const volteado = (id) => { let h = 2166136261; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h & 1) === 1 }
+
+function lado(p, k, nombre, captura, oculto) {
+  const l = p[k], s = el('section', {}, el('h3', { textContent: nombre }))
+  if (!l) return s.append(el('div', { className: 'vacio', textContent: 'No hay corrida válida de este lado' })), s
+  const c = l.capturas.find((x) => x.nombre === captura)
+  if (c) s.append(el('button', { className: 'foto', ariaLabel: `Ampliar ${nombre}, ${captura}`, onclick: () => zoom(p, captura) }, el('img', { src: encodeURI(c.src), alt: `${p.titulo}, ${captura}, ${nombre}`, loading: 'lazy' })))
+  else s.append(el('div', { className: 'vacio', textContent: l.capturas.length ? 'Sin captura de esta pantalla' : 'Sin capturas: mira la respuesta del agente' }))
+  if (!oculto) {
+    if (l.tokens) {
+      s.append(el('p', { className: 'datos', textContent: [miles(l.tokens) + ' tokens', tiempo(l.segundos), l.lineas + ' líneas escritas', ...(k === 'con' ? [l.piezas.length ? 'usó ' + l.piezas.join(', ') : 'no usó piezas de la biblioteca'] : [])].join(' · ') }))
+      if (!l.paso) s.append(el('p', { className: 'datos mal', textContent: 'No pasó: ' + (l.fallas || 'se cortó') }))
+      if (l.fuera) s.append(el('p', { className: 'datos mal', textContent: 'Salió de su carpeta: no cuenta en las comparaciones' }))
+    }
+    if (l.final) s.append(el('details', {}, el('summary', { textContent: 'Respuesta del agente' }), el('pre', { textContent: l.final })))
+  }
+  if (servido && l.abrible) {
+    const b = el('button', { textContent: abiertas[l.id] ? 'Ver app abierta' : 'Abrir app' }), err = el('p', { className: 'datos mal' })
+    b.onclick = async () => {
+      // la pestaña se abre en el clic (después el navegador la bloquearía) y se lleva a la app cuando esté lista
+      const w = window.open('', '_blank')
+      if (w) { w.opener = null; w.document.title = 'Preparando…'; w.document.body.textContent = 'Instalando y compilando la app. Suele tardar menos de un minuto.' }
+      b.disabled = true; b.textContent = 'Preparando…'; err.textContent = ''
+      try { const { url } = await post('/abrir', { id: l.id }); abiertas[l.id] = url; b.textContent = 'Ver app abierta'; if (w) w.location.replace(url); else err.replaceChildren(el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'La app está lista: ábrela aquí' })) }
+      catch (e) { w?.close(); b.textContent = 'Reintentar'; err.textContent = 'No se pudo abrir: ' + e.message }
+      b.disabled = false
+    }
+    s.append(b, err)
+  }
+  return s
+}
+
+const orden = (p) => ciego && volteado(p.id) ? ['con', 'sin'] : ['sin', 'con']
+const tapado = (p) => ciego && !votos[p.id]
+const nombres = (p) => orden(p).map((k, i) => tapado(p) ? (i ? 'Versión B' : 'Versión A') : NOMBRE[k])
+
+function zoom(p, captura) {
+  const n = nombres(p)
+  $('#z-titulo').textContent = `${p.titulo} · ${captura}`
+  $('#z-cuerpo').replaceChildren(...orden(p).map((k, i) => { const c = p[k]?.capturas.find((x) => x.nombre === captura); return el('div', {}, el('h3', { textContent: n[i] }), c ? el('img', { src: encodeURI(c.src), alt: `${captura}, ${n[i]}` }) : el('p', { className: 'suave', textContent: 'Sin captura' })) }))
+  $('#zoom').showModal(); $('#z-cuerpo').scrollTop = 0
+}
+
+function tarjeta(p) {
+  const a = el('article')
+  const todas = [...new Set([...(p.sin?.capturas ?? []), ...(p.con?.capturas ?? [])].map((c) => c.nombre))]
+  let actual = todas.find((n) => /^(landing|catálogo|portada|tabla|login)$/.test(n)) ?? todas[0]
+  const pinta = () => {
+    const k = orden(p), n = nombres(p), oculto = tapado(p)
+    const votar = (v) => el('button', { textContent: v === 'igual' ? 'Parejas' : n[k.indexOf(v)], ariaPressed: String(votos[p.id]?.voto === v), onclick: async () => {
+      const antes = votos[p.id], nuevo = antes?.voto === v ? null : v
+      if (nuevo) votos[p.id] = { voto: nuevo, ciego: oculto }; else delete votos[p.id]
+      try { if (servido) await post('/voto', { id: p.id, voto: nuevo, ciego: oculto }); else localStorage.setItem('votos-galeria', JSON.stringify(votos)) }
+      catch (e) { if (antes) votos[p.id] = antes; else delete votos[p.id]; alert('No se guardó el voto: ' + e.message) }
+      pinta(); cuenta()
+    } })
+    a.replaceChildren(
+      el('div', { className: 'cab' }, el('h2', { textContent: p.titulo }), el('span', { className: 'suave', textContent: `${p.modelo} · ${/^\d/.test(p.etapa) ? 'etapa ' + p.etapa : 'Puzel ' + p.etapa}` })),
+      el('details', {}, el('summary', { textContent: 'Qué se pidió' }), el('pre', { textContent: p.pedido })),
+      todas.length > 1 ? el('div', { className: 'pesta' }, ...todas.map((c) => el('button', { textContent: c, ariaPressed: String(c === actual), onclick: () => { actual = c; pinta() } }))) : null ?? '',
+      el('div', { className: 'lados' }, ...k.map((x, i) => lado(p, x, n[i], actual, oculto))),
+      p.sin && p.con && todas.length ? el('div', { className: 'voto' }, el('span', { textContent: '¿Cuál se ve mejor?' }), votar(k[0]), votar(k[1]), votar('igual')) : '')
+  }
+  pinta(); return a
+}
+
+const visibles = () => DATOS.filter((p) => ['tarea', 'modelo', 'etapa'].every((f) => !$('#f-' + f).value || p[f] === $('#f-' + f).value))
+function cuenta() {
+  const v = visibles(), t = { sin: 0, con: 0, igual: 0 }
+  for (const p of v) if (votos[p.id]) t[votos[p.id].voto]++
+  $('#cuenta').textContent = `${v.length} comparaciones` + (t.sin + t.con + t.igual ? ` · tus votos: sin Puzel ${t.sin}, con Puzel ${t.con}, parejas ${t.igual}` : '')
+}
+function lista() {
+  const v = visibles()
+  $('#lista').replaceChildren(...(v.length ? v.map(tarjeta) : [el('p', { className: 'suave', textContent: 'No hay corridas con esos filtros. Prueba con otra etapa o modelo.' })])); cuenta()
+}
+function opciones(f, todo, nombre = (x) => x) {
+  const vals = [...new Set(DATOS.map((p) => p[f]))]; if (f === 'etapa') vals.sort()
+  $('#f-' + f).append(new Option(todo, ''), ...vals.map((v) => new Option(nombre(v), v))); $('#f-' + f).onchange = lista
+}
+opciones('tarea', 'Todas', (t) => DATOS.find((p) => p.tarea === t).titulo); opciones('modelo', 'Todos'); opciones('etapa', 'Todas', (e) => /^\d/.test(e) ? e : 'Claude, Puzel ' + e)
+if (DATOS.some((p) => p.etapa === '4')) $('#f-etapa').value = '4'
+$('#ciego').onclick = (e) => { ciego = !ciego; e.currentTarget.ariaPressed = String(ciego); lista() }
+$('#z-cerrar').onclick = () => $('#zoom').close()
+$('#zoom').onclick = (e) => { if (e.target === e.currentTarget) e.currentTarget.close() }
+$('#aviso').hidden = servido
+;(async () => {
+  if (servido) try { ({ votos, abiertas } = await (await fetch('/estado')).json()) } catch {}
+  else votos = guardados()
+  lista()
+})()
+</script>
+</body>
+</html>
