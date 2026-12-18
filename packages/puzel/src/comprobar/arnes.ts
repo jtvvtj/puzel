@@ -315,7 +315,7 @@ export class App {
   /** Crea una cuenta (confirma el correo si la app lo pide) y deja la sesión abierta. */
   async cuenta(nombre = 'ana', clave = CLAVE): Promise<Cliente & { email: string }> {
     const c = this.cliente() as Cliente & { email: string }
-    c.email = `${nombre}.${randomBytes(3).toString('hex')}@prueba.cl`
+    c.email = `${nombre.replace(/\W/g, '').slice(0, 20) || 'x'}.${randomBytes(3).toString('hex')}@prueba.cl`
     const r = await c.post('/api/cuentas/registro', { email: c.email, clave, nombre })
     previo(r.s >= 200 && r.s < 300, `crear una cuenta responde ${r.s}: ${r.t.slice(0, 120)}`)
     const correo = await this.serv.correoPara(c.email, /token=/, 2500)

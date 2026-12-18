@@ -14,6 +14,7 @@ import { config } from './config.ts'
 import { enviarCorreo } from './correo.ts'
 import { correr, migrar, todos, transaccion, uno } from './db.ts'
 import { ErrorApp, prohibido, validar } from './errores.ts'
+import { contar } from './registro.ts'
 import { ip, usar } from './seguridad.ts'
 
 migrar(
@@ -23,6 +24,7 @@ migrar(
    CREATE TABLE sesiones (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, codigo TEXT, fallos INTEGER NOT NULL DEFAULT 0, clave_vista INTEGER NOT NULL, vence INTEGER NOT NULL);
    CREATE INDEX sesiones_cuenta ON sesiones (cuenta_id);
    CREATE TABLE enlaces (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, tipo TEXT NOT NULL, vence INTEGER NOT NULL);
+   CREATE INDEX enlaces_cuenta ON enlaces (cuenta_id);
    CREATE TABLE intentos (quien TEXT PRIMARY KEY, fallos INTEGER NOT NULL, hasta INTEGER NOT NULL);
    CREATE TABLE bitacora (id INTEGER PRIMARY KEY, cuenta_id INTEGER, accion TEXT NOT NULL, detalle TEXT NOT NULL, ip TEXT, hora INTEGER NOT NULL);
    CREATE TRIGGER bitacora_fija_u BEFORE UPDATE ON bitacora BEGIN SELECT RAISE(ABORT, 'la bitácora no se cambia'); END;
@@ -123,6 +125,7 @@ function abrirSesion(c: Context, u: Persona, codigo: string | null) {
   correr('INSERT INTO sesiones (token, cuenta_id, codigo, clave_vista, vence) VALUES (?, ?, ?, ?, ?)', sha(t), u.id, codigo && sha(codigo), Date.now(), Date.now() + (codigo ? 600_000 : 30 * DIA))
   galleta(c, GALLETA, t, 30)
   if (!codigo) {
+    contar('entradas')
     const v = getCookie(c, 'visita')
     if (v) for (const f of alEntrarF) f(u, v)
   }
@@ -155,6 +158,7 @@ cuentas.post('/registro', async (c) => {
     // la respuesta es la misma exista o no: solo quien tiene el correo se entera
     if (ya) return enviarCorreo(d.email, 'Ya tienes una cuenta', `Alguien intentó crear una cuenta con este correo, pero ya tienes una. Si olvidaste tu clave, recupérala en ${config.url}/recuperar`)
     const { id } = correr('INSERT INTO cuentas (email, nombre, clave, creada) VALUES (?, ?, ?, ?)', d.email, d.nombre, clave, Date.now())
+    contar('cuentas_creadas')
     enviarCorreo(d.email, 'Confirma tu correo', `Hola, ${d.nombre}. Confirma tu correo aquí: ${config.url}/confirmar?token=${enlace(id, 'confirmar', 24 * 60)}`)
   })
   return c.json({ mensaje: 'Te enviamos un correo para confirmar la cuenta.' }, 201)

@@ -4,7 +4,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { safeTarget } from './add'
 
-const PLANTILLA = join(dirname(fileURLToPath(import.meta.url)), '..', 'plantillas', 'servidor')
+const PLANTILLAS = join(dirname(fileURLToPath(import.meta.url)), '..', 'plantillas')
+const PLANTILLA = join(PLANTILLAS, 'servidor')
 export const GUIA_SERVIDOR = () => readFileSync(join(PLANTILLA, 'GUIA.md'), 'utf8').trim()
 const DEPS = { '@hono/node-server': '^2.1.13', hono: '^5.0.3', zod: '^4.6.7' }
 const DEV = { '@types/node': '^24.0.0' }
@@ -16,7 +17,7 @@ export function ponerServidor(dir: string): string[] {
   cpSync(PLANTILLA, destino, { recursive: true, filter: (f) => !f.endsWith('GUIA.md') })
   const pj = safeTarget(dir, 'package.json')
   const pkg = JSON.parse(readFileSync(pj, 'utf8')) as { scripts?: Record<string, string>; dependencies?: Record<string, string>; devDependencies?: Record<string, string>; engines?: object }
-  pkg.scripts = { ...pkg.scripts, start: 'node servidor/index.ts', servidor: 'node --watch servidor/index.ts', build: `tsc -p servidor && ${pkg.scripts?.build ?? 'vite build'}`, respaldar: 'node servidor/base/respaldo.ts', restaurar: 'node servidor/base/respaldo.ts restaurar' }
+  pkg.scripts = { ...pkg.scripts, start: 'node servidor/index.ts', servidor: 'node --watch servidor/index.ts', build: `tsc -p servidor && tsc --noEmit && ${pkg.scripts?.build ?? 'vite build'}`, respaldar: 'node servidor/base/respaldo.ts', restaurar: 'node servidor/base/respaldo.ts restaurar' }
   pkg.dependencies = { ...pkg.dependencies, ...DEPS }
   pkg.devDependencies = { ...pkg.devDependencies, ...DEV }
   pkg.engines = { node: '>=24' }
@@ -28,6 +29,18 @@ export function ponerServidor(dir: string): string[] {
     if (!t.includes('proxy')) writeFileSync(vite, t.replace(/defineConfig\(\{/, "defineConfig({\n  server: { proxy: { '/api': 'http://localhost:3000' } },"))
   }
   writeFileSync(safeTarget(dir, '.env.ejemplo'), 'PORT=3000\nAPP_URL=http://localhost:3000\nAPP_SECRETO=\nDB_PATH=datos/app.db\nCORREO_URL=\nADMIN_EMAIL=\nADMIN_CLAVE=\n')
+  // páginas de cuentas, formularios y estados ya hechos; revisión automática, Dockerfile y guía de operación
+  for (const parte of ['paginas', 'raiz']) cpSync(join(PLANTILLAS, parte), safeTarget(dir, '.'), { recursive: true })
+  const main = join(dir, 'src', 'main.tsx')
+  if (existsSync(main)) {
+    const t = readFileSync(main, 'utf8')
+    if (t.includes('<Page />') && !t.includes('ProveedorSesion')) writeFileSync(main, t.replace('import Page from "./page"', 'import { ProveedorSesion } from "./base/cuentas"\nimport Page from "./page"').replace('<Page />', '<ProveedorSesion><Page /></ProveedorSesion>'))
+  }
+  const html = join(dir, 'index.html')
+  if (existsSync(html)) {
+    const t = readFileSync(html, 'utf8')
+    if (!/name="description"/.test(t)) writeFileSync(html, t.replace('</title>', '</title>\n    <meta name="description" content="Escribe aquí en una frase qué hace tu app." />'))
+  }
   if (!existsSync(join(dir, '.gitignore'))) writeFileSync(safeTarget(dir, '.gitignore'), 'node_modules\ndist\ndatos\n.env\n.puzel/tmp\n')
   return readdirSync(destino, { recursive: true }).map((f) => `servidor/${f}`).filter((f) => f.endsWith('.ts'))
 }

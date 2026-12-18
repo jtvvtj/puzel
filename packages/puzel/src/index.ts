@@ -114,7 +114,7 @@ export class Puzel {
       save()
       return formatPlan(request, pl, [], { base: true }) + (servidor ? `\n\n${await listaReglas(request, existsSync(resolve(dir, 'servidor', 'base')))}` : '')
     }
-    const r = await addPieces([], fp, { ...o, scaffold: true, router: wantsRouter(request, pl.blueprints) })
+    const r = await addPieces([], fp, { ...o, scaffold: true, router: servidor || wantsRouter(request, pl.blueprints) })
     save()
     if (servidor && (o.write ?? true)) r.written.push(...ponerServidor(resolve(dir)))
     const listo = `${formatPlan(request, pl, [], { base: true })}\n\n${await this.finish(r, resolve(dir), o)}`

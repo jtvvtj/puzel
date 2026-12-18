@@ -13,12 +13,14 @@ migrar(
   'tienda_1',
   `CREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, categoria TEXT NOT NULL, precio INTEGER NOT NULL CHECK (precio > 0), stock INTEGER NOT NULL CHECK (stock >= 0));
    CREATE TABLE carritos (de TEXT NOT NULL, producto_id INTEGER NOT NULL REFERENCES productos(id), cantidad INTEGER NOT NULL CHECK (cantidad > 0), PRIMARY KEY (de, producto_id));
+   CREATE INDEX carritos_producto ON carritos (producto_id);
    CREATE TABLE cupones (codigo TEXT PRIMARY KEY, descuento INTEGER NOT NULL, usos_maximos INTEGER NOT NULL, usos INTEGER NOT NULL DEFAULT 0, CHECK (usos <= usos_maximos));
    CREATE TABLE pedidos (id INTEGER PRIMARY KEY, de TEXT NOT NULL, email TEXT NOT NULL, direccion TEXT NOT NULL, subtotal INTEGER NOT NULL, descuento INTEGER NOT NULL, envio INTEGER NOT NULL, total INTEGER NOT NULL,
      cupon TEXT, estado TEXT NOT NULL CHECK (estado IN ('pendiente','pagado','despachado','cancelado','reembolsado','en_disputa')), cobro_id TEXT, cobro_url TEXT, devuelto INTEGER NOT NULL DEFAULT 0, ultimo_aviso INTEGER NOT NULL DEFAULT 0,
      vence INTEGER NOT NULL, creado INTEGER NOT NULL, CHECK (devuelto <= total));
    CREATE INDEX pedidos_de ON pedidos (de);
-   CREATE TABLE pedido_items (pedido_id INTEGER NOT NULL REFERENCES pedidos(id), producto_id INTEGER NOT NULL, nombre TEXT NOT NULL, precio INTEGER NOT NULL, cantidad INTEGER NOT NULL);`,
+   CREATE TABLE pedido_items (pedido_id INTEGER NOT NULL REFERENCES pedidos(id), producto_id INTEGER NOT NULL, nombre TEXT NOT NULL, precio INTEGER NOT NULL, cantidad INTEGER NOT NULL);
+   CREATE INDEX pedido_items_pedido ON pedido_items (pedido_id);`,
 )
 const ENVIO = 3990
 const PAGO = process.env.PAGO_URL ?? ''

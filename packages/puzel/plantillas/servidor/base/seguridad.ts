@@ -17,10 +17,14 @@ export function ip(c: Context): string {
   }
 }
 
+/** Sube solo si cambias algo que rompa a quien ya usa la API; agregar campos no la cambia. */
+export const VERSION_API = '1'
+
 export const solicitud: MiddlewareHandler = async (c, next) => {
   const id = randomUUID()
   c.set('solicitud', id)
   c.header('X-Solicitud', id)
+  c.header('X-Version-Api', VERSION_API)
   const t0 = performance.now()
   await next()
   if (c.req.path.startsWith('/api/') && c.req.path !== '/api/salud') registro.info('solicitud', { solicitud: id, metodo: c.req.method, ruta: c.req.path, estado: c.res.status, ms: Math.round(performance.now() - t0) })
