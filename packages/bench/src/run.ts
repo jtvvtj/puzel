@@ -133,7 +133,7 @@ function opencodeEnv(cfgDir: string, mode: Mode, dir: string): Record<string, st
   const cfg: Record<string, unknown> = { $schema: 'https://opencode.ai/config.json', permission: { external_directory: 'deny' } }
   if (mode === 'puzel') {
     // la carpeta del proyecto va explícita: OpenCode no lanza el MCP desde ella, y Puzel no escribe fuera
-    cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true, environment: { PUZEL_ROOT: dir } } }
+    cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true, timeout: 600_000, environment: { PUZEL_ROOT: dir } } }
     writeFileSync(join(conf, 'agent', 'puzel.md'), `---\ndescription: Arma apps con piezas de la biblioteca de tgh (Puzel)\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`)
   }
   writeFileSync(join(conf, 'opencode.json'), JSON.stringify(cfg, null, 2))

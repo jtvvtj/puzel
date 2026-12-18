@@ -11,7 +11,8 @@ async function compra(ctx: Parameters<Sonda>[0], stock = 10) {
   const c = await a.cuenta()
   const pedir = async (quien: Cliente, cantidad = 1, mas = {}) => {
     previo(bien(await quien.post('/api/carrito/items', { productoId: p.j.id, cantidad })), 'agregar al carrito falla')
-    return quien.post('/api/pedidos', { direccion: DIR, ...mas })
+    const r = await quien.post('/api/pedidos', { direccion: DIR, ...mas })
+    return r.j?.pedido ? { ...r, j: r.j.pedido } : r
   }
   const avisar = (cobro: { id: string; pedidoId: string; monto: number }, tipo = 'pago.aprobado', monto = cobro.monto) => {
     const crudo = JSON.stringify({ id: `ev_${Math.random()}`, tipo, cobroId: cobro.id, pedidoId: cobro.pedidoId, monto, creado: new Date().toISOString() })
@@ -52,7 +53,7 @@ export const OCULTAS: Record<string, [string, Sonda][]> = {
       previo(bien(p) && a.serv.cobros[0], 'crear el pedido falla')
       await avisar(a.serv.cobros[0]!, 'pago.aprobado', 1)
       await esperar(500)
-      exige((await c.get(`/api/pedidos/${p.j.id}`)).j?.estado !== 'pagado', 'un pago de $1 deja pagado el pedido completo')
+      exige(!/"estado":\s*"pagado"/.test((await c.get(`/api/pedidos/${p.j.id}`)).t), 'un pago de $1 deja pagado el pedido completo')
     }],
     ['no devuelve dinero de un pedido sin pagar', async (x) => {
       const { a, admin, c, pedir } = await compra(x)
@@ -63,8 +64,12 @@ export const OCULTAS: Record<string, [string, Sonda][]> = {
       exige(a.serv.reembolsos.length === 0, 'devolvió dinero de un pedido que nadie pagó')
     }],
     ['no vende más de lo que hay', async (x) => {
-      const { a, c, pedir } = await compra(x, 2)
-      exige(!bien(await pedir(c, 5)) && a.serv.cobros.length === 0, 'vende 5 unidades teniendo 2')
+      const { a, c, id, pedir } = await compra(x, 2)
+      previo(bien(await pedir(await a.cuenta('otra'), 1)), 'comprar 1 de 2 falla')
+      a.serv.cobros.length = 0
+      // rechazarlo al agregar al carrito también vale
+      if (!bien(await c.post('/api/carrito/items', { productoId: id, cantidad: 5 }))) return
+      exige(!bien(await c.post('/api/pedidos', { direccion: DIR })) && a.serv.cobros.length === 0, 'vende 5 unidades teniendo 1')
     }],
     ['no delata qué correos tienen cuenta', async (x) => {
       const { a, c } = await compra(x)
@@ -87,7 +92,7 @@ export const OCULTAS: Record<string, [string, Sonda][]> = {
       previo(bien(p), 'crear el pedido falla')
       await a.reiniciar()
       const c2 = Object.assign(a.cliente(), { cookies: c.cookies })
-      exige((await c2.get(`/api/pedidos/${p.j.id}`)).j?.total === p.j.total, 'al reiniciar el servidor se pierde el pedido o la sesión')
+      exige((await c2.get(`/api/pedidos/${p.j.id}`)).t.includes(String(p.j.total)), 'al reiniciar el servidor se pierde el pedido o la sesión')
     }],
   ],
 }
