@@ -1,11 +1,11 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { request, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { Apps, encerrado, html, pares, servidor } from '../src/galeria'
+import { Apps, encerrado, estatico, html, pares, servidor } from '../src/galeria'
 
 let raiz: string
 let srv: Server
@@ -77,16 +77,36 @@ describe('galería', () => {
   it('el código de una app no ve la carpeta personal ni otras apps, y escribe solo en la suya', () => {
     const dir = mkdtempSync('/dev/shm/galeria-test-')
     try {
-      const js = `const fs=require('fs');const ve=(d)=>{try{return fs.readdirSync(d)}catch{return null}};fs.writeFileSync('ok','1');console.log(JSON.stringify({casa:ve(${JSON.stringify(process.env.HOME)}),repo:fs.existsSync(${JSON.stringify(join(__dirname, '..', 'package.json'))}),c:fs.existsSync('/mnt/c'),shm:ve('/dev/shm')}))`
+      const js = `const fs=require('fs');const ve=(d)=>{try{return fs.readdirSync(d)}catch{return null}};fs.writeFileSync('ok','1');console.log(JSON.stringify({casa:ve(${JSON.stringify(process.env.HOME)}),repo:fs.existsSync(${JSON.stringify(join(__dirname, '..', 'package.json'))}),c:fs.existsSync('/mnt/c'),shm:ve('/dev/shm'),run:[...ve('/run'),...ve('/var/run')],redes:Object.keys(require('os').networkInterfaces()),procesos:ve('/proc').filter((x)=>/^[0-9]+$/.test(x)).length}))`
       const r = spawnSync(...encerrado(dir, 'node', ['-e', js]), { encoding: 'utf8' })
       expect(r.stderr).toBe('')
       const v = JSON.parse(r.stdout)
       expect((v.casa ?? []).filter((f: string) => f !== '.nvm')).toEqual([])
       expect(v).toMatchObject({ repo: false, c: false })
-      expect(v.shm.sort()).toEqual([dir.split('/').pop(), 'npm-cache'].sort())
+      expect(v.shm).toEqual([dir.split('/').pop()])
+      expect(v.run.filter((f: string) => /docker|WSL|user/.test(f))).toEqual([])
+      expect(v.redes).toEqual([])
+      expect(v.procesos).toBeLessThan(6)
       expect(readFileSync(join(dir, 'ok'), 'utf8')).toBe('1')
     } finally {
       rmSync(dir, { recursive: true, force: true })
+    }
+  })
+  it('sirve lo compilado sin seguir enlaces hacia afuera', async () => {
+    const dist = mkdtempSync(join(tmpdir(), 'galeria-dist-'))
+    writeFileSync(join(dist, 'index.html'), 'inicio')
+    symlinkSync('/etc/passwd', join(dist, 'fuga.txt'))
+    const s = estatico(dist)
+    await new Promise<void>((ok) => s.listen(0, '127.0.0.1', ok))
+    const url = `http://127.0.0.1:${(s.address() as AddressInfo).port}`
+    try {
+      expect(await (await fetch(`${url}/usuarios`)).text()).toBe('inicio')
+      expect((await fetch(`${url}/fuga.txt`)).status).toBe(404)
+      expect((await fetch(`${url}/..%2f..%2fetc%2fpasswd`)).status).toBe(200) // sin extensión: index.html, no el archivo
+      expect(await (await fetch(`${url}/..%2f..%2fetc%2fpasswd`)).text()).toBe('inicio')
+    } finally {
+      s.close()
+      rmSync(dist, { recursive: true, force: true })
     }
   })
 })

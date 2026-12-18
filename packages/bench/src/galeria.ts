@@ -7,12 +7,11 @@
  *   pnpm --filter @tgh/bench exec tsx src/galeria.ts --capturar enlaces --etapa 4 → capturas que faltan de esa tarea
  */
 import { spawn, type ChildProcess } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statfsSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, statfsSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
-import { createServer as createTcp } from 'node:net'
+import type { AddressInfo } from 'node:net'
 import { homedir, tmpdir } from 'node:os'
-import { join, relative, resolve } from 'node:path'
-import { waitPort } from './accept'
+import { extname, join, relative, resolve, sep } from 'node:path'
 import { salioDeCarpeta } from './metrics'
 import { parseCsv } from './tablas'
 import { TASKS } from './tasks'
@@ -135,21 +134,11 @@ export const html = (datos: Par[]) =>
 interface Abierta {
   dir: string
   url: string
-  proc: ChildProcess
+  srv: Server
   at: number
 }
 
 const RAM = existsSync('/dev/shm') ? '/dev/shm' : tmpdir()
-const puertoLibre = () =>
-  new Promise<number>((ok, mal) => {
-    const s = createTcp()
-    s.once('error', mal)
-    s.listen(0, '127.0.0.1', () => {
-      const p = (s.address() as { port: number }).port
-      s.close(() => ok(p))
-    })
-  })
-
 const CACHE = join(RAM, 'npm-cache')
 const NODO = resolve(process.execPath, '..', '..')
 /**
@@ -157,14 +146,42 @@ const NODO = resolve(process.execPath, '..', '..')
  * personal ni el resto del disco del usuario (encierro.sh).
  */
 const entorno = () => ({ PATH: `${join(NODO, 'bin')}:/usr/local/bin:/usr/bin:/bin`, HOME: '/tmp/casa', LANG: 'C.UTF-8', CI: '1', npm_config_cache: CACHE, npm_config_ignore_scripts: 'true' }) as NodeJS.ProcessEnv
-export function encerrado(dir: string, cmd: string, args: string[]): [string, string[]] {
-  mkdirSync(CACHE, { recursive: true })
-  return ['unshare', ['-Urm', join(import.meta.dirname, 'encierro.sh'), dir, NODO, CACHE, String(process.getuid!()), String(process.getgid!()), cmd, ...args]]
+export function encerrado(dir: string, cmd: string, args: string[], o: { red?: boolean } = {}): [string, string[]] {
+  // con red solo instala (sin scripts: no corre código de la app) y ahí sí usa la caché; compilar va sin red ni caché
+  if (o.red) mkdirSync(CACHE, { recursive: true })
+  return ['unshare', ['-Urmpi', ...(o.red ? [] : ['-n']), '--fork', '--kill-child', '--mount-proc', join(import.meta.dirname, 'encierro.sh'), dir, NODO, o.red ? CACHE : '-', String(process.getuid!()), String(process.getgid!()), cmd, ...args]]
+}
+
+const TIPOS: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.json': 'application/json', '.woff': 'font/woff', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8' }
+/**
+ * Sirve lo compilado (rutas sin extensión → index.html, como `vite preview`): no queda ningún proceso de la app. Un enlace
+ * simbólico que la compilación haya dejado hacia afuera no se sigue.
+ */
+export function estatico(dist: string): Server {
+  const base = realpathSync(dist)
+  const archivo = (ruta: string): string | null => {
+    try {
+      const f = realpathSync(join(base, ruta))
+      return f.startsWith(base + sep) && statSync(f).isFile() ? f : null
+    } catch {
+      return null
+    }
+  }
+  return createServer((req, res) => {
+    try {
+      const ruta = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)
+      const f = archivo(ruta) ?? (extname(ruta) ? null : archivo('index.html'))
+      if (!f) return void res.writeHead(404).end()
+      res.writeHead(200, { 'content-type': TIPOS[extname(f).toLowerCase()] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(f))
+    } catch {
+      res.writeHead(400).end()
+    }
+  })
 }
 
 const matar = (p: ChildProcess) => {
   try {
-    process.kill(-p.pid!, 'SIGTERM')
+    process.kill(-p.pid!, 'SIGKILL')
   } catch {
     /* ya terminó */
   }
@@ -178,9 +195,9 @@ export class Apps {
   private fila: Promise<unknown> = Promise.resolve()
   constructor(private readonly max = 2) {}
 
-  private correr(cmd: string, args: string[], cwd: string, ms: number): Promise<{ ok: boolean; out: string }> {
+  private correr(cmd: string, args: string[], cwd: string, ms: number, red = false): Promise<{ ok: boolean; out: string }> {
     return new Promise((ok) => {
-      const p = spawn(...encerrado(cwd, cmd, args), { cwd, env: entorno(), detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+      const p = spawn(...encerrado(cwd, cmd, args, { red }), { cwd, env: entorno(), detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
       this.procesos.add(p)
       let out = ''
       const junta = (d: Buffer) => (out = (out + String(d)).slice(-4000))
@@ -216,22 +233,16 @@ export class Apps {
     this.dirs.add(dir)
     try {
       cpSync(codigo, dir, { recursive: true })
-      let r = await this.correr('npm', ['install', '--no-audit', '--no-fund'], dir, 5 * 60_000)
-      if (!r.ok && /ERESOLVE/.test(r.out)) r = await this.correr('npm', ['install', '--no-audit', '--no-fund', '--legacy-peer-deps'], dir, 5 * 60_000)
+      rmSync(join(dir, '.npmrc'), { force: true }) // podría cambiar qué ejecuta npm
+      let r = await this.correr('npm', ['install', '--no-audit', '--no-fund'], dir, 5 * 60_000, true)
+      if (!r.ok && /ERESOLVE/.test(r.out)) r = await this.correr('npm', ['install', '--no-audit', '--no-fund', '--legacy-peer-deps'], dir, 5 * 60_000, true)
       if (!r.ok) throw new Error(`no se pudo instalar: ${r.out.slice(-500)}`)
       r = await this.correr('npx', ['vite', 'build', '--outDir', 'dist'], dir, 4 * 60_000)
       if (!r.ok) throw new Error(`no compila: ${r.out.slice(-500)}`)
-      const port = await puertoLibre()
-      const proc = spawn(...encerrado(dir, 'npx', ['vite', 'preview', '--outDir', 'dist', '--port', String(port), '--strictPort', '--host', '127.0.0.1']), { cwd: dir, env: entorno(), detached: true, stdio: 'ignore' })
-      this.procesos.add(proc)
-      proc.on('error', () => {})
-      proc.on('close', () => this.procesos.delete(proc))
-      if (!(await waitPort(port, 30_000))) {
-        matar(proc)
-        throw new Error('la app no respondió')
-      }
-      const url = `http://127.0.0.1:${port}${ruta}`
-      this.abiertas.set(id, { dir, url, proc, at: Date.now() })
+      const srv = estatico(join(dir, 'dist'))
+      await new Promise<void>((ok, mal) => srv.once('error', mal).listen(0, '127.0.0.1', ok))
+      const url = `http://127.0.0.1:${(srv.address() as AddressInfo).port}${ruta}`
+      this.abiertas.set(id, { dir, url, srv, at: Date.now() })
       return url
     } catch (e) {
       this.borrar(dir)
@@ -248,13 +259,14 @@ export class Apps {
     const a = this.abiertas.get(id)
     if (!a) return
     this.abiertas.delete(id)
-    matar(a.proc)
+    a.srv.close()
+    a.srv.closeAllConnections()
     this.borrar(a.dir)
   }
 
   cerrarTodo() {
     for (const p of this.procesos) matar(p)
-    this.abiertas.clear()
+    for (const id of [...this.abiertas.keys()]) this.cerrar(id)
     for (const d of [...this.dirs]) this.borrar(d)
   }
 }
