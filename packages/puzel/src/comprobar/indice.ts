@@ -2,6 +2,7 @@
 import { APRENDIZAJE } from './aprendizaje'
 import type { Sonda } from './arnes'
 import { CHAT } from './chat'
+import { CONTABILIDAD } from './contabilidad'
 import { CUENTAS } from './cuentas'
 import { GENERALES } from './generales'
 import { RESERVAS } from './reservas'
@@ -9,5 +10,5 @@ import { SUSCRIPCIONES } from './suscripciones'
 import { TIENDA } from './tienda'
 
 /** Solo las propias de cada tipo. */
-export const PROPIAS: Record<string, Record<number, Sonda>> = { tienda: TIENDA, aprendizaje: APRENDIZAJE, reservas: RESERVAS, chat: CHAT, suscripciones: SUSCRIPCIONES }
+export const PROPIAS: Record<string, Record<number, Sonda>> = { tienda: TIENDA, aprendizaje: APRENDIZAJE, reservas: RESERVAS, chat: CHAT, suscripciones: SUSCRIPCIONES, contabilidad: CONTABILIDAD }
 export const SONDAS: Record<string, Record<number, Sonda>> = Object.fromEntries(Object.entries(PROPIAS).map(([t, s]) => [t, { ...GENERALES, ...CUENTAS, ...s }]))
