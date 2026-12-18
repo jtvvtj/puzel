@@ -1,10 +1,11 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import { request, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { Apps, html, pares, servidor } from '../src/galeria'
+import { Apps, encerrado, html, pares, servidor } from '../src/galeria'
 
 let raiz: string
 let srv: Server
@@ -72,5 +73,20 @@ describe('galería', () => {
     expect((await pedir('POST', '/voto', { body: { id, voto: 'otro' }, headers })).status).toBe(400)
     await pedir('POST', '/voto', { body: { id, voto: null }, headers })
     expect(JSON.parse(readFileSync(join(raiz, 'votos.json'), 'utf8'))).toEqual({})
+  })
+  it('el código de una app no ve la carpeta personal ni otras apps, y escribe solo en la suya', () => {
+    const dir = mkdtempSync('/dev/shm/galeria-test-')
+    try {
+      const js = `const fs=require('fs');const ve=(d)=>{try{return fs.readdirSync(d)}catch{return null}};fs.writeFileSync('ok','1');console.log(JSON.stringify({casa:ve(${JSON.stringify(process.env.HOME)}),repo:fs.existsSync(${JSON.stringify(join(__dirname, '..', 'package.json'))}),c:fs.existsSync('/mnt/c'),shm:ve('/dev/shm')}))`
+      const r = spawnSync(...encerrado(dir, 'node', ['-e', js]), { encoding: 'utf8' })
+      expect(r.stderr).toBe('')
+      const v = JSON.parse(r.stdout)
+      expect((v.casa ?? []).filter((f: string) => f !== '.nvm')).toEqual([])
+      expect(v).toMatchObject({ repo: false, c: false })
+      expect(v.shm.sort()).toEqual([dir.split('/').pop(), 'npm-cache'].sort())
+      expect(readFileSync(join(dir, 'ok'), 'utf8')).toBe('1')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 })
