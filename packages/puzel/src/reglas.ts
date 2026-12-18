@@ -1,0 +1,152 @@
+/**
+ * Reglas de calidad de apps completas (data/reglas/reglas.json, sacadas de apps grandes de código abierto): cuáles le
+ * tocan a cada app según el pedido y el proyecto, y el ciclo «lista corta → construir → comprobar → corregir de a 4».
+ * Las de cada pieza suelta (idempotencia de efectos, accesibilidad…) están en rules.ts.
+ */
+import { existsSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { TGH_ROOT } from './paths'
+import { readEstado, updateEstado, type EstadoRegla } from './estado'
+import { fold } from './lexicon'
+import type { Resultado, Sonda } from './comprobar/arnes'
+import { GUIAS } from './comprobar/guias'
+import { huella } from './comprobar/codigo'
+
+export interface Regla {
+  n: number
+  grupo: string
+  cuando: string[]
+  regla: string
+  prueba: string
+  ejemplos: { repo: string; url: string }[]
+}
+let cache: Regla[] | undefined
+export const REGLAS_PATH = join(TGH_ROOT, 'data', 'reglas', 'reglas.json')
+export const reglas = (): Regla[] => (cache ??= JSON.parse(readFileSync(REGLAS_PATH, 'utf8')) as Regla[])
+
+/** Tipo de app y rasgos que se reconocen en el pedido. */
+export const TIPOS = ['tienda', 'aprendizaje', 'reservas', 'chat', 'suscripciones', 'contabilidad', 'salud', 'archivos', 'contenido', 'ia', 'celular'] as const
+const RASGOS: [string, RegExp][] = [
+  ['tienda', /\b(tienda|ecommerce|e-commerce|carrito|catalogo de productos|vender productos|shop|store)\b/],
+  ['aprendizaje', /\b(aprend\w+|cursos?|lecciones|tarjetas de estudio|flashcards|duolingo|quiz|examenes)\b/],
+  ['reservas', /\b(reservas?|reservar|citas?|agendar|agenda de horas|entradas para|booking)\b/],
+  ['chat', /\b(chat|mensajeria|mensajes entre|red social|comunidad|foro)\b/],
+  ['suscripciones', /\b(suscripcion(es)?|saas|planes mensuales|por equipo|multiempresa)\b/],
+  ['contabilidad', /\b(contabilidad|contable|asientos|libro mayor|facturacion|billetera)\b/],
+  ['salud', /(?<!\/)\b(salud|pacientes?|fichas? medicas?|clinica|medico)\b/],
+  ['archivos', /\b(subir archivos|archivos compartidos|galeria de fotos|fotos|drive|almacenamiento de archivos)\b/],
+  ['contenido', /\b(blog|noticias|revista|articulos|publicaciones|cms)\b/],
+  ['ia', /\b(inteligencia artificial|asistente (de|con) ia|\bia\b|chatbot|gpt|llm)\b/],
+  ['celular', /\b(app movil|celular|android|iphone|ios|expo|react native)\b/],
+  ['login', /\b(login|cuentas?|iniciar sesion|registro|registrarse|usuarios|api\/cuentas)\b/],
+  ['pagos', /\b(pagos?|pagar|cobr\w+|checkout|pasarela|stripe|webpay|mercado ?pago|suscripcion(es)?)\b/],
+  ['correo', /\b(correos?|email|e-mail)\b/],
+]
+const SIN_SERVIDOR = /\b(sin|no hace falta|no necesita|no hay) (un )?(backend|servidor|base de datos)\b/
+/** ¿El pedido necesita servidor y base de datos? (y no dice lo contrario) */
+export function pideServidor(pedido: string): boolean {
+  const t = fold(pedido)
+  if (SIN_SERVIDOR.test(t)) return false
+  return /\b(servidor|backend|base de datos|sqlite|postgres|api rest)\b|\/api\//.test(t)
+}
+export function rasgosDe(pedido: string): Set<string> {
+  const t = fold(pedido)
+  const r = new Set(RASGOS.filter(([, re]) => re.test(t)).map(([k]) => k))
+  if (pideServidor(pedido)) r.add('servidor')
+  if (!r.has('celular')) r.add('web')
+  return r
+}
+export const tipoDe = (rasgos: Set<string>): string | null => TIPOS.find((t) => rasgos.has(t)) ?? null
+export const aplicables = (rasgos: Set<string>): Regla[] => reglas().filter((r) => r.cuando.some((k) => rasgos.has(k)))
+
+/** Comprobaciones automáticas que existen para un tipo de app. */
+export async function sondasDe(tipo: string | null): Promise<Record<number, Sonda>> {
+  const { SONDAS } = await import('./comprobar/indice')
+  return SONDAS[tipo ?? ''] ?? {}
+}
+
+const linea = (r: Regla) => `${r.n}. ${GUIAS[r.n] ?? `${r.regla}.`}`
+const LOTE = 4
+
+/** Lista corta antes de construir: solo lo que el modelo tiene que hacer; lo que ya trae la base va en una línea. */
+export async function listaReglas(pedido: string, conBase: boolean): Promise<string> {
+  const rasgos = rasgosDe(pedido)
+  const toca = aplicables(rasgos)
+  const sondas = await sondasDe(tipoDe(rasgos))
+  const probadas = toca.filter((r) => sondas[r.n])
+  const propias = probadas.filter((r) => GUIAS[r.n])
+  const deBase = conBase ? probadas.filter((r) => !GUIAS[r.n]) : []
+  const otras = toca.filter((r) => !sondas[r.n])
+  return [
+    `Reglas de calidad para esta app (${probadas.length} se comprueban solas). Tenlas en cuenta desde el diseño de las tablas:`,
+    ...propias.map(linea),
+    ...(conBase ? (deBase.length ? [`Ya resueltas en servidor/base, no las rehagas: ${deBase.map((r) => `${r.n} ${r.regla.toLowerCase()}`).join('; ')}.`] : []) : probadas.filter((r) => !GUIAS[r.n]).map(linea)),
+    ...(otras.length ? [`Otras ${otras.length} aplican y por ahora se revisan a mano (puzel reglas --todas).`] : []),
+    'Cuando la app compile y arranque, llama puzel_reglas con comprobar: true: la prueba de verdad y te devuelve solo lo que falla, de a 4.',
+  ].join('\n')
+}
+
+export interface Comprobacion {
+  resultados: Resultado[]
+  rasgos: string[]
+  tipo: string | null
+}
+/** Levanta la app y corre las comprobaciones que le tocan. Guarda el avance en .puzel/estado.json. */
+export async function comprobar(dirIn: string, pedido?: string, solo?: number[]): Promise<Comprobacion> {
+  const dir = resolve(dirIn)
+  if (!existsSync(join(dir, 'package.json'))) throw new Error(`No hay una app en ${dir} (falta package.json).`)
+  const texto = pedido ?? readEstado(dir)?.pedidos.join('\n') ?? ''
+  const rasgos = rasgosDe(texto)
+  const tipo = tipoDe(rasgos)
+  const sondas = await sondasDe(tipo)
+  const lista = aplicables(rasgos).filter((r) => sondas[r.n] && (!solo?.length || solo.includes(r.n)))
+  const { correrSondas } = await import('./comprobar/arnes')
+  let rutas: Record<string, string> = {}
+  try {
+    rutas = (JSON.parse(readFileSync(join(dir, '.puzel', 'contrato.json'), 'utf8')) as { rutas?: Record<string, string> }).rutas ?? {}
+  } catch {}
+  const resultados = await correrSondas(lista.map((r) => [r.n, sondas[r.n]!]), dir, { rutas, aLaVez: 5 })
+  const version = huella(dir)
+  updateEstado(dir, (e) => {
+    const antes = e.reglas ?? {}
+    e.reglas = { ...antes, ...Object.fromEntries(resultados.map((r): [number, EstadoRegla] => [r.regla, { estado: r.estado, detalle: r.detalle, version, cumplio: r.estado === 'cumple' || !!antes[r.regla]?.cumplio }])) }
+  })
+  return { resultados, rasgos: [...rasgos], tipo }
+}
+
+export function formatComprobacion(c: Comprobacion, antes: Record<number, EstadoRegla> = {}, o: { todas?: boolean } = {}): string {
+  const total = c.resultados.length
+  if (!total) return `No tengo comprobaciones automáticas para esta app todavía (rasgos: ${c.rasgos.join(', ') || 'ninguno'}).`
+  const bien = c.resultados.filter((r) => r.estado === 'cumple')
+  const mal = c.resultados.filter((r) => r.estado !== 'cumple')
+  if (!mal.length) return `Cumple las ${total} reglas que se comprueban solas. Listo.`
+  const por = new Map(reglas().map((r) => [r.n, r]))
+  // si casi todo está sin comprobar, la causa suele ser una sola (no arranca, falta una ruta): se dice una vez
+  const causas = new Map<string, number[]>()
+  for (const r of mal.filter((x) => x.estado === 'no_comprobada')) causas.set(r.detalle, [...(causas.get(r.detalle) ?? []), r.regla])
+  const comun = [...causas].sort((a, b) => b[1].length - a[1].length)[0]
+  const out = [`${bien.length} de ${total} reglas cumplen.`]
+  if (comun && comun[1].length >= 3) out.push(`Primero arregla esto: impide comprobar ${comun[1].length} reglas.\n  ${comun[0]}`)
+  const resto = mal.filter((r) => !(comun && comun[1].length >= 3 && comun[1].includes(r.regla)))
+  // primero lo que antes cumplía y se rompió, luego las fallas, al final lo que no se pudo comprobar
+  const peso = (r: Resultado) => (antes[r.regla]?.cumplio ? 0 : r.estado === 'falta' ? 1 : 2)
+  resto.sort((a, b) => peso(a) - peso(b) || a.regla - b.regla)
+  const ver = o.todas ? resto : resto.slice(0, LOTE)
+  for (const r of ver) {
+    const g = por.get(r.regla)!
+    out.push(`✖ ${r.regla}. ${g.regla}${antes[r.regla]?.cumplio ? ' (antes cumplía: se rompió)' : ''}\n  Pasó: ${r.detalle}\n  Debe: ${GUIAS[r.regla] ?? g.prueba}`)
+  }
+  if (resto.length > ver.length) out.push(`Quedan ${resto.length - ver.length} más: corrige estas y vuelve a comprobar.`)
+  else out.push('Corrige y vuelve a comprobar.')
+  return out.join('\n')
+}
+
+/** Todas las reglas que le tocan, con su estado y un ejemplo real (para `puzel reglas --todas`). */
+export async function tablaReglas(pedido: string, estado: Record<number, EstadoRegla> = {}): Promise<string> {
+  const rasgos = rasgosDe(pedido)
+  const sondas = await sondasDe(tipoDe(rasgos))
+  const marca = { cumple: '✔', falta: '✖', no_comprobada: '?' } as const
+  return aplicables(rasgos)
+    .map((r) => `${estado[r.n] ? marca[estado[r.n]!.estado] : sondas[r.n] ? '·' : 'a mano'} ${r.n}. ${r.regla}${r.ejemplos[0] ? ` — ${r.ejemplos[0].repo}: ${r.ejemplos[0].url}` : ''}`)
+    .join('\n')
+}

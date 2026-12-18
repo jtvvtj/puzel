@@ -45,6 +45,7 @@ export interface Par {
   con?: Lado
 }
 
+const ENCIERRO = join(import.meta.dirname, '..', '..', 'puzel', 'comprobar', 'encierro.sh')
 const TITULOS = new Map(TASKS.map((t) => [t.id, t]))
 /** tareas sin pantalla propia que mirar: se muestra la respuesta final, sin botón de abrir */
 const SIN_PANTALLA = new Set(['expo', 'credito', 'faltantes', 'publicar'])
@@ -150,7 +151,7 @@ export const entorno = () => ({ PATH: `${join(NODO, 'bin')}:/usr/local/bin:/usr/
 export function encerrado(dir: string, cmd: string, args: string[], o: { red?: boolean } = {}): [string, string[]] {
   // con red solo instala (sin scripts: no corre código de la app) y ahí sí usa la caché; compilar va sin red ni caché
   if (o.red) mkdirSync(CACHE, { recursive: true })
-  return ['unshare', ['-Urmpi', ...(o.red ? [] : ['-n']), '--fork', '--kill-child', '--mount-proc', join(import.meta.dirname, 'encierro.sh'), dir, NODO, o.red ? CACHE : '-', String(process.getuid!()), String(process.getgid!()), cmd, ...args]]
+  return ['unshare', ['-Urmpi', ...(o.red ? [] : ['-n']), '--fork', '--kill-child', '--mount-proc', ENCIERRO, dir, NODO, o.red ? CACHE : '-', String(process.getuid!()), String(process.getgid!()), cmd, ...args]]
 }
 
 /** solo pedidos a este computador por su nombre (otro dominio que apunte a 127.0.0.1 no entra) */

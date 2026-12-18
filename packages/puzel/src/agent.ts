@@ -19,7 +19,8 @@ export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya he
 8. No borres las cabeceras «Origen:» ni CREDITS.md (licencias de las piezas).
 9. Solo si piden revisar o arreglar un proyecto que ya existe (no compila, faltan componentes, problemas de calidad): puzel_analizar primero (una llamada) y corrige también cada problema que marque (trae el cómo). Para agregar algo nuevo no hace falta. Si la app se armó con Puzel y preguntan qué falta de lo pedido, puzel_mapa.
 10. Si preguntan dónde o cómo publicar la app, cuánto cuesta o cómo conectar su infra, puzel_infra (no inventes precios ni direcciones de MCP). Si además piden pasos para activar servicios, puzel_infra con guia: true (los deja escritos en .puzel/activar/).
-11. Si piden partir de un proyecto que ya existe (código abierto, una plantilla): UNA puzel_base, clona la elegida dentro de la carpeta del proyecto (no en otra parte) y adáptala. No llames puzel_plan con add: crearía otro proyecto encima.`
+11. Si piden partir de un proyecto que ya existe (código abierto, una plantilla): UNA puzel_base, clona la elegida dentro de la carpeta del proyecto (no en otra parte) y adáptala. No llames puzel_plan con add: crearía otro proyecto encima.
+12. App con servidor (cuentas, base de datos, pagos, /api): puzel_plan con add: true también deja servidor/ con lo genérico resuelto y la lista de reglas de calidad que le tocan. Escribe las tablas y todas las rutas en servidor/rutas.ts de una vez, luego las páginas. Cuando compile (npm run build), llama puzel_reglas con comprobar: true: levanta la app, la prueba como varias personas a la vez y devuelve lo que falla de a 4. Corrige y repite hasta que cumpla todas. No escribas tú pruebas para eso ni termines con reglas en falta sin decirlo.`
 
 export const TOOL_DOCS = {
   scan: 'Huella del proyecto (framework, Tailwind, alias @/, dependencias, rutas). No lee código.',
@@ -31,13 +32,14 @@ export const TOOL_DOCS = {
   infra: 'Dónde publicar la app: 3 opciones según la infra de apps parecidas del catálogo, con los servicios que el proyecto usa, precio (administrada o en un VPS, 3 escalas), trampas conocidas y los servidores MCP de cada pieza (con mcp: el agente, cómo conectarlos). Con guia: escribe en .puzel/activar/ los pasos para activar lo que no tiene MCP.',
   add: 'Encaja piezas por id (todas juntas): copia sus archivos sin pisar nada, instala dependencias, importa el CSS y compila. Devuelve el uso de cada una.',
   fit: 'Corre el typecheck y arregla con reglas fijas (0 tokens) lo típico (alias @/, paquetes faltantes). Devuelve solo los errores que quedan.',
+  reglas: 'Reglas de calidad de la app (pagos sin duplicar, stock, permisos, datos…), sacadas de apps grandes. Sin comprobar: la lista corta de las que le tocan. Con comprobar: true levanta la app con datos de prueba y servicios simulados, la ataca y devuelve solo lo que falla, de a 4, con lo que pasó y lo que se espera. Repetir hasta que cumpla.',
   base: 'Apps/plantillas del catálogo de tgh que ya resuelven buena parte del pedido, con su comando de clonado.',
 }
 
 /** Archivos de agente para cada cliente. `mcpCommand` = cómo lanzar el servidor MCP de Puzel. */
 export function agentFiles(mcpCommand: string[]): Record<string, string> {
   const [cmd, ...args] = mcpCommand
-  const tools = ['puzel_scan', 'puzel_plan', 'puzel_find', 'puzel_show', 'puzel_add', 'puzel_fit', 'puzel_base', 'puzel_infra', 'puzel_analizar', 'puzel_mapa']
+  const tools = ['puzel_scan', 'puzel_plan', 'puzel_find', 'puzel_show', 'puzel_add', 'puzel_fit', 'puzel_base', 'puzel_infra', 'puzel_analizar', 'puzel_mapa', 'puzel_reglas']
   return {
     '.mcp.json': JSON.stringify({ mcpServers: { puzel: { command: cmd, args } } }, null, 2) + '\n',
     '.claude/agents/puzel.md': `---\nname: puzel\ndescription: ${AGENT_DESCRIPTION}\ntools: Read, Write, Edit, Bash, Glob, Grep, ${tools.map((t) => `mcp__puzel__${t}`).join(', ')}\n---\n\n${AGENT_INSTRUCTIONS}\n`,

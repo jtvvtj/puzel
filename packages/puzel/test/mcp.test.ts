@@ -15,10 +15,10 @@ describe('servidor MCP', () => {
     const client = new Client({ name: 'test', version: '0' })
     await Promise.all([server.connect(a), client.connect(b)])
     const tools = (await client.listTools()).tools.map((t) => t.name).sort()
-    expect(tools).toEqual(['puzel_add', 'puzel_analizar', 'puzel_base', 'puzel_find', 'puzel_fit', 'puzel_infra', 'puzel_mapa', 'puzel_plan', 'puzel_scan', 'puzel_show'])
+    expect(tools).toEqual(['puzel_add', 'puzel_analizar', 'puzel_base', 'puzel_find', 'puzel_fit', 'puzel_infra', 'puzel_mapa', 'puzel_plan', 'puzel_reglas', 'puzel_scan', 'puzel_show'])
     // las de uso diario se cargan desde el inicio (sin un turno de búsqueda de herramientas); las demás, no
     const always = (await client.listTools()).tools.filter((t) => t._meta?.['anthropic/alwaysLoad'] === true).map((t) => t.name).sort()
-    expect(always).toEqual(['puzel_add', 'puzel_find', 'puzel_plan', 'puzel_show'])
+    expect(always).toEqual(['puzel_add', 'puzel_find', 'puzel_plan', 'puzel_reglas', 'puzel_show'])
     const plan = await client.callTool({ name: 'puzel_plan', arguments: { request: 'landing con precios y testimonios' } })
     const txt = (plan.content as { text: string }[])[0]!.text
     expect(txt).toContain('Precios')

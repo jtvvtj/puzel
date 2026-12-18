@@ -121,6 +121,20 @@ export function createPuzelServer(pz: Puzel, opts: { root?: string } = {}): McpS
     async ({ dir, compilar }) => text(pz.analyzeText(dirOf(dir), { typecheck: compilar ? (await import('./fit')).runTypecheck : undefined })),
   )
   server.registerTool(
+    'puzel_reglas',
+    {
+      title: 'Reglas de calidad',
+      description: TOOL_DOCS.reglas,
+      ...ALWAYS,
+      inputSchema: {
+        dir: dirArg,
+        comprobar: z.boolean().optional().describe('Prueba la app de verdad (tiene que compilar y arrancar con npm start) y devuelve lo que falla'),
+        request: z.string().optional().describe('Qué hace la app; solo si no se creó con puzel_plan'),
+      },
+    },
+    async ({ dir, comprobar, request }) => text(await pz.reglasText(dirOf(dir), { comprobar, request })),
+  )
+  server.registerTool(
     'puzel_base',
     { title: 'Bases para partir', description: TOOL_DOCS.base, inputSchema: { request: z.string(), dir: dirArg, limit: z.number().int().min(1).max(8).optional() } },
     async ({ request, dir, limit }) => text(pz.baseText(request, dirOf(dir), limit)),
