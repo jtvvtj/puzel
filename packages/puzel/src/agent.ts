@@ -43,7 +43,7 @@ export function agentFiles(mcpCommand: string[]): Record<string, string> {
   return {
     '.mcp.json': JSON.stringify({ mcpServers: { puzel: { command: cmd, args } } }, null, 2) + '\n',
     '.claude/agents/puzel.md': `---\nname: puzel\ndescription: ${AGENT_DESCRIPTION}\ntools: Read, Write, Edit, Bash, Glob, Grep, ${tools.map((t) => `mcp__puzel__${t}`).join(', ')}\n---\n\n${AGENT_INSTRUCTIONS}\n`,
-    'opencode.json': JSON.stringify({ $schema: 'https://opencode.ai/config.json', mcp: { puzel: { type: 'local', command: mcpCommand, enabled: true } } }, null, 2) + '\n',
+    'opencode.json': JSON.stringify({ $schema: 'https://opencode.ai/config.json', mcp: { puzel: { type: 'local', command: mcpCommand, enabled: true, timeout: 600_000 } } }, null, 2) + '\n',
     '.opencode/agent/puzel.md': `---\ndescription: ${AGENT_DESCRIPTION}\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`,
     'AGENTS.puzel.md': `# Puzel\n\nEste proyecto usa Puzel (servidor MCP «puzel») para armar la interfaz con piezas de la biblioteca de tgh.\n\n${AGENT_INSTRUCTIONS}\n`,
     'puzel-chatgpt.txt': `Instrucciones para un GPT o proyecto de ChatGPT con el conector MCP de Puzel (modo HTTP: puzel mcp --http):\n\n${AGENT_INSTRUCTIONS}\n`,

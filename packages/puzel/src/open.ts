@@ -99,7 +99,7 @@ export function prepareProject(dir: string, agent: AgentName, mcpCommand: string
   } else if (agent === 'opencode') {
     write(
       'opencode.json',
-      mergeJson(join(dir, 'opencode.json'), (c) => ({ $schema: 'https://opencode.ai/config.json', ...c, mcp: { ...((c.mcp as object) ?? {}), puzel: { type: 'local', command: mcpCommand, enabled: true } } })),
+      mergeJson(join(dir, 'opencode.json'), (c) => ({ $schema: 'https://opencode.ai/config.json', ...c, mcp: { ...((c.mcp as object) ?? {}), puzel: { type: 'local', command: mcpCommand, enabled: true, timeout: 600_000 } } })),
     )
     writeIfMissing('.opencode/agent/puzel.md')
   } else {

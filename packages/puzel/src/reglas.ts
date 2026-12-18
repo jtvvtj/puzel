@@ -99,13 +99,24 @@ export async function comprobar(dirIn: string, pedido?: string, solo?: number[])
   const rasgos = rasgosDe(texto)
   const tipo = tipoDe(rasgos)
   const sondas = await sondasDe(tipo)
-  const lista = aplicables(rasgos).filter((r) => sondas[r.n] && (!solo?.length || solo.includes(r.n)))
+  const todas = aplicables(rasgos).filter((r) => sondas[r.n] && (!solo?.length || solo.includes(r.n)))
+  // desde la segunda vez, lo que trae la base y ya cumplía se vuelve a probar solo al final (cuando lo demás está bien)
+  const antes = readEstado(dir)?.reglas ?? {}
+  const yaBien = (r: Regla) => !GUIAS[r.n] && antes[r.n]?.estado === 'cumple'
+  const lista = solo?.length ? todas : todas.filter((r) => !yaBien(r))
   const { correrSondas } = await import('./comprobar/arnes')
   let rutas: Record<string, string> = {}
   try {
     rutas = (JSON.parse(readFileSync(join(dir, '.puzel', 'contrato.json'), 'utf8')) as { rutas?: Record<string, string> }).rutas ?? {}
   } catch {}
-  const resultados = await correrSondas(lista.map((r) => [r.n, sondas[r.n]!]), dir, { rutas, aLaVez: 5 })
+  const correr = (l: Regla[]) => correrSondas(l.map((r) => [r.n, sondas[r.n]!]), dir, { rutas, aLaVez: 8 })
+  let resultados = await correr(lista)
+  const resto = todas.filter((r) => !lista.includes(r))
+  if (resto.length) {
+    if (resultados.every((r) => r.estado === 'cumple')) resultados = [...resultados, ...(await correr(resto))]
+    else resultados = [...resultados, ...resto.map((r) => ({ regla: r.n, estado: 'cumple' as const, detalle: '', ms: 0 }))]
+  }
+  resultados.sort((a, b) => a.regla - b.regla)
   const version = huella(dir)
   updateEstado(dir, (e) => {
     const antes = e.reglas ?? {}

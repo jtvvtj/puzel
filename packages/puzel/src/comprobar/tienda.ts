@@ -5,6 +5,8 @@ import { codigoDe } from './codigo'
 
 export const DIRECCION = { nombre: 'Ana Soto', calle: 'Los Aromos 123', comuna: 'Ñuñoa', region: 'Metropolitana' }
 const bien = (r: Respuesta) => r.s >= 200 && r.s < 300
+/** Algunas apps envuelven el pedido en { pedido: … }: vale igual. */
+const abrir = (r: Respuesta): Respuesta => (r.j && typeof r.j.pedido === 'object' && r.j.pedido ? { ...r, j: r.j.pedido } : r)
 const ve = (r: Respuesta) => `${r.s} ${r.t.slice(0, 140)}`
 
 async function producto(admin: Cliente, d: Partial<{ nombre: string; precio: number; stock: number; categoria: string }> = {}): Promise<string | number> {
@@ -24,7 +26,8 @@ async function alCarrito(c: Cliente, productoId: string | number, cantidad = 1) 
   const r = await c.post('/api/carrito/items', { productoId, cantidad })
   previo(bien(r), `agregar al carrito responde ${ve(r)}`)
 }
-const pedir = (c: Cliente, mas: Record<string, unknown> = {}, h?: Record<string, string>) => c.post('/api/pedidos', { direccion: DIRECCION, ...mas }, { h })
+const pedir = async (c: Cliente, mas: Record<string, unknown> = {}, h?: Record<string, string>) => abrir(await c.post('/api/pedidos', { direccion: DIRECCION, ...mas }, { h }))
+const verPedido = async (c: Cliente, id: unknown) => abrir(await c.get(`/api/pedidos/${id}`))
 async function pedido(c: Cliente, mas: Record<string, unknown> = {}): Promise<{ id: string; total: number; estado: string }> {
   const r = await pedir(c, mas)
   previo(bien(r) && r.j?.id != null, `crear un pedido normal responde ${ve(r)}`)
@@ -38,7 +41,7 @@ async function aviso(a: App, c: Cobro, tipo = 'pago.aprobado', o: { id?: string;
   return a.cliente().pedir('POST', '/api/pagos/aviso', undefined, { crudo, h: firma === null ? {} : { 'x-firma': firma } })
 }
 async function estadoDe(c: Cliente, id: unknown): Promise<string> {
-  const r = await c.get(`/api/pedidos/${id}`)
+  const r = await verPedido(c, id)
   previo(bien(r) && typeof r.j?.estado === 'string', `ver un pedido propio responde ${ve(r)}`)
   return r.j.estado
 }
@@ -96,6 +99,7 @@ export const TIENDA: Record<number, Sonda> = {
     const r = await pedir(c, { total: 1, subtotal: 1, envio: 0, monto: 1, items: [{ productoId: id, cantidad: 2, precio: 1 }] })
     if (!bien(r)) {
       exige(r.s >= 400 && r.s < 500, `un pedido con precios falsos responde ${r.s}`)
+      if (!((await c.get('/api/carrito')).j?.items ?? []).length) await alCarrito(c, id, 2)
       await pedido(c) // lo rechazó por los campos de más: el pedido normal tiene que funcionar
       exige(a.serv.cobros.at(-1)?.monto === undefined || a.serv.cobros.at(-1)!.monto >= 25_980, 'el precio que mandó el navegador quedó guardado en el carrito')
       return
@@ -213,9 +217,9 @@ export const TIENDA: Record<number, Sonda> = {
     const { a, admin, id } = await tienda(x, { precio: 5000 })
     const c = await a.cuenta()
     const p = await comprado(a, c, id)
-    const antes = (await c.get(`/api/pedidos/${p.id}`)).j
+    const antes = (await verPedido(c, p.id)).j
     previo(bien(await admin.patch(`/api/admin/productos/${id}`, { precio: 50_000, nombre: 'Otro nombre' })), 'cambiar el precio como administración falla')
-    const r = await c.get(`/api/pedidos/${p.id}`)
+    const r = await verPedido(c, p.id)
     exige(r.j?.total === antes.total, `al subir el precio del producto, un pedido ya pagado pasó de $${antes.total} a $${r.j?.total}`)
     exige(!r.t.includes('50000'), 'el detalle del pedido pagado muestra el precio nuevo del producto')
     exige(!r.t.includes('Otro nombre'), 'el detalle del pedido pagado cambia cuando se renombra el producto')
