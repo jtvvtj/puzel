@@ -1,4 +1,5 @@
 /** Todos los errores salen igual: { error: { codigo, mensaje, campos?, solicitud } }. Nada interno llega a la persona. */
+import { createHash } from 'node:crypto'
 import type { Context } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import { z } from 'zod'
@@ -47,4 +48,15 @@ export async function validar<T extends z.ZodType>(c: Context, forma: T): Promis
 export function pagina(c: Context, tope = 100) {
   const n = (k: string, def: number) => (Number.isFinite(Number(c.req.query(k) ?? def)) ? Math.trunc(Number(c.req.query(k) ?? def)) : def)
   return { limite: Math.min(Math.max(n('limite', 20), 1), tope), desde: Math.max(n('desde', 0), 0) }
+}
+/**
+ * Para lo que se lee mucho: `const igual = sinCambios(c, marca); if (igual) return igual`. La marca cambia cuando cambia
+ * el dato (p. ej. `${id}:${version}`): si el navegador ya lo tiene, no se manda de nuevo; si cambió, llega al instante.
+ */
+export function sinCambios(c: Context, marca: string, publico = false): Response | null {
+  const etag = createHash('sha256').update(marca).digest('hex').slice(0, 20)
+  c.header('ETag', `"${etag}"`)
+  c.header('Cache-Control', publico ? 'public, no-cache' : 'private, no-cache')
+  // al comprimir, la marca viaja como W/"…": se comparan sin eso
+  return (c.req.header('if-none-match') ?? '').includes(etag) ? c.body(null, 304) : null
 }

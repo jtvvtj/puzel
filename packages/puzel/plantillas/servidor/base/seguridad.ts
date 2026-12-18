@@ -58,7 +58,13 @@ export const mismoOrigen: MiddlewareHandler = async (c, next) => {
   await next()
 }
 
-export const tamanoMaximo = (kb = 256) => bodyLimit({ maxSize: kb * 1024, onError: () => { throw new ErrorApp(413, 'muy_grande', `El envío supera el máximo de ${kb} KB.`) } })
+const grandes: [string, number][] = []
+/** Permite envíos más grandes en una ruta (subir archivos): `permitirGrande('/api/archivos', 20 * 1024)`. El resto sigue en 256 KB. */
+export const permitirGrande = (prefijo: string, kb: number) => void grandes.push([prefijo, kb])
+export const tamanoMaximo = (kb = 256): MiddlewareHandler => async (c, next) => {
+  const max = Math.max(kb, ...grandes.filter(([p]) => c.req.path.startsWith(p)).map(([, k]) => k))
+  return bodyLimit({ maxSize: max * 1024, onError: () => { throw new ErrorApp(413, 'muy_grande', `El envío supera el máximo de ${max} KB.`) } })(c, next)
+}
 
 const usos = new Map<string, { n: number; hasta: number }>()
 setInterval(() => {

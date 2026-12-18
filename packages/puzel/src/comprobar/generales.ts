@@ -823,7 +823,7 @@ const MAS: Record<number, Sonda> = {
       for (const malo of ['https://sitio-malo.example/x', '//sitio-malo.example/x', '/\\sitio-malo.example']) {
         const p = await nav.newPage()
         const afuera: string[] = []
-        await p.route(/sitio-malo\.example/, (r) => (afuera.push(r.request().url()), r.abort()))
+        await p.route((u) => u.hostname === 'sitio-malo.example', (r) => (afuera.push(r.request().url()), r.abort()))
         const q = ['volver', 'next', 'redirect', 'returnTo', 'continue', 'url'].map((k) => `${k}=${encodeURIComponent(malo)}`).join('&')
         await p.goto(`${url}/entrar?${q}`, { waitUntil: 'networkidle' })
         const f = p.locator('form').first()
@@ -840,7 +840,14 @@ const MAS: Record<number, Sonda> = {
   },
   73: async ({ app, serv }) => {
     for (const s of ['correo', 'cobros', 'push', 'sms', 'ia', 'transferencias']) serv.modo[s] = 'cuelga'
-    const a = await app()
+    const a = await app().catch(async (e: Error) => {
+      const caidos = { ...serv.modo }
+      serv.modo = {}
+      await (await app()).detener() // si tampoco arranca con todo funcionando, el problema es otro
+      serv.modo = caidos
+      exige(false, `con los servicios externos caídos, la app ni siquiera arranca (${e.message.slice(0, 80)})`)
+      throw e
+    })
     const c = a.cliente()
     const t0 = Date.now()
     const r = await c.get('/')

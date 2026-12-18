@@ -4,6 +4,27 @@
  * futuro, y las esperas largas (tareas cada minuto, cada hora…) corren a los pocos milisegundos. Así se prueba que algo
  * vence, se libera o se limpia sin esperar el plazo de verdad.
  */
+/** Con PUZEL_CUENTA_SQL=<archivo> anota cuántas consultas lleva la app (para ver si pregunta de a una por fila). */
+if (process.env.PUZEL_CUENTA_SQL) {
+  const { renameSync, writeFileSync } = await import('node:fs')
+  const { StatementSync } = await import('node:sqlite')
+  let n = 0
+  const f = process.env.PUZEL_CUENTA_SQL
+  const anotar = () => {
+    writeFileSync(`${f}.tmp`, String(n))
+    renameSync(`${f}.tmp`, f)
+  }
+  anotar()
+  for (const m of ['all', 'get', 'iterate']) {
+    const real = StatementSync.prototype[m]
+    StatementSync.prototype[m] = function (...a) {
+      // lo que la app hace sola cada cierto rato (cola, tareas) no cuenta
+      if (!/base_(trabajos|tareas)/.test(this.sourceSQL ?? '')) n++
+      return real.apply(this, a)
+    }
+  }
+  setInterval(anotar, 40).unref()
+}
 const seg = Number(process.env.PUZEL_ADELANTO || 0)
 if (seg) {
   const Real = Date
