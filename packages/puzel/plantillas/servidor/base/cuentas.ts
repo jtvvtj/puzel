@@ -18,7 +18,7 @@ import { ip, usar } from './seguridad.ts'
 
 migrar(
   'base_cuentas',
-  `CREATE TABLE cuentas (id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, nombre TEXT NOT NULL, clave TEXT NOT NULL, rol TEXT NOT NULL DEFAULT 'persona',
+  `CREATE TABLE cuentas (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE COLLATE NOCASE, nombre TEXT NOT NULL, clave TEXT NOT NULL, rol TEXT NOT NULL DEFAULT 'persona',
      confirmada INTEGER NOT NULL DEFAULT 0, activa INTEGER NOT NULL DEFAULT 1, creada INTEGER NOT NULL);
    CREATE TABLE sesiones (token TEXT PRIMARY KEY, cuenta_id INTEGER NOT NULL REFERENCES cuentas(id) ON DELETE CASCADE, codigo TEXT, fallos INTEGER NOT NULL DEFAULT 0, clave_vista INTEGER NOT NULL, vence INTEGER NOT NULL);
    CREATE INDEX sesiones_cuenta ON sesiones (cuenta_id);
@@ -102,7 +102,8 @@ export const exigirAdmin = (c: Context) => exigirRol(c, 'admin')
 /** Para cambios delicados: pide la clave otra vez si pasaron más de 10 minutos desde que se escribió. */
 export async function exigirClave(c: Context, clave?: string) {
   const s = sesion(c)
-  if (!s) throw new ErrorApp(401, 'sin_sesion', 'Inicia sesión para continuar.')
+  // con el segundo paso pendiente todavía no hay sesión: solo sirve para /codigo
+  if (!s || s.codigo) throw new ErrorApp(401, 'sin_sesion', 'Inicia sesión para continuar.')
   if (clave !== undefined) {
     usar(`clave:${s.id}`, 10, 900)
     const u = uno<Cuenta>('SELECT * FROM cuentas WHERE id = ?', s.id)!
@@ -167,16 +168,19 @@ cuentas.post('/entrar', async (c) => {
   const d = await validar(c, z.strictObject({ email: Email, clave: z.string().max(200) }))
   usar(`entrar:${ip(c)}`, 200, 600)
   const quien = `${d.email}|${ip(c)}`
-  const f = uno<{ fallos: number; hasta: number }>('SELECT fallos, hasta FROM intentos WHERE quien = ?', quien)
-  if (f && f.hasta > Date.now()) throw new ErrorApp(429, 'demasiados_intentos', 'Demasiados intentos seguidos. Espera un momento.', { espera: String(Math.ceil((f.hasta - Date.now()) / 1000)) })
+  // el intento se anota antes de revisar la clave (que demora): así cuentan también los que llegan a la vez
+  const f = transaccion(() => {
+    const antes = uno<{ fallos: number; hasta: number }>('SELECT fallos, hasta FROM intentos WHERE quien = ?', quien)
+    if (antes && antes.hasta > Date.now()) return antes
+    const n = (antes?.fallos ?? 0) + 1
+    correr('INSERT INTO intentos VALUES (?, ?, ?) ON CONFLICT (quien) DO UPDATE SET fallos = excluded.fallos, hasta = excluded.hasta', quien, n, n < 5 ? 0 : Date.now() + Math.min(2 ** (n - 5) * 5000, 3_600_000))
+    return null
+  })
+  if (f) throw new ErrorApp(429, 'demasiados_intentos', 'Demasiados intentos seguidos. Espera un momento.', { espera: String(Math.ceil((f.hasta - Date.now()) / 1000)) })
   const u = uno<Cuenta>('SELECT * FROM cuentas WHERE email = ?', d.email)
   // se calcula igual aunque la cuenta no exista: el tiempo de respuesta no delata nada
   const ok = await claveCorrecta(d.clave, u?.clave ?? NINGUNA)
-  if (!u || !ok || !u.activa) {
-    const n = (f?.fallos ?? 0) + 1
-    correr('INSERT INTO intentos VALUES (?, ?, ?) ON CONFLICT (quien) DO UPDATE SET fallos = excluded.fallos, hasta = excluded.hasta', quien, n, n < 5 ? 0 : Date.now() + Math.min(2 ** (n - 5) * 5000, 3_600_000))
-    throw new ErrorApp(401, 'datos_incorrectos', 'El correo o la clave no son correctos.')
-  }
+  if (!u || !ok || !u.activa) throw new ErrorApp(401, 'datos_incorrectos', 'El correo o la clave no son correctos.')
   correr('DELETE FROM intentos WHERE quien = ?', quien)
   if (!u.confirmada) throw new ErrorApp(403, 'sin_confirmar', 'Primero confirma tu correo: te enviamos un enlace.')
   if (u.rol === 'admin') {
@@ -192,6 +196,7 @@ cuentas.post('/codigo', async (c) => {
   const { codigo } = await validar(c, z.strictObject({ codigo: z.string().regex(/^\d{6}$/, 'Son 6 números.') }))
   const s = sesion(c)
   if (!s?.codigo) throw new ErrorApp(401, 'sin_sesion', 'Inicia sesión de nuevo.')
+  usar(`codigo:${s.id}`, 10, 3600) // por cuenta, no por sesión: abrir otra sesión no da más intentos
   if (s.codigo !== sha(codigo)) {
     if (!correr('UPDATE sesiones SET fallos = fallos + 1 WHERE token = ? AND fallos < 4', s.token).cambios) correr('DELETE FROM sesiones WHERE token = ?', s.token)
     throw new ErrorApp(401, 'codigo_incorrecto', 'El código no es correcto.')
