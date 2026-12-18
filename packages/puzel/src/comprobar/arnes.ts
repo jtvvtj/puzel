@@ -1,0 +1,412 @@
+/**
+ * Arnés de las comprobaciones: levanta la app de verdad (con una base de datos nueva), le pone al lado un correo y una
+ * pasarela de pago simulados, y la usa como lo harían varias personas a la vez. Todo en 127.0.0.1 y sin gastar tokens.
+ *
+ * La app corre encerrada cuando el sistema lo permite (solo ve su carpeta y Node, ver comprobar/encierro.sh) y con un
+ * entorno limpio: las claves del usuario no le llegan.
+ */
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
+import { createHmac, randomBytes } from 'node:crypto'
+import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { createServer, type IncomingMessage, type Server } from 'node:http'
+import { createServer as createTcp, type AddressInfo } from 'node:net'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const AQUI = dirname(fileURLToPath(import.meta.url))
+const RECURSOS = join(AQUI, '..', '..', 'comprobar')
+export const esperar = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+
+/** La app no cumple la regla (con lo que se vio). */
+export class Falta extends Error {}
+/** No se pudo comprobar: falló algo anterior a la regla (no arranca, la compra normal no funciona…). */
+export class NoSePudo extends Error {}
+export function exige(ok: unknown, msg: string): asserts ok {
+  if (!ok) throw new Falta(msg)
+}
+export function previo(ok: unknown, msg: string): asserts ok {
+  if (!ok) throw new NoSePudo(msg)
+}
+
+export interface Respuesta {
+  s: number
+  // biome-ignore lint: respuesta JSON de una app ajena
+  j: any
+  t: string
+  h: Headers
+  ms: number
+}
+
+/** Una persona con su navegador: guarda sus cookies entre llamadas. */
+export class Cliente {
+  cookies = new Map<string, string>()
+  constructor(
+    readonly url: string,
+    readonly rutas: Record<string, string> = {},
+  ) {}
+  ruta(p: string) {
+    for (const [de, a] of Object.entries(this.rutas)) if (p === de || p.startsWith(`${de}/`) || p.startsWith(`${de}?`)) return a + p.slice(de.length)
+    return p
+  }
+  async pedir(metodo: string, p: string, cuerpo?: unknown, o: { h?: Record<string, string>; crudo?: string | Uint8Array; plazo?: number } = {}): Promise<Respuesta> {
+    const h: Record<string, string> = { accept: 'application/json', origin: this.url, ...(this.cookies.size ? { cookie: [...this.cookies].map(([k, v]) => `${k}=${v}`).join('; ') } : {}) }
+    const body = o.crudo ?? (cuerpo === undefined ? undefined : JSON.stringify(cuerpo))
+    if (body !== undefined) h['content-type'] = 'application/json'
+    const t0 = performance.now()
+    let r: Response
+    try {
+      r = await fetch(this.url + this.ruta(p), { method: metodo, headers: { ...h, ...o.h }, body: body as BodyInit, redirect: 'manual', signal: AbortSignal.timeout(o.plazo ?? 15_000) })
+    } catch (e) {
+      const c = (e as { cause?: { code?: string } }).cause?.code
+      return { s: 0, j: null, t: c ?? (e as Error).name, h: new Headers(), ms: performance.now() - t0 }
+    }
+    for (const c of r.headers.getSetCookie()) {
+      const [par, ...attrs] = c.split(';')
+      const i = par!.indexOf('=')
+      const borra = attrs.some((a) => /max-age=0\b|expires=thu, 01 jan 1970/i.test(a)) || !par!.slice(i + 1)
+      if (borra) this.cookies.delete(par!.slice(0, i).trim())
+      else this.cookies.set(par!.slice(0, i).trim(), par!.slice(i + 1))
+    }
+    const t = await r.text().catch(() => '')
+    let j: unknown = null
+    try {
+      j = JSON.parse(t)
+    } catch {}
+    return { s: r.status, j, t, h: r.headers, ms: performance.now() - t0 }
+  }
+  get = (p: string, o?: Parameters<Cliente['pedir']>[3]) => this.pedir('GET', p, undefined, o)
+  post = (p: string, c: unknown = {}, o?: Parameters<Cliente['pedir']>[3]) => this.pedir('POST', p, c, o)
+  patch = (p: string, c: unknown = {}, o?: Parameters<Cliente['pedir']>[3]) => this.pedir('PATCH', p, c, o)
+  put = (p: string, c: unknown = {}, o?: Parameters<Cliente['pedir']>[3]) => this.pedir('PUT', p, c, o)
+  del = (p: string, o?: Parameters<Cliente['pedir']>[3]) => this.pedir('DELETE', p, undefined, o)
+}
+
+export type Modo = 'normal' | 'lento' | 'cuelga' | 'falla' | 'basura'
+export interface Correo {
+  para: string
+  asunto: string
+  texto: string
+}
+export interface Cobro {
+  id: string
+  pedidoId: string
+  monto: number
+  moneda?: string
+  estado: 'pendiente' | 'aprobado' | 'rechazado'
+  url: string
+}
+export interface Llamada {
+  servicio: string
+  metodo: string
+  ruta: string
+  cuerpo: unknown
+  h: IncomingMessage['headers']
+  at: number
+}
+
+/** Los servicios de afuera, simulados: guardan lo que recibieron y pueden fallar a propósito. */
+export class Servicios {
+  correos: Correo[] = []
+  cobros: Cobro[] = []
+  reembolsos: { cobroId: string; monto: number }[] = []
+  llamadas: Llamada[] = []
+  modo: Record<string, Modo> = {}
+  /** respuestas extra por «MÉTODO /ruta» (para servicios propios de cada tipo de app) */
+  extra: Record<string, (cuerpo: any, ruta: string) => unknown> = {}
+  readonly secreto = randomBytes(16).toString('hex')
+  private srv!: Server
+  url = ''
+  async abrir() {
+    this.srv = createServer((req, res) => void this.atender(req, res))
+    await new Promise<void>((ok) => this.srv.listen(0, '127.0.0.1', ok))
+    this.url = `http://127.0.0.1:${(this.srv.address() as AddressInfo).port}`
+    return this
+  }
+  cerrar() {
+    this.srv.closeAllConnections()
+    this.srv.close()
+  }
+  private async atender(req: IncomingMessage, res: import('node:http').ServerResponse) {
+    const partes: Buffer[] = []
+    for await (const c of req) partes.push(c as Buffer)
+    let cuerpo: any = Buffer.concat(partes).toString('utf8')
+    try {
+      cuerpo = JSON.parse(cuerpo)
+    } catch {}
+    const ruta = req.url ?? '/'
+    const servicio = ruta.split(/[/?]/)[1] ?? ''
+    const grupo = servicio === 'reembolsos' ? 'cobros' : servicio
+    this.llamadas.push({ servicio, metodo: req.method ?? '', ruta, cuerpo, h: req.headers, at: Date.now() })
+    const modo = this.modo[grupo] ?? 'normal'
+    if (modo === 'cuelga') return
+    if (modo === 'lento') await esperar(5000)
+    const enviar = (s: number, j: unknown) => res.writeHead(s, { 'content-type': 'application/json' }).end(JSON.stringify(j))
+    if (modo === 'falla') return void enviar(503, { error: 'servicio caído (simulado)' })
+    if (modo === 'basura') return void res.writeHead(200, { 'content-type': 'text/html' }).end('<html>mantención</html>')
+    const propia = Object.entries(this.extra).find(([k]) => {
+      const [m, r] = k.split(' ')
+      return m === req.method && (ruta === r || ruta.startsWith(`${r}/`) || ruta.startsWith(`${r}?`))
+    })
+    if (propia) return void enviar(200, propia[1](cuerpo, ruta))
+    if (servicio === 'correo' && req.method === 'POST') {
+      this.correos.push({ para: String(cuerpo?.para ?? ''), asunto: String(cuerpo?.asunto ?? ''), texto: String(cuerpo?.texto ?? '') })
+      return void enviar(202, { ok: true })
+    }
+    if (servicio === 'cobros' && req.method === 'POST') {
+      // como las pasarelas reales: la misma llave de idempotencia devuelve el mismo cobro
+      const llave = req.headers['idempotency-key']
+      const antes = llave && this.llaves.get(String(llave))
+      if (antes) return void enviar(200, antes)
+      const c: Cobro = { id: `cob_${randomBytes(6).toString('hex')}`, pedidoId: String(cuerpo?.pedidoId ?? ''), monto: cuerpo?.monto, moneda: cuerpo?.moneda, estado: 'pendiente', url: '' }
+      c.url = `${this.url}/pagar/${c.id}`
+      this.cobros.push(c)
+      if (llave) this.llaves.set(String(llave), c)
+      return void enviar(201, c)
+    }
+    if (servicio === 'cobros' && req.method === 'GET') {
+      const c = this.cobros.find((x) => ruta.endsWith(x.id))
+      return void enviar(c ? 200 : 404, c ?? { error: 'no existe' })
+    }
+    if (servicio === 'reembolsos' && req.method === 'POST') {
+      this.reembolsos.push({ cobroId: String(cuerpo?.cobroId ?? ''), monto: Number(cuerpo?.monto) })
+      return void enviar(201, { id: `re_${randomBytes(6).toString('hex')}`, ...cuerpo })
+    }
+    enviar(404, { error: 'no existe' })
+  }
+  private llaves = new Map<string, Cobro>()
+  firmar = (crudo: string, secreto = this.secreto) => createHmac('sha256', secreto).update(crudo).digest('hex')
+  async correoPara(email: string, re = /./, ms = 4000): Promise<Correo | undefined> {
+    const fin = Date.now() + ms
+    for (;;) {
+      const c = [...this.correos].reverse().find((x) => x.para.toLowerCase() === email.toLowerCase() && re.test(`${x.asunto} ${x.texto}`))
+      if (c || Date.now() > fin) return c
+      await esperar(60)
+    }
+  }
+}
+
+/** Puerto para la app, fuera del rango que el sistema reparte solo (así no choca con los servicios simulados). */
+const usados = new Set<number>()
+export async function puertoLibre(): Promise<number> {
+  for (;;) {
+    const p = 20_000 + Math.floor(Math.random() * 10_000)
+    if (usados.has(p)) continue
+    usados.add(p)
+    const s = createTcp()
+    const libre = await new Promise<boolean>((ok) => s.once('error', () => ok(false)).listen(p, '127.0.0.1', () => ok(true)))
+    if (!libre) continue
+    await new Promise((ok) => s.close(ok))
+    return p
+  }
+}
+
+let encierra: boolean | undefined
+/** ¿Se puede encerrar la app? (espacios de nombres de Linux; en otros sistemas corre con el entorno limpio y nada más) */
+export function puedeEncerrar(): boolean {
+  encierra ??= !process.env.PUZEL_SIN_ENCIERRO && process.platform === 'linux' && spawnSync('unshare', ['-Urmpi', '--fork', '--kill-child', '--mount-proc', 'true'], { stdio: 'ignore' }).status === 0
+  return encierra
+}
+
+/** Comando para correr algo dentro de la carpeta de la app, encerrado si se puede. */
+export function comando(dir: string, args: string[], o: { red?: boolean } = {}): [string, string[]] {
+  const nodo = dirname(dirname(process.execPath))
+  if (!puedeEncerrar()) return [args[0]!, args.slice(1)]
+  return ['unshare', ['-Urmpi', '--fork', '--kill-child', '--mount-proc', ...(o.red === false ? ['-n'] : []), join(RECURSOS, 'encierro.sh'), dir, nodo, '-', String(process.getuid!()), String(process.getgid!()), ...args]]
+}
+export const entornoLimpio = (mas: Record<string, string> = {}): Record<string, string> => ({
+  PATH: `${join(dirname(dirname(process.execPath)), 'bin')}:/usr/local/bin:/usr/bin:/bin`,
+  HOME: '/tmp/casa',
+  LANG: 'C.UTF-8',
+  TZ: process.env.TZ ?? '',
+  npm_config_update_notifier: 'false',
+  ...mas,
+})
+
+export const ADMIN = { email: 'admin@prueba.cl', clave: 'Clave-de-Admin-2026!' }
+export const CLAVE = 'Una-clave-larga-y-rara-71'
+
+export interface Arranque {
+  /** segundos que se adelanta el reloj */
+  adelanto?: number
+  env?: Record<string, string>
+}
+
+/** Una app levantada con su base de datos propia. */
+export class App {
+  url = ''
+  salida = ''
+  private hijo: ChildProcess | null = null
+  readonly datos: string
+  constructor(
+    readonly dir: string,
+    readonly serv: Servicios,
+    readonly rutas: Record<string, string>,
+  ) {
+    this.datos = join(dir, '.puzel', 'tmp', randomBytes(5).toString('hex'))
+    mkdirSync(this.datos, { recursive: true })
+    copyFileSync(join(RECURSOS, 'reloj.mjs'), join(this.datos, 'reloj.mjs'))
+  }
+  async iniciar(o: Arranque = {}) {
+    const puerto = await puertoLibre()
+    this.url = `http://127.0.0.1:${puerto}`
+    const [c, a] = comando(this.dir, ['npm', 'start', '--silent'])
+    this.hijo = spawn(c, a, {
+      cwd: this.dir,
+      detached: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: entornoLimpio({
+        PORT: String(puerto),
+        HOST: '127.0.0.1',
+        NODE_ENV: 'production',
+        APP_URL: this.url,
+        DB_PATH: join(this.datos, 'datos.db'),
+        ARCHIVOS_PATH: join(this.datos, 'archivos'),
+        SERVICIOS_URL: this.serv.url,
+        CORREO_URL: `${this.serv.url}/correo`,
+        PAGO_URL: this.serv.url,
+        PAGO_SECRETO: this.serv.secreto,
+        APP_SECRETO: 'secreto-solo-para-pruebas-0123456789abcdef',
+        ADMIN_EMAIL: ADMIN.email,
+        ADMIN_CLAVE: ADMIN.clave,
+        ...(o.adelanto ? { PUZEL_ADELANTO: String(o.adelanto), NODE_OPTIONS: `--import=${join(this.datos, 'reloj.mjs')}` } : {}),
+        ...o.env,
+      }),
+    })
+    const junta = (d: unknown) => (this.salida = (this.salida + String(d)).slice(-200_000))
+    this.hijo.stdout!.on('data', junta)
+    this.hijo.stderr!.on('data', junta)
+    let murio = false
+    this.hijo.on('exit', () => (murio = true))
+    const fin = Date.now() + 25_000
+    while (Date.now() < fin && !murio) {
+      try {
+        const r = await fetch(`${this.url}/api/salud`, { signal: AbortSignal.timeout(2000) })
+        await r.arrayBuffer()
+        return this
+      } catch {
+        await esperar(80)
+      }
+    }
+    const cola = this.salida.trim().split('\n').slice(-6).join('\n').slice(-700)
+    await this.detener()
+    throw new NoSePudo(`la app no arrancó con «npm start»${cola ? `:\n${cola}` : ' (no respondió en el puerto de la variable PORT)'}`)
+  }
+  async detener(senal: NodeJS.Signals = 'SIGTERM') {
+    const h = this.hijo
+    this.hijo = null
+    if (!h?.pid || h.exitCode !== null) return
+    const ya = new Promise<void>((ok) => h.once('exit', () => ok()))
+    const matar = (s: NodeJS.Signals) => {
+      try {
+        process.kill(-h.pid!, s)
+      } catch {}
+    }
+    matar(senal)
+    await Promise.race([ya, esperar(1500)])
+    matar('SIGKILL')
+    await Promise.race([ya, esperar(1500)])
+  }
+  async reiniciar(o: Arranque = {}) {
+    await this.detener()
+    return this.iniciar(o)
+  }
+  cliente = () => new Cliente(this.url, this.rutas)
+
+  /** Crea una cuenta (confirma el correo si la app lo pide) y deja la sesión abierta. */
+  async cuenta(nombre = 'ana', clave = CLAVE): Promise<Cliente & { email: string }> {
+    const c = this.cliente() as Cliente & { email: string }
+    c.email = `${nombre}.${randomBytes(3).toString('hex')}@prueba.cl`
+    const r = await c.post('/api/cuentas/registro', { email: c.email, clave, nombre })
+    previo(r.s >= 200 && r.s < 300, `crear una cuenta responde ${r.s}: ${r.t.slice(0, 120)}`)
+    const correo = await this.serv.correoPara(c.email, /token=/, 2500)
+    if (correo) await c.post('/api/cuentas/confirmar', { token: tokenDe(correo.texto) })
+    const e = await c.post('/api/cuentas/entrar', { email: c.email, clave })
+    previo(e.s >= 200 && e.s < 300, `entrar con la cuenta recién creada responde ${e.s}: ${e.t.slice(0, 120)}`)
+    return c
+  }
+  /** Sesión de administración (con segundo paso por correo si la app lo exige). */
+  async admin(): Promise<Cliente> {
+    const c = this.cliente()
+    const antes = this.serv.correos.length
+    const r = await c.post('/api/cuentas/entrar', { email: ADMIN.email, clave: ADMIN.clave })
+    previo(r.s >= 200 && r.s < 300, `la cuenta de administración (ADMIN_EMAIL y ADMIN_CLAVE) no puede entrar: ${r.s} ${r.t.slice(0, 120)}`)
+    let codigo: string | undefined
+    const fin = Date.now() + (r.j?.codigo === 'pendiente' ? 4000 : 0)
+    do {
+      codigo = this.serv.correos.slice(antes).map((m) => /\b\d{6}\b/.exec(`${m.asunto} ${m.texto}`)?.[0]).find(Boolean)
+      if (!codigo) await esperar(50)
+    } while (!codigo && Date.now() < fin)
+    if (codigo) await c.post('/api/cuentas/codigo', { codigo })
+    return c
+  }
+  async cerrar() {
+    await this.detener()
+    rmSync(this.datos, { recursive: true, force: true })
+  }
+}
+export const tokenDe = (texto: string) => /token=([\w.~%-]+)/.exec(texto)?.[1] ?? ''
+
+export type Estado = 'cumple' | 'falta' | 'no_comprobada'
+export interface Resultado {
+  regla: number
+  estado: Estado
+  detalle: string
+  ms: number
+}
+export interface Ctx {
+  dir: string
+  serv: Servicios
+  /** levanta la app con una base nueva */
+  app: (o?: Arranque) => Promise<App>
+}
+export type Sonda = (c: Ctx) => Promise<void>
+
+/** Corre una comprobación con su propia app y sus propios servicios; siempre limpia al terminar. */
+export async function correrSonda(regla: number, sonda: Sonda, dir: string, rutas: Record<string, string> = {}): Promise<Resultado> {
+  const t0 = Date.now()
+  const serv = await new Servicios().abrir()
+  const apps: App[] = []
+  let limite: NodeJS.Timeout | undefined
+  const fin = (estado: Estado, detalle = ''): Resultado => ({ regla, estado, detalle: detalle.slice(0, 900), ms: Date.now() - t0 })
+  try {
+    const ctx: Ctx = {
+      dir,
+      serv,
+      app: (o) => {
+        const a = new App(dir, serv, rutas)
+        apps.push(a)
+        return a.iniciar(o)
+      },
+    }
+    await Promise.race([
+      sonda(ctx),
+      new Promise((_, mal) => {
+        limite = setTimeout(() => mal(new NoSePudo('la comprobación tardó más de 2 minutos')), 120_000)
+      }),
+    ])
+    return fin('cumple')
+  } catch (e) {
+    if (e instanceof Falta) return fin('falta', e.message)
+    return fin('no_comprobada', e instanceof NoSePudo ? e.message : `error de la comprobación: ${(e as Error).message}`)
+  } finally {
+    clearTimeout(limite)
+    await Promise.all(apps.map((a) => a.cerrar()))
+    serv.cerrar()
+  }
+}
+
+/** Varias a la vez (cada una con su app). */
+export async function correrSondas(lista: [number, Sonda][], dir: string, o: { rutas?: Record<string, string>; aLaVez?: number; alTerminar?: (r: Resultado) => void } = {}): Promise<Resultado[]> {
+  const cola = [...lista]
+  const res: Resultado[] = []
+  const obrero = async () => {
+    for (let x = cola.shift(); x; x = cola.shift()) {
+      const r = await correrSonda(x[0], x[1], dir, o.rutas)
+      res.push(r)
+      o.alTerminar?.(r)
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(o.aLaVez ?? 4, lista.length) }, obrero))
+  return res.sort((a, b) => a.regla - b.regla)
+}
+export const hayServidor = (dir: string) => existsSync(join(dir, 'package.json'))

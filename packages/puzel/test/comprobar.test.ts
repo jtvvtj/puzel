@@ -1,0 +1,49 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { correrSondas } from '../src/comprobar/arnes'
+import { SONDAS } from '../src/comprobar/indice'
+import { aplicables, formatComprobacion, listaReglas, pideServidor, rasgosDe, reglas, tipoDe } from '../src/reglas'
+import { FALLAS, armar, probarFallas } from './apps/probar'
+
+beforeAll(() => void (process.env.PUZEL_SIN_ENCIERRO = '1'))
+afterAll(() => void delete process.env.PUZEL_SIN_ENCIERRO)
+
+describe('reglas de calidad', () => {
+  it('son 217, numeradas y con un ejemplo real cada una', () => {
+    expect(reglas().map((r) => r.n)).toEqual(Array.from({ length: 217 }, (_, i) => i + 1))
+    expect(reglas().every((r) => r.ejemplos.length && r.ejemplos.every((e) => /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]{40}\//.test(e.url)))).toBe(true)
+  })
+  it('elige según el pedido', () => {
+    const t = rasgosDe('Tienda con carrito, cuentas, pagos y base de datos. GET /api/salud responde 200.')
+    expect(tipoDe(t)).toBe('tienda')
+    expect(t.has('salud')).toBe(false)
+    expect(aplicables(t).some((r) => r.grupo === 'pagos')).toBe(true)
+    expect(aplicables(rasgosDe('una landing con precios')).some((r) => r.grupo === 'pagos' || r.grupo === 'datos')).toBe(false)
+    expect(pideServidor('Tienda con servidor y base de datos')).toBe(true)
+    expect(pideServidor('No hace falta backend: usa datos de ejemplo')).toBe(false)
+  })
+  it('la lista separa lo que ya trae la base', async () => {
+    const con = await listaReglas('tienda con servidor, cuentas y pagos', true)
+    expect(con).toContain('Ya resueltas en servidor/base')
+    expect(con).toMatch(/^37\. /m)
+  })
+  it('devuelve las fallas de a 4, primero lo que se rompió, y junta la causa común', () => {
+    const r = (regla: number, estado: 'falta' | 'no_comprobada' | 'cumple', detalle = `d${regla}`) => ({ regla, estado, detalle, ms: 1 })
+    const t = formatComprobacion({ tipo: 'tienda', rasgos: [], resultados: [36, 37, 38, 39, 40, 41].map((n) => r(n, 'falta')) }, { 41: { estado: 'cumple', cumplio: true, detalle: '', version: '' } })
+    expect(t.match(/^✖/gm)).toHaveLength(4)
+    expect(t.indexOf('✖ 41')).toBeLessThan(t.indexOf('✖ 36'))
+    expect(t).toContain('Quedan 2 más')
+    const c = formatComprobacion({ tipo: 'tienda', rasgos: [], resultados: [36, 37, 38].map((n) => r(n, 'no_comprobada', 'no arranca')) })
+    expect(c.match(/no arranca/g)).toHaveLength(1)
+  })
+})
+
+describe.each(Object.keys(FALLAS))('comprobaciones de %s', (tipo) => {
+  it('la app de referencia cumple todas', async () => {
+    const rs = await correrSondas(Object.entries(SONDAS[tipo]!).map(([n, s]) => [Number(n), s]), armar(tipo))
+    expect(rs.filter((r) => r.estado !== 'cumple')).toEqual([])
+  }, 240_000)
+  it('cada regla tiene su falla a propósito y la detecta', async () => {
+    expect(Object.keys(FALLAS[tipo]!).sort()).toEqual(Object.keys(SONDAS[tipo]!).sort())
+    expect(await probarFallas(tipo)).toEqual([])
+  }, 400_000)
+})

@@ -29,6 +29,16 @@ export interface Estado {
   ranuras: Ranura[]
   /** ruta relativa → pieza y sha256 del contenido escrito por Puzel */
   archivos: Record<string, { pieza: string; sha: string }>
+  /** reglas de calidad comprobadas (número → resultado de la última vez) */
+  reglas?: Record<number, EstadoRegla>
+}
+export interface EstadoRegla {
+  estado: 'cumple' | 'falta' | 'no_comprobada'
+  detalle: string
+  /** huella del código con que se comprobó */
+  version: string
+  /** alguna vez cumplió (para avisar si se rompe) */
+  cumplio: boolean
 }
 
 export const sha = (content: string | Buffer) => createHash('sha256').update(content).digest('hex')
@@ -60,7 +70,7 @@ export function readEstado(dir: string): Estado | null {
   if (!existsSync(p)) return null
   try {
     const e = JSON.parse(readFileSync(p, 'utf8')) as Partial<Estado>
-    return { version: 1, pedidos: e.pedidos ?? [], ranuras: e.ranuras ?? [], archivos: e.archivos ?? {} }
+    return { version: 1, pedidos: e.pedidos ?? [], ranuras: e.ranuras ?? [], archivos: e.archivos ?? {}, ...(e.reglas ? { reglas: e.reglas } : {}) }
   } catch {
     return null
   }

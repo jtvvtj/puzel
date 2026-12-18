@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { addPieces, regenerateCredits, type AddOptions, type AddResult } from './add'
-import { mergeRanuras, updateEstado, type Ranura } from './estado'
+import { mergeRanuras, readEstado, updateEstado, type Ranura } from './estado'
 import { analyze, formatAnalisis, type Analisis, type AnalyzeOptions } from './analyze'
 import { buildMap, type PuzzleMap } from './map'
 import { renderMap, type ViewOptions } from './map-view'
@@ -16,6 +16,8 @@ import { buildIndex, type Manifest } from './build'
 import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan } from './format'
 import { APPS_INDEX_PATH, INDEX_PATH, MANIFEST_PATH, REGISTRY_DIR, assertLibrary } from './paths'
 import { plan, slotsFor, wantsRouter, type Plan } from './plan'
+import { comprobar, formatComprobacion, listaReglas, pideServidor, tablaReglas } from './reglas'
+import { GUIA_SERVIDOR, ponerServidor } from './servidor'
 import { scan } from './scan'
 import { Finder, type FindOptions } from './search'
 import type { PuzelIndex, Runtime } from './types'
@@ -99,7 +101,8 @@ export class Puzel {
   async planAndAddText(request: string, dir: string, o: FinishOptions = {}) {
     const { pl, bases, fp } = this.planOf(request, dir)
     const picks = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece)
-    if (!fp || !picks.length) return formatPlan(request, pl, bases)
+    const servidor = pideServidor(request)
+    if (!fp || (!picks.length && !servidor)) return formatPlan(request, pl, bases)
     const fresh = !fp.exists || fp.framework === 'none'
     // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
     if (fresh && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
@@ -109,11 +112,13 @@ export class Puzel {
     }
     if (!fresh) {
       save()
-      return formatPlan(request, pl, [], { base: true })
+      return formatPlan(request, pl, [], { base: true }) + (servidor ? `\n\n${await listaReglas(request, existsSync(resolve(dir, 'servidor', 'base')))}` : '')
     }
     const r = await addPieces([], fp, { ...o, scaffold: true, router: wantsRouter(request, pl.blueprints) })
     save()
-    return `${formatPlan(request, pl, [], { base: true })}\n\n${await this.finish(r, resolve(dir), o)}`
+    if (servidor && (o.write ?? true)) r.written.push(...ponerServidor(resolve(dir)))
+    const listo = `${formatPlan(request, pl, [], { base: true })}\n\n${await this.finish(r, resolve(dir), o)}`
+    return servidor ? `${listo}\n\n${GUIA_SERVIDOR()}\n${await listaReglas(request, true)}` : listo
   }
 
   /** Instala lo que falte y comprueba que compile (escalón 0 de fit: reglas, 0 tokens). */
@@ -171,6 +176,17 @@ export class Puzel {
 
   analyzeText(dir: string, o: AnalyzeOptions & { all?: boolean } = {}) {
     return formatAnalisis(this.analyze(dir, o), o)
+  }
+
+  /** Reglas de calidad: la lista corta para construir, o (comprobar) qué falla de verdad, de a 4. */
+  async reglasText(dir: string, o: { request?: string; comprobar?: boolean; solo?: number[]; todas?: boolean } = {}) {
+    const d = resolve(dir)
+    if (o.request && existsSync(d)) this.savePedido(d, o.request, ranurasOf(o.request))
+    const est = readEstado(d)
+    const pedido = o.request ?? est?.pedidos.join('\n') ?? ''
+    if (!pedido) return 'Dime qué hace la app (request) para saber qué reglas le tocan.'
+    if (o.comprobar) return formatComprobacion(await comprobar(d, pedido, o.solo), est?.reglas, o)
+    return o.todas ? tablaReglas(pedido, est?.reglas) : listaReglas(pedido, existsSync(resolve(d, 'servidor', 'base')))
   }
 
   /** Dónde publicar la app: arquetipos del catálogo, precio con sus servicios reales y MCP de cada pieza. */

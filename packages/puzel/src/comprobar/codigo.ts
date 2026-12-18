@@ -1,0 +1,19 @@
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+/** Código propio de la app (sin dependencias, compilados ni lo que Puzel guarda). */
+export function codigoDe(dir: string): { archivo: string; texto: string }[] {
+  const out: { archivo: string; texto: string }[] = []
+  const ver = (d: string, rel: string) => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (/^(node_modules|dist|build|coverage|\..*)$/.test(e.name) && e.name !== '.github') continue
+      const r = rel ? `${rel}/${e.name}` : e.name
+      if (e.isDirectory()) ver(join(d, e.name), r)
+      else if (/\.(tsx?|jsx?|mjs|cjs|sql|css|html|ya?ml|json)$/.test(e.name) && !/lock/.test(e.name)) out.push({ archivo: r, texto: readFileSync(join(d, e.name), 'utf8') })
+    }
+  }
+  ver(dir, '')
+  return out
+}
+export const huella = (dir: string) => createHash('sha256').update(codigoDe(dir).map((c) => c.archivo + c.texto).join('\0')).digest('hex').slice(0, 16)
