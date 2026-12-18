@@ -538,7 +538,7 @@ const PRIVACIDAD: Record<number, Sonda> = {
     const { DatabaseSync } = await import('node:sqlite')
     const b = new DatabaseSync(join(a.datos, 'datos.db'), { readOnly: true })
     try {
-      const t = (b.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).find((x) => /^ses(ion|sion)/i.test(x.name))
+      const t = (b.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).find((x) => /(^|_)ses(ion|sion)/i.test(x.name))
       previo(t, 'no encontré la tabla de sesiones')
       exige((b.prepare(`SELECT count(*) n FROM "${t.name}"`).get() as { n: number }).n === 0, 'las sesiones vencidas nunca se borran de la base')
     } finally {

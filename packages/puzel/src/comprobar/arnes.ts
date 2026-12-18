@@ -241,8 +241,10 @@ export class App {
     readonly dir: string,
     readonly serv: Servicios,
     readonly rutas: Record<string, string>,
+    /** otra copia de la misma app: comparte su base de datos */
+    gemela?: App,
   ) {
-    this.datos = join(dir, '.puzel', 'tmp', randomBytes(5).toString('hex'))
+    this.datos = gemela?.datos ?? join(dir, '.puzel', 'tmp', randomBytes(5).toString('hex'))
     mkdirSync(this.datos, { recursive: true })
     copyFileSync(join(RECURSOS, 'reloj.mjs'), join(this.datos, 'reloj.mjs'))
   }
@@ -263,6 +265,9 @@ export class App {
         ARCHIVOS_PATH: join(this.datos, 'archivos'),
         SERVICIOS_URL: this.serv.url,
         CORREO_URL: `${this.serv.url}/correo`,
+        AVISOS_URL: `${this.serv.url}/push`,
+        SMS_URL: `${this.serv.url}/sms`,
+        IA_URL: `${this.serv.url}/ia`,
         PAGO_URL: this.serv.url,
         PAGO_SECRETO: this.serv.secreto,
         APP_SECRETO: 'secreto-solo-para-pruebas-0123456789abcdef',
@@ -287,7 +292,11 @@ export class App {
         await esperar(80)
       }
     }
-    const cola = this.salida.trim().split('\n').slice(-6).join('\n').slice(-700)
+    // primero la línea que dice qué pasó, después dónde (en el código de la app)
+    const lineas = this.salida.replace(/\x1b\[[0-9;]*m/g, '').split('\n').map((l) => l.trimEnd()).filter(Boolean)
+    const error = lineas.filter((l) => /^\S*(Error|Exception)\b.*:|Cannot find|EADDRINUSE|ERR_/.test(l) && !/^\s+(code|errcode):/.test(l)).slice(0, 2)
+    const lugar = lineas.find((l) => /^\s+at /.test(l) && l.includes(this.dir) && !l.includes('node_modules') && !/[\\/]base[\\/]/.test(l)) ?? lineas.find((l) => /^\s+at /.test(l) && l.includes(this.dir) && !l.includes('node_modules'))
+    const cola = (error.length ? [...error, ...(lugar ? [lugar.trim()] : [])] : lineas.slice(-5)).join('\n').replaceAll(this.dir, '.').slice(0, 600)
     await this.detener()
     throw new NoSePudo(`la app no arrancó con «npm start»${cola ? `:\n${cola}` : ' (no respondió en el puerto de la variable PORT)'}`)
   }
@@ -356,8 +365,8 @@ export interface Resultado {
 export interface Ctx {
   dir: string
   serv: Servicios
-  /** levanta la app con una base nueva */
-  app: (o?: Arranque) => Promise<App>
+  /** levanta la app con una base nueva (o una segunda copia sobre la base de otra) */
+  app: (o?: Arranque, gemela?: App) => Promise<App>
 }
 export type Sonda = (c: Ctx) => Promise<void>
 
@@ -372,8 +381,8 @@ export async function correrSonda(regla: number, sonda: Sonda, dir: string, ruta
     const ctx: Ctx = {
       dir,
       serv,
-      app: (o) => {
-        const a = new App(dir, serv, rutas)
+      app: (o, gemela) => {
+        const a = new App(dir, serv, rutas, gemela)
         apps.push(a)
         return a.iniciar(o)
       },

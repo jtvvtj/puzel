@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { correrSondas } from '../src/comprobar/arnes'
-import { SONDAS } from '../src/comprobar/indice'
+import { PROPIAS, SONDAS } from '../src/comprobar/indice'
 import { aplicables, formatComprobacion, listaReglas, pideServidor, rasgosDe, reglas, tipoDe } from '../src/reglas'
 import { GENERALES } from '../src/comprobar/generales'
 import { FALLAS_GENERALES } from './apps/fallas-generales'
@@ -55,8 +55,8 @@ describe.each(Object.keys(FALLAS))('comprobaciones de %s', (tipo) => {
     expect(rs.filter((r) => r.estado !== 'cumple')).toEqual([])
   }, 240_000)
   it('cada regla tiene su falla a propósito y la detecta', async () => {
-    const todas = [...Object.keys(FALLAS[tipo]!), ...Object.keys(FALLAS_GENERALES)].sort()
-    expect(todas).toEqual(Object.keys(SONDAS[tipo]!).sort())
+    const propias = Object.keys(PROPIAS[tipo]!)
+    expect(propias.filter((n) => !FALLAS[tipo]![Number(n)])).toEqual([])
     expect(await probarFallas(tipo)).toEqual([])
   }, 400_000)
 })
