@@ -1,11 +1,11 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { request, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { Apps, encerrado, estatico, html, pares, servidor } from '../src/galeria'
+import { Apps, encerrado, entorno, estatico, html, pares, servidor } from '../src/galeria'
 
 let raiz: string
 let srv: Server
@@ -93,10 +93,15 @@ describe('galería', () => {
     }
   })
   it('sirve lo compilado sin seguir enlaces hacia afuera', async () => {
-    const dist = mkdtempSync(join(tmpdir(), 'galeria-dist-'))
+    const app = mkdtempSync(join(tmpdir(), 'galeria-dist-'))
+    const dist = join(app, 'dist')
+    symlinkSync('/etc', dist)
+    expect(() => estatico(app)).toThrow(/dist/) // dist entera como enlace hacia afuera
+    rmSync(dist)
+    mkdirSync(dist)
     writeFileSync(join(dist, 'index.html'), 'inicio')
     symlinkSync('/etc/passwd', join(dist, 'fuga.txt'))
-    const s = estatico(dist)
+    const s = estatico(app)
     await new Promise<void>((ok) => s.listen(0, '127.0.0.1', ok))
     const url = `http://127.0.0.1:${(s.address() as AddressInfo).port}`
     try {
@@ -106,7 +111,20 @@ describe('galería', () => {
       expect(await (await fetch(`${url}/..%2f..%2fetc%2fpasswd`)).text()).toBe('inicio')
     } finally {
       s.close()
-      rmSync(dist, { recursive: true, force: true })
+      rmSync(app, { recursive: true, force: true })
     }
   })
+  it('instalar no usa git aunque la app lo pida', () => {
+    const dir = mkdtempSync('/dev/shm/galeria-test-')
+    try {
+      writeFileSync(join(dir, 'git-malo'), '#!/bin/sh\ntouch corrio\n', { mode: 0o755 })
+      writeFileSync(join(dir, '.npmrc'), 'git=./git-malo\n')
+      writeFileSync(join(dir, 'package.json'), '{"name":"x","version":"1.0.0","dependencies":{"a":"git+https://127.0.0.1/a/b.git"}}')
+      const r = spawnSync(...encerrado(dir, 'npm', ['install', '--no-audit'], { red: true }), { encoding: 'utf8', env: entorno() })
+      expect(r.status).not.toBe(0)
+      expect(existsSync(join(dir, 'corrio'))).toBe(false)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }, 30_000)
 })
