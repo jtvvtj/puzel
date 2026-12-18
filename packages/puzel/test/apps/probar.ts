@@ -3,22 +3,24 @@
  *   tsx test/apps/probar.ts tienda [regla…]            la app buena: todas deben cumplir
  *   tsx test/apps/probar.ts tienda [regla…] --fallas   una falla a propósito por regla: todas deben detectarse
  */
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { correrSonda, correrSondas } from '../../src/comprobar/arnes'
 import { SONDAS } from '../../src/comprobar/indice'
 import { FALLAS_APRENDIZAJE } from './fallas-aprendizaje'
 import { FALLAS_ARCHIVOS } from './fallas-archivos'
+import { FALLAS_CELULAR } from './fallas-celular'
 import { FALLAS_CHAT } from './fallas-chat'
 import { FALLAS_CONTABILIDAD } from './fallas-contabilidad'
 import { FALLAS_CONTENIDO } from './fallas-contenido'
+import { FALLAS_IA } from './fallas-ia'
 import { FALLAS_RESERVAS } from './fallas-reservas'
 import { FALLAS_SALUD } from './fallas-salud'
 import { FALLAS_SUSCRIPCIONES } from './fallas-suscripciones'
 import { type Cambio, FALLAS_TIENDA } from './fallas-tienda'
 
 const RAIZ = join(import.meta.dirname, '..', '..')
-export const FALLAS: Record<string, Record<number, Cambio[]>> = { tienda: FALLAS_TIENDA, aprendizaje: FALLAS_APRENDIZAJE, reservas: FALLAS_RESERVAS, chat: FALLAS_CHAT, suscripciones: FALLAS_SUSCRIPCIONES, contabilidad: FALLAS_CONTABILIDAD, salud: FALLAS_SALUD, archivos: FALLAS_ARCHIVOS, contenido: FALLAS_CONTENIDO }
+export const FALLAS: Record<string, Record<number, Cambio[]>> = { tienda: FALLAS_TIENDA, aprendizaje: FALLAS_APRENDIZAJE, reservas: FALLAS_RESERVAS, chat: FALLAS_CHAT, suscripciones: FALLAS_SUSCRIPCIONES, contabilidad: FALLAS_CONTABILIDAD, salud: FALLAS_SALUD, archivos: FALLAS_ARCHIVOS, contenido: FALLAS_CONTENIDO, ia: FALLAS_IA, celular: FALLAS_CELULAR }
 
 /** Arma la app de referencia en una carpeta nueva dentro del paquete (así usa sus dependencias). */
 export function armar(tipo: string, cambios: Cambio[] = []): string {
@@ -27,6 +29,8 @@ export function armar(tipo: string, cambios: Cambio[] = []): string {
   const dir = mkdtempSync(join(base, `${tipo}-`))
   cpSync(join(RAIZ, 'plantillas', 'servidor'), join(dir, 'servidor'), { recursive: true })
   cpSync(join(RAIZ, 'test', 'apps', `${tipo}.ts`), join(dir, 'servidor', 'rutas.ts'))
+  const movil = join(RAIZ, 'test', 'apps', `${tipo}-movil`)
+  if (existsSync(movil)) cpSync(movil, join(dir, 'movil'), { recursive: true })
   for (const [archivo, de, a] of cambios) {
     const f = join(dir, 'servidor', archivo)
     const antes = readFileSync(f, 'utf8')
