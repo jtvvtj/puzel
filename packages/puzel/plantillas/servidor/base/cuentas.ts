@@ -158,12 +158,16 @@ cuentas.post('/registro', async (c) => {
   const d = await validar(c, z.strictObject({ email: Email, clave: Clave, nombre: z.string().trim().min(1, 'Escribe tu nombre.').max(100) }))
   const clave = await cifrarClave(d.clave)
   transaccion(() => {
-    const ya = uno<{ id: number }>('SELECT id FROM cuentas WHERE email = ?', d.email)
+    const ya = uno<{ id: number; confirmada: number }>('SELECT id, confirmada FROM cuentas WHERE email = ?', d.email)
     // la respuesta es la misma exista o no: solo quien tiene el correo se entera
-    if (ya) return enviarCorreo(d.email, 'Ya tienes una cuenta', `Alguien intentó crear una cuenta con este correo, pero ya tienes una. Si olvidaste tu clave, recupérala en ${config.url}/recuperar`)
-    const { id } = correr('INSERT INTO cuentas (email, nombre, clave, creada) VALUES (?, ?, ?, ?)', d.email, d.nombre, clave, Date.now())
-    contar('cuentas_creadas')
-    enviarCorreo(d.email, 'Confirma tu correo', `Hola, ${d.nombre}. Confirma tu correo aquí: ${config.url}/confirmar?token=${enlace(id, 'confirmar', 24 * 60)}`)
+    if (ya?.confirmada) return enviarCorreo(d.email, 'Ya tienes una cuenta', `Alguien intentó crear una cuenta con este correo, pero ya tienes una. Si olvidaste tu clave, recupérala en ${config.url}/recuperar`)
+    // sin confirmar todavía no es de nadie: vale el último registro y el enlace anterior deja de servir. Si no, quien se
+    // registra primero con un correo ajeno se quedaría con la cuenta cuando la persona la confirme
+    if (ya) correr('UPDATE cuentas SET nombre = ?, clave = ? WHERE id = ?', d.nombre, clave, ya.id)
+    const id = ya?.id ?? correr('INSERT INTO cuentas (email, nombre, clave, creada) VALUES (?, ?, ?, ?)', d.email, d.nombre, clave, Date.now()).id
+    if (!ya) contar('cuentas_creadas')
+    // sin el nombre: lo escribe cualquiera, y serviría para mandar mensajes ajenos con tu remitente
+    enviarCorreo(d.email, 'Confirma tu correo', `Confirma tu correo aquí: ${config.url}/confirmar?token=${enlace(id, 'confirmar', 24 * 60)}\n\nSi no creaste esta cuenta, no abras el enlace: otra persona escribió tu correo.`)
   })
   return c.json({ mensaje: 'Te enviamos un correo para confirmar la cuenta.' }, 201)
 })
@@ -229,6 +233,7 @@ cuentas.post('/recuperar', async (c) => {
   return c.json({ mensaje: 'Si el correo tiene una cuenta, te enviamos un enlace.' })
 })
 cuentas.post('/nueva-clave', async (c) => {
+  usar(`nueva-clave:${ip(c)}`, 60, 900) // calcular el hash cuesta: con enlaces inventados no se abusa
   const d = await validar(c, z.strictObject({ token: z.string().max(200), clave: Clave }))
   const clave = await cifrarClave(d.clave)
   transaccion(() => {
@@ -258,7 +263,8 @@ cuentas.delete('/yo', async (c) => {
   const s = await exigirClave(c, clave)
   transaccion(() => {
     for (const f of borradores) f(s.id)
-    correr('DELETE FROM base_intentos WHERE quien LIKE ?', `${s.email}|%`)
+    // sin LIKE: un «_» en el correo calzaría con cuentas ajenas y les quitaría el freno
+    correr('DELETE FROM base_intentos WHERE substr(quien, 1, length(?)) = ?', `${s.email}|`, `${s.email}|`)
     correr('DELETE FROM cuentas WHERE id = ?', s.id)
   })
   deleteCookie(c, GALLETA, { path: '/', secure: HTTPS })

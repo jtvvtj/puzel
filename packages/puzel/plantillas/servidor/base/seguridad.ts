@@ -7,9 +7,14 @@ import { config, produccion } from './config.ts'
 import { ErrorApp } from './errores.ts'
 import { registro } from './registro.ts'
 
+let avisado = false
 /** Dirección de la persona. Detrás de un proxy propio, define PROXY_CONFIABLE=1 para leer X-Forwarded-For. */
 export function ip(c: Context): string {
   if (process.env.PROXY_CONFIABLE === '1') return c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() ?? 'desconocida'
+  if (!avisado && c.req.header('x-forwarded-for')) {
+    avisado = true
+    registro.aviso('falta_PROXY_CONFIABLE', { porque: 'Hay un proxy delante y todas las personas parecen una sola: los límites de uso las frenarían juntas. Define PROXY_CONFIABLE=1.' })
+  }
   try {
     return getConnInfo(c).remote.address ?? 'desconocida'
   } catch {

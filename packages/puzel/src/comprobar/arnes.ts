@@ -7,7 +7,7 @@
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { createHmac, randomBytes } from 'node:crypto'
-import { constants, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { constants, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { connect, createServer as createTcp, type AddressInfo, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -223,6 +223,16 @@ export async function puertoLibre(): Promise<number> {
   throw new NoSePudo('no encontré un puerto libre para levantar la app')
 }
 
+export const NODE_MEZCLADO = 'Tu Node está en una carpeta junto a otras cosas tuyas y no puedo prestárselo al asistente sin mostrarlas. Instala Puzel con install.sh, que trae el suyo.'
+/** La carpeta de Node se presta entera, así que tiene que ser solo de Node (la del paquete oficial), no algo como ~/.local. */
+export function carpetaDeNode(nodo: string): string {
+  if (/^\/usr(\/local)?$/.test(nodo)) return nodo
+  const hay = existsSync(nodo) ? readdirSync(nodo) : []
+  const oficial = ['bin', 'lib', 'include', 'share', 'LICENSE', 'README.md', 'CHANGELOG.md']
+  if (!hay.includes('LICENSE') || !hay.includes('CHANGELOG.md') || hay.some((x) => !oficial.includes(x))) throw new Error(NODE_MEZCLADO)
+  return nodo
+}
+
 let encierra: boolean | undefined
 /** ¿Se puede encerrar la app? (espacios de nombres de Linux; en otros sistemas corre con el entorno limpio y nada más) */
 export function puedeEncerrar(): boolean {
@@ -234,6 +244,7 @@ export function puedeEncerrar(): boolean {
 export function comando(dir: string, args: string[], o: { red?: boolean } = {}): [string, string[]] {
   const nodo = dirname(dirname(process.execPath))
   if (!puedeEncerrar()) return [args[0]!, args.slice(1)]
+  carpetaDeNode(nodo)
   return ['unshare', ['-Urmpi', '--fork', '--kill-child', '--mount-proc', ...(o.red === false ? ['-n'] : []), join(RECURSOS, 'encierro.sh'), dir, nodo, '-', String(process.getuid!()), String(process.getgid!()), ...args]]
 }
 export const entornoLimpio = (mas: Record<string, string> = {}): Record<string, string> => ({

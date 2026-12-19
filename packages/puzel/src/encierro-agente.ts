@@ -4,16 +4,15 @@
  * Su red es propia: sale a internet solo por https (salida-red.ts), nunca a este computador ni a la red local.
  */
 import { spawnSync } from 'node:child_process'
-import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
-import { puedeEncerrar } from './comprobar/arnes'
+import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
 import { TGH_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
 
 const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
-export const NODE_MEZCLADO = 'Tu Node está en una carpeta junto a otras cosas tuyas y no puedo prestárselo al asistente sin mostrarlas. Instala Puzel con install.sh, que trae el suyo.'
 export const NO_AISLA = 'En este computador no puedo aislar al asistente del resto de tus archivos, así que no lo abro. Funciona en Linux y en Windows con WSL.'
 export const CLAUDE_VENCIDA = 'Tu sesión de Claude Code venció. Ábrelo una vez en la terminal para renovarla y vuelve a intentar.'
 
@@ -59,15 +58,6 @@ function programa(nombre: string, path = process.env.PATH ?? ''): string {
 /** Carpetas prestadas en uso: si el Studio se cierra a mitad de camino, la clave no queda en el disco. */
 const casas = new Set<string>()
 process.on('exit', () => casas.forEach((c) => rmSync(c, { recursive: true, force: true })))
-
-/** La carpeta de Node se presta entera, así que tiene que ser solo de Node (la del paquete oficial), no algo como ~/.local. */
-export function carpetaDeNode(nodo: string): string {
-  if (/^\/usr(\/local)?$/.test(nodo)) return nodo
-  const hay = existsSync(nodo) ? readdirSync(nodo) : []
-  const oficial = ['bin', 'lib', 'include', 'share', 'LICENSE', 'README.md', 'CHANGELOG.md']
-  if (!hay.includes('LICENSE') || !hay.includes('CHANGELOG.md') || hay.some((x) => !oficial.includes(x))) throw new Error(NODE_MEZCLADO)
-  return nodo
-}
 
 export interface Encerrado {
   cmd: string

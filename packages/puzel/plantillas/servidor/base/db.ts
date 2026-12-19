@@ -8,7 +8,13 @@ import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 import { config } from './config.ts'
 
 mkdirSync(dirname(config.db), { recursive: true })
-export const db = new DatabaseSync(config.db)
+export const db = (() => {
+  try {
+    return new DatabaseSync(config.db)
+  } catch (e) {
+    throw new Error(`No puedo escribir la base de datos en ${config.db}: revisa que el disco esté conectado a esa carpeta y que la app pueda escribir en él.`, { cause: e })
+  }
+})()
 // busy_timeout va primero: si no, dos copias que parten a la vez chocan al cambiar journal_mode
 db.exec('PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA synchronous = NORMAL')
 db.exec('CREATE TABLE IF NOT EXISTS migraciones (nombre TEXT PRIMARY KEY, corrida INTEGER NOT NULL)')
