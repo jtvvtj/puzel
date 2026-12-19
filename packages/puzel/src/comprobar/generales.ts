@@ -6,7 +6,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { ADMIN, type App, CLAVE, type Cliente, type Ctx, NoSePudo, type Respuesta, type Sonda, comando, entornoLimpio, esperar, exige, previo, tokenDe } from './arnes'
+import { ADMIN, App, CLAVE, type Cliente, type Ctx, NoSePudo, type Respuesta, type Sonda, comando, entornoLimpio, esperar, exige, previo, tokenDe, abrirPuente, puedeEncerrar, puertoLibre } from './arnes'
 import { codigoDe } from './codigo'
 import { guardado } from './cuentas'
 
@@ -907,16 +907,19 @@ const MAS: Record<number, Sonda> = {
     const s = Object.keys(pkg.scripts ?? {}).find((k) => /^(medir|carga|bench|rendimiento|load)/.test(k))
     exige(s, 'no hay una prueba de rendimiento que se pueda repetir (npm run medir): nadie sabrá si un cambio la puso lenta')
     const a = await app()
-    const [cmd, x] = comando(dir, ['npm', 'run', '--silent', s])
+    // el programa que mide también lo escribió el asistente: sin red, llega solo a la app
+    const puerto = new URL(a.url).port
+    const puente = App.aislar && puedeEncerrar() ? await abrirPuente(await puertoLibre(), Number(puerto)) : null
+    const [cmd, x] = puente ? comando(dir, ['node', '--input-type=module', '-e', puente.programa, '0', puerto, 'npm', 'run', '--silent', s], { red: false }) : comando(dir, ['npm', 'run', '--silent', s])
     const { spawn } = await import('node:child_process')
     const r = await new Promise<{ s: number | null; t: string }>((okk) => {
-      const h = spawn(cmd, x, { cwd: dir, env: entornoLimpio({ APP_URL: a.url, PORT: new URL(a.url).port, APP_SECRETO: 'x'.repeat(32) }) })
+      const h = spawn(cmd, x, { cwd: dir, env: entornoLimpio({ APP_URL: a.url, PORT: puerto, APP_SECRETO: 'x'.repeat(32), ...(puente ? { PUZEL_PUENTE: puente.carpeta } : {}) }) })
       let t = ''
       h.stdout.on('data', (d) => (t += d))
       h.stderr.on('data', (d) => (t += d))
       const corta = setTimeout(() => h.kill('SIGKILL'), 40_000)
       h.on('exit', (st) => (clearTimeout(corta), okk({ s: st, t })))
-    })
+    }).finally(() => puente?.cerrar())
     exige(r.s === 0 && /\d+([.,]\d+)?\s*(ms|req|solicitudes|por segundo)/i.test(r.t), `npm run ${s} no entrega una medida: ${r.t.slice(-150)}`)
   },
   112: async ({ app }) => {

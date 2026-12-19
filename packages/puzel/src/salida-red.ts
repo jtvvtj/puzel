@@ -23,7 +23,15 @@ publicas6.addSubnet('2000::', 3, 'ipv6')
 export function esPublica(ip: string): boolean {
   const v = isIP(ip)
   if (!v) return false
-  if (Object.values(networkInterfaces()).some((l) => l?.some((x) => x.address === ip))) return false
+  // las direcciones de este computador y las de su misma red, aunque sean públicas (pasa siempre con IPv6)
+  const cerca = new BlockList()
+  for (const x of Object.values(networkInterfaces()).flatMap((l) => l ?? [])) {
+    const n = Number(x.cidr?.split('/')[1])
+    const familia = x.family === 'IPv4' ? 'ipv4' : 'ipv6'
+    if (n > 0) cerca.addSubnet(x.address, n, familia)
+    else cerca.addAddress(x.address, familia)
+  }
+  if (cerca.check(ip, v === 4 ? 'ipv4' : 'ipv6')) return false
   return v === 4 ? !privadas.check(ip, 'ipv4') : publicas6.check(ip, 'ipv6') && !privadas.check(ip, 'ipv6')
 }
 

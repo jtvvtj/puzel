@@ -2,9 +2,10 @@ import { spawn } from 'node:child_process'
 import { createServer as servidorWeb, request } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { homedir, tmpdir } from 'node:os'
+import { syncBuiltinESMExports } from 'node:module'
+import os, { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { puedeEncerrar } from '../src/comprobar/arnes'
 import { carpetaDeNode, CLAUDE_VENCIDA, credencial, encerrarAgente, NODE_MEZCLADO } from '../src/encierro-agente'
 import { abrirSalida, esPublica } from '../src/salida-red'
@@ -58,6 +59,12 @@ it('Node se presta solo si su carpeta es nada más que Node', () => {
 it('la salida a internet no llega a este computador ni a la red local', async () => {
   for (const ip of ['127.0.0.1', '10.0.0.8', '172.20.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', '::', 'fe80::1', 'fd00::1', '::ffff:127.0.0.1', '::ffff:7f00:1', '64:ff9b::7f00:1', '2002:7f00:1::', 'nada']) expect(esPublica(ip), ip).toBe(false)
   for (const ip of ['1.1.1.1', '8.8.8.8', '2606:4700:4700::1111']) expect(esPublica(ip), ip).toBe(true)
+  const redes = vi.spyOn(os, 'networkInterfaces').mockReturnValue({ eth0: [{ address: '2800:300:1:2::5', netmask: '', family: 'IPv6', mac: '', internal: false, cidr: '2800:300:1:2::5/64', scopeid: 0 }] })
+  syncBuiltinESMExports()
+  for (const ip of ['2800:300:1:2::5', '2800:0300:0001:0002:0:0:0:5', '2800:300:1:2::99']) expect(esPublica(ip), ip).toBe(false)
+  expect(esPublica('2800:300:1:3::5')).toBe(true)
+  redes.mockRestore()
+  syncBuiltinESMExports()
   const s = await abrirSalida()
   const pedir = (path: string) => new Promise<number>((ok) => request({ socketPath: join(s.carpeta, 'red.sock'), method: 'CONNECT', path }).on('connect', (r, c) => (c.destroy(), ok(r.statusCode!))).end())
   expect(await Promise.all(['localhost:443', '127.0.0.1:443', '[::1]:443', '1.1.1.1:22', '0x7f.1:443', '2130706433:443'].map(pedir))).toEqual([403, 403, 403, 403, 403, 403])
