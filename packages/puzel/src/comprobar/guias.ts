@@ -88,7 +88,7 @@ export const GUIAS: Record<number, string> = {
   158: 'Una denuncia por persona y publicación (UNIQUE) y un máximo de 20 por hora.',
   159: 'GET /api/admin/moderacion lista lo denunciado sin resolver; ocultar lo saca de todas las listas y lo quita de la cola.',
   160: 'La misma publicación repetida más de 3 veces en una hora se rechaza con 429.',
-  161: 'Los mensajes vencidos no se entregan y una tarea cada 30 segundos los borra de la base.',
+  161: 'Los mensajes vencidos no se entregan y una tarea cada 30 segundos los borra de la base, también de las copias (eventos, avisos en cola): guarda ahí solo el id.',
   162: 'Si el servicio de avisos contesta {invalido: true}, borra ese equipo y no le mandes más.',
   163: 'Publicar responde al tiro; los avisos a seguidores salen por la cola, en tandas.',
   164: 'Cada consulta filtra por la empresa y comprueba que la persona es de su equipo; lo ajeno, 404.',

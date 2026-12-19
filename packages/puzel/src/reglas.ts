@@ -102,6 +102,9 @@ export interface Comprobacion {
   rasgos: string[]
   tipo: string | null
 }
+/** Cuántas veces seguidas ya había fallado por lo mismo. */
+const repetida = (r: Resultado, antes: Record<number, EstadoRegla>) => (antes[r.regla] && antes[r.regla]!.estado !== 'cumple' && antes[r.regla]!.detalle === r.detalle ? (antes[r.regla]!.veces ?? 1) : 0)
+const INSISTE = 3
 /** Levanta la app y corre las comprobaciones que le tocan. Guarda el avance en .puzel/estado.json. */
 export async function comprobar(dirIn: string, pedido?: string, solo?: number[]): Promise<Comprobacion> {
   const dir = resolve(dirIn)
@@ -131,7 +134,7 @@ export async function comprobar(dirIn: string, pedido?: string, solo?: number[])
   const version = huella(dir)
   updateEstado(dir, (e) => {
     const antes = e.reglas ?? {}
-    e.reglas = { ...antes, ...Object.fromEntries(resultados.map((r): [number, EstadoRegla] => [r.regla, { estado: r.estado, detalle: r.detalle, version, cumplio: r.estado === 'cumple' || !!antes[r.regla]?.cumplio }])) }
+    e.reglas = { ...antes, ...Object.fromEntries(resultados.map((r): [number, EstadoRegla] => [r.regla, { estado: r.estado, detalle: r.detalle, version, cumplio: r.estado === 'cumple' || !!antes[r.regla]?.cumplio, ...(r.estado === 'cumple' ? {} : { veces: repetida(r, antes) + 1 }) }])) }
   })
   return { resultados, rasgos: [...rasgos], tipo }
 }
@@ -149,7 +152,10 @@ export function formatComprobacion(c: Comprobacion, antes: Record<number, Estado
   const comun = [...causas].sort((a, b) => b[1].length - a[1].length)[0]
   const out = [`${bien.length} de ${total} reglas cumplen.`]
   if (comun && comun[1].length >= 3) out.push(`Primero arregla esto: impide comprobar ${comun[1].length} reglas.\n  ${comun[0]}`)
-  const resto = mal.filter((r) => !(comun && comun[1].length >= 3 && comun[1].includes(r.regla)))
+  const propias = mal.filter((r) => !(comun && comun[1].length >= 3 && comun[1].includes(r.regla)))
+  // a la cuarta vez por lo mismo, seguir intentando solo gasta: se deja dicho y la persona decide
+  const trabadas = o.todas ? [] : propias.filter((r) => repetida(r, antes) >= INSISTE)
+  const resto = propias.filter((r) => !trabadas.includes(r))
   // primero lo que antes cumplía y se rompió, luego las fallas, al final lo que no se pudo comprobar
   const peso = (r: Resultado) => (antes[r.regla]?.cumplio ? 0 : r.estado === 'falta' ? 1 : 2)
   resto.sort((a, b) => peso(a) - peso(b) || a.regla - b.regla)
@@ -160,7 +166,8 @@ export function formatComprobacion(c: Comprobacion, antes: Record<number, Estado
     out.push(`✖ ${r.regla}. ${g.regla}${antes[r.regla]?.cumplio ? ' (antes cumplía: se rompió)' : ''}\n  Pasó: ${r.detalle}\n  Debe: ${GUIAS[r.regla] ?? g.prueba}`)
   }
   if (resto.length > ver.length) out.push(`Quedan ${resto.length - ver.length} más: corrige estas y vuelve a comprobar.`)
-  else out.push('Corrige y vuelve a comprobar.')
+  else if (resto.length || !trabadas.length) out.push('Corrige y vuelve a comprobar.')
+  if (trabadas.length) out.push(`Estas ya fallaron ${INSISTE} veces por lo mismo. No sigas intentando: al terminar, dile a la persona que quedaron sin cumplir.\n${trabadas.map((r) => `  ${r.regla}. ${por.get(r.regla)!.regla}: ${r.detalle}`).join('\n')}`)
   return out.join('\n')
 }
 

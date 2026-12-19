@@ -38,6 +38,10 @@ describe('reglas de calidad', () => {
     expect(t).toContain('Quedan 2 más')
     const c = formatComprobacion({ tipo: 'tienda', rasgos: [], resultados: [36, 37, 38].map((n) => r(n, 'no_comprobada', 'no arranca')) })
     expect(c.match(/no arranca/g)).toHaveLength(1)
+    const v = formatComprobacion({ tipo: 'tienda', rasgos: [], resultados: [r(36, 'falta'), r(37, 'falta')] }, { 36: { estado: 'falta', cumplio: false, detalle: 'd36', version: '', veces: 3 }, 37: { estado: 'falta', cumplio: false, detalle: 'otra cosa', version: '', veces: 3 } })
+    expect(v).toMatch(/✖ 37/)
+    expect(v).not.toMatch(/✖ 36/)
+    expect(v).toContain('No sigas intentando')
   })
 })
 

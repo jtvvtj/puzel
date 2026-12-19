@@ -39,6 +39,8 @@ export interface EstadoRegla {
   version: string
   /** alguna vez cumplió (para avisar si se rompe) */
   cumplio: boolean
+  /** veces seguidas que falló por lo mismo, para no dar vueltas sin fin */
+  veces?: number
 }
 
 export const sha = (content: string | Buffer) => createHash('sha256').update(content).digest('hex')
