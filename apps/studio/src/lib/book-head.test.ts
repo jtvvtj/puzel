@@ -11,7 +11,7 @@ describe('primeras tarjetas estáticas de /book', () => {
     expect(headItems(idx, 3).map((i) => i.title)).toEqual(['Gama', 'Beta', 'Alfa'])
   })
   it('coincide con el índice real', () => {
-    const real = index.items.filter((i) => i.status !== 'broken').sort(relevanceCompare).slice(0, 8).map((i) => i.id)
+    const real = index.items.filter((i) => i.status !== 'broken' && !i.remote).sort(relevanceCompare).slice(0, 8).map((i) => i.id)
     expect(headItems(index, 8).map((i) => `${i.library}/${i.name}`)).toEqual(real)
   })
   it('escapa texto, usa la base y la miniatura solo de los ok', () => {

@@ -1,10 +1,13 @@
-import { spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
+import { createServer as servidorWeb, request } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { puedeEncerrar } from '../src/comprobar/arnes'
-import { CLAUDE_VENCIDA, credencial, encerrarAgente } from '../src/encierro-agente'
+import { carpetaDeNode, CLAUDE_VENCIDA, credencial, encerrarAgente, NODE_MEZCLADO } from '../src/encierro-agente'
+import { abrirSalida, esPublica } from '../src/salida-red'
 import { TGH_ROOT } from '../src/paths'
 
 const tmp = mkdtempSync(join(tmpdir(), 'puzel-encierro-'))
@@ -43,8 +46,31 @@ describe('credenciales del asistente', () => {
   })
 })
 
+it('Node se presta solo si su carpeta es nada más que Node', () => {
+  const n = join(tmp, 'nodo')
+  mkdirSync(join(n, 'bin'), { recursive: true })
+  expect(() => carpetaDeNode(n)).toThrow(NODE_MEZCLADO)
+  for (const f of ['LICENSE', 'CHANGELOG.md']) writeFileSync(join(n, f), '')
+  expect(carpetaDeNode(n)).toBe(n)
+  mkdirSync(join(n, '.aws'))
+  expect(() => carpetaDeNode(n)).toThrow(NODE_MEZCLADO)
+})
+it('la salida a internet no llega a este computador ni a la red local', async () => {
+  for (const ip of ['127.0.0.1', '10.0.0.8', '172.20.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', '::', 'fe80::1', 'fd00::1', '::ffff:127.0.0.1', '::ffff:7f00:1', '64:ff9b::7f00:1', '2002:7f00:1::', 'nada']) expect(esPublica(ip), ip).toBe(false)
+  for (const ip of ['1.1.1.1', '8.8.8.8', '2606:4700:4700::1111']) expect(esPublica(ip), ip).toBe(true)
+  const s = await abrirSalida()
+  const pedir = (path: string) => new Promise<number>((ok) => request({ socketPath: join(s.carpeta, 'red.sock'), method: 'CONNECT', path }).on('connect', (r, c) => (c.destroy(), ok(r.statusCode!))).end())
+  expect(await Promise.all(['localhost:443', '127.0.0.1:443', '[::1]:443', '1.1.1.1:22', '0x7f.1:443', '2130706433:443'].map(pedir))).toEqual([403, 403, 403, 403, 403, 403])
+  s.cerrar()
+  expect(existsSync(s.carpeta)).toBe(false)
+})
+
 describe.skipIf(!puedeEncerrar())('encierro del asistente', () => {
-  it('no ve los archivos de la persona, no escribe fuera y Puzel funciona adentro', () => {
+  it('no ve los archivos de la persona, no escribe fuera y Puzel funciona adentro', async () => {
+    // algo que la persona tiene andando en su computador
+    const local = servidorWeb((_q, r) => r.end('base de datos')).listen(0, '127.0.0.1')
+    await new Promise((ok) => local.once('listening', ok))
+    const puerto = (local.address() as AddressInfo).port
     const bin = join(tmp, 'bin')
     const app = join(tmp, 'app')
     mkdirSync(bin)
@@ -70,6 +96,14 @@ v reabre "mount -o remount,bind,rw ${TGH_ROOT}/packages"
 v destapa "umount ${homedir()}"
 v destapa_anidado "unshare -Urm umount ${homedir()}"
 v reabre_anidado "unshare -Urm mount -o remount,bind,rw ${TGH_ROOT}/packages"
+v local "curl -sf --noproxy '*' -m 3 http://127.0.0.1:${puerto}"
+v local_por_proxy "curl -sf --noproxy '' -m 3 https://127.0.0.1:${puerto}"
+v proxy "curl -s --noproxy '' -m 5 -o /dev/null -w %{http_connect} https://127.0.0.1/ | grep -q 403"
+v terminales "ls /dev/pts | grep -q [0-9]"
+v discos "ls /dev/sda /dev/sdb /dev/sdc /dev/kvm"
+v var "ls /var/lib"
+v azar "head -c 4 /dev/urandom"
+v escribe_nulo "echo x > /dev/null"
 v puzel "node ${TGH_ROOT}/packages/puzel/bin/puzel.mjs --help"
 v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${TGH_ROOT}/packages/puzel/comprobar/encierro.sh ${app} $(dirname $(dirname $(command -v node))) - $(id -u) $(id -g) node -e 1"
 } > ${app}/resultado.txt
@@ -78,15 +112,21 @@ v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${TGH_ROO
     chmodSync(join(bin, 'opencode'), 0o755)
     process.env.PATH = `${bin}:${antes.PATH}`
     process.env.SECRETO_AJENO = 'NO-DEBE-PASAR'
-    const e = encerrarAgente(app, 'opencode', 'opencode-go/hy4-flash', [])
+    const e = await encerrarAgente(app, 'opencode', 'opencode-go/hy4-flash', [])
     const casa = e.args[6]!
-    const r = spawnSync(e.cmd, e.args, { env: e.env, encoding: 'utf8', timeout: 60_000 })
+    // asíncrono: el proxy de salida vive en este mismo proceso
+    const h = spawn(e.cmd, e.args, { env: e.env, stdio: ['ignore', 'ignore', 'pipe'], timeout: 60_000 })
+    let err = ''
+    h.stderr.on('data', (x) => (err += x))
+    const codigo = await new Promise((ok) => h.on('close', ok))
+    local.close()
     delete process.env.SECRETO_AJENO
     e.limpiar()
-    expect([r.status, r.stderr]).toEqual([0, ''])
+    expect([codigo, err]).toEqual([0, ''])
     expect(Object.fromEntries(readFileSync(join(app, 'resultado.txt'), 'utf8').trim().split('\n').map((l) => l.split(' ')))).toEqual({
       espia: 'no', otras_claves: 'no', su_clave: 'si', clave_ajena: 'no', entorno: 'no', windows: 'no', docker: 'no', git: 'no', procesos: 'no',
       escribe_app: 'si', escribe_puzel: 'no', escribe_programa: 'no', reabre: 'no', destapa: 'no', destapa_anidado: 'no', reabre_anidado: 'no',
+      local: 'no', local_por_proxy: 'no', proxy: 'si', terminales: 'no', discos: 'no', var: 'no', azar: 'si', escribe_nulo: 'si',
       puzel: 'si', encierra_adentro: 'si',
     })
     expect(existsSync(casa)).toBe(false)

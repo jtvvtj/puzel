@@ -9,7 +9,8 @@ import { config } from './config.ts'
 
 mkdirSync(dirname(config.db), { recursive: true })
 export const db = new DatabaseSync(config.db)
-db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA synchronous = NORMAL')
+// busy_timeout va primero: si no, dos copias que parten a la vez chocan al cambiar journal_mode
+db.exec('PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA synchronous = NORMAL')
 db.exec('CREATE TABLE IF NOT EXISTS migraciones (nombre TEXT PRIMARY KEY, corrida INTEGER NOT NULL)')
 
 type Dato = SQLInputValue | boolean | undefined
