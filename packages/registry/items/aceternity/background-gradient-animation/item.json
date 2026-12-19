@@ -1,0 +1,67 @@
+{
+  "name": "background-gradient-animation",
+  "title": "Background gradient animation",
+  "description": "Fondo con gradientes de colores que se mezclan y siguen el puntero, con opciones de color, tamaño y modo de mezcla personalizables.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "hero"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BackgroundGradientAnimation",
+  "files": [
+    "background-gradient-animation.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "gradientBackgroundStart": {
+      "type": "text",
+      "default": "rgb(108, 0, 162)",
+      "label": "Fondo inicio"
+    },
+    "gradientBackgroundEnd": {
+      "type": "text",
+      "default": "rgb(0, 17, 82)",
+      "label": "Fondo fin"
+    },
+    "size": {
+      "type": "text",
+      "default": "80%",
+      "label": "Tamaño burbujas"
+    },
+    "interactive": {
+      "type": "boolean",
+      "default": true,
+      "label": "Sigue el puntero"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/background-gradient-animation",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

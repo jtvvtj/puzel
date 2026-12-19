@@ -1,0 +1,47 @@
+{
+  "name": "community-motion-carousel",
+  "title": "Motion Carousel",
+  "description": "A carousel built on top of Embla Carousel with smooth Motion-powered animations. Each slide scales dynamically based on its active state, and the pagination uses animated pill-style dot buttons for an interactive, fluid experience.",
+  "library": "animate-ui",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MotionCarousel",
+  "files": [
+    "community-motion-carousel.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "embla-carousel-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/buttons-button"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/community/motion-carousel",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

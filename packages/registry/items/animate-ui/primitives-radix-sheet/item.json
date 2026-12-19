@@ -1,0 +1,64 @@
+{
+  "name": "primitives-radix-sheet",
+  "title": "Radix Sheet (Radix, primitivo)",
+  "description": "Extends the Dialog component to display content that complements the main content of the screen.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sheet",
+  "files": [
+    "primitives-radix-sheet.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "side": {
+      "type": "select",
+      "label": "Side",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "right"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/radix/sheet",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

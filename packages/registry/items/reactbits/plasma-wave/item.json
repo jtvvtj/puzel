@@ -1,0 +1,110 @@
+{
+  "name": "plasma-wave",
+  "title": "Plasma Wave",
+  "description": "Two ribbons of plasma curling through each other, with soft glow and white-hot cores.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "PlasmaWave.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "speed": {
+      "type": "number"
+    },
+    "speed1": {
+      "type": "number"
+    },
+    "speed2": {
+      "type": "number"
+    },
+    "dir2": {
+      "type": "number"
+    },
+    "bend1": {
+      "type": "number"
+    },
+    "bend2": {
+      "type": "number"
+    },
+    "thickness": {
+      "type": "number"
+    },
+    "focalLength": {
+      "type": "number"
+    },
+    "rotationDeg": {
+      "type": "number"
+    },
+    "xOffset": {
+      "type": "number"
+    },
+    "yOffset": {
+      "type": "number"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "core": {
+      "type": "number"
+    },
+    "grain": {
+      "type": "number"
+    },
+    "quality": {
+      "type": "number"
+    },
+    "mouseInteraction": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/plasma-wave",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

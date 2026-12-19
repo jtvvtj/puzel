@@ -1,0 +1,44 @@
+{
+  "name": "call-chip",
+  "title": "Call Chip",
+  "description": "Tool-call chip whose fill wipes across as a live timer ticks, ending green or shaking red.",
+  "library": "reactbits",
+  "categories": [
+    "badge",
+    "button"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "CallChip.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/call-chip",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

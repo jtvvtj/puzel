@@ -1,0 +1,58 @@
+{
+  "name": "flip-words",
+  "title": "Flip words",
+  "description": "Palabras que se alternan con animación de entrada y salida en un bucle temporizado.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlipWords",
+  "files": [
+    "flip-words.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "duration": {
+      "type": "number",
+      "default": 3000,
+      "min": 500,
+      "max": 10000,
+      "step": 100,
+      "label": "Intervalo (ms)"
+    }
+  },
+  "defaultProps": {
+    "words": [
+      "moderno",
+      "rápido",
+      "accesible",
+      "hermoso"
+    ]
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/flip-words",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

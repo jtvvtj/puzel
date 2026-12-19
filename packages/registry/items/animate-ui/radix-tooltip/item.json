@@ -1,0 +1,56 @@
+{
+  "name": "radix-tooltip",
+  "title": "Tooltip (Radix)",
+  "description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tooltip",
+  "files": [
+    "radix-tooltip.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animate-ui/primitives-radix-tooltip",
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "sideOffset": {
+      "type": "number",
+      "label": "Side Offset",
+      "default": 0
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/radix/tooltip",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

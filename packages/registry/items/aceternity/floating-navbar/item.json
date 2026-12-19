@@ -1,0 +1,44 @@
+{
+  "name": "floating-navbar",
+  "title": "Floating navbar",
+  "description": "Barra de navegación fija que aparece al subir el scroll y se oculta al bajar, con enlaces e iconos opcionales.",
+  "library": "aceternity",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FloatingNav",
+  "files": [
+    "floating-navbar.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/floating-navbar",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

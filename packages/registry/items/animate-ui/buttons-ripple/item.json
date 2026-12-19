@@ -1,0 +1,46 @@
+{
+  "name": "buttons-ripple",
+  "title": "Ripple Button",
+  "description": "A button that animates on tap with a ripple effect.",
+  "library": "animate-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RippleButton",
+  "files": [
+    "buttons-ripple.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "animate-ui/buttons-button",
+    "animate-ui/primitives-buttons-ripple"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/buttons/ripple",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,70 @@
+{
+  "name": "primitives-texts-scrolling-number",
+  "title": "Scrolling Number (primitivo)",
+  "description": "A scrolling number animation.",
+  "library": "animate-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollingNumber",
+  "files": [
+    "primitives-texts-scrolling-number.tsx",
+    "use-is-in-view.tsx",
+    "get-strict-context.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 1000,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "direction": {
+      "type": "select",
+      "label": "Direction",
+      "options": [
+        "btt",
+        "ttb",
+        "ltr",
+        "rtl"
+      ],
+      "default": "btt"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/texts/scrolling-number",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

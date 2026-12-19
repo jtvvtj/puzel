@@ -1,0 +1,56 @@
+{
+  "name": "text-hover-effect",
+  "title": "Text hover effect",
+  "description": "Texto SVG con un degradado o gradiente que se desplaza siguiendo la posición del cursor al pasar sobre él.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextHoverEffect",
+  "files": [
+    "text-hover-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "TGH",
+      "label": "Texto"
+    },
+    "duration": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "label": "Duración"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 320,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/text-hover-effect",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

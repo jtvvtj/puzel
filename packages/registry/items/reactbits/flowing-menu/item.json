@@ -1,0 +1,44 @@
+{
+  "name": "flowing-menu",
+  "title": "Flowing Menu",
+  "description": "A full-height menu with a liquid band that glides between rows and reveals a scrolling marquee of each item.",
+  "library": "reactbits",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "FlowingMenu.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/flowing-menu",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

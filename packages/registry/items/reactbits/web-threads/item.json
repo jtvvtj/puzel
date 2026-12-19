@@ -1,0 +1,128 @@
+{
+  "name": "web-threads",
+  "title": "Web Threads",
+  "description": "Glowing threads woven through luminous pinch points that light up under the cursor and carry light on click.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "WebThreads.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "coreColor": {
+      "type": "color"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "threadCount": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "frequency": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "taper": {
+      "type": "number"
+    },
+    "position": {
+      "type": "number"
+    },
+    "pinch": {
+      "type": "number"
+    },
+    "nodes": {
+      "type": "number"
+    },
+    "angle": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "falloff": {
+      "type": "number"
+    },
+    "thickness": {
+      "type": "number"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "depth": {
+      "type": "number"
+    },
+    "pulses": {
+      "type": "number"
+    },
+    "mirror": {
+      "type": "boolean"
+    },
+    "shimmer": {
+      "type": "boolean"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "grain": {
+      "type": "number"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "mouseInteraction": {
+      "type": "boolean"
+    },
+    "mouseStrength": {
+      "type": "number"
+    },
+    "pulseOnClick": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/web-threads",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

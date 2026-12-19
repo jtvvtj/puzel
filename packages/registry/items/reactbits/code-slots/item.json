@@ -1,0 +1,45 @@
+{
+  "name": "code-slots",
+  "title": "Code Slots",
+  "description": "One-time code input whose digits spring into their slots, with paste and SMS autofill.",
+  "library": "reactbits",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "CodeSlots.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/code-slots",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

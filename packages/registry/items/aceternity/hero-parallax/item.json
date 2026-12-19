@@ -1,0 +1,43 @@
+{
+  "name": "hero-parallax",
+  "title": "Hero parallax",
+  "description": "Cabecera con tres filas de productos que se mueven en direcciones opuestas y rotan en 3D al hacer scroll.",
+  "library": "aceternity",
+  "categories": [
+    "hero",
+    "scroll"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeroParallax",
+  "files": [
+    "hero-parallax.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/hero-parallax",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

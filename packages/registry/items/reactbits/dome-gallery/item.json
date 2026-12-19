@@ -1,0 +1,99 @@
+{
+  "name": "dome-gallery",
+  "title": "Dome Gallery",
+  "description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+  "library": "reactbits",
+  "categories": [
+    "media",
+    "3d"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "DomeGallery.tsx"
+  ],
+  "dependencies": [
+    "@use-gesture/react@^10.2.27"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "fit": {
+      "type": "number"
+    },
+    "fitBasis": {
+      "type": "select",
+      "options": [
+        "auto",
+        "min",
+        "max",
+        "width",
+        "height"
+      ]
+    },
+    "minRadius": {
+      "type": "number"
+    },
+    "maxRadius": {
+      "type": "number"
+    },
+    "padFactor": {
+      "type": "number"
+    },
+    "overlayBlurColor": {
+      "type": "color"
+    },
+    "maxVerticalRotationDeg": {
+      "type": "number"
+    },
+    "dragSensitivity": {
+      "type": "number"
+    },
+    "enlargeTransitionMs": {
+      "type": "number"
+    },
+    "segments": {
+      "type": "number"
+    },
+    "dragDampening": {
+      "type": "number"
+    },
+    "openedImageWidth": {
+      "type": "text"
+    },
+    "openedImageHeight": {
+      "type": "text"
+    },
+    "imageBorderRadius": {
+      "type": "text"
+    },
+    "openedImageBorderRadius": {
+      "type": "text"
+    },
+    "grayscale": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/dome-gallery",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

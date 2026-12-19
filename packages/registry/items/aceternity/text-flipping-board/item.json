@@ -1,0 +1,53 @@
+{
+  "name": "text-flipping-board",
+  "title": "Text flipping board",
+  "description": "Tablero de letras estilo panel de aeropuerto que gira cada carácter para mostrar un texto nuevo.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextFlippingBoard",
+  "files": [
+    "text-flipping-board.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "Bienvenidos a tgh — componentes que se mueven",
+      "label": "Texto"
+    },
+    "duration": {
+      "type": "number",
+      "default": 1.2,
+      "label": "Duración"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/text-flipping-board",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

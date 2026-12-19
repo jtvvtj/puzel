@@ -1,0 +1,48 @@
+{
+  "name": "tailwindcss-buttons",
+  "title": "Tailwindcss buttons",
+  "description": "Tarjeta contenedora con fondo de puntos y un icono que aparece al pasar el cursor, pensada para envolver botones o contenido.",
+  "library": "aceternity",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonsCard",
+  "files": [
+    "tailwindcss-buttons.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/tailwindcss-buttons",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

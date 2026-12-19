@@ -1,0 +1,90 @@
+{
+  "name": "morph-slider",
+  "title": "Morph Slider",
+  "description": "WebGL slider that melts between images with a displacement transition.",
+  "library": "reactbits",
+  "categories": [
+    "carousel",
+    "media"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "MorphSlider.tsx"
+  ],
+  "dependencies": [
+    "ogl@^1.0.11",
+    "gsap@^3.13.0"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "startIndex": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "ease": {
+      "type": "text"
+    },
+    "intensity": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "aberration": {
+      "type": "number"
+    },
+    "drift": {
+      "type": "number"
+    },
+    "autoplay": {
+      "type": "boolean"
+    },
+    "autoplayDelay": {
+      "type": "number"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "overlayColor": {
+      "type": "color"
+    },
+    "showCaptions": {
+      "type": "boolean"
+    },
+    "showControls": {
+      "type": "boolean"
+    },
+    "showIndicators": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/morph-slider",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

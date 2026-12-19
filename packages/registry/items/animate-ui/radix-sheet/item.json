@@ -1,0 +1,65 @@
+{
+  "name": "radix-sheet",
+  "title": "Sheet (Radix)",
+  "description": "Extends the Dialog component to display content that complements the main content of the screen.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sheet",
+  "files": [
+    "radix-sheet.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-radix-sheet",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "side": {
+      "type": "select",
+      "label": "Side",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "right"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/radix/sheet",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

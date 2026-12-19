@@ -1,0 +1,77 @@
+{
+  "name": "primitives-texts-typing",
+  "title": "Typing Text (primitivo)",
+  "description": "A typing text animation.",
+  "library": "animate-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TypingText",
+  "files": [
+    "primitives-texts-typing.tsx",
+    "use-is-in-view.tsx",
+    "get-strict-context.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "duration": {
+      "type": "number",
+      "default": 100,
+      "label": "Duración"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 0,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "loop": {
+      "type": "boolean",
+      "label": "Loop",
+      "default": false
+    },
+    "holdDelay": {
+      "type": "number",
+      "label": "Hold Delay",
+      "default": 1000,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/texts/typing",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Etiqueta de formulario con tipografía pequeña y en negrita que se atenúa cuando el control asociado está deshabilitado.",
+  "library": "aceternity",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Label",
+  "files": [
+    "label.tsx"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Texto"
+    }
+  },
+  "defaultProps": {
+    "children": "Correo electrónico"
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/label",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

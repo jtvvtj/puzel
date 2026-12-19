@@ -1,0 +1,40 @@
+{
+  "name": "grid-distortion",
+  "title": "Grid Distortion",
+  "description": "Image background that breaks into a grid of blocks under the cursor and settles back into place.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "GridDistortion.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/grid-distortion",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "stroke-text",
+  "title": "Stroke Text",
+  "description": "Outlined letterforms draw themselves on, then flood with fill.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "StrokeText.tsx"
+  ],
+  "dependencies": [
+    "gsap@^3.13.0"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/stroke-text",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

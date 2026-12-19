@@ -1,0 +1,83 @@
+{
+  "name": "ribbons",
+  "title": "Ribbons",
+  "description": "Springy ribbons that trail the cursor, in lens, comet or even shapes with an optional wave.",
+  "library": "reactbits",
+  "categories": [
+    "cursor",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Ribbons.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "thickness": {
+      "type": "number"
+    },
+    "length": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "stiffness": {
+      "type": "number"
+    },
+    "bounce": {
+      "type": "number"
+    },
+    "shape": {
+      "type": "select",
+      "options": [
+        "lens",
+        "comet",
+        "even"
+      ]
+    },
+    "wave": {
+      "type": "number"
+    },
+    "softness": {
+      "type": "number"
+    },
+    "fade": {
+      "type": "boolean"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/ribbons",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

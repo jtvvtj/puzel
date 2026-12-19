@@ -1,0 +1,53 @@
+{
+  "name": "primitives-animate-tabs",
+  "title": "Tabs (primitivo)",
+  "description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+  "library": "animate-ui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs",
+  "files": [
+    "primitives-animate-tabs.tsx",
+    "get-strict-context.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-effects-highlight"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/animate/tabs",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

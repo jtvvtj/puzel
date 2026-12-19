@@ -1,0 +1,44 @@
+{
+  "name": "canvas-reveal-effect",
+  "title": "Canvas reveal effect",
+  "description": "Efecto de revelado con matriz de puntos animada en canvas que aparece al interactuar, con colores y velocidad configurables.",
+  "library": "aceternity",
+  "categories": [
+    "effect",
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CanvasRevealEffect",
+  "files": [
+    "canvas-reveal-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@react-three/fiber",
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/canvas-reveal-effect",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

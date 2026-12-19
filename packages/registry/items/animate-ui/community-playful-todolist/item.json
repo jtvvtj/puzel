@@ -1,0 +1,47 @@
+{
+  "name": "community-playful-todolist",
+  "title": "Playful Todolist",
+  "description": "A playful todolist component with animated wavy strikethroughs for each completed task.",
+  "library": "animate-ui",
+  "categories": [
+    "list",
+    "feedback"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PlayfulTodolist",
+  "files": [
+    "community-playful-todolist.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/radix-checkbox",
+    "shadcn/label"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/community/playful-todolist",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

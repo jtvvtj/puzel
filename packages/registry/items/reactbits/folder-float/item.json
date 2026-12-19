@@ -1,0 +1,43 @@
+{
+  "name": "folder-float",
+  "title": "Folder Float",
+  "description": "Folder whose notes spring out into a floating cloud when it opens on hover or press.",
+  "library": "reactbits",
+  "categories": [
+    "icon",
+    "misc"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "FolderFloat.tsx"
+  ],
+  "dependencies": [
+    "matter-js@^0.20.0"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/folder-float",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

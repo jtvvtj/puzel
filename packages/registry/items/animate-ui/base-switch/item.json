@@ -1,0 +1,52 @@
+{
+  "name": "base-switch",
+  "title": "Switch (Base UI)",
+  "description": "A control that indicates whether a setting is on or off.",
+  "library": "animate-ui",
+  "categories": [
+    "toggle",
+    "input"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Switch",
+  "files": [
+    "base-switch.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animate-ui/primitives-base-switch",
+    "shadcn/label"
+  ],
+  "props": {
+    "pressedWidth": {
+      "type": "number",
+      "default": 19,
+      "label": "Ancho al presionar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/base/switch",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,95 @@
+{
+  "name": "image-generation-loader",
+  "title": "Image generation loader",
+  "description": "Indicador de carga para imágenes que muestra una cuadrícula de celdas animadas con ondas, brillo y texto opcional.",
+  "library": "aceternity",
+  "categories": [
+    "loader",
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImageGenerationLoader",
+  "files": [
+    "image-generation-loader.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "cellSize": {
+      "type": "number",
+      "default": 5,
+      "label": "Tamaño de celda"
+    },
+    "gap": {
+      "type": "number",
+      "default": 2,
+      "label": "Separación"
+    },
+    "bandHeight": {
+      "type": "number",
+      "default": 48,
+      "label": "Alto de banda"
+    },
+    "duration": {
+      "type": "number",
+      "default": 4000,
+      "label": "Duración"
+    },
+    "waveAmplitude": {
+      "type": "number",
+      "default": 12,
+      "label": "Amplitud de onda"
+    },
+    "scaleAmplitude": {
+      "type": "number",
+      "default": 0.75,
+      "label": "Amplitud de escala"
+    },
+    "text": {
+      "type": "text",
+      "default": "Analizando",
+      "label": "Texto"
+    },
+    "textLetterSpacing": {
+      "type": "number",
+      "label": "Espaciado de letras"
+    },
+    "textWordSpacing": {
+      "type": "number",
+      "label": "Espaciado de palabras"
+    },
+    "overlayOpacity": {
+      "type": "number",
+      "default": 0.3,
+      "label": "Opacidad de capa"
+    },
+    "overlayExitDuration": {
+      "type": "number",
+      "default": 700,
+      "label": "Salida de capa (ms)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/image-generation-loader",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

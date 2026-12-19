@@ -1,0 +1,47 @@
+{
+  "name": "buttons-flip",
+  "title": "Flip Button",
+  "description": "A button that flips between two states on hover.",
+  "library": "animate-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FlipButton",
+  "files": [
+    "buttons-flip.tsx",
+    "get-strict-context.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "animate-ui/buttons-button",
+    "animate-ui/primitives-buttons-flip"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/buttons/flip",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

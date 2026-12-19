@@ -1,0 +1,78 @@
+{
+  "name": "gooey-input",
+  "title": "Gooey input",
+  "description": "Campo de búsqueda cuyo icono y contenido se fusionan con un filtro gooey animado al enfocarse o escribir.",
+  "library": "aceternity",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GooeyInput",
+  "files": [
+    "gooey-input.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "default": "Buscar…",
+      "label": "Placeholder"
+    },
+    "collapsedWidth": {
+      "type": "number",
+      "default": 115,
+      "label": "Ancho plegado"
+    },
+    "expandedWidth": {
+      "type": "number",
+      "default": 200,
+      "label": "Ancho desplegado"
+    },
+    "expandedOffset": {
+      "type": "number",
+      "default": 50,
+      "label": "Desplazamiento desplegado"
+    },
+    "gooeyBlur": {
+      "type": "number",
+      "default": 5,
+      "label": "Desenfoque gooey"
+    },
+    "defaultValue": {
+      "type": "text",
+      "default": "",
+      "label": "Valor inicial"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Desactivado"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/gooey-input",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

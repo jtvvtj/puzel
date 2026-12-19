@@ -1,0 +1,55 @@
+{
+  "name": "primitives-base-collapsible",
+  "title": "Base Collapsible (Base UI, primitivo)",
+  "description": "A collapsible panel controlled by a button.",
+  "library": "animate-ui",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Collapsible",
+  "files": [
+    "primitives-base-collapsible.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "keepRendered": {
+      "type": "boolean",
+      "label": "Keep Rendered",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/base/collapsible",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

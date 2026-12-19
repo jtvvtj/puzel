@@ -1,0 +1,67 @@
+{
+  "name": "primitives-animate-scroll-progress",
+  "title": "Scroll Progress (primitivo)",
+  "description": "A scroll progress component that allows you to track the progress of a scrollable element.",
+  "library": "animate-ui",
+  "categories": [
+    "feedback",
+    "loader"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollProgress",
+  "files": [
+    "primitives-animate-scroll-progress.tsx",
+    "slot.tsx",
+    "get-strict-context.tsx",
+    "use-motion-value-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "global": {
+      "type": "boolean",
+      "label": "Global",
+      "default": false
+    },
+    "direction": {
+      "type": "select",
+      "label": "Direction",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/animate/scroll-progress",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

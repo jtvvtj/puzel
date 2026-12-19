@@ -1,0 +1,52 @@
+{
+  "name": "aurora-background",
+  "title": "Aurora background",
+  "description": "Fondo de pantalla completa con gradientes animados tipo aurora boreal y capa de contenido centrada para secciones hero.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "hero"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AuroraBackground",
+  "files": [
+    "aurora-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "showRadialGradient": {
+      "type": "boolean",
+      "default": true,
+      "label": "Gradiente radial"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/aurora-background",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

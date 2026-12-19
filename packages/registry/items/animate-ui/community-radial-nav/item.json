@@ -1,0 +1,55 @@
+{
+  "name": "community-radial-nav",
+  "title": "Radial Nav",
+  "description": "A circular navigation menu with animated pointer and expanding buttons for smooth interactive transitions.",
+  "library": "animate-ui",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RadialNav",
+  "files": [
+    "community-radial-nav.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "number",
+      "default": 180,
+      "label": "Tamaño"
+    },
+    "defaultActiveId": {
+      "type": "number",
+      "label": "Activo inicial"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/community/radial-nav",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

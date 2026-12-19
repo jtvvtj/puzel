@@ -1,0 +1,43 @@
+{
+  "name": "electric-logo",
+  "title": "Electric Logo",
+  "description": "Turns any logo into a living lightning outline, with arcs that leap off its edges.",
+  "library": "reactbits",
+  "categories": [
+    "effect",
+    "media"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ElectricLogo.tsx"
+  ],
+  "dependencies": [
+    "ogl@^1.0.11"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/electric-logo",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

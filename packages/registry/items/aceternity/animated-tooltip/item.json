@@ -1,0 +1,43 @@
+{
+  "name": "animated-tooltip",
+  "title": "Animated tooltip",
+  "description": "Tooltip animado que aparece sobre avatares al pasar el cursor y sigue el movimiento horizontal con rotación y desplazamiento suaves.",
+  "library": "aceternity",
+  "categories": [
+    "avatar",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedTooltip",
+  "files": [
+    "animated-tooltip.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/animated-tooltip",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

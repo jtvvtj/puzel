@@ -1,0 +1,45 @@
+{
+  "name": "base-progress",
+  "title": "Progress (Base UI)",
+  "description": "Displays the status of a task that takes a long time.",
+  "library": "animate-ui",
+  "categories": [
+    "feedback",
+    "loader"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Progress",
+  "files": [
+    "base-progress.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animate-ui/primitives-base-progress"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/base/progress",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

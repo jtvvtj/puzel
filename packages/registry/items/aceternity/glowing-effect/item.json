@@ -1,0 +1,93 @@
+{
+  "name": "glowing-effect",
+  "title": "Glowing effect",
+  "description": "Borde luminoso que sigue al cursor alrededor de un contenedor, con opciones de desenfoque, grosor y velocidad.",
+  "library": "aceternity",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GlowingEffect",
+  "files": [
+    "glowing-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "blur": {
+      "type": "number",
+      "default": 0,
+      "label": "Desenfoque"
+    },
+    "inactiveZone": {
+      "type": "number",
+      "default": 0.7,
+      "label": "Zona inactiva"
+    },
+    "proximity": {
+      "type": "number",
+      "default": 64,
+      "label": "Proximidad"
+    },
+    "spread": {
+      "type": "number",
+      "default": 40,
+      "label": "Extensión"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "white"
+      ],
+      "default": "default",
+      "label": "Variante"
+    },
+    "glow": {
+      "type": "boolean",
+      "default": true,
+      "label": "Brillo"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Desactivado"
+    },
+    "movementDuration": {
+      "type": "number",
+      "default": 2,
+      "label": "Duración del movimiento"
+    },
+    "borderWidth": {
+      "type": "number",
+      "default": 3,
+      "label": "Grosor del borde"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/glowing-effect",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

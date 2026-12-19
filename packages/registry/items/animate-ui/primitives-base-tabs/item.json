@@ -1,0 +1,65 @@
+{
+  "name": "primitives-base-tabs",
+  "title": "Base Tabs (Base UI, primitivo)",
+  "description": "A component for toggling between related panels on the same page.",
+  "library": "animate-ui",
+  "categories": [
+    "tabs"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Tabs",
+  "files": [
+    "primitives-base-tabs.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-effects-auto-height",
+    "animate-ui/primitives-effects-highlight"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "mode": {
+      "type": "select",
+      "label": "Mode",
+      "options": [
+        "auto-height",
+        "layout"
+      ],
+      "default": "auto-height"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/base/tabs",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

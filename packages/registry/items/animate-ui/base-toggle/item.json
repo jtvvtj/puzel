@@ -1,0 +1,67 @@
+{
+  "name": "base-toggle",
+  "title": "Toggle (Base UI)",
+  "description": "A two-state button that can be on or off.",
+  "library": "animate-ui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Toggle",
+  "files": [
+    "base-toggle.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-base-toggle"
+  ],
+  "props": {
+    "variant": {
+      "type": "select",
+      "label": "Variant",
+      "options": [
+        "default",
+        "outline"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Size",
+      "options": [
+        "default",
+        "sm",
+        "lg",
+        "icon"
+      ],
+      "default": "icon"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/base/toggle",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

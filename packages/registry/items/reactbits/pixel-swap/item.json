@@ -1,0 +1,41 @@
+{
+  "name": "pixel-swap",
+  "title": "Pixel Swap",
+  "description": "New content builds in pixel by pixel in a springy wave that starts wherever the cursor enters.",
+  "library": "reactbits",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "PixelSwap.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/pixel-swap",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

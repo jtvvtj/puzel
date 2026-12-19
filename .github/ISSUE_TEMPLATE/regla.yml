@@ -1,0 +1,11 @@
+name: Proponer una regla de calidad
+description: Algo que la gente descubre tarde
+body:
+  - type: textarea
+    attributes: { label: La regla, description: 'En una frase, y qué pasa cuando falta.' }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Una app grande que lo resuelva, description: 'Enlace al archivo en su repo.' }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Cómo se prueba }

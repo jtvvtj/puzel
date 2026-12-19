@@ -1,0 +1,39 @@
+{
+  "name": "cards-demo-2",
+  "title": "Cards demo 2",
+  "description": "Tarjeta con fondo de imagen a pantalla completa, velo oscuro al pasar el cursor y cabecera con avatar y texto superpuesto.",
+  "library": "aceternity",
+  "categories": [
+    "card"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "cards-demo-2.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/cards-demo-2",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

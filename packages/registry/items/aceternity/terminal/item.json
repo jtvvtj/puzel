@@ -1,0 +1,84 @@
+{
+  "name": "terminal",
+  "title": "Terminal",
+  "description": "Simulador de terminal que muestra texto con efecto de escritura y reproduce sonidos de teclado al tipear.",
+  "library": "aceternity",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Terminal",
+  "files": [
+    "terminal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "username": {
+      "type": "text",
+      "default": "tgh-studio",
+      "label": "Usuario"
+    },
+    "typingSpeed": {
+      "type": "number",
+      "default": 50,
+      "label": "Velocidad de tecleo"
+    },
+    "delayBetweenCommands": {
+      "type": "number",
+      "default": 800,
+      "label": "Pausa entre comandos"
+    },
+    "initialDelay": {
+      "type": "number",
+      "default": 500,
+      "label": "Retardo inicial"
+    },
+    "enableSound": {
+      "type": "boolean",
+      "default": false,
+      "label": "Sonido"
+    }
+  },
+  "defaultProps": {
+    "commands": [
+      "pnpm create tgh@latest",
+      "pnpm add motion",
+      "pnpm dev"
+    ],
+    "outputs": {
+      "0": [
+        "✔ Plantilla descargada.",
+        "✔ Dependencias instaladas."
+      ],
+      "1": [
+        "+ motion 12.x"
+      ],
+      "2": [
+        "VITE listo en 312 ms → http://localhost:5173"
+      ]
+    }
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/terminal",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,78 @@
+{
+  "name": "primitives-buttons-liquid",
+  "title": "Liquid Button (primitivo)",
+  "description": "A button that fills on hover.",
+  "library": "animate-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LiquidButton",
+  "files": [
+    "primitives-buttons-liquid.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 0.3,
+      "min": 0.1,
+      "max": 0.5,
+      "step": 0.05
+    },
+    "fillHeight": {
+      "type": "number",
+      "label": "Fill Height",
+      "default": 3,
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "hoverScale": {
+      "type": "number",
+      "label": "Hover Scale",
+      "default": 1.05,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "tapScale": {
+      "type": "number",
+      "label": "Tap Scale",
+      "default": 0.95,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/buttons/liquid",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

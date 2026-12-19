@@ -1,0 +1,46 @@
+{
+  "name": "apple-cards-carousel",
+  "title": "Apple cards carousel",
+  "description": "Carrusel horizontal de tarjetas que al hacer clic despliega una vista ampliada con contenido completo, al estilo de Apple.",
+  "library": "aceternity",
+  "categories": [
+    "carousel",
+    "card"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CarouselContext",
+  "files": [
+    "apple-cards-carousel.tsx",
+    "use-outside-click.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/apple-cards-carousel",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

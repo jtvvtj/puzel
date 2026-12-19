@@ -1,0 +1,43 @@
+{
+  "name": "parallax-scroll",
+  "title": "Parallax scroll",
+  "description": "Galería de imágenes en tres columnas con desplazamiento vertical en sentidos opuestos según el scroll, dentro de un contenedor con altura fija.",
+  "library": "aceternity",
+  "categories": [
+    "scroll",
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ParallaxScroll",
+  "files": [
+    "parallax-scroll.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/parallax-scroll",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

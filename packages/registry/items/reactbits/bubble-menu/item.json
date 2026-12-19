@@ -1,0 +1,65 @@
+{
+  "name": "bubble-menu",
+  "title": "Bubble Menu",
+  "description": "Floating circular expanding menu with staggered item reveal.",
+  "library": "reactbits",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "BubbleMenu.tsx"
+  ],
+  "dependencies": [
+    "gsap@^3.13.0"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "menuAriaLabel": {
+      "type": "text"
+    },
+    "menuBg": {
+      "type": "color"
+    },
+    "menuContentColor": {
+      "type": "color"
+    },
+    "useFixedPosition": {
+      "type": "boolean"
+    },
+    "animationEase": {
+      "type": "text"
+    },
+    "animationDuration": {
+      "type": "number"
+    },
+    "staggerDelay": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/bubble-menu",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

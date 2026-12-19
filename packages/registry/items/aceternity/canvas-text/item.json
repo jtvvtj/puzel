@@ -1,0 +1,71 @@
+{
+  "name": "canvas-text",
+  "title": "Canvas text",
+  "description": "Texto renderizado en canvas con líneas curvas de colores animadas que se mueven dentro de las letras.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CanvasText",
+  "files": [
+    "canvas-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "Velocidad luz",
+      "label": "Texto"
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": 5,
+      "label": "Duración de animación"
+    },
+    "lineWidth": {
+      "type": "number",
+      "default": 1.5,
+      "label": "Grosor de línea"
+    },
+    "lineGap": {
+      "type": "number",
+      "default": 10,
+      "label": "Separación de líneas"
+    },
+    "curveIntensity": {
+      "type": "number",
+      "default": 60,
+      "label": "Intensidad de curva"
+    },
+    "overlay": {
+      "type": "boolean",
+      "default": false,
+      "label": "Superpuesto"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/canvas-text",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

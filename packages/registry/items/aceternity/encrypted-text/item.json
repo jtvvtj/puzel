@@ -1,0 +1,66 @@
+{
+  "name": "encrypted-text",
+  "title": "Encrypted text",
+  "description": "Texto que se muestra primero como caracteres aleatorios y se revela letra a letra hasta el mensaje original.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EncryptedText",
+  "files": [
+    "encrypted-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "Bienvenido a la matrix, Neo.",
+      "label": "Texto"
+    },
+    "revealDelayMs": {
+      "type": "number",
+      "default": 50,
+      "min": 10,
+      "max": 300,
+      "step": 5,
+      "label": "Retardo por letra (ms)"
+    },
+    "charset": {
+      "type": "text",
+      "label": "Caracteres",
+      "default": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-={}[];:,.<>/?"
+    },
+    "flipDelayMs": {
+      "type": "number",
+      "default": 50,
+      "label": "Retardo de cambio (ms)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/encrypted-text",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

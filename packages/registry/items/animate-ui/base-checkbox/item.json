@@ -1,0 +1,72 @@
+{
+  "name": "base-checkbox",
+  "title": "Checkbox (Base UI)",
+  "description": "An easily stylable checkbox component.",
+  "library": "animate-ui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox",
+  "files": [
+    "base-checkbox.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-base-checkbox",
+    "shadcn/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variant",
+      "options": [
+        "default",
+        "accent"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Size",
+      "options": [
+        "default",
+        "sm",
+        "lg"
+      ],
+      "default": "default"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/base/checkbox",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

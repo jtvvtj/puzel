@@ -1,0 +1,49 @@
+{
+  "name": "primitives-base-preview-card",
+  "title": "Base Preview Card (Base UI, primitivo)",
+  "description": "A popup that appears when a link is hovered, showing a preview for sighted users.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PreviewCard",
+  "files": [
+    "primitives-base-preview-card.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/base/preview-card",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

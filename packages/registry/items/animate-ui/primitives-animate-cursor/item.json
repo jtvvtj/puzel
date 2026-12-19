@@ -1,0 +1,87 @@
+{
+  "name": "primitives-animate-cursor",
+  "title": "Cursor (primitivo)",
+  "description": "An animated cursor component that allows you to customize both the cursor and cursor follow elements with smooth animations.",
+  "library": "animate-ui",
+  "categories": [
+    "cursor"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Cursor",
+  "files": [
+    "primitives-animate-cursor.tsx",
+    "get-strict-context.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "global": {
+      "type": "boolean",
+      "label": "Global",
+      "default": false
+    },
+    "side": {
+      "type": "select",
+      "label": "Side",
+      "options": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "default": "bottom"
+    },
+    "sideOffset": {
+      "type": "number",
+      "label": "Side Offset",
+      "default": 15
+    },
+    "align": {
+      "type": "select",
+      "label": "Align",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "end"
+    },
+    "alignOffset": {
+      "type": "number",
+      "label": "Align Offset",
+      "default": 5
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/animate/cursor",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

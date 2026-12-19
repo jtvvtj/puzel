@@ -1,0 +1,115 @@
+{
+  "name": "ascii-art",
+  "title": "Ascii art",
+  "description": "Convierte imágenes o vídeo en arte ASCII renderizado en el navegador, con varios juegos de caracteres predefinidos.",
+  "library": "aceternity",
+  "categories": [
+    "effect",
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AsciiArt",
+  "files": [
+    "ascii-art.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text",
+      "default": "https://assets.aceternity.com/avatars/manu.webp",
+      "label": "Imagen (URL)"
+    },
+    "resolution": {
+      "type": "number",
+      "default": 80,
+      "label": "Resolución"
+    },
+    "color": {
+      "type": "color",
+      "default": "#ffffff",
+      "label": "Color"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "default": "transparent",
+      "label": "Color de fondo"
+    },
+    "inverted": {
+      "type": "boolean",
+      "default": false,
+      "label": "Invertido"
+    },
+    "colored": {
+      "type": "boolean",
+      "default": false,
+      "label": "A color"
+    },
+    "animated": {
+      "type": "boolean",
+      "default": true,
+      "label": "Animado"
+    },
+    "animationStyle": {
+      "type": "select",
+      "options": [
+        "fade",
+        "typewriter",
+        "matrix",
+        "none"
+      ],
+      "default": "fade",
+      "label": "Estilo de animación"
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": 1,
+      "label": "Duración de animación"
+    },
+    "fontFamily": {
+      "type": "text",
+      "default": "monospace",
+      "label": "Fuente"
+    },
+    "animateOnView": {
+      "type": "boolean",
+      "default": true,
+      "label": "Animar al entrar en vista"
+    },
+    "objectFit": {
+      "type": "select",
+      "options": [
+        "cover",
+        "contain",
+        "fill"
+      ],
+      "default": "cover",
+      "label": "Ajuste de imagen"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/ascii-art",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

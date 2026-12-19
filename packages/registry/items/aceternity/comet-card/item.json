@@ -1,0 +1,64 @@
+{
+  "name": "comet-card",
+  "title": "Comet card",
+  "description": "Tarjeta 3D que se inclina y se desplaza siguiendo el cursor, con profundidad de rotación y traslación ajustables.",
+  "library": "aceternity",
+  "categories": [
+    "card",
+    "3d"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CometCard",
+  "files": [
+    "comet-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "rotateDepth": {
+      "type": "number",
+      "default": 17.5,
+      "min": 0,
+      "max": 45,
+      "step": 0.5,
+      "label": "Rotación"
+    },
+    "translateDepth": {
+      "type": "number",
+      "default": 20,
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "label": "Profundidad"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/comet-card",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

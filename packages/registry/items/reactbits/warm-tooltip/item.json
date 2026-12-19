@@ -1,0 +1,60 @@
+{
+  "name": "warm-tooltip",
+  "title": "Warm Tooltip",
+  "description": "Tooltip group where the first label waits, then its siblings open instantly while warm.",
+  "library": "reactbits",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WarmTooltipGroup",
+  "files": [
+    "WarmTooltip.tsx"
+  ],
+  "dependencies": [
+    "react-dom@^19.0.0",
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number"
+    },
+    "warmWindow": {
+      "type": "number"
+    },
+    "travel": {
+      "type": "number"
+    },
+    "lean": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/warm-tooltip",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

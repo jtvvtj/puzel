@@ -1,0 +1,63 @@
+{
+  "name": "primitives-buttons-ripple",
+  "title": "Ripple Button (primitivo)",
+  "description": "A button that animates on tap with a ripple effect.",
+  "library": "animate-ui",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RippleButton",
+  "files": [
+    "primitives-buttons-ripple.tsx",
+    "get-strict-context.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "hoverScale": {
+      "type": "number",
+      "label": "Hover Scale",
+      "default": 1.05,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "tapScale": {
+      "type": "number",
+      "label": "Tap Scale",
+      "default": 0.95,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/buttons/ripple",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

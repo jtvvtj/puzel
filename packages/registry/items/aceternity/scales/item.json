@@ -1,0 +1,64 @@
+{
+  "name": "scales",
+  "title": "Scales",
+  "description": "Patrón de fondo decorativo con escamas diagonales, horizontales o verticales, cuyo tamaño y color se pueden ajustar.",
+  "library": "aceternity",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Scales",
+  "files": [
+    "scales.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical",
+        "diagonal"
+      ],
+      "default": "diagonal",
+      "label": "Orientación"
+    },
+    "size": {
+      "type": "number",
+      "default": 10,
+      "label": "Tamaño"
+    },
+    "color": {
+      "type": "color",
+      "label": "Color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/scales",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

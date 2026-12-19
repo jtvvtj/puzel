@@ -1,0 +1,43 @@
+{
+  "name": "sticky-scroll-reveal",
+  "title": "Sticky scroll reveal",
+  "description": "Sección con texto que se fija al hacer scroll y cambia el contenido visible según la posición de desplazamiento.",
+  "library": "aceternity",
+  "categories": [
+    "scroll",
+    "feature"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StickyScroll",
+  "files": [
+    "sticky-scroll-reveal.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/sticky-scroll-reveal",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

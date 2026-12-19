@@ -1,0 +1,127 @@
+{
+  "name": "pixel-card",
+  "title": "Pixel Card",
+  "description": "A card that fills with twinkling pixels on hover, rippling out from the center or the cursor.",
+  "library": "reactbits",
+  "categories": [
+    "card",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "PixelCard.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "default",
+        "blue",
+        "yellow",
+        "pink"
+      ]
+    },
+    "gap": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "pixelSize": {
+      "type": "number"
+    },
+    "shape": {
+      "type": "select",
+      "options": [
+        "square",
+        "circle",
+        "diamond"
+      ]
+    },
+    "origin": {
+      "type": "select",
+      "options": [
+        "center",
+        "pointer"
+      ]
+    },
+    "revealDuration": {
+      "type": "number"
+    },
+    "spotlight": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "glowColor": {
+      "type": "color"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "trigger": {
+      "type": "select",
+      "options": [
+        "hover",
+        "click",
+        "always"
+      ]
+    },
+    "clickPulse": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "introDelay": {
+      "type": "number"
+    },
+    "noFocus": {
+      "type": "boolean"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "dark",
+        "light"
+      ]
+    },
+    "radius": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/pixel-card",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

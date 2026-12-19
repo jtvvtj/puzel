@@ -1,0 +1,45 @@
+{
+  "name": "masonry",
+  "title": "Masonry",
+  "description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+  "library": "reactbits",
+  "categories": [
+    "media",
+    "layout"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Masonry.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "react-dom@^19.0.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/masonry",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

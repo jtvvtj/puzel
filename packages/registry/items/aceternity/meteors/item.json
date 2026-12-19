@@ -1,0 +1,53 @@
+{
+  "name": "meteors",
+  "title": "Meteors",
+  "description": "Fondo animado con meteoritos que caen en diagonal por detrás del contenido; la cantidad de estrellas fugaces es configurable.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "card"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Meteors",
+  "files": [
+    "meteors.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "number": {
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 80,
+      "step": 1,
+      "label": "Cantidad"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/meteors",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

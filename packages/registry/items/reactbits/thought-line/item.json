@@ -1,0 +1,45 @@
+{
+  "name": "thought-line",
+  "title": "Thought Line",
+  "description": "Reasoning trace header with a live clock that folds its steps into one line when done.",
+  "library": "reactbits",
+  "categories": [
+    "feedback",
+    "loader"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ThoughtLine.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/thought-line",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

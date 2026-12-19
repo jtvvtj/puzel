@@ -1,0 +1,59 @@
+{
+  "name": "primitives-animate-spring",
+  "title": "Spring (primitivo)",
+  "description": "A flexible, animated spring component that attaches a draggable element to its origin with a spring line.",
+  "library": "animate-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spring",
+  "files": [
+    "primitives-animate-spring.tsx",
+    "use-motion-value-state.tsx",
+    "get-strict-context.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "position": {
+      "type": "select",
+      "options": [
+        "fixed"
+      ],
+      "label": "Posición"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/animate/spring",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

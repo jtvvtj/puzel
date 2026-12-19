@@ -1,0 +1,128 @@
+{
+  "name": "shape-grid",
+  "title": "Shape Grid",
+  "description": "A drifting grid of shapes that lights up under the cursor, with perspective tilt and rainbow trails.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ShapeGrid.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "shape": {
+      "type": "select",
+      "options": [
+        "square",
+        "tile",
+        "hexagon",
+        "triangle",
+        "diamond",
+        "circle",
+        "cross",
+        "dot"
+      ]
+    },
+    "cellSize": {
+      "type": "number"
+    },
+    "lineWidth": {
+      "type": "number"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "diagonal",
+        "up",
+        "down",
+        "left",
+        "right",
+        "none"
+      ]
+    },
+    "speed": {
+      "type": "number"
+    },
+    "lineColor": {
+      "type": "color"
+    },
+    "hoverColor": {
+      "type": "color"
+    },
+    "hoverFillColor": {
+      "type": "color"
+    },
+    "fillOpacity": {
+      "type": "number"
+    },
+    "rainbow": {
+      "type": "boolean"
+    },
+    "tiltX": {
+      "type": "number"
+    },
+    "tiltY": {
+      "type": "number"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "trail": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "twinkle": {
+      "type": "number"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "clickCascade": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/shape-grid",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

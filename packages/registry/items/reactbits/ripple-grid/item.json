@@ -1,0 +1,95 @@
+{
+  "name": "ripple-grid",
+  "title": "Ripple Grid",
+  "description": "A crisp grid that ripples like water, bending and lighting up as waves pass through it.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "RippleGrid",
+  "files": [
+    "RippleGrid.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "cellSize": {
+      "type": "number"
+    },
+    "lineWidth": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "rippleStrength": {
+      "type": "number"
+    },
+    "rippleSpeed": {
+      "type": "number"
+    },
+    "rippleSize": {
+      "type": "number"
+    },
+    "rippleInterval": {
+      "type": "number"
+    },
+    "tilt": {
+      "type": "number"
+    },
+    "rotation": {
+      "type": "number"
+    },
+    "mouseInteraction": {
+      "type": "boolean"
+    },
+    "clickRipple": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/ripple-grid",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

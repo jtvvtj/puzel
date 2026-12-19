@@ -1,0 +1,43 @@
+{
+  "name": "parallax-hero-images",
+  "title": "Parallax hero images",
+  "description": "Cabecera con varias imágenes posicionadas alrededor del contenido que se desplazan a distinta profundidad al mover el ratón o hacer scroll.",
+  "library": "aceternity",
+  "categories": [
+    "hero",
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ParallaxHeroImages",
+  "files": [
+    "parallax-hero-images.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 520,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/parallax-hero-images",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

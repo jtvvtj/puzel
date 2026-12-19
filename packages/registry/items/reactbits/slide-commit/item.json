@@ -1,0 +1,45 @@
+{
+  "name": "slide-commit",
+  "title": "Slide Commit",
+  "description": "Slide-to-confirm handle that spins while your action runs and unfurls into a done pill.",
+  "library": "reactbits",
+  "categories": [
+    "button",
+    "input"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "SlideCommit.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/slide-commit",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

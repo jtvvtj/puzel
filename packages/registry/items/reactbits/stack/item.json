@@ -1,0 +1,86 @@
+{
+  "name": "stack",
+  "title": "Stack",
+  "description": "Pile of cards you can drag, flick or click through, with thrown cards tucking underneath.",
+  "library": "reactbits",
+  "categories": [
+    "card",
+    "carousel"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Stack.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "visible": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "depth": {
+      "type": "number"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "frame": {
+      "type": "number"
+    },
+    "frameColor": {
+      "type": "color"
+    },
+    "shadow": {
+      "type": "boolean"
+    },
+    "tilt": {
+      "type": "number"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "sendToBackOnClick": {
+      "type": "boolean"
+    },
+    "autoplay": {
+      "type": "boolean"
+    },
+    "autoplayDelay": {
+      "type": "number"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/stack",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

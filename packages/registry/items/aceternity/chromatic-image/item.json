@@ -1,0 +1,81 @@
+{
+  "name": "chromatic-image",
+  "title": "Chromatic image",
+  "description": "Imagen con efecto de aberración cromática y distorsión por WebGL que reacciona al movimiento del puntero y al zoom.",
+  "library": "aceternity",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChromaticImage",
+  "files": [
+    "chromatic-image.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "src": {
+      "type": "text",
+      "default": "https://assets.aceternity.com/screenshots/8131a006-884a-4444-85a6-aee9d56af136.webp",
+      "label": "Imagen (URL)"
+    },
+    "alt": {
+      "type": "text",
+      "default": "Captura de pantalla",
+      "label": "Texto alternativo"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "default": "#111111",
+      "label": "Color de fondo"
+    },
+    "zoom": {
+      "type": "number",
+      "default": 0.2,
+      "label": "Zoom"
+    },
+    "displacement": {
+      "type": "number",
+      "default": 0.05,
+      "label": "Desplazamiento"
+    },
+    "chromaticShift": {
+      "type": "number",
+      "default": 0.01,
+      "label": "Desfase cromático"
+    },
+    "tilt": {
+      "type": "number",
+      "default": 0.3,
+      "label": "Inclinación"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/chromatic-image",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

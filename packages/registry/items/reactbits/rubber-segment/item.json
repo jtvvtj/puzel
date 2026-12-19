@@ -1,0 +1,77 @@
+{
+  "name": "rubber-segment",
+  "title": "Rubber Segment",
+  "description": "Segmented control whose rubber thumb stretches across the gap and squashes into place.",
+  "library": "reactbits",
+  "categories": [
+    "tabs",
+    "toggle"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "RubberSegment.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "size": {
+      "type": "select",
+      "label": "Tamaño",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "defaultValue": {
+      "type": "text",
+      "label": "Valor inicial",
+      "default": "Semana"
+    },
+    "trackColor": {
+      "type": "color",
+      "label": "Color de pista"
+    },
+    "thumbColor": {
+      "type": "color",
+      "label": "Color del selector"
+    },
+    "draggable": {
+      "type": "boolean",
+      "label": "Arrastrable",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "label": "Deshabilitado",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/rubber-segment",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

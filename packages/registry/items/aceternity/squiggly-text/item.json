@@ -1,0 +1,67 @@
+{
+  "name": "squiggly-text",
+  "title": "Squiggly text",
+  "description": "Texto con un filtro SVG de ondulación que cambia de forma en pasos, dando un efecto de texto vibrante o irregular.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SquigglyText",
+  "files": [
+    "squiggly-text.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "steps": {
+      "type": "number",
+      "default": 5,
+      "label": "Pasos"
+    },
+    "stepDuration": {
+      "type": "number",
+      "default": 80,
+      "label": "Duración de paso"
+    },
+    "baseFrequency": {
+      "type": "number",
+      "default": 0.02,
+      "label": "Frecuencia base"
+    },
+    "numOctaves": {
+      "type": "number",
+      "default": 3,
+      "label": "Octavas"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/squiggly-text",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

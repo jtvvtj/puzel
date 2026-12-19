@@ -1,0 +1,79 @@
+{
+  "name": "primitives-effects-effect",
+  "title": "Effect (primitivo)",
+  "description": "An effect that allows you to animate elements on first view or load.",
+  "library": "animate-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Effect",
+  "files": [
+    "primitives-effects-effect.tsx",
+    "use-is-in-view.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 0,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "blur": {
+      "type": "boolean",
+      "label": "Blur",
+      "default": true
+    },
+    "slide": {
+      "type": "boolean",
+      "label": "Slide",
+      "default": true
+    },
+    "fade": {
+      "type": "boolean",
+      "label": "Fade",
+      "default": true
+    },
+    "zoom": {
+      "type": "boolean",
+      "label": "Zoom",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/effects/effect",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

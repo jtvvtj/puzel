@@ -1,0 +1,55 @@
+{
+  "name": "primitives-radix-files",
+  "title": "Files (Radix, primitivo)",
+  "description": "A component that allows you to display a list of files and folders.",
+  "library": "animate-ui",
+  "categories": [
+    "list"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Files",
+  "files": [
+    "primitives-radix-files.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-effects-highlight",
+    "animate-ui/primitives-radix-accordion"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/radix/files",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -33,4 +33,4 @@ Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **españ
 - `pnpm typecheck` · `pnpm test` · `pnpm build`
 
 ## Git
-Repo privado `github.com/jtvvtj/puzel`. Commits en español, pequeños y descriptivos.
+Repo: `github.com/jtvvtj/puzel`. Commits en español, pequeños y descriptivos.

@@ -1,0 +1,93 @@
+{
+  "name": "dock",
+  "title": "Dock",
+  "description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+  "library": "reactbits",
+  "categories": [
+    "navigation",
+    "menu"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Dock.tsx"
+  ],
+  "dependencies": [
+    "react-dom@^19.0.0"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "theme": {
+      "type": "select",
+      "options": [
+        "dark",
+        "light"
+      ]
+    },
+    "baseItemSize": {
+      "type": "number"
+    },
+    "magnification": {
+      "type": "number"
+    },
+    "distance": {
+      "type": "number"
+    },
+    "panelHeight": {
+      "type": "number"
+    },
+    "gap": {
+      "type": "number"
+    },
+    "roundness": {
+      "type": "number"
+    },
+    "bounce": {
+      "type": "boolean"
+    },
+    "autoHide": {
+      "type": "boolean"
+    },
+    "tiles": {
+      "type": "boolean"
+    },
+    "showLabels": {
+      "type": "boolean"
+    },
+    "showIndicators": {
+      "type": "boolean"
+    },
+    "showBadges": {
+      "type": "boolean"
+    },
+    "badgeColor": {
+      "type": "color"
+    },
+    "accentColor": {
+      "type": "color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/dock",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

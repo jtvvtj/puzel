@@ -1,0 +1,90 @@
+{
+  "name": "rotating-text",
+  "title": "Rotating Text",
+  "description": "Cycles through multiple phrases with 3D rotate / flip transitions.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "RotatingText.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "effect": {
+      "type": "select",
+      "label": "Efecto",
+      "options": [
+        "slide",
+        "flip",
+        "blur",
+        "scale",
+        "drop"
+      ],
+      "default": "slide"
+    },
+    "direction": {
+      "type": "select",
+      "label": "Dirección",
+      "options": [
+        "up",
+        "down"
+      ],
+      "default": "up"
+    },
+    "highlight": {
+      "type": "boolean",
+      "label": "Resaltar",
+      "default": true
+    },
+    "highlightColor": {
+      "type": "color",
+      "label": "Color de resaltado",
+      "default": "#a855f7"
+    },
+    "rotationInterval": {
+      "type": "number",
+      "label": "Intervalo (ms)",
+      "default": 2000,
+      "min": 500,
+      "max": 10000,
+      "step": 100
+    },
+    "staggerDuration": {
+      "type": "number",
+      "label": "Escalonado (s)",
+      "default": 0.025,
+      "min": 0,
+      "max": 0.2,
+      "step": 0.005
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/rotating-text",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

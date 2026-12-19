@@ -1,0 +1,109 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+  "library": "reactbits",
+  "categories": [
+    "carousel"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Carousel.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "aspectRatio": {
+      "type": "number"
+    },
+    "peek": {
+      "type": "number"
+    },
+    "gap": {
+      "type": "number"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "frame": {
+      "type": "boolean"
+    },
+    "effect": {
+      "type": "select",
+      "options": [
+        "tilt",
+        "slide",
+        "scale",
+        "fade",
+        "cube"
+      ]
+    },
+    "indicator": {
+      "type": "select",
+      "options": [
+        "dots",
+        "bars",
+        "counter",
+        "none"
+      ]
+    },
+    "arrows": {
+      "type": "boolean"
+    },
+    "autoplay": {
+      "type": "boolean"
+    },
+    "autoplayDelay": {
+      "type": "number"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "draggable": {
+      "type": "boolean"
+    },
+    "round": {
+      "type": "boolean"
+    },
+    "initialIndex": {
+      "type": "number"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "dark",
+        "light"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/carousel",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

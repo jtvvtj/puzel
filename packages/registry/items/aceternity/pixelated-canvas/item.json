@@ -1,0 +1,177 @@
+{
+  "name": "pixelated-canvas",
+  "title": "Pixelated canvas",
+  "description": "Muestra una imagen convertida en una cuadrícula de píxeles o puntos que reacciona al cursor con distorsión, color y desvanecimiento.",
+  "library": "aceternity",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PixelatedCanvas",
+  "files": [
+    "pixelated-canvas.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text",
+      "default": "https://assets.aceternity.com/manu-red.png",
+      "label": "Imagen (URL)"
+    },
+    "width": {
+      "type": "number",
+      "default": 400,
+      "label": "Ancho"
+    },
+    "height": {
+      "type": "number",
+      "default": 500,
+      "label": "Alto"
+    },
+    "cellSize": {
+      "type": "number",
+      "default": 3,
+      "label": "Tamaño de celda"
+    },
+    "dotScale": {
+      "type": "number",
+      "default": 0.9,
+      "label": "Escala de punto"
+    },
+    "shape": {
+      "type": "select",
+      "options": [
+        "circle",
+        "square"
+      ],
+      "default": "square",
+      "label": "Forma"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "default": "#000000",
+      "label": "Color de fondo"
+    },
+    "grayscale": {
+      "type": "boolean",
+      "default": false,
+      "label": "Escala de grises"
+    },
+    "responsive": {
+      "type": "boolean",
+      "default": false,
+      "label": "Responsive"
+    },
+    "dropoutStrength": {
+      "type": "number",
+      "default": 0.4,
+      "label": "Intensidad de huecos"
+    },
+    "interactive": {
+      "type": "boolean",
+      "default": true,
+      "label": "Interactivo"
+    },
+    "distortionStrength": {
+      "type": "number",
+      "default": 3,
+      "label": "Intensidad de distorsión"
+    },
+    "distortionRadius": {
+      "type": "number",
+      "default": 80,
+      "label": "Radio de distorsión"
+    },
+    "distortionMode": {
+      "type": "select",
+      "options": [
+        "repel",
+        "attract",
+        "swirl"
+      ],
+      "default": "swirl",
+      "label": "Modo de distorsión"
+    },
+    "followSpeed": {
+      "type": "number",
+      "default": 0.2,
+      "label": "Velocidad de seguimiento"
+    },
+    "sampleAverage": {
+      "type": "boolean",
+      "default": true,
+      "label": "Promediar muestras"
+    },
+    "tintColor": {
+      "type": "color",
+      "default": "#FFFFFF",
+      "label": "Color de tinte"
+    },
+    "tintStrength": {
+      "type": "number",
+      "default": 0.2,
+      "label": "Intensidad de tinte"
+    },
+    "maxFps": {
+      "type": "number",
+      "default": 60,
+      "label": "FPS máx."
+    },
+    "objectFit": {
+      "type": "select",
+      "options": [
+        "cover",
+        "contain",
+        "fill",
+        "none"
+      ],
+      "default": "cover",
+      "label": "Ajuste de imagen"
+    },
+    "jitterStrength": {
+      "type": "number",
+      "default": 4,
+      "label": "Intensidad de vibración"
+    },
+    "jitterSpeed": {
+      "type": "number",
+      "default": 4,
+      "label": "Velocidad de vibración"
+    },
+    "fadeOnLeave": {
+      "type": "boolean",
+      "default": true,
+      "label": "Desvanecer al salir"
+    },
+    "fadeSpeed": {
+      "type": "number",
+      "default": 0.1,
+      "label": "Velocidad de desvanecido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/pixelated-canvas",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,103 @@
+{
+  "name": "pixel-trail",
+  "title": "Pixel Trail",
+  "description": "Glossy pixels melt into a fluid goo trail behind the cursor, with color shifts and drips.",
+  "library": "reactbits",
+  "categories": [
+    "cursor",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "PixelTrail.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "gridSize": {
+      "type": "number"
+    },
+    "trailSize": {
+      "type": "number"
+    },
+    "maxAge": {
+      "type": "number"
+    },
+    "interpolate": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    },
+    "trailColor": {
+      "type": "color"
+    },
+    "shape": {
+      "type": "select",
+      "options": [
+        "square",
+        "circle",
+        "diamond"
+      ]
+    },
+    "gap": {
+      "type": "number"
+    },
+    "decay": {
+      "type": "select",
+      "options": [
+        "fade",
+        "shrink",
+        "dither"
+      ]
+    },
+    "flow": {
+      "type": "number"
+    },
+    "gravity": {
+      "type": "number"
+    },
+    "sparkle": {
+      "type": "number"
+    },
+    "clickBurst": {
+      "type": "boolean"
+    },
+    "shine": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "imageSrc": {
+      "type": "text"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/pixel-trail",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

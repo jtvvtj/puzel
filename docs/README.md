@@ -1,12 +1,16 @@
-# Documentación de tgh
+# Documentación
 
 | Documento | De qué trata |
 | --- | --- |
-| [arquitectura.md](arquitectura.md) | Monorepo, paquetes, Studio, iframe de preview, manifest y flujo de datos |
-| [agregar-libreria.md](agregar-libreria.md) | Cómo sumar una librería al libro: a mano, con un importer shadcn o con html2jsx |
-| [licencias.md](licencias.md) | Tipos de licencia, qué se puede vendorizar y la tabla por librería (generada) |
-| [catalog.md](catalog.md) | Catálogo `/apps`: pipeline discover → enrich → score → build, fórmula del score y tiers |
-| [canvas-export.md](canvas-export.md) | Canvas `/canvas` (Puck), primitivas, export a proyecto Vite o Expo |
+| [instalacion.md](instalacion.md) | Instalar, actualizar y desinstalar |
+| [crear.md](crear.md) | Crear una app sin programar |
+| [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
+| [resultados.md](resultados.md) | Con y sin Puzel, con sus límites |
+| [../packages/puzel/README.md](../packages/puzel/README.md) | Puzel en la terminal y como servidor MCP |
+| [arquitectura.md](arquitectura.md) | Monorepo, paquetes, Studio, vista previa y flujo de datos |
+| [agregar-libreria.md](agregar-libreria.md) | Cómo sumar una biblioteca de piezas |
+| [licencias.md](licencias.md) | Qué se puede incluir y la tabla por biblioteca (generada) |
+| [catalog.md](catalog.md) | El catálogo de apps: de dónde sale y cómo se puntúa |
+| [canvas-export.md](canvas-export.md) | El lienzo y cómo exporta a Vite o Expo |
 
-Otros archivos relevantes en la raíz: [`README.md`](../README.md), [`CLAUDE.md`](../CLAUDE.md) (convenciones obligatorias del registry),
-[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) (generado).
+En el código verás el nombre **tgh**: es la biblioteca de piezas y el Studio, de donde nació Puzel. Es el mismo proyecto.
