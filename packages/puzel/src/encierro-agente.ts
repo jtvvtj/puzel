@@ -13,7 +13,7 @@ import { TGH_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
 
 const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
-export const NO_AISLA = 'En este computador no puedo aislar al asistente del resto de tus archivos, así que no lo abro. Funciona en Linux y en Windows con WSL.'
+export const NO_AISLA = 'En este computador no puedo aislar al asistente del resto de tus archivos, así que no lo abro. Funciona en Linux y en Windows con WSL. Escribe «puzel doctor» en la terminal: dice si se puede arreglar.'
 export const CLAUDE_VENCIDA = 'Tu sesión de Claude Code venció. Ábrelo una vez en la terminal para renovarla y vuelve a intentar.'
 
 /** PUZEL_SIN_ENCIERRO=1 es la única forma de correrlo sin aislar, y la elige quien abre el Studio. */

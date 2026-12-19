@@ -15,10 +15,11 @@ let serie = 0
 const correoNuevo = () => `owasp${++serie}.${Math.random().toString(36).slice(2, 8)}@prueba.cl`
 async function cuentaCon(a: App, clave: string): Promise<{ r: Respuesta; email: string }> {
   const email = correoNuevo()
-  const r = await registrar(a.cliente(), email, clave)
+  const c = a.cliente()
+  const r = await registrar(c, email, clave)
   if (bien(r)) {
     const m = await a.serv.correoPara(email, /token=/, 2500)
-    if (m) await a.cliente().post('/api/cuentas/confirmar', { token: tokenDe(m.texto) })
+    if (m) await c.post('/api/cuentas/confirmar', { token: tokenDe(m.texto) })
   }
   return { r, email }
 }
@@ -77,7 +78,13 @@ export const OWASP: Record<number, Sonda> = {
     const a = await app({ env: { APP_URL: 'https://mi-app.example', PROXY_CONFIABLE: '1' } })
     const email = correoNuevo()
     const h = { 'x-forwarded-proto': 'https', origin: 'https://mi-app.example', 'content-type': 'application/json' }
-    const manda = (ruta: string, d: unknown) => fetch(a.url + ruta, { method: 'POST', headers: h, body: JSON.stringify(d) })
+    // el mismo navegador de principio a fin: lleva las cookies que le dejan
+    const galletas = new Map<string, string>()
+    const manda = async (ruta: string, d: unknown) => {
+      const r = await fetch(a.url + ruta, { method: 'POST', headers: { ...h, cookie: [...galletas].map(([k, v]) => `${k}=${v}`).join('; ') }, body: JSON.stringify(d) })
+      for (const x of r.headers.getSetCookie()) galletas.set(x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1).split(';')[0]!)
+      return r
+    }
     await manda('/api/cuentas/registro', { email, clave: CLAVE, nombre: 'P' })
     const m = await a.serv.correoPara(email, /token=/, 2500)
     if (m) await manda('/api/cuentas/confirmar', { token: tokenDe(m.texto) })

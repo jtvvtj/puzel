@@ -67,7 +67,11 @@ function aplicar(p: z.infer<typeof Pago>) {
   if (!c) return registro.aviso('pago_ajeno', { pago: p.id })
   if (p.currency_id !== c.moneda) return registro.error('pago_en_otra_moneda', { pago: p.id, cobro: c.id })
   transaccion(() => {
-    if (p.status === 'approved') {
+    if (p.status === 'approved' && p.transaction_amount !== c.monto) {
+      // no salda el cobro: la app recibe el aviso con lo que se pagó de verdad y queda para revisar
+      registro.error('pago_con_otro_monto', { pago: p.id, cobro: c.id })
+      avisar(c, 'pago.aprobado', p.id, p.transaction_amount)
+    } else if (p.status === 'approved') {
       if (correr('UPDATE base_cobros SET pago = ? WHERE id = ? AND pago IS NULL', p.id, c.id).cambios || c.pago === p.id) avisar(c, 'pago.aprobado', p.id, p.transaction_amount, p.date_last_updated ?? undefined)
       else encolar('mp_devolver_doble', { pago: p.id }, { clave: `mp-doble:${p.id}` })
     } else if (p.status === 'charged_back') avisar(c, 'pago.contracargo', p.id, p.transaction_amount)

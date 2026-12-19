@@ -15,8 +15,8 @@ bajar() { T0=$(date +%s); docker stop -t 15 $N-app >/dev/null; echo "  se detuvo
 J() { curl -s -H 'content-type: application/json' -H "origin: $U" "$@"; }
 subir 1; bien 'versión 1 arriba'; docker exec $N-app sh -c 'awk "/^Uid/{print \$2}" /proc/1/status' | grep -q 1000 && bien 'corre sin ser administrador' || mal 'corre como root'
 curl -s $U/ | grep -q '<div id="root"' && bien 'entrega las páginas' || mal 'páginas'
-J -d '{"email":"ana@x.cl","clave":"Clave-larga-y-rara-5","nombre":"Ana"}' $U/api/cuentas/registro >/dev/null; sleep 1.5
-T=$(curl -s localhost:19000/correos | grep -oP 'token=\K[\w-]+' | head -1); J -d "{\"token\":\"$T\"}" $U/api/cuentas/confirmar >/dev/null
+J -c $S/reg -d '{"email":"ana@x.cl","clave":"Clave-larga-y-rara-5","nombre":"Ana"}' $U/api/cuentas/registro >/dev/null; sleep 1.5
+T=$(curl -s localhost:19000/correos | grep -oP 'token=\K[\w-]+' | head -1); J -b $S/reg -d "{\"token\":\"$T\"}" $U/api/cuentas/confirmar >/dev/null
 J -c $S/ana -d '{"email":"ana@x.cl","clave":"Clave-larga-y-rara-5"}' $U/api/cuentas/entrar | grep -q ana && bien 'cuenta creada y confirmada' || mal 'cuenta'
 docker exec $N-app node -e "const{DatabaseSync:D}=require('node:sqlite');new D('datos/app.db').exec(\"INSERT INTO productos (nombre, precio, stock, categoria) VALUES ('Cafe', 5990, 9, 'x')\")"
 PROD=$(curl -s $U/api/productos | grep -oP '"id":\K\d+' | head -1)
