@@ -1,0 +1,47 @@
+{
+  "name": "pointer-highlight",
+  "title": "Pointer highlight",
+  "description": "Texto que se resalta con un rectángulo y un puntero animado que lo recorre al pasar el cursor, ideal para destacar palabras clave.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PointerHighlight",
+  "files": [
+    "pointer-highlight.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Texto"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/pointer-highlight",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

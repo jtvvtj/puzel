@@ -1,0 +1,49 @@
+{
+  "name": "refine-frame",
+  "title": "Refine Frame",
+  "description": "Media frame that steps an image through generation stages without any layout shift.",
+  "library": "reactbits",
+  "categories": [
+    "input",
+    "card"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "RefineFrame.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/refine-frame",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

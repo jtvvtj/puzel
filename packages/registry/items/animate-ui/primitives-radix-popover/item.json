@@ -1,0 +1,81 @@
+{
+  "name": "primitives-radix-popover",
+  "title": "Radix Popover (Radix, primitivo)",
+  "description": "Displays rich content in a portal, triggered by a button.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Popover",
+  "files": [
+    "primitives-radix-popover.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "side": {
+      "type": "select",
+      "label": "Side",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "bottom"
+    },
+    "sideOffset": {
+      "type": "number",
+      "label": "Side Offset",
+      "default": 4
+    },
+    "align": {
+      "type": "select",
+      "label": "Align",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center"
+    },
+    "alignOffset": {
+      "type": "number",
+      "label": "Align Offset",
+      "default": 0
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/radix/popover",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

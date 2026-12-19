@@ -1,0 +1,50 @@
+{
+  "name": "macbook-scroll",
+  "title": "Macbook scroll",
+  "description": "Sección con una ilustración de portátil que se abre y escala con el scroll, mostrando una imagen y un título sobre ella.",
+  "library": "aceternity",
+  "categories": [
+    "scroll",
+    "hero"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MacbookScroll",
+  "files": [
+    "macbook-scroll.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/macbook-scroll",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

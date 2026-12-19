@@ -1,0 +1,93 @@
+{
+  "name": "notch",
+  "title": "Notch",
+  "description": "Barra flotante tipo notch para móviles que despliega paneles con opciones seleccionables, pensada para ajustes rápidos en la parte superior o inferior.",
+  "library": "aceternity",
+  "categories": [
+    "navigation",
+    "mobile-screen"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Notch",
+  "files": [
+    "notch.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "position": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "default": "bottom",
+      "label": "Posición"
+    },
+    "align": {
+      "type": "select",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center",
+      "label": "Alineación"
+    },
+    "closeOnSelect": {
+      "type": "boolean",
+      "default": true,
+      "label": "Cerrar al elegir"
+    },
+    "showSelectedValue": {
+      "type": "boolean",
+      "default": true,
+      "label": "Mostrar selección"
+    },
+    "showDividers": {
+      "type": "boolean",
+      "default": true,
+      "label": "Mostrar separadores"
+    },
+    "accentColor": {
+      "type": "color",
+      "default": "var(--color-blue-500, #3b82f6)",
+      "label": "Color de acento"
+    },
+    "offset": {
+      "type": "number",
+      "default": 16,
+      "label": "Desplazamiento"
+    },
+    "reveal": {
+      "type": "boolean",
+      "default": true,
+      "label": "Revelar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/notch",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

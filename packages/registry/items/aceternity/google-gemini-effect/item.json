@@ -1,0 +1,43 @@
+{
+  "name": "google-gemini-effect",
+  "title": "Google gemini effect",
+  "description": "Sección con título y descripción en la que un conjunto de trazos SVG se dibuja progresivamente al hacer scroll.",
+  "library": "aceternity",
+  "categories": [
+    "scroll",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GoogleGeminiEffect",
+  "files": [
+    "google-gemini-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/google-gemini-effect",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

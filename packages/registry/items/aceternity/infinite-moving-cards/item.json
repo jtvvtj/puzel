@@ -1,0 +1,71 @@
+{
+  "name": "infinite-moving-cards",
+  "title": "Infinite moving cards",
+  "description": "Carrusel de testimonios que se desplaza en bucle infinito, con dirección y velocidad configurables y pausa al pasar el ratón.",
+  "library": "aceternity",
+  "categories": [
+    "testimonial",
+    "carousel"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InfiniteMovingCards",
+  "files": [
+    "infinite-moving-cards.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ],
+      "default": "right",
+      "label": "Dirección"
+    },
+    "speed": {
+      "type": "select",
+      "options": [
+        "fast",
+        "normal",
+        "slow"
+      ],
+      "default": "slow",
+      "label": "Velocidad"
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "default": true,
+      "label": "Pausar al pasar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/infinite-moving-cards",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

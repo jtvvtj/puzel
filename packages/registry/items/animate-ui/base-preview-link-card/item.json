@@ -1,0 +1,65 @@
+{
+  "name": "base-preview-link-card",
+  "title": "Preview Link Card (Base UI)",
+  "description": "Displays a preview image of a link when hovered.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PreviewLinkCard",
+  "files": [
+    "base-preview-link-card.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animate-ui/primitives-base-preview-link-card"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "sideOffset": {
+      "type": "number",
+      "label": "Side Offset",
+      "default": 4
+    },
+    "align": {
+      "type": "select",
+      "label": "Align",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/base/preview-link-card",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

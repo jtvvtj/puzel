@@ -1,0 +1,45 @@
+{
+  "name": "prompt-bar",
+  "title": "Prompt Bar",
+  "description": "Chat composer with @ sources, / commands, a model picker, dictation and attachments.",
+  "library": "reactbits",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "PromptBar.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/prompt-bar",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

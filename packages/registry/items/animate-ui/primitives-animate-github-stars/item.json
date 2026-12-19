@@ -1,0 +1,73 @@
+{
+  "name": "primitives-animate-github-stars",
+  "title": "Github Stars (primitivo)",
+  "description": "A component that animates a number of stars, smoothly animating number transitions using the SlidingNumber component.",
+  "library": "animate-ui",
+  "categories": [
+    "button",
+    "badge"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GithubStars",
+  "files": [
+    "primitives-animate-github-stars.tsx",
+    "use-is-in-view.tsx",
+    "get-strict-context.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-effects-particles",
+    "animate-ui/primitives-texts-sliding-number"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "username": {
+      "type": "text",
+      "label": "Usuario"
+    },
+    "repo": {
+      "type": "text",
+      "label": "Repositorio"
+    },
+    "value": {
+      "type": "number",
+      "label": "Valor"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0,
+      "label": "Retardo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/animate/github-stars",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

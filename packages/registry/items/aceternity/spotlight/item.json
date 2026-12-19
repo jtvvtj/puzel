@@ -1,0 +1,48 @@
+{
+  "name": "spotlight",
+  "title": "Spotlight",
+  "description": "Haz de luz SVG elíptico con desenfoque que se anima sobre la sección superior, usado para resaltar un título en una cabecera.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "hero"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spotlight",
+  "files": [
+    "spotlight.tsx"
+  ],
+  "demo": "demo.tsx",
+  "tailwindCss": "theme.css",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "fill": {
+      "type": "color",
+      "default": "#ffffff",
+      "label": "Color"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/spotlight",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

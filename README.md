@@ -1,102 +1,99 @@
-# tgh · UI Book
+<p align="center">
+  <img src="assets/portada.png" alt="Puzel: una app armada con piezas de distintos juegos" width="100%">
+</p>
 
-Libro de componentes UI/UX (web y móvil) con previews en vivo, un **canvas drag & drop que exporta código funcional**
-y un **catálogo de miles de apps y plantillas open source** con puntaje de calidad y seguridad. Todo corre en local.
+# Puzel
 
-Es un proyecto para usar **en tu máquina**, al estilo de OpenCode: no hay página web ni servidor que desplegar. Lo
-descargas, lo corres en local y, si quieres, colaboras para mejorarlo ([CONTRIBUTING.md](CONTRIBUTING.md)).
+<p align="center">
+  <a href="docs/instalacion.md"><img src="https://img.shields.io/badge/Docs-en%20este%20repo-1f6f54?style=for-the-badge" alt="Documentación"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-1f6f54?style=for-the-badge" alt="Licencia MIT"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-c4512d?style=for-the-badge" alt="English"></a>
+</p>
 
-> **Este repo es privado y no se publica tal cual:** su historial de git tiene código de librerías que prohíben
-> redistribuirse (React Bits, Animate UI, Aceternity UI). La versión de código abierto está en
-> [jtvvtj/puzel](https://github.com/jtvvtj/puzel) (privado por ahora; se arma con `pnpm export:public <carpeta>`),
-> donde esas librerías vienen solo como fichas y cada usuario las descarga desde su autor. Ver [docs/licencias.md](docs/licencias.md).
+**Cuenta qué necesitas y Puzel arma la app completa, la prueba y te dice qué le falta.** Funciona como un rompecabezas: junta piezas ya hechas de muchas bibliotecas, le pide a la IA que tú elijas solo lo que falta, y después ataca el resultado como lo harían mil clientes apurados.
 
-## Inicio rápido
+Usa el asistente que ya tienes: [OpenCode](https://opencode.ai) (con modelos gratis), Claude Code o Codex. Todo corre en tu computador: sin cuenta de Puzel, sin servidor nuestro.
 
-Requisitos: Node ≥ 22 y pnpm 10 (`corepack enable`).
+<table>
+<tr><td><b>Sin saber programar</b></td><td>La página «Crear» hace preguntas simples, muestra el avance, abre la app con correos y pagos de mentira, y explica cómo publicarla. Trae conectados Mercado Pago y Resend: solo pones tus claves. Publicar siempre lo decides tú.</td></tr>
+<tr><td><b>273 reglas de calidad</b></td><td>No cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro… Sacadas de apps grandes de código abierto, cada una con su ejemplo. No es una lista para leer: Puzel levanta tu app y las prueba.</td></tr>
+<tr><td><b>14 tipos de app</b></td><td>Tienda, cursos, reservas, chat, suscripciones, contabilidad, salud, archivos, blog, IA, celular, delivery con mapas, juegos y video. También páginas simples.</td></tr>
+<tr><td><b>Modelos baratos</b></td><td>En nuestras pruebas, dos modelos baratos cumplieron todas las reglas por 2 a 12 centavos de dólar por app. <a href="docs/resultados.md">Los números, con sus límites</a>.</td></tr>
+<tr><td><b>Más de 9.000 piezas</b></td><td>Componentes de 45 bibliotecas, con su licencia y su crédito. Se copian a tu proyecto: el código es tuyo.</td></tr>
+<tr><td><b>Al lado de las grandes</b></td><td><code>puzel comparar</code> muestra qué tienen las apps conocidas que a la tuya le falta, y cómo lo resuelven.</td></tr>
+<tr><td><b>El asistente trabaja aislado</b></td><td>En «Crear» ve la carpeta de tu app y nada más de tu computador. <a href="SECURITY.md">Cómo funciona y qué no cubre</a>.</td></tr>
+</table>
 
-```bash
-pnpm i
-pnpm dev          # Studio en http://localhost:5173 (regenera el manifest antes)
-```
+---
 
-## Qué hay
+## Instalar
 
-| Sección | Qué es |
-| --- | --- |
-| `/book` | Galería de más de 9.600 componentes de 48 librerías (web y React Native: Paper, Tamagui, RN Reusables…): búsqueda, filtros (categoría, librería, licencia, plataforma, estado), colecciones, preview en vivo (desktop/tablet/móvil, claro/oscuro), props editables, código e instalación |
-| `/canvas` | Lienzo con [Puck](https://puckeditor.com): arrastra primitivas y componentes del libro, edita props, cambia de viewport y exporta un proyecto Vite (`pnpm i && pnpm dev`) o una app Expo en ZIP |
-| `/apps` | Catálogo de 7.380 repos indexados (2.372 en tier T1) con score 0–100, tier de verificación y filtros por stack |
-| `/resources` | Más de 100 recursos curados: íconos, ilustraciones, animaciones, fuentes, UI kits de Figma, plantillas y galerías, meta-listas y beneficios para estudiantes, con licencia y tags |
-
-## Puzel: arma apps con piezas ya hechas
-
-[Puzel](packages/puzel/README.md) ve tu app como un rompecabezas: busca en la biblioteca las piezas que ya existen
-(navbar, hero, precios, tablas, gráficos, auth…) y las copia a tu proyecto sin pasar su código por el modelo, para
-gastar menos tokens. No trae modelo propio: usa el agente que ya tienes.
+### Linux, macOS y Windows con WSL
 
 ```bash
-pnpm --filter @tgh/puzel cli            # detecta Claude Code, OpenCode o Codex y lo abre ya conectado a Puzel
-pnpm --filter @tgh/puzel cli fit        # deja compilando las piezas: reglas fijas → modelo barato → modelo fuerte
-pnpm --filter @tgh/puzel cli studio     # abre este Studio
+curl -fsSL https://raw.githubusercontent.com/jtvvtj/puzel/main/install.sh | bash
 ```
 
-Cada pieza lleva sus créditos: una cabecera `Origen:` en cada archivo y un `CREDITS.md` en tu proyecto con autor,
-licencia y enlace. El benchmark (`packages/bench`) mide cuántos tokens ahorra frente a un agente solo.
+Instala todo en `~/.puzel` (si te falta Node 24, también lo deja ahí) y agrega el comando `puzel`. No usa `sudo`. Ocupa unos 3 GB. Si prefieres mirar antes de correrlo: [install.sh](install.sh). Otras formas: [docs/instalacion.md](docs/instalacion.md).
 
-## Librerías para descargar
+«Crear» necesita Windows con WSL o Linux, porque ahí se puede aislar al asistente ([en Ubuntu nuevo hay que permitirlo](docs/instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl)). En macOS funciona lo demás.
 
-Algunas librerías permiten usar sus componentes en tus apps pero no redistribuir su código. tgh trae solo sus fichas y
-el Studio te invita a descargarlas: en «Más librerías para descargar» (libro y Recursos) ves una vista previa en vivo
-desde el sitio de cada autor y, con un clic, se bajan desde la fuente oficial a tu máquina, con la versión fijada y las
-miniaturas generadas en local. Desde la terminal: `pnpm registry:fetch <librería>`.
+Después:
 
-## Estructura
-
-```
-apps/studio          App Vite 8 + React 19 + Tailwind v4 + TanStack Router (+ iframe de preview aislado)
-packages/registry    Componentes (items/<lib>/<name>), schema, validador y build del manifest, importers
-packages/exporter    Data de Puck → page.tsx + proyecto Vite o Expo descargable
-packages/html2jsx    HTML/CSS → JSX (para librerías que publican HTML)
-packages/catalog     Pipeline del catálogo: discover → enrich → score → build (+ pin, clone, verify)
-packages/puzel       Puzel: servidor MCP + CLI (scan, plan, find, show, add, fit, credits, open, studio)
-packages/bench       Benchmark de tokens: agente solo contra agente + Puzel
-packages/layout-infer Inferencia de layout para el canvas libre («Ordenar», «Convertir en página»)
-data/apps            YAML por repo (T1+), top.yml curado, index.json y stats.json
-docs/                Documentación
+```bash
+puzel doctor     # revisa que esté todo
+puzel crear      # abre la página para crear tu primera app
 ```
 
-## Comandos
+<p align="center"><img src="assets/crear.png" alt="La página «Crear»: elige qué quieres hacer" width="85%"></p>
 
-| Comando | Qué hace |
-| --- | --- |
-| `pnpm dev` | Studio en :5173 |
-| `pnpm registry:validate` | Valida todo el registry (schema, archivos, imports `@reg/*`, paquetes npm, LICENSE) |
-| `pnpm registry:build` | Genera `packages/registry/dist/manifest.json` y `registry.css` |
-| `pnpm registry:fetch <lib>` | Descarga una librería «download» desde su autor (versión fijada en `fetch-lock.json`) |
-| `pnpm --filter @tgh/registry notices` | Regenera `THIRD_PARTY_NOTICES.md` y la tabla de `docs/licencias.md` (`-- --check` en CI) |
-| `pnpm --filter @tgh/studio smoke -- --lib <lib>` | Smoke test con Playwright: monta cada componente, captura thumbnails y marca `ok`/`broken` |
-| `pnpm catalog:refresh` | Actualiza el catálogo de apps (requiere `gh auth login`) |
-| `pnpm apps:verify <id>` | Verificación T2 de un repo del catálogo (sandbox) |
-| `pnpm typecheck` · `pnpm test` · `pnpm build` | Calidad (Turborepo) |
+---
 
-CI (`.github/workflows/ci.yml`): install → validate → notices `--check` → typecheck → test → build en cada push a
-`main` y en PRs. El smoke y los e2e se lanzan a mano desde «Run workflow».
+## Primeros pasos
+
+```bash
+puzel crear                       # una app completa, respondiendo preguntas
+puzel                             # abre tu asistente ya conectado a Puzel, en la carpeta actual
+puzel reglas --comprobar          # prueba de verdad las reglas de tu app
+puzel comparar                    # tu app al lado de las grandes
+puzel analizar                    # un proyecto que ya existe: qué tiene y qué le falta
+puzel infra                       # dónde publicarla y cuánto cuesta
+puzel studio                      # el libro de piezas, el lienzo y el catálogo de apps
+puzel update                      # baja la última versión
+```
+
+¿Ya usas Claude Code, OpenCode, Cursor, Codex o ChatGPT? Puzel también es un servidor MCP: `puzel agents --out tu-proyecto` deja la configuración lista.
+
+## Qué prueba Puzel
+
+`puzel reglas --comprobar` levanta tu app con datos de prueba y servicios simulados, y hace lo que pasa en la vida real. Entrega las fallas de a pocas, con lo que pasó y lo que se espera, para que un modelo barato las corrija sin perderse:
+
+```
+110 de 111 reglas cumplen.
+✖ 161. Mensajes que vencen se borran de verdad
+  Pasó: el mensaje vencido ya no se muestra, pero su texto sigue guardado en la tabla eventos
+  Debe: Los mensajes vencidos no se entregan y una tarea cada 30 segundos los borra de la base.
+Corrige y vuelve a comprobar.
+```
+
+Incluye 68 de los 70 requisitos básicos de [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/); los otros dos dependen de dónde publiques. La lista completa: [docs/reglas.md](docs/reglas.md).
 
 ## Documentación
 
-- [docs/arquitectura.md](docs/arquitectura.md) — cómo encaja todo (manifest, iframe de preview, carga perezosa)
-- [docs/agregar-libreria.md](docs/agregar-libreria.md) — sumar una librería: a mano, importer shadcn o html2jsx
-- [docs/licencias.md](docs/licencias.md) — tipos de licencia y tabla por librería
-- [docs/catalog.md](docs/catalog.md) — catálogo, fórmula del score y tiers T0–T3
-- [docs/canvas-export.md](docs/canvas-export.md) — canvas y export a Vite/Expo
-- [packages/puzel/README.md](packages/puzel/README.md) — Puzel: herramientas, agentes, encaje y créditos
-- [packages/bench/README.md](packages/bench/README.md) — benchmark de tokens
-- [CONTRIBUTING.md](CONTRIBUTING.md) — cómo contribuir
-- [CLAUDE.md](CLAUDE.md) — convenciones obligatorias del registry
-- [CHECKPOINT.md](CHECKPOINT.md) — estado actual y pendientes
+| Guía | De qué trata |
+|---|---|
+| [Instalación](docs/instalacion.md) | Formas de instalar, actualizar y desinstalar |
+| [Crear una app](docs/crear.md) | De la idea a tenerla andando, sin programar |
+| [Puzel en la terminal](packages/puzel/README.md) | Herramientas, agentes y servidor MCP |
+| [Reglas de calidad](docs/reglas.md) | Las 273, por grupo, y cómo se comprueban |
+| [Resultados](docs/resultados.md) | Con y sin Puzel, y qué no demuestran |
+| [Arquitectura](docs/arquitectura.md) | Cómo está hecho por dentro |
+| [Licencias de las piezas](docs/licencias.md) | Qué se puede usar y cómo se dan los créditos |
 
-## Licencias
+## Colaborar
 
-El código de terceros conserva su licencia original: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (generado
-desde los `library.json` y `LICENSE` de cada librería).
+Se agradecen piezas, reglas, arreglos y reportes. Empieza por [CONTRIBUTING.md](CONTRIBUTING.md). ¿Encontraste una falla de seguridad? No abras un issue: mira [SECURITY.md](SECURITY.md).
+
+## Licencia
+
+El código de Puzel es [MIT](LICENSE). Cada pieza conserva la licencia de su autor: están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), y Puzel las anota en el `CREDITS.md` de tu proyecto. React Bits, Animate UI y Aceternity UI no permiten redistribuir su código: aquí solo están sus fichas, y cada persona las descarga de su autor si las quiere.

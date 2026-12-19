@@ -1,0 +1,61 @@
+{
+  "name": "stars-background",
+  "title": "Stars background",
+  "description": "Fondo de estrellas dibujadas en canvas con parpadeo aleatorio y densidad ajustable según el tamaño de la pantalla.",
+  "library": "aceternity",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StarsBackground",
+  "files": [
+    "stars-background.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "starDensity": {
+      "type": "number",
+      "default": 0.00015,
+      "min": 0.00001,
+      "max": 0.001,
+      "step": 0.00001,
+      "label": "Densidad"
+    },
+    "allStarsTwinkle": {
+      "type": "boolean",
+      "default": true,
+      "label": "Todas titilan"
+    },
+    "twinkleProbability": {
+      "type": "number",
+      "default": 0.7,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "label": "Prob. titileo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/stars-background",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

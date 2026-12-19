@@ -1,0 +1,42 @@
+{
+  "name": "falling-text",
+  "title": "Falling Text",
+  "description": "Text that breaks apart and tumbles into a pile you can drag, throw and swipe, then flies back into place.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "FallingText.tsx"
+  ],
+  "dependencies": [
+    "matter-js@^0.20.0"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/falling-text",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

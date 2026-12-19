@@ -1,0 +1,92 @@
+{
+  "name": "plasma",
+  "title": "Plasma",
+  "description": "Folds of satin light twisting slowly through the dark, turning to follow the cursor.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Plasma",
+  "files": [
+    "Plasma.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "twist": {
+      "type": "number"
+    },
+    "wave": {
+      "type": "number"
+    },
+    "softness": {
+      "type": "number"
+    },
+    "shine": {
+      "type": "number"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "grain": {
+      "type": "number"
+    },
+    "quality": {
+      "type": "number"
+    },
+    "mouseInteractive": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/plasma",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

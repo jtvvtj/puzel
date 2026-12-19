@@ -1,0 +1,24 @@
+# Instala Puzel desde cero como lo haría una persona. A mano: en un repo privado, Mac gasta 10 veces más minutos.
+name: Instalar desde cero
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  instalar:
+    strategy:
+      fail-fast: false
+      matrix: { sistema: [macos-latest, ubuntu-latest] }
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # sin el Node de la máquina de GitHub: el instalador tiene que traer el suyo
+      - run: env PATH=/usr/bin:/bin:/usr/sbin:/sbin ./install.sh
+      - name: Lo que dice el doctor
+        run: '"$HOME/.local/bin/puzel" doctor || true'
+      - name: Crear un proyecto y compilarlo
+        run: |
+          mkdir "$HOME/prueba" && cd "$HOME/prueba"
+          "$HOME/.local/bin/puzel" plan "Tienda en línea con servidor, cuentas, carrito y pagos" --add
+          PATH="$HOME/.puzel/node/bin:$PATH" npm run build
+          test -f dist/index.html

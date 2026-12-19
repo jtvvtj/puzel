@@ -1,0 +1,63 @@
+{
+  "name": "moving-border",
+  "title": "Moving border",
+  "description": "Botón o contenedor con un borde luminoso que recorre su perímetro de forma continua, con radio y duración personalizables.",
+  "library": "aceternity",
+  "categories": [
+    "button",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Button",
+  "files": [
+    "moving-border.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Texto"
+    },
+    "duration": {
+      "type": "number",
+      "default": 3000,
+      "min": 500,
+      "max": 10000,
+      "step": 100,
+      "label": "Duración (ms)"
+    },
+    "borderRadius": {
+      "type": "text",
+      "default": "1.75rem",
+      "label": "Radio"
+    }
+  },
+  "defaultProps": {
+    "children": "Borde en movimiento"
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/moving-border",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

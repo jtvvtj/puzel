@@ -1,0 +1,72 @@
+{
+  "name": "images-badge",
+  "title": "Images badge",
+  "description": "Insignia con texto y una carpeta de miniaturas que se despliegan con animación al pasar el ratón, con enlace opcional.",
+  "library": "aceternity",
+  "categories": [
+    "badge",
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ImagesBadge",
+  "files": [
+    "images-badge.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "Presentamos la nueva plantilla de marketing",
+      "label": "Texto"
+    },
+    "href": {
+      "type": "text",
+      "label": "Enlace"
+    },
+    "target": {
+      "type": "text",
+      "label": "Destino del enlace"
+    },
+    "hoverTranslateY": {
+      "type": "number",
+      "default": -35,
+      "label": "Desplazamiento hover"
+    },
+    "hoverSpread": {
+      "type": "number",
+      "default": 20,
+      "label": "Apertura hover"
+    },
+    "hoverRotation": {
+      "type": "number",
+      "default": 15,
+      "label": "Rotación hover"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/images-badge",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

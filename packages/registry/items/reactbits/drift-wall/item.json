@@ -1,0 +1,41 @@
+{
+  "name": "drift-wall",
+  "title": "Drift Wall",
+  "description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+  "library": "reactbits",
+  "categories": [
+    "media",
+    "scroll"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "DriftWall.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/drift-wall",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

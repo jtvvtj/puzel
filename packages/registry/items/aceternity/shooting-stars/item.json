@@ -1,0 +1,92 @@
+{
+  "name": "shooting-stars",
+  "title": "Shooting stars",
+  "description": "Fondo con estrellas fugaces que cruzan la pantalla desde los bordes en ángulos y velocidades aleatorias, con cola luminosa.",
+  "library": "aceternity",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShootingStars",
+  "files": [
+    "shooting-stars.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "minSpeed": {
+      "type": "number",
+      "default": 10,
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "label": "Velocidad mín."
+    },
+    "maxSpeed": {
+      "type": "number",
+      "default": 30,
+      "min": 1,
+      "max": 80,
+      "step": 1,
+      "label": "Velocidad máx."
+    },
+    "minDelay": {
+      "type": "number",
+      "default": 1200,
+      "min": 100,
+      "max": 5000,
+      "step": 100,
+      "label": "Retardo mín. (ms)"
+    },
+    "maxDelay": {
+      "type": "number",
+      "default": 4200,
+      "min": 100,
+      "max": 10000,
+      "step": 100,
+      "label": "Retardo máx. (ms)"
+    },
+    "starColor": {
+      "type": "color",
+      "default": "#9E00FF",
+      "label": "Color estrella"
+    },
+    "trailColor": {
+      "type": "color",
+      "default": "#2EB9DF",
+      "label": "Color estela"
+    },
+    "starWidth": {
+      "type": "number",
+      "default": 10,
+      "label": "Ancho de estrella"
+    },
+    "starHeight": {
+      "type": "number",
+      "default": 1,
+      "label": "Alto de estrella"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "dark"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/shooting-stars",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

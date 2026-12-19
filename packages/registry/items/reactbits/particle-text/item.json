@@ -1,0 +1,40 @@
+{
+  "name": "particle-text",
+  "title": "Particle Text",
+  "description": "Text assembles from drifting particles that scatter and reform on demand.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ParticleText.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/particle-text",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

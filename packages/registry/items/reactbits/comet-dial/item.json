@@ -1,0 +1,42 @@
+{
+  "name": "comet-dial",
+  "title": "Comet Dial",
+  "description": "Tick-ring dial you flick by angle, with a comet that streaks behind the lit head.",
+  "library": "reactbits",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "CometDial.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/comet-dial",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

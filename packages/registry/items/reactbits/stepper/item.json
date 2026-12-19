@@ -1,0 +1,124 @@
+{
+  "name": "stepper",
+  "title": "Stepper",
+  "description": "A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts.",
+  "library": "reactbits",
+  "categories": [
+    "form",
+    "navigation"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Stepper.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "step": {
+      "type": "number"
+    },
+    "initialStep": {
+      "type": "number"
+    },
+    "indicator": {
+      "type": "select",
+      "options": [
+        "numbers",
+        "dots",
+        "bars"
+      ]
+    },
+    "orientation": {
+      "type": "select",
+      "options": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "transition": {
+      "type": "select",
+      "options": [
+        "slide",
+        "fade",
+        "none"
+      ]
+    },
+    "linear": {
+      "type": "boolean"
+    },
+    "disableStepIndicators": {
+      "type": "boolean"
+    },
+    "showFooter": {
+      "type": "boolean"
+    },
+    "backButtonText": {
+      "type": "text"
+    },
+    "nextButtonText": {
+      "type": "text"
+    },
+    "completeButtonText": {
+      "type": "text"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "dark",
+        "light"
+      ]
+    },
+    "accentColor": {
+      "type": "color"
+    },
+    "frame": {
+      "type": "boolean"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "stepCircleContainerClassName": {
+      "type": "text"
+    },
+    "stepContainerClassName": {
+      "type": "text"
+    },
+    "contentClassName": {
+      "type": "text"
+    },
+    "footerClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/stepper",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

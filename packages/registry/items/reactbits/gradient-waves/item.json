@@ -1,0 +1,133 @@
+{
+  "name": "gradient-waves",
+  "title": "Gradient Waves",
+  "description": "Lit satin waves rolling in from a hazy horizon, with a light that follows the cursor and swells on click.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "GradientWaves.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "horizonColor": {
+      "type": "color"
+    },
+    "waveColor": {
+      "type": "color"
+    },
+    "crestColor": {
+      "type": "color"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "amplitude": {
+      "type": "number"
+    },
+    "waveScale": {
+      "type": "number"
+    },
+    "waveRatio": {
+      "type": "number"
+    },
+    "swell": {
+      "type": "number"
+    },
+    "turbulence": {
+      "type": "number"
+    },
+    "tilt": {
+      "type": "number"
+    },
+    "zoom": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "fogDepth": {
+      "type": "number"
+    },
+    "relief": {
+      "type": "number"
+    },
+    "lightAngle": {
+      "type": "number"
+    },
+    "sheen": {
+      "type": "number"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "grain": {
+      "type": "number"
+    },
+    "quality": {
+      "type": "select",
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "mouseInteraction": {
+      "type": "boolean"
+    },
+    "parallaxStrength": {
+      "type": "number"
+    },
+    "mouseStrength": {
+      "type": "number"
+    },
+    "swellOnClick": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/gradient-waves",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

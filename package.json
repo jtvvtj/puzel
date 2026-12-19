@@ -1,5 +1,5 @@
 {
-  "name": "tgh",
+  "name": "puzel",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.16.1",
@@ -21,8 +21,7 @@
     "apps:verify": "pnpm --filter @tgh/catalog verify",
     "apps:review": "pnpm --filter @tgh/catalog review",
     "puzel": "node packages/puzel/bin/puzel.mjs",
-    "registry:fetch": "pnpm --filter @tgh/registry fetch",
-    "export:public": "tsx scripts/export-public.ts"
+    "registry:fetch": "pnpm --filter @tgh/registry fetch"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
@@ -32,5 +31,10 @@
     "turbo": "^2.11.11",
     "typescript": "^6.0.3",
     "vitest": "^5.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jtvvtj/puzel.git"
   }
 }

@@ -1,0 +1,120 @@
+{
+  "name": "strands",
+  "title": "Strands",
+  "description": "Spectral strands that twist inside a frosted glass orb and swell into a smooth bulge where they come together, like the new Siri.",
+  "library": "reactbits",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Strands.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "count": {
+      "type": "number"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "amplitude": {
+      "type": "number"
+    },
+    "waviness": {
+      "type": "number"
+    },
+    "thickness": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "taper": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "hueShift": {
+      "type": "number"
+    },
+    "intensity": {
+      "type": "number"
+    },
+    "saturation": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "glass": {
+      "type": "boolean"
+    },
+    "refraction": {
+      "type": "number"
+    },
+    "dispersion": {
+      "type": "number"
+    },
+    "glassSize": {
+      "type": "number"
+    },
+    "rim": {
+      "type": "number"
+    },
+    "energy": {
+      "type": "number"
+    },
+    "listening": {
+      "type": "boolean"
+    },
+    "level": {
+      "type": "number"
+    },
+    "interactive": {
+      "type": "boolean"
+    },
+    "clickPulse": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "maxDevicePixelRatio": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/strands",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "animated-testimonials",
+  "title": "Animated testimonials",
+  "description": "Carrusel de testimonios con transiciones animadas entre citas, navegación anterior/siguiente y reproducción automática opcional.",
+  "library": "aceternity",
+  "categories": [
+    "testimonial",
+    "carousel"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AnimatedTestimonials",
+  "files": [
+    "animated-testimonials.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/animated-testimonials",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

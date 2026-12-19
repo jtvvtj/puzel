@@ -1,0 +1,90 @@
+{
+  "name": "bounce-cards",
+  "title": "Bounce Cards",
+  "description": "A fan of photo cards that bounce in, then spread apart and straighten the one you hover.",
+  "library": "reactbits",
+  "categories": [
+    "card",
+    "media"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "BounceCards.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "containerWidth": {
+      "type": "number"
+    },
+    "containerHeight": {
+      "type": "number"
+    },
+    "cardSize": {
+      "type": "number"
+    },
+    "spread": {
+      "type": "number"
+    },
+    "rotation": {
+      "type": "number"
+    },
+    "arc": {
+      "type": "number"
+    },
+    "animationDelay": {
+      "type": "number"
+    },
+    "animationStagger": {
+      "type": "number"
+    },
+    "bounciness": {
+      "type": "number"
+    },
+    "enableHover": {
+      "type": "boolean"
+    },
+    "pushDistance": {
+      "type": "number"
+    },
+    "hoverScale": {
+      "type": "number"
+    },
+    "borderWidth": {
+      "type": "number"
+    },
+    "borderColor": {
+      "type": "color"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "shadow": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/bounce-cards",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

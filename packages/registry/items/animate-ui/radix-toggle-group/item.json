@@ -1,0 +1,82 @@
+{
+  "name": "radix-toggle-group",
+  "title": "Toggle Group (Radix)",
+  "description": "A set of two-state buttons that can be toggled on or off.",
+  "library": "animate-ui",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ToggleGroup",
+  "files": [
+    "radix-toggle-group.tsx",
+    "get-strict-context.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-radix-toggle-group",
+    "animate-ui/radix-toggle"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "type": {
+      "type": "select",
+      "label": "Type",
+      "options": [
+        "single",
+        "multiple"
+      ],
+      "default": "single"
+    },
+    "variant": {
+      "type": "select",
+      "label": "Variant",
+      "options": [
+        "default",
+        "outline"
+      ],
+      "default": "default"
+    },
+    "size": {
+      "type": "select",
+      "label": "Size",
+      "options": [
+        "default",
+        "sm",
+        "lg",
+        "icon"
+      ],
+      "default": "icon"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/radix/toggle-group",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

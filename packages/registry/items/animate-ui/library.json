@@ -1,0 +1,22 @@
+{
+  "library": "animate-ui",
+  "title": "Animate UI",
+  "url": "https://animate-ui.com",
+  "repo": "https://github.com/imskyleen/animate-ui",
+  "license": "MIT + Commons Clause",
+  "licenseKind": "restricted",
+  "notes": "Registry v1 (https://animate-ui.com/r/<name>.json, árbol apps/v1/apps/www/public/r del repo). La v2 depende del paquete npm @animate-ui/react (no instalado). Commons Clause: no vender ni redistribuir los componentes en su forma original. Se omiten los ~260 íconos animados.",
+  "distribution": "download",
+  "download": {
+    "importer": "animate-ui",
+    "registry": "https://animate-ui.com/r/registry.json",
+    "tagline": "Componentes con movimiento fluido hechos con Motion.",
+    "highlights": [
+      "Botones y menús animados",
+      "Pestañas y acordeones",
+      "Efectos de texto",
+      "Transiciones suaves"
+    ],
+    "showcase": "https://animate-ui.com"
+  }
+}

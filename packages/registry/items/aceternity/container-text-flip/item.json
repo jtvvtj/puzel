@@ -1,0 +1,66 @@
+{
+  "name": "container-text-flip",
+  "title": "Container text flip",
+  "description": "Palabra que rota en un contenedor cuyo ancho se adapta al texto, con animación de transición en bucle.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ContainerTextFlip",
+  "files": [
+    "container-text-flip.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "interval": {
+      "type": "number",
+      "default": 3000,
+      "min": 500,
+      "max": 10000,
+      "step": 100,
+      "label": "Intervalo (ms)"
+    },
+    "animationDuration": {
+      "type": "number",
+      "default": 700,
+      "min": 100,
+      "max": 3000,
+      "step": 50,
+      "label": "Animación (ms)"
+    }
+  },
+  "defaultProps": {
+    "words": [
+      "mejor",
+      "moderno",
+      "bonito",
+      "increíble"
+    ]
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/container-text-flip",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

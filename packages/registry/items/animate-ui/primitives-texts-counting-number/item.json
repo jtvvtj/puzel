@@ -1,0 +1,88 @@
+{
+  "name": "primitives-texts-counting-number",
+  "title": "Counting Number (primitivo)",
+  "description": "A counting number animation.",
+  "library": "animate-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CountingNumber",
+  "files": [
+    "primitives-texts-counting-number.tsx",
+    "use-is-in-view.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "number": {
+      "type": "number",
+      "label": "Number",
+      "default": 2025
+    },
+    "fromNumber": {
+      "type": "number",
+      "label": "From Number",
+      "default": 0
+    },
+    "padStart": {
+      "type": "boolean",
+      "label": "Pad Start",
+      "default": false
+    },
+    "decimalSeparator": {
+      "type": "text",
+      "label": "Decimal Separator",
+      "default": "."
+    },
+    "decimalPlaces": {
+      "type": "number",
+      "label": "Decimal Places",
+      "default": 0
+    },
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 0,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "initiallyStable": {
+      "type": "boolean",
+      "default": false,
+      "label": "Estable al inicio"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/texts/counting-number",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

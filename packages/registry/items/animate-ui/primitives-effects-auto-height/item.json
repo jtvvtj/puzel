@@ -1,0 +1,58 @@
+{
+  "name": "primitives-effects-auto-height",
+  "title": "Auto Height (primitivo)",
+  "description": "An effect that automatically adjusts the height of an element based on its content.",
+  "library": "animate-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AutoHeight",
+  "files": [
+    "primitives-effects-auto-height.tsx",
+    "use-auto-height.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "type": {
+      "type": "select",
+      "options": [
+        "spring"
+      ],
+      "label": "Tipo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/effects/auto-height",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

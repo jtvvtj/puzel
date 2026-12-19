@@ -1,0 +1,21 @@
+{
+  "library": "aceternity",
+  "title": "Aceternity UI",
+  "url": "https://ui.aceternity.com",
+  "license": "Aceternity UI License",
+  "licenseKind": "restricted",
+  "notes": "Solo componentes gratuitos del registry público (https://ui.aceternity.com/registry/<name>.json). Excluido todo Aceternity UI Pro (bloques/plantillas que responden 401). Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente. Licencia: https://ui.aceternity.com/licence",
+  "distribution": "download",
+  "download": {
+    "importer": "aceternity",
+    "registry": "https://ui.aceternity.com/registry.json",
+    "tagline": "Efectos llamativos para heros y landings: tarjetas 3D, brillos y fondos.",
+    "highlights": [
+      "Heros con efectos",
+      "Tarjetas 3D",
+      "Fondos de estrellas y rayos",
+      "Scroll animado"
+    ],
+    "showcase": "https://ui.aceternity.com/components"
+  }
+}

@@ -1,0 +1,11 @@
+name: Algo no funciona
+description: Cuéntanos qué pasó
+body:
+  - type: textarea
+    attributes: { label: Qué hiciste y qué pasó, description: 'Si puedes, pega el mensaje tal cual (sin claves).' }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Qué esperabas }
+  - type: textarea
+    attributes: { label: Resultado de «puzel doctor», render: text }
+    validations: { required: true }

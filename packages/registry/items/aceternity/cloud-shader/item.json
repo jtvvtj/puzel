@@ -1,0 +1,71 @@
+{
+  "name": "cloud-shader",
+  "title": "Cloud shader",
+  "description": "Fondo animado de nubes renderizado con shaders GLSL, con colores de cielo y nubes configurables y velocidad ajustable.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CloudShader",
+  "files": [
+    "cloud-shader.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "speed": {
+      "type": "number",
+      "default": 1,
+      "label": "Velocidad"
+    },
+    "count": {
+      "type": "number",
+      "default": 6,
+      "label": "Cantidad"
+    },
+    "cloudColor": {
+      "type": "color",
+      "default": "#fbf8f2",
+      "label": "Color de nubes"
+    },
+    "skyTopColor": {
+      "type": "color",
+      "default": "#3876ba",
+      "label": "Cielo (arriba)"
+    },
+    "skyBottomColor": {
+      "type": "color",
+      "default": "#8cbfe8",
+      "label": "Cielo (abajo)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/cloud-shader",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

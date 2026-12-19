@@ -1,0 +1,47 @@
+{
+  "name": "background-beams-with-collision",
+  "title": "Background beams with collision",
+  "description": "Fondo con haces de luz animados que chocan contra un elemento al final de su trayectoria, creando un efecto de colisión.",
+  "library": "aceternity",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BackgroundBeamsWithCollision",
+  "files": [
+    "background-beams-with-collision.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/background-beams-with-collision",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

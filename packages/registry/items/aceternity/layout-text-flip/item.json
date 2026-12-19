@@ -1,0 +1,63 @@
+{
+  "name": "layout-text-flip",
+  "title": "Layout text flip",
+  "description": "Texto fijo seguido de una palabra que cambia cíclicamente con una transición de diseño cada pocos segundos.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LayoutTextFlip",
+  "files": [
+    "layout-text-flip.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text",
+      "default": "Crea interfaces ",
+      "label": "Texto fijo"
+    },
+    "duration": {
+      "type": "number",
+      "default": 3000,
+      "min": 500,
+      "max": 10000,
+      "step": 100,
+      "label": "Intervalo (ms)"
+    }
+  },
+  "defaultProps": {
+    "words": [
+      "animadas",
+      "accesibles",
+      "rápidas",
+      "hermosas"
+    ]
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/layout-text-flip",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

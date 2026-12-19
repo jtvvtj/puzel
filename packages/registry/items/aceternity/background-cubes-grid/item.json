@@ -1,0 +1,44 @@
+{
+  "name": "background-cubes-grid",
+  "title": "Background cubes grid",
+  "description": "Rejilla isométrica de cubos 3D con altura animada por WebGL que reacciona al cursor con ondas y brillo configurables.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "3d"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BackgroundCubesGrid",
+  "files": [
+    "background-cubes-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/background-cubes-grid",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "radix-dialog",
+  "title": "Dialog (Radix)",
+  "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Dialog",
+  "files": [
+    "radix-dialog.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-radix-dialog",
+    "shadcn/button",
+    "shadcn/input",
+    "shadcn/label"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "showCloseButton": {
+      "type": "boolean",
+      "label": "Show Close Button",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/radix/dialog",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

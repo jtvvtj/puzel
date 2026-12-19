@@ -1,0 +1,57 @@
+{
+  "name": "primitives-base-checkbox",
+  "title": "Base Checkbox (Base UI, primitivo)",
+  "description": "An easily stylable checkbox component.",
+  "library": "animate-ui",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Checkbox",
+  "files": [
+    "primitives-base-checkbox.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/label"
+  ],
+  "props": {
+    "indeterminate": {
+      "type": "boolean",
+      "label": "Indeterminate",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/base/checkbox",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

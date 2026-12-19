@@ -1,0 +1,110 @@
+{
+  "name": "faulty-terminal",
+  "title": "Faulty Terminal",
+  "description": "A flickering CRT terminal of glowing glyphs, with phosphor trails under the cursor and glitches on click.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "FaultyTerminal.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "scale": {
+      "type": "number"
+    },
+    "digitSize": {
+      "type": "number"
+    },
+    "timeScale": {
+      "type": "number"
+    },
+    "pause": {
+      "type": "boolean"
+    },
+    "scanlineIntensity": {
+      "type": "number"
+    },
+    "glitchAmount": {
+      "type": "number"
+    },
+    "flickerAmount": {
+      "type": "number"
+    },
+    "noiseAmp": {
+      "type": "number"
+    },
+    "chromaticAberration": {
+      "type": "number"
+    },
+    "curvature": {
+      "type": "number"
+    },
+    "tint": {
+      "type": "text"
+    },
+    "mouseReact": {
+      "type": "boolean"
+    },
+    "mouseStrength": {
+      "type": "number"
+    },
+    "pageLoadAnimation": {
+      "type": "boolean"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "persistence": {
+      "type": "number"
+    },
+    "scramble": {
+      "type": "number"
+    },
+    "mouseGlow": {
+      "type": "number"
+    },
+    "vignette": {
+      "type": "number"
+    },
+    "variation": {
+      "type": "number"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/faulty-terminal",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

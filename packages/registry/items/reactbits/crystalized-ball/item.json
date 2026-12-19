@@ -1,0 +1,43 @@
+{
+  "name": "crystalized-ball",
+  "title": "Crystalized Ball",
+  "description": "A glass ball with a crackling electric rim and glowing dust that swirls with the cursor.",
+  "library": "reactbits",
+  "categories": [
+    "3d",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "CrystalizedBall.tsx"
+  ],
+  "dependencies": [
+    "ogl@^1.0.11"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/crystalized-ball",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

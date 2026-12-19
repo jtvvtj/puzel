@@ -1,0 +1,94 @@
+{
+  "name": "primitives-texts-sliding-number",
+  "title": "Sliding Number (primitivo)",
+  "description": "A sliding number animation.",
+  "library": "animate-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SlidingNumber",
+  "files": [
+    "primitives-texts-sliding-number.tsx",
+    "use-is-in-view.tsx",
+    "use-measure.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "number": {
+      "type": "number",
+      "label": "Number",
+      "default": 2025
+    },
+    "fromNumber": {
+      "type": "boolean",
+      "label": "From Number",
+      "default": true
+    },
+    "padStart": {
+      "type": "boolean",
+      "label": "Pad Start",
+      "default": true
+    },
+    "decimalSeparator": {
+      "type": "text",
+      "label": "Decimal Separator",
+      "default": ","
+    },
+    "decimalPlaces": {
+      "type": "number",
+      "label": "Decimal Places",
+      "default": 0
+    },
+    "thousandSeparator": {
+      "type": "text",
+      "label": "Thousand Separator",
+      "default": "."
+    },
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 0,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "initiallyStable": {
+      "type": "boolean",
+      "default": false,
+      "label": "Estable al inicio"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/texts/sliding-number",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

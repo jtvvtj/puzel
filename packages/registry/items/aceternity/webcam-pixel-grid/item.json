@@ -1,0 +1,116 @@
+{
+  "name": "webcam-pixel-grid",
+  "title": "Webcam pixel grid",
+  "description": "Cuadrícula de píxeles que toma la imagen de la webcam y reacciona al movimiento detectado.",
+  "library": "aceternity",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WebcamPixelGrid",
+  "files": [
+    "webcam-pixel-grid.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "gridCols": {
+      "type": "number",
+      "default": 64,
+      "label": "Columnas"
+    },
+    "gridRows": {
+      "type": "number",
+      "default": 48,
+      "label": "Filas"
+    },
+    "maxElevation": {
+      "type": "number",
+      "default": 15,
+      "label": "Elevación máx."
+    },
+    "motionSensitivity": {
+      "type": "number",
+      "default": 0.4,
+      "label": "Sensibilidad al movimiento"
+    },
+    "elevationSmoothing": {
+      "type": "number",
+      "default": 0.1,
+      "label": "Suavizado de elevación"
+    },
+    "colorMode": {
+      "type": "select",
+      "options": [
+        "webcam",
+        "monochrome"
+      ],
+      "default": "webcam",
+      "label": "Modo de color"
+    },
+    "monochromeColor": {
+      "type": "color",
+      "default": "#00ff88",
+      "label": "Color monocromo"
+    },
+    "backgroundColor": {
+      "type": "color",
+      "default": "#0a0a0a",
+      "label": "Color de fondo"
+    },
+    "mirror": {
+      "type": "boolean",
+      "default": true,
+      "label": "Espejo"
+    },
+    "gapRatio": {
+      "type": "number",
+      "default": 0.1,
+      "label": "Proporción de hueco"
+    },
+    "invertColors": {
+      "type": "boolean",
+      "default": false,
+      "label": "Invertir colores"
+    },
+    "darken": {
+      "type": "number",
+      "default": 0,
+      "label": "Oscurecer"
+    },
+    "borderColor": {
+      "type": "color",
+      "default": "#ffffff",
+      "label": "Color del borde"
+    },
+    "borderOpacity": {
+      "type": "number",
+      "default": 0.08,
+      "label": "Opacidad del borde"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/webcam-pixel-grid",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

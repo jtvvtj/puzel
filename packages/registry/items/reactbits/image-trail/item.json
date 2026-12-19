@@ -1,0 +1,83 @@
+{
+  "name": "image-trail",
+  "title": "Image Trail",
+  "description": "Cursor-based image trail with several built-in variants.",
+  "library": "reactbits",
+  "categories": [
+    "cursor",
+    "media"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ImageTrail.tsx"
+  ],
+  "dependencies": [
+    "gsap@^3.13.0"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "aspectRatio": {
+      "type": "number"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "lifetime": {
+      "type": "number"
+    },
+    "appearScale": {
+      "type": "number"
+    },
+    "zoom": {
+      "type": "number"
+    },
+    "flash": {
+      "type": "number"
+    },
+    "exitScale": {
+      "type": "number"
+    },
+    "drift": {
+      "type": "number"
+    },
+    "rotation": {
+      "type": "number"
+    },
+    "sizeVariance": {
+      "type": "number"
+    },
+    "alignToMotion": {
+      "type": "boolean"
+    },
+    "stack": {
+      "type": "number"
+    },
+    "tilt": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/image-trail",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

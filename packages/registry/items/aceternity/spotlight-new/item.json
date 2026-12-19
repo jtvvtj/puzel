@@ -1,0 +1,101 @@
+{
+  "name": "spotlight-new",
+  "title": "Spotlight new",
+  "description": "Foco de luz difuso animado con degradados radiales superpuestos, pensado como fondo para la sección principal de una página.",
+  "library": "aceternity",
+  "categories": [
+    "background",
+    "hero"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Spotlight",
+  "files": [
+    "spotlight-new.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "gradientFirst": {
+      "type": "text",
+      "default": "radial-gradient(68.54% 68.72% at 55.02% 31.46%, hsla(210, 100%, 85%, .08) 0, hsla(210, 100%, 55%, .02) 50%, hsla(210, 100%, 45%, 0) 80%)",
+      "label": "Gradiente 1"
+    },
+    "gradientSecond": {
+      "type": "text",
+      "default": "radial-gradient(50% 50% at 50% 50%, hsla(210, 100%, 85%, .06) 0, hsla(210, 100%, 55%, .02) 80%, transparent 100%)",
+      "label": "Gradiente 2"
+    },
+    "gradientThird": {
+      "type": "text",
+      "default": "radial-gradient(50% 50% at 50% 50%, hsla(210, 100%, 85%, .04) 0, hsla(210, 100%, 45%, .02) 80%, transparent 100%)",
+      "label": "Gradiente 3"
+    },
+    "translateY": {
+      "type": "number",
+      "default": -350,
+      "label": "Desplazamiento Y"
+    },
+    "width": {
+      "type": "number",
+      "default": 560,
+      "min": 100,
+      "max": 1200,
+      "step": 10,
+      "label": "Ancho"
+    },
+    "height": {
+      "type": "number",
+      "default": 1380,
+      "min": 200,
+      "max": 2400,
+      "step": 20,
+      "label": "Alto"
+    },
+    "smallWidth": {
+      "type": "number",
+      "default": 240,
+      "label": "Ancho pequeño"
+    },
+    "duration": {
+      "type": "number",
+      "default": 7,
+      "min": 1,
+      "max": 30,
+      "step": 0.5,
+      "label": "Duración (s)"
+    },
+    "xOffset": {
+      "type": "number",
+      "default": 100,
+      "min": 0,
+      "max": 400,
+      "step": 5,
+      "label": "Desplazamiento X"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/spotlight-new",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

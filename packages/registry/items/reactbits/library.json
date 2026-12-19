@@ -1,0 +1,22 @@
+{
+  "library": "reactbits",
+  "title": "React Bits",
+  "url": "https://reactbits.dev",
+  "repo": "https://github.com/DavidHDev/react-bits",
+  "license": "MIT+Commons-Clause",
+  "licenseKind": "restricted",
+  "notes": "React Bits by David Haz — MIT + Commons Clause: uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes (ni sueltos, ni en paquete, ni portados). Variante TypeScript + Tailwind. Excluido React Bits Pro.",
+  "distribution": "download",
+  "download": {
+    "importer": "reactbits",
+    "registry": "https://reactbits.dev/r/registry.json",
+    "tagline": "Animaciones, fondos y textos animados que dan vida a cualquier página.",
+    "highlights": [
+      "Fondos animados",
+      "Texto animado",
+      "Cursores y efectos",
+      "Galerías y menús 3D"
+    ],
+    "showcase": "https://reactbits.dev"
+  }
+}

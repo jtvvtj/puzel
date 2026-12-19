@@ -1,0 +1,55 @@
+{
+  "name": "primitives-radix-accordion",
+  "title": "Radix Accordion (Radix, primitivo)",
+  "description": "A vertically stacked set of interactive headings that each reveal an associated section of content.",
+  "library": "animate-ui",
+  "categories": [
+    "faq",
+    "list"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Accordion",
+  "files": [
+    "primitives-radix-accordion.tsx",
+    "use-controlled-state.tsx",
+    "get-strict-context.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "keepRendered": {
+      "type": "boolean",
+      "label": "Keep Rendered",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/radix/accordion",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

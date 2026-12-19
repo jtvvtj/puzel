@@ -1,0 +1,73 @@
+{
+  "name": "primitives-effects-magnetic",
+  "title": "Magnetic (primitivo)",
+  "description": "A magnetic effect that clings to the cursor, creating a magnetic attraction effect.",
+  "library": "animate-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Magnetic",
+  "files": [
+    "primitives-effects-magnetic.tsx",
+    "slot.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "strength": {
+      "type": "number",
+      "label": "Strength",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "range": {
+      "type": "number",
+      "label": "Range",
+      "default": 120
+    },
+    "onlyOnHover": {
+      "type": "boolean",
+      "label": "Only On Hover",
+      "default": false
+    },
+    "disableOnTouch": {
+      "type": "boolean",
+      "default": true,
+      "label": "Desactivar en táctil"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/effects/magnetic",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

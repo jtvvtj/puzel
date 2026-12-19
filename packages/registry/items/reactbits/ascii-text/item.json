@@ -1,0 +1,99 @@
+{
+  "name": "ascii-text",
+  "title": "ASCII Text",
+  "description": "Waving ASCII text that tilts toward the pointer, scrambles on hover and ripples on click.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ASCIIText.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "asciiFontSize": {
+      "type": "number"
+    },
+    "charset": {
+      "type": "text"
+    },
+    "fontFamily": {
+      "type": "text"
+    },
+    "textColor": {
+      "type": "color"
+    },
+    "textScale": {
+      "type": "number"
+    },
+    "blocks": {
+      "type": "number"
+    },
+    "waves": {
+      "type": "number"
+    },
+    "waveSpeed": {
+      "type": "number"
+    },
+    "chroma": {
+      "type": "number"
+    },
+    "tilt": {
+      "type": "number"
+    },
+    "hueShift": {
+      "type": "number"
+    },
+    "scramble": {
+      "type": "number"
+    },
+    "clickRipple": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "idle": {
+      "type": "boolean"
+    },
+    "interactive": {
+      "type": "boolean"
+    },
+    "theme": {
+      "type": "select",
+      "options": [
+        "dark",
+        "light"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/ascii-text",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

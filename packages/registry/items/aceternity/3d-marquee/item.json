@@ -1,0 +1,43 @@
+{
+  "name": "3d-marquee",
+  "title": "3d marquee",
+  "description": "Cuadrícula de imágenes en perspectiva 3D distribuida en cuatro columnas que se muestra como fondo o galería animada.",
+  "library": "aceternity",
+  "categories": [
+    "3d",
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ThreeDMarquee",
+  "files": [
+    "3d-marquee.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/3d-marquee",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

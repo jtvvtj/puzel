@@ -1,0 +1,75 @@
+{
+  "name": "lens",
+  "title": "Lens",
+  "description": "Contenedor que muestra una lupa circular sobre la imagen o el contenido, ampliando la zona bajo el cursor con zoom ajustable.",
+  "library": "aceternity",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Lens",
+  "files": [
+    "lens.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "zoomFactor": {
+      "type": "number",
+      "default": 1.5,
+      "label": "Factor de zoom"
+    },
+    "lensSize": {
+      "type": "number",
+      "default": 170,
+      "label": "Tamaño de lupa"
+    },
+    "x": {
+      "type": "number",
+      "label": "Posición X"
+    },
+    "y": {
+      "type": "number",
+      "label": "Posición Y"
+    },
+    "isStatic": {
+      "type": "boolean",
+      "default": false,
+      "label": "Estática"
+    },
+    "hovering": {
+      "type": "boolean",
+      "label": "Hover forzado"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/lens",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

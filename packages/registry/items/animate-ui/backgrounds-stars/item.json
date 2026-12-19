@@ -1,0 +1,63 @@
+{
+  "name": "backgrounds-stars",
+  "title": "Stars Background",
+  "description": "An interactive background featuring animated dots of varying sizes and speeds, simulating a dynamic and immersive starry space effect.",
+  "library": "animate-ui",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StarLayer",
+  "files": [
+    "backgrounds-stars.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "count": {
+      "type": "number",
+      "default": 1000,
+      "label": "Cantidad"
+    },
+    "size": {
+      "type": "number",
+      "default": 1,
+      "label": "Tamaño"
+    },
+    "starColor": {
+      "type": "color",
+      "default": "#fff",
+      "label": "Color de estrellas"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/backgrounds/stars",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

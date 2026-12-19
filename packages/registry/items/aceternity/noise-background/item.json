@@ -1,0 +1,67 @@
+{
+  "name": "noise-background",
+  "title": "Noise background",
+  "description": "Fondo con un degradado radial que sigue el movimiento del cursor y se superpone a una textura de ruido, con colores y opacidad configurables.",
+  "library": "aceternity",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoiseBackground",
+  "files": [
+    "noise-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "noiseIntensity": {
+      "type": "number",
+      "default": 0.2,
+      "label": "Intensidad de ruido"
+    },
+    "speed": {
+      "type": "number",
+      "default": 0.1,
+      "label": "Velocidad"
+    },
+    "backdropBlur": {
+      "type": "boolean",
+      "default": false,
+      "label": "Desenfoque de fondo"
+    },
+    "animating": {
+      "type": "boolean",
+      "default": true,
+      "label": "Animando"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/noise-background",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

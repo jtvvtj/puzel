@@ -1,0 +1,61 @@
+{
+  "name": "text-generate-effect",
+  "title": "Text generate effect",
+  "description": "Muestra un texto palabra por palabra con transición de desenfoque a nitidez, como si se estuviera generando.",
+  "library": "aceternity",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TextGenerateEffect",
+  "files": [
+    "text-generate-effect.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "words": {
+      "type": "textarea",
+      "default": "Construye interfaces que se sienten vivas, palabra por palabra.",
+      "label": "Texto"
+    },
+    "duration": {
+      "type": "number",
+      "default": 0.5,
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1,
+      "label": "Duración (s)"
+    },
+    "filter": {
+      "type": "boolean",
+      "default": true,
+      "label": "Desenfoque"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/text-generate-effect",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

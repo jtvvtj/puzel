@@ -1,0 +1,116 @@
+{
+  "name": "radar",
+  "title": "Radar",
+  "description": "A radar scope whose sweep leaves a phosphor afterglow and picks up moving contacts.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "Radar.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "trail": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "ringCount": {
+      "type": "number"
+    },
+    "spokeCount": {
+      "type": "number"
+    },
+    "ticks": {
+      "type": "boolean"
+    },
+    "targets": {
+      "type": "number"
+    },
+    "clutter": {
+      "type": "number"
+    },
+    "glow": {
+      "type": "number"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "gridOpacity": {
+      "type": "number"
+    },
+    "lineWidth": {
+      "type": "number"
+    },
+    "tilt": {
+      "type": "number"
+    },
+    "centerX": {
+      "type": "number"
+    },
+    "centerY": {
+      "type": "number"
+    },
+    "mouseInteraction": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "grain": {
+      "type": "number"
+    },
+    "fade": {
+      "type": "number"
+    },
+    "opacity": {
+      "type": "number"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/radar",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

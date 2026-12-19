@@ -1,0 +1,45 @@
+{
+  "name": "3d-globe",
+  "title": "3d globe",
+  "description": "Globo terráqueo interactivo en 3D con marcadores geolocalizados, rotación automática, zoom y configuración visual de atmósfera e iluminación.",
+  "library": "aceternity",
+  "categories": [
+    "3d",
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Globe3D",
+  "files": [
+    "3d-globe.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@react-three/drei",
+    "@react-three/fiber",
+    "three"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/3d-globe",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

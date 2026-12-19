@@ -1,0 +1,121 @@
+{
+  "name": "count-up",
+  "title": "Count Up",
+  "description": "Animated number counter supporting formatting and decimals.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "CountUp.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "to": {
+      "type": "number",
+      "label": "Hasta",
+      "default": 1250
+    },
+    "from": {
+      "type": "number",
+      "label": "Desde",
+      "default": 0
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "up",
+        "down"
+      ],
+      "default": "up"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duración (s)",
+      "default": 2,
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1
+    },
+    "startWhen": {
+      "type": "boolean",
+      "default": true
+    },
+    "separator": {
+      "type": "text",
+      "default": "."
+    },
+    "prefix": {
+      "type": "text",
+      "default": ""
+    },
+    "suffix": {
+      "type": "text",
+      "default": ""
+    },
+    "mode": {
+      "type": "select",
+      "options": [
+        "count",
+        "roll"
+      ],
+      "default": "count"
+    },
+    "decimals": {
+      "type": "number"
+    },
+    "format": {
+      "type": "select",
+      "options": [
+        "standard",
+        "compact"
+      ],
+      "default": "standard"
+    },
+    "trigger": {
+      "type": "select",
+      "options": [
+        "view",
+        "load"
+      ],
+      "default": "load"
+    },
+    "replayOnHover": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/count-up",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

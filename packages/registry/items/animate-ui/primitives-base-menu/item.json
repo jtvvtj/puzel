@@ -1,0 +1,52 @@
+{
+  "name": "primitives-base-menu",
+  "title": "Base Menu (Base UI, primitivo)",
+  "description": "A list of actions in a dropdown, enhanced with keyboard navigation.",
+  "library": "animate-ui",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "base",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Menu",
+  "files": [
+    "primitives-base-menu.tsx",
+    "get-strict-context.tsx",
+    "use-controlled-state.tsx",
+    "use-data-state.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-effects-highlight"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/base/menu",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

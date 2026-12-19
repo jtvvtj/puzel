@@ -1,0 +1,76 @@
+{
+  "name": "liquid-glass",
+  "title": "Liquid glass",
+  "description": "Panel de cristal líquido que refracta y desenfoca el fondo con filtros SVG, con ajustes de tinte, bisel y aberración.",
+  "library": "aceternity",
+  "categories": [
+    "effect",
+    "card"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LiquidGlass",
+  "files": [
+    "liquid-glass.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "radius": {
+      "type": "number",
+      "default": 999,
+      "label": "Radio"
+    },
+    "bevelDepth": {
+      "type": "number",
+      "default": 14,
+      "label": "Profundidad de bisel"
+    },
+    "scale": {
+      "type": "number",
+      "default": 48,
+      "label": "Escala"
+    },
+    "aberration": {
+      "type": "number",
+      "default": 4,
+      "label": "Aberración"
+    },
+    "frost": {
+      "type": "number",
+      "default": 0.4,
+      "label": "Escarcha"
+    },
+    "tint": {
+      "type": "number",
+      "default": 0.12,
+      "label": "Tinte"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/liquid-glass",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

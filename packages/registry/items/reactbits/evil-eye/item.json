@@ -1,0 +1,76 @@
+{
+  "name": "evil-eye",
+  "title": "Evil Eye",
+  "description": "Procedural evil eye shader with animated iris, slit pupil, and fiery outer glow.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "EvilEye.tsx"
+  ],
+  "dependencies": [
+    "ogl@^1.0.11"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "eyeColor": {
+      "type": "color"
+    },
+    "intensity": {
+      "type": "number"
+    },
+    "pupilSize": {
+      "type": "number"
+    },
+    "irisWidth": {
+      "type": "number"
+    },
+    "glowIntensity": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "noiseScale": {
+      "type": "number"
+    },
+    "pupilFollow": {
+      "type": "number"
+    },
+    "flameSpeed": {
+      "type": "number"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "lightMode": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/evil-eye",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,148 +1,33 @@
-# CI de tgh: valida el registry, typecheck, tests y build en cada push/PR.
-# El smoke test (Playwright monta cada componente) y los e2e son opcionales y solo corren a mano
-# (workflow_dispatch), porque tardan y consumen minutos de Actions del repo privado.
 name: CI
-
 on:
-  push:
-    branches: [main]
+  push: { branches: [main] }
   pull_request:
   workflow_dispatch:
-    inputs:
-      smoke:
-        description: 'Correr también el smoke test de Playwright'
-        type: boolean
-        default: false
-      smoke_args:
-        description: 'Argumentos para el smoke (ej. "--lib magicui" o "--only untested")'
-        type: string
-        default: '--only untested'
-      e2e:
-        description: 'Correr también los e2e de Playwright (apps/studio/e2e)'
-        type: boolean
-        default: false
-
-permissions:
-  contents: read
-
+permissions: { contents: read }
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
-
 env:
-  # Turborepo y Next/Vite sin telemetría en CI
   TURBO_TELEMETRY_DISABLED: 1
   DO_NOT_TRACK: 1
-  # cache local de Turborepo (se persiste con actions/cache)
-  TURBO_CACHE_DIR: .turbo/cache
-
 jobs:
-  check:
-    name: Validar, typecheck, test y build
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      # La versión de pnpm sale de "packageManager" en package.json
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Instalar dependencias
-        run: pnpm install --frozen-lockfile
-
-      - name: Cache de Turborepo
-        uses: actions/cache@v4
-        with:
-          path: .turbo
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: turbo-${{ runner.os }}-
-
-      - name: Validar registry (schema, archivos, imports, licencias)
-        run: pnpm --filter @tgh/registry validate
-
-      - name: THIRD_PARTY_NOTICES al día
-        run: pnpm --filter @tgh/registry notices -- --check
-
-      - name: Generar manifest
-        run: pnpm --filter @tgh/registry build
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Tests
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
-
-  smoke:
-    name: Smoke test (Playwright)
-    needs: check
-    if: github.event_name == 'workflow_dispatch' && inputs.smoke
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-
-      - name: Instalar Chromium de Playwright
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: Generar manifest
-        run: pnpm --filter @tgh/registry build
-
-      - name: Smoke
-        env:
-          # vía env (no interpolado en el script) para evitar inyección de comandos
-          SMOKE_ARGS: ${{ inputs.smoke_args }}
-        # sin comillas a propósito: los argumentos se separan por espacios
-        run: pnpm --filter @tgh/studio smoke -- --no-write $SMOKE_ARGS
-
-      - name: Subir reporte
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: smoke-report
-          path: apps/studio/smoke-report.json
-          if-no-files-found: ignore
-          retention-days: 7
-
-  e2e:
-    name: E2E (Playwright)
-    needs: check
-    if: github.event_name == 'workflow_dispatch' && inputs.e2e
+  revisar:
+    name: Validar, tipos, pruebas y compilación
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 22
-          cache: pnpm
+        with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-
-      - name: Instalar Chromium de Playwright
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: E2E
-        run: pnpm --filter @tgh/studio e2e
-
-      - name: Subir reporte
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: apps/studio/playwright-report
-          if-no-files-found: ignore
-          retention-days: 7
+      - run: pnpm exec playwright install --with-deps chromium
+      # Ubuntu 24.04 bloquea los espacios de nombres que usa el encierro
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: pnpm registry:validate
+      - run: pnpm --filter @tgh/registry notices -- --check
+      - run: pnpm registry:build && pnpm puzel build-index
+      - run: pnpm typecheck
+      - run: pnpm exec turbo run test --concurrency=1
+      - run: pnpm build
+      - run: bash -n install.sh && node packages/puzel/bin/puzel.mjs help

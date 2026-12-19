@@ -1,0 +1,49 @@
+{
+  "name": "model-viewer",
+  "title": "Model Viewer",
+  "description": "A product-style 3D model viewer that frames itself and floats over a soft shadow.",
+  "library": "reactbits",
+  "categories": [
+    "3d"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "ModelViewer.tsx"
+  ],
+  "dependencies": [
+    "@react-three/fiber@^9.3.0",
+    "@react-three/drei@^10.7.4",
+    "three@^0.180.0"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/model-viewer",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

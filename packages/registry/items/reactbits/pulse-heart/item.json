@@ -1,0 +1,76 @@
+{
+  "name": "pulse-heart",
+  "title": "Pulse Heart",
+  "description": "Like button that contracts to a dot, flips colour and pulses back as the count ticks over.",
+  "library": "reactbits",
+  "categories": [
+    "button",
+    "toggle"
+  ],
+  "tags": [
+    "react-bits",
+    "micro"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "PulseHeart.tsx",
+    "icons.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "count": {
+      "type": "number",
+      "label": "Contador",
+      "default": 128,
+      "min": 0
+    },
+    "showCount": {
+      "type": "boolean",
+      "label": "Mostrar contador",
+      "default": true
+    },
+    "icon": {
+      "type": "select",
+      "label": "Ícono",
+      "options": [
+        "heart",
+        "star",
+        "thumb"
+      ],
+      "default": "heart"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño",
+      "default": 40,
+      "min": 16,
+      "max": 120
+    },
+    "likedColor": {
+      "type": "color",
+      "label": "Color activo",
+      "default": "#ff4d6d"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/micro/pulse-heart",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

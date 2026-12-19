@@ -1,0 +1,113 @@
+{
+  "name": "primitives-effects-shine",
+  "title": "Shine (primitivo)",
+  "description": "An animated light sweep effect with configurable timing, colors, and triggers (hover, tap, or continuous).",
+  "library": "animate-ui",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Shine",
+  "files": [
+    "primitives-effects-shine.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "color": {
+      "type": "color",
+      "default": "currentColor",
+      "label": "Color"
+    },
+    "opacity": {
+      "type": "number",
+      "default": 0.3,
+      "label": "Opacidad"
+    },
+    "delay": {
+      "type": "number",
+      "label": "Delay",
+      "default": 0,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duration",
+      "default": 1200,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "loop": {
+      "type": "boolean",
+      "label": "Loop",
+      "default": true
+    },
+    "loopDelay": {
+      "type": "number",
+      "label": "Loop Delay",
+      "default": 500,
+      "min": 0,
+      "max": 3000,
+      "step": 100
+    },
+    "deg": {
+      "type": "number",
+      "label": "Deg",
+      "default": -15,
+      "min": -50,
+      "max": 50,
+      "step": 5
+    },
+    "enable": {
+      "type": "boolean",
+      "label": "Enable",
+      "default": true
+    },
+    "enableOnHover": {
+      "type": "boolean",
+      "label": "Enable On Hover",
+      "default": false
+    },
+    "enableOnTap": {
+      "type": "boolean",
+      "label": "Enable On Tap",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/effects/shine",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

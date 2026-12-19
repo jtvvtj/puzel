@@ -1,0 +1,94 @@
+{
+  "name": "dotted-glow-background",
+  "title": "Dotted glow background",
+  "description": "Fondo de puntos en canvas que brillan y pulsan a distintas velocidades, con colores y espaciado configurables.",
+  "library": "aceternity",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DottedGlowBackground",
+  "files": [
+    "dotted-glow-background.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "gap": {
+      "type": "number",
+      "default": 12,
+      "label": "Separación"
+    },
+    "radius": {
+      "type": "number",
+      "default": 2,
+      "label": "Radio"
+    },
+    "color": {
+      "type": "color",
+      "default": "rgba(0,0,0,0.7)",
+      "label": "Color"
+    },
+    "darkColor": {
+      "type": "color",
+      "label": "Color (oscuro)"
+    },
+    "glowColor": {
+      "type": "color",
+      "default": "rgba(0, 170, 255, 0.85)",
+      "label": "Color de brillo"
+    },
+    "darkGlowColor": {
+      "type": "color",
+      "label": "Brillo (oscuro)"
+    },
+    "opacity": {
+      "type": "number",
+      "default": 0.6,
+      "label": "Opacidad"
+    },
+    "backgroundOpacity": {
+      "type": "number",
+      "default": 0,
+      "label": "Opacidad de fondo"
+    },
+    "speedMin": {
+      "type": "number",
+      "default": 0.4,
+      "label": "Velocidad mín."
+    },
+    "speedMax": {
+      "type": "number",
+      "default": 1.3,
+      "label": "Velocidad máx."
+    },
+    "speedScale": {
+      "type": "number",
+      "default": 1,
+      "label": "Escala de velocidad"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/dotted-glow-background",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

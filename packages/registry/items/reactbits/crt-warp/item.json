@@ -1,0 +1,140 @@
+{
+  "name": "crt-warp",
+  "title": "CRT Warp",
+  "description": "A blocky plasma glowing on a curved CRT, with real scanlines, a phosphor mask, afterglow and a power-on intro.",
+  "library": "reactbits",
+  "categories": [
+    "background"
+  ],
+  "tags": [
+    "react-bits",
+    "backgrounds"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "CRTWarp.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "color": {
+      "type": "color"
+    },
+    "backgroundColor": {
+      "type": "color"
+    },
+    "lightMode": {
+      "type": "boolean"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "variation": {
+      "type": "number"
+    },
+    "waveAmplitude": {
+      "type": "number"
+    },
+    "waveFrequency": {
+      "type": "number"
+    },
+    "levels": {
+      "type": "number"
+    },
+    "columns": {
+      "type": "number"
+    },
+    "persistence": {
+      "type": "number"
+    },
+    "curvature": {
+      "type": "number"
+    },
+    "corners": {
+      "type": "number"
+    },
+    "scanlineStrength": {
+      "type": "number"
+    },
+    "scanlineFrequency": {
+      "type": "number"
+    },
+    "mask": {
+      "type": "select",
+      "options": [
+        "aperture",
+        "shadow",
+        "slot",
+        "none"
+      ]
+    },
+    "maskStrength": {
+      "type": "number"
+    },
+    "bloom": {
+      "type": "number"
+    },
+    "bloomRadius": {
+      "type": "number"
+    },
+    "rgbShift": {
+      "type": "number"
+    },
+    "noise": {
+      "type": "number"
+    },
+    "flicker": {
+      "type": "number"
+    },
+    "interference": {
+      "type": "number"
+    },
+    "vignette": {
+      "type": "number"
+    },
+    "brightness": {
+      "type": "number"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "mouseReact": {
+      "type": "boolean"
+    },
+    "mouseStrength": {
+      "type": "number"
+    },
+    "changeOnClick": {
+      "type": "boolean"
+    },
+    "dpr": {
+      "type": "number"
+    },
+    "fps": {
+      "type": "number"
+    },
+    "paused": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/backgrounds/crt-warp",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

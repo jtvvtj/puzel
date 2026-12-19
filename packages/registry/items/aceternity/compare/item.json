@@ -1,0 +1,90 @@
+{
+  "name": "compare",
+  "title": "Compare",
+  "description": "Comparador de dos imágenes con un control deslizante que revela una sobre la otra, con modo arrastre, hover o autoplay.",
+  "library": "aceternity",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Compare",
+  "files": [
+    "compare.tsx",
+    "icons.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "aceternity/sparkles"
+  ],
+  "props": {
+    "firstImage": {
+      "type": "text",
+      "default": "https://assets.aceternity.com/code-problem.png",
+      "label": "Imagen 1 (URL)"
+    },
+    "secondImage": {
+      "type": "text",
+      "default": "https://assets.aceternity.com/code-solution.png",
+      "label": "Imagen 2 (URL)"
+    },
+    "initialSliderPercentage": {
+      "type": "number",
+      "default": 50,
+      "label": "Posición inicial (%)"
+    },
+    "slideMode": {
+      "type": "select",
+      "options": [
+        "hover",
+        "drag"
+      ],
+      "default": "drag",
+      "label": "Modo"
+    },
+    "showHandlebar": {
+      "type": "boolean",
+      "default": true,
+      "label": "Mostrar asa"
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": true,
+      "label": "Reproducción automática"
+    },
+    "autoplayDuration": {
+      "type": "number",
+      "default": 5000,
+      "label": "Duración autoplay (ms)"
+    }
+  },
+  "defaultProps": {
+    "firstImageClassName": "object-cover object-left-top",
+    "secondImageClassname": "object-cover object-left-top",
+    "className": "h-[250px] w-[300px] md:h-[400px] md:w-[500px]"
+  },
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/compare",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "radix-dropdown-menu",
+  "title": "Dropdown Menu (Radix)",
+  "description": "Displays a menu to the user — such as a set of actions or functions — triggered by a button.",
+  "library": "animate-ui",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DropdownMenu",
+  "files": [
+    "radix-dropdown-menu.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "animate-ui/primitives-radix-dropdown-menu",
+    "shadcn/button"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "sideOffset": {
+      "type": "number",
+      "label": "Side Offset",
+      "default": 4
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/components/radix/dropdown-menu",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

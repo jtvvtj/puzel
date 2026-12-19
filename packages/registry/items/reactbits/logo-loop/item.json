@@ -1,0 +1,140 @@
+{
+  "name": "logo-loop",
+  "title": "Logo Loop",
+  "description": "Continuously looping marquee of brand or tech logos with seamless repeat and hover pause.",
+  "library": "reactbits",
+  "categories": [
+    "carousel",
+    "media"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LogoLoop",
+  "files": [
+    "LogoLoop.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "speed": {
+      "type": "number",
+      "default": 120
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "left",
+        "right",
+        "up",
+        "down"
+      ],
+      "default": "left"
+    },
+    "logoHeight": {
+      "type": "number",
+      "default": 28
+    },
+    "gap": {
+      "type": "number",
+      "default": 32
+    },
+    "pauseOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "hoverSpeed": {
+      "type": "number"
+    },
+    "fadeOut": {
+      "type": "boolean",
+      "default": true
+    },
+    "fadeOutWidth": {
+      "type": "number"
+    },
+    "fadeOutColor": {
+      "type": "color"
+    },
+    "scaleOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "layout": {
+      "type": "select",
+      "options": [
+        "line",
+        "wave",
+        "arc",
+        "orbit"
+      ],
+      "default": "line"
+    },
+    "bend": {
+      "type": "number"
+    },
+    "focus": {
+      "type": "number"
+    },
+    "magnify": {
+      "type": "number"
+    },
+    "tiltX": {
+      "type": "number"
+    },
+    "tiltY": {
+      "type": "number"
+    },
+    "step": {
+      "type": "boolean"
+    },
+    "muted": {
+      "type": "number"
+    },
+    "labels": {
+      "type": "select",
+      "options": [
+        "none",
+        "inline",
+        "below",
+        "hover"
+      ],
+      "default": "none"
+    },
+    "draggable": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollBoost": {
+      "type": "number"
+    },
+    "intro": {
+      "type": "boolean",
+      "default": true
+    },
+    "ariaLabel": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/logo-loop",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

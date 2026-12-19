@@ -1,0 +1,62 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Campo de texto cuyo borde se ilumina con un resplandor azul que sigue la posición del ratón al pasar por encima.",
+  "library": "aceternity",
+  "categories": [
+    "input",
+    "form"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Input",
+  "files": [
+    "input.tsx"
+  ],
+  "tailwindCss": "theme.css",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "aceternity/label"
+  ],
+  "props": {
+    "placeholder": {
+      "type": "text",
+      "default": "tu@correo.com",
+      "label": "Placeholder"
+    },
+    "type": {
+      "type": "select",
+      "options": [
+        "text",
+        "email",
+        "password"
+      ],
+      "default": "email",
+      "label": "Tipo"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/input",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13",
+  "demo": "demo.tsx"
+}

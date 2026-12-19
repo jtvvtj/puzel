@@ -1,0 +1,136 @@
+{
+  "name": "orbit-images",
+  "title": "Orbit Images",
+  "description": "SVG Path customizable orbiting images effect",
+  "library": "reactbits",
+  "categories": [
+    "media",
+    "effect"
+  ],
+  "tags": [
+    "react-bits",
+    "animations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "OrbitImages.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "altPrefix": {
+      "type": "text"
+    },
+    "customPath": {
+      "type": "text"
+    },
+    "baseWidth": {
+      "type": "number"
+    },
+    "radiusX": {
+      "type": "number"
+    },
+    "radiusY": {
+      "type": "number"
+    },
+    "radius": {
+      "type": "number"
+    },
+    "starPoints": {
+      "type": "number"
+    },
+    "starInnerRatio": {
+      "type": "number"
+    },
+    "rotation": {
+      "type": "number"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "itemSize": {
+      "type": "number"
+    },
+    "direction": {
+      "type": "select",
+      "options": [
+        "normal",
+        "reverse"
+      ]
+    },
+    "fill": {
+      "type": "boolean"
+    },
+    "showPath": {
+      "type": "boolean"
+    },
+    "pathColor": {
+      "type": "color"
+    },
+    "pathWidth": {
+      "type": "number"
+    },
+    "pathDash": {
+      "type": "number"
+    },
+    "easing": {
+      "type": "select",
+      "options": [
+        "linear",
+        "easeIn",
+        "easeOut",
+        "easeInOut"
+      ]
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "depth": {
+      "type": "number"
+    },
+    "shadow": {
+      "type": "number"
+    },
+    "hoverScale": {
+      "type": "number"
+    },
+    "hoverSpeed": {
+      "type": "number"
+    },
+    "draggable": {
+      "type": "boolean"
+    },
+    "clickToFront": {
+      "type": "boolean"
+    },
+    "alignToPath": {
+      "type": "boolean"
+    },
+    "intro": {
+      "type": "boolean"
+    },
+    "responsive": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/animations/orbit-images",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

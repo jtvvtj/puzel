@@ -1,0 +1,78 @@
+{
+  "name": "staggered-menu",
+  "title": "Staggered Menu",
+  "description": "Menu with staggered item animations and smooth transitions on open/close.",
+  "library": "reactbits",
+  "categories": [
+    "menu",
+    "navigation"
+  ],
+  "tags": [
+    "react-bits",
+    "components"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StaggeredMenu",
+  "files": [
+    "StaggeredMenu.tsx"
+  ],
+  "dependencies": [
+    "gsap@^3.13.0"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "position": {
+      "type": "select",
+      "options": [
+        "left",
+        "right"
+      ]
+    },
+    "displaySocials": {
+      "type": "boolean"
+    },
+    "displayItemNumbering": {
+      "type": "boolean"
+    },
+    "logoUrl": {
+      "type": "text"
+    },
+    "menuButtonColor": {
+      "type": "color"
+    },
+    "openMenuButtonColor": {
+      "type": "color"
+    },
+    "accentColor": {
+      "type": "color"
+    },
+    "isFixed": {
+      "type": "boolean"
+    },
+    "changeMenuColorOnOpen": {
+      "type": "boolean"
+    },
+    "closeOnClickAway": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/components/staggered-menu",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

@@ -1,0 +1,116 @@
+{
+  "name": "primitives-radix-preview-link-card",
+  "title": "Radix Preview Link Card (Radix, primitivo)",
+  "description": "Displays a preview image of a link when hovered.",
+  "library": "animate-ui",
+  "categories": [
+    "dialog",
+    "effect"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "radix",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PreviewLinkCard",
+  "files": [
+    "primitives-radix-preview-link-card.tsx",
+    "get-strict-context.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "animate-ui/primitives-radix-hover-card"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "href": {
+      "type": "text",
+      "label": "Href",
+      "default": "https://animate-ui.com/docs"
+    },
+    "src": {
+      "type": "text",
+      "label": "Imagen (URL)"
+    },
+    "width": {
+      "type": "number",
+      "default": 240,
+      "label": "Ancho"
+    },
+    "height": {
+      "type": "number",
+      "default": 135,
+      "label": "Alto"
+    },
+    "deviceScaleFactor": {
+      "type": "number",
+      "default": 1,
+      "label": "Escala de dispositivo"
+    },
+    "colorScheme": {
+      "type": "select",
+      "options": [
+        "light",
+        "dark"
+      ],
+      "default": "light",
+      "label": "Esquema de color"
+    },
+    "side": {
+      "type": "select",
+      "label": "Side",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "top"
+    },
+    "sideOffset": {
+      "type": "number",
+      "label": "Side Offset",
+      "default": 4
+    },
+    "align": {
+      "type": "select",
+      "label": "Align",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "center"
+    },
+    "alignOffset": {
+      "type": "number",
+      "label": "Align Offset",
+      "default": 0
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/radix/preview-link-card",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

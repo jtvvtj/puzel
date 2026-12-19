@@ -1,0 +1,112 @@
+{
+  "name": "decrypted-text",
+  "title": "Decrypted Text",
+  "description": "Hacker-style decryption cycling random glyphs until resolving to real text.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "DecryptedText.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "text": {
+      "type": "text"
+    },
+    "speed": {
+      "type": "number"
+    },
+    "maxIterations": {
+      "type": "number"
+    },
+    "sequential": {
+      "type": "boolean"
+    },
+    "revealDirection": {
+      "type": "select",
+      "options": [
+        "start",
+        "end",
+        "center",
+        "random"
+      ]
+    },
+    "useOriginalCharsOnly": {
+      "type": "boolean"
+    },
+    "characters": {
+      "type": "text"
+    },
+    "parentClassName": {
+      "type": "text"
+    },
+    "encryptedClassName": {
+      "type": "text"
+    },
+    "animateOn": {
+      "type": "select",
+      "options": [
+        "view",
+        "hover",
+        "inViewHover",
+        "click"
+      ]
+    },
+    "clickMode": {
+      "type": "select",
+      "options": [
+        "once",
+        "toggle"
+      ]
+    },
+    "effect": {
+      "type": "select",
+      "options": [
+        "scramble",
+        "flip",
+        "fade"
+      ]
+    },
+    "scrambleColor": {
+      "type": "color"
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "loopDelay": {
+      "type": "number"
+    },
+    "hoverRadius": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/decrypted-text",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

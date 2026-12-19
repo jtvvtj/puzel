@@ -1,0 +1,63 @@
+{
+  "name": "primitives-texts-gradient",
+  "title": "Gradient Text (primitivo)",
+  "description": "A gradient text animation.",
+  "library": "animate-ui",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "animate-ui",
+    "motion",
+    "primitivo"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GradientText",
+  "files": [
+    "primitives-texts-gradient.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "text": {
+      "type": "text",
+      "label": "Texto"
+    },
+    "gradient": {
+      "type": "text",
+      "default": "linear-gradient(90deg, #3b82f6 0%, #a855f7 20%, #ec4899 50%, #a855f7 80%, #3b82f6 100%)",
+      "label": "Gradiente"
+    },
+    "neon": {
+      "type": "boolean",
+      "label": "Neon",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://animate-ui.com/docs/primitives/texts/gradient",
+    "license": "MIT + Commons Clause",
+    "licenseKind": "restricted",
+    "repo": "https://github.com/imskyleen/animate-ui",
+    "author": "Elliot Sutton (imskyleen)",
+    "attribution": "Animate UI (Elliot Sutton) — MIT + Commons Clause: no vender ni redistribuir los componentes en su forma original"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

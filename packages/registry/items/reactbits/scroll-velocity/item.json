@@ -1,0 +1,89 @@
+{
+  "name": "scroll-velocity",
+  "title": "Scroll Velocity",
+  "description": "Text marquee animatio - speed and distortion scale with user's scroll velocity.",
+  "library": "reactbits",
+  "categories": [
+    "text-animation"
+  ],
+  "tags": [
+    "react-bits",
+    "textanimations"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollVelocity",
+  "files": [
+    "ScrollVelocity.tsx"
+  ],
+  "dependencies": [
+    "motion@^12.23.12"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "velocity": {
+      "type": "number"
+    },
+    "damping": {
+      "type": "number"
+    },
+    "stiffness": {
+      "type": "number"
+    },
+    "numCopies": {
+      "type": "number"
+    },
+    "parallaxClassName": {
+      "type": "text"
+    },
+    "scrollerClassName": {
+      "type": "text"
+    },
+    "pauseOnHover": {
+      "type": "boolean"
+    },
+    "fadeEdges": {
+      "type": "boolean"
+    },
+    "skewWithVelocity": {
+      "type": "number"
+    },
+    "scaleWithVelocity": {
+      "type": "number"
+    },
+    "outlineAlternate": {
+      "type": "boolean"
+    },
+    "gap": {
+      "type": "number"
+    },
+    "color": {
+      "type": "color"
+    },
+    "draggable": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 420,
+    "layout": "fill",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://reactbits.dev/text-animations/scroll-velocity",
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "license": "MIT+Commons-Clause",
+    "licenseKind": "restricted",
+    "author": "David Haz",
+    "attribution": "React Bits by David Haz — uso solo dentro de aplicaciones; prohibido redistribuir/vender los componentes"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}

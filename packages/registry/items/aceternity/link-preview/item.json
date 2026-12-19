@@ -1,0 +1,73 @@
+{
+  "name": "link-preview",
+  "title": "Link preview",
+  "description": "Enlace que al pasar el ratón muestra una vista previa flotante con captura de pantalla de la URL de destino.",
+  "library": "aceternity",
+  "categories": [
+    "effect"
+  ],
+  "tags": [
+    "aceternity",
+    "animado"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LinkPreview",
+  "files": [
+    "link-preview.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "motion",
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "url": {
+      "type": "text",
+      "default": "https://tailwindcss.com",
+      "label": "URL"
+    },
+    "width": {
+      "type": "number",
+      "default": 200,
+      "label": "Ancho"
+    },
+    "height": {
+      "type": "number",
+      "default": 125,
+      "label": "Alto"
+    },
+    "quality": {
+      "type": "number",
+      "default": 50,
+      "label": "Calidad"
+    },
+    "layout": {
+      "type": "text",
+      "default": "fixed",
+      "label": "Layout"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://ui.aceternity.com/components/link-preview",
+    "license": "Aceternity UI License",
+    "licenseKind": "restricted",
+    "author": "Manu Arora",
+    "attribution": "Aceternity UI (Manu Arora) — uso permitido en proyectos, prohibido redistribuir los archivos fuente"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-13"
+}
