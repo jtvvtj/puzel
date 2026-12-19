@@ -256,7 +256,7 @@ export class Taller {
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify(p, null, 2))
     const pedido = armarPedido(n)
     updateEstado(d, (e) => void (e.pedidos = [pedido]))
-    this.lanzar(id, pedido)
+    void this.lanzar(id, pedido)
     return p
   }
   cambiar(id: string, texto: unknown) {
@@ -264,12 +264,12 @@ export class Taller {
     if (!t) throw new Aviso('Cuéntame qué quieres cambiar.')
     this.libre(id)
     const p = this.guardar(id, { cambios: [...this.leer(id).cambios, t].slice(-50), paso: 2, ahora: 'Leo lo que pediste' })
-    this.lanzar(id, pedidoCambio(t))
+    void this.lanzar(id, pedidoCambio(t))
     return p
   }
   continuar(id: string) {
     this.libre(id)
-    this.lanzar(id, existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR))
+    void this.lanzar(id, existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR))
     return this.leer(id)
   }
   private libre(id: string) {
@@ -284,7 +284,7 @@ export class Taller {
     return this.guardar(id, { fase: 'detenida', ahora: '' })
   }
 
-  private lanzar(id: string, pedido: string) {
+  private async lanzar(id: string, pedido: string) {
     const d = this.dir(id)
     void this.cerrar(id) // nunca la app andando mientras el agente trabaja en su carpeta
     const { agente, modelo } = this.leer(id)
@@ -298,11 +298,16 @@ export class Taller {
         ? ['-p', pedido, '--agent', 'puzel', '--model', modelo, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--mcp-config', join(d, '.mcp.json'), '--strict-mcp-config', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__puzel']
         : ['run', pedido, '--format', 'json', '--model', modelo, '--auto', '--agent', 'puzel', '--dir', d]
     let e: Encerrado
+    this.ocupados.add(id)
     try {
-      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : encerrarAgente(d, agente, modelo, args)
+      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args)
     } catch (x) {
       return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })
+    } finally {
+      this.ocupados.delete(id)
     }
+    // la persona la detuvo mientras se preparaba el encierro
+    if ((JSON.parse(readFileSync(join(d, '.puzel', 'taller.json'), 'utf8')) as Proyecto).fase !== 'trabajando') return e.limpiar()
     // con sus propios procesos: un «pkill node» del agente no cierra el Studio, y al detenerlo se cierra todo lo suyo
     const h = spawn(e.cmd, e.args, {
       cwd: d,
@@ -351,6 +356,8 @@ export class Taller {
       const b = await correr(c, a, d)
       if (b.codigo !== 0) return this.guardar(id, { fase: 'con_pendientes', ahora: '', error: `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
       if (this.leer(id).tipo === 'pagina') return this.guardar(id, { fase: 'lista', ahora: '' })
+      // lo que escribió el asistente se prueba sin red: solo ve los servicios de mentira
+      App.aislar = true
       const r = (await comprobar(d)).resultados
       const cumple = r.filter((x) => x.estado === 'cumple').length
       return this.guardar(id, { fase: cumple === r.length ? 'lista' : 'con_pendientes', ahora: '', error: '', reglas: { cumple, total: r.length } })

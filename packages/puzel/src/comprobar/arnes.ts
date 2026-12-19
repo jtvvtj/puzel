@@ -226,7 +226,7 @@ export async function puertoLibre(): Promise<number> {
 let encierra: boolean | undefined
 /** ¿Se puede encerrar la app? (espacios de nombres de Linux; en otros sistemas corre con el entorno limpio y nada más) */
 export function puedeEncerrar(): boolean {
-  encierra ??= !process.env.PUZEL_SIN_ENCIERRO && process.platform === 'linux' && spawnSync('unshare', ['-Urmpi', '--fork', '--kill-child', '--mount-proc', 'true'], { stdio: 'ignore' }).status === 0
+  encierra ??= !process.env.PUZEL_SIN_ENCIERRO && process.platform === 'linux' && spawnSync('unshare', ['-Urmpin', '--fork', '--kill-child', '--mount-proc', 'ip', 'link', 'set', 'lo', 'up'], { stdio: 'ignore' }).status === 0
   return encierra
 }
 
@@ -315,7 +315,8 @@ export class App {
   salida = ''
   private hijo: ChildProcess | null = null
   /** vista previa: sin red (solo el puente) y sin poder escribir fuera de sus datos */
-  aislada = false
+  static aislar = false
+  aislada = App.aislar
   private puente: Puente | null = null
   readonly datos: string
   constructor(

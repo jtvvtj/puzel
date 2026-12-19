@@ -1,17 +1,19 @@
 /**
  * El asistente que escribe la app en «Crear» corre encerrado (comprobar/encierro-agente.sh): ve la carpeta de la app,
  * Node, Puzel y su propio programa; nada más de la persona. De sus claves recibe solo la del servicio que eligió.
- * Sí tiene internet (y con ella los servicios que escuchen en esta máquina): sin red no puede hablar con su modelo.
+ * Su red es propia: sale a internet solo por https (salida-red.ts), nunca a este computador ni a la red local.
  */
 import { spawnSync } from 'node:child_process'
-import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
 import { TGH_ROOT } from './paths'
+import { abrirSalida } from './salida-red'
 
-const SCRIPT = join(import.meta.dirname, '..', 'comprobar', 'encierro-agente.sh')
+const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
+export const NODE_MEZCLADO = 'Tu Node está en una carpeta junto a otras cosas tuyas y no puedo prestárselo al asistente sin mostrarlas. Instala Puzel con install.sh, que trae el suyo.'
 export const NO_AISLA = 'En este computador no puedo aislar al asistente del resto de tus archivos, así que no lo abro. Funciona en Linux y en Windows con WSL.'
 export const CLAUDE_VENCIDA = 'Tu sesión de Claude Code venció. Ábrelo una vez en la terminal para renovarla y vuelve a intentar.'
 
@@ -58,6 +60,15 @@ function programa(nombre: string, path = process.env.PATH ?? ''): string {
 const casas = new Set<string>()
 process.on('exit', () => casas.forEach((c) => rmSync(c, { recursive: true, force: true })))
 
+/** La carpeta de Node se presta entera, así que tiene que ser solo de Node (la del paquete oficial), no algo como ~/.local. */
+export function carpetaDeNode(nodo: string): string {
+  if (/^\/usr(\/local)?$/.test(nodo)) return nodo
+  const hay = existsSync(nodo) ? readdirSync(nodo) : []
+  const oficial = ['bin', 'lib', 'include', 'share', 'LICENSE', 'README.md', 'CHANGELOG.md']
+  if (!hay.includes('LICENSE') || !hay.includes('CHANGELOG.md') || hay.some((x) => !oficial.includes(x))) throw new Error(NODE_MEZCLADO)
+  return nodo
+}
+
 export interface Encerrado {
   cmd: string
   args: string[]
@@ -65,19 +76,21 @@ export interface Encerrado {
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[]): Encerrado {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[]): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(NO_AISLA)
   const cred = credencial(agente, modelo)
   const exe = programa(agente)
-  const nodo = dirname(dirname(process.execPath))
+  const nodo = carpetaDeNode(dirname(dirname(realpathSync(process.execPath))))
   const cache = join(homedir(), '.cache', 'puzel', 'npm')
   mkdirSync(cache, { recursive: true })
   const navegadores = process.env.PLAYWRIGHT_BROWSERS_PATH ?? join(homedir(), '.cache', 'ms-playwright')
   // de tgh, solo lo que Puzel lee: ni el historial de git ni otras carpetas
-  const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(TGH_ROOT, f)), nodo, exe, navegadores].filter((f) => existsSync(f))
+  const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(TGH_ROOT, f)), nodo, exe, navegadores].filter((f) => existsSync(f) && !f.startsWith('/usr'))
   const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
   casas.add(casa)
+  const red = await abrirSalida()
   const limpiar = () => {
+    red.cerrar()
     rmSync(casa, { recursive: true, force: true })
     casas.delete(casa)
   }
@@ -90,14 +103,15 @@ export function encerrarAgente(dir: string, agente: AgentName, modelo: string, a
     limpiar()
     throw e
   }
-  const pasa = Object.fromEntries(Object.entries(process.env).filter((x): x is [string, string] => x[1] !== undefined && /^(LANG|LC_\w+|TZ|https?_proxy|no_proxy|HTTPS?_PROXY|NO_PROXY)$/.test(x[0])))
+  const pasa = Object.fromEntries(Object.entries(process.env).filter((x): x is [string, string] => x[1] !== undefined && /^(LANG|LC_\w+|TZ)$/.test(x[0])))
   return {
     cmd: 'unshare',
-    args: ['-Urmpi', '--fork', '--kill-child', '--mount-proc', SCRIPT, dir, casa, cache, String(process.getuid!()), String(process.getgid!()), ...prestado, '--', exe, ...args],
+    args: ['-Urmpin', '--fork', '--kill-child', '--mount-proc', join(RECURSOS, 'encierro-agente.sh'), dir, casa, cache, red.carpeta, String(process.getuid!()), String(process.getgid!()), ...prestado, '--', join(nodo, 'bin', 'node'), join(RECURSOS, 'salida.mjs'), exe, ...args],
     env: {
       ...pasa,
       PATH: `${join(nodo, 'bin')}:/usr/local/bin:/usr/bin:/bin`,
       HOME: '/tmp/casa',
+      PUZEL_CASA_REAL: homedir(),
       TERM: 'dumb',
       npm_config_cache: '/tmp/npm',
       npm_config_update_notifier: 'false',

@@ -22,6 +22,17 @@ Cada respuesta se limita a ~1,5 k tokens. Las piezas con licencia restringida se
 
 `puzel credits [--dir d] [--print]` regenera `CREDITS.md` desde `puzel.json` (piezas instaladas y fecha de cada una).
 
+## Crear una app sin programar
+
+`puzel crear` abre la página «Crear» del Studio: preguntas simples, avance, la app andando con correos y pagos de mentira,
+y los pasos para publicarla. El asistente corre aislado (`comprobar/encierro-agente.sh`, `src/salida-red.ts`).
+`puzel doctor` revisa la instalación y `puzel update` baja la última versión.
+
+## Probar las reglas de calidad
+
+`puzel reglas --comprobar` levanta la app con datos de prueba y servicios simulados y la ataca; devuelve lo que falla de a
+pocas. `puzel reglas --owasp` muestra los requisitos de OWASP y `puzel comparar`, qué tienen las apps grandes.
+
 ## Abrir tu agente con Puzel
 
 Puzel no trae modelo propio: usa el agente que ya tienes.
