@@ -53,10 +53,18 @@ export function rasgosDe(pedido: string): Set<string> {
   const t = fold(pedido)
   const r = new Set(RASGOS.filter(([, re]) => re.test(t)).map(([k]) => k))
   if (pideServidor(pedido)) r.add('servidor')
-  if (!r.has('celular')) r.add('web')
+  // de los tipos de app vale solo el principal: sus reglas suponen que la app completa es de eso
+  const tipo = tipoDe(pedido)
+  for (const k of TIPOS) if (k !== tipo) r.delete(k)
+  if (tipo !== 'celular') r.add('web')
   return r
 }
-export const tipoDe = (rasgos: Set<string>): string | null => TIPOS.find((t) => rasgos.has(t)) ?? null
+/** El tipo principal: el que se nombra primero («asistente con IA para una tienda» es de IA). */
+export function tipoDe(pedido: string): string | null {
+  const t = fold(pedido)
+  const donde = RASGOS.filter(([k]) => (TIPOS as readonly string[]).includes(k)).map(([k, re]) => [k, t.search(re)] as const).filter(([, i]) => i >= 0)
+  return donde.sort((a, b) => a[1] - b[1])[0]?.[0] ?? null
+}
 export const aplicables = (rasgos: Set<string>): Regla[] => reglas().filter((r) => r.cuando.some((k) => rasgos.has(k)))
 
 /** Comprobaciones automáticas que existen para un tipo de app. */
@@ -72,7 +80,7 @@ const LOTE = 4
 export async function listaReglas(pedido: string, conBase: boolean): Promise<string> {
   const rasgos = rasgosDe(pedido)
   const toca = aplicables(rasgos)
-  const sondas = await sondasDe(tipoDe(rasgos))
+  const sondas = await sondasDe(tipoDe(pedido))
   const probadas = toca.filter((r) => sondas[r.n])
   const propias = probadas.filter((r) => GUIAS[r.n])
   const deBase = conBase ? probadas.filter((r) => !GUIAS[r.n]) : []
@@ -97,7 +105,7 @@ export async function comprobar(dirIn: string, pedido?: string, solo?: number[])
   if (!existsSync(join(dir, 'package.json'))) throw new Error(`No hay una app en ${dir} (falta package.json).`)
   const texto = pedido ?? readEstado(dir)?.pedidos.join('\n') ?? ''
   const rasgos = rasgosDe(texto)
-  const tipo = tipoDe(rasgos)
+  const tipo = tipoDe(texto)
   const sondas = await sondasDe(tipo)
   const todas = aplicables(rasgos).filter((r) => sondas[r.n] && (!solo?.length || solo.includes(r.n)))
   // desde la segunda vez, lo que trae la base y ya cumplía se vuelve a probar solo al final (cuando lo demás está bien)
@@ -155,7 +163,7 @@ export function formatComprobacion(c: Comprobacion, antes: Record<number, Estado
 /** Todas las reglas que le tocan, con su estado y un ejemplo real (para `puzel reglas --todas`). */
 export async function tablaReglas(pedido: string, estado: Record<number, EstadoRegla> = {}): Promise<string> {
   const rasgos = rasgosDe(pedido)
-  const sondas = await sondasDe(tipoDe(rasgos))
+  const sondas = await sondasDe(tipoDe(pedido))
   const marca = { cumple: '✔', falta: '✖', no_comprobada: '?' } as const
   return aplicables(rasgos)
     .map((r) => `${estado[r.n] ? marca[estado[r.n]!.estado] : sondas[r.n] ? '·' : 'a mano'} ${r.n}. ${r.regla}${r.ejemplos[0] ? ` — ${r.ejemplos[0].repo}: ${r.ejemplos[0].url}` : ''}`)

@@ -9,6 +9,7 @@ export class ErrorExterno extends Error {
   estado: number
   constructor(m: string, estado = 0) {
     super(m)
+    this.name = 'ErrorExterno'
     this.estado = estado
   }
 }

@@ -26,6 +26,10 @@ export function responderError(e: unknown, c: Context) {
     if (e.estado === 429) c.header('Retry-After', String(e.campos?.espera ?? 60))
     return c.json({ error: { codigo: e.codigo, mensaje: e.message, ...(e.campos ? { campos: e.campos } : {}), solicitud } }, e.estado)
   }
+  if (e instanceof Error && e.name === 'ErrorExterno') {
+    registro.aviso('servicio_externo', { solicitud, ruta: c.req.path, error: e.message })
+    return c.json({ error: { codigo: 'servicio_no_disponible', mensaje: 'Un servicio que necesitamos no está respondiendo. Intenta de nuevo en un momento.', solicitud } }, 503)
+  }
   registro.error('error_interno', { solicitud, ruta: c.req.path, error: e })
   return c.json({ error: { codigo: 'interno', mensaje: 'Algo falló de nuestro lado. Intenta de nuevo en un momento.', solicitud } }, 500)
 }

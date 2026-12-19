@@ -17,7 +17,8 @@ describe('reglas de calidad', () => {
   })
   it('elige según el pedido', () => {
     const t = rasgosDe('Tienda con carrito, cuentas, pagos y base de datos. GET /api/salud responde 200.')
-    expect(tipoDe(t)).toBe('tienda')
+    expect(tipoDe('Tienda con carrito')).toBe('tienda')
+    expect(tipoDe('Asistente con IA para una tienda')).toBe('ia')
     expect(t.has('salud')).toBe(false)
     expect(aplicables(t).some((r) => r.grupo === 'pagos')).toBe(true)
     expect(aplicables(rasgosDe('una landing con precios')).some((r) => r.grupo === 'pagos' || r.grupo === 'datos')).toBe(false)
