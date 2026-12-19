@@ -40,6 +40,19 @@ export async function conNavegador(a: App, f: (nav: import('@playwright/test').B
   nav.newContext = async (o) => {
     const c = await contexto(o)
     await c.addInitScript({ content: 'globalThis.__name = (f) => f' })
+    const pagina = c.newPage.bind(c)
+    c.newPage = async () => {
+      const p = await pagina()
+      const ir = p.goto.bind(p)
+      // una página con tiempo real (SSE) nunca queda «sin red»: se espera un momento y se sigue
+      p.goto = async (u, op) => {
+        if (op?.waitUntil !== 'networkidle') return ir(u, op)
+        const r = await ir(u, { ...op, waitUntil: 'load' })
+        await p.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {})
+        return r
+      }
+      return p
+    }
     return c
   }
   nav.newPage = async (o) => (await nav.newContext(o)).newPage()
@@ -654,16 +667,48 @@ const PAGINAS_G: Record<number, Sonda> = {
   },
   110: async ({ app }) => {
     const a = await app()
+    const c = await a.cuenta('sinsenal')
     await conNavegador(a, async (nav, url) => {
-      const p = await nav.newPage()
+      const ctx = await nav.newContext()
+      await ctx.addCookies([...c.cookies].map(([name, value]) => ({ name, value, url })))
+      // qué datos pide cada página: la portada puede no pedir ninguno, así que se siguen sus enlaces
+      const pide = new Map<string, Set<string>>()
+      const normal = new Map<string, string>()
+      const cola = ['/']
+      const p = await ctx.newPage()
+      while (cola.length && pide.size < 10) {
+        const ruta = cola.shift()!
+        if (pide.has(ruta)) continue
+        const suyos = new Set<string>()
+        pide.set(ruta, suyos)
+        const oir = (r: import('@playwright/test').Request) => {
+          const u = new URL(r.url())
+          if (r.method() === 'GET' && u.pathname.startsWith('/api/') && !/\/(cuentas\/yo|eventos|visitas|salud)$/.test(u.pathname)) suyos.add(u.pathname)
+        }
+        p.on('request', oir)
+        await p.goto(url + ruta, { waitUntil: 'networkidle' })
+        p.off('request', oir)
+        normal.set(ruta, await p.locator('body').innerText())
+        for (const h of await p.locator('a[href^="/"]').evaluateAll((as) => as.map((x) => x.getAttribute('href')!.split(/[?#]/)[0]!))) if (!h.startsWith('/api/') && !/\.\w+$/.test(h)) cola.push(h)
+      }
+      // lo que piden todas (un contador del encabezado) no es el contenido de ninguna
+      const todas = [...pide.values()]
+      const comun = (x: string) => todas.length >= 3 && todas.every((s) => s.has(x))
+      const conDatos = [...pide].filter(([ruta, s]) => ruta === '/' || [...s].some((x) => !comun(x)))
+      const f = await ctx.newPage()
       const errores: string[] = []
-      p.on('pageerror', (e) => errors(e))
-      const errors = (e: Error) => errores.push(e.message)
-      await p.route('**/api/**', (r) => (r.request().url().includes('/api/cuentas/yo') ? r.continue() : r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"codigo":"x","mensaje":"caído"}}' })))
-      await p.goto(url, { waitUntil: 'networkidle' })
-      const t = await p.locator('body').innerText()
-      exige(t.trim().length > 20 && !errores.length, `si los datos no llegan, la página se cae o queda en blanco${errores[0] ? ` (${errores[0].slice(0, 80)})` : ''}`)
-      exige(/no (pudimos|se pudo|fue posible)|error|fall|intenta|reintentar|problema/i.test(t), 'si los datos no llegan, la página no dice que algo falló: parece vacía')
+      f.on('pageerror', (e) => errores.push(e.message))
+      await f.route('**/api/**', (r) => (r.request().url().includes('/api/cuentas/yo') ? r.continue() : r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"codigo":"x","mensaje":"caído"}}' })))
+      const AVISO = /no (pudimos|se pudo|fue posible|está disponible)|error|fall[aóe]|intenta|reintentar|problema|caído/i
+      for (const [ruta, s] of conDatos) {
+        errores.length = 0
+        await f.goto(url + ruta, { waitUntil: 'networkidle' })
+        const t = await f.locator('body').innerText()
+        exige(t.trim().length > 20 && !errores.length, `en ${ruta}, si los datos no llegan, la página se cae o queda en blanco${errores[0] ? ` (${errores[0].slice(0, 80)})` : ''}`)
+        if (![...s].some((x) => !comun(x))) continue
+        const antes = new Set(normal.get(ruta)!.split('\n'))
+        exige(t.split('\n').some((l) => !antes.has(l) && AVISO.test(l)), `en ${ruta}, si ${[...s].find((x) => !comun(x))} responde 503, la página no dice que algo falló: parece vacía`)
+      }
     })
   },
   111: async ({ app }) => {

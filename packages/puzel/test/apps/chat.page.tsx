@@ -26,7 +26,7 @@ function Mensajes() {
       <h1 className="mb-4 text-2xl font-semibold">Mensajes</h1>
       <Estado de={d}>{(x) => <ul className="space-y-2">{x.mensajes.map((m) => <li key={m.id}>{m.texto}</li>)}</ul>}</Estado>
       <ul className="space-y-2">{mios.map((m) => <li key={m.id}>{m.texto} {m.falla ? <span role="alert">No se envió. <button type="button" className="underline" onClick={() => void mandar(m)}>Reintentar</button></span> : <span>Enviando…</span>}</li>)}</ul>
-      <form onSubmit={enviar} className="mt-4 flex gap-2"><label className="sr-only" htmlFor="texto">Mensaje</label><input id="texto" type="text" className="min-h-11 flex-1 rounded-md border px-3" value={texto} onChange={(e) => setTexto(e.target.value)} /><Boton type="submit">Enviar</Boton></form>
+      <form onSubmit={enviar} className="mt-4 flex gap-2"><label className="sr-only" htmlFor="texto">Mensaje</label><textarea id="texto" rows={2} className="min-h-11 flex-1 rounded-md border px-3" value={texto} onChange={(e) => setTexto(e.target.value)} /><Boton type="submit">Enviar</Boton></form>
     </main>
   )
 }

@@ -89,7 +89,8 @@ export const CHAT: Record<number, Sonda> = {
       await p.route('**/mensajes', (r) => (r.request().method() === 'POST' ? r.abort() : r.continue()))
       await caja.fill('mensaje sin señal')
       await caja.press('Enter')
-      if ((await caja.inputValue()) === 'mensaje sin señal') await p.locator('form button').last().click().catch(() => {})
+      // en un cuadro de varias líneas, Enter agrega un salto en vez de enviar
+      if ((await caja.inputValue()).trim() === 'mensaje sin señal') await p.locator('form button').last().click().catch(() => {})
       await p.waitForTimeout(1500)
       const t = `${await p.locator('body').innerText()} ${await caja.inputValue().catch(() => '')}`
       exige(t.includes('mensaje sin señal'), 'sin señal, el mensaje escrito desaparece')
@@ -166,12 +167,12 @@ export const CHAT: Record<number, Sonda> = {
     const queda = () => {
       const b = new DatabaseSync(`${a.datos}/datos.db`, { readOnly: true })
       try {
-        return (b.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).some((t) => JSON.stringify(b.prepare(`SELECT * FROM "${t.name}"`).all(), (_, v) => (typeof v === 'bigint' ? String(v) : v)).includes('clave-del-wifi'))
+        return (b.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all() as { name: string }[]).find((t) => JSON.stringify(b.prepare(`SELECT * FROM "${t.name}"`).all(), (_, v) => (typeof v === 'bigint' ? String(v) : v)).includes('clave-del-wifi'))?.name
       } finally {
         b.close()
       }
     }
-    exige(await hasta(() => !queda(), 6000), 'el mensaje vencido ya no se muestra, pero sigue guardado en la base')
+    exige(await hasta(() => !queda(), 6000), `el mensaje vencido ya no se muestra, pero su texto sigue guardado en la tabla ${queda()}`)
   },
   162: async (x) => {
     const { a, ana, beto, enviar } = await charla(x)

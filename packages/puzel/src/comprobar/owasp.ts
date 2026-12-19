@@ -133,7 +133,8 @@ export const OWASP: Record<number, Sonda> = {
       exige(!vistas.has(larga), 'dos sesiones distintas reciben la misma cookie')
       vistas.add(larga)
     }
-    ninguno(dir, /(token|sesion|session|codigo|secreto|clave|llave|code)\w*\s*[:=][^;\n]{0,60}Math\.random\(/i, 'hace un código o una llave con Math.random(), que se puede predecir: usa crypto.randomBytes o randomInt')
+    // la clave que evita repetir un envío (claveCliente, idempotencia) no es un secreto
+    ninguno(dir, /\b(?!\w*(?:cliente|idempot))\w*(token|sesion|session|codigo|secreto|clave|llave|code)\w*\s*[:=][^;\n]{0,60}Math\.random\(/i, 'hace un código o una llave con Math.random(), que se puede predecir: usa crypto.randomBytes o randomInt')
   },
   267: async ({ app, dir }) => {
     const a = await app({ env: { ADMIN_EMAIL: '', ADMIN_CLAVE: '' } })
