@@ -7,7 +7,8 @@ Es un proyecto para usar **en tu máquina**, al estilo de OpenCode: no hay pági
 descargas, lo corres en local y, si quieres, colaboras para mejorarlo ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 > **Este repo es privado y no se publica tal cual:** su historial de git tiene código de librerías que prohíben
-> redistribuirse (React Bits, Animate UI, Aceternity UI). La versión de código abierto saldrá en un repo nuevo y limpio,
+> redistribuirse (React Bits, Animate UI, Aceternity UI). La versión de código abierto está en
+> [jtvvtj/puzel](https://github.com/jtvvtj/puzel) (privado por ahora; se arma con `pnpm export:public <carpeta>`),
 > donde esas librerías vienen solo como fichas y cada usuario las descarga desde su autor. Ver [docs/licencias.md](docs/licencias.md).
 
 ## Inicio rápido
