@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { correrSondas } from '../src/comprobar/arnes'
 import { PROPIAS, SONDAS } from '../src/comprobar/indice'
 import { aplicables, formatComprobacion, listaReglas, pideServidor, rasgosDe, reglas, tipoDe } from '../src/reglas'
+import { AZAR_PREDECIBLE } from '../src/comprobar/owasp'
 import { GENERALES } from '../src/comprobar/generales'
 import { FALLAS_GENERALES } from './apps/fallas-generales'
 import { FALLAS_PAGINAS } from './apps/fallas-paginas'
@@ -24,6 +25,10 @@ describe('reglas de calidad', () => {
     expect(aplicables(rasgosDe('una landing con precios')).some((r) => r.grupo === 'pagos' || r.grupo === 'datos')).toBe(false)
     expect(pideServidor('Tienda con servidor y base de datos')).toBe(true)
     expect(pideServidor('No hace falta backend: usa datos de ejemplo')).toBe(false)
+  })
+  it('Math.random() en un secreto se detecta; en la clave que evita repetir un envío, no', () => {
+    for (const n of ['token', 'tokenCliente', 'codigoCliente', 'secretoCliente', 'claveClienteNueva', 'sesion']) expect(AZAR_PREDECIBLE.test(`const ${n} = Math.random()`), n).toBe(true)
+    for (const n of ['claveCliente', 'clave_cliente', 'llaveIdempotencia', 'claveDeIdempotencia']) expect(AZAR_PREDECIBLE.test(`const ${n} = Math.random()`), n).toBe(false)
   })
   it('la lista separa lo que ya trae la base', async () => {
     const con = await listaReglas('tienda con servidor, cuentas y pagos', true)
