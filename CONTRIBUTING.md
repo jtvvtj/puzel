@@ -5,7 +5,7 @@ que agregas al repo lo usa cada persona en su propio equipo.
 
 ## Preparar el entorno
 
-Requisitos: Node ≥ 22 y pnpm 10 (`corepack enable`).
+Requisitos: Node ≥ 24 y pnpm 10 (`corepack enable`).
 
 ```bash
 pnpm i

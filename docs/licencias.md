@@ -19,8 +19,7 @@ fuentes aparecen solo como link en `/resources`, marcadas como excluidas.
 - Cada `item.json` declara `source.license` y `source.licenseKind`; si difiere de la librería, se lista aparte en
   `THIRD_PARTY_NOTICES.md`.
 - El Studio muestra un badge de licencia en cada tarjeta y en la ficha (`LicenseBadge`), y el filtro «Licencia» del libro.
-- **El repo actual es privado y no debe publicarse tal cual:** su historial de git tiene vendorizado el código de las
-  librerías `restricted`. La versión de código abierto sale en un repo nuevo y limpio, solo con sus fichas.
+- El código de las librerías `restricted` no va en el repo público, ni en sus archivos ni en su historial: solo sus fichas.
 
 ## Librerías descargables (`distribution: download`)
 

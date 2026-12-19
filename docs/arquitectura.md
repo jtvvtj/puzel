@@ -1,6 +1,6 @@
 # Arquitectura
 
-tgh es un monorepo **pnpm + Turborepo** en TypeScript estricto (Node ≥ 22, pnpm 10). Todo corre en local: no hay backend propio.
+tgh es un monorepo **pnpm + Turborepo** en TypeScript estricto (Node ≥ 24, pnpm 10). Todo corre en local: no hay backend propio.
 
 ```
 apps/studio            App Vite 8 + React 19 + Tailwind v4 + TanStack Router
