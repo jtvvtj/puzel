@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path'
 import { correrSonda } from '../../src/comprobar/arnes'
 import { SONDAS } from '../../src/comprobar/indice'
 import { FALLAS_GENERALES } from './fallas-generales'
+import { FALLAS_OWASP } from './fallas-owasp'
 import { FALLAS_PAGINAS } from './fallas-paginas'
 import type { Cambio } from './fallas-tienda'
 
@@ -52,7 +53,7 @@ if (process.argv[1]?.endsWith('completa.ts')) {
   const [proyecto, ...solo] = args.filter((a) => a !== '--fallas')
   const sondas = SONDAS[tipo]!
   // con otro tipo de app: solo las fallas de sus propias páginas
-  const FALLAS = tipo === 'tienda' ? FALLAS_GENERALES : (FALLAS_PAGINAS[tipo] ?? {})
+  const FALLAS = tipo === 'tienda' ? { ...FALLAS_GENERALES, ...FALLAS_OWASP } : (FALLAS_PAGINAS[tipo] ?? {})
   const lista = Object.keys(fallas ? FALLAS : sondas).map(Number).filter((n) => !solo.length || solo.includes(String(n)))
   if (!fallas) poner(proyecto!, tipo)
   let mal = 0

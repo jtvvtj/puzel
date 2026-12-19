@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
 import { pideServidor, tipoDe, TIPOS } from '../src/reglas'
-import { armarPedido, servirTaller, Taller, traducir, validar } from '../src/taller'
+import { armarPedido, entornoAgente, servirTaller, Taller, traducir, validar } from '../src/taller'
 
 const base = { nombre: 'Café «Andino»', descripcion: 'Vendo café y doy cursos', estilo: 'alegre', funciones: ['Favoritos'], agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free' }
 const tmp = mkdtempSync(join(tmpdir(), 'puzel-taller-'))
@@ -19,6 +19,9 @@ it('el pedido de cada tipo se reconoce como ese tipo y lleva lo que eligió la p
     expect(p).toContain('Favoritos')
   }
   expect(pideServidor(armarPedido(validar({ ...base, tipo: 'pagina' })))).toBe(false)
+})
+it('el agente no recibe las otras claves de la terminal', () => {
+  expect(entornoAgente({ PATH: '/bin', HOME: '/x', AWS_SECRET_ACCESS_KEY: 's', GITHUB_TOKEN: 's', STRIPE_KEY: 's' })).toEqual({ PATH: '/bin', HOME: '/x' })
 })
 it('rechaza lo que no está en las opciones', () => {
   expect(() => validar({ ...base, tipo: 'constructor' })).toThrow('Elige qué')

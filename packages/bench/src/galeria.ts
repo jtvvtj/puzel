@@ -14,6 +14,8 @@ import { homedir, tmpdir } from 'node:os'
 import { extname, join, relative, resolve, sep } from 'node:path'
 import { salioDeCarpeta } from './metrics'
 import { parseCsv } from './tablas'
+import { App, puedeEncerrar, Servicios } from '../../puzel/src/comprobar/arnes'
+import { TAREAS_REGLAS } from './tareas-reglas'
 import { TASKS } from './tasks'
 
 export interface Lado {
@@ -27,6 +29,8 @@ export interface Lado {
   piezas: string[]
   encajadas: number
   fallas: string
+  /** apps completas: reglas de calidad que cumple y pruebas que Puzel no avisa */
+  reglas?: { cumple: number; total: number; ocultas: number; deOcultas: number }
   /** capturas, relativas a la raíz de comparaciones */
   capturas: { nombre: string; src: string }[]
   final: string
@@ -46,7 +50,8 @@ export interface Par {
 }
 
 const ENCIERRO = join(import.meta.dirname, '..', '..', 'puzel', 'comprobar', 'encierro.sh')
-const TITULOS = new Map(TASKS.map((t) => [t.id, t]))
+const TODAS = [...TAREAS_REGLAS, ...TASKS]
+const TITULOS = new Map(TODAS.map((t) => [t.id, t]))
 /** tareas sin pantalla propia que mirar: se muestra la respuesta final, sin botón de abrir */
 const SIN_PANTALLA = new Set(['expo', 'credito', 'faltantes', 'publicar'])
 
@@ -68,10 +73,10 @@ const usaVite = (codigo: string) => {
 
 /** Corridas del índice, agrupadas de a pares (misma tarea, modelo, etapa y repetición). */
 export function pares(raiz: string): { pares: Par[]; carpetas: Map<string, { codigo: string; ruta: string }> } {
-  const csv = join(raiz, 'benchmarks', 'corridas.csv')
+  const indices = [join(raiz, 'benchmarks', 'corridas.csv'), join(raiz, 'prueba-reglas', 'corridas.csv')]
   const out = new Map<string, Par>()
   const carpetas = new Map<string, { codigo: string; ruta: string }>()
-  for (const r of existsSync(csv) ? parseCsv(readFileSync(csv, 'utf8')) : []) {
+  for (const r of indices.flatMap((csv) => (existsSync(csv) ? parseCsv(readFileSync(csv, 'utf8')) : []))) {
     if (!(Number(r.tokens) > 0)) continue // el modelo no respondió
     const t = TITULOS.get(r.tarea!)
     const modelo = r.modelo!.split('/').pop()!
@@ -84,7 +89,8 @@ export function pares(raiz: string): { pares: Par[]; carpetas: Map<string, { cod
     const abrible = !SIN_PANTALLA.has(r.tarea!) && usaVite(codigo)
     const pagina = t?.checks.find((c) => c.kind === 'page')
     if (abrible) carpetas.set(ladoId, { codigo, ruta: pagina?.kind === 'page' ? pagina.path : '/' })
-    const par = out.get(id) ?? { id, tarea: r.tarea!, titulo: (t?.title ?? r.tarea!) + rep, pedido: String(resumen.pedido ?? t?.prompt ?? ''), modelo, etapa: r.etapa! }
+    const par = out.get(id) ?? { id, tarea: r.tarea!, titulo: (t?.title ?? r.tarea!) + rep, pedido: String(resumen.pedido ?? t?.prompt ?? ''), modelo, etapa: r.etapa || (r.tarea!.startsWith('r-') ? 'reglas' : '') }
+    const j = resumen.juicio as { cumple: number; total: number; ocultas: { estado: string }[] } | undefined
     par[r.modo === 'puzel' ? 'con' : 'sin'] = {
       id: ladoId,
       paso: r.paso === 'si',
@@ -95,6 +101,7 @@ export function pares(raiz: string): { pares: Par[]; carpetas: Map<string, { cod
       piezas: resumen.piezas?.usadas ?? [],
       encajadas: resumen.piezas?.encajadas?.length ?? 0,
       fallas: r.fallas ?? '',
+      ...(j ? { reglas: { cumple: j.cumple, total: j.total, ocultas: j.ocultas.filter((o) => o.estado === 'cumple').length, deOcultas: j.ocultas.length } } : {}),
       capturas: capturasDe(join(dir, 'capturas'), raiz),
       final: String(resumen.stats?.final ?? '').slice(0, 6000),
       abrible,
@@ -122,7 +129,7 @@ export function pares(raiz: string): { pares: Par[]; carpetas: Map<string, { cod
       if (con) out.set(id, { id, tarea, titulo, pedido: TITULOS.get(tarea)?.prompt ?? '', modelo: 'claude-sonnet', etapa: v, sin: lado(`${id}|base`, `${carpeta}-sin-puzel`, `${pre}-sin-puzel`), con })
     }
   }
-  const orden = new Map(TASKS.map((t, i) => [t.id, i]))
+  const orden = new Map(TODAS.map((t, i) => [t.id, i]))
   return { pares: [...out.values()].sort((a, b) => (orden.get(a.tarea) ?? 99) - (orden.get(b.tarea) ?? 99) || a.modelo.localeCompare(b.modelo) || b.etapa.localeCompare(a.etapa)), carpetas }
 }
 
@@ -135,7 +142,7 @@ export const html = (datos: Par[]) =>
 interface Abierta {
   dir: string
   url: string
-  srv: Server
+  detener: () => void | Promise<void>
   at: number
 }
 
@@ -184,6 +191,32 @@ export function estatico(app: string): Server {
       res.writeHead(400).end()
     }
   })
+}
+
+/** Levanta una app completa para mirarla: su servidor corre encerrado y sin red (ver comprobar/puente.mjs). */
+async function levantar(dir: string): Promise<{ url: string; detener: () => Promise<void> }> {
+  if (!puedeEncerrar()) throw new Error('en este sistema no se puede encerrar la app: no la abro')
+  const serv = await new Servicios().abrir()
+  serv.extra['POST /ia'] = () => ({ texto: 'Respuesta de prueba.', tokens: 20 })
+  serv.extra['POST /convertidor'] = () => ({ estado: 'listo', duracion: 60 })
+  serv.extra['POST /push'] = serv.extra['POST /sms'] = () => ({ ok: true })
+  const app = new App(dir, serv, {})
+  app.aislada = true
+  serv.alPagar = async (_c, crudo, firma) => {
+    await fetch(`${app.url}/api/pagos/aviso`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-firma': firma }, body: crudo, signal: AbortSignal.timeout(10_000) }).catch(() => {})
+    return app.url
+  }
+  const detener = async () => {
+    await app.detener()
+    serv.cerrar()
+  }
+  try {
+    await app.iniciar()
+  } catch (e) {
+    await detener()
+    throw e
+  }
+  return { url: app.url, detener }
 }
 
 const matar = (p: ChildProcess) => {
@@ -244,12 +277,19 @@ export class Apps {
       let r = await this.correr('npm', ['install', '--no-audit', '--no-fund'], dir, 5 * 60_000, true)
       if (!r.ok && /ERESOLVE/.test(r.out)) r = await this.correr('npm', ['install', '--no-audit', '--no-fund', '--legacy-peer-deps'], dir, 5 * 60_000, true)
       if (!r.ok) throw new Error(`no se pudo instalar: ${r.out.slice(-500)}`)
-      r = await this.correr('npx', ['vite', 'build', '--outDir', 'dist'], dir, 4 * 60_000)
+      // una app con servidor se levanta completa, sin red y con correos, pagos e IA de mentira
+      const completa = /servidor|server/.test(String(leerJson(join(dir, 'package.json')).scripts?.start ?? ''))
+      r = completa ? await this.correr('npm', ['run', 'build'], dir, 4 * 60_000) : await this.correr('npx', ['vite', 'build', '--outDir', 'dist'], dir, 4 * 60_000)
       if (!r.ok) throw new Error(`no compila: ${r.out.slice(-500)}`)
+      if (completa) {
+        const { url, detener } = await levantar(dir)
+        this.abiertas.set(id, { dir, url: url + ruta, detener, at: Date.now() })
+        return url + ruta
+      }
       const srv = estatico(dir)
       await new Promise<void>((ok, mal) => srv.once('error', mal).listen(0, '127.0.0.1', ok))
       const url = `http://127.0.0.1:${(srv.address() as AddressInfo).port}${ruta}`
-      this.abiertas.set(id, { dir, url, srv, at: Date.now() })
+      this.abiertas.set(id, { dir, url, detener: () => (srv.close(), srv.closeAllConnections()), at: Date.now() })
       return url
     } catch (e) {
       this.borrar(dir)
@@ -266,9 +306,7 @@ export class Apps {
     const a = this.abiertas.get(id)
     if (!a) return
     this.abiertas.delete(id)
-    a.srv.close()
-    a.srv.closeAllConnections()
-    this.borrar(a.dir)
+    void Promise.resolve(a.detener()).finally(() => this.borrar(a.dir))
   }
 
   cerrarTodo() {

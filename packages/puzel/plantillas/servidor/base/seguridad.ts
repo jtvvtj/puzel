@@ -36,7 +36,7 @@ export const cabeceras: MiddlewareHandler = async (c, next) => {
   h.set('X-Content-Type-Options', 'nosniff')
   h.set('X-Frame-Options', 'DENY')
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-  h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)')
   if (!h.has('Content-Security-Policy')) h.set('Content-Security-Policy', "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
   if (config.url.startsWith('https:')) h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
   if (c.req.path.startsWith('/api/') && !h.has('Cache-Control')) h.set('Cache-Control', 'no-store')

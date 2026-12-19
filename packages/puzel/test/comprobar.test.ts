@@ -11,8 +11,8 @@ beforeAll(() => void (process.env.PUZEL_SIN_ENCIERRO = '1'))
 afterAll(() => void delete process.env.PUZEL_SIN_ENCIERRO)
 
 describe('reglas de calidad', () => {
-  it('son 218, numeradas y con un ejemplo real cada una', () => {
-    expect(reglas().map((r) => r.n)).toEqual(Array.from({ length: 218 }, (_, i) => i + 1))
+  it('son 273, numeradas y con un ejemplo real cada una', () => {
+    expect(reglas().map((r) => r.n)).toEqual(Array.from({ length: 273 }, (_, i) => i + 1))
     expect(reglas().every((r) => r.ejemplos.length && r.ejemplos.every((e) => /^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]{40}\//.test(e.url)))).toBe(true)
   })
   it('elige según el pedido', () => {

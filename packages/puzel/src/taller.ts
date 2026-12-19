@@ -12,7 +12,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { safeTarget } from './add'
-import { ADMIN, App, comando, entornoLimpio, Servicios } from './comprobar/arnes'
+import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { readEstado, updateEstado } from './estado'
 import { fold } from './lexicon'
@@ -32,6 +32,9 @@ export const QUE_HACER: Record<Tipo, { titulo: string; ejemplo: string; frase: s
   ia: { titulo: 'Un asistente que responda solo', ejemplo: 'Contesta con tus documentos y deriva a una persona', frase: 'asistente con IA para atender a la clientela' },
   salud: { titulo: 'Fichas de pacientes', ejemplo: 'Historial, permisos y registro de accesos', frase: 'fichas de pacientes para una clínica' },
   contabilidad: { titulo: 'Llevar las cuentas', ejemplo: 'Asientos, saldos y pagos a proveedores', frase: 'contabilidad con pagos a proveedores, en pesos chilenos' },
+  delivery: { titulo: 'Repartir a domicilio', ejemplo: 'Pedidos, mapa en vivo, repartidoras y zonas', frase: 'delivery de comida a domicilio con mapa, en Santiago de Chile' },
+  juego: { titulo: 'Un juego entre dos personas', ejemplo: 'Partidas por turnos, ranking y premios', frase: 'juego de batalla naval por turnos entre dos personas' },
+  video: { titulo: 'Publicar videos', ejemplo: 'Subir, ver, subtítulos y privacidad', frase: 'videos: subirlos, verlos y compartirlos' },
   celular: { titulo: 'Una app para el celular', ejemplo: 'Notas con fotos que funcionan sin señal', frase: 'app de celular para tomar notas con fotos, con su servidor y una página web para crear la cuenta' },
 }
 export const ESTILOS = {
@@ -279,6 +282,7 @@ export class Taller {
 
   private lanzar(id: string, pedido: string) {
     const d = this.dir(id)
+    void this.cerrar(id) // nunca la app andando mientras el agente trabaja en su carpeta
     const { agente, modelo } = this.leer(id)
     // la app que se probó puede escribir en su carpeta: la configuración del agente se hace de nuevo cada vez, para que
     // no le agregue permisos ni programas propios
@@ -296,7 +300,7 @@ export class Taller {
       cwd: d,
       detached: true,
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...process.env, PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny' } }) },
+      env: { ...entornoAgente(), PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny' } }) },
     })
     this.trabajos.set(id, h)
     const reloj = setTimeout(() => matar(h), 75 * 60_000)
@@ -352,12 +356,18 @@ export class Taller {
   async abrir(id: string) {
     const d = this.dir(id)
     if (this.vistas.has(id)) return this.ver(id)
+    if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Todavía estoy trabajando en esa app. Espera a que termine.')
     if (!existsSync(join(d, 'dist'))) throw new Aviso('Todavía no hay nada que mostrar.')
     if (this.leer(id).tipo === 'pagina') {
       const { puertoLibre } = await import('./comprobar/arnes')
       const puerto = await puertoLibre()
-      const [c, a] = comando(d, ['node', 'node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(puerto), '--strictPort'])
-      const h = spawn(c, a, { cwd: d, detached: true, stdio: 'ignore', env: entornoLimpio() })
+      const ver = ['node', 'node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(puerto), '--strictPort', '--configLoader', 'runner']
+      const puente = puedeEncerrar() ? await abrirPuente(puerto, 0) : null
+      const [c, a] = puente ? comando(d, ['node', '--input-type=module', '-e', puente.programa, String(puerto), '0', ...ver], { red: false }) : comando(d, ver)
+      const datos = safeTarget(d, '.puzel/vista')
+      mkdirSync(datos, { recursive: true })
+      const h = spawn(c, a, { cwd: d, detached: true, stdio: 'ignore', env: entornoLimpio(puente ? { PUZEL_PUENTE: puente.carpeta, PUZEL_DATOS: datos } : {}) })
+      h.on('close', () => puente?.cerrar())
       const url = `http://127.0.0.1:${puerto}`
       this.vistas.set(id, { app: null, proceso: h, serv: null, url })
       h.on('exit', () => this.vistas.delete(id))
@@ -371,12 +381,14 @@ export class Taller {
     const serv = await new Servicios().abrir()
     const datos = safeTarget(d, '.puzel/vista')
     const app = new App(d, serv, {}, { datos } as App)
+    app.aislada = true
     serv.alPagar = async (c, crudo, firma) => {
       await fetch(`${app.url}/api/pagos/aviso`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-firma': firma }, body: crudo, signal: AbortSignal.timeout(10_000) }).catch(() => {})
       return c.estado === 'aprobado' ? app.url : `${app.url}/?pago=rechazado`
     }
     serv.extra['POST /ia'] = () => ({ texto: 'Esta es una respuesta de prueba. Cuando publiques, aquí contestará la IA de verdad.', tokens: 20 })
     serv.extra['POST /push'] = serv.extra['POST /sms'] = () => ({ ok: true })
+    serv.extra['POST /convertidor'] = () => ({ estado: 'listo', duracion: 60 })
     serv.extra['POST /transferencias'] = () => ({ estado: 'pagada' })
     this.vistas.set(id, { app, proceso: null, serv, url: '' })
     try {
@@ -437,6 +449,10 @@ export class Taller {
 
 let funciones: Record<string, { apps: [string, string][]; funciones: [string, string][] }> | undefined
 const FUNCIONES = () => (funciones ??= JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', '..', 'data', 'reglas', 'referencias.json'), 'utf8')) as NonNullable<typeof funciones>)
+
+/** Lo que el agente necesita para partir con la cuenta de la persona, y nada más: otras claves de su terminal no pasan. */
+export const entornoAgente = (env: NodeJS.ProcessEnv = process.env): Record<string, string> =>
+  Object.fromEntries(Object.entries(env).filter((x): x is [string, string] => x[1] !== undefined && /^(PATH|HOME|USER|LOGNAME|SHELL|LANG|LC_\w+|TZ|TERM|TMPDIR|XDG_\w+|NVM_DIR|npm_config_cache|https?_proxy|no_proxy|HTTPS?_PROXY|NO_PROXY|OPENCODE_\w+|ANTHROPIC_\w+|CLAUDE_CONFIG_DIR|CLAUDE_CODE_OAUTH_TOKEN)$/.test(x[0])))
 
 function matar(h: ChildProcess) {
   if (!h.pid || h.exitCode !== null) return

@@ -7,9 +7,10 @@
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { createHmac, randomBytes } from 'node:crypto'
-import { constants, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { constants, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
-import { createServer as createTcp, type AddressInfo } from 'node:net'
+import { connect, createServer as createTcp, type AddressInfo, type Socket } from 'node:net'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { safeTarget } from '../add'
@@ -250,11 +251,69 @@ export interface Arranque {
   env?: Record<string, string>
 }
 
+export interface Puente {
+  carpeta: string
+  programa: string
+  cerrar: () => void
+}
+/**
+ * El lado de afuera del puente (ver comprobar/puente.mjs): escucha en el puerto que abre el navegador y reparte cada
+ * conexión a una de las que ofreció la app. Los sockets los crea este lado; la app no puede cambiarlos por enlaces.
+ */
+export async function abrirPuente(puerto: number, servicios: number): Promise<Puente> {
+  const carpeta = mkdtempSync(join(tmpdir(), 'puzel-puente-'))
+  const libres: Socket[] = []
+  const esperan: Socket[] = []
+  const todas = new Set<Socket>()
+  const anota = (s: Socket) => {
+    todas.add(s)
+    s.on('error', () => s.destroy()).on('close', () => todas.delete(s))
+  }
+  const unir = (a: Socket, b: Socket) => {
+    a.pipe(b).pipe(a)
+    a.on('close', () => b.destroy())
+    b.on('close', () => a.destroy())
+  }
+  const repartir = () => {
+    while (libres.length && esperan.length) {
+      const [b, a] = [esperan.shift()!, libres.shift()!]
+      if (b.destroyed) libres.unshift(a)
+      else if (a.destroyed) esperan.unshift(b)
+      else unir(b, a)
+    }
+  }
+  const navegador = createTcp((s) => (anota(s), esperan.push(s), repartir()))
+  const app = createTcp((s) => (anota(s), libres.push(s), repartir()))
+  const serv = createTcp((s) => {
+    const d = connect(servicios, '127.0.0.1')
+    anota(s)
+    anota(d)
+    unir(s, d)
+  })
+  await Promise.all([
+    new Promise<void>((ok, no) => navegador.once('error', no).listen(puerto, '127.0.0.1', ok)),
+    new Promise<void>((ok, no) => app.once('error', no).listen(join(carpeta, 'app.sock'), ok)),
+    ...(servicios ? [new Promise<void>((ok, no) => serv.once('error', no).listen(join(carpeta, 'serv.sock'), ok))] : []),
+  ])
+  return {
+    carpeta,
+    programa: readFileSync(join(RECURSOS, 'puente.mjs'), 'utf8').replace('process.argv.slice(2)', 'process.argv.slice(1)'),
+    cerrar: () => {
+      for (const s of [navegador, app, serv]) s.close()
+      for (const s of todas) s.destroy()
+      rmSync(carpeta, { recursive: true, force: true })
+    },
+  }
+}
+
 /** Una app levantada con su base de datos propia. */
 export class App {
   url = ''
   salida = ''
   private hijo: ChildProcess | null = null
+  /** vista previa: sin red (solo el puente) y sin poder escribir fuera de sus datos */
+  aislada = false
+  private puente: Puente | null = null
   readonly datos: string
   constructor(
     readonly dir: string,
@@ -271,7 +330,9 @@ export class App {
   async iniciar(o: Arranque = {}) {
     const puerto = await puertoLibre()
     this.url = `http://127.0.0.1:${puerto}`
-    const [c, a] = comando(this.dir, ['npm', 'start', '--silent'])
+    const puente = this.aislada && puedeEncerrar() ? await abrirPuente(puerto, Number(new URL(this.serv.url).port)) : null
+    this.puente = puente
+    const [c, a] = puente ? comando(this.dir, ['node', '--input-type=module', '-e', puente.programa, String(puerto), new URL(this.serv.url).port, 'npm', 'start', '--silent'], { red: false }) : comando(this.dir, ['npm', 'start', '--silent'])
     this.hijo = spawn(c, a, {
       cwd: this.dir,
       detached: true,
@@ -295,6 +356,7 @@ export class App {
         ADMIN_CLAVE: ADMIN.clave,
         ...(o.adelanto ? { PUZEL_ADELANTO: String(o.adelanto), NODE_OPTIONS: `--import=${join(this.datos, 'reloj.mjs')}` } : {}),
         ...o.env,
+        ...(puente ? { PUZEL_PUENTE: puente.carpeta, PUZEL_DATOS: this.datos } : {}),
       }),
     })
     const junta = (d: unknown) => (this.salida = (this.salida + String(d)).slice(-200_000))
@@ -323,6 +385,8 @@ export class App {
   async detener(senal: NodeJS.Signals = 'SIGTERM') {
     const h = this.hijo
     this.hijo = null
+    this.puente?.cerrar()
+    this.puente = null
     if (!h?.pid || h.exitCode !== null) return
     const ya = new Promise<void>((ok) => h.once('exit', () => ok()))
     const matar = (s: NodeJS.Signals) => {

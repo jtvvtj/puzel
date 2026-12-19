@@ -6,6 +6,7 @@
  * entra, p. ej. para su carrito), `alEntrar(f)`, `anotar(c, accion, detalle)`, `alExportar(f)`, `alBorrarCuenta(f)`.
  */
 import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { type Context, Hono } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { z } from 'zod'
@@ -54,7 +55,9 @@ async function claveCorrecta(clave: string, guardada: string) {
   return timingSafeEqual(await derivar(clave, Buffer.from(sal!, 'base64')), Buffer.from(hash!, 'base64'))
 }
 
-const GALLETA = 'sesion'
+const HTTPS = config.url.startsWith('https:')
+// con https, __Host- impide que otro subdominio ponga o cambie la cookie
+const GALLETA = HTTPS ? '__Host-sesion' : 'sesion'
 const galleta = (c: Context, nombre: string, valor: string, dias: number) => setCookie(c, nombre, valor, { httpOnly: true, sameSite: 'Lax', secure: config.url.startsWith('https:'), path: '/', maxAge: dias * 86_400 })
 const alEntrarF: ((p: Persona, visitante: string) => void)[] = []
 /** Al iniciar sesión: p. ej. pasar el carrito de la visita a la cuenta. */
@@ -145,7 +148,8 @@ function gastarEnlace(token: string, tipo: string): number {
 }
 
 const Email = z.email('Escribe un correo válido.').max(200).transform((x) => x.trim().toLowerCase())
-const COMUNES = new Set(['12345678', '123456789', '1234567890', 'password', 'password1', 'contraseña', 'contrasena', 'qwertyui', 'qwerty123', '11111111', '00000000', 'iloveyou', 'abc12345'])
+// las 3.000 más usadas (danielmiessler/SecLists, licencia MIT): es lo primero que prueba quien quiere entrar
+const COMUNES = new Set(readFileSync(new URL('./claves-comunes.txt', import.meta.url), 'utf8').split('\n').filter(Boolean))
 const Clave = z.string().min(8, 'Usa al menos 8 caracteres.').max(200).refine((x) => !COMUNES.has(x.toLowerCase()), 'Esa clave es muy común: elige otra.')
 
 export const cuentas = new Hono()
@@ -211,7 +215,7 @@ cuentas.post('/codigo', async (c) => {
 cuentas.post('/salir', (c) => {
   const t = getCookie(c, GALLETA)
   if (t) correr('DELETE FROM base_sesiones WHERE token = ?', sha(t))
-  deleteCookie(c, GALLETA, { path: '/' })
+  deleteCookie(c, GALLETA, { path: '/', secure: HTTPS })
   c.header('Clear-Site-Data', '"cache", "storage"')
   return c.json({ ok: true })
 })
@@ -257,7 +261,7 @@ cuentas.delete('/yo', async (c) => {
     correr('DELETE FROM base_intentos WHERE quien LIKE ?', `${s.email}|%`)
     correr('DELETE FROM cuentas WHERE id = ?', s.id)
   })
-  deleteCookie(c, GALLETA, { path: '/' })
+  deleteCookie(c, GALLETA, { path: '/', secure: HTTPS })
   return c.json({ borrada: true })
 })
 
