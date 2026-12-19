@@ -87,7 +87,7 @@ export function slotSplit(request: string): { wanted: { slot: Slot; blueprint: s
   const out = new Map<string, { slot: Slot; blueprint: string | null }>()
   const optional = new Map<string, Slot>()
   for (const b of BLUEPRINTS) {
-    if (!b.triggers.some(asked)) continue
+    if (!b.triggers.some(asked) || (b.id === 'mobile' && esWeb(request))) continue
     for (const s of b.slots) {
       if (s.core || named.has(s.id)) {
         if (!out.has(s.id)) out.set(s.id, { slot: s, blueprint: b.id })
@@ -198,6 +198,15 @@ export function receivesData(p: Pick<Piece, 'props'>): boolean {
     const [name = '', type = ''] = s.split(/:(.*)/s)
     return /^list\(/.test(type) || /^(data|rows|items|columns|series|values|posts|products|tasks|cards|events|stats|metrics|entries|records)$/i.test(name)
   })
+}
+
+/**
+ * «teléfono» o «celular» en el pedido de una página web es un dato de contacto o un tamaño de pantalla, no una app nativa.
+ * Con eso solo, `plan --add` no creaba el proyecto y el agente se quedaba sin nada.
+ */
+export function esWeb(request: string): boolean {
+  const t = fold(request)
+  return /\b(pagina|paginas|sitio|web|landing|portafolio|blog|navegador)\b/.test(t) && !/\b(app movil|aplicacion movil|app nativa|mobile app|expo|react native|ios|iphone|android|app (para|de|en) (el |tu )?(celular|telefono))\b/.test(t)
 }
 
 const QUALITY_SLACK = 12
