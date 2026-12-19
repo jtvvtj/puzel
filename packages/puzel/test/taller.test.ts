@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
 import { pideServidor, tipoDe, TIPOS } from '../src/reglas'
-import { armarPedido, entornoAgente, servirTaller, Taller, traducir, validar } from '../src/taller'
+import { armarPedido, entornoAgente, limiteAgotado, servirTaller, Taller, traducir, validar } from '../src/taller'
 
 const base = { nombre: 'Café «Andino»', descripcion: 'Vendo café y doy cursos', estilo: 'alegre', funciones: ['Favoritos'], agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free' }
 const tmp = mkdtempSync(join(tmpdir(), 'puzel-taller-'))
@@ -88,3 +88,105 @@ echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json
     server.close()
   }
 }, 30_000)
+
+it('distingue el uso agotado de un tropiezo pasajero', () => {
+  const real = 'timestamp=2026-12-19T18:40:23.464Z level=ERROR run=d3d8b43b message="stream error" providerID=opencode modelID=hy4-flash-free small=false agent=puzel mode=primary error.error="AI_APICallError: Free usage limit reached. Free models work in OpenCode"'
+  for (const x of [real, "You've hit your limit · resets 2:20pm", "You've reached your weekly limit", 'Your credit balance is too low', 'insufficient credits']) expect(limiteAgotado(x), x).toBe(true)
+  for (const x of [real.replace('small=false', 'small=true'), 'error.error="AI_APICallError: Rate limit exceeded, retry in 3s"', '429 Too Many Requests', 'Overloaded', 'limit 20 rows', 'File size limit reached']) expect(limiteAgotado(x), x).toBe(false)
+})
+
+// un asistente de mentira que hace lo que diga el archivo `modo` (por si se cuelga, deja anotado su proceso)
+async function conAsistente(nombre: string, f: (x: { t: Taller; d: string; modo: (m: string) => void; hasta: (que: (p: any) => boolean) => Promise<any>; pedido: () => string }) => Promise<void>) {
+  const raiz = join(tmp, nombre)
+  const bin = join(raiz, 'bin')
+  mkdirSync(bin, { recursive: true })
+  const guion = join(bin, 'opencode')
+  const LIMITE = 'level=ERROR message="stream error" small=false error.error="AI_APICallError: Free usage limit reached. Free models work"'
+  const paso = `echo '{"type":"step_finish","part":{"cost":0,"tokens":{"input":1}}}'`
+  const modos: Record<string, string> = {
+    bien: `${paso}; echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json`,
+    base: `echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json; ${paso}; sleep 60`,
+    limite: `${paso}; echo '${LIMITE}' >&2; sleep 60`,
+    limiteBase: `echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json; echo '${LIMITE}' >&2; sleep 60`,
+    mudo: `${paso}; sleep 60`,
+    tropiezo: `echo 'level=ERROR small=false error.error="Rate limit exceeded"' >&2; echo '{"type":"error","error":{"message":"Overloaded"}}'; sleep 0.3; ${paso}`,
+    falla: `echo '{"type":"error","error":{"message":"se cayó"}}'`,
+  }
+  // el encierro no deja ver archivos de afuera: el modo se escribe dentro del programa, y el pedido, en la carpeta de la app
+  const modo = (m: string) => (writeFileSync(guion, `#!/bin/sh\nprintf '%s' "$2" > pedido.txt\n${modos[m]}\n`), chmodSync(guion, 0o755))
+  modo('bien')
+  process.env.PATH = `${bin}:${antes}`
+  const t = new Taller(join(raiz, 'apps'), ['node', 'x', 'mcp'], { avisa: 400, corta: 1500, cada: 100 })
+  const d = join(raiz, 'apps', 'cafe-andino')
+  const hasta = async (que: (p: any) => boolean) => {
+    for (let i = 0; i < 150; i++) {
+      const p = t.ver('cafe-andino')
+      if (que(p)) return p
+      await new Promise((ok) => setTimeout(ok, 50))
+    }
+    throw new Error(`no llegó: ${JSON.stringify(t.ver('cafe-andino'))}`)
+  }
+  try {
+    await f({ t, d, modo, hasta, pedido: () => readFileSync(join(d, 'pedido.txt'), 'utf8') })
+  } finally {
+    await t.cerrarTodo()
+  }
+}
+const quieta = (p: any) => !['trabajando', 'probando'].includes(p.fase)
+
+it('si se acaba el uso, lo detiene enseguida, lo dice y deja seguir con otro asistente', () => conAsistente('limite', async ({ t, d, modo, hasta, pedido }) => {
+  t.crear({ ...base, tipo: 'pagina' })
+  expect(await hasta(quieta)).toMatchObject({ fase: 'lista', hecha: true, aMedias: '' })
+  modo('limite')
+  const t0 = Date.now()
+  t.cambiar('cafe-andino', 'letra más grande')
+  const p = await hasta(quieta)
+  expect(Date.now() - t0).toBeLessThan(6000)
+  // la app sigue usable, pero no se dice que el cambio está hecho
+  expect(p).toMatchObject({ hecha: true, aMedias: 'letra más grande' })
+  expect(p.error).toContain('Se acabó el uso gratis de Muse')
+  // otro asistente: solo de la lista, y lo que diga la carpeta de la app no cuenta
+  expect(() => t.continuar('cafe-andino', { agente: 'opencode', modelo: 'otro/caro' })).toThrow('quién la construye')
+  modo('bien')
+  t.continuar('cafe-andino', { agente: 'opencode', modelo: 'opencode/hy4-flash-free' })
+  expect(await hasta(quieta)).toMatchObject({ fase: 'lista', aMedias: '', error: '', modelo: 'opencode/hy4-flash-free' })
+  expect(pedido()).toContain('letra más grande')
+  writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(d, '.puzel', 'taller.json'), 'utf8')), modelo: 'opencode-go/hy4-flash' }))
+  expect(t.ver('cafe-andino').modelo).toBe('opencode/hy4-flash-free')
+}), 30_000)
+it('si se queda mudo, avisa y después lo detiene', () => conAsistente('mudo', async ({ t, modo, hasta }) => {
+  t.crear({ ...base, tipo: 'pagina' })
+  await hasta(quieta)
+  modo('mudo')
+  t.cambiar('cafe-andino', 'otro color')
+  expect((await hasta((p) => p.lento)).fase).toBe('trabajando')
+  const p = await hasta(quieta)
+  expect(p).toMatchObject({ lento: false, aMedias: 'otro color' })
+  expect(p.error).toContain('dejó de responder')
+}), 30_000)
+it('un tropiezo pasajero no lo detiene; una falla de verdad no se calla', () => conAsistente('tropiezo', async ({ t, modo, hasta }) => {
+  t.crear({ ...base, tipo: 'pagina' })
+  await hasta(quieta)
+  modo('tropiezo')
+  t.cambiar('cafe-andino', 'uno')
+  expect(await hasta(quieta)).toMatchObject({ fase: 'lista', error: '', aMedias: '' })
+  modo('falla')
+  t.cambiar('cafe-andino', 'dos')
+  expect(await hasta(quieta)).toMatchObject({ error: 'se cayó', aMedias: 'dos' })
+}), 30_000)
+it('detener un cambio no bloquea la app; una app nueva a medias no se da por lista', () => conAsistente('detener', async ({ t, modo, hasta, pedido }) => {
+  modo('limiteBase') // alcanzó a dejar la base, que compila
+  t.crear({ ...base, tipo: 'pagina' })
+  expect(await hasta(quieta)).toMatchObject({ fase: 'detenida', hecha: false })
+  modo('bien')
+  t.continuar('cafe-andino')
+  expect(await hasta(quieta)).toMatchObject({ fase: 'lista', hecha: true })
+  modo('mudo')
+  const { tokens } = t.cambiar('cafe-andino', 'primer cambio')
+  await hasta((p) => p.tokens > tokens)
+  expect(t.detener('cafe-andino')).toMatchObject({ fase: 'detenida', hecha: true, aMedias: 'primer cambio' })
+  modo('bien')
+  t.cambiar('cafe-andino', 'segundo cambio')
+  expect(await hasta(quieta)).toMatchObject({ fase: 'lista', aMedias: '' })
+  expect(pedido()).toMatch(/segundo cambio[\s\S]*a medias[\s\S]*primer cambio/)
+}), 30_000)
