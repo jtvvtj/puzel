@@ -7,7 +7,7 @@
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -280,6 +280,9 @@ export class Taller {
   private lanzar(id: string, pedido: string) {
     const d = this.dir(id)
     const { agente, modelo } = this.leer(id)
+    // la app que se probó puede escribir en su carpeta: la configuración del agente se hace de nuevo cada vez, para que
+    // no le agregue permisos ni programas propios
+    for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
     this.guardar(id, { fase: 'trabajando', error: '' })
     const [cmd, args] =
