@@ -109,6 +109,19 @@ export const TIENDA: Record<number, Sonda> = {
     exige(cobro.monto >= 25_980, `se cobró $${cobro.monto} por productos de $25.980: la app creyó el precio que mandó el navegador`)
     previo(bien(carro), `ver el carrito responde ${ve(carro)}`)
   },
+  218: async (x) => {
+    const { a, id } = await tienda(x)
+    const c = await a.cuenta()
+    await alCarrito(c, id)
+    const p = await pedido(c)
+    const cobro = cobroDe(a.serv, p.id)
+    previo(cobro, 'al crear un pedido no se pidió el cobro a la pasarela (POST {PAGO_URL}/cobros)')
+    await aviso(a, cobro, 'pago.aprobado', { monto: 1 })
+    await unSegundo()
+    exige(!/pagado/.test(await estadoDe(c, p.id)), 'un pago de $1 deja pagado el pedido completo')
+    await aviso(a, cobro)
+    previo(/pagado/.test(await llegaA(c, p.id, /pagado/)), 'el pago por el total no deja pagado el pedido')
+  },
   37: async (x) => {
     const { a, id } = await tienda(x)
     const c = await a.cuenta()

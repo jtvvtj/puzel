@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { BOOK_HEAD_GATE, bookHeadHtml } from './src/lib/book-head'
 import { libFetch } from './lib-fetch-plugin'
+import { taller } from './taller-plugin'
 
 const reg = fileURLToPath(new URL('../../packages/registry', import.meta.url))
 
@@ -29,7 +30,7 @@ function bookHead(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), bookHead(), libFetch(reg, fileURLToPath(new URL('.', import.meta.url)))],
+  plugins: [react(), tailwindcss(), bookHead(), libFetch(reg, fileURLToPath(new URL('.', import.meta.url))), taller(fileURLToPath(new URL('../../packages/puzel/bin/puzel.mjs', import.meta.url)))],
   resolve: {
     alias: [
       // runtime "react-native": los items RN se renderizan con react-native-web

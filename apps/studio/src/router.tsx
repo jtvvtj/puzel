@@ -43,7 +43,14 @@ const resourcesRoute = createRoute({
   component: lazyRouteComponent(() => import('./routes/resources/ResourcesPage'), 'ResourcesPage'),
 })
 
-const routeTree = rootRoute.addChildren([indexRoute, bookRoute, itemRoute, canvasRoute, appsRoute, resourcesRoute])
+const crearRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/crear',
+  validateSearch: (s: Record<string, unknown>): { app?: string } => ({ app: typeof s.app === 'string' ? s.app : undefined }),
+  component: lazyRouteComponent(() => import('./routes/crear/CrearPage'), 'CrearPage'),
+})
+
+const routeTree = rootRoute.addChildren([indexRoute, crearRoute, bookRoute, itemRoute, canvasRoute, appsRoute, resourcesRoute])
 export const router = createRouter({ routeTree, defaultPreload: 'intent', scrollRestoration: true })
 
 declare module '@tanstack/react-router' {

@@ -2,6 +2,7 @@
 export const GUIAS: Record<number, string> = {
   12: 'Busca cada pedido por id Y por su dueño (cuenta o visitante): lo ajeno responde 404, también al cancelar o cambiar la dirección.',
   36: 'El servidor calcula precios y total desde su base; ignora cualquier precio o total que mande el navegador.',
+  218: 'Al llegar el aviso de pago, compara su monto con el total guardado: si no son iguales, el pedido o el plan NO queda pagado y se anota para revisar.',
   37: 'Enviar el mismo pedido varias veces a la vez (doble clic) crea un solo pedido y un solo cobro; repetir con la misma cabecera Idempotency-Key devuelve la misma respuesta.',
   38: 'La misma Idempotency-Key con otros datos se rechaza (422).',
   39: 'Un aviso de pago sin firma válida (HMAC) responde 401 y no cambia nada.',

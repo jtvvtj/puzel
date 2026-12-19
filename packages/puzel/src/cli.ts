@@ -214,6 +214,18 @@ async function main() {
       if (flag('json')) return console.log(JSON.stringify(c, null, 2))
       return console.log(`${formatComparacion(c)}\n\nPara verlo en el navegador: ${await escribirComparacion(dir ?? '.', c, !!flag('pantallas'))}`)
     }
+    case 'taller': {
+      // lo lanza el Studio (página «Crear»): la primera línea dice dónde quedó y con qué llave
+      const { servirTaller, Taller } = await import('./taller')
+      const t = new Taller(dir, mcpCommand())
+      const { url, llave } = await servirTaller(t)
+      console.log(JSON.stringify({ url, llave }))
+      const fin = () => void t.cerrarTodo().finally(() => process.exit(0))
+      process.on('SIGTERM', fin).on('SIGINT', fin)
+      // si el Studio se cierra, se cierra su entrada: no queda nada andando solo
+      process.stdin.resume().on('end', fin).on('error', fin)
+      return
+    }
     case 'infra': {
       const target = resolve(positional[0] ?? dir ?? '.')
       const agent = flag('mcp') as 'claude' | 'opencode' | 'codex' | 'true' | undefined

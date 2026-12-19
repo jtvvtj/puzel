@@ -21,6 +21,7 @@ export const FALLAS_TIENDA: Record<number, Cambio[]> = {
     [R, 'monto: p.total, moneda', 'monto: falso ?? p.total, moneda'],
   ],
   // sin llave y sin vaciar el carrito: cada envío repetido es un pedido nuevo
+  218: [[R, "if (a.tipo === 'pago.aprobado' && a.monto !== p.total)", 'if (false)']],
   37: [
     [R, 'return unaVez(c, de, d, async () => {', 'c.req.raw.headers.delete("idempotency-key")\n    return unaVez(c, de, d, async () => {'],
     [R, "correr('DELETE FROM carritos WHERE de = ?', de)\n        return", 'return'],

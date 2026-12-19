@@ -1,6 +1,7 @@
 import type { Cambio } from './fallas-tienda'
 const R = 'rutas.ts'
 export const FALLAS_SUSCRIPCIONES: Record<number, Cambio[]> = {
+  218: [[R, 'a.monto === k.monto', 'true']],
   164: [[R, "SELECT e.*, m.rol FROM empresas e JOIN miembros m ON m.empresa_id = e.id WHERE e.id = ? AND m.cuenta_id = ?', c.req.param('id') ?? '', p.id)", "SELECT e.*, m.rol FROM empresas e JOIN miembros m ON m.empresa_id = e.id WHERE e.id = ? AND ? > 0', c.req.param('id') ?? '', p.id)"]],
   165: [[R, '>= PLANES[e.plan]!.proyectos) throw', '>= 9999) throw']],
   166: [[R, 'm.cuenta_id === p.id || RANGO[m.rol]! >= RANGO[e.rol]!', 'm.cuenta_id === p.id']],

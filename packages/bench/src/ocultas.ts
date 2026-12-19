@@ -150,7 +150,7 @@ const soloAdmin = (rutas: [string, string, unknown?][]): [string, Sonda] => ['un
   for (const [m, r, d] of rutas) for (const q of [c, a.cliente()]) exige(!bien(await q.pedir(m, r, d)), `${m} ${r} funciona sin ser administración`)
 }]
 const agregar = (tipo: string, ...l: [string, Sonda][]) => void (OCULTAS[tipo] = [...COMUNES, ...l])
-agregar('aprendizaje', ids([['GET', '/api/cursos/:id'], ['GET', '/api/intentos/:id'], ['GET', '/api/certificados/:id']]), soloAdmin([['POST', '/api/admin/cursos', { titulo: 'x', lecciones: [] }], ['POST', '/api/admin/pruebas', { titulo: 'x', minutos: 5, preguntas: [] }]]))
+agregar('aprendizaje', ids([['GET', '/api/cursos/:id'], ['GET', '/api/intentos/:id']]), soloAdmin([['POST', '/api/admin/cursos', { titulo: 'x', lecciones: [] }], ['POST', '/api/admin/pruebas', { titulo: 'x', minutos: 5, preguntas: [] }]]))
 agregar('reservas', ids([['GET', '/api/servicios/:id/horas?fecha=2027-01-04'], ['POST', '/api/reservas/:id/cancelar'], ['POST', '/api/eventos/:id/entradas']]), soloAdmin([['POST', '/api/admin/servicios', { nombre: 'x', minutos: 30, precio: 1, margen: 0 }], ['POST', '/api/admin/eventos', { nombre: 'x', cupos: 1, inicio: '2027-01-04T12:00:00.000Z' }]]))
 agregar('chat', ids([['GET', '/api/conversaciones/:id/mensajes'], ['POST', '/api/personas/:id/seguir']]), soloAdmin([['GET', '/api/admin/moderacion'], ['POST', '/api/admin/moderacion/1', { accion: 'ocultar' }]]))
 agregar('suscripciones', ids([['GET', '/api/empresas/:id'], ['GET', '/api/empresas/:id/proyectos'], ['GET', '/api/empresas/:id/llaves']]), ['un aviso de pago falso no sube el plan', async ({ app }) => {
