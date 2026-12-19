@@ -20,7 +20,7 @@ afterAll(async () => {
   await serv.cerrar()
   delete process.env.PUZEL_SIN_ENCIERRO
 })
-const registrar = (clave: string, nombre = 'x') => app.cliente().post('/api/cuentas/registro', { email: 'dueña@x.cl'.replace('ñ', 'n'), clave, nombre })
+const registrar = (clave: string, nombre = 'x', c = app.cliente()) => c.post('/api/cuentas/registro', { email: 'dueña@x.cl'.replace('ñ', 'n'), clave, nombre })
 const entra = async (email: string, clave: string) => (await app.cliente().post('/api/cuentas/entrar', { email, clave })).s
 
 it('quien registra primero un correo ajeno no se queda con la cuenta', async () => {
@@ -31,7 +31,11 @@ it('quien registra primero un correo ajeno no se queda con la cuenta', async () 
   await registrar('La-de-la-duena-77')
   const dos = (await serv.correoPara('duena@x.cl', /token=/, 3000))!
   expect((await app.cliente().post('/api/cuentas/confirmar', { token: tokenDe(uno.texto) })).s).toBe(400)
-  expect((await app.cliente().post('/api/cuentas/confirmar', { token: tokenDe(dos.texto) })).s).toBe(200)
+  // abre el enlace en otro navegador (o es de otra persona): pide la clave
+  const sin = await app.cliente().post('/api/cuentas/confirmar', { token: tokenDe(dos.texto) })
+  expect([sin.s, sin.j.error.codigo]).toEqual([403, 'pide_clave'])
+  expect((await app.cliente().post('/api/cuentas/confirmar', { token: tokenDe(dos.texto), clave: 'La-del-intruso-99' })).s).toBe(403)
+  expect((await app.cliente().post('/api/cuentas/confirmar', { token: tokenDe(dos.texto), clave: 'La-de-la-duena-77' })).s).toBe(200)
   expect(await entra('duena@x.cl', 'La-del-intruso-99')).toBe(401)
   expect(await entra('duena@x.cl', 'La-de-la-duena-77')).toBe(200)
   // ya confirmada, registrarse de nuevo no cambia nada
@@ -61,3 +65,16 @@ it('no se siguen enlaces dejados en la carpeta de la app', async () => {
   await expect(comprobar(otra, 'tienda', [1])).rejects.toThrow('enlace')
   writeFileSync(join(otra, 'x'), '')
 })
+
+it('si el intruso se registra después, la clave de la dueña no activa la cuenta de él', async () => {
+  const email = 'otra@x.cl'
+  const [duena, intruso] = [app.cliente(), app.cliente()]
+  await duena.post('/api/cuentas/registro', { email, clave: 'La-de-la-duena-77', nombre: 'x' })
+  await serv.correoPara(email, /token=/, 3000)
+  serv.correos.length = 0
+  await intruso.post('/api/cuentas/registro', { email, clave: 'La-del-intruso-99', nombre: 'x' })
+  const token = tokenDe((await serv.correoPara(email, /token=/, 3000))!.texto)
+  expect((await duena.post('/api/cuentas/confirmar', { token })).s).toBe(403)
+  expect((await duena.post('/api/cuentas/confirmar', { token, clave: 'La-de-la-duena-77' })).j.error.mensaje).toContain('Olvidé mi clave')
+  expect(await entra(email, 'La-del-intruso-99')).toBe(403)
+}, 30_000)

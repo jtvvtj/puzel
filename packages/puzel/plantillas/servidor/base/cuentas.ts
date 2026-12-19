@@ -140,6 +140,8 @@ function enlace(cuentaId: number, tipo: string, minutos: number) {
   correr('INSERT INTO base_enlaces VALUES (?, ?, ?, ?)', sha(t), cuentaId, tipo, Date.now() + minutos * 60_000)
   return t
 }
+/** Reconoce al navegador que se registró; distinta de lo guardado en la base, para que un respaldo no sirva de nada. */
+const marcaDe = (token: string) => sha(`registro:${token}`)
 /** Un enlace sirve una sola vez y vence. */
 function gastarEnlace(token: string, tipo: string): number {
   const e = uno<{ cuenta_id: number }>('DELETE FROM base_enlaces WHERE token = ? AND tipo = ? AND vence > ? RETURNING cuenta_id', sha(token), tipo, Date.now())
@@ -157,22 +159,35 @@ cuentas.post('/registro', async (c) => {
   usar(`registro:${ip(c)}`, 60, 3600)
   const d = await validar(c, z.strictObject({ email: Email, clave: Clave, nombre: z.string().trim().min(1, 'Escribe tu nombre.').max(100) }))
   const clave = await cifrarClave(d.clave)
+  let marca = randomBytes(32).toString('hex') // igual si el correo ya tenía cuenta: la respuesta no lo delata
   transaccion(() => {
     const ya = uno<{ id: number; confirmada: number }>('SELECT id, confirmada FROM cuentas WHERE email = ?', d.email)
     // la respuesta es la misma exista o no: solo quien tiene el correo se entera
     if (ya?.confirmada) return enviarCorreo(d.email, 'Ya tienes una cuenta', `Alguien intentó crear una cuenta con este correo, pero ya tienes una. Si olvidaste tu clave, recupérala en ${config.url}/recuperar`)
-    // sin confirmar todavía no es de nadie: vale el último registro y el enlace anterior deja de servir. Si no, quien se
-    // registra primero con un correo ajeno se quedaría con la cuenta cuando la persona la confirme
+    // sin confirmar todavía no es de nadie: vale el último registro y el enlace anterior deja de servir
     if (ya) correr('UPDATE cuentas SET nombre = ?, clave = ? WHERE id = ?', d.nombre, clave, ya.id)
     const id = ya?.id ?? correr('INSERT INTO cuentas (email, nombre, clave, creada) VALUES (?, ?, ?, ?)', d.email, d.nombre, clave, Date.now()).id
     if (!ya) contar('cuentas_creadas')
+    const t = enlace(id, 'confirmar', 24 * 60)
+    marca = marcaDe(t)
     // sin el nombre: lo escribe cualquiera, y serviría para mandar mensajes ajenos con tu remitente
-    enviarCorreo(d.email, 'Confirma tu correo', `Confirma tu correo aquí: ${config.url}/confirmar?token=${enlace(id, 'confirmar', 24 * 60)}\n\nSi no creaste esta cuenta, no abras el enlace: otra persona escribió tu correo.`)
+    enviarCorreo(d.email, 'Confirma tu correo', `Confirma tu correo aquí: ${config.url}/confirmar?token=${t}\n\nSi no creaste esta cuenta, no abras el enlace: otra persona escribió tu correo.`)
   })
+  galleta(c, 'registro', marca, 1)
   return c.json({ mensaje: 'Te enviamos un correo para confirmar la cuenta.' }, 201)
 })
 cuentas.post('/confirmar', async (c) => {
-  const { token } = await validar(c, z.strictObject({ token: z.string().max(200) }))
+  const { token, clave } = await validar(c, z.strictObject({ token: z.string().max(200), clave: z.string().max(200).optional() }))
+  // quien abre el enlace puede no ser quien se registró: alguien pudo escribir un correo ajeno con una clave suya. Si no
+  // es el mismo navegador, tiene que saber la clave; así nadie activa sin querer una cuenta que otra persona controla
+  if (getCookie(c, 'registro') !== marcaDe(token)) {
+    const u = uno<{ id: number; clave: string }>("SELECT u.id, u.clave FROM base_enlaces e JOIN cuentas u ON u.id = e.cuenta_id WHERE e.token = ? AND e.tipo = 'confirmar' AND e.vence > ?", sha(token), Date.now())
+    if (u) {
+      if (clave === undefined) throw new ErrorApp(403, 'pide_clave', 'Escribe la clave con que creaste la cuenta.')
+      usar(`confirmar:${u.id}`, 10, 3600)
+      if (!(await claveCorrecta(clave, u.clave))) throw new ErrorApp(403, 'clave_incorrecta', 'Esa no es la clave con que se creó la cuenta. Si el correo es tuyo, usa «Olvidé mi clave» para elegir una.', { clave: 'No es correcta.' })
+    }
+  }
   correr('UPDATE cuentas SET confirmada = 1 WHERE id = ?', gastarEnlace(token, 'confirmar'))
   return c.json({ confirmada: true })
 })

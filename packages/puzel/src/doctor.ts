@@ -1,6 +1,6 @@
 /** `puzel doctor`: revisa que esté todo lo que Puzel necesita y dice cómo arreglar lo que falte. `puzel update`: baja la última versión. */
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, statfsSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statfsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { puedeEncerrar } from './comprobar/arnes'
@@ -17,6 +17,16 @@ const version = (cmd: string) => {
   const r = spawnSync(cmd, ['--version'], { encoding: 'utf8' })
   return r.status === 0 ? r.stdout.trim() : ''
 }
+const abreNavegador = () =>
+  spawnSync(process.execPath, ['--input-type=module', '-e', "import { chromium } from '@playwright/test'; const n = await chromium.launch(); await n.close()"], { cwd: TGH_ROOT, stdio: 'ignore', timeout: 30_000 }).status === 0
+/** Ubuntu 23.10 o más nuevo, fuera de WSL, bloquea los espacios de nombres que usa el encierro. */
+const bloqueaUbuntu = () => {
+  try {
+    return readFileSync('/proc/sys/kernel/apparmor_restrict_unprivileged_userns', 'utf8').trim() === '1'
+  } catch {
+    return false
+  }
+}
 export function revisar(): Revision[] {
   const node = Number(process.versions.node.split('.')[0])
   const agentes = detectAgents()
@@ -24,6 +34,8 @@ export function revisar(): Revision[] {
   const git = version('git')
   const nav = process.env.PLAYWRIGHT_BROWSERS_PATH ?? join(homedir(), process.platform === 'darwin' ? 'Library/Caches' : '.cache', 'ms-playwright')
   const chromium = existsSync(nav) && readdirSync(nav).some((x) => x.startsWith('chromium'))
+  // bajado no es lo mismo que funcionando: en un Linux recién instalado le faltan bibliotecas del sistema
+  const abre = chromium && abreNavegador()
   const gb = (() => {
     const s = statfsSync(TGH_ROOT)
     return (s.bavail * s.bsize) / 2 ** 30
@@ -34,8 +46,8 @@ export function revisar(): Revision[] {
     { que: 'git', bien: git ? true : null, detalle: git || 'no está: hace falta para «puzel update»' },
     { que: 'Biblioteca', bien: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH), detalle: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH) ? 'lista' : `falta el índice: en ${TGH_ROOT}, pnpm registry:build && pnpm puzel build-index` },
     { que: 'Asistente', bien: agentes.length > 0, detalle: agentes.map((a) => AGENT_LABEL[a]).join(', ') || 'instala uno; el más simple es OpenCode, con modelos gratis (https://opencode.ai)' },
-    { que: 'Aislamiento', bien: puedeEncerrar() ? true : null, detalle: puedeEncerrar() ? 'el asistente de «Crear» no ve tus otros archivos' : 'este sistema no lo permite: «Crear» no abre al asistente (sirve en Linux y en Windows con WSL)' },
-    { que: 'Navegador de pruebas', bien: chromium ? true : null, detalle: chromium ? 'listo' : `sin él no se prueban las páginas: en ${TGH_ROOT}, pnpm exec playwright install chromium` },
+    { que: 'Aislamiento', bien: puedeEncerrar() ? true : null, detalle: puedeEncerrar() ? 'el asistente de «Crear» no ve tus otros archivos' : bloqueaUbuntu() ? 'tu Ubuntu lo bloquea, y sin él «Crear» no abre al asistente. Para permitirlo: echo kernel.apparmor_restrict_unprivileged_userns=0 | sudo tee /etc/sysctl.d/60-puzel.conf && sudo sysctl --system (quita una protección extra de Ubuntu para todos los programas)' : 'este sistema no lo permite: «Crear» no abre al asistente (sirve en Linux y en Windows con WSL)' },
+    { que: 'Navegador de pruebas', bien: abre ? true : null, detalle: abre ? 'listo' : `sin él no se prueban las páginas: en ${TGH_ROOT}, ${chromium ? 'sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium' : 'pnpm exec playwright install chromium'}` },
     { que: 'Espacio en disco', bien: gb >= 2 ? true : null, detalle: `${gb.toFixed(1)} GB libres` },
   ]
 }

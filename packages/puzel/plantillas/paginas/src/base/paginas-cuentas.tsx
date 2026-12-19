@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { api } from "@/lib/api"
+import { api, ErrorApi } from "@/lib/api"
 import { useSesion } from "./cuentas"
 import { Boton, Enlace, Estado, Formulario, Tarjeta, useDatos } from "./ui"
 
@@ -36,8 +36,17 @@ export const Registro = () => (
 export function Confirmar() {
   const [q] = useSearchParams()
   const [t, setT] = useState("Confirmando tu correo…")
-  useEffect(() => void api("/api/cuentas/confirmar", { datos: { token: q.get("token") ?? "" } }).then(() => setT("Listo: tu correo quedó confirmado."), (e: Error) => setT(e.message)), [q])
-  return <Tarjeta titulo="Confirmar correo"><p role="status" className="mb-6">{t}</p><Enlace to="/entrar">Entrar</Enlace></Tarjeta>
+  const [pide, setPide] = useState(false)
+  const token = q.get("token") ?? ""
+  const listo = () => { setPide(false); setT("Listo: tu correo quedó confirmado.") }
+  useEffect(() => void api("/api/cuentas/confirmar", { datos: { token } }).then(listo, (e: Error) => { setPide(e instanceof ErrorApi && e.codigo === "pide_clave"); setT(e.message) }), [token])
+  return (
+    <Tarjeta titulo="Confirmar correo">
+      <p role="status" className="mb-6">{t}</p>
+      {pide && <div className="mb-6"><Formulario boton="Confirmar" campos={[{ nombre: "clave", etiqueta: "Clave", tipo: "password", completar: "current-password" }]} enviar={async (d) => { await api("/api/cuentas/confirmar", { datos: { ...d, token } }); listo() }} /></div>}
+      {pide ? <Enlace to="/recuperar">Olvidé mi clave</Enlace> : <Enlace to="/entrar">Entrar</Enlace>}
+    </Tarjeta>
+  )
 }
 export const Recuperar = () => <Tarjeta titulo="Recuperar mi clave"><Formulario boton="Enviarme un enlace" campos={[{ nombre: "email", etiqueta: "Correo", tipo: "email", completar: "email" }]} enviar={async (d) => (await api<{ mensaje: string }>("/api/cuentas/recuperar", { datos: d })).mensaje} /></Tarjeta>
 export function NuevaClave() {

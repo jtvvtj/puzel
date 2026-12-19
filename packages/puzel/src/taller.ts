@@ -13,7 +13,7 @@ import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { safeTarget } from './add'
 import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
-import { codigoDe } from './comprobar/codigo'
+import { codigoDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
@@ -215,9 +215,10 @@ export class Taller {
   private elegido(id: string, p: Pick<Proyecto, 'agente' | 'modelo'>): Pick<Proyecto, 'agente' | 'modelo'> {
     const f = join(this.raiz, '.puzel', `${id}.json`)
     if (!existsSync(f)) {
-      if (!Object.hasOwn(MODELOS, p.agente) || !MODELOS[p.agente]!.some((m) => m.id === p.modelo)) throw new Aviso('Esa app no existe.')
+      // app de una versión anterior: lo que dice su carpeta no es de fiar, así que sigue con un modelo gratis
+      const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
       mkdirSync(dirname(f), { recursive: true })
-      writeFileSync(f, JSON.stringify({ agente: p.agente, modelo: p.modelo }))
+      writeFileSync(f, JSON.stringify({ agente: 'opencode', modelo: (gratis.find((m) => m.id === p.modelo) ?? gratis[0]!).id }))
     }
     const { agente, modelo } = JSON.parse(readFileSync(f, 'utf8')) as Proyecto
     return { agente, modelo }
@@ -450,12 +451,14 @@ export class Taller {
   async comparar(id: string): Promise<string> {
     const { comparar, escribirComparacion } = await import('./comparar')
     const d = this.dir(id)
+    sinEnlaces(d)
     return readFileSync(await escribirComparacion(d, await comparar(d, this.leer(id).tipo === 'pagina' ? undefined : `${CONTRATOS[this.leer(id).tipo as keyof typeof CONTRATOS].intro} servidor`), false), 'utf8')
   }
 
   /** Qué falta para publicarla y dónde. Solo informa: crear cuentas, pagar y publicar lo hace la persona. */
   async publicar(id: string) {
     const d = this.dir(id)
+    sinEnlaces(d)
     const { loadInfraData, recommend } = await import('./infra')
     const p = this.ver(id)
     const faltan = p.pendientes.filter((x) => x.falta).length

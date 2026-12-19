@@ -5,13 +5,12 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { safeTarget } from './add'
 import { TGH_ROOT } from './paths'
 import { readEstado, updateEstado, type EstadoRegla } from './estado'
 import { fold } from './lexicon'
 import type { Resultado, Sonda } from './comprobar/arnes'
 import { GUIAS } from './comprobar/guias'
-import { huella } from './comprobar/codigo'
+import { huella, sinEnlaces } from './comprobar/codigo'
 
 export interface Regla {
   n: number
@@ -111,7 +110,7 @@ export async function comprobar(dirIn: string, pedido?: string, solo?: number[])
   const dir = resolve(dirIn)
   if (!existsSync(join(dir, 'package.json'))) throw new Error(`No hay una app en ${dir} (falta package.json).`)
   // se leen desde afuera del encierro: un enlace dejado por el asistente mostraría archivos de la persona
-  for (const f of ['package.json', '.puzel', '.puzel/contrato.json', '.puzel/estado.json', 'app.json', 'movil', 'mobile', 'dist', 'dist/index.html', 'dist/assets', 'Dockerfile']) safeTarget(dir, f)
+  sinEnlaces(dir)
   const texto = pedido ?? readEstado(dir)?.pedidos.join('\n') ?? ''
   const rasgos = rasgosDe(texto)
   const tipo = tipoDe(texto)
