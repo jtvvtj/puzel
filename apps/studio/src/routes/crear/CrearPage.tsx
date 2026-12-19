@@ -28,6 +28,11 @@ interface Resumen {
   costo: number
   error: string
   cambios: string[]
+  agente: string
+  modelo: string
+  hecha: boolean
+  aMedias: string
+  lento: boolean
 }
 interface Detalle extends Resumen {
   carpeta: string
@@ -246,6 +251,8 @@ function Inicio() {
 function MiApp({ id }: { id: string }) {
   const [a, setA] = useState<Detalle | null>(null)
   const [pasos, setPasos] = useState<string[]>([])
+  const [quienes, setQuienes] = useState<Opciones['constructores']>([])
+  const [quien, setQuien] = useState('')
   const [error, setError] = useState('')
   const [haciendo, setHaciendo] = useState('')
   const [texto, setTexto] = useState('')
@@ -255,7 +262,7 @@ function MiApp({ id }: { id: string }) {
   const viva = ocupada || !!a?.vista
   useEffect(() => {
     void ver()
-    pedir<Opciones>('/opciones').then((o) => setPasos(o.pasos), () => {})
+    pedir<Opciones>('/opciones').then((o) => (setPasos(o.pasos), setQuienes(o.constructores)), () => {})
   }, [ver])
   useEffect(() => {
     if (!viva) return
@@ -289,7 +296,24 @@ function MiApp({ id }: { id: string }) {
     }
   }
   if (!a) return error ? <Aviso>{error}</Aviso> : <p className="text-muted-foreground">Un momento…</p>
-  const usable = a.fase === 'lista' || a.fase === 'con_pendientes'
+  const usable = a.fase === 'lista' || a.fase === 'con_pendientes' || (!ocupada && a.hecha)
+  const pendiente = !ocupada && a.hecha && a.aMedias
+  const elegido = quienes.find((q) => q.modelo === (quien || a.modelo))
+  const con = elegido && { agente: elegido.agente, modelo: elegido.modelo }
+  const elegirQuien = (
+    <div className="mt-7">
+      <label htmlFor="quien" className="block font-semibold">
+        ¿Quién lo hace?
+      </label>
+      <select id="quien" className={cn(campo, 'mt-2 sm:max-w-md')} value={elegido?.modelo ?? ''} onChange={(e) => setQuien(e.target.value)}>
+        {quienes.map((q) => (
+          <option key={q.modelo} value={q.modelo}>
+            {q.titulo}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
   const fallan = a.pendientes.filter((p) => p.falta)
   return (
     <>
@@ -298,15 +322,18 @@ function MiApp({ id }: { id: string }) {
       </Link>
       <h1 className="mt-2 font-serif text-4xl leading-tight font-semibold tracking-tight text-balance">{a.nombre}</h1>
       <p className="mt-2 text-xl" role="status">
-        {a.fase === 'lista' && 'Tu app está lista. Ábrela y pruébala.'}
-        {a.fase === 'con_pendientes' && 'Ya se puede abrir, pero le falta un poco.'}
-        {a.fase === 'detenida' && 'Quedó a medias. Puedes seguir cuando quieras.'}
-        {a.fase === 'fallo' && 'Esta vez no resultó. Puedes intentarlo otra vez.'}
+        {pendiente && (a.fase === 'detenida' ? 'Tu app sigue aquí, pero el último cambio quedó a medias.' : 'Tu app funciona, pero el último cambio no se terminó.')}
+        {!pendiente && a.fase === 'lista' && 'Tu app está lista. Ábrela y pruébala.'}
+        {!pendiente && a.fase === 'con_pendientes' && 'Ya se puede abrir, pero le falta un poco.'}
+        {!pendiente && a.fase === 'detenida' && 'Quedó a medias. Puedes seguir cuando quieras.'}
+        {!pendiente && a.fase === 'fallo' && 'Esta vez no resultó. Puedes intentarlo otra vez.'}
         {ocupada && `${a.ahora || 'Trabajando'}…`}
       </p>
+      {pendiente && <p className="mt-3 border-l-4 pl-4 break-words whitespace-pre-wrap text-muted-foreground">{a.aMedias}</p>}
 
       {ocupada && (
         <>
+          {a.lento && <Aviso>Está tardando más de lo normal. Si sigue sin responder, lo detendré y te avisaré.</Aviso>}
           <ol className="mt-8 space-y-4">
             {pasos.filter((_, i) => a.tipo !== 'pagina' || i !== 1).map((p) => {
               const i = pasos.indexOf(p)
@@ -332,6 +359,7 @@ function MiApp({ id }: { id: string }) {
       {a.error && <Aviso>{a.error}</Aviso>}
       {error && <Aviso>{error}</Aviso>}
 
+      {!ocupada && (a.fase !== 'lista' || pendiente) && quienes.length > 1 && elegirQuien}
       {!ocupada && (
         <div className="mt-7 flex flex-wrap gap-3">
           {usable && !a.vista && (
@@ -339,9 +367,9 @@ function MiApp({ id }: { id: string }) {
               {haciendo === 'abrir' ? 'Abriendo…' : 'Abrir mi app'}
             </Button>
           )}
-          {a.fase !== 'lista' && (
-            <Button variant={usable ? 'outline' : 'primary'} className={grande} disabled={!!haciendo} onClick={() => void hacer('continuar')}>
-              {a.fase === 'fallo' ? 'Intentar otra vez' : a.fase === 'detenida' ? 'Seguir' : 'Arreglar lo que falta'}
+          {(a.fase !== 'lista' || pendiente) && (
+            <Button variant={usable ? 'outline' : 'primary'} className={grande} disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>
+              {pendiente ? 'Terminar el cambio' : a.fase === 'fallo' ? 'Intentar otra vez' : a.fase === 'detenida' ? 'Seguir' : 'Arreglar lo que falta'}
             </Button>
           )}
           {usable && a.tipo !== 'pagina' && (
@@ -409,14 +437,15 @@ function MiApp({ id }: { id: string }) {
             className="mt-12"
             onSubmit={(e) => {
               e.preventDefault()
-              if (texto.trim()) void hacer('cambiar', { texto }).then((ok) => ok && setTexto(''))
+              if (texto.trim()) void hacer('cambiar', { texto, ...con }).then((ok) => ok && setTexto(''))
             }}
           >
             <label htmlFor="cambio" className="text-2xl font-semibold">
-              ¿Qué le cambiarías?
+              {pendiente ? 'O pide otro cambio' : '¿Qué le cambiarías?'}
             </label>
             <textarea id="cambio" className={cn(campo, 'mt-3 min-h-28')} maxLength={2000} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Pon la foto más grande y agrega mi teléfono al final" />
-            <Button type="submit" className={cn(grande, 'mt-3')} disabled={!texto.trim() || !!haciendo}>
+            {a.fase === 'lista' && !pendiente && quienes.length > 1 && elegirQuien}
+            <Button type="submit" className={cn(grande, 'mt-5')} disabled={!texto.trim() || !!haciendo}>
               Hacer el cambio
             </Button>
           </form>

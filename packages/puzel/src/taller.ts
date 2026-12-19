@@ -78,6 +78,12 @@ export interface Proyecto {
   tokens: number
   cambios: string[]
   error: string
+  /** alguna vez compiló: se puede abrir y cambiar aunque el último cambio haya quedado a medias */
+  hecha: boolean
+  /** el cambio pedido que todavía no termina bien */
+  aMedias: string
+  /** el asistente lleva rato sin dar señales */
+  lento: boolean
 }
 export interface NuevaApp {
   tipo: Tipo
@@ -123,8 +129,23 @@ export function armarPedido(n: NuevaApp): string {
   }
   return pedidoDe(n.tipo, `${QUE_HACER[n.tipo].frase}, «${n.nombre}».`).replace(CIERRE, `${suyo}\n${CIERRE}`)
 }
-const pedidoCambio = (texto: string) => `La app de esta carpeta ya existe y funciona. Haz solo este cambio, sin rehacer lo demás:\n${texto}\n\nCuando compile (npm run build), si la app tiene servidor llama puzel_reglas con comprobar: true y corrige lo que falle.`
+const pedidoCambio = (texto: string, antes = '') => `La app de esta carpeta ya existe y funciona. Haz solo este cambio, sin rehacer lo demás:\n${texto}\n\n${antes && `Antes quedó a medias otro cambio, que ya no se pide. Si dejó algo roto o sin terminar, arréglalo o quítalo: ${antes}\n\n`}Cuando compile (npm run build), si la app tiene servidor llama puzel_reglas con comprobar: true y corrige lo que falle.`
 const CONTINUAR = 'La app de esta carpeta quedó a medias. Mira qué falta de lo pedido (puzel_mapa), termínalo, haz que compile (npm run build) y, si tiene servidor, llama puzel_reglas con comprobar: true y corrige hasta que cumpla todas.'
+
+const terminarCambio = (texto: string) => `La app de esta carpeta ya existía y funcionaba, y quedó un cambio a medias. Mira qué alcanzó a hacerse y termina solo este cambio, sin rehacer lo demás:\n${texto}\n\nCuando compile (npm run build), si la app tiene servidor llama puzel_reglas con comprobar: true y corrige lo que falle.`
+
+/**
+ * ¿Se acabó el uso del asistente (gratis, del plan o de la cuenta)? OpenCode lo reintenta sin fin y solo lo anota en sus
+ * registros. Un «espera un momento» (rate limit, 429, sobrecarga) no cuenta: ese se pasa solo. Tampoco el del modelo
+ * chico que le pone título a la conversación (small=true).
+ */
+export const limiteAgotado = (linea: string): boolean =>
+  !/\bsmall=true\b/.test(linea) && /usage limit (has been )?(reached|exceeded)|(hit|reached) your (\w+[ -]){0,2}limit|insufficient (balance|credits?|quota)|out of credits|credit balance is too low|exceeded your current quota/i.test(linea)
+function avisoLimite(agente: AgentName, modelo: string): string {
+  const nombre = MODELOS[agente]?.find((m) => m.id === modelo)?.titulo.split(',')[0] ?? modelo
+  const que = agente === 'claude' ? 'el uso de tu cuenta de Claude' : modelo.endsWith('-free') ? `el uso gratis de ${nombre}` : 'el uso de tu plan OpenCode Go'
+  return `Se acabó ${que} por ahora. Espera unas horas o sigue con otro asistente${modelo.endsWith('-free') ? ' (los gratis suelen compartir el límite)' : ''}. Lo que llevaba hecho quedó guardado.`
+}
 
 /** Un evento del agente (OpenCode o Claude Code) → qué paso es y una frase que entiende cualquiera. */
 export function traducir(linea: string): { paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string } {
@@ -176,7 +197,12 @@ export class Taller {
   private vistas = new Map<string, Vista>()
   private ocupados = new Set<string>()
   readonly raiz: string
-  constructor(raiz = process.env.PUZEL_TALLER ?? join(homedir(), 'Puzel'), private readonly mcp: string[] = []) {
+  constructor(
+    raiz = process.env.PUZEL_TALLER ?? join(homedir(), 'Puzel'),
+    private readonly mcp: string[] = [],
+    /** sin señales del asistente: cuándo se avisa y cuándo se detiene. En 28 apps reales, el silencio más largo fue de 4 minutos */
+    private readonly espera = { avisa: 5 * 60_000, corta: 10 * 60_000, cada: 5000 },
+  ) {
     this.raiz = resolve(raiz)
   }
 
@@ -205,7 +231,11 @@ export class Taller {
     p.id = id
     Object.assign(p, this.elegido(id, p))
     // si el computador se apagó a mitad de camino, no hay nadie trabajando
-    if ((p.fase === 'trabajando' || p.fase === 'probando') && !this.trabajos.has(id) && !this.ocupados.has(id)) p.fase = 'detenida'
+    if ((p.fase === 'trabajando' || p.fase === 'probando') && !this.trabajos.has(id) && !this.ocupados.has(id)) Object.assign(p, { fase: 'detenida', lento: false })
+    // apps de una versión anterior
+    p.hecha ??= existsSync(join(this.dir(id), 'dist'))
+    p.aMedias ??= ''
+    p.lento ??= false
     return p
   }
   /**
@@ -222,6 +252,16 @@ export class Taller {
     }
     const { agente, modelo } = JSON.parse(readFileSync(f, 'utf8')) as Proyecto
     return { agente, modelo }
+  }
+  /** La persona elige otro asistente para seguir. Solo de la lista, y solo desde la página. */
+  private elegir(id: string, x: Record<string, unknown>) {
+    if (x.modelo === undefined) return
+    const agente = x.agente as AgentName
+    const modelo = String(x.modelo)
+    if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso('Elige quién la construye.')
+    if (!detectAgents().includes(agente)) throw new Aviso(`${AGENT_LABEL[agente]} no está instalado.`)
+    this.leer(id)
+    writeFileSync(join(this.raiz, '.puzel', `${id}.json`), JSON.stringify({ agente, modelo }))
   }
   private guardar(id: string, cambio: Partial<Proyecto>): Proyecto {
     const p = { ...this.leer(id), ...cambio }
@@ -269,7 +309,7 @@ export class Taller {
     for (let i = 2; existsSync(join(this.raiz, id)); i++) id = `${slug(n.nombre)}-${i}`
     const d = join(this.raiz, id)
     mkdirSync(join(d, '.puzel'), { recursive: true })
-    const p: Proyecto = { id, nombre: n.nombre, tipo: n.tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '' }
+    const p: Proyecto = { id, nombre: n.nombre, tipo: n.tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false }
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify(p, null, 2))
     mkdirSync(join(this.raiz, '.puzel'), { recursive: true })
     writeFileSync(join(this.raiz, '.puzel', `${id}.json`), JSON.stringify({ agente: n.agente, modelo: n.modelo }))
@@ -278,17 +318,21 @@ export class Taller {
     void this.lanzar(id, pedido)
     return p
   }
-  cambiar(id: string, texto: unknown) {
+  cambiar(id: string, texto: unknown, quien: Record<string, unknown> = {}) {
     const t = limpio(texto, 2000)
     if (!t) throw new Aviso('Cuéntame qué quieres cambiar.')
     this.libre(id)
-    const p = this.guardar(id, { cambios: [...this.leer(id).cambios, t].slice(-50), paso: 2, ahora: 'Leo lo que pediste' })
-    void this.lanzar(id, pedidoCambio(t))
+    this.elegir(id, quien)
+    const antes = this.leer(id)
+    const p = this.guardar(id, { cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste' })
+    void this.lanzar(id, pedidoCambio(t, antes.aMedias))
     return p
   }
-  continuar(id: string) {
+  continuar(id: string, quien: Record<string, unknown> = {}) {
     this.libre(id)
-    void this.lanzar(id, existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR))
+    this.elegir(id, quien)
+    const { aMedias } = this.leer(id)
+    void this.lanzar(id, aMedias ? terminarCambio(aMedias) : existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR))
     return this.leer(id)
   }
   private libre(id: string) {
@@ -300,7 +344,7 @@ export class Taller {
     const h = this.trabajos.get(id)
     this.trabajos.delete(id)
     if (h) matar(h)
-    return this.guardar(id, { fase: 'detenida', ahora: '' })
+    return this.guardar(id, { fase: 'detenida', ahora: '', lento: false })
   }
 
   private async lanzar(id: string, pedido: string) {
@@ -311,11 +355,11 @@ export class Taller {
     // no le agregue permisos ni programas propios
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
-    this.guardar(id, { fase: 'trabajando', error: '' })
+    this.guardar(id, { fase: 'trabajando', error: '', lento: false })
     const args =
       agente === 'claude'
         ? ['-p', pedido, '--agent', 'puzel', '--model', modelo, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--mcp-config', join(d, '.mcp.json'), '--strict-mcp-config', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__puzel']
-        : ['run', pedido, '--format', 'json', '--model', modelo, '--auto', '--agent', 'puzel', '--dir', d]
+        : ['run', pedido, '--format', 'json', '--model', modelo, '--auto', '--agent', 'puzel', '--dir', d, '--print-logs', '--log-level', 'ERROR']
     let e: Encerrado
     this.ocupados.add(id)
     try {
@@ -335,53 +379,82 @@ export class Taller {
       env: { ...e.env, PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny' } }) },
     })
     this.trabajos.set(id, h)
-    const reloj = setTimeout(() => matar(h), 75 * 60_000)
-    let resto = ''
     let cola = ''
     let error = ''
-    h.stdout!.on('data', (x: Buffer) => {
-      resto += String(x)
-      const lineas = resto.split('\n')
-      resto = lineas.pop() ?? ''
+    // por qué lo detuvo Puzel, si lo detuvo
+    let razon = ''
+    const cortar = (por: string) => {
+      razon ||= por
+      matar(h)
+    }
+    const tope = setTimeout(() => cortar('El asistente tardó demasiado y lo detuve. Lo que llevaba hecho quedó guardado.'), 75 * 60_000)
+    // se cuenta de a pasos y no con la hora: si el computador se suspende, ese rato no es silencio
+    let quieto = 0
+    const reloj = setInterval(() => {
       if (this.trabajos.get(id) !== h) return
-      for (const l of lineas) {
-        const t = traducir(l)
-        if (t.error) error = t.error
-        if (!Object.keys(t).length) continue
-        const p = this.leer(id)
-        this.guardar(id, { paso: Math.max(p.paso, t.paso ?? 0), ahora: t.ahora ?? p.ahora, reglas: t.reglas ?? p.reglas, costo: p.costo + (t.costo ?? 0), tokens: p.tokens + (t.tokens ?? 0) })
+      quieto += this.espera.cada
+      if (quieto >= this.espera.corta) cortar('El asistente dejó de responder y lo detuve. Puedes seguir desde donde quedó, o hacerlo con otro asistente.')
+      else if (quieto >= this.espera.avisa && !this.leer(id).lento) this.guardar(id, { lento: true })
+    }, this.espera.cada)
+    const lineas = (f: (l: string) => void) => {
+      let resto = ''
+      return (x: Buffer) => {
+        resto += String(x)
+        const ls = resto.split('\n')
+        resto = (ls.pop() ?? '').slice(-1_000_000)
+        if (this.trabajos.get(id) === h) ls.forEach(f)
       }
-    })
-    h.stderr!.on('data', (x: Buffer) => (cola = (cola + String(x)).slice(-600)))
+    }
+    h.stdout!.on('data', lineas((l) => {
+      const t = traducir(l)
+      if (t.error) error = limiteAgotado(t.error) ? avisoLimite(agente, modelo) : t.error
+      else if (t.tokens) error = '' // siguió trabajando después del tropiezo
+      quieto = 0
+      const p = this.leer(id)
+      if (!Object.keys(t).length && !p.lento) return
+      this.guardar(id, { lento: false, paso: Math.max(p.paso, t.paso ?? 0), ahora: t.ahora ?? p.ahora, reglas: t.reglas ?? p.reglas, costo: p.costo + (t.costo ?? 0), tokens: p.tokens + (t.tokens ?? 0) })
+    }))
+    h.stderr!.on('data', lineas((l) => {
+      if (agente === 'opencode' && /\blevel=ERROR\b/.test(l)) return void (limiteAgotado(l) && cortar(avisoLimite(agente, modelo)))
+      cola = `${cola}${l}\n`.slice(-600)
+    }))
     h.on('error', (x) => (error = x.message))
     h.on('close', (codigo) => {
-      clearTimeout(reloj)
+      clearTimeout(tope)
+      clearInterval(reloj)
       e.limpiar()
       if (this.trabajos.get(id) !== h) return // la detuvo la persona
       this.trabajos.delete(id)
-      if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', error: error || limpio(cola, 300) || `El asistente terminó sin crear nada (código ${codigo}).` })
-      void this.revisar(id)
+      error = razon || error
+      if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', lento: false, error: error || limpio(cola, 300) || `El asistente terminó sin crear nada (código ${codigo}).` })
+      if (!error && codigo !== 0) error = 'El asistente se cerró antes de terminar.'
+      // una app nueva sin terminar también puede compilar: es la base vacía, y no hay que decir que está lista
+      if (error && !this.leer(id).hecha) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error })
+      void this.revisar(id, error)
     })
   }
 
-  /** Al terminar el agente no se le cree: se compila y se prueba aquí. */
-  async revisar(id: string): Promise<Proyecto> {
+  /** Al terminar el agente no se le cree: se compila y se prueba aquí. `fallo`: por qué no terminó el asistente ('' si terminó bien). */
+  async revisar(id: string, fallo?: string): Promise<Proyecto> {
     this.libre(id)
     this.ocupados.add(id)
     const d = this.dir(id)
+    // si el cambio no terminó, la app puede seguir funcionando, pero se dice que el cambio quedó a medias
+    const cierre = { ahora: '', lento: false, ...(fallo === undefined ? {} : { error: fallo, ...(fallo ? {} : { aMedias: '' }) }) }
     try {
-      this.guardar(id, { fase: 'probando', paso: 4, ahora: 'Compruebo el resultado por mi cuenta' })
+      this.guardar(id, { fase: 'probando', lento: false, paso: 4, ahora: 'Compruebo el resultado por mi cuenta' })
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
-      if (b.codigo !== 0) return this.guardar(id, { fase: 'con_pendientes', ahora: '', error: `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
-      if (this.leer(id).tipo === 'pagina') return this.guardar(id, { fase: 'lista', ahora: '' })
+      if (b.codigo !== 0) return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
+      this.guardar(id, { hecha: true })
+      if (this.leer(id).tipo === 'pagina') return this.guardar(id, { ...cierre, fase: 'lista' })
       // lo que escribió el asistente se prueba sin red: solo ve los servicios de mentira
       App.aislar = true
       const r = (await comprobar(d)).resultados
       const cumple = r.filter((x) => x.estado === 'cumple').length
-      return this.guardar(id, { fase: cumple === r.length ? 'lista' : 'con_pendientes', ahora: '', error: '', reglas: { cumple, total: r.length } })
+      return this.guardar(id, { error: '', ...cierre, fase: cumple === r.length ? 'lista' : 'con_pendientes', reglas: { cumple, total: r.length } })
     } catch (e) {
-      return this.guardar(id, { fase: 'con_pendientes', ahora: '', error: limpio(e instanceof Error ? e.message : e, 400) })
+      return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || limpio(e instanceof Error ? e.message : e, 400) })
     } finally {
       this.ocupados.delete(id)
     }
@@ -430,7 +503,7 @@ export class Taller {
       await app.iniciar()
     } catch (e) {
       await this.cerrar(id)
-      throw new Aviso(`La app no abrió: ${limpio(e instanceof Error ? e.message : e, 300)}`)
+      throw new Aviso(this.leer(id).aMedias ? 'La app no abrió, porque quedó un cambio a medias. Termínalo y vuelve a abrirla.' : `La app no abrió: ${limpio(e instanceof Error ? e.message : e, 300)}`)
     }
     this.vistas.get(id)!.url = app.url
     return this.ver(id)
@@ -546,8 +619,11 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (req.method === 'POST' && m?.[2]) {
         const id = m[1]!
         const hacer: Record<string, () => unknown> = {
-          cambiar: async () => t.cambiar(id, (await cuerpo(req)).texto),
-          continuar: () => t.continuar(id),
+          cambiar: async () => {
+            const x = await cuerpo(req)
+            return t.cambiar(id, x.texto, x)
+          },
+          continuar: async () => t.continuar(id, await cuerpo(req)),
           detener: () => t.detener(id),
           revisar: () => t.revisar(id),
           abrir: () => t.abrir(id),
