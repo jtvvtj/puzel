@@ -169,3 +169,11 @@ export async function tablaReglas(pedido: string, estado: Record<number, EstadoR
     .map((r) => `${estado[r.n] ? marca[estado[r.n]!.estado] : sondas[r.n] ? '·' : 'a mano'} ${r.n}. ${r.regla}${r.ejemplos[0] ? ` — ${r.ejemplos[0].repo}: ${r.ejemplos[0].url}` : ''}`)
     .join('\n')
 }
+
+/** Una línea para `puzel mapa`: cuántas reglas cumple según la última comprobación. */
+export function calidadLine(dir: string): string {
+  const r = Object.values(readEstado(resolve(dir))?.reglas ?? {})
+  if (!r.length) return ''
+  const bien = r.filter((x) => x.estado === 'cumple').length
+  return `\nCalidad: cumple ${bien} de ${r.length} reglas comprobadas${bien < r.length ? ' (puzel reglas --comprobar)' : ''}. Al lado de las grandes: puzel comparar`
+}

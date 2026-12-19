@@ -185,19 +185,23 @@ export class Servicios {
   }
 }
 
-/** Puerto para la app, fuera del rango que el sistema reparte solo (así no choca con los servicios simulados). */
-const usados = new Set<number>()
+/**
+ * Puerto para la app, fuera del rango que el sistema reparte solo. Cada proceso usa su propio tramo: varias
+ * comprobaciones en paralelo (en procesos distintos) no eligen el mismo.
+ */
+const TRAMO = 100
+const primero = 10_000 + (process.pid % 220) * TRAMO
+let siguiente = Math.floor(Math.random() * TRAMO)
 export async function puertoLibre(): Promise<number> {
-  for (;;) {
-    const p = 20_000 + Math.floor(Math.random() * 10_000)
-    if (usados.has(p)) continue
-    usados.add(p)
+  for (let i = 0; i < 3 * TRAMO; i++) {
+    const p = primero + (siguiente++ % TRAMO)
     const s = createTcp()
     const libre = await new Promise<boolean>((ok) => s.once('error', () => ok(false)).listen(p, '127.0.0.1', () => ok(true)))
     if (!libre) continue
     await new Promise((ok) => s.close(ok))
     return p
   }
+  throw new NoSePudo('no encontré un puerto libre para levantar la app')
 }
 
 let encierra: boolean | undefined
