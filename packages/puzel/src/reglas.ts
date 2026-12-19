@@ -25,7 +25,7 @@ export const REGLAS_PATH = join(TGH_ROOT, 'data', 'reglas', 'reglas.json')
 export const reglas = (): Regla[] => (cache ??= JSON.parse(readFileSync(REGLAS_PATH, 'utf8')) as Regla[])
 
 /** Tipo de app y rasgos que se reconocen en el pedido. */
-export const TIPOS = ['tienda', 'aprendizaje', 'reservas', 'chat', 'suscripciones', 'contabilidad', 'salud', 'archivos', 'contenido', 'ia', 'celular'] as const
+export const TIPOS = ['tienda', 'aprendizaje', 'reservas', 'chat', 'suscripciones', 'contabilidad', 'salud', 'archivos', 'contenido', 'ia', 'celular', 'delivery', 'juego', 'video'] as const
 const RASGOS: [string, RegExp][] = [
   ['tienda', /\b(tienda|ecommerce|e-commerce|carrito|catalogo de productos|vender productos|shop|store)\b/],
   ['aprendizaje', /\b(aprend\w+|cursos?|lecciones|tarjetas de estudio|flashcards|duolingo|quiz|examenes)\b/],
@@ -38,6 +38,9 @@ const RASGOS: [string, RegExp][] = [
   ['contenido', /\b(blog|noticias|revista|articulos|publicaciones|cms)\b/],
   ['ia', /\b(inteligencia artificial|asistente (de|con) ia|\bia\b|chatbot|gpt|llm)\b/],
   ['celular', /\b(app movil|celular|android|iphone|ios|expo|react native)\b/],
+  ['delivery', /\b(delivery|repartos?|repartidor\w*|a domicilio)\b/],
+  ['juego', /\b(juegos?|videojuegos?|multijugador|batalla naval)\b/],
+  ['video', /\b(videos?|streaming|youtube)\b/],
   ['login', /\b(login|cuentas?|iniciar sesion|registro|registrarse|usuarios|api\/cuentas)\b/],
   ['pagos', /\b(pagos?|pagar|cobr\w+|checkout|pasarela|stripe|webpay|mercado ?pago|suscripcion(es)?)\b/],
   ['correo', /\b(correos?|email|e-mail)\b/],
@@ -176,4 +179,24 @@ export function calidadLine(dir: string): string {
   if (!r.length) return ''
   const bien = r.filter((x) => x.estado === 'cumple').length
   return `\nCalidad: cumple ${bien} de ${r.length} reglas comprobadas${bien < r.length ? ' (puzel reglas --comprobar)' : ''}. Al lado de las grandes: puzel comparar`
+}
+
+interface Owasp {
+  fuente: string
+  url: string
+  requisitos: { id: string; que: string; reglas: number[]; nota?: string }[]
+}
+/** Los 70 requisitos básicos de OWASP con lo que dicen las reglas que los comprueban (`puzel reglas --owasp`). */
+export function tablaOwasp(dir: string): string {
+  const o = JSON.parse(readFileSync(join(TGH_ROOT, 'data', 'reglas', 'owasp.json'), 'utf8')) as Owasp
+  const est = readEstado(resolve(dir))?.reglas ?? {}
+  const cuenta = { cumple: 0, falta: 0, otra: 0 }
+  const lineas = o.requisitos.map((r) => {
+    const e = r.reglas.map((n) => est[n]?.estado).filter((x) => x !== undefined)
+    // falta si alguna falla; cumple solo si todas las que aplican a esta app se probaron bien
+    const v = e.includes('falta') ? 'falta' : e.length && e.every((x) => x === 'cumple') ? 'cumple' : 'otra'
+    cuenta[v]++
+    return `${{ cumple: '✔', falta: '✖', otra: '·' }[v]} ${r.id} ${r.que}${r.reglas.length ? ` (regla${r.reglas.length > 1 ? 's' : ''} ${r.reglas.join(', ')})` : ''}${r.nota && v !== 'cumple' ? ` — ${r.nota}` : ''}`
+  })
+  return `${lineas.join('\n')}\n\nCumple ${cuenta.cumple} de ${o.requisitos.length}; ${cuenta.falta} faltan y ${cuenta.otra} no se han comprobado en esta app.\n${o.fuente}\n${o.url}`
 }

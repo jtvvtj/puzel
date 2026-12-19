@@ -218,3 +218,34 @@ agregar('celular', ['nadie ve las notas de otra persona', async ({ app }) => {
   exige(!bien(r) && r.s !== 500 && r.s !== 0, `con Google caído, comprar responde ${r.s}`)
   exige(!(await c.get('/api/mi-plan')).j?.premium, 'con Google caído se activa premium igual')
 }])
+agregar('delivery', ids([['GET', '/api/pedidos/:id'], ['POST', '/api/pedidos/:id/cancelar']]), soloAdmin([['PUT', '/api/admin/reparto', { local: { lat: -33, lon: -70 }, zona: [[-34, -71], [-34, -69], [-32, -70]], base: 1, porKm: 1 }], ['POST', '/api/admin/personas/1/rol', { rol: 'repartidora' }]]), ['quien compra no hace de repartidora', async ({ app }) => {
+  const a = await app()
+  const c = await a.cuenta()
+  for (const [r, d] of [['/api/turno', { activo: true }], ['/api/ofertas/1/aceptar', {}], ['/api/pedidos/1/recoger', {}], ['/api/posiciones', { posiciones: [] }]] as const) exige(!bien(await c.post(r, d)), `una cuenta normal puede usar ${r}`)
+  exige(!bien(await c.get('/api/ofertas')), 'una cuenta normal ve las ofertas de reparto')
+}])
+agregar('juego', ids([['GET', '/api/partidas/:id'], ['POST', '/api/partidas/:id/rendirse']]), ['una partida completa la gana quien hunde los 3 barcos', async ({ app }) => {
+  const a = await app()
+  const js = [await a.cuenta('uno'), await a.cuenta('dos')] as const
+  for (const c of js) previo(bien(await c.post('/api/partidas/buscar')), 'buscar partida falla')
+  let id = 0
+  for (let i = 0; i < 40 && !id; i++) (await esperar(80), (id = (await js[0].get('/api/partidas/actual')).j?.partida ?? 0))
+  previo(id, 'la partida no se arma')
+  const yo = (await js[0].get('/api/cuentas/yo')).j.id
+  const ve = async (c: Cliente) => (await c.get(`/api/partidas/${id}`)).j
+  const blancos = (await ve(js[1])).misBarcos as [number, number][]
+  let otra = 0
+  for (let i = 0; i < 12; i++) {
+    const p = await ve(js[0])
+    if (p.estado === 'terminada') break
+    const mio = p.turno === yo
+    const [f, k] = mio ? blancos.shift()! : [Math.floor(otra / 5), otra++ % 5]
+    const r = await js[mio ? 0 : 1].post(`/api/partidas/${id}/tirar`, { fila: f, columna: k, version: p.version })
+    previo(bien(r), `jugar en su turno responde ${r.s}`)
+    if (mio) exige(r.j.acierto === true, 'le da a un barco y dice que falló')
+  }
+  const p = await ve(js[0])
+  // la otra persona pudo ganar antes por suerte: igual tiene que terminar con alguien ganador
+  exige(p.estado === 'terminada' && p.ganador, 'se hunden los 3 barcos y la partida no termina')
+}])
+agregar('video', ids([['GET', '/api/videos/:id'], ['GET', '/api/videos/:id/partes'], ['DELETE', '/api/videos/:id'], ['GET', '/api/videos/:id/subtitulos/es']]), soloAdmin([['GET', '/api/admin/denuncias'], ['POST', '/api/admin/videos/1', { accion: 'bloquear' }]]))

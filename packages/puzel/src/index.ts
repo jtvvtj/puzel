@@ -17,7 +17,7 @@ import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan 
 import { APPS_INDEX_PATH, INDEX_PATH, MANIFEST_PATH, REGISTRY_DIR, assertLibrary } from './paths'
 import { plan, slotsFor, wantsRouter, type Plan } from './plan'
 import { comprobar, formatComprobacion, listaReglas, pideServidor, tablaReglas } from './reglas'
-import { GUIA_SERVIDOR, ponerServidor } from './servidor'
+import { apartarPlantilla, GUIA_SERVIDOR, ponerServidor, plantillaSinTocar } from './servidor'
 import { scan } from './scan'
 import { Finder, type FindOptions } from './search'
 import type { PuzelIndex, Runtime } from './types'
@@ -99,9 +99,12 @@ export class Puzel {
    * todo hacía copiar miles de líneas que luego reescribía a mano).
    */
   async planAndAddText(request: string, dir: string, o: FinishOptions = {}) {
+    const servidor = pideServidor(request)
+    // un proyecto recién creado con la plantilla de Vite cuenta como carpeta vacía: la base ya resuelve lo difícil
+    const aparte = servidor && (o.write ?? true) && plantillaSinTocar(resolve(dir))
+    if (aparte) apartarPlantilla(resolve(dir))
     const { pl, bases, fp } = this.planOf(request, dir)
     const picks = pl.slots.filter((s) => s.pick).map((s) => s.pick!.piece)
-    const servidor = pideServidor(request)
     if (!fp || (!picks.length && !servidor)) return formatPlan(request, pl, bases)
     const fresh = !fp.exists || fp.framework === 'none'
     // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
@@ -118,7 +121,7 @@ export class Puzel {
     save()
     if (servidor && (o.write ?? true)) r.written.push(...ponerServidor(resolve(dir)))
     const listo = `${formatPlan(request, pl, [], { base: true })}\n\n${await this.finish(r, resolve(dir), o)}`
-    return servidor ? `${listo}\n\n${GUIA_SERVIDOR()}\n${await listaReglas(request, true)}` : listo
+    return servidor ? `${aparte ? 'Aparté la plantilla de Vite que había (quedó en .puzel/antes) y puse la base de Puzel: trabaja sobre estos archivos.\n\n' : ''}${listo}\n\n${GUIA_SERVIDOR()}\n${await listaReglas(request, true)}` : listo
   }
 
   /** Instala lo que falte y comprueba que compile (escalón 0 de fit: reglas, 0 tokens). */

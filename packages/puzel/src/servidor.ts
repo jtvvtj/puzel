@@ -1,5 +1,5 @@
 /** Base con servidor (plantillas/servidor): cuentas, base de datos, cola, errores y barreras ya resueltos y probados. */
-import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { safeTarget } from './add'
@@ -43,4 +43,23 @@ export function ponerServidor(dir: string): string[] {
   }
   if (!existsSync(join(dir, '.gitignore'))) writeFileSync(safeTarget(dir, '.gitignore'), 'node_modules\ndist\ndatos\n.env\n.puzel/tmp\n')
   return readdirSync(destino, { recursive: true }).map((f) => `servidor/${f}`).filter((f) => f.endsWith('.ts'))
+}
+
+/**
+ * ¿La carpeta es solo una plantilla recién creada (create-vite y parecidas), sin nada escrito encima? Algunos modelos la
+ * crean antes de llamar a Puzel y se quedaban sin la base.
+ */
+export function plantillaSinTocar(dir: string): boolean {
+  const app = ['src/App.tsx', 'src/App.jsx'].map((f) => join(dir, f)).find(existsSync)
+  if (!app || ['servidor', 'server', 'api', 'prisma', 'supabase'].some((d) => existsSync(join(dir, d)))) return false
+  const t = readFileSync(app, 'utf8')
+  const propios = readdirSync(join(dir, 'src'), { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && /\.(tsx?|jsx?)$/.test(e.name) && !/^(main|App|vite-env\.d)\./.test(e.name))
+  return /(vite|react)\.svg|viteLogo|reactLogo/.test(t) && !propios.length
+}
+/** Aparta la plantilla en .puzel/antes (no borra nada) para partir desde la base de Puzel. */
+export function apartarPlantilla(dir: string): void {
+  let antes = safeTarget(dir, '.puzel/antes')
+  for (let i = 2; existsSync(antes); i++) antes = safeTarget(dir, `.puzel/antes-${i}`)
+  mkdirSync(antes, { recursive: true })
+  for (const f of readdirSync(dir)) if (!/^(\.git|\.puzel|\.env.*|\.claude|\.opencode|\.mcp\.json|opencode\.json|puzel\.json|AGENTS\.md|CLAUDE\.md)$/.test(f)) renameSync(join(dir, f), join(antes, f))
 }

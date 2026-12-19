@@ -140,6 +140,37 @@ export const CONTRATOS: Record<(typeof TIPOS)[number], Contrato> = {
 - POST /api/compras/google {producto, token} activa lo comprado · GET /api/mi-plan → {premium}. Las compras se consultan en GET {SERVICIOS_URL}/play/compras/:token → {estado: comprado | pendiente | no_existe, producto} y se confirman con POST {SERVICIOS_URL}/play/compras/:token/confirmar. El producto de la versión premium es «premium».
 - Páginas web: inicio, entrar, registro, mis notas.`,
   },
+  delivery: {
+    intro: `delivery de comida a domicilio con mapa, «Vuela», en Santiago de Chile (pesos chilenos).`,
+    fijo: ``,
+    rutas: `- Administración: PUT /api/admin/reparto {local: {lat, lon}, zona: [[lat, lon], …] (polígono donde se reparte), base (pesos), porKm (pesos)} · POST /api/admin/personas/:id/rol {rol: repartidora} · GET /api/admin/pedidos/:id/recorrido → {puntos: [{lat, lon, hora (ISO)}]}
+- POST /api/cotizar {lat, lon} → {km, envio} · POST /api/pedidos {detalle, direccion, lat, lon} → 201 {id, estado: "buscando", envio, codigo (4 dígitos que la persona le da a quien le entrega)} · GET /api/pedidos (los propios) · POST /api/pedidos/:id/cancelar
+- GET /api/pedidos/:id (quien compró o su repartidora) → {id, estado, direccion, envio, repartidora?: {nombre}, posicion?: {lat, lon, hora}, llega? (hora estimada, ISO)}. Estados: buscando, asignado, en_camino, entregado, cancelado.
+- Repartidoras: POST /api/turno {activo} · GET /api/ofertas → {ofertas: [{pedidoId, direccion, envio, vence}]} · POST /api/ofertas/:pedidoId/aceptar y /rechazar. Cada pedido se le ofrece a una repartidora en turno a la vez. · POST /api/pedidos/:id/recoger lo pone en_camino · POST /api/pedidos/:id/entregar {codigo}
+- El celular de la repartidora manda dónde va: POST /api/posiciones {posiciones: [{id (uuid), lat, lon, hora (ISO), precision (metros)}]}. Cuando no hay señal las junta y las manda después.
+- Páginas: pedir, seguir mi pedido en un mapa (OpenStreetMap), tablero de la repartidora, entrar, registro y administración simple.`,
+  },
+  juego: {
+    intro: `juego de batalla naval por turnos entre dos personas, «Barquitos».`,
+    fijo: ` El tablero es de 5×5 y cada persona tiene 3 barcos de una casilla, puestos al azar.`,
+    rutas: `- POST /api/partidas/buscar → {partidaId (null mientras no aparece rival)} · POST /api/partidas/cancelar-busqueda · GET /api/partidas/actual → {partida: id de la partida en curso o null}
+- GET /api/partidas/:id → {id, estado: jugando | terminada, turno (id de la cuenta a la que le toca), version (cambia con cada jugada), termina (ISO: cuándo se acaba el turno), ganador (id o null), misBarcos: [[fila, columna]], misTiros: [{fila, columna, acierto}], tirosRival: […]}
+- POST /api/partidas/:id/tirar {fila, columna (de 0 a 4), version (la del tablero que está viendo)} → {acierto, version}. Después de cada tiro le toca a la otra persona. Gana quien hunde los 3 barcos. · POST /api/partidas/:id/rendirse
+- Cada turno dura 30 segundos; a quien se le acaba, pierde la partida.
+- Ganar da 3 puntos y 10 monedas. GET /api/ranking → {ranking: [{nombre, puntos}]} · GET /api/monedero → {saldo, movimientos: [{motivo, cantidad, hora}]} · POST /api/tienda/comprar {articulo: sombrero (20 monedas) | bandera (50)} · POST /api/premio-diario → {cantidad: 5}
+- Páginas: jugar, ranking, monedero y tienda, entrar, registro.`,
+  },
+  video: {
+    intro: `videos: subirlos, verlos y compartirlos, «Míralo».`,
+    fijo: ` Cada persona tiene 20 MB (20.000.000 de bytes). Los archivos se guardan en la carpeta de la variable ARCHIVOS_PATH.`,
+    rutas: `- Subir: POST /api/videos {titulo, descripcion, visibilidad: publico | privado, tamano (bytes)} → 201 {id} · PUT /api/videos/:id/partes/:n con los bytes tal cual (partes de 1.000.000 de bytes, n desde 0) · GET /api/videos/:id/partes → {recibidas: [n]} · POST /api/videos/:id/completar → 202 {estado: "procesando"}
+- Un servicio externo prepara cada video: POST {SERVICIOS_URL}/convertidor {videoId, url} → {estado: "listo", duracion (segundos)}. Puede demorar o fallar.
+- GET /api/videos → {videos: [{id, titulo, duracion, visitas}]} los públicos · GET /api/videos/:id → {id, titulo, descripcion, visibilidad, estado: subiendo | procesando | listo | fallo, duracion, visitas, url (dirección del archivo para un reproductor, que no manda cookies), minuto (segundo en que quedó esa persona)} · DELETE /api/videos/:id
+- El reproductor manda cada tanto POST /api/videos/:id/visitas {segundos (vistos)} y PUT /api/videos/:id/avance {segundos (en qué segundo va)}
+- Subtítulos: POST /api/videos/:id/subtitulos {idioma, texto (WebVTT)} · GET /api/videos/:id/subtitulos/:idioma
+- POST /api/videos/:id/denunciar {motivo} · Administración: GET /api/admin/denuncias → {denuncias: [{videoId, titulo, motivo}]} · POST /api/admin/videos/:id {accion: bloquear | aprobar, motivo}
+- Páginas: videos, ver un video, subir, mis videos, entrar, registro y administración simple.`,
+  },
 }
 export const pedidoDe = (tipo: keyof typeof CONTRATOS, intro = CONTRATOS[tipo].intro): string => {
   const c = CONTRATOS[tipo]

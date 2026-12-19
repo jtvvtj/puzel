@@ -85,6 +85,7 @@ function lado(p, k, nombre, captura, oculto) {
   if (!oculto) {
     if (l.tokens) {
       s.append(el('p', { className: 'datos', textContent: [miles(l.tokens) + ' tokens', tiempo(l.segundos), l.lineas + ' líneas escritas', ...(k === 'con' ? [l.piezas.length ? 'usó ' + l.piezas.join(', ') : 'no usó piezas de la biblioteca'] : [])].join(' · ') }))
+      if (l.reglas) s.append(el('p', { className: 'datos', textContent: `Cumple ${l.reglas.cumple} de ${l.reglas.total} reglas · ${l.reglas.ocultas} de ${l.reglas.deOcultas} pruebas no avisadas` }))
       if (!l.paso) s.append(el('p', { className: 'datos mal', textContent: 'No pasó: ' + (l.fallas || 'se cortó') }))
       if (l.fuera) s.append(el('p', { className: 'datos mal', textContent: 'Salió de su carpeta: no cuenta en las comparaciones' }))
     }

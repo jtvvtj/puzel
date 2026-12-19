@@ -99,6 +99,30 @@ describe('scaffold', () => {
     expect(r.usage[0]).toMatch(/props: /)
   })
 
+  it('sobre la plantilla de Vite sin tocar, pone la base igual y no borra nada; si ya hay código propio, no toca nada', async () => {
+    const pz = new Puzel()
+    const pedido = 'Tienda con carrito, cuentas, servidor y base de datos'
+    const o = { installer: () => ({ ok: true, summary: 'ok' }) }
+    const nuevo = () => {
+      const d = mkdtempSync(join(tmpdir(), 'puzel-vite-'))
+      mkdirSync(join(d, 'src'))
+      writeFileSync(join(d, 'package.json'), JSON.stringify({ name: 'x', dependencies: { react: '^19.0.0' }, devDependencies: { vite: '^8.0.0' } }))
+      writeFileSync(join(d, 'src', 'App.tsx'), "import viteLogo from '/vite.svg'\nexport default () => <img src={viteLogo} />")
+      writeFileSync(join(d, '.env'), 'X=1')
+      return d
+    }
+    const d = nuevo()
+    const t = await pz.planAndAddText(pedido, d, o)
+    expect(t).toContain('.puzel/antes')
+    expect(existsSync(join(d, 'servidor', 'base', 'cuentas.ts'))).toBe(true)
+    expect(existsSync(join(d, '.puzel', 'antes', 'src', 'App.tsx'))).toBe(true)
+    expect(readFileSync(join(d, '.env'), 'utf8')).toBe('X=1')
+    const e = nuevo()
+    writeFileSync(join(e, 'src', 'Carrito.tsx'), 'export const Carrito = () => null')
+    await pz.planAndAddText(pedido, e, o)
+    expect(existsSync(join(e, 'src', 'Carrito.tsx'))).toBe(true)
+    expect(existsSync(join(e, 'servidor'))).toBe(false)
+  }, 60_000)
   it('plan con add instala y compila dentro de Puzel, y responde corto', async () => {
     const pz = new Puzel()
     const d = join(tmp(), 'nueva')

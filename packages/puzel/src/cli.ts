@@ -33,7 +33,7 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas', '--pantallas']
+const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas', '--pantallas', '--owasp']
 const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
@@ -207,6 +207,7 @@ async function main() {
       return console.log(pz.analyzeText(target, { typecheck, all: !!flag('all') }))
     }
     case 'reglas':
+      if (flag('owasp')) return console.log((await import('./reglas')).tablaOwasp(dir ?? '.'))
       return console.log(await pz.reglasText(dir ?? '.', { request: positional.join(' ') || undefined, comprobar: !!flag('comprobar'), todas: !!flag('todas'), solo: flag('solo')?.split(',').map(Number) }))
     case 'comparar': {
       const { comparar, escribirComparacion, formatComparacion } = await import('./comparar')

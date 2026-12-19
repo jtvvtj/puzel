@@ -1,0 +1,518 @@
+{
+ "fuente": "OWASP Application Security Verification Standard 5.0.0, nivel 1 (CC BY-SA 4.0). Resumen propio en español.",
+ "url": "https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0",
+ "requisitos": [
+  {
+   "id": "1.2.1",
+   "que": "Escribir los datos según dónde van (HTML, atributos, cabeceras)",
+   "reglas": [
+    20
+   ]
+  },
+  {
+   "id": "1.2.2",
+   "que": "Armar direcciones con datos escapados y solo protocolos seguros",
+   "reglas": [
+    20,
+    26
+   ]
+  },
+  {
+   "id": "1.2.3",
+   "que": "Escapar los datos que entran en JavaScript o JSON",
+   "reglas": [
+    20
+   ]
+  },
+  {
+   "id": "1.2.4",
+   "que": "Consultas a la base con parámetros",
+   "reglas": [
+    19
+   ]
+  },
+  {
+   "id": "1.2.5",
+   "que": "No armar comandos del sistema pegando texto",
+   "reglas": [
+    264
+   ]
+  },
+  {
+   "id": "1.3.1",
+   "que": "Limpiar el HTML de los editores",
+   "reglas": [
+    21
+   ],
+   "nota": "Aplica si la app permite texto con formato."
+  },
+  {
+   "id": "1.3.2",
+   "que": "No ejecutar texto como código",
+   "reglas": [
+    264
+   ]
+  },
+  {
+   "id": "1.5.1",
+   "que": "Leer XML sin entidades externas",
+   "reglas": [
+    264
+   ]
+  },
+  {
+   "id": "2.1.1",
+   "que": "Tener escritas las reglas de validación",
+   "reglas": [
+    273
+   ]
+  },
+  {
+   "id": "2.2.1",
+   "que": "Validar contra lo que se espera",
+   "reglas": [
+    18
+   ]
+  },
+  {
+   "id": "2.2.2",
+   "que": "Validar en el servidor",
+   "reglas": [
+    18,
+    11
+   ]
+  },
+  {
+   "id": "2.3.1",
+   "que": "Respetar el orden de los pasos",
+   "reglas": [
+    55
+   ]
+  },
+  {
+   "id": "3.2.1",
+   "que": "Que el navegador no lea una respuesta como otra cosa",
+   "reglas": [
+    24,
+    263
+   ]
+  },
+  {
+   "id": "3.2.2",
+   "que": "Mostrar texto como texto",
+   "reglas": [
+    20
+   ]
+  },
+  {
+   "id": "3.3.1",
+   "que": "Cookie con Secure y prefijo __Host-",
+   "reglas": [
+    261
+   ]
+  },
+  {
+   "id": "3.4.1",
+   "que": "Usar siempre https por al menos un año (HSTS)",
+   "reglas": [
+    34
+   ]
+  },
+  {
+   "id": "3.4.2",
+   "que": "No abrir la API a cualquier sitio (CORS)",
+   "reglas": [
+    23
+   ]
+  },
+  {
+   "id": "3.5.1",
+   "que": "Impedir que otro sitio actúe por la persona (CSRF)",
+   "reglas": [
+    22
+   ]
+  },
+  {
+   "id": "3.5.2",
+   "que": "Lo mismo con envíos simples, sin aviso previo del navegador",
+   "reglas": [
+    22
+   ]
+  },
+  {
+   "id": "3.5.3",
+   "que": "Nada cambia con un GET",
+   "reglas": [
+    262
+   ]
+  },
+  {
+   "id": "4.1.1",
+   "que": "Decir el tipo correcto de cada respuesta",
+   "reglas": [
+    263
+   ]
+  },
+  {
+   "id": "4.4.1",
+   "que": "WebSocket siempre cifrado",
+   "reglas": [
+    34
+   ],
+   "nota": "Puzel usa Server-Sent Events; si agregas WebSocket, usa wss."
+  },
+  {
+   "id": "5.2.1",
+   "que": "Tamaño máximo de los archivos",
+   "reglas": [
+    68
+   ]
+  },
+  {
+   "id": "5.2.2",
+   "que": "El contenido del archivo corresponde a su tipo",
+   "reglas": [
+    27
+   ],
+   "nota": "Aplica si la app recibe archivos."
+  },
+  {
+   "id": "5.3.1",
+   "que": "Lo subido nunca se ejecuta",
+   "reglas": [
+    27,
+    28
+   ],
+   "nota": "Aplica si la app recibe archivos."
+  },
+  {
+   "id": "5.3.2",
+   "que": "El servidor decide la ruta del archivo",
+   "reglas": [
+    28
+   ],
+   "nota": "Aplica si la app recibe archivos."
+  },
+  {
+   "id": "6.1.1",
+   "que": "Tener escrito cómo se frenan los ataques a las claves",
+   "reglas": [
+    273
+   ]
+  },
+  {
+   "id": "6.2.1",
+   "que": "Claves de 8 caracteres o más",
+   "reglas": [
+    258
+   ]
+  },
+  {
+   "id": "6.2.2",
+   "que": "Poder cambiar la clave",
+   "reglas": [
+    8
+   ]
+  },
+  {
+   "id": "6.2.3",
+   "que": "Pedir la clave actual para cambiarla",
+   "reglas": [
+    10
+   ]
+  },
+  {
+   "id": "6.2.4",
+   "que": "Rechazar las claves más usadas",
+   "reglas": [
+    259
+   ]
+  },
+  {
+   "id": "6.2.5",
+   "que": "No exigir mayúsculas ni símbolos",
+   "reglas": [
+    258
+   ]
+  },
+  {
+   "id": "6.2.6",
+   "que": "Ocultar la clave al escribirla",
+   "reglas": [
+    260
+   ]
+  },
+  {
+   "id": "6.2.7",
+   "que": "Permitir pegar y usar gestores de claves",
+   "reglas": [
+    260
+   ]
+  },
+  {
+   "id": "6.2.8",
+   "que": "Comparar la clave tal como se escribió",
+   "reglas": [
+    258
+   ]
+  },
+  {
+   "id": "6.3.1",
+   "que": "Frenar a quien prueba claves",
+   "reglas": [
+    4
+   ]
+  },
+  {
+   "id": "6.3.2",
+   "que": "Sin cuentas de fábrica",
+   "reglas": [
+    267
+   ]
+  },
+  {
+   "id": "6.4.1",
+   "que": "Códigos de activación al azar y que vencen",
+   "reglas": [
+    3,
+    9,
+    266
+   ]
+  },
+  {
+   "id": "6.4.2",
+   "que": "Sin preguntas secretas",
+   "reglas": [
+    267
+   ]
+  },
+  {
+   "id": "7.2.1",
+   "que": "La sesión se revisa en el servidor",
+   "reglas": [
+    11,
+    7
+   ]
+  },
+  {
+   "id": "7.2.2",
+   "que": "Sesiones que se crean al entrar, no llaves fijas",
+   "reglas": [
+    6,
+    266
+   ]
+  },
+  {
+   "id": "7.2.3",
+   "que": "Sesiones al azar de 128 bits o más",
+   "reglas": [
+    266
+   ]
+  },
+  {
+   "id": "7.2.4",
+   "que": "Sesión nueva al entrar",
+   "reglas": [
+    6
+   ]
+  },
+  {
+   "id": "7.4.1",
+   "que": "Salir corta la sesión de verdad",
+   "reglas": [
+    7
+   ]
+  },
+  {
+   "id": "7.4.2",
+   "que": "Cortar las sesiones de una cuenta cerrada",
+   "reglas": [
+    8,
+    106
+   ]
+  },
+  {
+   "id": "8.1.1",
+   "que": "Tener escrito quién puede qué",
+   "reglas": [
+    273
+   ]
+  },
+  {
+   "id": "8.2.1",
+   "que": "Funciones solo para quien tiene permiso",
+   "reglas": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "8.2.2",
+   "que": "Datos solo para quien corresponde",
+   "reglas": [
+    12
+   ]
+  },
+  {
+   "id": "8.3.1",
+   "que": "Decidir los permisos en el servidor",
+   "reglas": [
+    11
+   ]
+  },
+  {
+   "id": "9.1.1",
+   "que": "Revisar la firma de los tokens",
+   "reglas": [
+    271
+   ],
+   "nota": "Aplica si la app usa tokens firmados (JWT); la base de Puzel usa sesiones guardadas."
+  },
+  {
+   "id": "9.1.2",
+   "que": "Lista fija de algoritmos de firma",
+   "reglas": [
+    271
+   ],
+   "nota": "Aplica si la app usa tokens firmados (JWT); la base de Puzel usa sesiones guardadas."
+  },
+  {
+   "id": "9.1.3",
+   "que": "No creer en la llave que trae el token",
+   "reglas": [
+    271
+   ],
+   "nota": "Aplica si la app usa tokens firmados (JWT); la base de Puzel usa sesiones guardadas."
+  },
+  {
+   "id": "9.2.1",
+   "que": "Rechazar tokens vencidos",
+   "reglas": [
+    271
+   ],
+   "nota": "Aplica si la app usa tokens firmados (JWT); la base de Puzel usa sesiones guardadas."
+  },
+  {
+   "id": "10.4.1",
+   "que": "Servidor de permisos: dirección de vuelta exacta",
+   "reglas": [
+    272
+   ],
+   "nota": "Aplica si otras apps entran con las cuentas de esta."
+  },
+  {
+   "id": "10.4.2",
+   "que": "Servidor de permisos: código de un solo uso",
+   "reglas": [
+    272
+   ],
+   "nota": "Aplica si otras apps entran con las cuentas de esta."
+  },
+  {
+   "id": "10.4.3",
+   "que": "Servidor de permisos: código que vence pronto",
+   "reglas": [
+    272
+   ],
+   "nota": "Aplica si otras apps entran con las cuentas de esta."
+  },
+  {
+   "id": "10.4.4",
+   "que": "Servidor de permisos: sin formas antiguas",
+   "reglas": [
+    272
+   ],
+   "nota": "Aplica si otras apps entran con las cuentas de esta."
+  },
+  {
+   "id": "10.4.5",
+   "que": "Servidor de permisos: proteger la renovación",
+   "reglas": [
+    272
+   ],
+   "nota": "Aplica si otras apps entran con las cuentas de esta."
+  },
+  {
+   "id": "11.3.1",
+   "que": "Sin modos de cifrado débiles",
+   "reglas": [
+    265
+   ]
+  },
+  {
+   "id": "11.3.2",
+   "que": "Solo cifrados aprobados",
+   "reglas": [
+    265
+   ]
+  },
+  {
+   "id": "11.4.1",
+   "que": "Solo resúmenes aprobados (sin MD5)",
+   "reglas": [
+    265
+   ]
+  },
+  {
+   "id": "12.1.1",
+   "que": "TLS 1.2 o 1.3",
+   "reglas": [],
+   "nota": "Lo entrega el lugar donde se publica: se revisa al publicar."
+  },
+  {
+   "id": "12.2.1",
+   "que": "Todo por conexión cifrada",
+   "reglas": [
+    34
+   ]
+  },
+  {
+   "id": "12.2.2",
+   "que": "Certificado reconocido",
+   "reglas": [],
+   "nota": "Lo entrega el lugar donde se publica: se revisa al publicar."
+  },
+  {
+   "id": "13.4.1",
+   "que": "Que no se vea la carpeta .git",
+   "reglas": [
+    268
+   ]
+  },
+  {
+   "id": "14.2.1",
+   "que": "Nada secreto en la dirección",
+   "reglas": [
+    269
+   ]
+  },
+  {
+   "id": "14.3.1",
+   "que": "Borrar los datos del navegador al salir",
+   "reglas": [
+    270
+   ]
+  },
+  {
+   "id": "15.1.1",
+   "que": "Tener escritos los plazos para actualizar",
+   "reglas": [
+    273
+   ]
+  },
+  {
+   "id": "15.2.1",
+   "que": "Librerías al día",
+   "reglas": [
+    33
+   ]
+  },
+  {
+   "id": "15.3.1",
+   "que": "Devolver solo los campos necesarios",
+   "reglas": [
+    16
+   ]
+  }
+ ]
+}
