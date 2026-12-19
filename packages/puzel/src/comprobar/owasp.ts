@@ -32,6 +32,8 @@ function ninguno(dir: string, re: RegExp, porque: string) {
   }
 }
 
+/** Un secreto hecho con Math.random(). Solo se exceptúan los nombres exactos de la clave que evita repetir un envío. */
+export const AZAR_PREDECIBLE = /\b(?!(?:clave_?cliente|(?:clave|llave)_?(?:de_?)?idempot\w*)\s*[:=])\w*(token|sesion|session|codigo|secreto|clave|llave|code)\w*\s*[:=][^;\n]{0,60}Math\.random\(/i
 export const OWASP: Record<number, Sonda> = {
   258: async ({ app }) => {
     const a = await app()
@@ -134,7 +136,7 @@ export const OWASP: Record<number, Sonda> = {
       vistas.add(larga)
     }
     // la clave que evita repetir un envío (claveCliente, idempotencia) no es un secreto
-    ninguno(dir, /\b(?!\w*(?:cliente|idempot))\w*(token|sesion|session|codigo|secreto|clave|llave|code)\w*\s*[:=][^;\n]{0,60}Math\.random\(/i, 'hace un código o una llave con Math.random(), que se puede predecir: usa crypto.randomBytes o randomInt')
+    ninguno(dir, AZAR_PREDECIBLE, 'hace un código o una llave con Math.random(), que se puede predecir: usa crypto.randomBytes o randomInt')
   },
   267: async ({ app, dir }) => {
     const a = await app({ env: { ADMIN_EMAIL: '', ADMIN_CLAVE: '' } })
