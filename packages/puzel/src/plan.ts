@@ -5,7 +5,7 @@
  */
 import { BLUEPRINTS, FIELD_WORDS, LOOSE_SLOTS, PROP_FIELDS, SLOT_PROP_FIELDS, fold, type Field, type Slot } from './lexicon'
 import type { Finder, Hit } from './search'
-import type { Fingerprint, Piece } from './types'
+import type { Fingerprint, Piece, Runtime } from './types'
 
 export interface PlannedSlot {
   slot: Slot
@@ -203,12 +203,12 @@ export function receivesData(p: Pick<Piece, 'props'>): boolean {
 const QUALITY_SLACK = 12
 const SCORE_SLACK = 14
 
-export function plan(request: string, finder: Finder, project: Fingerprint | null): Plan {
+export function plan(request: string, finder: Finder, project: Fingerprint | null, o: { runtime?: Runtime } = {}): Plan {
   const { wanted, optional } = slotSplit(request)
   const existing = new Set((project?.components ?? []).map((c) => fold(c).replace(/[^a-z]/g, '')))
   const alreadyThere: string[] = []
   // web o móvil: una pieza de React Native no sirve en una app web (ni al revés); se decide por el proyecto o el pedido
-  const runtime = project?.runtime ?? (wanted.some((w) => w.blueprint === 'mobile') ? 'react-native' : 'web')
+  const runtime = project?.runtime ?? o.runtime ?? (wanted.some((w) => w.blueprint === 'mobile') ? 'react-native' : 'web')
   const rows: { slot: Slot; blueprint: string | null; hits: Hit[]; needed: Field[]; fit?: SlotFit; full?: number }[] = []
   for (const w of wanted) {
     if (existing.has(w.slot.id.replace(/[^a-z]/g, ''))) {

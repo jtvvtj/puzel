@@ -261,6 +261,18 @@ export function propios(cmd: string, args: string[]): [string, string[]] {
   return spawnSync('unshare', [...u, 'true'], { stdio: 'ignore' }).status === 0 ? ['unshare', [...u, cmd, ...args]] : [cmd, args]
 }
 
+/** ¿El servidor de Puzel arranca y ofrece sus herramientas? Sin esto, una corrida «con Puzel» sería en verdad sin él. */
+export function puzelArranca(bin = PUZEL_BIN): boolean {
+  const pedidos = [
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'bench', version: '1' } } },
+    { jsonrpc: '2.0', method: 'notifications/initialized' },
+    { jsonrpc: '2.0', id: 2, method: 'tools/list' },
+  ]
+  // sh mantiene la entrada abierta un momento: al cerrarse, el servidor termina
+  const r = spawnSync('sh', ['-c', '(cat; sleep 8) | node "$0" mcp', bin], { input: pedidos.map((p) => `${JSON.stringify(p)}\n`).join(''), encoding: 'utf8', timeout: 60_000 })
+  return r.stdout.includes('puzel_plan')
+}
+
 export function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: number, extraEnv: Record<string, string> = {}): Promise<{ out: string; timedOut: boolean }> {
   return new Promise((ok) => {
     const child = spawn(cmd, args, { cwd, env: { ...process.env, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', PWD: cwd, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -369,6 +381,7 @@ async function main() {
   if (csv && has('resume'))
     for (const r of parseCsv(readFileSync(csv, 'utf8')))
       done.add(etapaN ? keyOf(r.tarea!, r.agente!, r.modelo!, r.modo!, r.corrida!, r.etapa) : keyOf(r.tarea!, r.agente!, r.modelo!, r.modo!, Number(r.corrida)))
+  if (modes.includes('puzel') && !puzelArranca()) throw new Error('El servidor de Puzel no arranca en esta copia: las corridas «con Puzel» no valdrían.')
   const minFree = Number(one('min-free-gb') ?? 5)
   mkdirSync(RESULTS, { recursive: true })
   const file = join(RESULTS, `${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`)

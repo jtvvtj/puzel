@@ -123,6 +123,16 @@ describe('scaffold', () => {
     expect(existsSync(join(e, 'src', 'Carrito.tsx'))).toBe(true)
     expect(existsSync(join(e, 'servidor'))).toBe(false)
   }, 60_000)
+  it('todo pedido con servidor parte de la base, aunque nombre el celular', async () => {
+    const { CONTRATOS, pedidoDe } = await import('../src/contratos')
+    const pz = new Puzel()
+    for (const tipo of Object.keys(CONTRATOS) as (keyof typeof CONTRATOS)[]) {
+      const d = tmp()
+      const t = await pz.planAndAddText(pedidoDe(tipo), d, { installer: () => ({ ok: true, summary: 'ok' }) })
+      expect([tipo, existsSync(join(d, 'servidor', 'base', 'cuentas.ts'))]).toEqual([tipo, true])
+      expect([tipo, /rn-|react-native/.test(t)]).toEqual([tipo, false])
+    }
+  }, 120_000)
   it('plan con add instala y compila dentro de Puzel, y responde corto', async () => {
     const pz = new Puzel()
     const d = join(tmp(), 'nueva')

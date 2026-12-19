@@ -153,7 +153,8 @@ export function formatComprobacion(c: Comprobacion, antes: Record<number, Estado
   // primero lo que antes cumplía y se rompió, luego las fallas, al final lo que no se pudo comprobar
   const peso = (r: Resultado) => (antes[r.regla]?.cumplio ? 0 : r.estado === 'falta' ? 1 : 2)
   resto.sort((a, b) => peso(a) - peso(b) || a.regla - b.regla)
-  const ver = o.todas ? resto : resto.slice(0, LOTE)
+  // si falta mucho, de a 8: de a 4 serían decenas de vueltas, y cada una relee toda la conversación
+  const ver = o.todas ? resto : resto.slice(0, resto.length > 12 ? LOTE * 2 : LOTE)
   for (const r of ver) {
     const g = por.get(r.regla)!
     out.push(`✖ ${r.regla}. ${g.regla}${antes[r.regla]?.cumplio ? ' (antes cumplía: se rompió)' : ''}\n  Pasó: ${r.detalle}\n  Debe: ${GUIAS[r.regla] ?? g.prueba}`)

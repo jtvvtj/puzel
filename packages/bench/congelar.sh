@@ -9,6 +9,7 @@
 # /dev/shm es compartido: las copias van en una carpeta privada del usuario (0700, verificada: no es un enlace y es
 # suya), y una copia existente solo se reutiliza si git la reconoce como worktree de este repo.
 set -euo pipefail
+for d in ~/.nvm/versions/node/v24*/bin; do PATH="$d:$PATH"; done; export PATH
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 BASE="/dev/shm/tgh-etapas-$(id -u)"
 if [[ -L "$BASE" ]] || { [[ -e "$BASE" ]] && [[ ! -O "$BASE" ]]; }; then
@@ -46,4 +47,6 @@ done < <(find "$REPO" -maxdepth 3 -name node_modules -type d -not -path '*/node_
 if [[ ! -e "$DEST/packages/puzel/dist/index.json" ]]; then
   (cd "$DEST" && pnpm --filter @tgh/registry build >/dev/null && pnpm --filter @tgh/puzel build-index >/dev/null) || { echo "✖ no pude generar los índices en $DEST" >&2; exit 4; }
 fi
+# una copia sin los índices deja al agente sin Puzel y la corrida «con Puzel» no vale: se comprueba que arranque
+node "$DEST/packages/puzel/bin/puzel.mjs" find "botón" --limit 1 >/dev/null || { echo "✖ Puzel no arranca en $DEST" >&2; exit 5; }
 echo "$DEST"
