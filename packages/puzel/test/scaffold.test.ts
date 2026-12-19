@@ -1,3 +1,4 @@
+import { esWeb } from '../src/plan'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -123,6 +124,10 @@ describe('scaffold', () => {
     expect(existsSync(join(e, 'src', 'Carrito.tsx'))).toBe(true)
     expect(existsSync(join(e, 'servidor'))).toBe(false)
   }, 60_000)
+  it('una página web que nombra el teléfono o el celular sigue siendo web', () => {
+    for (const p of ['Página web de presentación. Si falta un dato (teléfono, precio) no inventarlo', 'Landing para una florería, que se vea bien en el celular', 'Sitio con teléfono y horario']) expect([p, esWeb(p)]).toEqual([p, true])
+    for (const p of ['App para el celular con notas', 'App en Expo con página de inicio', 'App móvil de hábitos', 'App web y app para celular con React Native', 'Notas en el teléfono']) expect([p, esWeb(p)]).toEqual([p, false])
+  })
   it('todo pedido con servidor parte de la base, aunque nombre el celular', async () => {
     const { CONTRATOS, pedidoDe } = await import('../src/contratos')
     const pz = new Puzel()
