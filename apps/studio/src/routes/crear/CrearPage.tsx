@@ -14,6 +14,7 @@ interface Opciones {
   constructores: { agente: string; programa: string; modelo: string; titulo: string }[]
   pasos: string[]
   carpeta: string
+  impedimento: string
 }
 type Fase = 'trabajando' | 'probando' | 'lista' | 'con_pendientes' | 'detenida' | 'fallo'
 interface Resumen {
@@ -210,7 +211,9 @@ function Inicio() {
   return (
     <>
       {h1('¿Quién la construye?')}
-      {op.constructores.length ? (
+      {op.impedimento ? (
+        <Aviso>{op.impedimento}</Aviso>
+      ) : op.constructores.length ? (
         <>
           <p className="mt-3 text-muted-foreground">Un asistente de inteligencia artificial escribe la app en tu computador. Demora entre 5 y 20 minutos.</p>
           <div className="mt-7 grid gap-3" role="radiogroup" aria-label="Quién la construye">
@@ -223,7 +226,7 @@ function Inicio() {
             ))}
           </div>
           <p className="mt-5 text-base text-muted-foreground">
-            Lo que escribiste se envía a ese servicio. El asistente guarda la app en <span className="font-mono text-[0.95em] break-all">{op.carpeta}</span> y puede ejecutar programas en tu computador para construirla. No se publica nada.
+            Lo que escribiste se envía a ese servicio. El asistente guarda la app en <span className="font-mono text-[0.95em] break-all">{op.carpeta}</span> y trabaja aislado: puede usar internet, pero no ve tus otros archivos. No se publica nada.
           </p>
           {botones(!!quien, crear, enviando ? 'Empezando…' : `Crear ${d.nombre.trim()}`)}
         </>

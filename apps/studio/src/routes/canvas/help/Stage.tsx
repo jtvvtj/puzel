@@ -768,7 +768,7 @@ function Backdrop() {
 }
 
 function Intro() {
-  const title = 'El canvas de tgh'
+  const title = 'El canvas de Puzel'
   return (
     <motion.div className="absolute inset-0 z-[70] overflow-hidden text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.06, filter: 'blur(12px)' }} transition={{ duration: 0.6 }}>
       <Backdrop />

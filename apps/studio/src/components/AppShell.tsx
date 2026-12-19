@@ -85,7 +85,7 @@ export function AppShell() {
       <header className="relative z-40 flex h-14 shrink-0 items-center gap-1 border-b bg-background/85 px-3 backdrop-blur-md sm:gap-2 sm:px-4">
         <Link to="/book" className="mr-1 flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:mr-3" aria-label="tgh — inicio">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-6" />
-          <span className="font-serif text-[17px] font-semibold tracking-tight">tgh</span>
+          <span className="font-serif text-[17px] font-semibold tracking-tight">Puzel</span>
         </Link>
         <nav aria-label="Secciones" className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
           {NAV.map(({ to, label, icon: Icon }) => (

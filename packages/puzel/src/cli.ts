@@ -15,6 +15,7 @@
  *   puzel credits [--dir d] [--print]   regenera CREDITS.md (o lo muestra)
  *   puzel [open] [claude|opencode|codex] [--dir d] [--model m]   abre tu agente ya conectado a Puzel
  *   puzel fit [--dir d] [--agent a] [--level 0|1|2]               deja compilando las piezas (reglas → modelo barato → fuerte)
+ *   puzel crear | doctor | update       la página «Crear» · revisar la instalación · bajar la última versión
  *   puzel studio                        levanta el Studio local de tgh (pnpm dev en la raíz del repo)
  *   puzel ide [carpeta]                 abre el IDE Puzel (fork de VS Code, ver apps/ide)
  *   puzel mcp [--http puerto --root carpeta [--allow-host host-del-túnel]]
@@ -37,6 +38,10 @@ const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no
 const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
+
+  puzel crear                          crea una app completa respondiendo preguntas (en el navegador)
+  puzel doctor                         revisa que esté todo lo que hace falta
+  puzel update                         baja la última versión
 
   puzel [open] [agente] [--dir d]      abre Claude Code, OpenCode o Codex ya conectado a Puzel
   puzel fit [--dir d] [--level 0|1|2]  deja compilando las piezas: reglas fijas → modelo barato → fuerte
@@ -152,12 +157,20 @@ async function main() {
     return openAgent(undefined, resolve(flag('dir') ?? '.'))
   }
   if (cmd === 'open') return openAgent(positional[0], resolve(flag('dir') ?? '.'))
-  if (cmd === 'studio') {
+  if (cmd === 'doctor' || cmd === 'update') {
+    const { actualizar, formatRevision, revisar } = await import('./doctor')
+    if (cmd === 'update') return console.log(actualizar())
+    const r = revisar()
+    process.exitCode = r.some((x) => x.bien === false) ? 1 : 0
+    return console.log(formatRevision(r))
+  }
+  if (cmd === 'studio' || cmd === 'crear') {
     // el Studio es local: libro, canvas, catálogo y «Descargar librería» corren en tu máquina
     const { spawn } = await import('node:child_process')
     const { TGH_ROOT } = await import('./paths')
-    console.log(`Abriendo el Studio de tgh desde ${TGH_ROOT} (http://localhost:5173)…`)
-    const child = spawn('pnpm', ['dev'], { cwd: TGH_ROOT, stdio: 'inherit', env: { ...process.env, PWD: TGH_ROOT } })
+    const pagina = cmd === 'crear' ? '/crear' : '/'
+    console.log(`Abriendo Puzel en http://localhost:5173${pagina} (la primera vez demora un poco). Ctrl+C para cerrar.`)
+    const child = spawn('pnpm', ['--filter', '@tgh/studio', 'dev', '--open', pagina], { cwd: TGH_ROOT, stdio: 'inherit', env: { ...process.env, PWD: TGH_ROOT } })
     return void (await new Promise((res) => child.on('exit', (code) => res((process.exitCode = code ?? 0)))))
   }
   if (cmd === 'ide') {

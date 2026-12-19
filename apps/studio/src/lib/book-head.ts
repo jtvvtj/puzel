@@ -47,7 +47,7 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
     // la cabecera). Cubre toda la página con la misma cabecera del esqueleto; lo quitan BookPage al montar la grilla
     // o AppShell al salir del libro.
     `<div id="${BOOK_HEAD_ID}" class="fixed inset-0 z-50 flex flex-col overflow-hidden bg-background" aria-hidden="true" hidden>` +
-    `<div class="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4"><img src="${esc(base)}favicon.svg" alt="" class="size-6"><span class="font-serif text-[17px] font-semibold tracking-tight">tgh</span></div>` +
+    `<div class="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4"><img src="${esc(base)}favicon.svg" alt="" class="size-6"><span class="font-serif text-[17px] font-semibold tracking-tight">Puzel</span></div>` +
     `<div class="flex min-h-0 flex-1">` +
     // barra lateral de filtros (desktop): el script la quita si el usuario la tiene oculta
     `<div data-head-sidebar class="hidden w-64 shrink-0 border-r bg-sidebar/60 lg:block"></div>` +

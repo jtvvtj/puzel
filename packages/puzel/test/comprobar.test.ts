@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { correrSondas } from '../src/comprobar/arnes'
+import { correrSonda, correrSondas } from '../src/comprobar/arnes'
 import { PROPIAS, SONDAS } from '../src/comprobar/indice'
 import { aplicables, formatComprobacion, listaReglas, pideServidor, rasgosDe, reglas, tipoDe } from '../src/reglas'
 import { AZAR_PREDECIBLE } from '../src/comprobar/owasp'
@@ -59,6 +59,11 @@ describe('comprobaciones generales', () => {
     expect(rs.filter((r) => r.estado !== 'cumple')).toEqual([])
   }, 240_000)
 })
+
+it('la regla 46 también detecta la devolución de un pedido que nadie pagó', async () => {
+  const dir = armar('tienda', [['rutas.ts', "if (!['pagado', 'despachado'].includes(p.estado)) throw conflicto('no_pagado', 'Solo se devuelven pedidos pagados.')", '']])
+  expect(await correrSonda(46, SONDAS.tienda![46]!, dir)).toMatchObject({ estado: 'falta', detalle: 'devuelve dinero de un pedido que nadie pagó' })
+}, 60_000)
 
 describe.each(Object.keys(FALLAS))('comprobaciones de %s', (tipo) => {
   it('la app de referencia cumple todas', async () => {

@@ -12,7 +12,7 @@ export const GUIAS: Record<number, string> = {
   43: 'Montos siempre enteros; redondea los descuentos hacia abajo; rechaza precios con decimales.',
   44: 'El pedido guarda nombre y precio de cada producto en ese momento; si el producto cambia, el pedido no.',
   45: 'Si llega un pago aprobado de un pedido ya cancelado o vencido, se devuelve completo y una sola vez (POST {PAGO_URL}/reembolsos {cobroId, monto}) y no queda pagado.',
-  46: 'La suma de devoluciones nunca pasa lo pagado, ni con dos a la vez; rechaza montos de 0 o negativos.',
+  46: 'La suma de devoluciones nunca pasa lo pagado, ni con dos a la vez; rechaza montos de 0 o negativos, y cualquier devolución de un pedido que no esté pagado.',
   47: 'Una tarea cada minuto revisa los pedidos pendientes de más de 5 minutos: pregunta GET {PAGO_URL}/cobros/:id y, si está «aprobado», lo marca pagado (el aviso pudo perderse).',
   48: 'Con el aviso pago.contracargo el pedido pasa a «en_disputa» y ya no se puede despachar.',
   49: 'Nunca pidas ni guardes datos de tarjeta. El pedido entrega «url» (la del cobro) para pagar en la pasarela.',

@@ -1,5 +1,5 @@
 /**
- * Dónde vive la biblioteca. Puzel lee el registry local de tgh (repo privado: no se redistribuye).
+ * Dónde vive la biblioteca. Puzel lee el registry local de este mismo repo.
  * `PUZEL_TGH_ROOT` permite apuntar a otra copia.
  */
 import { existsSync } from 'node:fs'
