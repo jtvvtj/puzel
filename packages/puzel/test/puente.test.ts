@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { App, puedeEncerrar, Servicios } from '../src/comprobar/arnes'
+import { App, puedeEncerrar, Servicios, VETADOS } from '../src/comprobar/arnes'
 
 it.skipIf(!puedeEncerrar())('la vista previa llega al navegador y a los servicios, y a nada más', async () => {
   const d = mkdtempSync(join(tmpdir(), 'puzel-puente-test-'))
@@ -46,3 +46,6 @@ createServer(async (q, r) => {
     studio.close()
   }
 }, 40_000)
+it('ningún puerto que fetch se niega a abrir se usa para probar', async () => {
+  for (const p of VETADOS) await expect(fetch(`http://127.0.0.1:${p}`).catch((e) => e.cause?.message)).resolves.toBe('bad port')
+})

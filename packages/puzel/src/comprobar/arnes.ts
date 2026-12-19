@@ -208,9 +208,12 @@ export class Servicios {
 const TRAMO = 100
 const primero = 10_000 + (process.pid % 220) * TRAMO
 let siguiente = Math.floor(Math.random() * TRAMO)
+/** Puertos que fetch y los navegadores se niegan a abrir («bad port»): la app andaría y parecería que no. */
+export const VETADOS = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080])
 export async function puertoLibre(): Promise<number> {
   for (let i = 0; i < 3 * TRAMO; i++) {
     const p = primero + (siguiente++ % TRAMO)
+    if (VETADOS.has(p)) continue
     const s = createTcp()
     const libre = await new Promise<boolean>((ok) => s.once('error', () => ok(false)).listen(p, '127.0.0.1', () => ok(true)))
     if (!libre) continue
