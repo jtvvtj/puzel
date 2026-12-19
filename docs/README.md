@@ -9,4 +9,4 @@
 | [canvas-export.md](canvas-export.md) | Canvas `/canvas` (Puck), primitivas, export a proyecto Vite o Expo |
 
 Otros archivos relevantes en la raíz: [`README.md`](../README.md), [`CLAUDE.md`](../CLAUDE.md) (convenciones obligatorias del registry),
-[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) (generado) y [`CHECKPOINT.md`](../CHECKPOINT.md) (estado y pendientes).
+[`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) (generado).
