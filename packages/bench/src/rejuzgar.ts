@@ -21,8 +21,11 @@ for (const f of lista) {
   const dir = mkdtempSync(join(tmpdir(), 'tgh-rejuzgar-'))
   try {
     cpSync(join(reg, 'codigo'), dir, { recursive: true })
-    // instalar necesita red y va sin scripts ajenos; compilar, encerrado
-    const i = spawnSync('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error', '--ignore-scripts'], { cwd: dir, encoding: 'utf8', timeout: 600_000 })
+    // el código lo escribió un modelo: su .npmrc podría ejecutar programas o leer claves. Se quita, y se instala
+    // encerrado (con red), sin scripts y con el entorno limpio; compilar va además sin red
+    rmSync(join(dir, '.npmrc'), { force: true })
+    const [ci, ai] = comando(dir, ['npm', 'install', '--no-audit', '--no-fund', '--loglevel=error', '--ignore-scripts', '--registry=https://registry.npmjs.org/'], { red: true })
+    const i = spawnSync(ci, ai, { cwd: dir, encoding: 'utf8', timeout: 600_000, env: entornoLimpio() })
     const [c, a] = comando(dir, ['npm', 'run', 'build', '--silent'], { red: false })
     const b = spawnSync(c, a, { cwd: dir, encoding: 'utf8', timeout: 400_000, env: entornoLimpio() })
     const j = await juzgar(dir, task, join(reg, 'capturas'))
