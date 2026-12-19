@@ -4,6 +4,7 @@
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii] [--web [--port p]]   el puzzle: piezas, huecos y cambios (--web: en el navegador)
  *   puzel analizar [--dir d] [--compilar] [--all] [--json]   qué piezas tiene un proyecto, huecos, problemas y qué le falta
  *   puzel reglas ["<pedido>"] [--dir d] [--comprobar] [--todas] [--solo 37,40]   reglas de calidad que le tocan a la app y cuáles cumple de verdad
+ *   puzel comparar ["<pedido>"] [--dir d] [--pantallas] [--json]   tu app al lado de las grandes: funciones, reglas y capturas
  *   puzel infra [--dir d] [--mcp agente [--write]] [--guia [--opcion n]] [--json]   dónde publicar la app, con precio, MCP y guías para lo que no tiene MCP
  *   puzel scan [dir]
  *   puzel plan "<pedido>" [--dir d] [--add [--no-install]]   con --add en carpeta vacía crea la base (las piezas van con add)
@@ -32,7 +33,7 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas']
+const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas', '--pantallas']
 const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
 const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
@@ -50,6 +51,8 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
                                        --check: compila también · --json · --ascii (sin símbolos Unicode)
   puzel reglas [--dir d]               reglas de calidad que le tocan a tu app
                                        (--comprobar: la prueba de verdad · --todas: lista completa con ejemplos)
+  puzel comparar [--dir d]             tu app al lado de las grandes: qué tienen ellas y tú no, y cómo lo resuelven
+                                       (--pantallas: con capturas de ambas)
   puzel infra [--dir d]                dónde publicar la app: 3 opciones según apps parecidas del catálogo, con precio
                                        (--guia: tareas para Skydive/Claude en Chrome con lo que no tiene MCP)
                                        --mcp claude|opencode|codex [--write] [--opcion n]: conecta los MCP de esa infra
@@ -108,7 +111,8 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
   if (!flag('watch')) {
     const { infraLine } = await import('./infra')
     const line = infraLine(dir)
-    return console.log(pz.mapText(dir, { request, typecheck, ...view() }) + (line ? `\n${line}` : ''))
+    const { calidadLine } = await import('./reglas')
+    return console.log(pz.mapText(dir, { request, typecheck, ...view() }) + (line ? `\n${line}` : '') + calidadLine(dir))
   }
 
   // --watch: se redibuja al cambiar archivos del proyecto (no en node_modules, .git ni salidas de build)
@@ -204,6 +208,12 @@ async function main() {
     }
     case 'reglas':
       return console.log(await pz.reglasText(dir ?? '.', { request: positional.join(' ') || undefined, comprobar: !!flag('comprobar'), todas: !!flag('todas'), solo: flag('solo')?.split(',').map(Number) }))
+    case 'comparar': {
+      const { comparar, escribirComparacion, formatComparacion } = await import('./comparar')
+      const c = await comparar(dir ?? '.', positional.join(' ') || undefined)
+      if (flag('json')) return console.log(JSON.stringify(c, null, 2))
+      return console.log(`${formatComparacion(c)}\n\nPara verlo en el navegador: ${await escribirComparacion(dir ?? '.', c, !!flag('pantallas'))}`)
+    }
     case 'infra': {
       const target = resolve(positional[0] ?? dir ?? '.')
       const agent = flag('mcp') as 'claude' | 'opencode' | 'codex' | 'true' | undefined
