@@ -15,6 +15,7 @@ if (process.env.PUZEL_CUENTA_SQL) {
     renameSync(`${f}.tmp`, f)
   }
   anotar()
+  // `npm start` también carga este archivo: solo anota quien hace consultas
   for (const m of ['all', 'get', 'iterate']) {
     const real = StatementSync.prototype[m]
     StatementSync.prototype[m] = function (...a) {
@@ -23,7 +24,7 @@ if (process.env.PUZEL_CUENTA_SQL) {
       return real.apply(this, a)
     }
   }
-  setInterval(anotar, 40).unref()
+  setInterval(() => n && anotar(), 40).unref()
 }
 const seg = Number(process.env.PUZEL_ADELANTO || 0)
 if (seg) {
