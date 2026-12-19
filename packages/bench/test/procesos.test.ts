@@ -10,3 +10,9 @@ it('el límite de tiempo corta al agente aunque corra con sus propios procesos',
   expect(r.out).toContain('hola')
   expect(Date.now() - t0).toBeLessThan(10_000)
 }, 40_000)
+
+it('se da cuenta de que Puzel no arranca (una copia sin índices valía como «con Puzel»)', async () => {
+  const { puzelArranca } = await import('../src/run')
+  expect(puzelArranca()).toBe(true)
+  expect(puzelArranca('/no/existe/puzel.mjs')).toBe(false)
+}, 90_000)

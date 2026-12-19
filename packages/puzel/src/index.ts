@@ -108,7 +108,7 @@ export class Puzel {
     if (!fp || (!picks.length && !servidor)) return formatPlan(request, pl, bases)
     const fresh = !fp.exists || fp.framework === 'none'
     // la base que arma Puzel es web (Vite): para apps nativas (Expo) el agente crea el proyecto
-    if (fresh && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
+    if (fresh && !servidor && picks.some((p) => p.runtime !== 'web')) return formatPlan(request, pl, bases)
     // el pedido y sus ranuras quedan guardados: `puzel mapa` muestra luego qué falta y qué cambió
     const save = () => {
       if ((o.write ?? true) && existsSync(resolve(dir))) this.savePedido(resolve(dir), request, ranurasOf(request, pl))
@@ -140,7 +140,9 @@ export class Puzel {
 
   private planOf(request: string, dir?: string) {
     const fp = this.fingerprint(dir)
-    const pl = plan(request, this.finder, fp)
+    // con servidor, la base es web aunque el pedido nombre el celular (avisos, una app aparte): antes proponía piezas de
+    // React Native y no ponía la base
+    const pl = plan(request, this.finder, fp, pideServidor(request) ? { runtime: 'web' } : {})
     const fresh = !fp || !fp.exists || fp.framework === 'none'
     const bases = fresh ? (this.appFinder()?.find(request, fp, 3) ?? []) : []
     return { pl, bases, fp }
