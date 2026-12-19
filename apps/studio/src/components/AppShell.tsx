@@ -5,7 +5,7 @@
  */
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
-import { BookOpen, Boxes, LayoutTemplate, Library, Moon, Search, Sun } from '@/components/icons'
+import { BookOpen, Boxes, LayoutTemplate, Library, Moon, Search, Sparkles, Sun } from '@/components/icons'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { Kbd, Toaster, modKey } from './ui'
@@ -14,6 +14,7 @@ import { openPalette, togglePalette, usePalette, useSave } from './book/overlays
 const BookOverlays = lazy(() => import('./book/Overlays'))
 
 const NAV = [
+  { to: '/crear', label: 'Crear', icon: Sparkles },
   { to: '/book', label: 'Libro', icon: BookOpen },
   { to: '/canvas', label: 'Canvas', icon: LayoutTemplate },
   { to: '/apps', label: 'Apps', icon: Boxes },

@@ -116,6 +116,8 @@ export class Servicios {
   readonly secreto = randomBytes(16).toString('hex')
   private srv!: Server
   url = ''
+  /** Solo en la vista previa: la persona «paga» en una página de mentira. Avisa a la app y dice a dónde volver. */
+  alPagar?: (c: Cobro, crudo: string, firma: string) => Promise<string>
   async abrir() {
     this.srv = createServer((req, res) => void this.atender(req, res))
     await new Promise<void>((ok) => this.srv.listen(0, '127.0.0.1', ok))
@@ -166,6 +168,18 @@ export class Servicios {
     if (servicio === 'cobros' && req.method === 'GET') {
       const c = this.cobros.find((x) => ruta.endsWith(x.id))
       return void enviar(c ? 200 : 404, c ?? { error: 'no existe' })
+    }
+    if (servicio === 'pagar' && this.alPagar) {
+      const c = this.cobros.find((x) => x.id === ruta.split(/[/?]/)[2])
+      if (!c) return void enviar(404, { error: 'no existe' })
+      if (req.method === 'POST' && c.estado === 'pendiente') {
+        c.estado = cuerpo === 'pagar=si' ? 'aprobado' : 'rechazado'
+        const crudo = JSON.stringify({ id: `ev_${randomBytes(8).toString('hex')}`, tipo: `pago.${c.estado}`, cobroId: c.id, pedidoId: c.pedidoId, monto: c.monto, creado: new Date().toISOString() })
+        return void res.writeHead(303, { location: await this.alPagar(c, crudo, this.firmar(crudo)) }).end()
+      }
+      return void res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" }).end(
+        `<!doctype html><html lang="es"><meta name="viewport" content="width=device-width"><title>Pago de prueba</title><style>body{font:20px/1.5 system-ui;max-width:26rem;margin:12vh auto;padding:0 1.5rem}button{font:inherit;padding:.8rem 1.4rem;margin:.5rem .5rem 0 0;border-radius:.6rem;border:1px solid #888;cursor:pointer}</style><h1>Pago de prueba</h1>${c.estado === 'pendiente' ? `<p>Son $${Number(c.monto).toLocaleString('es-CL')}. No se cobra nada de verdad.</p><form method="post"><button name="pagar" value="si">Pagar</button><button name="pagar" value="no">Rechazar</button></form>` : `<p>Este pago ya quedó ${c.estado}.</p>`}</html>`,
+      )
     }
     if (servicio === 'reembolsos' && req.method === 'POST') {
       this.reembolsos.push({ cobroId: String(cuerpo?.cobroId ?? ''), monto: Number(cuerpo?.monto) })

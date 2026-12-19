@@ -39,6 +39,17 @@ async function contratar(a: App, c: Cliente, id: number, plan: string) {
 const ids = async (c: Cliente, id: number) => (await ok('ver el equipo', c.get(`/api/empresas/${id}/miembros`))).miembros as { id: number; email: string; rol: string }[]
 
 export const SUSCRIPCIONES: Record<number, Sonda> = {
+  218: async (x) => {
+    const { a, duena, id } = await empresa(x)
+    await ok('contratar el plan pro', duena.post(`/api/empresas/${id}/suscripcion`, { plan: 'pro' }))
+    const cobro = await hasta(() => a.serv.cobros[0])
+    previo(cobro, 'contratar un plan no pide el cobro a la pasarela')
+    await avisar(a, { ...cobro, monto: 1 })
+    await esperar(500)
+    exige((await sus(duena, id)).plan !== 'pro', 'un pago de $1 activa el plan completo')
+    await avisar(a, cobro)
+    previo(await hasta(async () => (await sus(duena, id)).plan === 'pro'), 'el pago por el precio completo no activa el plan')
+  },
   164: async (x) => {
     const { a, duena, id, proyecto } = await empresa(x)
     const p = await ok('crear un proyecto', proyecto(duena, 'Secreto-A'))
