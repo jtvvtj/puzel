@@ -80,7 +80,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
   const hasProps = Object.keys(item.props).length > 0
 
   useEffect(() => {
-    document.title = `${item.title} · ${libTitle(item.library)} · tgh`
+    document.title = `${item.title} · ${libTitle(item.library)} · Puzel`
     pushRecent(item.id)
     let alive = true
     Promise.all(files.map(async (f) => [f, await loadSource(item, f).catch(() => '// no se pudo cargar')] as const)).then((e) => alive && setSources(Object.fromEntries(e)))

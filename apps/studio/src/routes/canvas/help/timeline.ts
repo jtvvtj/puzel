@@ -150,7 +150,7 @@ const LANDING: Block[] = [
 export const CHAPTERS: Chapter[] = [
   {
     id: 'intro',
-    title: 'El canvas de tgh',
+    title: 'El canvas de Puzel',
     summary: 'Qué puedes hacer aquí',
     duration: 4800,
     reset: { intro: true },

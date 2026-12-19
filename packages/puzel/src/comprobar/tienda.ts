@@ -270,6 +270,13 @@ export const TIENDA: Record<number, Sonda> = {
     for (const raro of [-1000, 0]) exige(!bien(await devolver(raro)), `acepta devolver $${raro}`)
     await unSegundo()
     exige(suma() <= p.total, `se devolvieron $${suma()} de un pedido de $${p.total}`)
+    // de un pedido sin pagar lo pagado es 0
+    await alCarrito(c, id, 1)
+    const sinPagar = await pedido(c)
+    const antes = suma()
+    const r = await admin.post(`/api/admin/pedidos/${sinPagar.id}/reembolsos`, { monto: 1000 })
+    await unSegundo()
+    exige(!bien(r) && suma() === antes, 'devuelve dinero de un pedido que nadie pagó')
   },
   47: async (x) => {
     const { a, id } = await tienda(x)

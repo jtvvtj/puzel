@@ -81,7 +81,7 @@ export function BookPage() {
 
   useEffect(() => {
     startLibrary()
-    document.title = 'Libro de componentes · tgh'
+    document.title = 'Libro de componentes · Puzel'
   }, [])
 
   // el estado (verificado / sin probar) vive en una preferencia local: no forma parte del schema de la URL

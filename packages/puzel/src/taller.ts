@@ -5,7 +5,7 @@
  *
  * Cada app es una carpeta normal en ~/Puzel (o PUZEL_TALLER). Su avance vive en `.puzel/taller.json`.
  */
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
@@ -14,6 +14,7 @@ import { join, resolve } from 'node:path'
 import { safeTarget } from './add'
 import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
+import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
 import { fold } from './lexicon'
 import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
@@ -187,6 +188,8 @@ export class Taller {
       constructores: (['opencode', 'claude'] as const).filter((a) => agentes.includes(a)).flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, programa: AGENT_LABEL[a], modelo: m.id, titulo: m.titulo }))),
       pasos: PASOS,
       carpeta: this.raiz,
+      // sin aislar no se lanza: la página lo dice antes de que la persona responda todo
+      impedimento: sePuedeAislar() ? '' : NO_AISLA,
     }
   }
 
@@ -242,6 +245,7 @@ export class Taller {
 
   crear(datos: Record<string, unknown>): Proyecto {
     const n = validar(datos)
+    if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
     if (!detectAgents().includes(n.agente)) throw new Aviso(`${AGENT_LABEL[n.agente]} no está instalado.`)
     mkdirSync(this.raiz, { recursive: true })
     let id = slug(n.nombre)
@@ -289,18 +293,22 @@ export class Taller {
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
     this.guardar(id, { fase: 'trabajando', error: '' })
-    const [cmd, args] =
+    const args =
       agente === 'claude'
-        ? ['claude', ['-p', pedido, '--agent', 'puzel', '--model', modelo, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__puzel']]
-        : ['opencode', ['run', pedido, '--format', 'json', '--model', modelo, '--auto', '--agent', 'puzel', '--dir', d]]
+        ? ['-p', pedido, '--agent', 'puzel', '--model', modelo, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--mcp-config', join(d, '.mcp.json'), '--strict-mcp-config', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__puzel']
+        : ['run', pedido, '--format', 'json', '--model', modelo, '--auto', '--agent', 'puzel', '--dir', d]
+    let e: Encerrado
+    try {
+      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : encerrarAgente(d, agente, modelo, args)
+    } catch (x) {
+      return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })
+    }
     // con sus propios procesos: un «pkill node» del agente no cierra el Studio, y al detenerlo se cierra todo lo suyo
-    const u = ['--map-current-user', '-pf', '--kill-child', '--mount-proc']
-    const propio = spawnSync('unshare', [...u, 'true'], { stdio: 'ignore' }).status === 0
-    const h = spawn(propio ? 'unshare' : cmd, propio ? [...u, cmd, ...args] : args, {
+    const h = spawn(e.cmd, e.args, {
       cwd: d,
       detached: true,
       stdio: ['ignore', 'pipe', 'pipe'],
-      env: { ...entornoAgente(), PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny' } }) },
+      env: { ...e.env, PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny' } }) },
     })
     this.trabajos.set(id, h)
     const reloj = setTimeout(() => matar(h), 75 * 60_000)
@@ -321,9 +329,10 @@ export class Taller {
       }
     })
     h.stderr!.on('data', (x: Buffer) => (cola = (cola + String(x)).slice(-600)))
-    h.on('error', (e) => (error = e.message))
+    h.on('error', (x) => (error = x.message))
     h.on('close', (codigo) => {
       clearTimeout(reloj)
+      e.limpiar()
       if (this.trabajos.get(id) !== h) return // la detuvo la persona
       this.trabajos.delete(id)
       if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', error: error || limpio(cola, 300) || `El asistente terminó sin crear nada (código ${codigo}).` })
