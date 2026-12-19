@@ -7,11 +7,12 @@
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { createHmac, randomBytes } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
+import { constants, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { createServer as createTcp, type AddressInfo } from 'node:net'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { safeTarget } from '../add'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const RECURSOS = join(AQUI, '..', '..', 'comprobar')
@@ -262,9 +263,10 @@ export class App {
     /** otra copia de la misma app: comparte su base de datos */
     gemela?: App,
   ) {
-    this.datos = gemela?.datos ?? join(dir, '.puzel', 'tmp', randomBytes(5).toString('hex'))
+    // la app escribe en su carpeta y podría dejar un enlace: no se escribe a través de él
+    this.datos = gemela?.datos ?? safeTarget(dir, `.puzel/tmp/${randomBytes(5).toString('hex')}`)
     mkdirSync(this.datos, { recursive: true })
-    copyFileSync(join(RECURSOS, 'reloj.mjs'), join(this.datos, 'reloj.mjs'))
+    if (!gemela) copyFileSync(join(RECURSOS, 'reloj.mjs'), join(this.datos, 'reloj.mjs'), constants.COPYFILE_EXCL)
   }
   async iniciar(o: Arranque = {}) {
     const puerto = await puertoLibre()

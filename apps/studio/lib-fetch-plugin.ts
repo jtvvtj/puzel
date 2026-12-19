@@ -80,7 +80,9 @@ export function libFetch(reg: string, studio: string): Plugin {
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://x')
         if (!url.pathname.startsWith('/__tgh/libs')) return next()
-        if (!LOCAL.test(req.headers.host ?? '')) {
+        // mismo origen: Vite acepta CORS desde otros puertos de localhost
+        const origen = req.headers.origin
+        if (!LOCAL.test(req.headers.host ?? '') || (origen !== undefined && origen !== `http://${req.headers.host}`)) {
           res.statusCode = 403
           return res.end()
         }

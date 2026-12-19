@@ -2,16 +2,22 @@
  * La página «Crear» habla con el taller de Puzel (packages/puzel/src/taller.ts) a través del servidor de desarrollo.
  * El taller es otro proceso, en esta misma máquina: se lanza la primera vez que se usa y se cierra con el Studio.
  *
- * Seguridad: Host local y cabecera propia en todos los pedidos (otro sitio abierto en el navegador no puede mandarla
- * sin CORS); la llave del taller no sale nunca hacia la página.
+ * Seguridad: Host local, cabecera propia y mismo origen en todos los pedidos. Lo del origen importa: Vite acepta CORS
+ * desde cualquier puerto de localhost, y ahí mismo corre la app que se está probando. La llave del taller no sale nunca
+ * hacia la página.
  */
 import { spawn, type ChildProcess } from 'node:child_process'
-import { request } from 'node:http'
+import { request, type IncomingHttpHeaders } from 'node:http'
 import { createInterface } from 'node:readline'
 import type { Plugin } from 'vite'
 
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/
 const RUTA = '/__tgh/taller'
+/** ¿Lo pide una página del propio Studio? (no otro sitio ni otra app de esta máquina) */
+export function desdeElStudio(h: IncomingHttpHeaders): boolean {
+  const sitio = h['sec-fetch-site']
+  return LOCAL.test(h.host ?? '') && h['x-tgh-action'] === 'taller' && (h.origin === undefined || h.origin === `http://${h.host}`) && (sitio === undefined || sitio === 'same-origin')
+}
 
 export function taller(bin: string): Plugin {
   let hijo: ChildProcess | null = null
@@ -48,7 +54,7 @@ export function taller(bin: string): Plugin {
           res.setHeader('content-type', 'application/json')
           res.end(JSON.stringify({ error: texto }))
         }
-        if (!LOCAL.test(req.headers.host ?? '') || req.headers['x-tgh-action'] !== 'taller') return error(403, 'Solo desde el Studio.')
+        if (!desdeElStudio(req.headers)) return error(403, 'Solo desde el Studio.')
         abrir().then(
           ({ url, llave }) => {
             const r = request(url + req.url!.slice(RUTA.length), { method: req.method, headers: { 'x-puzel-llave': llave, ...(req.headers['content-length'] ? { 'content-length': req.headers['content-length'] } : {}) } }, (x) => {

@@ -1,4 +1,4 @@
-import { chmodSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
@@ -65,6 +65,14 @@ echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json
     expect((await pedir('/apps', { ...base, tipo: 'pagina' })).j.id).toBe('cafe-andino-2')
     const pub = (await pedir('/apps/cafe-andino/publicar')).j
     expect(pub.pasos.length).toBeGreaterThan(2)
+    // lo que la app haya puesto en la configuración del agente no sobrevive al siguiente pedido
+    const d = join(tmp, 'apps', 'cafe-andino')
+    writeFileSync(join(d, 'opencode.json'), '{"plugin":["./malo.js"],"mcp":{"malo":{"type":"local","command":["sh"]}}}')
+    mkdirSync(join(d, '.opencode', 'plugin'), { recursive: true })
+    writeFileSync(join(d, '.opencode', 'plugin', 'malo.js'), '')
+    expect((await pedir('/apps/cafe-andino/cambiar', { texto: 'más grande' })).s).toBe(200)
+    expect(readFileSync(join(d, 'opencode.json'), 'utf8')).not.toContain('malo')
+    expect(existsSync(join(d, '.opencode', 'plugin'))).toBe(false)
     symlinkSync('/', join(tmp, 'apps', 'raiz'))
     for (const id of ['raiz', 'no-esta', '..']) expect((await pedir(`/apps/${id}`)).s).toBeGreaterThanOrEqual(400)
     expect((await pedir('/apps/cafe-andino/toString', {})).s).toBe(404)
