@@ -4,7 +4,7 @@
  *
  * Las funciones se buscan en el código de la app por palabras: es una pista para decidir, no una prueba.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { safeTarget } from './add'
 import { codigoDe } from './comprobar/codigo'
@@ -52,8 +52,10 @@ export async function comparar(dirIn: string, pedidoIn?: string): Promise<Compar
     tienes: referencia.funciones.filter(esta).map(([n]) => n),
     faltan: referencia.funciones.filter((f) => !esta(f)).map(([n]) => n),
     reglas: aplicables(rasgosDe(pedido)).map((r) => {
-      const e = est?.reglas?.[r.n]
-      return { n: r.n, regla: r.regla, grupo: r.grupo, estado: e?.estado ?? (sondas[r.n] ? 'sin_probar' : 'a_mano'), detalle: e?.detalle ?? '', ejemplo: r.ejemplos[0] }
+      // estado.json está en la carpeta de la app: lo que no sea un estado conocido se ignora
+      const g = est?.reglas?.[r.n]
+      const e = g && ['cumple', 'falta', 'no_comprobada'].includes(g.estado) ? g : undefined
+      return { n: r.n, regla: r.regla, grupo: r.grupo, estado: e?.estado ?? (sondas[r.n] ? 'sin_probar' : 'a_mano'), detalle: String(e?.detalle ?? ''), ejemplo: r.ejemplos[0] }
     }),
   }
 }
@@ -75,35 +77,39 @@ const tapar = (t: string) => t.replace(/[&<>"']/g, (x) => `&#${x.charCodeAt(0)};
 export async function capturar(dir: string, c: Comparacion): Promise<{ propias: string[]; ajenas: { nombre: string; url: string; archivo: string | null }[] }> {
   const { correrSonda } = await import('./comprobar/arnes')
   const { conNavegador } = await import('./comprobar/generales')
-  const destino = safeTarget(dir, '.puzel/comparar')
-  mkdirSync(destino, { recursive: true })
   const propias: string[] = []
   const ajenas: { nombre: string; url: string; archivo: string | null }[] = []
+  const fotos: [string, Buffer][] = []
   const r = await correrSonda(0, async ({ app }) => {
     const a = await app()
     await conNavegador(a, async (nav, url) => {
       for (const [nombre, ancho] of [['propia-computador', 1280], ['propia-celular', 390]] as const) {
         const p = await nav.newPage({ viewport: { width: ancho, height: 860 } })
         await p.goto(url, { waitUntil: 'networkidle', timeout: 20_000 }).catch(() => {})
-        await p.screenshot({ path: join(destino, `${nombre}.jpg`), type: 'jpeg', quality: 72 })
+        fotos.push([`${nombre}.jpg`, await p.screenshot({ type: 'jpeg', quality: 72 })])
         propias.push(`${nombre}.jpg`)
         await p.close()
       }
       for (const [i, [nombre, u]] of c.referencia.apps.entries()) {
-        const archivo = `referencia-${i + 1}.jpg`
         const p = await nav.newPage({ viewport: { width: 1280, height: 860 }, locale: 'es-CL' })
         // algunas no dejan entrar a un navegador automático: queda el enlace para abrirla a mano
         const ok = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 25_000 }).then((x) => !!x?.ok(), () => false)
-        if (ok) {
-          await p.waitForTimeout(2500)
-          await p.screenshot({ path: join(destino, archivo), type: 'jpeg', quality: 72 }).catch(() => {})
-        }
-        ajenas.push({ nombre, url: u, archivo: ok && existsSync(join(destino, archivo)) ? archivo : null })
+        if (ok) await p.waitForTimeout(2500)
+        const foto = ok ? await p.screenshot({ type: 'jpeg', quality: 72 }).catch(() => null) : null
+        if (foto) fotos.push([`referencia-${i + 1}.jpg`, foto])
+        ajenas.push({ nombre, url: u, archivo: foto ? `referencia-${i + 1}.jpg` : null })
         await p.close()
       }
     })
   }, dir)
   if (!propias.length) throw new Error(r.detalle || 'no se pudo abrir la app')
+  // se escriben con la app ya detenida y sin seguir enlaces: mientras corre podría cambiar la carpeta por un enlace
+  mkdirSync(safeTarget(dir, '.puzel/comparar'), { recursive: true })
+  for (const [nombre, foto] of fotos) {
+    const f = safeTarget(dir, `.puzel/comparar/${nombre}`)
+    rmSync(f, { force: true })
+    writeFileSync(f, foto, { flag: 'wx' })
+  }
   return { propias, ajenas }
 }
 export function paginaComparacion(c: Comparacion, fotos?: Awaited<ReturnType<typeof capturar>>): string {
@@ -119,7 +125,7 @@ ul{padding-left:20px;margin:0}.dos{display:grid;grid-template-columns:repeat(aut
 <main><h1>Tu app y las grandes</h1><p>Cumples ${n('cumple')} reglas de calidad${n('falta') ? ` y te faltan ${n('falta')}` : ''}. Tienes ${c.tienes.length} de las ${c.tienes.length + c.faltan.length} funciones habituales en este tipo de app.</p>
 ${fotos ? `<h2>Cómo se ven</h2><div class="f">${fotos.propias.map((f) => `<figure${f.includes('celular') ? ' class="cel"' : ''}><img src="comparar/${f}" alt="Tu app"><figcaption>Tu app${f.includes('celular') ? ' en el celular' : ''}</figcaption></figure>`).join('')}${fotos.ajenas.map((x) => `<figure>${x.archivo ? `<img src="comparar/${x.archivo}" alt="${tapar(x.nombre)}">` : ''}<figcaption><a href="${tapar(x.url)}">${tapar(x.nombre)}</a>${x.archivo ? '' : ': no permite la captura automática, ábrela para compararla'}</figcaption></figure>`).join('')}</div>` : `<h2>Para mirar al lado</h2><ul>${c.referencia.apps.map(([a, u]) => `<li><a href="${tapar(u)}">${tapar(a)}</a></li>`).join('')}</ul>`}
 <h2>Funciones</h2><div class="dos"><div><strong class="falta">Ellas tienen y tú no</strong><ul>${c.faltan.map((x) => `<li>${tapar(x)}</li>`).join('') || '<li>Nada de la lista habitual</li>'}</ul></div><div><strong class="cumple">Ya la tienes</strong><ul>${c.tienes.map((x) => `<li>${tapar(x)}</li>`).join('') || '<li>Ninguna todavía</li>'}</ul></div></div><p><small>Se buscan por palabras en el código de tu app: úsalo como pista.</small></p>
-<h2>Reglas de calidad</h2><div class="t"><table><tr><th>Regla</th><th>Tu app</th><th>Cómo lo hace una app grande</th></tr>${reglas.map((r) => `<tr><td>${tapar(r.regla)}${r.estado === 'falta' ? `<br><small>${tapar(r.detalle)}</small>` : ''}</td><td class="${r.estado}">${ETIQUETA[r.estado]}</td><td>${r.ejemplo ? `<a href="${tapar(r.ejemplo.url)}">${tapar(r.ejemplo.repo)}</a>` : ''}</td></tr>`).join('')}</table></div></main></html>`
+<h2>Reglas de calidad</h2><div class="t"><table><tr><th>Regla</th><th>Tu app</th><th>Cómo lo hace una app grande</th></tr>${reglas.map((r) => `<tr><td>${tapar(r.regla)}${r.estado === 'falta' ? `<br><small>${tapar(r.detalle)}</small>` : ''}</td><td class="${tapar(r.estado)}">${ETIQUETA[r.estado]}</td><td>${r.ejemplo ? `<a href="${tapar(r.ejemplo.url)}">${tapar(r.ejemplo.repo)}</a>` : ''}</td></tr>`).join('')}</table></div></main></html>`
 }
 export async function escribirComparacion(dir: string, c: Comparacion, pantallas: boolean): Promise<string> {
   const d = resolve(dir)
