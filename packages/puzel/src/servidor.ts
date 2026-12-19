@@ -28,7 +28,7 @@ export function ponerServidor(dir: string): string[] {
     const t = readFileSync(vite, 'utf8')
     if (!t.includes('proxy')) writeFileSync(vite, t.replace(/defineConfig\(\{/, "defineConfig({\n  server: { proxy: { '/api': 'http://localhost:3000' } },"))
   }
-  writeFileSync(safeTarget(dir, '.env.ejemplo'), 'PORT=3000\nAPP_URL=http://localhost:3000\nAPP_SECRETO=\nDB_PATH=datos/app.db\nCORREO_URL=\nADMIN_EMAIL=\nADMIN_CLAVE=\n')
+  writeFileSync(safeTarget(dir, '.env.ejemplo'), 'PORT=3000\nAPP_URL=http://localhost:3000\nAPP_SECRETO=\nDB_PATH=datos/app.db\nADMIN_EMAIL=\nADMIN_CLAVE=\n# Detrás de un intermediario (Render, Fly, Railway, Nginx, Cloudflare): 1\nPROXY_CONFIABLE=\n# Correos de verdad con Resend (ver OPERACION.md)\nRESEND_API_KEY=\nCORREO_DESDE=\n# Pagos de verdad con Mercado Pago (ver OPERACION.md)\nMP_ACCESS_TOKEN=\nMP_WEBHOOK_SECRETO=\n# Servicios de prueba (los usa puzel reglas --comprobar)\nCORREO_URL=\nPAGO_URL=\nPAGO_SECRETO=\n')
   // páginas de cuentas, formularios y estados ya hechos; revisión automática, Dockerfile y guía de operación
   for (const parte of ['paginas', 'raiz']) cpSync(join(PLANTILLAS, parte), safeTarget(dir, '.'), { recursive: true })
   const main = join(dir, 'src', 'main.tsx')

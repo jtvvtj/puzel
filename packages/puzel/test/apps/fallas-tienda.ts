@@ -29,7 +29,7 @@ export const FALLAS_TIENDA: Record<number, Cambio[]> = {
   38: [[IDEM, 'if (antes.huella !== huella) throw', 'if (false) throw']],
   39: [[IDEM, '|| !timingSafeEqual(llego, buena)) throw', '&& timingSafeEqual(llego, buena)) throw'], [IDEM, '|| llego.length !== buena.length', '']],
   40: [
-    [IDEM, "ON CONFLICT DO NOTHING', a.id as string", "ON CONFLICT DO UPDATE SET recibido = 1', a.id as string"],
+    [IDEM, "ON CONFLICT DO NOTHING', a.id, a.tipo", "ON CONFLICT DO UPDATE SET recibido = 1', a.id, a.tipo"],
     [IDEM, '{ clave: `aviso:${a.id}` }', '{}'],
     [R, "if (pasar(p.id, ['pendiente'], 'pagado')) enviarCorreo(p.email, 'Recibimos tu pago', `Tu pedido ${p.id} está pagado.`, `pagado:${p.id}`)", "if (pasar(p.id, ['pendiente', 'pagado'], 'pagado')) enviarCorreo(p.email, 'Recibimos tu pago', `Tu pedido ${p.id} está pagado.`)"],
   ],

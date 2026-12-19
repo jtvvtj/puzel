@@ -10,9 +10,10 @@ import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { safeTarget } from './add'
 import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
+import { codigoDe } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
@@ -202,9 +203,24 @@ export class Taller {
   private leer(id: string): Proyecto {
     const p = JSON.parse(readFileSync(join(this.dir(id), '.puzel', 'taller.json'), 'utf8')) as Proyecto
     p.id = id
+    Object.assign(p, this.elegido(id, p))
     // si el computador se apagó a mitad de camino, no hay nadie trabajando
     if ((p.fase === 'trabajando' || p.fase === 'probando') && !this.trabajos.has(id) && !this.ocupados.has(id)) p.fase = 'detenida'
     return p
+  }
+  /**
+   * Qué asistente y modelo eligió la persona. Se guarda fuera de la carpeta de la app: el asistente escribe en ella y
+   * podría cambiarlo para recibir otra clave o gastar de otra cuenta.
+   */
+  private elegido(id: string, p: Pick<Proyecto, 'agente' | 'modelo'>): Pick<Proyecto, 'agente' | 'modelo'> {
+    const f = join(this.raiz, '.puzel', `${id}.json`)
+    if (!existsSync(f)) {
+      if (!Object.hasOwn(MODELOS, p.agente) || !MODELOS[p.agente]!.some((m) => m.id === p.modelo)) throw new Aviso('Esa app no existe.')
+      mkdirSync(dirname(f), { recursive: true })
+      writeFileSync(f, JSON.stringify({ agente: p.agente, modelo: p.modelo }))
+    }
+    const { agente, modelo } = JSON.parse(readFileSync(f, 'utf8')) as Proyecto
+    return { agente, modelo }
   }
   private guardar(id: string, cambio: Partial<Proyecto>): Proyecto {
     const p = { ...this.leer(id), ...cambio }
@@ -254,6 +270,8 @@ export class Taller {
     mkdirSync(join(d, '.puzel'), { recursive: true })
     const p: Proyecto = { id, nombre: n.nombre, tipo: n.tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '' }
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify(p, null, 2))
+    mkdirSync(join(this.raiz, '.puzel'), { recursive: true })
+    writeFileSync(join(this.raiz, '.puzel', `${id}.json`), JSON.stringify({ agente: n.agente, modelo: n.modelo }))
     const pedido = armarPedido(n)
     updateEstado(d, (e) => void (e.pedidos = [pedido]))
     void this.lanzar(id, pedido)
@@ -452,8 +470,10 @@ export class Taller {
           ? [
               { titulo: 'Sube la carpeta', detalle: `Está en ${join(this.raiz, id)}. Trae un Dockerfile: casi todos esos lugares lo reconocen solos.` },
               { titulo: 'Guarda los datos en un disco fijo', detalle: 'Pide un «disco» o «volumen» y conéctalo a la carpeta datos. Sin eso, los datos se borran cada vez que publiques.' },
-              { titulo: 'Escribe las claves', detalle: 'APP_SECRETO (una clave larga inventada), APP_URL (la dirección de tu app), ADMIN_EMAIL y ADMIN_CLAVE (tu cuenta). Van en la sección «variables» del lugar que elegiste, nunca en un correo ni en el código.' },
-              { titulo: 'Conecta los servicios de verdad', detalle: 'En la prueba, los correos, los pagos y la IA son de mentira. Para usarlos necesitas una cuenta en cada servicio y alguien que los conecte: pídeselo aquí mismo como un cambio, diciendo cuál elegiste.' },
+              { titulo: 'Escribe las claves', detalle: 'APP_SECRETO (una clave larga inventada), APP_URL (la dirección de tu app), ADMIN_EMAIL y ADMIN_CLAVE (tu cuenta), y PROXY_CONFIABLE=1 (esos lugares ponen un intermediario delante). Van en la sección «variables» del lugar que elegiste, nunca en un correo ni en el código.' },
+              { titulo: 'Conecta los correos', detalle: 'En la prueba son de mentira. Crea una cuenta en resend.com, verifica tu dominio y escribe dos variables: RESEND_API_KEY y CORREO_DESDE. Sin esto nadie puede confirmar su cuenta.' },
+              ...(codigoDe(join(d, 'servidor')).some((f) => !f.archivo.startsWith('base/') && f.texto.includes('PAGO_URL')) ? [{ titulo: 'Conecta los pagos', detalle: 'La app ya sabe cobrar con Mercado Pago: crea una aplicación solo para ella y escribe MP_ACCESS_TOKEN y MP_WEBHOOK_SECRETO. Parte con las credenciales de prueba y compra algo tú antes de poner las reales. El paso a paso está en OPERACION.md.' }] : []),
+              ...(p.tipo === 'ia' ? [{ titulo: 'Conecta la IA', detalle: 'En la prueba responde una de mentira. Elige un servicio y pídelo aquí mismo como un cambio, diciendo cuál.' }] : []),
             ]
           : [{ titulo: 'Sube la página', detalle: `La carpeta lista es ${join(this.raiz, id, 'dist')}. En la mayoría de los lugares basta con arrastrarla.` }]),
         { titulo: 'Pruébala antes de compartirla', detalle: `Entra desde tu celular con datos móviles${conServidor ? ', crea una cuenta y úsala como lo haría tu clientela' : ' y revisa que los teléfonos, precios y horarios estén bien'}.` },

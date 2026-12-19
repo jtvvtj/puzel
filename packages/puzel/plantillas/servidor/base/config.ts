@@ -17,4 +17,7 @@ export const config = {
   adminEmail: de('ADMIN_EMAIL'),
   adminClave: de('ADMIN_CLAVE'),
 }
+// con Mercado Pago, PAGO_URL apunta a un conector interno (mercadopago.ts): tus rutas no cambian
+if (de('MP_ACCESS_TOKEN') && !de('PAGO_URL')) process.env.PAGO_URL = 'https://mercadopago.conector'
+if (de('RESEND_API_KEY') && !de('CORREO_DESDE')) throw new Error('Falta CORREO_DESDE: el remitente de tus correos, de un dominio verificado en Resend. Ejemplo: "Mi Tienda <hola@mitienda.cl>"')
 if (produccion && !de('APP_SECRETO')) throw new Error('Falta APP_SECRETO: en producción la app no arranca con una clave inventada.')

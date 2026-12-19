@@ -43,7 +43,17 @@ export async function unaVez<T extends object>(c: Context, de: string, cuerpo: u
 }
 
 /** Verifica la firma (HMAC-SHA256 del cuerpo tal como llegó), guarda el aviso una vez y responde enseguida. */
-export async function recibirAviso(c: Context, o: { secreto: string; firma: string | undefined }) {
+let recibirDe: ((c: Context) => Promise<Response>) | undefined
+/** Un servicio real con su propia firma (mercadopago.ts) recibe los avisos en vez del formato de prueba. */
+export const recibirCon = (f: (c: Context) => Promise<Response>) => void (recibirDe = f)
+/** Guarda el aviso una sola vez y lo pone en la cola. */
+export function guardarAviso(a: { id: string; tipo: string; [dato: string]: unknown }) {
+  transaccion(() => {
+    if (correr('INSERT INTO base_avisos VALUES (?, ?, ?) ON CONFLICT DO NOTHING', a.id, a.tipo, Date.now()).cambios) encolar('aviso', a, { clave: `aviso:${a.id}` })
+  })
+}
+export async function recibirAviso(c: Context, o: { secreto: string; firma: string | undefined }): Promise<Response> {
+  if (recibirDe) return recibirDe(c)
   const crudo = await c.req.text()
   const buena = createHmac('sha256', o.secreto).update(crudo).digest()
   const llego = Buffer.from(o.firma ?? '', 'hex')
@@ -55,9 +65,7 @@ export async function recibirAviso(c: Context, o: { secreto: string; firma: stri
     throw new ErrorApp(400, 'cuerpo_invalido', 'Aviso ilegible.')
   }
   if (typeof a.id !== 'string' || typeof a.tipo !== 'string') throw new ErrorApp(400, 'datos_invalidos', 'Aviso incompleto.')
-  transaccion(() => {
-    if (correr('INSERT INTO base_avisos VALUES (?, ?, ?) ON CONFLICT DO NOTHING', a.id as string, a.tipo as string, Date.now()).cambios) encolar('aviso', a, { clave: `aviso:${a.id}` })
-  })
+  guardarAviso(a as { id: string; tipo: string })
   return c.json({ recibido: true })
 }
 /** Qué hacer con cada aviso nuevo. Ojo: pueden llegar desordenados (compara su fecha con la del último aplicado). */

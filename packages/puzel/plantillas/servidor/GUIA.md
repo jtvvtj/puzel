@@ -5,6 +5,7 @@ Servidor listo en servidor/ (Node ejecuta TypeScript directo, SQLite, Hono). Tus
 - base/errores.ts: validar(c, z.strictObject({…})), throw new ErrorApp(estado, 'codigo', 'mensaje'), noExiste('El pedido'), conflicto('codigo', 'mensaje'), prohibido(), pagina(c) → { limite, desde }, sinCambios(c, `${id}:${version}`, publico) para no reenviar lo que no cambió (ETag).
 - base/cola.ts: encolar('tipo', datos, { clave, enSegundos }) (dentro de la transacción), alTrabajar('tipo', async (datos, id) => …), cada(60, 'nombre', f) tarea periódica.
 - base/correo.ts: enviarCorreo(para, asunto, texto, 'clave-unica') sale en segundo plano.
+- Correos con Resend y pagos con Mercado Pago ya están conectados (RESEND_API_KEY, MP_ACCESS_TOKEN): no los escribas; usa enviarCorreo y PAGO_URL, y recibe los avisos en POST /api/pagos/aviso con recibirAviso.
 - base/externo.ts: await llamar(url, formaZod, { cuerpo, llave }) con tiempo máximo, reintentos y formato validado.
 - base/idempotencia.ts: unaVez(c, deQuien, cuerpo, async () => ({ estado: 201, json })) para la cabecera Idempotency-Key; recibirAviso(c, { secreto, firma }) verifica y encola avisos de otros servicios, alLlegarAviso((aviso) => …) los aplica una vez.
 - base/seguridad.ts: limite('nombre', max, segundos) para una ruta, usar(clave, max, segundos), permitirGrande('/api/archivos', kb) para subir archivos (lo demás acepta 256 KB).

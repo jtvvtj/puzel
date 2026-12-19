@@ -16,7 +16,24 @@ export class ErrorExterno extends Error {
 const circuito = new Map<string, { fallas: number; hasta: number }>()
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-export async function llamar<T extends z.ZodType>(url: string, forma: T, o: { metodo?: 'GET' | 'POST' | 'PUT' | 'DELETE'; cuerpo?: unknown; llave?: string; plazo?: number; cabeceras?: Record<string, string> } = {}): Promise<z.infer<T>> {
+export interface Pedido {
+  metodo?: 'GET' | 'POST' | 'PUT' | 'DELETE'
+  cuerpo?: unknown
+  llave?: string
+  plazo?: number
+  cabeceras?: Record<string, string>
+}
+const conectores = new Map<string, (ruta: string, o: Pedido) => Promise<unknown>>()
+/** Atiende una dirección aquí mismo en vez de salir a la red (así se conecta un servicio real sin cambiar las rutas). */
+export const conectar = (base: string, f: (ruta: string, o: Pedido) => Promise<unknown>) => void conectores.set(new URL(base).origin, f)
+
+export async function llamar<T extends z.ZodType>(url: string, forma: T, o: Pedido = {}): Promise<z.infer<T>> {
+  const conector = conectores.get(new URL(url).origin)
+  if (conector) {
+    const v = forma.safeParse(await conector(new URL(url).pathname, o))
+    if (!v.success) throw new ErrorExterno('el servicio respondió con otro formato')
+    return v.data
+  }
   const metodo = o.metodo ?? (o.cuerpo === undefined ? 'GET' : 'POST')
   const servicio = new URL(url).host
   const repetible = metodo === 'GET' || !!o.llave

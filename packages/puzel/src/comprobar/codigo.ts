@@ -10,7 +10,8 @@ export function codigoDe(dir: string): { archivo: string; texto: string }[] {
       if (/^(node_modules|dist|build|coverage|\..*)$/.test(e.name) && e.name !== '.github') continue
       const r = rel ? `${rel}/${e.name}` : e.name
       if (e.isDirectory()) ver(join(d, e.name), r)
-      else if (/\.(tsx?|jsx?|mjs|cjs|sql|css|html|ya?ml|json)$/.test(e.name) && !/lock/.test(e.name)) out.push({ archivo: r, texto: readFileSync(join(d, e.name), 'utf8') })
+      // un enlace podría apuntar a un archivo de la persona: no se lee
+      else if (e.isFile() && /\.(tsx?|jsx?|mjs|cjs|sql|css|html|ya?ml|json)$/.test(e.name) && !/lock/.test(e.name)) out.push({ archivo: r, texto: readFileSync(join(d, e.name), 'utf8') })
     }
   }
   ver(dir, '')
