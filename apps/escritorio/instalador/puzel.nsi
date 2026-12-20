@@ -57,6 +57,10 @@ Section "Puzel"
   !insertmacro EsperaCierre
   RMDir /r "$INSTDIR\resources"
   SetOutPath "$INSTDIR"
+  ; las partes encerradas de la ventana tienen que poder leer esta carpeta: solo leer, y solo esta. Es el mismo permiso que
+  ; trae «Archivos de programa»; en la carpeta de la persona a veces falta, y sin él Puzel no abre
+  nsExec::Exec '"$SYSDIR\icacls.exe" "$INSTDIR" /grant "*S-1-15-2-1:(OI)(CI)(RX)" "*S-1-15-2-2:(OI)(CI)(RX)"'
+  Pop $0
   File /r "${DE}\*"
   WriteUninstaller "$INSTDIR\Quitar Puzel.exe"
   CreateShortCut "$SMPROGRAMS\Puzel.lnk" "$INSTDIR\Puzel.exe"
@@ -83,6 +87,7 @@ Section "Uninstall"
   FileClose $1
   StrCmp $2 "" sinmotor
   nsExec::Exec 'wsl.exe -d "$2" --cd ~ --exec bash -c "rm -rf .local/share/puzel/motor"'
+  Pop $0
   sinmotor:
   ; solo lo que puso el instalador, nunca lo que haya en una carpeta ajena
   IfFileExists "$INSTDIR\resources\app\principal.cjs" 0 +2
