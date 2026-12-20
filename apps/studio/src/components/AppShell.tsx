@@ -7,6 +7,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { BookOpen, House, Menu as IconoMenu, Moon, Plus, Puzzle, Search, Sun } from '@/components/icons'
 import { GRUPOS, type Ir } from '@/lib/secciones'
+import { hayEscritorio } from '@/escritorio/conexion'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { Logo } from './Puzle'
@@ -42,6 +43,7 @@ function Menu({ alto = 'h-9', alIr }: { alto?: string; alIr?: () => void }) {
 const isTyping = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || !!t.closest('.cm-editor'))
 
+const MarcoEscritorio = lazy(() => import('@/escritorio/Marco').then((m) => ({ default: m.MarcoEscritorio })))
 export function AppShell() {
   const { theme, toggle } = useTheme()
   const paletteOpen = usePalette((s) => s.open)
@@ -86,6 +88,20 @@ export function AppShell() {
     return () => clearTimeout(t)
   }, [])
 
+  if (hayEscritorio())
+    return (
+      <>
+        <Suspense fallback={<div className="h-full bg-fondo" />}>
+          <MarcoEscritorio />
+        </Suspense>
+        {overlays && (
+          <Suspense fallback={null}>
+            <BookOverlays />
+          </Suspense>
+        )}
+        <Toaster />
+      </>
+    )
   return (
     <div className="flex h-full flex-col bg-fondo">
       <a

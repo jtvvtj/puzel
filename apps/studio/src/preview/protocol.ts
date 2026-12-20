@@ -1,3 +1,5 @@
+import { basePiezas } from '@/escritorio/origen'
+
 /** Mensajes entre el Studio (padre) y el iframe de preview. */
 export type ToPreview =
   | { type: 'tgh:props'; props: Record<string, unknown> }
@@ -17,5 +19,5 @@ export type PreviewMode = 'demo' | 'component' | 'playground'
 export function previewUrl(opts: { id: string; mode?: PreviewMode; theme?: 'light' | 'dark'; props?: Record<string, unknown> }) {
   const p = new URLSearchParams({ id: opts.id, mode: opts.mode ?? 'demo', theme: opts.theme ?? 'light' })
   if (opts.props) p.set('props', JSON.stringify(opts.props))
-  return `${import.meta.env.BASE_URL}preview.html?${p.toString()}`
+  return `${basePiezas()}preview.html?${p.toString()}`
 }

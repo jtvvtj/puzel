@@ -3,6 +3,7 @@
  * Aísla CSS global/Tailwind de cada librería del resto del Studio.
  * URL: preview.html?id=<lib>/<name>&mode=demo|component&theme=light|dark&props=<json>
  */
+import { PUZEL } from '@/escritorio/origen'
 import '../styles/preview.css'
 import { Component, StrictMode, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -21,7 +22,7 @@ const mode = (params.get('mode') as PreviewMode) ?? 'demo'
 // solo se carga el detalle de la librería del item (no el manifest completo)
 const item = await getItem(id)
 
-const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, location.origin)
+const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, PUZEL)
 const setTheme = (t: string) => document.documentElement.classList.toggle('dark', t === 'dark')
 setTheme(params.get('theme') ?? 'light')
 
@@ -93,7 +94,7 @@ function Preview() {
       post({ type: 'tgh:error', id, message })
     })
     const onMsg = (e: MessageEvent<ToPreview>) => {
-      if (e.origin !== location.origin || e.source !== window.parent) return
+      if (e.origin !== PUZEL || e.source !== window.parent) return
       const m = e.data
       if (!m || typeof m !== 'object') return
       if (m.type === 'tgh:props') setProps({ ...initialProps(item), ...sanitizeProps(item, m.props) }), setResetKey((k) => k + 1)

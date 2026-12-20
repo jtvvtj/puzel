@@ -12,6 +12,8 @@ export interface Revision {
   /** false = no funciona sin esto; null = funciona, con menos */
   bien: boolean | null
   detalle: string
+  /** el comando que lo arregla: Puzel lo deja escrito en la terminal y la persona lo envía */
+  arreglo?: string
 }
 const version = (cmd: string) => {
   const r = spawnSync(cmd, ['--version'], { encoding: 'utf8' })
@@ -38,16 +40,20 @@ export function revisar(): Revision[] {
   const abre = chromium && abreNavegador()
   const gb = (() => {
     const s = statfsSync(TGH_ROOT)
-    return (s.bavail * s.bsize) / 2 ** 30
+    const libre = (s.bavail * s.bsize) / 2 ** 30
+    // en WSL el disco de adentro promete más de lo que queda en el de Windows
+    const c = existsSync('/mnt/c/Windows') ? statfsSync('/mnt/c') : null
+    return c ? Math.min(libre, (c.bavail * c.bsize) / 2 ** 30) : libre
   })()
   return [
     { que: 'Node', bien: node >= 24, detalle: node >= 24 ? process.versions.node : `tienes ${process.versions.node}; hace falta 24 o más (https://nodejs.org)` },
-    { que: 'pnpm', bien: !!pnpm, detalle: pnpm || 'no está: npm install -g pnpm@10' },
+    // en el programa de escritorio Puzel ya viene armado: pnpm no hace falta
+    ...(process.env.PUZEL_ESCRITORIO ? [] : [{ que: 'pnpm', bien: !!pnpm, detalle: pnpm || 'no está: npm install -g pnpm@10', arreglo: 'npm install -g pnpm@10' }]),
     { que: 'git', bien: git ? true : null, detalle: git || 'no está: hace falta para «puzel update»' },
     { que: 'Biblioteca', bien: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH), detalle: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH) ? 'lista' : `falta el índice: en ${TGH_ROOT}, pnpm registry:build && pnpm puzel build-index` },
-    { que: 'Asistente', bien: agentes.length > 0, detalle: agentes.map((a) => AGENT_LABEL[a]).join(', ') || 'instala uno; el más simple es OpenCode, con modelos gratis (https://opencode.ai)' },
+    { que: 'Asistente', bien: agentes.length > 0, detalle: agentes.map((a) => AGENT_LABEL[a]).join(', ') || 'instala uno; el más simple es OpenCode, con modelos gratis (https://opencode.ai)', arreglo: 'npm install -g opencode-ai' },
     { que: 'Aislamiento', bien: puedeEncerrar() ? true : null, detalle: puedeEncerrar() ? 'el asistente de «Crear» no ve tus otros archivos' : bloqueaUbuntu() ? 'tu Ubuntu lo bloquea, y sin él «Crear» no abre al asistente. Para permitirlo: echo kernel.apparmor_restrict_unprivileged_userns=0 | sudo tee /etc/sysctl.d/60-puzel.conf && sudo sysctl --system (quita una protección extra de Ubuntu para todos los programas)' : 'este sistema no lo permite: «Crear» no abre al asistente (sirve en Linux y en Windows con WSL)' },
-    { que: 'Navegador de pruebas', bien: abre ? true : null, detalle: abre ? 'listo' : `sin él no se prueban las páginas: en ${TGH_ROOT}, ${chromium ? 'sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium' : 'pnpm exec playwright install chromium'}` },
+    { que: 'Navegador de pruebas', bien: abre ? true : null, detalle: abre ? 'listo' : `sin él no se prueban las páginas: en ${TGH_ROOT}, ${chromium ? 'sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium' : 'pnpm exec playwright install chromium'}`, arreglo: `cd ${TGH_ROOT} && ${chromium ? 'sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium' : 'pnpm exec playwright install chromium'}` },
     { que: 'Espacio en disco', bien: gb >= 2 ? true : null, detalle: `${gb.toFixed(1)} GB libres` },
   ]
 }

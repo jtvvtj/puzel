@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FromPreview, PreviewMode, ToPreview } from '@/preview/protocol'
 import { previewUrl } from '@/preview/protocol'
+import { PIEZAS } from '@/escritorio/origen'
 import { cn } from '@/lib/cn'
 
 type Props = {
@@ -57,11 +58,11 @@ export function PreviewFrame({
     return () => io.disconnect()
   }, [lazy, visible])
 
-  const send = (m: ToPreview) => ref.current?.contentWindow?.postMessage(m, location.origin)
+  const send = (m: ToPreview) => ref.current?.contentWindow?.postMessage(m, PIEZAS)
 
   useEffect(() => {
     const onMsg = (e: MessageEvent<FromPreview>) => {
-      if (e.source !== ref.current?.contentWindow || e.origin !== location.origin) return
+      if (e.source !== ref.current?.contentWindow || e.origin !== PIEZAS) return
       const m = e.data
       if (!m || typeof m !== 'object') return
       if (m.type === 'tgh:ready') {

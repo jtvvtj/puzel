@@ -36,8 +36,14 @@ export function credencial(agente: AgentName, modelo: string, env: NodeJS.Proces
     if (typeof o?.accessToken !== 'string' || (o.expiresAt && Number(o.expiresAt) < Date.now() + 10 * 60_000)) throw new Error(CLAUDE_VENCIDA)
     return { archivos: {}, env: { CLAUDE_CODE_OAUTH_TOKEN: o.accessToken } }
   }
+  const todas = leerJson(join(env.XDG_DATA_HOME ?? join(env.HOME ?? homedir(), '.local', 'share'), 'opencode', 'auth.json'))
+  // en la terminal la persona cambia de modelo sin salir: van las de OpenCode, y las de otros servicios no
+  if (!modelo) {
+    const suyas = Object.fromEntries(Object.entries(todas ?? {}).filter(([k]) => /^opencode(-go)?$/.test(k)))
+    return { archivos: {}, env: { ...(Object.keys(suyas).length ? { OPENCODE_AUTH_CONTENT: JSON.stringify(suyas) } : {}), ...(env.OPENCODE_API_KEY ? { OPENCODE_API_KEY: env.OPENCODE_API_KEY } : {}) } }
+  }
   const servicio = modelo.split('/')[0]!
-  const una = leerJson(join(env.XDG_DATA_HOME ?? join(env.HOME ?? homedir(), '.local', 'share'), 'opencode', 'auth.json'))?.[servicio]
+  const una = todas?.[servicio]
   return {
     archivos: una ? { '.local/share/opencode/auth.json': JSON.stringify({ [servicio]: una }) } : {},
     env: env.OPENCODE_API_KEY ? { OPENCODE_API_KEY: env.OPENCODE_API_KEY } : {},
@@ -66,7 +72,7 @@ export interface Encerrado {
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[]): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string } } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(NO_AISLA)
   const cred = credencial(agente, modelo)
   const exe = programa(agente)
@@ -85,7 +91,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
     casas.delete(casa)
   }
   try {
-    for (const [f, t] of Object.entries(cred.archivos)) {
+    for (const [f, t] of Object.entries({ ...cred.archivos, ...o.archivos })) {
       mkdirSync(dirname(join(casa, f)), { recursive: true })
       writeFileSync(join(casa, f), t, { mode: 0o600 })
     }
@@ -102,7 +108,8 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       PATH: `${join(nodo, 'bin')}:/usr/local/bin:/usr/bin:/bin`,
       HOME: '/tmp/casa',
       PUZEL_CASA_REAL: homedir(),
-      TERM: 'dumb',
+      ...(o.conserva ? { PUZEL_CONSERVA: o.conserva.de, PUZEL_CONSERVA_EN: o.conserva.en } : {}),
+      ...(o.terminal ? { TERM: 'xterm-256color', COLORTERM: 'truecolor', TERM_PROGRAM: 'Puzel', LANG: process.env.LANG ?? 'C.UTF-8' } : { TERM: 'dumb' }),
       npm_config_cache: '/tmp/npm',
       npm_config_update_notifier: 'false',
       PLAYWRIGHT_BROWSERS_PATH: navegadores,
