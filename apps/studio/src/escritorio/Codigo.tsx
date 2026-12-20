@@ -1,21 +1,44 @@
-/** Un archivo de la app: se mira, se cambia y se pide que lo expliquen. Los renglones nuevos van marcados. */
-import { useEffect, useMemo, useState } from 'react'
-import CodeMirror, { Decoration, EditorView, type Extension } from '@uiw/react-codemirror'
+/** Un archivo de la app: se escribe directo y Ctrl+S lo guarda. Los renglones nuevos van marcados, y si alguien lo cambia afuera, se nota. */
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import CodeMirror, { Decoration, EditorView, StateEffect, StateField, type DecorationSet, type Extension, type Text } from '@uiw/react-codemirror'
 import { css } from '@codemirror/lang-css'
 import { html } from '@codemirror/lang-html'
 import { javascript } from '@codemirror/lang-javascript'
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
 import { tags as t } from '@lezer/highlight'
 import { Button } from '@/components/ui'
-import { Dicho, Espera } from '@/components/piezas-ui'
+import { Espera } from '@/components/piezas-ui'
+import { cn } from '@/lib/cn'
 import { useTheme } from '@/lib/theme'
 import { pedir, textoDe, useMia } from '@/lib/taller'
-import { pedirEnTerminal } from './pedir'
-import { hayEscritorio } from './conexion'
+import { diferencias, resumir } from './diferencias'
 
-interface Abierto { texto: string; huella: string; nuevos: [number, number][] }
+interface Abierto { texto: string; huella: string; nuevos: [number, number][]; soloLectura: boolean; binario?: boolean; imagen?: string }
+type Guardado = { estado: 'guardando' } | { estado: 'bien' } | { estado: 'mal' | 'error'; texto: string } | null
+
 const marca = Decoration.line({ class: 'puzel-nuevo' })
-const tema = EditorView.theme({ '&': { backgroundColor: 'transparent', height: '100%', fontSize: '14px' }, '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--tenue)' }, '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.7' }, '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'transparent' }, '.puzel-nuevo': { backgroundColor: 'color-mix(in srgb, var(--ring) 22%, transparent)' }, '&.cm-focused': { outline: 'none' } })
+const ponerNuevos = StateEffect.define<[number, number][]>()
+const lineas = (ns: [number, number][], doc: Text) => Decoration.set(ns.flatMap(([d, n]) => Array.from({ length: n }, (_, i) => d + i)).filter((l) => l >= 1 && l <= doc.lines).map((l) => marca.range(doc.line(l).from)))
+/** Las marcas siguen a su renglón mientras se escribe encima. */
+const nuevosCampo = StateField.define<DecorationSet>({
+  create: () => Decoration.none,
+  update(deco, tr) {
+    let d = deco.map(tr.changes)
+    for (const e of tr.effects) if (e.is(ponerNuevos)) d = lineas(e.value, tr.state.doc)
+    return d
+  },
+  provide: (f) => EditorView.decorations.from(f),
+})
+const tema = EditorView.theme({
+  '&': { backgroundColor: 'transparent', height: '100%', fontSize: '14px' },
+  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--tenue)' },
+  '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.65' },
+  '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--foreground) 4%, transparent)' },
+  '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--foreground)' },
+  '.puzel-nuevo': { backgroundColor: 'color-mix(in srgb, var(--ring) 22%, transparent)' },
+  '&.cm-focused': { outline: 'none' },
+  '.cm-cursor': { borderLeftColor: 'var(--foreground)' },
+})
 const colores = (oscuro: boolean) => {
   const [clave, texto, dato, gris] = oscuro ? ['#62b4d8', '#e8be74', '#a6d5e9', '#85898c'] : ['#1f6a8c', '#805300', '#2b5d73', '#667177']
   return syntaxHighlighting(HighlightStyle.define([
@@ -28,73 +51,228 @@ const colores = (oscuro: boolean) => {
 }
 const lenguaje = (r: string): Extension[] => (/\.(tsx?|jsx?|mjs|cjs|json)$/.test(r) ? [javascript({ jsx: true, typescript: /\.tsx?$/.test(r) })] : /\.css$/.test(r) ? [css()] : /\.(html|svg)$/.test(r) ? [html()] : [])
 
-export function Codigo({ ruta, nombre }: { ruta: string; nombre: string }) {
+/**
+ * `activo`: es la pestaña que se ve (solo esa mira cada 3 segundos si cambió afuera).
+ * `onSucio`: avisa si quedó algo sin guardar, para el punto de la pestaña.
+ */
+export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: string; nombre?: string; activo?: boolean; onSucio?: (sucio: boolean) => void; onSeleccion?: (s: { desde: number; hasta: number; texto: string } | null) => void }) {
   const id = useMia((s) => s.id)!
   const oscuro = useTheme((s) => s.theme === 'dark')
   const [a, setA] = useState<Abierto | null>(null)
   const [texto, setTexto] = useState('')
-  const [editando, setEditando] = useState(false)
-  const [estado, setEstado] = useState<'' | 'guardando' | 'mal' | 'bien'>('')
   const [error, setError] = useState('')
+  const [guardado, setGuardado] = useState<Guardado>(null)
+  const [porQue, setPorQue] = useState(false)
+  const [afuera, setAfuera] = useState<Abierto | null>(null)
+  const [verDif, setVerDif] = useState(false)
+  const [seFue, setSeFue] = useState(false)
+  const vista = useRef<EditorView | null>(null)
+  // los renglones marcados, para dárselos a la IA del lado
+  const alSeleccionar = useRef(onSeleccion)
+  alSeleccionar.current = onSeleccion
+  // lo último, para lo que corre fuera de React (el reloj, Ctrl+S mientras se guarda)
+  const ya = useRef({ a: null as Abierto | null, texto: '', afuera: null as Abierto | null, enVuelo: false, otraVez: false })
+  const ponerA = useCallback((x: Abierto) => {
+    ya.current.a = x
+    setA(x)
+  }, [])
+  const ponerTexto = useCallback((x: string) => {
+    ya.current.texto = x
+    setTexto(x)
+  }, [])
+  const ponerAfuera = useCallback((x: Abierto | null) => {
+    ya.current.afuera = x
+    setAfuera(x)
+    if (!x) setVerDif(false)
+  }, [])
+  const url = `/apps/${id}/archivo?ruta=${encodeURIComponent(ruta)}`
+
   useEffect(() => {
     let vivo = true
-    setA(null)
-    setEditando(false)
-    setError('')
-    setEstado('')
-    pedir<Abierto>(`/apps/${id}/archivo?ruta=${encodeURIComponent(ruta)}`).then((x) => vivo && (setA(x), setTexto(x.texto)), (e) => vivo && setError(textoDe(e)))
+    pedir<Abierto>(url).then((x) => vivo && (ponerA(x), ponerTexto(x.texto)), (e) => vivo && setError(textoDe(e)))
     return () => void (vivo = false)
-  }, [id, ruta])
+  }, [url, ponerA, ponerTexto])
+  useEffect(() => {
+    if (a && vista.current) vista.current.dispatch({ effects: ponerNuevos.of(a.nuevos) })
+  }, [a])
+
+  const sucio = !!a && texto !== a.texto
+  useEffect(() => onSucio?.(sucio), [sucio, onSucio])
+
+  /** Mira la huella: si cambió y no hay nada sin guardar, trae lo nuevo; si hay, avisa. */
+  const mirar = useCallback(async () => {
+    const y = ya.current
+    if (!y.a || y.enVuelo) return
+    let h: string
+    try {
+      h = (await pedir<{ huella: string }>(`${url}&solo=huella`)).huella
+    } catch (e) {
+      setSeFue(/ya no está/.test(textoDe(e)))
+      return
+    }
+    setSeFue(false)
+    if (h === y.a.huella) return void (y.afuera && ponerAfuera(null))
+    if (y.afuera?.huella === h) return
+    const nuevo = await pedir<Abierto>(url).catch(() => null)
+    if (!nuevo || y.enVuelo || nuevo.huella === y.a.huella) return
+    if (y.texto === y.a.texto) {
+      ponerA(nuevo)
+      ponerTexto(nuevo.texto)
+      ponerAfuera(null)
+    } else ponerAfuera(nuevo)
+  }, [url, ponerA, ponerTexto, ponerAfuera])
+  useEffect(() => {
+    if (!activo) return
+    void mirar()
+    const reloj = setInterval(() => document.visibilityState === 'visible' && void mirar(), 3000)
+    const alVolver = () => void mirar()
+    window.addEventListener('focus', alVolver)
+    return () => (clearInterval(reloj), window.removeEventListener('focus', alVolver))
+  }, [activo, mirar])
+
+  /** Guarda lo que hay ahora. Mientras revisa que la app arme se puede seguir escribiendo; si se aprieta otra vez, guarda al terminar. */
+  const guardar = useCallback(async (huellaNueva?: string) => {
+    const y = ya.current
+    if (!y.a || y.a.soloLectura || y.a.binario) return
+    if (y.enVuelo) return void (y.otraVez = true)
+    if (y.texto === y.a.texto && !huellaNueva) return
+    y.enVuelo = true
+    setGuardado({ estado: 'guardando' })
+    setPorQue(false)
+    const enviado = y.texto
+    try {
+      const r = await pedir<{ compila: boolean; error: string; huella: string; nuevos: [number, number][] }>(`/apps/${id}/escribir`, { ruta, texto: enviado, huella: huellaNueva ?? y.a.huella })
+      ponerA({ ...y.a, texto: enviado, huella: r.huella, nuevos: r.nuevos })
+      ponerAfuera(null)
+      setGuardado(r.compila ? { estado: 'bien' } : { estado: 'mal', texto: r.error })
+    } catch (e) {
+      const m = textoDe(e)
+      setGuardado(/cambió mientras/.test(m) ? null : { estado: 'error', texto: m })
+      y.otraVez = false
+      if (/cambió mientras/.test(m)) {
+        y.enVuelo = false
+        return void mirar()
+      }
+    } finally {
+      y.enVuelo = false
+    }
+    if (y.otraVez) {
+      y.otraVez = false
+      void guardar()
+    }
+  }, [id, ruta, ponerA, ponerAfuera, mirar])
+
   const ext = useMemo(
     () => [
       ...lenguaje(ruta),
       tema,
       colores(oscuro),
-      EditorView.lineWrapping,
-      EditorView.contentAttributes.of({ 'aria-label': `Código de ${nombre}` }),
-      ...(a && !editando ? [EditorView.decorations.of((v) => Decoration.set(a.nuevos.flatMap(([d, n]) => Array.from({ length: n }, (_, i) => d + i)).filter((l) => l <= v.state.doc.lines).map((l) => marca.range(v.state.doc.line(l).from))))] : []),
+      nuevosCampo,
+      EditorView.contentAttributes.of({ 'aria-label': `Código de ${ruta}` }),
+      EditorView.updateListener.of((u) => {
+        if (!u.selectionSet) return
+        const r = u.state.selection.main
+        if (r.empty) return alSeleccionar.current?.(null)
+        const d = u.state.doc
+        alSeleccionar.current?.({ desde: d.lineAt(r.from).number, hasta: d.lineAt(r.to).number, texto: d.sliceString(r.from, r.to).slice(0, 20_000) })
+      }),
     ],
-    [ruta, nombre, a, editando, oscuro],
+    [ruta, oscuro],
   )
-  if (error && !a) return <div className="p-5"><Dicho>{error}</Dicho></div>
+  const dif = useMemo(() => (verDif && afuera ? resumir(diferencias(texto, afuera.texto)) : []), [verDif, afuera, texto])
+
+  if (error && !a) return <Mensaje>{error}</Mensaje>
   if (!a) return <Espera>Abriendo…</Espera>
   const nuevos = a.nuevos.reduce((s, [, n]) => s + n, 0)
-  const guardar = async () => {
-    setEstado('guardando')
-    setError('')
-    try {
-      const r = await pedir<Abierto & { compila: boolean; error: string }>(`/apps/${id}/escribir`, { ruta, texto, huella: a.huella })
-      setA(r)
-      setEditando(false)
-      setEstado(r.compila ? 'bien' : 'mal')
-      setError(r.error)
-    } catch (e) {
-      setEstado('')
-      setError(textoDe(e))
-    }
-  }
+  const partes = ruta.split('/')
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <div className="flex min-h-12 flex-wrap items-center gap-2 border-b px-4 py-1.5 text-sm">
-        <span className="font-medium">{nombre}</span>
-        {nuevos > 0 && !editando && <span className="text-muted-foreground">{nuevos === 1 ? '1 renglón nuevo' : `${nuevos} renglones nuevos`}</span>}
-        {estado === 'bien' && <span role="status" className="text-enlace">Guardado. La app sigue funcionando.</span>}
-        <span className="ml-auto flex gap-2">
-          {editando ? (
-            <>
-              <Button disabled={estado === 'guardando'} onClick={() => (setTexto(a.texto), setEditando(false), setError(''))}>Descartar</Button>
-              <Button variant="primary" disabled={estado === 'guardando' || texto === a.texto} onClick={() => void guardar()}>{estado === 'guardando' ? 'Guardando y revisando…' : 'Guardar'}</Button>
-            </>
-          ) : (
-            <>
-              <Button variant="ghost" onClick={() => setEditando(true)}>Cambiar a mano</Button>
-              {hayEscritorio() && <Button onClick={() => void pedirEnTerminal(`Explícame en simple, sin cambiar nada, qué hace el archivo ${ruta} y para qué sirve en mi app.`)}>Explícame esto</Button>}
-            </>
-          )}
+    <div
+      className="flex min-h-0 min-w-0 flex-1 flex-col"
+      onKeyDownCapture={(e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') {
+          e.preventDefault()
+          void guardar()
+        }
+      }}
+    >
+      <div className="flex h-8 shrink-0 items-center gap-3 border-b px-4 text-[13px] text-muted-foreground">
+        <span className="min-w-0 truncate" title={ruta}>
+          {partes.map((p, i) => (
+            <span key={i}>
+              {i > 0 && <span className="px-1 opacity-60">›</span>}
+              <span className={i === partes.length - 1 ? 'text-foreground' : undefined}>{p}</span>
+            </span>
+          ))}
+        </span>
+        <span className="ml-auto flex shrink-0 items-center gap-3">
+          {a.soloLectura && !a.binario && <span>Solo para mirar</span>}
+          {nuevos > 0 && <span className="text-enlace">{nuevos === 1 ? '1 renglón nuevo' : `${nuevos} renglones nuevos`}</span>}
+          <Estado g={guardado} sucio={sucio} soloLectura={a.soloLectura} porQue={porQue} setPorQue={setPorQue} />
         </span>
       </div>
-      {error && <div className="p-3"><Dicho titulo={estado === 'mal' ? 'Quedó guardado, pero la app ya no arma' : undefined}>{error}{estado === 'mal' && ' Puedes arreglarlo, o volver a la versión anterior en «Versiones».'}</Dicho></div>}
-      <CodeMirror className="min-h-0 flex-1 overflow-hidden" height="100%" theme="none" value={editando ? texto : a.texto} editable={editando} readOnly={!editando} onChange={setTexto} extensions={ext} basicSetup={{ foldGutter: false, highlightActiveLine: false, autocompletion: editando, lineNumbers: true }} />
+      {porQue && guardado && 'texto' in guardado && <div className="border-b bg-destructive/8 px-4 py-2 font-mono text-xs whitespace-pre-wrap">{guardado.texto || 'No dijo por qué.'} Puedes arreglarlo, o volver a la versión anterior en «Versiones».</div>}
+      {seFue && <div role="status" className="border-b px-4 py-2 text-sm text-muted-foreground">Este archivo ya no está en la carpeta. Si guardas, no se vuelve a crear.</div>}
+      {afuera && (
+        <div role="alert" className="flex flex-wrap items-center gap-2 border-b border-aviso/60 bg-aviso/10 px-4 py-2 text-sm">
+          <span className="mr-auto font-medium">Este archivo cambió afuera</span>
+          <Button size="xs" onClick={() => (ponerA(afuera), ponerTexto(afuera.texto), ponerAfuera(null))}>Usar lo nuevo</Button>
+          <Button size="xs" onClick={() => void guardar(afuera.huella)}>Quedarme con lo mío</Button>
+          <Button size="xs" variant="ghost" aria-pressed={verDif} onClick={() => setVerDif((v) => !v)}>{verDif ? 'Volver a lo mío' : 'Ver diferencias'}</Button>
+        </div>
+      )}
+      {verDif && afuera && (
+        <div aria-label="Diferencias" className="min-h-0 flex-1 overflow-auto py-2 font-mono text-[13px] leading-[1.65]">
+          <div className="flex gap-4 px-4 pb-2 font-sans text-xs text-muted-foreground"><span><span className="text-destructive">−</span> lo tuyo</span><span><span className="text-enlace">+</span> lo nuevo de afuera</span></div>
+          {dif.map((r, i) =>
+            r.tipo === 'salto' ? (
+              <div key={i} className="px-4 py-0.5 font-sans text-xs text-muted-foreground">{r.cuantos === 1 ? '1 renglón igual' : `${r.cuantos} renglones iguales`}</div>
+            ) : (
+              <div key={i} className={cn('px-4 whitespace-pre-wrap', r.tipo === 'sale' && 'bg-destructive/12', r.tipo === 'entra' && 'bg-ring/18')}>
+                <span className="inline-block w-4 select-none text-muted-foreground">{r.tipo === 'sale' ? '−' : r.tipo === 'entra' ? '+' : ' '}</span>
+                {r.texto || ' '}
+              </div>
+            ),
+          )}
+        </div>
+      )}
+      {a.imagen ? (
+        <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6"><img src={a.imagen} alt={partes.at(-1)} className="max-h-full max-w-full rounded border bg-[repeating-conic-gradient(#8882_0_25%,transparent_0_50%)] bg-[length:16px_16px]" /></div>
+      ) : a.binario ? (
+        <Mensaje>Este archivo no se puede ver aquí: no es texto.</Mensaje>
+      ) : (
+        <CodeMirror
+          className={cn('min-h-0 flex-1 overflow-hidden', verDif && afuera && 'hidden')}
+          height="100%"
+          theme="none"
+          value={texto}
+          editable={!a.soloLectura}
+          readOnly={a.soloLectura}
+          onChange={ponerTexto}
+          onCreateEditor={(v) => {
+            vista.current = v
+            v.dispatch({ effects: ponerNuevos.of(ya.current.a?.nuevos ?? []) })
+          }}
+          extensions={ext}
+          basicSetup={{ foldGutter: true, highlightActiveLine: true, autocompletion: !a.soloLectura, lineNumbers: true, searchKeymap: true }}
+        />
+      )}
     </div>
   )
+}
+
+const Mensaje = ({ children }: { children: ReactNode }) => <div className="flex min-h-0 flex-1 items-center justify-center p-8 text-center text-muted-foreground">{children}</div>
+
+function Estado({ g, sucio, soloLectura, porQue, setPorQue }: { g: Guardado; sucio: boolean; soloLectura: boolean; porQue: boolean; setPorQue: (x: boolean) => void }) {
+  if (soloLectura) return null
+  if (g?.estado === 'guardando') return <span role="status">Guardando y revisando que la app arme…</span>
+  if (g?.estado === 'mal' || g?.estado === 'error')
+    return (
+      <button type="button" onClick={() => setPorQue(!porQue)} className="cursor-pointer text-destructive hover:underline">
+        {g.estado === 'mal' ? 'Guardado, pero la app ya no arma' : g.texto}
+        {g.estado === 'mal' && <span className="ml-1">{porQue ? '· Ocultar' : '· Ver por qué'}</span>}
+      </button>
+    )
+  if (sucio) return <span>Sin guardar · Ctrl+S</span>
+  if (g?.estado === 'bien') return <span role="status" className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-enlace" aria-hidden />Guardado. La app arma bien.</span>
+  return null
 }

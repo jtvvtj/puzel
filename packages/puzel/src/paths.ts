@@ -11,6 +11,7 @@ export const TGH_ROOT = resolve(process.env.PUZEL_TGH_ROOT ?? join(here, '..', '
 export const REGISTRY_DIR = join(TGH_ROOT, 'packages', 'registry')
 export const MANIFEST_PATH = join(REGISTRY_DIR, 'dist', 'manifest.json')
 export const INDEX_PATH = join(TGH_ROOT, 'packages', 'puzel', 'dist', 'index.json')
+export const BASES_PATH = join(TGH_ROOT, 'data', 'apps', 'bases.json')
 export const APPS_INDEX_PATH = join(TGH_ROOT, 'data', 'apps', 'index.json')
 
 export function assertLibrary() {

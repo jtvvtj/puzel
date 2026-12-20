@@ -6,9 +6,21 @@ import type { Que } from './protocolo'
 import { tomar, Vista } from './vista'
 
 export interface Caja { x: number; y: number; w: number; h: number }
-export interface VentanaT extends Caja { clave: number; ids: string[]; activa: string | null; grande: boolean }
+export type Lado = 'medio' | 'arriba' | 'abajo' | 'izquierda' | 'derecha'
+export const LADOS: [Lado, string][] = [['medio', 'Al medio'], ['arriba', 'Arriba'], ['abajo', 'Abajo'], ['izquierda', 'A la izquierda'], ['derecha', 'A la derecha']]
+export interface VentanaT extends Caja { clave: number; ids: string[]; activa: string | null; grande: boolean; anclada?: Lado | null; tam?: number }
 export const MIN = { w: 380, h: 240 }
 const DONDE = 'puzel-terminal'
+const ANCLA = 'puzel-terminal-ancla'
+/** Cómo la dejó la última vez: la próxima que se abre parte igual. */
+export const anclaGuardada = (): { anclada: Lado | null; tam: number } => {
+  try {
+    const x = JSON.parse(localStorage.getItem(ANCLA) ?? 'null') as { anclada: Lado | null; tam: number } | null
+    return x && (x.anclada === null || ['medio', 'arriba', 'abajo', 'izquierda', 'derecha'].includes(x.anclada)) && Number.isFinite(x.tam) ? x : { anclada: null, tam: 320 }
+  } catch {
+    return { anclada: null, tam: 320 }
+  }
+}
 /** Las vistas dibujadas en esta página, por terminal. */
 export const vistas = new Map<string, Vista>()
 // para las pruebas: leer lo que hay dibujado. Es de esta misma página; nadie de afuera llega a ella
@@ -65,7 +77,14 @@ export const useVentanas = create<Estado>((set, get) => ({
   poner: (k, c) => {
     set((s) => ({ ventanas: s.ventanas.map((v) => (v.clave === k ? { ...v, ...c } : v)) }))
     const v = get().ventanas.find((x) => x.clave === k)
-    if (v && !v.grande) recuerda(v)
+    if (v && !v.grande && !v.anclada) recuerda(v)
+    if (v && ('anclada' in c || 'tam' in c)) {
+      // solo una anclada a la vez: si se ancla otra, la anterior vuelve a flotar
+      if (c.anclada) set((s) => ({ ventanas: s.ventanas.map((w) => (w.clave !== k && w.anclada ? { ...w, anclada: null } : w)) }))
+      try {
+        localStorage.setItem(ANCLA, JSON.stringify({ anclada: v.anclada ?? null, tam: v.tam ?? 320 }))
+      } catch {}
+    }
   },
   alFrente: (k) => {
     const { ventanas } = get()
@@ -76,7 +95,9 @@ export const useVentanas = create<Estado>((set, get) => ({
     const en = o.aparte ? undefined : (s.ventanas.find((v) => v.clave === o.en) ?? s.ventanas.at(-1))
     const ultima = s.ventanas.at(-1)
     // la ventana aparece antes de que conteste el programa: se siente inmediata
-    const v: VentanaT = en ?? { clave: ++clave, ids: [], activa: null, grande: false, ...entera(ultima ? { ...ultima, x: ultima.x + 36, y: ultima.y + 36 } : (leida() ?? alMedio())) }
+    const yaAnclada = s.ventanas.some((x) => x.anclada)
+    const g = anclaGuardada()
+    const v: VentanaT = en ?? { clave: ++clave, ids: [], activa: null, grande: false, ...(yaAnclada ? {} : { anclada: g.anclada, tam: g.tam }), ...entera(ultima ? { ...ultima, x: ultima.x + 36, y: ultima.y + 36 } : (leida() ?? alMedio())) }
     const vista = tomar()
     const provisoria = `nueva-${Math.random().toString(36).slice(2)}`
     vistas.set(provisoria, vista)

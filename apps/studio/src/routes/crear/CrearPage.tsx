@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn'
 import { pedir, textoDe, useDatos, useMia, type Opciones, type Resumen } from '@/lib/taller'
 
 export function CrearPage() {
-  const { app, tipo } = useSearch({ from: '/crear' })
+  const { app, tipo, desc, nombre } = useSearch({ from: '/crear' })
   const ir = useNavigate()
   const { elegir } = useMia()
   // las direcciones de antes (/crear?app=…) siguen llevando a la app
@@ -22,15 +22,39 @@ export function CrearPage() {
   if (app) return <Espera />
   if (!op) return error ? <Hoja titulo="Crear"><Dicho>{error}</Dicho></Hoja> : <Espera />
   const t = op.tipos.find((x) => x.id === tipo)
-  return t ? <Formulario key={t.id} op={op} t={t} /> : <Elegir op={op} />
+  return t ? <Formulario key={t.id} op={op} t={t} desc={desc} nombre={nombre} /> : <Elegir op={op} />
 }
 function Elegir({ op }: { op: Opciones }) {
+  const ir = useNavigate()
+  const [texto, setTexto] = useState('')
+  const [entendi, setEntendi] = useState<{ tipo: string | null; nombre: string } | null>(null)
+  const [error, setError] = useState('')
+  const t = entendi?.tipo ? op.tipos.find((x) => x.id === entendi.tipo) : null
+  const seguir = (tipo: string) => void ir({ to: '/crear', search: { tipo, desc: texto.trim() || undefined, nombre: entendi?.nombre || undefined } })
   return (
-    <Hoja titulo="¿Qué quieres hacer?" bajada="Elige lo que más se parezca. Después lo ajustas a tu gusto.">
+    <Hoja titulo="¿Qué quieres hacer?" bajada="Cuéntamelo con tus palabras, o elige lo que más se parezca.">
+      <Caja className="p-5">
+        <form className="space-y-3" onSubmit={(e) => (e.preventDefault(), texto.trim() && void pedir<{ tipo: string | null; nombre: string }>('/entender', { texto }).then(setEntendi, (x) => setError(textoDe(x))))}>
+          <label htmlFor="quiero" className="block text-base font-semibold">Cuéntame qué quieres hacer</label>
+          <textarea id="quiero" rows={3} className={cn(entrada, 'resize-y')} value={texto} onChange={(e) => (setTexto(e.target.value), setEntendi(null))} placeholder="Por ejemplo: quiero vender las velas que hago en mi casa, la tienda se llama Velas del Sur" />
+          <Button type="submit" variant="primary" size="md" disabled={!texto.trim()}>Seguir</Button>
+        </form>
+        {error && <div className="mt-3"><Dicho>{error}</Dicho></div>}
+        {entendi && (
+          <div className="mt-4" role="status">
+            {t ? (
+              <Dicho tono="azul" titulo={`Entendí: ${t.titulo}${entendi.nombre ? `, «${entendi.nombre}»` : ''}`} der={<><Button size="md" onClick={() => document.getElementById('tipos')?.scrollIntoView({ behavior: 'smooth' })}>Es otra cosa</Button><Button size="md" variant="primary" onClick={() => seguir(t.id)}>Sí, sigamos</Button></>}>{t.ejemplo}. Todavía no gasto nada: en el paso siguiente revisas todo.</Dicho>
+            ) : (
+              <Dicho tono="aviso" titulo="No me quedó claro qué tipo de app es">Elige abajo la que más se parezca. Lo que escribiste lo llevo igual.</Dicho>
+            )}
+          </div>
+        )}
+      </Caja>
+      <h2 id="tipos" className="text-lg font-semibold">O elige una</h2>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {op.tipos.map((t) => (
           <li key={t.id}>
-            <Link to="/crear" search={{ tipo: t.id }} className="block h-full rounded-xl border bg-card px-5 py-4 transition-colors hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+            <Link to="/crear" search={{ tipo: t.id, desc: texto.trim() || undefined }} className="block h-full rounded-xl border bg-card px-5 py-4 transition-colors hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
               <span className="block text-base font-semibold">{t.titulo}</span>
               <span className="mt-0.5 block text-muted-foreground">{t.ejemplo}</span>
             </Link>
@@ -65,10 +89,10 @@ function Muestra({ estilo, nombre }: { estilo: string; nombre: string }) {
   )
 }
 
-function Formulario({ op, t }: { op: Opciones; t: Opciones['tipos'][number] }) {
+function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opciones['tipos'][number]; desc?: string; nombre?: string }) {
   const ir = useNavigate()
   const { elegir, cargar } = useMia()
-  const [d, setD] = useState({ nombre: '', descripcion: '', estilo: 'claro', funciones: [] as string[], modelo: op.constructores[0]?.modelo ?? '' })
+  const [d, setD] = useState({ nombre, descripcion: desc, estilo: 'claro', funciones: [] as string[], modelo: op.constructores[0]?.modelo ?? '' })
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
   const crear = async () => {

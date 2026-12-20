@@ -23,7 +23,7 @@ export function sinEnlaces(dir: string) {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       const r = rel ? `${rel}/${e.name}` : e.name
       if (e.isSymbolicLink()) throw new Error(`Hay un enlace en la app (${r}): bórralo para seguir. Puzel no los sigue, porque podrían apuntar a otros archivos tuyos.`)
-      if (e.isDirectory() && !(e.name === 'node_modules' || r === '.git' || r === '.puzel/tmp')) ver(join(d, e.name), r)
+      if (e.isDirectory() && !(e.name === 'node_modules' || e.name === '.venv' || e.name === 'venv' || e.name === '.next' || r === '.git' || r === '.puzel/tmp')) ver(join(d, e.name), r)
     }
   }
   ver(dir, '')

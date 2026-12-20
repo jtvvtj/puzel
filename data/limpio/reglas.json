@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "nota": "Guía de código limpio de Puzel. Escrita con palabras propias a partir de las ideas de los libros y guías citados en cada regla; no copia sus textos. Cada regla trae dónde estudiar más.",
+  "reglas": [
+    {
+      "id": "nombres-claros",
+      "capa": "principio",
+      "tema": "Nombres",
+      "regla": "Los nombres dicen qué guardan o qué hacen",
+      "explicacion": "Un buen nombre ahorra una explicación. «totalConEnvio» se entiende solo; «t2» obliga a leer todo para adivinar.",
+      "paraLaIA": "Usa nombres que se puedan leer en voz alta y buscar. Nada de abreviaturas raras ni nombres de una letra fuera de ciclos cortos. Un mismo concepto se llama igual en toda la app.",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 2 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: variables", "url": "https://github.com/ryanmcdermott/clean-code-javascript#variables" },
+        { "nombre": "clean-code-python", "url": "https://github.com/zedr/clean-code-python" }
+      ]
+    },
+    {
+      "id": "una-cosa",
+      "capa": "principio",
+      "tema": "Funciones",
+      "regla": "Cada función hace una sola cosa",
+      "explicacion": "Si para contar lo que hace una función hay que decir «y además…», en realidad son dos. Separarlas las hace más fáciles de probar y de cambiar.",
+      "paraLaIA": "Si una función mezcla pasos de distinto nivel (leer datos, calcular, mostrar), saca cada paso a una función con nombre. No partas funciones que ya se entienden bien solo para que queden cortas.",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 3 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "Refactoring: extraer función (Martin Fowler)", "url": "https://refactoring.com/catalog/extractFunction.html" },
+        { "nombre": "clean-code-javascript: funciones", "url": "https://github.com/ryanmcdermott/clean-code-javascript#functions" }
+      ]
+    },
+    {
+      "id": "sin-sorpresas",
+      "capa": "principio",
+      "tema": "Funciones",
+      "regla": "Una función no cambia cosas que su nombre no avisa",
+      "explicacion": "Si «calcularTotal» además borra el carrito, alguien se va a llevar una sorpresa. Lo que cambia algo tiene que decirlo en su nombre.",
+      "paraLaIA": "Evita efectos escondidos: no modifiques los argumentos que recibes ni variables globales dentro de funciones que parecen solo de consulta. Separa «preguntar» de «cambiar».",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 3: efectos secundarios (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: evitar efectos secundarios", "url": "https://github.com/ryanmcdermott/clean-code-javascript#functions" }
+      ]
+    },
+    {
+      "id": "una-idea-un-lugar",
+      "capa": "principio",
+      "tema": "Repetición",
+      "regla": "Cada idea vive en un solo lugar, pero sin apurarse",
+      "explicacion": "Si el precio con impuesto se calcula en tres lugares, un día se cambia en dos y el tercero queda mal. Pero dos parecidos todavía no justifican juntar: a la tercera vez, sí.",
+      "paraLaIA": "Junta en una función o constante lo que se repite tres o más veces con el mismo significado. Si dos trozos se parecen pero significan cosas distintas, déjalos separados.",
+      "fuentes": [
+        { "nombre": "The Pragmatic Programmer: DRY (Hunt y Thomas)", "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" },
+        { "nombre": "Refactoring, la regla de tres (Martin Fowler)", "url": "https://refactoring.com/" },
+        { "nombre": "refactoring.guru: código repetido", "url": "https://refactoring.guru/smells/duplicate-code" }
+      ]
+    },
+    {
+      "id": "patrones-con-motivo",
+      "capa": "principio",
+      "tema": "Diseño",
+      "regla": "Un patrón solo cuando aparece el problema que resuelve",
+      "explicacion": "Una «fábrica» o una «estrategia» ayudan cuando el mismo «si es esto, haz aquello» se repite en varios lugares. Ponerlas por si acaso solo agrega piezas que nadie necesita.",
+      "paraLaIA": "No agregues capas, interfaces ni patrones «por si acaso». Usa una factoría o polimorfismo cuando el mismo switch o la misma cadena de if sobre el tipo aparece en tres o más lugares. Si el problema no está, no pongas el patrón.",
+      "fuentes": [
+        { "nombre": "Design Patterns (Gamma, Helm, Johnson y Vlissides)", "url": "https://refactoring.guru/design-patterns/catalog" },
+        { "nombre": "refactoring.guru: cuándo usar Factory Method", "url": "https://refactoring.guru/design-patterns/factory-method" },
+        { "nombre": "refactoring.guru: el mismo switch repetido", "url": "https://refactoring.guru/smells/switch-statements" },
+        { "nombre": "refactoring.guru: generalidad especulativa", "url": "https://refactoring.guru/smells/speculative-generality" },
+        { "nombre": "Refactoring: cambiar condicional por polimorfismo (Martin Fowler)", "url": "https://refactoring.com/catalog/replaceConditionalWithPolymorphism.html" }
+      ]
+    },
+    {
+      "id": "partes-hondas",
+      "capa": "principio",
+      "tema": "Diseño",
+      "regla": "Pocas partes, sencillas por fuera y completas por dentro",
+      "explicacion": "Partir todo en pedacitos también confunde: hay que saltar entre veinte archivos para entender una cosa. Mejor pocas partes que se usan fácil y hacen bien su trabajo.",
+      "paraLaIA": "No partas por partir. Prefiere módulos con una entrada simple que escondan el detalle, antes que muchas funciones de una línea que solo pasan datos de un lado a otro.",
+      "fuentes": [
+        { "nombre": "A Philosophy of Software Design (John Ousterhout)", "url": "https://web.stanford.edu/~ouster/cgi-bin/book.php" }
+      ]
+    },
+    {
+      "id": "capas-separadas",
+      "capa": "principio",
+      "tema": "Diseño",
+      "regla": "Las reglas del negocio no dependen de la pantalla ni de la base de datos",
+      "explicacion": "Cómo se calcula un descuento no debería cambiar porque cambió un botón. Lo importante va aparte de lo que se ve y de dónde se guarda.",
+      "paraLaIA": "Mantén la lógica del negocio (precios, permisos, estados) en funciones que no conocen React, HTTP ni SQL. La pantalla y el servidor las llaman; no al revés.",
+      "fuentes": [
+        { "nombre": "Clean Architecture (Robert C. Martin)", "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" },
+        { "nombre": "Node.js Best Practices: estructura por partes", "url": "https://github.com/goldbergyoni/nodebestpractices" }
+      ]
+    },
+    {
+      "id": "comentar-el-porque",
+      "capa": "principio",
+      "tema": "Comentarios",
+      "regla": "Los comentarios cuentan el porqué, no lo que ya se lee",
+      "explicacion": "«Suma uno» encima de «x + 1» sobra. «Sumamos uno porque el banco cuenta desde cero» sí ayuda. Y el código viejo comentado se borra: para eso están las versiones.",
+      "paraLaIA": "Borra comentarios que repiten el código y bloques de código comentado. Deja o agrega comentarios que expliquen decisiones que no se ven en el código.",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 4 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: comentarios", "url": "https://github.com/ryanmcdermott/clean-code-javascript#comments" },
+        { "nombre": "Guía de revisión de código de Google: comentarios", "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html" }
+      ]
+    },
+    {
+      "id": "errores-claros",
+      "capa": "principio",
+      "tema": "Errores",
+      "regla": "Los errores se avisan con un mensaje que se entiende",
+      "explicacion": "Cuando algo falla, quien lo ve tiene que saber qué pasó y qué hacer. Un error que se esconde aparece después, más grande y más difícil de encontrar.",
+      "paraLaIA": "Lanza errores con mensajes concretos. No uses null o -1 para decir «falló». Atrapa los errores donde puedas hacer algo útil con ellos; si no, déjalos subir.",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 7 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: manejo de errores", "url": "https://github.com/ryanmcdermott/clean-code-javascript#error-handling" },
+        { "nombre": "Node.js Best Practices: manejo de errores", "url": "https://github.com/goldbergyoni/nodebestpractices" }
+      ]
+    },
+    {
+      "id": "valores-con-nombre",
+      "capa": "principio",
+      "tema": "Nombres",
+      "regla": "Los números y textos especiales llevan nombre, y lo que cambia va aparte",
+      "explicacion": "Un «86400» suelto no dice nada; «SEGUNDOS_POR_DIA» sí. Y las direcciones o claves que cambian entre tu computador e internet van en la configuración, no escritas en el código.",
+      "paraLaIA": "Pon en constantes con nombre los números y textos que tienen un significado. Lee de la configuración o de variables de entorno lo que cambia según dónde corre la app.",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 17 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: nombres que se pueden buscar", "url": "https://github.com/ryanmcdermott/clean-code-javascript#variables" },
+        { "nombre": "The Pragmatic Programmer (Hunt y Thomas)", "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" }
+      ]
+    },
+    {
+      "id": "esperas-ordenadas",
+      "capa": "principio",
+      "tema": "Funciones",
+      "regla": "Lo que espera respuesta se escribe en orden, sin pirámides",
+      "explicacion": "Cuando una cosa espera a otra que espera a otra, el código se va corriendo a la derecha y se pierde el hilo. Escrito paso a paso se lee de arriba abajo.",
+      "paraLaIA": "Usa async/await (o el equivalente del lenguaje) en vez de callbacks anidados. No dejes promesas sin esperar ni sin manejar su error.",
+      "lenguajes": ["javascript", "typescript", "python"],
+      "fuentes": [
+        { "nombre": "clean-code-javascript: concurrencia", "url": "https://github.com/ryanmcdermott/clean-code-javascript#concurrency" },
+        { "nombre": "Node.js Best Practices: async-await", "url": "https://github.com/goldbergyoni/nodebestpractices" }
+      ]
+    },
+    {
+      "id": "pruebas-claras",
+      "capa": "principio",
+      "tema": "Pruebas",
+      "regla": "Cada prueba revisa una idea y se lee como un ejemplo",
+      "explicacion": "Una prueba buena se lee como «si pasa esto, debe pasar aquello». Si una prueba revisa diez cosas, cuando falla nadie sabe cuál.",
+      "paraLaIA": "Pruebas cortas, con nombre que describe el caso, una idea por prueba y sin depender del orden ni de la red.",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 9 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: pruebas", "url": "https://github.com/ryanmcdermott/clean-code-javascript#testing" }
+      ]
+    },
+    {
+      "id": "componer",
+      "capa": "principio",
+      "tema": "Diseño",
+      "regla": "Mejor juntar piezas que heredar de familias largas",
+      "explicacion": "Armar algo con piezas que se pueden cambiar es más flexible que una cadena de «es un tipo de… que es un tipo de…».",
+      "paraLaIA": "Prefiere composición sobre herencia. Usa herencia solo para relaciones «es un» claras y cortas.",
+      "fuentes": [
+        { "nombre": "Design Patterns (Gamma, Helm, Johnson y Vlissides)", "url": "https://refactoring.guru/design-patterns" },
+        { "nombre": "clean-code-javascript: composición", "url": "https://github.com/ryanmcdermott/clean-code-javascript#classes" }
+      ]
+    },
+    {
+      "id": "dejarlo-mejor",
+      "capa": "principio",
+      "tema": "Hábitos",
+      "regla": "Cambios chicos que dejan el código un poco mejor",
+      "explicacion": "Un vidrio roto que nadie arregla invita a romper otro. Arreglar lo pequeño al pasar, con cambios chicos, mantiene la app sana sin grandes obras.",
+      "paraLaIA": "Haz cambios pequeños y fáciles de revisar. No reescribas lo que funciona; mejora lo que tocas.",
+      "fuentes": [
+        { "nombre": "The Pragmatic Programmer: ventanas rotas (Hunt y Thomas)", "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" },
+        { "nombre": "Guía de Google: cambios pequeños", "url": "https://google.github.io/eng-practices/review/developer/small-cls.html" },
+        { "nombre": "Guía de Google: el estándar de una revisión", "url": "https://google.github.io/eng-practices/review/reviewer/standard.html" }
+      ]
+    },
+    {
+      "id": "funciones-cortas",
+      "capa": "medida",
+      "tema": "Funciones",
+      "regla": "Funciones que se leen de una vez",
+      "explicacion": "Una función muy larga obliga a recordar demasiado al leerla. Las pantallas tienen más margen porque llevan su dibujo dentro.",
+      "paraLaIA": "Parte la función en pasos con nombre propio, sin cambiar lo que hace. En componentes de pantalla, saca partes del dibujo a componentes más chicos.",
+      "limite": 60,
+      "limitePantallas": 100,
+      "herramienta": "lizard",
+      "fuentes": [
+        { "nombre": "refactoring.guru: función larga", "url": "https://refactoring.guru/smells/long-method" },
+        { "nombre": "Clean Code, cap. 3 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "Lizard (la herramienta que mide)", "url": "https://github.com/terryyin/lizard" }
+      ]
+    },
+    {
+      "id": "pocos-caminos",
+      "capa": "medida",
+      "tema": "Funciones",
+      "regla": "Funciones sin demasiados caminos",
+      "explicacion": "Cada «si pasa esto…» abre un camino nuevo. Con muchos caminos es difícil saber qué pasa en cada caso y probarlos todos.",
+      "paraLaIA": "Baja la cantidad de caminos: sale antes en los casos simples, saca condiciones a funciones con nombre o usa una tabla de valores en vez de una cadena larga de if.",
+      "limite": 15,
+      "herramienta": "lizard",
+      "fuentes": [
+        { "nombre": "refactoring.guru: simplificar condicionales", "url": "https://refactoring.guru/refactoring/techniques/simplifying-conditional-expressions" },
+        { "nombre": "Refactoring: descomponer condicional (Martin Fowler)", "url": "https://refactoring.com/catalog/decomposeConditional.html" },
+        { "nombre": "Lizard (la herramienta que mide)", "url": "https://github.com/terryyin/lizard" }
+      ]
+    },
+    {
+      "id": "pocos-datos-de-entrada",
+      "capa": "medida",
+      "tema": "Funciones",
+      "regla": "Funciones que piden pocos datos",
+      "explicacion": "Si una función pide siete datos, es fácil pasarlos en otro orden. Varios datos que van juntos pueden viajar como uno solo.",
+      "paraLaIA": "Si una función recibe más de cinco parámetros, agrúpalos en un objeto con nombre o revisa si hace más de una cosa.",
+      "limite": 5,
+      "herramienta": "lizard",
+      "fuentes": [
+        { "nombre": "refactoring.guru: lista larga de parámetros", "url": "https://refactoring.guru/smells/long-parameter-list" },
+        { "nombre": "Refactoring: agrupar parámetros (Martin Fowler)", "url": "https://refactoring.com/catalog/introduceParameterObject.html" },
+        { "nombre": "clean-code-javascript: pocos argumentos", "url": "https://github.com/ryanmcdermott/clean-code-javascript#functions" }
+      ]
+    },
+    {
+      "id": "archivos-medianos",
+      "capa": "medida",
+      "tema": "Archivos",
+      "regla": "Archivos de un tamaño que se puede recorrer",
+      "explicacion": "Un archivo enorme suele mezclar muchos temas. Separarlo por tema ayuda a encontrar las cosas.",
+      "paraLaIA": "Si un archivo pasa el límite, sepáralo por tema en archivos con nombre claro. No lo partas al azar.",
+      "limite": 500,
+      "herramienta": "puzel",
+      "fuentes": [
+        { "nombre": "refactoring.guru: clase grande", "url": "https://refactoring.guru/smells/large-class" },
+        { "nombre": "Clean Code, cap. 10 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" }
+      ]
+    },
+    {
+      "id": "sin-copiar-pegar",
+      "capa": "medida",
+      "tema": "Repetición",
+      "regla": "Sin trozos copiados y pegados",
+      "explicacion": "Un mismo trozo copiado en dos lugares hay que arreglarlo dos veces. Tarde o temprano uno queda distinto.",
+      "paraLaIA": "Junta el trozo repetido en una función o componente que usen los dos lugares, si significan lo mismo.",
+      "limite": 8,
+      "herramienta": "jscpd",
+      "fuentes": [
+        { "nombre": "refactoring.guru: código repetido", "url": "https://refactoring.guru/smells/duplicate-code" },
+        { "nombre": "The Pragmatic Programmer: DRY (Hunt y Thomas)", "url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" },
+        { "nombre": "jscpd (la herramienta que mide)", "url": "https://github.com/kucherenko/jscpd" }
+      ]
+    },
+    {
+      "id": "sin-codigo-sin-usar",
+      "capa": "medida",
+      "tema": "Limpieza",
+      "regla": "Sin código que nadie usa",
+      "explicacion": "Lo que nadie usa igual hay que leerlo y mantenerlo. Si algún día hace falta, está en las versiones.",
+      "paraLaIA": "Borra importaciones, variables, funciones y archivos que nadie usa. Antes de borrar algo exportado, confirma que no se usa por nombre en otro lado (rutas, configuración).",
+      "herramienta": "varias",
+      "fuentes": [
+        { "nombre": "refactoring.guru: código muerto", "url": "https://refactoring.guru/smells/dead-code" },
+        { "nombre": "Clean Code, cap. 17 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" }
+      ]
+    },
+    {
+      "id": "sin-circulos",
+      "capa": "medida",
+      "tema": "Diseño",
+      "regla": "Archivos que no se necesitan en círculo",
+      "explicacion": "Si A necesita a B y B necesita a A, no se puede entender ni cambiar uno sin el otro, y a veces la app se rompe al arrancar.",
+      "paraLaIA": "Rompe el círculo: mueve lo que comparten a un tercer archivo que los dos usen, o haz que solo uno dependa del otro.",
+      "herramienta": "puzel",
+      "fuentes": [
+        { "nombre": "Clean Architecture: sin ciclos entre partes (Robert C. Martin)", "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html" },
+        { "nombre": "A Philosophy of Software Design (John Ousterhout)", "url": "https://web.stanford.edu/~ouster/cgi-bin/book.php" }
+      ]
+    },
+    {
+      "id": "poca-sangria",
+      "capa": "lenguaje",
+      "tema": "Funciones",
+      "regla": "Sin «si» dentro de «si» dentro de «si»",
+      "explicacion": "Cada nivel adentro es una cosa más que recordar. Más de cuatro niveles cuesta mucho seguirlo.",
+      "paraLaIA": "Sal antes en los casos simples (return temprano) o saca el bloque de adentro a una función con nombre.",
+      "limite": 4,
+      "lenguajes": ["javascript", "typescript", "python"],
+      "herramienta": "linter",
+      "fuentes": [
+        { "nombre": "Refactoring: cambiar condicionales anidados por salidas tempranas (Martin Fowler)", "url": "https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html" },
+        { "nombre": "ESLint: max-depth", "url": "https://eslint.org/docs/latest/rules/max-depth" },
+        { "nombre": "Ruff: too-many-nested-blocks", "url": "https://docs.astral.sh/ruff/rules/too-many-nested-blocks/" }
+      ]
+    },
+    {
+      "id": "comparar-exacto",
+      "capa": "lenguaje",
+      "tema": "Errores",
+      "regla": "Comparar de forma exacta",
+      "explicacion": "Algunas comparaciones dan «igual» entre cosas distintas (como el número 0 y un texto vacío). Comparar exacto evita esas trampas.",
+      "paraLaIA": "En JavaScript y TypeScript usa === y !== (se permite == null). En Python compara con None, True y False usando «is».",
+      "lenguajes": ["javascript", "typescript", "python"],
+      "herramienta": "linter",
+      "fuentes": [
+        { "nombre": "Guía de estilo de Airbnb: comparaciones", "url": "https://github.com/airbnb/javascript" },
+        { "nombre": "ESLint: eqeqeq", "url": "https://eslint.org/docs/latest/rules/eqeqeq" },
+        { "nombre": "Ruff: none-comparison", "url": "https://docs.astral.sh/ruff/rules/none-comparison/" }
+      ]
+    },
+    {
+      "id": "no-esconder-errores",
+      "capa": "lenguaje",
+      "tema": "Errores",
+      "regla": "No esconder los errores en silencio",
+      "explicacion": "Atrapar un error y no hacer nada es como apagar la alarma de humo: el problema sigue ahí y nadie se entera.",
+      "paraLaIA": "Un catch o except vacío tiene que hacer algo: avisar, registrar o explicar con un comentario por qué se ignora. En Python no uses «except:» sin decir qué error esperas.",
+      "lenguajes": ["javascript", "typescript", "python"],
+      "herramienta": "linter",
+      "fuentes": [
+        { "nombre": "Clean Code, cap. 7 (Robert C. Martin)", "url": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884" },
+        { "nombre": "clean-code-javascript: no ignorar errores", "url": "https://github.com/ryanmcdermott/clean-code-javascript#error-handling" },
+        { "nombre": "ESLint: no-empty", "url": "https://eslint.org/docs/latest/rules/no-empty" },
+        { "nombre": "Ruff: bare-except", "url": "https://docs.astral.sh/ruff/rules/bare-except/" }
+      ]
+    },
+    {
+      "id": "tipos-concretos",
+      "capa": "lenguaje",
+      "tema": "Tipos",
+      "regla": "Decir qué tipo de dato es, en vez de «cualquiera»",
+      "explicacion": "Marcar un dato como «cualquier cosa» apaga la revisión que avisa de errores antes de que lleguen a tu gente.",
+      "paraLaIA": "Cambia «any» por el tipo real, por «unknown» con una revisión antes de usarlo, o por un tipo genérico.",
+      "lenguajes": ["typescript"],
+      "herramienta": "linter",
+      "fuentes": [
+        { "nombre": "clean-code-typescript", "url": "https://github.com/labs42io/clean-code-typescript" },
+        { "nombre": "typescript-eslint: no-explicit-any", "url": "https://typescript-eslint.io/rules/no-explicit-any/" }
+      ]
+    },
+    {
+      "id": "sin-valores-compartidos",
+      "capa": "lenguaje",
+      "tema": "Errores",
+      "regla": "Sin listas compartidas escondidas como valor por defecto",
+      "explicacion": "En Python, una lista puesta como valor por defecto se comparte entre todas las llamadas: lo que agrega una, lo ve la siguiente.",
+      "paraLaIA": "Usa None como valor por defecto y crea la lista o el diccionario dentro de la función.",
+      "lenguajes": ["python"],
+      "herramienta": "linter",
+      "fuentes": [
+        { "nombre": "clean-code-python", "url": "https://github.com/zedr/clean-code-python" },
+        { "nombre": "Ruff: mutable-argument-default", "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default/" }
+      ]
+    }
+  ]
+}

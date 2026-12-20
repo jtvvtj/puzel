@@ -29,6 +29,8 @@ const miRoutes = [
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/revisar', component: lazyRouteComponent(paginas, 'RevisarPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/agregar', component: lazyRouteComponent(paginas, 'AgregarPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa', component: lazyRouteComponent(paginas, 'MapaPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa-app', component: lazyRouteComponent(() => import('./escritorio/MapaInfra'), 'MapaInfraPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/limpio', component: lazyRouteComponent(() => import('./escritorio/Limpio'), 'LimpioPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/pruebas', component: lazyRouteComponent(paginas, 'PruebasPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/copia', component: lazyRouteComponent(paginas, 'CopiaPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/publicar', component: lazyRouteComponent(paginas, 'PublicarPage') }),
@@ -87,7 +89,7 @@ const resourcesRoute = createRoute({
 const crearRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/crear',
-  validateSearch: (s: Record<string, unknown>): { app?: string; tipo?: string } => ({ app: texto(s.app), tipo: texto(s.tipo) }),
+  validateSearch: (s: Record<string, unknown>): { app?: string; tipo?: string; desc?: string; nombre?: string } => ({ app: texto(s.app), tipo: texto(s.tipo), desc: texto(s.desc), nombre: texto(s.nombre) }),
   component: lazyRouteComponent(() => import('./routes/crear/CrearPage'), 'CrearPage'),
 })
 

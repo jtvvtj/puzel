@@ -15,5 +15,5 @@ const ver = (x) => {
   } else if (x && typeof x === 'object') Object.values(x).forEach(ver)
 }
 for (const f of readdirSync(salida)) if (f.endsWith('.json')) ver(JSON.parse(readFileSync(`${salida}/${f}`, 'utf8')))
-writeFileSync('src/puente/mdx-partes.js', `// Lo escribe scripts/contenido.mjs. No lo edites.\nexport const partes = {\n${[...partes].map(([h, c]) => `"${h}": function () {\n${c}\n},`).join('\n')}\n}\n`)
+writeFileSync('src/puente/mdx-partes.ts', `// @ts-nocheck\n// Lo escribe scripts/contenido.mjs. No lo edites.\nexport const partes = {\n${[...partes].map(([h, c]) => `"${h}": function () {\n${c}\n},`).join('\n')}\n}\n`)
 console.log(partes.size ? `${partes.size} artículos listos` : 'Contenidos listos')

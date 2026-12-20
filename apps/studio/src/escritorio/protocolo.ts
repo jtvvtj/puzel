@@ -57,6 +57,8 @@ export interface Escritorio {
   copiar: (t: string) => void
   pegar: () => Promise<string>
   abrirEnlace: (u: string) => void
+  /** el selector de carpetas de Windows; null si no eligió */
+  elegirCarpeta: () => Promise<string | null>
 }
 declare global {
   interface Window {

@@ -78,6 +78,8 @@ export function asincrono<P extends object>(f: (p: P) => Promise<ReactNode>): Co
     let r = pedidos.get(clave)
     if (!r) {
       r = f(p)
+      // use() la recibe igual; esto solo evita que un redirect() o un notFound() se vea como error suelto
+      r.catch(() => {})
       pedidos.set(clave, r)
       if (pedidos.size > 40) pedidos.delete(pedidos.keys().next().value!)
     }
@@ -94,6 +96,30 @@ interface ModuloPagina {
   default: ComponentType<any>
   metadata?: Meta
   generateMetadata?: (p: any, padre: any) => Meta | Promise<Meta>
+  // la forma antigua de Next (carpeta pages): los datos de la página los traía una función que corría antes
+  getServerSideProps?: (c: any) => Promise<any>
+  getStaticProps?: (c: any) => Promise<any>
+}
+const datosPedidos = new WeakMap<ModuloPagina, Map<string, Promise<Record<string, unknown>>>>()
+/** Corre la función de datos de una página antigua en el navegador. Si usa algo por conectar, avisa con eso. */
+function datosDe(modulo: ModuloPagina, params: Record<string, unknown>, query: Record<string, unknown>, clave: string): Promise<Record<string, unknown>> {
+  const suyos = datosPedidos.get(modulo) ?? new Map<string, Promise<Record<string, unknown>>>()
+  datosPedidos.set(modulo, suyos)
+  let p = suyos.get(clave)
+  if (!p) {
+    const f = modulo.getServerSideProps ?? modulo.getStaticProps!
+    p = Promise.resolve(f({ params, query, req: {}, res: {}, resolvedUrl: location.pathname + location.search, locale: undefined })).then((r) => {
+      if (r?.notFound) throw new NoEncontrado("no existe")
+      if (r?.redirect?.destination) throw new Redirige(r.redirect.destination)
+      return (r?.props ?? {}) as Record<string, unknown>
+    })
+    suyos.set(clave, p)
+  }
+  return p
+}
+function ConDatos({ C, modulo, params, searchParams, clave }: { C: ComponentType<any>; modulo: ModuloPagina; params: any; searchParams: any; clave: string }) {
+  const props = use(datosDe(modulo, { ...params }, { ...params, ...searchParams }, clave))
+  return <C params={params} searchParams={searchParams} {...props} />
 }
 const titulo = (t: unknown): string => (typeof t === "string" ? t : t && typeof t === "object" ? String((t as { absolute?: string; default?: string }).absolute ?? (t as { default?: string }).default ?? "") : "")
 
@@ -126,6 +152,7 @@ function Contenido({ modulo, orden, como }: { modulo: ModuloPagina; orden: strin
     return () => void (vivo = false)
   }, [modulo, params, searchParams])
   const C = modulo.default
+  if (modulo.getServerSideProps || modulo.getStaticProps) return <ConDatos C={C} modulo={modulo} params={params} searchParams={searchParams} clave={`${JSON.stringify(crudos)}?${search}`} />
   return <C params={params} searchParams={searchParams} />
 }
 
@@ -183,7 +210,9 @@ export function Marco({ de: L, nivel, ranuras, children }: { de: ComponentType<a
   const p = useParams()
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const params = useMemo(() => deLasDos({ ...p }), [JSON.stringify(p)])
-  return <Nivel.Provider value={nivel}><Suspense fallback={null}><L params={params} {...ranuras}>{children}</L></Suspense></Nivel.Provider>
+  const { pathname } = useLocation()
+  // un layout que redirige (sin sesión → /login) o falla no deja toda la app en blanco
+  return <Nivel.Provider value={nivel}><Atrapa clave={pathname} noExiste={null}><Suspense fallback={null}><L params={params} {...ranuras}>{children}</L></Suspense></Atrapa></Nivel.Provider>
 }
 
 /** <html>, <head> y <body> del layout raíz: la página ya los tiene, solo se les ponen sus clases. */
@@ -206,4 +235,11 @@ export const Head = (_: { children?: ReactNode }) => null
 export function Body({ children, className }: Record<string, unknown> & { children?: ReactNode }) {
   useClases(document.body, className)
   return <>{children}</>
+}
+
+/** Lo que entrega por defecto un paquete, aunque venga envuelto (CommonJS: { default: { default: X } }). */
+export function deDefecto<T = any>(m: any): T {
+  let x = m && "default" in m ? m.default : m
+  for (let i = 0; i < 3 && x && typeof x === "object" && "default" in x && !("$$typeof" in x); i++) x = x.default
+  return x as T
 }

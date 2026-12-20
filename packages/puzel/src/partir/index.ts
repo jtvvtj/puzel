@@ -19,6 +19,8 @@ import { GUIA_SERVIDOR, ponerServidor } from '../servidor'
 import { ajustarConfig, copiar, REFERENCIA, type Copia } from './copiar'
 import { crearInventario, guardarInventario, type Inventario } from './inventario'
 import { leerApp, NoPuedo, type Lectura } from './leer'
+import { baseDe } from '../hechas'
+import { aplanar } from './aplanar'
 import { ARCHIVO_TEXTOS, idioma, sacarTextos } from './textos'
 
 export { NoPuedo }
@@ -56,9 +58,11 @@ export function bajar(repo: string): { dir: string; commit: string; limpiar: () 
 /** La licencia se lee de la propia app: el catálogo puede estar viejo. */
 export function licenciaDe(dir: string): { id: string; autor: string } {
   const f = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license', 'LICENCE', 'COPYING'].map((x) => join(dir, x)).find((x) => existsSync(x))
-  const t = f ? readFileSync(f, 'utf8') : ''
+  const crudo = f ? readFileSync(f, 'utf8') : ''
+  // el mismo texto partido en otras líneas sigue siendo el mismo permiso
+  const t = crudo.replace(/\s+/g, ' ')
   const id = /Permission is hereby granted, free of charge/.test(t) ? 'MIT' : /Apache License\s+Version 2\.0/.test(t) ? 'Apache-2.0' : /Redistribution and use in source and binary forms/.test(t) ? (/Neither the name/.test(t) ? 'BSD-3-Clause' : 'BSD-2-Clause') : /Permission to use, copy, modify, and\/or distribute/.test(t) ? 'ISC' : /This is free and unencumbered software/.test(t) ? 'Unlicense' : /CC0 1\.0 Universal/.test(t) ? 'CC0-1.0' : ''
-  return { id, autor: /Copyright\s+(?:\(c\)|©)?\s*(?:[\d,\s–-]+)?\s*([^\n]{2,80})/i.exec(t)?.[1]?.replace(/\.?\s*All rights reserved.*$/i, '').trim() ?? '' }
+  return { id, autor: /Copyright\s+(?:\(c\)|©)?\s*(?:[\d,\s–-]+)?\s*([^\n]{2,80})/i.exec(crudo)?.[1]?.replace(/\.?\s*All rights reserved.*$/i, '').trim() ?? '' }
 }
 
 /** Dibujos neutros en lugar de fotos que no vienen con la app. */
@@ -138,7 +142,11 @@ export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): 
     const lic = licenciaDe(b.dir)
     if (!PERMISSIVE.test(lic.id)) throw new NoPuedo('Esta app no trae un permiso que deje usarla como base. Elige otra.')
     avisa('Miro qué tiene')
-    const l = leerApp(b.dir)
+    // la app puede estar en una subcarpeta del repositorio (apps/web): se copia esa, con el permiso de la raíz
+    const sub = o.carpeta ? '' : (baseDe(repo)?.carpeta ?? '')
+    if (sub && !/^[\w.-]+(\/[\w.-]+)*$/.test(sub)) throw new NoPuedo('Esa app está guardada de una forma que no conozco.')
+    if (sub) safeTarget(b.dir, sub)
+    const l = leerApp(sub ? aplanar(b.dir, sub) : b.dir)
     const tipo = o.tipo ?? tipoDeBase(l, o.pista)
     const servidor = tipo !== 'pagina'
     const pedido = pedidoBase(tipo, o.nombre)
@@ -160,16 +168,22 @@ export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): 
     const antes = process.env.NPM_CONFIG_IGNORE_SCRIPTS
     Object.assign(process.env, sinScripts)
     try {
-      let r = installDeps(dir, null)
-      if (r.ok && pide.length) r = installDeps(dir, pide)
+      const r = installDeps(dir, null)
       if (!r.ok) throw new Error(r.summary)
+      // si todos juntos no entran, uno por uno: una versión que ya no existe no deja sin los demás
+      if (pide.length && !installDeps(dir, pide).ok) for (const p of pide) {
+        const nombre = p.replace(/(?<=.)@[^@]*$/, '')
+        if (!installDeps(dir, [p]).ok && !installDeps(dir, [nombre]).ok) c.notas.push(`No pude instalar el paquete «${nombre}»: reemplázalo por algo equivalente.`)
+      }
+      for (const p of c.sueltos) if (installDeps(dir, [p]).ok) c.notas = c.notas.filter((n) => !n.includes(`«${p}», que la original no declaraba`))
       for (const [variable, normal] of c.letras) if (!installDeps(dir, [variable]).ok) {
-        // la letra no tiene versión variable: se usa la normal
-        if (installDeps(dir, [normal]).ok) for (const f of ['src/index.css', ...c.conservados.filter((x) => x.endsWith('.css'))]) {
+        // la letra no tiene versión variable: se usa la normal; si tampoco está, la página usa la que tenga a mano
+        const hay = installDeps(dir, [normal]).ok
+        if (!hay) c.notas.push(`No encontré la letra ${normal.split('/')[1]}: usa una parecida.`)
+        for (const f of ['src/index.css', ...c.conservados.filter((x) => x.endsWith('.css'))]) {
           const p = join(dir, f)
-          if (existsSync(p)) writeFileSync(p, readFileSync(p, 'utf8').replace(new RegExp(`@import "${variable}[^"]*";`, 'g'), `@import "${normal}";`))
+          if (existsSync(p)) writeFileSync(p, readFileSync(p, 'utf8').replace(new RegExp(`@import "${variable}[^"]*";\\n?`, 'g'), hay ? `@import "${normal}";\n` : ''))
         }
-        else c.notas.push(`No encontré la letra ${normal.split('/')[1]}: usa una parecida.`)
       }
     } finally {
       if (antes === undefined) delete process.env.NPM_CONFIG_IGNORE_SCRIPTS
