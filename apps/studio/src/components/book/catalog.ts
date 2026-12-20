@@ -6,6 +6,7 @@ import MiniSearch, { type SearchResult } from 'minisearch'
 import type { ManifestEntry as FullEntry, ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry-index'
 import { normalize } from './text'
+import SIN_FOTO from '@/lib/sin-foto.json'
 import { collator, relevanceCompare } from './order'
 
 // ---------------------------------------------------------------- items
@@ -42,7 +43,9 @@ export const thumbUrl = (item: Pick<ManifestEntry, 'library' | 'name'>, variant:
   `${BASE}thumbs/${item.library}/${item.name}${variant === 'dark' ? '-dark' : ''}.webp`
 
 /** Recuerda qué thumbnails no existen para no volver a pedirlos (evita parpadeos al virtualizar). */
-export const missingThumbs = new Set<string>()
+/** Piezas base que solas no muestran nada (lista que deja scripts/smoke.ts). */
+export const sinFoto = new Set(SIN_FOTO)
+export const missingThumbs = new Set<string>(SIN_FOTO.map((i) => `${BASE}thumbs/${i}.webp`))
 
 // ---------------------------------------------------------------- búsqueda
 

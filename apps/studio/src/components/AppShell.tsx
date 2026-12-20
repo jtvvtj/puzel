@@ -5,21 +5,39 @@
  */
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
-import { BookOpen, Boxes, LayoutTemplate, Library, Moon, Search, Sparkles, Sun } from '@/components/icons'
+import { BookOpen, House, Menu as IconoMenu, Moon, Plus, Puzzle, Search, Sun } from '@/components/icons'
+import { GRUPOS, type Ir } from '@/lib/secciones'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
-import { Kbd, Toaster, modKey } from './ui'
+import { Logo } from './Puzle'
+import { Dialog, Kbd, Toaster, modKey } from './ui'
 import { openPalette, togglePalette, usePalette, useSave } from './book/overlays'
 
 const BookOverlays = lazy(() => import('./book/Overlays'))
 
-const NAV = [
-  { to: '/crear', label: 'Crear', icon: Sparkles },
-  { to: '/book', label: 'Libro', icon: BookOpen },
-  { to: '/canvas', label: 'Canvas', icon: LayoutTemplate },
-  { to: '/apps', label: 'Apps', icon: Boxes },
-  { to: '/resources', label: 'Recursos', icon: Library },
-] as const
+/** En el celular, lo de todos los días abajo y el resto en «Más». */
+const ABAJO: Ir[] = [{ to: '/', label: 'Inicio', icon: House }, { to: '/crear', label: 'Crear', icon: Plus }, { to: '/mi', label: 'Mi app', icon: Puzzle }, { to: '/book', label: 'Piezas', icon: BookOpen }]
+
+function Menu({ alto = 'h-9', alIr }: { alto?: string; alIr?: () => void }) {
+  return GRUPOS.map((g) => (
+    <div key={g.titulo} role="group" aria-label={g.titulo || 'Principal'}>
+      {g.titulo && <p className="px-3 pt-3 pb-1 text-[13px] text-muted-foreground">{g.titulo}</p>}
+      {g.items.map(({ to, label, icon: Icon }) => (
+        <Link
+          key={to}
+          to={to}
+          onClick={alIr}
+          activeOptions={{ exact: to === '/' || to === '/mi' }}
+          className={cn(alto, 'flex items-center gap-3 rounded-lg border border-transparent px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
+          activeProps={{ className: '!border-border bg-card !text-foreground [&_svg]:text-enlace', 'aria-current': 'page' }}
+        >
+          <Icon className="size-[18px] shrink-0" aria-hidden />
+          <span className="truncate">{label}</span>
+        </Link>
+      ))}
+    </div>
+  ))
+}
 
 const isTyping = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || !!t.closest('.cm-editor'))
@@ -29,11 +47,12 @@ export function AppShell() {
   const paletteOpen = usePalette((s) => s.open)
   const saving = useSave((s) => !!s.ids)
   const [overlays, setOverlays] = useState(false)
+  const [menu, setMenu] = useState(false)
 
   // tarjetas estáticas del libro (index.html): si se navega a otra ruta antes de que monte la grilla, se quitan
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   useLayoutEffect(() => {
-    if (!/^\/(book\/?)?$/.test(pathname)) document.getElementById('tgh-book-head')?.remove()
+    if (!/^\/book\/?$/.test(pathname)) document.getElementById('tgh-book-head')?.remove()
   }, [pathname])
 
   // atajos globales
@@ -68,7 +87,7 @@ export function AppShell() {
   }, [])
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-fondo">
       <a
         href="#contenido"
         onClick={(e) => {
@@ -82,57 +101,70 @@ export function AppShell() {
       >
         Saltar al contenido
       </a>
-      <header className="relative z-40 flex h-14 shrink-0 items-center gap-1 border-b bg-background/85 px-3 backdrop-blur-md sm:gap-2 sm:px-4">
-        <Link to="/book" className="mr-1 flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:mr-3" aria-label="tgh — inicio">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-6" />
-          <span className="font-serif text-[17px] font-semibold tracking-tight">Puzel</span>
-        </Link>
-        <nav aria-label="Secciones" className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
-          {NAV.map(({ to, label, icon: Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              aria-label={label}
-              className="flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:px-3"
-              activeProps={{ className: 'bg-accent !text-foreground font-medium', 'aria-current': 'page' }}
-            >
-              <Icon className="size-4" aria-hidden />
-              <span className="hidden sm:inline">{label}</span>
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row lg:p-2">
+        <nav aria-label="Secciones" className="hidden w-[232px] shrink-0 flex-col overflow-y-auto pr-2 pl-0.5 lg:flex">
+          <div className="flex items-center gap-2.5 px-3 pt-2 pb-3">
+            <Link to="/" className="flex items-center gap-2.5 rounded-md text-[17px] font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <Logo /> Puzel
             </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-1">
+            <span className="ml-auto">
           <button
             type="button"
-            onClick={openPalette}
-            aria-keyshortcuts="Control+K Meta+K"
-            className={cn(
-              'flex h-9 items-center gap-2 rounded-lg text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-              'w-9 justify-center md:w-56 md:justify-start md:border md:bg-card md:px-2.5 md:shadow-xs',
-            )}
+            onClick={toggle}
+            className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-lg:size-11"
+            aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
           >
-            <Search className="size-4 shrink-0" aria-hidden />
-            <span className="sr-only md:not-sr-only md:flex-1 md:text-left">Buscar…</span>
-            {/* el atajo ya va en aria-keyshortcuts: las teclas no forman parte del nombre */}
-            <span className="hidden items-center gap-0.5 md:flex" aria-hidden>
+            {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
+          </button>
+            </span>
+          </div>
+          <button type="button" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" className="mb-2 flex h-10 shrink-0 items-center gap-2.5 rounded-lg border border-input bg-card px-3 text-[15px] text-muted-foreground shadow-[inset_0_1px_0_var(--gbrillo)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+            <Search className="size-[18px]" aria-hidden />
+            Buscar
+            <span className="ml-auto flex gap-0.5" aria-hidden>
               <Kbd>{modKey}</Kbd>
               <Kbd>K</Kbd>
             </span>
           </button>
+          <Menu />
+        </nav>
+        <header className="flex h-14 shrink-0 items-center gap-1 border-b px-4 lg:hidden">
+          <Link to="/" className="flex items-center gap-2.5 text-[17px] font-semibold">
+            <Logo /> Puzel
+          </Link>
+          <button type="button" onClick={openPalette} aria-label="Buscar" className="ml-auto grid size-11 place-items-center rounded-lg text-muted-foreground">
+            <Search className="size-5" />
+          </button>
           <button
             type="button"
             onClick={toggle}
-            className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-lg:size-11"
             aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-            title={theme === 'dark' ? 'Tema claro' : 'Tema oscuro'}
           >
-            {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
           </button>
-        </div>
-      </header>
-      <main className="min-h-0 flex-1">
-        <Outlet />
-      </main>
+        </header>
+        <main id="marco" className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background lg:rounded-[14px] lg:border">
+          <Outlet />
+        </main>
+        <nav aria-label="Secciones" className="flex shrink-0 border-t bg-fondo px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
+          {ABAJO.map(({ to, label, icon: Icon }) => (
+            <Link key={to} to={to} activeOptions={{ exact: to === '/' }} className="flex h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[13px] font-medium text-muted-foreground" activeProps={{ className: '!text-enlace', 'aria-current': 'page' }}>
+              <Icon className="size-[21px]" aria-hidden />
+              {label}
+            </Link>
+          ))}
+          <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" className="flex h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[13px] font-medium text-muted-foreground">
+            <IconoMenu className="size-[21px]" aria-hidden />
+            Más
+          </button>
+        </nav>
+      </div>
+      <Dialog open={menu} onClose={() => setMenu(false)} title="Secciones" side="right" className="w-[min(88vw,340px)]">
+        <nav aria-label="Todas las secciones" className="px-3 pb-5">
+          <Menu alto="h-11" alIr={() => setMenu(false)} />
+        </nav>
+      </Dialog>
       {overlays && (
         <Suspense fallback={null}>
           <BookOverlays />

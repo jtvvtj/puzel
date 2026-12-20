@@ -1,0 +1,27 @@
+# Logos oficiales de los servicios que Puzel nombra. Cada archivo está tal como lo entrega su dueño, sin cambios.
+# No los cubre la licencia MIT de Puzel: son marcas de sus dueños. Puzel no está asociado con ellos.
+# Agregar uno: leer sus reglas, bajar el archivo de su página oficial y anotarlo aquí. `<id>-oscuro.svg` va sobre fondo oscuro.
+revisado: 2026-12-20
+
+con_logo:
+  supabase: { nombre: Supabase, origen: https://supabase.com/brand-assets, regla: "Solo para nombrar a Supabase, sin cambiar el archivo ni el color. Supabase y su logo son marcas de Supabase Inc." }
+  neon: { nombre: Neon, origen: https://neon.com/brand, regla: "El símbolo solo se puede usar en una fila de marcas. Sin cambiarlo." }
+  render: { nombre: Render, origen: https://render.com/newsroom, regla: "Negro sobre claro, blanco sobre oscuro, con espacio alrededor." }
+  netlify: { nombre: Netlify, origen: https://www.netlify.com/press/, regla: "Negro o blanco, sin cambiarlo." }
+  stripe: { nombre: Stripe, origen: https://stripe.com/newsroom/information, regla: "Solo junto a lo que trata de Stripe, sin cambiarlo (stripe.com/legal/marks). Stripe puede retirar el permiso." }
+  sentry: { nombre: Sentry, origen: https://sentry.io/branding/, regla: "Se baja de su generador. Sentry es marca de Functional Software, Inc." }
+  github: { nombre: GitHub, origen: https://brand.github.com/foundations/logo, regla: "Solo para decir que Puzel se conecta con GitHub, más chico que la marca propia." }
+  opencode: { nombre: OpenCode, origen: https://opencode.ai/brand, regla: "Sin cambiar colores; para decir que funciona con OpenCode." }
+
+# Su nombre, con un ícono neutro, hasta tener permiso escrito. Los correos están en docs/permisos-logos.md.
+solo_nombre:
+  vercel: "Pide permiso escrito para usos que no sean nombrar sus productos."
+  openai: "Pide permiso para usar el logo (Codex, ChatGPT)."
+  cloudflare: "El logo pide permiso; el nombre no."
+  aws: "Pide aprobación previa; permite solo el nombre en texto."
+  mongodb: "No permite aplicarlo a productos de otros."
+  fly: "Pide autorización escrita."
+  firebase: "No se puede usar en un producto de forma que sugiera respaldo."
+  anthropic: "Entrega los archivos para prensa, sin reglas publicadas para otros usos."
+  heroku: "Su página de marca no abre."
+  railway: "No tiene página de marca."

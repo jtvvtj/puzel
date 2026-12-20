@@ -440,13 +440,13 @@ export function CanvasPage() {
   }, [ready])
 
   if (!session || !actions) {
-    return <div className="grid h-[calc(100dvh-57px)] place-items-center text-sm text-muted-foreground">Abriendo proyecto…</div>
+    return <div className="grid h-full place-items-center text-sm text-muted-foreground">Abriendo proyecto…</div>
   }
 
   const vp = viewportFor(session.viewport)
 
   return (
-    <div ref={canvasRef} className="tgh-canvas h-[calc(100dvh-57px)]" data-device={device} data-mode={session.mode}>
+    <div ref={canvasRef} className="tgh-canvas h-full" data-device={device} data-mode={session.mode}>
       <ActionsContext.Provider value={actions}>
         {session.mode === 'free' && session.free ? (
           <FreeEditor key={session.key} initial={session.free} projectName={session.name} onChange={onFreeChange} onConvert={(d) => void onConvert(d)} />

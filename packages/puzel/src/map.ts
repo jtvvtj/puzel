@@ -104,6 +104,19 @@ export function suggest(finder: Finder, slot: Pick<Ranura, 'query' | 'categories
   return hits.map((h) => h.piece.id)
 }
 
+/** Cómo se reconoce en el código cada hueco del plano cuando no lo llenó una pieza. Solo señales claras. */
+const SE_NOTA: Record<string, RegExp> = {
+  navbar: /<(header|nav)[\s>]/,
+  footer: /<footer[\s>]/,
+  login: /\/api\/(cuentas\/)?(entrar|login|sesion)\b|rutasDeCuentas/,
+  signup: /\/api\/(cuentas\/)?(registro|registrar|signup|crear)\b|rutasDeCuentas/,
+  'product-grid': /\/api\/productos\b[\s\S]*\.map\(/,
+  'product-detail': /\/api\/productos\/\$\{|path=["'][^"']*productos?\/:/,
+  cart: /\/api\/carrito\b/,
+  checkout: /\/api\/pedidos\b/,
+  table: /<table[\s>]/,
+}
+
 export function buildMap(dir: string, finder: Finder, libraries: Set<string>, o: MapOptions = {}): PuzzleMap {
   const fp = scan(dir, libraries)
   const estado = readEstado(dir)
@@ -153,6 +166,15 @@ export function buildMap(dir: string, finder: Finder, libraries: Set<string>, o:
       return !(m && libraries.has(m[1]!))
     })
 
+  /** Lo que ya trae la base de Puzel o está escrito con otro nombre: el archivo donde está, si está. */
+  const paginas = walk(join(dir, 'src'), 4000)
+    .filter((p) => /\.(tsx|jsx)$/.test(p) && !/\.(test|spec|stories)\./.test(p) && (!/\/src\/(base|puente)\//.test(p) || p.endsWith('/base/cuentas.tsx')))
+    .map((p) => [relative(dir, p), readFileSync(p, 'utf8')] as const)
+  const escrito = (id: string) => {
+    const re = SE_NOTA[id]
+    return re ? paginas.find(([, t]) => re.test(t))?.[0] : undefined
+  }
+
   const used = new Set<string>()
   const slots: MapSlot[] = []
   for (const r of estado?.ranuras ?? []) {
@@ -169,7 +191,7 @@ export function buildMap(dir: string, finder: Finder, libraries: Set<string>, o:
     const hand = own.find((f) => {
       const n = key(basename(f).replace(/\.(tsx|jsx)$/, ''))
       return n === k || words.some((w) => n.includes(w))
-    })
+    }) ?? escrito(r.id)
     slots.push({ ...base, state: hand ? 'a-mano' : 'falta', pieza: null, ...(hand ? { archivo: hand } : {}), sugerencias: suggest(finder, r, fp) })
   }
 

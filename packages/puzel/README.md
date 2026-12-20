@@ -24,9 +24,15 @@ Cada respuesta se limita a ~1,5 k tokens. Las piezas con licencia restringida se
 
 ## Crear una app sin programar
 
-`puzel crear` abre la página «Crear» del Studio: preguntas simples, avance, la app andando con correos y pagos de mentira,
-y los pasos para publicarla. El asistente corre aislado (`comprobar/encierro-agente.sh`, `src/salida-red.ts`).
+`puzel crear` abre el Studio: se cuenta qué se quiere en una página, se ve el avance, la app se prueba con correos y pagos de
+mentira, y se cambia conversando, con versiones y antes/después. Incluye guardar copia en GitHub y los pasos para publicarla. El asistente corre aislado (`comprobar/encierro-agente.sh`, `src/salida-red.ts`).
 `puzel doctor` revisa la instalación y `puzel update` baja la última versión.
+
+## Partir de una app que ya existe
+
+`puzel partir usuario/repo --dir mi-app --nombre "Mi tienda"` copia sin IA todo lo que se ve de una app Next.js con permiso
+libre, deja marcado lo que hay que conectar y anota un inventario. En el Studio es «Usar esta como base»: la IA solo conecta,
+y Puzel comprueba que no se pierda ninguna página, botón ni acción (`src/partir/`, `src/comprobar/pantalla.ts`).
 
 ## Probar las reglas de calidad
 

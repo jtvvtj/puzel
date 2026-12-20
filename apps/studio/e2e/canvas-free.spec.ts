@@ -17,7 +17,7 @@ test('canvas libre: armar, ordenar y convertir en página', async ({ page }) => 
   await expect(page.locator('[data-el][data-type="image"] img')).toBeVisible()
   await page.getByRole('button', { name: 'Título', exact: true }).click()
   await page.getByRole('button', { name: 'Botón', exact: true }).click()
-  await page.getByLabel('Buscar componentes del libro').fill('shadcn button')
+  await page.getByLabel('Buscar piezas del libro').fill('shadcn button')
   await page.getByRole('button', { name: /^Agregar / }).first().click()
   await expect(page.locator('[data-el]')).toHaveCount(4)
 

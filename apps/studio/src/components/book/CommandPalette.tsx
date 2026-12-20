@@ -4,10 +4,12 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { ArrowRight, BookOpen, Boxes, CornerDownLeft, FolderOpen, Heart, History, LayoutTemplate, Library, Moon, Search, Sun } from '@/components/icons'
+import { ArrowRight, Boxes, CornerDownLeft, FolderOpen, Heart, History, Library, Moon, Search, Sun } from '@/components/icons'
 import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
 import { indexById as itemsById } from '@/lib/registry-index'
 import { useCollections } from '@/lib/collections'
+import { GRUPOS } from '@/lib/secciones'
+import { normalize } from './text'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { Dialog, Highlight, Kbd } from '../ui'
@@ -58,7 +60,7 @@ export function CommandPalette() {
         const terms = highlightTerms(query, hits.get(i.id))
         out.push({
           key: i.id,
-          group: 'Componentes',
+          group: 'Piezas',
           text: i.title,
           icon: <CategoryIcon category={i.categories[0] ?? 'misc'} />,
           label: <Highlight text={i.title} terms={terms} />,
@@ -74,7 +76,19 @@ export function CommandPalette() {
       }
     }
     const nav: Omit<Entry, 'group'>[] = [
-      { key: 'n:book', text: 'Libro todos los componentes', icon: <BookOpen />, label: 'Ir al libro', run: () => (setLibraryView({ kind: 'all' }), navigate({ to: '/book' })) },
+      ...GRUPOS.flatMap((g) =>
+        g.items.map(({ to, label, icon: Icon }) => ({
+          key: `n:${to}`,
+          text: `${label} ${g.titulo}${to === '/book' ? ' libro componentes' : to === '/canvas' ? ' canvas lienzo' : ''}`,
+          icon: <Icon />,
+          label,
+          hint: g.titulo,
+          run: () => {
+            if (to === '/book') setLibraryView({ kind: 'all' })
+            void navigate({ to })
+          },
+        })),
+      ),
       { key: 'n:fav', text: 'Favoritos', icon: <Heart />, label: 'Ver favoritos', run: () => (setLibraryView({ kind: 'favorites' }), navigate({ to: '/book' })) },
       ...collections.map((c) => ({
         key: 'c:' + c.id,
@@ -84,14 +98,14 @@ export function CommandPalette() {
         hint: `${c.itemIds.length}`,
         run: () => (setLibraryView({ kind: 'collection', id: c.id }), navigate({ to: '/book' })),
       })),
-      { key: 'n:canvas', text: 'Canvas lienzo', icon: <LayoutTemplate />, label: 'Abrir el canvas', run: () => navigate({ to: '/canvas' }) },
-      { key: 'n:apps', text: 'Apps catálogo', icon: <Boxes />, label: 'Catálogo de apps', run: () => navigate({ to: '/apps' }) },
-      { key: 'n:res', text: 'Recursos', icon: <Library />, label: 'Recursos', run: () => navigate({ to: '/resources' }) },
+      { key: 'n:apps', text: 'Apps catálogo', icon: <Boxes />, label: 'Catálogo completo de apps', run: () => navigate({ to: '/apps' }) },
+      { key: 'n:res', text: 'Más letras íconos dibujos recursos', icon: <Library />, label: 'Más letras, íconos y dibujos', run: () => navigate({ to: '/resources' }) },
       { key: 'n:theme', text: 'Tema oscuro claro', icon: theme === 'dark' ? <Sun /> : <Moon />, label: theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro', run: toggle },
     ]
-    const nq = q.trim().toLowerCase()
-    for (const n of nav) if (!nq || n.text.toLowerCase().includes(nq)) out.push({ ...n, group: 'Navegación' })
-    return out
+    const nq = normalize(q.trim())
+    const van = nav.filter((n) => !nq || normalize(n.text).includes(nq)).map((n) => ({ ...n, group: 'Ir a' }))
+    // si lo que escribió es el nombre de una sección, va primero
+    return nq ? [...van, ...out] : [...out, ...van]
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, q, collections, theme])
 
@@ -119,7 +133,7 @@ export function CommandPalette() {
           aria-controls={`${idBase}-list`}
           aria-activedescendant={entries[active] ? `${idBase}-${active}` : undefined}
           aria-autocomplete="list"
-          aria-label="Buscar componentes y comandos"
+          aria-label="Buscar piezas y comandos"
           autoComplete="off"
           spellCheck={false}
           value={q}
@@ -131,7 +145,7 @@ export function CommandPalette() {
             else if (e.key === 'End') e.preventDefault(), setActive(entries.length - 1)
             else if (e.key === 'Enter') e.preventDefault(), run(entries[active])
           }}
-          placeholder="Busca un componente, colección o acción…"
+          placeholder="Busca una pieza, colección o acción…"
           className="h-14 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
         />
         <Kbd>Esc</Kbd>
@@ -163,7 +177,7 @@ export function CommandPalette() {
                 {e.icon}
                 <span className="min-w-0 flex-1 truncate">{e.label}</span>
                 {e.hint && <span className="shrink-0 truncate text-xs text-muted-foreground">{e.hint}</span>}
-                {k === active && (e.group === 'Componentes' ? <CornerDownLeft className="!size-3.5" aria-hidden /> : <ArrowRight className="!size-3.5" aria-hidden />)}
+                {k === active && (e.group === 'Piezas' ? <CornerDownLeft className="!size-3.5" aria-hidden /> : <ArrowRight className="!size-3.5" aria-hidden />)}
               </div>
             </li>
           )
@@ -177,7 +191,7 @@ export function CommandPalette() {
         <span className="flex items-center gap-1">
           <Kbd>↵</Kbd> abrir
         </span>
-        <span className="ml-auto hidden sm:inline">{bookItems.filter((i) => !i.id.includes('#')).length} componentes indexados</span>
+        <span className="ml-auto hidden sm:inline">{bookItems.filter((i) => !i.id.includes('#')).length} piezas</span>
       </div>
     </Dialog>
   )

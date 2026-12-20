@@ -136,7 +136,7 @@ export function ProjectsDialog({
                       <>
                         <p className="truncate text-sm font-medium">
                           {p.name}
-                          {isCurrent && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">abierto</span>}
+                          {isCurrent && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">abierto</span>}
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {p.blocks} bloque{p.blocks === 1 ? '' : 's'} · actualizado {fmt.format(p.updatedAt)}

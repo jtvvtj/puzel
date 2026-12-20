@@ -141,7 +141,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
           </Button>
         )}
         {!local && !downloaded && <code className="rounded-md bg-muted px-2 py-1 text-xs">pnpm registry:fetch {lib.library}</code>}
-        <a href={lib.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+        <a href={lib.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-enlace hover:underline">
           Sitio del autor <ArrowUpRight className="size-3" />
         </a>
       </div>
@@ -182,7 +182,7 @@ export function MoreLibraries({ variant }: { variant: 'banner' | 'full' }) {
     return (
       <section id="descargables" aria-labelledby="descargables-t" className="mb-10">
         <h2 id="descargables-t" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-          <Sparkles className="size-5 text-primary" /> Librerías para descargar
+          <Sparkles className="size-5 text-enlace" /> Librerías para descargar
         </h2>
         <p className="mt-1 mb-4 max-w-2xl text-sm text-muted-foreground">
           Sus autores permiten usarlas en tus apps pero no redistribuirlas, así que tgh trae solo sus fichas. Con un clic se descargan desde la fuente oficial, en tu máquina, con la versión fijada y sus
@@ -195,7 +195,7 @@ export function MoreLibraries({ variant }: { variant: 'banner' | 'full' }) {
   return (
     <>
       <div className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl border bg-gradient-to-r from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-4 py-3 md:mx-6" data-testid="more-libraries">
-        <Sparkles className="size-5 shrink-0 text-primary" />
+        <Sparkles className="size-5 shrink-0 text-enlace" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">Más librerías para descargar</p>
           <p className="text-xs text-muted-foreground">

@@ -30,20 +30,20 @@ const CATEGORY_ICON: Record<ResourceCategoryId, IconType> = {
 }
 
 const CATEGORY_TINT: Record<ResourceCategoryId, string> = {
-  iconos: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  iconos: 'bg-sky-500/10 text-sky-800 dark:text-sky-300',
   ilustraciones: 'bg-pink-500/10 text-pink-700 dark:text-pink-300',
-  animaciones: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+  animaciones: 'bg-violet-500/10 text-violet-800 dark:text-violet-300',
   fuentes: 'bg-stone-500/15 text-stone-700 dark:text-stone-300',
-  figma: 'bg-orange-500/10 text-orange-700 dark:text-orange-300',
+  figma: 'bg-orange-500/10 text-orange-800 dark:text-orange-300',
   componentes: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
-  plantillas: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  'meta-listas': 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
+  plantillas: 'bg-amber-500/10 text-amber-800 dark:text-amber-300',
+  'meta-listas': 'bg-teal-500/10 text-teal-800 dark:text-teal-300',
   diseno: 'bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300',
-  estudiantes: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  estudiantes: 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300',
 }
 
 const LICENSE_STYLE: Record<LicenseKind, { badge: string; dot: string }> = {
-  libre: { badge: 'bg-emerald-500/10 text-emerald-700 ring-emerald-600/20 dark:text-emerald-300 dark:ring-emerald-400/25', dot: 'bg-emerald-500' },
+  libre: { badge: 'bg-emerald-500/10 text-emerald-800 ring-emerald-600/20 dark:text-emerald-300 dark:ring-emerald-400/25', dot: 'bg-emerald-500' },
   atribucion: { badge: 'bg-amber-500/10 text-amber-800 ring-amber-600/25 dark:text-amber-300 dark:ring-amber-400/25', dot: 'bg-amber-500' },
   restringida: { badge: 'bg-orange-500/10 text-orange-800 ring-orange-600/25 dark:text-orange-300 dark:ring-orange-400/25', dot: 'bg-orange-500' },
   propietaria: { badge: 'bg-violet-500/10 text-violet-800 ring-violet-600/20 dark:text-violet-300 dark:ring-violet-400/25', dot: 'bg-violet-500' },

@@ -3,13 +3,14 @@
  * máquina) y él arma el pedido con las respuestas, lanza el agente que la persona ya tiene, cuenta el avance en palabras
  * simples, muestra la app andando con correos y pagos de mentira, y explica cómo publicarla. Publicar nunca lo hace él.
  *
- * Cada app es una carpeta normal en ~/Puzel (o PUZEL_TALLER). Su avance vive en `.puzel/taller.json`.
+ * Cada app es una carpeta normal en ~/Puzel (o PUZEL_TALLER). Su avance, su gasto, su conversación y sus versiones viven
+ * aparte, en ~/Puzel/.puzel: el asistente escribe en la carpeta de la app y no debe poder cambiar lo que Puzel decide.
  */
 import { spawn, type ChildProcess } from 'node:child_process'
-import { randomBytes, timingSafeEqual } from 'node:crypto'
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
+import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
-import { homedir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { safeTarget } from './add'
 import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
@@ -19,10 +20,20 @@ import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } 
 import { readEstado, updateEstado } from './estado'
 import { fold } from './lexicon'
 import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
+import { anotarMedida, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, preguntaTope, resumen, TOPE, type Gasto } from './gasto'
+import type { Preparada, TipoBase } from './partir'
+import { aceptarCambio, esqueleto, guardarInventario, leerInventario, loPerdido, type Falta } from './partir/inventario'
+import { ARCHIVO_TEXTOS, ARCHIVO_TRADUCIDOS, pedidoTextos, ponerTextos, sacarTextos } from './partir/textos'
 import { comprobar, reglas, TIPOS } from './reglas'
+import { anotarCopia, copiarAGitHub, cuentas, leerCopia, NoCopia } from './copia'
+import { revisar as revisarComputador } from './doctor'
+import { fotoDeSitio, hecha, hechas } from './hechas'
+import { Puzel } from './index'
+import { mapaDe, queFalta, revisarApp } from './pantallas'
+import { cambio, fotoDe, guardarVersion, versiones, volverA } from './versiones'
 
-type Tipo = (typeof TIPOS)[number] | 'pagina'
-export const QUE_HACER: Record<Tipo, { titulo: string; ejemplo: string; frase: string }> = {
+type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
+export const QUE_HACER: Record<Exclude<Tipo, 'otra'>, { titulo: string; ejemplo: string; frase: string }> = {
   pagina: { titulo: 'Una página para mostrar mi negocio', ejemplo: 'Quién eres, qué ofreces, dónde estás y cómo contactarte', frase: 'página web de presentación' },
   tienda: { titulo: 'Vender productos', ejemplo: 'Catálogo, carrito, pagos y pedidos', frase: 'tienda en línea' },
   reservas: { titulo: 'Que reserven hora', ejemplo: 'Peluquería, dentista, clases, entradas a eventos', frase: 'reservas de horas y entradas para eventos, en Santiago de Chile' },
@@ -60,6 +71,11 @@ const MODELOS: Partial<Record<AgentName, { id: string; titulo: string }[]>> = {
 }
 
 export const PASOS = ['Preparo la base', 'Escribo el servidor', 'Hago las páginas', 'Reviso que funcione', 'La pruebo como si la usara mucha gente'] as const
+/** Los mismos cinco, cuando se parte de una app que ya existe. */
+export const PASOS_BASE = ['Copio la original completa', 'Paso sus textos a tu idioma', 'Conecto sus datos', 'Reviso que no falte nada', 'La pruebo como si la usara mucha gente'] as const
+/** Qué está haciendo la IA en este turno. */
+type Etapa = 'crear' | 'cambiar' | 'textos' | 'conectar' | 'arreglar'
+export interface Mensaje { de: 'tu' | 'puzel'; texto: string; cuando: string; /** versión con que quedó la app después de este mensaje */ version?: string }
 export type Fase = 'trabajando' | 'probando' | 'lista' | 'con_pendientes' | 'detenida' | 'fallo'
 export interface Proyecto {
   id: string
@@ -84,9 +100,28 @@ export interface Proyecto {
   aMedias: string
   /** el asistente lleva rato sin dar señales */
   lento: boolean
+  /** la app abierta de la que partió */
+  base?: Preparada
+  etapa?: Etapa
+  gasto: Gasto
+  /** lo normal para una app así (null: todavía no se sabe) y hasta dónde llega sin preguntar, en dólares */
+  esperado: number | null
+  tope: number
+  /** se detuvo para preguntar si sigue gastando */
+  pausa?: 'gasto' | ''
+  /** lo que se dice del uso antes de empezar */
+  alEmpezar?: string
+  /** lo que faltó o se ve mal en la última revisión */
+  detalles: Falta[]
+  /** cuántas veces seguidas se mandó a arreglar sola */
+  vueltas: number
+  /** un cambio hecho que la persona todavía no acepta: cómo estaba antes y cómo queda */
+  porAceptar?: { antes: string; ahora: string } | null
+  /** versión de antes del cambio en curso */
+  antesDe?: string
 }
 export interface NuevaApp {
-  tipo: Tipo
+  tipo: Exclude<Tipo, 'otra'>
   nombre: string
   descripcion: string
   estilo: keyof typeof ESTILOS
@@ -100,7 +135,7 @@ export const slug = (nombre: string) => fold(nombre).replace(/[^a-z0-9]+/g, '-')
 
 export class Aviso extends Error {}
 export function validar(x: Record<string, unknown>): NuevaApp {
-  const tipo = x.tipo as Tipo
+  const tipo = x.tipo as NuevaApp['tipo']
   if (!Object.hasOwn(QUE_HACER, tipo)) throw new Aviso('Elige qué quieres hacer.')
   const nombre = limpio(x.nombre, 60).replace(/[«»`$\n]/g, '')
   if (!nombre) throw new Aviso('Ponle un nombre.')
@@ -129,7 +164,10 @@ export function armarPedido(n: NuevaApp): string {
   }
   return pedidoDe(n.tipo, `${QUE_HACER[n.tipo].frase}, «${n.nombre}».`).replace(CIERRE, `${suyo}\n${CIERRE}`)
 }
-const pedidoCambio = (texto: string, antes = '') => `La app de esta carpeta ya existe y funciona. Haz solo este cambio, sin rehacer lo demás:\n${texto}\n\n${antes && `Antes quedó a medias otro cambio, que ya no se pide. Si dejó algo roto o sin terminar, arréglalo o quítalo: ${antes}\n\n`}Cuando compile (npm run build), si la app tiene servidor llama puzel_reglas con comprobar: true y corrige lo que falle.`
+const pedidoCambio = (texto: string, antes = '', base = false, charla: Mensaje[] = []) => `La app de esta carpeta ya existe y funciona. ${charla.length ? `Vienes conversando con la persona dueña, que no sabe programar:\n${charla.map((m) => `${m.de === 'tu' ? 'Persona' : 'Tú'}: ${m.texto.slice(0, 500)}`).join('\n')}\n\nAhora te` : 'La persona dueña, que no sabe programar, te'} dice:\n${texto}\n\nSi es una pregunta o no se entiende qué quiere, responde sin cambiar ningún archivo. Si pide un cambio, haz solo ese, sin rehacer lo demás. Si ese cambio obliga a sacar otra cosa, no lo hagas: explica qué se perdería y pregunta. Termina siempre con un mensaje corto para la persona (una a tres frases, en español simple, sin nombres de archivos ni términos técnicos): qué hiciste o qué respondes.\n\n${base ? 'Eligió esta app con todo lo que trae: no quites ni simplifiques nada que no haya pedido sacar.\n\n' : ''}${antes && `Antes quedó a medias otro cambio, que ya no se pide. Si dejó algo roto o sin terminar, arréglalo o quítalo: ${antes}\n\n`}Si cambiaste algo: cuando compile (npm run build), si la app tiene servidor llama puzel_reglas con comprobar: true y corrige lo que falle.`
+/** Palabras con que se pide sacar algo. */
+const SACAR = /\b(saca\w*|quita\w*|elimina\w*|borra\w*|remueve\w*|sin|ya no|no quiero|no necesito|esconde\w*|oculta\w*)\b/i
+const pedidoArreglar = (ds: Falta[], reglasFaltan: number, base: boolean, cambio: string) => `La app de esta carpeta ya funciona${cambio ? ` y acaba de recibir este cambio: ${cambio}` : ''}. Puzel la revisó y encontró lo de abajo. Arregla solo eso, sin rehacer ni quitar nada${base ? ': la persona eligió esta app entera' : ''}.\n${ds.slice(0, 25).map((x) => `- ${x.donde}: ${x.que}`).join('\n')}${ds.length > 25 ? `\n- y ${ds.length - 25} cosas más parecidas.` : ''}${reglasFaltan ? `\n- ${reglasFaltan} reglas de calidad no se cumplen: llama puzel_reglas con comprobar: true para verlas.` : ''}\n\n${ds.some((x) => /partida/.test(x.que)) ? 'Una palabra partida se arregla achicando la letra según el espacio (clamp, o el cálculo que ya tenga la app), nunca cortando la palabra.\n' : ''}${ds.some((x) => /por conectar|falta conectar/.test(x.que)) ? 'Los archivos por conectar dicen adentro quién los usa y dónde está cómo eran; se escriben con los mismos nombres, pidiendo los datos a /api.\n' : ''}Al final tiene que compilar (npm run build)${reglasFaltan ? ' y cumplir todas las reglas' : ''}.`
 const CONTINUAR = 'La app de esta carpeta quedó a medias. Mira qué falta de lo pedido (puzel_mapa), termínalo, haz que compile (npm run build) y, si tiene servidor, llama puzel_reglas con comprobar: true y corrige hasta que cumpla todas.'
 
 const terminarCambio = (texto: string) => `La app de esta carpeta ya existía y funcionaba, y quedó un cambio a medias. Mira qué alcanzó a hacerse y termina solo este cambio, sin rehacer lo demás:\n${texto}\n\nCuando compile (npm run build), si la app tiene servidor llama puzel_reglas con comprobar: true y corrige lo que falle.`
@@ -148,7 +186,7 @@ function avisoLimite(agente: AgentName, modelo: string): string {
 }
 
 /** Un evento del agente (OpenCode o Claude Code) → qué paso es y una frase que entiende cualquiera. */
-export function traducir(linea: string): { paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string } {
+export function traducir(linea: string): { dice?: string; paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string } {
   let ev: any
   try {
     ev = JSON.parse(linea)
@@ -161,7 +199,8 @@ export function traducir(linea: string): { paso?: number; ahora?: string; costo?
     const t = ev.part?.tokens ?? {}
     return { costo: Number(ev.part?.cost) || 0, tokens: [t.input, t.output, t.reasoning, t.cache?.read, t.cache?.write].reduce((a, x) => a + (Number(x) || 0), 0) }
   }
-  if (ev.type === 'result') return { costo: Number(ev.total_cost_usd) || 0, ...(ev.is_error ? { error: limpio(ev.result, 300) } : {}) }
+  if (ev.type === 'text') return { dice: String(ev.part?.text ?? '') }
+  if (ev.type === 'result') return { ...(typeof ev.result === 'string' && !ev.is_error ? { dice: ev.result } : {}), costo: Number(ev.total_cost_usd) || 0, ...(ev.is_error ? { error: limpio(ev.result, 300) } : {}) }
   const usos: { nombre: string; entrada: any; salida: string }[] = []
   if (ev.type === 'tool_use') usos.push({ nombre: String(ev.part?.tool ?? ''), entrada: ev.part?.state?.input ?? {}, salida: String(ev.part?.state?.output ?? '') })
   for (const b of Array.isArray(ev.message?.content) ? ev.message.content : []) {
@@ -184,6 +223,9 @@ export function traducir(linea: string): { paso?: number; ahora?: string; costo?
   }
   return r
 }
+
+/** Qué buscar en las piezas para algo que le falta a la app. */
+const BUSCA: Record<string, string> = { resenas: 'reviews rating stars testimonials', buscador: 'search input command', filtros: 'filter sidebar', favoritos: 'wishlist heart button', recomendados: 'product card', tallas: 'size selector', cupones: 'coupon', seguimiento: 'order tracking timeline', notificaciones: 'notification', calendario: 'calendar', chat: 'chat message', mapa: 'map', comentarios: 'comments', galeria: 'image gallery', preguntas: 'faq accordion', boletin: 'newsletter', compartir: 'share button', estadisticas: 'chart dashboard' }
 
 interface Vista {
   app: App | null
@@ -226,32 +268,57 @@ export class Taller {
     if (!existsSync(join(d, '.puzel', 'taller.json')) || lstatSync(d).isSymbolicLink()) throw new Aviso('Esa app no existe.')
     return d
   }
+  /** Lo que Puzel sabe de la app, fuera del alcance del asistente. */
+  private ficha = (id: string) => join(this.raiz, '.puzel', `${id}.json`)
+  /** Lo que se guarda de la original para comparar. */
+  private aparte = (id: string) => join(this.raiz, '.puzel', 'base', id)
   private leer(id: string): Proyecto {
-    const p = JSON.parse(readFileSync(join(this.dir(id), '.puzel', 'taller.json'), 'utf8')) as Proyecto
+    const d = this.dir(id)
+    const f = this.ficha(id)
+    let p = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Proyecto) : null
+    if (!p?.creado) {
+      // app de una versión anterior: su avance estaba en su carpeta, que no es de fiar. Sirve para mostrarla, no para
+      // decidir: sigue con el modelo anotado aparte, o con uno gratis
+      const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
+      sinEnlaces(d)
+      const viejo = JSON.parse(readFileSync(join(d, '.puzel', 'taller.json'), 'utf8')) as Proyecto
+      const { agente, modelo } = p ?? { agente: 'opencode' as AgentName, modelo: (gratis.find((m) => m.id === viejo.modelo) ?? gratis[0]!).id }
+      const num = (x: unknown, max: number) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= max ? x : 0)
+      const fases: Fase[] = ['lista', 'con_pendientes', 'detenida', 'fallo']
+      p = {
+        id, agente, modelo,
+        nombre: limpio(viejo.nombre, 60) || id,
+        tipo: Object.hasOwn(QUE_HACER, String(viejo.tipo)) ? viejo.tipo : 'otra',
+        creado: limpio(viejo.creado, 40) || new Date().toISOString(),
+        fase: fases.includes(viejo.fase) ? viejo.fase : 'detenida',
+        paso: num(viejo.paso, 4), ahora: '', error: limpio(viejo.error, 400),
+        reglas: viejo.reglas ? { cumple: num(viejo.reglas.cumple, 1000), total: num(viejo.reglas.total, 1000) } : null,
+        costo: num(viejo.costo, 100), tokens: num(viejo.tokens, 1e12),
+        cambios: Array.isArray(viejo.cambios) ? viejo.cambios.map((c) => limpio(c, 2000)).slice(-50) : [],
+        ...(typeof viejo.hecha === 'boolean' ? { hecha: viejo.hecha } : {}),
+        aMedias: limpio(viejo.aMedias, 2000), lento: false,
+      } as Proyecto
+      this.escribir(id, p)
+    }
     p.id = id
-    Object.assign(p, this.elegido(id, p))
     // si el computador se apagó a mitad de camino, no hay nadie trabajando
     if ((p.fase === 'trabajando' || p.fase === 'probando') && !this.trabajos.has(id) && !this.ocupados.has(id)) Object.assign(p, { fase: 'detenida', lento: false })
     // apps de una versión anterior
     p.hecha ??= existsSync(join(this.dir(id), 'dist'))
     p.aMedias ??= ''
     p.lento ??= false
+    p.gasto ??= { ...GASTO_CERO, armar: p.costo }
+    p.esperado ??= null
+    p.tope ??= TOPE + p.costo
+    p.detalles ??= []
+    p.vueltas ??= 0
     return p
   }
-  /**
-   * Qué asistente y modelo eligió la persona. Se guarda fuera de la carpeta de la app: el asistente escribe en ella y
-   * podría cambiarlo para recibir otra clave o gastar de otra cuenta.
-   */
-  private elegido(id: string, p: Pick<Proyecto, 'agente' | 'modelo'>): Pick<Proyecto, 'agente' | 'modelo'> {
-    const f = join(this.raiz, '.puzel', `${id}.json`)
-    if (!existsSync(f)) {
-      // app de una versión anterior: lo que dice su carpeta no es de fiar, así que sigue con un modelo gratis
-      const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
-      mkdirSync(dirname(f), { recursive: true })
-      writeFileSync(f, JSON.stringify({ agente: 'opencode', modelo: (gratis.find((m) => m.id === p.modelo) ?? gratis[0]!).id }))
-    }
-    const { agente, modelo } = JSON.parse(readFileSync(f, 'utf8')) as Proyecto
-    return { agente, modelo }
+  private escribir(id: string, p: Proyecto) {
+    const f = this.ficha(id)
+    mkdirSync(dirname(f), { recursive: true })
+    writeFileSync(`${f}.tmp`, JSON.stringify(p, null, 2))
+    renameSync(`${f}.tmp`, f)
   }
   /** La persona elige otro asistente para seguir. Solo de la lista, y solo desde la página. */
   private elegir(id: string, x: Record<string, unknown>) {
@@ -261,14 +328,11 @@ export class Taller {
     if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso('Elige quién la construye.')
     if (!detectAgents().includes(agente)) throw new Aviso(`${AGENT_LABEL[agente]} no está instalado.`)
     this.leer(id)
-    writeFileSync(join(this.raiz, '.puzel', `${id}.json`), JSON.stringify({ agente, modelo }))
+    this.guardar(id, { agente, modelo })
   }
   private guardar(id: string, cambio: Partial<Proyecto>): Proyecto {
     const p = { ...this.leer(id), ...cambio }
-    const d = join(this.raiz, id)
-    const tmp = safeTarget(d, '.puzel/taller.json.tmp')
-    writeFileSync(tmp, JSON.stringify(p, null, 2))
-    renameSync(tmp, safeTarget(d, '.puzel/taller.json'))
+    this.escribir(id, p)
     return p
   }
   lista(): Proyecto[] {
@@ -288,9 +352,17 @@ export class Taller {
     const v = this.vistas.get(id)
     const est = readEstado(this.dir(id))
     const porN = new Map(reglas().map((r) => [r.n, r.regla]))
+    const faltan = p.reglas ? p.reglas.total - p.reglas.cumple : 0
+    const andando = p.fase === 'trabajando' || p.fase === 'probando'
     return {
       ...p,
       carpeta: join(this.raiz, id),
+      pasos: p.base ? PASOS_BASE : PASOS,
+      cobro: cobroDe(p.agente, p.modelo),
+      avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
+      conserva: p.base ? this.queConserva(id) : null,
+      charla: this.charla(id),
+      versiones: versiones(this.raiz, id).slice(0, 30),
       pendientes: Object.entries(est?.reglas ?? {}).filter(([, r]) => r.estado !== 'cumple').map(([n, r]) => ({ n: Number(n), regla: porN.get(Number(n)) ?? '', falta: r.estado === 'falta' })),
       vista: v && {
         url: v.url,
@@ -300,22 +372,266 @@ export class Taller {
     }
   }
 
+  // ---- lo que muestran las pantallas de «Mi app» y de «Puzel»
+  private pz?: Puzel
+  falta(id: string) {
+    const p = this.leer(id)
+    return { pasos: queFalta(this.dir(id), { hecha: p.hecha, fase: p.fase, reglas: p.reglas, detalles: p.detalles, inv: leerInventario(this.aparte(id)), copia: leerCopia(this.raiz, id)?.url ?? null, pagina: p.tipo === 'pagina' }), detalles: p.detalles }
+  }
+  revision(id: string) {
+    this.pz ??= new Puzel()
+    const p = this.leer(id)
+    return { ...revisarApp(this.dir(id), this.pz.finder, this.pz.libraries), reglas: p.reglas, pagina: p.tipo === 'pagina' }
+  }
+  private async pedidoDe(id: string) {
+    const t = this.leer(id).tipo
+    return /^(pagina|otra)$/.test(t) ? undefined : `${CONTRATOS[t as keyof typeof CONTRATOS].intro} servidor`
+  }
+  mapa = async (id: string) => ({ piezas: await mapaDe(this.dir(id), await this.pedidoDe(id)) })
+  /** «Qué agregar»: lo que tienen las grandes y esta no, con una pieza para cada cosa si la hay. */
+  async agregar(id: string) {
+    const { comparar } = await import('./comparar')
+    const d = this.dir(id)
+    sinEnlaces(d)
+    const pedido = await this.pedidoDe(id)
+    if (!pedido) return { faltan: [], tienes: [], grandes: [], aMano: [] }
+    const c = await comparar(d, pedido)
+    this.pz ??= new Puzel()
+    const pieza = (q: string) => {
+      const h = this.pz!.finder.find(q, { limit: 1 })[0]?.piece
+      return h ? { id: h.id, titulo: h.title, libreria: h.library } : null
+    }
+    return { faltan: c.faltan.map((f) => ({ nombre: f, pieza: BUSCA[fold(f).split(' ')[0]!] ? pieza(BUSCA[fold(f).split(' ')[0]!]!) : null })), tienes: c.tienes, grandes: c.referencia.apps, aMano: c.reglas.filter((r) => r.estado === 'a_mano').map((r) => ({ regla: r.regla, ejemplo: r.ejemplo })) }
+  }
+  pruebas(id: string) {
+    const p = this.leer(id)
+    const est = readEstado(this.dir(id))?.reglas ?? {}
+    const grupos = new Map<string, { n: number; regla: string; estado: string; detalle: string; ejemplo?: { repo: string; url: string } }[]>()
+    for (const r of reglas()) if (est[r.n]) grupos.set(r.grupo, [...(grupos.get(r.grupo) ?? []), { n: r.n, regla: r.regla, estado: est[r.n]!.estado, detalle: limpio(est[r.n]!.detalle, 300), ...(r.ejemplos[0] ? { ejemplo: r.ejemplos[0] } : {}) }])
+    return { reglas: p.reglas, grupos: [...grupos].map(([grupo, lista]) => ({ grupo, lista })) }
+  }
+  copiaDe = (id: string) => ({ copia: (this.leer(id), leerCopia(this.raiz, id)), cuentas: cuentas(), nombre: slug(this.leer(id).nombre) })
+  /** Solo con el sí de la persona, en la cuenta que eligió. */
+  copiar(id: string, x: Record<string, unknown>) {
+    this.libre(id)
+    this.leer(id)
+    if (x.confirmo !== true) throw new Aviso('Falta tu confirmación.')
+    try {
+      const c = copiarAGitHub(this.raiz, id, { usuario: limpio(x.usuario, 60), nombre: limpio(x.nombre, 100), publica: x.publica === true, antes: leerCopia(this.raiz, id) })
+      anotarCopia(this.raiz, id, c)
+      return this.copiaDe(id)
+    } catch (e) {
+      if (e instanceof NoCopia) throw new Aviso(e.message)
+      throw e
+    }
+  }
+  /** Dónde se conecta cada servicio y qué asistentes hay. */
+  async servicios() {
+    const { loadInfraData } = await import('./infra')
+    const inst = detectAgents()
+    const d = loadInfraData()
+    return {
+      asistentes: (['opencode', 'claude', 'codex'] as AgentName[]).map((a) => ({ id: a, nombre: AGENT_LABEL[a], instalado: inst.includes(a) })),
+      servicios: Object.entries(d.mcp).map(([id, m]) => ({ id, nombre: m.nombre.replace(/\s*\(.*\)$/, ''), url: m.fuente ?? m.url ?? '' })),
+    }
+  }
+
+  /** La conversación se guarda fuera de la carpeta de la app: el asistente no puede escribir en nombre de nadie. */
+  private archivoCharla = (id: string) => join(this.raiz, '.puzel', `${id}.charla.json`)
+  charla(id: string): Mensaje[] {
+    try {
+      return JSON.parse(readFileSync(this.archivoCharla(id), 'utf8')) as Mensaje[]
+    } catch {
+      return []
+    }
+  }
+  private anotar(id: string, de: Mensaje['de'], texto: string, version?: string) {
+    const t = limpio(texto, 3000)
+    if (t) writeFileSync(this.archivoCharla(id), JSON.stringify([...this.charla(id), { de, texto: t, cuando: new Date().toISOString(), ...(version ? { version } : {}) }].slice(-200)))
+  }
+  /** Si guardar una versión falla, la app sigue: solo no se puede volver a ese punto. */
+  private version(id: string, texto: string, fotos?: string): string | undefined {
+    try {
+      const v = guardarVersion(this.raiz, id, texto, fotos).id
+      this.inventarioDe(id, v, 'guardar')
+      return v
+    } catch {
+      return undefined
+    }
+  }
+  /** Lo que se conserva cambia con cada versión: al volver atrás, lo que se había sacado vuelve a cuidarse. */
+  private inventarioDe(id: string, v: string, que: 'guardar' | 'recuperar') {
+    const hoy = join(this.aparte(id), 'inventario.json')
+    const de = join(this.aparte(id), 'versiones', `${v}.json`)
+    const [a, b] = que === 'guardar' ? [hoy, de] : [de, hoy]
+    if (!/^[a-f0-9]{40}$/.test(v) || !existsSync(a)) return
+    mkdirSync(dirname(b), { recursive: true })
+    copyFileSync(a, b)
+  }
+  /** «Me gusta»: lo nuevo se queda. */
+  aceptar(id: string) {
+    this.libre(id)
+    if (this.leer(id).porAceptar) this.anotar(id, 'puzel', 'Listo, quedó así.')
+    this.guardar(id, { porAceptar: null })
+    return this.ver(id)
+  }
+  /** «Dejarla como estaba» o «Volver a esta»: cambia el programa, nunca los pedidos ni las cuentas. */
+  async volver(id: string, v: unknown) {
+    this.libre(id)
+    const p = this.leer(id)
+    const a = String(v ?? p.porAceptar?.antes ?? '')
+    const de = versiones(this.raiz, id).find((x) => x.id === a)
+    if (!de) throw new Aviso('Esa versión no existe.')
+    const d = this.dir(id)
+    this.ocupados.add(id)
+    try {
+      await this.cerrar(id)
+      this.guardar(id, { fase: 'probando', ahora: 'Vuelvo a como estaba', paso: 3 })
+      const { paquetes } = volverA(this.raiz, id, a)
+      this.inventarioDe(id, a, 'recuperar')
+      const nueva = versiones(this.raiz, id)[0]
+      if (nueva) this.inventarioDe(id, nueva.id, 'guardar')
+      if (paquetes) {
+        // los paquetes de una app que escribió un asistente se instalan encerrados y sin ejecutar sus instaladores
+        rmSync(safeTarget(d, '.npmrc'), { force: true })
+        if (!puedeEncerrar() && !process.env.PUZEL_SIN_ENCIERRO) throw new Aviso(NO_AISLA)
+        if (!paquetesSanos(d)) throw new Aviso('Esa versión pide paquetes de un lugar que no conozco, así que no los instalé.')
+        const [ci, ai] = comando(d, ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', '--registry=https://registry.npmjs.org/'])
+        await correr(ci, ai, d)
+      }
+      const [c, x] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
+      const b = await correr(c, x, d)
+      this.anotar(id, 'puzel', p.porAceptar?.antes === a ? 'La dejé como estaba antes del cambio.' : `Volví a «${de.texto}». Tus pedidos y cuentas siguen igual.`, a)
+      this.guardar(id, { fase: b.codigo === 0 ? 'lista' : 'con_pendientes', ahora: '', error: b.codigo === 0 ? '' : 'Esa versión no compila.', porAceptar: null, aMedias: '', detalles: [] })
+    } finally {
+      this.ocupados.delete(id)
+    }
+    return this.ver(id)
+  }
+
+  /** Lo que tenía la original y sigue estando, y lo que la persona pidió sacar. */
+  private queConserva(id: string) {
+    const i = leerInventario(this.aparte(id))
+    return i && { repo: i.original.repo, autor: i.original.autor, licencia: i.original.licencia, paginas: i.paginas, quitado: i.quitado, fotos: i.fotos }
+  }
+
+  /** «Usar esta como base»: copia una app abierta entera y después la conecta. */
+  partir(datos: Record<string, unknown>): Proyecto {
+    const repo = String(datos.base ?? '')
+    if (!/^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(repo) || repo.includes('..')) throw new Aviso('Elige una app de la lista.')
+    const n = validar({ ...datos, tipo: 'tienda' })
+    if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
+    if (!detectAgents().includes(n.agente)) throw new Aviso(`${AGENT_LABEL[n.agente]} no está instalado.`)
+    const p = this.nueva(n, 'otra')
+    updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = []))
+    this.copiarBase(p.id, repo, limpio(datos.pista, 200))
+    return this.leer(p.id)
+  }
+  private copiarBase(id: string, repo: string, pista: string) {
+    const d = this.dir(id)
+    const [cmd, ...a] = this.mcp.slice(0, -1)
+    this.guardar(id, { fase: 'trabajando', paso: 0, ahora: 'Bajo la app original', error: '', lento: false })
+    const p = this.leer(id)
+    const h = spawn(cmd!, [...a, 'partir', repo, '--dir', d, '--nombre', p.nombre, '--json', ...(pista ? ['--pista', pista] : [])], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoAgente() })
+    this.trabajos.set(id, h)
+    let cola = ''
+    let listo: Preparada | null = null
+    let error = ''
+    let resto = ''
+    h.stdout!.on('data', (x: Buffer) => {
+      resto += String(x)
+      const ls = resto.split('\n')
+      resto = ls.pop() ?? ''
+      for (const l of ls) {
+        let j: { ahora?: string; listo?: Preparada; error?: string } = {}
+        try {
+          j = JSON.parse(l) as typeof j
+        } catch {}
+        if (j.ahora && this.trabajos.get(id) === h) this.guardar(id, { ahora: j.ahora })
+        if (j.listo) listo = j.listo
+        if (j.error) error = j.error
+      }
+    })
+    h.stderr!.on('data', (x: Buffer) => (cola = (cola + String(x)).slice(-600)))
+    h.on('error', (e) => (error = e.message))
+    h.on('close', () => this.sinCaerse(id, () => {
+      if (this.trabajos.get(id) !== h) return // la detuvo la persona
+      this.trabajos.delete(id)
+      if (!listo) return void this.guardar(id, { fase: 'fallo', ahora: '', error: error || limpio(cola, 300) || 'No pude copiar la app.' })
+      const b: Preparada = listo
+      // antes de que entre un asistente: lo que Puzel va a creer después sale de la carpeta de la app
+      mkdirSync(this.aparte(id), { recursive: true })
+      for (const [de, a] of [['.puzel/inventario.json', 'inventario.json'], ['.puzel/pedido-conectar.md', 'pedido-conectar.md']] as const) if (existsSync(join(d, de))) renameSync(safeTarget(d, de), join(this.aparte(id), a))
+      if (existsSync(join(d, ARCHIVO_TEXTOS))) writeFileSync(join(this.aparte(id), 'textos.json'), readFileSync(safeTarget(d, ARCHIVO_TEXTOS)))
+      const e = esperado(this.raiz, { tipo: b.tipo, base: true, modelo: p.modelo, paginas: b.paginas })
+      this.guardar(id, { base: b, tipo: b.tipo as TipoBase as Tipo, esperado: e, tope: Math.max(TOPE, (e ?? 0) * 3), alEmpezar: avisoInicial({ paginas: b.paginas, base: true, esperado: e, cobro: cobroDe(p.agente, p.modelo) }) })
+      if (b.traducir) return void this.lanzar(id, pedidoTextos(p.nombre), 'textos')
+      this.conectar(id)
+    }))
+  }
+  /** Lo que deja un asistente puede hacer fallar una lectura: eso detiene esa app, no el taller entero. */
+  private sinCaerse(id: string, f: () => void) {
+    try {
+      f()
+    } catch (e) {
+      this.ocupados.delete(id)
+      try {
+        this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: limpio(e instanceof Error ? e.message : e, 300) })
+      } catch {}
+    }
+  }
+  private conectar(id: string, seguir = false) {
+    const d = this.dir(id)
+    const f = join(this.aparte(id), 'pedido-conectar.md')
+    if (!existsSync(f)) return void this.revisar(id)
+    sinEnlaces(d)
+    const faltan = seguir ? loPerdido(d, leerInventario(this.aparte(id))!).map((x) => `- ${x.donde}: ${x.que}`) : []
+    void this.lanzar(id, `${seguir ? `Este trabajo quedó a medias: mira lo que ya está en servidor/rutas.ts y termina lo que falta.\n${faltan.slice(0, 30).join('\n')}\n\n` : ''}${readFileSync(f, 'utf8')}`, 'conectar')
+  }
+  /** Los textos traducidos van a su lugar; desde ahí se compara si algo de la original se pierde. */
+  private traducidos(id: string) {
+    const d = this.dir(id)
+    const inv = leerInventario(this.aparte(id))!
+    sinEnlaces(d)
+    const f = join(d, ARCHIVO_TRADUCIDOS)
+    if (!existsSync(f) || statSync(f).size > 4_000_000) return
+    let t: Record<string, unknown>
+    try {
+      t = JSON.parse(readFileSync(f, 'utf8')) as Record<string, unknown>
+    } catch {
+      return
+    }
+    // la IA de los textos solo tenía que escribir un archivo: lo demás tiene que estar igual que antes
+    const textos = sacarTextos(d, Object.keys(inv.archivos))
+    const original = JSON.parse(readFileSync(join(this.aparte(id), 'textos.json'), 'utf8')) as Record<string, string>
+    if (textos.lista.length !== Object.keys(original).length || textos.lista.some((x, i) => original[String(i)] !== x)) return
+    ponerTextos(d, textos, t)
+    for (const a of Object.keys(inv.archivos)) inv.archivos[a] = esqueleto(a, readFileSync(join(d, a), 'utf8'))
+    guardarInventario(this.aparte(id), inv)
+  }
+
   crear(datos: Record<string, unknown>): Proyecto {
+    if (datos.base) return this.partir(datos)
     const n = validar(datos)
     if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
     if (!detectAgents().includes(n.agente)) throw new Aviso(`${AGENT_LABEL[n.agente]} no está instalado.`)
+    const p = this.nueva(n, n.tipo)
+    const pedido = armarPedido(n)
+    updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = [pedido]))
+    void this.lanzar(p.id, pedido, 'crear')
+    return p
+  }
+  private nueva(n: NuevaApp, tipo: Tipo): Proyecto {
     mkdirSync(this.raiz, { recursive: true })
     let id = slug(n.nombre)
     for (let i = 2; existsSync(join(this.raiz, id)); i++) id = `${slug(n.nombre)}-${i}`
     const d = join(this.raiz, id)
     mkdirSync(join(d, '.puzel'), { recursive: true })
-    const p: Proyecto = { id, nombre: n.nombre, tipo: n.tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false }
-    writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify(p, null, 2))
-    mkdirSync(join(this.raiz, '.puzel'), { recursive: true })
-    writeFileSync(join(this.raiz, '.puzel', `${id}.json`), JSON.stringify({ agente: n.agente, modelo: n.modelo }))
-    const pedido = armarPedido(n)
-    updateEstado(d, (e) => void (e.pedidos = [pedido]))
-    void this.lanzar(id, pedido)
+    const normal = esperado(this.raiz, { tipo, base: false, modelo: n.modelo, paginas: 0 })
+    const p: Proyecto = { id, nombre: n.nombre, tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false, gasto: { ...GASTO_CERO }, esperado: normal, tope: Math.max(TOPE, (normal ?? 0) * 3), alEmpezar: avisoInicial({ paginas: 0, base: false, esperado: normal, cobro: cobroDe(n.agente, n.modelo) }), detalles: [], vueltas: 0 }
+    // en su carpeta solo queda la marca de que la hizo Puzel
+    writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ id, nombre: n.nombre, creado: p.creado }, null, 2))
+    this.escribir(id, p)
     return p
   }
   cambiar(id: string, texto: unknown, quien: Record<string, unknown> = {}) {
@@ -324,15 +640,35 @@ export class Taller {
     this.libre(id)
     this.elegir(id, quien)
     const antes = this.leer(id)
-    const p = this.guardar(id, { cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste' })
-    void this.lanzar(id, pedidoCambio(t, antes.aMedias))
+    // «vuelve a la versión anterior» no necesita una IA
+    const guardadas = versiones(this.raiz, id)
+    if (/^\W*(vuelve|volver|devu[eé]lve\w*|d[eé]jal[ao])\b.{0,40}\b(anterior|antes|atr[aá]s|como estaba)\W*$/i.test(t) && (antes.porAceptar || guardadas.length > 1)) {
+      this.anotar(id, 'tu', t)
+      void this.volver(id, antes.porAceptar?.antes ?? guardadas[1]!.id).catch(() => {})
+      return this.leer(id)
+    }
+    const charla = this.charla(id).slice(-8)
+    this.anotar(id, 'tu', t)
+    const antesDe = this.version(id, guardadas.length ? `Antes de: ${t.slice(0, 80)}` : 'Como estaba')
+    const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste', vueltas: 0, pausa: '', tope: antes.costo + TOPE })
+    void this.lanzar(id, pedidoCambio(t, antes.aMedias, !!antes.base, charla), 'cambiar')
     return p
   }
   continuar(id: string, quien: Record<string, unknown> = {}) {
     this.libre(id)
     this.elegir(id, quien)
-    const { aMedias } = this.leer(id)
-    void this.lanzar(id, aMedias ? terminarCambio(aMedias) : existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR))
+    const { aMedias, base, etapa, costo, hecha } = this.leer(id)
+    // seguir es decir que sí a gastar otro tanto
+    this.guardar(id, { pausa: '', tope: costo + TOPE, vueltas: 0 })
+    const inv = leerInventario(this.aparte(id))
+    if (inv && !aMedias) {
+      sinEnlaces(this.dir(id))
+      if (etapa === 'textos' && base?.traducir) void this.lanzar(id, pedidoTextos(this.leer(id).nombre), 'textos')
+      else if (!hecha || loPerdido(this.dir(id), inv).some((x) => x.que === 'sigue por conectar')) this.conectar(id, etapa === 'conectar')
+      else void this.revisar(id)
+      return this.leer(id)
+    }
+    void this.lanzar(id, aMedias ? terminarCambio(aMedias) : existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR), aMedias ? 'cambiar' : 'crear')
     return this.leer(id)
   }
   private libre(id: string) {
@@ -347,7 +683,14 @@ export class Taller {
     return this.guardar(id, { fase: 'detenida', ahora: '', lento: false })
   }
 
-  private async lanzar(id: string, pedido: string) {
+  private async lanzar(id: string, pedido: string, etapa: Etapa) {
+    await this.lanzarla(id, pedido, etapa).catch((e: unknown) =>
+      this.sinCaerse(id, () => {
+        throw e
+      }),
+    )
+  }
+  private async lanzarla(id: string, pedido: string, etapa: Etapa) {
     const d = this.dir(id)
     void this.cerrar(id) // nunca la app andando mientras el agente trabaja en su carpeta
     const { agente, modelo } = this.leer(id)
@@ -355,7 +698,11 @@ export class Taller {
     // no le agregue permisos ni programas propios
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
-    this.guardar(id, { fase: 'trabajando', error: '', lento: false })
+    this.guardar(id, { fase: 'trabajando', error: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: 'Traduzco sus textos' } : etapa === 'conectar' ? { paso: 2, ahora: 'Conecto sus datos' } : {}) })
+    let yaProbo = false
+    let dijo = ''
+    if (etapa === 'cambiar') sinEnlaces(d)
+    const compilado = etapa === 'cambiar' ? marca(d) : ''
     const args =
       agente === 'claude'
         ? ['-p', pedido, '--agent', 'puzel', '--model', modelo, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--mcp-config', join(d, '.mcp.json'), '--strict-mcp-config', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__puzel']
@@ -370,7 +717,7 @@ export class Taller {
       this.ocupados.delete(id)
     }
     // la persona la detuvo mientras se preparaba el encierro
-    if ((JSON.parse(readFileSync(join(d, '.puzel', 'taller.json'), 'utf8')) as Proyecto).fase !== 'trabajando') return e.limpiar()
+    if ((JSON.parse(readFileSync(this.ficha(id), 'utf8')) as Proyecto).fase !== 'trabajando') return e.limpiar()
     // con sus propios procesos: un «pkill node» del agente no cierra el Studio, y al detenerlo se cierra todo lo suyo
     const h = spawn(e.cmd, e.args, {
       cwd: d,
@@ -412,26 +759,52 @@ export class Taller {
       quieto = 0
       const p = this.leer(id)
       if (!Object.keys(t).length && !p.lento) return
-      this.guardar(id, { lento: false, paso: Math.max(p.paso, t.paso ?? 0), ahora: t.ahora ?? p.ahora, reglas: t.reglas ?? p.reglas, costo: p.costo + (t.costo ?? 0), tokens: p.tokens + (t.tokens ?? 0) })
+      if (t.dice?.trim()) dijo = t.dice.trim()
+      yaProbo ||= !!t.reglas
+      const mas = t.costo ?? 0
+      const en: keyof Gasto = etapa === 'arreglar' ? (p.detalles.length ? 'conservar' : 'reglas') : yaProbo ? 'reglas' : 'armar'
+      const paso = p.base && t.paso !== undefined ? Math.max(etapa === 'textos' ? 1 : 2, t.paso) : t.paso
+      const costo = p.costo + mas
+      this.guardar(id, { lento: false, paso: Math.max(p.paso, paso ?? 0), ahora: etapa === 'textos' ? p.ahora : (t.ahora ?? p.ahora), reglas: t.reglas ?? p.reglas, costo, gasto: { ...p.gasto, [en]: p.gasto[en] + mas }, tokens: p.tokens + (t.tokens ?? 0) })
+      // gratis no se paga: ahí el límite lo pone el propio servicio
+      if (mas && costo > p.tope && cobroDe(agente, modelo) !== 'gratis') {
+        this.guardar(id, { pausa: 'gasto' })
+        cortar(' ')
+      }
     }))
     h.stderr!.on('data', lineas((l) => {
       if (agente === 'opencode' && /\blevel=ERROR\b/.test(l)) return void (limiteAgotado(l) && cortar(avisoLimite(agente, modelo)))
       cola = `${cola}${l}\n`.slice(-600)
     }))
     h.on('error', (x) => (error = x.message))
-    h.on('close', (codigo) => {
+    h.on('close', (codigo) => this.sinCaerse(id, () => {
       clearTimeout(tope)
       clearInterval(reloj)
       e.limpiar()
       if (this.trabajos.get(id) !== h) return // la detuvo la persona
       this.trabajos.delete(id)
-      error = razon || error
+      const pausa = razon === ' '
+      error = pausa ? '' : razon || error
+      if (pausa) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: '' })
+      if (etapa === 'textos' && !error && codigo === 0) {
+        this.traducidos(id)
+        return this.conectar(id)
+      }
+      // era una pregunta: no cambió nada, solo se responde
+      const q = this.leer(id)
+      if (etapa === 'cambiar' && !error && codigo === 0 && q.antesDe && !cambio(this.raiz, id, q.antesDe) && marca(d) === compilado) {
+        this.anotar(id, 'puzel', dijo || 'No cambié nada.')
+        return void this.guardar(id, { fase: q.detalles.length || (q.reglas && q.reglas.cumple < q.reglas.total) ? 'con_pendientes' : 'lista', ahora: '', lento: false, aMedias: '', cambios: q.cambios.slice(0, -1) })
+      }
+      if (etapa === 'cambiar' && dijo) this.anotar(id, 'puzel', dijo)
+      // con la original copiada ya hay proyecto: si falló antes de terminar, se sigue desde ahí
+      if (etapa === 'textos' || (etapa === 'conectar' && (error || codigo !== 0))) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: error || 'El asistente se cerró antes de terminar.' })
       if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', lento: false, error: error || limpio(cola, 300) || `El asistente terminó sin crear nada (código ${codigo}).` })
       if (!error && codigo !== 0) error = 'El asistente se cerró antes de terminar.'
       // una app nueva sin terminar también puede compilar: es la base vacía, y no hay que decir que está lista
       if (error && !this.leer(id).hecha) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error })
       void this.revisar(id, error)
-    })
+    }))
   }
 
   /** Al terminar el agente no se le cree: se compila y se prueba aquí. `fallo`: por qué no terminó el asistente ('' si terminó bien). */
@@ -442,17 +815,47 @@ export class Taller {
     // si el cambio no terminó, la app puede seguir funcionando, pero se dice que el cambio quedó a medias
     const cierre = { ahora: '', lento: false, ...(fallo === undefined ? {} : { error: fallo, ...(fallo ? {} : { aMedias: '' }) }) }
     try {
+      // lo que escribió el asistente se prueba sin red: solo ve los servicios de mentira
+      App.aislar = true
       this.guardar(id, { fase: 'probando', lento: false, paso: 4, ahora: 'Compruebo el resultado por mi cuenta' })
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
       if (b.codigo !== 0) return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
       this.guardar(id, { hecha: true })
-      if (this.leer(id).tipo === 'pagina') return this.guardar(id, { ...cierre, fase: 'lista' })
-      // lo que escribió el asistente se prueba sin red: solo ve los servicios de mentira
-      App.aislar = true
-      const r = (await comprobar(d)).resultados
-      const cumple = r.filter((x) => x.estado === 'cumple').length
-      return this.guardar(id, { error: '', ...cierre, fase: cumple === r.length ? 'lista' : 'con_pendientes', reglas: { cumple, total: r.length } })
+      const p = this.leer(id)
+      const inv = leerInventario(this.aparte(id))
+      sinEnlaces(d)
+      // lo que la persona pidió sacar no es una pérdida; lo que salió sin que lo pidiera, sí
+      const pidioSacar = !!p.aMedias && SACAR.test(p.aMedias)
+      const perdido = inv && !pidioSacar ? loPerdido(d, inv) : []
+      let reglasP = p.reglas
+      let faltanReglas = 0
+      if (p.tipo !== 'pagina') {
+        const r = (await comprobar(d)).resultados
+        reglasP = { cumple: r.filter((x) => x.estado === 'cumple').length, total: r.length }
+        faltanReglas = r.length - reglasP.cumple
+      }
+      this.guardar(id, { reglas: reglasP, paso: 3, ahora: 'Abro cada página en celular, tablet y computador' })
+      const { revisarPantalla } = await import('./comprobar/pantalla')
+      const fotos = mkdtempSync(join(tmpdir(), 'puzel-fotos-'))
+      const pantalla = !existsSync(join(d, 'servidor')) && !existsSync(join(d, 'dist', 'index.html')) ? { faltas: [] } : await revisarPantalla(d, { fotos, ...(inv ? { paginas: inv.paginas } : {}) }).catch((e: unknown) => ({ faltas: [{ donde: 'la app', que: `no pude abrirla para mirarla: ${limpio(e instanceof Error ? e.message : e, 200)}` }] }))
+      const detalles = [...perdido, ...pantalla.faltas]
+      const q = this.guardar(id, { detalles })
+      if (!fallo && (detalles.length || faltanReglas) && q.vueltas < (q.base ? 3 : 1) && q.pausa !== 'gasto') {
+        this.guardar(id, { vueltas: q.vueltas + 1, fase: 'trabajando', ahora: 'Arreglo lo que encontré al revisar' })
+        this.ocupados.delete(id)
+        rmSync(fotos, { recursive: true, force: true })
+        void this.lanzar(id, pedidoArreglar(detalles, faltanReglas, !!q.base, q.aMedias), 'arreglar')
+        return this.leer(id)
+      }
+      if (!fallo && inv && p.aMedias) aceptarCambio(d, this.aparte(id), p.aMedias)
+      const bien = !detalles.length && !faltanReglas
+      const v = this.version(id, p.aMedias || (q.base ? 'Quedó conectada, con todo lo de la original' : 'La app quedó completa'), fotos)
+      rmSync(fotos, { recursive: true, force: true })
+      // la persona mira el antes y el después y decide
+      if (!fallo && p.aMedias && q.antesDe && v && v !== q.antesDe) this.guardar(id, { porAceptar: { antes: q.antesDe, ahora: v } })
+      if (!fallo && !p.cambios.length && q.costo) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
+      return this.guardar(id, { error: '', ...cierre, reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
     } catch (e) {
       return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || limpio(e instanceof Error ? e.message : e, 400) })
     } finally {
@@ -492,7 +895,7 @@ export class Taller {
     app.aislada = true
     serv.alPagar = async (c, crudo, firma) => {
       await fetch(`${app.url}/api/pagos/aviso`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-firma': firma }, body: crudo, signal: AbortSignal.timeout(10_000) }).catch(() => {})
-      return c.estado === 'aprobado' ? app.url : `${app.url}/?pago=rechazado`
+      return `${app.url}/pago?pedido=${encodeURIComponent(c.pedidoId)}&estado=${c.estado === 'aprobado' ? 'pagado' : 'rechazado'}`
     }
     serv.extra['POST /ia'] = () => ({ texto: 'Esta es una respuesta de prueba. Cuando publiques, aquí contestará la IA de verdad.', tokens: 20 })
     serv.extra['POST /push'] = serv.extra['POST /sms'] = () => ({ ok: true })
@@ -525,21 +928,28 @@ export class Taller {
     const { comparar, escribirComparacion } = await import('./comparar')
     const d = this.dir(id)
     sinEnlaces(d)
-    return readFileSync(await escribirComparacion(d, await comparar(d, this.leer(id).tipo === 'pagina' ? undefined : `${CONTRATOS[this.leer(id).tipo as keyof typeof CONTRATOS].intro} servidor`), false), 'utf8')
+    return readFileSync(await escribirComparacion(d, await comparar(d, /^(pagina|otra)$/.test(this.leer(id).tipo) ? undefined : `${CONTRATOS[this.leer(id).tipo as keyof typeof CONTRATOS].intro} servidor`), false), 'utf8')
   }
 
   /** Qué falta para publicarla y dónde. Solo informa: crear cuentas, pagar y publicar lo hace la persona. */
   async publicar(id: string) {
     const d = this.dir(id)
     sinEnlaces(d)
-    const { loadInfraData, recommend } = await import('./infra')
+    const { loadInfraData } = await import('./infra')
+    const datos = loadInfraData()
     const p = this.ver(id)
     const faltan = p.pendientes.filter((x) => x.falta).length
     const conServidor = p.tipo !== 'pagina'
     return {
       lista: p.fase === 'lista',
       avisos: [...(p.fase !== 'lista' ? ['La última prueba no terminó bien: termina la app antes de publicarla.'] : []), ...(faltan ? [`Quedan ${faltan} reglas sin cumplir.`] : [])],
-      opciones: recommend(d, loadInfraData()).picks.map((k) => ({ nombre: / en (.+)$/.exec(k.arquetipo.nombre)?.[1] ?? k.arquetipo.nombre, desde: k.precio.administrada.total[0], vps: k.precio.vps.total[0], como: k.arquetipo.ejemplos.slice(0, 2).map((e) => e.repo) })),
+      opciones: (conServidor ? CON_DISCO : SIN_SERVIDOR).map(([h, nota, desde]) => {
+        const x = datos.precios.hosting[h]!
+        const n = x.precio
+        // donde lo gratis no guarda datos, el precio parte del plan que sí
+        return { nombre: x.nombre.replace(/\s*\(.*\)$/, ''), precios: desde ? [desde, n[1], n[2]] : n, nota, url: x.fuente }
+      }),
+      revisado: datos.revisado,
       pasos: [
         { titulo: 'Elige dónde va a vivir', detalle: 'Es un computador que está siempre encendido. Arriba tienes lugares que usan apps parecidas, con su precio aproximado. La cuenta la creas tú.' },
         ...(conServidor
@@ -559,12 +969,79 @@ export class Taller {
   }
 }
 
+/** Una app de Puzel guarda sus datos en un archivo: solo sirve un lugar con disco fijo. [lugar, aviso, precio mínimo con disco] */
+const CON_DISCO: [string, string, number?][] = [
+  ['render', 'Tiene un plan gratis, pero ese borra los datos: hace falta el pagado, con un disco.', 7],
+  ['railway', 'Se le agrega un «volumen» para los datos.'],
+  ['fly', 'El más barato, pero se usa desde la terminal.'],
+]
+const SIN_SERVIDOR: [string, string, number?][] = [
+  ['cloudflare', 'Gratis para una página como esta, también si vendes algo.'],
+  ['netlify', 'Se puede arrastrar la carpeta, sin instalar nada.'],
+  ['vercel', 'Gratis solo si no es para un negocio.'],
+]
+
 let funciones: Record<string, { apps: [string, string][]; funciones: [string, string][] }> | undefined
 const FUNCIONES = () => (funciones ??= JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', '..', 'data', 'reglas', 'referencias.json'), 'utf8')) as NonNullable<typeof funciones>)
 
 /** Lo que el agente necesita para partir con la cuenta de la persona, y nada más: otras claves de su terminal no pasan. */
 export const entornoAgente = (env: NodeJS.ProcessEnv = process.env): Record<string, string> =>
   Object.fromEntries(Object.entries(env).filter((x): x is [string, string] => x[1] !== undefined && /^(PATH|HOME|USER|LOGNAME|SHELL|LANG|LC_\w+|TZ|TERM|TMPDIR|XDG_\w+|NVM_DIR|npm_config_cache|https?_proxy|no_proxy|HTTPS?_PROXY|NO_PROXY|OPENCODE_\w+|ANTHROPIC_\w+|CLAUDE_CONFIG_DIR|CLAUDE_CODE_OAUTH_TOKEN)$/.test(x[0])))
+
+/**
+ * Huella de toda la carpeta de la app, también de lo que no entra en las versiones (lo compilado, los paquetes, las
+ * claves). Usa la fecha de cambio del sistema, que un programa no puede elegir. Si algo no se puede leer, no calza nunca.
+ */
+function marca(dir: string): string {
+  try {
+    const h = createHash('sha256')
+    const ver = (d: string, raiz: boolean) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        // lo que escribe Puzel al abrir al asistente
+        if (raiz && /^(\.puzel|\.opencode|opencode\.json|\.claude|\.mcp\.json)$/.test(e.name)) continue
+        const p = join(d, e.name)
+        if (e.isDirectory()) {
+          h.update(`${p}/\n`)
+          ver(p, false)
+        } else {
+          const s = lstatSync(p)
+          h.update(`${p}:${s.mode}:${s.size}:${s.ctimeMs}\n`)
+        }
+      }
+    }
+    ver(dir, true)
+    return h.digest('hex')
+  } catch {
+    return randomBytes(16).toString('hex')
+  }
+}
+/** Los paquetes vienen solo del registro de npm: nada de direcciones propias, git ni carpetas. */
+function paquetesSanos(dir: string): boolean {
+  try {
+    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as Record<string, unknown>
+    for (const k of ['dependencies', 'devDependencies', 'optionalDependencies']) for (const v of Object.values((pkg[k] ?? {}) as Record<string, unknown>)) if (typeof v !== 'string' || /[:/]/.test(v.replace(/^npm:@?[\w.-]+(\/[\w.-]+)?@/, ''))) return false
+    if (pkg.workspaces || pkg.overrides) return false
+    // este otro archivo le gana al lock: si está, no se sabe qué instalaría
+    if (existsSync(join(dir, 'npm-shrinkwrap.json'))) return false
+    const lock = JSON.parse(readFileSync(join(dir, 'package-lock.json'), 'utf8')) as { lockfileVersion?: number; dependencies?: unknown; packages?: Record<string, { resolved?: string; link?: boolean; integrity?: string; inBundle?: boolean }> }
+    const ps = Object.entries(lock.packages ?? {})
+    if (lock.lockfileVersion !== 3 || lock.dependencies || ps.length < 2) return false
+    type Raiz = { bundleDependencies?: unknown; bundledDependencies?: unknown }
+    const pk = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as Raiz
+    const raiz = (lock.packages?.[''] ?? {}) as Raiz
+    if (pk.bundleDependencies || pk.bundledDependencies || raiz.bundleDependencies || raiz.bundledDependencies) return false
+    const deNpm = (p: (typeof ps)[number][1]) => !p.link && !!p.resolved?.startsWith('https://registry.npmjs.org/') && /^sha(512|384|256|1)-/.test(p.integrity ?? '')
+    /** Uno que viene dentro de otro paquete vale solo si el que lo trae es de npm y está comprobado. */
+    const adentro = (k: string): boolean => {
+      const arriba = k.slice(0, k.lastIndexOf('/node_modules/'))
+      const p = k.includes('/node_modules/') ? lock.packages?.[arriba] : undefined
+      return !!p && (p.inBundle && !p.resolved ? adentro(arriba) : deNpm(p))
+    }
+    return ps.every(([k, p]) => k === '' || deNpm(p) || (p.inBundle === true && !p.link && p.resolved === undefined && adentro(k)))
+  } catch {
+    return false
+  }
+}
 
 function matar(h: ChildProcess) {
   if (!h.pid || h.exitCode !== null) return
@@ -614,6 +1091,26 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (GET && ruta === '/apps') return json(200, t.lista())
       if (req.method === 'POST' && ruta === '/apps') return json(201, t.crear(await cuerpo(req)))
       if (GET && m && !m[2]) return json(200, t.ver(m[1]!))
+      const q = new URL(req.url ?? '/', 'http://x').searchParams
+      if (GET && ruta === '/hechas') return json(200, hechas((q.get('q') ?? '').slice(0, 200), q.get('tipo') ?? '', Math.max(0, Number(q.get('desde')) || 0)))
+      if (GET && ruta === '/hecha') {
+        const a = hecha(q.get('repo') ?? '')
+        return a ? json(200, a) : json(404, { error: 'No conozco esa app.' })
+      }
+      if (GET && ruta === '/hechas/foto') {
+        const f = await fotoDeSitio(q.get('repo') ?? '')
+        return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'No hay foto de esta app.' })
+      }
+      if (GET && ruta === '/computador') return json(200, { partes: revisarComputador() })
+      if (GET && ruta === '/conectar') return json(200, await t.servicios())
+      const leen: Record<string, (id: string) => unknown> = { falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id) }
+      if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
+      const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)
+      if (GET && foto) {
+        t.ver(foto[1]!)
+        const f = fotoDe(t.raiz, foto[1]!, foto[2]!, foto[3])
+        return f ? void res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'Sin foto.' })
+      }
       if (GET && m?.[2] === 'publicar') return json(200, await t.publicar(m[1]!))
       if (GET && m?.[2] === 'comparar') return json(200, { html: await t.comparar(m[1]!) })
       if (req.method === 'POST' && m?.[2]) {
@@ -625,6 +1122,9 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           },
           continuar: async () => t.continuar(id, await cuerpo(req)),
           detener: () => t.detener(id),
+          aceptar: () => t.aceptar(id),
+          copia: async () => t.copiar(id, await cuerpo(req)),
+          volver: async () => t.volver(id, (await cuerpo(req)).version),
           revisar: () => t.revisar(id),
           abrir: () => t.abrir(id),
           cerrar: async () => (await t.cerrar(id), t.ver(id)),

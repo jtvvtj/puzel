@@ -259,7 +259,7 @@ export function Inspector({ doc, sel, update, updateDoc, actions }: Props) {
 
       {el.type === 'component' && item && (
         <>
-          <a href={`/book/${item.library}/${item.name}`} target="_blank" rel="noreferrer" className="text-[12px] font-medium text-primary hover:underline">
+          <a href={`/book/${item.library}/${item.name}`} target="_blank" rel="noreferrer" className="text-[12px] font-medium text-enlace hover:underline">
             Ver en el libro ↗
           </a>
           <PropsForm fields={item.props} value={{ ...(item.defaultProps ?? {}), ...(p.props as Record<string, unknown>) }} onChange={(v) => setP('props', Object.fromEntries(Object.entries(v).filter(([, x]) => ['string', 'number', 'boolean'].includes(typeof x))))} />

@@ -39,7 +39,7 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
             <LicenseBadge kind={lib.licenseKind} />
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            {count} {count === 1 ? 'componente' : 'componentes'} · Licencia <b className="font-medium text-foreground">{lib.license}</b> — {info.title.toLowerCase()}.
+            {count} {count === 1 ? 'pieza' : 'piezas'} · Licencia <b className="font-medium text-foreground">{lib.license}</b> — {info.title.toLowerCase()}.
           </p>
           {lib.notes && <p className="mt-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{lib.notes}</p>}
         </div>
@@ -114,7 +114,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
 
   return (
     <section aria-labelledby="col-title" className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4 shadow-xs md:mx-6 md:p-5">
-      <div className={cn('grid size-11 shrink-0 place-items-center rounded-xl', kind === 'favorites' ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' : 'bg-primary/10 font-serif text-lg font-semibold text-primary')}>
+      <div className={cn('grid size-11 shrink-0 place-items-center rounded-xl', kind === 'favorites' ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' : 'bg-primary/10 font-serif text-lg font-semibold text-enlace')}>
         {kind === 'favorites' ? <Heart className="size-5 fill-current" /> : title.slice(0, 1).toUpperCase()}
       </div>
       <div className="min-w-0 flex-1">
@@ -147,7 +147,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
           </h2>
         )}
         <p className="text-sm text-muted-foreground">
-          {items.length} {items.length === 1 ? 'componente' : 'componentes'}
+          {items.length} {items.length === 1 ? 'pieza' : 'piezas'}
           {collection && <> · actualizada {new Date(collection.updatedAt).toLocaleDateString('es', { day: 'numeric', month: 'short' })}</>}
           <span className="hidden sm:inline"> · guardado solo en este navegador</span>
         </p>
@@ -157,7 +157,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
           variant="primary"
           disabled={!ids.length}
           onClick={() => navigate({ to: '/canvas', search: { add: canvasAddParam(ids) } })}
-          title="Abre el canvas con todos estos componentes"
+          title="Abre el canvas con todas estas piezas"
         >
           <LayoutTemplate /> Agregar {kind === 'favorites' ? 'favoritos' : 'colección'} al canvas
         </Button>
@@ -202,7 +202,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
         open={confirm}
         onClose={() => setConfirm(false)}
         title={kind === 'favorites' ? '¿Vaciar favoritos?' : `¿Eliminar «${title}»?`}
-        description="Los componentes siguen en el libro; solo se borra esta lista. No se puede deshacer."
+        description="Las piezas siguen en el libro; solo se borra esta lista. No se puede deshacer."
         footer={
           <>
             <Button onClick={() => setConfirm(false)}>Cancelar</Button>

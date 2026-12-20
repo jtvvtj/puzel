@@ -15,7 +15,8 @@
 Usa el asistente que ya tienes: [OpenCode](https://opencode.ai) (con modelos gratis), Claude Code o Codex. Todo corre en tu computador: sin cuenta de Puzel, sin servidor nuestro.
 
 <table>
-<tr><td><b>Sin saber programar</b></td><td>La página «Crear» hace preguntas simples, muestra el avance, abre la app con correos y pagos de mentira, y explica cómo publicarla. Trae conectados Mercado Pago y Resend: solo pones tus claves. Publicar siempre lo decides tú.</td></tr>
+<tr><td><b>Sin saber programar</b></td><td>Cuentas qué quieres en una página, ves el avance, pruebas la app con correos y pagos de mentira, y la cambias conversando. Cada cambio se puede deshacer. Trae conectados Mercado Pago y Resend: solo pones tus claves. Publicar siempre lo decides tú.</td></tr>
+<tr><td><b>Parte de una app que ya existe</b></td><td>Elige una app abierta mirando su foto. Puzel la conserva entera, le pone debajo cuentas y pagos ya probados, y revisa que no se pierda nada. <a href="docs/crear.md#desde-una-app-ya-hecha">Cómo funciona</a>.</td></tr>
 <tr><td><b>273 reglas de calidad</b></td><td>No cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro… Sacadas de apps grandes de código abierto, cada una con su ejemplo. No es una lista para leer: Puzel levanta tu app y las prueba.</td></tr>
 <tr><td><b>14 tipos de app</b></td><td>Tienda, cursos, reservas, chat, suscripciones, contabilidad, salud, archivos, blog, IA, celular, delivery con mapas, juegos y video. También páginas simples.</td></tr>
 <tr><td><b>Modelos baratos</b></td><td>En nuestras pruebas, dos modelos baratos cumplieron todas las reglas por 2 a 12 centavos de dólar por app. <a href="docs/resultados.md">Los números, con sus límites</a>.</td></tr>
@@ -58,7 +59,8 @@ puzel reglas --comprobar          # prueba de verdad las reglas de tu app
 puzel comparar                    # tu app al lado de las grandes
 puzel analizar                    # un proyecto que ya existe: qué tiene y qué le falta
 puzel infra                       # dónde publicarla y cuánto cuesta
-puzel studio                      # el libro de piezas, el lienzo y el catálogo de apps
+puzel partir usuario/repo --dir d # usa una app abierta como base, entera
+puzel studio                      # la misma página de «crear», con las piezas y las apps ya hechas
 puzel update                      # baja la última versión
 ```
 

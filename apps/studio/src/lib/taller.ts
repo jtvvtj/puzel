@@ -1,0 +1,122 @@
+/** Habla con el taller de Puzel (otro proceso de este computador, ver taller-plugin.ts). */
+import { useCallback, useEffect, useState } from 'react'
+import { create } from 'zustand'
+
+export type Fase = 'trabajando' | 'probando' | 'lista' | 'con_pendientes' | 'detenida' | 'fallo'
+export interface Opciones {
+  tipos: { id: string; titulo: string; ejemplo: string; funciones: string[]; grandes: string[] }[]
+  estilos: { id: string; titulo: string }[]
+  constructores: { agente: string; programa: string; modelo: string; titulo: string }[]
+  carpeta: string
+  impedimento: string
+}
+export interface Detalle { donde: string; que: string }
+export interface Resumen {
+  id: string
+  nombre: string
+  tipo: string
+  fase: Fase
+  paso: number
+  ahora: string
+  reglas: { cumple: number; total: number } | null
+  costo: number
+  error: string
+  agente: string
+  modelo: string
+  hecha: boolean
+  aMedias: string
+  lento: boolean
+  base?: { paginas: number; original: { repo: string; autor: string } }
+  detalles: Detalle[]
+}
+export interface Version { id: string; cuando: string; texto: string; foto: boolean }
+export interface AppT extends Resumen {
+  carpeta: string
+  pasos: string[]
+  pausa?: string
+  alEmpezar?: string
+  avisoGasto: string
+  charla: { de: 'tu' | 'puzel'; texto: string; cuando: string; version?: string }[]
+  versiones: Version[]
+  porAceptar?: { antes: string; ahora: string } | null
+  conserva: { repo: string; autor: string; licencia: string; paginas: string[]; quitado: { que: string; pidio: string }[] } | null
+  pendientes: { n: number; regla: string; falta: boolean }[]
+  vista?: { url: string; admin: { email: string; clave: string } | null; correos: { para: string; asunto: string; texto: string }[] }
+}
+
+const CABECERA = { 'x-tgh-action': 'taller' }
+export async function pedir<T>(ruta: string, cuerpo?: object): Promise<T> {
+  const r = await fetch(`/__tgh/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
+  const j = await r?.json().catch(() => null)
+  if (!r?.ok || !j) throw new Error(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.')
+  return j as T
+}
+export const textoDe = (e: unknown) => (e instanceof Error ? e.message : 'Algo falló. Intenta de nuevo.')
+export const ESTADO: Record<Fase, string> = { trabajando: 'Trabajando', probando: 'Probándola', lista: 'Lista', con_pendientes: 'Le falta un poco', detenida: 'Detenida', fallo: 'No resultó' }
+export const andando = (f?: Fase) => f === 'trabajando' || f === 'probando'
+
+/** Algo que se pide una vez, con su error y cómo pedirlo de nuevo. */
+export function useDatos<T>(ruta: string | null) {
+  const [x, setX] = useState<{ ruta: string | null; datos: T | null; error: string }>({ ruta, datos: null, error: '' })
+  const pedirlo = useCallback(() => {
+    if (ruta) pedir<T>(ruta).then((datos) => setX({ ruta, datos, error: '' }), (e) => setX({ ruta, datos: null, error: textoDe(e) }))
+  }, [ruta])
+  useEffect(pedirlo, [pedirlo])
+  return { datos: x.ruta === ruta ? x.datos : null, error: x.ruta === ruta ? x.error : '', otraVez: pedirlo }
+}
+
+/** Las fotos piden la misma cabecera que lo demás: por eso no van directo en <img src>. */
+const fotos = new Map<string, Promise<string | null>>()
+const traer = (ruta: string) => {
+  let p = fotos.get(ruta)
+  if (!p) {
+    p = fetch(`/__tgh/taller${ruta}`, { headers: CABECERA }).then(async (r) => (r.ok ? URL.createObjectURL(await r.blob()) : null)).catch(() => null)
+    fotos.set(ruta, p)
+  }
+  return p
+}
+export function useFoto(ruta: string | null): string | null | undefined {
+  const [u, setU] = useState<{ ruta: string | null; url: string | null | undefined }>({ ruta, url: undefined })
+  useEffect(() => {
+    let vivo = true
+    if (ruta) void traer(ruta).then((url) => vivo && setU({ ruta, url }))
+    return () => void (vivo = false)
+  }, [ruta])
+  return ruta === null ? null : u.ruta === ruta ? u.url : undefined
+}
+
+/** La app con que se está trabajando: la comparten todas las páginas de «Mi app». */
+const CLAVE = 'puzel-app'
+const leida = () => {
+  try {
+    return localStorage.getItem(CLAVE)
+  } catch {
+    return null
+  }
+}
+interface Mia { apps: Resumen[] | null; error: string; id: string | null; elegir: (id: string | null) => void; cargar: () => Promise<void> }
+export const useMia = create<Mia>((set, get) => ({
+  apps: null,
+  error: '',
+  id: leida(),
+  elegir: (id) => {
+    try {
+      if (id) localStorage.setItem(CLAVE, id)
+      else localStorage.removeItem(CLAVE)
+    } catch {}
+    set({ id })
+  },
+  cargar: async () => {
+    try {
+      const apps = await pedir<Resumen[]>('/apps')
+      const { id, elegir } = get()
+      if (!apps.some((a) => a.id === id)) elegir(apps[0]?.id ?? null)
+      set({ apps, error: '' })
+    } catch (e) {
+      set({ apps: get().apps ?? [], error: textoDe(e) })
+    }
+  },
+}))
+
+/** Un cambio que otra página dejó escrito para la conversación. Nunca se envía solo. */
+export const useBorrador = create<{ texto: string; escribir: (t: string) => void }>((set) => ({ texto: '', escribir: (texto) => set({ texto }) }))

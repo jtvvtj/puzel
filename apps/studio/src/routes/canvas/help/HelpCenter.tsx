@@ -104,7 +104,7 @@ function TourIntro({ onTour }: { onTour: () => void }) {
   return (
     <div className="mx-auto grid max-w-5xl items-center gap-10 py-6 lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <p className="text-[12px] font-semibold tracking-wider text-primary uppercase">Tour interactivo</p>
+        <p className="text-[12px] font-semibold tracking-wider text-enlace uppercase">Tour interactivo</p>
         <h2 className="mt-2 font-serif text-[44px] leading-[1.05] font-semibold tracking-tight">Te muestro cada parte, sobre tu propia pantalla.</h2>
         <p className="mt-4 text-[16px] text-white/65">
           Un foco recorre el canvas real y explica qué hace cada zona. {TOUR_STEPS.length} paradas, menos de un minuto. Usa <Kbd className="bg-white/10 text-white">→</Kbd> para avanzar y{' '}

@@ -138,13 +138,19 @@ export function projectInfra(dir: string): ProjectInfra {
   }
   // Supabase trae Postgres y login: si Supabase no se usa, tampoco lo que vino con él
   if (sinUsar['svc:supabase']) for (const f of ['svc:postgres', 'svc:auth']) if (all.evidence[f] === all.evidence['svc:supabase']) sinUsar[f] = sinUsar['svc:supabase']!
+  // la base de Puzel: un servidor propio que guarda los datos en un archivo
+  const dePuzel = existsSync(join(dir, 'servidor', 'base', 'db.ts'))
+  if (dePuzel && !all.features.includes('svc:sqlite')) {
+    all.features.push('svc:sqlite')
+    all.evidence['svc:sqlite'] = 'servidor/base/db.ts'
+  }
   const features = all.features.filter((f) => !sinUsar[f])
   const evidence = Object.fromEntries(Object.entries(all.evidence).filter(([f]) => !sinUsar[f]))
   const fw = features.find((f) => f.startsWith('fw:'))?.slice(3)
   const family = (fw && FAMILY[fw]) || 'otro'
   const svc = (s: string) => features.includes(`svc:${s}`)
   const traits = new Set<string>()
-  const server = family === 'nextjs' || family === 'node-api' || family === 'js-ssr' || stack.some((s) => Object.values(SERVER_DEPS).includes(s)) || rootFiles.some((f) => /^(server|backend|api)$/.test(f))
+  const server = dePuzel || family === 'nextjs' || family === 'node-api' || family === 'js-ssr' || stack.some((s) => Object.values(SERVER_DEPS).includes(s)) || rootFiles.some((f) => /^(server|backend|api)$/.test(f))
   if (server) traits.add('servidor')
   if (['postgres', 'mysql', 'mongodb', 'sqlite', 'supabase'].some(svc)) traits.add('db')
   if (features.includes('host:vps')) traits.add('docker')

@@ -48,7 +48,7 @@ export interface FinishOptions extends AddOptions {
 export class Puzel {
   readonly finder: Finder
   private apps: AppFinder | null = null
-  private readonly libraries: Set<string>
+  readonly libraries: Set<string>
 
   constructor(readonly index: PuzelIndex = loadIndex()) {
     this.finder = new Finder(index)

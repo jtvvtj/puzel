@@ -37,7 +37,7 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
     <nav aria-label="Filtros" className="flex flex-col gap-5 pb-6 text-sm">
       <Section title="Mi biblioteca">
         <ViewButton active={view.kind === 'all'} onClick={() => onView({ kind: 'all' })} icon={<LayoutGrid />} count={totalCount}>
-          Todos los componentes
+          Todas las piezas
         </ViewButton>
         <ViewButton active={view.kind === 'favorites'} onClick={() => onView({ kind: 'favorites' })} icon={<Heart />} count={favoritesCount}>
           Favoritos
@@ -94,7 +94,7 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
       <div className="flex items-center justify-between border-t pt-4">
         <span className="px-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Filtros</span>
         {activeCount > 0 && (
-          <button type="button" onClick={onClear} className="rounded px-2 text-xs font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+          <button type="button" onClick={onClear} className="rounded px-2 text-xs font-medium text-enlace hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
             Limpiar ({activeCount})
           </button>
         )}
@@ -132,7 +132,7 @@ function ViewButton({ active, onClick, icon, count, children }: { active: boolea
       aria-current={active ? 'page' : undefined}
       className={cn(
         'flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
-        active && 'bg-accent font-medium text-foreground [&_svg]:text-primary',
+        active && 'bg-accent font-medium text-foreground [&_svg]:text-enlace',
       )}
     >
       {icon}
@@ -182,7 +182,7 @@ function Facet({
         >
           <span>
             {title}
-            {selected.length > 0 && <span className="ml-1.5 rounded-full bg-primary/10 px-1.5 text-[11px] font-medium text-primary">{selected.length}</span>}
+            {selected.length > 0 && <span className="ml-1.5 rounded-full bg-primary/10 px-1.5 text-[11px] font-medium text-enlace">{selected.length}</span>}
           </span>
           <ChevronDown className={cn('size-4 text-muted-foreground transition-transform', !open && '-rotate-90')} />
         </button>

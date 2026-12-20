@@ -331,7 +331,7 @@ const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDo
           type="button"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={onPickImage}
-          className="tgh-dots grid size-full place-items-center rounded-[inherit] border-2 border-dashed border-zinc-300 text-zinc-500 hover:border-primary hover:text-primary"
+          className="tgh-dots grid size-full place-items-center rounded-[inherit] border-2 border-dashed border-zinc-300 text-zinc-500 hover:border-primary hover:text-enlace"
           style={{ borderRadius: Number(p.radius) }}
         >
           <span className="flex flex-col items-center gap-2 text-sm font-medium">

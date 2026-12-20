@@ -81,7 +81,7 @@ export function BookPage() {
 
   useEffect(() => {
     startLibrary()
-    document.title = 'Libro de componentes · Puzel'
+    document.title = 'Piezas · Puzel'
   }, [])
 
   // el estado (verificado / sin probar) vive en una preferencia local: no forma parte del schema de la URL
@@ -205,7 +205,7 @@ export function BookPage() {
         <div className="px-3">{filtersPanel}</div>
       </Dialog>
 
-      <section ref={scrollRef} id="contenido" tabIndex={-1} data-scroll-restoration-id="book-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label="Componentes">
+      <section ref={scrollRef} id="contenido" tabIndex={-1} data-scroll-restoration-id="book-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label="Piezas">
         {/* barra de búsqueda */}
         <div className="sticky top-0 z-20 border-b bg-background/85 px-4 py-3 backdrop-blur-md md:px-6">
           <div className="flex items-center gap-2">
@@ -217,7 +217,7 @@ export function BookPage() {
               {activeCount > 0 && <span className="absolute -top-1 -right-1 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">{activeCount}</span>}
             </Button>
             <label className="relative min-w-0 flex-1">
-              <span className="sr-only">Buscar componentes</span>
+              <span className="sr-only">Buscar piezas</span>
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 ref={searchRef}
@@ -234,7 +234,7 @@ export function BookPage() {
                     scrollRef.current?.querySelector<HTMLElement>('[data-card-index="0"] a')?.focus()
                   }
                 }}
-                placeholder={`Buscar en ${bookItems.length.toLocaleString('es')} componentes…`}
+                placeholder={`Buscar en ${bookItems.length.toLocaleString('es')} piezas…`}
                 className="h-10 w-full rounded-xl border bg-card pr-24 pl-9 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {q ? (
@@ -281,7 +281,7 @@ export function BookPage() {
               </button>
             ))}
             {chips.length > 1 && (
-              <button type="button" onClick={clearFilters} className="px-1 font-medium text-primary hover:underline">
+              <button type="button" onClick={clearFilters} className="px-1 font-medium text-enlace hover:underline">
                 Limpiar todo
               </button>
             )}
@@ -310,7 +310,7 @@ export function BookPage() {
               getKey={(i) => i.id}
               scrollRef={scrollRef}
               rowHeight={CARD_H}
-              label="Componentes"
+              label="Piezas"
               renderItem={(i, k) => (
                 <ComponentCard
                   item={i}
@@ -339,20 +339,20 @@ function Empty({ q, view, hasFilters, onClear, onQuery }: { q: string; view: Lib
   if (!q.trim() && !hasFilters && view.kind === 'favorites')
     return (
       <EmptyState icon={<Heart />} title="Todavía no tienes favoritos" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Explorar el libro</Button>}>
-        Marca el corazón de cualquier componente para guardarlo aquí y llevarlo al canvas en un clic.
+        Marca el corazón de cualquier pieza para guardarla aquí y llevarla al canvas en un clic.
       </EmptyState>
     )
   if (!q.trim() && !hasFilters && view.kind === 'collection')
     return (
-      <EmptyState icon={<FolderOpen />} title="Esta colección está vacía" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Buscar componentes</Button>}>
-        Usa el botón de guardar de cada tarjeta para sumar componentes a esta colección.
+      <EmptyState icon={<FolderOpen />} title="Esta colección está vacía" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Buscar piezas</Button>}>
+        Usa el botón de guardar de cada tarjeta para sumar piezas a esta colección.
       </EmptyState>
     )
   const sugg = suggest(q)
   return (
     <EmptyState
       icon={<SearchX />}
-      title={q.trim() ? `Nada para «${q.trim()}»` : 'Ningún componente coincide'}
+      title={q.trim() ? `Nada para «${q.trim()}»` : 'Ninguna pieza coincide'}
       action={
         <>
           {hasFilters && <Button onClick={onClear}>Quitar filtros</Button>}

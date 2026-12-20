@@ -12,7 +12,7 @@ function apply(theme: Theme) {
   root.classList.add('theme-switching')
   root.classList.toggle('dark', theme === 'dark')
   root.style.colorScheme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1f1e1c' : '#faf9f5')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#080909' : '#e9edef')
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')))
 }
 

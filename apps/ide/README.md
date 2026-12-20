@@ -38,14 +38,15 @@ Tools) con la misma receta (`gulp vscode-win32-x64-min`).
 
 ## Qué trae
 
-- **Panel «Puzel»** en la barra lateral: crear app, abrir agente, libro, canvas y vista previa.
+- **Panel «Puzel»** en la barra lateral: Inicio, Mi app, Piezas, Diseñar a mano, Apps ya hechas, Íconos y letras.
+- **Colores de Puzel** (`extension/temas/`), claro y oscuro según el sistema, y sin la bienvenida de VS Code.
 - **Crear app con Puzel**: escribes el pedido y Puzel crea el proyecto, encaja las piezas, instala y compila
   (`puzel plan --add`), sin gastar tokens. Luego abre `src/page.tsx`.
-- **Libro / canvas / recursos**: el Studio local en un panel. Si no está corriendo, el IDE lo levanta y lo detiene
+- **Las páginas de Puzel**: el Studio local en un panel. Si no está corriendo, el IDE lo levanta y lo detiene
   al cerrar.
 - **Pedir a Puzel**: en la ficha de una pieza del libro, encaja esa pieza en la carpeta abierta (`puzel add`).
 - **Agente**: terminal con `puzel open` (Claude Code, OpenCode o Codex ya conectados al MCP de Puzel).
-- **Vista previa en vivo**: levanta Vite en el puerto 5180 y lo muestra al lado del código.
+- **Ver mi app**: enciende la página (puerto 5180) y, si la app guarda datos, también su servidor (puerto 3000).
 
 ## Límites (por ser un fork)
 

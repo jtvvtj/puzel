@@ -6,7 +6,7 @@
 import { lookup } from 'node:dns/promises'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { BlockList, connect, isIP, type Socket } from 'node:net'
+import { BlockList, connect, isIP, type AddressInfo, type Socket } from 'node:net'
 import { networkInterfaces, tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -37,9 +37,11 @@ export function esPublica(ip: string): boolean {
 
 export interface Salida {
   carpeta: string
+  puerto: number
   cerrar: () => void
 }
-export async function abrirSalida(): Promise<Salida> {
+/** `enPuerto`: en vez de un socket en una carpeta, un puerto de este computador (para un navegador). */
+export async function abrirSalida(o: { enPuerto?: boolean } = {}): Promise<Salida> {
   const carpeta = mkdtempSync(join(tmpdir(), 'puzel-red-'))
   const abiertas = new Set<Socket>()
   const srv = createServer((_q, r) => void r.writeHead(403).end('Solo https hacia internet.'))
@@ -66,9 +68,10 @@ export async function abrirSalida(): Promise<Salida> {
     d.on('close', () => (abiertas.delete(d), s.destroy()))
     s.on('close', () => d.destroy())
   })
-  await new Promise<void>((ok, mal) => srv.once('error', mal).listen(join(carpeta, 'red.sock'), ok))
+  await new Promise<void>((ok, mal) => o.enPuerto ? srv.once('error', mal).listen(0, '127.0.0.1', ok) : srv.once('error', mal).listen(join(carpeta, 'red.sock'), ok))
   return {
     carpeta,
+    puerto: o.enPuerto ? (srv.address() as AddressInfo).port : 0,
     cerrar: () => {
       srv.close()
       for (const s of abiertas) s.destroy()
