@@ -22,7 +22,7 @@ export function TierBadge({ tier, observations = 0, className }: { tier: Tier; o
     )
   if (tier === 'T1')
     return (
-      <span title={info.hint} className={cn('inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300', className)}>
+      <span title={info.hint} className={cn('inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[11px] font-medium text-sky-800 dark:text-sky-300', className)}>
         <Funnel className="size-3" aria-hidden /> Auto-filtrado
       </span>
     )
@@ -38,7 +38,7 @@ export function TierBadge({ tier, observations = 0, className }: { tier: Tier; o
   return (
     <span
       title={info.hint}
-      className={cn('inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300', className)}
+      className={cn('inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300', className)}
     >
       <ShieldCheck className="size-3" aria-hidden /> {tier === 'T3' ? 'Verificado · revisado' : 'Verificado'}
     </span>
@@ -46,7 +46,7 @@ export function TierBadge({ tier, observations = 0, className }: { tier: Tier; o
 }
 
 export const scoreTone = (sc: number) =>
-  sc >= 80 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : sc >= 60 ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300' : 'bg-muted text-muted-foreground'
+  sc >= 80 ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' : sc >= 60 ? 'bg-sky-500/15 text-sky-800 dark:text-sky-300' : 'bg-muted text-muted-foreground'
 
 export function ScoreBadge({ r, className }: { r: IndexRow; className?: string }) {
   const tip = scoreBreakdown(r)

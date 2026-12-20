@@ -1,6 +1,6 @@
 /**
  * Páginas de cuentas listas: pon `{rutasDeCuentas}` dentro de tus <Routes> y tendrás /entrar, /registro, /confirmar,
- * /recuperar, /nueva-clave, /cuenta y /terminos. `useSesion()` dice quién entró.
+ * /recuperar, /nueva-clave, /cuenta, /terminos y /pago (adonde vuelve quien pagó). `useSesion()` dice quién entró.
  */
 import { createContext, lazy, type ReactNode, Suspense, useContext, useEffect, useState } from "react"
 import { Route } from "react-router-dom"
@@ -26,8 +26,10 @@ const pagina = (nombre: "Entrar" | "Registro" | "Confirmar" | "Recuperar" | "Nue
   const P = lazy(async () => ({ default: (await import("./paginas-cuentas"))[nombre] }))
   return <Suspense fallback={<p role="status" className="p-12 text-center">Cargando…</p>}><P /></Suspense>
 }
+const Pago = lazy(async () => ({ default: (await import("./pago")).ResultadoPago }))
 export const rutasDeCuentas = (
   <>
+    <Route path="/pago" element={<Suspense fallback={<p role="status" className="p-12 text-center">Cargando…</p>}><Pago /></Suspense>} />
     <Route path="/entrar" element={pagina("Entrar")} />
     <Route path="/registro" element={pagina("Registro")} />
     <Route path="/confirmar" element={pagina("Confirmar")} />

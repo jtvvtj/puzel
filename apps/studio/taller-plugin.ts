@@ -58,7 +58,8 @@ export function taller(bin: string): Plugin {
         abrir().then(
           ({ url, llave }) => {
             const r = request(url + req.url!.slice(RUTA.length), { method: req.method, headers: { 'x-puzel-llave': llave, ...(req.headers['content-length'] ? { 'content-length': req.headers['content-length'] } : {}) } }, (x) => {
-              res.writeHead(x.statusCode ?? 502, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
+              const foto = /^image\/(png|jpeg)$/.test(x.headers['content-type'] ?? '')
+              res.writeHead(x.statusCode ?? 502, { 'content-type': foto ? x.headers['content-type']! : 'application/json; charset=utf-8', 'cache-control': foto ? 'private, max-age=86400' : 'no-store', 'x-content-type-options': 'nosniff' })
               x.pipe(res)
             })
             r.on('error', () => error(502, 'El taller no respondió. Intenta de nuevo.'))

@@ -94,6 +94,8 @@ async function startServer(): Promise<{ url: string; proc?: ChildProcess }> {
   return { url, proc }
 }
 
+/** Piezas que no muestran nada en la foto: se listan para mirarlas; no es un error por sí solo. */
+const blancas: string[] = []
 async function test(browser: Browser, url: string, item: Entry) {
   const ctx = await browser.newContext({ viewport: { width: 640, height: Math.min(Math.max(item.preview.height, 320), 640) }, deviceScaleFactor: 1 })
   const page = await ctx.newPage()
@@ -127,9 +129,13 @@ async function test(browser: Browser, url: string, item: Entry) {
     // listo cuando desaparece "cargando…" o aparece el boundary de error
     await page.waitForFunction(() => !document.body.innerText.includes('cargando…'), null, { timeout: 30000 })
     await page.waitForTimeout(1200) // dejar correr animaciones
-    const boundary = await page.locator('text=Error al renderizar').count()
+    const seCayo = async () => {
+      if (!(await page.getByText('Error al renderizar').count())) return
+      const que = await page.locator('pre').first().innerText({ timeout: 2000 }).catch(() => '')
+      if (!errors.some((e) => e.startsWith('ErrorBoundary'))) errors.push(`ErrorBoundary: ${que}`.slice(0, 300))
+    }
+    await seCayo()
     const notFound = await page.locator('text=Componente no encontrado').count()
-    if (boundary) errors.push('ErrorBoundary: ' + (await page.locator('pre').first().innerText()).slice(0, 300))
     if (notFound) errors.push('no está en el manifest')
     const out = join(studio, 'public', 'thumbs', item.library)
     mkdirSync(out, { recursive: true })
@@ -137,6 +143,7 @@ async function test(browser: Browser, url: string, item: Entry) {
     const name = item.id.split('/')[1]
     // miniatura: si sale en blanco, más tiempo y el cursor encima (hover/whileInView), hasta 3 intentos
     let webp = ''
+    let blanca = false
     for (let attempt = 0; attempt < 3; attempt++) {
       const png = await page.screenshot({ type: 'png' })
       const shot = await page.evaluate(async (b64) => {
@@ -160,6 +167,7 @@ async function test(browser: Browser, url: string, item: Entry) {
         return { webp: c.toDataURL('image/webp', 0.82).split(',')[1]!, blank: hi - lo < 8 }
       }, png.toString('base64'))
       webp = shot.webp
+      blanca = shot.blank
       if (!shot.blank) break
       const vp = page.viewportSize()
       if (vp) await page.mouse.move(vp.width / 2, vp.height / 2, { steps: 4 })
@@ -167,7 +175,11 @@ async function test(browser: Browser, url: string, item: Entry) {
       await page.mouse.wheel(0, -200).catch(() => {})
       await page.waitForTimeout(attempt === 0 ? 2000 : 3500)
     }
-    writeFileSync(join(out, `${name}.webp`), Buffer.from(webp, 'base64'))
+    // hay piezas que se caen un rato después de aparecer: la foto quedaba con el recuadro de error y la pieza, como buena
+    await seCayo()
+    // piezas base sin ejemplo (un acordeón vacío): una foto blanca parece un error, así que no se guarda
+    if (blanca) (blancas.push(item.id), rmSync(join(out, `${name}.webp`), { force: true }))
+    else writeFileSync(join(out, `${name}.webp`), Buffer.from(webp, 'base64'))
     rmSync(join(out, `${name}.png`), { force: true })
   } catch (e) {
     errors.push(String((e as Error).message).split('\n')[0]!.slice(0, 300))
@@ -238,6 +250,9 @@ await Promise.all(Array.from({ length: Math.min(concurrency, list.length) }, wor
 await browser.close()
 proc?.kill()
 const broken = results.filter((r) => r.errors.length)
-console.log(`\n${results.length - broken.length}/${results.length} OK · ${broken.length} rotos`)
+console.log(`\n${results.length - broken.length}/${results.length} OK · ${broken.length} rotos${blancas.length ? ` · ${blancas.length} con la foto en blanco` : ''}`)
+const SIN_FOTO = join(studio, 'src', 'lib', 'sin-foto.json')
+const probadas = new Set(results.map((r) => r.id))
+writeFileSync(SIN_FOTO, `${JSON.stringify([...new Set([...(JSON.parse(readFileSync(SIN_FOTO, 'utf8')) as string[]).filter((i) => !probadas.has(i)), ...blancas])].sort(), null, 0).replaceAll(',', ',\n')}\n`)
 writeFileSync(join(studio, 'smoke-report.json'), JSON.stringify(broken, null, 2))
 process.exit(0)

@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
+import { useMiApp } from '@/components/piezas-ui'
+import { useBorrador } from '@/lib/taller'
 import { AlertTriangle, BookmarkPlus, ChevronLeft, ChevronRight, Code2, ExternalLink, Eye, FlaskConical, Heart, LayoutTemplate, Loader2, Maximize2, Monitor, Moon, Puzzle, RotateCcw, Smartphone, Sun, SunMoon, Tablet } from '@/components/icons'
 import type { ManifestEntry, ManifestIndexEntry } from '@tgh/registry/schema'
 import { indexById, librariesById } from '@/lib/registry-index'
@@ -48,7 +50,7 @@ function ItemLoading({ entry }: { entry: ManifestIndexEntry }) {
     <div className="mx-auto w-full max-w-6xl px-4 py-6" aria-busy="true">
       <h1 className="text-2xl font-semibold tracking-tight">{entry.title}</h1>
       <p className="mt-1 text-muted-foreground">{entry.description}</p>
-      <div className="mt-6 h-[420px] animate-pulse rounded-2xl border bg-muted/40" role="status" aria-label="Cargando componente" />
+      <div className="mt-6 h-[420px] animate-pulse rounded-2xl border bg-muted/40" role="status" aria-label="Cargando pieza" />
     </div>
   )
 }
@@ -172,6 +174,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            {item.source.licenseKind !== 'restricted' && item.status !== 'broken' && <PonerEnMiApp id={item.id} titulo={item.title} />}
             <Button
               size="md"
               aria-pressed={fav}
@@ -186,7 +189,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
             <Button size="md" onClick={() => openSaveDialog([item.id])}>
               <BookmarkPlus /> <span className="sr-only sm:not-sr-only">Guardar</span>
             </Button>
-            <Link to="/canvas" search={{ add: item.id }} className={btn({ variant: 'primary', size: 'md' })}>
+            <Link to="/canvas" search={{ add: item.id }} className={btn({ size: 'md' })}>
               <LayoutTemplate /> Abrir en canvas
             </Link>
             {inIde() && (
@@ -201,7 +204,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
           <div role="alert" className="mt-4 flex gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />
             <div>
-              <b>El smoke test marcó este componente como roto</b> y está oculto del libro.
+              <b>Esta pieza no se ve bien</b> y está oculta del libro.
               {item.smokeError && <pre className="mt-1 font-mono text-xs whitespace-pre-wrap opacity-80">{item.smokeError}</pre>}
             </div>
           </div>
@@ -382,7 +385,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
               )}
               <dt className="text-muted-foreground">Librería</dt>
               <dd>
-                <Link to="/book" search={{ lib: item.library }} className="underline underline-offset-2 hover:text-primary">
+                <Link to="/book" search={{ lib: item.library }} className="underline underline-offset-2 hover:text-enlace">
                   {libInfo?.title ?? item.library}
                 </Link>
               </dd>
@@ -396,7 +399,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
             {item.source.licenseKind === 'restricted' && (
               <p role="note" className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-900 dark:text-rose-200">
                 <b className="font-semibold">Uso privado.</b> Puedes usarlo dentro de tus propias apps, pero la licencia no permite redistribuir ni
-                revender el componente (por ejemplo, en otra librería o plantilla). Revisa el texto completo antes de publicarlo.
+                revender la pieza (por ejemplo, en otra librería o plantilla). Revisa el texto completo antes de publicarlo.
               </p>
             )}
             {item.source.attribution && <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">{item.source.attribution}</p>}
@@ -435,7 +438,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
 
         {/* anterior / siguiente */}
         {(prev || next) && (
-          <nav aria-label="Componentes vecinos" className="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2">
+          <nav aria-label="Piezas vecinas" className="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2">
             {prev ? <PagerCard item={prev} dir="prev" /> : <span />}
             {next && <PagerCard item={next} dir="next" />}
           </nav>
@@ -465,7 +468,7 @@ function Card({ title, action, children }: { title: string; action?: ReactNode; 
 function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { key: T; label: string; icon: ReactNode }[] }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   return (
-    <div role="tablist" aria-label="Secciones del componente" className="mt-6 flex gap-1 border-b">
+    <div role="tablist" aria-label="Secciones de la pieza" className="mt-6 flex gap-1 border-b">
       {tabs.map((t, k) => (
         <button
           key={t.key}
@@ -576,7 +579,7 @@ function NotFound({ id }: { id: string }) {
     <div className="h-full overflow-y-auto">
       <EmptyState
         icon={<AlertTriangle />}
-        title="No encontramos ese componente"
+        title="No encontramos esa pieza"
         action={
           <>
             <Link to="/book" search={{ q: name.replace(/-/g, ' ') }} className={btn({ variant: 'primary' })}>
@@ -621,4 +624,24 @@ function usageSnippet(item: ManifestEntry, props: Record<string, unknown>): stri
     .split('\n')
     .map((l) => '    ' + l)
     .join('\n')}\n  )\n}\n`
+}
+
+/** Deja el pedido escrito en la conversación de tu app; ahí ves el antes y el después. */
+function PonerEnMiApp({ id, titulo }: { id: string; titulo: string }) {
+  const ir = useNavigate()
+  const { app } = useMiApp()
+  const escribir = useBorrador((s) => s.escribir)
+  if (!app?.hecha) return null
+  return (
+    <Button
+      size="md"
+      variant="primary"
+      onClick={() => {
+        escribir(`Pon la pieza «${titulo}» (${id}) en `)
+        void ir({ to: '/mi' })
+      }}
+    >
+      <Puzzle /> Ponerla en {app.nombre}
+    </Button>
+  )
 }

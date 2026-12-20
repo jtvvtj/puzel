@@ -68,6 +68,7 @@ const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
   puzel show <id>                      ficha de una pieza
   puzel add <id...> [--dir d]          encaja piezas, instala y compila (--dry-run, --no-install, --allow-restricted)
   puzel base "<pedido>"                apps del catálogo para partir
+  puzel partir usuario/repo --dir d    usa una app abierta como base: conserva todo lo que se ve y la pone sobre Puzel
   puzel credits [--dir d] [--print]    regenera CREDITS.md con autor, licencia y enlace de cada pieza
   puzel mcp [--http 8787 --root dir]   servidor MCP (stdio por defecto; --allow-host para un túnel)
   puzel agents [--out dir]             agente y config para Claude Code, OpenCode, AGENTS.md y ChatGPT
@@ -239,6 +240,22 @@ async function main() {
       // si el Studio se cierra, se cierra su entrada: no queda nada andando solo
       process.stdin.resume().on('end', fin).on('error', fin)
       return
+    }
+    case 'partir': {
+      // «Usar esta como base», la parte sin IA. Con --json (lo lanza el taller) va contando el avance, una línea por paso
+      const { preparar } = await import('./partir')
+      if (!positional[0] || !dir) throw new Error('Uso: puzel partir usuario/repositorio --dir carpeta-nueva [--nombre "Mi tienda"]')
+      const json = !!flag('json')
+      const avisa = (t: string) => console.log(json ? JSON.stringify({ ahora: t }) : t)
+      try {
+        const r = await preparar(positional[0], dir, { nombre: flag('nombre') ?? positional[0].split('/')[1] ?? 'Mi app', avisa, ...(flag('tipo') ? { tipo: flag('tipo') as never } : {}), ...(flag('pista') ? { pista: flag('pista') } : {}), ...(flag('carpeta') ? { carpeta: flag('carpeta') } : {}) })
+        return console.log(json ? JSON.stringify({ listo: r }) : `Lista para conectar: ${r.paginas} páginas, ${r.porConectar} cosas por conectar, ${r.textos} textos${r.traducir ? ' por traducir' : ''}.`)
+      } catch (e) {
+        if (!json) throw e
+        console.log(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }))
+        process.exitCode = 1
+        return
+      }
     }
     case 'infra': {
       const target = resolve(positional[0] ?? dir ?? '.')

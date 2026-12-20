@@ -16,7 +16,7 @@ test('exportar un proyecto del canvas a ZIP', async ({ page }) => {
 
   /* 2. ⌘K: buscar un componente y abrir su ficha */
   await page.keyboard.press('ControlOrMeta+k')
-  const search = page.getByRole('combobox', { name: 'Buscar componentes y comandos' })
+  const search = page.getByRole('combobox', { name: 'Buscar piezas y comandos' })
   await expect(search).toBeVisible()
   await search.fill('shadcn button')
   const results = page.getByRole('listbox', { name: 'Resultados' })

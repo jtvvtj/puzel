@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Libro de componentes UI: miles de componentes en vivo con su código, licencia y un canvas para armar proyectos." />
-    <meta name="theme-color" content="#faf9f5" />
+    <meta name="description" content="Crea una app sin saber programar, o parte de una que ya existe. Todo corre en tu computador." />
+    <meta name="theme-color" content="#e9edef" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Puzel · Libro de componentes</title>
+    <title>Puzel</title>
     <script>
       try {
         var t = localStorage.getItem('tgh-theme')
@@ -15,19 +15,16 @@
         var r = document.documentElement
         if (dark) r.classList.add('dark')
         r.style.colorScheme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1f1e1c' : '#faf9f5')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#080909' : '#e9edef')
       } catch (e) {}
     </script>
   </head>
   <body>
     <!-- esqueleto estático: se pinta apenas llega el HTML (antes de bajar la ruta y el índice del libro);
          React lo reemplaza al montar. Mismas medidas que el AppShell para no mover nada. -->
-    <div id="root"><div class="flex h-full flex-col" aria-busy="true">
-      <div class="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4">
-        <img src="/favicon.svg" alt="" class="size-6" />
-        <span class="font-serif text-[17px] font-semibold tracking-tight">Puzel</span>
-      </div>
-      <div class="grid min-h-0 flex-1 place-items-center text-sm text-muted-foreground" role="status">Cargando…</div>
+    <div id="root"><div class="flex h-full bg-fondo p-2" aria-busy="true">
+      <div class="hidden w-[232px] shrink-0 items-start gap-2.5 px-3 py-4 font-semibold lg:flex"><img src="/favicon.svg" alt="" class="size-6" />Puzel</div>
+      <div class="grid min-h-0 flex-1 place-items-center rounded-[14px] border bg-background text-muted-foreground" role="status">Cargando…</div>
     </div></div>
     <!--tgh-book-head-->
     <noscript>Esta app necesita JavaScript.</noscript>

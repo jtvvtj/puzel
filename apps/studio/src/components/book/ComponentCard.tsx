@@ -16,7 +16,7 @@ import { cn } from '@/lib/cn'
 import { PreviewFrame } from '../PreviewFrame'
 import { LicenseBadge } from '../LicenseBadge'
 import { Highlight, toast } from '../ui'
-import { catLabel, libTitle, missingThumbs, realId, thumbUrl } from './catalog'
+import { catLabel, libTitle, missingThumbs, realId, sinFoto, thumbUrl } from './catalog'
 import { CategoryIcon } from './CategoryIcon'
 import { openSaveDialog } from './overlays'
 
@@ -224,7 +224,8 @@ function ThumbFallback({ item, loading }: { item: ManifestEntry; loading: boolea
         <span className="grid size-11 place-items-center rounded-xl border bg-card shadow-xs">
           <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-5" />
         </span>
-        {!loading && (
+        {!loading && sinFoto.has(realId(item.id)) && <span className="px-6 text-center text-xs text-pretty">Pieza base: se ve cuando le pones contenido</span>}
+        {!loading && !sinFoto.has(realId(item.id)) && (
           <span className="text-[11px]">
             <span className="[@media(hover:none)]:hidden">Vista en vivo al pasar el cursor</span>
             <span className="[@media(hover:hover)]:hidden">Toca para ver en vivo</span>

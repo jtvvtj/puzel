@@ -35,7 +35,13 @@ async function crear(cuerpo: unknown, llave: string | undefined) {
   const c = uno<Cobro>('SELECT * FROM base_cobros WHERE llave = ?', k)!
   if (c.monto !== d.monto || c.pedido !== d.pedidoId) throw new ErrorExterno('esa llave ya se usó para otro cobro')
   if (c.url) return { id: c.id, url: c.url, estado: 'pendiente' }
-  const volver = `${config.url}${process.env.MP_VOLVER ?? '/'}`
+  // a la página que dice cómo le fue, con su número de pedido (la página le pregunta el estado al servidor)
+  const volver = (estado: string) => {
+    const u = new URL(process.env.MP_VOLVER ?? '/pago', config.url)
+    u.searchParams.set('pedido', d.pedidoId)
+    u.searchParams.set('estado', estado)
+    return u.href
+  }
   const https = config.url.startsWith('https:')
   const p = await llamar(`${API}/checkout/preferences`, z.object({ init_point: z.url(), sandbox_init_point: z.url().nullish() }), {
     llave: c.id,
@@ -44,7 +50,7 @@ async function crear(cuerpo: unknown, llave: string | undefined) {
     cuerpo: {
       items: [{ id: c.pedido, title: `Pedido ${c.pedido}`, quantity: 1, currency_id: c.moneda, unit_price: c.monto }],
       external_reference: c.id,
-      back_urls: { success: volver, failure: volver, pending: volver },
+      back_urls: { success: volver('pagado'), failure: volver('rechazado'), pending: volver('pendiente') },
       // Mercado Pago solo vuelve solo y avisa a direcciones https
       ...(https ? { auto_return: 'approved', notification_url: `${config.url}/api/pagos/aviso?source_news=webhooks` } : {}),
       // aprobado o rechazado en el momento: sin pagos en efectivo que se aprueban cuando el stock ya se soltó

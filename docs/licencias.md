@@ -116,3 +116,9 @@ Los íconos, ilustraciones, fuentes y kits de `/resources` son **solo enlaces**.
 gratuitos de Figma Community son CC BY 4.0 (crédito obligatorio), y en Iconify cada set tiene su propia licencia
 (los CC BY exigen atribución; los GPL pueden obligar a liberar tu proyecto). El export del canvas solo usa sets de
 íconos permisivos.
+
+## Logos de servicios (`data/infra/logos`)
+
+Los logos de Supabase, Render, Stripe y otros son marcas de sus dueños y **no** están cubiertos por la licencia MIT de
+Puzel. Se usan solo para nombrar cada servicio, sin cambios. De dónde salió cada uno y su regla está en
+`data/infra/logos/logos.yml`; los que piden permiso aparecen solo con su nombre. Puzel no está asociado con ellos.

@@ -215,7 +215,7 @@ function EditorHeader({ s }: { s: StageState }) {
 
 function LeftNav({ nav, instant }: { nav: StageState['nav']; instant: boolean }) {
   const item = (k: 'blocks' | 'outline', icon: ReactNode, label: string, y: number) => (
-    <div className={cn('absolute left-0 flex w-[60px] flex-col items-center gap-1 text-[10px] font-medium', nav === k ? 'text-primary' : 'text-muted-foreground')} style={{ top: y - 22 }}>
+    <div className={cn('absolute left-0 flex w-[60px] flex-col items-center gap-1 text-[10px] font-medium', nav === k ? 'text-enlace' : 'text-muted-foreground')} style={{ top: y - 22 }}>
       {icon}
       {label}
     </div>
@@ -423,7 +423,7 @@ function CanvasArea({ s, local, instant }: { s: StageState; local: number; insta
   const compact = s.device !== 'desktop'
   const roots = s.blocks.filter((b) => !b.in)
   const vb = (k: keyof typeof POS.viewport, icon: ReactNode) => (
-    <div className={cn('absolute top-[70px] grid size-8 place-items-center rounded-md text-muted-foreground', s.device === k && 'bg-primary/15 text-primary ring-1 ring-primary/40')} style={{ left: POS.viewport[k].x - 16 }}>
+    <div className={cn('absolute top-[70px] grid size-8 place-items-center rounded-md text-muted-foreground', s.device === k && 'bg-primary/15 text-enlace ring-1 ring-primary/40')} style={{ left: POS.viewport[k].x - 16 }}>
       {icon}
     </div>
   )
@@ -450,7 +450,7 @@ function CanvasArea({ s, local, instant }: { s: StageState; local: number; insta
               {s.drop === 'root' && (
                 <motion.div
                   key="drop"
-                  className="grid h-16 place-items-center rounded-lg border-2 border-dashed border-primary bg-primary/5 text-[12px] font-medium text-primary"
+                  className="grid h-16 place-items-center rounded-lg border-2 border-dashed border-primary bg-primary/5 text-[12px] font-medium text-enlace"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 64 }}
                   exit={{ opacity: 0, height: 0 }}
@@ -478,7 +478,7 @@ function RightPanel({ s, local }: { s: StageState; local: number }) {
       <div className="flex h-[52px] items-center gap-1.5 border-b px-4 text-[14px] font-semibold">
         {sel ? (
           <>
-            <span className="text-primary">Página</span> <span className="text-muted-foreground">›</span> Hero 38
+            <span className="text-enlace">Página</span> <span className="text-muted-foreground">›</span> Hero 38
           </>
         ) : (
           'Página'
@@ -646,7 +646,7 @@ function ExportDialog({ at, local }: { at: number; local: number }) {
             ['Solo el código', 'page.tsx y componentes', false],
           ].map(([a, b, on]) => (
             <div key={a as string} className={cn('flex items-center gap-3 rounded-lg border px-3 py-2', on && 'border-primary bg-primary/5')}>
-              <Package className={cn('size-4', on ? 'text-primary' : 'text-muted-foreground')} />
+              <Package className={cn('size-4', on ? 'text-enlace' : 'text-muted-foreground')} />
               <div>
                 <p className="text-[13px] font-medium">{a}</p>
                 <p className="text-[11px] text-muted-foreground">{b}</p>
@@ -663,7 +663,7 @@ function ExportDialog({ at, local }: { at: number; local: number }) {
           <AnimatePresence>
             {done && (
               <motion.div className="flex items-center gap-2.5 rounded-xl border bg-card px-3 py-2.5 shadow-sm" initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={spring}>
-                <motion.span className="grid size-8 place-items-center rounded-lg bg-primary/15 text-primary" animate={{ y: [0, 3, 0] }} transition={{ duration: 0.8, repeat: Infinity }}>
+                <motion.span className="grid size-8 place-items-center rounded-lg bg-primary/15 text-enlace" animate={{ y: [0, 3, 0] }} transition={{ duration: 0.8, repeat: Infinity }}>
                   <Download className="size-4" />
                 </motion.span>
                 <div>

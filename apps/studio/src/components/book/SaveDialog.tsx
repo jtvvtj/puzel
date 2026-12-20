@@ -36,7 +36,7 @@ export function SaveDialog() {
       toast(inside ? `Agregado a «${c.name}»` : `Quitado de «${c.name}»`)
     } else {
       await updateCollection(colId, { itemIds: [...new Set([...c.itemIds, ...ids])] })
-      toast(`${ids.length} componentes agregados a «${c.name}»`)
+      toast(`${ids.length} piezas agregadas a «${c.name}»`)
     }
   }
 
@@ -45,7 +45,7 @@ export function SaveDialog() {
       open={!!ids}
       onClose={close}
       title="Guardar en colección"
-      description={single ? single.title : ids ? `${ids.length} componentes` : undefined}
+      description={single ? single.title : ids ? `${ids.length} piezas` : undefined}
       initialFocus="#tgh-new-col"
       footer={
         <Button variant="secondary" onClick={close}>
@@ -65,7 +65,7 @@ export function SaveDialog() {
               <Heart className={cn('size-4', favorites.has(single.id) && 'fill-current')} />
             </span>
             <span className="flex-1 font-medium">Favoritos</span>
-            {favorites.has(single.id) && <Check className="size-4 text-primary" />}
+            {favorites.has(single.id) && <Check className="size-4 text-enlace" />}
           </button>
         )}
         {collections.map((c) => {
@@ -78,12 +78,12 @@ export function SaveDialog() {
               aria-pressed={inside}
               className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
             >
-              <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-sm font-semibold text-primary">{c.name.slice(0, 1).toUpperCase()}</span>
+              <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-sm font-semibold text-enlace">{c.name.slice(0, 1).toUpperCase()}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{c.name}</span>
-                <span className="block text-xs text-muted-foreground">{c.itemIds.length} componentes</span>
+                <span className="block text-xs text-muted-foreground">{c.itemIds.length} piezas</span>
               </span>
-              {inside && <Check className="size-4 text-primary" />}
+              {inside && <Check className="size-4 text-enlace" />}
             </button>
           )
         })}

@@ -64,7 +64,7 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
       <ol className="flex flex-col gap-5 p-4">
         {cli && (
           <Step n={++step} icon={<Wand2 />} title="Con la CLI de shadcn (recomendado)">
-            <p>Copia el componente y sus dependencias en tu proyecto en un solo paso.</p>
+            <p>Copia la pieza y sus dependencias en tu proyecto en un solo paso.</p>
             <Command text={cli} />
             <p className="text-xs">O hazlo a mano con los pasos siguientes.</p>
           </Step>
@@ -80,7 +80,7 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
         </Step>
 
         {regDeps.length > 0 && (
-          <Step n={++step} icon={<Puzzle />} title="Agrega los componentes de los que depende">
+          <Step n={++step} icon={<Puzzle />} title="Agrega las piezas de las que depende">
             <ul className="flex flex-wrap gap-1.5">
               {regDeps.map((d) =>
                 typeof d === 'string' ? (
@@ -124,7 +124,7 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
           )}
           {item.css && (
             <p className="text-xs">
-              <code className="font-mono">{item.css}</code> es CSS propio del componente: impórtalo junto a él.
+              <code className="font-mono">{item.css}</code> es CSS propio de la pieza: impórtalo junto a ella.
             </p>
           )}
           {usesCn && (

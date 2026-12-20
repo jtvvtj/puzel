@@ -6,12 +6,18 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const ROUTES: [string, string, (p: import('@playwright/test').Page) => Promise<void>][] = [
+type Ruta = [string, string, (p: import('@playwright/test').Page) => Promise<void>]
+const ROUTES: Ruta[] = [
   ['libro', '/book', async (p) => void (await p.getByText(/\d[\d.]* resultados/).waitFor({ timeout: 60_000 }))],
   ['ficha', '/book/shadcn/button', async (p) => void (await p.getByRole('tab', { name: /Vista previa/ }).waitFor({ timeout: 60_000 }))],
   ['canvas', '/canvas', async (p) => void (await p.getByRole('button', { name: /Plantillas/ }).waitFor({ timeout: 60_000 }))],
   ['apps', '/apps', async (p) => void (await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 }))],
   ['recursos', '/resources', async (p) => void (await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 }))],
+  // con apps o sin ellas (el taller de quien corre la prueba): las dos formas tienen que leerse bien
+  ...['/', '/crear?tipo=tienda', '/mi', '/mi/falta', '/mi/revisar', '/mi/agregar', '/mi/mapa', '/mi/pruebas', '/mi/copia', '/mi/publicar', '/hechas', '/letras', '/conectar', '/computador'].map((r): Ruta => [r, r, async (p) => {
+    await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 })
+    await expect(p.locator('#marco [role=status]').filter({ hasText: /…$/ })).toHaveCount(0, { timeout: 60_000 })
+  }]),
 ]
 
 for (const scheme of ['light', 'dark'] as const)

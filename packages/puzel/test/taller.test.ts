@@ -151,7 +151,9 @@ it('si se acaba el uso, lo detiene enseguida, lo dice y deja seguir con otro asi
   t.continuar('cafe-andino', { agente: 'opencode', modelo: 'opencode/hy4-flash-free' })
   expect(await hasta(quieta)).toMatchObject({ fase: 'lista', aMedias: '', error: '', modelo: 'opencode/hy4-flash-free' })
   expect(pedido()).toContain('letra más grande')
-  writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(d, '.puzel', 'taller.json'), 'utf8')), modelo: 'opencode-go/hy4-flash' }))
+  // ni el modelo, ni cuánto lleva gastado, ni hasta dónde puede gastar
+  writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ ...JSON.parse(readFileSync(join(d, '.puzel', 'taller.json'), 'utf8')), modelo: 'opencode-go/hy4-flash', costo: 0, tope: 1e9, pausa: '' }))
+  expect(t.ver('cafe-andino').tope).toBeLessThan(10)
   expect(t.ver('cafe-andino').modelo).toBe('opencode/hy4-flash-free')
 }), 30_000)
 it('si se queda mudo, avisa y después lo detiene', () => conAsistente('mudo', async ({ t, modo, hasta }) => {

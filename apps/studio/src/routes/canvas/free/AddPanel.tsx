@@ -58,7 +58,7 @@ export function AddPanel({ onAdd, onAddItem }: { onAdd: (k: AddKind) => void; on
         <h3 className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Del libro</h3>
         <label className="mb-2 flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
           <Search size={14} className="opacity-60" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} componentes…`} className="w-full bg-transparent outline-none" aria-label="Buscar componentes del libro" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} piezas…`} className="w-full bg-transparent outline-none" aria-label="Buscar piezas del libro" />
         </label>
         <p className="mb-2 text-[11px] leading-4 text-muted-foreground">Clic para agregarlo o arrástralo a la mesa. Pasa el cursor para verlo en vivo.</p>
         <div className="flex flex-col gap-2">

@@ -157,7 +157,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
         transition={spring}
       >
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary tabular-nums">
+          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-enlace tabular-nums">
             Paso {k + 1} de {STEPS.length}
           </span>
           <button type="button" onClick={onClose} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Salir del tour">
@@ -180,7 +180,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
         </div>
         <div className="mt-4 flex items-center gap-2">
           {k === 0 ? (
-            <button type="button" onClick={onVideo} className="text-[13px] font-medium text-primary hover:underline">
+            <button type="button" onClick={onVideo} className="text-[13px] font-medium text-enlace hover:underline">
               Ver el video
             </button>
           ) : (

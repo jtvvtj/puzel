@@ -301,7 +301,7 @@ function Catalog({ index }: { index: IndexFile }) {
           <p className="mt-2 max-w-3xl text-sm text-pretty text-muted-foreground">
             {rows.length.toLocaleString('es')} repos públicos con un puntaje automático (0–100) de calidad y seguridad: estrellas, actividad, licencia, CI, OpenSSF Scorecard y
             vulnerabilidades conocidas. <b className="text-foreground">Auto-filtrado</b> (T1) solo significa que pasa ese puntaje; únicamente los marcados{' '}
-            <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-800 dark:text-emerald-300">
               <ShieldCheck className="size-3.5" aria-hidden /> Verificado
             </span>{' '}
             (T2/T3) se compilaron de verdad en un sandbox.

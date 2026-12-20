@@ -1,7 +1,7 @@
 {
   "name": "puzel",
   "displayName": "Puzel",
-  "description": "Libro de piezas, canvas y agente de Puzel integrados en el IDE.",
+  "description": "Las piezas, tu app y la IA de Puzel dentro del editor.",
   "version": "0.1.0",
   "publisher": "puzel",
   "license": "MIT",
@@ -37,47 +37,72 @@
       }
     },
     "configurationDefaults": {
-      "telemetry.telemetryLevel": "off"
+      "telemetry.telemetryLevel": "off",
+      "workbench.startupEditor": "none",
+      "workbench.tips.enabled": false,
+      "window.autoDetectColorScheme": true,
+      "workbench.colorTheme": "Puzel oscuro",
+      "workbench.preferredDarkColorTheme": "Puzel oscuro",
+      "workbench.preferredLightColorTheme": "Puzel claro",
+      "chat.commandCenter.enabled": false
     },
     "commands": [
       {
+        "command": "puzel.inicio",
+        "title": "Inicio",
+        "category": "Puzel",
+        "icon": "$(home)"
+      },
+      {
+        "command": "puzel.miApp",
+        "title": "Mi app",
+        "category": "Puzel",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "puzel.hechas",
+        "title": "Apps ya hechas",
+        "category": "Puzel",
+        "icon": "$(layers)"
+      },
+      {
         "command": "puzel.book",
-        "title": "Abrir libro de piezas",
+        "title": "Piezas",
         "category": "Puzel",
         "icon": "$(book)"
       },
       {
         "command": "puzel.canvas",
-        "title": "Abrir canvas",
+        "title": "Diseñar a mano",
         "category": "Puzel",
         "icon": "$(layout)"
       },
       {
         "command": "puzel.resources",
-        "title": "Abrir recursos y librerías",
+        "title": "Íconos y letras",
         "category": "Puzel"
       },
       {
         "command": "puzel.agent",
-        "title": "Abrir agente con Puzel",
+        "title": "Conversar con la IA",
         "category": "Puzel",
         "icon": "$(terminal)"
       },
       {
         "command": "puzel.newApp",
-        "title": "Crear app con Puzel",
+        "title": "Crear una app en esta carpeta",
         "category": "Puzel",
         "icon": "$(add)"
       },
       {
         "command": "puzel.preview",
-        "title": "Vista previa en vivo",
+        "title": "Ver mi app",
         "category": "Puzel",
         "icon": "$(open-preview)"
       },
       {
         "command": "puzel.stopStudio",
-        "title": "Detener el Studio",
+        "title": "Cerrar Puzel por dentro",
         "category": "Puzel"
       }
     ],
@@ -101,7 +126,19 @@
     "viewsWelcome": [
       {
         "view": "puzel.home",
-        "contents": "Arma tu app con piezas ya hechas: el agente escribe solo lo que falta.\n[Crear app con Puzel](command:puzel.newApp)\n[Abrir agente con Puzel](command:puzel.agent)\n[Abrir libro de piezas](command:puzel.book)\n[Abrir canvas](command:puzel.canvas)\n[Vista previa en vivo](command:puzel.preview)\nEn el libro, «Pedir a Puzel» encaja una pieza en la carpeta abierta sin gastar tokens."
+        "contents": "Crea una app contando lo que quieres, o parte de una que ya existe.\n[Inicio](command:puzel.inicio)\n[Mi app](command:puzel.miApp)\n[Ver la app de esta carpeta](command:puzel.preview)\n\nPara tu app\n[Piezas](command:puzel.book)\n[Diseñar a mano](command:puzel.canvas)\n[Apps ya hechas](command:puzel.hechas)\n[Íconos y letras](command:puzel.resources)\n\nEn esta carpeta\n[Crear una app aquí](command:puzel.newApp)\n[Conversar con la IA](command:puzel.agent)"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Puzel oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./temas/oscuro.json"
+      },
+      {
+        "label": "Puzel claro",
+        "uiTheme": "vs",
+        "path": "./temas/claro.json"
       }
     ]
   },

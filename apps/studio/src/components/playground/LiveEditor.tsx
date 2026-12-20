@@ -139,7 +139,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
               )}
             >
               {f}
-              {originals && drafts[f] !== originals[f] && <span className="ml-1 text-primary" aria-label="modificado">●</span>}
+              {originals && drafts[f] !== originals[f] && <span className="ml-1 text-enlace" aria-label="modificado">●</span>}
             </button>
           ))}
         </div>

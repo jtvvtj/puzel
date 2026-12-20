@@ -177,7 +177,7 @@ export function BlockHoverPreview() {
           <p className="truncate text-sm font-medium">{hover.item.title}</p>
           <p className="truncate text-xs text-muted-foreground">{hover.libTitle}</p>
         </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">Arrástralo al lienzo</span>
+        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">Arrástralo al lienzo</span>
       </div>
     </div>,
     document.body,

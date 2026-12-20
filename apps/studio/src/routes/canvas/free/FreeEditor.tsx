@@ -11,6 +11,7 @@ import { LayoutTemplate, Monitor, Redo2, Smartphone, Tablet, Undo2, WandSparkles
 import { tidy } from '@tgh/layout-infer'
 import { itemDefaultProps } from '@/lib/canvas/config'
 import { itemsById } from '@/lib/registry-full'
+import { Pestanas } from '@/components/piezas-ui'
 import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { HeaderMenus, useActions } from '../header'
@@ -233,11 +234,14 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
   const zoomBy = (k: number) => setZoom((z) => Math.min(2, Math.max(0.2, Math.round(((z === 'fit' ? fitScale : z) * k) * 100) / 100)))
   const empty = doc.elements.length === 0
   const a = useActions()
+  /** En pantallas angostas se ve una parte a la vez. */
+  const [parte, setParte] = useState<'agregar' | 'mesa' | 'cambiar'>('mesa')
+  const alAgregar = () => setParte('mesa')
 
   return (
     <div className="flex h-full flex-col bg-background" data-free-editor>
       {/* cabecera */}
-      <header className="flex h-14 shrink-0 items-center gap-1.5 border-b px-3">
+      <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-1.5 border-b px-3 py-2">
         <span className="mr-1 max-w-40 truncate text-[15px] font-semibold" title={projectName}>
           {projectName}
         </span>
@@ -268,12 +272,12 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
             Modo estructura
           </Button>
         )}
-        <div className="ml-auto flex items-center gap-1.5">{a && <HeaderMenus onClear={() => window.confirm('¿Vaciar la mesa? Puedes deshacerlo con Ctrl+Z.') && (commit((d) => ({ ...d, elements: [] })), setSel([]))} />}</div>
+        <div className="ml-auto flex flex-wrap items-center gap-1.5 max-xl:ml-0">{a && <HeaderMenus onClear={() => window.confirm('¿Vaciar la mesa? Puedes deshacerlo con Ctrl+Z.') && (commit((d) => ({ ...d, elements: [] })), setSel([]))} />}</div>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <aside className="w-72 shrink-0 overflow-y-auto border-r bg-sidebar/40" aria-label="Agregar elementos">
-          <AddPanel onAdd={add} onAddItem={(id) => addItem(id)} />
+      <div className="relative flex min-h-0 flex-1">
+        <aside className={cn('w-72 shrink-0 overflow-y-auto border-r bg-background max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full', parte !== 'agregar' && 'max-xl:hidden')} aria-label="Agregar elementos">
+          <AddPanel onAdd={(k) => (add(k), alAgregar())} onAddItem={(id) => (void addItem(id), alAgregar())} />
         </aside>
 
         <main className="relative min-w-0 flex-1 overflow-hidden bg-muted/50">
@@ -287,7 +291,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
                 title={`${DEVICES[d].label} (${DEVICES[d].width} px)`}
                 aria-label={DEVICES[d].label}
                 aria-pressed={doc.device === d}
-                className={cn('grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-accent', doc.device === d && 'bg-primary/15 text-primary')}
+                className={cn('grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-accent', doc.device === d && 'bg-primary/15 text-enlace')}
               >
                 {DEVICE_ICONS[d]}
               </button>
@@ -304,7 +308,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
             </Button>
           </div>
 
-          <div ref={stageWrap} className="h-full overflow-auto px-8 pt-16 pb-24" onPointerDown={(e) => e.target === e.currentTarget && setSel([])}>
+          <div ref={stageWrap} className="h-full overflow-auto px-4 pt-16 pb-24 xl:px-8" onPointerDown={(e) => e.target === e.currentTarget && setSel([])}>
             <FreeStage
               doc={doc}
               sel={sel}
@@ -341,7 +345,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
           </AnimatePresence>
         </main>
 
-        <aside className="w-72 shrink-0 overflow-y-auto border-l" aria-label="Propiedades">
+        <aside className={cn('w-72 shrink-0 overflow-y-auto border-l max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full max-xl:bg-background', parte !== 'cambiar' && 'max-xl:hidden')} aria-label="Propiedades">
           <Inspector
             doc={doc}
             sel={sel}
@@ -360,6 +364,9 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
             }}
           />
         </aside>
+      </div>
+      <div className="flex shrink-0 justify-center border-t bg-background p-2 xl:hidden">
+        <Pestanas etiqueta="Qué ver" valor={parte} alCambiar={setParte} opciones={[['agregar', 'Agregar'], ['mesa', 'Ver la mesa'], ['cambiar', 'Cambiar']]} />
       </div>
 
       <input

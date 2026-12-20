@@ -1,60 +1,95 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 @import './theme.css';
 
 /*
  * Estilos del Studio (no llegan a los iframes de preview, que usan preview.css).
- * Paleta cálida tipo "artefacto de Claude": papel crema, tinta casi negra y acento arcilla.
+ * Negro y grises del IDE, azules del rompecabezas. El azul fuerte es para la acción principal; el claro, para enlaces.
  */
 
-@theme {
+@theme static {
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Tiempos Text', 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', 'Charter', Georgia, ui-serif, serif;
+  --font-serif: var(--font-sans);
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  --color-enlace: var(--enlace);
+  --color-fondo: var(--fondo);
+  --color-tenue: var(--tenue);
+  --color-aviso: var(--aviso);
+  --color-pz1: #1b5b7b;
+  --color-pz2: #297aa0;
+  --color-pz3: #3994bc;
+  --color-pz4: #62b4d8;
+  --color-pz5: #a6d5e9;
 }
 
 :root {
-  --background: oklch(0.985 0.004 95);
-  --foreground: oklch(0.2 0.008 60);
-  --card: oklch(0.995 0.002 95);
-  --card-foreground: oklch(0.2 0.008 60);
-  --popover: oklch(0.995 0.002 95);
-  --popover-foreground: oklch(0.2 0.008 60);
-  --primary: oklch(0.55 0.135 42); /* L 0.62 daba ~3.6:1 con texto blanco; 0.55 pasa AA (≥ 4.5:1) */
-  --primary-foreground: oklch(0.99 0.004 95);
-  --secondary: oklch(0.955 0.008 90);
-  --secondary-foreground: oklch(0.25 0.01 60);
-  --muted: oklch(0.955 0.008 90);
-  --muted-foreground: oklch(0.5 0.012 65);
-  --accent: oklch(0.945 0.01 88);
-  --accent-foreground: oklch(0.22 0.01 60);
-  --border: oklch(0.905 0.01 85);
-  --input: oklch(0.88 0.012 85);
-  --ring: oklch(0.62 0.135 42);
-  --sidebar: oklch(0.97 0.007 92);
-  --sidebar-border: oklch(0.905 0.01 85);
+  --fondo: #e9edef;
+  --background: #ffffff;
+  --foreground: #14181a;
+  --card: #f6f8f9;
+  --card-foreground: #14181a;
+  --popover: #ffffff;
+  --popover-foreground: #14181a;
+  --primary: #1f6a8c;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f4;
+  --secondary-foreground: #14181a;
+  --muted: #eef2f4;
+  --muted-foreground: #4e585d;
+  --tenue: #667177;
+  --accent: #e9eef1;
+  --accent-foreground: #14181a;
+  --destructive: #a8352c;
+  --aviso: #805300;
+  --border: #dde2e5;
+  --input: #c9d1d5;
+  --ring: #2b80a5;
+  --enlace: #1f6a8c;
+  --sidebar: #e9edef;
+  --sidebar-border: #dde2e5;
+  /* botón gris con relieve */
+  --g1: #ffffff;
+  --g2: #e6ebee;
+  --gb: #b4bfc5;
+  --gt: #14181a;
+  --gbrillo: #ffffff;
+  --gtexto: 0 1px 0 rgb(255 255 255 / 0.8);
+  --gsombra: 0 1px 2px rgb(20 40 50 / 0.18), 0 3px 8px rgb(20 40 50 / 0.08);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.205 0.004 75);
-  --foreground: oklch(0.94 0.006 85);
-  --card: oklch(0.235 0.005 75);
-  --card-foreground: oklch(0.94 0.006 85);
-  --popover: oklch(0.25 0.005 75);
-  --popover-foreground: oklch(0.94 0.006 85);
-  --primary: oklch(0.7 0.13 45);
-  --primary-foreground: oklch(0.18 0.01 60);
-  --secondary: oklch(0.28 0.006 75);
-  --secondary-foreground: oklch(0.94 0.006 85);
-  --muted: oklch(0.27 0.005 75);
-  --muted-foreground: oklch(0.7 0.01 80);
-  --accent: oklch(0.29 0.006 75);
-  --accent-foreground: oklch(0.95 0.006 85);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.7 0.13 45);
-  --sidebar: oklch(0.185 0.004 75);
-  --sidebar-border: oklch(1 0 0 / 8%);
+  --fondo: #080909;
+  --background: #121314;
+  --foreground: #edeeef;
+  --card: #1c1d1f;
+  --card-foreground: #edeeef;
+  --popover: #1c1d1f;
+  --popover-foreground: #edeeef;
+  --primary: #297aa0;
+  --primary-foreground: #ffffff;
+  --secondary: #252729;
+  --secondary-foreground: #edeeef;
+  --muted: #1e2022;
+  --muted-foreground: #a5a9ac;
+  --tenue: #85898c;
+  --accent: #252729;
+  --accent-foreground: #edeeef;
+  --destructive: #f0857c;
+  --aviso: #e8be74;
+  --border: #2a2b2c;
+  --input: #35373a;
+  --ring: #62b4d8;
+  --enlace: #62b4d8;
+  --sidebar: #080909;
+  --sidebar-border: #2a2b2c;
+  --g1: #5c6064;
+  --g2: #404448;
+  --gb: #7a7f83;
+  --gt: #ffffff;
+  --gbrillo: rgb(255 255 255 / 0.2);
+  --gtexto: 0 1px 1px rgb(0 0 0 / 0.45);
+  --gsombra: 0 1px 2px rgb(0 0 0 / 0.55), 0 3px 8px rgb(0 0 0 / 0.22);
   color-scheme: dark;
 }
 
@@ -97,6 +132,25 @@ body {
 }
 
 @layer components {
+  /* botones con relieve: se hunden al apretarlos */
+  .pz-azul,
+  .pz-gris,
+  .pz-rojo {
+    border: 1px solid var(--pb);
+    background: linear-gradient(180deg, var(--p1), var(--p2));
+    color: var(--pt);
+    text-shadow: var(--ps);
+    box-shadow: inset 0 1px 0 var(--ph), var(--gsombra);
+  }
+  .pz-azul { --p1: #2c7fa5; --p2: #1d607f; --pb: #63b4d6; --pt: #fff; --ps: 0 1px 1px rgb(0 0 0 / 0.4); --ph: rgb(255 255 255 / 0.3); }
+  .pz-rojo { --p1: #b5443b; --p2: #8a2e26; --pb: #dd8178; --pt: #fff; --ps: 0 1px 1px rgb(0 0 0 / 0.4); --ph: rgb(255 255 255 / 0.26); }
+  .pz-gris { --p1: var(--g1); --p2: var(--g2); --pb: var(--gb); --pt: var(--gt); --ps: var(--gtexto); --ph: var(--gbrillo); }
+  .pz-azul:hover,
+  .pz-gris:hover,
+  .pz-rojo:hover { filter: brightness(1.08); }
+  .pz-azul:active,
+  .pz-gris:active,
+  .pz-rojo:active { background: var(--p2); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3); filter: none; }
   /* fondo punteado de los escenarios de preview */
   .tgh-dots {
     background-image: radial-gradient(color-mix(in oklch, var(--foreground) 11%, transparent) 1px, transparent 1px);

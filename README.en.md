@@ -18,6 +18,7 @@ It uses the assistant you already have: [OpenCode](https://opencode.ai) (free mo
 - **14 kinds of app:** store, courses, bookings, chat, subscriptions, accounting, health records, files, blog, AI, mobile, delivery with maps, games and video.
 - **Cheap models.** In our tests two low-cost models met every rule for 2 to 12 US cents per app. [The numbers and their limits](docs/resultados.md) (Spanish).
 - **Over 9,000 pieces** from 45 libraries, with licence and credit. They are copied into your project.
+- **Start from an existing app.** Pick an open source Next.js app by its screenshot; Puzel keeps all of it, adds tested accounts and payments underneath, and checks that nothing was lost. [Guide](docs/crear.md) (Spanish).
 - **Isolated assistant.** In «Crear» it only sees your app's folder. [What that covers and what it does not](SECURITY.md) (Spanish).
 
 ## Install (Linux, macOS, Windows with WSL)

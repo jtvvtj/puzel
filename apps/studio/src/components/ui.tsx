@@ -11,21 +11,22 @@ import { normalize } from './book/text'
 // ---------------------------------------------------------------- botones
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
-type Size = 'xs' | 'sm' | 'md' | 'icon' | 'icon-sm'
+type Size = 'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'
 
 export function btn({ variant = 'outline', size = 'sm', className }: { variant?: Variant; size?: Size; className?: string } = {}) {
   return cn(
     'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,opacity] select-none',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
     'disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
-    variant === 'primary' && 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90',
-    variant === 'secondary' && 'bg-secondary text-secondary-foreground hover:bg-secondary/70',
-    variant === 'outline' && 'border bg-card text-foreground shadow-xs hover:bg-accent',
+    variant === 'primary' && 'pz-azul',
+    variant === 'secondary' && 'pz-gris',
+    variant === 'outline' && 'pz-gris',
     variant === 'ghost' && 'text-muted-foreground hover:bg-accent hover:text-foreground',
-    variant === 'danger' && 'border border-destructive/30 bg-destructive/5 text-destructive hover:bg-destructive/10',
+    variant === 'danger' && 'pz-rojo',
     size === 'xs' && 'h-7 px-2 text-xs [&_svg]:size-3.5',
     size === 'sm' && 'h-8 px-3 text-[13px]',
     size === 'md' && 'h-10 px-4 text-sm',
+    size === 'lg' && 'h-12 px-5 text-base',
     size === 'icon' && 'size-9',
     size === 'icon-sm' && 'size-8 [&_svg]:size-3.5',
     className,
@@ -274,7 +275,7 @@ export function Toaster() {
         <div key={t.id} className="tgh-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
           <span className="min-w-0 flex-1">{t.message}</span>
           {t.action && (
-            <button type="button" onClick={t.action.onClick} className="shrink-0 text-xs font-semibold text-primary hover:underline">
+            <button type="button" onClick={t.action.onClick} className="shrink-0 text-xs font-semibold text-enlace hover:underline">
               {t.action.label}
             </button>
           )}

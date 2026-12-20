@@ -211,14 +211,25 @@ async function newApp() {
   if (existsSync(page)) vscode.window.showTextDocument(vscode.Uri.file(page), { preview: false })
 }
 
+/** @type {vscode.Terminal | null} */
+let vistaPagina = null
+/** @type {vscode.Terminal | null} */
+let vistaServidor = null
 function preview() {
   if (!trusted()) return
   const dir = folder()
   if (!dir) return
   if (!existsSync(join(dir, 'package.json'))) return vscode.window.showWarningMessage('La carpeta no tiene package.json: crea la app primero («Crear app con Puzel»).')
+  if (!existsSync(join(dir, 'node_modules'))) return vscode.window.showWarningMessage('Faltan las partes que usa la app. Ábrela una vez desde «Mi app», o corre npm install en la terminal.')
   const raw = Number(vscode.workspace.getConfiguration('puzel').get('previewPort'))
   const port = Number.isInteger(raw) && raw >= 1024 && raw <= 65535 ? raw : 5180
-  const t = vscode.window.createTerminal({ name: 'Puzel · vista previa', cwd: dir, shellPath: 'npx', shellArgs: ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'] })
+  // una app con cuentas o datos tiene dos partes: la que los guarda va primero, y la página le habla a ella
+  if (existsSync(join(dir, 'servidor', 'index.ts'))) {
+    vistaServidor?.dispose()
+    vistaServidor = vscode.window.createTerminal({ name: 'Puzel · datos de la app', cwd: dir, shellPath: 'npm', shellArgs: ['run', 'servidor'], env: { HOST: '127.0.0.1' } })
+  }
+  vistaPagina?.dispose()
+  const t = (vistaPagina = vscode.window.createTerminal({ name: 'Puzel · vista previa', cwd: dir, shellPath: 'npx', shellArgs: ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'] }))
   t.show(true)
   const url = `http://127.0.0.1:${port}/`
   ;(async () => {
@@ -237,9 +248,12 @@ function activate(context) {
   context.subscriptions.push(
     out,
     vscode.window.registerTreeDataProvider('puzel.home', empty),
-    vscode.commands.registerCommand('puzel.book', () => openStudio('/book', 'Libro')),
-    vscode.commands.registerCommand('puzel.canvas', () => openStudio('/canvas', 'Canvas')),
-    vscode.commands.registerCommand('puzel.resources', () => openStudio('/resources', 'Recursos')),
+    vscode.commands.registerCommand('puzel.book', () => openStudio('/book', 'Piezas')),
+    vscode.commands.registerCommand('puzel.canvas', () => openStudio('/canvas', 'Diseñar a mano')),
+    vscode.commands.registerCommand('puzel.resources', () => openStudio('/letras', 'Íconos y letras')),
+    vscode.commands.registerCommand('puzel.inicio', () => openStudio('/', 'Puzel')),
+    vscode.commands.registerCommand('puzel.miApp', () => openStudio('/mi', 'Mi app')),
+    vscode.commands.registerCommand('puzel.hechas', () => openStudio('/hechas', 'Apps ya hechas')),
     vscode.commands.registerCommand('puzel.agent', openAgent),
     vscode.commands.registerCommand('puzel.newApp', newApp),
     vscode.commands.registerCommand('puzel.preview', preview),
