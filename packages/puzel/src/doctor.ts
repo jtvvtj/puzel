@@ -1,9 +1,9 @@
 /** `puzel doctor`: revisa que esté todo lo que Puzel necesita y dice cómo arreglar lo que falte. `puzel update`: baja la última versión. */
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, statfsSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, realpathSync, statfsSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
-import { puedeEncerrar } from './comprobar/arnes'
+import { dirname, join } from 'node:path'
+import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import { AGENT_LABEL, detectAgents } from './open'
 import { INDEX_PATH, MANIFEST_PATH, TGH_ROOT } from './paths'
 
@@ -48,6 +48,15 @@ export function revisar(): Revision[] {
   // instalado con el programa no hay pnpm: se usa el mismo Node con que corre Puzel
   const playwright = process.env.PUZEL_ESCRITORIO ? `"${process.execPath}" node_modules/@playwright/test/cli.js` : 'pnpm exec playwright'
   const ponerNavegador = `cd "${TGH_ROOT}" && ${chromium ? `sudo env "PATH=$PATH" ${playwright} install-deps chromium` : `${playwright} install chromium`}`
+  // el encierro presta la carpeta de Node: si no se puede prestar, «Crear» tampoco funciona
+  const mezclado = (() => {
+    try {
+      if (puedeEncerrar()) carpetaDeNode(dirname(dirname(realpathSync(process.execPath))))
+      return ''
+    } catch (e) {
+      return (e as Error).message
+    }
+  })()
   return [
     { que: 'Node', bien: node >= 24, detalle: node >= 24 ? process.versions.node : `tienes ${process.versions.node}; hace falta 24 o más (https://nodejs.org)` },
     // en el programa de escritorio Puzel ya viene armado: pnpm no hace falta
@@ -55,7 +64,7 @@ export function revisar(): Revision[] {
     { que: 'git', bien: git ? true : null, detalle: git || 'no está: hace falta para «puzel update»' },
     { que: 'Biblioteca', bien: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH), detalle: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH) ? 'lista' : `falta el índice: en ${TGH_ROOT}, pnpm registry:build && pnpm puzel build-index` },
     { que: 'Asistente', bien: agentes.length > 0, detalle: agentes.map((a) => AGENT_LABEL[a]).join(', ') || 'instala uno; el más simple es OpenCode, con modelos gratis (https://opencode.ai)', arreglo: 'npm install -g opencode-ai' },
-    { que: 'Aislamiento', bien: puedeEncerrar() ? true : null, detalle: puedeEncerrar() ? 'el asistente de «Crear» no ve tus otros archivos' : bloqueaUbuntu() ? 'tu Ubuntu lo bloquea, y sin él «Crear» no abre al asistente. Para permitirlo: echo kernel.apparmor_restrict_unprivileged_userns=0 | sudo tee /etc/sysctl.d/60-puzel.conf && sudo sysctl --system (quita una protección extra de Ubuntu para todos los programas)' : 'este sistema no lo permite: «Crear» no abre al asistente (sirve en Linux y en Windows con WSL)' },
+    { que: 'Aislamiento', bien: mezclado ? false : puedeEncerrar() ? true : null, detalle: mezclado || (puedeEncerrar() ? 'el asistente de «Crear» no ve tus otros archivos' : bloqueaUbuntu() ? 'tu Ubuntu lo bloquea, y sin él «Crear» no abre al asistente. Para permitirlo: echo kernel.apparmor_restrict_unprivileged_userns=0 | sudo tee /etc/sysctl.d/60-puzel.conf && sudo sysctl --system (quita una protección extra de Ubuntu para todos los programas)' : 'este sistema no lo permite: «Crear» no abre al asistente (sirve en Linux y en Windows con WSL)') },
     { que: 'Navegador de pruebas', bien: abre ? true : null, detalle: abre ? 'listo' : `sin él no se prueban las páginas: ${ponerNavegador}`, arreglo: ponerNavegador },
     { que: 'Espacio en disco', bien: gb >= 2 ? true : null, detalle: `${gb.toFixed(1)} GB libres` },
   ]

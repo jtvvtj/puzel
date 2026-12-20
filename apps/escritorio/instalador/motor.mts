@@ -34,13 +34,21 @@ mkdirSync(join(t, 'node_modules/@tgh'), { recursive: true })
 for (const p of ['exporter', 'registry', 'puzel', 'catalog']) symlinkSync(`../../packages/${p}`, join(t, 'node_modules/@tgh', p))
 // el mismo Node con que se armó, con npm: la persona no tiene que instalar nada
 const nodo = dirname(dirname(process.execPath))
-for (const f of ['bin/node', 'LICENSE', 'lib/node_modules/npm']) cpSync(join(nodo, f), join(t, 'node', f), { recursive: true, verbatimSymlinks: true })
+// LICENSE, README y CHANGELOG: con ellos el encierro reconoce un Node oficial y se lo presta a la app
+for (const f of ['bin/node', 'LICENSE', 'README.md', 'CHANGELOG.md', 'lib/node_modules/npm']) cpSync(join(nodo, f), join(t, 'node', f), { recursive: true, verbatimSymlinks: true })
 for (const x of ['npm', 'npx']) symlinkSync(`../lib/node_modules/npm/bin/${x}-cli.js`, join(t, 'node/bin', x))
 // lo que el código pide de su carpeta tiene que estar: si no, se vería recién en el computador de otra persona
 const NO_AQUI = /^(\.git|apps\/studio\/public\/thumbs)$/ // solo los usa la versión instalada con git
 const pide = ['puzel', 'exporter', 'catalog'].flatMap((p) => readdirSync(join(t, 'packages', p, 'src'), { recursive: true }).filter((f) => /\.ts$/.test(String(f))).map((f) => readFileSync(join(t, 'packages', p, 'src', String(f)), 'utf8')))
 const falta = [...new Set(pide.flatMap((c) => [...c.matchAll(/join\(TGH_ROOT,\s*((?:'[^']+'(?:,\s*)?)+)\)/g)].map((m) => m[1]!.match(/[^',\s]+/g)!.join('/'))))].filter((f) => !NO_AQUI.test(f) && !existsSync(join(t, f)))
 if (falta.length) throw new Error(`Al motor le falta ${falta.join(', ')}.`)
+// el motor tiene que encerrar algo de verdad, con su propio Node y sin nada de este repositorio
+const prueba = join(sale, 'prueba')
+rmSync(prueba, { recursive: true, force: true })
+mkdirSync(prueba)
+const dijo = execFileSync(join(t, 'node/bin/node'), ['--import', 'tsx', '--input-type=module', '-e', "const { comando } = await import('./packages/puzel/src/comprobar/arnes.ts'); const { spawnSync } = await import('node:child_process'); const [c, a] = comando(process.argv[1], ['node', '-e', 'console.log(\"ENCERRADO\", require(\"fs\").readdirSync(process.env.PUZEL_MIRA).length)'], { red: false }); const r = spawnSync(c, a, { encoding: 'utf8', env: { PATH: process.env.PATH, PUZEL_MIRA: '/home' } }); console.log(r.stdout, r.stderr)", prueba], { cwd: t, encoding: 'utf8', env: { PATH: '/usr/bin:/bin', HOME: process.env.HOME } })
+rmSync(prueba, { recursive: true, force: true })
+if (!dijo.includes('ENCERRADO')) throw new Error(`El motor no puede encerrar una app: ${dijo.trim()}`)
 mkdirSync(join(sale, 'motor'), { recursive: true })
 corre('tar', ['-C', t, '-czf', join(sale, 'motor', 'motor.tar.gz'), '.'])
 writeFileSync(join(sale, 'motor', 'version.json'), JSON.stringify({ version }))
