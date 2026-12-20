@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Check, History, Monitor, Puzzle, Send, Smartphone, Square, Undo2 } from '@/components/icons'
 import { Muro, Tablero, type PiezaT } from '@/components/Puzle'
 import { Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Etiqueta, Foto, Hoja, Lista, Numero, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
+import { BorrarApp } from '@/components/BorrarApp'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { andando, pedir, textoDe, useBorrador, useDatos, useMia, type AppT, type Opciones } from '@/lib/taller'
@@ -116,7 +117,22 @@ function Una({ id }: { id: string }) {
 
       {ocupada && <Avance a={a} />}
       {a.porAceptar && !ocupada && <AntesDespues a={a} ocupado={!!haciendo} alAceptar={() => void hacer('aceptar')} alVolver={() => void hacer('volver', {})} />}
-      {!ocupada && a.fase !== 'lista' && a.pausa !== 'gasto' && (
+      {!ocupada && a.fase === 'fallo' && a.origen && !a.base && (
+        <Dicho
+          tono="azul"
+          titulo="No pude copiar esa app"
+          der={
+            <>
+              <BorrarApp a={a} />
+              <Button size="md" disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>Intentar con la misma</Button>
+              <Link to="/hechas" search={{}} className={btn({ variant: 'primary', size: 'md' })}>Elegir otra app</Link>
+            </>
+          }
+        >
+          Elegiste {a.origen.repo}. No se gastó en IA.
+        </Dicho>
+      )}
+      {!ocupada && a.fase !== 'lista' && a.pausa !== 'gasto' && !(a.fase === 'fallo' && a.origen && !a.base) && (
         <Dicho
           tono="azul"
           titulo={a.aMedias ? 'Quedó un cambio a medias' : a.fase === 'con_pendientes' ? faltaTexto(a) : 'Puedo seguir desde donde quedó'}

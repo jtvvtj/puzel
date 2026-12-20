@@ -280,7 +280,7 @@ async function main() {
       const json = !!flag('json')
       const avisa = (t: string) => console.log(json ? JSON.stringify({ ahora: t }) : t)
       try {
-        const r = await preparar(positional[0], dir, { nombre: flag('nombre') ?? positional[0].split('/')[1] ?? 'Mi app', avisa, ...(flag('tipo') ? { tipo: flag('tipo') as never } : {}), ...(flag('pista') ? { pista: flag('pista') } : {}), ...(flag('carpeta') ? { carpeta: flag('carpeta') } : {}) })
+        const r = await preparar(positional[0], dir, { nombre: flag('nombre') ?? positional[0].split('/')[1] ?? 'Mi app', avisa, ...(flag('tipo') ? { tipo: flag('tipo') as never } : {}), ...(flag('pista') ? { pista: flag('pista') } : {}), idioma: flag('espanol') ? 'es' as const : 'suyo' as const, ...(flag('carpeta') ? { carpeta: flag('carpeta') } : {}) })
         return console.log(json ? JSON.stringify({ listo: r }) : `Lista para conectar: ${r.paginas} páginas, ${r.porConectar} cosas por conectar, ${r.textos} textos${r.traducir ? ' por traducir' : ''}.`)
       } catch (e) {
         if (!json) throw e

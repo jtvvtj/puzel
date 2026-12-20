@@ -68,7 +68,7 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
  * parámetros, orden «relevancia», sin filtro de estado y vista «todos»). Ante cualquier duda, deja «Cargando…».
  */
 export const BOOK_HEAD_GATE = `(function(){try{
-var p=location.pathname.replace(/\\/+$/,'');if((p!==''&&p!=='/book')||location.search)return;
+var p=location.pathname.replace(/\\/+$/,'');if(p!=='/book'||location.search)return;
 var g=function(k){return localStorage.getItem(k)};
 var sort=g('tgh-book-sort');if(sort&&JSON.parse(sort)!=='relevance')return;
 var st=g('tgh-book-status');if(st&&JSON.parse(st).length)return;

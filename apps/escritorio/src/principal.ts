@@ -203,7 +203,8 @@ async function sirve(q: Request): Promise<Response> {
   if (u.pathname.startsWith('/__tgh/')) return no(404, 'No existe.')
   const r = await net.fetch(m.studio.url + u.pathname + u.search, { headers: { 'x-puzel-llave': m.studio.llave } })
   if (!r.headers.get('content-type')?.startsWith('text/html')) return r
-  const t = await r.text()
+  // las primeras tarjetas de «Piezas» van pintadas para el navegador; aquí se verían un instante al abrir cualquier página
+  const t = (await r.text()).replace(/<div id="tgh-book-head"[\s\S]*?(?=<noscript>)/, '').replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div id="root"><div class="grid h-full place-items-center bg-fondo text-muted-foreground" role="status"><div class="text-center"><img src="/favicon.svg" alt="" class="mx-auto mb-4 size-16">Abriendo Puzel…</div></div></div>`)
   return new Response(t, { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': politica(t), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
 }
 /** La app de la persona se ve en un marco dentro de Puzel. Ella misma lo prohíbe (para que no la copien): aquí se permite solo para Puzel. */

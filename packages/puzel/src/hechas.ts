@@ -29,6 +29,8 @@ const enSimple = (a: Fila): Hecha => {
   const n = a.r.split('/')[1]!.replace(/[-_.]+/g, ' ').trim()
   return { repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: a.d, tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st }
 }
+/** Los tipos, siempre a mano: la lista no puede vaciarse mientras se busca. */
+export const tiposHechas = () => [...new Set(cargar().filas.flatMap((a) => a.c.map((x) => CATEGORIA[x]).filter((x): x is string => !!x)))].sort()
 export function hechas(q = '', tipo = '', desde = 0): { total: number; apps: Hecha[]; tipos: string[] } {
   const c = cargar()
   const cat = Object.entries(CATEGORIA).find(([, n]) => n === tipo)?.[0]
@@ -36,35 +38,46 @@ export function hechas(q = '', tipo = '', desde = 0): { total: number; apps: Hec
   // pidió algo conocido («una tienda»): primero las que de verdad son eso
   const quiere = wantedCategories(fold(q))
   const xs = base.filter((a) => !cat || a.c.includes(cat)).sort((a, b) => (quiere.length ? Number(b.c.some((x) => quiere.includes(x))) - Number(a.c.some((x) => quiere.includes(x))) : 0))
-  return { total: xs.length, apps: xs.slice(desde, desde + 24).map(enSimple), tipos: [...new Set(c.filas.flatMap((a) => a.c.map((x) => CATEGORIA[x]).filter((x): x is string => !!x)))].sort() }
+  return { total: xs.length, apps: xs.slice(desde, desde + 24).map(enSimple), tipos: tiposHechas() }
 }
 export const hecha = (repo: string): Hecha | null => {
   const a = cargar().filas.find((x) => x.r === repo)
   return a ? enSimple(a) : null
 }
 
-const enCurso = new Map<string, Promise<Buffer | null>>()
-let cola: Promise<unknown> = Promise.resolve()
-/** Foto de la página de muestra, sacada en este computador al mirarla. null: no hay, o ya es de otra cosa. */
-export function fotoDeSitio(repo: string): Promise<Buffer | null> {
+/** Las que se están esperando → cuándo se preguntó por última vez. */
+const pedidas = new Map<string, { a: Hecha; f: string; cuando: number; orden: number }>()
+const sacando = new Set<string>()
+const A_LA_VEZ = 2
+let orden = 0
+/** Foto de la página de muestra, sacada en este computador al mirarla. null: no hay, o ya es de otra cosa. Nunca hace esperar. */
+export function fotoDeSitio(repo: string): Buffer | null | 'pendiente' {
   const a = hecha(repo)
-  if (!a?.sitio) return Promise.resolve(null)
+  if (!a?.sitio) return null
   const f = join(CACHE, `${createHash('sha256').update(`${repo} ${a.sitio}`).digest('hex').slice(0, 24)}.jpg`)
   // una semana; lo que no tenía foto también se recuerda (archivo vacío)
-  if (existsSync(f) && Date.now() - statSync(f).mtimeMs < 7 * 86_400_000) return Promise.resolve(statSync(f).size ? readFileSync(f) : null)
-  let p = enCurso.get(f)
-  if (!p) {
-    // de a una: cada una abre un navegador
-    p = cola.then(() => sacar(a.sitio!, a)).catch(() => null).then((b) => {
+  if (existsSync(f) && Date.now() - statSync(f).mtimeMs < 7 * 86_400_000) return statSync(f).size ? readFileSync(f) : null
+  const ya = pedidas.get(repo)
+  if (ya) ya.cuando = Date.now()
+  else pedidas.set(repo, { a, f, cuando: Date.now(), orden: ++orden })
+  seguir()
+  return 'pendiente'
+}
+function seguir() {
+  while (sacando.size < A_LA_VEZ) {
+    // si ya nadie pregunta por ella (cambió de página), no se gasta en sacarla
+    for (const [r, p] of pedidas) if (!sacando.has(r) && Date.now() - p.cuando > 6000) pedidas.delete(r)
+    const [repo, p] = [...pedidas].filter(([r]) => !sacando.has(r)).sort(([, x], [, y]) => x.orden - y.orden)[0] ?? []
+    if (!repo || !p) return
+    sacando.add(repo)
+    void sacar(p.a.sitio!, p.a).catch(() => null).then((b) => {
       mkdirSync(CACHE, { recursive: true })
-      writeFileSync(f, b ?? '')
-      enCurso.delete(f)
-      return b
+      writeFileSync(p.f, b ?? '')
+      sacando.delete(repo)
+      pedidas.delete(repo)
+      seguir()
     })
-    cola = p
-    enCurso.set(f, p)
   }
-  return p
 }
 async function sacar(sitio: string, a: Hecha): Promise<Buffer | null> {
   // todo pasa por la salida de Puzel: solo https a direcciones públicas, resueltas una vez y conectadas a esa misma

@@ -28,6 +28,7 @@ export interface Resumen {
   aMedias: string
   lento: boolean
   base?: { paginas: number; original: { repo: string; autor: string } }
+  origen?: { repo: string }
   detalles: Detalle[]
 }
 export interface Version { id: string; cuando: string; texto: string; foto: boolean }
@@ -67,21 +68,27 @@ export function useDatos<T>(ruta: string | null) {
 }
 
 /** Las fotos piden la misma cabecera que lo demás: por eso no van directo en <img src>. */
-const fotos = new Map<string, Promise<string | null>>()
-const traer = (ruta: string) => {
-  let p = fotos.get(ruta)
-  if (!p) {
-    p = fetch(`/__tgh/taller${ruta}`, { headers: CABECERA }).then(async (r) => (r.ok ? URL.createObjectURL(await r.blob()) : null)).catch(() => null)
-    fotos.set(ruta, p)
-  }
-  return p
+const fotos = new Map<string, string | null>()
+/** undefined: todavía se está sacando. */
+const traer = async (ruta: string): Promise<string | null | undefined> => {
+  if (fotos.has(ruta)) return fotos.get(ruta)
+  const r = await fetch(`/__tgh/taller${ruta}`, { headers: CABECERA }).catch(() => null)
+  if (r?.status === 202) return undefined
+  const u = r?.ok ? URL.createObjectURL(await r.blob()) : null
+  fotos.set(ruta, u)
+  return u
 }
 export function useFoto(ruta: string | null): string | null | undefined {
   const [u, setU] = useState<{ ruta: string | null; url: string | null | undefined }>({ ruta, url: undefined })
   useEffect(() => {
     let vivo = true
-    if (ruta) void traer(ruta).then((url) => vivo && setU({ ruta, url }))
-    return () => void (vivo = false)
+    let reloj: ReturnType<typeof setTimeout>
+    // mientras no esté lista se vuelve a preguntar; si la persona se va de la página, se deja de pedir
+    const ver = () => {
+      if (ruta) void traer(ruta).then((url) => vivo && (url === undefined ? (reloj = setTimeout(ver, 1500)) : setU({ ruta, url })))
+    }
+    ver()
+    return () => ((vivo = false), clearTimeout(reloj))
   }, [ruta])
   return ruta === null ? null : u.ruta === ruta ? u.url : undefined
 }

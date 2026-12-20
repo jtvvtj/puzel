@@ -6,9 +6,9 @@
  *   archivos de agente propios de Puzel se escriben si faltan; en `AGENTS.md` (Codex) se agrega una sección marcada.
  * - Codex recibe el servidor MCP por `-c` en la línea de comandos: no se toca `~/.codex/config.toml`.
  */
-import { spawn, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { spawn } from 'node:child_process'
+import { accessSync, constants, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { delimiter, dirname, join } from 'node:path'
 import { AGENT_INSTRUCTIONS, agentFiles } from './agent'
 import { safeTarget } from './add'
 
@@ -41,9 +41,28 @@ export function detectAgents(which: (bin: string) => boolean = onPath): AgentNam
   return AGENTS.filter((a) => which(a))
 }
 
-function onPath(bin: string): boolean {
-  const r = spawnSync(process.platform === 'win32' ? 'where' : 'which', [bin], { stdio: 'ignore' })
-  return r.status === 0
+let visto: { path: string; cuando: number; hay: Map<string, boolean> } | null = null
+/**
+ * ¿Está instalado? Mira las carpetas directo: lanzar «which» detiene a Puzel, y en WSL recorría además las de Windows, que son
+ * lentas y cuyos programas no sirven aquí. Se recuerda unos segundos.
+ */
+export function onPath(bin: string): boolean {
+  const path = process.env.PATH ?? ''
+  if (!visto || visto.path !== path || Date.now() - visto.cuando > 5000) visto = { path, cuando: Date.now(), hay: new Map() }
+  let r = visto.hay.get(bin)
+  if (r === undefined) {
+    const nombres = process.platform === 'win32' ? [`${bin}.exe`, `${bin}.cmd`] : [bin]
+    r = path.split(delimiter).some((d) => d && !(process.platform === 'linux' && /^\/mnt\/[a-z]\//.test(d)) && nombres.some((n) => {
+      try {
+        accessSync(join(d, n), constants.X_OK)
+        return statSync(join(d, n)).isFile()
+      } catch {
+        return false
+      }
+    }))
+    visto.hay.set(bin, r)
+  }
+  return r
 }
 
 export function readConfig(dir: string): PuzelConfig & Record<string, unknown> {

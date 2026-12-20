@@ -71,3 +71,32 @@ it('pone una letra, la cambia por otra sin repetir, y no acepta cualquier archiv
   expect(() => ponerLetra(d, { nombre: 'X"; }', woff2, licencia: '' })).toThrow()
   expect(() => ponerLetra(d, { nombre: 'Lora', woff2: Buffer.from('<script>'), licencia: '' })).toThrow()
 })
+
+it('reintentar repite la app que se eligió: la IA no parte con una carpeta vacía, ni inventa', async () => {
+  const bin = join(tmp, 'bin2')
+  mkdirSync(bin)
+  const marca = join(tmp, 'llamaron')
+  writeFileSync(join(bin, 'opencode'), `#!/bin/sh\necho si >> ${marca}\necho '{}' > package.json\n`)
+  chmodSync(join(bin, 'opencode'), 0o755)
+  process.env.PATH = `${bin}:${antes}`
+  const falla = join(tmp, 'falla.mjs')
+  writeFileSync(falla, `import { appendFileSync } from 'node:fs'\nappendFileSync('${join(tmp, 'copias')}', process.argv.slice(2, 4).join(' ') + '\\n')\nconsole.log(JSON.stringify({ error: 'no está hecha con React.' }))`)
+  const t = new Taller(join(tmp, 'elegidas'), ['node', falla, 'mcp'])
+  const espera = async (id: string) => {
+    for (let i = 0; i < 100 && t.ver(id).fase === 'trabajando'; i++) await new Promise((ok) => setTimeout(ok, 50))
+    return t.ver(id)
+  }
+  const { id } = t.crear({ base: 'a/b', nombre: 'Mía', agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free' })
+  expect(await espera(id)).toMatchObject({ fase: 'fallo', origen: { repo: 'a/b', idioma: 'suyo' }, error: 'no está hecha con React.' })
+  t.continuar(id)
+  expect((await espera(id)).fase).toBe('fallo')
+  expect([readFileSync(join(tmp, 'copias'), 'utf8').trim().split('\n'), existsSync(marca)]).toEqual([['partir a/b', 'partir a/b'], false])
+  // una de antes, que no anotó qué se quería: se pregunta, no se adivina
+  const f = join(t.raiz, '.puzel', `${id}.json`)
+  const { origen: _o, ...vieja } = JSON.parse(readFileSync(f, 'utf8'))
+  writeFileSync(f, JSON.stringify(vieja))
+  expect(() => t.continuar(id)).toThrow('inventaría')
+  await expect(t.borrar(id, {})).rejects.toThrow('confirmación')
+  expect(await t.borrar(id, { confirmo: 'Mía' })).toEqual([])
+  expect([existsSync(join(t.raiz, id)), existsSync(f)]).toEqual([false, false])
+})
