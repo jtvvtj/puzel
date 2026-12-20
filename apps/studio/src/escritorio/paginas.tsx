@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowUpRight, ChevronDown, Download, FolderOpen, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
+import { BorrarApp } from '@/components/BorrarApp'
 import { Logo } from '@/components/Puzle'
 import { Cabeza, Caja, Dicho, Espera, Etiqueta, Foto, Hoja, Lista, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { btn, Button } from '@/components/ui'
@@ -181,6 +182,7 @@ export function TusAppsPage() {
             <div className="flex flex-wrap items-center gap-3 p-4">
               <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{andando(a.fase) ? `${a.ahora}…` : ESTADO[a.fase]}{a.reglas ? ` · ${a.reglas.cumple} de ${a.reglas.total} pruebas` : ''}</span></span>
               {a.id === app?.id ? <Etiqueta azul>La de ahora</Etiqueta> : <Button size="md" onClick={() => (elegir(a.id), void ir({ to: '/' }))}>Trabajar en esta</Button>}
+              <BorrarApp a={a} chico />
             </div>
           </li>
         ))}

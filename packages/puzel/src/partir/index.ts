@@ -90,7 +90,7 @@ export function pedidoBase(tipo: TipoBase, nombre: string): string {
 }
 
 /** Lo que tiene que hacer la IA: unir lo que se ve con la base. */
-export function pedidoConectar(p: { pedido: string; l: Lectura; c: Copia; i: Inventario; relleno: string[] }): string {
+export function pedidoConectar(p: { espanol: boolean;  pedido: string; l: Lectura; c: Copia; i: Inventario; relleno: string[] }): string {
   const { l, c, i } = p
   return `Esta carpeta ya tiene una app que la persona eligió (${i.original.repo}). **Se conserva entera**: todas sus páginas, botones, textos y estilos ya están copiados en src/ y funcionan. Tu único trabajo es conectarla con el servidor de Puzel. No crees otro proyecto, no llames puzel_plan, no agregues piezas, no rediseñes, no simplifiques y no borres nada.
 
@@ -101,8 +101,8 @@ ${i.huecos.map((h, k) => `   - ${h}: ${[...l.frontera[k]!.nombres, ...l.frontera
    Los esquemas de Drizzle o Prisma pasan a ser tipos de TypeScript y esquemas de zod. Las cuentas usan /api/cuentas de la base: una sesión de la original se arma con GET /api/cuentas/yo.
 ${i.llamadas.length ? `2. Las páginas ya llaman estas direcciones. Escríbelas en servidor/rutas.ts con la misma respuesta que daban (mira ${REFERENCIA}), sobre las mismas tablas que lo demás:\n${i.llamadas.map((x) => `   - ${x.metodos.join(', ')} ${x.ruta}`).join('\n')}` : '2. Las páginas no llaman direcciones propias: usa las de abajo.'}
 3. El mínimo que se prueba está más abajo («Contrato»). Es un mínimo: lo que la original tenga de más (favoritos, buscador, colores, tallas, variantes, notas…) también tiene que funcionar y guardarse. Son las mismas tablas vistas de dos formas, no dos tiendas.
-4. Datos de ejemplo con la base vacía, parecidos a los de la original y en español, para que ninguna página quede vacía. Fotos: usa solo ${p.relleno.length ? `${p.relleno[0]} … ${p.relleno.at(-1)} (dibujos de relleno; la persona pondrá las suyas)` : 'las que ya están en public/'}. Nunca enlaces fotos de otros sitios.
-5. Montos en pesos chilenos, enteros y sin decimales; cambia las funciones que les dan formato, no las páginas.
+4. Datos de ejemplo con la base vacía, parecidos a los de la original y ${p.espanol ? 'en español' : 'en el mismo idioma de sus páginas'}, para que ninguna página quede vacía. Fotos: usa solo ${p.relleno.length ? `${p.relleno[0]} … ${p.relleno.at(-1)} (dibujos de relleno; la persona pondrá las suyas)` : 'las que ya están en public/'}. Nunca enlaces fotos de otros sitios.
+5. ${p.espanol ? 'Montos en pesos chilenos, enteros y sin decimales; cambia las funciones que les dan formato, no las páginas.' : 'Deja los textos, el idioma y la moneda como en la original: no traduzcas nada. En la base de datos los montos van enteros, en la unidad más chica de esa moneda.'}
 6. src/page.tsx ya tiene las rutas de la original y las de cuentas. /entrar y /registro muestran las páginas de la original. Después de pagar se vuelve a /pago?pedido=ID, que ya muestra la página de resultado de la original si tenía una. Los correos de la base llevan a /confirmar?token=… y /nueva-clave?token=….
 7. Lo que necesite una cuenta en otro servicio (entrar con Google, por ejemplo) se queda: apagado mientras falte su clave, como en la original.
 ${c.notas.length ? `8. Detalles que no se pudieron pasar solos:\n${c.notas.map((n) => `   - ${n}`).join('\n')}\n` : ''}
@@ -128,7 +128,7 @@ function callarMemoria(dir: string, archivos: string[]) {
   }
 }
 
-export interface OpcionesPartir { nombre: string; tipo?: TipoBase; pista?: string; carpeta?: string; avisa?: (t: string) => void }
+export interface OpcionesPartir { /** 'suyo': queda en su idioma, y no se gasta en traducir */ idioma?: 'suyo' | 'es'; nombre: string; tipo?: TipoBase; pista?: string; carpeta?: string; avisa?: (t: string) => void }
 export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): Promise<Preparada> {
   const dir = resolve(dirIn)
   const avisa = o.avisa ?? (() => {})
@@ -177,7 +177,7 @@ export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): 
     }
     callarMemoria(dir, c.conservados)
     const textos = sacarTextos(dir, c.conservados)
-    const traducir = textos.lista.length > 0 && idioma(textos.lista) !== 'es'
+    const traducir = textos.lista.length > 0 && idioma(textos.lista) !== 'es' && o.idioma === 'es'
     if (traducir) writeFileSync(safeTarget(dir, ARCHIVO_TEXTOS), JSON.stringify(Object.fromEntries(textos.lista.map((t, i) => [i, t])), null, 0).replace(/","(?=\d+":)/g, '",\n"'))
     const sinFotos = servidor && !c.fotosPropias ? true : c.fotosAjenas.length > 0 || (servidor && c.fotosPropias < 4)
     const relleno = sinFotos ? rellenos(dir) : []
@@ -195,7 +195,7 @@ export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): 
     guardarInventario(safeTarget(dir, '.puzel'), i)
     if (servidor) {
       writeFileSync(safeTarget(dir, '.puzel/GUIA.md'), `${GUIA_SERVIDOR()}\n\n${await listaReglas(pedido, true)}`)
-      writeFileSync(safeTarget(dir, '.puzel/pedido-conectar.md'), pedidoConectar({ pedido, l, c, i, relleno }))
+      writeFileSync(safeTarget(dir, '.puzel/pedido-conectar.md'), pedidoConectar({ espanol: o.idioma === 'es' || idioma(textos.lista) === 'es', pedido, l, c, i, relleno }))
     }
     updateEstado(dir, (e) => void (e.pedidos = [pedido]))
     const cr = safeTarget(dir, 'CREDITS.md')

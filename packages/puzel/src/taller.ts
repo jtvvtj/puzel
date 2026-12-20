@@ -105,6 +105,8 @@ export interface Proyecto {
   lento: boolean
   /** la app abierta de la que partió */
   base?: Preparada
+  /** lo que eligió la persona, aunque la copia todavía no resulte: reintentar es repetir esto, nunca otra cosa */
+  origen?: { repo: string; pista: string; idioma: 'suyo' | 'es' }
   etapa?: Etapa
   gasto: Gasto
   /** lo normal para una app así (null: todavía no se sabe) y hasta dónde llega sin preguntar, en dólares */
@@ -759,16 +761,22 @@ export class Taller {
     if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
     if (!detectAgents().includes(n.agente)) throw new Aviso(`${AGENT_LABEL[n.agente]} no está instalado.`)
     const p = this.nueva(n, 'otra')
-    updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = []))
-    this.copiarBase(p.id, repo, limpio(datos.pista, 200))
+    this.guardar(p.id, { origen: { repo, pista: limpio(datos.pista, 200), idioma: datos.idioma === 'es' ? 'es' : 'suyo' } })
+    this.copiarBase(p.id)
     return this.leer(p.id)
   }
-  private copiarBase(id: string, repo: string, pista: string) {
+  private copiarBase(id: string) {
     const d = this.dir(id)
+    const { repo, pista, idioma } = this.leer(id).origen!
+    // una copia que quedó a medias se hace de nuevo entera: lo único que se conserva es la marca de Puzel
+    for (const f of readdirSync(d)) if (f !== '.puzel') rmSync(join(d, f), { recursive: true, force: true })
+    for (const f of readdirSync(join(d, '.puzel'))) if (f !== 'taller.json') rmSync(join(d, '.puzel', f), { recursive: true, force: true })
+    rmSync(this.aparte(id), { recursive: true, force: true })
+    updateEstado(d, (e) => void (e.pedidos = []))
     const [cmd, ...a] = this.mcp.slice(0, -1)
     this.guardar(id, { fase: 'trabajando', paso: 0, ahora: 'Bajo la app original', error: '', lento: false })
     const p = this.leer(id)
-    const h = spawn(cmd!, [...a, 'partir', repo, '--dir', d, '--nombre', p.nombre, '--json', ...(pista ? ['--pista', pista] : [])], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoAgente() })
+    const h = spawn(cmd!, [...a, 'partir', repo, '--dir', d, '--nombre', p.nombre, '--json', ...(pista ? ['--pista', pista] : []), ...(idioma === 'es' ? ['--espanol', 'true'] : [])], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoAgente() })
     this.trabajos.set(id, h)
     let cola = ''
     let listo: Preparada | null = null
@@ -823,6 +831,19 @@ export class Taller {
     sinEnlaces(d)
     const faltan = seguir ? loPerdido(d, leerInventario(this.aparte(id))!).map((x) => `- ${x.donde}: ${x.que}`) : []
     void this.lanzar(id, `${seguir ? `Este trabajo quedó a medias: mira lo que ya está en servidor/rutas.ts y termina lo que falta.\n${faltan.slice(0, 30).join('\n')}\n\n` : ''}${readFileSync(f, 'utf8')}`, 'conectar')
+  }
+  private prepararTextos(id: string): boolean {
+    const d = this.dir(id)
+    const inv = leerInventario(this.aparte(id))
+    if (!inv) return false
+    sinEnlaces(d)
+    const { lista } = sacarTextos(d, Object.keys(inv.archivos))
+    if (!lista.length) return false
+    const t = JSON.stringify(Object.fromEntries(lista.map((x, i) => [i, x]))).replace(/","(?=\d+":)/g, '",\n"')
+    writeFileSync(safeTarget(d, ARCHIVO_TEXTOS), t)
+    writeFileSync(join(this.aparte(id), 'textos.json'), t)
+    rmSync(safeTarget(d, ARCHIVO_TRADUCIDOS), { force: true })
+    return true
   }
   /** Los textos traducidos van a su lugar; desde ahí se compara si algo de la original se pierde. */
   private traducidos(id: string) {
@@ -885,6 +906,13 @@ export class Taller {
     }
     const charla = this.charla(id).slice(-8)
     this.anotar(id, 'tu', t)
+    // «pásala al español» en una app que parte de otra: se traduce la lista de textos, sin tocar el código
+    if (antes.base && antes.base.traducir === false && /^\W*(p[aá]sa|traduc|pon|deja|quiero)\S*\b.{0,40}\bespa[nñ]ol\b.{0,12}$/i.test(t) && this.prepararTextos(id)) {
+      const antesDe = this.version(id, 'Antes de: pasarla al español')
+      const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: '', vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
+      void this.lanzar(id, pedidoTextos(antes.nombre), 'textos')
+      return p
+    }
     const antesDe = this.version(id, guardadas.length ? `Antes de: ${t.slice(0, 80)}` : 'Como estaba')
     const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste', vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
     void this.lanzar(id, pedidoCambio(t, antes.aMedias, !!antes.base, charla), 'cambiar')
@@ -893,10 +921,14 @@ export class Taller {
   continuar(id: string, quien: Record<string, unknown> = {}) {
     this.libre(id)
     this.elegir(id, quien)
-    const { aMedias, base, etapa, costo, hecha } = this.leer(id)
+    const { aMedias, base, origen, etapa, costo, hecha } = this.leer(id)
     // seguir es decir que sí a gastar otro tanto
     this.guardar(id, { pausa: '', tope: costo + this.ajustes().tope, vueltas: 0 })
     const inv = leerInventario(this.aparte(id))
+    if (origen && !base && !hecha) {
+      this.copiarBase(id)
+      return this.leer(id)
+    }
     if (inv && !aMedias) {
       sinEnlaces(this.dir(id))
       if (etapa === 'textos' && base?.traducir) void this.lanzar(id, pedidoTextos(this.leer(id).nombre), 'textos')
@@ -904,8 +936,24 @@ export class Taller {
       else void this.revisar(id)
       return this.leer(id)
     }
-    void this.lanzar(id, aMedias ? terminarCambio(aMedias) : existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : (readEstado(this.dir(id))?.pedidos[0] ?? CONTINUAR), aMedias ? 'cambiar' : 'crear')
+    const pedido = readEstado(this.dir(id))?.pedidos[0]
+    // sin saber qué pidió la persona, la IA inventaría: mejor preguntar
+    if (!aMedias && !hecha && !pedido) throw new Aviso('No tengo anotado qué querías hacer aquí, así que no sigo: inventaría otra cosa. Créala de nuevo y cuéntame.')
+    void this.lanzar(id, aMedias ? terminarCambio(aMedias) : existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : pedido!, aMedias ? 'cambiar' : 'crear')
     return this.leer(id)
+  }
+  /** Borra una app y todo lo que Puzel guardó de ella. Pide el nombre de vuelta: no hay cómo deshacerlo. */
+  async borrar(id: string, x: Record<string, unknown>) {
+    const p = this.leer(id)
+    if (x.confirmo !== p.nombre) throw new Aviso('Falta tu confirmación.')
+    if (this.prueba(id)) await this.dejarPrueba(id)
+    if (this.trabajos.has(id)) this.detener(id)
+    if (this.ocupados.has(id)) throw new Aviso('Estoy terminando de revisarla. Espera un momento.')
+    await this.cerrar(id)
+    const guarda = join(this.raiz, '.puzel')
+    await rm(join(this.raiz, id), { recursive: true, force: true })
+    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+    return this.lista()
   }
   private libre(id: string) {
     if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Todavía estoy trabajando en esa app. Espera a que termine.')
@@ -1024,6 +1072,10 @@ export class Taller {
       if (pausa) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: '' })
       if (etapa === 'textos' && !error && codigo === 0) {
         this.traducidos(id)
+        if (this.leer(id).hecha) {
+          this.guardar(id, { base: { ...this.leer(id).base!, traducir: true }, aMedias: 'Pásala al español' })
+          return void this.revisar(id, '')
+        }
         return this.conectar(id)
       }
       // era una pregunta: no cambió nada, solo se responde
@@ -1066,10 +1118,12 @@ export class Taller {
       const perdido = inv && !pidioSacar ? loPerdido(d, inv) : []
       let reglasP = p.reglas
       let faltanReglas = 0
+      let sinPruebas = false
       if (p.tipo !== 'pagina') {
         const r = (await comprobar(d)).resultados
-        reglasP = { cumple: r.filter((x) => x.estado === 'cumple').length, total: r.length }
-        faltanReglas = r.length - reglasP.cumple
+        sinPruebas = r.length === 0
+        reglasP = sinPruebas ? null : { cumple: r.filter((x) => x.estado === 'cumple').length, total: r.length }
+        faltanReglas = reglasP ? r.length - reglasP.cumple : 0
       }
       this.guardar(id, { reglas: reglasP, paso: 3, ahora: 'Abro cada página en celular, tablet y computador' })
       const { revisarPantalla } = await import('./comprobar/pantalla')
@@ -1085,13 +1139,13 @@ export class Taller {
         return this.leer(id)
       }
       if (!fallo && inv && p.aMedias) aceptarCambio(d, this.aparte(id), p.aMedias)
-      const bien = !detalles.length && !faltanReglas
+      const bien = !detalles.length && !faltanReglas && !sinPruebas
       const v = this.version(id, p.aMedias || (q.base ? 'Quedó conectada, con todo lo de la original' : 'La app quedó completa'), fotos)
       rmSync(fotos, { recursive: true, force: true })
       // la persona mira el antes y el después y decide
       if (!fallo && p.aMedias && q.antesDe && v && v !== q.antesDe) this.guardar(id, { porAceptar: { antes: q.antesDe, ahora: v } })
       if (!fallo && !p.cambios.length && q.costo) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
-      return this.guardar(id, { error: '', ...cierre, reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
+      return this.guardar(id, { ...cierre, error: fallo || (sinPruebas ? 'Compila y abre, pero no tengo pruebas para lo que hace, así que no puedo decir que esté lista.' : ''), reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
     } catch (e) {
       return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || limpio(e instanceof Error ? e.message : e, 400) })
     } finally {
@@ -1346,7 +1400,9 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         return a ? json(200, a) : json(404, { error: 'No conozco esa app.' })
       }
       if (GET && ruta === '/hechas/foto') {
-        const f = await fotoDeSitio(q.get('repo') ?? '')
+        const f = fotoDeSitio(q.get('repo') ?? '')
+        // todavía no está: se contesta al tiro, y la página vuelve a preguntar mientras la estén mirando
+        if (f === 'pendiente') return json(202, { pendiente: true })
         return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'No hay foto de esta app.' })
       }
       if (GET && ruta === '/computador') return json(200, { partes: await t.computador() })
@@ -1371,6 +1427,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           },
           continuar: async () => t.continuar(id, await cuerpo(req)),
           detener: () => t.detener(id),
+          borrar: async () => t.borrar(id, await cuerpo(req)),
           aceptar: () => t.aceptar(id),
           copia: async () => t.copiar(id, await cuerpo(req)),
           volver: async () => t.volver(id, (await cuerpo(req)).version),
