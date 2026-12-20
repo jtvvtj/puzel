@@ -23,10 +23,14 @@
  *   puzel build-index                   regenera el índice desde el registry
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { agentFiles } from './agent'
 import { Puzel } from './index'
+
+// lo que Puzel lance (npm, node) es del mismo Node con que corre, aunque el sistema no tenga ninguno
+const suNode = dirname(process.execPath)
+if (process.env.PATH?.split(delimiter)[0] !== suNode) process.env.PATH = `${suNode}${delimiter}${process.env.PATH ?? ''}`
 
 const argv = process.argv.slice(2)
 const [cmd, ...rest] = argv
