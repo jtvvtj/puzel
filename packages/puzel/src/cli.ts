@@ -239,7 +239,11 @@ async function main() {
       const t = new Taller(dir, mcpCommand())
       const { url, llave } = await servirTaller(t)
       console.log(JSON.stringify({ url, llave }))
-      const fin = () => void t.cerrarTodo().finally(() => process.exit(0))
+      const fin = () => {
+        // pase lo que pase, no queda encendido
+        setTimeout(() => process.exit(1), 8000).unref()
+        void t.cerrarTodo().finally(() => process.exit(0))
+      }
       process.on('SIGTERM', fin).on('SIGINT', fin)
       // si el Studio se cierra, se cierra su entrada: no queda nada andando solo
       process.stdin.resume().on('end', fin).on('error', fin)
@@ -260,7 +264,11 @@ async function main() {
       const t = new Taller(dir, mcpCommand())
       const [taller, studio] = await Promise.all([servirTaller(t), servirStudio(dist)])
       console.log(JSON.stringify({ puzel: 1, taller: { url: taller.url, llave: taller.llave }, studio: { url: studio.url, llave: studio.llave }, carpeta: t.raiz, distro: process.env.WSL_DISTRO_NAME ?? '', nodo: process.execPath, bin: mcpCommand()[1] }))
-      const fin = () => void t.cerrarTodo().finally(() => process.exit(0))
+      const fin = () => {
+        // pase lo que pase, no queda encendido
+        setTimeout(() => process.exit(1), 8000).unref()
+        void t.cerrarTodo().finally(() => process.exit(0))
+      }
       process.on('SIGTERM', fin).on('SIGINT', fin).on('SIGHUP', fin)
       process.stdin.resume().on('end', fin).on('error', fin)
       return

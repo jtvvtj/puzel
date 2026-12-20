@@ -48,6 +48,17 @@ echo '{"type":"step_finish","part":{"cost":0.01,"tokens":{"input":1,"output":1}}
   expect(existsSync(join(raiz, `${id}-prueba`))).toBe(false)
 }, 60_000)
 
+it('si la app no logra abrir lo dice, y no se queda esperando', async () => {
+  const raiz = join(tmp, 'rota')
+  const t = new Taller(raiz, ['node'])
+  const d = join(raiz, 'mala')
+  mkdirSync(join(d, '.puzel'), { recursive: true })
+  mkdirSync(join(d, 'dist'))
+  writeFileSync(join(d, 'package.json'), '{"scripts":{"start":"node -e \\"process.exit(1)\\""}}')
+  writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ nombre: 'Mala', tipo: 'tienda', fase: 'lista', hecha: true, creado: new Date().toISOString() }))
+  await expect(t.abrir('mala')).rejects.toThrow('no abrió')
+  await t.cerrarTodo()
+}, 15_000)
 it('pone una letra, la cambia por otra sin repetir, y no acepta cualquier archivo', () => {
   const d = join(tmp, 'letra')
   mkdirSync(join(d, 'src'), { recursive: true })
