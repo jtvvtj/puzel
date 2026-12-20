@@ -38,12 +38,12 @@ function trazos(filas: number, cols: number, w: number, h: number, semilla: numb
   }
 }
 
-/** Partes con nombre. En pantallas angostas usa menos columnas, para que los nombres quepan. */
-export function Tablero({ piezas, cols = 5, colsChico = 3, alto = 0.62, semilla = 5, etiqueta, className }: { piezas: PiezaT[]; cols?: number; colsChico?: number; alto?: number; semilla?: number; etiqueta: string; className?: string }) {
+/** Partes con nombre. Donde no caben (según el ancho del recuadro, no de la pantalla) usa menos columnas. */
+export function Tablero({ piezas, cols = 5, colsChico = 3, alto = 0.62, altoChico = 0.86, semilla = 5, etiqueta, className }: { piezas: PiezaT[]; cols?: number; colsChico?: number; alto?: number; altoChico?: number; semilla?: number; etiqueta: string; className?: string }) {
   return (
-    <div className={className}>
-      <Cuadro piezas={piezas} cols={colsChico} alto={0.86} semilla={semilla} etiqueta={etiqueta} className="sm:hidden" />
-      <Cuadro piezas={piezas} cols={cols} alto={alto} semilla={semilla} etiqueta={etiqueta} className="max-sm:hidden" />
+    <div className={cn('@container', className)}>
+      <Cuadro piezas={piezas} cols={colsChico} alto={altoChico} semilla={semilla} etiqueta={etiqueta} className={cols > 5 ? '@2xl:hidden' : '@lg:hidden'} />
+      <Cuadro piezas={piezas} cols={cols} alto={alto} semilla={semilla} etiqueta={etiqueta} className={cols > 5 ? '@max-2xl:hidden' : '@max-lg:hidden'} />
     </div>
   )
 }

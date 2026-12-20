@@ -200,7 +200,7 @@ function Avance({ a }: { a: AppT }) {
         <section className="min-w-0 flex-[3_1_460px] rounded-xl border bg-fondo">
           <Cabeza nota={a.ahora ? `${a.ahora.replace(/[.…]+$/, '')}…` : undefined}>{puestas} de 18 piezas</Cabeza>
           <div className="p-5 sm:p-7">
-            <Tablero piezas={piezas} cols={6} colsChico={3} alto={0.66} semilla={11} etiqueta="Partes de tu app" />
+            <Tablero piezas={piezas} cols={6} colsChico={3} alto={0.66} altoChico={0.46} semilla={11} etiqueta="Partes de tu app" />
           </div>
         </section>
         <Caja className="flex-[2_1_290px]">
