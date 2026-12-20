@@ -86,7 +86,8 @@ Section "Uninstall"
   FileRead $1 $2
   FileClose $1
   StrCmp $2 "" sinmotor
-  nsExec::Exec 'wsl.exe -d "$2" --cd ~ --exec bash -c "rm -rf .local/share/puzel/motor"'
+  ; el desinstalador es de 32 bits: por «Sysnative» ve los programas de Windows de 64, y ahí está wsl.exe
+  nsExec::Exec '"$WINDIR\Sysnative\wsl.exe" -d "$2" --cd ~ --exec bash -c "rm -rf .local/share/puzel/motor && rmdir --ignore-fail-on-non-empty .local/share/puzel"'
   Pop $0
   sinmotor:
   ; solo lo que puso el instalador, nunca lo que haya en una carpeta ajena

@@ -1129,7 +1129,7 @@ export class Taller {
         if (await fetch(url).then((r) => r.ok, () => false)) return this.ver(id)
         await new Promise((ok) => setTimeout(ok, 150))
       }
-      await this.cerrar(id)
+      await this.apagar(id)
       throw new Aviso('La página no abrió.')
     }
     const serv = await new Servicios().abrir()
@@ -1148,7 +1148,7 @@ export class Taller {
     try {
       await app.iniciar()
     } catch (e) {
-      await this.cerrar(id)
+      await this.apagar(id)
       throw new Aviso(this.leer(id).aMedias ? 'La app no abrió, porque quedó un cambio a medias. Termínalo y vuelve a abrirla.' : `La app no abrió: ${limpio(e instanceof Error ? e.message : e, 300)}`)
     }
     this.vistas.get(id)!.url = app.url
@@ -1156,6 +1156,10 @@ export class Taller {
   }
   async cerrar(id: string) {
     await this.abriendo.get(id)?.catch(() => {})
+    await this.apagar(id)
+  }
+  /** Sin esperar a que termine de abrir: la usa también quien la está abriendo, cuando no resulta. */
+  private async apagar(id: string) {
     const v = this.vistas.get(id)
     this.vistas.delete(id)
     await v?.app?.detener()
