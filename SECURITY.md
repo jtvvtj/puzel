@@ -13,6 +13,8 @@ Usa **Security → Report a vulnerability** en la página del repo (es privado).
 - Recibe únicamente la clave del servicio que elegiste. De Claude Code recibe solo el pase de corta duración, no el que renueva la sesión.
 - Si el sistema no permite aislarlo, no arranca. `PUZEL_SIN_ENCIERRO=1` lo salta bajo tu responsabilidad.
 
+**En el programa para Windows,** Claude Code y OpenCode abren con ese mismo encierro en la terminal, viendo solo la carpeta de tu app. Se puede apagar. Codex y la terminal vacía no van encerrados, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.
+
 **La app que escribió** se compila, se prueba y se muestra en otro encierro. Al revisarla y al mostrarla no tiene internet. Correos, pagos e IA son simulados.
 
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.

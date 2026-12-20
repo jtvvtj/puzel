@@ -3,6 +3,7 @@
 | Documento | De qué trata |
 | --- | --- |
 | [instalacion.md](instalacion.md) | Instalar, actualizar y desinstalar |
+| [escritorio.md](escritorio.md) | El programa para Windows, con la terminal adentro |
 | [crear.md](crear.md) | Crear una app sin programar |
 | [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
 | [resultados.md](resultados.md) | Con y sin Puzel, con sus límites |

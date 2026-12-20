@@ -21,15 +21,15 @@ mkdirSync(t, { recursive: true })
 const lleva = (f: string, sin?: RegExp) => cpSync(join(raiz, f), join(t, f), { recursive: true, filter: (x) => !/(^|\/)(node_modules|test|\.turbo|bench)(\/|$)/.test(relative(raiz, x)) && !sin?.test(x) })
 for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'packages/puzel', 'packages/exporter', 'packages/registry', 'packages/catalog/src', 'packages/catalog/package.json', 'data', 'tsconfig.base.json', 'pnpm-workspace.yaml']) if (existsSync(join(raiz, f))) lleva(f)
 cpSync(join(raiz, 'apps/studio/dist'), join(t, 'studio'), { recursive: true })
-// solo los paquetes que el motor usa, en la misma versión que se probó
-const de = (pkg: string, desde: string) => (JSON.parse(readFileSync(join(raiz, desde, 'node_modules', pkg, 'package.json'), 'utf8')) as { version: string }).version
-const puzel = JSON.parse(readFileSync(join(raiz, 'packages/puzel/package.json'), 'utf8')) as { dependencies: Record<string, string> }
-const exporter = JSON.parse(readFileSync(join(raiz, 'packages/exporter/package.json'), 'utf8')) as { dependencies?: Record<string, string> }
-const deps: Record<string, string> = {}
-for (const [d, donde] of [[puzel.dependencies, 'packages/puzel'], [exporter.dependencies ?? {}, 'packages/exporter']] as const) for (const [n, v] of Object.entries(d)) if (!v.startsWith('workspace:')) deps[n] = de(n, donde)
-for (const n of ['tsx', 'typescript', '@playwright/test']) deps[n] = de(n, '.')
-writeFileSync(join(t, 'package.json'), JSON.stringify({ name: 'puzel-motor', private: true, type: 'module', version, dependencies: deps }, null, 2))
-corre('npm', ['install', '--omit=dev', '--no-audit', '--no-fund', '--no-package-lock', '--silent'], t)
+// solo los paquetes que el motor usa, con las versiones y huellas fijadas en instalador/motor/package-lock.json
+const fijos = JSON.parse(readFileSync(join(import.meta.dirname, 'motor/package.json'), 'utf8')) as { dependencies: Record<string, string> }
+for (const [n, v] of Object.entries(fijos.dependencies)) {
+  const donde = ['packages/puzel', 'packages/exporter', '.'].map((d) => join(raiz, d, 'node_modules', n, 'package.json')).find((f) => existsSync(f))
+  const probada = donde && (JSON.parse(readFileSync(donde, 'utf8')) as { version: string }).version
+  if (probada !== v) throw new Error(`instalador/motor pide ${n} ${v}, pero aquí se prueba ${probada ?? 'ninguna'}: ponlas iguales y rehaz su package-lock.json.`)
+}
+for (const f of ['package.json', 'package-lock.json']) cpSync(join(import.meta.dirname, 'motor', f), join(t, f))
+corre('npm', ['ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--silent'], t)
 mkdirSync(join(t, 'node_modules/@tgh'), { recursive: true })
 for (const p of ['exporter', 'registry', 'puzel', 'catalog']) symlinkSync(`../../packages/${p}`, join(t, 'node_modules/@tgh', p))
 // el mismo Node con que se armó, con npm: la persona no tiene que instalar nada

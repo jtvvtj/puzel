@@ -13,10 +13,13 @@
 
 It uses the assistant you already have: [OpenCode](https://opencode.ai) (free models available), Claude Code or Codex. Everything runs on your computer. The interface and the docs are in Spanish.
 
+<p align="center"><img src="assets/terminal.webp" alt="Puzel's terminal opens, starts OpenCode, is dragged and minimised" width="90%"></p>
+
 - **No coding needed.** `puzel crear` asks simple questions, shows progress, opens the app with fake emails and payments, and explains how to publish it. Mercado Pago payments and Resend emails are built in: just add your keys. Publishing is always your decision.
 - **273 quality rules**, taken from large open-source apps, each with a real example. Puzel starts your app and tests them: double charges, overselling, reading someone else's data…
 - **14 kinds of app:** store, courses, bookings, chat, subscriptions, accounting, health records, files, blog, AI, mobile, delivery with maps, games and video.
-- **Cheap models.** In our tests two low-cost models met every rule for 2 to 12 US cents per app. [The numbers and their limits](docs/resultados.md) (Spanish).
+- **One window (Windows).** Your running app, its code and a floating terminal you can drag out without stopping what runs. No installer to download yet: [build it from source](docs/escritorio.md#armarlo) (Spanish).
+- **Cheap models.** In our tests two low-cost models met every rule for 2 to 18 US cents per app. [The numbers and their limits](docs/resultados.md) (Spanish).
 - **Over 9,000 pieces** from 45 libraries, with licence and credit. They are copied into your project.
 - **Start from an existing app.** Pick an open source Next.js app by its screenshot; Puzel keeps all of it, adds tested accounts and payments underneath, and checks that nothing was lost. [Guide](docs/crear.md) (Spanish).
 - **Isolated assistant.** In «Crear» it only sees your app's folder. [What that covers and what it does not](SECURITY.md) (Spanish).

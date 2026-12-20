@@ -5,29 +5,64 @@
 # Puzel
 
 <p align="center">
-  <a href="docs/instalacion.md"><img src="https://img.shields.io/badge/Docs-en%20este%20repo-1f6f54?style=for-the-badge" alt="Documentación"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-1f6f54?style=for-the-badge" alt="Licencia MIT"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-c4512d?style=for-the-badge" alt="English"></a>
+  <a href="docs/instalacion.md"><img src="https://img.shields.io/badge/Docs-en%20este%20repo-297aa0?style=for-the-badge" alt="Documentación"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-297aa0?style=for-the-badge" alt="Licencia MIT"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-17485d?style=for-the-badge" alt="English"></a>
 </p>
 
-**Cuenta qué necesitas y Puzel arma la app completa, la prueba y te dice qué le falta.** Funciona como un rompecabezas: junta piezas ya hechas de muchas bibliotecas, le pide a la IA que tú elijas solo lo que falta, y después ataca el resultado como lo harían mil clientes apurados.
+**Cuenta qué necesitas y Puzel arma la app completa, la prueba y te dice qué le falta.** Funciona como un rompecabezas: junta piezas ya hechas de muchas bibliotecas, le pide a la IA que tú elijas solo lo que falta, y después usa el resultado como lo harían mil clientes apurados.
 
-Usa el asistente que ya tienes: [OpenCode](https://opencode.ai) (con modelos gratis), Claude Code o Codex. Todo corre en tu computador: sin cuenta de Puzel, sin servidor nuestro.
+Sirve con la IA que ya tienes: [OpenCode](https://opencode.ai) (con modelos gratis), Claude Code o Codex. Todo corre en tu computador: sin cuenta de Puzel y sin servidor nuestro.
 
 <table>
-<tr><td><b>Sin saber programar</b></td><td>Cuentas qué quieres en una página, ves el avance, pruebas la app con correos y pagos de mentira, y la cambias conversando. Cada cambio se puede deshacer. Trae conectados Mercado Pago y Resend: solo pones tus claves. Publicar siempre lo decides tú.</td></tr>
-<tr><td><b>Parte de una app que ya existe</b></td><td>Elige una app abierta mirando su foto. Puzel la conserva entera, le pone debajo cuentas y pagos ya probados, y revisa que no se pierda nada. <a href="docs/crear.md#desde-una-app-ya-hecha">Cómo funciona</a>.</td></tr>
-<tr><td><b>273 reglas de calidad</b></td><td>No cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro… Sacadas de apps grandes de código abierto, cada una con su ejemplo. No es una lista para leer: Puzel levanta tu app y las prueba.</td></tr>
-<tr><td><b>14 tipos de app</b></td><td>Tienda, cursos, reservas, chat, suscripciones, contabilidad, salud, archivos, blog, IA, celular, delivery con mapas, juegos y video. También páginas simples.</td></tr>
-<tr><td><b>Modelos baratos</b></td><td>En nuestras pruebas, dos modelos baratos cumplieron todas las reglas por 2 a 12 centavos de dólar por app. <a href="docs/resultados.md">Los números, con sus límites</a>.</td></tr>
-<tr><td><b>Más de 9.000 piezas</b></td><td>Componentes de 45 bibliotecas, con su licencia y su crédito. Se copian a tu proyecto: el código es tuyo.</td></tr>
-<tr><td><b>Al lado de las grandes</b></td><td><code>puzel comparar</code> muestra qué tienen las apps conocidas que a la tuya le falta, y cómo lo resuelven.</td></tr>
-<tr><td><b>El asistente trabaja aislado</b></td><td>En «Crear» ve la carpeta de tu app y nada más de tu computador. <a href="SECURITY.md">Cómo funciona y qué no cubre</a>.</td></tr>
+<tr><td><b>Sin saber programar</b></td><td>Cuentas qué quieres, ves el avance, pruebas la app con pagos y correos de mentira, y la cambias conversando. Cada cambio se puede deshacer. Publicar siempre lo decides tú.</td></tr>
+<tr><td><b>Todo en una ventana</b></td><td>Tu app funcionando, su código y la terminal, que flota encima y puedes sacar a otra pantalla sin cortar lo que corre. <a href="docs/escritorio.md">El programa para Windows</a>.</td></tr>
+<tr><td><b>Parte de una app que ya existe</b></td><td>La eliges mirando su foto. Puzel la conserva entera, le pone debajo cuentas y pagos ya probados, y revisa que no se pierda nada.</td></tr>
+<tr><td><b>273 reglas de calidad</b></td><td>No cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro. Salen de apps grandes de código abierto, y Puzel las prueba de verdad en la tuya.</td></tr>
+<tr><td><b>La IA ve solo tu app</b></td><td>Claude Code y OpenCode abren encerrados en la carpeta de tu app: no ven tus otros archivos. <a href="SECURITY.md">Cómo funciona y qué no cubre</a>.</td></tr>
+<tr><td><b>Cuesta centavos</b></td><td>En nuestras pruebas, los modelos baratos cumplieron todas las reglas por 2 a 18 centavos de dólar por app. <a href="docs/resultados.md">Los números y sus límites</a>.</td></tr>
 </table>
 
 ---
 
+## Míralo funcionando
+
+Son grabaciones del programa de verdad, con una tienda de ropa hecha en Puzel.
+
+### La terminal, donde la necesites
+
+Se abre al instante, reconoce qué programa corre, se arrastra y se esconde. «Explícame esto» deja la pregunta escrita: tú decides si la envías.
+
+<p align="center"><img src="assets/terminal.webp" alt="La terminal de Puzel se abre, muestra qué puedes abrir, inicia OpenCode, se arrastra y se minimiza" width="90%"></p>
+
+### Mira una letra puesta antes de elegirla
+
+Letras e íconos se ven al instante en tu propia app, sin usar IA. Los cambios más grandes se hacen en una copia: comparas el antes y el después, y recién ahí decides.
+
+<p align="center"><img src="assets/letras.webp" alt="La misma tienda con cuatro letras distintas" width="90%"></p>
+
+### Te dice qué falta, y lo prueba
+
+Qué falta para usarla de verdad, qué tienen las apps grandes que la tuya no, y cada versión guardada por si quieres volver.
+
+<p align="center"><img src="assets/paseo.webp" alt="Un paseo por Qué falta, Pruebas, Qué agregar, Versiones, Piezas y Mapa" width="90%"></p>
+
+### Empieza con una app que ya existe
+
+Estas dos son de otras personas, con permiso libre. Puzel conservó sus páginas, las pasó al español y les conectó cuentas y datos. Cada una costó entre 10 y 12 centavos de dólar y pasa todas las pruebas que le tocan.
+
+| | |
+|---|---|
+| <img src="assets/base-blog.webp" alt="Blog con una portada grande"> | <img src="assets/base-proyectos.webp" alt="App de proyectos con la ventana para entrar encima"> |
+| [Un blog](https://github.com/codebucks27/Nextjs-tailwindcss-blog-template), de CodeBucks | [Una app de proyectos](https://github.com/moinulmoin/chadnext), de Moinul Moin |
+
+---
+
 ## Instalar
+
+### Windows, con el programa
+
+El programa con ventana propia ya funciona, pero todavía no hay un instalador para bajar: por ahora se arma desde el código. Cómo se hace: [docs/escritorio.md](docs/escritorio.md#armarlo).
 
 ### Linux, macOS y Windows con WSL
 
@@ -85,6 +120,7 @@ Incluye 68 de los 70 requisitos básicos de [OWASP ASVS](https://owasp.org/www-p
 | Guía | De qué trata |
 |---|---|
 | [Instalación](docs/instalacion.md) | Formas de instalar, actualizar y desinstalar |
+| [El programa para Windows](docs/escritorio.md) | La ventana, la terminal y qué tan rápida es |
 | [Crear una app](docs/crear.md) | De la idea a tenerla andando, sin programar |
 | [Puzel en la terminal](packages/puzel/README.md) | Herramientas, agentes y servidor MCP |
 | [Reglas de calidad](docs/reglas.md) | Las 273, por grupo, y cómo se comprueban |

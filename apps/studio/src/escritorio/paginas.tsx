@@ -366,7 +366,7 @@ export function AjustesPage() {
               <span className="flex items-center gap-1.5" aria-live="polite">{captura ? <span className="text-enlace">Esperando…</span> : <>{a.tecla.ctrl && <Tecla>Ctrl</Tecla>}{a.tecla.alt && <Tecla>Alt</Tecla>}{a.tecla.shift && <Tecla>Mayús</Tecla>}<Tecla>{a.tecla.dice}</Tecla></>}</span>
               <Button size="md" onClick={() => (setMal(''), setCaptura((x) => !x))}>{captura ? 'Cancelar' : 'Cambiar'}</Button>
             </Renglon>
-            <Renglon titulo="Que la IA vea solo mi app" detalle="Claude Code y OpenCode no pueden mirar tus otros archivos. La terminal vacía sí."><label className="inline-flex cursor-pointer items-center"><input type="checkbox" className="tgh-check !size-5" checked={a.soloApp} onChange={(e) => a.poner({ soloApp: e.target.checked })} /><span className="sr-only">Que la IA vea solo mi app</span></label></Renglon>
+            <Renglon titulo="Que la IA vea solo mi app" detalle="Claude Code y OpenCode no pueden mirar tus otros archivos. Codex y la terminal vacía sí."><label className="inline-flex cursor-pointer items-center"><input type="checkbox" className="tgh-check !size-5" checked={a.soloApp} onChange={(e) => a.poner({ soloApp: e.target.checked })} /><span className="sr-only">Que la IA vea solo mi app</span></label></Renglon>
             <Renglon titulo="Avisarme cuando termine" detalle="Aunque Puzel esté atrás"><label className="inline-flex cursor-pointer items-center gap-2"><input type="checkbox" className="tgh-check !size-5" checked={a.avisar} onChange={(e) => a.poner({ avisar: e.target.checked })} /><span className="sr-only">Avisarme cuando termine</span></label></Renglon>
           </Lista>
         </Caja>

@@ -28,11 +28,20 @@ const esFrase = (t: string) => frase(t.replace(PARA_TI, 'Dato')) || (/^\[\p{Lu}[
 /** ["THANK", "YOU."]: un titular partido en palabras para moverlas. */
 const esTitular = (xs: string[]) => xs.length > 1 && xs.length < 7 && xs.every((x) => /^[\p{Lu}¿¡][\p{L}’']*[.,!?]?$/u.test(x)) && /[.!?]$/.test(xs.at(-1)!)
 
+/** Los textos que la app ya trae en otros idiomas (fr.ts, locales/fr/…) se quedan como están: solo se traduce el principal. */
+function otrosIdiomas(dir: string): RegExp | null {
+  const f = join(dir, 'src/puente/idiomas.ts')
+  const t = existsSync(f) ? readFileSync(f, 'utf8') : ''
+  const principal = /principal = "([\w-]+)"/.exec(t)?.[1]
+  const otros = (/idiomas: string\[\] = \[([^\]]*)\]/.exec(t)?.[1]?.match(/[\w-]+/g) ?? []).filter((x) => x !== principal)
+  return otros.length ? new RegExp(`(^|/)(${otros.join('|')})(/|\\.\\w+$)`) : null
+}
 export function sacarTextos(dir: string, archivos: string[]): Textos {
+  const otros = otrosIdiomas(dir)
   const T = ts()
   const usados = new Set<string>()
   const halla: [string, Sitio][] = []
-  const fuentes = archivos.filter((f) => /\.(tsx?|jsx?)$/.test(f) && existsSync(join(dir, f))).map((f) => [f, readFileSync(join(dir, f), 'utf8')] as const)
+  const fuentes = archivos.filter((f) => /\.(tsx?|jsx?)$/.test(f) && existsSync(join(dir, f)) && !otros?.test(f)).map((f) => [f, readFileSync(join(dir, f), 'utf8')] as const)
   for (const [archivo, codigo] of fuentes) {
     const f = parse(archivo, codigo)
     const pon = (t: string, s: Omit<Sitio, 'archivo'>) => void (LETRAS.test(t) && !NO_ES_TEXTO.test(t.trim()) && t.length < 1200 && halla.push([t, { archivo, ...s }]))

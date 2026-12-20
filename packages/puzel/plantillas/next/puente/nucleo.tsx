@@ -2,8 +2,8 @@
  * Puente: deja que páginas escritas para Next.js corran tal cual sobre react-router. Lo escribió Puzel; no lo edites.
  * Los componentes que esperaban en el servidor (async) ahora esperan en el navegador, con la API de esta app.
  */
+import { matchPath, Navigate, Outlet, useLocation, useParams as useParamsRR, type Location } from "react-router-dom"
 import { Component, createContext, startTransition, Suspense, use, useContext, useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react"
-import { Navigate, useLocation, useParams } from "react-router-dom"
 
 export class NoEncontrado extends Error {}
 export class Redirige extends Error {
@@ -19,14 +19,45 @@ let subir: (() => void) | null = null
 /** Vuelve a pedir los datos de lo que está en pantalla (router.refresh, revalidatePath…). */
 export const refrescar = () => subir?.()
 
-export function Puente({ children }: { children: ReactNode }) {
+// al recargar se ve la página completa, no la ventana encima
+if (typeof history !== "undefined" && history.state?.usr?.fondo) history.replaceState({ ...history.state, usr: null }, "")
+const Encima = createContext<string[]>([])
+const Real = createContext<Location | null>(null)
+/** La dirección que muestra el navegador (con una ventana encima, la de la ventana). */
+export const useReal = (): Location => {
+  const aqui = useLocation()
+  return useContext(Real) ?? aqui
+}
+/** Con una ventana encima: la página que queda atrás. */
+export const useFondo = (): Location | null => ((useReal().state as { fondo?: Location } | null)?.fondo ?? null)
+/** Si esa dirección se abre encima de lo que se está viendo, lo que hay que recordar. */
+export function useEncima() {
+  const reglas = useContext(Encima)
+  const real = useReal()
+  return (a: string): { fondo: Location } | undefined => {
+    const ruta = a.replace(/[?#].*$/, "")
+    if (!reglas.some((r) => matchPath(r, ruta)) || reglas.some((r) => matchPath(r, real.pathname))) return undefined
+    return { fondo: real }
+  }
+}
+/** Partes de la dirección que no están escritas en ella: el idioma principal. */
+const Fijos = createContext<Record<string, string>>({})
+const DeRanura = createContext<Record<string, string | undefined> | null>(null)
+export const useParams = (): Record<string, string | undefined> => {
+  const deRuta = useParamsRR()
+  return { ...useContext(Fijos), ...(useContext(DeRanura) ?? deRuta) }
+}
+export const Idioma = ({ valor }: { valor: Record<string, string> }) => <Fijos.Provider value={valor}><Outlet /></Fijos.Provider>
+
+export function Puente({ children, encima = [], fijos = {} }: { children: ReactNode; encima?: string[]; fijos?: Record<string, string> }) {
   const [v, setV] = useState(0)
-  const { key } = useLocation()
+  const real = useLocation()
+  const key = (real.state as { fondo?: Location } | null)?.fondo?.key ?? real.key
   useEffect(() => {
     subir = () => startTransition(() => setV((x) => x + 1))
     return () => void (subir = null)
   }, [])
-  return <Version.Provider value={`${v}:${key}`}>{children}</Version.Provider>
+  return <Version.Provider value={`${v}:${key}`}><Encima.Provider value={encima}><Real.Provider value={real}><Fijos.Provider value={fijos}>{children}</Fijos.Provider></Real.Provider></Encima.Provider></Version.Provider>
 }
 
 const ids = new WeakMap<object, number>()
@@ -132,14 +163,27 @@ function Abre({ de, orden, como }: { de: () => Promise<ModuloPagina>; orden: str
   return <Contenido modulo={use(m)} orden={orden} como={como} />
 }
 
+/** Una ranura de la original (`@modal`): lo que corresponde a la dirección, o nada. */
+export function Ranura({ paginas, defecto }: { paginas: { ruta: string; de: () => Promise<unknown>; encima: boolean }[]; defecto?: () => Promise<unknown> }) {
+  const real = useReal()
+  const fondo = useFondo()
+  for (const p of paginas) {
+    if (p.encima && !fondo) continue
+    const m = matchPath(p.ruta, real.pathname)
+    if (m) return <DeRanura.Provider value={m.params}><Pagina de={p.de} noExiste={null} Cargando={Nada} /></DeRanura.Provider>
+  }
+  return defecto ? <Pagina de={defecto} noExiste={null} Cargando={Nada} /> : null
+}
+const Nada = () => null
+
 const Nivel = createContext(0)
 export const useNivel = () => useContext(Nivel)
 /** Un layout de la original; `nivel` es cuántas partes de la dirección ya ocupó. */
-export function Marco({ de: L, nivel, children }: { de: ComponentType<any>; nivel: number; children: ReactNode }) {
+export function Marco({ de: L, nivel, ranuras, children }: { de: ComponentType<any>; nivel: number; ranuras?: Record<string, ReactNode>; children: ReactNode }) {
   const p = useParams()
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const params = useMemo(() => deLasDos({ ...p }), [JSON.stringify(p)])
-  return <Nivel.Provider value={nivel}><Suspense fallback={null}><L params={params}>{children}</L></Suspense></Nivel.Provider>
+  return <Nivel.Provider value={nivel}><Suspense fallback={null}><L params={params} {...ranuras}>{children}</L></Suspense></Nivel.Provider>
 }
 
 /** <html>, <head> y <body> del layout raíz: la página ya los tiene, solo se les ponen sus clases. */
