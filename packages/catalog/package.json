@@ -10,6 +10,7 @@
     "refresh": "tsx scripts/refresh.ts",
     "discover": "tsx scripts/discover.ts",
     "enrich": "tsx scripts/enrich.ts",
+    "bases": "tsx src/bases.ts",
     "score": "tsx scripts/score.ts",
     "build": "tsx scripts/build.ts",
     "pin": "tsx scripts/pin.ts",

@@ -13,6 +13,8 @@ export interface Opciones {
 export interface Detalle { donde: string; que: string }
 export interface Resumen {
   id: string
+  /** una carpeta tuya, abierta donde está */
+  abierta?: boolean
   nombre: string
   tipo: string
   fase: Fase
@@ -31,11 +33,12 @@ export interface Resumen {
   origen?: { repo: string }
   detalles: Detalle[]
 }
-export interface Version { id: string; cuando: string; texto: string; foto: boolean }
+export interface Version { id: string; cuando: string; texto: string; foto: boolean; quien?: string; archivos?: string[] }
 export interface AppT extends Resumen {
   carpeta: string
   pasos: string[]
   pausa?: string
+  distinta?: { parecido: number; copia: string } | null
   alEmpezar?: string
   avisoGasto: string
   charla: { de: 'tu' | 'puzel'; texto: string; cuando: string; version?: string }[]

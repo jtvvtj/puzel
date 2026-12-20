@@ -25,15 +25,17 @@ import { anotarMedida, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO
 import type { Preparada, TipoBase } from './partir'
 import { aceptarCambio, esqueleto, guardarInventario, leerInventario, loPerdido, type Falta } from './partir/inventario'
 import { ARCHIVO_TEXTOS, ARCHIVO_TRADUCIDOS, pedidoTextos, ponerTextos, sacarTextos } from './partir/textos'
-import { comprobar, reglas, TIPOS } from './reglas'
+import { comprobar, reglas, tipoDe, TIPOS } from './reglas'
 import { anotarCopia, copiarAGitHub, cuentas, leerCopia, NoCopia } from './copia'
 import { revisar as revisarComputador, type Revision } from './doctor'
 import { ponerLetra } from './pintar'
 import { fotoDeSitio, hecha, hechas } from './hechas'
 import { Puzel } from './index'
 import { mapaDe, queFalta, revisarApp } from './pantallas'
-import { arbol, escribir, leer as leerArchivo } from './archivos'
-import { cambiados, cambio, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
+import { buscar as buscarArchivos, escribir, huellaDe, leer as leerArchivo, listar, portada } from './archivos'
+import { abiertaDe, abiertas, anotar, quitar } from './abiertas'
+import { Vigia } from './vigia'
+import { cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
 export const QUE_HACER: Record<Exclude<Tipo, 'otra'>, { titulo: string; ejemplo: string; frase: string }> = {
@@ -81,6 +83,10 @@ type Etapa = 'crear' | 'cambiar' | 'textos' | 'conectar' | 'arreglar'
 export interface Mensaje { de: 'tu' | 'puzel'; texto: string; cuando: string; /** versión con que quedó la app después de este mensaje */ version?: string }
 export type Fase = 'trabajando' | 'probando' | 'lista' | 'con_pendientes' | 'detenida' | 'fallo'
 export interface Proyecto {
+  /** la app terminada se parece poco a la copia que eligió: cuánto (0 a 100) y a qué versión volver */
+  distinta?: { parecido: number; copia: string } | null
+  /** una carpeta tuya, abierta donde está: Puzel no la hizo */
+  abierta?: boolean
   id: string
   nombre: string
   tipo: Tipo
@@ -113,7 +119,8 @@ export interface Proyecto {
   esperado: number | null
   tope: number
   /** se detuvo para preguntar si sigue gastando */
-  pausa?: 'gasto' | ''
+  /** gasto: llegó al tope. copia: la copia sin IA está hecha y la persona tiene que decir si es la que quería */
+  pausa?: 'gasto' | 'copia' | ''
   /** lo que se dice del uso antes de empezar */
   alEmpezar?: string
   /** lo que faltó o se ve mal en la última revisión */
@@ -256,7 +263,8 @@ export class Taller {
   }
 
   opciones() {
-    const agentes = detectAgents().filter((a) => MODELOS[a])
+    const apagadas = this.ajustes().apagadas
+    const agentes = detectAgents().filter((a) => MODELOS[a] && !apagadas.includes(a))
     return {
       tipos: Object.entries(QUE_HACER).map(([id, t]) => ({ id, titulo: t.titulo, ejemplo: t.ejemplo, funciones: FUNCIONES()[id]?.funciones.map(([n]) => n) ?? [], grandes: FUNCIONES()[id]?.apps.map(([n]) => n) ?? [] })),
       estilos: Object.entries(ESTILOS).map(([id, e]) => ({ id, titulo: e.titulo })),
@@ -271,6 +279,12 @@ export class Taller {
 
   private dir(id: string): string {
     if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(id)) throw new Aviso('Esa app no existe.')
+    // una carpeta tuya abierta en Puzel: está donde la dejaste
+    const ab = abiertaDe(this.raiz, id)
+    if (ab) {
+      if (!existsSync(ab.ruta) || lstatSync(ab.ruta).isSymbolicLink() || !statSync(ab.ruta).isDirectory()) throw new Aviso('No encuentro la carpeta de esa app. ¿La moviste o la borraste? Quítala de la lista y ábrela de nuevo.')
+      return ab.ruta
+    }
     const d = join(this.raiz, id)
     if (!existsSync(join(d, '.puzel', 'taller.json')) || lstatSync(d).isSymbolicLink()) throw new Aviso('Esa app no existe.')
     return d
@@ -344,7 +358,7 @@ export class Taller {
   }
   lista(): Proyecto[] {
     if (!existsSync(this.raiz)) return []
-    return readdirSync(this.raiz)
+    return [...readdirSync(this.raiz), ...abiertas(this.raiz).map((a) => a.id)]
       .flatMap((id) => {
         try {
           return [this.leer(id)]
@@ -357,6 +371,12 @@ export class Taller {
   }
   ver(id: string) {
     const p = this.leer(id)
+    try {
+      this.vigia.vigilar(id, this.dir(id), () => {
+        const v = versiones(this.raiz, id)[0]
+        return !!v && cambio(this.raiz, id, v.id)
+      })
+    } catch {}
     const v = this.vistas.get(id)
     const est = readEstado(this.dir(id))
     const porN = new Map(reglas().map((r) => [r.n, r.regla]))
@@ -364,7 +384,7 @@ export class Taller {
     const andando = p.fase === 'trabajando' || p.fase === 'probando'
     return {
       ...p,
-      carpeta: join(this.raiz, id),
+      carpeta: this.dir(id),
       pasos: p.base ? PASOS_BASE : PASOS,
       cobro: cobroDe(p.agente, p.modelo),
       avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
@@ -439,18 +459,40 @@ export class Taller {
     const pasos = p.hecha ? this.falta(id).pasos : []
     return { falta: pasos.filter((x) => !x.listo).length, pruebas: p.reglas?.cumple ?? null, deTantas: p.reglas?.total ?? null, versiones: versiones(this.raiz, id).length }
   }
-  archivos(id: string) {
+  /** Lo que hay en una carpeta (sin carpeta, la de arriba, que trae además la portada y lo cambiado). Con buscar: por nombre. */
+  archivos(id: string, o: { carpeta?: string | null; buscar?: string | null } = {}) {
     this.leer(id)
     const d = this.dir(id)
-    sinEnlaces(d)
-    return { archivos: arbol(d, new Set(cambiados(this.raiz, id))) }
+    const cambio = () => {
+      try {
+        return cambiados(this.raiz, id)
+      } catch {
+        return []
+      }
+    }
+    try {
+      if (o.buscar != null) return { encontrados: buscarArchivos(d, o.buscar) }
+      const c = o.carpeta ?? ''
+      return { ...listar(d, c), ...(c ? {} : { portada: portada(d), cambiados: cambio() }) }
+    } catch (e) {
+      throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : 'No pude mirar esa carpeta.')
+    }
   }
-  archivo(id: string, ruta: string) {
+  /** Un archivo para el editor; con soloHuella, solo para saber si cambió afuera. */
+  archivo(id: string, ruta: string, soloHuella = false) {
     this.leer(id)
     try {
-      return { ...leerArchivo(this.dir(id), ruta), nuevos: renglonesNuevos(this.raiz, id, ruta) }
+      if (soloHuella) return { huella: huellaDe(this.dir(id), ruta) }
+      const a = leerArchivo(this.dir(id), ruta)
+      let nuevos: [number, number][] = []
+      try {
+        if (!a.binario) nuevos = renglonesNuevos(this.raiz, id, ruta)
+      } catch {
+        // sin versiones (o con un enlace en la app) no hay renglones que marcar
+      }
+      return { ...a, nuevos }
     } catch (e) {
-      throw new Aviso(e instanceof Error ? e.message : 'No pude abrirlo.')
+      throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : 'No pude abrirlo.')
     }
   }
   /** Un cambio a mano: se guarda cómo estaba, se escribe y se mira si la app todavía compila. */
@@ -462,17 +504,32 @@ export class Taller {
     sinEnlaces(d)
     this.ocupados.add(id)
     try {
-      this.version(id, `Antes de: cambiar ${ruta.split('/').pop()} a mano`)
+      let huella: string
       try {
-        escribir(d, ruta, texto, era)
+        if (huellaDe(d, ruta) !== era) throw new Aviso('Este archivo cambió mientras lo tenías abierto. Ábrelo de nuevo para no perder lo otro.')
+        this.version(id, `Antes de: cambiar ${ruta.split('/').pop()} a mano`)
+        // el historial dice «Tú»: la vigía ve el cambio y sabe de quién es
+        this.vigia.marcar(id, 'Tú', true)
+        try {
+          huella = escribir(d, ruta, texto, era)
+        } finally {
+          this.vigia.marcar(id, 'Tú', false)
+        }
       } catch (e) {
-        throw new Aviso(e instanceof Error ? e.message : 'No pude guardarlo.')
+        throw e instanceof Aviso ? e : new Aviso(e instanceof Error ? e.message : 'No pude guardarlo.')
       }
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
       this.version(id, `Cambié ${ruta.split('/').pop()} a mano`)
       const error = b.codigo === 0 ? '' : limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · ') || b.salida, 400)
-      return { compila: b.codigo === 0, error, ...leerArchivo(d, ruta), nuevos: renglonesNuevos(this.raiz, id, ruta) }
+      let nuevos: [number, number][] = []
+      try {
+        nuevos = renglonesNuevos(this.raiz, id, ruta)
+      } catch {
+        // sin versiones no hay renglones que marcar
+      }
+      // la huella es la de lo que escribió la persona: si la IA lo cambió mientras se armaba, el editor se entera
+      return { compila: b.codigo === 0, error, huella, nuevos }
     } finally {
       this.ocupados.delete(id)
     }
@@ -651,17 +708,40 @@ export class Taller {
   /** Lo que la persona eligió en Ajustes y el motor necesita. */
   ajustes(x?: Record<string, unknown>) {
     const f = join(this.raiz, '.puzel', 'ajustes.json')
-    if (x) {
-      const tope = Number(x.tope)
-      if (![0.2, 0.5, 1, 2, 5].includes(tope)) throw new Aviso('Elige uno de los montos.')
-      mkdirSync(dirname(f), { recursive: true })
-      writeFileSync(f, JSON.stringify({ tope }))
-    }
-    let tope = TOPE
+    let era: { tope?: number; apagadas?: string[] } = {}
     try {
-      tope = Number((JSON.parse(readFileSync(f, 'utf8')) as { tope: number }).tope) || TOPE
+      era = JSON.parse(readFileSync(f, 'utf8')) as typeof era
     } catch {}
-    return { tope, carpeta: this.raiz }
+    if (x) {
+      if (x.tope !== undefined) {
+        const tope = Number(x.tope)
+        if (![0.2, 0.5, 1, 2, 5].includes(tope)) throw new Aviso('Elige uno de los montos.')
+        era.tope = tope
+      }
+      // «No usar en Puzel»: solo se deja de ofrecer aquí; la sesión de la persona no se toca
+      if (x.apagar !== undefined || x.prender !== undefined) {
+        const a = String(x.apagar ?? x.prender)
+        if (!['claude', 'opencode', 'codex'].includes(a)) throw new Aviso('No conozco esa IA.')
+        const s = new Set(era.apagadas ?? [])
+        if (x.apagar !== undefined) s.add(a)
+        else s.delete(a)
+        era.apagadas = [...s]
+      }
+      mkdirSync(dirname(f), { recursive: true })
+      writeFileSync(f, JSON.stringify(era))
+    }
+    return { tope: Number(era.tope) || TOPE, apagadas: Array.isArray(era.apagadas) ? era.apagadas.filter((a) => typeof a === 'string') : [], carpeta: this.raiz }
+  }
+  /** Si entró a su cuenta: se pregunta en segundo plano y se recuerda un minuto, para que Conectar abra al tiro. */
+  private sesiones = new Map<AgentName, { v: boolean | null; cuando: number; pidiendo: boolean }>()
+  private sesion(a: AgentName): boolean | null {
+    const x = this.sesiones.get(a) ?? { v: null, cuando: 0, pidiendo: false }
+    this.sesiones.set(a, x)
+    if (!x.pidiendo && Date.now() - x.cuando > 60_000) {
+      x.pidiendo = true
+      void sesionDe(a).then((v) => Object.assign(x, { v, cuando: Date.now(), pidiendo: false }), () => Object.assign(x, { pidiendo: false, cuando: Date.now() }))
+    }
+    return x.cuando ? x.v : null
   }
   /** Dónde se conecta cada servicio y qué asistentes hay. */
   async servicios() {
@@ -669,7 +749,7 @@ export class Taller {
     const inst = detectAgents()
     const d = loadInfraData()
     return {
-      asistentes: (['opencode', 'claude', 'codex'] as AgentName[]).map((a) => ({ id: a, nombre: AGENT_LABEL[a], instalado: inst.includes(a) })),
+      asistentes: await Promise.all((['opencode', 'claude', 'codex'] as AgentName[]).map(async (a) => ({ id: a, nombre: AGENT_LABEL[a], instalado: inst.includes(a), sesion: inst.includes(a) ? this.sesion(a) : null, enPuzel: !this.ajustes().apagadas.includes(a) }))),
       servicios: Object.entries(d.mcp).map(([id, m]) => ({ id, nombre: m.nombre.replace(/\s*\(.*\)$/, ''), url: m.fuente ?? m.url ?? '' })),
     }
   }
@@ -768,15 +848,17 @@ export class Taller {
   private copiarBase(id: string) {
     const d = this.dir(id)
     const { repo, pista, idioma } = this.leer(id).origen!
-    // una copia que quedó a medias se hace de nuevo entera: lo único que se conserva es la marca de Puzel
-    for (const f of readdirSync(d)) if (f !== '.puzel') rmSync(join(d, f), { recursive: true, force: true })
-    for (const f of readdirSync(join(d, '.puzel'))) if (f !== 'taller.json') rmSync(join(d, '.puzel', f), { recursive: true, force: true })
+    // una copia que quedó a medias se hace de nuevo entera, en una carpeta nueva
+    const { nombre, creado } = this.leer(id)
+    rmSync(d, { recursive: true, force: true })
+    mkdirSync(join(d, '.puzel'), { recursive: true })
+    writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ id, nombre, creado }, null, 2))
     rmSync(this.aparte(id), { recursive: true, force: true })
     updateEstado(d, (e) => void (e.pedidos = []))
     const [cmd, ...a] = this.mcp.slice(0, -1)
     this.guardar(id, { fase: 'trabajando', paso: 0, ahora: 'Bajo la app original', error: '', lento: false })
     const p = this.leer(id)
-    const h = spawn(cmd!, [...a, 'partir', repo, '--dir', d, '--nombre', p.nombre, '--json', ...(pista ? ['--pista', pista] : []), ...(idioma === 'es' ? ['--espanol', 'true'] : [])], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoAgente() })
+    const h = spawn(cmd!, [...a, 'partir', repo, '--dir', d, '--nombre', p.nombre, '--json', ...(pista ? ['--pista', pista] : []), ...(idioma === 'es' ? ['--espanol', 'true'] : [])], { cwd: d, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoAgente() })
     this.trabajos.set(id, h)
     let cola = ''
     let listo: Preparada | null = null
@@ -809,9 +891,31 @@ export class Taller {
       if (existsSync(join(d, ARCHIVO_TEXTOS))) writeFileSync(join(this.aparte(id), 'textos.json'), readFileSync(safeTarget(d, ARCHIVO_TEXTOS)))
       const e = esperado(this.raiz, { tipo: b.tipo, base: true, modelo: p.modelo, paginas: b.paginas })
       this.guardar(id, { base: b, tipo: b.tipo as TipoBase as Tipo, esperado: e, tope: Math.max(this.ajustes().tope, (e ?? 0) * 3), alEmpezar: avisoInicial({ paginas: b.paginas, base: true, esperado: e, cobro: cobroDe(p.agente, p.modelo) }) })
-      if (b.traducir) return void this.lanzar(id, pedidoTextos(p.nombre), 'textos')
-      this.conectar(id)
+      void this.verCopia(id)
     }))
+  }
+  /** La copia ya está, sin haber gastado en IA: se arma y se fotografía para que la persona diga si es la que quería. */
+  private async verCopia(id: string) {
+    const d = this.dir(id)
+    this.ocupados.add(id)
+    this.guardar(id, { fase: 'probando', paso: 1, ahora: 'Armo la copia para que la veas' })
+    const fotos = mkdtempSync(join(tmpdir(), 'puzel-copia-'))
+    let arma = false
+    try {
+      const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
+      arma = (await correr(c, a, d)).codigo === 0
+      // para mirarla basta con que la arme Vite: los errores de tipos los arregla después la IA
+      if (!arma) {
+        const [c2, a2] = comando(d, ['node', 'node_modules/vite/bin/vite.js', 'build', '--logLevel', 'error'], { red: false })
+        arma = (await correr(c2, a2, d)).codigo === 0
+      }
+      if (arma) await (await import('./partir/fotos')).fotosDe(d, fotos).catch(() => null)
+      this.version(id, 'La copia de la original, sin IA', fotos)
+    } finally {
+      rmSync(fotos, { recursive: true, force: true })
+      this.ocupados.delete(id)
+    }
+    this.guardar(id, { fase: 'detenida', ahora: '', pausa: 'copia', error: arma ? '' : 'La copia todavía no se puede abrir sola: le faltan cosas que la IA conecta.' })
   }
   /** Lo que deja un asistente puede hacer fallar una lectura: eso detiene esa app, no el taller entero. */
   private sinCaerse(id: string, f: () => void) {
@@ -881,7 +985,7 @@ export class Taller {
   private nueva(n: NuevaApp, tipo: Tipo): Proyecto {
     mkdirSync(this.raiz, { recursive: true })
     let id = slug(n.nombre)
-    for (let i = 2; existsSync(join(this.raiz, id)); i++) id = `${slug(n.nombre)}-${i}`
+    for (let i = 2; existsSync(join(this.raiz, id)) || abiertaDe(this.raiz, id); i++) id = `${slug(n.nombre)}-${i}`
     const d = join(this.raiz, id)
     mkdirSync(join(d, '.puzel'), { recursive: true })
     const normal = esperado(this.raiz, { tipo, base: false, modelo: n.modelo, paginas: 0 })
@@ -921,10 +1025,17 @@ export class Taller {
   continuar(id: string, quien: Record<string, unknown> = {}) {
     this.libre(id)
     this.elegir(id, quien)
-    const { aMedias, base, origen, etapa, costo, hecha } = this.leer(id)
+    const { aMedias, base, origen, etapa, costo, hecha, pausa } = this.leer(id)
     // seguir es decir que sí a gastar otro tanto
     this.guardar(id, { pausa: '', tope: costo + this.ajustes().tope, vueltas: 0 })
     const inv = leerInventario(this.aparte(id))
+    // dijo que sí a la copia: recién ahora se usa la IA
+    if (pausa === 'copia' && base) {
+      this.guardar(id, { error: '' })
+      if (base.traducir) void this.lanzar(id, pedidoTextos(this.leer(id).nombre), 'textos')
+      else this.conectar(id)
+      return this.leer(id)
+    }
     if (origen && !base && !hecha) {
       this.copiarBase(id)
       return this.leer(id)
@@ -943,9 +1054,162 @@ export class Taller {
     return this.leer(id)
   }
   /** Borra una app y todo lo que Puzel guardó de ella. Pide el nombre de vuelta: no hay cómo deshacerlo. */
+  /** Abre una carpeta tuya sin moverla ni copiarla. */
+  abrirCarpeta(x: Record<string, unknown>) {
+    let a: ReturnType<typeof anotar>
+    try {
+      a = anotar(this.raiz, String(x.ruta ?? ''), limpio(x.nombre, 60) || undefined)
+    } catch (e) {
+      throw new Aviso(e instanceof Error ? e.message : 'No pude abrir esa carpeta.')
+    }
+    if (!existsSync(this.ficha(a.id))) {
+      const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
+      const hay = detectAgents()
+      const agente: AgentName = hay.includes('claude') && !hay.includes('opencode') ? 'claude' : 'opencode'
+      this.escribir(a.id, {
+        id: a.id, agente, modelo: agente === 'claude' ? MODELOS.claude![0]!.id : gratis[0]!.id, nombre: a.nombre, tipo: 'otra', creado: a.creado,
+        fase: 'lista', paso: 0, ahora: '', error: '', reglas: null, costo: 0, tokens: 0, cambios: [], hecha: true, aMedias: '', lento: false, abierta: true, gasto: { ...GASTO_CERO }, esperado: null, tope: this.ajustes().tope, detalles: [], vueltas: 0,
+      } as Proyecto)
+      // cómo estaba al abrirla, para poder volver; en una carpeta grande tarda, así que no se espera
+      setTimeout(() => {
+        try {
+          guardarVersion(this.raiz, a.id, 'Así estaba al abrirla en Puzel')
+        } catch {}
+      }, 0)
+    }
+    return this.ver(a.id)
+  }
+  esAbierta = (id: string) => !!abiertaDe(this.raiz, id)
+  /** El chat: un punto de regreso antes de cada mensaje, la vigía sabe que el chat trabaja, y el mismo tope de gasto. */
+  async enchufarChat() {
+    // el chat se carga aparte: importa cosas del taller y no debe armar un ciclo al arrancar
+    const { configurarChat } = await import('./chat')
+    configurarChat(this, {
+      mcp: this.mcp,
+      antesDeMensaje: (id) => {
+        if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Puzel está trabajando en esta app. Espera a que termine.')
+        this.vigia.marcar(id, 'Chat', true)
+        this.puntoDeRegreso(id, 'Punto de regreso: antes de un mensaje del chat')
+      },
+      despuesDeMensaje: (id, r) => {
+        this.vigia.marcar(id, 'Chat', false)
+        if (r.archivos.length) this.puntoDeRegreso(id, `El chat cambió ${r.archivos.length === 1 ? r.archivos[0] : `${r.archivos.length} archivos`}`, 'Chat')
+      },
+      puedeGastar: (id) => {
+        const p = this.leer(id)
+        return p.costo < p.tope
+      },
+      anotarGasto: (id, usd) => {
+        const p = this.leer(id)
+        this.guardar(id, { costo: p.costo + usd })
+      },
+    })
+  }
+  /** «Código limpio»: lo último revisado y el modo, guardados fuera de la app (la IA no los puede tocar). */
+  private archivoLimpio = (id: string) => join(this.raiz, '.puzel', 'limpio', `${id}.json`)
+  limpio(id: string): { resultado: unknown; modo: string; arreglo?: string } {
+    this.leer(id)
+    try {
+      const g = JSON.parse(readFileSync(this.archivoLimpio(id), 'utf8')) as { resultado: unknown; modo: string; arreglo?: string }
+      return { resultado: g.resultado ?? null, modo: ['apagado', 'avisar', 'arreglar'].includes(g.modo) ? g.modo : 'avisar', ...(g.arreglo ? { arreglo: g.arreglo } : {}) }
+    } catch {
+      return { resultado: null, modo: 'avisar' }
+    }
+  }
+  private guardarLimpio(id: string, g: object) {
+    const f = this.archivoLimpio(id)
+    mkdirSync(dirname(f), { recursive: true })
+    writeFileSync(f, JSON.stringify(g))
+    return g
+  }
+  async limpioPedir(id: string, x: Record<string, unknown>) {
+    const L = await import('./limpio')
+    const g = this.limpio(id)
+    if (x.modo !== undefined) return this.guardarLimpio(id, { ...g, modo: L.leerModo(x.modo) })
+    this.libre(id)
+    const inv = join(this.aparte(id), 'inventario.json')
+    const revisar = () => L.revisarLimpio(this.dir(id), existsSync(inv) ? { inventario: inv } : {})
+    if (x.arreglar !== true) {
+      this.ocupados.add(id)
+      try {
+        return this.guardarLimpio(id, { ...g, resultado: await revisar(), arreglo: '' })
+      } finally {
+        this.ocupados.delete(id)
+      }
+    }
+    if (g.modo !== 'arreglar') throw new Aviso('Primero elige «Avisar y arreglar».')
+    if (this.leer(id).abierta) throw new Aviso('En una carpeta tuya no arreglo por mi cuenta: pídeselo a la IA en el chat o en la terminal, con esta lista.')
+    const p = this.leer(id)
+    const hay = detectAgents()
+    const disponibles = (['opencode', 'claude'] as const).filter((a) => hay.includes(a) && !this.ajustes().apagadas.includes(a)).flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, modelo: m.id })))
+    const r = await L.arreglarLimpio({ agente: p.agente, modelo: p.modelo }, disponibles, {
+      revisar,
+      probarReglas: async () => (p.abierta ? [] : (await comprobar(this.dir(id))).resultados.map((y) => ({ n: y.regla, estado: y.estado }))),
+      guardarVersion: (t) => this.version(id, t) ?? '',
+      volverA: (v) => void volverA(this.raiz, id, v),
+      // la otra IA trabaja con el mismo encierro y el mismo tope de gasto; después vuelve la de siempre
+      pedirA: async (ia, pedido) => {
+        const era = { agente: p.agente, modelo: p.modelo }
+        this.guardar(id, { agente: ia.agente as AgentName, modelo: ia.modelo })
+        try {
+          await this.lanzar(id, pedido, 'cambiar')
+          while (this.trabajos.has(id) || this.ocupados.has(id)) await new Promise((ok) => setTimeout(ok, 2000))
+        } finally {
+          this.guardar(id, era)
+        }
+      },
+    })
+    return this.guardarLimpio(id, { ...g, resultado: r.despues ?? r.antes, arreglo: r.texto })
+  }
+  /** Quién trabaja en cada app, para anotar en el historial quién cambió qué. */
+  readonly vigia = new Vigia((id, quien) => this.puntoDeRegreso(id, `Cambios de ${quien}`, quien))
+  private puntoDeRegreso(id: string, texto: string, quien = '') {
+    // lo que hace Puzel por su cuenta ya guarda sus versiones
+    if (this.trabajos.has(id) || this.ocupados.has(id)) return
+    try {
+      guardarVersion(this.raiz, id, texto, undefined, quien === 'Afuera' ? 'Afuera' : quien)
+    } catch {}
+  }
+  /** La terminal, el chat o Archivos avisan que alguien empieza o termina de trabajar. */
+  actividad(x: Record<string, unknown>) {
+    const quien = limpio(x.quien, 40)
+    if (!/^[\p{L}\p{N} ,.-]{2,40}$/u.test(quien)) throw new Aviso('¿Quién?')
+    let id = typeof x.id === 'string' ? x.id : ''
+    if (!id && typeof x.carpeta === 'string') {
+      const c = x.carpeta.replace(/\/+$/, '')
+      id = this.lista().find((p) => {
+        try {
+          return this.dir(p.id) === c
+        } catch {
+          return false
+        }
+      })?.id ?? ''
+    }
+    if (!id) return { otras: [] }
+    this.dir(id)
+    if (this.vigia.marcar(id, quien, x.trabajando === true)) this.puntoDeRegreso(id, `Punto de regreso: antes de que trabaje ${quien}`)
+    return { otras: this.vigia.ocupada(id, quien) }
+  }
+  deshacer(id: string, v: unknown) {
+    this.libre(id)
+    try {
+      return deshacerSolo(this.raiz, id, String(v ?? ''))
+    } catch (e) {
+      throw new Aviso(e instanceof Error ? e.message : 'No pude deshacerlo.')
+    }
+  }
   async borrar(id: string, x: Record<string, unknown>) {
     const p = this.leer(id)
     if (x.confirmo !== p.nombre) throw new Aviso('Falta tu confirmación.')
+    // una carpeta tuya: solo sale de la lista. La carpeta no se toca
+    if (p.abierta) {
+      if (this.trabajos.has(id)) this.detener(id)
+      await this.cerrar(id)
+      quitar(this.raiz, id)
+      const guarda = join(this.raiz, '.puzel')
+      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+      return this.lista()
+    }
     if (this.prueba(id)) await this.dejarPrueba(id)
     if (this.trabajos.has(id)) this.detener(id)
     if (this.ocupados.has(id)) throw new Aviso('Estoy terminando de revisarla. Espera un momento.')
@@ -980,6 +1244,9 @@ export class Taller {
     const { agente, modelo } = this.leer(id)
     // la app que se probó puede escribir en su carpeta: la configuración del agente se hace de nuevo cada vez, para que
     // no le agregue permisos ni programas propios
+    // en una carpeta tuya no se borra tu configuración, y Puzel no lanza una IA por su cuenta que la obedezca: ahí se usa
+    // la terminal o el chat, donde la ves trabajar
+    if (this.leer(id).abierta) throw new Aviso('En una carpeta tuya, pídeselo a la IA en la terminal o en el chat.')
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
     this.guardar(id, { fase: 'trabajando', error: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: 'Traduzco sus textos' } : etapa === 'conectar' ? { paso: 2, ahora: 'Conecto sus datos' } : {}) })
@@ -1142,6 +1409,8 @@ export class Taller {
       const bien = !detalles.length && !faltanReglas && !sinPruebas
       const v = this.version(id, p.aMedias || (q.base ? 'Quedó conectada, con todo lo de la original' : 'La app quedó completa'), fotos)
       rmSync(fotos, { recursive: true, force: true })
+      // se compara con la copia que la persona vio y aprobó: si ya no se parece, se le dice
+      if (q.base && v) await this.compararConCopia(id, v).catch(() => {})
       // la persona mira el antes y el después y decide
       if (!fallo && p.aMedias && q.antesDe && v && v !== q.antesDe) this.guardar(id, { porAceptar: { antes: q.antesDe, ahora: v } })
       if (!fallo && !p.cambios.length && q.costo) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
@@ -1153,6 +1422,15 @@ export class Taller {
     }
   }
 
+  private async compararConCopia(id: string, v: string) {
+    const copia = versiones(this.raiz, id).find((x) => x.texto === 'La copia de la original, sin IA' && x.foto)
+    const a = copia && fotoDe(this.raiz, id, copia.id)
+    const b = fotoDe(this.raiz, id, v)
+    if (!copia || !a || !b) return
+    const { parecido, POCO_PARECIDA } = await import('./parecido')
+    const n = await parecido(a, b)
+    this.guardar(id, { distinta: n < POCO_PARECIDA ? { parecido: n, copia: copia.id } : null })
+  }
   /** Abre la app para mirarla: con correos, pagos e IA de mentira, y sus datos guardados en .puzel/vista. */
   abrir(id: string) {
     // dos páginas pueden pedirla a la vez: se enciende una sola
@@ -1165,6 +1443,7 @@ export class Taller {
     const d = this.dir(id)
     if (this.vistas.has(id)) return this.ver(id)
     if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Todavía estoy trabajando en esa app. Espera a que termine.')
+    if (this.leer(id).abierta) return this.encenderAbierta(id, d)
     if (!existsSync(join(d, 'dist'))) throw new Aviso('Todavía no hay nada que mostrar.')
     if (this.leer(id).tipo === 'pagina') {
       const { puertoLibre } = await import('./comprobar/arnes')
@@ -1207,6 +1486,37 @@ export class Taller {
     }
     this.vistas.get(id)!.url = app.url
     return this.ver(id)
+  }
+  /** Una carpeta tuya: se enciende su servidor de prueba (Vite o Next), encerrado y sin internet, como las demás. */
+  private async encenderAbierta(id: string, d: string): Promise<ReturnType<Taller['ver']>> {
+    let pkg: { scripts?: Record<string, string>; dependencies?: Record<string, string>; devDependencies?: Record<string, string> } = {}
+    try {
+      pkg = JSON.parse(readFileSync(join(d, 'package.json'), 'utf8')) as typeof pkg
+    } catch {
+      throw new Aviso('Esta carpeta no trae una app web que yo sepa encender (falta package.json). Puedes usar la terminal.')
+    }
+    const deps = { ...pkg.dependencies, ...pkg.devDependencies }
+    const { puertoLibre } = await import('./comprobar/arnes')
+    const puerto = await puertoLibre()
+    const usa = (p: string, f: string) => deps[p] && existsSync(join(d, 'node_modules', ...f.split('/')))
+    const ver = usa('next', 'next/dist/bin/next') ? ['node', 'node_modules/next/dist/bin/next', 'dev', '-H', '127.0.0.1', '-p', String(puerto)]
+      : usa('vite', 'vite/bin/vite.js') ? ['node', 'node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(puerto), '--strictPort']
+      : null
+    if (!ver) throw new Aviso(deps.next || deps.vite ? 'Faltan sus paquetes. Escribe «npm install» en la terminal de esta app y vuelve a intentar.' : 'No sé encender esta app: no usa Vite ni Next. Puedes encenderla desde la terminal.')
+    const puente = puedeEncerrar() ? await abrirPuente(puerto, 0) : null
+    const [c, a] = puente ? comando(d, ['node', '--input-type=module', '-e', puente.programa, String(puerto), '0', ...ver], { red: false }) : comando(d, ver)
+    const h = spawn(c, a, { cwd: d, detached: true, stdio: 'ignore', env: entornoLimpio(puente ? { PUZEL_PUENTE: puente.carpeta, PORT: String(puerto) } : { PORT: String(puerto) }) })
+    h.on('close', () => puente?.cerrar())
+    const url = `http://127.0.0.1:${puerto}`
+    this.vistas.set(id, { app: null, proceso: h, serv: null, url })
+    h.on('exit', () => this.vistas.delete(id))
+    // Next arma la primera página al pedirla: puede tardar
+    for (let i = 0; i < 400 && this.vistas.has(id); i++) {
+      if (await fetch(url, { signal: AbortSignal.timeout(20_000) }).then((r) => r.status < 500, () => false)) return this.ver(id)
+      await new Promise((ok) => setTimeout(ok, 150))
+    }
+    await this.apagar(id)
+    throw new Aviso('La app no abrió. Prueba encenderla desde la terminal con «npm run dev» para ver qué dice.')
   }
   async cerrar(id: string) {
     await this.abriendo.get(id)?.catch(() => {})
@@ -1380,13 +1690,47 @@ async function cuerpo(req: IncomingMessage, tope = 50_000): Promise<Record<strin
   if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Aviso('No entendí el pedido.')
   return j
 }
+/** ¿Entró a su cuenta? Se pregunta al propio programa; las claves no se leen ni se muestran. null: no se sabe. */
+function sesionDe(a: AgentName): Promise<boolean | null> {
+  return new Promise((ok) => {
+    const [c, args] = a === 'claude' ? ['claude', ['auth', 'status', '--json']] : a === 'opencode' ? ['opencode', ['auth', 'list']] : ['codex', ['login', 'status']]
+    // desde una carpeta vacía: el programa no tiene por qué escribir en la de Puzel ni en otra
+    execFile(c, args, { timeout: 15_000, env: entornoAgente(), cwd: (mkdirSync(join(tmpdir(), 'puzel-sesion'), { recursive: true }), join(tmpdir(), 'puzel-sesion')) }, (e, t) => {
+      if (a === 'claude') {
+        try {
+          return ok((JSON.parse(t) as { loggedIn?: boolean }).loggedIn === true)
+        } catch {
+          return ok(null)
+        }
+      }
+      if (a === 'opencode') return ok(/[1-9]\d* credentials?/.test(t.replace(/\x1b\[[0-9;]*m/g, '')) ? true : /0 credentials/.test(t) ? false : null)
+      ok(e ? false : /logged in/i.test(t))
+    })
+  })
+}
+/** «Cuéntame qué quieres hacer»: qué tipo de app es y cómo se llama, sin IA. Si no queda claro, se dice. */
+export function entender(texto: unknown): { tipo: string | null; nombre: string } {
+  const t = limpio(texto, 2000)
+  const f = fold(t)
+  let tipo = tipoDe(t)
+  if (!tipo && /\b(pagina|landing|portafolio|mostrar (mi|el) negocio|presentar|sitio web|tarjeta de presentacion)\b/.test(f)) tipo = 'pagina'
+  if (!tipo && /\b(vend\w+|productos)\b/.test(f)) tipo = 'tienda'
+  if (!tipo && /\b(reserv\w+|agend\w+|pidan hora|tomar hora|turnos?)\b/.test(f)) tipo = 'reservas'
+  if (!tipo && /\b(ensen\w+|clases?|alumn\w+)\b/.test(f)) tipo = 'aprendizaje'
+  const nombre = (/[«"“]([^»"”]{2,60})[»"”]/.exec(t)?.[1] ?? /\b(?:se llam[ae]|llamad[ao]|nombre(?: es)?:?)\s+([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ'&-]*(?:\s+(?:de(?:l)?|la|las|los|y|[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ'&-]*)){0,4})/.exec(t)?.[1] ?? '').trim().replace(/\s+(de|del|la|las|los|y)$/i, '')
+  return { tipo: tipo && Object.hasOwn(QUE_HACER, tipo) ? tipo : null, nombre }
+}
 /** Sirve el taller en 127.0.0.1. Solo responde a quien trae la llave (el Studio la recibe al lanzarlo). */
 export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64url')): Promise<{ url: string; llave: string; server: Server }> {
+  void t.enchufarChat()
+  // se pregunta de antemano si entraste a cada IA, para que Conectar ya lo sepa
+  setTimeout(() => void t.servicios().catch(() => {}), 3000)
   const server = createServer((req, res) => {
     const json = (s: number, x: unknown) => res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
     if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: 'Falta la llave.' })
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
-    const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+))?$/.exec(ruta)
+    if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void import('./chat').then(({ rutasChat }) => rutasChat(t, req, res, ruta)).then((hecho) => hecho || json(404, { error: 'No existe.' }), () => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
+    const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+(?:-[a-z]+)?))?$/.exec(ruta)
     void (async () => {
       const GET = req.method === 'GET'
       if (GET && ruta === '/opciones') return json(200, t.opciones())
@@ -1405,10 +1749,13 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         if (f === 'pendiente') return json(202, { pendiente: true })
         return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'No hay foto de esta app.' })
       }
+      if (req.method === 'POST' && ruta === '/actividad') return json(200, t.actividad(await cuerpo(req)))
+      if (req.method === 'POST' && ruta === '/abrir-carpeta') return json(200, t.abrirCarpeta(await cuerpo(req)))
+      if (req.method === 'POST' && ruta === '/entender') return json(200, entender((await cuerpo(req)).texto))
       if (GET && ruta === '/computador') return json(200, { partes: await t.computador() })
       if (ruta === '/ajustes') return json(200, t.ajustes(GET ? undefined : await cuerpo(req)))
       if (GET && ruta === '/conectar') return json(200, await t.servicios())
-      const leen: Record<string, (id: string) => unknown> = { falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id), archivo: (id) => t.archivo(id, q.get('ruta') ?? '') }
+      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }) }
       if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
       const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)
       if (GET && foto) {
@@ -1431,6 +1778,8 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           aceptar: () => t.aceptar(id),
           copia: async () => t.copiar(id, await cuerpo(req)),
           volver: async () => t.volver(id, (await cuerpo(req)).version),
+          deshacer: async () => t.deshacer(id, (await cuerpo(req)).version),
+          limpio: async () => t.limpioPedir(id, await cuerpo(req)),
           revisar: () => t.revisar(id),
           escribir: async () => t.escribirArchivo(id, await cuerpo(req, 900_000)),
           recoger: async () => t.recoger(id, await cuerpo(req)),
@@ -1442,6 +1791,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           abrir: () => t.abrir(id),
           cerrar: async () => (await t.cerrar(id), t.ver(id)),
         }
+        if (['cambiar', 'continuar', 'revisar', 'aceptar', 'recoger', 'refrescar', 'letra', 'probar', 'usarprueba', 'dejarprueba', 'copia'].includes(m[2]) && t.esAbierta(id)) throw new Aviso('Esto es para las apps que hace Puzel. En una carpeta tuya, usa Archivos, la terminal o la IA.')
         if (Object.hasOwn(hacer, m[2])) return json(200, await hacer[m[2]]!())
       }
       json(404, { error: 'No existe.' })

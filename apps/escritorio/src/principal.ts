@@ -4,8 +4,9 @@ import { mkdirSync } from 'node:fs'
 import { isIP } from 'node:net'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { app, BrowserWindow, clipboard, ipcMain, Menu, MessageChannelMain, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
+import { deWsl, enWsl } from './rutas'
 import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
 import { distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar } from './inicio'
 import { Encendido, leerDonde, type Motor } from './motor'
@@ -173,6 +174,15 @@ ipcMain.handle('actualizar', async (e, que) => {
   return null
 })
 ipcMain.handle('pegar', (e) => (esPuzel(e) ? clipboard.readText() : ''))
+// «Abrir una carpeta»: el selector de Windows; la página recibe la ruta como la ve Linux
+ipcMain.handle('elegir-carpeta', async (e): Promise<string | null> => {
+  if (!esPuzel(e)) return null
+  const v = BrowserWindow.fromWebContents(e.sender)
+  const r = await (v ? dialog.showOpenDialog(v, { title: 'Abrir una carpeta', properties: ['openDirectory'] }) : dialog.showOpenDialog({ title: 'Abrir una carpeta', properties: ['openDirectory'] }))
+  const p = r.canceled ? null : r.filePaths[0]
+  if (!p) return null
+  return deWsl(p) ?? (/^[A-Za-z]:[\\/]/.test(p) ? enWsl(p) : null)
+})
 ipcMain.on('enlace', (e, u) => esPuzel(e) && enlace(u))
 
 /** Lo que puede hacer la página de Puzel: nada de programas de afuera, salvo mostrarlos en un marco aparte. */

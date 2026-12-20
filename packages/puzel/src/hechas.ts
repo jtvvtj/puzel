@@ -5,15 +5,23 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { AppFinder, PERMISSIVE, wantedCategories, type AppRow } from './base'
 import { fold } from './lexicon'
-import { APPS_INDEX_PATH } from './paths'
+import { APPS_INDEX_PATH, BASES_PATH } from './paths'
 import { abrirSalida } from './salida-red'
 
 const CACHE = join(homedir(), '.cache', 'puzel', 'fotos')
 type Fila = AppRow & { h?: string | null }
 let filas: Fila[] | undefined
 let buscador: AppFinder | undefined
-/** Solo las que de verdad se pueden usar: web, con React (Next.js) y permiso libre. */
-const sirve = (a: Fila) => !!a.l && PERMISSIVE.test(a.l) && a.k !== 'example' && a.s.includes('nextjs') && (!a.p.length || a.p.includes('web')) && a.sc >= 35
+export interface Base { forma: 'next-app' | 'next-pages' | 'vite-react'; carpeta: string; comparte?: boolean }
+/** Las formas que Puzel ya sabe copiar. Una entra aquí cuando 8 de 10 apps reales se copian, arman y se ven bien. */
+const SABE = (b: Base) => b.forma === 'next-app' && !b.comparte
+/** Solo las que se miraron por dentro (packages/catalog/src/bases.ts) y Puzel sabe copiar: la etiqueta del catálogo no basta. */
+let bases: Record<string, Base> | undefined
+export const baseDe = (repo: string): Base | null => (bases ??= existsSync(BASES_PATH) ? (JSON.parse(readFileSync(BASES_PATH, 'utf8')) as Record<string, Base>) : {})[repo] ?? null
+const sirve = (a: Fila) => {
+  const b = baseDe(a.r)
+  return !!b && SABE(b) && !!a.l && PERMISSIVE.test(a.l)
+}
 function cargar() {
   if (!filas) {
     const x = JSON.parse(readFileSync(APPS_INDEX_PATH, 'utf8')) as { rows: Fila[] }

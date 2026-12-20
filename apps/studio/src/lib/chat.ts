@@ -1,0 +1,125 @@
+/** Habla con el chat de la IA (packages/puzel/src/chat.ts): conversaciones por app y sus novedades en vivo. */
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { pedir, textoDe } from '@/lib/taller'
+
+export type Permisos = 'preguntar' | 'cambios' | 'todo'
+type Base = { n: number; turno: number }
+export type EventoChat = Base &
+  (
+    | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string }[] }
+    | { tipo: 'texto'; id: string; texto: string }
+    | { tipo: 'paso'; id: string; frase: string; detalle?: string; estado: 'andando' | 'listo' | 'fallo' }
+    | { tipo: 'cambio'; id: string; archivo: string; diff: string; mas: number; menos: number; nuevo: boolean; deshacible: boolean; deshecho?: boolean }
+    | { tipo: 'permiso'; id: string; frase: string; detalle: string; respuesta?: 'si' | 'no' }
+    | { tipo: 'fin'; archivos: string[]; costo: number; segundos: number; detenido?: boolean }
+    | { tipo: 'error'; texto: string }
+  )
+export interface ConversacionChat {
+  id: string
+  titulo: string
+  agente: string
+  modelo: string
+  permisos: Permisos
+  sesion: string
+  costo: number
+  turno: number
+  eventos: EventoChat[]
+  trabajando: boolean
+}
+export interface Programa { agente: string; programa: string; modelo: string; titulo: string; cobro: 'gratis' | 'plan' | 'cuenta' | 'uso'; queEs: string }
+export interface ListaChat {
+  conversaciones: { id: string; titulo: string; cambiado: string; agente: string; modelo: string; costo: number }[]
+  programas: Programa[]
+  trabajando: string | null
+}
+export type AdjuntoChat =
+  | { tipo: 'archivo'; ruta: string }
+  | { tipo: 'renglones'; ruta: string; desde: number; hasta: number; texto: string }
+  | { tipo: 'imagen'; nombre: string; mime: string; datos: string }
+
+/** Junta una novedad con lo que ya se tiene: el texto se suma; pasos, cambios y permisos se reemplazan. */
+export function juntar(evs: EventoChat[], e: EventoChat): EventoChat[] {
+  const i = 'id' in e ? evs.findLastIndex((x) => x.tipo === e.tipo && x.turno === e.turno && 'id' in x && x.id === e.id) : -1
+  if (i < 0) return [...evs, e]
+  const r = evs.slice()
+  r[i] = e.tipo === 'texto' ? { ...e, texto: (evs[i] as Extract<EventoChat, { tipo: 'texto' }>).texto + e.texto } : { ...evs[i], ...e }
+  return r as EventoChat[]
+}
+
+/** La conversación en vivo. Si se corta la conexión, se vuelve a pedir entera. */
+export function useConversacion(app: string, conv: string | null) {
+  const [c, setC] = useState<ConversacionChat | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    setC(null)
+    setError('')
+    if (!conv) return
+    const corta = new AbortController()
+    let vivo = true
+    const conectar = async () => {
+      while (vivo) {
+        try {
+          const r = await fetch(`/__tgh/taller/apps/${app}/chat/${conv}/eventos`, { headers: { 'x-tgh-action': 'taller' }, signal: corta.signal })
+          if (!r.ok || !r.body) {
+            const j = await r.json().catch(() => null)
+            throw new Error(j?.error ?? 'No pude abrir la conversación.')
+          }
+          setError('')
+          const lector = r.body.pipeThrough(new TextDecoderStream()).getReader()
+          let resto = ''
+          for (;;) {
+            const { value, done } = await lector.read()
+            if (done) break
+            resto += value
+            const ls = resto.split('\n')
+            resto = ls.pop() ?? ''
+            for (const l of ls) {
+              if (!l.trim()) continue
+              const e = JSON.parse(l)
+              if (e.tipo === 'latido') continue
+              if (e.tipo === 'todo') setC(e.conversacion)
+              else
+                setC((x) => {
+                  if (!x) return x
+                  const trabajando = e.tipo === 'usuario' ? true : e.tipo === 'fin' ? false : x.trabajando
+                  return { ...x, trabajando, costo: e.tipo === 'fin' ? x.costo + e.costo : x.costo, eventos: juntar(x.eventos, e) }
+                })
+            }
+          }
+        } catch (e) {
+          if (!vivo) return
+          setError(textoDe(e))
+        }
+        await new Promise((ok) => setTimeout(ok, 1500))
+      }
+    }
+    void conectar()
+    return () => {
+      vivo = false
+      corta.abort()
+    }
+  }, [app, conv])
+  return { c, error }
+}
+
+/** Las conversaciones de la app y qué IA hay. */
+export function useListaChat(app: string) {
+  const [l, setL] = useState<ListaChat | null>(null)
+  const [error, setError] = useState('')
+  const pedido = useRef(0)
+  const cargar = useCallback(() => {
+    const n = ++pedido.current
+    pedir<ListaChat>(`/apps/${app}/chat`).then((x) => n === pedido.current && (setL(x), setError('')), (e) => n === pedido.current && setError(textoDe(e)))
+  }, [app])
+  useEffect(cargar, [cargar])
+  return { l, error, cargar }
+}
+
+export const chat = {
+  nueva: (app: string, x: { agente: string; modelo: string; permisos: Permisos }) => pedir<ConversacionChat>(`/apps/${app}/chat/nueva`, x),
+  enviar: (app: string, conv: string, x: { texto: string; adjuntos: AdjuntoChat[]; agente?: string; modelo?: string; permisos?: Permisos }) => pedir<{ ok: true }>(`/apps/${app}/chat/${conv}/enviar`, x),
+  detener: (app: string, conv: string) => pedir(`/apps/${app}/chat/${conv}/detener`, {}),
+  permiso: (app: string, conv: string, permiso: string, si: boolean) => pedir(`/apps/${app}/chat/${conv}/permiso`, { permiso, si }),
+  deshacer: (app: string, conv: string, cambio: string) => pedir<{ ok: true; archivo: string }>(`/apps/${app}/chat/${conv}/deshacer`, { cambio }),
+  borrar: (app: string, conv: string) => pedir<ListaChat>(`/apps/${app}/chat/${conv}/borrar`, {}),
+}

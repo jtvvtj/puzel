@@ -1,7 +1,9 @@
 /** Las páginas que solo tienen sentido en el programa, y las nuevas: la mesa de trabajo, bienvenida, tus apps, archivos, versiones y ajustes. */
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowUpRight, ChevronDown, Download, FolderOpen, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
+import { ArrowUpRight, Download, FolderOpen, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
+import { AbrirCarpeta } from '@/components/AbrirCarpeta'
+import { Historial } from './Historial'
 import { BorrarApp } from '@/components/BorrarApp'
 import { Logo } from '@/components/Puzle'
 import { Cabeza, Caja, Dicho, Espera, Etiqueta, Foto, Hoja, Lista, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
@@ -11,14 +13,12 @@ import { andando, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resu
 import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
 import { SIMPLE } from '@/routes/puzel/paginas'
 import { useAjustes, type AjustesT } from './ajustes'
-import { Codigo } from './Codigo'
+import { Archivos } from './Archivos'
 import { hayEscritorio, useEstados } from './conexion'
 import { escribeComando } from './comando'
 import type { Parte } from './Marco'
 import { Simbolo } from './Terminal'
 import { useVentanas } from './ventanas'
-
-export interface Archivo { ruta: string; nombre: string; grupo: string; nuevo: boolean }
 
 // ---------------------------------------------------------------- la mesa: tu código y tu app, con la terminal encima
 export function MesaPage() {
@@ -30,31 +30,8 @@ export function MesaPage() {
   return app.hecha ? <Mesa key={app.id} app={app} /> : <MiAppPage />
 }
 function Mesa({ app }: { app: Resumen }) {
-  const { datos, error } = useDatos<{ archivos: Archivo[] }>(`/apps/${app.id}/archivos`)
-  const [abiertos, setAbiertos] = useState<string[]>([])
-  const [activo, setActivo] = useState<string | null>(null)
-  useEffect(() => {
-    if (!datos || abiertos.length) return
-    // parte por lo último que cambió; si no hay, por la portada
-    const de = [...datos.archivos.filter((a) => a.nuevo && a.grupo !== 'Configuración').slice(0, 2), ...datos.archivos.filter((a) => a.grupo === 'Páginas')].slice(0, 2)
-    setAbiertos([...new Set(de.map((a) => a.ruta))])
-    setActivo(de[0]?.ruta ?? null)
-  }, [datos, abiertos.length])
-  const de = (r: string) => datos?.archivos.find((a) => a.ruta === r)?.nombre ?? r.split('/').pop()!
-  return (
-    <div className="flex h-full min-h-0">
-      <section aria-label="Código" className="flex min-w-0 flex-1 flex-col max-md:hidden">
-        <div role="tablist" aria-label="Archivos abiertos" className="flex h-12 shrink-0 items-stretch overflow-x-auto border-b bg-fondo px-2">
-          {abiertos.map((r) => (
-            <button key={r} type="button" role="tab" aria-selected={r === activo} title={r} onClick={() => setActivo(r)} className={cn('cursor-pointer border-b-2 px-4 font-medium whitespace-nowrap', r === activo ? 'border-ring text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground')}>{de(r)}</button>
-          ))}
-          <Link to="/archivos" className="ml-auto self-center px-3 text-sm text-enlace hover:underline">Ver todos</Link>
-        </div>
-        {error ? <div className="p-5"><Dicho>{error}</Dicho></div> : activo ? <Codigo ruta={activo} nombre={de(activo)} /> : <Espera />}
-      </section>
-      <AppAlLado app={app} />
-    </div>
-  )
+  // el mismo editor de «Archivos», con las carpetas escondidas, y la app funcionando al lado
+  return <Archivos a={app} compacto lado={<AppAlLado app={app} />} />
 }
 /** Tu app funcionando, con pagos y correos de prueba. */
 export function AppAlLado({ app, className }: { app: Resumen; className?: string }) {
@@ -123,6 +100,7 @@ export function BienvenidaPage() {
   const O = [
     { i: <Plus />, t: 'Crear una app', d: 'Cuéntame qué necesitas y la hago', a: <Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}>Empezar</Link> },
     { i: <Download />, t: 'Empezar con una app ya hecha', d: 'Gratis, hechas por otras personas', a: <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir</Link> },
+    { i: <FolderOpen />, t: 'Abrir una app tuya', d: 'Una carpeta de tu computador, tal como está', a: <AbrirCarpeta variant="ghost" /> },
     { i: <Package />, t: 'Buscar una pieza', d: 'Botones, menús, portadas y más', a: <Link to="/book" search={{}} className={btn({ size: 'md' })}>Mirar</Link> },
   ]
   return (
@@ -180,14 +158,14 @@ export function TusAppsPage() {
           <li key={a.id} className={cn('overflow-hidden rounded-[13px] border bg-card', a.id === app?.id && 'border-ring')}>
             <Portada a={a} className="!h-[196px] border-0 border-b text-sm" />
             <div className="flex flex-wrap items-center gap-3 p-4">
-              <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{andando(a.fase) ? `${a.ahora}…` : ESTADO[a.fase]}{a.reglas ? ` · ${a.reglas.cumple} de ${a.reglas.total} pruebas` : ''}</span></span>
+              <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{a.abierta ? 'Carpeta tuya' : andando(a.fase) ? `${a.ahora}…` : ESTADO[a.fase]}{a.reglas ? ` · ${a.reglas.cumple} de ${a.reglas.total} pruebas` : ''}</span></span>
               {a.id === app?.id ? <Etiqueta azul>La de ahora</Etiqueta> : <Button size="md" onClick={() => (elegir(a.id), void ir({ to: '/' }))}>Trabajar en esta</Button>}
               <BorrarApp a={a} chico />
             </div>
           </li>
         ))}
         <li className="grid min-h-[262px] place-items-center rounded-[13px] border border-dashed border-input">
-          <div className="flex flex-col items-center gap-3"><Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}><Plus /> Crear una app</Link><Link to="/hechas" search={{}} className={btn({ variant: 'ghost', size: 'md' })}>Empezar con una ya hecha</Link></div>
+          <div className="flex flex-col items-center gap-3"><Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}><Plus /> Crear una app</Link><Link to="/hechas" search={{}} className={btn({ variant: 'ghost', size: 'md' })}>Empezar con una ya hecha</Link><AbrirCarpeta /></div>
         </li>
       </ul>
     </Hoja>
@@ -258,42 +236,9 @@ function ConApp({ children, para }: { children: (a: Resumen) => ReactNode; para:
 
 // ---------------------------------------------------------------- archivos
 export const ArchivosPage = () => <ConApp para="Aquí verás cómo está hecha por dentro.">{(a) => <Archivos key={a.id} a={a} />}</ConApp>
-function Archivos({ a }: { a: Resumen }) {
-  const { datos, error } = useDatos<{ archivos: Archivo[] }>(`/apps/${a.id}/archivos`)
-  const [ruta, setRuta] = useState<string | null>(null)
-  const [q, setQ] = useState('')
-  const lista = useMemo(() => {
-    const n = q.trim().toLowerCase()
-    const g = new Map<string, Archivo[]>()
-    for (const x of datos?.archivos ?? []) if (!n || `${x.nombre} ${x.ruta}`.toLowerCase().includes(n)) g.set(x.grupo, [...(g.get(x.grupo) ?? []), x])
-    return [...g]
-  }, [datos, q])
-  if (error) return <Hoja titulo="Archivos"><Dicho>{error}</Dicho></Hoja>
-  if (!datos) return <Espera>Mirando los archivos…</Espera>
-  const el = datos.archivos.find((x) => x.ruta === ruta) ?? datos.archivos.find((x) => x.nuevo && x.grupo !== 'Configuración') ?? datos.archivos[0]
-  return (
-    <div className="flex h-full min-h-0">
-      <aside aria-label="Archivos de la app" className="flex w-[260px] shrink-0 flex-col border-r bg-fondo">
-        <div className="border-b p-3"><input type="search" aria-label="Buscar un archivo" placeholder="Buscar un archivo" value={q} onChange={(e) => setQ(e.target.value)} className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-2">
-          {lista.map(([g, xs]) => (
-            <details key={g} open={!!q || g === 'Páginas' || xs.some((x) => x.nuevo || x.ruta === el?.ruta)} className="group/g">
-              <summary className="flex h-8 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><FolderOpen className="size-4" aria-hidden />{g}<ChevronDown className="ml-auto size-3.5 -rotate-90 transition-transform group-open/g:rotate-0" aria-hidden /></summary>
-              {xs.map((x) => (
-                <button key={x.ruta} type="button" title={x.ruta} aria-current={x.ruta === el?.ruta ? 'true' : undefined} onClick={() => setRuta(x.ruta)} className={cn('flex h-8 w-full cursor-pointer items-center gap-2 rounded-md pr-2 pl-8 text-left', x.ruta === el?.ruta ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground')}><span className="min-w-0 flex-1 truncate">{x.nombre}</span>{x.nuevo && <span className="text-[13px] text-enlace">nuevo</span>}</button>
-              ))}
-            </details>
-          ))}
-          {!lista.length && <p className="p-3 text-sm text-muted-foreground">Ningún archivo se llama así.</p>}
-        </div>
-      </aside>
-      {el ? <Codigo key={el.ruta} ruta={el.ruta} nombre={el.nombre} /> : <Espera>Esta app no tiene archivos para mostrar.</Espera>}
-    </div>
-  )
-}
 
 // ---------------------------------------------------------------- versiones
-export const VersionesPage = () => <ConApp para="Aquí quedará una copia de cada cambio, para volver cuando quieras.">{(a) => <MisVersiones key={a.id} id={a.id} />}</ConApp>
+export const VersionesPage = () => <ConApp para="Aquí aparecerá quién cambió qué en tu app, para volver cuando quieras.">{(a) => <Historial key={a.id} id={a.id} />}</ConApp>
 function MisVersiones({ id }: { id: string }) {
   const d = useDatos<AppT>(`/apps/${id}`)
   const [volviendo, setVolviendo] = useState(false)

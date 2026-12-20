@@ -38,3 +38,10 @@ export function redirect(a: string, _tipo?: string): never { throw new Redirige(
 export const permanentRedirect = redirect
 export const RedirectType = { push: "push", replace: "replace" } as const
 export type ReadonlyURLSearchParams = URLSearchParams
+
+export const unstable_rethrow = (e: unknown) => { if (e instanceof NoEncontrado || e instanceof Redirige) throw e }
+export const forbidden = (): never => { throw new NoEncontrado("prohibido") }
+export const unauthorized = (): never => { throw new NoEncontrado("sin permiso") }
+/** En el navegador no hay HTML que insertar desde el servidor (lo usan librerías de estilos con Next). */
+export const useServerInsertedHTML = (_f: () => unknown) => {}
+export const ServerInsertedHTMLContext = null

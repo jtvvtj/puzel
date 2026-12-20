@@ -1,59 +1,125 @@
-/** «Archivos»: mirar y cambiar a mano el código de una app. Solo texto de la propia app; nunca claves, datos ni lo de afuera. */
+/** «Archivos»: mirar y cambiar el código de una app, carpeta por carpeta. Solo lo de la propia app; nunca claves, datos ni lo de afuera. */
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
 import { safeTarget } from './add'
 
-export interface Archivo { ruta: string; nombre: string; grupo: string; nuevo: boolean }
-const NO = /(^|\/)(node_modules|dist|datos|\.git|\.puzel|\.opencode|\.claude|package-lock\.json|bun\.lock|pnpm-lock\.yaml)(\/|$)|(^|\/)\.env(?!\.(ejemplo|example)$)|\.(db|sqlite3?|pem|key)(-\w+)?$/
-const TEXTO = /\.(tsx?|jsx?|mjs|cjs|css|html|json|md|mdx|ya?ml|txt|svg|sql|sh|toml)$|(^|\/)(Dockerfile|\.gitignore|\.dockerignore|\.env\.ejemplo)$/
 const TOPE = 400_000
-/** En qué cajón va cada archivo, con nombres que entiende cualquiera. */
-const GRUPO: [RegExp, string][] = [[/^servidor\/base\/|^src\/(base|puente)\//, 'Lo que pone Puzel'], [/^servidor\//, 'Datos y cuentas'], [/^src\/(paginas|pages|routes)\/|^src\/page\.tsx$|^src\/app\/.*page\.\w+$/, 'Páginas'], [/\.css$/, 'Colores y estilo'], [/^src\//, 'Partes'], [/^public\//, 'Fotos y archivos']]
-const ORDEN = ['Páginas', 'Partes', 'Colores y estilo', 'Datos y cuentas', 'Fotos y archivos', 'Lo que pone Puzel', 'Configuración']
+const huella = (t: string | Buffer) => createHash('sha256').update(t).digest('hex').slice(0, 24)
 
-/** «src/app/(user)/orders/[id]/page.tsx» dice más por su dirección que por su nombre: «orders › una». */
-function nombrePagina(r: string): string {
-  if (r === 'src/page.tsx') return 'La portada'
-  const s = r.replace(/^src\/(app|paginas|pages|routes)\//, '').replace(/(^|\/)(page|index)\.\w+$/, '').replace(/\.\w+$/, '').split('/').filter((x) => x && !/^[(@_]/.test(x))
-  return s.map((x) => (/^\[/.test(x) ? 'una' : x.replace(/[-_]/g, ' '))).join(' › ') || 'La portada'
+// ---------------------------------------------------------------- el explorador: carpetas reales, una por una
+/** Nunca se muestran ni se abren: claves, datos de la gente y lo que es solo de Puzel o de la IA. */
+const ESCONDIDO = /(^|\/)(\.puzel|\.opencode|\.claude|\.git-credentials|\.netrc|\.npmrc)(\/|$)|^\.git\/config$|^datos(\/|$)|(^|\/)\.env(?!\.(ejemplo|example)$)[^/]*$|\.(db|sqlite3?|pem|key|p12|pfx)(-\w+)?$/i
+/** Se ven cerradas y se abren a pedido, pero son solo para mirar: las arma un programa, no la persona. */
+const PESADA = /(^|\/)(node_modules|\.git|dist|\.next|\.turbo|\.vite)(\/|$)/
+const IMAGEN: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', ico: 'image/x-icon', avif: 'image/avif' }
+const TOPE_IMAGEN = 2_000_000
+const PORTADAS = ['src/app/page.tsx', 'app/page.tsx', 'src/page.tsx', 'src/pages/index.tsx', 'pages/index.tsx', 'src/routes/index.tsx', 'src/App.tsx', 'src/App.jsx', 'src/App.vue', 'src/main.tsx', 'index.html']
+
+export interface Entrada { nombre: string; ruta: string; carpeta: boolean; soloLectura: boolean }
+export interface Leido { texto: string; huella: string; soloLectura: boolean; binario?: boolean; imagen?: string }
+
+/** La ruta de verdad dentro de la app (sin «..», enlaces ni mayúsculas que engañen), o un error. */
+function adentro(dir: string, ruta: string): { f: string; r: string } {
+  if (ruta.length > 400 || ruta.includes('\0')) throw new Error('Ese archivo no se puede abrir aquí.')
+  const raiz = realpathSync(dir)
+  const f = ruta ? safeTarget(dir, ruta) : raiz
+  const r = relative(raiz, f).split(sep).join('/')
+  if (ESCONDIDO.test(r)) throw new Error('Ese archivo no se puede abrir aquí.')
+  return { f, r }
 }
-export function arbol(dir: string, nuevos: Set<string>): Archivo[] {
-  const out: Archivo[] = []
-  const ver = (rel: string) => {
-    for (const e of readdirSync(join(dir, rel), { withFileTypes: true })) {
-      const r = rel ? `${rel}/${e.name}` : e.name
-      if (out.length >= 3000 || NO.test(r) || e.isSymbolicLink()) continue
-      if (e.isDirectory()) ver(r)
-      else if (TEXTO.test(r)) {
-        const grupo = GRUPO.find(([re]) => re.test(r))?.[1] ?? 'Configuración'
-        const n = r.split('/').pop()!
-        out.push({ ruta: r, nombre: grupo === 'Páginas' ? nombrePagina(r) : n, grupo, nuevo: nuevos.has(r) })
-      }
+const orden = (a: Entrada, b: Entrada) => Number(b.carpeta) - Number(a.carpeta) || a.nombre.localeCompare(b.nombre, 'es', { numeric: true, sensitivity: 'base' })
+
+/** Lo que hay en una carpeta de la app («» es la de arriba). Sin enlaces ni lo escondido. */
+export function listar(dir: string, carpeta: string): { entradas: Entrada[]; mas: number } {
+  const { f, r } = adentro(dir, carpeta)
+  if (!existsSync(f) || !lstatSync(f).isDirectory()) throw new Error('Esa carpeta ya no está.')
+  const entradas: Entrada[] = []
+  let mas = 0
+  for (const e of readdirSync(f, { withFileTypes: true })) {
+    const ruta = r ? `${r}/${e.name}` : e.name
+    if (e.isSymbolicLink() || ESCONDIDO.test(ruta) || !(e.isDirectory() || e.isFile())) continue
+    if (entradas.length >= 2000) mas++
+    else entradas.push({ nombre: e.name, ruta, carpeta: e.isDirectory(), soloLectura: PESADA.test(ruta) })
+  }
+  return { entradas: entradas.sort(orden), mas }
+}
+
+/** Busca por nombre en toda la app, sin entrar a lo que arma un programa. */
+export function buscar(dir: string, q: string, max = 200): Entrada[] {
+  const n = q.trim().toLowerCase().slice(0, 100)
+  if (!n) return []
+  const raiz = realpathSync(dir)
+  const out: Entrada[] = []
+  const pila = ['']
+  let vistos = 0
+  while (pila.length && out.length < max && vistos < 60_000) {
+    const rel = pila.pop()!
+    for (const e of readdirSync(rel ? join(raiz, rel) : raiz, { withFileTypes: true })) {
+      vistos++
+      const ruta = rel ? `${rel}/${e.name}` : e.name
+      if (e.isSymbolicLink() || ESCONDIDO.test(ruta) || PESADA.test(ruta)) continue
+      if (e.isDirectory()) pila.push(ruta)
+      if ((n.includes('/') ? ruta : e.name).toLowerCase().includes(n) && (e.isFile() || e.isDirectory())) out.push({ nombre: e.name, ruta, carpeta: e.isDirectory(), soloLectura: false })
+      if (out.length >= max) break
     }
   }
-  ver('')
-  // en una app que parte de otra, src/page.tsx solo reparte las direcciones: la portada es la de adentro
-  const reparte = out.find((a) => a.ruta === 'src/page.tsx')
-  if (reparte && out.filter((a) => a.nombre === 'La portada').length > 1) Object.assign(reparte, { nombre: 'Todas las direcciones', grupo: 'Configuración' })
-  return out.sort((a, b) => ORDEN.indexOf(a.grupo) - ORDEN.indexOf(b.grupo) || Number(b.nombre === 'La portada') - Number(a.nombre === 'La portada') || a.nombre.localeCompare(b.nombre, 'es'))
+  const empieza = (x: Entrada) => Number(!x.nombre.toLowerCase().startsWith(n))
+  return out.sort((a, b) => Number(a.carpeta) - Number(b.carpeta) || empieza(a) - empieza(b) || a.ruta.split('/').length - b.ruta.split('/').length || a.ruta.localeCompare(b.ruta, 'es'))
 }
-const huella = (t: string) => createHash('sha256').update(t).digest('hex').slice(0, 24)
-function donde(dir: string, ruta: string): string {
-  if (!ruta || ruta.length > 400 || NO.test(ruta) || !TEXTO.test(ruta)) throw new Error('Ese archivo no se puede abrir aquí.')
-  const f = safeTarget(dir, ruta)
-  if (!existsSync(f) || !statSync(f).isFile()) throw new Error('Ese archivo ya no está.')
-  if (statSync(f).size > TOPE) throw new Error('Ese archivo es demasiado grande para verlo aquí.')
-  return f
+
+/** El archivo que se abre primero: la página de inicio, si la app tiene una. */
+export function portada(dir: string): string | null {
+  for (const r of PORTADAS) {
+    try {
+      const { f } = adentro(dir, r)
+      if (existsSync(f) && lstatSync(f).isFile()) return r
+    } catch {
+      // un enlace o algo raro: se sigue con la siguiente
+    }
+  }
+  return null
 }
-export function leer(dir: string, ruta: string): { texto: string; huella: string } {
-  const texto = readFileSync(donde(dir, ruta), 'utf8')
-  return { texto, huella: huella(texto) }
+
+function donde(dir: string, ruta: string): { f: string; r: string; tam: number } {
+  if (!ruta) throw new Error('Ese archivo no se puede abrir aquí.')
+  const { f, r } = adentro(dir, ruta)
+  if (!existsSync(f) || !lstatSync(f).isFile()) throw new Error('Ese archivo ya no está.')
+  const tam = statSync(f).size
+  if (tam > (IMAGEN[ext(r)] ? TOPE_IMAGEN : TOPE)) throw new Error('Ese archivo es demasiado grande para verlo aquí.')
+  return { f, r, tam }
 }
-/** Si alguien (la IA, por ejemplo) lo cambió mientras estaba abierto, no se pisa. */
-export function escribir(dir: string, ruta: string, texto: string, eraHuella: string) {
-  const f = donde(dir, ruta)
+const ext = (r: string) => r.split('/').pop()!.split('.').slice(1).pop()?.toLowerCase() ?? ''
+/** Si tiene ceros o no es texto de verdad, es un archivo de programa (una foto, una fuente…). */
+function comoTexto(b: Buffer): string | null {
+  if (b.subarray(0, 8000).includes(0)) return null
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(b)
+  } catch {
+    return null
+  }
+}
+export function leer(dir: string, ruta: string): Leido {
+  const { f, r } = donde(dir, ruta)
+  const b = readFileSync(f)
+  const soloLectura = PESADA.test(r)
+  const tipo = IMAGEN[ext(r)]
+  if (tipo) return { texto: '', huella: huella(b), soloLectura: true, binario: true, imagen: `data:${tipo};base64,${b.toString('base64')}` }
+  const texto = comoTexto(b)
+  if (texto === null) return { texto: '', huella: huella(b), soloLectura: true, binario: true }
+  return { texto, huella: huella(b), soloLectura }
+}
+/** Solo la huella: para saber, cada tanto, si alguien lo cambió. */
+export const huellaDe = (dir: string, ruta: string) => huella(readFileSync(donde(dir, ruta).f))
+
+/** Si alguien (la IA, por ejemplo) lo cambió mientras estaba abierto, no se pisa. Devuelve la huella nueva. */
+export function escribir(dir: string, ruta: string, texto: string, eraHuella: string): string {
+  const { f, r } = donde(dir, ruta)
+  if (PESADA.test(r)) throw new Error('Este archivo es solo para mirar: lo arma un programa.')
   if (texto.length > TOPE) throw new Error('El texto es demasiado largo.')
-  if (huella(readFileSync(f, 'utf8')) !== eraHuella) throw new Error('Este archivo cambió mientras lo tenías abierto. Ábrelo de nuevo para no perder lo otro.')
+  const b = readFileSync(f)
+  if (comoTexto(b) === null) throw new Error('Este archivo no se puede cambiar aquí.')
+  if (huella(b) !== eraHuella) throw new Error('Este archivo cambió mientras lo tenías abierto. Ábrelo de nuevo para no perder lo otro.')
   writeFileSync(f, texto)
+  return huella(texto)
 }

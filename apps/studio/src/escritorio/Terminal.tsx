@@ -1,10 +1,11 @@
 /** La terminal de Puzel: una ventana que flota, con pestañas. Se arrastra, cambia de tamaño, se esconde y se puede sacar. */
+import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { useEstados, pe, conectar } from './conexion'
 import type { EstadoT, Que } from './protocolo'
 import { esTecla, useAjustes } from './ajustes'
-import { dentro, MIN, useVentanas, vistas, type Caja, type VentanaT } from './ventanas'
+import { dentro, LADOS, MIN, type Lado, useVentanas, vistas, type Caja, type VentanaT } from './ventanas'
 import { preparar } from './vista'
 
 const I = ({ d, s = 16 }: { d: string; s?: number }) => (
@@ -12,7 +13,7 @@ const I = ({ d, s = 16 }: { d: string; s?: number }) => (
     <path d={d} />
   </svg>
 )
-const D = { x: 'M5.5 5.5l9 9M14.500 5.500l-9 9', mas: 'M10 4.500v11M4.500 10h11', abajo: 'M5.500 8l4.500 4.500L14.500 8', menos: 'M4.500 10h11', cuadro: 'M5 5h10v10H5z', sacar: 'M11 4h5v5M16 4l-7 7M14 11.500V15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3.500', meter: 'M9 11H4M9 11v5M9 11l-5.500 5.500M11 4h4a1 1 0 0 1 1 1v10', term: 'M3.500 4.500h13v11h-13zM6.500 8l2.500 2-2.500 2M10.500 12.500h3', codigo: 'M7 6l-4 4 4 4M13 6l4 4-4 4' }
+const D = { x: 'M5.5 5.5l9 9M14.500 5.500l-9 9', mas: 'M10 4.500v11M4.500 10h11', abajo: 'M5.500 8l4.500 4.500L14.500 8', anclaAbajo: 'M3.500 4.500h13v11h-13zM3.500 11.500h13', anclaDerecha: 'M3.500 4.500h13v11h-13zM11.500 4.500v11', soltar: 'M5 7h10v8H5zM8 4h9v8', menos: 'M4.500 10h11', cuadro: 'M5 5h10v10H5z', sacar: 'M11 4h5v5M16 4l-7 7M14 11.500V15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3.500', meter: 'M9 11H4M9 11v5M9 11l-5.500 5.500M11 4h4a1 1 0 0 1 1 1v10', term: 'M3.500 4.500h13v11h-13zM6.500 8l2.500 2-2.500 2M10.500 12.500h3', codigo: 'M7 6l-4 4 4 4M13 6l4 4-4 4' }
 /** OpenCode, su logo oficial para fondo oscuro (data/infra/logos/opencode-oscuro.svg). */
 const OpenCode = () => (
   <svg width="11" height="14" viewBox="0 0 240 300" fill="none" aria-hidden className="shrink-0">
@@ -125,6 +126,12 @@ const BORDES = [['n', 'top-0 left-3 right-3 h-1.5 cursor-ns-resize'], ['s', 'bot
 function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
   const { poner, alFrente, abrir, esconder, centrar } = useVentanas.getState()
   const ref = useRef<HTMLElement>(null)
+  const [marca, setMarca] = useState<Lado | null>(null)
+  const [ancla, setAncla] = useState<HTMLElement | null>(null)
+  useLayoutEffect(() => setAncla(v.anclada ? document.getElementById(`ancla-${v.anclada}`) : null), [v.anclada])
+  const escondidas = useVentanas((z) => z.escondidas)
+  // minimizada se esconde también anclada: la página vuelve a verse entera
+  if (v.anclada && ancla) return escondidas ? null : createPortal(<Anclada v={v} />, ancla)
   // mientras se mueve se cambia el estilo directo: sin pasar por React en cada paso del mouse
   const arrastra = (e: PointerEvent<HTMLElement>, borde = '') => {
     if (e.button !== 0 || (e.target as HTMLElement).closest('button,[role=menu]')) return
@@ -134,6 +141,7 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
     let c: Caja = v
     const agarra = e.currentTarget
     agarra.setPointerCapture(e.pointerId)
+    let pega: Lado | null = null
     const mueve = (m: globalThis.PointerEvent) => {
       const dx = m.clientX - de.px
       const dy = m.clientY - de.py
@@ -146,9 +154,15 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
         c = { w: w2, h: h2, x: borde.includes('o') ? de.x + de.w - w2 : de.x, y: borde[0] === 'n' ? Math.max(0, de.y + de.h - h2) : de.y }
       }
       Object.assign(el.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` })
+      // arrastrada contra el borde de abajo o el derecho: se marca dónde quedaría anclada
+      if (borde) return
+      pega = m.clientY > innerHeight - 70 ? 'abajo' : m.clientX > innerWidth - 40 ? 'derecha' : m.clientY < 70 ? 'arriba' : m.clientX < 340 && m.clientX > 300 ? 'izquierda' : null
+      setMarca(pega)
     }
     const fin = () => {
       agarra.removeEventListener('pointermove', mueve)
+      setMarca(null)
+      if (pega) return poner(v.clave, { anclada: pega })
       poner(v.clave, { x: c.x, y: c.y, w: c.w, h: c.h })
       if (v.activa) vistas.get(v.activa)?.term.focus()
     }
@@ -175,6 +189,7 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
         alAbrir={(q) => void abrir(q, { en: v.clave })}
         derecha={
           <>
+            <Anclar alElegir={(l) => poner(v.clave, { anclada: l, grande: false })} />
             <Bot n="Sacar de Puzel" alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
             <Bot n="Minimizar" alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
             <Bot n={grande ? 'Volver a su tamaño' : 'Agrandar'} alPulsar={() => poner(v.clave, { grande: !grande })}><I d={D.cuadro} s={15} /></Bot>
@@ -183,7 +198,75 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
         }
       />
       <Hueco id={v.activa} />
+      {marca && <div aria-hidden className={cn('pointer-events-none fixed z-[60] border-2 border-[#62b4d8] bg-[#62b4d8]/15', marca === 'abajo' ? 'inset-x-0 bottom-9 h-[38vh]' : marca === 'arriba' ? 'inset-x-0 top-12 h-[38vh]' : marca === 'izquierda' ? 'top-12 left-[316px] bottom-9 w-[38vw]' : 'top-12 right-0 bottom-9 w-[38vw]')} />}
       {!grande && BORDES.map(([b, c]) => <span key={b} onPointerDown={(e) => arrastra(e, b)} onDoubleClick={() => b === 'se' && centrar(v.clave)} className={cn('absolute touch-none', c)} />)}
+    </section>
+  )
+}
+/** Menú «Anclar en…»: al medio o a cualquier lado. */
+function Anclar({ actual, alElegir }: { actual?: Lado; alElegir: (l: Lado) => void }) {
+  const [abierto, setAbierto] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!abierto) return
+    const f = (e: globalThis.PointerEvent) => !ref.current?.contains(e.target as Node) && setAbierto(false)
+    addEventListener('pointerdown', f, true)
+    return () => removeEventListener('pointerdown', f, true)
+  }, [abierto])
+  return (
+    <div ref={ref} className="relative" style={{ WebkitAppRegion: 'no-drag' } as CSSProperties}>
+      <Bot n="Anclar en…" alPulsar={() => setAbierto((x) => !x)}><I d={D.anclaAbajo} /></Bot>
+      {abierto && (
+        <div role="menu" aria-label="Anclar en" className="absolute top-11 right-0 z-30 w-48 rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_20px_50px_rgb(0_0_0/0.7)]">
+          {LADOS.map(([l, n]) => <button key={l} type="button" role="menuitem" disabled={l === actual} onClick={() => (setAbierto(false), alElegir(l))} className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 disabled:opacity-50">{n}</button>)}
+        </div>
+      )}
+    </div>
+  )
+}
+/** Pegada a un lado de la página: la página se achica para dejarle lugar. El borde de adentro cambia su tamaño. */
+function Anclada({ v }: { v: VentanaT }) {
+  const { poner, abrir, esconder } = useVentanas.getState()
+  const medio = v.anclada === 'medio'
+  const abajo = v.anclada === 'abajo' || v.anclada === 'arriba'
+  const fin = v.anclada === 'abajo' || v.anclada === 'derecha'
+  const tam = Math.max(abajo ? 160 : 300, Math.min(v.tam ?? 320, abajo ? innerHeight - 220 : innerWidth - 520))
+  const ref = useRef<HTMLElement>(null)
+  const estira = (e: PointerEvent<HTMLElement>) => {
+    if (e.button !== 0) return
+    e.preventDefault()
+    const de = { p: abajo ? e.clientY : e.clientX, t: tam }
+    let t = tam
+    const agarra = e.currentTarget
+    agarra.setPointerCapture(e.pointerId)
+    const mueve = (m: globalThis.PointerEvent) => {
+      t = Math.max(abajo ? 160 : 300, de.t + (fin ? -1 : 1) * ((abajo ? m.clientY : m.clientX) - de.p))
+      ref.current!.style[abajo ? 'height' : 'width'] = `${t}px`
+    }
+    agarra.addEventListener('pointermove', mueve)
+    agarra.addEventListener('lostpointercapture', () => (agarra.removeEventListener('pointermove', mueve), poner(v.clave, { tam: t })), { once: true })
+  }
+  return (
+    <section ref={ref} aria-label="Terminal anclada" className={cn('relative flex flex-col overflow-hidden border-[#3a3f42] bg-[#0c0d0e] text-[#d5d9db]', medio ? 'min-h-0 flex-1' : 'shrink-0', v.anclada === 'abajo' && 'border-t', v.anclada === 'arriba' && 'border-b', v.anclada === 'derecha' && 'border-l', v.anclada === 'izquierda' && 'border-r')} style={medio ? undefined : abajo ? { height: tam } : { width: tam }}>
+      {!medio && <span role="separator" aria-orientation={abajo ? 'horizontal' : 'vertical'} aria-label="Cambiar el tamaño" onPointerDown={estira} onDoubleClick={() => poner(v.clave, { tam: 320 })} className={cn('absolute z-10 touch-none hover:bg-[#62b4d8]/40', abajo ? `inset-x-0 h-1.5 cursor-ns-resize ${fin ? 'top-0' : 'bottom-0'}` : `inset-y-0 w-1.5 cursor-ew-resize ${fin ? 'left-0' : 'right-0'}`)} />}
+      <Barra
+        ids={v.ids}
+        activa={v.activa}
+        alElegir={(id) => poner(v.clave, { activa: id })}
+        alCerrar={(id) => cerrar(id)}
+        alAbrir={(q) => void abrir(q, { en: v.clave })}
+        derecha={
+          <>
+            {medio && <Bot n="Ver la página" alPulsar={() => esconder(true)}><I d={D.soltar} /></Bot>}
+            <Anclar actual={v.anclada!} alElegir={(l) => poner(v.clave, { anclada: l })} />
+            <Bot n="Soltar" alPulsar={() => poner(v.clave, { anclada: null })}><I d={D.soltar} /></Bot>
+            <Bot n="Sacar de Puzel" alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
+            <Bot n="Minimizar" alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
+            <Bot n="Cerrar" alPulsar={() => v.ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
+          </>
+        }
+      />
+      <Hueco id={v.activa} />
     </section>
   )
 }

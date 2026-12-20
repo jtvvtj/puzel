@@ -1,0 +1,984 @@
+/**
+ * El chat con la IA a la derecha de «Archivos», como en Codex o Claude Desktop. Por dentro usa los programas de verdad
+ * (Claude Code u OpenCode) encerrados en la carpeta de la app, y traduce lo que cuentan a un formato común:
+ * texto, pasos («Leí page.tsx»), cambios con su diff, permisos, fin y errores. Ver docs/chat-ia.md.
+ *
+ * Lo que escribe la IA no es de fiar: los archivos que dice haber cambiado se leen con safeTarget (nada fuera de la app
+ * ni a través de enlaces), y la carpeta donde el programa guarda sus conversaciones nunca se lee de este lado.
+ */
+import { spawn, type ChildProcess } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { isAbsolute, join, relative, sep } from 'node:path'
+import { createInterface } from 'node:readline'
+import { abiertaDe, carpetaDe } from './abiertas'
+import { safeTarget } from './add'
+import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
+import { cobroDe, QUE_ES_EL_COBRO } from './gasto'
+import type { AgentName } from './open'
+import type { Taller } from './taller'
+import { Aviso, entornoAgente, limiteAgotado } from './taller'
+
+// ---------- formato común ----------
+
+export type Permisos = 'preguntar' | 'cambios' | 'todo'
+export type Adjunto =
+  | { tipo: 'archivo'; ruta: string }
+  | { tipo: 'renglones'; ruta: string; desde: number; hasta: number; texto: string }
+  | { tipo: 'imagen'; nombre: string; mime: string; datos: string }
+type Cuerpo =
+  | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string }[] }
+  | { tipo: 'texto'; id: string; texto: string }
+  | { tipo: 'paso'; id: string; frase: string; detalle?: string; estado: 'andando' | 'listo' | 'fallo' }
+  | { tipo: 'cambio'; id: string; archivo: string; diff: string; mas: number; menos: number; nuevo: boolean; deshacible: boolean; deshecho?: boolean }
+  | { tipo: 'permiso'; id: string; frase: string; detalle: string; respuesta?: 'si' | 'no' }
+  | { tipo: 'fin'; archivos: string[]; costo: number; segundos: number; detenido?: boolean }
+  | { tipo: 'error'; texto: string }
+export type Evento = Cuerpo & { n: number; turno: number }
+export interface Conversacion {
+  id: string
+  titulo: string
+  agente: AgentName
+  modelo: string
+  permisos: Permisos
+  creado: string
+  cambiado: string
+  /** id de la conversación dentro del programa (para seguirla, también desde la terminal) */
+  sesion: string
+  costo: number
+  turno: number
+  n: number
+  eventos: Evento[]
+}
+export interface Ganchos {
+  /** antes de cada mensaje (puntos de regreso, vigía). Si lanza un Aviso, el mensaje no se envía */
+  antesDeMensaje?: (id: string) => unknown
+  /** al terminar cada mensaje, también si se detuvo o falló */
+  despuesDeMensaje?: (id: string, r: { archivos: string[]; costo: number }) => unknown
+  /** tope de gasto: se pregunta antes de cada mensaje y cada vez que suma costo (los gratis no se cortan) */
+  puedeGastar?: (id: string) => boolean
+  anotarGasto?: (id: string, usd: number) => void
+  /** comando del servidor MCP de Puzel; sin él, la IA trabaja solo con sus herramientas */
+  mcp?: string[]
+  /** cuánto queda abierto el programa sin mensajes (ms) */
+  reposo?: number
+  /** sin señales del programa durante un turno: se detiene (ms) */
+  silencio?: number
+}
+
+const PIDE = 'Responde en el idioma en que te escriben, con palabras simples y sin jerga: la persona no programa. Explica en una o dos frases qué cambiaste y por qué.'
+const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']
+const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode' } as const
+const corto = (s: unknown, n: number) => {
+  const t = String(s ?? '').replace(/\s+/g, ' ').trim()
+  return t.length > n ? `${t.slice(0, n - 1)}…` : t
+}
+/** como corto, pero respeta los renglones (diffs, salidas de comandos) */
+/** Lo que no cabe entero en la pregunta no se puede permitir: se rechaza aunque digan que sí. */
+const MOSTRABLE = 60_000
+const largos = new Set<string>()
+const muestra = (id: string, t: string) => (t.length > MOSTRABLE ? (largos.add(id), `${t.slice(0, 2000)}\n…\n(Es demasiado largo para mostrártelo entero, así que no lo voy a permitir.)`) : t)
+const recorte = (s: unknown, n: number) => {
+  const t = String(s ?? '').trim()
+  return t.length > n ? `${t.slice(0, n - 1)}…` : t
+}
+const nuevoId = (p: string) => `${p}${randomBytes(6).toString('hex')}`
+
+/** Ruta que da la IA → relativa a la app (o '' si está fuera). */
+function relDe(dir: string, f: unknown): string {
+  const s = String(f ?? '')
+  if (!s) return ''
+  const r = isAbsolute(s) ? relative(dir, s) : s
+  return !r || r.startsWith('..') || isAbsolute(r) ? '' : r.split(sep).join('/')
+}
+
+/** Una herramienta → frase para cualquiera. */
+export function frase(nombre: string, e: Record<string, unknown>, dir: string): string {
+  const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
+  const archivo = relDe(dir, e.file_path ?? e.filePath ?? e.path ?? e.notebook_path) || corto(e.file_path ?? e.filePath ?? e.path ?? '', 60)
+  if (n === 'read') return `Leí ${archivo || 'un archivo'}`
+  if (n === 'grep') return `Busqué «${corto(e.pattern, 50)}»`
+  if (n === 'glob' || n === 'list' || n === 'ls') return `Busqué archivos${e.pattern ? ` «${corto(e.pattern, 50)}»` : ''}`
+  if (n === 'bash') return `Corrí ${corto(e.command, 80)}`
+  if (n === 'write') return `Escribí ${archivo}`
+  if (/^(edit|multiedit|patch|apply_patch)$/.test(n)) return `Cambié ${archivo || 'archivos'}`
+  if (n === 'webfetch') return `Leí una página: ${corto(e.url, 60)}`
+  if (n === 'websearch') return `Busqué en internet «${corto(e.query, 50)}»`
+  if (n === 'task') return 'Le pedí ayuda a otro asistente'
+  if (n === 'todowrite' || n === 'todoread') return 'Anoté los pasos'
+  return `Usé ${nombre}`
+}
+
+const VERBOS: [RegExp, string][] = [[/^Cambié /, 'cambiar '], [/^Escribí /, 'escribir '], [/^Corrí /, 'correr '], [/^Leí /, 'leer '], [/^Busqué /, 'buscar '], [/^Usé /, 'usar '], [/^Anoté /, 'anotar '], [/^Le pedí /, 'pedirle ']]
+/** «Cambié page.tsx» → «¿Puedo cambiar page.tsx?» */
+export const pregunta = (f: string) => `¿Puedo ${VERBOS.reduce((x, [a, b]) => x.replace(a, b), f).replace(/^[A-ZÁÉÍÓÚ]/, (l) => l.toLowerCase())}?`
+/** Hunks de un parche unificado (sin cabeceras) y cuántos renglones suma y quita. */
+export function hunks(patch: string): { diff: string; mas: number; menos: number } {
+  const ls = patch.split('\n')
+  const i = ls.findIndex((l) => l.startsWith('@@'))
+  const cuerpo = i < 0 ? [] : ls.slice(i).filter((l) => l !== '')
+  return { diff: cuerpo.slice(0, 400).join('\n'), mas: cuerpo.filter((l) => l.startsWith('+')).length, menos: cuerpo.filter((l) => l.startsWith('-')).length }
+}
+/** Desde el archivo de ahora y su parche, cómo era antes. null si no calza. */
+export function revertir(despues: string, patch: string): string | null {
+  const lineas = despues.split('\n')
+  const hs: { desde: number; viejo: string[]; nuevo: string[] }[] = []
+  let h: (typeof hs)[number] | null = null
+  let sinFinViejo = false
+  let ultimo = ''
+  for (const l of patch.split('\n')) {
+    const m = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(l)
+    if (m) hs.push((h = { desde: Number(m[1]), viejo: [], nuevo: [] }))
+    else if (h && l.startsWith('\\')) sinFinViejo ||= ultimo === '-' || ultimo === ' '
+    else if (h && (l.startsWith(' ') || l.startsWith('-') || l.startsWith('+'))) {
+      ultimo = l[0]!
+      if (l[0] !== '+') h.viejo.push(l.slice(1))
+      if (l[0] !== '-') h.nuevo.push(l.slice(1))
+    }
+  }
+  if (!hs.length) return null
+  for (const x of [...hs].reverse()) {
+    const i = Math.max(0, x.nuevo.length ? x.desde - 1 : x.desde)
+    if (x.nuevo.some((l, k) => lineas[i + k] !== l)) return null
+    lineas.splice(i, x.nuevo.length, ...x.viejo)
+  }
+  let t = lineas.join('\n')
+  if (sinFinViejo && t.endsWith('\n')) t = t.slice(0, -1)
+  return t
+}
+const deParche = (sp: unknown): string =>
+  Array.isArray(sp) ? sp.map((x: any) => [`@@ -${x.oldStart},${x.oldLines} +${x.newStart},${x.newLines} @@`, ...(Array.isArray(x.lines) ? x.lines : [])].join('\n')).join('\n') : ''
+
+/** Lo que entrega un lector: eventos (sin número) y datos para la conversación. */
+export interface Salida {
+  ev?: Cuerpo
+  sesion?: string
+  costo?: number
+  fin?: boolean
+  error?: string
+  /** un cambio de archivo que hay que leer del disco */
+  cambio?: { id: string; archivo: string; patch: string; antes?: string | null }
+  /** listo para recibir mensajes (OpenCode) */
+  listo?: boolean
+}
+
+/** Claude Code con --output-format stream-json. Un lector por proceso: el costo se acumula dentro del proceso. */
+export class LectorClaude {
+  sesion = ''
+  private total = 0
+  private conDeltas = new Set<string>()
+  private actual = ''
+  private usos = new Map<string, { nombre: string; entrada: Record<string, unknown> }>()
+  constructor(private dir: string) {}
+  leer(linea: string): Salida[] {
+    let e: any
+    try {
+      e = JSON.parse(linea)
+    } catch {
+      return []
+    }
+    if (!e || typeof e !== 'object') return []
+    const r: Salida[] = []
+    if (e.type === 'system' && e.subtype === 'init' && typeof e.session_id === 'string') r.push({ sesion: (this.sesion = e.session_id) })
+    if (e.type === 'stream_event') {
+      const s = e.event ?? {}
+      if (s.type === 'message_start') this.actual = String(s.message?.id ?? '')
+      if (s.type === 'content_block_delta' && s.delta?.type === 'text_delta' && this.actual) {
+        this.conDeltas.add(this.actual)
+        r.push({ ev: { tipo: 'texto', id: `${this.actual}:${s.index ?? 0}`, texto: String(s.delta.text ?? '') } })
+      }
+    }
+    if (e.type === 'assistant') {
+      const mid = String(e.message?.id ?? '')
+      for (const [i, b] of (Array.isArray(e.message?.content) ? e.message.content : []).entries()) {
+        if (b?.type === 'text' && !this.conDeltas.has(mid) && b.text) r.push({ ev: { tipo: 'texto', id: `${mid}:${i}`, texto: String(b.text) } })
+        if (b?.type === 'tool_use') {
+          const entrada = b.input && typeof b.input === 'object' ? b.input : {}
+          this.usos.set(String(b.id), { nombre: String(b.name), entrada })
+          r.push({ ev: { tipo: 'paso', id: String(b.id), frase: frase(String(b.name), entrada, this.dir), estado: 'andando' } })
+        }
+      }
+    }
+    if (e.type === 'user') {
+      for (const b of Array.isArray(e.message?.content) ? e.message.content : []) {
+        if (b?.type !== 'tool_result') continue
+        const id = String(b.tool_use_id)
+        const u = this.usos.get(id)
+        if (!u) continue
+        const salida = typeof b.content === 'string' ? b.content : Array.isArray(b.content) ? b.content.map((x: any) => x?.text ?? '').join('\n') : ''
+        r.push({ ev: { tipo: 'paso', id, frase: frase(u.nombre, u.entrada, this.dir), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
+        const t = e.tool_use_result
+        if (!b.is_error && t && typeof t === 'object' && /^(Edit|Write|MultiEdit)$/.test(u.nombre)) {
+          const archivo = String(t.filePath ?? u.entrada.file_path ?? '')
+          const original = typeof t.originalFile === 'string' ? t.originalFile : null
+          let patch = deParche(t.structuredPatch)
+          if (!patch && original === null && typeof t.content === 'string') {
+            const ls = t.content.split('\n')
+            patch = [`@@ -0,0 +1,${ls.length} @@`, ...ls.map((l: string) => `+${l}`)].join('\n')
+          }
+          r.push({ cambio: { id: `c${id}`, archivo, patch, antes: original } })
+        }
+      }
+    }
+    if (e.type === 'control_request' && e.request?.subtype === 'can_use_tool') {
+      const q = e.request
+      const entrada = q.input ?? {}
+      const que = String(q.tool_name ?? '')
+      // se muestra entero lo que va a correr: todo lo que trae, sin recortar ni juntar renglones
+      const { command, description, old_string, new_string, content, ...resto } = entrada as Record<string, unknown>
+      const extra = Object.keys(resto).length ? `\n\n${JSON.stringify(resto, null, 2)}` : ''
+      const detalle = (que === 'Bash' ? String(command ?? '') : que === 'Edit' ? `- ${String(old_string ?? '')}\n+ ${String(new_string ?? '')}` : que === 'Write' ? String(content ?? '') : JSON.stringify({ command, old_string, new_string, content }, null, 2)) + extra
+      void description
+      r.push({ ev: { tipo: 'permiso', id: String(e.request_id), frase: pregunta(frase(que, entrada, this.dir)), detalle: muestra(String(e.request_id), detalle) } })
+    }
+    if (e.type === 'result') {
+      const total = Number(e.total_cost_usd) || 0
+      const mas = Math.max(0, total - this.total)
+      this.total = Math.max(this.total, total)
+      if (e.is_error) r.push({ error: corto(e.result ?? e.subtype, 300) })
+      r.push({ costo: mas, fin: true })
+    }
+    return r
+  }
+}
+
+/** Eventos de `opencode serve` (los manda el puente). */
+export class LectorOpencode {
+  sesion = ''
+  private roles = new Map<string, string>()
+  private partes = new Map<string, { tipo: string; emitido: number }>()
+  private costos = new Map<string, number>()
+  private ocupado = false
+  private terminado = false
+  constructor(private dir: string) {}
+  /** cada mensaje nuevo vuelve a esperar a que la sesión trabaje */
+  empezar() {
+    this.ocupado = false
+    this.terminado = false
+  }
+  leer(e: any): Salida[] {
+    if (!e || typeof e !== 'object') return []
+    const p = e.properties ?? {}
+    if (e.type === 'server.connected') return [{ listo: true }]
+    const ses = p.sessionID ?? p.info?.sessionID ?? p.part?.sessionID
+    if (!this.sesion || ses !== this.sesion) return []
+    const r: Salida[] = []
+    if (e.type === 'message.updated') {
+      const i = p.info ?? {}
+      this.roles.set(String(i.id), String(i.role))
+      if (i.role === 'assistant') {
+        this.ocupado = true
+        const c = Number(i.cost) || 0
+        const mas = c - (this.costos.get(i.id) ?? 0)
+        if (mas > 0) (this.costos.set(i.id, c), r.push({ costo: mas }))
+        if (i.error) r.push({ error: corto(i.error.data?.message ?? i.error.name, 300) })
+      }
+    }
+    if (e.type === 'session.status' && p.status?.type === 'busy') this.ocupado = true
+    if (e.type === 'message.part.updated') {
+      const x = p.part ?? {}
+      if (this.roles.get(String(x.messageID)) !== 'assistant') return r
+      const pt = this.partes.get(x.id) ?? { tipo: String(x.type), emitido: 0 }
+      this.partes.set(x.id, pt)
+      if (x.type === 'text' && typeof x.text === 'string' && x.text.length > pt.emitido) {
+        r.push({ ev: { tipo: 'texto', id: x.id, texto: x.text.slice(pt.emitido) } })
+        pt.emitido = x.text.length
+      }
+      if (x.type === 'tool') {
+        const id = String(x.callID ?? x.id)
+        const s = x.state ?? {}
+        const entrada = s.input && typeof s.input === 'object' ? s.input : {}
+        const f = frase(String(x.tool), entrada, this.dir)
+        if (s.status === 'running') r.push({ ev: { tipo: 'paso', id, frase: f, estado: 'andando' } })
+        if (s.status === 'error') r.push({ ev: { tipo: 'paso', id, frase: f, detalle: recorte(s.error, 2000), estado: 'fallo' } })
+        if (s.status === 'completed') {
+          r.push({ ev: { tipo: 'paso', id, frase: f, detalle: recorte(s.output, 2000) || undefined, estado: 'listo' } })
+          const m = s.metadata ?? {}
+          if (/^(edit|write|patch|apply_patch|multiedit)$/.test(String(x.tool))) {
+            const archivo = String(m.filediff?.file ?? entrada.filePath ?? m.filepath ?? '')
+            const patch = String(m.filediff?.patch ?? m.diff ?? '')
+            if (archivo) r.push({ cambio: { id: `c${id}`, archivo, patch, ...(x.tool === 'write' && m.exists === false ? { antes: null } : {}) } })
+          }
+        }
+      }
+    }
+    if (e.type === 'message.part.delta' && p.field === 'text') {
+      const pt = this.partes.get(p.partID)
+      if (pt?.tipo === 'text' && typeof p.delta === 'string') {
+        pt.emitido += p.delta.length
+        r.push({ ev: { tipo: 'texto', id: p.partID, texto: p.delta } })
+      }
+    }
+    if (e.type === 'permission.asked') {
+      const m = p.metadata ?? {}
+      const que = String(p.permission)
+      const donde = (Array.isArray(p.patterns) ? p.patterns : []).join(' ')
+      const f = que === 'edit' ? `¿Puedo cambiar ${relDe(this.dir, m.filepath) || donde}?` : que === 'bash' ? `¿Puedo correr ${corto(m.command ?? donde, 80)}?` : que === 'webfetch' ? '¿Puedo leer una página de internet?' : `¿Puedo usar ${que}?`
+      r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, detalle: muestra(String(p.id), String(m.diff ?? m.command ?? donde)) } })
+    }
+    if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? 'La IA tuvo un problema.', 300) })
+    if ((e.type === 'session.idle' || (e.type === 'session.status' && p.status?.type === 'idle')) && this.ocupado && !this.terminado) {
+      this.terminado = true
+      r.push({ fin: true })
+    }
+    return r
+  }
+}
+
+/**
+ * Corre dentro del encierro, junto a `opencode serve` (su red es propia: desde afuera no se llega al puerto).
+ * Pasa pedidos y eventos por stdin/stdout, un JSON por renglón.
+ */
+export const PUENTE = String.raw`
+const { spawn } = require('node:child_process')
+const rl = require('node:readline')
+const [exe, ...args] = process.argv.slice(1)
+const out = (o) => process.stdout.write(JSON.stringify(o) + '\n')
+const h = spawn(exe, args, { stdio: ['ignore', 'pipe', 'pipe'] })
+let base = ''
+let listo = false
+const mira = (x) => { const m = /listening on (http:\/\/127\.0\.0\.1:\d+)/.exec(String(x)); if (m && !base) { base = m[1]; eventos() } }
+h.stdout.on('data', mira)
+h.stderr.on('data', (x) => { mira(x); process.stderr.write(x) })
+h.on('exit', (c) => process.exit(c ?? 1))
+function pedidos() {
+  rl.createInterface({ input: process.stdin }).on('line', async (l) => {
+    let q
+    try { q = JSON.parse(l) } catch { return }
+    try {
+      const r = await fetch(base + q.p, { method: q.m, headers: { 'content-type': 'application/json' }, body: q.b === undefined ? undefined : JSON.stringify(q.b) })
+      const t = await r.text()
+      let b = null
+      try { b = JSON.parse(t) } catch {}
+      out({ r: q.r, s: r.status, b })
+    } catch (e) { out({ r: q.r, s: 0, b: String(e) }) }
+  }).on('close', () => h.kill('SIGKILL'))
+}
+async function eventos() {
+  for (;;) {
+    try {
+      const r = await fetch(base + '/event')
+      const dec = new TextDecoder()
+      let resto = ''
+      for await (const c of r.body) {
+        resto += dec.decode(c, { stream: true })
+        const ps = resto.split('\n\n')
+        resto = ps.pop()
+        for (const p of ps) {
+          const d = p.split('\n').filter((x) => x.startsWith('data:')).map((x) => x.slice(5)).join('')
+          if (!d) continue
+          let e
+          try { e = JSON.parse(d) } catch { continue }
+          out({ e })
+          if (!listo && e.type === 'server.connected') { listo = true; pedidos() }
+        }
+      }
+    } catch {}
+    await new Promise((ok) => setTimeout(ok, 500))
+  }
+}
+`
+function conPuente(e: Encerrado): Encerrado {
+  const i = e.args.findIndex((a) => a.endsWith('/salida.mjs'))
+  if (i > 0) return { ...e, args: [...e.args.slice(0, i + 1), e.args[i - 1]!, '-e', PUENTE, ...e.args.slice(i + 1)] }
+  if (e.cmd === 'opencode') return { ...e, cmd: process.execPath, args: ['-e', PUENTE, 'opencode', ...e.args] }
+  const j = e.args.indexOf('opencode')
+  return { ...e, args: [...e.args.slice(0, j), process.execPath, '-e', PUENTE, ...e.args.slice(j)] }
+}
+
+// ---------- el programa corriendo ----------
+
+interface Programa {
+  enviar(texto: string, imagenes: { nombre: string; mime: string; datos: string }[]): Promise<void>
+  permiso(id: string, si: boolean): void
+  cerrar(): void
+}
+interface Abrir {
+  dir: string
+  agente: AgentName
+  modelo: string
+  permisos: Permisos
+  sesion: string
+  guardada: string
+  mcp?: string[]
+  /** archivo de configuración de MCP de Puzel, fuera de la carpeta de la app */
+  mcpConfig?: string
+  /** cada salida traducida; `cerrado` cuando el programa termina */
+  alSalir: (s: Salida) => void
+  alCerrar: (problema: string) => void
+}
+const matar = (h: ChildProcess) => {
+  if (!h.pid || h.exitCode !== null) return
+  try {
+    process.kill(-h.pid, 'SIGKILL')
+  } catch {
+    h.kill('SIGKILL')
+  }
+}
+/** Dentro del encierro solo se ve la carpeta de la app y una carpeta personal nueva: la configuración de MCP va en esta. */
+const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_SIN_ENCIERRO ? o.mcpConfig : '/tmp/casa/puzel-mcp.json')
+async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
+  const e0 = process.env.PUZEL_SIN_ENCIERRO
+    ? sinEncerrar(o.agente, args, entornoAgente())
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { conserva: { de: o.guardada, en: CONVERSA[o.agente as 'claude' | 'opencode'] }, ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+  const e = o.agente === 'opencode' ? conPuente(e0) : e0
+  const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
+  return { h, e }
+}
+function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => void) {
+  let cola = ''
+  createInterface({ input: h.stdout! }).on('line', linea)
+  h.stderr!.on('data', (x) => (cola = `${cola}${String(x)}`.slice(-1500)))
+  h.stdin!.on('error', () => {})
+  h.on('error', (x) => (cola += x.message))
+  h.on('close', () => (e.limpiar(), o.alCerrar(cola)))
+}
+
+async function abrirClaude(o: Abrir): Promise<Programa> {
+  const lector = new LectorClaude(o.dir)
+  const args = [
+    '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
+    '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', PIDE,
+    '--permission-mode', o.permisos === 'preguntar' ? 'default' : 'acceptEdits',
+    '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
+    ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}`] : []),
+    // nada de lo que la carpeta trae para el asistente decide: ni sus MCP, ni sus permisos, ni sus agentes
+    '--strict-mcp-config', ...(o.mcpConfig ? ['--mcp-config', mcpAdentro(o)!] : []), '--setting-sources', 'user',
+    ...(o.sesion ? ['--resume', o.sesion] : []),
+  ]
+  const { h, e } = await lanzar(o, args, {})
+  const escribir = (x: object) => h.stdin!.writable && h.stdin!.write(`${JSON.stringify(x)}\n`)
+  const pendientes = new Map<string, Record<string, unknown>>()
+  vigilar(h, e, o, (l) => {
+    for (const s of lector.leer(l)) {
+      if (s.ev?.tipo === 'permiso') {
+        try {
+          pendientes.set(s.ev.id, JSON.parse(l).request?.input ?? {})
+        } catch {}
+      }
+      o.alSalir(s)
+    }
+  })
+  escribir({ type: 'control_request', request_id: nuevoId('ini'), request: { subtype: 'initialize' } })
+  return {
+    async enviar(texto, imagenes) {
+      const content = [{ type: 'text', text: texto }, ...imagenes.map((i) => ({ type: 'image', source: { type: 'base64', media_type: i.mime, data: i.datos } }))]
+      escribir({ type: 'user', message: { role: 'user', content } })
+    },
+    permiso(id, si) {
+      const entrada = pendientes.get(id)
+      if (!entrada) return
+      pendientes.delete(id)
+      if (largos.delete(id)) si = false
+      escribir({ type: 'control_response', response: { subtype: 'success', request_id: id, response: si ? { behavior: 'allow', updatedInput: entrada } : { behavior: 'deny', message: 'La persona dijo que no. Pregúntale qué prefiere.' } } })
+    },
+    cerrar: () => matar(h),
+  }
+}
+
+async function abrirOpencode(o: Abrir): Promise<Programa> {
+  const lector = new LectorOpencode(o.dir)
+  const modo = o.permisos === 'todo' ? 'allow' : 'ask'
+  const permission = { external_directory: 'deny', edit: o.permisos === 'preguntar' ? 'ask' : 'allow', bash: modo, webfetch: modo }
+  const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0'], {
+    // el opencode.json de la carpeta no se lee: la configuración es solo la de Puzel
+    OPENCODE_DISABLE_PROJECT_CONFIG: '1',
+    OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission, ...(o.mcp && o.permisos === 'todo' ? { mcp: { puzel: { type: 'local', command: o.mcp, enabled: true, timeout: 600_000 } } } : {}) }),
+  })
+  const espera = new Map<number, (x: { s: number; b: any }) => void>()
+  let n = 0
+  let listo: () => void = () => {}
+  let fallo: (x: Error) => void = () => {}
+  const ya = new Promise<void>((ok, no) => ((listo = ok), (fallo = no)))
+  const reloj = setTimeout(() => fallo(new Error('OpenCode no alcanzó a abrir. Intenta de nuevo.')), 90_000)
+  vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(c.trim().split('\n').pop() || 'OpenCode se cerró.')), o.alCerrar(c)) }, (l) => {
+    let x: any
+    try {
+      x = JSON.parse(l)
+    } catch {
+      return
+    }
+    if (typeof x?.r === 'number') return void (espera.get(x.r)?.(x), espera.delete(x.r))
+    for (const s of lector.leer(x?.e)) (s.listo ? (clearTimeout(reloj), listo()) : o.alSalir(s))
+  })
+  const pedir = (m: string, p: string, b?: object) =>
+    new Promise<any>((ok, no) => {
+      const r = ++n
+      espera.set(r, (x) => (x.s >= 200 && x.s < 300 ? ok(x.b) : no(new Error(typeof x.b === 'string' ? x.b : (x.b?.data?.message ?? x.b?.message ?? `OpenCode respondió ${x.s}`)))))
+      h.stdin!.write(`${JSON.stringify({ r, m, p, b })}\n`)
+    })
+  await ya
+  const sesion = o.sesion ? await pedir('GET', `/session/${encodeURIComponent(o.sesion)}`).then((s) => String(s?.id ?? ''), () => '') : ''
+  lector.sesion = sesion || String((await pedir('POST', '/session', {}))?.id ?? '')
+  if (!lector.sesion) throw new Error('OpenCode no abrió la conversación.')
+  o.alSalir({ sesion: lector.sesion })
+  const [providerID, ...resto] = o.modelo.split('/')
+  return {
+    async enviar(texto, imagenes) {
+      lector.empezar()
+      const parts = [{ type: 'text', text: texto }, ...imagenes.map((i) => ({ type: 'file', mime: i.mime, filename: i.nombre, url: `data:${i.mime};base64,${i.datos}` }))]
+      await pedir('POST', `/session/${lector.sesion}/prompt_async`, { model: { providerID, modelID: resto.join('/') }, system: PIDE, parts })
+    },
+    permiso(id, si) {
+      if (largos.delete(id)) si = false
+      void pedir('POST', `/permission/${encodeURIComponent(id)}/reply`, { reply: si ? 'once' : 'reject' }).catch(() => {})
+    },
+    cerrar: () => matar(h),
+  }
+}
+
+// ---------- las conversaciones ----------
+
+interface Turno {
+  turno: number
+  empezo: number
+  archivos: Set<string>
+  costo: number
+  silencio: number
+}
+interface Vivo {
+  app: string
+  conv: string
+  agente: AgentName
+  modelo: string
+  permisos: Permisos
+  prog: Programa | null
+  abriendo: Promise<Programa> | null
+  turno: Turno | null
+  reposo?: ReturnType<typeof setTimeout>
+  latido?: ReturnType<typeof setInterval>
+}
+
+export class Chats {
+  private vivos = new Map<string, Vivo>()
+  private oyentes = new Map<string, Set<(l: string) => void>>()
+  private memoria = new Map<string, Conversacion>()
+  constructor(
+    readonly t: Taller,
+    public g: Ganchos = {},
+  ) {}
+
+  private carpeta(app: string) {
+    this.t.ver(app) // existe y es una app
+    const d = carpetaDe(this.t.raiz, app)
+    if (!existsSync(d) || lstatSync(d).isSymbolicLink()) throw new Aviso('Esa app no existe.')
+    return realpathSync(d)
+  }
+  private dirChats(app: string) {
+    const d = join(this.t.raiz, '.puzel', 'chats', app)
+    mkdirSync(d, { recursive: true, mode: 0o700 })
+    return d
+  }
+  private archivo(app: string, conv: string) {
+    if (!/^c[a-f0-9]{12}$/.test(conv)) throw new Aviso('Esa conversación no existe.')
+    return join(this.dirChats(app), `${conv}.json`)
+  }
+  private leer(app: string, conv: string): Conversacion {
+    const k = `${app}/${conv}`
+    const m = this.memoria.get(k)
+    if (m) return m
+    const f = this.archivo(app, conv)
+    if (!existsSync(f)) throw new Aviso('Esa conversación no existe.')
+    const c = JSON.parse(readFileSync(f, 'utf8')) as Conversacion
+    this.memoria.set(k, c)
+    return c
+  }
+  private guardar(app: string, c: Conversacion) {
+    const f = this.archivo(app, c.id)
+    writeFileSync(`${f}.tmp`, JSON.stringify(c), { mode: 0o600 })
+    renameSync(`${f}.tmp`, f)
+  }
+
+  programas() {
+    return this.t.opciones().constructores.map((q) => ({ ...q, cobro: cobroDe(q.agente, q.modelo), queEs: QUE_ES_EL_COBRO[cobroDe(q.agente, q.modelo)] }))
+  }
+  lista(app: string) {
+    this.carpeta(app)
+    const d = this.dirChats(app)
+    const convs = readdirSync(d)
+      .filter((f) => /^c[a-f0-9]{12}\.json$/.test(f))
+      .map((f) => {
+        try {
+          const c = this.leer(app, f.slice(0, -5))
+          return { id: c.id, titulo: c.titulo, cambiado: c.cambiado, agente: c.agente, modelo: c.modelo, costo: c.costo }
+        } catch {
+          return null
+        }
+      })
+      .filter((x) => x !== null)
+      .sort((a, b) => b.cambiado.localeCompare(a.cambiado))
+    return { conversaciones: convs, programas: this.programas(), trabajando: this.ocupado(app) }
+  }
+  /** La conversación que tiene un mensaje en curso en esta app, si hay. */
+  ocupado(app: string): string | null {
+    const v = this.vivos.get(app)
+    return v?.turno ? v.conv : null
+  }
+  nueva(app: string, x: Record<string, unknown>): Conversacion {
+    this.carpeta(app)
+    const { agente, modelo } = this.elegido(x)
+    const ahora = new Date().toISOString()
+    const c: Conversacion = { id: nuevoId('c'), titulo: 'Conversación nueva', agente, modelo, permisos: this.permisos(x.permisos), creado: ahora, cambiado: ahora, sesion: '', costo: 0, turno: 0, n: 0, eventos: [] }
+    this.memoria.set(`${app}/${c.id}`, c)
+    this.guardar(app, c)
+    return c
+  }
+  ver(app: string, conv: string) {
+    this.carpeta(app)
+    return { ...this.leer(app, conv), trabajando: this.ocupado(app) === conv }
+  }
+  borrar(app: string, conv: string) {
+    this.carpeta(app)
+    if (this.ocupado(app) === conv) throw new Aviso('Primero detén lo que está haciendo la IA.')
+    this.leer(app, conv)
+    const v = this.vivos.get(app)
+    if (v?.conv === conv) this.cerrarVivo(app)
+    rmSync(this.archivo(app, conv), { force: true })
+    rmSync(join(this.dirChats(app), `${conv}.deshacer`), { recursive: true, force: true })
+    this.memoria.delete(`${app}/${conv}`)
+    return this.lista(app)
+  }
+  private permisos(p: unknown): Permisos {
+    return p === 'preguntar' || p === 'todo' ? p : 'cambios'
+  }
+  private elegido(x: Record<string, unknown>): { agente: AgentName; modelo: string } {
+    const ps = this.programas()
+    const q = ps.find((p) => p.agente === x.agente && p.modelo === x.modelo) ?? (x.agente === undefined && x.modelo === undefined ? ps[0] : undefined)
+    if (!q) throw new Aviso(ps.length ? 'Elige qué IA usar.' : 'Falta instalar un asistente (por ejemplo OpenCode, que tiene opciones gratis).')
+    return { agente: q.agente as AgentName, modelo: q.modelo }
+  }
+
+  /** Escuchar una conversación en vivo: primero llega todo lo que hay, después cada novedad. */
+  escuchar(app: string, conv: string, f: (l: string) => void): () => void {
+    f(JSON.stringify({ tipo: 'todo', conversacion: this.ver(app, conv) }))
+    const k = `${app}/${conv}`
+    const s = this.oyentes.get(k) ?? new Set()
+    this.oyentes.set(k, s.add(f))
+    return () => void s.delete(f)
+  }
+  private emitir(app: string, c: Conversacion, cuerpo: Cuerpo, turno = c.turno) {
+    const ev = { ...cuerpo, n: ++c.n, turno } as Evento
+    const evs = c.eventos
+    const igual = 'id' in cuerpo ? evs.findLastIndex((x) => x.tipo === cuerpo.tipo && x.turno === turno && 'id' in x && x.id === cuerpo.id) : -1
+    if (igual >= 0 && cuerpo.tipo === 'texto') (evs[igual] as Extract<Evento, { tipo: 'texto' }>).texto += cuerpo.texto
+    else if (igual >= 0) evs[igual] = { ...evs[igual], ...ev } as Evento
+    else evs.push(ev)
+    c.cambiado = new Date().toISOString()
+    for (const f of this.oyentes.get(`${app}/${c.id}`) ?? []) f(JSON.stringify(ev))
+  }
+
+  async enviar(app: string, conv: string, x: Record<string, unknown>) {
+    const dir = this.carpeta(app)
+    const c = this.leer(app, conv)
+    const texto = String(x.texto ?? '').trim().slice(0, 20_000)
+    const adjuntos = this.adjuntos(dir, x.adjuntos)
+    if (!texto && !adjuntos.length) throw new Aviso('Escribe algo para la IA.')
+    const fase = this.t.ver(app).fase
+    if (fase === 'trabajando' || fase === 'probando') throw new Aviso('Puzel está trabajando en esta app. Cuando termine, puedes escribir aquí.')
+    const otra = this.ocupado(app)
+    if (otra) throw new Aviso(otra === conv ? 'La IA todavía está respondiendo. Espera o apriétale «Detener».' : 'La IA está respondiendo en otra conversación de esta app.')
+    // cambiar de IA en medio de una conversación: el programa nuevo no sabe lo anterior, así que se parte de nuevo
+    if (x.agente !== undefined || x.modelo !== undefined) {
+      const q = this.elegido(x)
+      if (q.agente !== c.agente) c.sesion = ''
+      Object.assign(c, q)
+    }
+    if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
+    if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app)) throw new Aviso('Llegaste al tope de gasto que elegiste. Súbelo en Ajustes o elige una IA gratis.')
+    await this.g.antesDeMensaje?.(app)
+    c.turno++
+    if (c.titulo === 'Conversación nueva') c.titulo = corto(texto || 'Imagen', 60)
+    const v = this.vivoPara(app, c)
+    const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
+    v.turno = t
+    this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta })) })
+    this.guardar(app, c)
+    clearTimeout(v.reposo)
+    v.latido = setInterval(() => {
+      t.silencio += 5000
+      if (t.silencio >= (this.g.silencio ?? 10 * 60_000)) this.cortar(app, 'La IA dejó de responder y la detuve. Puedes escribirle de nuevo.')
+    }, Math.min(5000, this.g.silencio ?? 5000))
+    try {
+      const prog = await this.programa(app, v, dir)
+      if (v.turno !== t) return { ok: true }
+      await prog.enviar(armar(texto, adjuntos), adjuntos.filter((a) => a.tipo === 'imagen'))
+    } catch (e) {
+      if (v.turno === t) {
+        this.emitir(app, c, { tipo: 'error', texto: e instanceof Error ? e.message : String(e) })
+        await this.terminar(app, v, false)
+      }
+    }
+    return { ok: true }
+  }
+  private adjuntos(dir: string, x: unknown): Adjunto[] {
+    if (!Array.isArray(x)) return []
+    if (x.length > 8) throw new Aviso('Son demasiados adjuntos.')
+    return x.map((a: any): Adjunto => {
+      if (a?.tipo === 'imagen') {
+        if (!/^image\/(png|jpeg|webp|gif)$/.test(String(a.mime)) || typeof a.datos !== 'string' || a.datos.length > 7_000_000 || !/^[A-Za-z0-9+/=]+$/.test(a.datos)) throw new Aviso('Esa imagen no sirve: usa PNG, JPG, WebP o GIF de menos de 5 MB.')
+        return { tipo: 'imagen', nombre: corto(a.nombre, 80) || 'imagen', mime: a.mime, datos: a.datos }
+      }
+      const ruta = String(a?.ruta ?? '')
+      if (!ruta || ruta.length > 300) throw new Aviso('No entendí el archivo adjunto.')
+      safeTarget(dir, ruta) // dentro de la app y sin enlaces
+      if (a.tipo === 'renglones') return { tipo: 'renglones', ruta, desde: Math.max(1, Number(a.desde) || 1), hasta: Math.max(1, Number(a.hasta) || 1), texto: String(a.texto ?? '').slice(0, 20_000) }
+      return { tipo: 'archivo', ruta }
+    })
+  }
+  private vivoPara(app: string, c: Conversacion): Vivo {
+    const v = this.vivos.get(app)
+    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos) return v
+    if (v) this.cerrarVivo(app)
+    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, prog: null, abriendo: null, turno: null }
+    this.vivos.set(app, nuevo)
+    return nuevo
+  }
+  private async programa(app: string, v: Vivo, dir: string): Promise<Programa> {
+    if (v.prog) return v.prog
+    v.abriendo ??= (async () => {
+      const c = this.leer(app, v.conv)
+      // en las apps de Puzel se borra lo que la app pudo dejar escrito para darle permisos o programas al asistente.
+      // Las carpetas de la persona («abiertas») no se tocan: igual no se obedece (ver abrirClaude y abrirOpencode)
+      if (!abiertaDe(this.t.raiz, app)) for (const f of CONFIG) rmSync(safeTarget(dir, f), { recursive: true, force: true })
+      let mcpConfig: string | undefined
+      if (this.g.mcp) {
+        const [command, ...args] = this.g.mcp
+        mcpConfig = join(this.dirChats(app), 'mcp.json')
+        writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { puzel: { command, args } } }), { mode: 0o600 })
+      }
+      const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}`)
+      mkdirSync(guardada, { recursive: true, mode: 0o700 })
+      const o: Abrir = {
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig,
+        alSalir: (s) => this.alSalir(app, v, s),
+        alCerrar: (cola) => this.alCerrar(app, v, cola),
+      }
+      const p = v.agente === 'claude' ? await abrirClaude(o) : await abrirOpencode(o)
+      if (this.vivos.get(app) !== v) {
+        p.cerrar()
+        throw new Error('La conversación se cerró.')
+      }
+      v.prog = p
+      return p
+    })().finally(() => (v.abriendo = null))
+    return v.abriendo
+  }
+  private alSalir(app: string, v: Vivo, s: Salida) {
+    if (this.vivos.get(app) !== v) return
+    const c = this.leer(app, v.conv)
+    const t = v.turno
+    if (t) t.silencio = 0
+    if (s.sesion && s.sesion !== c.sesion) (c.sesion = s.sesion, this.guardar(app, c))
+    if (!t) return
+    if (s.ev) this.emitir(app, c, s.ev)
+    if (s.cambio) this.cambio(app, c, t, s.cambio)
+    if (s.error) this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(s.error) ? 'Se acabó el uso de esta IA por ahora. Espera unas horas o elige otra.' : s.error })
+    if (s.costo) {
+      t.costo += s.costo
+      c.costo += s.costo
+      this.g.anotarGasto?.(app, s.costo)
+      if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app) && !s.fin) return this.cortar(app, 'Llegaste al tope de gasto que elegiste, así que detuve a la IA. Lo que alcanzó a hacer quedó guardado.')
+    }
+    if (s.fin) void this.terminar(app, v, false)
+  }
+  private cambio(app: string, c: Conversacion, t: Turno, x: NonNullable<Salida['cambio']>) {
+    const dir = realpathSync(carpetaDe(this.t.raiz, app))
+    const archivo = relDe(dir, x.archivo)
+    if (!archivo) return
+    let despues: string | null = null
+    try {
+      const f = safeTarget(dir, archivo)
+      if (existsSync(f) && statSync(f).isFile() && statSync(f).size < 2_000_000) despues = readFileSync(f, 'utf8')
+    } catch {
+      return
+    }
+    const antes = x.antes !== undefined ? x.antes : despues !== null && x.patch ? revertir(despues, x.patch) : undefined
+    const h = hunks(x.patch)
+    const deshacible = antes !== undefined && despues !== null
+    if (deshacible) {
+      const d = join(this.dirChats(app), `${c.id}.deshacer`)
+      mkdirSync(d, { recursive: true, mode: 0o700 })
+      writeFileSync(join(d, `${x.id.replace(/[^\w-]/g, '')}.json`), JSON.stringify({ archivo, antes, despues }), { mode: 0o600 })
+    }
+    t.archivos.add(archivo)
+    this.emitir(app, c, { tipo: 'cambio', id: x.id.replace(/[^\w-]/g, ''), archivo, diff: h.diff, mas: h.mas, menos: h.menos, nuevo: antes === null, deshacible })
+  }
+  private alCerrar(app: string, v: Vivo, cola: string) {
+    if (this.vivos.get(app) !== v) return
+    v.prog = null
+    if (!v.turno) return
+    const c = this.leer(app, v.conv)
+    const ultima = cola.trim().split('\n').filter(Boolean).pop() ?? ''
+    this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(cola) ? 'Se acabó el uso de esta IA por ahora. Espera unas horas o elige otra.' : `La IA se cerró sin terminar.${ultima ? ` Dijo: ${corto(ultima, 200)}` : ''}` })
+    void this.terminar(app, v, false)
+  }
+  private async terminar(app: string, v: Vivo, detenido: boolean) {
+    const t = v.turno
+    if (!t) return
+    v.turno = null
+    clearInterval(v.latido)
+    const c = this.leer(app, v.conv)
+    // los permisos que quedaron sin contestar ya no sirven
+    for (const e of c.eventos) if (e.tipo === 'permiso' && e.turno === t.turno && !e.respuesta) this.emitir(app, c, { tipo: 'permiso', id: e.id, frase: e.frase, detalle: e.detalle, respuesta: 'no' }, t.turno)
+    this.emitir(app, c, { tipo: 'fin', archivos: [...t.archivos], costo: t.costo, segundos: Math.round((Date.now() - t.empezo) / 1000), ...(detenido ? { detenido: true } : {}) }, t.turno)
+    this.guardar(app, c)
+    v.reposo = setTimeout(() => this.vivos.get(app) === v && !v.turno && this.cerrarVivo(app), this.g.reposo ?? 15 * 60_000)
+    try {
+      await this.g.despuesDeMensaje?.(app, { archivos: [...t.archivos], costo: t.costo })
+    } catch {}
+  }
+  private cortar(app: string, porQue: string) {
+    const v = this.vivos.get(app)
+    if (!v?.turno) return
+    this.emitir(app, this.leer(app, v.conv), { tipo: 'error', texto: porQue })
+    void this.detener(app, v.conv)
+  }
+  async detener(app: string, conv: string) {
+    this.carpeta(app)
+    const v = this.vivos.get(app)
+    if (!v || v.conv !== conv || !v.turno) return this.ver(app, conv)
+    v.prog?.cerrar()
+    v.prog = null
+    await this.terminar(app, v, true)
+    return this.ver(app, conv)
+  }
+  permiso(app: string, conv: string, x: Record<string, unknown>) {
+    this.carpeta(app)
+    const c = this.leer(app, conv)
+    const v = this.vivos.get(app)
+    const p = c.eventos.findLast((e): e is Extract<Evento, { tipo: 'permiso' }> => e.tipo === 'permiso' && e.id === x.permiso)
+    if (!p || p.respuesta || !v?.turno || v.conv !== conv) throw new Aviso('Esa pregunta ya no está esperando respuesta.')
+    const si = x.si === true
+    v.prog?.permiso(p.id, si)
+    this.emitir(app, c, { tipo: 'permiso', id: p.id, frase: p.frase, detalle: p.detalle, respuesta: si ? 'si' : 'no' }, p.turno)
+    return { ok: true }
+  }
+  /** Vuelve un archivo a como estaba antes de un cambio, si nadie lo tocó después. */
+  deshacer(app: string, conv: string, x: Record<string, unknown>) {
+    const dir = this.carpeta(app)
+    const c = this.leer(app, conv)
+    if (this.ocupado(app) === conv) throw new Aviso('Espera a que la IA termine para deshacer.')
+    const id = String(x.cambio ?? '').replace(/[^\w-]/g, '')
+    const ev = c.eventos.findLast((e): e is Extract<Evento, { tipo: 'cambio' }> => e.tipo === 'cambio' && e.id === id)
+    const f = join(this.dirChats(app), `${conv}.deshacer`, `${id}.json`)
+    if (!ev || !id || !existsSync(f)) throw new Aviso('Este cambio no se puede deshacer desde aquí. Usa los puntos de regreso.')
+    if (ev.deshecho) throw new Aviso('Ese cambio ya está deshecho.')
+    const d = JSON.parse(readFileSync(f, 'utf8')) as { archivo: string; antes: string | null; despues: string }
+    const destino = safeTarget(dir, d.archivo)
+    const ahora = existsSync(destino) ? readFileSync(destino, 'utf8') : null
+    if (ahora !== d.despues) throw new Aviso(`${d.archivo} cambió después de esto. Para volver atrás usa los puntos de regreso.`)
+    if (d.antes === null) rmSync(destino, { force: true })
+    else writeFileSync(destino, d.antes)
+    this.emitir(app, c, { ...ev, deshecho: true, deshacible: false }, ev.turno)
+    this.guardar(app, c)
+    rmSync(f, { force: true })
+    return { ok: true, archivo: d.archivo }
+  }
+  private cerrarVivo(app: string) {
+    const v = this.vivos.get(app)
+    if (!v) return
+    this.vivos.delete(app)
+    clearTimeout(v.reposo)
+    clearInterval(v.latido)
+    v.prog?.cerrar()
+  }
+  /** Cierra todo (al cerrar Puzel o si el taller va a trabajar en la app). */
+  cerrar(app?: string) {
+    for (const a of app ? [app] : [...this.vivos.keys()]) {
+      const v = this.vivos.get(a)
+      if (v?.turno) void this.terminar(a, v, true)
+      this.cerrarVivo(a)
+    }
+  }
+}
+
+/** El mensaje como lo recibe la IA: lo escrito, más los adjuntos como texto (las imágenes van aparte). */
+export function armar(texto: string, adjuntos: Adjunto[]): string {
+  const extra = adjuntos.map((a) =>
+    a.tipo === 'archivo' ? `(Archivo que estoy mirando: ${a.ruta})` : a.tipo === 'renglones' ? `Renglones ${a.desde} a ${a.hasta} de ${a.ruta}:\n\`\`\`\n${a.texto}\n\`\`\`` : `(Te adjunto una imagen: ${a.nombre})`,
+  )
+  return [texto, ...extra].filter(Boolean).join('\n\n')
+}
+
+// ---------- rutas HTTP ----------
+
+const chats = new WeakMap<Taller, Chats>()
+/** Los chats de un taller (se crean la primera vez). */
+export function chatsDe(t: Taller): Chats {
+  let c = chats.get(t)
+  if (!c) chats.set(t, (c = new Chats(t)))
+  return c
+}
+/** Conecta los ganchos (puntos de regreso, vigía, tope de gasto, MCP). Se puede llamar de nuevo. */
+export function configurarChat(t: Taller, g: Ganchos): Chats {
+  const c = chatsDe(t)
+  c.g = { ...c.g, ...g }
+  return c
+}
+async function leerCuerpo(req: IncomingMessage, tope: number): Promise<Record<string, unknown>> {
+  const p: Buffer[] = []
+  let n = 0
+  for await (const c of req) {
+    n += (c as Buffer).length
+    if (n > tope) throw new Aviso('Es demasiado grande.')
+    p.push(c as Buffer)
+  }
+  const j = p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}
+  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Aviso('No entendí el pedido.')
+  return j
+}
+/**
+ * Las rutas del chat. Devuelve false si la ruta no es del chat. Enchufe en servirTaller, después de revisar la llave:
+ *   if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void rutasChat(t, req, res, ruta)
+ *
+ *   GET  /apps/:id/chat                     conversaciones, programas (con su cobro) y cuál está trabajando
+ *   POST /apps/:id/chat/nueva               {agente, modelo, permisos}
+ *   GET  /apps/:id/chat/:conv               la conversación entera
+ *   GET  /apps/:id/chat/:conv/eventos       en vivo: un JSON por renglón (application/x-ndjson); primero {tipo:'todo'}
+ *   POST /apps/:id/chat/:conv/enviar        {texto, adjuntos, agente?, modelo?, permisos?}
+ *   POST /apps/:id/chat/:conv/detener
+ *   POST /apps/:id/chat/:conv/permiso       {permiso, si}
+ *   POST /apps/:id/chat/:conv/deshacer      {cambio}
+ *   POST /apps/:id/chat/:conv/borrar
+ */
+export async function rutasChat(t: Taller, req: IncomingMessage, res: ServerResponse, ruta: string): Promise<boolean> {
+  const m = /^\/apps\/([a-z0-9-]+)\/chat(?:\/(nueva|c[a-f0-9]{12}))?(?:\/([a-z]+))?$/.exec(ruta)
+  if (!m) return false
+  const json = (s: number, x: unknown) => void res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
+  const c = chatsDe(t)
+  const [, app, conv, accion] = m as unknown as [string, string, string | undefined, string | undefined]
+  const GET = req.method === 'GET'
+  const POST = req.method === 'POST'
+  try {
+    if (GET && !conv) return (json(200, c.lista(app)), true)
+    if (POST && conv === 'nueva' && !accion) return (json(201, c.nueva(app, await leerCuerpo(req, 10_000))), true)
+    if (!conv || conv === 'nueva') return (json(404, { error: 'No existe.' }), true)
+    if (GET && !accion) return (json(200, c.ver(app, conv)), true)
+    if (GET && accion === 'eventos') {
+      c.ver(app, conv)
+      res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' })
+      const soltar = c.escuchar(app, conv, (l) => void res.write(`${l}\n`))
+      const latido = setInterval(() => res.write('{"tipo":"latido"}\n'), 15_000)
+      const fin = () => (soltar(), clearInterval(latido))
+      req.on('close', fin)
+      res.on('close', fin)
+      return true
+    }
+    if (POST) {
+      const hacer: Record<string, () => Promise<unknown> | unknown> = {
+        enviar: async () => c.enviar(app, conv, await leerCuerpo(req, 30_000_000)),
+        detener: () => c.detener(app, conv),
+        permiso: async () => c.permiso(app, conv, await leerCuerpo(req, 10_000)),
+        deshacer: async () => c.deshacer(app, conv, await leerCuerpo(req, 10_000)),
+        borrar: () => c.borrar(app, conv),
+      }
+      if (accion && Object.hasOwn(hacer, accion)) return (json(200, await hacer[accion]!()), true)
+    }
+    json(404, { error: 'No existe.' })
+  } catch (e) {
+    const aviso = e instanceof Aviso || e instanceof SyntaxError
+    if (!res.headersSent) json(aviso ? 400 : 500, { error: e instanceof Aviso ? e.message : aviso ? 'No entendí el pedido.' : 'Algo falló. Intenta de nuevo.', ...(aviso ? {} : { detalle: String(e).slice(0, 300) }) })
+  }
+  return true
+}

@@ -1,0 +1,61 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, beforeAll, expect, it } from 'vitest'
+import { anotar, carpetaValida } from '../src/abiertas'
+import { Taller } from '../src/taller'
+
+const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
+const raiz = join(casa, 'Puzel')
+const mia = join(casa, 'proyectos', 'mi-tienda')
+const antes = process.env.HOME
+beforeAll(() => {
+  process.env.HOME = casa
+  mkdirSync(join(mia, 'src'), { recursive: true })
+  writeFileSync(join(mia, 'package.json'), '{"name":"mi-tienda"}')
+  writeFileSync(join(mia, 'src', 'index.ts'), 'export const hola = 1\n')
+  writeFileSync(join(mia, '.env'), 'CLAVE=secreta\n')
+  writeFileSync(join(mia, 'AGENTS.md'), 'mis instrucciones\n')
+  mkdirSync(raiz, { recursive: true })
+})
+afterAll(() => {
+  process.env.HOME = antes
+  rmSync(casa, { recursive: true, force: true })
+})
+
+it('no deja abrir todo el disco, tu carpeta personal, la de Puzel ni carpetas del sistema', () => {
+  for (const p of ['/', casa, raiz, join(raiz, 'x'), '/etc', '/mnt/c', '/mnt/c/Users', '/mnt/c/Windows/System32', '/mnt/c/Users/x/.ssh', '/mnt/c/Users/x/Documents', join(casa, '.ssh')]) {
+    mkdirSync(p.startsWith(casa) ? p : tmpdir(), { recursive: true })
+    expect(() => carpetaValida(p, raiz), p).toThrow()
+  }
+  expect(carpetaValida(mia, raiz)).toBe(mia)
+  expect(() => carpetaValida('relativa/x', raiz)).toThrow()
+})
+
+it('abre una carpeta tuya donde está, guarda versiones aparte y al quitarla no la borra', async () => {
+  const t = new Taller(raiz, ['node'])
+  const v = t.abrirCarpeta({ ruta: mia })
+  expect(v.carpeta).toBe(mia)
+  expect(v.abierta).toBe(true)
+  expect(t.lista().map((p) => p.id)).toContain(v.id)
+  // abrirla otra vez no la duplica
+  expect(t.abrirCarpeta({ ruta: mia }).id).toBe(v.id)
+  expect(t.lista().filter((p) => p.id === v.id)).toHaveLength(1)
+  // nada de Puzel se escribe dentro de tu carpeta
+  await new Promise((ok) => setTimeout(ok, 300))
+  expect(existsSync(join(mia, '.puzel'))).toBe(false)
+  expect(t.ver(v.id).versiones.length).toBe(1)
+  // lo que es solo para apps de Puzel no corre
+  await expect(Promise.resolve().then(() => t.esAbierta(v.id))).resolves.toBe(true)
+  await t.borrar(v.id, { confirmo: v.nombre })
+  expect(t.lista().map((p) => p.id)).not.toContain(v.id)
+  expect(readFileSync(join(mia, 'src', 'index.ts'), 'utf8')).toBe('export const hola = 1\n')
+  expect(readFileSync(join(mia, 'AGENTS.md'), 'utf8')).toBe('mis instrucciones\n')
+  expect(existsSync(join(mia, '.env'))).toBe(true)
+})
+
+it('una app nueva de Puzel no puede tomar el nombre de una carpeta abierta', () => {
+  const a = anotar(raiz, mia)
+  expect(a.id).toBe('mi-tienda')
+  expect(existsSync(join(raiz, 'mi-tienda'))).toBe(false)
+})

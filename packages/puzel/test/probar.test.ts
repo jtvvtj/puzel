@@ -100,3 +100,12 @@ it('reintentar repite la app que se eligió: la IA no parte con una carpeta vac�
   expect(await t.borrar(id, { confirmo: 'Mía' })).toEqual([])
   expect([existsSync(join(t.raiz, id)), existsSync(f)]).toEqual([false, false])
 })
+
+it('entiende qué app quiere la persona con sus palabras, o dice que no le quedó claro', async () => {
+  const { entender } = await import('../src/taller')
+  expect(entender('Quiero vender velas de soya, la tienda se llama Velas del Sur')).toEqual({ tipo: 'tienda', nombre: 'Velas del Sur' })
+  expect(entender('una página para mostrar mi peluquería «Rizos»')).toEqual({ tipo: 'pagina', nombre: 'Rizos' })
+  expect(entender('que mis clientes reserven hora para cortarse el pelo').tipo).toBe('reservas')
+  expect(entender('un blog de recetas').tipo).toBe('contenido')
+  expect(entender('algo bonito').tipo).toBeNull()
+})

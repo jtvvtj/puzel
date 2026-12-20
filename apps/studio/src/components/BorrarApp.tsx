@@ -6,7 +6,7 @@ import { Dicho, entrada } from '@/components/piezas-ui'
 import { Button, Dialog, toast } from '@/components/ui'
 import { pedir, textoDe, useMia, type Resumen } from '@/lib/taller'
 
-export function BorrarApp({ a, chico }: { a: Pick<Resumen, 'id' | 'nombre' | 'hecha'>; chico?: boolean }) {
+export function BorrarApp({ a, chico }: { a: Pick<Resumen, 'id' | 'nombre' | 'hecha' | 'abierta'>; chico?: boolean }) {
   const [abierto, setAbierto] = useState(false)
   const [nombre, setNombre] = useState('')
   const [error, setError] = useState('')
@@ -20,7 +20,7 @@ export function BorrarApp({ a, chico }: { a: Pick<Resumen, 'id' | 'nombre' | 'he
       setAbierto(false)
       if (useMia.getState().id === a.id) useMia.getState().elegir(null)
       await useMia.getState().cargar()
-      toast(`Borré ${a.nombre}.`)
+      toast(a.abierta ? `Quité ${a.nombre} de la lista. Tu carpeta sigue donde estaba.` : `Borré ${a.nombre}.`)
       void ir({ to: '/' })
     } catch (e) {
       setError(textoDe(e))
@@ -28,6 +28,19 @@ export function BorrarApp({ a, chico }: { a: Pick<Resumen, 'id' | 'nombre' | 'he
       setBorrando(false)
     }
   }
+  if (a.abierta)
+    return (
+      <>
+        <Button variant="ghost" size={chico ? 'icon' : 'md'} aria-label={`Quitar ${a.nombre} de la lista`} title="Quitar de la lista" onClick={() => (setError(''), setAbierto(true))}><Trash2 />{!chico && ' Quitar de la lista'}</Button>
+        <Dialog open={abierto} onClose={() => setAbierto(false)} title={`Quitar ${a.nombre} de la lista`} className="max-w-lg">
+          <div className="space-y-4 px-6 pb-6">
+            <p>Es una carpeta tuya: <strong>no se borra nada de ella</strong>. Solo deja de aparecer en Puzel, junto con las versiones que Puzel guardó aparte. Puedes abrirla de nuevo cuando quieras.</p>
+            {error && <Dicho>{error}</Dicho>}
+            <div className="flex justify-end gap-2"><Button size="md" onClick={() => setAbierto(false)}>Dejarla</Button><Button size="md" variant="primary" disabled={borrando} onClick={() => void borrar()}>{borrando ? 'Quitando…' : 'Quitar de la lista'}</Button></div>
+          </div>
+        </Dialog>
+      </>
+    )
   return (
     <>
       <Button variant="ghost" size={chico ? 'icon' : 'md'} aria-label={`Borrar ${a.nombre}`} title="Borrar" onClick={() => (setNombre(''), setError(''), setAbierto(true))}><Trash2 />{!chico && ' Borrar esta'}</Button>

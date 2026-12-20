@@ -1,0 +1,313 @@
+/** «Archivos»: las carpetas reales de la app, como en un editor de código. Se abren de a una, varias pestañas, se escribe directo. */
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { ChevronRight, FileCode2, FileJson, FileText, FolderArchive, FolderGit2, FolderOpen, Image, Lock, RefreshCw, X } from '@/components/icons'
+import { Dicho, Espera } from '@/components/piezas-ui'
+import { cn } from '@/lib/cn'
+import { pedir, textoDe, type Resumen } from '@/lib/taller'
+import { Codigo } from './Codigo'
+import { LadoIa, usePanelIa } from './LadoIa'
+
+interface Entrada { nombre: string; ruta: string; carpeta: boolean; soloLectura: boolean }
+type Hijos = Record<string, { entradas: Entrada[]; mas: number } | { error: string }>
+
+const padre = (r: string) => r.split('/').slice(0, -1).join('/')
+const ancestros = (r: string) => r.split('/').slice(0, -1).map((_, i, xs) => xs.slice(0, i + 1).join('/'))
+const nombreDe = (r: string) => r.split('/').pop()!
+
+/** `compacto`: la mesa de trabajo, con las carpetas escondidas hasta que se pidan. `lado`: algo más a la derecha (la app funcionando). */
+export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?: boolean; lado?: ReactNode }) {
+  const id = a.id
+  const guardadas = `puzel-pestanas:${id}`
+  const [hijos, setHijos] = useState<Hijos>({})
+  const [abiertas, setAbiertas] = useState<Set<string>>(() => new Set(['']))
+  const [cambiados, setCambiados] = useState<Set<string>>(new Set())
+  const [pestanas, setPestanas] = useState<string[]>([])
+  const [activa, setActiva] = useState<string | null>(null)
+  const [sucias, setSucias] = useState<Set<string>>(new Set())
+  const [error, setError] = useState('')
+  const [q, setQ] = useState('')
+  const [conCarpetas, setConCarpetas] = useState(!compacto)
+  const ia = usePanelIa(compacto ? 'mesa' : 'archivos', !compacto)
+  const [sel, setSel] = useState<{ ruta: string; desde: number; hasta: number; texto: string } | null>(null)
+  const [hallados, setHallados] = useState<Entrada[] | null>(null)
+  const abiertasRef = useRef(abiertas)
+  abiertasRef.current = abiertas
+
+  const cargar = useCallback(async (c: string) => {
+    try {
+      const r = await pedir<{ entradas: Entrada[]; mas: number; portada?: string | null; cambiados?: string[] }>(`/apps/${id}/archivos?carpeta=${encodeURIComponent(c)}`)
+      setHijos((h) => (JSON.stringify(h[c]) === JSON.stringify({ entradas: r.entradas, mas: r.mas }) ? h : { ...h, [c]: { entradas: r.entradas, mas: r.mas } }))
+      if (r.cambiados) setCambiados(new Set(r.cambiados))
+      return r
+    } catch (e) {
+      setHijos((h) => ({ ...h, [c]: { error: textoDe(e) } }))
+      if (!c) setError(textoDe(e))
+      return null
+    }
+  }, [id])
+  const abrirCarpetas = useCallback((rs: string[]) => {
+    setAbiertas((s) => new Set([...s, ...rs]))
+    for (const r of rs) void cargar(r)
+  }, [cargar])
+  const abrir = useCallback((r: string) => {
+    setPestanas((ps) => (ps.includes(r) ? ps : [...ps, r]))
+    setActiva(r)
+  }, [])
+
+  // al entrar: la carpeta de arriba, y las pestañas de la última vez (o la portada)
+  useEffect(() => {
+    void cargar('').then((r) => {
+      let antes: { pestanas: string[]; activa: string | null } | null = null
+      try {
+        antes = JSON.parse(localStorage.getItem(guardadas) ?? 'null')
+      } catch {
+        // nada guardado que sirva
+      }
+      if (antes?.pestanas?.length) {
+        setPestanas(antes.pestanas.slice(0, 20))
+        setActiva(antes.activa && antes.pestanas.includes(antes.activa) ? antes.activa : antes.pestanas[0]!)
+        if (antes.activa) abrirCarpetas(ancestros(antes.activa))
+      } else if (r?.portada) {
+        abrir(r.portada)
+        abrirCarpetas(ancestros(r.portada))
+      }
+    })
+  }, [cargar, guardadas, abrir, abrirCarpetas])
+  useEffect(() => {
+    if (pestanas.length) localStorage.setItem(guardadas, JSON.stringify({ pestanas, activa }))
+  }, [pestanas, activa, guardadas])
+  // si la IA crea o borra archivos, el árbol se pone al día solo
+  useEffect(() => {
+    const otraVez = () => document.visibilityState === 'visible' && abiertasRef.current.forEach((c) => void cargar(c))
+    const reloj = setInterval(otraVez, 5000)
+    window.addEventListener('focus', otraVez)
+    return () => (clearInterval(reloj), window.removeEventListener('focus', otraVez))
+  }, [cargar])
+  // buscar por nombre en toda la app (el motor no entra a node_modules)
+  useEffect(() => {
+    const n = q.trim()
+    if (!n) return void setHallados(null)
+    let vivo = true
+    const t = setTimeout(() => void pedir<{ encontrados: Entrada[] }>(`/apps/${id}/archivos?buscar=${encodeURIComponent(n)}`).then((r) => vivo && setHallados(r.encontrados), () => vivo && setHallados([])), 200)
+    return () => (clearTimeout(t), void (vivo = false))
+  }, [q, id])
+
+  const alternar = (r: string) => {
+    if (abiertas.has(r)) setAbiertas((s) => new Set([...s].filter((x) => x !== r && !x.startsWith(`${r}/`))))
+    else abrirCarpetas([r])
+  }
+  const cerrar = (r: string) => {
+    if (sucias.has(r) && !window.confirm(`«${nombreDe(r)}» tiene cambios sin guardar. ¿Cerrarlo igual y perderlos?`)) return
+    const i = pestanas.indexOf(r)
+    const quedan = pestanas.filter((x) => x !== r)
+    setPestanas(quedan)
+    setSucias((s) => new Set([...s].filter((x) => x !== r)))
+    if (activa === r) setActiva(quedan[Math.min(i, quedan.length - 1)] ?? null)
+    if (!quedan.length) localStorage.removeItem(guardadas)
+  }
+  const marcarSucia = useMemo(() => {
+    const m = new Map<string, (s: boolean) => void>()
+    return (r: string) => {
+      if (!m.has(r)) m.set(r, (s: boolean) => setSucias((x) => (x.has(r) === s ? x : s ? new Set([...x, r]) : new Set([...x].filter((y) => y !== r)))))
+      return m.get(r)!
+    }
+  }, [])
+  const marcarSeleccion = useMemo(() => {
+    const m = new Map<string, (s: { desde: number; hasta: number; texto: string } | null) => void>()
+    return (r: string) => {
+      if (!m.has(r)) m.set(r, (s) => setSel((x) => (s ? { ruta: r, ...s } : x?.ruta === r ? null : x)))
+      return m.get(r)!
+    }
+  }, [])
+  // dos pestañas con el mismo nombre: se agrega de qué carpeta es
+  const repetidos = useMemo(() => {
+    const c = new Map<string, number>()
+    for (const p of pestanas) c.set(nombreDe(p), (c.get(nombreDe(p)) ?? 0) + 1)
+    return c
+  }, [pestanas])
+  const cambioDentro = (r: string) => [...cambiados].some((c) => c.startsWith(`${r}/`))
+
+  const fila = (e: Entrada, nivel: number): ReactNode => {
+    const abierta = abiertas.has(e.ruta)
+    const h = hijos[e.ruta]
+    const nuevo = e.carpeta ? cambioDentro(e.ruta) : cambiados.has(e.ruta)
+    return (
+      <li key={e.ruta} data-ruta={e.ruta} role="treeitem" aria-expanded={e.carpeta ? abierta : undefined} aria-selected={e.ruta === activa}>
+        <button
+          type="button"
+          title={e.ruta}
+          onClick={() => (e.carpeta ? alternar(e.ruta) : abrir(e.ruta))}
+          style={{ paddingLeft: 8 + nivel * 14 }}
+          className={cn(
+            'flex h-[26px] w-full cursor-pointer items-center gap-1.5 pr-2 text-left text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset',
+            e.ruta === activa ? 'bg-accent text-foreground' : 'text-foreground/85 hover:bg-accent/60',
+            e.soloLectura && 'text-muted-foreground',
+          )}
+        >
+          {e.carpeta ? <ChevronRight className={cn('size-3.5 shrink-0 text-muted-foreground transition-transform', abierta && 'rotate-90')} aria-hidden /> : <span className="w-3.5 shrink-0" />}
+          {e.carpeta ? <IconoCarpeta nombre={e.nombre} abierta={abierta} /> : <IconoArchivo nombre={e.nombre} />}
+          <span className={cn('min-w-0 flex-1 truncate', nuevo && 'text-enlace')}>{e.nombre}</span>
+          {nuevo && <span className="size-1.5 shrink-0 rounded-full bg-enlace" title={e.carpeta ? 'Adentro hay algo que cambió en el último cambio' : 'Cambió en el último cambio'} />}
+        </button>
+        {e.carpeta && abierta && (
+          <ul role="group">
+            {!h ? <li style={{ paddingLeft: 30 + nivel * 14 }} className="h-[26px] text-[13px] leading-[26px] text-muted-foreground">Abriendo…</li> : 'error' in h ? <li style={{ paddingLeft: 30 + nivel * 14 }} className="py-1 text-[13px] text-destructive">{h.error}</li> : (
+              <>
+                {h.entradas.map((x) => fila(x, nivel + 1))}
+                {!h.entradas.length && <li style={{ paddingLeft: 30 + nivel * 14 }} className="h-[26px] text-[13px] leading-[26px] text-muted-foreground">Vacía</li>}
+                {h.mas > 0 && <li style={{ paddingLeft: 30 + nivel * 14 }} className="h-[26px] text-[13px] leading-[26px] text-muted-foreground">y {h.mas} más que no se muestran</li>}
+              </>
+            )}
+          </ul>
+        )}
+      </li>
+    )
+  }
+
+  const raiz = hijos['']
+  if (error && !raiz) return <div className="p-6"><Dicho>{error}</Dicho></div>
+  return (
+    <div className="flex h-full min-h-0">
+      <aside aria-label="Archivos de la app" className={cn('flex w-[264px] shrink-0 flex-col border-r bg-fondo', !conCarpetas && 'hidden')}>
+        <div className="flex h-9 shrink-0 items-center gap-1 pr-1 pl-4">
+          <span className="min-w-0 flex-1 truncate text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{a.nombre}</span>
+          <button type="button" title="Volver a mirar las carpetas" aria-label="Volver a mirar las carpetas" onClick={() => abiertas.forEach((c) => void cargar(c))} className="grid size-7 cursor-pointer place-items-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"><RefreshCw className="size-3.5" aria-hidden /></button>
+          <button type="button" title="Cerrar todas las carpetas" aria-label="Cerrar todas las carpetas" onClick={() => setAbiertas(new Set(['']))} className="grid size-7 cursor-pointer place-items-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"><Plegar /></button>
+        </div>
+        <div className="px-2 pb-2">
+          <input type="search" aria-label="Buscar un archivo por nombre" placeholder="Buscar por nombre" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setQ('')} className="h-7 w-full rounded border border-input bg-background px-2 text-[13px] outline-none focus-visible:border-ring" />
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto pb-4">
+          {q.trim() ? (
+            !hallados ? <p className="px-4 text-[13px] text-muted-foreground">Buscando…</p> : !hallados.length ? <p className="px-4 text-[13px] text-muted-foreground">Ningún archivo se llama así.</p> : (
+              <ul role="listbox" aria-label="Encontrados">
+                {hallados.map((e) => (
+                  <li key={e.ruta}>
+                    <button type="button" title={e.ruta} onClick={() => (e.carpeta ? (setQ(''), abrirCarpetas([...ancestros(e.ruta), e.ruta])) : (abrir(e.ruta), abrirCarpetas(ancestros(e.ruta))))} className={cn('flex h-[26px] w-full cursor-pointer items-center gap-1.5 px-3 text-left text-[13px] hover:bg-accent/60', e.ruta === activa && 'bg-accent')}>
+                      {e.carpeta ? <IconoCarpeta nombre={e.nombre} abierta={false} /> : <IconoArchivo nombre={e.nombre} />}
+                      <span className="shrink-0">{e.nombre}</span>
+                      <span className="min-w-0 truncate text-xs text-muted-foreground">{padre(e.ruta)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : !raiz ? <Espera>Mirando las carpetas…</Espera> : 'error' in raiz ? <p className="px-4 text-[13px] text-destructive">{raiz.error}</p> : (
+            <ul role="tree" aria-label="Carpetas de la app">
+              {raiz.entradas.map((e) => fila(e, 0))}
+              {raiz.mas > 0 && <li className="px-4 text-[13px] text-muted-foreground">y {raiz.mas} más que no se muestran</li>}
+            </ul>
+          )}
+        </div>
+      </aside>
+      <section aria-label="Editor" className="flex min-w-0 flex-1 flex-col">
+        {(
+
+          <div role="tablist" aria-label="Archivos abiertos" onWheel={(e) => e.deltaY && (e.currentTarget.scrollLeft += e.deltaY)} className="flex h-9 shrink-0 items-stretch overflow-x-auto border-b bg-fondo [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {compacto && (
+              <button type="button" aria-pressed={conCarpetas} title={conCarpetas ? 'Esconder las carpetas' : 'Ver las carpetas'} aria-label={conCarpetas ? 'Esconder las carpetas' : 'Ver las carpetas'} onClick={() => setConCarpetas((v) => !v)} className={cn('grid w-9 shrink-0 cursor-pointer place-items-center border-r hover:text-foreground', conCarpetas ? 'text-enlace' : 'text-muted-foreground')}>
+                <FolderOpen className="size-4" aria-hidden />
+              </button>
+            )}
+            {pestanas.map((r) => {
+              const sucia = sucias.has(r)
+              const es = r === activa
+              return (
+                <div
+                  key={r}
+                  role="tab"
+                  aria-selected={es}
+                  tabIndex={0}
+                  title={r}
+                  onClick={() => setActiva(r)}
+                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setActiva(r)}
+                  onAuxClick={(e) => e.button === 1 && cerrar(r)}
+                  className={cn('group/p relative flex shrink-0 cursor-pointer items-center gap-1.5 border-r pr-1.5 pl-3 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset', es ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground')}
+                >
+                  {es && <span className="absolute inset-x-0 top-0 h-px bg-ring" aria-hidden />}
+                  <IconoArchivo nombre={nombreDe(r)} />
+                  <span className="whitespace-nowrap">{nombreDe(r)}</span>
+                  {(repetidos.get(nombreDe(r)) ?? 0) > 1 && <span className="text-xs whitespace-nowrap text-muted-foreground">{nombreDe(padre(r) || '.')}</span>}
+                  <button
+                    type="button"
+                    aria-label={sucia ? `Cerrar ${nombreDe(r)} (tiene cambios sin guardar)` : `Cerrar ${nombreDe(r)}`}
+                    onClick={(e) => (e.stopPropagation(), cerrar(r))}
+                    className={cn('grid size-5 cursor-pointer place-items-center rounded hover:bg-accent', !sucia && !es && 'opacity-0 group-hover/p:opacity-100 focus-visible:opacity-100')}
+                  >
+                    {sucia ? <span className="size-2 rounded-full bg-foreground/80 group-hover/p:hidden" data-sin-guardar aria-hidden /> : null}
+                    <X className={cn('size-3.5', sucia && 'hidden group-hover/p:block')} aria-hidden />
+                  </button>
+                </div>
+              )
+            })}
+            <button type="button" aria-pressed={ia.abierto} title={ia.abierto ? 'Esconder el chat con la IA' : 'Conversar con la IA'} onClick={ia.alternar} className={cn('sticky right-0 ml-auto flex shrink-0 cursor-pointer items-center gap-1.5 border-l bg-fondo px-3 text-[13px] font-medium hover:text-foreground', ia.abierto ? 'text-enlace' : 'text-muted-foreground')}>
+              <Chispa />
+              IA
+            </button>
+          </div>
+        )}
+        {pestanas.map((r) => (
+          <div key={r} className={cn('flex min-h-0 flex-1 flex-col', r !== activa && 'hidden')}>
+            <Codigo ruta={r} activo={r === activa} onSucio={marcarSucia(r)} onSeleccion={marcarSeleccion(r)} />
+          </div>
+        ))}
+        {!pestanas.length && <div className="flex flex-1 items-center justify-center p-8 text-center text-muted-foreground">{raiz ? 'Elige un archivo a la izquierda para verlo.' : ''}</div>}
+      </section>
+      {/* aquí va la IA, a la derecha: si está vacío no ocupa lugar */}
+      {lado}
+      <div id="lado-ia" className="flex min-h-0 shrink-0 flex-col border-l empty:hidden">
+        {ia.abierto && (
+          <LadoIa
+            app={id}
+            archivoActual={activa}
+            renglones={sel && sel.ruta === activa ? sel : null}
+            onVerEnArchivos={(r) => (abrir(r), abrirCarpetas(ancestros(r)))}
+            onCambios={() => abiertas.forEach((c) => void cargar(c))}
+            ancho={ia.ancho}
+            ponerAncho={ia.ponerAncho}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+const Chispa = () => (
+  <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor" aria-hidden><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4L8 1.5zM12.5 10.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4z" /></svg>
+)
+const Plegar = () => (
+  <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" /><path d="M5.5 8h5" /></svg>
+)
+function IconoCarpeta({ nombre, abierta }: { nombre: string; abierta: boolean }) {
+  if (nombre === '.git') return <FolderGit2 className="size-4 shrink-0 text-[#e06c4c]" aria-hidden />
+  if (nombre === 'node_modules') return <FolderArchive className="size-4 shrink-0 text-[#8bc34a]/80" aria-hidden />
+  if (abierta) return <FolderOpen className="size-4 shrink-0 text-[#d7b46a]" aria-hidden />
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-[#d7b46a]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+    </svg>
+  )
+}
+/** Un ícono chico por tipo, como en los editores: con letras y colores de cada lenguaje. */
+const LETRAS: [RegExp, string, string][] = [
+  [/\.tsx?$/, 'TS', '#4aa3df'],
+  [/\.(jsx?|mjs|cjs)$/, 'JS', '#e3c84b'],
+  [/\.(css|scss|sass|less)$/, '#', '#b07fd4'],
+  [/\.html?$/, '<>', '#e8754f'],
+  [/\.mdx?$/, 'M', '#5fa8c9'],
+  [/\.(ya?ml|toml|ini)$/, '≡', '#d36f6f'],
+  [/\.(sh|bash|ps1|bat)$/, '>_', '#8bc34a'],
+  [/\.(py)$/, 'PY', '#5d9fd6'],
+  [/\.(sql|prisma)$/, 'DB', '#c792ea'],
+  [/(^|\/)Dockerfile$|\.dockerignore$/, 'D', '#3d9ae6'],
+]
+function IconoArchivo({ nombre }: { nombre: string }) {
+  const n = nombre.toLowerCase()
+  if (/\.(tsx|jsx)$/.test(n)) return <FileCode2 className="size-4 shrink-0 text-[#4fc1e9]" aria-hidden />
+  if (/(lock\.json|\.lock|lockb|lock\.ya?ml)$/.test(n)) return <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+  if (/\.json5?$/.test(n)) return <FileJson className="size-4 shrink-0 text-[#e3c84b]" aria-hidden />
+  if (/\.(png|jpe?g|gif|webp|svg|ico|avif|bmp)$/.test(n)) return <Image className="size-4 shrink-0 text-[#4fb38b]" aria-hidden />
+  const l = LETRAS.find(([re]) => re.test(n))
+  if (l) return <span aria-hidden className="inline-flex w-4 shrink-0 justify-center font-mono text-[9.5px] leading-none font-bold" style={{ color: l[2] }}>{l[1]}</span>
+  return <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+}

@@ -1,7 +1,7 @@
 /** La ventana de Puzel: barra con tu app, riel, menú, la página, la barra de abajo y las terminales por encima de todo. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
-import { Archive, BookOpen, Check, ChevronDown, CloudUpload, Download, Eye, FileText, FlaskConical, History, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Plug, Plus, Puzzle, Search, ShieldCheck, SlidersHorizontal, Star, Terminal, Type } from '@/components/icons'
+import { Archive, BookOpen, Check, ChevronDown, CloudUpload, Download, Eye, FileText, FlaskConical, History, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Plug, Plus, Puzzle, Search, Share2, ShieldCheck, SlidersHorizontal, Sparkles, Star, Terminal, Type } from '@/components/icons'
 import { openPalette } from '@/components/book/overlays'
 import { Logo } from '@/components/Puzle'
 import { Punto, useMiApp } from '@/components/piezas-ui'
@@ -21,7 +21,7 @@ const quieto = { WebkitAppRegion: 'no-drag' } as CSSProperties
 const foco = 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 const RIEL = [['/', 'Tu código y tu app', Puzzle], ['/tus-apps', 'Tus apps', LayoutGrid], ['/archivos', 'Archivos', FileText], ['buscar', 'Buscar', Search], ['/book', 'Piezas', BookOpen]] as const
-const DE_APP = [['/mi/falta', 'Qué falta', ListChecks, 'falta'], ['/mi/revisar', 'Revisar', FlaskConical, ''], ['/mi/agregar', 'Qué agregar', Star, ''], ['/mi/pruebas', 'Pruebas', ShieldCheck, 'pruebas'], ['/versiones', 'Versiones', History, 'versiones'], ['/mi/copia', 'Guardar copia', Archive, ''], ['/mi/publicar', 'Publicar', CloudUpload, '']] as const
+const DE_APP = [['/mi/falta', 'Qué falta', ListChecks, 'falta'], ['/mi/revisar', 'Revisar', FlaskConical, ''], ['/mi/agregar', 'Qué agregar', Star, ''], ['/mi/pruebas', 'Pruebas', ShieldCheck, 'pruebas'], ['/mi/limpio', 'Código limpio', Sparkles, ''], ['/versiones', 'Historial', History, 'versiones'], ['/mi/copia', 'Guardar copia', Archive, ''], ['/mi/publicar', 'Publicar', CloudUpload, '']] as const
 const PARA_APP = [['/book', 'Piezas', BookOpen], ['/canvas', 'Diseñar a mano', LayoutTemplate], ['/letras', 'Íconos y letras', Type], ['/hechas', 'Apps ya hechas', Download]] as const
 const DE_PUZEL = [['/conectar', 'Conectar', Plug], ['/computador', 'Mi computador', Monitor], ['/ajustes', 'Ajustes', SlidersHorizontal]] as const
 
@@ -89,6 +89,9 @@ function useRecoger(alGuardar: () => void) {
     for (const e of lista) {
       const trabajaba = antes.current.get(e.id)
       antes.current.set(e.id, e.trabajando || (e.programa !== '' && e.programa !== 'otro' && e.programa !== 'claude'))
+      // el historial anota quién trabajaba cuando cambió algo
+      const prog = ({ claude: 'Claude Code', opencode: 'OpenCode', codex: 'Codex' } as Record<string, string>)[e.programa]
+      if (prog && !!trabajaba !== !!antes.current.get(e.id)) void pedir('/actividad', { carpeta: e.carpeta, quien: `${prog} en la terminal`, trabajando: !!antes.current.get(e.id) }).catch(() => {})
       if (!trabajaba || antes.current.get(e.id)) continue
       const app = useMia.getState().apps?.find((a) => e.carpeta.endsWith(`/${a.id}`))
       if (!app?.hecha || andando(app.fase)) continue
@@ -225,18 +228,29 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
           {app && (
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Link to="/mi" className={btn({ size: 'md', className: 'text-[15px]' })}><Eye /> Tu app</Link>
-              <Link to="/mi/mapa" className={btn({ size: 'md', className: 'text-[15px]' })}><Puzzle /> Mapa</Link>
+              {!app.abierta && <Link to="/mi/mapa" className={btn({ size: 'md', className: 'text-[15px]' })}><Puzzle /> Mapa</Link>}
+              <Link to="/mi/mapa-app" className={btn({ size: 'md', className: 'col-span-2 text-[15px]' })}><Share2 /> Mapa de tu app</Link>
             </div>
           )}
           <hr className="my-2.5 shrink-0" />
-          {app ? DE_APP.map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n="Empezar" I={House} /><Item to="/crear" n="Crear una app" I={Plus} /></>}
+          {app ? DE_APP.filter(([to]) => !app.abierta || to === '/versiones' || to === '/mi/limpio').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n="Empezar" I={House} /><Item to="/crear" n="Crear una app" I={Plus} /></>}
           <hr className="my-2.5 shrink-0" />
           {PARA_APP.map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
           <span className="min-h-3 flex-1" />
           <hr className="mb-2.5 shrink-0" />
           {DE_PUZEL.map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
         </nav>
-        <main id="marco" tabIndex={-1} className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background outline-none">{children ?? <Outlet />}</main>
+        {/* la terminal anclada donde la persona quiera: la página se acomoda al lado, o queda detrás si va al medio */}
+        <div className="flex min-h-0 min-w-0 flex-1">
+          <div id="ancla-izquierda" className="contents" />
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <div id="ancla-arriba" className="contents" />
+            <main id="marco" tabIndex={-1} className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background outline-none has-[~#ancla-medio>*]:hidden">{children ?? <Outlet />}</main>
+            <div id="ancla-medio" className="contents" />
+            <div id="ancla-abajo" className="contents" />
+          </div>
+          <div id="ancla-derecha" className="contents" />
+        </div>
       </div>
       <footer className="flex h-9 shrink-0 items-center gap-5 border-t px-4 text-sm text-muted-foreground">
         <button type="button" data-pc aria-haspopup="dialog" aria-expanded={pc} onClick={() => partes && setPc((x) => !x)} className={cn('flex cursor-pointer items-center gap-2 rounded', foco, partes && (mal ? 'text-destructive' : falta ? 'text-aviso' : 'text-enlace'))}><Monitor className="size-4" aria-hidden />{!partes ? 'Revisando tu computador…' : falta ? `Tu computador: falta ${falta === 1 ? 'una cosa' : `${falta} cosas`}` : 'Tu computador está listo'}</button>

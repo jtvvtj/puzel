@@ -36,6 +36,7 @@ const puente: Escritorio = {
   copiar: (t) => ipcRenderer.send('copiar', t),
   pegar: () => ipcRenderer.invoke('pegar') as Promise<string>,
   abrirEnlace: (u) => ipcRenderer.send('enlace', u),
+  elegirCarpeta: () => ipcRenderer.invoke('elegir-carpeta') as Promise<string | null>,
 }
 contextBridge.exposeInMainWorld('puzelEscritorio', puente)
 // la primera vez (partida.html) solo puede pedir esto; el programa revisa quién lo pide

@@ -1,0 +1,517 @@
+/**
+ * El chat con la IA, a la derecha de «Archivos», como en Codex o Claude Desktop: lo que escribes, lo que responde (con
+ * formato y código con colores), los pasos que dio, los cambios en verde y rojo, y las preguntas de permiso.
+ * Por dentro usa Claude Code u OpenCode encerrados en la carpeta de la app (packages/puzel/src/chat.ts).
+ */
+import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
+import * as L from '@/components/icons'
+import { CodeView } from '@/components/CodeView'
+import { Button } from '@/components/ui'
+import { cn } from '@/lib/cn'
+import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
+import { textoDe } from '@/lib/taller'
+
+type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
+export interface ChatProps {
+  app: string
+  /** el archivo abierto en «Archivos», para adjuntarlo con un clic */
+  archivoActual?: string | null
+  /** renglones marcados en el editor */
+  renglones?: { ruta: string; desde: number; hasta: number; texto: string } | null
+  onVerEnArchivos?: (archivo: string) => void
+  /** si no se da, se deshace aquí mismo (vuelve el archivo a como estaba, si nadie lo tocó después) */
+  onDeshacer?: (x: { conversacion: string; cambio: string; archivo: string }) => void | Promise<void>
+  onAbrirEnTerminal?: (x: { agente: string; modelo: string; sesion: string; conversacion: string }) => void
+  /** al terminar cada respuesta, con los archivos que cambiaron (para refrescar las pestañas) */
+  onCambios?: (archivos: string[]) => void
+  className?: string
+}
+
+const PERMISOS: { id: Permisos; titulo: string }[] = [
+  { id: 'cambios', titulo: 'Pregunta antes de correr comandos' },
+  { id: 'preguntar', titulo: 'Pregunta antes de cada cambio' },
+  { id: 'todo', titulo: 'No preguntes nada' },
+]
+const plata = (d: number) => (d <= 0 ? 'gratis' : d < 0.01 ? 'menos de 1 centavo de dólar' : d < 1 ? `${Math.round(d * 100)} centavos de dólar` : `${d.toFixed(2).replace('.', ',')} dólares`)
+const clave = (app: string) => `puzel-chat-${app}`
+const leerUltima = (app: string) => {
+  try {
+    return localStorage.getItem(clave(app))
+  } catch {
+    return null
+  }
+}
+const guardarUltima = (app: string, id: string | null) => {
+  try {
+    if (id) localStorage.setItem(clave(app), id)
+    else localStorage.removeItem(clave(app))
+  } catch {}
+}
+
+export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshacer, onAbrirEnTerminal, onCambios, className }: ChatProps) {
+  const { l, error: errorLista, cargar } = useListaChat(app)
+  const [conv, setConv] = useState<string | null>(() => leerUltima(app))
+  const { c, error: errorConv } = useConversacion(app, conv)
+  const [elegido, setElegido] = useState('')
+  const [permisos, setPermisos] = useState<Permisos>('cambios')
+  const [texto, setTexto] = useState('')
+  const [adjuntos, setAdjuntos] = useState<AdjuntoChat[]>([])
+  const [error, setError] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const [verLista, setVerLista] = useState(false)
+  const abajo = useRef<HTMLDivElement>(null)
+  const caja = useRef<HTMLDivElement>(null)
+  const pegado = useRef(true)
+  // la recién creada todavía no sale en la lista: no se toma por borrada
+  const creadas = useRef(new Set<string>())
+
+  useEffect(() => setConv(leerUltima(app)), [app])
+  // la conversación guardada ya no existe: se parte con una nueva
+  useEffect(() => {
+    if (l && conv && !creadas.current.has(conv) && !l.conversaciones.some((x) => x.id === conv)) (setConv(null), guardarUltima(app, null))
+  }, [l, conv, app])
+  useEffect(() => {
+    if (c) (setElegido(`${c.agente}|${c.modelo}`), setPermisos(c.permisos))
+  }, [c?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const programa: Programa | undefined = l?.programas.find((p) => `${p.agente}|${p.modelo}` === elegido) ?? l?.programas[0]
+
+  // al terminar una respuesta: la lista se ordena de nuevo y las pestañas se refrescan
+  const ultimoFin = c?.eventos.findLast((e) => e.tipo === 'fin') as Ev<'fin'> | undefined
+  const finVisto = useRef<number | null>(null)
+  useEffect(() => {
+    if (!ultimoFin) return
+    if (finVisto.current !== null && finVisto.current !== ultimoFin.n) {
+      cargar()
+      if (ultimoFin.archivos.length) onCambios?.(ultimoFin.archivos)
+    }
+    finVisto.current = ultimoFin.n
+  }, [ultimoFin, cargar, onCambios])
+
+  // se baja solo mientras la persona esté mirando lo último
+  useEffect(() => {
+    if (pegado.current) abajo.current?.scrollIntoView({ block: 'end' })
+  }, [c?.eventos])
+
+  const elegir = (id: string | null) => {
+    setConv(id)
+    guardarUltima(app, id)
+    setVerLista(false)
+    setError('')
+  }
+  const enviar = async () => {
+    const t = texto.trim()
+    if ((!t && !adjuntos.length) || enviando || !programa) return
+    setEnviando(true)
+    setError('')
+    try {
+      let id = conv
+      if (!id) {
+        id = (await chat.nueva(app, { agente: programa.agente, modelo: programa.modelo, permisos })).id
+        creadas.current.add(id)
+        elegir(id)
+      }
+      await chat.enviar(app, id, { texto: t, adjuntos, agente: programa.agente, modelo: programa.modelo, permisos })
+      setTexto('')
+      setAdjuntos([])
+      pegado.current = true
+      cargar()
+    } catch (e) {
+      setError(textoDe(e))
+    } finally {
+      setEnviando(false)
+    }
+  }
+  const agregar = (a: AdjuntoChat) => setAdjuntos((xs) => (xs.some((x) => JSON.stringify(x) === JSON.stringify(a)) ? xs : [...xs, a]))
+  const imagenes = (fs: FileList | File[]) => {
+    for (const f of Array.from(fs)) {
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) continue
+      if (f.size > 5_000_000) {
+        setError('Esa imagen es muy grande: tiene que pesar menos de 5 MB.')
+        continue
+      }
+      const r = new FileReader()
+      r.onload = () => agregar({ tipo: 'imagen', nombre: f.name || 'imagen pegada', mime: f.type, datos: String(r.result).split(',')[1] ?? '' })
+      r.readAsDataURL(f)
+    }
+  }
+  const alPegar = (e: ClipboardEvent) => {
+    const fs = Array.from(e.clipboardData.files).filter((f) => f.type.startsWith('image/'))
+    if (fs.length) (e.preventDefault(), imagenes(fs))
+  }
+  const deshacer = async (x: Ev<'cambio'>) => {
+    if (!conv) return
+    try {
+      if (onDeshacer) await onDeshacer({ conversacion: conv, cambio: x.id, archivo: x.archivo })
+      else {
+        await chat.deshacer(app, conv, x.id)
+        onCambios?.([x.archivo])
+      }
+    } catch (e) {
+      setError(textoDe(e))
+    }
+  }
+  const responder = (id: string, si: boolean) => conv && void chat.permiso(app, conv, id, si).catch((e) => setError(textoDe(e)))
+  const trabajando = !!c?.trabajando
+  const otraTrabajando = !!l?.trabajando && l.trabajando !== conv
+
+  return (
+    <section aria-label="Chat con la IA" className={cn('flex h-full min-h-0 flex-col bg-fondo text-sm', className)}>
+      <header className="flex items-center gap-1 border-b px-2 py-1.5">
+        <div className="relative min-w-0 flex-1">
+          <button type="button" className="flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left hover:bg-accent" aria-expanded={verLista} onClick={() => setVerLista((v) => !v)}>
+            <L.History className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <span className="truncate font-medium">{c?.titulo ?? 'Conversación nueva'}</span>
+            <L.ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          </button>
+          {verLista && (
+            <div className="absolute top-full left-0 z-20 mt-1 max-h-80 w-72 overflow-auto rounded-lg border bg-card p-1 shadow-lg" role="menu">
+              {!l?.conversaciones.length && <p className="px-3 py-2 text-muted-foreground">Todavía no hay conversaciones.</p>}
+              {l?.conversaciones.map((x) => (
+                <div key={x.id} className={cn('group flex items-center rounded-md', x.id === conv && 'bg-accent')}>
+                  <button type="button" role="menuitem" className="min-w-0 flex-1 px-3 py-2 text-left" onClick={() => elegir(x.id)}>
+                    <span className="block truncate">{x.titulo}</span>
+                    <span className="block text-xs text-muted-foreground">{new Date(x.cambiado).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' })}{l.trabajando === x.id ? ' · respondiendo' : ''}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="mr-1 rounded p-1.5 text-muted-foreground opacity-0 group-hover:opacity-100 hover:bg-background focus-visible:opacity-100"
+                    aria-label={`Borrar «${x.titulo}»`}
+                    onClick={() => void chat.borrar(app, x.id).then(() => (x.id === conv && elegir(null), cargar()), (e) => setError(textoDe(e)))}
+                  >
+                    <L.Trash2 className="size-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <Button variant="ghost" size="icon-sm" title="Nueva conversación" aria-label="Nueva conversación" onClick={() => elegir(null)}>
+          <L.Plus className="size-4" />
+        </Button>
+        {onAbrirEnTerminal && (
+          <Button variant="ghost" size="icon-sm" title="Abrir en la terminal" aria-label="Abrir en la terminal" disabled={!c?.sesion} onClick={() => c && onAbrirEnTerminal({ agente: c.agente, modelo: c.modelo, sesion: c.sesion, conversacion: c.id })}>
+            <L.Terminal className="size-4" />
+          </Button>
+        )}
+      </header>
+
+      <div
+        ref={caja}
+        className="min-h-0 flex-1 overflow-y-auto px-3 py-3"
+        onScroll={(e) => {
+          const d = e.currentTarget
+          pegado.current = d.scrollHeight - d.scrollTop - d.clientHeight < 60
+        }}
+      >
+        {!c?.eventos.length && (
+          <div className="mt-10 px-4 text-center text-muted-foreground">
+            <L.Sparkles className="mx-auto mb-3 size-6" aria-hidden />
+            <p className="font-medium text-foreground">Pídele a la IA lo que quieras cambiar</p>
+            <p className="mt-1">Por ejemplo: «Pon el precio en pesos chilenos» o «¿Qué hace este archivo?». Ve solo la carpeta de esta app.</p>
+          </div>
+        )}
+        {c && <Mensajes eventos={c.eventos} trabajando={trabajando} onVer={onVerEnArchivos} onDeshacer={deshacer} onResponder={responder} />}
+        <div ref={abajo} />
+      </div>
+
+      <div className="border-t p-2">
+        {(error || errorConv || errorLista) && (
+          <p role="alert" className="mb-2 rounded-md bg-red-500/10 px-3 py-2 text-red-300">
+            {error || errorConv || errorLista}
+          </p>
+        )}
+        {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">La IA está respondiendo en otra conversación de esta app.</p>}
+        {(adjuntos.length > 0 || archivoActual || renglones) && (
+          <div className="mb-2 flex flex-wrap gap-1.5">
+            {adjuntos.map((a, i) => (
+              <span key={i} className="inline-flex max-w-full items-center gap-1 rounded-md border bg-card py-0.5 pr-1 pl-2 text-xs">
+                {a.tipo === 'imagen' ? <L.Image className="size-3.5 shrink-0" aria-hidden /> : <L.FileCode2 className="size-3.5 shrink-0" aria-hidden />}
+                <span className="truncate">{a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta} (renglones ${a.desde} a ${a.hasta})` : a.ruta}</span>
+                <button type="button" className="rounded p-0.5 hover:bg-accent" aria-label="Quitar adjunto" onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
+                  <L.X className="size-3" />
+                </button>
+              </span>
+            ))}
+            {archivoActual && !adjuntos.some((a) => a.tipo === 'archivo' && a.ruta === archivoActual) && (
+              <button type="button" className="inline-flex items-center gap-1 rounded-md border border-dashed px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground" onClick={() => agregar({ tipo: 'archivo', ruta: archivoActual })}>
+                <L.Plus className="size-3" aria-hidden /> {archivoActual.split('/').pop()}
+              </button>
+            )}
+            {renglones && (
+              <button type="button" className="inline-flex items-center gap-1 rounded-md border border-dashed px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground" onClick={() => agregar({ tipo: 'renglones', ...renglones })}>
+                <L.Plus className="size-3" aria-hidden /> Renglones marcados ({renglones.desde} a {renglones.hasta})
+              </button>
+            )}
+          </div>
+        )}
+        <div className="rounded-lg border bg-card focus-within:ring-2 focus-within:ring-ring">
+          <label htmlFor={`chat-${app}`} className="sr-only">
+            Escríbele a la IA
+          </label>
+          <textarea
+            id={`chat-${app}`}
+            rows={3}
+            className="block max-h-60 w-full resize-none bg-transparent px-3 py-2 outline-none placeholder:text-muted-foreground"
+            placeholder={trabajando ? 'Espera a que termine, o apriétale «Detener»' : 'Escríbele a la IA… (Enter envía, Mayús+Enter baja de renglón)'}
+            value={texto}
+            onChange={(e) => setTexto(e.target.value)}
+            onPaste={alPegar}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) (e.preventDefault(), void enviar())
+            }}
+          />
+          <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1.5">
+            <label className="cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground" title="Adjuntar una imagen">
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only" onChange={(e) => (e.target.files && imagenes(e.target.files), (e.target.value = ''))} />
+              <L.ImagePlus className="size-4" aria-hidden />
+              <span className="sr-only">Adjuntar una imagen</span>
+            </label>
+            <select aria-label="Qué IA responde" className="h-7 max-w-44 min-w-0 rounded-md bg-transparent px-1 text-xs text-muted-foreground hover:bg-accent" value={programa ? `${programa.agente}|${programa.modelo}` : ''} onChange={(e) => setElegido(e.target.value)} disabled={trabajando}>
+              {!l?.programas.length && <option value="">Falta instalar una IA</option>}
+              {l?.programas.map((p) => (
+                <option key={`${p.agente}|${p.modelo}`} value={`${p.agente}|${p.modelo}`}>
+                  {p.titulo} ({p.programa})
+                </option>
+              ))}
+            </select>
+            <select aria-label="Cuándo pide permiso" className="h-7 max-w-44 min-w-0 rounded-md bg-transparent px-1 text-xs text-muted-foreground hover:bg-accent" value={permisos} onChange={(e) => setPermisos(e.target.value as Permisos)} disabled={trabajando}>
+              {PERMISOS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.titulo}
+                </option>
+              ))}
+            </select>
+            <span className="flex-1" />
+            {trabajando ? (
+              <Button size="sm" variant="secondary" onClick={() => conv && void chat.detener(app, conv).catch((e) => setError(textoDe(e)))}>
+                <L.Square className="size-3.5" aria-hidden /> Detener
+              </Button>
+            ) : (
+              <Button size="sm" variant="primary" disabled={enviando || otraTrabajando || !programa || (!texto.trim() && !adjuntos.length)} onClick={() => void enviar()}>
+                <L.Send className="size-3.5" aria-hidden /> Enviar
+              </Button>
+            )}
+          </div>
+        </div>
+        {programa && <p className="mt-1.5 px-1 text-xs text-muted-foreground">{programa.queEs}{c && c.costo > 0 ? ` En esta conversación: ${plata(c.costo)}.` : ''}</p>}
+      </div>
+    </section>
+  )
+}
+
+/** Los mensajes, de a turnos: lo tuyo a la derecha y lo de la IA a la izquierda, con sus pasos plegados. */
+function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eventos: EventoChat[]; trabajando: boolean; onVer?: (a: string) => void; onDeshacer: (c: Ev<'cambio'>) => void; onResponder: (id: string, si: boolean) => void }) {
+  // los pasos seguidos van juntos, en una sola lista que se abre
+  const grupos = useMemo(() => {
+    const g: (EventoChat | Ev<'paso'>[])[] = []
+    for (const e of eventos) {
+      const ult = g.at(-1)
+      if (e.tipo === 'paso' && Array.isArray(ult)) ult.push(e)
+      else g.push(e.tipo === 'paso' ? [e] : e)
+    }
+    return g
+  }, [eventos])
+  const ultimoTurno = eventos.at(-1)?.turno
+  return (
+    <div className="space-y-3">
+      {grupos.map((g, i) => {
+        if (Array.isArray(g)) return <Pasos key={`p${g[0]!.n}`} pasos={g} enCurso={trabajando && i === grupos.length - 1} />
+        const e = g
+        if (e.tipo === 'usuario')
+          return (
+            <div key={e.n} className="flex justify-end">
+              <div className="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2">
+                <p className="break-words whitespace-pre-wrap">{e.texto}</p>
+                {e.adjuntos.length > 0 && <p className="mt-1 text-xs text-muted-foreground">{e.adjuntos.map((a) => a.nombre).join(' · ')}</p>}
+              </div>
+            </div>
+          )
+        if (e.tipo === 'texto') return <Markdown key={`${e.turno}-${e.id}`} texto={e.texto} />
+        if (e.tipo === 'cambio') return <TarjetaCambio key={`${e.turno}-${e.id}`} c={e} onVer={onVer} onDeshacer={onDeshacer} />
+        if (e.tipo === 'permiso') return <TarjetaPermiso key={`${e.turno}-${e.id}`} p={e} onResponder={onResponder} />
+        if (e.tipo === 'error')
+          return (
+            <p key={e.n} role="alert" className="flex gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-red-300">
+              <L.AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
+              {e.texto}
+            </p>
+          )
+        return e.tipo === 'fin' ? <Resumen key={e.n} f={e} /> : null
+      })}
+      {trabajando && eventos.at(-1)?.turno === ultimoTurno && eventos.at(-1)?.tipo !== 'permiso' && (
+        <p className="flex items-center gap-2 text-muted-foreground" role="status">
+          <L.Loader2 className="size-4 animate-spin" aria-hidden /> Trabajando…
+        </p>
+      )}
+    </div>
+  )
+}
+
+function Pasos({ pasos, enCurso }: { pasos: Ev<'paso'>[]; enCurso: boolean }) {
+  const [abierto, setAbierto] = useState(false)
+  const ultimo = pasos.at(-1)!
+  return (
+    <div className="rounded-lg border bg-card/50">
+      <button type="button" className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-muted-foreground hover:text-foreground" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
+        <L.ChevronRight className={cn('size-3.5 shrink-0 transition-transform', abierto && 'rotate-90')} aria-hidden />
+        {enCurso && ultimo.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden /> : null}
+        <span className="truncate">{abierto ? `${pasos.length} ${pasos.length === 1 ? 'paso' : 'pasos'}` : ultimo.frase}</span>
+        {!abierto && pasos.length > 1 && <span className="ml-auto shrink-0 text-xs">+{pasos.length - 1}</span>}
+      </button>
+      {abierto && (
+        <ol className="space-y-1 border-t px-3 py-2">
+          {pasos.map((p) => (
+            <Paso key={p.id} p={p} />
+          ))}
+        </ol>
+      )}
+    </div>
+  )
+}
+function Paso({ p }: { p: Ev<'paso'> }) {
+  const [ver, setVer] = useState(false)
+  return (
+    <li>
+      <button type="button" className="flex w-full items-center gap-2 text-left disabled:cursor-default" disabled={!p.detalle} onClick={() => setVer((v) => !v)}>
+        {p.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" aria-hidden /> : p.estado === 'fallo' ? <L.X className="size-3.5 shrink-0 text-red-400" aria-label="No resultó" /> : <L.Check className="size-3.5 shrink-0 text-green-400" aria-label="Listo" />}
+        <span className="min-w-0 truncate font-mono text-xs">{p.frase}</span>
+      </button>
+      {ver && p.detalle && <pre className="mt-1 ml-5 max-h-48 overflow-auto rounded bg-background p-2 text-xs whitespace-pre-wrap text-muted-foreground">{p.detalle}</pre>}
+    </li>
+  )
+}
+
+function Diff({ diff }: { diff: string }) {
+  return (
+    <pre className="max-h-72 overflow-auto bg-background py-1 font-mono text-xs leading-relaxed">
+      {diff.split('\n').map((l, i) => (
+        <div key={i} className={cn('px-3 whitespace-pre', l.startsWith('+') ? 'bg-green-500/15 text-green-300' : l.startsWith('-') ? 'bg-red-500/15 text-red-300' : l.startsWith('@@') ? 'text-sky-400/80' : 'text-muted-foreground')}>
+          {l || ' '}
+        </div>
+      ))}
+    </pre>
+  )
+}
+function TarjetaCambio({ c, onVer, onDeshacer }: { c: Ev<'cambio'>; onVer?: (a: string) => void; onDeshacer: (c: Ev<'cambio'>) => void }) {
+  const [abierto, setAbierto] = useState(true)
+  return (
+    <div className={cn('overflow-hidden rounded-lg border bg-card', c.deshecho && 'opacity-60')}>
+      <div className="flex items-center gap-2 px-3 py-1.5">
+        <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
+          <L.FileCode2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="truncate font-mono text-xs">{c.archivo}</span>
+          {c.nuevo && <span className="shrink-0 rounded bg-green-500/15 px-1.5 text-xs text-green-300">nuevo</span>}
+          {c.deshecho && <span className="shrink-0 text-xs text-muted-foreground">deshecho</span>}
+          <span className="ml-auto shrink-0 font-mono text-xs">
+            <span className="text-green-400">+{c.mas}</span> <span className="text-red-400">−{c.menos}</span>
+          </span>
+        </button>
+      </div>
+      {abierto && (c.diff ? <Diff diff={c.diff} /> : <p className="border-t px-3 py-2 text-xs text-muted-foreground">Lo escribió entero de nuevo.</p>)}
+      <div className="flex gap-1 border-t px-2 py-1.5">
+        {onVer && (
+          <Button size="xs" variant="ghost" onClick={() => onVer(c.archivo)}>
+            <L.Eye className="size-3.5" aria-hidden /> Ver en Archivos
+          </Button>
+        )}
+        {c.deshacible && !c.deshecho && (
+          <Button size="xs" variant="ghost" onClick={() => onDeshacer(c)}>
+            <L.Undo2 className="size-3.5" aria-hidden /> Deshacer este cambio
+          </Button>
+        )}
+      </div>
+    </div>
+  )
+}
+function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id: string, si: boolean) => void }) {
+  const esDiff = /^(@@|[-+] )/m.test(p.detalle)
+  return (
+    <div className={cn('overflow-hidden rounded-lg border', p.respuesta ? 'bg-card/50' : 'border-amber-400/50 bg-amber-400/5')}>
+      <p className="px-3 py-2 font-medium">{p.frase}</p>
+      {p.detalle && (esDiff ? <Diff diff={p.detalle} /> : <pre className="max-h-40 overflow-auto bg-background px-3 py-2 font-mono text-xs whitespace-pre-wrap">{p.detalle}</pre>)}
+      <div className="flex items-center gap-2 border-t px-3 py-2">
+        {p.respuesta ? (
+          <span className="text-muted-foreground">{p.respuesta === 'si' ? 'Le diste permiso.' : 'Le dijiste que no.'}</span>
+        ) : (
+          <>
+            <Button size="sm" variant="primary" onClick={() => onResponder(p.id, true)}>
+              Permitir
+            </Button>
+            <Button size="sm" onClick={() => onResponder(p.id, false)}>
+              No
+            </Button>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+function Resumen({ f }: { f: Ev<'fin'> }) {
+  const partes = [f.detenido ? 'Lo detuviste' : 'Listo', f.archivos.length ? `${f.archivos.length === 1 ? 'cambió 1 archivo' : `cambiaron ${f.archivos.length} archivos`}` : 'sin cambios en archivos', `${f.segundos < 60 ? `${f.segundos} s` : `${Math.round(f.segundos / 60)} min`}`, plata(f.costo)]
+  return (
+    <p className="flex items-center gap-2 border-t border-dashed pt-2 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
+      <L.Check className="size-3.5" aria-hidden />
+      {partes.join(' · ')}
+    </p>
+  )
+}
+
+// ---------- markdown sencillo, sin HTML de la IA ----------
+
+const LENGUAJE: Record<string, 'tsx' | 'css' | 'json' | 'bash'> = { css: 'css', json: 'json', bash: 'bash', sh: 'bash', shell: 'bash', console: 'bash' }
+function enLinea(t: string): ReactNode[] {
+  return t.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\(https?:\/\/[^)\s]+\))/g).map((p, i) => {
+    if (/^`[^`]+`$/.test(p)) return <code key={i} className="rounded bg-background px-1 py-0.5 font-mono text-[0.85em]">{p.slice(1, -1)}</code>
+    if (/^\*\*[^*]+\*\*$/.test(p)) return <strong key={i}>{p.slice(2, -2)}</strong>
+    const m = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(p)
+    if (m) return <a key={i} href={m[2]} target="_blank" rel="noreferrer noopener" className="text-enlace underline">{m[1]}</a>
+    return <Fragment key={i}>{p}</Fragment>
+  })
+}
+export function Markdown({ texto }: { texto: string }) {
+  const bloques: ReactNode[] = []
+  const ls = texto.split('\n')
+  for (let i = 0; i < ls.length; ) {
+    const l = ls[i]!
+    const cerco = /^```\s*([\w-]*)/.exec(l)
+    if (cerco) {
+      const cod: string[] = []
+      for (i++; i < ls.length && !/^```/.test(ls[i]!); i++) cod.push(ls[i]!)
+      i++
+      bloques.push(<CodeView key={bloques.length} code={cod.join('\n')} lang={LENGUAJE[cerco[1]!.toLowerCase()] ?? 'tsx'} maxHeight={360} className="my-1" />)
+      continue
+    }
+    const tit = /^(#{1,4})\s+(.*)/.exec(l)
+    if (tit) {
+      bloques.push(<p key={bloques.length} className="font-semibold">{enLinea(tit[2]!)}</p>)
+      i++
+      continue
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      const items: string[] = []
+      const numerada = /^\s*\d+\./.test(l)
+      for (; i < ls.length && /^\s*([-*]|\d+\.)\s+/.test(ls[i]!); i++) items.push(ls[i]!.replace(/^\s*([-*]|\d+\.)\s+/, ''))
+      const Lista = numerada ? 'ol' : 'ul'
+      bloques.push(
+        <Lista key={bloques.length} className={cn('space-y-0.5 pl-5', numerada ? 'list-decimal' : 'list-disc')}>
+          {items.map((x, k) => (
+            <li key={k}>{enLinea(x)}</li>
+          ))}
+        </Lista>,
+      )
+      continue
+    }
+    if (!l.trim()) {
+      i++
+      continue
+    }
+    const par: string[] = []
+    for (; i < ls.length && ls[i]!.trim() && !/^(```|#{1,4}\s|\s*([-*]|\d+\.)\s+)/.test(ls[i]!); i++) par.push(ls[i]!)
+    bloques.push(
+      <p key={bloques.length} className="break-words whitespace-pre-wrap">
+        {enLinea(par.join('\n'))}
+      </p>,
+    )
+  }
+  return <div className="space-y-2 leading-relaxed">{bloques}</div>
+}

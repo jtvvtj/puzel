@@ -50,6 +50,7 @@ function Una({ id }: { id: string }) {
       setHaciendo('')
     }
   }
+  const [dejada, setDejada] = useState('')
   if (!a) return error ? <Hoja titulo="Mi app"><Dicho>{error}</Dicho></Hoja> : <Espera />
   const elegido = op?.constructores.find((q) => q.modelo === (quien || a.modelo))
   const con = elegido && { agente: elegido.agente, modelo: elegido.modelo }
@@ -91,7 +92,7 @@ function Una({ id }: { id: string }) {
       }
     >
       {error && <Dicho>{error}</Dicho>}
-      {a.error && !ocupada && <Dicho titulo="Me detuve">{a.error}</Dicho>}
+      {a.error && !ocupada && a.pausa !== 'copia' && <Dicho titulo="Me detuve">{a.error}</Dicho>}
       {a.lento && <Dicho tono="aviso">Está tardando más de lo normal. Si sigue sin responder, lo detendré y te avisaré.</Dicho>}
       {a.pausa === 'gasto' && !ocupada ? (
         <Dicho
@@ -117,6 +118,36 @@ function Una({ id }: { id: string }) {
 
       {ocupada && <Avance a={a} />}
       {a.porAceptar && !ocupada && <AntesDespues a={a} ocupado={!!haciendo} alAceptar={() => void hacer('aceptar')} alVolver={() => void hacer('volver', {})} />}
+      {!ocupada && a.distinta && dejada !== a.distinta.copia && localStorage.getItem(`puzel-distinta-${a.id}`) !== a.distinta.copia && (
+        <Dicho
+          tono="aviso"
+          titulo="Tu app quedó distinta de la que elegiste"
+          der={
+            <>
+              <Button size="md" onClick={() => (localStorage.setItem(`puzel-distinta-${a.id}`, a.distinta!.copia), setDejada(a.distinta!.copia))}>Dejarla así</Button>
+              <Button size="md" variant="primary" disabled={!!haciendo} onClick={() => void hacer('volver', { version: a.distinta!.copia })}>Volver a la copia</Button>
+            </>
+          }
+        >
+          Comparé su foto con la de la copia que aprobaste y se parecen un {a.distinta.parecido}%. Puede ser que la IA haya cambiado el diseño. Mira las dos en Historial; si vuelves a la copia, lo de ahora queda guardado.
+        </Dicho>
+      )}
+      {!ocupada && a.pausa === 'copia' && (
+        <Caja className="overflow-hidden">
+          <div className="flex flex-wrap items-start gap-5 p-5">
+            <Foto ruta={a.versiones[0]?.foto ? `/apps/${a.id}/foto/${a.versiones[0].id}/computador` : null} alt="Así quedó la copia" sin="La copia todavía no se puede mostrar" className="aspect-[16/10] max-w-[560px] flex-[3_1_320px] rounded-lg border border-input" />
+            <div className="min-w-0 flex-[2_1_260px] space-y-3">
+              <h2 className="text-xl font-semibold">¿Es esta la que querías?</h2>
+              <p className="text-muted-foreground">Así quedó la copia de {a.origen?.repo ?? 'la original'}, sin gastar en IA. {a.error || 'Las partes que usan datos todavía no funcionan: eso es lo que conecta la IA.'}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="primary" size="md" disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>Sí, conéctala</Button>
+                <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir otra</Link>
+                <BorrarApp a={a} />
+              </div>
+            </div>
+          </div>
+        </Caja>
+      )}
       {!ocupada && a.fase === 'fallo' && a.origen && !a.base && (
         <Dicho
           tono="azul"
@@ -132,7 +163,7 @@ function Una({ id }: { id: string }) {
           Elegiste {a.origen.repo}. No se gastó en IA.
         </Dicho>
       )}
-      {!ocupada && a.fase !== 'lista' && a.pausa !== 'gasto' && !(a.fase === 'fallo' && a.origen && !a.base) && (
+      {!ocupada && a.fase !== 'lista' && a.pausa !== 'gasto' && a.pausa !== 'copia' && !(a.fase === 'fallo' && a.origen && !a.base) && (
         <Dicho
           tono="azul"
           titulo={a.aMedias ? 'Quedó un cambio a medias' : a.fase === 'con_pendientes' ? faltaTexto(a) : 'Puedo seguir desde donde quedó'}
