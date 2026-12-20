@@ -57,6 +57,8 @@ export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: nu
   })
   const donde: Donde = { distro, node: `${raiz}/node/bin/node`, puzel: `${raiz}/packages/puzel/bin/puzel.mjs`, studio: `${raiz}/studio`, version: p.version }
   writeFileSync(join(datos, 'motor.json'), JSON.stringify(donde, null, 2))
+  // para quien desinstala: en qué Linux quedó
+  writeFileSync(join(datos, 'linux.txt'), distro)
   return donde
 }
 const dentro = (d: Donde, comando: string, args: string[], tope: number) => wsl([...(d.distro ? ['-d', d.distro] : []), '--cd', '~', '--exec', 'bash', '-lic', comando, 'puzel', ...args], tope)

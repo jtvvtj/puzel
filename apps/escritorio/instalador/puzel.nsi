@@ -76,13 +76,20 @@ SectionEnd
 Section "Uninstall"
   !insertmacro EsperaCierre
   ; el motor que quedó en WSL también se va; la carpeta de las apps no se toca
-  nsExec::Exec 'wsl.exe --cd ~ --exec bash -c "rm -rf .local/share/puzel/motor"'
+  ClearErrors
+  FileOpen $1 "$APPDATA\Puzel\linux.txt" r
+  IfErrors sinmotor
+  FileRead $1 $2
+  FileClose $1
+  StrCmp $2 "" sinmotor
+  nsExec::Exec 'wsl.exe -d "$2" --cd ~ --exec bash -c "rm -rf .local/share/puzel/motor"'
+  sinmotor:
   ; solo lo que puso el instalador, nunca lo que haya en una carpeta ajena
   IfFileExists "$INSTDIR\resources\app\principal.cjs" 0 +2
   RMDir /r "$INSTDIR"
   Delete "$SMPROGRAMS\Puzel.lnk"
   Delete "$DESKTOP\Puzel.lnk"
-  RMDir /r "$APPDATA\puzel"
+  RMDir /r "$APPDATA\Puzel"
   DeleteRegKey HKCU "${DES}"
   DeleteRegKey HKCU "Software\Puzel"
 SectionEnd
