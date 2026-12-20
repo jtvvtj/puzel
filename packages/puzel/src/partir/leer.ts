@@ -18,6 +18,10 @@ export interface Modulo {
   codigo: string
   /** lo que importa de la propia app: ruta resuelta → nombres (`*` si es todo) */
   propios: { a: string; nombres: string[]; tipo: boolean; texto: string }[]
+  /** contenidos que arma otra herramienta (velite): cómo lo importa → dónde queda */
+  contenidos: { texto: string; a: string }[]
+  /** importes de la propia app que no llevan a ningún archivo */
+  perdidos: string[]
   paquetes: string[]
   servidor: boolean
   /** por qué es del servidor */
@@ -34,6 +38,14 @@ export interface Pagina {
   cargando?: string
   error?: string
 }
+/** Una ranura de Next (`@modal`): algo que se muestra junto a la página, a veces encima de ella. */
+export interface Ranura {
+  marco: string
+  nombre: string
+  defecto?: string
+  /** `encima`: solo al llegar desde otra página de la app; si se entra directo, se ve la página completa */
+  paginas: { ruta: string; archivo: string; encima: boolean }[]
+}
 export interface Lectura {
   tipo: 'next-app' | 'vite'
   raiz: string
@@ -42,6 +54,13 @@ export interface Lectura {
   paginas: Pagina[]
   marcoRaiz?: string
   noExiste?: string
+  ranuras: Ranura[]
+  /** `app/[locale]/…`: la misma página en varios idiomas */
+  idiomas?: { param: string; lista: string[]; defecto: string }
+  /** artículos y textos en archivos aparte, que arma velite */
+  contenido?: { config: string; salida: string; raiz: string }
+  /** nombres de tablas y listas de Prisma, para hacer sus tipos */
+  prisma?: string
   entrada?: string
   /** todo lo que alcanzan las páginas y se conserva */
   conservar: string[]
@@ -86,19 +105,25 @@ function aliasDe(raiz: string): [string, string][] {
       const c = (JSON.parse(stripJsonComments(readFileSync(join(raiz, f), 'utf8'))) as { compilerOptions?: { paths?: Record<string, string[]>; baseUrl?: string } }).compilerOptions
       if (!c?.paths) continue
       return Object.entries(c.paths)
-        .filter(([k, v]) => k.endsWith('/*') && v[0]?.endsWith('/*'))
-        .map(([k, v]): [string, string] => [k.slice(0, -1), posix.normalize(posix.join(c.baseUrl ?? '.', v[0]!.slice(0, -1))).replace(/^\.\/|^\.$/, '')])
+        .filter(([k, v]) => v[0] && k.endsWith('/*') === v[0].endsWith('/*'))
+        // «content» → «./.velite» es un nombre exacto; «@/*» es todo lo que empieza así
+        .map(([k, v]): [string, string] => [k.replace(/\*$/, ''), posix.normalize(posix.join(c.baseUrl ?? '.', v[0]!.replace(/\*$/, ''))).replace(/^\.\/|^\.$/, '')])
     } catch {}
   }
   return [['@/', existsSync(join(raiz, 'src')) ? 'src/' : '']]
 }
 
 /** Dirección de un import de la propia app → archivo, o null si es un paquete. */
-export function resolver(raiz: string, desde: string, spec: string, alias: [string, string][]): string | null {
+const apunta = (spec: string, a: string) => (a.endsWith('/') ? spec.startsWith(a) : spec === a)
+function lleva(desde: string, spec: string, alias: [string, string][]): string | null {
   let base: string | null = null
   if (spec.startsWith('.')) base = posix.join(posix.dirname(desde), spec)
-  else for (const [a, d] of alias) if (spec.startsWith(a)) base = posix.join(d, spec.slice(a.length))
-  if (base === null || base.startsWith('..')) return null
+  else for (const [a, d] of alias) if (apunta(spec, a)) base = posix.join(d, spec.slice(a.length))
+  return base === null || base.startsWith('..') ? null : base
+}
+export function resolver(raiz: string, desde: string, spec: string, alias: [string, string][]): string | null {
+  const base = lleva(desde, spec, alias)
+  if (base === null) return null
   const p = base.replace(/\?.*$/, '')
   if (existe(join(raiz, p))) return p
   for (const e of EXT) if (existe(join(raiz, p + e))) return p + e
@@ -116,10 +141,10 @@ const directiva = (f: SourceFile, d: string) => {
   return false
 }
 
-export function leerModulo(raiz: string, archivo: string, alias: [string, string][]): Modulo {
+export function leerModulo(raiz: string, archivo: string, alias: [string, string][], o: { salida?: string; prisma?: Set<string> } = {}): Modulo {
   const T = ts()
   const codigo = readFileSync(join(raiz, archivo), 'utf8')
-  const m: Modulo = { archivo, codigo, propios: [], paquetes: [], servidor: false }
+  const m: Modulo = { archivo, codigo, propios: [], contenidos: [], perdidos: [], paquetes: [], servidor: false }
   if (!/\.(tsx?|jsx?|mjs)$/.test(archivo)) return m
   const f = parse(archivo, codigo)
   const del = (porque: string) => {
@@ -129,7 +154,11 @@ export function leerModulo(raiz: string, archivo: string, alias: [string, string
   const entra = (spec: string, nombres: string[], tipo: boolean) => {
     const a = resolver(raiz, archivo, spec, alias)
     if (a) return void m.propios.push({ a, nombres, tipo, texto: spec })
-    if (spec.startsWith('.') || alias.some(([k]) => spec.startsWith(k))) return
+    const b = lleva(archivo, spec, alias)
+    if (b !== null && o.salida && (b === o.salida || b.startsWith(`${o.salida}/`))) return void m.contenidos.push({ texto: spec, a: b })
+    if (spec.startsWith('.') || (b !== null && alias.some(([k]) => apunta(spec, k)))) return void (tipo || m.perdidos.push(spec))
+    // «import { User } from '@prisma/client'» sin decir «type»: es el dibujo de una tabla, no la base de datos
+    if (spec === '@prisma/client' && o.prisma && nombres.length && nombres.every((n) => o.prisma!.has(n))) tipo = true
     if (tipo) return void m.paquetes.push(spec)
     m.paquetes.push(spec)
     if (esDeServidor(spec)) {
@@ -152,6 +181,9 @@ export function leerModulo(raiz: string, archivo: string, alias: [string, string
     } else if (T.isExportDeclaration(n) && n.moduleSpecifier && T.isStringLiteral(n.moduleSpecifier)) {
       const x = n.exportClause
       entra(n.moduleSpecifier.text, x && T.isNamedExports(x) ? x.elements.map((e) => (e.propertyName ?? e.name).text) : ['*'], n.isTypeOnly)
+    } else if (T.isPropertyAssignment(n) && /^(src|path)$/.test(n.name.getText(f)) && T.isStringLiteral(n.initializer) && /\.(woff2?|ttf|otf)$/.test(n.initializer.text) && codigo.includes('next/font/local')) {
+      const a = resolver(raiz, archivo, n.initializer.text, alias)
+      if (a) m.propios.push({ a, nombres: [], tipo: false, texto: n.initializer.text })
     } else if (T.isCallExpression(n) && n.expression.kind === T.SyntaxKind.ImportKeyword && n.arguments[0] && T.isStringLiteral(n.arguments[0])) entra(n.arguments[0].text, ['*'], false)
     T.forEachChild(n, ver)
   }
@@ -180,7 +212,26 @@ export function rutaDe(segmentos: string[]): string | null {
   return `/${out.join('/')}`
 }
 
-function paginasNext(raiz: string, appDir: string, todos: string[]): Pick<Lectura, 'paginas' | 'marcoRaiz' | 'noExiste'> {
+/** Lo que va dentro de `@ranura/`: a qué dirección responde y si se pone encima de lo que había. */
+function rutaRanura(antes: string[], adentro: string[]): { ruta: string; encima: boolean } | null {
+  let base = antes.filter((s) => !/^\(.*\)$|^@/.test(s))
+  let encima = false
+  const resto: string[] = []
+  for (const s of adentro) {
+    const m = /^((?:\(\.{1,3}\))+)(.*)$/.exec(s)
+    if (!m) {
+      resto.push(s)
+      continue
+    }
+    encima = true
+    if (m[1] === '(...)') base = []
+    else base = base.slice(0, base.length - (m[1]!.match(/\(\.\.\)/g)?.length ?? 0))
+    resto.push(m[2]!)
+  }
+  const ruta = rutaDe([...base, ...resto])
+  return ruta ? { ruta, encima } : null
+}
+function paginasNext(raiz: string, appDir: string, todos: string[]): Pick<Lectura, 'paginas' | 'marcoRaiz' | 'noExiste' | 'ranuras' | 'idiomas'> {
   const tiene = new Set(todos)
   const arch = (dir: string, n: string) => EXT.map((e) => posix.join(dir, n + e)).find((f) => tiene.has(f))
   const paginas: Pagina[] = []
@@ -202,7 +253,37 @@ function paginasNext(raiz: string, appDir: string, todos: string[]): Pick<Lectur
     }
     paginas.push({ ruta, archivo: f, marcos, ...(cargando ? { cargando } : {}), ...(error ? { error } : {}) })
   }
-  return { paginas: paginas.sort((a, b) => a.ruta.localeCompare(b.ruta)), ...(arch(appDir, 'layout') ? { marcoRaiz: arch(appDir, 'layout')! } : {}), ...(arch(appDir, 'not-found') ? { noExiste: arch(appDir, 'not-found')! } : {}) }
+  const ranuras = new Map<string, Ranura>()
+  for (const f of todos) {
+    const m = new RegExp(`^${appDir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/(?:(.*)/)?@(\\w+)/(?:(.*)/)?(page|default)\\.(tsx|jsx|ts|js)$`).exec(f)
+    if (!m || m[2] === 'children') continue
+    const antes = m[1]?.split('/') ?? []
+    const marco = arch(posix.join(appDir, ...antes), 'layout')
+    if (!marco) continue
+    const k = `${marco}@${m[2]}`
+    const r = ranuras.get(k) ?? { marco, nombre: m[2]!, paginas: [] }
+    ranuras.set(k, r)
+    if (m[4] === 'default') {
+      if (!m[3]) r.defecto = f
+      continue
+    }
+    const x = rutaRanura(antes, m[3]?.split('/') ?? [])
+    if (x) r.paginas.push({ ...x, archivo: f })
+  }
+  // todas las páginas dentro de [locale]: la dirección sin idioma es la del idioma principal
+  const param = /^\/:(locale|lang|lng|language|idioma)(\/|$)/.exec(paginas[0]?.ruta ?? '')?.[1]
+  let idiomas: Lectura['idiomas']
+  if (param && paginas.every((p) => p.ruta === `/:${param}` || p.ruta.startsWith(`/:${param}/`))) {
+    const t = todos.filter((f) => /(^|\/)(middleware|proxy|routing|i18n|i18n-config|config|settings|request|site)[\w.-]*\.[tj]s$/.test(f)).map((f) => readFileSync(join(raiz, f), 'utf8')).join('\n')
+    const lista = [...new Set(/\b(?:locales|languages|supportedLngs)\b[^=:\n]*[:=]\s*\[([^\]]*)\]/.exec(t)?.[1]?.match(/[a-z]{2}(?:-[A-Z]{2})?/g) ?? [])]
+    const defecto = /\b(?:defaultLocale|defaultLanguage|fallbackLng)\b[^=:\n]*[:=]\s*["']([a-zA-Z-]+)["']/.exec(t)?.[1] ?? lista[0] ?? 'en'
+    idiomas = { param, lista: lista.includes(defecto) ? lista : [defecto, ...lista], defecto }
+    const sin = (r: string) => r.replace(`/:${param}`, '') || '/'
+    for (const p of paginas) p.ruta = sin(p.ruta)
+    for (const r of ranuras.values()) for (const p of r.paginas) p.ruta = sin(p.ruta)
+  }
+  // un layout dentro de [locale] puede ser el que dibuja todo: igual va como marco de cada página
+  return { ranuras: [...ranuras.values()], ...(idiomas ? { idiomas } : {}), paginas: paginas.sort((a, b) => a.ruta.localeCompare(b.ruta)), ...(arch(appDir, 'layout') ? { marcoRaiz: arch(appDir, 'layout')! } : {}), ...((arch(appDir, 'not-found') ?? (idiomas && arch(posix.join(appDir, `[${param}]`), 'not-found'))) ? { noExiste: (arch(appDir, 'not-found') ?? arch(posix.join(appDir, `[${param}]`), 'not-found'))! } : {}) }
 }
 
 /** `fetch('/api/x', { method: 'POST' })` (o axios, o useSWR): direcciones propias que usan las páginas. */
@@ -248,6 +329,120 @@ function llamadasDe(mods: Modulo[], tiene: Set<string>, appDir: string): Lectura
   }).sort((a, b) => a.ruta.localeCompare(b.ruta))
 }
 
+/** Una carpeta propia para textos: ni la de los paquetes, ni la del servidor, ni una escondida. */
+const carpetaDeTextos = (x: string) => /^[\w-]+(\/[\w-]+)*$/.test(x) && !/^(node_modules|servidor|scripts|dist|datos)(\/|$)|^(src|public)$|^src\/(base|puente)(\/|$)/.test(x)
+const DE_TEXTOS = new Set(['velite', 'remark-gfm', 'remark-math', 'remark-breaks', 'remark-emoji', 'remark-directive', 'remark-smartypants', 'remark-frontmatter', 'remark-code-titles', 'remark-toc', 'remark-slug', 'rehype-slug', 'rehype-autolink-headings', 'rehype-pretty-code', 'rehype-highlight', 'rehype-katex', 'rehype-prism-plus', 'rehype-external-links', 'rehype-code-titles', 'rehype-sanitize', 'rehype-stringify', 'rehype-mathjax', 'github-slugger', 'reading-time', 'shiki', '@shikijs/rehype', '@shikijs/transformers', 'unist-util-visit', 'mdast-util-toc', 'mdast-util-to-string', 'hast-util-to-string'])
+/** Nombres que nadie puede usar ni declarar: con ellos se llega al sistema o se disfraza lo que sí está permitido. */
+const VEDADOS = /^(constructor|prototype|__\w+__|call|apply|bind|caller|callee|arguments|process|require|module|exports|global|globalThis|window|self|eval|Function|fetch|Buffer|Deno|Bun|Reflect|Proxy|Symbol|import|WebAssembly|Worker|setTimeout|setInterval|setImmediate|queueMicrotask|getBuiltinModule|prepare|complete|then)$/
+const INOFENSIVOS = new Set(['undefined', 'String', 'Number', 'Boolean', 'Date', 'Math', 'JSON', 'Array', 'Set', 'Map', 'parseInt', 'parseFloat', 'NaN', 'Infinity', 'encodeURIComponent'])
+/**
+ * La configuración de velite, si es solo eso: nombra paquetes de textos, campos y transformaciones hechas con lo que ella
+ * misma declara. Cualquier otra cosa (leer el sistema, traer archivos de al lado, partes que se calculan) la descarta.
+ */
+function leerVelite(archivo: string, codigo: string): { salida: string; raiz: string } | null {
+  const T = ts()
+  const f = parse(archivo, codigo)
+  if ((f as unknown as { parseDiagnostics?: unknown[] }).parseDiagnostics?.length) return null
+  const propios = new Set<string>()
+  let bien = true
+  const no = () => void (bien = false)
+  const nombra = (n: Node) => {
+    if ((T.isVariableDeclaration(n) || T.isParameter(n) || T.isBindingElement(n)) && T.isIdentifier(n.name)) propios.add(n.name.text)
+    if ((T.isImportClause(n) || T.isFunctionDeclaration(n) || T.isFunctionExpression(n)) && n.name) propios.add(n.name.text)
+    if (T.isImportSpecifier(n) || T.isNamespaceImport(n)) propios.add(n.name.text)
+    T.forEachChild(n, nombra)
+  }
+  nombra(f)
+  // ninguno de los suyos puede llamarse como algo del lenguaje o del sistema
+  if ([...propios].some((x) => VEDADOS.test(x) || INOFENSIVOS.has(x) || x === 'Object' || x in globalThis)) return null
+  const K = T.SyntaxKind
+  // solo estas formas de escribir: lo que no está aquí, no pasa
+  const VALE = new Set([K.SourceFile, K.EndOfFileToken, K.ImportDeclaration, K.ImportClause, K.NamedImports, K.ImportSpecifier, K.NamespaceImport, K.StringLiteral, K.NumericLiteral, K.NoSubstitutionTemplateLiteral, K.TemplateExpression, K.TemplateHead, K.TemplateSpan, K.TemplateMiddle, K.TemplateTail, K.RegularExpressionLiteral, K.TrueKeyword, K.FalseKeyword, K.NullKeyword, K.Identifier, K.VariableStatement, K.VariableDeclarationList, K.VariableDeclaration, K.ExportKeyword, K.DefaultKeyword, K.ExportAssignment, K.CallExpression, K.PropertyAccessExpression, K.ObjectLiteralExpression, K.PropertyAssignment, K.ShorthandPropertyAssignment, K.SpreadAssignment, K.SpreadElement, K.ArrayLiteralExpression, K.ArrowFunction, K.EqualsGreaterThanToken, K.Parameter, K.ObjectBindingPattern, K.ArrayBindingPattern, K.BindingElement, K.DotDotDotToken, K.Block, K.ReturnStatement, K.ConditionalExpression, K.QuestionToken, K.ColonToken, K.BinaryExpression, K.PlusToken, K.MinusToken, K.AsteriskToken, K.SlashToken, K.AmpersandAmpersandToken, K.BarBarToken, K.QuestionQuestionToken, K.EqualsEqualsEqualsToken, K.ExclamationEqualsEqualsToken, K.LessThanToken, K.GreaterThanToken, K.PrefixUnaryExpression, K.ParenthesizedExpression, K.QuestionDotToken, K.NewExpression, K.IfStatement, K.AsExpression, K.TypeReference, K.StringKeyword, K.NumberKeyword, K.AnyKeyword, K.BooleanKeyword, K.ArrayType])
+  const nombre = (n: Node | undefined): string | null => (n && (T.isIdentifier(n) || T.isStringLiteral(n)) ? n.text : null)
+  // notas/**/*.mdx o **/*.{md,mdx}: carpetas con nombre, asteriscos y la terminación. Nada que se pueda leer de dos formas
+  // un solo texto: una lista se podría cambiar después de mirarla
+  const patron = (v: Node) => T.isStringLiteral(v) && /^(([\w-]+|\*\*?)\/)*(\*|[\w-]+)(\.(\w+|\{\w+(,\w+)*\}))$/.test(v.text)
+  const ver = (n: Node) => {
+    if (!VALE.has(n.kind)) return no()
+    if (T.isIdentifier(n) && VEDADOS.test(n.text)) return no()
+    if (T.isImportDeclaration(n)) return (!T.isStringLiteral(n.moduleSpecifier) || !DE_TEXTOS.has(n.moduleSpecifier.text)) && no()
+    if (T.isPropertyAccessExpression(n)) {
+      if (VEDADOS.test(n.name.text) || n.name.text === 'pattern') return no()
+      // de Object, solo lo que mira
+      if (T.isIdentifier(n.expression) && n.expression.text === 'Object' && /^(keys|values|entries|fromEntries)$/.test(n.name.text)) return
+      return ver(n.expression)
+    }
+    if (T.isPropertyAssignment(n)) {
+      const k = nombre(n.name)
+      if (k === null || VEDADOS.test(k)) return no()
+      if (k === 'pattern' && !patron(n.initializer)) return no()
+      return ver(n.initializer)
+    }
+    // «{ a: b }» al recibir: «a» es el nombre de un campo, y se mira igual que al pedirlo con un punto
+    if (T.isBindingElement(n)) {
+      if (!T.isIdentifier(n.name)) return no()
+      const k = n.propertyName ? nombre(n.propertyName) : n.name.text
+      if (k === null || VEDADOS.test(k)) return no()
+      if (n.initializer) ver(n.initializer)
+      return
+    }
+    // las carpetas y los archivos que mira van escritos con su valor, nunca tomados de otra parte
+    if (T.isShorthandPropertyAssignment(n) && /^(root|output|data|assets|base|clean|pattern|collections|schema)$/.test(n.name.text) && n.name.text !== 'schema') return no()
+    if (T.isNewExpression(n) && !(T.isIdentifier(n.expression) && /^(Date|Set|Map|GithubSlugger)$/.test(n.expression.text))) return no()
+    if (T.isTypeReferenceNode(n)) return
+    if (T.isIdentifier(n) && !propios.has(n.text) && !INOFENSIVOS.has(n.text)) return no()
+    T.forEachChild(n, ver)
+  }
+  ver(f)
+  if (!bien) return null
+  // la configuración es lo único que se entrega: un objeto, solo o dentro del defineConfig de velite
+  const salen = f.statements.filter((x) => T.isExportAssignment(x))
+  if (salen.length !== 1 || f.statements.some((x) => T.isVariableStatement(x) && x.modifiers?.length)) return null
+  const deVelite = (que: string) => f.statements.some((x) => T.isImportDeclaration(x) && T.isStringLiteral(x.moduleSpecifier) && x.moduleSpecifier.text === 'velite' && !!x.importClause?.namedBindings && T.isNamedImports(x.importClause.namedBindings) && x.importClause.namedBindings.elements.some((e) => e.name.text === que && !e.propertyName))
+  let uno = (salen[0] as import('typescript').ExportAssignment).expression
+  if (T.isCallExpression(uno)) {
+    if (!deVelite('defineConfig') || !T.isIdentifier(uno.expression) || uno.expression.text !== 'defineConfig' || uno.arguments.length !== 1) return null
+    uno = uno.arguments[0]!
+  }
+  if (!T.isObjectLiteralExpression(uno)) return null
+  const campo = (o: import('typescript').ObjectLiteralExpression, k: string): { hay: boolean; v?: import('typescript').Expression } => {
+    const ps = o.properties.filter((p) => p.name && (T.isIdentifier(p.name) || T.isStringLiteral(p.name)) && p.name.text === k)
+    if (!ps.length) return { hay: false }
+    return ps.length === 1 && T.isPropertyAssignment(ps[0]!) ? { hay: true, v: ps[0]!.initializer } : { hay: true }
+  }
+  const carpeta = (o: import('typescript').ObjectLiteralExpression, k: string, normal: string): string | null => {
+    const c = campo(o, k)
+    if (!c.hay) return normal
+    return c.v && T.isStringLiteral(c.v) ? c.v.text.replace(/^\.\//, '').replace(/\/$/, '') : null
+  }
+  if (uno.properties.some((p) => T.isSpreadAssignment(p))) return null
+  const sal = campo(uno, 'output')
+  if (sal.hay && (!sal.v || !T.isObjectLiteralExpression(sal.v) || sal.v.properties.some((p) => T.isSpreadAssignment(p)))) return null
+  const o = sal.v as import('typescript').ObjectLiteralExpression | undefined
+  const raiz = carpeta(uno, 'root', 'content')
+  const salida = o ? carpeta(o, 'data', '.velite') : '.velite'
+  const fotos = o ? carpeta(o, 'assets', 'public/static') : 'public/static'
+  if (!raiz || !salida || !fotos || !carpetaDeTextos(raiz) || !/^\.velite(\/[\w-]+)*$/.test(salida) || !/^public(\/[\w-]+)+$/.test(fotos)) return null
+  // qué archivos mira: escritos tal cual y dentro de su carpeta
+  const cs = campo(uno, 'collections')
+  if (!cs.v || !T.isObjectLiteralExpression(cs.v)) return null
+  // cada colección, escrita ahí o en su propia constante (defineCollection)
+  const colecciones = cs.v.properties.map((p) => {
+    let x: Node | undefined = T.isPropertyAssignment(p) ? p.initializer : T.isShorthandPropertyAssignment(p) ? p.name : undefined
+    if (x && T.isIdentifier(x)) {
+      const k = x.text
+      const de = f.statements.flatMap((z) => (T.isVariableStatement(z) && z.declarationList.flags & T.NodeFlags.Const ? [...z.declarationList.declarations] : [])).filter((z) => T.isIdentifier(z.name) && z.name.text === k)
+      x = de.length === 1 ? de[0]!.initializer : undefined
+    }
+    if (x && T.isCallExpression(x) && T.isIdentifier(x.expression) && x.expression.text === 'defineCollection' && deVelite('defineCollection') && x.arguments.length === 1) x = x.arguments[0]
+    return x && T.isObjectLiteralExpression(x) && !x.properties.some((z) => T.isSpreadAssignment(z)) ? x : null
+  })
+  const patrones = colecciones.length > 0 && colecciones.every((c) => {
+    const v = c && campo(c, 'pattern').v
+    return !!v && patron(v)
+  })
+  return patrones ? { raiz, salida } : null
+}
 export function leerApp(raiz: string): Lectura {
   const pj = join(raiz, 'package.json')
   if (!existe(pj)) throw new NoPuedo('Todavía no puedo usar esta como base: no es una app web hecha con React.')
@@ -261,16 +456,25 @@ export function leerApp(raiz: string): Lectura {
   const fuente = todos.some((f) => f.startsWith('src/')) && (!appDir || appDir.startsWith('src/')) ? 'src' : ''
   let l: Omit<Lectura, 'conservar' | 'frontera' | 'llamadas' | 'paquetes' | 'estilos' | 'modulos'>
   const partida: string[] = []
+  const config = ['velite.config.ts', 'velite.config.js', 'velite.config.mjs'].find((f) => existe(join(raiz, f)))
+  const tc = config && deps.velite ? readFileSync(join(raiz, config), 'utf8') : ''
+  // se copia y corre (encerrada) cada vez que se arma la app: por eso solo se acepta si es nada más que una configuración
+  const v = tc ? leerVelite(config!, tc) : null
+  if (tc && !v) throw new NoPuedo('Todavía no puedo usar esta como base: guarda sus textos de una forma que no conozco.')
+  const contenido = v ? { config: config!, ...v } : undefined
+  const esquema = todos.filter((f) => /(^|\/)prisma\/.*\.prisma$|^schema\.prisma$/.test(f))
+  const prisma = esquema.length ? esquema.map((f) => readFileSync(join(raiz, f), 'utf8')).join('\n') : undefined
+  const dePrisma = prisma ? new Set([...prisma.matchAll(/^\s*(?:model|enum|type)\s+(\w+)\s*\{/gm)].map((m) => m[1]!)) : undefined
   if (deps.next && appDir) {
     const n = paginasNext(raiz, appDir, todos)
-    l = { tipo: 'next-app', raiz, fuente, pkg, alias, ...n }
-    partida.push(...n.paginas.flatMap((p) => [p.archivo, ...p.marcos, p.cargando, p.error]).filter((x): x is string => !!x), ...[n.marcoRaiz, n.noExiste].filter((x): x is string => !!x))
+    l = { tipo: 'next-app', raiz, fuente, pkg, alias, ...n, ...(contenido ? { contenido } : {}), ...(prisma ? { prisma } : {}) }
+    partida.push(...n.paginas.flatMap((p) => [p.archivo, ...p.marcos, p.cargando, p.error]).filter((x): x is string => !!x), ...n.ranuras.flatMap((r) => [...(r.defecto ? [r.defecto] : []), ...r.paginas.map((p) => p.archivo)]), ...[n.marcoRaiz, n.noExiste].filter((x): x is string => !!x))
   } else if (deps.next) throw new NoPuedo('Todavía no puedo usar esta como base: usa una forma antigua de Next.js (carpeta pages).')
   else if (deps.vite) {
     const html = existe(join(raiz, 'index.html')) ? readFileSync(join(raiz, 'index.html'), 'utf8') : ''
     const entrada = /<script[^>]+src=["']\/?([^"']+\.[tj]sx?)["']/.exec(html)?.[1]
     if (!entrada || !existe(join(raiz, entrada))) throw new NoPuedo('Todavía no puedo usar esta como base: no encontré dónde parte.')
-    l = { tipo: 'vite', raiz, fuente, pkg, alias, entrada, paginas: [] }
+    l = { tipo: 'vite', raiz, fuente, pkg, alias, entrada, paginas: [], ranuras: [] }
     partida.push(entrada)
   } else throw new NoPuedo('Todavía no puedo usar esta como base: solo conozco las hechas con Next.js o Vite.')
   if (!partida.length) throw new NoPuedo('No encontré páginas en esta app.')
@@ -279,7 +483,7 @@ export function leerApp(raiz: string): Lectura {
   const leer = (f: string): Modulo => {
     let m = modulos.get(f)
     if (m) return m
-    modulos.set(f, (m = leerModulo(raiz, f, alias)))
+    modulos.set(f, (m = leerModulo(raiz, f, alias, { ...(contenido ? { salida: contenido.salida } : {}), ...(dePrisma ? { prisma: dePrisma } : {}) })))
     // un índice que solo reexporta cosas del servidor es la frontera: se escribe uno, no los diez de atrás
     if (!m.servidor && soloReexporta(m) && m.propios.some((i) => leer(i.a).servidor)) Object.assign(m, { servidor: true, porque: 'reexporta lo del servidor' })
     // un archivo sin nada que mostrar que habla directo con la base de datos es parte del servidor, no de la página

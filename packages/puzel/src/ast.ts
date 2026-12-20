@@ -7,5 +7,5 @@ export const ts = (): TS => (tsMod ??= createRequire(import.meta.url)('typescrip
 
 export function parse(path: string, code: string) {
   const T = ts()
-  return T.createSourceFile(path, code, T.ScriptTarget.Latest, true, /x$/.test(path) ? T.ScriptKind.TSX : T.ScriptKind.TS)
+  return T.createSourceFile(path, code, T.ScriptTarget.Latest, true, /(x|\.m?js)$/.test(path) ? T.ScriptKind.TSX : T.ScriptKind.TS)
 }

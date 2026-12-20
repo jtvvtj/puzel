@@ -35,7 +35,7 @@ const Bot = ({ n, children, alPulsar, className }: { n: string; children: ReactN
 const OPCIONES: { que: Que; nombre: string; dice: string; e: Pick<EstadoT, 'programa' | 'simbolo'> }[] = [
   { que: 'claude', nombre: 'Claude Code', dice: 'Usa tu cuenta de Claude', e: { programa: 'claude', simbolo: '' } },
   { que: 'opencode', nombre: 'OpenCode', dice: 'Tiene opciones gratis', e: { programa: 'opencode', simbolo: '' } },
-  { que: 'codex', nombre: 'Codex', dice: 'Usa tu cuenta de ChatGPT', e: { programa: 'codex', simbolo: '' } },
+  { que: 'codex', nombre: 'Codex', dice: 'Con tu cuenta de ChatGPT. Ve todo tu computador', e: { programa: 'codex', simbolo: '' } },
   { que: 'vacia', nombre: 'Terminal vacía', dice: 'Para escribir tus comandos', e: { programa: '', simbolo: '' } },
   { que: 'windows', nombre: 'Terminal de Windows', dice: 'PowerShell', e: { programa: '', simbolo: '' } },
 ]

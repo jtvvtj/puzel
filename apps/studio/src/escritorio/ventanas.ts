@@ -34,6 +34,11 @@ export const dentro = (c: Caja): Caja => {
   const h = Math.max(MIN.h, Math.min(c.h, innerHeight - 40))
   return { w, h, x: Math.max(140 - w, Math.min(c.x, innerWidth - 140)), y: Math.max(0, Math.min(c.y, innerHeight - 50)) }
 }
+/** Al abrir se ve entera, aunque la última vez haya quedado casi afuera. */
+const entera = (c: Caja): Caja => {
+  const d = dentro(c)
+  return { ...d, x: Math.max(0, Math.min(d.x, innerWidth - d.w)), y: Math.max(0, Math.min(d.y, innerHeight - d.h)) }
+}
 /** Al medio de verdad, con espacio arriba y abajo. */
 const alMedio = (): Caja => {
   const w = Math.min(800, innerWidth - 120)
@@ -71,7 +76,7 @@ export const useVentanas = create<Estado>((set, get) => ({
     const en = o.aparte ? undefined : (s.ventanas.find((v) => v.clave === o.en) ?? s.ventanas.at(-1))
     const ultima = s.ventanas.at(-1)
     // la ventana aparece antes de que conteste el programa: se siente inmediata
-    const v: VentanaT = en ?? { clave: ++clave, ids: [], activa: null, grande: false, ...dentro(ultima ? { ...ultima, x: ultima.x + 36, y: ultima.y + 36 } : (leida() ?? alMedio())) }
+    const v: VentanaT = en ?? { clave: ++clave, ids: [], activa: null, grande: false, ...entera(ultima ? { ...ultima, x: ultima.x + 36, y: ultima.y + 36 } : (leida() ?? alMedio())) }
     const vista = tomar()
     const provisoria = `nueva-${Math.random().toString(36).slice(2)}`
     vistas.set(provisoria, vista)
@@ -100,7 +105,7 @@ export const useVentanas = create<Estado>((set, get) => ({
       vistas.set(id, v)
     }
     const { ventanas } = get()
-    const v = { clave: ++clave, ids, activa: ids[0]!, grande: false, ...dentro(leida() ?? alMedio()) }
+    const v = { clave: ++clave, ids, activa: ids[0]!, grande: false, ...entera(leida() ?? alMedio()) }
     set({ escondidas: false, ventanas: [...ventanas, v] })
     setTimeout(() => ids.forEach((id) => vistas.get(id)?.une(id)))
   },

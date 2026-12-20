@@ -7,6 +7,7 @@ apps/studio            App Vite 8 + React 19 + Tailwind v4 + TanStack Router
 packages/registry      Los componentes (items/), su schema y el build del manifest
 packages/exporter      Data de Puck → page.tsx + proyecto Vite o Expo (ZIP)
 packages/html2jsx      HTML/CSS → JSX (para librerías que publican HTML: Uiverse, HyperUI, Flowbite…)
+apps/escritorio        Programa para Windows (Electron): ventana, terminales y motor en WSL. Usa las páginas de apps/studio (src/escritorio)
 packages/catalog       Pipeline del catálogo de apps (data/apps/*.yml + index.json)
 data/apps              YAML por repo (T1+), top.yml curado, index.json/stats.json generados
 docs/                  Esta documentación

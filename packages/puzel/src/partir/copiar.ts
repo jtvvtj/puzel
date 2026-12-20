@@ -15,10 +15,29 @@ const PLANTILLA = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'pla
 export const HUECO = '// PUZEL: por conectar'
 export const REFERENCIA = '.puzel/original'
 
+function tieneJsx(archivo: string, codigo: string): boolean {
+  if (!/<[A-Za-z>]/.test(codigo)) return false
+  const T = ts()
+  let si = false
+  const ver = (n: Node) => {
+    if (T.isJsxElement(n) || T.isJsxSelfClosingElement(n) || T.isJsxFragment(n)) si = true
+    else if (!si) T.forEachChild(n, ver)
+  }
+  ver(parse(`${archivo}x`, codigo))
+  return si
+}
 /** Dónde queda en la app nueva cada archivo de la original. */
 export function destinos(l: Lectura): (f: string) => string {
   const ocupados: Record<string, string> = { 'src/lib/api.ts': 'src/lib/api-app.ts', 'src/page.tsx': 'src/page-app.tsx', 'src/lib/api.tsx': 'src/lib/api-app.tsx' }
-  return (f) => {
+  // Next acepta páginas en .js; aquí, lo que dibuja va en .jsx
+  const dibuja = new Map<string, boolean>()
+  const conDibujo = (f: string) => {
+    let r = dibuja.get(f)
+    if (r === undefined) dibuja.set(f, (r = !!l.modulos.get(f) && tieneJsx(f, l.modulos.get(f)!.codigo)))
+    return r
+  }
+  return (f0) => {
+    const f = /\.js$/.test(f0) && conDibujo(f0) ? `${f0}x` : f0
     const d = l.fuente ? f : `src/${f.replace(/^src\//, '')}`
     const x = d.startsWith('src/') ? d : `src/${d}`
     return x.startsWith('src/base/') ? x.replace('src/base/', 'src/base-app/') : (ocupados[x] ?? x)
@@ -28,6 +47,7 @@ export function destinos(l: Lectura): (f: string) => string {
 const NEXT: Record<string, string> = {
   'next/link': 'next-link', 'next/image': 'next-image', 'next/legacy/image': 'next-image', 'next/navigation': 'next-navigation', 'next/dynamic': 'next-varios', 'next/cache': 'next-varios', 'next/server': 'next-varios',
   'next/headers': 'next-varios', 'next/script': 'next-script', next: 'next-varios', 'next/font/google': 'letras-app', 'geist/font/sans': 'letras-app', 'geist/font/mono': 'letras-app', 'geist/font': 'letras-app',
+  'next/font/local': 'letras', 'next-international/client': 'next-international', 'next-international/server': 'next-international',
   '@vercel/analytics/react': 'next-varios', '@vercel/analytics/next': 'next-varios', '@vercel/analytics': 'next-varios', '@vercel/speed-insights/next': 'next-varios', '@vercel/speed-insights/react': 'next-varios', '@vercel/speed-insights': 'next-varios',
 }
 const sinExt = (f: string) => f.replace(/\.(tsx?|jsx?|mjs)$/, '').replace(/\/index$/, '')
@@ -46,6 +66,12 @@ export function adaptar(m: Modulo, l: Lectura, destino: (f: string) => string, l
     const s = n.text
     const poner = (x: string) => cs.push({ de: n.getStart(f) + 1, a: n.getEnd() - 1, por: x })
     if (NEXT[s]) return poner(`@/puente/${NEXT[s]}`)
+    const con = m.contenidos.find((x) => x.texto === s)
+    if (con) return poner(posix.relative(posix.dirname(destino(m.archivo)), con.a))
+    if (s === '@prisma/client' && l.prisma) return poner('@/puente/prisma-tipos')
+    // la base de Puzel usa zod 4, que trae la 3 adentro para el código escrito con ella
+    if (s === 'zod' && /^\D*3\b/.test(l.pkg.dependencies?.zod ?? '')) return poner('zod/v3')
+    if (m.perdidos.includes(s)) notas.push(`${destino(m.archivo)} importa ${/^[\w@~#./-]{1,120}$/.test(s) ? `«${s}»` : 'un archivo'}, que no venía con la app.`)
     if (/^next\//.test(s)) return void notas.push(`${destino(m.archivo)} usa «${s}», que no tiene adaptador: reemplázalo por algo equivalente.`)
     const p = m.propios.find((x) => x.texto === s)
     if (!p) return
@@ -75,8 +101,19 @@ export function adaptar(m: Modulo, l: Lectura, destino: (f: string) => string, l
           const ejes = new RegExp(`\\b${e.name.text}\\(\\{[^}]*?axes:\\s*\\[([^\\]]*)\\]`).exec(m.codigo)?.[1]?.match(/\w+/g) ?? []
           letras.set((e.propertyName ?? e.name).text, ejes.map((x) => x.toLowerCase()).filter((x) => x !== 'wght'))
         }
-      if (de === 'next/font/local') notas.push(`${destino(m.archivo)} carga una letra propia con next/font/local: declárala con @font-face en el CSS.`)
     } else if (T.isCallExpression(n) && n.expression.kind === T.SyntaxKind.ImportKeyword && n.arguments[0] && T.isStringLiteral(n.arguments[0])) spec(n.arguments[0])
+    // el TypeScript de ahora pregunta de qué memoria es; el de la original daba por hecho que de la normal
+    if (T.isTypeReferenceNode(n) && n.typeName.getText(f) === 'Uint8Array' && !n.typeArguments) cs.push({ de: n.getEnd(), a: n.getEnd(), por: '<ArrayBuffer>' })
+    // el archivo de una letra propia: Vite le pone su dirección final
+    if (T.isPropertyAssignment(n) && T.isStringLiteral(n.initializer) && /^(src|path)$/.test(n.name.getText(f)) && m.codigo.includes('next/font/local')) {
+      const a = m.propios.find((x) => x.texto === (n.initializer as unknown as { text: string }).text)
+      if (a) cs.push({ de: n.initializer.getStart(f), a: n.initializer.getEnd(), por: `new URL(${JSON.stringify(posix.relative(posix.dirname(destino(m.archivo)), destino(a.a)).replace(/^(?!\.)/, './'))}, import.meta.url).href` })
+    }
+    // los artículos (MDX) venían como texto para ejecutar; aquí ya son parte del programa (scripts/contenido.mjs)
+    if (l.contenido && T.isNewExpression(n) && n.expression.getText(f) === 'Function' && n.arguments?.length === 1) {
+      puente.add('funcionDe')
+      cs.push({ de: n.getStart(f), a: n.arguments[0]!.getStart(f), por: 'funcionDe(' })
+    }
     // componentes async de servidor
     if (T.isFunctionDeclaration(n) && esAsync(n) && n.body && conJsx(n.body) && (!n.name || mayus(n.name.text))) {
       puente.add('asincrono')
@@ -107,13 +144,27 @@ export function adaptar(m: Modulo, l: Lectura, destino: (f: string) => string, l
   }
   ver(f)
   let out = aplicar(m.codigo, cs)
-  if (puente.size) out = out.replace(/^((?:\s*(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*|["']use [a-z ]+["'];?)\s*)*)/, (x) => `${x}import { ${[...puente].sort().join(', ')} } from "@/puente/nucleo"\n`)
+  const mdx = puente.delete('funcionDe')
+  if (mdx) puente.add('')
+  if (puente.size) out = out.replace(/^((?:\s*(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*|["']use [a-z ]+["'];?)\s*)*)/, (x) => `${x}${mdx ? 'import { funcionDe } from "@/puente/mdx"\n' : ''}${[...puente].some(Boolean) ? `import { ${[...puente].filter(Boolean).sort().join(', ')} } from "@/puente/nucleo"\n` : ''}`)
   return out
 }
 
 /** Un módulo del servidor que las páginas importan: los mismos nombres, por conectar. */
 export function hueco(b: Lectura['frontera'][number], destino: (f: string) => string): string {
   const otros = b.nombres.filter((n) => n !== 'default' && n !== '*')
+  // en un archivo .js no caben los tipos
+  if (/\.(jsx?|mjs)$/.test(b.archivo))
+    return [
+      `${HUECO}. Escríbelo de nuevo con estos mismos nombres, pidiendo los datos a /api con api() de @/lib/api.`,
+      `// Cómo era: ${REFERENCIA}/${b.archivo}`,
+      `// Lo usan: ${b.usan.slice(0, 6).map(destino).join(', ')}${b.usan.length > 6 ? ` y ${b.usan.length - 6} más` : ''}`,
+      '/** @type {(que: string) => any} */',
+      'const falta = (que) => new Proxy(() => {}, { get: (_, k) => (typeof k === "symbol" ? undefined : falta(`${que}.${k}`)), apply: () => { throw new Error(`Falta conectar ${que}`) } })',
+      ...otros.map((n) => `export const ${n} = falta("${n}")`),
+      ...(b.nombres.includes('default') ? ['export default falta("default")'] : otros.length ? [] : ['export {}']),
+      '',
+    ].join('\n')
   return [
     `${HUECO}. Escríbelo de nuevo con estos mismos nombres, pidiendo los datos a /api con api() de @/lib/api.`,
     `// Cómo era: ${REFERENCIA}/${b.archivo}`,
@@ -141,8 +192,19 @@ export function paginaRaiz(l: Lectura, destino: (f: string) => string, conServid
   const nombresDe = (p: Pagina) => [...p.ruta.matchAll(/:(\w+)/g)].map((m) => m[1]!).concat(p.ruta.endsWith('*') ? [/\[\[?\.\.\.([^\]]+)\]/.exec(p.archivo)?.[1] ?? '*'] : [])
   // cuánto de la dirección ocupa un marco: para useSelectedLayoutSegment
   const nivel = (f: string) => posix.dirname(f).split('/').slice(l.fuente ? 2 : 1).filter((s) => !/^\(.*\)$/.test(s)).length
-  const el = (p: Pagina, como?: Record<string, string>) => p.marcos.reduceRight((hijo, m) => `<Marco de={${id(m)}} nivel={${nivel(m)}}>${hijo}</Marco>`, `<Pagina de={${id(p.archivo)}} orden={${JSON.stringify(nombresDe(p))}} ${como ? ` como={${JSON.stringify(como)}}` : ''} noExiste={<NoEsta />}${p.cargando ? ` Cargando={${id(p.cargando)}}` : ''}${p.error ? ` Falla={${id(p.error)}}` : ''} />`)
-  const rutas = l.paginas.map((p) => `        <Route path=${JSON.stringify(p.ruta)} element={${el(p)}} />`)
+  const ranuras = l.ranuras.filter((r) => r.paginas.length || r.defecto)
+  const conIdioma = (ruta: string) => (l.idiomas ? [ruta, ...l.idiomas.lista.map((i) => `/${i}${ruta === '/' ? '' : ruta}`)] : [ruta])
+  const enRanura = (m: string) => {
+    const rs = ranuras.filter((r) => r.marco === m)
+    return rs.length ? ` ranuras={{ ${rs.map((r) => `${r.nombre}: <Ranura${r.defecto ? ` defecto={${id(r.defecto)}}` : ''} paginas={[${r.paginas.flatMap((p) => conIdioma(p.ruta).map((x) => `{ ruta: ${JSON.stringify(x)}, de: ${id(p.archivo)}, encima: ${p.encima} }`)).join(', ')}]} />`).join(', ')} }}` : ''
+  }
+  const el = (p: Pagina, como?: Record<string, string>) => p.marcos.reduceRight((hijo, m) => `<Marco de={${id(m)}} nivel={${nivel(m)}}${enRanura(m)}>${hijo}</Marco>`, `<Pagina de={${id(p.archivo)}} orden={${JSON.stringify(nombresDe(p))}} ${como ? ` como={${JSON.stringify(como)}}` : ''} noExiste={<NoEsta />}${p.cargando ? ` Cargando={${id(p.cargando)}}` : ''}${p.error ? ` Falla={${id(p.error)}}` : ''} />`)
+  // en varios idiomas la misma página va en varias direcciones: se escribe una vez
+  const una = (p: Pagina) => (l.idiomas ? `E${id(p.archivo)}` : el(p))
+  const rutas = l.paginas.map((p) => `        <Route path=${JSON.stringify(p.ruta)} element={${una(p)}} />`)
+  // cada idioma también tiene su dirección: /fr/about
+  if (l.idiomas) rutas.push(`        {${JSON.stringify(l.idiomas.lista)}.map((x) => <Route key={x} path={\`/\${x}\`} element={<Idioma valor={{ ${l.idiomas.param}: x }} />}>`, ...l.paginas.map((p) => `          <Route ${p.ruta === '/' ? 'index' : `path=${JSON.stringify(p.ruta.slice(1))}`} element={${una(p)}} />`), '        </Route>)}')
+  const encima = ranuras.flatMap((r) => r.paginas.filter((p) => p.encima).flatMap((p) => conIdioma(p.ruta)))
   const alias = ([['/entrar', ENTRAR], ['/registro', REGISTRO]] as const).flatMap(([r, re]) => {
     const p = l.paginas.find((x) => re.test(x.ruta))
     return p && !l.paginas.some((x) => x.ruta === r) ? [`        <Route path="${r}" element={${el(p)}} />`] : []
@@ -157,20 +219,25 @@ export function paginaRaiz(l: Lectura, destino: (f: string) => string, conServid
 import "@/puente/inicio"
 import { Route, Routes } from "react-router-dom"
 ${conServidor ? `import { rutasDeCuentas } from "@/base/cuentas"\n${resultado ? 'import { LlegadaDelPago } from "@/base/pago"\n' : ''}import { NoExiste } from "@/base/ui"` : 'const NoExiste = () => <main style={{ padding: 48 }}><h1>Esta página no existe</h1><a href="/">Volver al inicio</a></main>'}
-import { Marco, Pagina, Puente } from "@/puente/nucleo"
+import { ${[...(l.idiomas ? ['Idioma'] : []), 'Marco', 'Pagina', 'Puente', ...(ranuras.length ? ['Ranura'] : []), 'useFondo'].join(', ')} } from "@/puente/nucleo"
 ${l.marcoRaiz ? `import Raiz from "${imp(l.marcoRaiz)}"\n` : ''}${[...marcos, ...cargando, ...errores].map((f) => `import ${id(f)} from "${imp(f)}"`).join('\n')}
 
-${[...new Set([...l.paginas.map((p) => p.archivo), ...(l.noExiste ? [l.noExiste] : [])])].map((f) => `const ${id(f)} = () => import("${imp(f)}")`).join('\n')}
+${[...new Set([...l.paginas.map((p) => p.archivo), ...(l.noExiste ? [l.noExiste] : []), ...ranuras.flatMap((r) => [...(r.defecto ? [r.defecto] : []), ...r.paginas.map((p) => p.archivo)])])].map((f) => `const ${id(f)} = () => import("${imp(f)}")`).join('\n')}
 const NoEsta = () => ${l.noExiste ? `<Pagina de={${id(l.noExiste)}} noExiste={<NoExiste />} />` : '<NoExiste />'}
 
-export default function Page() {
-  const paginas = (
-      <Routes>
+${l.idiomas ? `${l.paginas.map((p) => `const ${una(p)} = ${el(p)}`).join('\n')}\n` : ''}
+function Paginas() {
+  // con una ventana encima, atrás se sigue viendo la página de donde se vino
+  const fondo = useFondo()
+  return (
+      <Routes location={fondo ?? undefined}>
 ${[...rutas, ...alias].join('\n')}
 ${conServidor ? '        {rutasDeCuentas}\n' : ''}        <Route path="*" element={<NoEsta />} />
       </Routes>
   )
-  return <Puente>${l.marcoRaiz ? '<Marco de={Raiz} nivel={0}>{paginas}</Marco>' : '{paginas}'}</Puente>
+}
+export default function Page() {
+  return <Puente${encima.length ? ` encima={${JSON.stringify(encima)}}` : ''}${l.idiomas ? ` fijos={{ ${l.idiomas.param}: ${JSON.stringify(l.idiomas.defecto)} }}` : ''}>${l.marcoRaiz ? `<Marco de={Raiz} nivel={0}${enRanura(l.marcoRaiz)}><Paginas /></Marco>` : '<Paginas />'}</Puente>
 }
 `
 }
@@ -231,6 +298,10 @@ export function copiar(l: Lectura, dir: string, conServidor = true): Copia {
   const deps = { ...l.pkg.devDependencies, ...l.pkg.dependencies }
   // puente
   for (const f of readdirSync(PLANTILLA)) escribir(`src/puente/${f}`, readFileSync(join(PLANTILLA, f)))
+  if (l.prisma) escribir('src/puente/prisma-tipos.ts', tiposPrisma(l.prisma))
+  escribir('src/puente/idiomas.ts', `/** Los idiomas de la app original. El principal va sin prefijo en la dirección. */\nexport const idiomas: string[] = ${JSON.stringify(l.idiomas?.lista ?? [])}\nexport const principal = ${JSON.stringify(l.idiomas?.defecto ?? 'es')}\n`)
+  if (l.idiomas) notas.push(`La app tiene sus páginas en varios idiomas (${l.idiomas.lista.join(', ')}). El principal es «${l.idiomas.defecto}», y sus textos quedan en español: si hay un selector de idioma, ese se llama «Español».`)
+  if (l.contenido) ponerContenido(l, dir, escribir)
   escribir('src/puente/inicio.ts', '/** Lo que la original hacía antes de mostrar la página (por ejemplo, poner el tema guardado). */\nexport {}\n')
   // lo que se ve
   for (const f of l.conservar) {
@@ -271,8 +342,9 @@ export function copiar(l: Lectura, dir: string, conServidor = true): Copia {
   // paquetes de lo que se ve, con la versión que usaba la original (menos los que Puzel ya trae)
   const paquetes: Record<string, string> = {}
   const pide = [...l.paquetes.filter((s) => !NEXT[s] && !/^(geist|@vercel\/(analytics|speed-insights))(\/|$)/.test(s)).map(nombrePaquete), ...[...textoConfig.matchAll(/(?:require\(|from\s+)["']([^"'.][^"']*)["']/g)].map((m) => nombrePaquete(m[1]!)), ...(raizCss ? [...readFileSync(join(l.raiz, raizCss), 'utf8').matchAll(/@(?:import|plugin)\s+["']([^"'.][^"']*)["']/g)].map((m) => nombrePaquete(m[1]!)) : [])]
+  if (l.contenido) pide.push('velite', ...[...readFileSync(join(l.raiz, l.contenido.config), 'utf8').matchAll(/(?:require\(|from\s+|import\s+)["']([^"'.][^"']*)["']/g)].map((m) => nombrePaquete(m[1]!)))
   for (const p of new Set(pide)) {
-    const v = deps[p]
+    const v = p === '@hookform/resolvers' && /^\D*[1-4]\b/.test(deps[p] ?? '') && /^\D*3\b/.test(deps.zod ?? '') ? '^5.2.2' : deps[p]
     if (p === 'tailwindcss' || p === 'server-only') continue
     if (!v) notas.push(`Las páginas usan el paquete «${p}», que la original no declaraba.`)
     else if (/^(file|link|workspace|git|https?|github):/.test(v)) notas.push(`El paquete «${p}» venía de una dirección propia (${v}): reemplázalo por algo equivalente.`)
@@ -311,11 +383,52 @@ export function copiar(l: Lectura, dir: string, conServidor = true): Copia {
   return { conservados: l.conservar.map(destino), huecos: l.frontera.map((b) => destino(b.archivo)), notas: [...new Set(notas)], paquetes, letras: la.paquetes, fotosAjenas, fotosPropias }
 }
 
+/** Artículos y textos en archivos: se copian con su herramienta, y cada vez que se arma la app se vuelven a leer. */
+function ponerContenido(l: Lectura, dir: string, escribir: (rel: string, t: string | Buffer) => void) {
+  const c = l.contenido!
+  escribir(c.config, readFileSync(join(l.raiz, c.config)))
+  const de = join(l.raiz, c.raiz)
+  if (existsSync(de)) for (const f of archivos(de)) {
+    // solo textos e imágenes, y nunca encima de algo que ya está
+    if (/\.(mdx?|json|ya?ml|txt|csv|png|jpe?g|webp|avif|gif|svg)$/i.test(f) && !/(^|\/)\./.test(f) && !existsSync(safeTarget(dir, `${c.raiz}/${f}`))) escribir(`${c.raiz}/${f}`, readFileSync(join(de, f)))
+  }
+  escribir('scripts/contenido.mjs', readFileSync(join(PLANTILLA, '..', 'contenido.mjs'), 'utf8').replace('SALIDA', c.salida))
+  escribir('src/puente/mdx-partes.js', 'export const partes = {}\n')
+  const p = safeTarget(dir, 'package.json')
+  const j = JSON.parse(readFileSync(p, 'utf8')) as { scripts?: Record<string, string> }
+  const s = (j.scripts ??= {})
+  s.contenido = 'velite build && node scripts/contenido.mjs'
+  for (const k of ['dev', 'build']) if (s[k] && !s[k]!.includes('contenido')) s[k] = `npm run contenido && ${s[k]}`
+  writeFileSync(p, `${JSON.stringify(j, null, 2)}\n`)
+}
+/** schema.prisma → tipos de TypeScript, con los mismos nombres que entregaba @prisma/client. */
+export function tiposPrisma(esquema: string): string {
+  const limpio = esquema.replace(/\/\/.*$/gm, '')
+  const bloques = [...limpio.matchAll(/^\s*(model|type|enum)\s+(\w+)\s*\{([\s\S]*?)^\s*\}/gm)].map((m) => ({ clase: m[1]!, nombre: m[2]!, cuerpo: m[3]! }))
+  const modelos = new Set(bloques.filter((b) => b.clase === 'model').map((b) => b.nombre))
+  const TIPO: Record<string, string> = { String: 'string', Int: 'number', Float: 'number', Decimal: 'number', BigInt: 'number', Boolean: 'boolean', DateTime: 'Date', Json: 'unknown', Bytes: 'Uint8Array' }
+  const campos = (c: string) => c.split('\n').flatMap((r) => {
+    const m = /^\s*(\w+)\s+(\w+)(\[\])?(\?)?/.exec(r)
+    // las relaciones no vienen en el tipo simple de Prisma
+    if (!m || modelos.has(m[2]!)) return []
+    return [`  ${m[1]}: ${TIPO[m[2]!] ?? m[2]}${m[3] ? '[]' : ''}${m[4] ? ' | null' : ''}`]
+  })
+  return [
+    '/** Las tablas de la app original, como tipos. Salen de su schema.prisma. */',
+    ...bloques.map((b) => {
+      if (b.clase !== 'enum') return `export interface ${b.nombre} {\n${campos(b.cuerpo).join('\n')}\n}`
+      const v = b.cuerpo.split('\n').map((x) => /^\s*(\w+)/.exec(x)?.[1]).filter(Boolean)
+      return `export const ${b.nombre} = { ${v.map((x) => `${x}: "${x}"`).join(', ')} } as const\nexport type ${b.nombre} = (typeof ${b.nombre})[keyof typeof ${b.nombre}]`
+    }),
+    '',
+  ].join('\n')
+}
+
 /** La configuración de la app nueva acepta el código de la original tal como viene. */
 export function ajustarConfig(dir: string, l: Lectura) {
   const tc = safeTarget(dir, 'tsconfig.json')
   const c = JSON.parse(readFileSync(tc, 'utf8')) as { compilerOptions: Record<string, unknown> }
-  Object.assign(c.compilerOptions, { allowJs: true, checkJs: false, allowImportingTsExtensions: true, noUnusedLocals: false, noUnusedParameters: false })
+  Object.assign(c.compilerOptions, { allowJs: true, checkJs: false, allowImportingTsExtensions: true, noUnusedLocals: false, noUnusedParameters: false, noImplicitAny: false })
   try {
     const o = (ts().parseConfigFileTextToJson('tsconfig.json', readFileSync(join(l.raiz, 'tsconfig.json'), 'utf8')).config as { compilerOptions?: Record<string, unknown> } | undefined)?.compilerOptions
     if (o?.strict === false || o?.strict === undefined) Object.assign(c.compilerOptions, { strict: !!o?.strict, ...(o?.strictNullChecks !== undefined ? { strictNullChecks: o.strictNullChecks } : {}) })

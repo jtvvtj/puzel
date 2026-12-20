@@ -4,6 +4,7 @@
  * los datos. La app ajena nunca se ejecuta: se lee, se copia lo que hace falta y se instalan solo los paquetes que usa.
  */
 import { spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -113,6 +114,20 @@ Orden: tablas y todas las rutas en servidor/, luego los archivos por conectar, n
 ${p.pedido.replace('Crea la app completa en esta carpeta (está vacía), usando npm. ', '')}`
 }
 
+/** El TypeScript de ahora distingue de qué memoria es un Uint8Array, y el de la original no. No cambia cómo funciona: se anota en esa línea. */
+function callarMemoria(dir: string, archivos: string[]) {
+  const r = spawnSync(process.execPath, [createRequire(import.meta.url).resolve('typescript/bin/tsc'), '--noEmit', '--pretty', 'false'], { cwd: dir, encoding: 'utf8', timeout: 180_000, maxBuffer: 32e6 })
+  const en = new Map<string, Set<number>>()
+  for (const m of (r.stdout ?? '').matchAll(/^(\S.*?)\((\d+),\d+\): error TS\d+: [^\n]*ArrayBufferLike/gm)) if (/\.tsx?$/.test(m[1]!) && archivos.includes(m[1]!)) en.set(m[1]!, (en.get(m[1]!) ?? new Set()).add(Number(m[2])))
+  for (const [f, lineas] of en) {
+    const p = safeTarget(dir, f)
+    const t = readFileSync(p, 'utf8').split('\n')
+    // dentro de lo que se dibuja, un comentario así se vería en la página
+    for (const n of [...lineas].sort((a, b) => b - a)) if (!/^\s*[<{]/.test(t[n - 1] ?? '')) t.splice(n - 1, 0, `${/^\s*/.exec(t[n - 1]!)![0]}// @ts-ignore TypeScript nuevo: misma memoria, otro nombre`)
+    writeFileSync(p, t.join('\n'))
+  }
+}
+
 export interface OpcionesPartir { nombre: string; tipo?: TipoBase; pista?: string; carpeta?: string; avisa?: (t: string) => void }
 export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): Promise<Preparada> {
   const dir = resolve(dirIn)
@@ -160,6 +175,7 @@ export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): 
       if (antes === undefined) delete process.env.NPM_CONFIG_IGNORE_SCRIPTS
       else process.env.NPM_CONFIG_IGNORE_SCRIPTS = antes
     }
+    callarMemoria(dir, c.conservados)
     const textos = sacarTextos(dir, c.conservados)
     const traducir = textos.lista.length > 0 && idioma(textos.lista) !== 'es'
     if (traducir) writeFileSync(safeTarget(dir, ARCHIVO_TEXTOS), JSON.stringify(Object.fromEntries(textos.lista.map((t, i) => [i, t])), null, 0).replace(/","(?=\d+":)/g, '",\n"'))

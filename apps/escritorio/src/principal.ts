@@ -1,10 +1,12 @@
 /** Puzel de escritorio: abre la ventana, une cada una con las terminales y cuida qué puede pedir cada página. */
 import { createHash } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
+import { isIP } from 'node:net'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { app, BrowserWindow, clipboard, ipcMain, Menu, MessageChannelMain, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
+import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
 import { distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar } from './inicio'
 import { Encendido, leerDonde, type Motor } from './motor'
 
@@ -217,7 +219,7 @@ const origen = (u: string) => {
 const esLocal = (u: string) => {
   try {
     const h = new URL(u).hostname.replace(/\.$/, '')
-    return h === 'localhost' || h.endsWith('.localhost') || h.startsWith('[') || /^(0|10|127)\.|^192\.168\.|^169\.254\.|^172\.(1[6-9]|2\d|3[01])\./.test(h)
+    return !h.includes('.') || /\.(localhost|local|internal|lan|home|arpa)$/.test(h) || h.startsWith('[') || (isIP(h) !== 0 && !esPublica(h))
   } catch {
     return true
   }
@@ -228,7 +230,9 @@ function dejaVer() {
   // a este computador y a la red de la casa solo se llega por aquí: a una app abierta le hablan Puzel (mostrándola) y ella misma
   red.onBeforeRequest((d, ok) => {
     const a = origen(d.url.replace(/^ws/, 'http'))
-    if (!/^(https?|wss?):/.test(d.url) || !esLocal(d.url)) return ok({})
+    if (!/^(https?|wss?):/.test(d.url)) return ok({})
+    // a internet salen todos por el filtro de abajo, que mira la dirección a la que se conecta de verdad
+    if (!esLocal(d.url)) return ok({ cancel: d.webContentsId === undefined })
     // el propio programa, y solo hacia su motor, que además pide llave
     if (d.webContentsId === undefined) return ok({ cancel: !sabe || ![origen(sabe.studio.url), origen(sabe.taller.url)].includes(a) })
     const bien = abiertas.has(a) && (d.resourceType === 'subFrame' ? !!d.frame?.parent && d.frame.parent === d.webContents?.mainFrame && suya(d.frame.parent.url) : !!d.frame && origen(d.frame.url) === a)
@@ -286,11 +290,15 @@ ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   if (que === 'empezar') return void parte(['claude', 'opencode', 'codex'].includes(String(x)) ? String(x) : '')
   return null
 })
-void app.whenReady().then(() => {
+void app.whenReady().then(async () => {
   Menu.setApplicationMenu(null)
   session.defaultSession.setPermissionRequestHandler((_w, _p, ok) => ok(false))
   protocol.handle('puzel', (q) => sirve(q).catch((e: unknown) => (PRUEBA && console.error('ERROR', q.url, e), no(502, 'El motor de Puzel no responde.'))))
   dejaVer()
+  // el mismo filtro de la IA encerrada: solo https, a direcciones públicas, y a la que se revisó (no a otra que responda después)
+  const salida = await abrirSalida({ enPuerto: true })
+  await session.defaultSession.setProxy({ proxyRules: `http=127.0.0.1:${salida.puerto};https=127.0.0.1:${salida.puerto}`, proxyBypassRules: '127.0.0.1;localhost' })
+  app.on('quit', salida.cerrar)
   terminales()
   principal = ventana(null, { width: 1440, height: 900 })
   partida({})

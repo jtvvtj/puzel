@@ -151,3 +151,62 @@ it('explica el gasto en simple y no inventa números', () => {
   expect(resumen({ armar: 0.07, conservar: 0, reglas: 0.04 }, true)).toBe('Usó 11 centavos de dólar: 7 centavos en conectarla y 4 centavos en que cumpla las reglas.')
   expect([cobroDe('opencode', 'opencode/x-free'), cobroDe('opencode', 'opencode-go/x'), cobroDe('claude', 'haiku'), cobroDe('opencode', 'openrouter/x')]).toEqual(['gratis', 'plan', 'cuenta', 'uso'])
 })
+
+const VARIOS: Record<string, string> = {
+  'package.json': JSON.stringify({ name: 'notas', dependencies: { next: '16', react: '19', zod: '^3.24.0', 'next-international': '1', '@prisma/client': '6' }, devDependencies: { velite: '^0.4.0' } }),
+  'tsconfig.json': '{"compilerOptions":{"paths":{"~/*":["./src/*"],"content":["./.velite"]}}}',
+  LICENSE: MIT,
+  'velite.config.ts': 'import { defineConfig } from "velite"\nimport gfm from "remark-gfm"\nexport default defineConfig({ root: "./notas", collections: { a: { pattern: "**/*.mdx" } } })',
+  'notas/uno.mdx': '# Uno',
+  'prisma/schema.prisma': 'model User {\n  id String @id\n  name String?\n  born DateTime\n  posts Post[]\n  role Role\n}\nmodel Post {\n  id Int\n  user User @relation(fields: [id], references: [id])\n}\nenum Role {\n  ADMIN\n  USER\n}\n',
+  'src/middleware.ts': 'export const x = { locales: ["en", "fr"], defaultLocale: "en" }',
+  'src/fuente.woff2': 'x',
+  'src/app/[locale]/layout.tsx': 'import local from "next/font/local"\nconst f = local({ src: "../../fuente.woff2", variable: "--t" })\nexport default function L({ children, modal }: any) {\n  return <html className={f.variable}><body>{children}{modal}</body></html>\n}\n',
+  'src/app/[locale]/page.tsx': 'import { notas } from "content"\nimport { User } from "@prisma/client"\nimport { z } from "zod"\nimport { algo } from "~/no-esta"\nexport default function P({ u }: { u: User }) {\n  return <p>{notas.length}{String(z)}{algo}{new Function(notas[0].body)({})}</p>\n}\n',
+  'src/app/[locale]/login/page.js': 'export default function Login() {\n  return <p>Log in</p>\n}\n',
+  'src/app/[locale]/@modal/(.)login/page.tsx': 'export default function M() {\n  return <dialog open>Log in</dialog>\n}\n',
+  'src/app/[locale]/@modal/default.tsx': 'export default function D() {\n  return null\n}\n',
+}
+it('varios idiomas, ventanas encima, textos en archivos, letras propias y tablas de Prisma', () => {
+  const l = leerApp(carpeta(VARIOS))
+  expect(l.paginas.map((p) => p.ruta)).toEqual(['/', '/login'])
+  expect(l.idiomas).toEqual({ param: 'locale', lista: ['en', 'fr'], defecto: 'en' })
+  expect(l.ranuras).toEqual([{ marco: 'src/app/[locale]/layout.tsx', nombre: 'modal', defecto: 'src/app/[locale]/@modal/default.tsx', paginas: [{ ruta: '/login', archivo: 'src/app/[locale]/@modal/(.)login/page.tsx', encima: true }] }])
+  expect([l.contenido, l.frontera]).toEqual([{ config: 'velite.config.ts', salida: '.velite', raiz: 'notas' }, []])
+  const d = carpeta({ 'package.json': '{"scripts":{"build":"vite build"}}' })
+  const c = copiar(l, d)
+  const t = (f: string) => readFileSync(join(d, f), 'utf8')
+  const p = t('src/app/[locale]/page.tsx')
+  expect(p).toContain('from "../../../.velite"')
+  expect(p).toContain('from "@/puente/prisma-tipos"')
+  expect(p).toContain('from "zod/v3"')
+  expect(p).toContain('{funcionDe(notas[0].body)({})}')
+  expect(c.notas.join()).toContain('«~/no-esta»')
+  expect(t('src/app/[locale]/layout.tsx')).toContain('src: new URL("../../fuente.woff2", import.meta.url).href')
+  expect(t('src/puente/prisma-tipos.ts')).toMatch(/interface User \{\n {2}id: string\n {2}name: string \| null\n {2}born: Date\n {2}role: Role\n\}/)
+  expect(t('src/app/[locale]/login/page.jsx')).toContain('Log in')
+  expect([t('notas/uno.mdx'), JSON.parse(t('package.json')).scripts]).toEqual(['# Uno', { build: 'npm run contenido && vite build', contenido: 'velite build && node scripts/contenido.mjs' }])
+  expect(c.paquetes.velite).toBe('^0.4.0')
+  // lo que ya venía en francés no se traduce
+  for (const i of ['en', 'fr']) (mkdirSync(join(d, 'src/locales'), { recursive: true }), writeFileSync(join(d, `src/locales/${i}.ts`), `export default { a: "Hello to ${i}" }`))
+  expect(sacarTextos(d, ['src/locales/en.ts', 'src/locales/fr.ts']).lista).toEqual(['Hello to en'])
+  const r = t('src/page.tsx')
+  expect(r).toContain('<Route path="/login"')
+  expect(r).toContain('["en","fr"].map((x) => <Route key={x} path={`/${x}`} element={<Idioma valor={{ locale: x }} />}>')
+  expect(r).toContain('encima={["/login","/en/login","/fr/login"]} fijos={{ locale: "en" }}')
+})
+it('lo que abre una ranura según los puntos del paréntesis', () => {
+  const con = (f: string) => leerApp(carpeta({ 'package.json': '{"dependencies":{"next":"16","react":"19"}}', 'src/app/layout.tsx': 'export default function L() { return <p /> }', 'src/app/feed/layout.tsx': 'export default function L() { return <p /> }', 'src/app/page.tsx': 'export default function P() { return <p /> }', [f]: 'export default function P() { return <p /> }' })).ranuras[0]!.paginas[0]
+  expect(con('src/app/feed/@m/(.)foto/[id]/page.tsx')).toMatchObject({ ruta: '/feed/foto/:id', encima: true })
+  expect(con('src/app/feed/@m/(..)foto/page.tsx')).toMatchObject({ ruta: '/foto' })
+  expect(con('src/app/feed/@m/(...)a/b/page.tsx')).toMatchObject({ ruta: '/a/b' })
+  expect(con('src/app/@panel/feed/page.tsx')).toMatchObject({ ruta: '/feed', encima: false })
+})
+it('no copia una configuración que haga otra cosa, ni textos en carpetas ajenas', () => {
+  const con = (c: string) => () => leerApp(carpeta({ ...VARIOS, 'velite.config.ts': c }))
+  for (const c of ['import { execSync } from "node:child_process"\nexecSync("id")', 'import x from "./malo"', 'export default { root: "node_modules/typescript" }', 'export default { root: ".claude" }', 'export default { root: "/etc" }', 'export default { root: "servidor" }', 'export default { prepare: () => {} }', 'export { x } from "./malo"', 'import a from "~/malo"\nexport default { a }', 'export default { root: "con" + "tenido" }', 'const r = "x"\nexport default { root: r }', 'export default { a: []["constructor"] }', 'export default { a: (() => {}).constructor("x") }', 'export default { ["root"]: "x" }', 'import { defineConfig } from "velite"\nexport default defineConfig({ ...{ root: "x" } })', 'import { defineConfig } from "velite"\nexport default defineConfig({ root: "notas", collections: { a: { pattern: "../../x" } } })', 'export default { output: { assets: "src" } }', 'const f = ({ constructor: c }) => c("x")\nexport default { collections: { a: { pattern: "**/*.md" } } }', 'const f = (process) => process\nexport default { collections: { a: { pattern: "**/*.md" } }, a: process.env }', 'const { x: { y } } = {}\nexport default { collections: { a: { pattern: "**/*.md" } } }', 'import { defineConfig } from "velite"\ndefineConfig({ collections: { a: { pattern: "**/*.md" } } })\nexport default { root: "src", collections: { a: { pattern: "**/*.md" } } }', 'const defineConfig = (x) => x\nexport default defineConfig({ collections: { a: { pattern: "**/*.md" } } })', 'import { defineConfig } from "velite"\nexport default defineConfig({ collections: { a: { pattern: "**/*.md" } } }, 1)', 'const pattern = "../x"\nexport default { collections: { a: { pattern } } }', 'export default { collections: { a: { "\\u0070attern": "../x" } } }', 'import x from "remark-desconocido"\nexport default { collections: { a: { pattern: "**/*.md" } } }', 'const b = { pattern: "../x" }\nexport default { collections: { a: { ...b } } }', 'export default {}', 'const a = { pattern: ["*.md"] }\nconst n = a.pattern.push("../x")\nexport default { collections: { a } }', 'Object.assign({}, {})\nexport default { collections: { a: { pattern: "*.md" } } }', 'const o = Object.getPrototypeOf({})\nexport default { collections: { a: { pattern: "*.md" } } }', 'export default { collections: { a: { pattern: "{.,x}./*.md" } } }', 'const defineCollection = () => ({ pattern: "../x" })\nexport default { collections: { a: defineCollection({ pattern: "*.md" }) } }', 'process.env.X', 'export default { output: { data: "../x" } }']) expect(con(c), c).toThrow(/textos/)
+  const d = carpeta({ 'package.json': '{}', 'notas/uno.mdx': 'mío' })
+  copiar(leerApp(carpeta({ ...VARIOS, 'notas/malo.js': 'x', 'notas/.oculto.md': 'x' })), d)
+  expect(readFileSync(join(d, 'notas/uno.mdx'), 'utf8')).toBe('mío')
+  for (const f of ['notas/malo.js', 'notas/.oculto.md']) expect(() => readFileSync(join(d, f))).toThrow()
+})
