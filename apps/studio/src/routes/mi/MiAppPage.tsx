@@ -260,7 +260,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
     escribir('')
   }, [borrador, escribir])
   const fin = useRef<HTMLDivElement>(null)
-  useEffect(() => fin.current?.scrollIntoView({ block: 'nearest' }), [a.charla.length])
+  useEffect(() => void fin.current?.scrollIntoView({ block: 'nearest' }), [a.charla.length])
   const enviar = () => {
     if (texto.trim() && !ocupada && !enviando) void alDecir(texto).then((ok) => ok && setTexto(''))
   }

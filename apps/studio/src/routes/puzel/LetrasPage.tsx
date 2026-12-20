@@ -1,12 +1,12 @@
 /** Íconos y letras: se miran puestos en una muestra con el nombre de tu app, y se piden desde la conversación. */
 import { useEffect, useState, type ComponentType } from 'react'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import * as L from '@/components/icons'
 import { IconCalendarFilled, IconHeartFilled, IconHomeFilled, IconMailFilled, IconShoppingCartFilled, IconUserFilled } from '@tabler/icons-react'
 import { Dicho, ElegirApp, Hoja, Pestanas, useMiApp } from '@/components/piezas-ui'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { useBorrador } from '@/lib/taller'
+import { usePedirle } from '@/lib/pedirle'
 
 const LETRAS: { nombre: string; dice: string; familia: string; cargar: () => Promise<unknown> }[] = [
   { nombre: 'Inter', dice: 'Clara', familia: 'Inter Variable', cargar: () => import('@fontsource-variable/inter') },
@@ -32,15 +32,13 @@ export function LetrasPage() {
   const [que, setQue] = useState<'letras' | 'iconos'>('letras')
   const [letra, setLetra] = useState(1)
   const [icono, setIcono] = useState(1)
-  const ir = useNavigate()
-  const escribir = useBorrador((s) => s.escribir)
+  const pedirle = usePedirle()
   useEffect(() => void Promise.all(LETRAS.map((l) => l.cargar())).catch(() => {}), [])
   const l = LETRAS[letra]!
   const i = ICONOS[icono]!
   const nombre = app?.nombre ?? 'Café Andino'
   const usar = () => {
-    escribir(que === 'letras' ? `Usa la letra ${l.nombre} en los títulos de toda la app, instalada en el proyecto y sin pedirla a otro sitio. No cambies nada más.` : `Cambia los íconos de toda la app por ${i.pedir}. No cambies nada más.`)
-    void ir({ to: '/mi' })
+    pedirle(que === 'letras' ? `Usa la letra ${l.nombre} en los títulos de toda la app, instalada en el proyecto y sin pedirla a otro sitio. No cambies nada más.` : `Cambia los íconos de toda la app por ${i.pedir}. No cambies nada más.`)
   }
   const tarjeta = (activo: boolean) => cn('block w-full cursor-pointer rounded-xl border bg-card px-4 py-3 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', activo ? 'border-ring ring-1 ring-ring' : 'hover:border-input')
   return (

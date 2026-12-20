@@ -1,0 +1,381 @@
+/** Las páginas que solo tienen sentido en el programa, y las nuevas: la mesa de trabajo, bienvenida, tus apps, archivos, versiones y ajustes. */
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Link, useNavigate } from '@tanstack/react-router'
+import { ArrowUpRight, ChevronDown, Download, FolderOpen, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
+import { Logo } from '@/components/Puzle'
+import { Cabeza, Caja, Dicho, Espera, Etiqueta, Foto, Hoja, Lista, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
+import { btn, Button } from '@/components/ui'
+import { cn } from '@/lib/cn'
+import { andando, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resumen, type Version } from '@/lib/taller'
+import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
+import { SIMPLE } from '@/routes/puzel/paginas'
+import { useAjustes, type AjustesT } from './ajustes'
+import { Codigo } from './Codigo'
+import { hayEscritorio, useEstados } from './conexion'
+import { escribeComando } from './comando'
+import type { Parte } from './Marco'
+import { Simbolo } from './Terminal'
+import { useVentanas } from './ventanas'
+
+export interface Archivo { ruta: string; nombre: string; grupo: string; nuevo: boolean }
+
+// ---------------------------------------------------------------- la mesa: tu código y tu app, con la terminal encima
+export function MesaPage() {
+  const { app, apps, error } = useMiApp()
+  if (!apps) return <Espera />
+  if (error && !app) return <Hoja titulo="Puzel"><Dicho>{error}</Dicho></Hoja>
+  if (!app) return <BienvenidaPage />
+  // mientras se hace por primera vez, lo que importa es el avance
+  return app.hecha ? <Mesa key={app.id} app={app} /> : <MiAppPage />
+}
+function Mesa({ app }: { app: Resumen }) {
+  const { datos, error } = useDatos<{ archivos: Archivo[] }>(`/apps/${app.id}/archivos`)
+  const [abiertos, setAbiertos] = useState<string[]>([])
+  const [activo, setActivo] = useState<string | null>(null)
+  useEffect(() => {
+    if (!datos || abiertos.length) return
+    // parte por lo último que cambió; si no hay, por la portada
+    const de = [...datos.archivos.filter((a) => a.nuevo && a.grupo !== 'Configuración').slice(0, 2), ...datos.archivos.filter((a) => a.grupo === 'Páginas')].slice(0, 2)
+    setAbiertos([...new Set(de.map((a) => a.ruta))])
+    setActivo(de[0]?.ruta ?? null)
+  }, [datos, abiertos.length])
+  const de = (r: string) => datos?.archivos.find((a) => a.ruta === r)?.nombre ?? r.split('/').pop()!
+  return (
+    <div className="flex h-full min-h-0">
+      <section aria-label="Código" className="flex min-w-0 flex-1 flex-col max-md:hidden">
+        <div role="tablist" aria-label="Archivos abiertos" className="flex h-12 shrink-0 items-stretch overflow-x-auto border-b bg-fondo px-2">
+          {abiertos.map((r) => (
+            <button key={r} type="button" role="tab" aria-selected={r === activo} title={r} onClick={() => setActivo(r)} className={cn('cursor-pointer border-b-2 px-4 font-medium whitespace-nowrap', r === activo ? 'border-ring text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground')}>{de(r)}</button>
+          ))}
+          <Link to="/archivos" className="ml-auto self-center px-3 text-sm text-enlace hover:underline">Ver todos</Link>
+        </div>
+        {error ? <div className="p-5"><Dicho>{error}</Dicho></div> : activo ? <Codigo ruta={activo} nombre={de(activo)} /> : <Espera />}
+      </section>
+      <AppAlLado app={app} />
+    </div>
+  )
+}
+/** Tu app funcionando, con pagos y correos de prueba. */
+export function AppAlLado({ app, className }: { app: Resumen; className?: string }) {
+  const [vista, setVista] = useState<string | null>(null)
+  const [estado, setEstado] = useState<'abriendo' | 'lista' | 'mal'>('abriendo')
+  const [error, setError] = useState('')
+  const [cel, setCel] = useState(false)
+  const [vez, setVez] = useState(0)
+  const abrir = useCallback(
+    async (rearmar: boolean) => {
+      setEstado('abriendo')
+      setError('')
+      try {
+        const a = await pedir<AppT>(`/apps/${app.id}/${rearmar ? 'refrescar' : 'abrir'}`, {})
+        setVista(a.vista?.url ?? null)
+        setVez((n) => n + 1)
+        setEstado('lista')
+      } catch (e) {
+        setEstado('mal')
+        setError(textoDe(e))
+      }
+    },
+    [app.id],
+  )
+  useEffect(() => void abrir(false), [abrir])
+  const ancho = cel ? 390 : 1180
+  return (
+    <section aria-label="Tu app" className={cn('flex w-[min(440px,42%)] shrink-0 flex-col border-l max-md:w-full max-md:border-l-0', className)}>
+      <div className="flex h-12 shrink-0 items-center border-b bg-fondo pr-2 pl-4">
+        <h2 className="font-semibold">Así va quedando</h2>
+        <span className="ml-auto flex">
+          <Button variant="ghost" size="icon-sm" aria-label={cel ? 'Verla en computador' : 'Verla en celular'} title={cel ? 'Verla en computador' : 'Verla en celular'} onClick={() => setCel((x) => !x)}>{cel ? <Monitor /> : <Smartphone />}</Button>
+          <Button variant="ghost" size="icon-sm" aria-label="Volver a armarla" title="Volver a armarla" disabled={estado === 'abriendo'} onClick={() => void abrir(true)}><RefreshCw className={cn(estado === 'abriendo' && 'motion-safe:animate-spin')} /></Button>
+          {vista && <a className={btn({ variant: 'ghost', size: 'icon-sm' })} aria-label="Abrir aparte" title="Abrir aparte" href={vista} target="_blank" rel="noreferrer"><ArrowUpRight /></a>}
+        </span>
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden bg-fondo p-4">
+        {estado === 'mal' ? <Dicho der={<Button onClick={() => void abrir(true)}>Intentar de nuevo</Button>}>{error}</Dicho> : !vista ? <Espera>Encendiendo tu app…</Espera> : <Marquito url={vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />}
+      </div>
+    </section>
+  )
+}
+/** Se ve como en una pantalla de verdad, achicada para que quepa. */
+function Marquito({ url, ancho, clave, nombre }: { url: string; ancho: number; clave: string; nombre: string }) {
+  const [caja, setCaja] = useState<HTMLDivElement | null>(null)
+  const [t, setT] = useState({ w: 0, h: 0 })
+  useEffect(() => {
+    if (!caja) return
+    const o = new ResizeObserver(([e]) => e && setT({ w: e.contentRect.width, h: e.contentRect.height }))
+    o.observe(caja)
+    return () => o.disconnect()
+  }, [caja])
+  const k = t.w ? Math.min(1, t.w / ancho) : 1
+  return (
+    <div ref={setCaja} className="h-full overflow-hidden">
+      <iframe key={clave} src={url} title={`${nombre}, funcionando`} sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" className="origin-top-left rounded-xl border-0 bg-white outline outline-input" style={{ width: ancho, height: t.h / k, transform: `scale(${k})`, marginInline: ancho < t.w ? (t.w - ancho) / 2 : 0 }} />
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- bienvenida
+export function BienvenidaPage() {
+  const { apps } = useMiApp()
+  const { elegir } = useMia()
+  const ir = useNavigate()
+  const O = [
+    { i: <Plus />, t: 'Crear una app', d: 'Cuéntame qué necesitas y la hago', a: <Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}>Empezar</Link> },
+    { i: <Download />, t: 'Empezar con una app ya hecha', d: 'Gratis, hechas por otras personas', a: <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir</Link> },
+    { i: <Package />, t: 'Buscar una pieza', d: 'Botones, menús, portadas y más', a: <Link to="/book" search={{}} className={btn({ size: 'md' })}>Mirar</Link> },
+  ]
+  return (
+    <div className="grid h-full place-items-center overflow-y-auto p-6">
+      <div className="w-full max-w-[700px] space-y-7">
+        <div className="flex items-center gap-5">
+          <Logo className="size-[70px]" />
+          <div>
+            <h1 className="text-[32px] leading-tight font-semibold tracking-tight">Te damos la bienvenida a Puzel</h1>
+            <p className="mt-1 text-[17px] text-muted-foreground">No necesitas una cuenta. Todo corre en tu computador.</p>
+          </div>
+        </div>
+        <Caja><Lista>{O.map((o) => <Renglon key={o.t} antes={<span className="text-enlace [&_svg]:size-5">{o.i}</span>} titulo={o.t} detalle={o.d}>{o.a}</Renglon>)}</Lista></Caja>
+        {hayEscritorio() && (
+          <div>
+            <h2 className="mb-2.5 font-semibold">O abre una terminal</h2>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {([['claude', 'Claude Code'], ['opencode', 'OpenCode'], ['vacia', 'Terminal']] as const).map(([q, n]) => (
+                <button key={q} type="button" onClick={() => void useVentanas.getState().abrir(q)} className="flex h-[50px] cursor-pointer items-center justify-center gap-3 rounded-[10px] border border-input bg-[#0c0d0e] font-medium text-white hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Simbolo e={{ programa: q === 'vacia' ? '' : q, simbolo: '' }} />{n}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {!!apps?.length && (
+          <div>
+            <h2 className="mb-2.5 font-semibold">Tus apps</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {apps.slice(0, 4).map((a) => (
+                <button key={a.id} type="button" onClick={() => (elegir(a.id), void ir({ to: '/' }))} className="flex cursor-pointer items-center gap-3 rounded-[11px] border bg-card p-3 text-left hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Portada a={a} className="h-14 !w-[88px] rounded-md" /><span className="min-w-0"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{ESTADO[a.fase]}</span></span></button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+function Portada({ a, className }: { a: Resumen; className?: string }) {
+  const { datos } = useDatos<{ versiones: Version[] }>(a.hecha ? `/apps/${a.id}` : null)
+  const v = datos?.versiones.find((x) => x.foto)
+  return <Foto ruta={a.hecha && !datos ? null : v ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={`Portada de ${a.nombre}`} sin={a.hecha ? 'Sin foto' : 'En construcción'} className={cn('shrink-0 border border-input text-xs [&_svg]:size-4', className)} />
+}
+
+// ---------------------------------------------------------------- tus apps
+export function TusAppsPage() {
+  const { apps, app, error } = useMiApp()
+  const { elegir } = useMia()
+  const ir = useNavigate()
+  if (!apps) return <Espera />
+  return (
+    <Hoja titulo="Tus apps" bajada="Elige con cuál trabajas. Cada una guarda su conversación y sus versiones.">
+      {error && <Dicho>{error}</Dicho>}
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {apps.map((a) => (
+          <li key={a.id} className={cn('overflow-hidden rounded-[13px] border bg-card', a.id === app?.id && 'border-ring')}>
+            <Portada a={a} className="!h-[196px] border-0 border-b text-sm" />
+            <div className="flex flex-wrap items-center gap-3 p-4">
+              <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{andando(a.fase) ? `${a.ahora}…` : ESTADO[a.fase]}{a.reglas ? ` · ${a.reglas.cumple} de ${a.reglas.total} pruebas` : ''}</span></span>
+              {a.id === app?.id ? <Etiqueta azul>La de ahora</Etiqueta> : <Button size="md" onClick={() => (elegir(a.id), void ir({ to: '/' }))}>Trabajar en esta</Button>}
+            </div>
+          </li>
+        ))}
+        <li className="grid min-h-[262px] place-items-center rounded-[13px] border border-dashed border-input">
+          <div className="flex flex-col items-center gap-3"><Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}><Plus /> Crear una app</Link><Link to="/hechas" search={{}} className={btn({ variant: 'ghost', size: 'md' })}>Empezar con una ya hecha</Link></div>
+        </li>
+      </ul>
+    </Hoja>
+  )
+}
+
+// ---------------------------------------------------------------- tu computador
+function Actualizar() {
+  const [x, setX] = useState<{ haciendo?: string; nueva?: string | null; error?: string }>({})
+  const buscar = () => {
+    setX({ haciendo: 'Buscando…' })
+    window.puzelEscritorio!.actualizar('buscar').then((r) => setX({ nueva: r?.nueva ?? null }), (e) => setX({ error: limpiaError(e) }))
+  }
+  const poner = () => {
+    setX((z) => ({ ...z, haciendo: 'Bajando… se va a cerrar solo' }))
+    window.puzelEscritorio!.actualizar('poner').catch((e) => setX({ error: limpiaError(e) }))
+  }
+  return (
+    <>
+      {x.nueva ? <Button size="md" variant="primary" disabled={!!x.haciendo} onClick={poner}><Download /> {x.haciendo ?? `Poner la versión ${x.nueva}`}</Button> : <Button size="md" variant="primary" disabled={!!x.haciendo} onClick={buscar}><Download /> {x.haciendo ?? 'Actualizar Puzel'}</Button>}
+      {(x.error || x.nueva === null) && <span role="status" className="w-full text-sm text-muted-foreground">{x.error ?? 'Ya tienes la última versión.'}</span>}
+    </>
+  )
+}
+const limpiaError = (e: unknown) => textoDe(e).replace(/^Error invoking remote method '\w+': (Error: )?/, '')
+export function TuComputadorPage() {
+  const { datos, error, otraVez } = useDatos<{ partes: Parte[] }>('/computador')
+  const aj = useDatos<{ carpeta: string }>('/ajustes')
+  const { apps } = useMiApp()
+  const terminales = useEstados((s) => s.lista)
+  const mal = datos?.partes.filter((p) => !p.bien).length ?? 0
+  return (
+    <Hoja titulo={!datos ? 'Mi computador' : mal ? `Falta ${mal === 1 ? 'una cosa' : `${mal} cosas`}` : 'Tu computador está listo'} bajada="Reviso que tengas todo para crear y probar apps." acciones={<><Button size="md" onClick={otraVez}><RefreshCw /> Revisar de nuevo</Button><Actualizar /></>}>
+      {error && <Dicho>{error}</Dicho>}
+      <div className="flex flex-wrap items-start gap-5">
+        <Caja className="flex-[3_1_420px]">
+          <Cabeza nota={datos && `${datos.partes.filter((p) => p.bien).length} de ${datos.partes.length}`}>Tu computador</Cabeza>
+          {datos ? (
+            <Lista>
+              {datos.partes.map((p) => (
+                <Renglon key={p.que} antes={<Punto estado={p.bien ? 'listo' : p.bien === null ? 'falta' : 'mal'} />} titulo={SIMPLE[p.que] ?? p.que} detalle={p.detalle}>{!p.bien && p.arreglo && <Button size="md" onClick={() => void escribeComando(p.arreglo!)}>Arreglarlo</Button>}</Renglon>
+              ))}
+            </Lista>
+          ) : !error && <Espera>Estoy revisando…</Espera>}
+        </Caja>
+        <div className="flex min-w-0 flex-[2_1_300px] flex-col gap-5">
+          <Caja>
+            <Cabeza>Dónde están tus cosas</Cabeza>
+            <div className="space-y-3 px-5 py-4"><p>{apps?.length === 1 ? 'Una app' : `${apps?.length ?? 0} apps`}. Es una carpeta normal de tu computador.<span className="mt-0.5 block text-sm break-all text-muted-foreground select-all">{aj.datos?.carpeta}</span></p><Button size="md" onClick={() => window.puzelEscritorio!.abrirCarpeta()}><FolderOpen /> Abrir la carpeta</Button></div>
+          </Caja>
+          <Caja>
+            <Cabeza>Tus terminales</Cabeza>
+            {terminales.length ? <Lista>{terminales.map((e) => <Renglon key={e.id} antes={<Simbolo e={e} />} titulo={e.titulo} detalle={e.trabajando ? 'Trabajando' : e.aviso ? 'Terminó' : 'Esperando'}><Button onClick={() => useVentanas.getState().mostrar(e.id)}>Ver</Button></Renglon>)}</Lista> : <p className="px-5 py-4 text-muted-foreground">No hay ninguna abierta.</p>}
+          </Caja>
+        </div>
+      </div>
+    </Hoja>
+  )
+}
+
+/** Lo común de las páginas que necesitan una app hecha. */
+function ConApp({ children, para }: { children: (a: Resumen) => ReactNode; para: string }) {
+  const { app, apps } = useMiApp()
+  if (!apps) return <Espera />
+  if (!app?.hecha) return <SinApp para={para} />
+  return children(app)
+}
+
+// ---------------------------------------------------------------- archivos
+export const ArchivosPage = () => <ConApp para="Aquí verás cómo está hecha por dentro.">{(a) => <Archivos key={a.id} a={a} />}</ConApp>
+function Archivos({ a }: { a: Resumen }) {
+  const { datos, error } = useDatos<{ archivos: Archivo[] }>(`/apps/${a.id}/archivos`)
+  const [ruta, setRuta] = useState<string | null>(null)
+  const [q, setQ] = useState('')
+  const lista = useMemo(() => {
+    const n = q.trim().toLowerCase()
+    const g = new Map<string, Archivo[]>()
+    for (const x of datos?.archivos ?? []) if (!n || `${x.nombre} ${x.ruta}`.toLowerCase().includes(n)) g.set(x.grupo, [...(g.get(x.grupo) ?? []), x])
+    return [...g]
+  }, [datos, q])
+  if (error) return <Hoja titulo="Archivos"><Dicho>{error}</Dicho></Hoja>
+  if (!datos) return <Espera>Mirando los archivos…</Espera>
+  const el = datos.archivos.find((x) => x.ruta === ruta) ?? datos.archivos.find((x) => x.nuevo && x.grupo !== 'Configuración') ?? datos.archivos[0]
+  return (
+    <div className="flex h-full min-h-0">
+      <aside aria-label="Archivos de la app" className="flex w-[260px] shrink-0 flex-col border-r bg-fondo">
+        <div className="border-b p-3"><input type="search" aria-label="Buscar un archivo" placeholder="Buscar un archivo" value={q} onChange={(e) => setQ(e.target.value)} className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div>
+        <div className="min-h-0 flex-1 overflow-y-auto p-2">
+          {lista.map(([g, xs]) => (
+            <details key={g} open={!!q || g === 'Páginas' || xs.some((x) => x.nuevo || x.ruta === el?.ruta)} className="group/g">
+              <summary className="flex h-8 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><FolderOpen className="size-4" aria-hidden />{g}<ChevronDown className="ml-auto size-3.5 -rotate-90 transition-transform group-open/g:rotate-0" aria-hidden /></summary>
+              {xs.map((x) => (
+                <button key={x.ruta} type="button" title={x.ruta} aria-current={x.ruta === el?.ruta ? 'true' : undefined} onClick={() => setRuta(x.ruta)} className={cn('flex h-8 w-full cursor-pointer items-center gap-2 rounded-md pr-2 pl-8 text-left', x.ruta === el?.ruta ? 'bg-accent text-foreground' : 'text-muted-foreground hover:text-foreground')}><span className="min-w-0 flex-1 truncate">{x.nombre}</span>{x.nuevo && <span className="text-[13px] text-enlace">nuevo</span>}</button>
+              ))}
+            </details>
+          ))}
+          {!lista.length && <p className="p-3 text-sm text-muted-foreground">Ningún archivo se llama así.</p>}
+        </div>
+      </aside>
+      {el ? <Codigo key={el.ruta} ruta={el.ruta} nombre={el.nombre} /> : <Espera>Esta app no tiene archivos para mostrar.</Espera>}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- versiones
+export const VersionesPage = () => <ConApp para="Aquí quedará una copia de cada cambio, para volver cuando quieras.">{(a) => <MisVersiones key={a.id} id={a.id} />}</ConApp>
+function MisVersiones({ id }: { id: string }) {
+  const d = useDatos<AppT>(`/apps/${id}`)
+  const [volviendo, setVolviendo] = useState(false)
+  const [error, setError] = useState('')
+  const volver = async (version: string) => {
+    setVolviendo(true)
+    setError('')
+    try {
+      await pedir(`/apps/${id}/volver`, { version })
+      d.otraVez()
+    } catch (e) {
+      setError(textoDe(e))
+    } finally {
+      setVolviendo(false)
+    }
+  }
+  if (!d.datos) return d.error ? <Hoja titulo="Versiones"><Dicho>{d.error}</Dicho></Hoja> : <Espera />
+  return (
+    <Hoja titulo="Versiones" bajada="Guardo una copia antes de cada cambio. Volver atrás no borra pedidos ni cuentas.">
+      {error && <Dicho>{error}</Dicho>}
+      {volviendo && <p role="status" className="text-enlace">Volviendo a esa versión…</p>}
+      {d.datos.versiones.length ? <Versiones a={d.datos} ocupado={volviendo || andando(d.datos.fase)} alVolver={(v) => void volver(v)} todas /> : <p className="text-muted-foreground">Todavía no hay versiones guardadas.</p>}
+    </Hoja>
+  )
+}
+
+// ---------------------------------------------------------------- ajustes
+const Tecla = ({ children }: { children: ReactNode }) => <kbd className="inline-block min-w-[34px] rounded-[7px] border border-input bg-fondo px-2 py-1 text-center font-sans text-sm">{children}</kbd>
+export function AjustesPage() {
+  const a = useAjustes()
+  const { datos, error, otraVez } = useDatos<{ tope: number; carpeta: string }>('/ajustes')
+  const [captura, setCaptura] = useState(false)
+  const [mal, setMal] = useState('')
+  useEffect(() => {
+    if (!captura) return
+    const f = (e: KeyboardEvent) => {
+      e.preventDefault()
+      e.stopPropagation()
+      if (e.key === 'Escape') return setCaptura(false)
+      if (/^(Control|Shift|Alt|Meta)/.test(e.key) || e.repeat) return
+      if (!e.ctrlKey && !e.altKey && !/^F\d+$/.test(e.key)) return setMal('Tiene que llevar Ctrl o Alt, para no confundirse con lo que escribes.')
+      if (e.ctrlKey && !e.altKey && !e.shiftKey && /^[acdklrvxz]$/i.test(e.key)) return setMal('Esa la usan los programas de la terminal. Prueba con otra.')
+      a.poner({ tecla: { ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, code: e.code, dice: e.key.length === 1 ? e.key.toUpperCase().replace('Ñ', 'ñ') : e.key } })
+      setMal('')
+      setCaptura(false)
+    }
+    addEventListener('keydown', f, true)
+    return () => removeEventListener('keydown', f, true)
+  }, [captura, a])
+  const sel = 'tgh-select h-10 rounded-lg border border-input bg-background pr-9 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  return (
+    <Hoja titulo="Ajustes" bajada="Se guardan solos, en este computador." ancho="max-w-[920px]">
+      <Caja>
+        <Cabeza>Cómo se ve</Cabeza>
+        <Lista>
+          <Renglon titulo="Colores" detalle="Igual que tu computador, o el que elijas"><Pestanas etiqueta="Colores" valor={a.colores} alCambiar={(colores) => a.poner({ colores })} opciones={[['auto', 'Automático'], ['oscuro', 'Oscuro'], ['claro', 'Claro']]} /></Renglon>
+          {hayEscritorio() && <Renglon titulo="Tamaño de la letra" detalle="También cambia el de la terminal"><Pestanas etiqueta="Tamaño de la letra" valor={String(a.letra) as '1'} alCambiar={(x) => a.poner({ letra: Number(x) as AjustesT['letra'] })} opciones={[['1', 'Normal'], ['1.15' as '1', 'Grande'], ['1.3' as '1', 'Muy grande']]} /></Renglon>}
+        </Lista>
+      </Caja>
+      <Caja>
+        <Cabeza>La IA y el gasto</Cabeza>
+        <Lista>
+          {hayEscritorio() && <Renglon titulo={<label htmlFor="quien">Quién escribe en la terminal</label>} detalle="La que se abre cuando pides algo desde una página"><select id="quien" className={sel} value={a.agente} onChange={(e) => a.poner({ agente: e.target.value as AjustesT['agente'] })}><option value="claude">Claude Code</option><option value="opencode">OpenCode</option><option value="codex">Codex</option></select></Renglon>}
+          <Renglon titulo={<label htmlFor="tope">Parar y preguntarme</label>} detalle="Si Puzel gasta más que esto haciendo una app, se detiene"><select id="tope" className={sel} disabled={!datos} value={datos?.tope ?? 0.5} onChange={(e) => void pedir('/ajustes', { tope: Number(e.target.value) }).then(otraVez, (x) => setMal(textoDe(x)))}>{[0.2, 0.5, 1, 2, 5].map((n) => <option key={n} value={n}>US${n.toFixed(2).replace('.', ',')}</option>)}</select></Renglon>
+        </Lista>
+      </Caja>
+      {hayEscritorio() && (
+        <Caja>
+          <Cabeza>La terminal</Cabeza>
+          <Lista>
+            <Renglon titulo="Mostrar y esconder" detalle={captura ? 'Aprieta la combinación que quieras. Esc para dejarla igual.' : 'Esta tecla la abre desde cualquier página'}>
+              <span className="flex items-center gap-1.5" aria-live="polite">{captura ? <span className="text-enlace">Esperando…</span> : <>{a.tecla.ctrl && <Tecla>Ctrl</Tecla>}{a.tecla.alt && <Tecla>Alt</Tecla>}{a.tecla.shift && <Tecla>Mayús</Tecla>}<Tecla>{a.tecla.dice}</Tecla></>}</span>
+              <Button size="md" onClick={() => (setMal(''), setCaptura((x) => !x))}>{captura ? 'Cancelar' : 'Cambiar'}</Button>
+            </Renglon>
+            <Renglon titulo="Que la IA vea solo mi app" detalle="Claude Code y OpenCode no pueden mirar tus otros archivos. La terminal vacía sí."><label className="inline-flex cursor-pointer items-center"><input type="checkbox" className="tgh-check !size-5" checked={a.soloApp} onChange={(e) => a.poner({ soloApp: e.target.checked })} /><span className="sr-only">Que la IA vea solo mi app</span></label></Renglon>
+            <Renglon titulo="Avisarme cuando termine" detalle="Aunque Puzel esté atrás"><label className="inline-flex cursor-pointer items-center gap-2"><input type="checkbox" className="tgh-check !size-5" checked={a.avisar} onChange={(e) => a.poner({ avisar: e.target.checked })} /><span className="sr-only">Avisarme cuando termine</span></label></Renglon>
+          </Lista>
+        </Caja>
+      )}
+      <Caja>
+        <Cabeza>Tus apps</Cabeza>
+        <Lista><Renglon titulo="Dónde se guardan" detalle={<span className="select-all">{datos?.carpeta ?? '…'}</span>}>{hayEscritorio() && datos && <Button size="md" onClick={() => window.puzelEscritorio!.abrirCarpeta()}><FolderOpen /> Abrir la carpeta</Button>}</Renglon></Lista>
+      </Caja>
+      {(mal || error) && <Dicho>{mal || error}</Dicho>}
+    </Hoja>
+  )
+}

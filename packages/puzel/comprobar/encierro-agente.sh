@@ -13,11 +13,15 @@ aparta
 ip link set lo up
 presta() { if [[ -d $1 ]]; then mkdir "$2"; else : > "$2"; fi; mount --bind "$1" "$2"; }
 presta "$app" /media/app; presta "$casa" /media/casa; presta "$cache" /media/cache; presta "$red" /media/red
+if [[ -n ${PUZEL_CONSERVA:-} ]]; then presta "$PUZEL_CONSERVA" /media/conserva; fi
 for i in "${!prestado[@]}"; do presta "${prestado[i]}" "/media/$i"; done
 tapa
 pon() { if [[ -d $1 ]]; then mkdir -p "$2"; else mkdir -p "$(dirname "$2")"; [[ -e $2 ]] || : > "$2"; fi; mount --bind "$1" "$2"; }
 for i in "${!prestado[@]}"; do pon "/media/$i" "${prestado[i]}"; mount -o remount,bind,ro "${prestado[i]}"; done
 pon /media/app "$app"; pon /media/casa /tmp/casa; pon /media/cache /tmp/npm; pon /media/red /tmp/red; mount -o remount,bind,ro /tmp/red
+# las conversaciones de la terminal: la carpeta personal es nueva, así que el camino hasta aquí es de fiar
+if [[ -n ${PUZEL_CONSERVA:-} ]]; then pon /media/conserva "/tmp/casa/$PUZEL_CONSERVA_EN"; fi
+unset PUZEL_CONSERVA PUZEL_CONSERVA_EN
 umount -l /media; mount -t tmpfs tmpfs /media
 cd "$app"
 # se sueltan los permisos del espacio de nombres: no puede desmontar lo anterior

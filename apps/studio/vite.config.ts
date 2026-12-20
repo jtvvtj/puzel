@@ -30,7 +30,10 @@ function bookHead(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), bookHead(), libFetch(reg, fileURLToPath(new URL('.', import.meta.url))), taller(fileURLToPath(new URL('../../packages/puzel/bin/puzel.mjs', import.meta.url)))],
+  plugins: [
+    // el editor pide una letra a otro sitio: Puzel ya la trae, y así funciona sin internet y sin avisarle a nadie
+    { name: 'sin-estilos-de-afuera', enforce: 'pre', transform: (code, id) => (/\.css(\?|$)/.test(id) && /@import\s+(url\()?["']?https?:/.test(code) ? { code: code.replace(/@import\s+(url\()?["']?https?:[^;]+;/g, ''), map: null } : null) },
+    react(), tailwindcss(), bookHead(), libFetch(reg, fileURLToPath(new URL('.', import.meta.url))), taller(fileURLToPath(new URL('../../packages/puzel/bin/puzel.mjs', import.meta.url)))],
   resolve: {
     alias: [
       // runtime "react-native": los items RN se renderizan con react-native-web

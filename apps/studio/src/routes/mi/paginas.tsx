@@ -8,7 +8,8 @@ import { Muro, Tablero, type Tono } from '@/components/Puzle'
 import { Barra, Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Hoja, Lista, Numero, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { andando, pedir, textoDe, useBorrador, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
+import { usePedirle } from '@/lib/pedirle'
+import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
 
 type Pagina = { titulo: (a: Resumen) => ReactNode; bajada: ReactNode; ancho?: string; acciones?: (a: Resumen) => ReactNode; sinHacer?: boolean }
 /** Lo que se repite: cuál app, si ya está hecha, y la carga de sus datos. */
@@ -30,16 +31,6 @@ function Marco({ p, ver }: { p: Pagina; ver: (a: Resumen) => ReactNode }) {
 }
 const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: string; otraVez: () => void }; children: (x: T) => ReactNode }) =>
   d.datos ? children(d.datos) : d.error ? <Dicho der={<Button size="md" onClick={d.otraVez}>Intentar de nuevo</Button>}>{d.error}</Dicho> : <Espera>Estoy mirando tu app…</Espera>
-
-/** Deja escrito el cambio en la conversación: la persona lo lee, lo corrige si quiere, y lo envía. */
-function usePedirle() {
-  const ir = useNavigate()
-  const escribir = useBorrador((s) => s.escribir)
-  return (texto: string) => {
-    escribir(texto)
-    void ir({ to: '/mi' })
-  }
-}
 
 // ---------------------------------------------------------------- qué falta
 interface Paso { id: string; titulo: string; porque: string; listo: boolean; hacer?: string }

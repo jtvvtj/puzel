@@ -3,6 +3,8 @@
 import { spawn } from 'node:child_process'
 import { connect, createServer } from 'node:net'
 
+// en una terminal, Ctrl+C es para el asistente
+if (process.stdin.isTTY) process.on('SIGINT', () => {})
 const [cmd, ...args] = process.argv.slice(2)
 const s = createServer((a) => {
   const b = connect('/tmp/red/red.sock')

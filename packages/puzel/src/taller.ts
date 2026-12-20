@@ -6,9 +6,10 @@
  * Cada app es una carpeta normal en ~/Puzel (o PUZEL_TALLER). Su avance, su gasto, su conversación y sus versiones viven
  * aparte, en ~/Puzel/.puzel: el asistente escribe en la carpeta de la app y no debe poder cambiar lo que Puzel decide.
  */
-import { spawn, type ChildProcess } from 'node:child_process'
+import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cp, rm } from 'node:fs/promises'
 import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -26,11 +27,13 @@ import { aceptarCambio, esqueleto, guardarInventario, leerInventario, loPerdido,
 import { ARCHIVO_TEXTOS, ARCHIVO_TRADUCIDOS, pedidoTextos, ponerTextos, sacarTextos } from './partir/textos'
 import { comprobar, reglas, TIPOS } from './reglas'
 import { anotarCopia, copiarAGitHub, cuentas, leerCopia, NoCopia } from './copia'
-import { revisar as revisarComputador } from './doctor'
+import { revisar as revisarComputador, type Revision } from './doctor'
+import { ponerLetra } from './pintar'
 import { fotoDeSitio, hecha, hechas } from './hechas'
 import { Puzel } from './index'
 import { mapaDe, queFalta, revisarApp } from './pantallas'
-import { cambio, fotoDe, guardarVersion, versiones, volverA } from './versiones'
+import { arbol, escribir, leer as leerArchivo } from './archivos'
+import { cambiados, cambio, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
 export const QUE_HACER: Record<Exclude<Tipo, 'otra'>, { titulo: string; ejemplo: string; frase: string }> = {
@@ -119,6 +122,8 @@ export interface Proyecto {
   porAceptar?: { antes: string; ahora: string } | null
   /** versión de antes del cambio en curso */
   antesDe?: string
+  /** es una copia para probar un cambio en esta app: no sale en la lista y se borra al decidir */
+  pruebaDe?: string
 }
 export interface NuevaApp {
   tipo: Exclude<Tipo, 'otra'>
@@ -309,7 +314,7 @@ export class Taller {
     p.lento ??= false
     p.gasto ??= { ...GASTO_CERO, armar: p.costo }
     p.esperado ??= null
-    p.tope ??= TOPE + p.costo
+    p.tope ??= this.ajustes().tope + p.costo
     p.detalles ??= []
     p.vueltas ??= 0
     return p
@@ -345,6 +350,7 @@ export class Taller {
           return []
         }
       })
+      .filter((p) => !p.pruebaDe)
       .sort((a, b) => b.creado.localeCompare(a.creado))
   }
   ver(id: string) {
@@ -424,6 +430,236 @@ export class Taller {
       if (e instanceof NoCopia) throw new Aviso(e.message)
       throw e
     }
+  }
+  /** Los números del menú: lo rápido de saber, sin abrir la app. */
+  resumen(id: string) {
+    const p = this.leer(id)
+    const pasos = p.hecha ? this.falta(id).pasos : []
+    return { falta: pasos.filter((x) => !x.listo).length, pruebas: p.reglas?.cumple ?? null, deTantas: p.reglas?.total ?? null, versiones: versiones(this.raiz, id).length }
+  }
+  archivos(id: string) {
+    this.leer(id)
+    const d = this.dir(id)
+    sinEnlaces(d)
+    return { archivos: arbol(d, new Set(cambiados(this.raiz, id))) }
+  }
+  archivo(id: string, ruta: string) {
+    this.leer(id)
+    try {
+      return { ...leerArchivo(this.dir(id), ruta), nuevos: renglonesNuevos(this.raiz, id, ruta) }
+    } catch (e) {
+      throw new Aviso(e instanceof Error ? e.message : 'No pude abrirlo.')
+    }
+  }
+  /** Un cambio a mano: se guarda cómo estaba, se escribe y se mira si la app todavía compila. */
+  async escribirArchivo(id: string, x: Record<string, unknown>) {
+    this.libre(id)
+    const [ruta, texto, era] = [String(x.ruta ?? ''), x.texto, String(x.huella ?? '')]
+    if (typeof texto !== 'string') throw new Aviso('Falta el texto.')
+    const d = this.dir(id)
+    sinEnlaces(d)
+    this.ocupados.add(id)
+    try {
+      this.version(id, `Antes de: cambiar ${ruta.split('/').pop()} a mano`)
+      try {
+        escribir(d, ruta, texto, era)
+      } catch (e) {
+        throw new Aviso(e instanceof Error ? e.message : 'No pude guardarlo.')
+      }
+      const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
+      const b = await correr(c, a, d)
+      this.version(id, `Cambié ${ruta.split('/').pop()} a mano`)
+      const error = b.codigo === 0 ? '' : limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · ') || b.salida, 400)
+      return { compila: b.codigo === 0, error, ...leerArchivo(d, ruta), nuevos: renglonesNuevos(this.raiz, id, ruta) }
+    } finally {
+      this.ocupados.delete(id)
+    }
+  }
+  /** La IA de la terminal (o la persona) cambió la app: se guarda una versión, se prueba y queda el antes y el después. */
+  recoger(id: string, x: Record<string, unknown>) {
+    this.libre(id)
+    const p = this.leer(id)
+    const ultima = versiones(this.raiz, id)[0]
+    if (!p.hecha || !ultima) return { cambio: false }
+    if (x.probar === true && !cambio(this.raiz, id, ultima.id)) {
+      // ya estaba guardado: se prueba lo de ahora contra la versión anterior que tenía foto
+      const antes = versiones(this.raiz, id).slice(1).find((v) => v.foto) ?? versiones(this.raiz, id)[1]
+      this.guardar(id, { porAceptar: null, antesDe: antes?.id ?? '', aMedias: ultima.texto, vueltas: 99 })
+      void this.revisar(id, '')
+      return { cambio: true }
+    }
+    if (!cambio(this.raiz, id, ultima.id)) return { cambio: false }
+    const t = limpio(x.texto, 200) || 'Cambio hecho en la terminal'
+    if (x.probar !== true) {
+      // guardar es rápido y se hace siempre; probar demora, y lo decide la persona
+      this.version(id, t)
+      return { cambio: true }
+    }
+    // sin vueltas de arreglo: gastar en otra IA lo decide la persona
+    this.guardar(id, { porAceptar: null, antesDe: ultima.id, aMedias: t, cambios: [...p.cambios, t].slice(-50), vueltas: 99 })
+    void this.revisar(id, '')
+    return { cambio: true }
+  }
+  /** Una letra en los títulos, sin IA: guarda cómo estaba, la pone y arma la app. */
+  async letra(id: string, x: Record<string, unknown>) {
+    this.libre(id)
+    const d = this.dir(id)
+    sinEnlaces(d)
+    const nombre = limpio(x.nombre, 40)
+    const antes = this.version(id, `Antes de: usar la letra ${nombre}`)
+    await this.cerrar(id)
+    this.ocupados.add(id)
+    try {
+      try {
+        ponerLetra(d, { nombre, woff2: Buffer.from(String(x.woff2 ?? ''), 'base64'), licencia: String(x.licencia ?? '') })
+      } catch (e) {
+        throw new Aviso(e instanceof Error ? e.message : 'No pude ponerla.')
+      }
+      const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
+      const b = await correr(c, a, d)
+      if (b.codigo !== 0) {
+        if (antes) volverA(this.raiz, id, antes)
+        throw new Aviso('Con esa letra tu app no arma, así que la dejé como estaba.')
+      }
+      this.version(id, `Usé la letra ${nombre}`)
+      this.anotar(id, 'puzel', `Los títulos ahora usan la letra ${nombre}.`)
+    } finally {
+      this.ocupados.delete(id)
+    }
+    return { listo: true }
+  }
+
+  // ---- probar un cambio en una copia: la app de verdad no se toca hasta que la persona acepta
+  private idPrueba = (id: string) => `${id.slice(0, 53)}-prueba`
+  /** La copia de esa app, si hay una. Solo reconoce las que hizo Puzel. */
+  private prueba(id: string): Proyecto | null {
+    const f = this.ficha(this.idPrueba(id))
+    if (!existsSync(f) || (JSON.parse(readFileSync(f, 'utf8')) as Proyecto).pruebaDe !== id) return null
+    const p = join(this.raiz, this.idPrueba(id))
+    // se cortó la luz a mitad de la copia: no hay nada que rescatar
+    if (!existsSync(join(p, '.puzel', 'taller.json'))) {
+      rmSync(p, { recursive: true, force: true })
+      rmSync(f, { force: true })
+      return null
+    }
+    return this.leer(this.idPrueba(id))
+  }
+  verPrueba(id: string) {
+    this.leer(id)
+    const p = this.prueba(id)
+    return { prueba: p ? this.ver(p.id) : null }
+  }
+  async probar(id: string, x: Record<string, unknown>) {
+    const texto = limpio(x.texto, 2000)
+    if (!texto) throw new Aviso('Cuéntame qué quieres probar.')
+    this.libre(id)
+    const de = this.leer(id)
+    if (!de.hecha) throw new Aviso('Primero hay que terminar tu app.')
+    const [d, pid] = [this.dir(id), this.idPrueba(id)]
+    if (this.prueba(id)) await this.dejarPrueba(id)
+    else if (existsSync(join(this.raiz, pid)) || existsSync(this.ficha(pid))) throw new Aviso(`Ya tienes una app que se llama ${pid}. Cámbiale el nombre para poder probar aquí.`)
+    sinEnlaces(d)
+    this.ocupados.add(id)
+    try {
+      // la ficha va primero: si el computador se apaga a mitad de la copia, se sabe que es una prueba y se puede borrar
+      this.escribir(pid, { ...de, id: pid, pruebaDe: id, costo: 0, gasto: { ...GASTO_CERO }, cambios: [], porAceptar: null, aMedias: '', error: '', pausa: '', fase: 'lista' })
+      await cp(d, join(this.raiz, pid), { recursive: true, verbatimSymlinks: true, filter: (f) => !f.startsWith(join(d, '.puzel', 'tmp')) })
+      if (existsSync(this.aparte(id))) await cp(this.aparte(id), this.aparte(pid), { recursive: true })
+    } finally {
+      this.ocupados.delete(id)
+    }
+    this.cambiar(pid, texto, x)
+    return this.verPrueba(id)
+  }
+  /** «Me gusta»: lo de la copia pasa a la app. Sus datos y sus claves no se tocan. */
+  async usarPrueba(id: string) {
+    this.libre(id)
+    const p = this.prueba(id)
+    if (!p) throw new Aviso('No hay ninguna prueba.')
+    this.libre(p.id)
+    const [d, c] = [this.dir(id), this.dir(p.id)]
+    await this.cerrar(id)
+    await this.cerrar(p.id)
+    sinEnlaces(d)
+    sinEnlaces(c)
+    const texto = p.cambios.at(-1) ?? 'Lo que probé'
+    this.version(id, `Antes de: ${texto.slice(0, 80)}`)
+    this.ocupados.add(id)
+    try {
+      const lock = (x: string) => (existsSync(join(x, 'package-lock.json')) ? readFileSync(join(x, 'package-lock.json'), 'utf8') : '')
+      const queda = (f: string) => /^(\.puzel|datos|\.git|\.env(?!\.ejemplo).*)$/.test(f) || /\.(db|sqlite3?)(-\w+)?$/.test(f) || (f === 'node_modules' && lock(d) === lock(c))
+      for (const f of readdirSync(d)) if (!queda(f)) await rm(join(d, f), { recursive: true, force: true })
+      for (const f of readdirSync(c)) if (!queda(f)) await cp(join(c, f), join(d, f), { recursive: true, verbatimSymlinks: true })
+      if (existsSync(this.aparte(p.id))) await cp(this.aparte(p.id), this.aparte(id), { recursive: true, force: true })
+      const de = this.leer(id)
+      this.guardar(id, { fase: p.fase, reglas: p.reglas, detalles: p.detalles, error: '', costo: de.costo + p.costo, cambios: [...de.cambios, texto].slice(-50) })
+      const v = this.version(id, texto)
+      // las fotos del «después» son las de la copia
+      const ultima = versiones(this.raiz, p.id).find((z) => z.foto)
+      if (v && ultima) for (const t of ['computador', 'celular'] as const) {
+        const f = fotoDe(this.raiz, p.id, ultima.id, t)
+        if (f) writeFileSync(join(this.raiz, '.puzel', 'versiones', id, `${v}-${t}.png`), f)
+      }
+      this.anotar(id, 'tu', texto)
+      this.anotar(id, 'puzel', 'Listo, ya está en tu app.')
+    } finally {
+      this.ocupados.delete(id)
+    }
+    await this.dejarPrueba(id, true)
+    return this.ver(id)
+  }
+  /** «Dejarla como está»: se borra la copia, y solo la copia. Lo gastado se suma a la app. */
+  async dejarPrueba(id: string, usada = false) {
+    const p = this.prueba(id)
+    if (!p) return { prueba: null }
+    if (this.trabajos.has(p.id)) this.detener(p.id)
+    if (this.ocupados.has(p.id)) throw new Aviso('Estoy terminando de revisar la prueba. Espera un momento.')
+    await this.cerrar(p.id)
+    if (!usada && p.costo) this.guardar(id, { costo: this.leer(id).costo + p.costo })
+    await rm(join(this.raiz, p.id), { recursive: true, force: true })
+    for (const f of [this.aparte(p.id), join(this.raiz, '.puzel', 'versiones', p.id), this.archivoCharla(p.id), this.ficha(p.id)]) await rm(f, { recursive: true, force: true })
+    return { prueba: null }
+  }
+  /** Arma otra vez la app y la vuelve a abrir: para ver lo que cambió la terminal o la persona. */
+  async refrescar(id: string) {
+    this.libre(id)
+    const d = this.dir(id)
+    await this.cerrar(id)
+    this.ocupados.add(id)
+    try {
+      const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
+      const b = await correr(c, a, d)
+      if (b.codigo !== 0) throw new Aviso(`Todavía no compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 2).join(' · ') || b.salida, 300)}`)
+    } finally {
+      this.ocupados.delete(id)
+    }
+    return this.abrir(id)
+  }
+  /** Abre un navegador de prueba y demora: en otro proceso, para no dejar esperando a las demás páginas. */
+  async computador(): Promise<Revision[]> {
+    if (!this.mcp[1]) return revisarComputador()
+    return new Promise((ok) => execFile(process.execPath, [this.mcp[1]!, 'doctor', '--json'], { maxBuffer: 1e6, timeout: 60_000 }, (_e, t) => {
+      try {
+        ok(JSON.parse(t) as Revision[])
+      } catch {
+        ok(revisarComputador())
+      }
+    }))
+  }
+  /** Lo que la persona eligió en Ajustes y el motor necesita. */
+  ajustes(x?: Record<string, unknown>) {
+    const f = join(this.raiz, '.puzel', 'ajustes.json')
+    if (x) {
+      const tope = Number(x.tope)
+      if (![0.2, 0.5, 1, 2, 5].includes(tope)) throw new Aviso('Elige uno de los montos.')
+      mkdirSync(dirname(f), { recursive: true })
+      writeFileSync(f, JSON.stringify({ tope }))
+    }
+    let tope = TOPE
+    try {
+      tope = Number((JSON.parse(readFileSync(f, 'utf8')) as { tope: number }).tope) || TOPE
+    } catch {}
+    return { tope, carpeta: this.raiz }
   }
   /** Dónde se conecta cada servicio y qué asistentes hay. */
   async servicios() {
@@ -564,7 +800,7 @@ export class Taller {
       for (const [de, a] of [['.puzel/inventario.json', 'inventario.json'], ['.puzel/pedido-conectar.md', 'pedido-conectar.md']] as const) if (existsSync(join(d, de))) renameSync(safeTarget(d, de), join(this.aparte(id), a))
       if (existsSync(join(d, ARCHIVO_TEXTOS))) writeFileSync(join(this.aparte(id), 'textos.json'), readFileSync(safeTarget(d, ARCHIVO_TEXTOS)))
       const e = esperado(this.raiz, { tipo: b.tipo, base: true, modelo: p.modelo, paginas: b.paginas })
-      this.guardar(id, { base: b, tipo: b.tipo as TipoBase as Tipo, esperado: e, tope: Math.max(TOPE, (e ?? 0) * 3), alEmpezar: avisoInicial({ paginas: b.paginas, base: true, esperado: e, cobro: cobroDe(p.agente, p.modelo) }) })
+      this.guardar(id, { base: b, tipo: b.tipo as TipoBase as Tipo, esperado: e, tope: Math.max(this.ajustes().tope, (e ?? 0) * 3), alEmpezar: avisoInicial({ paginas: b.paginas, base: true, esperado: e, cobro: cobroDe(p.agente, p.modelo) }) })
       if (b.traducir) return void this.lanzar(id, pedidoTextos(p.nombre), 'textos')
       this.conectar(id)
     }))
@@ -628,7 +864,7 @@ export class Taller {
     const d = join(this.raiz, id)
     mkdirSync(join(d, '.puzel'), { recursive: true })
     const normal = esperado(this.raiz, { tipo, base: false, modelo: n.modelo, paginas: 0 })
-    const p: Proyecto = { id, nombre: n.nombre, tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false, gasto: { ...GASTO_CERO }, esperado: normal, tope: Math.max(TOPE, (normal ?? 0) * 3), alEmpezar: avisoInicial({ paginas: 0, base: false, esperado: normal, cobro: cobroDe(n.agente, n.modelo) }), detalles: [], vueltas: 0 }
+    const p: Proyecto = { id, nombre: n.nombre, tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false, gasto: { ...GASTO_CERO }, esperado: normal, tope: Math.max(this.ajustes().tope, (normal ?? 0) * 3), alEmpezar: avisoInicial({ paginas: 0, base: false, esperado: normal, cobro: cobroDe(n.agente, n.modelo) }), detalles: [], vueltas: 0 }
     // en su carpeta solo queda la marca de que la hizo Puzel
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ id, nombre: n.nombre, creado: p.creado }, null, 2))
     this.escribir(id, p)
@@ -650,7 +886,7 @@ export class Taller {
     const charla = this.charla(id).slice(-8)
     this.anotar(id, 'tu', t)
     const antesDe = this.version(id, guardadas.length ? `Antes de: ${t.slice(0, 80)}` : 'Como estaba')
-    const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste', vueltas: 0, pausa: '', tope: antes.costo + TOPE })
+    const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste', vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
     void this.lanzar(id, pedidoCambio(t, antes.aMedias, !!antes.base, charla), 'cambiar')
     return p
   }
@@ -659,7 +895,7 @@ export class Taller {
     this.elegir(id, quien)
     const { aMedias, base, etapa, costo, hecha } = this.leer(id)
     // seguir es decir que sí a gastar otro tanto
-    this.guardar(id, { pausa: '', tope: costo + TOPE, vueltas: 0 })
+    this.guardar(id, { pausa: '', tope: costo + this.ajustes().tope, vueltas: 0 })
     const inv = leerInventario(this.aparte(id))
     if (inv && !aMedias) {
       sinEnlaces(this.dir(id))
@@ -864,7 +1100,14 @@ export class Taller {
   }
 
   /** Abre la app para mirarla: con correos, pagos e IA de mentira, y sus datos guardados en .puzel/vista. */
-  async abrir(id: string) {
+  abrir(id: string) {
+    // dos páginas pueden pedirla a la vez: se enciende una sola
+    let p = this.abriendo.get(id)
+    if (!p) this.abriendo.set(id, (p = this.encender(id).finally(() => this.abriendo.delete(id))))
+    return p
+  }
+  private abriendo = new Map<string, Promise<ReturnType<Taller['ver']>>>()
+  private async encender(id: string): Promise<ReturnType<Taller['ver']>> {
     const d = this.dir(id)
     if (this.vistas.has(id)) return this.ver(id)
     if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Todavía estoy trabajando en esa app. Espera a que termine.')
@@ -912,6 +1155,7 @@ export class Taller {
     return this.ver(id)
   }
   async cerrar(id: string) {
+    await this.abriendo.get(id)?.catch(() => {})
     const v = this.vistas.get(id)
     this.vistas.delete(id)
     await v?.app?.detener()
@@ -1066,12 +1310,12 @@ const igual = (a: string, b: string) => {
   const [x, y] = [Buffer.from(a), Buffer.from(b)]
   return x.length === y.length && timingSafeEqual(x, y)
 }
-async function cuerpo(req: IncomingMessage): Promise<Record<string, unknown>> {
+async function cuerpo(req: IncomingMessage, tope = 50_000): Promise<Record<string, unknown>> {
   const p: Buffer[] = []
   let n = 0
   for await (const c of req) {
     n += (c as Buffer).length
-    if (n > 50_000) throw new Aviso('Es demasiado texto.')
+    if (n > tope) throw new Aviso('Es demasiado texto.')
     p.push(c as Buffer)
   }
   const j = p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}
@@ -1101,9 +1345,10 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         const f = await fotoDeSitio(q.get('repo') ?? '')
         return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'No hay foto de esta app.' })
       }
-      if (GET && ruta === '/computador') return json(200, { partes: revisarComputador() })
+      if (GET && ruta === '/computador') return json(200, { partes: await t.computador() })
+      if (ruta === '/ajustes') return json(200, t.ajustes(GET ? undefined : await cuerpo(req)))
       if (GET && ruta === '/conectar') return json(200, await t.servicios())
-      const leen: Record<string, (id: string) => unknown> = { falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id) }
+      const leen: Record<string, (id: string) => unknown> = { falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id), archivo: (id) => t.archivo(id, q.get('ruta') ?? '') }
       if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
       const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)
       if (GET && foto) {
@@ -1126,6 +1371,13 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           copia: async () => t.copiar(id, await cuerpo(req)),
           volver: async () => t.volver(id, (await cuerpo(req)).version),
           revisar: () => t.revisar(id),
+          escribir: async () => t.escribirArchivo(id, await cuerpo(req, 900_000)),
+          recoger: async () => t.recoger(id, await cuerpo(req)),
+          refrescar: () => t.refrescar(id),
+          letra: async () => t.letra(id, await cuerpo(req, 900_000)),
+          probar: async () => t.probar(id, await cuerpo(req)),
+          usarprueba: () => t.usarPrueba(id),
+          dejarprueba: () => t.dejarPrueba(id),
           abrir: () => t.abrir(id),
           cerrar: async () => (await t.cerrar(id), t.ver(id)),
         }

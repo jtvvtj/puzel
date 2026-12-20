@@ -1,9 +1,27 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent } from '@tanstack/react-router'
 import { AppShell } from './components/AppShell'
+import { hayEscritorio } from './escritorio/conexion'
 
 const rootRoute = createRootRoute({ component: AppShell })
 
-const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: lazyRouteComponent(() => import('./routes/inicio/InicioPage'), 'InicioPage') })
+/** En el programa de escritorio algunas páginas son otras; en el navegador siguen las de siempre. */
+const escritorio = hayEscritorio()
+const del = () => import('./escritorio/paginas')
+const probar = () => import('./escritorio/Probar')
+const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: escritorio ? lazyRouteComponent(del, 'MesaPage') : lazyRouteComponent(() => import('./routes/inicio/InicioPage'), 'InicioPage') })
+const nuevas = [
+  createRoute({ getParentRoute: () => rootRoute, path: '/bienvenida', component: lazyRouteComponent(del, 'BienvenidaPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/tus-apps', component: lazyRouteComponent(del, 'TusAppsPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/archivos', component: lazyRouteComponent(del, 'ArchivosPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/versiones', component: lazyRouteComponent(del, 'VersionesPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', component: lazyRouteComponent(del, 'AjustesPage') }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/probar',
+    validateSearch: (s: Record<string, unknown>): { pieza?: string; titulo?: string; texto?: string } => ({ pieza: typeof s.pieza === 'string' && /^[\w-]+\/[\w-]+$/.test(s.pieza) ? s.pieza : undefined, titulo: texto(s.titulo), texto: texto(s.texto) }),
+    component: lazyRouteComponent(probar, 'ProbarPage'),
+  }),
+]
 const paginas = () => import('./routes/mi/paginas')
 const miRoutes = [
   createRoute({ getParentRoute: () => rootRoute, path: '/mi', component: lazyRouteComponent(() => import('./routes/mi/MiAppPage'), 'MiAppPage') }),
@@ -23,9 +41,9 @@ const hechasRoute = createRoute({
   component: lazyRouteComponent(() => import('./routes/hechas/HechasPage'), 'HechasPage'),
 })
 const puzelRoutes = [
-  createRoute({ getParentRoute: () => rootRoute, path: '/letras', component: lazyRouteComponent(() => import('./routes/puzel/LetrasPage'), 'LetrasPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/letras', component: escritorio ? lazyRouteComponent(probar, 'LetrasEnMiApp') : lazyRouteComponent(() => import('./routes/puzel/LetrasPage'), 'LetrasPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/conectar', component: lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ConectarPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/computador', component: lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ComputadorPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/computador', component: escritorio ? lazyRouteComponent(del, 'TuComputadorPage') : lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ComputadorPage') }),
 ]
 
 export type BookSearch = { q?: string; cat?: string; lib?: string; lic?: string; platform?: string }
@@ -73,7 +91,7 @@ const crearRoute = createRoute({
   component: lazyRouteComponent(() => import('./routes/crear/CrearPage'), 'CrearPage'),
 })
 
-const routeTree = rootRoute.addChildren([indexRoute, crearRoute, bookRoute, itemRoute, canvasRoute, appsRoute, resourcesRoute, hechasRoute, ...miRoutes, ...puzelRoutes])
+const routeTree = rootRoute.addChildren([indexRoute, crearRoute, bookRoute, itemRoute, canvasRoute, appsRoute, resourcesRoute, hechasRoute, ...miRoutes, ...puzelRoutes, ...nuevas])
 export const router = createRouter({ routeTree, defaultPreload: 'intent', scrollRestoration: true })
 
 declare module '@tanstack/react-router' {

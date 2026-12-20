@@ -163,7 +163,7 @@ async function main() {
     if (cmd === 'update') return console.log(actualizar())
     const r = revisar()
     process.exitCode = r.some((x) => x.bien === false) ? 1 : 0
-    return console.log(formatRevision(r))
+    return console.log(flag('json') ? JSON.stringify(r) : formatRevision(r))
   }
   if (cmd === 'studio' || cmd === 'crear') {
     // el Studio es local: libro, canvas, catálogo y «Descargar librería» corren en tu máquina
@@ -238,6 +238,26 @@ async function main() {
       const fin = () => void t.cerrarTodo().finally(() => process.exit(0))
       process.on('SIGTERM', fin).on('SIGINT', fin)
       // si el Studio se cierra, se cierra su entrada: no queda nada andando solo
+      process.stdin.resume().on('end', fin).on('error', fin)
+      return
+    }
+    case 'dentro': {
+      // lo usa la terminal de Puzel: «claude» escrito en la carpeta de una app llega aquí
+      const { dentro } = await import('./dentro')
+      const corte = process.argv.indexOf('--')
+      process.exit(await dentro(positional[0] ?? '', dir ?? '.', corte < 0 ? [] : process.argv.slice(corte + 1), mcpCommand()))
+    }
+    case 'escritorio': {
+      // lo lanza el programa de escritorio: las páginas ya armadas y el taller, cada uno con su llave
+      const [{ servirTaller, Taller }, { servirStudio }, { existsSync: hay }] = await Promise.all([import('./taller'), import('./servidor-studio'), import('node:fs')])
+      const dist = flag('studio') ?? process.env.PUZEL_STUDIO ?? join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'apps', 'studio', 'dist')
+      if (!hay(join(dist, 'index.html'))) return console.log(JSON.stringify({ error: 'Faltan las páginas de Puzel. Vuelve a instalarlo.' }))
+      process.env.PUZEL_ESCRITORIO = '1'
+      const t = new Taller(dir, mcpCommand())
+      const [taller, studio] = await Promise.all([servirTaller(t), servirStudio(dist)])
+      console.log(JSON.stringify({ puzel: 1, taller: { url: taller.url, llave: taller.llave }, studio: { url: studio.url, llave: studio.llave }, carpeta: t.raiz, distro: process.env.WSL_DISTRO_NAME ?? '', nodo: process.execPath, bin: mcpCommand()[1] }))
+      const fin = () => void t.cerrarTodo().finally(() => process.exit(0))
+      process.on('SIGTERM', fin).on('SIGINT', fin).on('SIGHUP', fin)
       process.stdin.resume().on('end', fin).on('error', fin)
       return
     }

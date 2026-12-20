@@ -3,6 +3,7 @@
  * CodeMirror 6 → sucrase en un Web Worker → iframe preview.html?mode=playground (mensaje `tgh:code`).
  * Se carga con React.lazy para no sumar CodeMirror al bundle del libro.
  */
+import { PIEZAS } from '@/escritorio/origen'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CodeMirror, { EditorView, type ReactCodeMirrorRef } from '@uiw/react-codemirror'
 import { javascript } from '@codemirror/lang-javascript'
@@ -56,7 +57,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
     }
   }, [item, editable])
 
-  const send = (m: ToPreview) => iframe.current?.contentWindow?.postMessage(m, location.origin)
+  const send = (m: ToPreview) => iframe.current?.contentWindow?.postMessage(m, PIEZAS)
 
   useEffect(() => {
     const w = new Worker(new URL('./compile.worker.ts', import.meta.url), { type: 'module' })
@@ -94,7 +95,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
   // mensajes del iframe
   useEffect(() => {
     const onMsg = (e: MessageEvent<FromPreview>) => {
-      if (e.source !== iframe.current?.contentWindow || e.origin !== location.origin) return
+      if (e.source !== iframe.current?.contentWindow || e.origin !== PIEZAS) return
       const m = e.data
       if (m.type === 'tgh:ready') {
         ready.current = true

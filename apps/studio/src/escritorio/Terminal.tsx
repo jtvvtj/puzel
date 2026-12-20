@@ -1,0 +1,280 @@
+/** La terminal de Puzel: una ventana que flota, con pestañas. Se arrastra, cambia de tamaño, se esconde y se puede sacar. */
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { cn } from '@/lib/cn'
+import { useEstados, pe, conectar } from './conexion'
+import type { EstadoT, Que } from './protocolo'
+import { esTecla, useAjustes } from './ajustes'
+import { dentro, MIN, useVentanas, vistas, type Caja, type VentanaT } from './ventanas'
+import { preparar } from './vista'
+
+const I = ({ d, s = 16 }: { d: string; s?: number }) => (
+  <svg width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+)
+const D = { x: 'M5.5 5.5l9 9M14.500 5.500l-9 9', mas: 'M10 4.500v11M4.500 10h11', abajo: 'M5.500 8l4.500 4.500L14.500 8', menos: 'M4.500 10h11', cuadro: 'M5 5h10v10H5z', sacar: 'M11 4h5v5M16 4l-7 7M14 11.500V15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3.500', meter: 'M9 11H4M9 11v5M9 11l-5.500 5.500M11 4h4a1 1 0 0 1 1 1v10', term: 'M3.500 4.500h13v11h-13zM6.500 8l2.500 2-2.500 2M10.500 12.500h3', codigo: 'M7 6l-4 4 4 4M13 6l4 4-4 4' }
+/** OpenCode, su logo oficial para fondo oscuro (data/infra/logos/opencode-oscuro.svg). */
+const OpenCode = () => (
+  <svg width="11" height="14" viewBox="0 0 240 300" fill="none" aria-hidden className="shrink-0">
+    <path d="M180 240H60V120H180V240Z" fill="#EEEEEE" fillOpacity="0.28" />
+    <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#EEEEEE" />
+  </svg>
+)
+/** El símbolo de Claude Code es el que manda su propio título. Los demás: su logo si se puede usar, o un ícono neutro. */
+export function Simbolo({ e }: { e: Pick<EstadoT, 'programa' | 'simbolo'> | undefined }) {
+  if (e?.programa === 'claude') return <span aria-hidden className="grid w-4 shrink-0 place-items-center text-[15px] leading-none text-[#e8be74]">{e.simbolo || '✳'}</span>
+  if (e?.programa === 'opencode') return <OpenCode />
+  return <span className="shrink-0 text-[#9aa0a3]"><I d={e?.programa === 'codex' ? D.codigo : D.term} s={15} /></span>
+}
+const Bot = ({ n, children, alPulsar, className }: { n: string; children: ReactNode; alPulsar: () => void; className?: string }) => (
+  <button type="button" aria-label={n} title={n} onClick={alPulsar} className={cn('grid h-11 w-10 shrink-0 cursor-pointer place-items-center text-[#c9cdd0] hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62b4d8]', className)} style={{ WebkitAppRegion: 'no-drag' } as CSSProperties}>
+    {children}
+  </button>
+)
+
+const OPCIONES: { que: Que; nombre: string; dice: string; e: Pick<EstadoT, 'programa' | 'simbolo'> }[] = [
+  { que: 'claude', nombre: 'Claude Code', dice: 'Usa tu cuenta de Claude', e: { programa: 'claude', simbolo: '' } },
+  { que: 'opencode', nombre: 'OpenCode', dice: 'Tiene opciones gratis', e: { programa: 'opencode', simbolo: '' } },
+  { que: 'codex', nombre: 'Codex', dice: 'Usa tu cuenta de ChatGPT', e: { programa: 'codex', simbolo: '' } },
+  { que: 'vacia', nombre: 'Terminal vacía', dice: 'Para escribir tus comandos', e: { programa: '', simbolo: '' } },
+  { que: 'windows', nombre: 'Terminal de Windows', dice: 'PowerShell', e: { programa: '', simbolo: '' } },
+]
+function Elegir({ alElegir, alCerrar }: { alElegir: (q: Que) => void; alCerrar: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { soloApp: solo, poner } = useAjustes()
+  useEffect(() => {
+    // cabe siempre dentro de su ventana
+    const v = ref.current?.parentElement?.parentElement
+    if (v) ref.current!.style.setProperty('--alto', `${v.clientHeight - 56}px`)
+    ref.current?.querySelector('button')?.focus()
+    const f = (e: globalThis.PointerEvent) => !ref.current?.contains(e.target as Node) && alCerrar()
+    addEventListener('pointerdown', f, true)
+    return () => removeEventListener('pointerdown', f, true)
+  }, [alCerrar])
+  const mueve = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') return alCerrar()
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const bs = [...ref.current!.querySelectorAll('button')]
+    bs[(bs.indexOf(document.activeElement as HTMLButtonElement) + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length]?.focus()
+  }
+  const fila = (o: (typeof OPCIONES)[number], k: string) => (
+    <button key={k} type="button" role="menuitem" onClick={() => alElegir(o.que)} className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none">
+      <span className="grid w-6 shrink-0 place-items-center"><Simbolo e={o.e} /></span>
+      <span><span className="block font-medium text-white">{o.nombre}</span><span className="block text-[13px] text-[#9aa0a3]">{o.dice}</span></span>
+    </button>
+  )
+  return (
+    <div ref={ref} role="menu" aria-label="Elegir qué abrir" onKeyDown={mueve} className="absolute top-11 left-2 z-20 max-h-[var(--alto)] w-[320px] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_30px_70px_rgb(0_0_0/0.8)]">
+      {OPCIONES.map((o) => fila(o, o.que))}
+      <div className="my-1.5 h-px bg-[#35393b]" />
+      {fila({ que: 'seguir', nombre: 'Seguir una conversación', dice: 'De Claude Code: eliges cuál', e: { programa: 'claude', simbolo: '' } }, 'seguir')}
+      <div className="my-1.5 h-px bg-[#35393b]" />
+      <label className="flex cursor-pointer items-start gap-3 rounded-lg px-3 py-2 hover:bg-white/10">
+        <input type="checkbox" className="tgh-check mt-1" checked={solo} onChange={(e) => poner({ soloApp: e.target.checked })} />
+        <span><span className="block font-medium text-white">Que vea solo mi app</span><span className="block text-[13px] text-[#9aa0a3]">Para Claude Code y OpenCode. La terminal vacía puede ver y cambiar todo tu computador.</span></span>
+      </label>
+    </div>
+  )
+}
+
+/** La barra de arriba con las pestañas, igual dentro de Puzel y afuera. */
+export function Barra({ ids, activa, alElegir, alCerrar, alAbrir, derecha, ...resto }: { ids: string[]; activa: string | null; alElegir: (id: string) => void; alCerrar: (id: string) => void; alAbrir: (q: Que) => void; derecha: ReactNode } & Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>) {
+  const estados = useEstados((s) => s.lista)
+  const [menu, setMenu] = useState(false)
+  return (
+    <div {...resto} className={cn('relative flex h-11 shrink-0 items-end bg-[#202224] pl-2 text-[15px] select-none', resto.className)}>
+      <div role="tablist" aria-label="Terminales" className="flex min-w-0 items-end gap-0.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+        {ids.map((id) => {
+          const e = estados.find((x) => x.id === id)
+          const on = id === activa
+          return (
+            <div key={id} className={cn('group flex h-9 max-w-[240px] min-w-[128px] items-center gap-1 rounded-t-[9px] pl-3', on ? 'bg-[#0c0d0e] text-white' : 'text-[#9aa0a3] hover:bg-white/5')} style={{ WebkitAppRegion: 'no-drag' } as CSSProperties}>
+              <button type="button" role="tab" aria-selected={on} onClick={() => alElegir(id)} title={e?.titulo} className="flex h-full min-w-0 cursor-pointer items-center gap-2.5 outline-none focus-visible:underline">
+                <Simbolo e={e} />
+                <span className="truncate">{e?.titulo ?? 'Terminal'}</span>
+                {e?.aviso && !on && <span className="size-2 shrink-0 rounded-full bg-[#62b4d8]" role="img" aria-label="Terminó" />}
+              </button>
+              <button type="button" aria-label={`Cerrar ${e?.titulo ?? 'terminal'}`} onClick={() => alCerrar(id)} className="mr-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md opacity-70 hover:bg-white/10 hover:opacity-100"><I d={D.x} s={13} /></button>
+            </div>
+          )
+        })}
+      </div>
+      <Bot n="Otra terminal" alPulsar={() => alAbrir('vacia')}><I d={D.mas} /></Bot>
+      <Bot n="Elegir qué abrir" alPulsar={() => setMenu((x) => !x)} className="w-8"><I d={D.abajo} s={14} /></Bot>
+      <span className="min-w-10 flex-1 self-stretch" />
+      {derecha}
+      {menu && <Elegir alCerrar={() => setMenu(false)} alElegir={(q) => (setMenu(false), alAbrir(q))} />}
+    </div>
+  )
+}
+/** El lugar donde va la terminal dibujada. */
+export function Hueco({ id }: { id: string | null }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const v = id ? vistas.get(id) : undefined
+    if (!v || !ref.current) return
+    v.monta(ref.current)
+    v.term.focus()
+    return () => v.caja.remove()
+  }, [id])
+  return <div ref={ref} data-hueco className="min-h-0 flex-1 overflow-hidden bg-[#0c0d0e] py-2.5 pr-1 pl-4" />
+}
+
+const BORDES = [['n', 'top-0 left-3 right-3 h-1.5 cursor-ns-resize'], ['s', 'bottom-0 left-3 right-3 h-1.5 cursor-ns-resize'], ['o', 'left-0 top-3 bottom-3 w-1.5 cursor-ew-resize'], ['e', 'right-0 top-3 bottom-3 w-1.5 cursor-ew-resize'], ['no', 'top-0 left-0 size-3 cursor-nwse-resize'], ['ne', 'top-0 right-0 size-3 cursor-nesw-resize'], ['so', 'bottom-0 left-0 size-3 cursor-nesw-resize'], ['se', 'right-0 bottom-0 size-4 cursor-nwse-resize']] as const
+function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
+  const { poner, alFrente, abrir, esconder, centrar } = useVentanas.getState()
+  const ref = useRef<HTMLElement>(null)
+  // mientras se mueve se cambia el estilo directo: sin pasar por React en cada paso del mouse
+  const arrastra = (e: PointerEvent<HTMLElement>, borde = '') => {
+    if (e.button !== 0 || (e.target as HTMLElement).closest('button,[role=menu]')) return
+    e.preventDefault()
+    const el = ref.current!
+    const de = { px: e.clientX, py: e.clientY, x: v.x, y: v.y, w: v.w, h: v.h }
+    let c: Caja = v
+    const agarra = e.currentTarget
+    agarra.setPointerCapture(e.pointerId)
+    const mueve = (m: globalThis.PointerEvent) => {
+      const dx = m.clientX - de.px
+      const dy = m.clientY - de.py
+      if (!borde) c = dentro({ ...de, x: de.x + dx, y: de.y + dy })
+      else {
+        const w = borde.includes('e') ? de.w + dx : borde.includes('o') ? de.w - dx : de.w
+        const h = borde[0] === 's' ? de.h + dy : borde[0] === 'n' ? de.h - dy : de.h
+        const w2 = Math.max(MIN.w, w)
+        const h2 = Math.max(MIN.h, h)
+        c = { w: w2, h: h2, x: borde.includes('o') ? de.x + de.w - w2 : de.x, y: borde[0] === 'n' ? Math.max(0, de.y + de.h - h2) : de.y }
+      }
+      Object.assign(el.style, { left: `${c.x}px`, top: `${c.y}px`, width: `${c.w}px`, height: `${c.h}px` })
+    }
+    const fin = () => {
+      agarra.removeEventListener('pointermove', mueve)
+      poner(v.clave, { x: c.x, y: c.y, w: c.w, h: c.h })
+      if (v.activa) vistas.get(v.activa)?.term.focus()
+    }
+    agarra.addEventListener('pointermove', mueve)
+    agarra.addEventListener('lostpointercapture', fin, { once: true })
+  }
+  const grande = v.grande
+  return (
+    <section
+      ref={ref}
+      aria-label="Terminal"
+      onPointerDownCapture={() => alFrente(v.clave)}
+      className={cn('fixed flex flex-col overflow-hidden border bg-[#0c0d0e] text-[#d5d9db]', grande ? 'rounded-none' : 'rounded-[13px] shadow-[0_40px_90px_rgb(0_0_0/0.6),0_10px_26px_rgb(0_0_0/0.45)]', frente ? 'border-[#5a6064]' : 'border-[#3a3f42]')}
+      style={grande ? { inset: 0 } : { left: v.x, top: v.y, width: v.w, height: v.h }}
+    >
+      <Barra
+        ids={v.ids}
+        activa={v.activa}
+        className={cn(!grande && 'cursor-grab active:cursor-grabbing')}
+        onPointerDown={(e) => !grande && arrastra(e)}
+        onDoubleClick={(e) => !(e.target as HTMLElement).closest('button') && poner(v.clave, { grande: !grande })}
+        alElegir={(id) => poner(v.clave, { activa: id })}
+        alCerrar={(id) => cerrar(id)}
+        alAbrir={(q) => void abrir(q, { en: v.clave })}
+        derecha={
+          <>
+            <Bot n="Sacar de Puzel" alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
+            <Bot n="Minimizar" alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
+            <Bot n={grande ? 'Volver a su tamaño' : 'Agrandar'} alPulsar={() => poner(v.clave, { grande: !grande })}><I d={D.cuadro} s={15} /></Bot>
+            <Bot n="Cerrar" alPulsar={() => v.ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
+          </>
+        }
+      />
+      <Hueco id={v.activa} />
+      {!grande && BORDES.map(([b, c]) => <span key={b} onPointerDown={(e) => arrastra(e, b)} onDoubleClick={() => b === 'se' && centrar(v.clave)} className={cn('absolute touch-none', c)} />)}
+    </section>
+  )
+}
+const cerrar = (id: string) => (pe().enviar({ t: 'cerrar', id }), useVentanas.getState().quitar(id))
+function sacar(v: VentanaT) {
+  const ids = v.ids.filter((i) => !i.startsWith('nueva-'))
+  if (!ids.length) return
+  pe().sacar(ids, { x: v.x + 60, y: v.y + 40, w: v.w, h: v.h })
+  ids.forEach((id) => useVentanas.getState().quitar(id))
+}
+
+/** Todas las ventanas de terminal de esta página, y el botón de abajo cuando están minimizadas. */
+export function Terminales() {
+  const { ventanas, escondidas, error, recibir, mostrar, abrir, esconder } = useVentanas()
+  const estados = useEstados((s) => s.lista)
+  useEffect(() => {
+    conectar()
+    void document.fonts.load('14px "JetBrains Mono Variable"').catch(() => {}).then(preparar)
+    const f = pe().alDevolver(recibir)
+    const t = (e: KeyboardEvent) => {
+      if (!esTecla(e)) return
+      e.preventDefault()
+      const s = useVentanas.getState()
+      if (!s.ventanas.length) void abrir('vacia')
+      else if (s.escondidas) mostrar()
+      else esconder(true)
+    }
+    addEventListener('keydown', t, true)
+    return () => (f(), removeEventListener('keydown', t, true))
+  }, [recibir, mostrar, abrir, esconder])
+  const mias = ventanas.flatMap((v) => v.ids)
+  const e = estados.find((x) => mias.includes(x.id) && x.trabajando) ?? estados.find((x) => mias.includes(x.id) && x.aviso) ?? estados.find((x) => x.id === ventanas.at(-1)?.activa)
+  return (
+    <div className={cn('contents')}>
+      <div style={{ visibility: escondidas ? 'hidden' : 'visible' }} className="contents">
+        {ventanas.map((v, i) => (
+          <div key={v.clave} className="relative" style={{ zIndex: 50 + i, display: escondidas ? 'none' : undefined }}><Flotante v={v} frente={i === ventanas.length - 1} /></div>
+        ))}
+      </div>
+      {escondidas && ventanas.length > 0 && (
+        <button type="button" onClick={() => mostrar(e?.id)} className="fixed bottom-14 left-1/2 z-50 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-3 rounded-xl border border-[#4b5054] bg-[#202224] px-4 text-[15px] text-white shadow-[0_18px_44px_rgb(0_0_0/0.6)] focus-visible:outline-2 focus-visible:outline-[#62b4d8]">
+          <Simbolo e={e} />
+          <span className="max-w-60 truncate">{e?.titulo ?? 'Terminal'}</span>
+          {e && (e.trabajando || e.aviso) && <span className="text-[#62b4d8]">{e.trabajando ? 'Trabajando' : 'Terminó'}</span>}
+        </button>
+      )}
+      {error && <p role="alert" className="fixed right-6 bottom-12 z-50 rounded-xl border border-[#f0857c] bg-[#202224] px-4 py-3 text-white">{error}</p>}
+    </div>
+  )
+}
+
+/** La misma terminal cuando está afuera, en su propia ventana de Windows. */
+export function Suelta({ ids: primeras }: { ids: string[] }) {
+  const [ids, setIds] = useState<string[]>([])
+  const [activa, setActiva] = useState<string | null>(null)
+  useEffect(() => {
+    conectar()
+    useVentanas.getState().recibir(primeras)
+    const copia = () => {
+      const v = useVentanas.getState().ventanas
+      const t = v.flatMap((x) => x.ids)
+      setIds(t)
+      setActiva((a) => (a && t.includes(a) ? a : (v.at(-1)?.activa ?? null)))
+      if (!t.length) pe().ventana('cerrar')
+    }
+    copia()
+    return useVentanas.subscribe(copia)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const abre = async (q: Que) => {
+    const id = await useVentanas.getState().abrir(q)
+    if (id) setActiva(id)
+  }
+  return (
+    <div className="flex h-dvh flex-col border border-[#4b5054] bg-[#0c0d0e] text-[#d5d9db]">
+      <Barra
+        ids={ids}
+        activa={activa}
+        style={{ WebkitAppRegion: 'drag' } as CSSProperties}
+        alElegir={setActiva}
+        alCerrar={cerrar}
+        alAbrir={(q) => void abre(q)}
+        derecha={
+          <>
+            <Bot n="Devolver a Puzel" alPulsar={() => pe().devolver(ids)}><I d={D.meter} /></Bot>
+            <Bot n="Minimizar" alPulsar={() => pe().ventana('minimizar')}><I d={D.menos} /></Bot>
+            <Bot n="Agrandar" alPulsar={() => pe().ventana('agrandar')}><I d={D.cuadro} s={15} /></Bot>
+            <Bot n="Cerrar" alPulsar={() => ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
+          </>
+        }
+      />
+      <Hueco id={activa} />
+    </div>
+  )
+}

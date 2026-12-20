@@ -1,0 +1,49 @@
+/**
+ * `puzel dentro claude|opencode`: abre el asistente en la terminal viendo solo la carpeta de una app, con el mismo encierro
+ * que «Crear». Su carpeta personal es nueva cada vez; solo se conserva, por app, la carpeta donde guarda sus conversaciones.
+ * Esa carpeta la escribe el asistente, así que de este lado nunca se lee ni se escribe en ella: solo se le vuelve a prestar.
+ */
+import { spawn } from 'node:child_process'
+import { mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { basename, dirname, join, resolve } from 'node:path'
+import { safeTarget } from './add'
+import { encerrarAgente } from './encierro-agente'
+import { prepareProject } from './open'
+
+/** Con esto en 1, un programa encerrado podría «teclear» en la terminal de afuera. WSL y los Linux de hoy lo traen en 0. */
+const teclaAfuera = () => {
+  try {
+    return readFileSync('/proc/sys/dev/tty/legacy_tiocsti', 'utf8').trim() !== '0'
+  } catch {
+    return true
+  }
+}
+/** Dónde guarda cada uno sus conversaciones, dentro de su carpeta personal. */
+const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode' } as const
+export async function dentro(agente: string, dirPedida: string, args: string[], mcp: string[], raiz = process.env.PUZEL_TALLER ?? join(homedir(), 'Puzel')): Promise<number> {
+  if (agente !== 'claude' && agente !== 'opencode') throw new Error('Puedo abrir así a claude u opencode.')
+  const dir = realpathSync(resolve(dirPedida))
+  if (dirname(dir) !== realpathSync(raiz) || basename(dir).startsWith('.')) throw new Error('Esa carpeta no es una de tus apps.')
+  if (teclaAfuera()) throw new Error('Este Linux deja que un programa encerrado escriba en tu terminal. Se arregla con: sudo sysctl -w dev.tty.legacy_tiocsti=0')
+  // lo que la app pudo dejar escrito para darle permisos o programas al asistente se hace de nuevo
+  for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(dir, f), { recursive: true, force: true })
+  prepareProject(dir, agente, mcp)
+  const guardada = join(raiz, '.puzel', 'conversaciones', `${basename(dir)}-${agente}`)
+  mkdirSync(guardada, { recursive: true, mode: 0o700 })
+  const e = await encerrarAgente(dir, agente, '', args, {
+    terminal: true,
+    conserva: { de: guardada, en: CONVERSA[agente] },
+    // Claude Code pregunta el color y si confía en la carpeta la primera vez: ya va contestado
+    ...(agente === 'claude' ? { archivos: { '.claude.json': JSON.stringify({ theme: 'dark', hasCompletedOnboarding: true, projects: { [dir]: { hasTrustDialogAccepted: true, enabledMcpjsonServers: ['puzel'] } } }) } } : {}),
+  })
+  // Ctrl+C es para el asistente, no para esto que lo cuida
+  process.on('SIGINT', () => {})
+  // si la terminal se cierra de golpe, el asistente se cierra con ella
+  const h = spawn('setpriv', ['--pdeathsig', 'KILL', e.cmd, ...e.args], { stdio: 'inherit', env: e.env })
+  for (const s of ['SIGTERM', 'SIGHUP'] as const) process.on(s, () => h.kill('SIGKILL'))
+  return new Promise((ok) => {
+    h.on('error', () => (e.limpiar(), ok(1)))
+    h.on('exit', (c) => (e.limpiar(), ok(c ?? 1)))
+  })
+}

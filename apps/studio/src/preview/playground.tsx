@@ -11,6 +11,7 @@
  *      ofrecer motion, three, etc. sin que el Studio dependa de ellos.
  * Los módulos se precargan de forma asíncrona y luego el código corre sincrónicamente.
  */
+import { PUZEL } from '@/escritorio/origen'
 import * as React from 'react'
 import { Component, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import * as ReactDOM from 'react-dom'
@@ -22,7 +23,7 @@ import type { FromPreview, ToPreview } from './protocol'
 const params = new URLSearchParams(location.search)
 const id = params.get('id') ?? ''
 const item = await getItem(id)
-const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, location.origin)
+const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, PUZEL)
 
 type Mod = Record<string, unknown>
 const asEsm = (m: unknown): Mod => (m && typeof m === 'object' ? { ...(m as Mod), __esModule: true } : { default: m, __esModule: true })
@@ -186,7 +187,7 @@ export default function PlaygroundRoot() {
     if (!item) return
     let seq = 0
     const onMsg = async (e: MessageEvent<ToPreview>) => {
-      if (e.origin !== location.origin || e.source !== window.parent) return
+      if (e.origin !== PUZEL || e.source !== window.parent) return
       const m = e.data
       if (!m || typeof m !== 'object') return
       if (m.type === 'tgh:theme') document.documentElement.classList.toggle('dark', m.theme === 'dark')

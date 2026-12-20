@@ -52,7 +52,7 @@ export function ConectarPage() {
 }
 
 interface Revision { que: string; bien: boolean | null; detalle: string }
-const SIMPLE: Record<string, string> = { Node: 'El motor de las apps (Node)', pnpm: 'Instalador de partes (pnpm)', git: 'Historial de versiones (git)', Biblioteca: 'Las piezas', Asistente: 'La IA que escribe', Aislamiento: 'Tus otros archivos, protegidos', 'Navegador de pruebas': 'Navegador para probar' }
+export const SIMPLE: Record<string, string> = { Node: 'El motor de las apps (Node)', pnpm: 'Instalador de partes (pnpm)', git: 'Historial de versiones (git)', Biblioteca: 'Las piezas', Asistente: 'La IA que escribe', Aislamiento: 'Tus otros archivos, protegidos', 'Navegador de pruebas': 'Navegador para probar' }
 const Mayus = (x: string) => x && x[0]!.toUpperCase() + x.slice(1)
 export function ComputadorPage() {
   const { datos, error, otraVez } = useDatos<{ partes: Revision[] }>('/computador')

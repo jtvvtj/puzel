@@ -20,6 +20,7 @@ export interface Resumen {
   ahora: string
   reglas: { cumple: number; total: number } | null
   costo: number
+  cambios?: string[]
   error: string
   agente: string
   modelo: string

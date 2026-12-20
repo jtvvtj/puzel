@@ -82,6 +82,22 @@ export const cambio = (raiz: string, id: string, v: string): boolean => {
   return git(raiz, id, ['diff', '--cached', '--name-only', v, '--', '.', ':(exclude).puzel', ':(exclude)opencode.json', ':(exclude).opencode', ':(exclude).mcp.json', ':(exclude).claude']) !== ''
 }
 
+/** Qué archivos cambiaron desde la versión anterior a la de ahora, y qué renglones son nuevos en uno. */
+export function cambiados(raiz: string, id: string): string[] {
+  const v = versiones(raiz, id)[1]
+  if (!v) return []
+  sinEnlaces(join(raiz, id))
+  anadir(raiz, id)
+  return git(raiz, id, ['diff', '--cached', '--name-only', '-z', v.id]).split('\0').filter(Boolean)
+}
+export function renglonesNuevos(raiz: string, id: string, ruta: string): [desde: number, cuantos: number][] {
+  const v = versiones(raiz, id)[1]
+  if (!v) return []
+  sinEnlaces(join(raiz, id))
+  anadir(raiz, id)
+  return [...git(raiz, id, ['diff', '--cached', '-U0', v.id, '--', `:(literal)${ruta}`]).matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)].map((m): [number, number] => [Number(m[1]), m[2] === undefined ? 1 : Number(m[2])]).filter(([, n]) => n > 0)
+}
+
 /** Deja la app como estaba en esa versión (lo de ahora queda guardado). Dice si cambiaron los paquetes. */
 export function volverA(raiz: string, id: string, v: string): { paquetes: boolean } {
   if (!ID.test(v) || !versiones(raiz, id).some((x) => x.id === v)) throw new Error('Esa versión no existe.')

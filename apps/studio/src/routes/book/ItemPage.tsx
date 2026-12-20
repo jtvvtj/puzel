@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
 import { useMiApp } from '@/components/piezas-ui'
-import { useBorrador } from '@/lib/taller'
+import { usePedirle } from '@/lib/pedirle'
 import { AlertTriangle, BookmarkPlus, ChevronLeft, ChevronRight, Code2, ExternalLink, Eye, FlaskConical, Heart, LayoutTemplate, Loader2, Maximize2, Monitor, Moon, Puzzle, RotateCcw, Smartphone, Sun, SunMoon, Tablet } from '@/components/icons'
 import type { ManifestEntry, ManifestIndexEntry } from '@tgh/registry/schema'
 import { indexById, librariesById } from '@/lib/registry-index'
@@ -630,18 +630,19 @@ function usageSnippet(item: ManifestEntry, props: Record<string, unknown>): stri
 function PonerEnMiApp({ id, titulo }: { id: string; titulo: string }) {
   const ir = useNavigate()
   const { app } = useMiApp()
-  const escribir = useBorrador((s) => s.escribir)
+  const pedirle = usePedirle()
   if (!app?.hecha) return null
   return (
     <Button
       size="md"
       variant="primary"
       onClick={() => {
-        escribir(`Pon la pieza «${titulo}» (${id}) en `)
-        void ir({ to: '/mi' })
+        // en el programa se prueba en una copia de la app; en el navegador se pide conversando
+        if (window.puzelEscritorio) void ir({ to: '/probar', search: { pieza: id, titulo } })
+        else pedirle(`Pon la pieza «${titulo}» (${id}) en `)
       }}
     >
-      <Puzzle /> Ponerla en {app.nombre}
+      <Puzzle /> {window.puzelEscritorio ? 'Probarla' : 'Ponerla'} en {app.nombre}
     </Button>
   )
 }
