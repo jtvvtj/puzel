@@ -1,10 +1,48 @@
 /** «Abrir una carpeta»: una app tuya que no hizo Puzel. Se abre donde está; Puzel no la mueve ni la copia. */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { Dicho, entrada } from '@/components/piezas-ui'
-import { Button, Dialog } from '@/components/ui'
+import { Button, Dialog, toast } from '@/components/ui'
 import { pedir, textoDe, useMia, type Resumen } from '@/lib/taller'
 
+/**
+ * Arrastrar una carpeta a cualquier parte de la ventana la abre, igual que el botón. Devuelve si hay algo encima, para
+ * mostrar dónde soltarlo.
+ */
+export function useArrastrarCarpeta(): boolean {
+  const { elegir, cargar } = useMia()
+  const ir = useNavigate()
+  const [encima, setEncima] = useState(false)
+  useEffect(() => {
+    const pe = window.puzelEscritorio
+    if (!pe?.rutaArrastrada) return
+    let fuera: ReturnType<typeof setTimeout> | undefined
+    const sobre = (e: DragEvent) => {
+      if (![...(e.dataTransfer?.types ?? [])].includes('Files')) return
+      e.preventDefault()
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
+      setEncima(true)
+      clearTimeout(fuera)
+      fuera = setTimeout(() => setEncima(false), 300)
+    }
+    const suelta = (e: DragEvent) => {
+      if (![...(e.dataTransfer?.types ?? [])].includes('Files')) return
+      e.preventDefault()
+      setEncima(false)
+      const f = e.dataTransfer?.files[0]
+      const ruta = f ? pe.rutaArrastrada(f) : null
+      if (!ruta) return void toast('No pude leer esa carpeta. Prueba con el botón «Abrir una carpeta».')
+      void pedir<Resumen>('/abrir-carpeta', { ruta }).then(
+        async (a) => (await cargar(), elegir(a.id), void ir({ to: '/archivos' }), toast(`Abrí ${a.nombre}.`)),
+        (x) => toast(textoDe(x)),
+      )
+    }
+    addEventListener('dragover', sobre)
+    addEventListener('drop', suelta)
+    return () => (removeEventListener('dragover', sobre), removeEventListener('drop', suelta), clearTimeout(fuera))
+  }, [elegir, cargar, ir])
+  return encima
+}
 export function AbrirCarpeta({ variant = 'ghost' }: { variant?: 'ghost' | 'primary' }) {
   const { elegir, cargar } = useMia()
   const ir = useNavigate()

@@ -6,6 +6,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
 import * as L from '@/components/icons'
 import { CodeView } from '@/components/CodeView'
+import { ElegirModelo } from '@/components/ElegirModelo'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
@@ -23,6 +24,8 @@ export interface ChatProps {
   /** si no se da, se deshace aquí mismo (vuelve el archivo a como estaba, si nadie lo tocó después) */
   onDeshacer?: (x: { conversacion: string; cambio: string; archivo: string }) => void | Promise<void>
   onAbrirEnTerminal?: (x: { agente: string; modelo: string; sesion: string; conversacion: string }) => void
+  /** esconde el panel del chat (lo que se conversó no se pierde) */
+  onCerrar?: () => void
   /** al terminar cada respuesta, con los archivos que cambiaron (para refrescar las pestañas) */
   onCambios?: (archivos: string[]) => void
   className?: string
@@ -49,7 +52,7 @@ const guardarUltima = (app: string, id: string | null) => {
   } catch {}
 }
 
-export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshacer, onAbrirEnTerminal, onCambios, className }: ChatProps) {
+export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshacer, onAbrirEnTerminal, onCambios, onCerrar, className }: ChatProps) {
   const { l, error: errorLista, cargar } = useListaChat(app)
   const [conv, setConv] = useState<string | null>(() => leerUltima(app))
   const { c, error: errorConv } = useConversacion(app, conv)
@@ -199,6 +202,11 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             <L.Terminal className="size-4" />
           </Button>
         )}
+        {onCerrar && (
+          <Button variant="ghost" size="icon-sm" title="Esconder el chat (lo conversado no se pierde)" aria-label="Esconder el chat" onClick={onCerrar}>
+            <L.X className="size-4" />
+          </Button>
+        )}
       </header>
 
       <div
@@ -272,14 +280,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
               <L.ImagePlus className="size-4" aria-hidden />
               <span className="sr-only">Adjuntar una imagen</span>
             </label>
-            <select aria-label="Qué IA responde" className="h-7 max-w-44 min-w-0 rounded-md bg-transparent px-1 text-xs text-muted-foreground hover:bg-accent" value={programa ? `${programa.agente}|${programa.modelo}` : ''} onChange={(e) => setElegido(e.target.value)} disabled={trabajando}>
-              {!l?.programas.length && <option value="">Falta instalar una IA</option>}
-              {l?.programas.map((p) => (
-                <option key={`${p.agente}|${p.modelo}`} value={`${p.agente}|${p.modelo}`}>
-                  {p.titulo} ({p.programa})
-                </option>
-              ))}
-            </select>
+            <ElegirModelo chico etiqueta="Qué IA responde" opciones={l?.programas ?? []} valor={programa?.modelo ?? ''} alElegir={(p) => setElegido(`${p.agente}|${p.modelo}`)} disabled={trabajando} />
             <select aria-label="Cuándo pide permiso" className="h-7 max-w-44 min-w-0 rounded-md bg-transparent px-1 text-xs text-muted-foreground hover:bg-accent" value={permisos} onChange={(e) => setPermisos(e.target.value as Permisos)} disabled={trabajando}>
               {PERMISOS.map((p) => (
                 <option key={p.id} value={p.id}>

@@ -1,5 +1,5 @@
 /** Las secciones de Puzel, con sus nombres: las usan el menú y el buscador. */
-import { Archive, BookOpen, CloudUpload, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Plug, Plus, Puzzle, ShieldCheck, Star, Type } from '@/components/icons'
+import { Archive, BookOpen, CloudUpload, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Plug, Plus, Puzzle, ShieldCheck, Star, StickyNote, Type } from '@/components/icons'
 
 export type Ir = { to: string; label: string; icon: typeof House }
 export const GRUPOS: { titulo: string; items: Ir[] }[] = [
@@ -13,6 +13,7 @@ export const GRUPOS: { titulo: string; items: Ir[] }[] = [
       { to: '/mi/agregar', label: 'Qué agregar', icon: Star },
       { to: '/mi/mapa', label: 'Mapa', icon: Puzzle },
       { to: '/mi/pruebas', label: 'Pruebas', icon: ShieldCheck },
+      { to: '/notas', label: 'Notas', icon: StickyNote },
       { to: '/mi/copia', label: 'Guardar copia', icon: Archive },
       { to: '/mi/publicar', label: 'Publicar', icon: CloudUpload },
     ],

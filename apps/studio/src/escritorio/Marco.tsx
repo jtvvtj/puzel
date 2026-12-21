@@ -1,14 +1,17 @@
 /** La ventana de Puzel: barra con tu app, riel, menú, la página, la barra de abajo y las terminales por encima de todo. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
-import { Archive, BookOpen, Check, ChevronDown, CloudUpload, Download, Eye, FileText, FlaskConical, GraduationCap, History, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Plug, Plus, Puzzle, Search, Share2, ShieldCheck, SlidersHorizontal, Sparkles, Star, Terminal, Type } from '@/components/icons'
+import { Archive, BookOpen, PanelLeftClose, PanelLeftOpen, Check, ChevronDown, CloudUpload, Download, Eye, FileText, FlaskConical, GraduationCap, History, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Plug, Plus, Puzzle, Search, Share2, ShieldCheck, SlidersHorizontal, Sparkles, Star, StickyNote, Terminal, Type } from '@/components/icons'
 import { openPalette } from '@/components/book/overlays'
 import { Logo } from '@/components/Puzle'
+import { useArrastrarCarpeta } from '@/components/AbrirCarpeta'
 import { Punto, useMiApp } from '@/components/piezas-ui'
 import { btn, Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { andando, ESTADO, pedir, textoDe, useMia, type Version } from '@/lib/taller'
+import { pendientes } from '@/lib/notas'
 import { escribeComando } from './comando'
+import { useNotasDe } from './Notas'
 import { aplicar, useAjustes } from './ajustes'
 import { conectar, pe, useEstados } from './conexion'
 import { Terminales } from './Terminal'
@@ -21,7 +24,7 @@ const quieto = { WebkitAppRegion: 'no-drag' } as CSSProperties
 const foco = 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 const RIEL = [['/', 'Tu código y tu app', Puzzle], ['/tus-apps', 'Tus apps', LayoutGrid], ['/archivos', 'Archivos', FileText], ['buscar', 'Buscar', Search], ['/book', 'Piezas', BookOpen]] as const
-const DE_APP = [['/mi/falta', 'Qué falta', ListChecks, 'falta'], ['/mi/revisar', 'Revisar', FlaskConical, ''], ['/mi/agregar', 'Qué agregar', Star, ''], ['/mi/pruebas', 'Pruebas', ShieldCheck, 'pruebas'], ['/mi/limpio', 'Código limpio', Sparkles, ''], ['/versiones', 'Historial', History, 'versiones'], ['/mi/copia', 'Guardar copia', Archive, ''], ['/mi/publicar', 'Publicar', CloudUpload, '']] as const
+const DE_APP = [['/mi/falta', 'Qué falta', ListChecks, 'falta'], ['/mi/revisar', 'Revisar', FlaskConical, ''], ['/mi/agregar', 'Qué agregar', Star, ''], ['/mi/pruebas', 'Pruebas', ShieldCheck, 'pruebas'], ['/mi/limpio', 'Código limpio', Sparkles, ''], ['/versiones', 'Historial', History, 'versiones'], ['/notas', 'Notas', StickyNote, 'notas'], ['/mi/copia', 'Guardar copia', Archive, ''], ['/mi/publicar', 'Publicar', CloudUpload, '']] as const
 const PARA_APP = [['/book', 'Piezas', BookOpen], ['/canvas', 'Diseñar a mano', LayoutTemplate], ['/letras', 'Íconos y letras', Type], ['/hechas', 'Apps ya hechas', Download], ['/aprende', 'Aprende construyendo', GraduationCap]] as const
 const DE_PUZEL = [['/conectar', 'Conectar', Plug], ['/computador', 'Mi computador', Monitor], ['/ajustes', 'Ajustes', SlidersHorizontal]] as const
 
@@ -159,6 +162,10 @@ function PorCerrar() {
 }
 
 export function MarcoEscritorio({ children }: { children?: ReactNode }) {
+  const arrastrando = useArrastrarCarpeta()
+  // el menú de la izquierda se puede esconder; quedan los íconos del riel
+  const [menuChico, setMenuChico] = useState(() => localStorage.getItem('puzel-menu-chico') === '1')
+  useEffect(() => localStorage.setItem('puzel-menu-chico', menuChico ? '1' : '0'), [menuChico])
   const { app } = useMiApp()
   const cargar = useMia((s) => s.cargar)
   const abrir = useVentanas((s) => s.abrir)
@@ -197,6 +204,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
     return () => clearInterval(r)
   }, [algunaAnda, cargar])
   useRecoger(contar)
+  const notasPendientes = pendientes(useNotasDe(app?.id), () => true)
   useAvisos()
   const mal = partes?.filter((p) => p.bien === false).length ?? 0
   const falta = partes?.filter((p) => !p.bien).length ?? 0
@@ -222,8 +230,12 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
               <Link key={to} to={to} aria-label={n} title={n} activeOptions={{ exact: to === '/' }} className={cn('grid h-12 place-items-center border-l-2 border-transparent pr-0.5 text-muted-foreground hover:text-foreground', foco)} activeProps={{ className: '!border-ring !text-enlace', 'aria-current': 'page' }}><I className="size-[18px]" /></Link>
             ),
           )}
+          <span className="flex-1" />
+          <button type="button" aria-pressed={!menuChico} aria-label={menuChico ? 'Mostrar el menú' : 'Esconder el menú'} title={menuChico ? 'Mostrar el menú' : 'Esconder el menú'} onClick={() => setMenuChico((v) => !v)} className={cn('grid h-12 cursor-pointer place-items-center text-muted-foreground hover:text-foreground', foco)}>
+            {menuChico ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
+          </button>
         </nav>
-        <nav aria-label="Secciones" className="flex w-[268px] shrink-0 flex-col overflow-y-auto border-r px-3.5 py-3.5 [scrollbar-width:thin] max-[1000px]:hidden">
+        <nav aria-label="Secciones" hidden={menuChico} className="flex w-[268px] shrink-0 flex-col overflow-y-auto border-r px-3.5 py-3.5 [scrollbar-width:thin] max-[1000px]:hidden">
           <button type="button" onClick={() => void abrir('vacia')} className={btn({ variant: 'primary', size: 'md', className: 'w-full text-[15px]' })}><Terminal /> Abrir terminal</button>
           {app && (
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -233,7 +245,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
             </div>
           )}
           <hr className="my-2.5 shrink-0" />
-          {app ? DE_APP.filter(([to]) => !app.abierta || to === '/versiones' || to === '/mi/limpio' || to === '/mi/pruebas').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n="Empezar" I={House} /><Item to="/crear" n="Crear una app" I={Plus} /></>}
+          {app ? DE_APP.filter(([to]) => !app.abierta || to === '/versiones' || to === '/notas' || to === '/mi/limpio' || to === '/mi/pruebas').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c === 'notas' ? notasPendientes : c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n="Empezar" I={House} /><Item to="/crear" n="Crear una app" I={Plus} /></>}
           <hr className="my-2.5 shrink-0" />
           {PARA_APP.map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
           <span className="min-h-3 flex-1" />
@@ -245,6 +257,9 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
           <div id="ancla-izquierda" className="contents" />
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <div id="ancla-arriba" className="contents" />
+            {arrastrando && (
+              <div aria-hidden className="pointer-events-none fixed inset-3 z-[70] grid place-items-center rounded-2xl border-2 border-dashed border-[#62b4d8] bg-[#62b4d8]/10 text-xl font-semibold text-[#cfeaf6]">Suelta la carpeta para abrirla en Puzel</div>
+            )}
             <main id="marco" tabIndex={-1} className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background outline-none has-[~#ancla-medio>*]:hidden">{children ?? <Outlet />}</main>
             <div id="ancla-medio" className="contents" />
             <div id="ancla-abajo" className="contents" />

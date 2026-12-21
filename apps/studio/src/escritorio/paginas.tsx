@@ -1,7 +1,7 @@
 /** Las páginas que solo tienen sentido en el programa, y las nuevas: la mesa de trabajo, bienvenida, tus apps, archivos, versiones y ajustes. */
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowUpRight, Download, FolderOpen, GraduationCap, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
+import { ArrowUpRight, Download, FolderOpen, GraduationCap, Monitor, Package, Plus, RefreshCw, Smartphone, StickyNote } from '@/components/icons'
 import { AbrirCarpeta } from '@/components/AbrirCarpeta'
 import { Historial } from './Historial'
 import { BorrarApp } from '@/components/BorrarApp'
@@ -14,6 +14,8 @@ import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
 import { SIMPLE } from '@/routes/puzel/paginas'
 import { useAjustes, type AjustesT } from './ajustes'
 import { Archivos } from './Archivos'
+import { Anotar } from './Notas'
+import { IR, tomarIr } from '@/lib/notas'
 import { hayEscritorio, useEstados } from './conexion'
 import { escribeComando } from './comando'
 import type { Parte } from './Marco'
@@ -40,6 +42,8 @@ export function AppAlLado({ app, className }: { app: Resumen; className?: string
   const [error, setError] = useState('')
   const [cel, setCel] = useState(false)
   const [vez, setVez] = useState(0)
+  // desde «Notas»: se abre en la página de la nota
+  const [pagina] = useState(() => { const p = tomarIr(IR.pagina(app.id)) ?? ''; return /^\/(?!\/)\S*$/.test(p) ? p : '' })
   const abrir = useCallback(
     async (rearmar: boolean) => {
       setEstado('abriendo')
@@ -63,16 +67,27 @@ export function AppAlLado({ app, className }: { app: Resumen; className?: string
       <div className="flex h-12 shrink-0 items-center border-b bg-fondo pr-2 pl-4">
         <h2 className="font-semibold">Así va quedando</h2>
         <span className="ml-auto flex">
+          <Anotar app={app.id} conPagina ligada={() => ({ tipo: 'pagina', ruta: paginaQueSeVe(app.nombre) ?? (pagina || '/') })} className={btn({ variant: 'ghost', size: 'icon-sm' })}><StickyNote aria-label="Anotar sobre una página" /></Anotar>
           <Button variant="ghost" size="icon-sm" aria-label={cel ? 'Verla en computador' : 'Verla en celular'} title={cel ? 'Verla en computador' : 'Verla en celular'} onClick={() => setCel((x) => !x)}>{cel ? <Monitor /> : <Smartphone />}</Button>
           <Button variant="ghost" size="icon-sm" aria-label="Volver a armarla" title="Volver a armarla" disabled={estado === 'abriendo'} onClick={() => void abrir(true)}><RefreshCw className={cn(estado === 'abriendo' && 'motion-safe:animate-spin')} /></Button>
           {vista && <a className={btn({ variant: 'ghost', size: 'icon-sm' })} aria-label="Abrir aparte" title="Abrir aparte" href={vista} target="_blank" rel="noreferrer"><ArrowUpRight /></a>}
         </span>
       </div>
       <div className="min-h-0 flex-1 overflow-hidden bg-fondo p-4">
-        {estado === 'mal' ? <Dicho der={<Button onClick={() => void abrir(true)}>Intentar de nuevo</Button>}>{error}</Dicho> : !vista ? <Espera>Encendiendo tu app…</Espera> : <Marquito url={vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />}
+        {estado === 'mal' ? <Dicho der={<Button onClick={() => void abrir(true)}>Intentar de nuevo</Button>}>{error}</Dicho> : !vista ? <Espera>Encendiendo tu app…</Espera> : <Marquito url={pagina && vista ? new URL(pagina, vista).href : vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />}
       </div>
     </section>
   )
+}
+/** La página que se está viendo en tu app, si el navegador deja saberla. */
+function paginaQueSeVe(nombre: string): string | null {
+  try {
+    const f = [...document.querySelectorAll('iframe')].find((x) => x.title === `${nombre}, funcionando`)
+    const p = f?.contentWindow?.location.pathname
+    return p && p.startsWith('/') ? p + (f!.contentWindow!.location.search || '') : null
+  } catch {
+    return null
+  }
 }
 /** Se ve como en una pantalla de verdad, achicada para que quepa. */
 function Marquito({ url, ancho, clave, nombre }: { url: string; ancho: number; clave: string; nombre: string }) {
@@ -101,7 +116,7 @@ export function BienvenidaPage() {
     { i: <Plus />, t: 'Crear una app', d: 'Cuéntame qué necesitas y la hago', a: <Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}>Empezar</Link> },
     { i: <Download />, t: 'Empezar con una app ya hecha', d: 'Gratis, hechas por otras personas', a: <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir</Link> },
     { i: <GraduationCap />, t: 'Aprende construyendo', d: 'Tu propia base de datos, Git, un juego… con una guía y la IA a tu lado', a: <Link to="/aprende" className={btn({ size: 'md' })}>Ver qué construir</Link> },
-    { i: <FolderOpen />, t: 'Abrir una app tuya', d: 'Una carpeta de tu computador, tal como está', a: <AbrirCarpeta variant="ghost" /> },
+    { i: <FolderOpen />, t: 'Abrir una app tuya', d: 'Una carpeta de tu computador, tal como está. También puedes arrastrarla aquí', a: <AbrirCarpeta variant="ghost" /> },
     { i: <Package />, t: 'Buscar una pieza', d: 'Botones, menús, portadas y más', a: <Link to="/book" search={{}} className={btn({ size: 'md' })}>Mirar</Link> },
   ]
   return (
@@ -166,7 +181,7 @@ export function TusAppsPage() {
           </li>
         ))}
         <li className="grid min-h-[262px] place-items-center rounded-[13px] border border-dashed border-input">
-          <div className="flex flex-col items-center gap-3"><Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}><Plus /> Crear una app</Link><Link to="/hechas" search={{}} className={btn({ variant: 'ghost', size: 'md' })}>Empezar con una ya hecha</Link><AbrirCarpeta /></div>
+          <div className="flex flex-col items-center gap-3"><Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}><Plus /> Crear una app</Link><Link to="/hechas" search={{}} className={btn({ variant: 'ghost', size: 'md' })}>Empezar con una ya hecha</Link><AbrirCarpeta /><span className="text-sm text-muted-foreground">o arrastra aquí la carpeta de una app tuya</span></div>
         </li>
       </ul>
     </Hoja>

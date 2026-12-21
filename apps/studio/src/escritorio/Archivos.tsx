@@ -1,11 +1,13 @@
 /** «Archivos»: las carpetas reales de la app, como en un editor de código. Se abren de a una, varias pestañas, se escribe directo. */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ChevronRight, FileCode2, FileJson, FileText, FolderArchive, FolderGit2, FolderOpen, Image, Lock, RefreshCw, X } from '@/components/icons'
+import { ChevronRight, FileCode2, FileJson, FileText, FolderArchive, FolderGit2, FolderOpen, Image, Lock, RefreshCw, StickyNote, X } from '@/components/icons'
 import { Dicho, Espera } from '@/components/piezas-ui'
 import { cn } from '@/lib/cn'
 import { pedir, textoDe, type Resumen } from '@/lib/taller'
 import { Codigo } from './Codigo'
 import { LadoIa, usePanelIa } from './LadoIa'
+import { Anotar, Puntito, useNotasDe } from './Notas'
+import { pendientes } from '@/lib/notas'
 
 interface Entrada { nombre: string; ruta: string; carpeta: boolean; soloLectura: boolean }
 type Hijos = Record<string, { entradas: Entrada[]; mas: number } | { error: string }>
@@ -26,10 +28,14 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
   const [sucias, setSucias] = useState<Set<string>>(new Set())
   const [error, setError] = useState('')
   const [q, setQ] = useState('')
-  const [conCarpetas, setConCarpetas] = useState(!compacto)
+  // se recuerda si la persona escondió las carpetas, por pantalla
+  const claveCarpetas = `puzel-carpetas-${compacto ? 'mesa' : 'archivos'}`
+  const [conCarpetas, setConCarpetas] = useState(() => (localStorage.getItem(claveCarpetas) ?? String(!compacto)) === 'true')
+  useEffect(() => localStorage.setItem(claveCarpetas, String(conCarpetas)), [claveCarpetas, conCarpetas])
   const ia = usePanelIa(compacto ? 'mesa' : 'archivos', !compacto)
   const [sel, setSel] = useState<{ ruta: string; desde: number; hasta: number; texto: string } | null>(null)
   const [hallados, setHallados] = useState<Entrada[] | null>(null)
+  const notas = useNotasDe(id)
   const abiertasRef = useRef(abiertas)
   abiertasRef.current = abiertas
 
@@ -204,7 +210,7 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
         {(
 
           <div role="tablist" aria-label="Archivos abiertos" onWheel={(e) => e.deltaY && (e.currentTarget.scrollLeft += e.deltaY)} className="flex h-9 shrink-0 items-stretch overflow-x-auto border-b bg-fondo [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {compacto && (
+            {(
               <button type="button" aria-pressed={conCarpetas} title={conCarpetas ? 'Esconder las carpetas' : 'Ver las carpetas'} aria-label={conCarpetas ? 'Esconder las carpetas' : 'Ver las carpetas'} onClick={() => setConCarpetas((v) => !v)} className={cn('grid w-9 shrink-0 cursor-pointer place-items-center border-r hover:text-foreground', conCarpetas ? 'text-enlace' : 'text-muted-foreground')}>
                 <FolderOpen className="size-4" aria-hidden />
               </button>
@@ -240,10 +246,19 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
                 </div>
               )
             })}
-            <button type="button" aria-pressed={ia.abierto} title={ia.abierto ? 'Esconder el chat con la IA' : 'Conversar con la IA'} onClick={ia.alternar} className={cn('sticky right-0 ml-auto flex shrink-0 cursor-pointer items-center gap-1.5 border-l bg-fondo px-3 text-[13px] font-medium hover:text-foreground', ia.abierto ? 'text-enlace' : 'text-muted-foreground')}>
-              <Chispa />
-              IA
-            </button>
+            <div className="sticky right-0 ml-auto flex shrink-0 bg-fondo">
+              {activa && (
+                <Anotar app={id} ligada={() => (sel && sel.ruta === activa ? { tipo: 'archivo', ruta: activa, desde: sel.desde, hasta: sel.hasta } : { tipo: 'archivo', ruta: activa })} className="flex shrink-0 cursor-pointer items-center gap-1.5 border-l px-3 text-[13px] font-medium text-muted-foreground hover:text-foreground">
+                  <StickyNote className="size-3.5" aria-hidden />
+                  {sel && sel.ruta === activa ? 'Anotar renglones' : 'Anotar'}
+                  <Puntito n={pendientes(notas, (l) => l.tipo === 'archivo' && l.ruta === activa)} />
+                </Anotar>
+              )}
+              <button type="button" aria-pressed={ia.abierto} title={ia.abierto ? 'Esconder el chat con la IA' : 'Conversar con la IA'} onClick={ia.alternar} className={cn('flex shrink-0 cursor-pointer items-center gap-1.5 border-l bg-fondo px-3 text-[13px] font-medium hover:text-foreground', ia.abierto ? 'text-enlace' : 'text-muted-foreground')}>
+                <Chispa />
+                IA
+              </button>
+            </div>
           </div>
         )}
         {pestanas.map((r) => (
@@ -258,6 +273,7 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
       <div id="lado-ia" className="flex min-h-0 shrink-0 flex-col border-l empty:hidden">
         {ia.abierto && (
           <LadoIa
+            onCerrar={ia.alternar}
             app={id}
             archivoActual={activa}
             renglones={sel && sel.ruta === activa ? sel : null}

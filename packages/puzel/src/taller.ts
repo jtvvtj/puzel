@@ -20,6 +20,7 @@ import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
 import { fold } from './lexicon'
+import { CLAUDE, modelosOpencode, type Modelo } from './modelos'
 import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
 import { diagnosticar, enSimple, presupuestar, soloRasgos, type Diagnostico } from './diagnostico'
 import { anotarMedida, arreglos, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, preguntaTope, resumen, TOPE, type Gasto } from './gasto'
@@ -62,18 +63,15 @@ export const ESTILOS = {
   elegante: { titulo: 'Elegante y oscuro', pedido: 'Estilo elegante, con fondo oscuro, letra clara y detalles finos.' },
 } as const
 
-/** Modelos que se ofrecen, del más barato al más fuerte. Solo los baratos que se probaron con las reglas. */
-const MODELOS: Partial<Record<AgentName, { id: string; titulo: string }[]>> = {
-  opencode: [
-    { id: 'opencode/muse-ember-1.1-free', titulo: 'Muse, gratis' },
-    { id: 'opencode/hy4-flash-free', titulo: 'Hy4, gratis' },
-    { id: 'opencode-go/muse-ember-1.1', titulo: 'Muse, con tu plan OpenCode Go' },
-    { id: 'opencode-go/hy4-flash', titulo: 'Hy4, con tu plan OpenCode Go' },
-  ],
-  claude: [
-    { id: 'haiku', titulo: 'Haiku, con tu cuenta de Claude' },
-    { id: 'sonnet', titulo: 'Sonnet, con tu cuenta de Claude' },
-  ],
+/**
+ * Modelos que se ofrecen: gratis primero, después los del plan OpenCode Go y los de Claude (src/modelos.ts). La lista de
+ * OpenCode sale del propio programa y se recuerda unos minutos; solo se acepta un modelo que esté en ella.
+ */
+const MODELOS: Partial<Record<AgentName, Modelo[]>> = {
+  get opencode() {
+    return modelosOpencode(() => entornoAgente())
+  },
+  claude: CLAUDE,
 }
 
 export const PASOS = ['Preparo la base', 'Escribo el servidor', 'Hago las páginas', 'Reviso que funcione', 'La pruebo como si la usara mucha gente'] as const
@@ -265,6 +263,8 @@ export class Taller {
     private readonly espera = { avisa: 5 * 60_000, corta: 10 * 60_000, cada: 5000 },
   ) {
     this.raiz = resolve(raiz)
+    // la lista de modelos de OpenCode se pide al partir, para que esté lista cuando se abra «Crear» o el chat
+    void MODELOS.opencode
   }
 
   opciones() {
@@ -1127,6 +1127,8 @@ export class Taller {
     return { ...v, enlace: tut.enlace, mensaje: ap.primerMensaje(tut, lenguaje) }
   }
   esAbierta = (id: string) => !!abiertaDe(this.raiz, id)
+  /** La carpeta de la app (para las notas): falla si la app no existe o la carpeta tuya ya no está. */
+  carpeta = (id: string) => this.dir(id)
   /** El chat: un punto de regreso antes de cada mensaje, la vigía sabe que el chat trabaja, y el mismo tope de gasto. */
   async enchufarChat() {
     // el chat se carga aparte: importa cosas del taller y no debe armar un ciclo al arrancar
@@ -1805,6 +1807,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
     const json = (s: number, x: unknown) => res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
     if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: 'Falta la llave.' })
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
+    if (/^\/apps\/[a-z0-9-]+\/notas(\/|$)/.test(ruta)) return void import('./notas').then(({ rutasNotas }) => rutasNotas(t, req, res, ruta)).catch(() => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
     if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void import('./chat').then(({ rutasChat }) => rutasChat(t, req, res, ruta)).then((hecho) => hecho || json(404, { error: 'No existe.' }), () => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
     const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+(?:-[a-z]+)?))?$/.exec(ruta)
     void (async () => {
