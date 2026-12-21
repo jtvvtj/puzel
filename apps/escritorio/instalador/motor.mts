@@ -79,6 +79,7 @@ async function nodeDe(a: string): Promise<string> {
   const huellas = await (await fetch(`${base}/SHASUMS256.txt`)).text()
   if (!huellas.includes(`${createHash('sha256').update(Buffer.from(archivo)).digest('hex')}  ${nombre}.tar.xz`)) throw new Error(`Node ${v} para ${a} no llegó bien.`)
   const tar = `${listo}.tar.xz`
+  mkdirSync(dirname(listo), { recursive: true })
   writeFileSync(tar, Buffer.from(archivo))
   execFileSync('tar', ['-xJf', tar, '-C', dirname(listo)])
   rmSync(tar)

@@ -4,9 +4,11 @@
  */
 import { useEffect, useState } from 'react'
 import { PERMISSIVE_ICON_SETS, parseIconName, safeIconName } from '@tgh/exporter'
+import { useT } from '@/lib/idioma'
 import { IconifyIcon, searchIcons, SUGGESTED_ICONS } from './iconify'
 
 export function IconPickerField({ value, onChange, label, optional }: { value: unknown; onChange: (v: string) => void; label: string; optional?: boolean }) {
+  const tr = useT()
   const current = typeof value === 'string' ? value : ''
   const [q, setQ] = useState('')
   const [results, setResults] = useState<string[] | null>(null)
@@ -27,7 +29,7 @@ export function IconPickerField({ value, onChange, label, optional }: { value: u
           setError(null)
         })
         .catch((e: unknown) => {
-          if ((e as Error).name !== 'AbortError') setError('No se pudo buscar (¿sin conexión?). Escribe el nombre a mano: set:nombre')
+          if ((e as Error).name !== 'AbortError') setError(tr('pantalla-lienzo-2.icono.buscar_error'))
         })
     }, 300)
     return () => {
@@ -49,27 +51,27 @@ export function IconPickerField({ value, onChange, label, optional }: { value: u
         <input
           type="text"
           value={current}
-          placeholder={optional ? 'vacío = sin ícono' : 'lucide:star'}
+          placeholder={optional ? tr('pantalla-lienzo-2.icono.vacio') : 'lucide:star'}
           onChange={(e) => onChange(e.target.value.trim())}
           spellCheck={false}
           className="h-9 min-w-0 flex-1 rounded border px-2 font-mono"
         />
         {optional && current && (
-          <button type="button" onClick={() => onChange('')} className="h-9 rounded border px-2 hover:bg-neutral-100" title="Quitar ícono">
+          <button type="button" onClick={() => onChange('')} className="h-9 rounded border px-2 hover:bg-neutral-100" title={tr('pantalla-lienzo-2.icono.quitar')}>
             ✕
           </button>
         )}
       </div>
-      {!valid && <span className="text-amber-700">Formato set:nombre de un set permitido (MIT, ISC, Apache, CC0). Si no, se usa el ícono por defecto.</span>}
+      {!valid && <span className="text-amber-700">{tr('pantalla-lienzo-2.icono.formato')}</span>}
       {valid && set && <span className="text-neutral-500">{set.name} · {set.license}</span>}
       <button type="button" onClick={() => setOpen((o) => !o)} className="self-start text-[11px] font-medium text-blue-700 hover:underline">
-        {open ? 'Ocultar buscador' : 'Buscar ícono…'}
+        {open ? tr('pantalla-lienzo-2.icono.ocultar') : tr('pantalla-lienzo-2.icono.buscar')}
       </button>
       {open && (
         <div className="flex flex-col gap-2 rounded border bg-neutral-50 p-2">
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar en inglés: home, user, arrow…" className="h-8 rounded border bg-white px-2" autoFocus />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('pantalla-lienzo-2.icono.buscar_placeholder')} className="h-8 rounded border bg-white px-2" autoFocus />
           {error && <span className="text-amber-700">{error}</span>}
-          {results && results.length === 0 && <span className="text-neutral-500">Sin resultados en los sets permitidos.</span>}
+          {results && results.length === 0 && <span className="text-neutral-500">{tr('pantalla-lienzo-2.icono.sin_resultados')}</span>}
           <div className="grid max-h-56 grid-cols-6 gap-1 overflow-y-auto">
             {list.map((name) => (
               <button

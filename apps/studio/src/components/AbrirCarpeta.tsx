@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { Dicho, entrada } from '@/components/piezas-ui'
 import { Button, Dialog, toast } from '@/components/ui'
+import { t, useT } from '@/lib/idioma'
 import { pedir, textoDe, useMia, type Resumen } from '@/lib/taller'
 
 /**
@@ -36,9 +37,9 @@ export function useArrastrarCarpeta(): boolean {
       setEncima(false)
       const f = e.dataTransfer?.files[0]
       const ruta = f ? pe.rutaArrastrada(f) : null
-      if (!ruta) return void toast('No pude leer esa carpeta. Prueba con el botón «Abrir una carpeta».')
+      if (!ruta) return void toast(t('pantalla-crear.abrir.no_pude_leer'))
       void pedir<Resumen>('/abrir-carpeta', { ruta }).then(
-        async (a) => (await cargar(), elegir(a.id), void ir({ to: '/archivos' }), toast(`Abrí ${a.nombre}.`)),
+        async (a) => (await cargar(), elegir(a.id), void ir({ to: '/archivos' }), toast(t('pantalla-crear.abrir.toast_abrido', { nombre: a.nombre }))),
         (x) => toast(textoDe(x)),
       )
     }
@@ -51,6 +52,7 @@ export function useArrastrarCarpeta(): boolean {
   return encima
 }
 export function AbrirCarpeta({ variant = 'ghost' }: { variant?: 'ghost' | 'primary' }) {
+  const t = useT()
   const { elegir, cargar } = useMia()
   const ir = useNavigate()
   const [escribir, setEscribir] = useState(false)
@@ -81,16 +83,16 @@ export function AbrirCarpeta({ variant = 'ghost' }: { variant?: 'ghost' | 'prima
   }
   return (
     <>
-      <Button size="md" variant={variant} disabled={abriendo} onClick={() => void elegirla()}>{abriendo ? 'Abriendo…' : 'Abrir una carpeta'}</Button>
-      <Dialog open={escribir} onClose={() => setEscribir(false)} title="Abrir una carpeta" className="max-w-lg">
+      <Button size="md" variant={variant} disabled={abriendo} onClick={() => void elegirla()}>{abriendo ? t('pantalla-crear.abrir.abriendo') : t('pantalla-crear.abrir.boton')}</Button>
+      <Dialog open={escribir} onClose={() => setEscribir(false)} title={t('pantalla-crear.abrir.boton')} className="max-w-lg">
         <form className="space-y-4 px-6 pb-6" onSubmit={(e) => (e.preventDefault(), ruta.trim() && void abrir(ruta.trim()))}>
-          <p className="text-muted-foreground">Una app tuya que no hizo Puzel. La abro donde está: no la muevo ni la copio, y quitarla de la lista no la borra.</p>
+          <p className="text-muted-foreground">{t('pantalla-crear.abrir.explica')}</p>
           {error && <Dicho>{error}</Dicho>}
-          <label className="block space-y-1.5"><span className="font-semibold">Dónde está</span><input className={entrada} value={ruta} onChange={(e) => setRuta(e.target.value)} placeholder="/home/tu-nombre/proyectos/mi-app" autoFocus /></label>
+          <label className="block space-y-1.5"><span className="font-semibold">{t('pantalla-crear.abrir.donde_esta')}</span><input className={entrada} value={ruta} onChange={(e) => setRuta(e.target.value)} placeholder="/home/tu-nombre/proyectos/mi-app" autoFocus /></label>
           <div className="flex justify-end gap-2">
-            <Button size="md" type="button" onClick={() => setEscribir(false)}>Cancelar</Button>
-            {window.puzelEscritorio?.elegirCarpeta && <Button size="md" type="button" onClick={() => void elegirla()}>Elegir otra</Button>}
-            <Button size="md" variant="primary" type="submit" disabled={!ruta.trim() || abriendo}>Abrir</Button>
+            <Button size="md" type="button" onClick={() => setEscribir(false)}>{t('pantalla-crear.abrir.cancelar')}</Button>
+            {window.puzelEscritorio?.elegirCarpeta && <Button size="md" type="button" onClick={() => void elegirla()}>{t('pantalla-crear.abrir.elegir_otra')}</Button>}
+            <Button size="md" variant="primary" type="submit" disabled={!ruta.trim() || abriendo}>{t('pantalla-crear.abrir.abrir')}</Button>
           </div>
         </form>
       </Dialog>

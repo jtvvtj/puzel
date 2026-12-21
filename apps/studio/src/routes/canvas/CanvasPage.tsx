@@ -23,7 +23,7 @@ import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config
 import { buildProject, downloadBlob, pageSource, useExcludeRestricted } from '@/lib/canvas/export'
 import { items, itemsById, librariesById } from '@/lib/registry-full'
 import { Button, Dialog, MenuItem, Popover, toast } from '@/components/ui'
-import { useT } from '@/lib/idioma'
+import { t as tr, useT } from '@/lib/idioma'
 import { CodeView } from '@/components/CodeView'
 import { ExportExpoButton } from './ExportExpoButton'
 import { ExportDialog } from './ExportDialog'
@@ -58,8 +58,8 @@ const VIEWPORTS = [
   { width: 375, height: 667, label: 'iPhone SE (375)', icon: <Smartphone size={14} /> },
   { width: 390, height: 844, label: 'iPhone 15 (390)', icon: <Smartphone size={16} /> },
   { width: 412, height: 915, label: 'Android (412)', icon: <Smartphone size={18} /> },
-  { width: 768, height: 1024, label: 'Tablet (768)', icon: <Tablet size={16} /> },
-  { width: 1280, height: 'auto' as const, label: 'Escritorio (1280)', icon: <Monitor size={16} /> },
+  { width: 768, height: 1024, get label() { return tr('pantalla-lienzo-2.canvas.vp_tablet') }, icon: <Tablet size={16} /> },
+  { width: 1280, height: 'auto' as const, get label() { return tr('pantalla-lienzo-2.canvas.vp_escritorio') }, icon: <Monitor size={16} /> },
 ]
 const DESKTOP = VIEWPORTS[VIEWPORTS.length - 1]!
 const PHONE_DEFAULT = VIEWPORTS[1]!

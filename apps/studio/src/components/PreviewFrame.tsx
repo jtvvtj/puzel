@@ -3,6 +3,7 @@ import type { FromPreview, PreviewMode, ToPreview } from '@/preview/protocol'
 import { previewUrl } from '@/preview/protocol'
 import { PIEZAS } from '@/escritorio/origen'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 
 type Props = {
   id: string
@@ -40,6 +41,7 @@ export function PreviewFrame({
   showLoader = false,
   decorative = false,
 }: Props) {
+  const t = useT()
   const ref = useRef<HTMLIFrameElement>(null)
   const wrap = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(!lazy)
@@ -100,7 +102,7 @@ export function PreviewFrame({
         <iframe
           ref={ref}
           src={src}
-          title={title ?? `Vista previa de ${id}`}
+          title={title ?? t('pantalla-piezas-2.vista_previa.titulo', { id })}
           className="block h-full w-full border-0 bg-transparent"
           loading={lazy ? 'lazy' : 'eager'}
           tabIndex={decorative ? -1 : undefined}
@@ -109,7 +111,7 @@ export function PreviewFrame({
         <div className="h-full w-full animate-pulse bg-muted/40" />
       )}
       {showLoader && visible && !rendered && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-background/40" role="status" aria-label="Cargando vista previa">
+        <div className="pointer-events-none absolute inset-0 grid place-items-center bg-background/40" role="status" aria-label={t('pantalla-piezas-2.vista_previa.cargando')}>
           <span className="size-5 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary" />
         </div>
       )}

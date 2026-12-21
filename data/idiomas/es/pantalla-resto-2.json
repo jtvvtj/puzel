@@ -1,0 +1,14 @@
+{
+  "pantalla-resto-2.propsform.deslizador": "{label} (deslizador)",
+  "pantalla-resto-2.propsform.selector": "{label} (selector)",
+  "pantalla-resto-2.propsform.sin_props": "Este componente no expone props editables. Usa la pestaña Playground para modificar su código en vivo.",
+  "pantalla-resto-2.propsform.slot_placeholder": "Texto de ejemplo (en el canvas: zona para soltar)",
+  "pantalla-resto-2.quien.cobro.claude": "Se descuenta de tu cuenta de Claude.",
+  "pantalla-resto-2.quien.cobro.gratis": "Gratis. Puede acabarse a la mitad: guardo lo hecho y te aviso.",
+  "pantalla-resto-2.quien.cobro.opencode_go": "Se descuenta de tu plan OpenCode Go. No es un cobro aparte.",
+  "pantalla-resto-2.quien.ir_a_opencode": "Ir a OpenCode",
+  "pantalla-resto-2.quien.leyenda": "¿Qué IA la construye?",
+  "pantalla-resto-2.quien.sin_asistente": "Falta instalar un asistente. El más simple es OpenCode, que tiene opciones gratis.",
+  "pantalla-resto-2.ui.cerrar": "Cerrar",
+  "pantalla-resto-2.ui.notificaciones": "Notificaciones"
+}

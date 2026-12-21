@@ -10,6 +10,7 @@ import { GRUPOS, type Ir } from '@/lib/secciones'
 import { hayEscritorio } from '@/escritorio/conexion'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { Logo } from './Puzle'
 import { Dialog, Kbd, Toaster, modKey } from './ui'
 import { openPalette, togglePalette, usePalette, useSave } from './book/overlays'
@@ -17,11 +18,17 @@ import { openPalette, togglePalette, usePalette, useSave } from './book/overlays
 const BookOverlays = lazy(() => import('./book/Overlays'))
 
 /** En el celular, lo de todos los días abajo y el resto en «Más». */
-const ABAJO: Ir[] = [{ to: '/', label: 'Inicio', icon: House }, { to: '/crear', label: 'Crear', icon: Plus }, { to: '/mi', label: 'Mi app', icon: Puzzle }, { to: '/book', label: 'Piezas', icon: BookOpen }]
+const ABAJO: Ir[] = [
+  { to: '/', get label() { return tr('pantalla-shell.abajo.inicio') }, icon: House },
+  { to: '/crear', get label() { return tr('pantalla-shell.abajo.crear') }, icon: Plus },
+  { to: '/mi', get label() { return tr('pantalla-shell.abajo.mi_app') }, icon: Puzzle },
+  { to: '/book', get label() { return tr('pantalla-shell.abajo.piezas') }, icon: BookOpen },
+]
 
 function Menu({ alto = 'h-9', alIr }: { alto?: string; alIr?: () => void }) {
+  const t = useT()
   return GRUPOS.map((g) => (
-    <div key={g.titulo} role="group" aria-label={g.titulo || 'Principal'}>
+    <div key={g.titulo} role="group" aria-label={g.titulo || t('pantalla-shell.menu.principal')}>
       {g.titulo && <p className="px-3 pt-3 pb-1 text-[13px] text-muted-foreground">{g.titulo}</p>}
       {g.items.map(({ to, label, icon: Icon }) => (
         <Link
@@ -45,6 +52,7 @@ const isTyping = (t: EventTarget | null) =>
 
 const MarcoEscritorio = lazy(() => import('@/escritorio/Marco').then((m) => ({ default: m.MarcoEscritorio })))
 export function AppShell() {
+  const t = useT()
   const { theme, toggle } = useTheme()
   const paletteOpen = usePalette((s) => s.open)
   const saving = useSave((s) => !!s.ids)
@@ -115,10 +123,10 @@ export function AppShell() {
         }}
         className="sr-only z-[60] rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
-        Saltar al contenido
+        {t('pantalla-shell.saltar_contenido')}
       </a>
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row lg:p-2">
-        <nav aria-label="Secciones" className="hidden w-[232px] shrink-0 flex-col overflow-y-auto pr-2 pl-0.5 lg:flex">
+        <nav aria-label={t('pantalla-shell.nav.secciones')} className="hidden w-[232px] shrink-0 flex-col overflow-y-auto pr-2 pl-0.5 lg:flex">
           <div className="flex items-center gap-2.5 px-3 pt-2 pb-3">
             <Link to="/" className="flex items-center gap-2.5 rounded-md text-[17px] font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
               <Logo /> Puzel
@@ -128,7 +136,7 @@ export function AppShell() {
             type="button"
             onClick={toggle}
             className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-lg:size-11"
-            aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+            aria-label={theme === 'dark' ? t('pantalla-shell.tema.claro') : t('pantalla-shell.tema.oscuro')}
           >
             {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
           </button>
@@ -136,7 +144,7 @@ export function AppShell() {
           </div>
           <button type="button" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" className="mb-2 flex h-10 shrink-0 items-center gap-2.5 rounded-lg border border-input bg-card px-3 text-[15px] text-muted-foreground shadow-[inset_0_1px_0_var(--gbrillo)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
             <Search className="size-[18px]" aria-hidden />
-            Buscar
+            {t('pantalla-shell.buscar')}
             <span className="ml-auto flex gap-0.5" aria-hidden>
               <Kbd>{modKey}</Kbd>
               <Kbd>K</Kbd>
@@ -148,14 +156,14 @@ export function AppShell() {
           <Link to="/" className="flex items-center gap-2.5 text-[17px] font-semibold">
             <Logo /> Puzel
           </Link>
-          <button type="button" onClick={openPalette} aria-label="Buscar" className="ml-auto grid size-11 place-items-center rounded-lg text-muted-foreground">
+          <button type="button" onClick={openPalette} aria-label={t('pantalla-shell.buscar')} className="ml-auto grid size-11 place-items-center rounded-lg text-muted-foreground">
             <Search className="size-5" />
           </button>
           <button
             type="button"
             onClick={toggle}
             className="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none max-lg:size-11"
-            aria-label={theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+            aria-label={theme === 'dark' ? t('pantalla-shell.tema.claro') : t('pantalla-shell.tema.oscuro')}
           >
             {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
           </button>
@@ -163,7 +171,7 @@ export function AppShell() {
         <main id="marco" className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background lg:rounded-[14px] lg:border">
           <Outlet />
         </main>
-        <nav aria-label="Secciones" className="flex shrink-0 border-t bg-fondo px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <nav aria-label={t('pantalla-shell.nav.secciones')} className="flex shrink-0 border-t bg-fondo px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
           {ABAJO.map(({ to, label, icon: Icon }) => (
             <Link key={to} to={to} activeOptions={{ exact: to === '/' }} className="flex h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[13px] font-medium text-muted-foreground" activeProps={{ className: '!text-enlace', 'aria-current': 'page' }}>
               <Icon className="size-[21px]" aria-hidden />
@@ -172,12 +180,12 @@ export function AppShell() {
           ))}
           <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" className="flex h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[13px] font-medium text-muted-foreground">
             <IconoMenu className="size-[21px]" aria-hidden />
-            Más
+            {t('pantalla-shell.menu.mas')}
           </button>
         </nav>
       </div>
-      <Dialog open={menu} onClose={() => setMenu(false)} title="Secciones" side="right" className="w-[min(88vw,340px)]">
-        <nav aria-label="Todas las secciones" className="px-3 pb-5">
+      <Dialog open={menu} onClose={() => setMenu(false)} title={t('pantalla-shell.nav.secciones')} side="right" className="w-[min(88vw,340px)]">
+        <nav aria-label={t('pantalla-shell.nav.todas')} className="px-3 pb-5">
           <Menu alto="h-11" alIr={() => setMenu(false)} />
         </nav>
       </Dialog>

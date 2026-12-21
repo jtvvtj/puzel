@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check, Copy, Download, FileCode2 } from '@/components/icons'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 
 type Lang = 'tsx' | 'css' | 'json' | 'bash'
 
@@ -22,6 +23,7 @@ async function getHighlighter() {
 export const langFor = (file: string): Lang => (file.endsWith('.css') ? 'css' : file.endsWith('.json') ? 'json' : file.endsWith('.sh') ? 'bash' : 'tsx')
 
 export function CodeView({ code, lang = 'tsx', maxHeight = 560, className, bare }: { code: string; lang?: Lang; maxHeight?: number; className?: string; bare?: boolean }) {
+  const tr = useT()
   const theme = useTheme((t) => t.theme)
   const [html, setHtml] = useState<string | null>(null)
   useEffect(() => {
@@ -37,7 +39,7 @@ export function CodeView({ code, lang = 'tsx', maxHeight = 560, className, bare 
       <div
         tabIndex={0}
         role="region"
-        aria-label="Código fuente"
+        aria-label={tr('pantalla-piezas-2.codigo.codigo_fuente')}
         className="tgh-code overflow-auto text-[13px] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_pre]:!bg-transparent [&_pre]:p-4"
         style={{ maxHeight }}
       >
@@ -49,6 +51,7 @@ export function CodeView({ code, lang = 'tsx', maxHeight = 560, className, bare 
 
 /** Visor de varios archivos: selector + copiar/descargar + código resaltado. */
 export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { files: string[]; sources: Record<string, string>; initial?: string; maxHeight?: number }) {
+  const tr = useT()
   const [active, setActive] = useState(initial ?? files[0] ?? '')
   useEffect(() => setActive(initial ?? files[0] ?? ''), [files, initial])
   const code = sources[active]
@@ -56,7 +59,7 @@ export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { file
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
       <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
-        <div role="tablist" aria-label="Archivos" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+        <div role="tablist" aria-label={tr('pantalla-piezas-2.codigo.archivos')} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {files.map((f) => (
             <button
               key={f}
@@ -74,7 +77,7 @@ export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { file
             </button>
           ))}
         </div>
-        {code != null && <span className="hidden text-xs text-muted-foreground tabular-nums sm:inline">{lines} líneas</span>}
+        {code != null && <span className="hidden text-xs text-muted-foreground tabular-nums sm:inline">{tr('pantalla-piezas-2.codigo.lineas', { n: lines })}</span>}
         {code != null && (
           <button
             type="button"
@@ -87,10 +90,10 @@ export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { file
               setTimeout(() => URL.revokeObjectURL(url), 1000)
             }}
             className="inline-flex h-7 items-center gap-1.5 rounded-md border bg-background px-2 text-xs hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            aria-label={`Descargar ${active}`}
+            aria-label={tr('pantalla-piezas-2.codigo.descargar_archivo', { archivo: active })}
           >
             <Download className="size-3.5" />
-            <span className="hidden sm:inline">Descargar</span>
+            <span className="hidden sm:inline">{tr('pantalla-piezas-2.codigo.descargar')}</span>
           </button>
         )}
         {code != null && <CopyButton text={code} className="h-7" />}
@@ -109,6 +112,7 @@ export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { file
 }
 
 export function CopyButton({ text, className, label }: { text: string; className?: string; label?: string }) {
+  const tr = useT()
   const [ok, setOk] = useState(false)
   return (
     <button
@@ -117,7 +121,7 @@ export function CopyButton({ text, className, label }: { text: string; className
         'inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-2 py-1 text-xs backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         className,
       )}
-      aria-label={label ?? 'Copiar al portapapeles'}
+      aria-label={label ?? tr('pantalla-piezas-2.codigo.copiar_portapapeles')}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text)
@@ -127,7 +131,7 @@ export function CopyButton({ text, className, label }: { text: string; className
       }}
     >
       {ok ? <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="size-3.5" />}
-      <span aria-live="polite">{label ?? (ok ? 'Copiado' : 'Copiar')}</span>
+      <span aria-live="polite">{label ?? (ok ? tr('pantalla-piezas-2.codigo.copiado') : tr('pantalla-piezas-2.codigo.copiar'))}</span>
     </button>
   )
 }

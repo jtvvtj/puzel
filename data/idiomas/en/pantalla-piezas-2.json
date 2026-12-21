@@ -1,0 +1,12 @@
+{
+  "pantalla-piezas-2.codigo.archivos": "Files",
+  "pantalla-piezas-2.codigo.codigo_fuente": "Source code",
+  "pantalla-piezas-2.codigo.copiado": "Copied",
+  "pantalla-piezas-2.codigo.copiar": "Copy",
+  "pantalla-piezas-2.codigo.copiar_portapapeles": "Copy to clipboard",
+  "pantalla-piezas-2.codigo.descargar": "Download",
+  "pantalla-piezas-2.codigo.descargar_archivo": "Download {archivo}",
+  "pantalla-piezas-2.codigo.lineas": "{n} lines",
+  "pantalla-piezas-2.vista_previa.cargando": "Loading preview",
+  "pantalla-piezas-2.vista_previa.titulo": "Preview of {id}"
+}

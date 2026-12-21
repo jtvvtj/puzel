@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { TriangleExclamationPoint, ArrowUpRight, BadgeCheck, BookOpen, Boxes, Clapperboard, Frame, GraduationCap, Image, Info, LayoutTemplate, ListTree, Palette, Scale, Search, Shapes, Type, X } from '@/components/icons'
 import { items, index as manifest } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
+import { useT, t as tr } from '@/lib/idioma'
 import { MoreLibraries } from '@/components/libraries/MoreLibraries'
 import {
   CATEGORIES,
@@ -55,30 +56,30 @@ const LICENSE_ORDER: LicenseKind[] = ['libre', 'atribucion', 'restringida', 'var
 
 /** Avisos a nivel de sección (además de las notas de cada tarjeta). */
 const CATEGORY_CALLOUT: Partial<Record<ResourceCategoryId, ReactNode>> = {
-  iconos: (
-    <>
-      <strong className="font-semibold">Iconify no tiene una licencia única:</strong> cada uno de sus sets trae la suya (MIT, Apache 2.0, CC BY 4.0, OFL, GPL…). Revisa la licencia del set en su ficha antes de
-      usar un ícono y, si es CC BY, da crédito en tu README.
-    </>
-  ),
-  componentes: (
-    <>
-      Las librerías <strong className="font-semibold">restringidas</strong> (React Bits, Animate UI, Aceternity, Float UI, Preline) se pueden usar dentro de tus apps, pero no redistribuir como componentes
-      sueltos: en el libro llevan el badge «Uso privado» y quedan fuera de cualquier export público. Las de pago y las sin licencia no se vendorizan.
-    </>
-  ),
-  plantillas: (
-    <>
-      Estas plantillas y galerías <strong className="font-semibold">no se vendorizan</strong> en el libro: son solo enlaces. Las MIT se pueden copiar conservando el aviso; las CC BY exigen crédito visible y las de
-      licencia propia (Cruip, Codrops) prohíben republicarlas tal cual. Para apps completas con puntaje de calidad, revisa el <Link to="/apps" className="underline underline-offset-2">catálogo de apps</Link>.
-    </>
-  ),
-  figma: (
-    <>
-      Para la Actividad 3, anota en tu README el nombre, la página de origen, el link y la licencia de cada kit o asset que uses. Los archivos gratuitos de Figma Community son CC BY 4.0: el crédito al autor es
-      obligatorio.
-    </>
-  ),
+  get iconos() {
+    return (
+      <>
+        <strong className="font-semibold">{tr('pantalla-recursos.aviso.iconos.titulo')}</strong> {tr('pantalla-recursos.aviso.iconos.texto')}
+      </>
+    )
+  },
+  get componentes() {
+    return (
+      <>
+        {tr('pantalla-recursos.aviso.componentes.inicio')} <strong className="font-semibold">{tr('pantalla-recursos.aviso.componentes.fuerte')}</strong> {tr('pantalla-recursos.aviso.componentes.fin')}
+      </>
+    )
+  },
+  get plantillas() {
+    return (
+      <>
+        {tr('pantalla-recursos.aviso.plantillas.inicio')} <strong className="font-semibold">{tr('pantalla-recursos.aviso.plantillas.fuerte')}</strong> {tr('pantalla-recursos.aviso.plantillas.fin')} <Link to="/apps" className="underline underline-offset-2">{tr('pantalla-recursos.aviso.plantillas.catalogo')}</Link>.
+      </>
+    )
+  },
+  get figma() {
+    return <>{tr('pantalla-recursos.aviso.figma')}</>
+  },
 }
 
 /**
@@ -97,13 +98,13 @@ const RESOURCES: Resource[] = [
         name: l.title,
         url: l.url,
         category: 'componentes',
-        description: l.notes ?? `Librería incluida en el libro (${l.license}).`,
+        get description() { return l.notes ?? tr('pantalla-recursos.libreria.descripcion', { x: l.license }) },
         license: l.license,
         licenseKind: KIND_FROM_REGISTRY[l.licenseKind] ?? 'varia',
         licenseUrl: l.repo,
         pricing: 'gratis',
         tags: ['libro'],
-        links: l.repo && l.repo !== l.url ? [{ label: 'Repo', url: l.repo }] : undefined,
+        links: l.repo && l.repo !== l.url ? [{ get label() { return tr('pantalla-recursos.libreria.repo') }, url: l.repo }] : undefined,
         library: l.library,
       }),
     ),
@@ -134,6 +135,7 @@ const bookCountByLibrary = (() => {
 const assignmentCount = RESOURCES.filter((r) => r.fromAssignment).length
 
 export function ResourcesPage() {
+  const tr = useT()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<ResourceCategoryId | null>(null)
   const [licenses, setLicenses] = useState<Set<LicenseKind>>(new Set())
@@ -207,21 +209,20 @@ export function ResourcesPage() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Encabezado */}
         <header className="pt-8 pb-6 sm:pt-12">
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">Recursos curados</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Íconos, ilustraciones, fuentes y herramientas para diseñar</h1>
+          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">{tr('pantalla-recursos.cabecera.etiqueta')}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tr('pantalla-recursos.cabecera.titulo')}</h1>
           <p className="mt-3 max-w-3xl text-sm text-pretty text-muted-foreground sm:text-base">
-            Todo lo que complementa al libro de componentes, con la licencia de cada fuente explicada en simple: qué puedes hacer, qué no, y cuándo hay que dar crédito. Incluye los links del enunciado de la
-            Actividad 3 de IIC2513.
+            {tr('pantalla-recursos.cabecera.descripcion')}
           </p>
           <dl className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm sm:gap-x-8">
-            <Stat label="recursos" value={RESOURCES.length} />
-            <Stat label="categorías" value={CATEGORIES.length} />
-            <Stat label="del enunciado" value={assignmentCount} />
+            <Stat label={tr('pantalla-recursos.stat.recursos')} value={RESOURCES.length} />
+            <Stat label={tr('pantalla-recursos.stat.categorias')} value={CATEGORIES.length} />
+            <Stat label={tr('pantalla-recursos.stat.del_enunciado')} value={assignmentCount} />
             <div className="flex items-center gap-1.5 text-muted-foreground">
-              <dt className="sr-only">Verificación</dt>
+              <dt className="sr-only">{tr('pantalla-recursos.cabecera.verificacion')}</dt>
               <dd className="flex items-center gap-1.5">
                 <BadgeCheck className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
-                Links y licencias verificados en nov. 2026
+                {tr('pantalla-recursos.cabecera.verificado')}
               </dd>
             </div>
           </dl>
@@ -233,15 +234,15 @@ export function ResourcesPage() {
         <div className="mx-auto w-full max-w-7xl space-y-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <label className="relative block min-w-0 flex-1">
-              <span className="sr-only">Buscar recursos</span>
+              <span className="sr-only">{tr('pantalla-recursos.buscar.etiqueta')}</span>
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 ref={searchRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar por nombre, licencia o uso…"
-                title='Ejemplos: "iconos mit", "lottie", "figma", "cc0"'
+                placeholder={tr('pantalla-recursos.buscar.placeholder')}
+                title={tr('pantalla-recursos.buscar.ejemplos')}
                 className="h-10 w-full rounded-lg border bg-background pr-16 pl-9 text-sm outline-none placeholder:text-muted-foreground/80 focus:ring-2 focus:ring-ring/40 [&::-webkit-search-cancel-button]:hidden"
               />
               {query ? (
@@ -249,7 +250,7 @@ export function ResourcesPage() {
                   type="button"
                   onClick={() => setQuery('')}
                   className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-                  aria-label="Limpiar búsqueda"
+                  aria-label={tr('pantalla-recursos.buscar.limpiar')}
                 >
                   <X className="size-4" />
                 </button>
@@ -259,29 +260,29 @@ export function ResourcesPage() {
             </label>
             <div className="hidden flex-wrap items-center gap-2 md:flex">
               <Toggle active={onlyAssignment} onClick={() => setOnlyAssignment((v) => !v)} icon={GraduationCap}>
-                Del enunciado
+                {tr('pantalla-recursos.filtro.del_enunciado')}
               </Toggle>
               <Toggle active={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
-                Sin pago
+                {tr('pantalla-recursos.filtro.sin_pago')}
               </Toggle>
               <Toggle active={onlyInBook} onClick={() => setOnlyInBook((v) => !v)} icon={BookOpen}>
-                En el libro
+                {tr('pantalla-recursos.filtro.en_el_libro')}
               </Toggle>
             </div>
           </div>
-          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Filtros rápidos y licencia">
+          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label={tr('pantalla-recursos.filtros.etiqueta')}>
             <MiniToggle active={onlyAssignment} onClick={() => setOnlyAssignment((v) => !v)}>
-              <GraduationCap className="size-3.5" /> Enunciado
+              <GraduationCap className="size-3.5" /> {tr('pantalla-recursos.filtro.enunciado')}
             </MiniToggle>
             <MiniToggle active={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
-              Sin pago
+              {tr('pantalla-recursos.filtro.sin_pago')}
             </MiniToggle>
             <MiniToggle active={onlyInBook} onClick={() => setOnlyInBook((v) => !v)}>
-              <BookOpen className="size-3.5" /> En el libro
+              <BookOpen className="size-3.5" /> {tr('pantalla-recursos.filtro.en_el_libro')}
             </MiniToggle>
             <span className="mx-0.5 w-px shrink-0 self-stretch bg-border md:hidden" aria-hidden />
             <span className="mr-1 hidden shrink-0 items-center text-xs text-muted-foreground sm:flex">
-              <Scale className="mr-1 size-3.5" /> Licencia
+              <Scale className="mr-1 size-3.5" /> {tr('pantalla-recursos.filtros.licencia')}
             </span>
             {LICENSE_ORDER.map((k) => (
               <button
@@ -301,14 +302,14 @@ export function ResourcesPage() {
             ))}
             {activeFilters > 0 && (
               <button type="button" onClick={clearAll} className="ml-auto shrink-0 rounded-full px-2.5 py-1 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
-                Limpiar filtros
+                {tr('pantalla-recursos.filtros.limpiar')}
               </button>
             )}
           </div>
           {/* Categorías en móvil */}
-          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden" role="group" aria-label="Filtrar por categoría">
+          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden" role="group" aria-label={tr('pantalla-recursos.categorias.filtrar')}>
             <CategoryChip active={!category} onClick={() => setCategory(null)} count={baseFiltered.length}>
-              Todas
+              {tr('pantalla-recursos.categorias.todas')}
             </CategoryChip>
             {CATEGORIES.map((c) => (
               <CategoryChip key={c.id} active={category === c.id} onClick={() => setCategory(category === c.id ? null : c.id)} count={countByCategory.get(c.id) ?? 0}>
@@ -322,10 +323,10 @@ export function ResourcesPage() {
       <div className="mx-auto flex w-full max-w-7xl gap-8 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
         {/* Índice lateral (desktop) */}
         <aside className="hidden w-60 shrink-0 lg:block">
-          <nav className="sticky top-36 space-y-0.5" aria-label="Categorías">
-            <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">Categorías</p>
+          <nav className="sticky top-36 space-y-0.5" aria-label={tr('pantalla-recursos.categorias.titulo')}>
+            <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">{tr('pantalla-recursos.categorias.titulo')}</p>
             <SideItem active={!category} onClick={() => setCategory(null)} count={baseFiltered.length} icon={BookOpen}>
-              Todas
+              {tr('pantalla-recursos.categorias.todas')}
             </SideItem>
             {CATEGORIES.map((c) => {
               const n = countByCategory.get(c.id) ?? 0
@@ -354,16 +355,16 @@ export function ResourcesPage() {
         <main className="min-w-0 flex-1">
           <MoreLibraries variant="full" />
           <p className="mb-4 text-xs text-muted-foreground" aria-live="polite">
-            {filtered.length === RESOURCES.length ? `${filtered.length} recursos` : `${filtered.length} de ${RESOURCES.length} recursos`}
+            {filtered.length === RESOURCES.length ? tr('pantalla-recursos.conteo.todos', { n: filtered.length }) : tr('pantalla-recursos.conteo.parcial', { n: filtered.length, m: RESOURCES.length })}
           </p>
 
           {sections.length === 0 ? (
             <div className="flex flex-col items-center rounded-xl border border-dashed px-6 py-16 text-center">
               <Search className="size-8 text-muted-foreground/60" />
-              <p className="mt-3 font-medium">No hay recursos con esos filtros</p>
-              <p className="mt-1 text-sm text-muted-foreground">Prueba con otra palabra o quita algún filtro de licencia.</p>
+              <p className="mt-3 font-medium">{tr('pantalla-recursos.vacio.titulo')}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{tr('pantalla-recursos.vacio.texto')}</p>
               <button type="button" onClick={clearAll} className="mt-4 rounded-md border px-3 py-1.5 text-sm hover:bg-accent">
-                Limpiar filtros
+                {tr('pantalla-recursos.filtros.limpiar')}
               </button>
             </div>
           ) : (
@@ -405,8 +406,8 @@ export function ResourcesPage() {
             <LicenseLegend defaultOpen />
           </div>
           <p className="mt-10 border-t pt-6 text-xs text-pretty text-muted-foreground">
-            Esta página es una guía práctica, no asesoría legal. Las licencias pueden cambiar: ante la duda, abre el link «Licencia» de cada tarjeta. La tabla completa de las fuentes del libro está en{' '}
-            <code className="rounded bg-muted px-1 py-0.5 font-mono">docs/licencias.md</code> y los avisos de terceros en <code className="rounded bg-muted px-1 py-0.5 font-mono">THIRD_PARTY_NOTICES.md</code>.
+            {tr('pantalla-recursos.pie.texto')}{' '}
+            <code className="rounded bg-muted px-1 py-0.5 font-mono">docs/licencias.md</code> {tr('pantalla-recursos.pie.avisos')} <code className="rounded bg-muted px-1 py-0.5 font-mono">THIRD_PARTY_NOTICES.md</code>.
           </p>
         </main>
       </div>
@@ -415,6 +416,7 @@ export function ResourcesPage() {
 }
 
 function ResourceCard({ r }: { r: Resource }) {
+  const tr = useT()
   const Icon = CATEGORY_ICON[r.category]
   const inBook = r.library ? (bookCountByLibrary.get(r.library) ?? 0) : 0
   const warn = r.licenseKind === 'sin-licencia' || r.licenseKind === 'restringida' || r.excluded
@@ -446,19 +448,19 @@ function ResourceCard({ r }: { r: Resource }) {
         </span>
         <Pill>{PRICING_LABEL[r.pricing]}</Pill>
         {r.fromAssignment && (
-          <Pill className="text-foreground" title="Aparece en el enunciado de la Actividad 3">
-            <GraduationCap className="size-3" /> Enunciado
+          <Pill className="text-foreground" title={tr('pantalla-recursos.tarjeta.enunciado_titulo')}>
+            <GraduationCap className="size-3" /> {tr('pantalla-recursos.filtro.enunciado')}
           </Pill>
         )}
-        {r.excluded && <Pill title="Evaluada pero no incluida en el libro">Fuera del libro</Pill>}
+        {r.excluded && <Pill title={tr('pantalla-recursos.tarjeta.fuera_libro_titulo')}>{tr('pantalla-recursos.tarjeta.fuera_libro')}</Pill>}
         {inBook > 0 && r.library && (
           <Link
             to="/book"
             search={{ lib: r.library }}
             className="relative z-10 inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-medium text-primary-foreground hover:opacity-90"
-            title="Ver sus componentes en el libro"
+            title={tr('pantalla-recursos.tarjeta.en_libro_titulo')}
           >
-            <BookOpen className="size-3" /> En el libro · {inBook}
+            <BookOpen className="size-3" /> {tr('pantalla-recursos.tarjeta.en_libro_conteo', { n: inBook })}
           </Link>
         )}
       </div>
@@ -510,11 +512,12 @@ function ResourceCard({ r }: { r: Resource }) {
 }
 
 function LicenseLegend({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const tr = useT()
   return (
     <details className="group mt-6 rounded-lg border p-3 text-xs open:bg-muted/30" open={defaultOpen}>
       <summary className="cursor-pointer list-none font-medium select-none [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-1.5">
-          <Scale className="size-3.5" /> ¿Qué significa cada licencia?
+          <Scale className="size-3.5" /> {tr('pantalla-recursos.leyenda.titulo')}
         </span>
         <span className="float-right text-muted-foreground transition-transform group-open:rotate-90" aria-hidden>
           ›

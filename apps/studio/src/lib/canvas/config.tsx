@@ -12,6 +12,7 @@ import type { ManifestEntry, PropField } from '@tgh/registry/schema'
 import { PRIMITIVES, normalizeCustomCode, type PrimitiveDef, type PrimitiveField } from '@tgh/exporter'
 import { FILL_HEIGHT_LABELS, HEIGHT_PROP, VIEW_PROP, isFillItem, defaultView } from '@tgh/exporter/registry-node'
 import { items, initialProps } from '@/lib/registry-full'
+import { t as tr, useT } from '@/lib/idioma'
 import { renderSpec } from './primitives-render'
 import { RegistryNode } from './registry-node'
 import { IconPickerField } from './IconPickerField'
@@ -22,13 +23,14 @@ type PuckCtx = { dragRef?: ((el: Element | null) => void) | null; isEditing?: bo
 /* ───────────────────────── campos ───────────────────────── */
 
 function ColorField({ value, onChange, label }: { value: unknown; onChange: (v: string) => void; label: string }) {
+  const t = useT()
   const v = typeof value === 'string' ? value : ''
   return (
     <label className="flex flex-col gap-1 text-xs">
       <span className="font-medium">{label}</span>
       <span className="flex items-center gap-2">
         <input type="color" value={/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded border" />
-        <input type="text" value={v} placeholder="vacío = por defecto" onChange={(e) => onChange(e.target.value)} className="h-8 flex-1 rounded border px-2 font-mono" />
+        <input type="text" value={v} placeholder={t('pantalla-lienzo-2.config.color_vacio')} onChange={(e) => onChange(e.target.value)} className="h-8 flex-1 rounded border px-2 font-mono" />
       </span>
     </label>
   )
@@ -86,7 +88,7 @@ function registryField(f: PropField, key: string): Field {
     case 'number':
       return { type: 'number', label, min: f.min, max: f.max, step: f.step }
     case 'boolean':
-      return { type: 'radio', label, options: [{ label: 'Sí', value: true }, { label: 'No', value: false }] }
+      return { type: 'radio', label, options: [{ label: tr('pantalla-lienzo-2.config.si'), value: true }, { label: tr('pantalla-lienzo-2.config.no'), value: false }] }
     case 'color':
       return colorField(label)
     case 'select':
@@ -113,11 +115,11 @@ function compileCustom(code: string, name: string): React.ComponentType | Error 
     const module = { exports: {} as Record<string, unknown> }
     const require = (m: string) => {
       if (m === 'react') return React
-      throw new Error(`Solo se puede importar "react" en un bloque JSX (pediste "${m}").`)
+      throw new Error(tr('pantalla-lienzo-2.config.solo_react', { m }))
     }
     new Function('React', 'require', 'module', 'exports', js)(React, require, module, module.exports)
     const C = (module.exports.default ?? Object.values(module.exports).find((v) => typeof v === 'function')) as React.ComponentType | undefined
-    out = C ?? new Error('El código no exporta un componente (usa `export default function …`).')
+    out = C ?? new Error(tr('pantalla-lienzo-2.config.sin_componente'))
   } catch (e) {
     out = e instanceof Error ? e : new Error(String(e))
   }
@@ -141,7 +143,7 @@ class CustomBoundary extends Component<{ children: ReactNode; resetKey: string }
 
 const CustomError = ({ message }: { message: string }) => (
   <div role="alert" className="m-2 rounded-lg border border-red-500/40 bg-red-500/10 p-3 font-sans text-xs text-red-700">
-    <p className="font-semibold">Error en el bloque JSX</p>
+    <p className="font-semibold">{tr('pantalla-lienzo-2.config.error_jsx')}</p>
     <p className="mt-1 font-mono break-words">{message}</p>
   </div>
 )
@@ -188,10 +190,10 @@ export function itemDefaultProps(item: ManifestEntry): AnyProps {
 function itemConfig(item: ManifestEntry): ComponentConfig<AnyProps> {
   const fields: Fields<AnyProps> = {}
   if (item.demo && Object.keys(item.props).length) {
-    fields[VIEW_PROP] = { type: 'radio', label: 'Vista', options: [{ label: 'Componente (editable)', value: 'component' }, { label: 'Demo', value: 'demo' }] }
+    fields[VIEW_PROP] = { type: 'radio', label: tr('pantalla-lienzo-2.config.vista'), options: [{ label: tr('pantalla-lienzo-2.config.vista_componente'), value: 'component' }, { label: tr('pantalla-lienzo-2.config.vista_demo'), value: 'demo' }] }
   }
   if (isFillItem(item)) {
-    fields[HEIGHT_PROP] = { type: 'select', label: 'Alto del contenedor', options: Object.entries(FILL_HEIGHT_LABELS).map(([value, label]) => ({ value, label })) }
+    fields[HEIGHT_PROP] = { type: 'select', label: tr('pantalla-lienzo-2.config.alto_contenedor'), options: Object.entries(FILL_HEIGHT_LABELS).map(([value, label]) => ({ value, label })) }
   }
   for (const [k, f] of Object.entries(item.props) as [string, PropField][]) fields[k] = registryField(f, k)
   return {
@@ -211,7 +213,7 @@ export function buildConfig(): Config {
   return {
     components,
     root: {
-      fields: { title: { type: 'text', label: 'Título de la página' } },
+      fields: { title: { type: 'text', label: tr('pantalla-lienzo-2.config.titulo_pagina') } },
       render: ({ children }: { children?: ReactNode }) => <div className="min-h-screen bg-background font-sans text-foreground antialiased">{children}</div>,
     },
   } as Config
