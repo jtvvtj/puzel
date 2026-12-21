@@ -14,7 +14,7 @@ const ROUTES: Ruta[] = [
   ['apps', '/apps', async (p) => void (await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 }))],
   ['recursos', '/resources', async (p) => void (await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 }))],
   // con apps o sin ellas (el taller de quien corre la prueba): las dos formas tienen que leerse bien
-  ...['/', '/crear?tipo=tienda', '/mi', '/mi/falta', '/mi/revisar', '/mi/agregar', '/mi/mapa', '/mi/pruebas', '/mi/copia', '/mi/publicar', '/hechas', '/letras', '/conectar', '/computador'].map((r): Ruta => [r, r, async (p) => {
+  ...['/', '/crear?tipo=tienda', '/mi', '/mi/terminar', '/mi/terminar?pestana=opcional', '/mi/terminar?pestana=internet', '/mi/revisar', '/mi/revisar?pestana=reglas', '/mi/revisar?pestana=limpio', '/mi/revisar?pestana=fuentes', '/mi/mapa', '/hechas', '/letras', '/conectar', '/computador'].map((r): Ruta => [r, r, async (p) => {
     await p.getByRole('heading', { level: 1 }).waitFor({ timeout: 60_000 })
     await expect(p.locator('#marco [role=status]').filter({ hasText: /…$/ })).toHaveCount(0, { timeout: 60_000 })
   }]),

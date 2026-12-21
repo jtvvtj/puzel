@@ -404,6 +404,8 @@ interface Abrir {
   mcp?: string[]
   /** archivo de configuración de MCP de Puzel, fuera de la carpeta de la app */
   mcpConfig?: string
+  /** el puente de servicios (cuentas de Vercel, Supabase…), si la app usa alguna: el MCP y su relevo en la red del encierro */
+  servicios?: { mcp: { command: string; args: string[] }; enRed: (carpeta: string) => Promise<() => void> }
   /** cada salida traducida; `cerrado` cuando el programa termina */
   alSalir: (s: Salida) => void
   alCerrar: (problema: string) => void
@@ -421,7 +423,7 @@ const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_S
 async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
   const e0 = process.env.PUZEL_SIN_ENCIERRO
     ? sinEncerrar(o.agente, args, entornoAgente())
-    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { conserva: { de: o.guardada, en: CONVERSA[o.agente as 'claude' | 'opencode'] }, ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { conserva: { de: o.guardada, en: CONVERSA[o.agente as 'claude' | 'opencode'] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
   const e = o.agente === 'opencode' ? conPuente(e0) : e0
   const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
   return { h, e }
@@ -442,7 +444,7 @@ async function abrirClaude(o: Abrir): Promise<Programa> {
     '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', PIDE,
     '--permission-mode', o.permisos === 'preguntar' ? 'default' : 'acceptEdits',
     '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
-    ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}`] : []),
+    ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}${o.servicios ? ',mcp__servicios' : ''}`] : []),
     // nada de lo que la carpeta trae para el asistente decide: ni sus MCP, ni sus permisos, ni sus agentes
     '--strict-mcp-config', ...(o.mcpConfig ? ['--mcp-config', mcpAdentro(o)!] : []), '--setting-sources', 'user',
     ...(o.sesion ? ['--resume', o.sesion] : []),
@@ -484,7 +486,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0'], {
     // el opencode.json de la carpeta no se lee: la configuración es solo la de Puzel
     OPENCODE_DISABLE_PROJECT_CONFIG: '1',
-    OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission, ...(o.mcp && o.permisos === 'todo' ? { mcp: { puzel: { type: 'local', command: o.mcp, enabled: true, timeout: 600_000 } } } : {}) }),
+    OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission, mcp: { ...(o.mcp && o.permisos === 'todo' ? { puzel: { type: 'local', command: o.mcp, enabled: true, timeout: 600_000 } } : {}), ...(o.servicios ? { servicios: { type: 'local', command: [o.servicios.mcp.command, ...o.servicios.mcp.args], enabled: true, timeout: 600_000 } } : {}) } }),
   })
   const espera = new Map<number, (x: { s: number; b: any }) => void>()
   let n = 0
@@ -742,15 +744,17 @@ export class Chats {
       // Las carpetas de la persona («abiertas») no se tocan: igual no se obedece (ver abrirClaude y abrirOpencode)
       if (!abiertaDe(this.t.raiz, app)) for (const f of CONFIG) rmSync(safeTarget(dir, f), { recursive: true, force: true })
       let mcpConfig: string | undefined
-      if (this.g.mcp) {
-        const [command, ...args] = this.g.mcp
+      // las cuentas de servicios llegan por el puente de Puzel (sin encierro no hay red propia: no van)
+      const servicios = process.env.PUZEL_SIN_ENCIERRO ? null : await import('./puente-servicios').then((p) => p.paraEncierro(this.t.raiz, app)).catch(() => null)
+      if (this.g.mcp || servicios) {
+        const [command, ...args] = this.g.mcp ?? []
         mcpConfig = join(this.dirChats(app), 'mcp.json')
-        writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { puzel: { command, args } } }), { mode: 0o600 })
+        writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { ...(command ? { puzel: { command, args } } : {}), ...(servicios ? { servicios: servicios.mcp } : {}) } }), { mode: 0o600 })
       }
       const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}`)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig,
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, ...(servicios ? { servicios } : {}),
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }

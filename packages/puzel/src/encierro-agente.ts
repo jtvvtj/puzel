@@ -72,7 +72,7 @@ export interface Encerrado {
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string } } = {}): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void> } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(NO_AISLA)
   const cred = credencial(agente, modelo)
   const exe = programa(agente)
@@ -85,12 +85,16 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
   casas.add(casa)
   const red = await abrirSalida()
+  // otros sockets en su carpeta de red (el puente de servicios): adentro se ven en /tmp/red
+  let cerrarExtra = () => {}
   const limpiar = () => {
+    cerrarExtra()
     red.cerrar()
     rmSync(casa, { recursive: true, force: true })
     casas.delete(casa)
   }
   try {
+    if (o.enRed) cerrarExtra = await o.enRed(red.carpeta)
     for (const [f, t] of Object.entries({ ...cred.archivos, ...o.archivos })) {
       mkdirSync(dirname(join(casa, f)), { recursive: true })
       writeFileSync(join(casa, f), t, { mode: 0o600 })

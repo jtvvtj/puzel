@@ -1,0 +1,332 @@
+# De dónde salen las reglas
+
+Generado el 2026-12-21 con `scripts/fuentes-reglas.py` a partir de los documentos de reglas (640 enlaces).
+Solo se citan y enlazan: cada fuente es de sus autores. Junto a cada una, para qué reglas sirvió.
+
+## Normas (34)
+
+Normas y estándares reconocidos (OWASP, NIST, ISO, W3C y otros) en los que se apoya cada regla.
+
+- [clig.dev](https://clig.dev/) · Programas de terminal. Sirvió para: TER-01 · --help y -h muestran ayuda y salen con 0; TER-02 · Cada subcomando tiene su ayuda; TER-03 · Sin argumentos (cuando los necesita), muestra una ayuda corta, no un error críptico; TER-04 · La ayuda trae ejemplos; TER-05 · Los ejemplos de la ayuda y del README funcionan; TER-06 · --version imprime la versión y sale con 0; y 32 más.
+- [Scorecard](https://github.com/ossf/scorecard) · Cualquier programa. Sirvió para: UNI-08 · Ningún paquete tiene fallas conocidas graves; UNI-10 · No depende de paquetes abandonados o retirados; UNI-11 · Los paquetes vienen de registros oficiales y con versión fija; UNI-12 · Hay un robot que propone actualizaciones; UNI-13 · Tiene licencia, en un archivo en la raíz, y es una licencia conocida; UNI-23 · Las pruebas pasan, encerradas; y 12 más.
+- [semver.org](https://semver.org/) · Bibliotecas, Cualquier programa. Sirvió para: BIB-01 · Está claro qué es público y qué es interno; BIB-10 · Usa versiones semánticas; BIB-11 · Ningún cambio incompatible en una versión menor o parche; BIB-12 · Antes de quitar algo, se avisa con una versión de «obsoleto».
+- [keepachangelog.com](https://keepachangelog.com/) · Bibliotecas, Cualquier programa. Sirvió para: Perfil «Bibliotecas»; Perfil «Cualquier programa».
+- [ASVS 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [bestpractices.dev/criteria/0](https://www.bestpractices.dev/en/criteria/0) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [cldr.unicode.org](https://cldr.unicode.org/) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [csrc.nist.gov · NIST](https://csrc.nist.gov/pubs/ir/8259/a/final) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs/checks.md](https://github.com/ossf/scorecard/blob/main/docs/checks.md) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [eur-lex.europa.eu · EUR-Lex](https://eur-lex.europa.eu/eli/dir/2009/24/oj) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [freedesktop.org](https://specifications.freedesktop.org/basedir-spec/latest/) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [genai.owasp.org · página](https://genai.owasp.org/top-10-for-agentic-applications-2026/) · Agentes de IA. Sirvió para: AG16 · Lo de afuera va como dato, nunca como instrucción.
+- [genai.owasp.org/llm-top-10](https://genai.owasp.org/llm-top-10/) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [github.com · repo](https://github.com/OWASP/IoT-Security-Verification-Standard-ISVS) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [github.com · twine](https://github.com/pypa/twine) · Bibliotecas. Sirvió para: BIB-27 · Los metadatos están completos y son válidos.
+- [github.com · V16](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md) · Cualquier programa. Sirvió para: UNI-05 · Las claves no aparecen en lo que el programa imprime.
+- [gnu.org · gnu.org](https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [iso.org · iso.org](https://www.iso.org/iso-4217-currency-codes.html) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [iso.org/standard/81230.html](https://www.iso.org/standard/81230.html) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector) · Agentes de IA. Sirvió para: AG21 · Las herramientas MCP quedan fijadas.
+- [no-color.org](https://no-color.org/) · Programas de terminal. Sirvió para: TER-15 · Respeta NO_COLOR.
+- [ntia.gov · NTIA](https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [nvlpubs.nist.gov · PDF](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [nvlpubs.nist.gov · PDF](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [nvlpubs.nist.gov · PDF](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [nvlpubs.nist.gov · PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [OpenSSF, Concise Guide for Evaluating OSS](https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [owasp.org/API-Security](https://owasp.org/API-Security/) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [owasp.org/www-community/attacks/CSV_Injection](https://owasp.org/www-community/attacks/CSV_Injection) · Web empresarial. Sirvió para: WEB-39 · Las exportaciones a planilla no ejecutan fórmulas.
+- [pip-audit](https://github.com/pypa/pip-audit) · Cualquier programa. Sirvió para: UNI-08 · Ningún paquete tiene fallas conocidas graves.
+- [pubs.opengroup.org](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [Security Best Practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [slsa.dev](https://slsa.dev/) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [spdx.org/licenses](https://spdx.org/licenses/) · Cualquier programa. Sirvió para: UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo.
+
+## Programas grandes comparados (220)
+
+Programas de código abierto grandes que se revisaron para ver cómo resuelven cada regla de verdad.
+
+- [mastodon/mastodon](https://github.com/mastodon/mastodon) · Apps web. Sirvió para: Recuperar la clave con un enlace que vence; Cortar todos los accesos de una cuenta cuando corresponde; Exigir segundo factor a quienes administran; Pedir la clave de nuevo en cambios delicados; Registrar quién hizo qué en la administración; Mostrar el texto de usuarios como texto, no como código; y 28 más.
+- [discourse/discourse](https://github.com/discourse/discourse) · Apps web. Sirvió para: Registrar quién hizo qué en la administración; Pasar los datos como parámetros en las consultas; Impedir que otro sitio actúe con tu sesión (CSRF); No dejar que el servidor visite direcciones internas (SSRF); Usar siempre conexión cifrada; Guardar todo o nada; y 16 más.
+- [axios/axios](https://github.com/axios/axios) · Bibliotecas, Cualquier programa. Sirvió para: BIB-01 · Está claro qué es público y qué es interno; BIB-06 · Trae tipos (TypeScript o Python); BIB-07 · Los tipos corresponden al módulo de verdad; BIB-13 · Las versiones mayores traen guía de migración; BIB-17 · Hay CHANGELOG y nombra cada versión publicada; BIB-27 · Los metadatos están completos y son válidos; y 12 más.
+- [saleor/saleor](https://github.com/saleor/saleor) · Apps web. Sirvió para: Frenar los intentos fallidos de entrada; Roles con permisos separados; Las claves secretas van fuera del código; Guardar en el pedido el precio de ese momento; Devolver el pago que no se puede convertir en pedido; Bloquear lo que se está modificando; y 10 más.
+- [frappe/erpnext](https://github.com/frappe/erpnext) · Cualquier programa, Web empresarial. Sirvió para: UNI-08 · Ningún paquete tiene fallas conocidas graves; UNI-16 · El código copiado de otros conserva su aviso; UNI-30 · Dice cómo reportar una falla de seguridad; UNI-33 · Los workflows piden solo los permisos que necesitan; UNI-37 · El análisis estático de seguridad no encuentra problemas graves; WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar; y 9 más.
+- [mattermost/mattermost](https://github.com/mattermost/mattermost) · Apps web. Sirvió para: Confirmar el correo antes de confiar en él; No revelar si un correo tiene cuenta; Decidir los permisos en el servidor; No creer en la identidad o el alcance que manda el navegador; No dejar que el servidor visite direcciones internas (SSRF); Cada ambiente con su configuración; y 9 más.
+- [psf/requests](https://github.com/psf/requests) · Bibliotecas, Cualquier programa. Sirvió para: BIB-08 · Los tipos pasan el revisor de tipos en modo estricto; BIB-15 · Declara la versión mínima del lenguaje y funciona en ella; BIB-17 · Hay CHANGELOG y nombra cada versión publicada; BIB-21 · Funciona en todos los entornos que promete; BIB-26 · El paquete trae solo lo necesario; BIB-27 · Los metadatos están completos y son válidos; y 7 más.
+- [frappe/frappe](https://github.com/frappe/frappe) · Web empresarial, Apps web. Sirvió para: WEB-01 · Se puede encender sola desde cero; WEB-02 · Hay una forma de crear el primer administrador sin pantalla; WEB-05 · Tiene una ruta de salud; WEB-07 · Cada rol solo hace lo que le toca; WEB-09 · Los campos protegidos no se ven ni se cambian sin permiso; WEB-15 · Los cambios en documentos importantes quedan registrados con quién, cuándo, antes y después; y 6 más.
+- [spree/spree](https://github.com/spree/spree) · Apps web. Sirvió para: Cerrar sesión también en el servidor; Cortar todos los accesos de una cuenta cuando corresponde; Cada persona ve y cambia solo lo suyo; Aceptar solo los campos esperados; Reintentar un cobro no cobra dos veces; Rechazar la misma llave con otros datos; y 6 más.
+- [calcom/cal.diy](https://github.com/calcom/cal.diy) · Apps web. Sirvió para: Lista fija de sitios que pueden usar la API; Poner la unicidad en la base, no solo en el código; Índices para lo que se busca seguido; Cambiar la API sin romper a quien ya la usa; No reservar dos veces la misma hora; La base también impide la reserva duplicada; y 5 más.
+- [medplum/medplum](https://github.com/medplum/medplum) · Apps web. Sirvió para: Devolver solo los campos necesarios; El servidor decide el nombre y la ruta del archivo; Guardar la hora de forma universal (UTC); Pedir los datos juntos, no uno por fila; Chequeo de salud que mire la base y la caché; Permisos por tipo de ficha y por campo; y 5 más.
+- [signalapp/Signal-Server](https://github.com/signalapp/Signal-Server) · Apps web. Sirvió para: Validar los datos en el servidor; El servidor decide el nombre y la ruta del archivo; Frenar a los bots en formularios públicos; Vigilar fallas conocidas en las dependencias; Guardar el dinero exacto, sin decimales flotantes; Guardar la hora de forma universal (UTC); y 5 más.
+- [inventree/InvenTree](https://github.com/inventree/InvenTree) · Cualquier programa, Web empresarial. Sirvió para: UNI-30 · Dice cómo reportar una falla de seguridad; UNI-44 · Su puntaje Scorecard es razonable; WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar; WEB-04 · Actualizar desde la versión anterior conserva los datos; WEB-30 · Cada movimiento de stock queda en un historial que cuadra con el saldo; WEB-37 · Importar una planilla con errores no deja datos a medias y dice qué fila falló; y 4 más.
+- [lodash/lodash](https://github.com/lodash/lodash) · Bibliotecas, Cualquier programa. Sirvió para: BIB-03 · Los ejemplos de la documentación se ejecutan y funcionan; BIB-20 · Se prueba el paquete construido, no solo la carpeta del código; BIB-21 · Funciona en todos los entornos que promete; BIB-25 · Trata toda entrada como no confiable (sin contaminación de prototipos ni inyección); BIB-35 · Lo publicado coincide con el código etiquetado; BIB-37 · Dice qué versiones mantiene y cómo reportar fallas; y 4 más.
+- [tokio-rs/tokio](https://github.com/tokio-rs/tokio) · Bibliotecas, Cualquier programa. Sirvió para: BIB-03 · Los ejemplos de la documentación se ejecutan y funcionan; BIB-05 · La documentación de referencia se genera sin errores; BIB-15 · Declara la versión mínima del lenguaje y funciona en ella; BIB-22 · Cada combinación de opciones (features) compila y pasa; BIB-24 · El código con memoria manual o concurrencia se prueba con herramientas especiales; BIB-37 · Dice qué versiones mantiene y cómo reportar fallas; y 4 más.
+- [dubinc/dub](https://github.com/dubinc/dub) · Apps web. Sirvió para: Pasar los datos como parámetros en las consultas; Un aviso repetido no actúa dos veces; Bloquear lo que se está modificando; Página 404 clara y mapa para buscadores; Aplicar los límites del plan en el servidor; Quitar lo pagado cuando termina la suscripción; y 3 más.
+- [getlago/lago-api](https://github.com/getlago/lago-api) · Apps web. Sirvió para: Responder rápido el aviso y trabajarlo en cola; Nunca devolver más de lo pagado; Manejar contracargos y disputas; Permitir solo los cambios de estado válidos; Lo lento se hace en segundo plano; Impuestos según país y tipo de producto; y 3 más.
+- [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) · Agentes de IA. Sirvió para: AG03 · La herramienta actúa como la persona que pidió, no como administradora; AG08 · La salida a internet de las herramientas está filtrada; AG17 · Después de leer algo no confiable, las acciones con efectos piden permiso; AG23 · El prompt de sistema no guarda secretos; AG24 · Memoria separada por persona y empresa; AG26 · Lo no confiable no se vuelve regla permanente; y 3 más.
+- [TryGhost/Ghost](https://github.com/TryGhost/Ghost) · Apps web. Sirvió para: Crear una sesión nueva al entrar; Limpiar el HTML que se permite; Frenar a los bots en formularios públicos; Tiempo máximo de espera; Marcar el error en el campo que falló; Historial de cada publicación; y 3 más.
+- [twentyhq/twenty](https://github.com/twentyhq/twenty) · Web empresarial, Apps web. Sirvió para: WEB-01 · Se puede encender sola desde cero; WEB-04 · Actualizar desde la versión anterior conserva los datos; WEB-05 · Tiene una ruta de salud; WEB-43 · El respaldo se restaura en una instalación nueva y todo cuadra; WEB-46 · La traducción al idioma elegido está completa en las pantallas principales; WEB-49 · La API está descrita (OpenAPI o similar); y 3 más.
+- [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) · Apps web. Sirvió para: Mostrar el texto de usuarios como texto, no como código; Calcular el precio y el total en el servidor; Que cada persona pueda borrar su cuenta; Liberar la reserva al vencer; El stock nunca queda negativo; Conservar el carrito al volver o iniciar sesión; y 3 más.
+- [apache/fineract](https://github.com/apache/fineract) · Apps web. Sirvió para: Permitir solo los cambios de estado válidos; Errores con el mismo formato siempre; Separar los datos de cada empresa; Lo que entra debe cuadrar con lo que sale; Corregir con un movimiento contrario, no editando; No tocar un período ya cerrado; y 2 más.
+- [medusajs/medusa](https://github.com/medusajs/medusa) · Apps web. Sirvió para: No revelar si un correo tiene cuenta; Cifrar los datos delicados guardados; Rechazar la misma llave con otros datos; Verificar la firma de los avisos de pago; Responder rápido el aviso y trabajarlo en cola; Devolver el pago que no se puede convertir en pedido; y 2 más.
+- [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep) · Programas de terminal. Sirvió para: TER-09 · Los códigos de salida están documentados; TER-11 · Si se corta la tubería, termina en silencio; TER-18 · -q/--quiet silencia lo no esencial; TER-27 · Funciona con nombres de archivo raros; TER-43 · Aguanta entradas raras sin caerse; TER-44 · Tiene pruebas que corren el programa de verdad; y 1 más.
+- [Expensify/App](https://github.com/Expensify/App) · Apps web. Sirvió para: Mostrar cuando carga, cuando está vacío y cuando falla; No perder lo que la persona ya escribió; Evitar el doble envío; Funcionar con teclado y lector de pantalla; Adaptarse al celular; Aguantar una mala conexión; y 1 más.
+- [juspay/hyperswitch](https://github.com/juspay/hyperswitch) · Apps web. Sirvió para: Nunca devolver más de lo pagado; Manejar contracargos y disputas; Límite de conexiones a la base; Medir lo importante del negocio; Revisar el fraude antes de cobrar; Lista de bloqueo para medios de pago; y 1 más.
+- [n8n-io/n8n](https://github.com/n8n-io/n8n) · Agentes de IA, Apps web. Sirvió para: Recuperar la clave con un enlace que vence; Exigir segundo factor a quienes administran; Documentar la API en un contrato; Pasar a una persona cuando la IA no puede; Controles contra instrucciones escondidas; Detectar datos personales en los textos; y 1 más.
+- [directus/directus](https://github.com/directus/directus) · Apps web. Sirvió para: Devolver solo los campos necesarios; Redirigir solo a destinos permitidos; Reintentar cuando dos operaciones chocan; Páginas con un máximo de resultados; No mostrar detalles internos en los errores; Tamaño máximo de lo que se recibe.
+- [getsentry/sentry](https://github.com/getsentry/sentry) · Apps web. Sirvió para: Cifrar los datos delicados guardados; Cambiar la base sin detener la app; Borrar sin romper el historial; Activar un cambio de a poco; Poder volver atrás rápido; Alerta cuando sube el gasto.
+- [nextcloud/server](https://github.com/nextcloud/server) · Apps web. Sirvió para: Enlaces compartidos que vencen; Espacio máximo por persona; Guardar versiones anteriores, con límite; Papelera con plazo; Bloquear un archivo mientras se escribe; Subir archivos grandes por partes.
+- [pretix/pretix](https://github.com/pretix/pretix) · Apps web. Sirvió para: Poder cambiar una clave sin cortar el servicio; Cancelar y devolver con reglas claras; Apartar la hora mientras la persona completa los datos; Bloquear los cupos al vender; Una entrada se usa una sola vez; Lista de espera cuando se agota.
+- [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) · Agentes de IA. Sirvió para: AG04 · Argumentos validados antes de ejecutar; AG10 · Lo irreversible espera a una persona; AG12 · La aprobación tiene dueño; AG29 · Tope de gasto por tarea; AG37 · Una llamada a herramienta mal formada no rompe nada; AG42 · Pruebas propias sin IA real.
+- [serde-rs/serde](https://github.com/serde-rs/serde) · Bibliotecas. Sirvió para: BIB-03 · Los ejemplos de la documentación se ejecutan y funcionan; BIB-05 · La documentación de referencia se genera sin errores; BIB-14 · Cambiar la versión mínima del lenguaje se trata como cambio importante; BIB-15 · Declara la versión mínima del lenguaje y funciona en ella; BIB-16 · Funciona con las versiones mínimas de sus dependencias; BIB-24 · El código con memoria manual o concurrencia se prueba con herramientas especiales.
+- [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) · Agentes de IA. Sirvió para: AG10 · Lo irreversible espera a una persona; AG30 · Tope de pasos para toda la cadena; AG31 · Plazo máximo por llamada y por tarea; AG35 · Los errores de herramientas vuelven al modelo, no botan la tarea; AG37 · Una llamada a herramienta mal formada no rompe nada.
+- [date-fns/date-fns](https://github.com/date-fns/date-fns) · Bibliotecas. Sirvió para: BIB-13 · Las versiones mayores traen guía de migración; BIB-19 · Las pruebas cubren la API pública; BIB-20 · Se prueba el paquete construido, no solo la carpeta del código; BIB-21 · Funciona en todos los entornos que promete; BIB-37 · Dice qué versiones mantiene y cómo reportar fallas.
+- [guardian/frontend](https://github.com/guardian/frontend) · Apps web. Sirvió para: Poder apagar una parte sin caer entera; Caché que se actualiza cuando cambia el dato; Imágenes en varios tamaños; Pedir consentimiento antes de medir o rastrear; Borrar de la caché solo lo que cambió.
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) · Agentes de IA. Sirvió para: AG10 · Lo irreversible espera a una persona; AG13 · La espera sobrevive a un reinicio; AG14 · Antes de actuar tras una espera, se vuelve a mirar; AG30 · Tope de pasos para toda la cadena; AG34 · Repetir un paso no duplica el efecto.
+- [mitsuhiko/insta](https://github.com/mitsuhiko/insta) · Programas de terminal. Sirvió para: TER-32 · Guarda su configuración y caché donde corresponde (XDG); TER-34 · No cambia archivos que no son suyos sin permiso; TER-41 · Dos copias a la vez no se pisan; TER-44 · Tiene pruebas que corren el programa de verdad; TER-45 · Se puede instalar como programa y desinstalar limpio.
+- [mozilla/fxa](https://github.com/mozilla/fxa) · Apps web. Sirvió para: Guardar las contraseñas con un hash lento, nunca en texto; Cerrar sesión también en el servidor; Redirigir solo a destinos permitidos; Verificar la firma de los avisos de pago; Soportar avisos que llegan desordenados.
+- [publint/publint](https://github.com/publint/publint) · Bibliotecas. Sirvió para: BIB-01 · Está claro qué es público y qué es interno; BIB-06 · Trae tipos (TypeScript o Python); BIB-20 · Se prueba el paquete construido, no solo la carpeta del código; BIB-27 · Los metadatos están completos y son válidos; BIB-28 · Los exports, main y bin apuntan a archivos que existen.
+- [ankitects/anki](https://github.com/ankitects/anki) · Apps web. Sirvió para: Repasar cada cosa justo antes de olvidarla; Registrar la respuesta completa o nada; Poder deshacer una respuesta; Comprobar que el avance sea igual en todos los equipos.
+- [documenso/documenso](https://github.com/documenso/documenso) · Apps web. Sirvió para: Roles con permisos separados; Cabeceras de seguridad del navegador; Aplicar los límites del plan en el servidor; Guardar las llaves de API con hash.
+- [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) · Web empresarial. Sirvió para: WEB-02 · Hay una forma de crear el primer administrador sin pantalla; WEB-10 · Los datos de una empresa no aparecen en otra; WEB-16 · El historial no se puede editar ni borrar por usuarios normales; WEB-42 · Hay un comando documentado para respaldar.
+- [immich-app/immich](https://github.com/immich-app/immich) · Apps web. Sirvió para: Imágenes en varios tamaños; Respaldos automáticos; Poder restaurar el respaldo; Reconocer un archivo ya subido.
+- [killbill/killbill](https://github.com/killbill/killbill) · Apps web. Sirvió para: Un aviso repetido no actúa dos veces; Revisar pagos que quedaron a medias; Avisar y actuar cuando falla el cobro mensual; Cobrar la parte proporcional al cambiar de plan.
+- [kubernetes/kubectl](https://github.com/kubernetes/kubectl) · Programas de terminal. Sirvió para: TER-02 · Cada subcomando tiene su ayuda; TER-17 · Ofrece salida para máquinas; TER-29 · Las acciones peligrosas piden confirmación y se pueden confirmar por opción; TER-30 · Hay modo ensayo para cambios grandes.
+- [moodle/moodle](https://github.com/moodle/moodle) · Apps web. Sirvió para: No cambiar la fecha de algo ya completado; Cerrar la prueba al acabarse el tiempo, en el servidor; Historial de cambios de notas; Pedir permiso de un adulto para menores.
+- [openai/openai-agents-python](https://github.com/openai/openai-agents-python) · Agentes de IA. Sirvió para: AG01 · Solo herramientas declaradas; AG03 · La herramienta actúa como la persona que pidió, no como administradora; AG06 · El modelo nunca ve las claves; AG27 · Trazas y registros sin datos peligrosos.
+- [openedx/edx-platform](https://github.com/openedx/edx-platform) · Apps web. Sirvió para: Chequeo de salud que mire la base y la caché; Historial de cambios de notas; Poder anular un certificado; Pedir permiso de un adulto para menores.
+- [signalapp/Signal-Android](https://github.com/signalapp/Signal-Android) · Apps web. Sirvió para: Registros sin claves ni datos personales; Mensajes que vencen se borran de verdad; Guardar los secretos en el almacén seguro del teléfono; Poder ocultar la pantalla en capturas.
+- [wikimedia/mediawiki](https://github.com/wikimedia/mediawiki) · Apps web. Sirvió para: Mirar el contenido real de los archivos, no su nombre; Un peso máximo para la página; Historial de cada publicación; Que las direcciones antiguas sigan funcionando.
+- [bluesky-social/social-app](https://github.com/bluesky-social/social-app) · Apps web. Sirvió para: Mostrar cuando carga, cuando está vacío y cuando falla; Contraste suficiente; Mostrar los mensajes pendientes o fallidos.
+- [cli/cli](https://github.com/cli/cli) · Programas de terminal, Cualquier programa. Sirvió para: UNI-08 · Ningún paquete tiene fallas conocidas graves; UNI-12 · Hay un robot que propone actualizaciones; UNI-37 · El análisis estático de seguridad no encuentra problemas graves.
+- [dotnet/eShop](https://github.com/dotnet/eShop) · Apps web. Sirvió para: Guardar en el pedido el precio de ese momento; Guardar todo o nada; Guardar el aviso junto con el cambio.
+- [element-hq/synapse](https://github.com/element-hq/synapse) · Apps web. Sirvió para: Medir el rendimiento con una prueba repetible; Borrar lo viejo según un plazo; Permitir ocultar el "visto".
+- [EmbarkStudios/cargo-deny](https://github.com/EmbarkStudios/cargo-deny) · Cualquier programa. Sirvió para: UNI-08 · Ningún paquete tiene fallas conocidas graves; UNI-11 · Los paquetes vienen de registros oficiales y con versión fija; UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo.
+- [espocrm/espocrm](https://github.com/espocrm/espocrm) · Web empresarial. Sirvió para: WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar; WEB-07 · Cada rol solo hace lo que le toca; WEB-08 · No se puede ver ni cambiar un registro ajeno cambiando el número en la dirección.
+- [formbricks/formbricks](https://github.com/formbricks/formbricks) · Apps web. Sirvió para: Validar los datos en el servidor; Marcar el error en el campo que falló; Invitaciones que vencen.
+- [google/osv-scanner](https://github.com/google/osv-scanner) · Cualquier programa. Sirvió para: UNI-08 · Ningún paquete tiene fallas conocidas graves; UNI-09 · Para cada falla se dice a qué versión subir; UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo.
+- [keycloak/keycloak](https://github.com/keycloak/keycloak) · Apps web. Sirvió para: Frenar los intentos fallidos de entrada; Cabeceras de seguridad del navegador; Poder cambiar una clave sin cortar el servicio.
+- [magento/magento2](https://github.com/magento/magento2) · Apps web. Sirvió para: Mostrar el costo total antes de pagar; Limitar cuándo se puede cambiar un pedido; Cancelar y devolver con reglas claras.
+- [microsoft/playwright](https://github.com/microsoft/playwright) · Web empresarial. Sirvió para: WEB-12 · La API respeta exactamente los mismos permisos que las pantallas; WEB-46 · La traducción al idioma elegido está completa en las pantallas principales; WEB-47 · Números y fechas se muestran con el formato del país.
+- [pallets/flask](https://github.com/pallets/flask) · Bibliotecas. Sirvió para: BIB-26 · El paquete trae solo lo necesario; BIB-33 · Construir dos veces da el mismo paquete; BIB-34 · Se publica desde CI, con procedencia.
+- [stripe/stripe-node](https://github.com/stripe/stripe-node) · Apps web. Sirvió para: Cambiar la API sin romper a quien ya la usa; Reintentar cada vez más lento y con azar; Reintentar solo lo que es seguro repetir.
+- [zizmorcore/zizmor](https://github.com/zizmorcore/zizmor) · Cualquier programa. Sirvió para: UNI-32 · Los workflows no tienen patrones peligrosos; UNI-33 · Los workflows piden solo los permisos que necesitan; UNI-34 · Acciones e imágenes fijadas por hash.
+- [alextselegidis/easyappointments](https://github.com/alextselegidis/easyappointments) · Apps web. Sirvió para: Calcular la disponibilidad con descansos; Mostrar cada hora en la zona de la persona.
+- [android/nowinandroid](https://github.com/android/nowinandroid) · Apps web. Sirvió para: Aguantar una mala conexión; Una sola sincronización a la vez.
+- [Automattic/wp-calypso](https://github.com/Automattic/wp-calypso) · Apps web. Sirvió para: Cargar las partes pesadas solo al usarlas; Moneda, fecha e idioma según la persona.
+- [bluesky-social/atproto](https://github.com/bluesky-social/atproto) · Apps web. Sirvió para: Aceptar solo los campos esperados; Cola de revisión para moderar.
+- [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) · Apps web. Sirvió para: Cada persona ve y cambia solo lo suyo; Pasar a una persona cuando la IA no puede.
+- [deepset-ai/haystack](https://github.com/deepset-ai/haystack) · Agentes de IA. Sirvió para: AG30 · Tope de pasos para toda la cadena; AG45 · Respuestas con fuentes reales.
+- [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) · Cualquier programa. Sirvió para: UNI-01 · No hay claves escritas en el código; UNI-02 · Tampoco hay claves en el historial.
+- [hadolint/hadolint](https://github.com/hadolint/hadolint) · Cualquier programa. Sirvió para: UNI-34 · Acciones e imágenes fijadas por hash; UNI-36 · El Dockerfile sigue buenas prácticas.
+- [langfuse/langfuse](https://github.com/langfuse/langfuse) · Agentes de IA. Sirvió para: AG27 · Trazas y registros sin datos peligrosos; AG47 · Prompts, herramientas y modelo viven en el repo.
+- [licensee/licensee](https://github.com/licensee/licensee) · Cualquier programa. Sirvió para: UNI-13 · Tiene licencia, en un archivo en la raíz, y es una licencia conocida; UNI-14 · La licencia del manifiesto coincide con el archivo.
+- [lichess-org/lila](https://github.com/lichess-org/lila) · Apps web. Sirvió para: Guardar las contraseñas con un hash lento, nunca en texto; Limitar el puntaje que se puede enviar.
+- [metabase/metabase](https://github.com/metabase/metabase) · Web empresarial. Sirvió para: WEB-04 · Actualizar desde la versión anterior conserva los datos; WEB-49 · La API está descrita (OpenAPI o similar).
+- [mkdocstrings/griffe](https://github.com/mkdocstrings/griffe) · Bibliotecas. Sirvió para: BIB-02 · Cada función, clase o tipo público tiene documentación; BIB-11 · Ningún cambio incompatible en una versión menor o parche.
+- [obi1kenobi/cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks) · Bibliotecas. Sirvió para: BIB-01 · Está claro qué es público y qué es interno; BIB-11 · Ningún cambio incompatible en una versión menor o parche.
+- [open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai) · Agentes de IA. Sirvió para: AG41 · Trazas en formato estándar; AG39 · Cada paso queda anotado y se puede reconstruir.
+- [openfoodfoundation/openfoodnetwork](https://github.com/openfoodfoundation/openfoodnetwork) · Apps web. Sirvió para: El stock nunca queda negativo; Limitar cuándo se puede cambiar un pedido.
+- [snyk/agent-scan](https://github.com/snyk/agent-scan) · Agentes de IA. Sirvió para: AG21 · Las herramientas MCP quedan fijadas; AG22 · Sin instrucciones escondidas en las herramientas propias.
+- [UKGovernmentBEIS/inspect_ai](https://github.com/UKGovernmentBEIS/inspect_ai) · Agentes de IA. Sirvió para: AG21 · Las herramientas MCP quedan fijadas; AG43 · Casos de evaluación versionados.
+- [aboutcode-org/scancode-toolkit](https://github.com/aboutcode-org/scancode-toolkit) · Cualquier programa. Sirvió para: UNI-16 · El código copiado de otros conserva su aviso.
+- [ag2ai/ag2](https://github.com/ag2ai/ag2) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [akaunting/akaunting](https://github.com/akaunting/akaunting) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [alphagov/notifications-api](https://github.com/alphagov/notifications-api) · Apps web. Sirvió para: Tope de gasto en SMS, correo o IA.
+- [anchore/grype](https://github.com/anchore/grype) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [anchore/syft](https://github.com/anchore/syft) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [angr/angr](https://github.com/angr/angr) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [Anuken/Mindustry](https://github.com/Anuken/Mindustry) · Juegos. Sirvió para: Perfil «Juegos».
+- [arduino/arduino-cli](https://github.com/arduino/arduino-cli) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [arduino/reference-en](https://github.com/arduino/reference-en) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [ArduPilot/ardupilot](https://github.com/ArduPilot/ardupilot) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [arendst/Tasmota](https://github.com/arendst/Tasmota) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [arethetypeswrong/arethetypeswrong.github.io](https://github.com/arethetypeswrong/arethetypeswrong.github.io) · Bibliotecas. Sirvió para: BIB-07 · Los tipos corresponden al módulo de verdad.
+- [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) · Agentes de IA. Sirvió para: AG27 · Trazas y registros sin datos peligrosos.
+- [artsy/eigen](https://github.com/artsy/eigen) · Apps web. Sirvió para: Enlaces que abren la pantalla correcta.
+- [assert-rs/assert_cmd](https://github.com/assert-rs/assert_cmd) · Programas de terminal. Sirvió para: TER-44 · Tiene pruebas que corren el programa de verdad.
+- [aws-powertools/powertools-lambda-typescript](https://github.com/aws-powertools/powertools-lambda-typescript) · Apps web. Sirvió para: Reintentar un cobro no cobra dos veces.
+- [axllent/mailpit](https://github.com/axllent/mailpit) · Web empresarial. Sirvió para: WEB-48 · Los textos con acentos y ñ sobreviven a todo el viaje.
+- [bagisto/bagisto](https://github.com/bagisto/bagisto) · Apps web. Sirvió para: Detectar problemas y decir cómo arreglarlos.
+- [bats-core/bats-core](https://github.com/bats-core/bats-core) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [betaflight/betaflight](https://github.com/betaflight/betaflight) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [bevyengine/bevy](https://github.com/bevyengine/bevy) · Juegos. Sirvió para: Perfil «Juegos».
+- [bitwes/Gut](https://github.com/bitwes/Gut) · Juegos. Sirvió para: Perfil «Juegos».
+- [boxed/mutmut](https://github.com/boxed/mutmut) · Cualquier programa. Sirvió para: UNI-25 · Las pruebas detectan errores de verdad.
+- [buserror/simavr](https://github.com/buserror/simavr) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [capstone-engine/capstone](https://github.com/capstone-engine/capstone) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [changesets/changesets](https://github.com/changesets/changesets) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [CleverRaven/Cataclysm-DDA](https://github.com/CleverRaven/Cataclysm-DDA) · Juegos. Sirvió para: Perfil «Juegos».
+- [colinhacks/zod](https://github.com/colinhacks/zod) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [conductor-oss/conductor](https://github.com/conductor-oss/conductor) · Apps web. Sirvió para: Hacer algo cuando se agotan los reintentos.
+- [confident-ai/deepeval](https://github.com/confident-ai/deepeval) · Agentes de IA. Sirvió para: AG43 · Casos de evaluación versionados.
+- [cppcheck-opensource/cppcheck](https://github.com/cppcheck-opensource/cppcheck) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [cuckoosandbox/cuckoo](https://github.com/cuckoosandbox/cuckoo) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [duolingo/halflife-regression](https://github.com/duolingo/halflife-regression) · Apps web. Sirvió para: Repasar cada cosa justo antes de olvidarla.
+- [electronicarts/IRIS](https://github.com/electronicarts/IRIS) · Juegos. Sirvió para: Perfil «Juegos».
+- [endless-sky/endless-sky](https://github.com/endless-sky/endless-sky) · Juegos. Sirvió para: Perfil «Juegos».
+- [erocarrera/pefile](https://github.com/erocarrera/pefile) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [esphome/esphome](https://github.com/esphome/esphome) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [espressif/esp-idf](https://github.com/espressif/esp-idf) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [FlowiseAI/Flowise](https://github.com/FlowiseAI/Flowise) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [frida/frida](https://github.com/frida/frida) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [godot-gdunit-labs/gdUnit4](https://github.com/godot-gdunit-labs/gdUnit4) · Juegos. Sirvió para: Perfil «Juegos».
+- [godotengine/godot](https://github.com/godotengine/godot) · Juegos. Sirvió para: Perfil «Juegos».
+- [godotengine/godot-demo-projects](https://github.com/godotengine/godot-demo-projects) · Juegos. Sirvió para: Perfil «Juegos».
+- [golang/go](https://github.com/golang/go) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [googleapis/release-please](https://github.com/googleapis/release-please) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [hcoles/pitest](https://github.com/hcoles/pitest) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [horsicq/Detect-It-Easy](https://github.com/horsicq/Detect-It-Easy) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [httpie/cli](https://github.com/httpie/cli) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [huggingface/smolagents](https://github.com/huggingface/smolagents) · Agentes de IA. Sirvió para: AG09 · El código que escribe el agente corre encerrado.
+- [infection/infection](https://github.com/infection/infection) · Cualquier programa. Sirvió para: UNI-25 · Las pruebas detectan errores de verdad.
+- [invoiceninja/invoiceninja](https://github.com/invoiceninja/invoiceninja) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [jdx/mise](https://github.com/jdx/mise) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [jqlang/jq](https://github.com/jqlang/jq) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [junegunn/fzf](https://github.com/junegunn/fzf) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [kevoreilly/CAPEv2](https://github.com/kevoreilly/CAPEv2) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [Khan/perseus](https://github.com/Khan/perseus) · Apps web. Sirvió para: No mandar las respuestas correctas al navegador.
+- [Klipper3d/klipper](https://github.com/Klipper3d/klipper) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [koalaman/shellcheck](https://github.com/koalaman/shellcheck) · Programas de terminal. Sirvió para: TER-46 · Los scripts de shell del proyecto pasan ShellCheck.
+- [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [langgenius/dify](https://github.com/langgenius/dify) · Agentes de IA. Sirvió para: AG09 · El código que escribe el agente corre encerrado.
+- [langgenius/dify-sandbox](https://github.com/langgenius/dify-sandbox) · Agentes de IA. Sirvió para: AG09 · El código que escribe el agente corre encerrado.
+- [letta-ai/letta](https://github.com/letta-ai/letta) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [lief-project/LIEF](https://github.com/lief-project/LIEF) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [love2d/love](https://github.com/love2d/love) · Juegos. Sirvió para: Perfil «Juegos».
+- [luanti-org/luanti](https://github.com/luanti-org/luanti) · Juegos. Sirvió para: Perfil «Juegos».
+- [lycheeverse/lychee](https://github.com/lycheeverse/lychee) · Cualquier programa. Sirvió para: UNI-29 · Los enlaces de la documentación no están rotos.
+- [mandiant/capa](https://github.com/mandiant/capa) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [mandiant/capa-rules](https://github.com/mandiant/capa-rules) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [mandiant/flare-floss](https://github.com/mandiant/flare-floss) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [MarlinFirmware/Marlin](https://github.com/MarlinFirmware/Marlin) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [meshtastic/firmware](https://github.com/meshtastic/firmware) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [micropython/micropython](https://github.com/micropython/micropython) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [microsoft/agent-framework](https://github.com/microsoft/agent-framework) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [microsoft/autogen](https://github.com/microsoft/autogen) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [microsoft/node-pty](https://github.com/microsoft/node-pty) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [microsoft/PyRIT](https://github.com/microsoft/PyRIT) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [microsoft/rushstack](https://github.com/microsoft/rushstack) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [Neo23x0/signature-base](https://github.com/Neo23x0/signature-base) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [nodejs/node](https://github.com/nodejs/node) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [NVIDIA/garak](https://github.com/NVIDIA/garak) · Agentes de IA. Sirvió para: AG44 · Pruebas de ataque guardadas en el repo.
+- [oasdiff/oasdiff](https://github.com/oasdiff/oasdiff) · Bibliotecas, Web empresarial. Sirvió para: WEB-51 · Los cambios de la API no rompen a quien ya se integró.
+- [odoo/odoo](https://github.com/odoo/odoo) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [openai/evals](https://github.com/openai/evals) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) · Agentes de IA. Sirvió para: AG42 · Pruebas propias sin IA real.
+- [OpenRA/OpenRA](https://github.com/OpenRA/OpenRA) · Juegos. Sirvió para: Perfil «Juegos».
+- [OpenTTD/OpenTTD](https://github.com/OpenTTD/OpenTTD) · Juegos. Sirvió para: Perfil «Juegos».
+- [Orama-Interactive/Pixelorama](https://github.com/Orama-Interactive/Pixelorama) · Juegos. Sirvió para: Perfil «Juegos».
+- [orhun/git-cliff](https://github.com/orhun/git-cliff) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [phaserjs/phaser](https://github.com/phaserjs/phaser) · Juegos. Sirvió para: Perfil «Juegos».
+- [platformio/platformio-core](https://github.com/platformio/platformio-core) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [ppy/osu](https://github.com/ppy/osu) · Juegos. Sirvió para: Perfil «Juegos».
+- [PX4/PX4-Autopilot](https://github.com/PX4/PX4-Autopilot) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [pygame-community/pygame-ce](https://github.com/pygame-community/pygame-ce) · Juegos. Sirvió para: Perfil «Juegos».
+- [pygame/pygame](https://github.com/pygame/pygame) · Juegos. Sirvió para: Perfil «Juegos».
+- [qemu/qemu](https://github.com/qemu/qemu) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [qmk/qmk_firmware](https://github.com/qmk/qmk_firmware) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [radareorg/radare2](https://github.com/radareorg/radare2) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [raspberrypi/pico-sdk](https://github.com/raspberrypi/pico-sdk) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [raysan5/raylib](https://github.com/raysan5/raylib) · Juegos. Sirvió para: Perfil «Juegos».
+- [ReFirmLabs/binwalk](https://github.com/ReFirmLabs/binwalk) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [renode/renode](https://github.com/renode/renode) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [rhysd/actionlint](https://github.com/rhysd/actionlint) · Cualquier programa. Sirvió para: UNI-32 · Los workflows no tienen patrones peligrosos.
+- [rizinorg/cutter](https://github.com/rizinorg/cutter) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [rizinorg/rizin](https://github.com/rizinorg/rizin) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [RocketChat/Rocket.Chat](https://github.com/RocketChat/Rocket.Chat) · Apps web. Sirvió para: Quitar la ubicación y los datos ocultos de las fotos.
+- [rogpeppe/go-internal](https://github.com/rogpeppe/go-internal) · Programas de terminal. Sirvió para: TER-44 · Tiene pruebas que corren el programa de verdad.
+- [schemathesis/schemathesis](https://github.com/schemathesis/schemathesis) · Web empresarial. Sirvió para: WEB-50 · La API no se cae con datos raros.
+- [Scony/godot-gdscript-toolkit](https://github.com/Scony/godot-gdscript-toolkit) · Juegos. Sirvió para: Perfil «Juegos».
+- [semgrep/semgrep](https://github.com/semgrep/semgrep) · Cualquier programa. Sirvió para: UNI-37 · El análisis estático de seguridad no encuentra problemas graves.
+- [sharkdp/bat](https://github.com/sharkdp/bat) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [sharkdp/fd](https://github.com/sharkdp/fd) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [sharkdp/hyperfine](https://github.com/sharkdp/hyperfine) · Programas de terminal. Sirvió para: TER-37 · Responde rápido.
+- [Shopify/job-iteration](https://github.com/Shopify/job-iteration) · Apps web. Sirvió para: Poder interrumpir y retomar una tarea larga.
+- [Shopify/semian](https://github.com/Shopify/semian) · Apps web. Sirvió para: Dejar de llamar a un servicio caído.
+- [siom79/japicmp](https://github.com/siom79/japicmp) · Bibliotecas. Sirvió para: BIB-11 · Ningún cambio incompatible en una versión menor o parche.
+- [sourcefrog/cargo-mutants](https://github.com/sourcefrog/cargo-mutants) · Cualquier programa. Sirvió para: UNI-25 · Las pruebas detectan errores de verdad.
+- [stripe/smokescreen](https://github.com/stripe/smokescreen) · Agentes de IA. Sirvió para: AG08 · La salida a internet de las herramientas está filtrada.
+- [stripe/stripe-mock](https://github.com/stripe/stripe-mock) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [stryker-mutator/stryker-js](https://github.com/stryker-mutator/stryker-js) · Cualquier programa. Sirvió para: UNI-25 · Las pruebas detectan errores de verdad.
+- [SuiteCRM/SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [supertuxkart/stk-code](https://github.com/supertuxkart/stk-code) · Juegos. Sirvió para: Perfil «Juegos».
+- [taiki-e/cargo-hack](https://github.com/taiki-e/cargo-hack) · Bibliotecas. Sirvió para: BIB-22 · Cada combinación de opciones (features) compila y pasa.
+- [ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) · Agentes de IA, Cualquier programa. Sirvió para: AG06 · El modelo nunca ve las claves.
+- [unicorn-engine/unicorn](https://github.com/unicorn-engine/unicorn) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [VirusTotal/yara](https://github.com/VirusTotal/yara) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [VirusTotal/yara-x](https://github.com/VirusTotal/yara-x) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [wiremock/wiremock](https://github.com/wiremock/wiremock) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [wled/WLED](https://github.com/wled/WLED) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) · Web empresarial. Sirvió para: WEB-55 · Pasa una revisión pasiva de seguridad sin hallazgos altos.
+- [zephyrproject-rtos/zephyr](https://github.com/zephyrproject-rtos/zephyr) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk) · Electrónica. Sirvió para: Perfil «Electrónica».
+
+## Guías (59)
+
+Documentación, guías y artículos que explican el porqué o el cómo de una regla.
+
+- [promptfoo.dev · lista](https://www.promptfoo.dev/docs/red-team/plugins/) · Agentes de IA. Sirvió para: AG01 · Solo herramientas declaradas; AG02 · Las herramientas que leen se separan de las que escriben; AG04 · Argumentos validados antes de ejecutar; AG18 · Nunca las tres juntas sin un muro; AG20 · Destinos de salida en lista permitida; AG25 · La memoria se puede ver y borrar.
+- [API Extractor](https://api-extractor.com/) · Bibliotecas. Sirvió para: BIB-02 · Cada función, clase o tipo público tiene documentación; BIB-11 · Ningún cambio incompatible en una versión menor o parche.
+- [docs de interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) · Agentes de IA. Sirvió para: AG14 · Antes de actuar tras una espera, se vuelve a mirar; AG34 · Repetir un paso no duplica el efecto.
+- [12factor, III y IV](https://12factor.net/backing-services) · Cualquier programa. Sirvió para: UNI-04 · Arranca solo con valores de mentira.
+- [12factor, III. Config](https://12factor.net/config) · Cualquier programa. Sirvió para: UNI-03 · El archivo de claves real no está en el repo, y hay uno de ejemplo.
+- [anthropic.com · enlace](https://www.anthropic.com/engineering/building-effective-agents) · Agentes de IA. Sirvió para: AG19 · La respuesta no saca datos por enlaces o imágenes.
+- [art. 226](https://www.legislation.gov.uk/eudr/2006/112/article/226) · Web empresarial. Sirvió para: WEB-21 · Las facturas se numeran en orden, sin saltos y sin repetidos, aunque se emitan muchas a la vez.
+- [artificialintelligenceact.eu](https://artificialintelligenceact.eu/article/50/) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [artículo](https://www.sans.org/blog/designing-a-malware-analysis-lab-with-remnux) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [charlesreid1](https://www.charlesreid1.com/wiki/12_Factor_CLI_Apps) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [cppcheck.sourceforge.io · página](https://cppcheck.sourceforge.io/misra.php) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [deepeval.com · docs](https://deepeval.com/docs/metrics-tool-correctness) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [doc.rust-lang.org](https://doc.rust-lang.org/cargo/reference/semver.html) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [docs de red](https://capev2.readthedocs.io/en/latest/installation/guest/network.html) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [docs Safeboot](https://tasmota.github.io/docs/Safeboot/) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.espressif.com · docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/qemu.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.espressif.com · GPIO](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.espressif.com · OTA](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.espressif.com · WDT](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.kicad.org · docs](https://docs.kicad.org/9.0/en/cli/cli.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.n8n.io · docs](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [docs.npmjs.com · npm](https://docs.npmjs.com/generating-provenance-statements) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [docs.pypi.org · PyPI](https://docs.pypi.org/trusted-publishers/) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [docs.wokwi.com · docs](https://docs.wokwi.com/wokwi-ci/getting-started) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.zephyrproject.org · docs](https://docs.zephyrproject.org/latest/boards/native/native_sim/doc/index.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [docs.zephyrproject.org · pautas](https://docs.zephyrproject.org/latest/contribute/coding_guidelines/index.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [esphome.io · docs](https://esphome.io/components/safe_mode/) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [esphome.io · docs](https://esphome.io/components/wifi/) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [go.dev/blog/module-compatibility](https://go.dev/blog/module-compatibility) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [go.dev/doc/modules/version-numbers](https://go.dev/doc/modules/version-numbers) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [google.github.io · docs](https://google.github.io/osv-scanner/output/) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [gorelease / apidiff](https://pkg.go.dev/golang.org/x/exp/cmd/gorelease) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [gut.readthedocs.io · docs](https://gut.readthedocs.io/en/latest/Command-Line.html) · Juegos. Sirvió para: Perfil «Juegos».
+- [intr_alloc](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/intr_alloc.html) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [invariantlabs.ai](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107) · Juegos. Sirvió para: Perfil «Juegos».
+- [learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118) · Juegos. Sirvió para: Perfil «Juegos».
+- [lista completa](https://gameaccessibilityguidelines.com/full-list/) · Juegos. Sirvió para: Perfil «Juegos».
+- [línea de comandos](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) · Juegos. Sirvió para: Perfil «Juegos».
+- [malo](http://malo/?"&A1) · Web empresarial. Sirvió para: WEB-39 · Las exportaciones a planilla no ejecutan fórmulas.
+- [medium.com/@jdxcode](https://medium.com/@jdxcode/12-factor-cli-apps-dd3c227a0e46) · Programas de terminal. Sirvió para: Perfil «Programas de terminal».
+- [metabase.com · docs](https://www.metabase.com/docs/latest/permissions/introduction) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [mkdocstrings.github.io · guía](https://mkdocstrings.github.io/griffe/guide/users/checking/) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [odoo.com · docs](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) · Web empresarial. Sirvió para: Perfil «Web empresarial».
+- [orrick.com · Orrick](https://www.orrick.com/zh-CN/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [osv.dev · osv.dev](https://osv.dev/) · Cualquier programa. Sirvió para: Perfil «Cualquier programa».
+- [otro-sitio](https://otro-sitio) · Apps web. Sirvió para: Redirigir solo a destinos permitidos.
+- [packaging.python.org](https://packaging.python.org/en/latest/specifications/version-specifiers/) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [promptfoo.dev · docs](https://www.promptfoo.dev/docs/providers/echo/) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [reproducible-builds.org](https://reproducible-builds.org/) · Bibliotecas, Cualquier programa. Sirvió para: UNI-21 · Si se construye dos veces, sale lo mismo.
+- [Revista Chilena de Derecho y Tecnología](https://actascoloquiogiannini.uchile.cl/index.php/RCHDT/article/download/67546/74234/270182) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [rust-lang.github.io/api-guidelines](https://rust-lang.github.io/api-guidelines/) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».
+- [su documentación](https://docs.piolabs.com/unit-testing) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [texto oficial](https://www.bcn.cl/leychile/navegar?idLey=21459) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [texto V2.1.1](https://www.etsi.org/deliver/etsi_en/303600_303699/303645/02.00.00_20/en_303645v020000a.pdf) · Electrónica. Sirvió para: Perfil «Electrónica».
+- [typing.python.org](https://typing.python.org/en/latest/spec/distributing.html) · Bibliotecas. Sirvió para: Perfil «Bibliotecas».
+- [virustotal.github.io · CLI](https://virustotal.github.io/yara-x/docs/cli/commands/) · Ingeniería inversa. Sirvió para: Perfil «Ingeniería inversa».
+- [«Design Patterns for Securing LLM Agents against Prompt Injections»](https://arxiv.org/abs/2506.08837) · Agentes de IA. Sirvió para: Perfil «Agentes de IA».

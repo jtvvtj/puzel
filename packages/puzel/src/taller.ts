@@ -37,7 +37,8 @@ import { mapaDe, queFalta, revisarApp } from './pantallas'
 import { buscar as buscarArchivos, escribir, huellaDe, leer as leerArchivo, listar, portada } from './archivos'
 import { abiertaDe, abiertas, anotar, quitar } from './abiertas'
 import { Vigia } from './vigia'
-import { cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
+import { correr as correrGit, GitError } from './git'
+import { asegurarRepo, borrarVersiones, cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
 export const QUE_HACER: Record<Exclude<Tipo, 'otra'>, { titulo: string; ejemplo: string; frase: string }> = {
@@ -417,7 +418,7 @@ export class Taller {
   private pz?: Puzel
   falta(id: string) {
     const p = this.leer(id)
-    return { pasos: queFalta(this.dir(id), { hecha: p.hecha, fase: p.fase, reglas: p.reglas, detalles: p.detalles, inv: leerInventario(this.aparte(id)), copia: leerCopia(this.raiz, id)?.url ?? null, pagina: p.tipo === 'pagina' }), detalles: p.detalles }
+    return { pasos: queFalta(this.dir(id), { hecha: p.hecha, fase: p.fase, reglas: p.reglas, detalles: p.detalles, inv: leerInventario(this.aparte(id)), copia: leerCopia(this.raiz, id)?.url ?? this.remoto(id), pagina: p.tipo === 'pagina' }), detalles: p.detalles }
   }
   revision(id: string) {
     this.pz ??= new Puzel()
@@ -450,6 +451,15 @@ export class Taller {
     const grupos = new Map<string, { n: number; regla: string; estado: string; detalle: string; ejemplo?: { repo: string; url: string } }[]>()
     for (const r of reglas()) if (est[r.n]) grupos.set(r.grupo, [...(grupos.get(r.grupo) ?? []), { n: r.n, regla: r.regla, estado: est[r.n]!.estado, detalle: limpio(est[r.n]!.detalle, 300), ...(r.ejemplos[0] ? { ejemplo: r.ejemplos[0] } : {}) }])
     return { reglas: p.reglas, grupos: [...grupos].map(([grupo, lista]) => ({ grupo, lista })) }
+  }
+  /** Si la carpeta ya tiene su repositorio en internet (origin), cuenta como copia guardada. */
+  private remoto(id: string): string | null {
+    try {
+      const r = correrGit(this.dir(id), ['remote', 'get-url', 'origin'], { aunqueFalle: true })
+      return r.ok && /^(https:\/\/|git@)/.test(r.out.trim()) ? r.out.trim() : null
+    } catch {
+      return null
+    }
   }
   copiaDe = (id: string) => ({ copia: (this.leer(id), leerCopia(this.raiz, id)), cuentas: cuentas(), nombre: slug(this.leer(id).nombre) })
   /** Solo con el sí de la persona, en la cuenta que eligió. */
@@ -1239,6 +1249,59 @@ export class Taller {
     if (this.vigia.marcar(id, quien, x.trabajando === true)) this.puntoDeRegreso(id, `Punto de regreso: antes de que trabaje ${quien}`)
     return { otras: this.vigia.ocupada(id, quien) }
   }
+  /** «Control de código»: el Git de verdad de la app, como en VS Code (cambios.ts). */
+  async git(id: string, que: string, x: Record<string, unknown>) {
+    const C = await import('./cambios')
+    const d = this.dir(id)
+    try {
+      const lee: Record<string, () => unknown> = {
+        cambios: () => (asegurarRepo(this.raiz, id), x.traer === '1' ? C.traer(d) : C.estado(d)),
+        diferencia: () => C.diferencia(d, x.ruta, x.preparado === '1'),
+        historial: () => ({ commits: C.historial(d) }),
+        'commit-archivos': () => ({ archivos: C.archivosDe(d, x.hash) }),
+        'git-salida': () => ({ texto: C.salidaDe(d) }),
+        'ultimo-commit': () => C.delUltimoCommit(d, x.ruta),
+      }
+      if (Object.hasOwn(lee, que)) return lee[que]!()
+      const hace: Record<string, () => unknown> = {
+        commit: () => C.guardarCambios(d, x),
+        preparar: () => C.preparar(d, x),
+        quitar: () => C.quitar(d, x),
+        subir: () => C.subir(d),
+        traer: () => C.traer(d, true),
+        remoto: () => C.agregarRemoto(d, x),
+        'borrar-rama': () => C.borrarRama(d, x),
+        'deshacer-commit': () => C.deshacerCommit(d),
+        github: async () => {
+          const { crearRepositorio } = await import('./copia')
+          crearRepositorio(d, { usuario: limpio(x.usuario, 60), nombre: limpio(x.nombre, 100) })
+          return C.estado(d)
+        },
+      }
+      if (Object.hasOwn(hace, que)) return await hace[que]!()
+      // lo que cambia o borra archivos: antes, un punto de regreso, y la vigía sabe que fuiste tú
+      const tocan: Record<string, [string, () => unknown]> = {
+        rama: ['Antes de cambiar de rama', () => C.cambiarRama(d, x)],
+        bajar: ['Antes de traer lo nuevo de GitHub (Pull)', () => C.bajar(d)],
+        sincronizar: ['Antes de sincronizar con GitHub (Sync)', () => C.sincronizar(d)],
+        descartar: ['Antes de descartar cambios', () => C.descartar(d, x)],
+        stash: ['Antes de usar el Stash', () => C.stash(d, x)],
+        resolver: ['Antes de resolver un choque', () => C.resolver(d, x)],
+      }
+      if (!Object.hasOwn(tocan, que)) throw new Aviso('No existe.')
+      this.libre(id)
+      this.puntoDeRegreso(id, tocan[que]![0], 'Tú')
+      this.vigia.marcar(id, 'Tú', true)
+      try {
+        return tocan[que]![1]()
+      } finally {
+        this.vigia.marcar(id, 'Tú', false)
+      }
+    } catch (e) {
+      if (e instanceof GitError || (e instanceof Error && e.constructor.name === 'NoCopia') || (e instanceof Error && /^(Hay un|Esta carpeta|La configuración)/.test(e.message))) throw new Aviso(e.message)
+      throw e
+    }
+  }
   deshacer(id: string, v: unknown) {
     this.libre(id)
     try {
@@ -1254,6 +1317,8 @@ export class Taller {
     if (p.abierta) {
       if (this.trabajos.has(id)) this.detener(id)
       await this.cerrar(id)
+      // sus puntos de regreso escondidos salen de su Git; sus ramas y commits no se tocan
+      borrarVersiones(this.raiz, id)
       quitar(this.raiz, id)
       const guarda = join(this.raiz, '.puzel')
       for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
@@ -1686,7 +1751,8 @@ function marca(dir: string): string {
     const ver = (d: string, raiz: boolean) => {
       for (const e of readdirSync(d, { withFileTypes: true })) {
         // lo que escribe Puzel al abrir al asistente
-        if (raiz && /^(\.puzel|\.opencode|opencode\.json|\.claude|\.mcp\.json)$/.test(e.name)) continue
+        // y el Git de la app: los puntos de regreso escriben ahí
+        if (raiz && /^(\.puzel|\.git|\.opencode|opencode\.json|\.claude|\.mcp\.json)$/.test(e.name)) continue
         const p = join(d, e.name)
         if (e.isDirectory()) {
           h.update(`${p}/\n`)
@@ -1801,12 +1867,15 @@ export function entender(texto: unknown): { tipo: string | null; nombre: string 
 /** Sirve el taller en 127.0.0.1. Solo responde a quien trae la llave (el Studio la recibe al lanzarlo). */
 export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64url')): Promise<{ url: string; llave: string; server: Server }> {
   void t.enchufarChat()
+  // el puente de servicios (cuentas de Vercel, Supabase…) para la IA encerrada, en el chat y en la terminal
+  void import('./puente-servicios').then(({ puenteDe }) => puenteDe(t.raiz).servir()).catch(() => {})
   // se pregunta de antemano si entraste a cada IA, para que Conectar ya lo sepa
   setTimeout(() => void t.servicios().catch(() => {}), 3000)
   const server = createServer((req, res) => {
     const json = (s: number, x: unknown) => res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
     if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: 'Falta la llave.' })
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
+    if (/^\/servicios(\/|$)/.test(ruta)) return void import('./servicios-rutas').then(({ rutasServicios }) => rutasServicios(t.raiz, req, res, ruta)).catch(() => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
     if (/^\/apps\/[a-z0-9-]+\/notas(\/|$)/.test(ruta)) return void import('./notas').then(({ rutasNotas }) => rutasNotas(t, req, res, ruta)).catch(() => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
     if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void import('./chat').then(({ rutasChat }) => rutasChat(t, req, res, ruta)).then((hecho) => hecho || json(404, { error: 'No existe.' }), () => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
     const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+(?:-[a-z]+)?))?$/.exec(ruta)
@@ -1838,7 +1907,9 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (GET && ruta === '/computador') return json(200, { partes: await t.computador() })
       if (ruta === '/ajustes') return json(200, t.ajustes(GET ? undefined : await cuerpo(req)))
       if (GET && ruta === '/conectar') return json(200, await t.servicios())
-      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }), perfil: (id) => import('./perfiles').then((P) => P.leerPerfil(t.raiz, id, t.ver(id).carpeta)) }
+      // el panel «Cambios» (Git como en VS Code)
+      if (m?.[2] && (GET ? ['cambios', 'diferencia', 'historial', 'commit-archivos', 'git-salida', 'ultimo-commit'] : ['commit', 'rama', 'subir', 'bajar', 'github', 'preparar', 'quitar', 'descartar', 'resolver', 'sincronizar', 'traer', 'remoto', 'stash', 'borrar-rama', 'deshacer-commit']).includes(m[2])) return json(200, await t.git(m[1]!, m[2], GET ? Object.fromEntries(q) : await cuerpo(req)))
+      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }), perfil: (id) => import('./perfiles').then((P) => P.leerPerfil(t.raiz, id, t.ver(id).carpeta)), lado: (id) => import('./lado-abierta').then(({ ladoAbierta }) => ladoAbierta(t.raiz, id, t.ver(id).carpeta, abiertaDe(t.raiz, id)?.creado ?? '', q.get('ya') ?? '')) }
       if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
       const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)
       if (GET && foto) {

@@ -1,7 +1,7 @@
 /** Las páginas que solo tienen sentido en el programa, y las nuevas: la mesa de trabajo, bienvenida, tus apps, archivos, versiones y ajustes. */
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowUpRight, Download, FolderOpen, GraduationCap, Monitor, Package, Plus, RefreshCw, Smartphone, StickyNote } from '@/components/icons'
+import { ArrowUpRight, Download, FolderOpen, Sparkles, X, GraduationCap, Monitor, Package, Plus, RefreshCw, Smartphone, StickyNote } from '@/components/icons'
 import { AbrirCarpeta } from '@/components/AbrirCarpeta'
 import { Historial } from './Historial'
 import { BorrarApp } from '@/components/BorrarApp'
@@ -13,7 +13,8 @@ import { andando, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resu
 import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
 import { SIMPLE } from '@/routes/puzel/paginas'
 import { useAjustes, type AjustesT } from './ajustes'
-import { Archivos } from './Archivos'
+import { Archivos, type PanelLado } from './Archivos'
+import { dejarBorrador } from '@/lib/borrador-chat'
 import { Anotar } from './Notas'
 import { IR, tomarIr } from '@/lib/notas'
 import { hayEscritorio, useEstados } from './conexion'
@@ -33,10 +34,13 @@ export function MesaPage() {
 }
 function Mesa({ app }: { app: Resumen }) {
   // el mismo editor de «Archivos», con las carpetas escondidas, y la app funcionando al lado
-  return <Archivos a={app} compacto lado={<AppAlLado app={app} />} />
+  return <Archivos a={app} compacto lado={(p) => <AppAlLado app={app} panel={p} />} />
 }
-/** Tu app funcionando, con pagos y correos de prueba. */
-export function AppAlLado({ app, className }: { app: Resumen; className?: string }) {
+/** Lo que el motor sabe de una carpeta tuya para mostrarla aquí (ver packages/puzel/src/lado-abierta.ts). */
+interface LadoAbierta { tipo: 'web' | 'otra' | 'nada'; leeme: string | null; pedido: string; imagen: { ruta: string; cuando: string; src: string } | null; direccion: string | null }
+
+/** Tu app funcionando, con pagos y correos de prueba. En una carpeta tuya, lo que la IA encendió contigo. */
+export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: PanelLado; className?: string }) {
   const [vista, setVista] = useState<string | null>(null)
   const [estado, setEstado] = useState<'abriendo' | 'lista' | 'mal'>('abriendo')
   const [error, setError] = useState('')
@@ -44,12 +48,17 @@ export function AppAlLado({ app, className }: { app: Resumen; className?: string
   const [vez, setVez] = useState(0)
   // desde «Notas»: se abre en la página de la nota
   const [pagina] = useState(() => { const p = tomarIr(IR.pagina(app.id)) ?? ''; return /^\/(?!\/)\S*$/.test(p) ? p : '' })
+  const lado = useLado(app)
+  // una carpeta tuya: Puzel la enciende solo si es una app web con Vite o Next
+  const enciende = !app.abierta || lado?.tipo === 'web'
   const abrir = useCallback(
     async (rearmar: boolean) => {
       setEstado('abriendo')
       setError('')
       try {
-        const a = await pedir<AppT>(`/apps/${app.id}/${rearmar ? 'refrescar' : 'abrir'}`, {})
+        // en una carpeta tuya no se rearma: se apaga y se vuelve a encender
+        if (rearmar && app.abierta) await pedir(`/apps/${app.id}/cerrar`, {})
+        const a = await pedir<AppT>(`/apps/${app.id}/${rearmar && !app.abierta ? 'refrescar' : 'abrir'}`, {})
         setVista(a.vista?.url ?? null)
         setVez((n) => n + 1)
         setEstado('lista')
@@ -58,25 +67,94 @@ export function AppAlLado({ app, className }: { app: Resumen; className?: string
         setError(textoDe(e))
       }
     },
-    [app.id],
+    [app.id, app.abierta],
   )
-  useEffect(() => void abrir(false), [abrir])
+  useEffect(() => void (enciende && abrir(false)), [abrir, enciende])
   const ancho = cel ? 390 : 1180
+  // lo que anunció la IA se muestra en el marco; si no, la última imagen
+  const url = enciende ? vista : (lado?.direccion ?? null)
+  const pedirIa = () => {
+    if (!lado || !panel) return
+    dejarBorrador(app.id, lado.pedido)
+    panel.abrirIa()
+  }
   return (
-    <section aria-label="Tu app" className={cn('flex w-[min(440px,42%)] shrink-0 flex-col border-l max-md:w-full max-md:border-l-0', className)}>
+    <section aria-label="Así va quedando" className={cn('flex w-full min-w-0 flex-col border-l', className)}>
       <div className="flex h-12 shrink-0 items-center border-b bg-fondo pr-2 pl-4">
-        <h2 className="font-semibold">Así va quedando</h2>
+        <h2 className="truncate font-semibold">Así va quedando</h2>
         <span className="ml-auto flex">
-          <Anotar app={app.id} conPagina ligada={() => ({ tipo: 'pagina', ruta: paginaQueSeVe(app.nombre) ?? (pagina || '/') })} className={btn({ variant: 'ghost', size: 'icon-sm' })}><StickyNote aria-label="Anotar sobre una página" /></Anotar>
-          <Button variant="ghost" size="icon-sm" aria-label={cel ? 'Verla en computador' : 'Verla en celular'} title={cel ? 'Verla en computador' : 'Verla en celular'} onClick={() => setCel((x) => !x)}>{cel ? <Monitor /> : <Smartphone />}</Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Volver a armarla" title="Volver a armarla" disabled={estado === 'abriendo'} onClick={() => void abrir(true)}><RefreshCw className={cn(estado === 'abriendo' && 'motion-safe:animate-spin')} /></Button>
-          {vista && <a className={btn({ variant: 'ghost', size: 'icon-sm' })} aria-label="Abrir aparte" title="Abrir aparte" href={vista} target="_blank" rel="noreferrer"><ArrowUpRight /></a>}
+          {url && <Anotar app={app.id} conPagina ligada={() => ({ tipo: 'pagina', ruta: paginaQueSeVe(app.nombre) ?? (pagina || '/') })} className={btn({ variant: 'ghost', size: 'icon-sm' })}><StickyNote aria-label="Anotar sobre una página" /></Anotar>}
+          {url && <Button variant="ghost" size="icon-sm" aria-label={cel ? 'Verla en computador' : 'Verla en celular'} title={cel ? 'Verla en computador' : 'Verla en celular'} onClick={() => setCel((x) => !x)}>{cel ? <Monitor /> : <Smartphone />}</Button>}
+          {enciende && <Button variant="ghost" size="icon-sm" aria-label="Volver a armarla" title="Volver a armarla" disabled={estado === 'abriendo'} onClick={() => void abrir(true)}><RefreshCw className={cn(estado === 'abriendo' && 'motion-safe:animate-spin')} /></Button>}
+          {url && <a className={btn({ variant: 'ghost', size: 'icon-sm' })} aria-label="Abrir aparte" title="Abrir aparte" href={url} target="_blank" rel="noreferrer"><ArrowUpRight /></a>}
+          {panel && <Button variant="ghost" size="icon-sm" aria-label="Cerrar «Así va quedando»" title="Cerrar «Así va quedando»" onClick={panel.cerrar}><X /></Button>}
         </span>
       </div>
       <div className="min-h-0 flex-1 overflow-hidden bg-fondo p-4">
-        {estado === 'mal' ? <Dicho der={<Button onClick={() => void abrir(true)}>Intentar de nuevo</Button>}>{error}</Dicho> : !vista ? <Espera>Encendiendo tu app…</Espera> : <Marquito url={pagina && vista ? new URL(pagina, vista).href : vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />}
+        {enciende && estado !== 'mal' ? (
+          !vista ? <Espera>Encendiendo tu app…</Espera> : <Marquito url={pagina && vista ? new URL(pagina, vista).href : vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />
+        ) : !app.abierta ? (
+          <Dicho der={<Button onClick={() => void abrir(true)}>Intentar de nuevo</Button>}>{error}</Dicho>
+        ) : !lado ? (
+          <Espera>Mirando tu carpeta…</Espera>
+        ) : (
+          <TuCarpeta lado={lado} url={url} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} problema={lado.tipo === 'web' ? error : ''} alPedir={panel ? pedirIa : undefined} />
+        )}
       </div>
     </section>
+  )
+}
+/** Lo que dice el motor de una carpeta tuya; se mira de nuevo cada tanto por si la IA dejó una imagen o una dirección. */
+function useLado(app: Resumen): LadoAbierta | null {
+  const [l, setL] = useState<LadoAbierta | null>(null)
+  useEffect(() => {
+    if (!app.abierta) return
+    let vivo = true
+    let ya = ''
+    let src = ''
+    const mirar = () =>
+      document.visibilityState === 'visible' &&
+      void pedir<LadoAbierta>(`/apps/${app.id}/lado?ya=${encodeURIComponent(ya)}`).then((x) => {
+        if (!vivo) return
+        if (x.imagen) {
+          if (x.imagen.src) src = x.imagen.src
+          ya = `${x.imagen.ruta}@${x.imagen.cuando}`
+          x = { ...x, imagen: { ...x.imagen, src } }
+        }
+        setL((antes) => (JSON.stringify(antes) === JSON.stringify(x) ? antes : x))
+      }, () => {})
+    mirar()
+    const r = setInterval(mirar, 5000)
+    return () => (vivo = false, clearInterval(r))
+  }, [app.id, app.abierta])
+  return l
+}
+/** Una carpeta tuya que Puzel no enciende solo: se le pide a la IA, y se ve lo que salga. */
+function TuCarpeta({ lado, url, ancho, clave, nombre, problema, alPedir }: { lado: LadoAbierta; url: string | null; ancho: number; clave: string; nombre: string; problema: string; alPedir?: () => void }) {
+  if (url) return <Marquito url={url} ancho={ancho} clave={clave} nombre={nombre} />
+  if (lado.tipo === 'nada')
+    return (
+      <div className="space-y-2 rounded-xl border bg-card px-5 py-4">
+        <p className="font-semibold">Aquí no hay nada que encender</p>
+        <p className="text-muted-foreground">Esta carpeta solo trae {lado.leeme ? <>textos (como <strong className="text-foreground">{lado.leeme}</strong>)</> : 'textos'}, no un programa. Cuando tenga uno, aquí lo vas a ver funcionando.</p>
+      </div>
+    )
+  return (
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <div className="space-y-3 rounded-xl border bg-card px-5 py-4">
+        <p className="font-semibold">Esta carpeta es tuya</p>
+        <p className="text-muted-foreground">Puzel no la enciende solo, pero la IA puede hacerlo contigo: te pide permiso antes de cada paso.{lado.leeme && <> Va a leer <strong className="text-foreground">{lado.leeme}</strong> para saber cómo.</>}</p>
+        {problema && <p className="text-sm text-muted-foreground">Lo que pasó al intentarlo: {problema}</p>}
+        {alPedir && <Button variant="primary" size="md" onClick={alPedir}><Sparkles /> Pedirle a la IA que la encienda</Button>}
+        <p className="text-sm text-muted-foreground">El pedido queda escrito en el chat: lo lees y lo envías tú. Si la IA dibuja una imagen o deja una página encendida, aparece aquí.</p>
+      </div>
+      {lado.imagen?.src && (
+        <figure className="flex min-h-0 flex-1 flex-col gap-2">
+          <img src={lado.imagen.src} alt={`La última imagen que quedó en tu carpeta: ${lado.imagen.ruta}`} className="min-h-0 flex-1 rounded-xl border border-input bg-white object-contain [image-rendering:pixelated]" />
+          <figcaption className="truncate text-sm text-muted-foreground" title={lado.imagen.ruta}>{lado.imagen.ruta}</figcaption>
+        </figure>
+      )}
+    </div>
   )
 }
 /** La página que se está viendo en tu app, si el navegador deja saberla. */
@@ -331,6 +409,7 @@ export function AjustesPage() {
             </Renglon>
             <Renglon titulo="Que la IA vea solo mi app" detalle="Claude Code y OpenCode no pueden mirar tus otros archivos. Codex y la terminal vacía sí."><label className="inline-flex cursor-pointer items-center"><input type="checkbox" className="tgh-check !size-5" checked={a.soloApp} onChange={(e) => a.poner({ soloApp: e.target.checked })} /><span className="sr-only">Que la IA vea solo mi app</span></label></Renglon>
             <Renglon titulo="Avisarme cuando termine" detalle="Aunque Puzel esté atrás"><label className="inline-flex cursor-pointer items-center gap-2"><input type="checkbox" className="tgh-check !size-5" checked={a.avisar} onChange={(e) => a.poner({ avisar: e.target.checked })} /><span className="sr-only">Avisarme cuando termine</span></label></Renglon>
+            <Renglon titulo="Avisarme si hay cambios sin subir a GitHub" detalle="Una vez, abajo, cuando se juntan varios"><label className="inline-flex cursor-pointer items-center gap-2"><input type="checkbox" className="tgh-check !size-5" checked={a.avisoGitHub} onChange={(e) => a.poner({ avisoGitHub: e.target.checked })} /><span className="sr-only">Avisarme si hay cambios sin subir a GitHub</span></label></Renglon>
           </Lista>
         </Caja>
       )}

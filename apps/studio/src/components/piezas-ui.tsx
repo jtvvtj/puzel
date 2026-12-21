@@ -91,7 +91,7 @@ export function Pestanas<T extends string>({ opciones, valor, alCambiar, etiquet
   return (
     <div role="radiogroup" aria-label={etiqueta} className="inline-flex max-w-full flex-wrap gap-0.5 self-start rounded-[10px] border bg-fondo p-[3px]">
       {opciones.map(([v, t]) => (
-        <label key={v} className={cn('inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[7px] px-3 text-sm font-medium whitespace-nowrap select-none has-focus-visible:outline-2 has-focus-visible:outline-ring [&_svg]:size-4', v === valor ? 'pz-gris' : 'border border-transparent text-muted-foreground hover:text-foreground')}>
+        <label key={v} className={cn('relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[7px] px-3 text-sm font-medium whitespace-nowrap select-none has-focus-visible:outline-2 has-focus-visible:outline-ring [&_svg]:size-4', v === valor ? 'pz-gris' : 'border border-transparent text-muted-foreground hover:text-foreground')}>
           <input type="radio" name={id} className="sr-only" checked={v === valor} onChange={() => alCambiar(v)} />
           {t}
         </label>

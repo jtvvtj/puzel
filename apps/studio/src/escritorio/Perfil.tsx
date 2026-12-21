@@ -13,12 +13,13 @@ import { cn } from '@/lib/cn'
 import { pedir, textoDe, useDatos, type Resumen } from '@/lib/taller'
 
 export interface ReglaPerfil { id: string; regla: string; porque: string; estado: 'cumple' | 'falta' | 'sin-medir'; detalle: string; donde?: string[]; enlace: string }
-export interface SeccionPerfil { id: 'universal' | 'terminal'; titulo: string; reglas: ReglaPerfil[]; puntaje: { cumple: number; total: number } }
+export interface SeccionPerfil { id: 'universal' | 'terminal' | 'agentes' | 'bibliotecas' | 'empresa' | 'electronica' | 'juegos' | 'inversa'; titulo: string; reglas: ReglaPerfil[]; puntaje: { cumple: number; total: number } }
 export interface Paso { cmd: string[]; red?: boolean }
-export interface FichaArranque { lenguaje: string; instalar: Paso[]; compilar: Paso[]; probar: Paso[]; encender: Paso[]; programa: string[] | null; puerto: number | null; desde: string[]; confirmada: boolean; notas: string[] }
+export type TareaAgente = { modo: 'comando'; cmd: string[] } | { modo: 'http'; encender: string[]; puerto: number; ruta: string; campo: string }
+export interface FichaArranque { lenguaje: string; instalar: Paso[]; compilar: Paso[]; probar: Paso[]; encender: Paso[]; programa: string[] | null; puerto: number | null; desde: string[]; confirmada: boolean; notas: string[]; agente?: TareaAgente | null }
 export interface ResultadoPerfil {
   cuando: string
-  perfil: { lenguajes: string[]; manifiestos: string[]; terminal: boolean; motivo: string; web: boolean }
+  perfil: { lenguajes: string[]; manifiestos: string[]; terminal: boolean; motivo: string; web: boolean; tipos?: string[] }
   arranque: FichaArranque
   secciones: SeccionPerfil[]
   avisos: string[]
@@ -34,7 +35,7 @@ const deTexto = (t: string, red: boolean): Paso[] =>
   t.split('\n').map((l) => (l.match(/"[^"]*"|\S+/g) ?? []).map((a) => a.replace(/^"|"$/g, ''))).filter((c) => c.length).map((cmd) => (red ? { cmd, red } : { cmd }))
 
 /** Las dos secciones, debajo de las pruebas (apps de Puzel) o solas (carpetas abiertas). */
-export function Perfil({ a, datos: dados }: { a: Pick<Resumen, 'id'>; datos?: DatosPerfil }) {
+export function Perfil({ a, datos: dados, alCambiar }: { a: Pick<Resumen, 'id'>; datos?: DatosPerfil; alCambiar?: () => void }) {
   const d = useDatos<DatosPerfil>(dados ? null : `/apps/${a.id}/perfil`)
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
@@ -44,7 +45,7 @@ export function Perfil({ a, datos: dados }: { a: Pick<Resumen, 'id'>; datos?: Da
   const mandar = (cuerpo: object) => {
     setOcupado(true)
     setError('')
-    pedir<DatosPerfil>(`/apps/${a.id}/perfil`, cuerpo).then((x) => (setLocal(x), setEditar(false)), (e) => setError(textoDe(e))).finally(() => setOcupado(false))
+    pedir<DatosPerfil>(`/apps/${a.id}/perfil`, cuerpo).then((x) => (setLocal(x), setEditar(false), alCambiar?.()), (e) => setError(textoDe(e))).finally(() => setOcupado(false))
   }
   if (!datos) return d.error ? <Dicho der={<Button size="md" onClick={d.otraVez}>Intentar de nuevo</Button>}>{d.error}</Dicho> : <Espera>Estoy mirando tu app…</Espera>
   const r = datos.resultado
@@ -81,6 +82,8 @@ function Ficha({ f, ocupado, guardar }: { f: FichaArranque; ocupado: boolean; gu
   const [compilar, setCompilar] = useState(comoTexto(f.compilar))
   const [probar, setProbar] = useState(comoTexto(f.probar))
   const [programa, setPrograma] = useState((f.programa ?? []).join(' '))
+  const [tarea, setTarea] = useState(f.agente?.modo === 'comando' ? comoTexto([{ cmd: f.agente.cmd }]) : '')
+  const esAgente = f.agente !== undefined
   const campo = (titulo: string, ayuda: string, valor: string, cambiar: (v: string) => void, filas = 2) => (
     <label className="grid gap-1.5">
       <span className="font-medium">{titulo}</span>
@@ -98,8 +101,9 @@ function Ficha({ f, ocupado, guardar }: { f: FichaArranque; ocupado: boolean; gu
       {campo('Compilar (sin internet)', 'Arma el programa.', compilar, setCompilar)}
       {campo('Probar (sin internet)', 'Corre las pruebas de la app.', probar, setProbar)}
       {campo('Programa de terminal', 'Cómo se llama al programa ya armado (déjalo vacío si no es de terminal).', programa, setPrograma, 1)}
+      {esAgente && campo('Darle una tarea al agente', 'El comando que le da una tarea. Escribe {tarea} donde va el pedido; también le llega escrito por la entrada.', tarea, setTarea, 1)}
       <div>
-        <Button variant="primary" size="md" disabled={ocupado} onClick={() => guardar({ ...f, instalar: deTexto(instalar, true), compilar: deTexto(compilar, false), probar: deTexto(probar, false), programa: deTexto(programa, false)[0]?.cmd ?? null, confirmada: true })}>
+        <Button variant="primary" size="md" disabled={ocupado} onClick={() => guardar({ ...f, instalar: deTexto(instalar, true), compilar: deTexto(compilar, false), probar: deTexto(probar, false), programa: deTexto(programa, false)[0]?.cmd ?? null, ...(esAgente ? { agente: deTexto(tarea, false)[0] ? { modo: 'comando' as const, cmd: deTexto(tarea, false)[0]!.cmd } : null } : {}), confirmada: true })}>
           <Check /> Está bien así
         </Button>
       </div>

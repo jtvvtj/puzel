@@ -12,7 +12,10 @@ export function dejarBorrador(app: string, texto: string) {
     const x = JSON.parse(localStorage.getItem(k) ?? 'null') as { ancho?: number } | null
     localStorage.setItem(k, JSON.stringify({ abierto: true, ancho: typeof x?.ancho === 'number' ? x.ancho : 400 }))
   } catch {}
+  // si el chat de esa app ya está a la vista, lo toma al tiro
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(EVENTO, { detail: app }))
 }
+export const EVENTO = 'puzel-borrador-chat'
 
 /** Lo toma una sola vez: después de escribirlo en la caja, se borra. */
 export function tomarBorrador(app: string): string {

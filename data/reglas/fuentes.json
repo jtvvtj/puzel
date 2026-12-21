@@ -1,0 +1,3978 @@
+{
+ "generado": "2026-12-21",
+ "enlaces": 640,
+ "grupos": [
+  {
+   "id": "normas",
+   "titulo": "Normas",
+   "explica": "Normas y estándares reconocidos (OWASP, NIST, ISO, W3C y otros) en los que se apoya cada regla.",
+   "fuentes": [
+    {
+     "nombre": "clig.dev",
+     "url": "https://clig.dev/",
+     "para": [
+      "TER-01 · --help y -h muestran ayuda y salen con 0",
+      "TER-02 · Cada subcomando tiene su ayuda",
+      "TER-03 · Sin argumentos (cuando los necesita), muestra una ayuda corta, no un error críptico",
+      "TER-04 · La ayuda trae ejemplos",
+      "TER-05 · Los ejemplos de la ayuda y del README funcionan",
+      "TER-06 · --version imprime la versión y sale con 0",
+      "TER-07 · Una opción mal escrita se rechaza y se sugiere la correcta",
+      "TER-08 · Éxito sale con 0, fallo con distinto de 0",
+      "TER-10 · Ctrl-C termina rápido y con código 130",
+      "TER-12 · Un error inesperado no muestra una traza cruda; muestra qué pasó y cómo reportarlo",
+      "TER-13 · La salida útil va a stdout y los mensajes a stderr",
+      "TER-14 · Sin terminal, no hay colores ni animaciones",
+      "TER-16 · Respeta TERM=dumb y --no-color",
+      "TER-17 · Ofrece salida para máquinas",
+      "TER-18 · -q/--quiet silencia lo no esencial",
+      "TER-19 · El paginador solo aparece con terminal y se puede apagar",
+      "TER-20 · La salida es la misma en cualquier idioma y zona del sistema, salvo lo que debe cambiar",
+      "TER-21 · Acepta - para leer de stdin o escribir a stdout",
+      "TER-23 · Toda opción corta tiene su versión larga",
+      "TER-24 · Usa los nombres de opciones de siempre",
+      "TER-25 · No se reciben secretos por opciones",
+      "TER-26 · Valida la entrada antes de cambiar nada",
+      "TER-28 · Nunca se queda esperando una respuesta si no hay terminal",
+      "TER-29 · Las acciones peligrosas piden confirmación y se pueden confirmar por opción",
+      "TER-30 · Hay modo ensayo para cambios grandes",
+      "TER-31 · Las contraseñas pedidas no se muestran al escribirlas",
+      "TER-32 · Guarda su configuración y caché donde corresponde (XDG)",
+      "TER-33 · La configuración sigue el orden de siempre: opción > variable > archivo",
+      "TER-34 · No cambia archivos que no son suyos sin permiso",
+      "TER-35 · Funciona sin configuración y con un HOME vacío",
+      "TER-36 · No manda datos de uso sin preguntar",
+      "TER-37 · Responde rápido",
+      "TER-38 · Avisa antes de esperar a la red y muestra progreso en lo largo",
+      "TER-39 · Los tiempos de espera de red tienen límite y se pueden cambiar",
+      "TER-40 · Repetir el comando después de cortarlo continúa o empieza limpio",
+      "TER-41 · Dos copias a la vez no se pisan",
+      "TER-42 · Escribe archivos de forma segura (completo o nada)",
+      "TER-45 · Se puede instalar como programa y desinstalar limpio"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Scorecard",
+     "url": "https://github.com/ossf/scorecard",
+     "para": [
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves",
+      "UNI-10 · No depende de paquetes abandonados o retirados",
+      "UNI-11 · Los paquetes vienen de registros oficiales y con versión fija",
+      "UNI-12 · Hay un robot que propone actualizaciones",
+      "UNI-13 · Tiene licencia, en un archivo en la raíz, y es una licencia conocida",
+      "UNI-23 · Las pruebas pasan, encerradas",
+      "UNI-30 · Dice cómo reportar una falla de seguridad",
+      "UNI-31 · Hay CI que corre las pruebas en cada cambio",
+      "UNI-32 · Los workflows no tienen patrones peligrosos",
+      "UNI-33 · Los workflows piden solo los permisos que necesitan",
+      "UNI-34 · Acciones e imágenes fijadas por hash",
+      "UNI-35 · No hay programas ya compilados guardados en el repo",
+      "UNI-37 · El análisis estático de seguridad no encuentra problemas graves",
+      "UNI-41 · Se puede sacar su lista de componentes (SBOM) completa",
+      "UNI-42 · Las publicaciones vienen firmadas o con procedencia",
+      "UNI-43 · Está mantenido",
+      "UNI-44 · Su puntaje Scorecard es razonable",
+      "UNI-45 · Tiene (o podría tener) la insignia OpenSSF Best Practices"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "semver.org",
+     "url": "https://semver.org/",
+     "para": [
+      "BIB-01 · Está claro qué es público y qué es interno",
+      "BIB-10 · Usa versiones semánticas",
+      "BIB-11 · Ningún cambio incompatible en una versión menor o parche",
+      "BIB-12 · Antes de quitar algo, se avisa con una versión de «obsoleto»"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "keepachangelog.com",
+     "url": "https://keepachangelog.com/",
+     "para": [
+      "Perfil «Bibliotecas»",
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "ASVS 5.0",
+     "url": "https://github.com/OWASP/ASVS/tree/master/5.0/en",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "bestpractices.dev/criteria/0",
+     "url": "https://www.bestpractices.dev/en/criteria/0",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "cldr.unicode.org",
+     "url": "https://cldr.unicode.org/",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "csrc.nist.gov · NIST",
+     "url": "https://csrc.nist.gov/pubs/ir/8259/a/final",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs/checks.md",
+     "url": "https://github.com/ossf/scorecard/blob/main/docs/checks.md",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "eur-lex.europa.eu · EUR-Lex",
+     "url": "https://eur-lex.europa.eu/eli/dir/2009/24/oj",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "freedesktop.org",
+     "url": "https://specifications.freedesktop.org/basedir-spec/latest/",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "genai.owasp.org · página",
+     "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+     "para": [
+      "AG16 · Lo de afuera va como dato, nunca como instrucción"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "genai.owasp.org/llm-top-10",
+     "url": "https://genai.owasp.org/llm-top-10/",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "github.com · repo",
+     "url": "https://github.com/OWASP/IoT-Security-Verification-Standard-ISVS",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "github.com · twine",
+     "url": "https://github.com/pypa/twine",
+     "para": [
+      "BIB-27 · Los metadatos están completos y son válidos"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "github.com · V16",
+     "url": "https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+     "para": [
+      "UNI-05 · Las claves no aparecen en lo que el programa imprime"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "gnu.org · gnu.org",
+     "url": "https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "iso.org · iso.org",
+     "url": "https://www.iso.org/iso-4217-currency-codes.html",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "iso.org/standard/81230.html",
+     "url": "https://www.iso.org/standard/81230.html",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "modelcontextprotocol/inspector",
+     "url": "https://github.com/modelcontextprotocol/inspector",
+     "para": [
+      "AG21 · Las herramientas MCP quedan fijadas"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "no-color.org",
+     "url": "https://no-color.org/",
+     "para": [
+      "TER-15 · Respeta NO_COLOR"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "ntia.gov · NTIA",
+     "url": "https://www.ntia.gov/report/2021/minimum-elements-software-bill-materials-sbom",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "nvlpubs.nist.gov · PDF",
+     "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "nvlpubs.nist.gov · PDF",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "nvlpubs.nist.gov · PDF",
+     "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "nvlpubs.nist.gov · PDF",
+     "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "OpenSSF, Concise Guide for Evaluating OSS",
+     "url": "https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "owasp.org/API-Security",
+     "url": "https://owasp.org/API-Security/",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "owasp.org/www-community/attacks/CSV_Injection",
+     "url": "https://owasp.org/www-community/attacks/CSV_Injection",
+     "para": [
+      "WEB-39 · Las exportaciones a planilla no ejecutan fórmulas"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "pip-audit",
+     "url": "https://github.com/pypa/pip-audit",
+     "para": [
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "pubs.opengroup.org",
+     "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Security Best Practices",
+     "url": "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "slsa.dev",
+     "url": "https://slsa.dev/",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "spdx.org/licenses",
+     "url": "https://spdx.org/licenses/",
+     "para": [
+      "UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    }
+   ]
+  },
+  {
+   "id": "programas",
+   "titulo": "Programas grandes comparados",
+   "explica": "Programas de código abierto grandes que se revisaron para ver cómo resuelven cada regla de verdad.",
+   "fuentes": [
+    {
+     "nombre": "mastodon/mastodon",
+     "url": "https://github.com/mastodon/mastodon",
+     "para": [
+      "Recuperar la clave con un enlace que vence",
+      "Cortar todos los accesos de una cuenta cuando corresponde",
+      "Exigir segundo factor a quienes administran",
+      "Pedir la clave de nuevo en cambios delicados",
+      "Registrar quién hizo qué en la administración",
+      "Mostrar el texto de usuarios como texto, no como código",
+      "Limpiar el HTML que se permite",
+      "Mirar el contenido real de los archivos, no su nombre",
+      "Vigilar fallas conocidas en las dependencias",
+      "Usar siempre conexión cifrada",
+      "Poner la unicidad en la base, no solo en el código",
+      "Índices para lo que se busca seguido",
+      "Límite de uso por persona, IP o acción",
+      "Errores con el mismo formato siempre",
+      "Tiempo máximo de espera",
+      "Que una tarea no corra dos veces a la vez",
+      "Hacer algo cuando se agotan los reintentos",
+      "Respetar rebotes y la baja de correos",
+      "Caché que se actualiza cuando cambia el dato",
+      "Tests automáticos antes de publicar",
+      "Publicar siempre de la misma forma",
+      "Enterarse solo de los errores",
+      "Registros sin claves ni datos personales",
+      "Guardar solo los datos necesarios y por poco tiempo",
+      "Que cada persona pueda bajar sus datos",
+      "Que cada persona pueda borrar su cuenta",
+      "Borrar lo viejo según un plazo",
+      "Términos con versión y fecha de vigencia",
+      "Confirmar antes de borrar",
+      "Funcionar con teclado y lector de pantalla",
+      "Bloquear a una persona en todas partes",
+      "Denunciar, con límite de uso",
+      "Repartir publicaciones por lotes",
+      "Nadie manda sobre alguien de rango igual o mayor"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 35
+    },
+    {
+     "nombre": "discourse/discourse",
+     "url": "https://github.com/discourse/discourse",
+     "para": [
+      "Registrar quién hizo qué en la administración",
+      "Pasar los datos como parámetros en las consultas",
+      "Impedir que otro sitio actúe con tu sesión (CSRF)",
+      "No dejar que el servidor visite direcciones internas (SSRF)",
+      "Usar siempre conexión cifrada",
+      "Guardar todo o nada",
+      "Tope de gasto en SMS, correo o IA",
+      "Que una tarea no corra dos veces a la vez",
+      "Vigilar que la cola siga viva",
+      "Respetar rebotes y la baja de correos",
+      "Medir el rendimiento con una prueba repetible",
+      "Respaldos automáticos",
+      "Poder restaurar el respaldo",
+      "Detectar problemas y decir cómo arreglarlos",
+      "Que cada persona pueda bajar sus datos",
+      "No perder lo que la persona ya escribió",
+      "Página 404 clara y mapa para buscadores",
+      "Cola de revisión para moderar",
+      "Silenciar cuentas que hacen spam",
+      "Que las direcciones antiguas sigan funcionando",
+      "La IA ve solo lo que la persona puede ver",
+      "Registrar lo que se pidió y se respondió"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 22
+    },
+    {
+     "nombre": "axios/axios",
+     "url": "https://github.com/axios/axios",
+     "para": [
+      "BIB-01 · Está claro qué es público y qué es interno",
+      "BIB-06 · Trae tipos (TypeScript o Python)",
+      "BIB-07 · Los tipos corresponden al módulo de verdad",
+      "BIB-13 · Las versiones mayores traen guía de migración",
+      "BIB-17 · Hay CHANGELOG y nombra cada versión publicada",
+      "BIB-27 · Los metadatos están completos y son válidos",
+      "BIB-28 · Los exports, main y bin apuntan a archivos que existen",
+      "BIB-29 · Declara si tiene efectos al importarse",
+      "BIB-32 · El tamaño no crece sin aviso",
+      "BIB-33 · Construir dos veces da el mismo paquete",
+      "BIB-34 · Se publica desde CI, con procedencia",
+      "BIB-36 · No ejecuta código al instalarse",
+      "BIB-37 · Dice qué versiones mantiene y cómo reportar fallas",
+      "UNI-07 · El lockfile está al día con el manifiesto",
+      "UNI-21 · Si se construye dos veces, sale lo mismo",
+      "UNI-30 · Dice cómo reportar una falla de seguridad",
+      "UNI-32 · Los workflows no tienen patrones peligrosos",
+      "UNI-42 · Las publicaciones vienen firmadas o con procedencia"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "saleor/saleor",
+     "url": "https://github.com/saleor/saleor",
+     "para": [
+      "Frenar los intentos fallidos de entrada",
+      "Roles con permisos separados",
+      "Las claves secretas van fuera del código",
+      "Guardar en el pedido el precio de ese momento",
+      "Devolver el pago que no se puede convertir en pedido",
+      "Bloquear lo que se está modificando",
+      "Páginas con un máximo de resultados",
+      "Dejar de llamar a un servicio caído",
+      "Validar también lo que responden otros servicios",
+      "Pedir los datos juntos, no uno por fila",
+      "Tests automáticos antes de publicar",
+      "Enterarse solo de los errores",
+      "Impuestos según país y tipo de producto",
+      "Reservar el stock por un tiempo al comprar",
+      "Liberar la reserva al vencer",
+      "Actualizar el precio si el carrito es antiguo"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 16
+    },
+    {
+     "nombre": "frappe/erpnext",
+     "url": "https://github.com/frappe/erpnext",
+     "para": [
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves",
+      "UNI-16 · El código copiado de otros conserva su aviso",
+      "UNI-30 · Dice cómo reportar una falla de seguridad",
+      "UNI-33 · Los workflows piden solo los permisos que necesitan",
+      "UNI-37 · El análisis estático de seguridad no encuentra problemas graves",
+      "WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar",
+      "WEB-19 · Todo asiento cuadra: debe igual a haber",
+      "WEB-23 · Un período cerrado no se toca",
+      "WEB-26 · Las notas de crédito apuntan a la factura que corrigen y no pasan su monto",
+      "WEB-29 · El stock no queda negativo (salvo que el negocio lo active a propósito)",
+      "WEB-30 · Cada movimiento de stock queda en un historial que cuadra con el saldo",
+      "WEB-32 · Las conversiones de unidad son consistentes",
+      "WEB-34 · El tipo de cambio queda guardado en el documento",
+      "WEB-46 · La traducción al idioma elegido está completa en las pantallas principales",
+      "WEB-59 · No hay inyección SQL en filtros y búsquedas"
+     ],
+     "perfiles": [
+      "Cualquier programa",
+      "Web empresarial"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "mattermost/mattermost",
+     "url": "https://github.com/mattermost/mattermost",
+     "para": [
+      "Confirmar el correo antes de confiar en él",
+      "No revelar si un correo tiene cuenta",
+      "Decidir los permisos en el servidor",
+      "No creer en la identidad o el alcance que manda el navegador",
+      "No dejar que el servidor visite direcciones internas (SSRF)",
+      "Cada ambiente con su configuración",
+      "Cambiar un estado solo si sigue siendo el esperado",
+      "Reintentar cuando dos operaciones chocan",
+      "Cambiar la base sin detener la app",
+      "Un número por solicitud para poder rastrearla",
+      "Tamaño máximo de lo que se recibe",
+      "Límite de conexiones a la base",
+      "Ambientes de prueba y producción separados",
+      "No duplicar un mensaje al reintentar",
+      "Recuperar lo perdido al reconectar"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 15
+    },
+    {
+     "nombre": "psf/requests",
+     "url": "https://github.com/psf/requests",
+     "para": [
+      "BIB-08 · Los tipos pasan el revisor de tipos en modo estricto",
+      "BIB-15 · Declara la versión mínima del lenguaje y funciona en ella",
+      "BIB-17 · Hay CHANGELOG y nombra cada versión publicada",
+      "BIB-21 · Funciona en todos los entornos que promete",
+      "BIB-26 · El paquete trae solo lo necesario",
+      "BIB-27 · Los metadatos están completos y son válidos",
+      "BIB-30 · Las dependencias van en rangos, sin fijar exacto ni abiertas al infinito",
+      "BIB-34 · Se publica desde CI, con procedencia",
+      "UNI-24 · Las pruebas no necesitan internet ni claves reales",
+      "UNI-32 · Los workflows no tienen patrones peligrosos",
+      "UNI-34 · Acciones e imágenes fijadas por hash",
+      "UNI-37 · El análisis estático de seguridad no encuentra problemas graves",
+      "UNI-42 · Las publicaciones vienen firmadas o con procedencia"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "frappe/frappe",
+     "url": "https://github.com/frappe/frappe",
+     "para": [
+      "WEB-01 · Se puede encender sola desde cero",
+      "WEB-02 · Hay una forma de crear el primer administrador sin pantalla",
+      "WEB-05 · Tiene una ruta de salud",
+      "WEB-07 · Cada rol solo hace lo que le toca",
+      "WEB-09 · Los campos protegidos no se ven ni se cambian sin permiso",
+      "WEB-15 · Los cambios en documentos importantes quedan registrados con quién, cuándo, antes y después",
+      "WEB-20 · Un documento emitido no se edita ni se borra; se cancela o se revierte",
+      "WEB-25 · El dinero no se guarda como número de coma flotante",
+      "WEB-37 · Importar una planilla con errores no deja datos a medias y dice qué fila falló",
+      "WEB-42 · Hay un comando documentado para respaldar",
+      "WEB-60 · Los pasos de un flujo no se pueden saltar",
+      "Dos personas editando no se pisan"
+     ],
+     "perfiles": [
+      "Web empresarial",
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "spree/spree",
+     "url": "https://github.com/spree/spree",
+     "para": [
+      "Cerrar sesión también en el servidor",
+      "Cortar todos los accesos de una cuenta cuando corresponde",
+      "Cada persona ve y cambia solo lo suyo",
+      "Aceptar solo los campos esperados",
+      "Reintentar un cobro no cobra dos veces",
+      "Rechazar la misma llave con otros datos",
+      "Guardar el dinero exacto, sin decimales flotantes",
+      "No tocar los datos de la tarjeta: los maneja el proveedor",
+      "Borrar sin romper el historial",
+      "Dos personas editando no se pisan",
+      "Reservar el stock por un tiempo al comprar",
+      "Conservar el carrito al volver o iniciar sesión"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 12
+    },
+    {
+     "nombre": "calcom/cal.diy",
+     "url": "https://github.com/calcom/cal.diy",
+     "para": [
+      "Lista fija de sitios que pueden usar la API",
+      "Poner la unicidad en la base, no solo en el código",
+      "Índices para lo que se busca seguido",
+      "Cambiar la API sin romper a quien ya la usa",
+      "No reservar dos veces la misma hora",
+      "La base también impide la reserva duplicada",
+      "Apartar la hora mientras la persona completa los datos",
+      "Anticipación mínima para reservar",
+      "Dejar tiempo entre una cita y otra",
+      "No cancelar dos veces",
+      "Guardar las llaves de API con hash"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 11
+    },
+    {
+     "nombre": "medplum/medplum",
+     "url": "https://github.com/medplum/medplum",
+     "para": [
+      "Devolver solo los campos necesarios",
+      "El servidor decide el nombre y la ruta del archivo",
+      "Guardar la hora de forma universal (UTC)",
+      "Pedir los datos juntos, no uno por fila",
+      "Chequeo de salud que mire la base y la caché",
+      "Permisos por tipo de ficha y por campo",
+      "Registrar los accesos y cambios",
+      "Guardar todas las versiones de una ficha",
+      "No pisar un cambio más nuevo",
+      "Validar contra un formato estándar",
+      "Borrado definitivo, separado del normal"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 11
+    },
+    {
+     "nombre": "signalapp/Signal-Server",
+     "url": "https://github.com/signalapp/Signal-Server",
+     "para": [
+      "Validar los datos en el servidor",
+      "El servidor decide el nombre y la ruta del archivo",
+      "Frenar a los bots en formularios públicos",
+      "Vigilar fallas conocidas en las dependencias",
+      "Guardar el dinero exacto, sin decimales flotantes",
+      "Guardar la hora de forma universal (UTC)",
+      "Límite de uso por persona, IP o acción",
+      "Activar un cambio de a poco",
+      "Olvidar equipos que ya no reciben avisos",
+      "Confirmar en el servidor las compras de Google Play",
+      "Poder exigir una versión mínima"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 11
+    },
+    {
+     "nombre": "inventree/InvenTree",
+     "url": "https://github.com/inventree/InvenTree",
+     "para": [
+      "UNI-30 · Dice cómo reportar una falla de seguridad",
+      "UNI-44 · Su puntaje Scorecard es razonable",
+      "WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar",
+      "WEB-04 · Actualizar desde la versión anterior conserva los datos",
+      "WEB-30 · Cada movimiento de stock queda en un historial que cuadra con el saldo",
+      "WEB-37 · Importar una planilla con errores no deja datos a medias y dice qué fila falló",
+      "WEB-38 · Exportar e importar de vuelta da lo mismo",
+      "WEB-42 · Hay un comando documentado para respaldar",
+      "WEB-43 · El respaldo se restaura en una instalación nueva y todo cuadra",
+      "WEB-46 · La traducción al idioma elegido está completa en las pantallas principales"
+     ],
+     "perfiles": [
+      "Cualquier programa",
+      "Web empresarial"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "lodash/lodash",
+     "url": "https://github.com/lodash/lodash",
+     "para": [
+      "BIB-03 · Los ejemplos de la documentación se ejecutan y funcionan",
+      "BIB-20 · Se prueba el paquete construido, no solo la carpeta del código",
+      "BIB-21 · Funciona en todos los entornos que promete",
+      "BIB-25 · Trata toda entrada como no confiable (sin contaminación de prototipos ni inyección)",
+      "BIB-35 · Lo publicado coincide con el código etiquetado",
+      "BIB-37 · Dice qué versiones mantiene y cómo reportar fallas",
+      "UNI-12 · Hay un robot que propone actualizaciones",
+      "UNI-30 · Dice cómo reportar una falla de seguridad",
+      "UNI-34 · Acciones e imágenes fijadas por hash",
+      "UNI-44 · Su puntaje Scorecard es razonable"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "tokio-rs/tokio",
+     "url": "https://github.com/tokio-rs/tokio",
+     "para": [
+      "BIB-03 · Los ejemplos de la documentación se ejecutan y funcionan",
+      "BIB-05 · La documentación de referencia se genera sin errores",
+      "BIB-15 · Declara la versión mínima del lenguaje y funciona en ella",
+      "BIB-22 · Cada combinación de opciones (features) compila y pasa",
+      "BIB-24 · El código con memoria manual o concurrencia se prueba con herramientas especiales",
+      "BIB-37 · Dice qué versiones mantiene y cómo reportar fallas",
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves",
+      "UNI-11 · Los paquetes vienen de registros oficiales y con versión fija",
+      "UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo",
+      "UNI-30 · Dice cómo reportar una falla de seguridad"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "dubinc/dub",
+     "url": "https://github.com/dubinc/dub",
+     "para": [
+      "Pasar los datos como parámetros en las consultas",
+      "Un aviso repetido no actúa dos veces",
+      "Bloquear lo que se está modificando",
+      "Página 404 clara y mapa para buscadores",
+      "Aplicar los límites del plan en el servidor",
+      "Quitar lo pagado cuando termina la suscripción",
+      "Avisar y actuar cuando falla el cobro mensual",
+      "Avisar al acercarse al límite",
+      "Límite de uso de IA por persona o plan"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 9
+    },
+    {
+     "nombre": "getlago/lago-api",
+     "url": "https://github.com/getlago/lago-api",
+     "para": [
+      "Responder rápido el aviso y trabajarlo en cola",
+      "Nunca devolver más de lo pagado",
+      "Manejar contracargos y disputas",
+      "Permitir solo los cambios de estado válidos",
+      "Lo lento se hace en segundo plano",
+      "Impuestos según país y tipo de producto",
+      "Quitar lo pagado cuando termina la suscripción",
+      "Identificar cada evento de consumo",
+      "Avisar al acercarse al límite"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 9
+    },
+    {
+     "nombre": "promptfoo/promptfoo",
+     "url": "https://github.com/promptfoo/promptfoo",
+     "para": [
+      "AG03 · La herramienta actúa como la persona que pidió, no como administradora",
+      "AG08 · La salida a internet de las herramientas está filtrada",
+      "AG17 · Después de leer algo no confiable, las acciones con efectos piden permiso",
+      "AG23 · El prompt de sistema no guarda secretos",
+      "AG24 · Memoria separada por persona y empresa",
+      "AG26 · Lo no confiable no se vuelve regla permanente",
+      "AG43 · Casos de evaluación versionados",
+      "AG44 · Pruebas de ataque guardadas en el repo",
+      "AG46 · Lo que escribe la IA se trata como texto ajeno"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "TryGhost/Ghost",
+     "url": "https://github.com/TryGhost/Ghost",
+     "para": [
+      "Crear una sesión nueva al entrar",
+      "Limpiar el HTML que se permite",
+      "Frenar a los bots en formularios públicos",
+      "Tiempo máximo de espera",
+      "Marcar el error en el campo que falló",
+      "Historial de cada publicación",
+      "Programar una publicación",
+      "Datos para buscadores",
+      "Proteger el contenido pagado en el servidor"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 9
+    },
+    {
+     "nombre": "twentyhq/twenty",
+     "url": "https://github.com/twentyhq/twenty",
+     "para": [
+      "WEB-01 · Se puede encender sola desde cero",
+      "WEB-04 · Actualizar desde la versión anterior conserva los datos",
+      "WEB-05 · Tiene una ruta de salud",
+      "WEB-43 · El respaldo se restaura en una instalación nueva y todo cuadra",
+      "WEB-46 · La traducción al idioma elegido está completa en las pantallas principales",
+      "WEB-49 · La API está descrita (OpenAPI o similar)",
+      "WEB-51 · Los cambios de la API no rompen a quien ya se integró",
+      "Separar los datos de cada empresa",
+      "Un máximo de pasos por tarea"
+     ],
+     "perfiles": [
+      "Web empresarial",
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "woocommerce/woocommerce",
+     "url": "https://github.com/woocommerce/woocommerce",
+     "para": [
+      "Mostrar el texto de usuarios como texto, no como código",
+      "Calcular el precio y el total en el servidor",
+      "Que cada persona pueda borrar su cuenta",
+      "Liberar la reserva al vencer",
+      "El stock nunca queda negativo",
+      "Conservar el carrito al volver o iniciar sesión",
+      "Cupones con límite de uso",
+      "Mostrar el costo total antes de pagar",
+      "Poder comprar sin crear cuenta"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 9
+    },
+    {
+     "nombre": "apache/fineract",
+     "url": "https://github.com/apache/fineract",
+     "para": [
+      "Permitir solo los cambios de estado válidos",
+      "Errores con el mismo formato siempre",
+      "Separar los datos de cada empresa",
+      "Lo que entra debe cuadrar con lo que sale",
+      "Corregir con un movimiento contrario, no editando",
+      "No tocar un período ya cerrado",
+      "Que una segunda persona apruebe lo importante",
+      "Una sola regla de redondeo"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 9
+    },
+    {
+     "nombre": "medusajs/medusa",
+     "url": "https://github.com/medusajs/medusa",
+     "para": [
+      "No revelar si un correo tiene cuenta",
+      "Cifrar los datos delicados guardados",
+      "Rechazar la misma llave con otros datos",
+      "Verificar la firma de los avisos de pago",
+      "Responder rápido el aviso y trabajarlo en cola",
+      "Devolver el pago que no se puede convertir en pedido",
+      "Cupones con límite de uso",
+      "Subir directo al almacenamiento con permiso temporal"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 8
+    },
+    {
+     "nombre": "BurntSushi/ripgrep",
+     "url": "https://github.com/BurntSushi/ripgrep",
+     "para": [
+      "TER-09 · Los códigos de salida están documentados",
+      "TER-11 · Si se corta la tubería, termina en silencio",
+      "TER-18 · -q/--quiet silencia lo no esencial",
+      "TER-27 · Funciona con nombres de archivo raros",
+      "TER-43 · Aguanta entradas raras sin caerse",
+      "TER-44 · Tiene pruebas que corren el programa de verdad",
+      "TER-47 · Funciona en los sistemas que dice soportar"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "Expensify/App",
+     "url": "https://github.com/Expensify/App",
+     "para": [
+      "Mostrar cuando carga, cuando está vacío y cuando falla",
+      "No perder lo que la persona ya escribió",
+      "Evitar el doble envío",
+      "Funcionar con teclado y lector de pantalla",
+      "Adaptarse al celular",
+      "Aguantar una mala conexión",
+      "Pedir la cámara recién cuando se usa"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 7
+    },
+    {
+     "nombre": "juspay/hyperswitch",
+     "url": "https://github.com/juspay/hyperswitch",
+     "para": [
+      "Nunca devolver más de lo pagado",
+      "Manejar contracargos y disputas",
+      "Límite de conexiones a la base",
+      "Medir lo importante del negocio",
+      "Revisar el fraude antes de cobrar",
+      "Lista de bloqueo para medios de pago",
+      "No pagar dos veces a un tercero"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 7
+    },
+    {
+     "nombre": "n8n-io/n8n",
+     "url": "https://github.com/n8n-io/n8n",
+     "para": [
+      "Recuperar la clave con un enlace que vence",
+      "Exigir segundo factor a quienes administran",
+      "Documentar la API en un contrato",
+      "Pasar a una persona cuando la IA no puede",
+      "Controles contra instrucciones escondidas",
+      "Detectar datos personales en los textos",
+      "Comprobar el formato de lo que responde la IA"
+     ],
+     "perfiles": [
+      "Agentes de IA",
+      "Apps web"
+     ],
+     "citas": 8
+    },
+    {
+     "nombre": "directus/directus",
+     "url": "https://github.com/directus/directus",
+     "para": [
+      "Devolver solo los campos necesarios",
+      "Redirigir solo a destinos permitidos",
+      "Reintentar cuando dos operaciones chocan",
+      "Páginas con un máximo de resultados",
+      "No mostrar detalles internos en los errores",
+      "Tamaño máximo de lo que se recibe"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 6
+    },
+    {
+     "nombre": "getsentry/sentry",
+     "url": "https://github.com/getsentry/sentry",
+     "para": [
+      "Cifrar los datos delicados guardados",
+      "Cambiar la base sin detener la app",
+      "Borrar sin romper el historial",
+      "Activar un cambio de a poco",
+      "Poder volver atrás rápido",
+      "Alerta cuando sube el gasto"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 6
+    },
+    {
+     "nombre": "nextcloud/server",
+     "url": "https://github.com/nextcloud/server",
+     "para": [
+      "Enlaces compartidos que vencen",
+      "Espacio máximo por persona",
+      "Guardar versiones anteriores, con límite",
+      "Papelera con plazo",
+      "Bloquear un archivo mientras se escribe",
+      "Subir archivos grandes por partes"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 6
+    },
+    {
+     "nombre": "pretix/pretix",
+     "url": "https://github.com/pretix/pretix",
+     "para": [
+      "Poder cambiar una clave sin cortar el servicio",
+      "Cancelar y devolver con reglas claras",
+      "Apartar la hora mientras la persona completa los datos",
+      "Bloquear los cupos al vender",
+      "Una entrada se usa una sola vez",
+      "Lista de espera cuando se agota"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 6
+    },
+    {
+     "nombre": "pydantic/pydantic-ai",
+     "url": "https://github.com/pydantic/pydantic-ai",
+     "para": [
+      "AG04 · Argumentos validados antes de ejecutar",
+      "AG10 · Lo irreversible espera a una persona",
+      "AG12 · La aprobación tiene dueño",
+      "AG29 · Tope de gasto por tarea",
+      "AG37 · Una llamada a herramienta mal formada no rompe nada",
+      "AG42 · Pruebas propias sin IA real"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "serde-rs/serde",
+     "url": "https://github.com/serde-rs/serde",
+     "para": [
+      "BIB-03 · Los ejemplos de la documentación se ejecutan y funcionan",
+      "BIB-05 · La documentación de referencia se genera sin errores",
+      "BIB-14 · Cambiar la versión mínima del lenguaje se trata como cambio importante",
+      "BIB-15 · Declara la versión mínima del lenguaje y funciona en ella",
+      "BIB-16 · Funciona con las versiones mínimas de sus dependencias",
+      "BIB-24 · El código con memoria manual o concurrencia se prueba con herramientas especiales"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "crewAIInc/crewAI",
+     "url": "https://github.com/crewAIInc/crewAI",
+     "para": [
+      "AG10 · Lo irreversible espera a una persona",
+      "AG30 · Tope de pasos para toda la cadena",
+      "AG31 · Plazo máximo por llamada y por tarea",
+      "AG35 · Los errores de herramientas vuelven al modelo, no botan la tarea",
+      "AG37 · Una llamada a herramienta mal formada no rompe nada"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "date-fns/date-fns",
+     "url": "https://github.com/date-fns/date-fns",
+     "para": [
+      "BIB-13 · Las versiones mayores traen guía de migración",
+      "BIB-19 · Las pruebas cubren la API pública",
+      "BIB-20 · Se prueba el paquete construido, no solo la carpeta del código",
+      "BIB-21 · Funciona en todos los entornos que promete",
+      "BIB-37 · Dice qué versiones mantiene y cómo reportar fallas"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "guardian/frontend",
+     "url": "https://github.com/guardian/frontend",
+     "para": [
+      "Poder apagar una parte sin caer entera",
+      "Caché que se actualiza cuando cambia el dato",
+      "Imágenes en varios tamaños",
+      "Pedir consentimiento antes de medir o rastrear",
+      "Borrar de la caché solo lo que cambió"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 5
+    },
+    {
+     "nombre": "langchain-ai/langgraph",
+     "url": "https://github.com/langchain-ai/langgraph",
+     "para": [
+      "AG10 · Lo irreversible espera a una persona",
+      "AG13 · La espera sobrevive a un reinicio",
+      "AG14 · Antes de actuar tras una espera, se vuelve a mirar",
+      "AG30 · Tope de pasos para toda la cadena",
+      "AG34 · Repetir un paso no duplica el efecto"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "mitsuhiko/insta",
+     "url": "https://github.com/mitsuhiko/insta",
+     "para": [
+      "TER-32 · Guarda su configuración y caché donde corresponde (XDG)",
+      "TER-34 · No cambia archivos que no son suyos sin permiso",
+      "TER-41 · Dos copias a la vez no se pisan",
+      "TER-44 · Tiene pruebas que corren el programa de verdad",
+      "TER-45 · Se puede instalar como programa y desinstalar limpio"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "mozilla/fxa",
+     "url": "https://github.com/mozilla/fxa",
+     "para": [
+      "Guardar las contraseñas con un hash lento, nunca en texto",
+      "Cerrar sesión también en el servidor",
+      "Redirigir solo a destinos permitidos",
+      "Verificar la firma de los avisos de pago",
+      "Soportar avisos que llegan desordenados"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 5
+    },
+    {
+     "nombre": "publint/publint",
+     "url": "https://github.com/publint/publint",
+     "para": [
+      "BIB-01 · Está claro qué es público y qué es interno",
+      "BIB-06 · Trae tipos (TypeScript o Python)",
+      "BIB-20 · Se prueba el paquete construido, no solo la carpeta del código",
+      "BIB-27 · Los metadatos están completos y son válidos",
+      "BIB-28 · Los exports, main y bin apuntan a archivos que existen"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "ankitects/anki",
+     "url": "https://github.com/ankitects/anki",
+     "para": [
+      "Repasar cada cosa justo antes de olvidarla",
+      "Registrar la respuesta completa o nada",
+      "Poder deshacer una respuesta",
+      "Comprobar que el avance sea igual en todos los equipos"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "documenso/documenso",
+     "url": "https://github.com/documenso/documenso",
+     "para": [
+      "Roles con permisos separados",
+      "Cabeceras de seguridad del navegador",
+      "Aplicar los límites del plan en el servidor",
+      "Guardar las llaves de API con hash"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "Dolibarr/dolibarr",
+     "url": "https://github.com/Dolibarr/dolibarr",
+     "para": [
+      "WEB-02 · Hay una forma de crear el primer administrador sin pantalla",
+      "WEB-10 · Los datos de una empresa no aparecen en otra",
+      "WEB-16 · El historial no se puede editar ni borrar por usuarios normales",
+      "WEB-42 · Hay un comando documentado para respaldar"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "immich-app/immich",
+     "url": "https://github.com/immich-app/immich",
+     "para": [
+      "Imágenes en varios tamaños",
+      "Respaldos automáticos",
+      "Poder restaurar el respaldo",
+      "Reconocer un archivo ya subido"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "killbill/killbill",
+     "url": "https://github.com/killbill/killbill",
+     "para": [
+      "Un aviso repetido no actúa dos veces",
+      "Revisar pagos que quedaron a medias",
+      "Avisar y actuar cuando falla el cobro mensual",
+      "Cobrar la parte proporcional al cambiar de plan"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "kubernetes/kubectl",
+     "url": "https://github.com/kubernetes/kubectl",
+     "para": [
+      "TER-02 · Cada subcomando tiene su ayuda",
+      "TER-17 · Ofrece salida para máquinas",
+      "TER-29 · Las acciones peligrosas piden confirmación y se pueden confirmar por opción",
+      "TER-30 · Hay modo ensayo para cambios grandes"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "moodle/moodle",
+     "url": "https://github.com/moodle/moodle",
+     "para": [
+      "No cambiar la fecha de algo ya completado",
+      "Cerrar la prueba al acabarse el tiempo, en el servidor",
+      "Historial de cambios de notas",
+      "Pedir permiso de un adulto para menores"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "openai/openai-agents-python",
+     "url": "https://github.com/openai/openai-agents-python",
+     "para": [
+      "AG01 · Solo herramientas declaradas",
+      "AG03 · La herramienta actúa como la persona que pidió, no como administradora",
+      "AG06 · El modelo nunca ve las claves",
+      "AG27 · Trazas y registros sin datos peligrosos"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 5
+    },
+    {
+     "nombre": "openedx/edx-platform",
+     "url": "https://github.com/openedx/edx-platform",
+     "para": [
+      "Chequeo de salud que mire la base y la caché",
+      "Historial de cambios de notas",
+      "Poder anular un certificado",
+      "Pedir permiso de un adulto para menores"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "signalapp/Signal-Android",
+     "url": "https://github.com/signalapp/Signal-Android",
+     "para": [
+      "Registros sin claves ni datos personales",
+      "Mensajes que vencen se borran de verdad",
+      "Guardar los secretos en el almacén seguro del teléfono",
+      "Poder ocultar la pantalla en capturas"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "wikimedia/mediawiki",
+     "url": "https://github.com/wikimedia/mediawiki",
+     "para": [
+      "Mirar el contenido real de los archivos, no su nombre",
+      "Un peso máximo para la página",
+      "Historial de cada publicación",
+      "Que las direcciones antiguas sigan funcionando"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 4
+    },
+    {
+     "nombre": "bluesky-social/social-app",
+     "url": "https://github.com/bluesky-social/social-app",
+     "para": [
+      "Mostrar cuando carga, cuando está vacío y cuando falla",
+      "Contraste suficiente",
+      "Mostrar los mensajes pendientes o fallidos"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "cli/cli",
+     "url": "https://github.com/cli/cli",
+     "para": [
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves",
+      "UNI-12 · Hay un robot que propone actualizaciones",
+      "UNI-37 · El análisis estático de seguridad no encuentra problemas graves"
+     ],
+     "perfiles": [
+      "Programas de terminal",
+      "Cualquier programa"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "dotnet/eShop",
+     "url": "https://github.com/dotnet/eShop",
+     "para": [
+      "Guardar en el pedido el precio de ese momento",
+      "Guardar todo o nada",
+      "Guardar el aviso junto con el cambio"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "element-hq/synapse",
+     "url": "https://github.com/element-hq/synapse",
+     "para": [
+      "Medir el rendimiento con una prueba repetible",
+      "Borrar lo viejo según un plazo",
+      "Permitir ocultar el \"visto\""
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "EmbarkStudios/cargo-deny",
+     "url": "https://github.com/EmbarkStudios/cargo-deny",
+     "para": [
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves",
+      "UNI-11 · Los paquetes vienen de registros oficiales y con versión fija",
+      "UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "espocrm/espocrm",
+     "url": "https://github.com/espocrm/espocrm",
+     "para": [
+      "WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar",
+      "WEB-07 · Cada rol solo hace lo que le toca",
+      "WEB-08 · No se puede ver ni cambiar un registro ajeno cambiando el número en la dirección"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "formbricks/formbricks",
+     "url": "https://github.com/formbricks/formbricks",
+     "para": [
+      "Validar los datos en el servidor",
+      "Marcar el error en el campo que falló",
+      "Invitaciones que vencen"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "google/osv-scanner",
+     "url": "https://github.com/google/osv-scanner",
+     "para": [
+      "UNI-08 · Ningún paquete tiene fallas conocidas graves",
+      "UNI-09 · Para cada falla se dice a qué versión subir",
+      "UNI-15 · Se conocen las licencias de todos los paquetes y se marcan las que obligan algo"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "keycloak/keycloak",
+     "url": "https://github.com/keycloak/keycloak",
+     "para": [
+      "Frenar los intentos fallidos de entrada",
+      "Cabeceras de seguridad del navegador",
+      "Poder cambiar una clave sin cortar el servicio"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "magento/magento2",
+     "url": "https://github.com/magento/magento2",
+     "para": [
+      "Mostrar el costo total antes de pagar",
+      "Limitar cuándo se puede cambiar un pedido",
+      "Cancelar y devolver con reglas claras"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "microsoft/playwright",
+     "url": "https://github.com/microsoft/playwright",
+     "para": [
+      "WEB-12 · La API respeta exactamente los mismos permisos que las pantallas",
+      "WEB-46 · La traducción al idioma elegido está completa en las pantallas principales",
+      "WEB-47 · Números y fechas se muestran con el formato del país"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "pallets/flask",
+     "url": "https://github.com/pallets/flask",
+     "para": [
+      "BIB-26 · El paquete trae solo lo necesario",
+      "BIB-33 · Construir dos veces da el mismo paquete",
+      "BIB-34 · Se publica desde CI, con procedencia"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "stripe/stripe-node",
+     "url": "https://github.com/stripe/stripe-node",
+     "para": [
+      "Cambiar la API sin romper a quien ya la usa",
+      "Reintentar cada vez más lento y con azar",
+      "Reintentar solo lo que es seguro repetir"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "zizmorcore/zizmor",
+     "url": "https://github.com/zizmorcore/zizmor",
+     "para": [
+      "UNI-32 · Los workflows no tienen patrones peligrosos",
+      "UNI-33 · Los workflows piden solo los permisos que necesitan",
+      "UNI-34 · Acciones e imágenes fijadas por hash"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "alextselegidis/easyappointments",
+     "url": "https://github.com/alextselegidis/easyappointments",
+     "para": [
+      "Calcular la disponibilidad con descansos",
+      "Mostrar cada hora en la zona de la persona"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "android/nowinandroid",
+     "url": "https://github.com/android/nowinandroid",
+     "para": [
+      "Aguantar una mala conexión",
+      "Una sola sincronización a la vez"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "Automattic/wp-calypso",
+     "url": "https://github.com/Automattic/wp-calypso",
+     "para": [
+      "Cargar las partes pesadas solo al usarlas",
+      "Moneda, fecha e idioma según la persona"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "bluesky-social/atproto",
+     "url": "https://github.com/bluesky-social/atproto",
+     "para": [
+      "Aceptar solo los campos esperados",
+      "Cola de revisión para moderar"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "chatwoot/chatwoot",
+     "url": "https://github.com/chatwoot/chatwoot",
+     "para": [
+      "Cada persona ve y cambia solo lo suyo",
+      "Pasar a una persona cuando la IA no puede"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "deepset-ai/haystack",
+     "url": "https://github.com/deepset-ai/haystack",
+     "para": [
+      "AG30 · Tope de pasos para toda la cadena",
+      "AG45 · Respuestas con fuentes reales"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "gitleaks/gitleaks",
+     "url": "https://github.com/gitleaks/gitleaks",
+     "para": [
+      "UNI-01 · No hay claves escritas en el código",
+      "UNI-02 · Tampoco hay claves en el historial"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "hadolint/hadolint",
+     "url": "https://github.com/hadolint/hadolint",
+     "para": [
+      "UNI-34 · Acciones e imágenes fijadas por hash",
+      "UNI-36 · El Dockerfile sigue buenas prácticas"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "langfuse/langfuse",
+     "url": "https://github.com/langfuse/langfuse",
+     "para": [
+      "AG27 · Trazas y registros sin datos peligrosos",
+      "AG47 · Prompts, herramientas y modelo viven en el repo"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "licensee/licensee",
+     "url": "https://github.com/licensee/licensee",
+     "para": [
+      "UNI-13 · Tiene licencia, en un archivo en la raíz, y es una licencia conocida",
+      "UNI-14 · La licencia del manifiesto coincide con el archivo"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "lichess-org/lila",
+     "url": "https://github.com/lichess-org/lila",
+     "para": [
+      "Guardar las contraseñas con un hash lento, nunca en texto",
+      "Limitar el puntaje que se puede enviar"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "metabase/metabase",
+     "url": "https://github.com/metabase/metabase",
+     "para": [
+      "WEB-04 · Actualizar desde la versión anterior conserva los datos",
+      "WEB-49 · La API está descrita (OpenAPI o similar)"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "mkdocstrings/griffe",
+     "url": "https://github.com/mkdocstrings/griffe",
+     "para": [
+      "BIB-02 · Cada función, clase o tipo público tiene documentación",
+      "BIB-11 · Ningún cambio incompatible en una versión menor o parche"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "obi1kenobi/cargo-semver-checks",
+     "url": "https://github.com/obi1kenobi/cargo-semver-checks",
+     "para": [
+      "BIB-01 · Está claro qué es público y qué es interno",
+      "BIB-11 · Ningún cambio incompatible en una versión menor o parche"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "open-telemetry/semantic-conventions-genai",
+     "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+     "para": [
+      "AG41 · Trazas en formato estándar",
+      "AG39 · Cada paso queda anotado y se puede reconstruir"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "openfoodfoundation/openfoodnetwork",
+     "url": "https://github.com/openfoodfoundation/openfoodnetwork",
+     "para": [
+      "El stock nunca queda negativo",
+      "Limitar cuándo se puede cambiar un pedido"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "snyk/agent-scan",
+     "url": "https://github.com/snyk/agent-scan",
+     "para": [
+      "AG21 · Las herramientas MCP quedan fijadas",
+      "AG22 · Sin instrucciones escondidas en las herramientas propias"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "UKGovernmentBEIS/inspect_ai",
+     "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+     "para": [
+      "AG21 · Las herramientas MCP quedan fijadas",
+      "AG43 · Casos de evaluación versionados"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "aboutcode-org/scancode-toolkit",
+     "url": "https://github.com/aboutcode-org/scancode-toolkit",
+     "para": [
+      "UNI-16 · El código copiado de otros conserva su aviso"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "ag2ai/ag2",
+     "url": "https://github.com/ag2ai/ag2",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "akaunting/akaunting",
+     "url": "https://github.com/akaunting/akaunting",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "alphagov/notifications-api",
+     "url": "https://github.com/alphagov/notifications-api",
+     "para": [
+      "Tope de gasto en SMS, correo o IA"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "anchore/grype",
+     "url": "https://github.com/anchore/grype",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "anchore/syft",
+     "url": "https://github.com/anchore/syft",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "angr/angr",
+     "url": "https://github.com/angr/angr",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "anthropics/claude-agent-sdk-python",
+     "url": "https://github.com/anthropics/claude-agent-sdk-python",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "Anuken/Mindustry",
+     "url": "https://github.com/Anuken/Mindustry",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "arduino/arduino-cli",
+     "url": "https://github.com/arduino/arduino-cli",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "arduino/reference-en",
+     "url": "https://github.com/arduino/reference-en",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "ArduPilot/ardupilot",
+     "url": "https://github.com/ArduPilot/ardupilot",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "arendst/Tasmota",
+     "url": "https://github.com/arendst/Tasmota",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "arethetypeswrong/arethetypeswrong.github.io",
+     "url": "https://github.com/arethetypeswrong/arethetypeswrong.github.io",
+     "para": [
+      "BIB-07 · Los tipos corresponden al módulo de verdad"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Arize-ai/phoenix",
+     "url": "https://github.com/Arize-ai/phoenix",
+     "para": [
+      "AG27 · Trazas y registros sin datos peligrosos"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "artsy/eigen",
+     "url": "https://github.com/artsy/eigen",
+     "para": [
+      "Enlaces que abren la pantalla correcta"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "assert-rs/assert_cmd",
+     "url": "https://github.com/assert-rs/assert_cmd",
+     "para": [
+      "TER-44 · Tiene pruebas que corren el programa de verdad"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "aws-powertools/powertools-lambda-typescript",
+     "url": "https://github.com/aws-powertools/powertools-lambda-typescript",
+     "para": [
+      "Reintentar un cobro no cobra dos veces"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "axllent/mailpit",
+     "url": "https://github.com/axllent/mailpit",
+     "para": [
+      "WEB-48 · Los textos con acentos y ñ sobreviven a todo el viaje"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "bagisto/bagisto",
+     "url": "https://github.com/bagisto/bagisto",
+     "para": [
+      "Detectar problemas y decir cómo arreglarlos"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "bats-core/bats-core",
+     "url": "https://github.com/bats-core/bats-core",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "betaflight/betaflight",
+     "url": "https://github.com/betaflight/betaflight",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "bevyengine/bevy",
+     "url": "https://github.com/bevyengine/bevy",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "bitwes/Gut",
+     "url": "https://github.com/bitwes/Gut",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "boxed/mutmut",
+     "url": "https://github.com/boxed/mutmut",
+     "para": [
+      "UNI-25 · Las pruebas detectan errores de verdad"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "buserror/simavr",
+     "url": "https://github.com/buserror/simavr",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "capstone-engine/capstone",
+     "url": "https://github.com/capstone-engine/capstone",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "changesets/changesets",
+     "url": "https://github.com/changesets/changesets",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "CleverRaven/Cataclysm-DDA",
+     "url": "https://github.com/CleverRaven/Cataclysm-DDA",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "colinhacks/zod",
+     "url": "https://github.com/colinhacks/zod",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "conductor-oss/conductor",
+     "url": "https://github.com/conductor-oss/conductor",
+     "para": [
+      "Hacer algo cuando se agotan los reintentos"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "confident-ai/deepeval",
+     "url": "https://github.com/confident-ai/deepeval",
+     "para": [
+      "AG43 · Casos de evaluación versionados"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "cppcheck-opensource/cppcheck",
+     "url": "https://github.com/cppcheck-opensource/cppcheck",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "cuckoosandbox/cuckoo",
+     "url": "https://github.com/cuckoosandbox/cuckoo",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "duolingo/halflife-regression",
+     "url": "https://github.com/duolingo/halflife-regression",
+     "para": [
+      "Repasar cada cosa justo antes de olvidarla"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "electronicarts/IRIS",
+     "url": "https://github.com/electronicarts/IRIS",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "endless-sky/endless-sky",
+     "url": "https://github.com/endless-sky/endless-sky",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "erocarrera/pefile",
+     "url": "https://github.com/erocarrera/pefile",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "esphome/esphome",
+     "url": "https://github.com/esphome/esphome",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "espressif/esp-idf",
+     "url": "https://github.com/espressif/esp-idf",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "FlowiseAI/Flowise",
+     "url": "https://github.com/FlowiseAI/Flowise",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "frida/frida",
+     "url": "https://github.com/frida/frida",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "godot-gdunit-labs/gdUnit4",
+     "url": "https://github.com/godot-gdunit-labs/gdUnit4",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "godotengine/godot",
+     "url": "https://github.com/godotengine/godot",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "godotengine/godot-demo-projects",
+     "url": "https://github.com/godotengine/godot-demo-projects",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "golang/go",
+     "url": "https://github.com/golang/go",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "googleapis/release-please",
+     "url": "https://github.com/googleapis/release-please",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "hcoles/pitest",
+     "url": "https://github.com/hcoles/pitest",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "horsicq/Detect-It-Easy",
+     "url": "https://github.com/horsicq/Detect-It-Easy",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "httpie/cli",
+     "url": "https://github.com/httpie/cli",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "huggingface/smolagents",
+     "url": "https://github.com/huggingface/smolagents",
+     "para": [
+      "AG09 · El código que escribe el agente corre encerrado"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "infection/infection",
+     "url": "https://github.com/infection/infection",
+     "para": [
+      "UNI-25 · Las pruebas detectan errores de verdad"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "invoiceninja/invoiceninja",
+     "url": "https://github.com/invoiceninja/invoiceninja",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "jdx/mise",
+     "url": "https://github.com/jdx/mise",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "jqlang/jq",
+     "url": "https://github.com/jqlang/jq",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "junegunn/fzf",
+     "url": "https://github.com/junegunn/fzf",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "kevoreilly/CAPEv2",
+     "url": "https://github.com/kevoreilly/CAPEv2",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Khan/perseus",
+     "url": "https://github.com/Khan/perseus",
+     "para": [
+      "No mandar las respuestas correctas al navegador"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Klipper3d/klipper",
+     "url": "https://github.com/Klipper3d/klipper",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "koalaman/shellcheck",
+     "url": "https://github.com/koalaman/shellcheck",
+     "para": [
+      "TER-46 · Los scripts de shell del proyecto pasan ShellCheck"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "kubernetes/kubernetes",
+     "url": "https://github.com/kubernetes/kubernetes",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "langgenius/dify",
+     "url": "https://github.com/langgenius/dify",
+     "para": [
+      "AG09 · El código que escribe el agente corre encerrado"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "langgenius/dify-sandbox",
+     "url": "https://github.com/langgenius/dify-sandbox",
+     "para": [
+      "AG09 · El código que escribe el agente corre encerrado"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "letta-ai/letta",
+     "url": "https://github.com/letta-ai/letta",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "lief-project/LIEF",
+     "url": "https://github.com/lief-project/LIEF",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "love2d/love",
+     "url": "https://github.com/love2d/love",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "luanti-org/luanti",
+     "url": "https://github.com/luanti-org/luanti",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "lycheeverse/lychee",
+     "url": "https://github.com/lycheeverse/lychee",
+     "para": [
+      "UNI-29 · Los enlaces de la documentación no están rotos"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "mandiant/capa",
+     "url": "https://github.com/mandiant/capa",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "mandiant/capa-rules",
+     "url": "https://github.com/mandiant/capa-rules",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "mandiant/flare-floss",
+     "url": "https://github.com/mandiant/flare-floss",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "MarlinFirmware/Marlin",
+     "url": "https://github.com/MarlinFirmware/Marlin",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "meshtastic/firmware",
+     "url": "https://github.com/meshtastic/firmware",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "micropython/micropython",
+     "url": "https://github.com/micropython/micropython",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "microsoft/agent-framework",
+     "url": "https://github.com/microsoft/agent-framework",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "microsoft/autogen",
+     "url": "https://github.com/microsoft/autogen",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "microsoft/node-pty",
+     "url": "https://github.com/microsoft/node-pty",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "microsoft/PyRIT",
+     "url": "https://github.com/microsoft/PyRIT",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "microsoft/rushstack",
+     "url": "https://github.com/microsoft/rushstack",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "microsoft/semantic-kernel",
+     "url": "https://github.com/microsoft/semantic-kernel",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "NationalSecurityAgency/ghidra",
+     "url": "https://github.com/NationalSecurityAgency/ghidra",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "Neo23x0/signature-base",
+     "url": "https://github.com/Neo23x0/signature-base",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "nodejs/node",
+     "url": "https://github.com/nodejs/node",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "NVIDIA/garak",
+     "url": "https://github.com/NVIDIA/garak",
+     "para": [
+      "AG44 · Pruebas de ataque guardadas en el repo"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "oasdiff/oasdiff",
+     "url": "https://github.com/oasdiff/oasdiff",
+     "para": [
+      "WEB-51 · Los cambios de la API no rompen a quien ya se integró"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Web empresarial"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "odoo/odoo",
+     "url": "https://github.com/odoo/odoo",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 3
+    },
+    {
+     "nombre": "openai/evals",
+     "url": "https://github.com/openai/evals",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "OpenHands/OpenHands",
+     "url": "https://github.com/OpenHands/OpenHands",
+     "para": [
+      "AG42 · Pruebas propias sin IA real"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "OpenRA/OpenRA",
+     "url": "https://github.com/OpenRA/OpenRA",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "OpenTTD/OpenTTD",
+     "url": "https://github.com/OpenTTD/OpenTTD",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Orama-Interactive/Pixelorama",
+     "url": "https://github.com/Orama-Interactive/Pixelorama",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "orhun/git-cliff",
+     "url": "https://github.com/orhun/git-cliff",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "phaserjs/phaser",
+     "url": "https://github.com/phaserjs/phaser",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "platformio/platformio-core",
+     "url": "https://github.com/platformio/platformio-core",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "ppy/osu",
+     "url": "https://github.com/ppy/osu",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "PX4/PX4-Autopilot",
+     "url": "https://github.com/PX4/PX4-Autopilot",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "pygame-community/pygame-ce",
+     "url": "https://github.com/pygame-community/pygame-ce",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "pygame/pygame",
+     "url": "https://github.com/pygame/pygame",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "qemu/qemu",
+     "url": "https://github.com/qemu/qemu",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "qmk/qmk_firmware",
+     "url": "https://github.com/qmk/qmk_firmware",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "radareorg/radare2",
+     "url": "https://github.com/radareorg/radare2",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "raspberrypi/pico-sdk",
+     "url": "https://github.com/raspberrypi/pico-sdk",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "raysan5/raylib",
+     "url": "https://github.com/raysan5/raylib",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "ReFirmLabs/binwalk",
+     "url": "https://github.com/ReFirmLabs/binwalk",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "renode/renode",
+     "url": "https://github.com/renode/renode",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "rhysd/actionlint",
+     "url": "https://github.com/rhysd/actionlint",
+     "para": [
+      "UNI-32 · Los workflows no tienen patrones peligrosos"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "rizinorg/cutter",
+     "url": "https://github.com/rizinorg/cutter",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "rizinorg/rizin",
+     "url": "https://github.com/rizinorg/rizin",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "RocketChat/Rocket.Chat",
+     "url": "https://github.com/RocketChat/Rocket.Chat",
+     "para": [
+      "Quitar la ubicación y los datos ocultos de las fotos"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "rogpeppe/go-internal",
+     "url": "https://github.com/rogpeppe/go-internal",
+     "para": [
+      "TER-44 · Tiene pruebas que corren el programa de verdad"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "schemathesis/schemathesis",
+     "url": "https://github.com/schemathesis/schemathesis",
+     "para": [
+      "WEB-50 · La API no se cae con datos raros"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Scony/godot-gdscript-toolkit",
+     "url": "https://github.com/Scony/godot-gdscript-toolkit",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "semgrep/semgrep",
+     "url": "https://github.com/semgrep/semgrep",
+     "para": [
+      "UNI-37 · El análisis estático de seguridad no encuentra problemas graves"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "sharkdp/bat",
+     "url": "https://github.com/sharkdp/bat",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "sharkdp/fd",
+     "url": "https://github.com/sharkdp/fd",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "sharkdp/hyperfine",
+     "url": "https://github.com/sharkdp/hyperfine",
+     "para": [
+      "TER-37 · Responde rápido"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "Shopify/job-iteration",
+     "url": "https://github.com/Shopify/job-iteration",
+     "para": [
+      "Poder interrumpir y retomar una tarea larga"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Shopify/semian",
+     "url": "https://github.com/Shopify/semian",
+     "para": [
+      "Dejar de llamar a un servicio caído"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "siom79/japicmp",
+     "url": "https://github.com/siom79/japicmp",
+     "para": [
+      "BIB-11 · Ningún cambio incompatible en una versión menor o parche"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "sourcefrog/cargo-mutants",
+     "url": "https://github.com/sourcefrog/cargo-mutants",
+     "para": [
+      "UNI-25 · Las pruebas detectan errores de verdad"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "stripe/smokescreen",
+     "url": "https://github.com/stripe/smokescreen",
+     "para": [
+      "AG08 · La salida a internet de las herramientas está filtrada"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "stripe/stripe-mock",
+     "url": "https://github.com/stripe/stripe-mock",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "stryker-mutator/stryker-js",
+     "url": "https://github.com/stryker-mutator/stryker-js",
+     "para": [
+      "UNI-25 · Las pruebas detectan errores de verdad"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "SuiteCRM/SuiteCRM",
+     "url": "https://github.com/SuiteCRM/SuiteCRM",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "supertuxkart/stk-code",
+     "url": "https://github.com/supertuxkart/stk-code",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "taiki-e/cargo-hack",
+     "url": "https://github.com/taiki-e/cargo-hack",
+     "para": [
+      "BIB-22 · Cada combinación de opciones (features) compila y pasa"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "ThrowTheSwitch/Unity",
+     "url": "https://github.com/ThrowTheSwitch/Unity",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "trufflesecurity/trufflehog",
+     "url": "https://github.com/trufflesecurity/trufflehog",
+     "para": [
+      "AG06 · El modelo nunca ve las claves"
+     ],
+     "perfiles": [
+      "Agentes de IA",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "unicorn-engine/unicorn",
+     "url": "https://github.com/unicorn-engine/unicorn",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "VirusTotal/yara",
+     "url": "https://github.com/VirusTotal/yara",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "VirusTotal/yara-x",
+     "url": "https://github.com/VirusTotal/yara-x",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "wiremock/wiremock",
+     "url": "https://github.com/wiremock/wiremock",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "wled/WLED",
+     "url": "https://github.com/wled/WLED",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "x64dbg/x64dbg",
+     "url": "https://github.com/x64dbg/x64dbg",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "zaproxy/zaproxy",
+     "url": "https://github.com/zaproxy/zaproxy",
+     "para": [
+      "WEB-55 · Pasa una revisión pasiva de seguridad sin hallazgos altos"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "zephyrproject-rtos/zephyr",
+     "url": "https://github.com/zephyrproject-rtos/zephyr",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "zmkfirmware/zmk",
+     "url": "https://github.com/zmkfirmware/zmk",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    }
+   ]
+  },
+  {
+   "id": "guias",
+   "titulo": "Guías",
+   "explica": "Documentación, guías y artículos que explican el porqué o el cómo de una regla.",
+   "fuentes": [
+    {
+     "nombre": "promptfoo.dev · lista",
+     "url": "https://www.promptfoo.dev/docs/red-team/plugins/",
+     "para": [
+      "AG01 · Solo herramientas declaradas",
+      "AG02 · Las herramientas que leen se separan de las que escriben",
+      "AG04 · Argumentos validados antes de ejecutar",
+      "AG18 · Nunca las tres juntas sin un muro",
+      "AG20 · Destinos de salida en lista permitida",
+      "AG25 · La memoria se puede ver y borrar"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "API Extractor",
+     "url": "https://api-extractor.com/",
+     "para": [
+      "BIB-02 · Cada función, clase o tipo público tiene documentación",
+      "BIB-11 · Ningún cambio incompatible en una versión menor o parche"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs de interrupts",
+     "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+     "para": [
+      "AG14 · Antes de actuar tras una espera, se vuelve a mirar",
+      "AG34 · Repetir un paso no duplica el efecto"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "12factor, III y IV",
+     "url": "https://12factor.net/backing-services",
+     "para": [
+      "UNI-04 · Arranca solo con valores de mentira"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "12factor, III. Config",
+     "url": "https://12factor.net/config",
+     "para": [
+      "UNI-03 · El archivo de claves real no está en el repo, y hay uno de ejemplo"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "anthropic.com · enlace",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "para": [
+      "AG19 · La respuesta no saca datos por enlaces o imágenes"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "art. 226",
+     "url": "https://www.legislation.gov.uk/eudr/2006/112/article/226",
+     "para": [
+      "WEB-21 · Las facturas se numeran en orden, sin saltos y sin repetidos, aunque se emitan muchas a la vez"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "artificialintelligenceact.eu",
+     "url": "https://artificialintelligenceact.eu/article/50/",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "artículo",
+     "url": "https://www.sans.org/blog/designing-a-malware-analysis-lab-with-remnux",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "charlesreid1",
+     "url": "https://www.charlesreid1.com/wiki/12_Factor_CLI_Apps",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "cppcheck.sourceforge.io · página",
+     "url": "https://cppcheck.sourceforge.io/misra.php",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "deepeval.com · docs",
+     "url": "https://deepeval.com/docs/metrics-tool-correctness",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "doc.rust-lang.org",
+     "url": "https://doc.rust-lang.org/cargo/reference/semver.html",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs de red",
+     "url": "https://capev2.readthedocs.io/en/latest/installation/guest/network.html",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs Safeboot",
+     "url": "https://tasmota.github.io/docs/Safeboot/",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.espressif.com · docs",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/qemu.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.espressif.com · GPIO",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "docs.espressif.com · OTA",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "docs.espressif.com · WDT",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "docs.kicad.org · docs",
+     "url": "https://docs.kicad.org/9.0/en/cli/cli.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "docs.n8n.io · docs",
+     "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.npmjs.com · npm",
+     "url": "https://docs.npmjs.com/generating-provenance-statements",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.pypi.org · PyPI",
+     "url": "https://docs.pypi.org/trusted-publishers/",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.wokwi.com · docs",
+     "url": "https://docs.wokwi.com/wokwi-ci/getting-started",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.zephyrproject.org · docs",
+     "url": "https://docs.zephyrproject.org/latest/boards/native/native_sim/doc/index.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "docs.zephyrproject.org · pautas",
+     "url": "https://docs.zephyrproject.org/latest/contribute/coding_guidelines/index.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "esphome.io · docs",
+     "url": "https://esphome.io/components/safe_mode/",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "esphome.io · docs",
+     "url": "https://esphome.io/components/wifi/",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "go.dev/blog/module-compatibility",
+     "url": "https://go.dev/blog/module-compatibility",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "go.dev/doc/modules/version-numbers",
+     "url": "https://go.dev/doc/modules/version-numbers",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "google.github.io · docs",
+     "url": "https://google.github.io/osv-scanner/output/",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "gorelease / apidiff",
+     "url": "https://pkg.go.dev/golang.org/x/exp/cmd/gorelease",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "gut.readthedocs.io · docs",
+     "url": "https://gut.readthedocs.io/en/latest/Command-Line.html",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "intr_alloc",
+     "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/intr_alloc.html",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "invariantlabs.ai",
+     "url": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107",
+     "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/107",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118",
+     "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/118",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "lista completa",
+     "url": "https://gameaccessibilityguidelines.com/full-list/",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "línea de comandos",
+     "url": "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html",
+     "para": [
+      "Perfil «Juegos»"
+     ],
+     "perfiles": [
+      "Juegos"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "malo",
+     "url": "http://malo/?\"&A1",
+     "para": [
+      "WEB-39 · Las exportaciones a planilla no ejecutan fórmulas"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "medium.com/@jdxcode",
+     "url": "https://medium.com/@jdxcode/12-factor-cli-apps-dd3c227a0e46",
+     "para": [
+      "Perfil «Programas de terminal»"
+     ],
+     "perfiles": [
+      "Programas de terminal"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "metabase.com · docs",
+     "url": "https://www.metabase.com/docs/latest/permissions/introduction",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "mkdocstrings.github.io · guía",
+     "url": "https://mkdocstrings.github.io/griffe/guide/users/checking/",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "odoo.com · docs",
+     "url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html",
+     "para": [
+      "Perfil «Web empresarial»"
+     ],
+     "perfiles": [
+      "Web empresarial"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "orrick.com · Orrick",
+     "url": "https://www.orrick.com/zh-CN/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "osv.dev · osv.dev",
+     "url": "https://osv.dev/",
+     "para": [
+      "Perfil «Cualquier programa»"
+     ],
+     "perfiles": [
+      "Cualquier programa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "otro-sitio",
+     "url": "https://otro-sitio",
+     "para": [
+      "Redirigir solo a destinos permitidos"
+     ],
+     "perfiles": [
+      "Apps web"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "packaging.python.org",
+     "url": "https://packaging.python.org/en/latest/specifications/version-specifiers/",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "promptfoo.dev · docs",
+     "url": "https://www.promptfoo.dev/docs/providers/echo/",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "reproducible-builds.org",
+     "url": "https://reproducible-builds.org/",
+     "para": [
+      "UNI-21 · Si se construye dos veces, sale lo mismo"
+     ],
+     "perfiles": [
+      "Bibliotecas",
+      "Cualquier programa"
+     ],
+     "citas": 2
+    },
+    {
+     "nombre": "Revista Chilena de Derecho y Tecnología",
+     "url": "https://actascoloquiogiannini.uchile.cl/index.php/RCHDT/article/download/67546/74234/270182",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "rust-lang.github.io/api-guidelines",
+     "url": "https://rust-lang.github.io/api-guidelines/",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "Simon Willison",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "su documentación",
+     "url": "https://docs.piolabs.com/unit-testing",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "texto oficial",
+     "url": "https://www.bcn.cl/leychile/navegar?idLey=21459",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "texto V2.1.1",
+     "url": "https://www.etsi.org/deliver/etsi_en/303600_303699/303645/02.00.00_20/en_303645v020000a.pdf",
+     "para": [
+      "Perfil «Electrónica»"
+     ],
+     "perfiles": [
+      "Electrónica"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "typing.python.org",
+     "url": "https://typing.python.org/en/latest/spec/distributing.html",
+     "para": [
+      "Perfil «Bibliotecas»"
+     ],
+     "perfiles": [
+      "Bibliotecas"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "virustotal.github.io · CLI",
+     "url": "https://virustotal.github.io/yara-x/docs/cli/commands/",
+     "para": [
+      "Perfil «Ingeniería inversa»"
+     ],
+     "perfiles": [
+      "Ingeniería inversa"
+     ],
+     "citas": 1
+    },
+    {
+     "nombre": "«Design Patterns for Securing LLM Agents against Prompt Injections»",
+     "url": "https://arxiv.org/abs/2506.08837",
+     "para": [
+      "Perfil «Agentes de IA»"
+     ],
+     "perfiles": [
+      "Agentes de IA"
+     ],
+     "citas": 1
+    }
+   ]
+  }
+ ]
+}

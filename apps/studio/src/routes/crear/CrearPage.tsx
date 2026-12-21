@@ -139,7 +139,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
             <Cabeza>¿Cómo la quieres?</Cabeza>
             <div role="radiogroup" aria-label="Aspecto" className="grid gap-3.5 p-5 sm:grid-cols-3">
               {op.estilos.map((e) => (
-                <label key={e.id} className={cn('cursor-pointer overflow-hidden rounded-[11px] border has-focus-visible:ring-2 has-focus-visible:ring-ring', d.estilo === e.id ? 'border-ring ring-2 ring-ring' : 'border-input')}>
+                <label key={e.id} className={cn('relative cursor-pointer overflow-hidden rounded-[11px] border has-focus-visible:ring-2 has-focus-visible:ring-ring', d.estilo === e.id ? 'border-ring ring-2 ring-ring' : 'border-input')}>
                   <input type="radio" name="estilo" className="sr-only" checked={d.estilo === e.id} onChange={() => setD({ ...d, estilo: e.id })} />
                   <Muestra estilo={e.id} nombre={d.nombre} />
                   <span className="flex items-center gap-2 bg-accent px-3.5 py-2.5 font-medium">

@@ -207,7 +207,7 @@ function Una({ id }: { id: string }) {
           <div className="flex min-w-0 flex-[2_1_300px] flex-col gap-5">
             {a.reglas && (
               <Caja>
-                <Cabeza nota={`${a.reglas.cumple} de ${a.reglas.total}`} der={<Link to="/mi/pruebas" className={btn({ variant: 'ghost' })}>Ver las pruebas</Link>}>
+                <Cabeza nota={`${a.reglas.cumple} de ${a.reglas.total}`} der={<Link to="/mi/revisar" search={{ pestana: 'pruebas' }} className={btn({ variant: 'ghost' })}>Ver las pruebas</Link>}>
                   Pruebas pasadas
                 </Cabeza>
                 <div className="p-5">

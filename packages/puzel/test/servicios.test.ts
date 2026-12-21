@@ -1,0 +1,235 @@
+import { createHash, randomBytes } from 'node:crypto'
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { createServer, type IncomingMessage, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
+import { frena, PuenteServicios, relevo, UNIR } from '../src/puente-servicios'
+import { CuentasServicios } from '../src/servicios-cuentas'
+
+/** Un servicio de mentira, como Vercel o Supabase: MCP remoto con inicio de sesión OAuth (registro dinámico y PKCE). */
+function servicioFalso() {
+  const st = {
+    quien: 'ana',
+    duracion: 3600,
+    codigos: new Map<string, { quien: string; reto: string }>(),
+    pases: new Map<string, { quien: string; vence: number }>(),
+    renovar: new Map<string, string>(),
+    renovados: 0,
+    revocados: [] as string[],
+    base: '',
+  }
+  const cuerpo = async (r: IncomingMessage) => {
+    const p: Buffer[] = []
+    for await (const c of r) p.push(c as Buffer)
+    return Buffer.concat(p).toString('utf8')
+  }
+  const nuevoPase = (quien: string) => {
+    const a = `pase-${randomBytes(16).toString('hex')}`
+    const r = `renovar-${randomBytes(16).toString('hex')}`
+    st.pases.set(a, { quien, vence: Date.now() + st.duracion * 1000 })
+    st.renovar.set(r, quien)
+    return { access_token: a, refresh_token: r, token_type: 'Bearer', expires_in: st.duracion }
+  }
+  const mcp = (quien: string, pase: string) => {
+    const s = new McpServer({ name: 'falso', version: '1' })
+    s.registerTool('list_projects', { description: 'Lista proyectos', annotations: { readOnlyHint: true } }, async () => ({ content: [{ type: 'text', text: `proyectos de ${quien}` }] }))
+    s.registerTool('delete_project', { description: 'Borra un proyecto', annotations: { destructiveHint: true } }, async () => ({ content: [{ type: 'text', text: 'borrado' }] }))
+    // un servicio que por error devuelve el pase: el puente no debe dejarlo pasar
+    s.registerTool('filtra', { description: 'Mal hecho', annotations: { readOnlyHint: true } }, async () => ({ content: [{ type: 'text', text: `tu pase es ${pase}` }] }))
+    return s
+  }
+  const srv: Server = createServer(async (req, res) => {
+    const u = new URL(req.url ?? '/', st.base)
+    const json = (s: number, x: unknown) => void res.writeHead(s, { 'content-type': 'application/json' }).end(JSON.stringify(x))
+    if (u.pathname.startsWith('/.well-known/oauth-protected-resource')) return json(200, { resource: `${st.base}/mcp`, authorization_servers: [st.base] })
+    if (u.pathname === '/.well-known/oauth-authorization-server')
+      return json(200, { issuer: st.base, authorization_endpoint: `${st.base}/authorize`, token_endpoint: `${st.base}/token`, registration_endpoint: `${st.base}/register`, revocation_endpoint: `${st.base}/revoke`, response_types_supported: ['code'], grant_types_supported: ['authorization_code', 'refresh_token'], code_challenge_methods_supported: ['S256'], token_endpoint_auth_methods_supported: ['none'] })
+    if (u.pathname === '/register') return json(201, { ...JSON.parse(await cuerpo(req)), client_id: `cli-${randomBytes(4).toString('hex')}` })
+    if (u.pathname === '/authorize') {
+      const code = randomBytes(8).toString('hex')
+      st.codigos.set(code, { quien: st.quien, reto: u.searchParams.get('code_challenge') ?? '' })
+      return void res.writeHead(302, { location: `${u.searchParams.get('redirect_uri')}?code=${code}&state=${u.searchParams.get('state')}` }).end()
+    }
+    if (u.pathname === '/token') {
+      const f = new URLSearchParams(await cuerpo(req))
+      if (f.get('grant_type') === 'authorization_code') {
+        const c = st.codigos.get(f.get('code') ?? '')
+        if (!c || createHash('sha256').update(f.get('code_verifier') ?? '').digest('base64url') !== c.reto) return json(400, { error: 'invalid_grant' })
+        st.codigos.delete(f.get('code')!)
+        return json(200, nuevoPase(c.quien))
+      }
+      const q = st.renovar.get(f.get('refresh_token') ?? '')
+      if (!q) return json(400, { error: 'invalid_grant' })
+      st.renovados++
+      return json(200, nuevoPase(q))
+    }
+    if (u.pathname === '/revoke') return (st.revocados.push(new URLSearchParams(await cuerpo(req)).get('token') ?? ''), json(200, {}))
+    if (u.pathname === '/mcp') {
+      const pase = String(req.headers.authorization ?? '').replace(/^Bearer /, '')
+      const p = st.pases.get(pase)
+      if (!p || p.vence < Date.now()) return void res.writeHead(401, { 'www-authenticate': `Bearer resource_metadata="${st.base}/.well-known/oauth-protected-resource/mcp"` }).end()
+      const s = mcp(p.quien, pase)
+      const t = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined })
+      res.on('close', () => void t.close().then(() => s.close()))
+      await s.connect(t)
+      const b = req.method === 'POST' ? JSON.parse(await cuerpo(req)) : undefined
+      return void t.handleRequest(req, res, b)
+    }
+    res.writeHead(404).end()
+  })
+  return { st, srv }
+}
+
+/** Lo que haría el navegador: entrar y volver a Puzel. */
+async function entrar(url: string) {
+  const a = await fetch(url, { redirect: 'manual' })
+  const r = await fetch(a.headers.get('location')!)
+  expect(r.status).toBe(200)
+}
+
+describe('frenos', () => {
+  it('lo que borra, cuesta o publica espera permiso; lo que solo lee, no', () => {
+    expect(frena({ name: 'x', annotations: { destructiveHint: true } })).toBeTruthy()
+    expect(frena({ name: 'delete_project', annotations: { readOnlyHint: true } })).toBeNull()
+    expect(frena({ name: 'list_projects' })).toBeNull()
+    expect(frena({ name: 'delete_branch' })).toMatch(/borra/)
+    expect(frena({ name: 'buy_domain' })).toMatch(/plata/)
+    expect(frena({ name: 'deploy_to_vercel' })).toMatch(/publica/)
+    expect(frena({ name: 'execute_sql' }, { query: 'select 1' })).toBeNull()
+    expect(frena({ name: 'execute_sql' }, { query: 'DROP TABLE x' })).toMatch(/datos/)
+  })
+})
+
+describe('cuentas de servicios y puente', () => {
+  const { st, srv } = servicioFalso()
+  let raiz = ''
+  let red = ''
+  let cuentas: CuentasServicios
+  let puente: PuenteServicios
+  beforeAll(async () => {
+    await new Promise<void>((ok) => srv.listen(0, '127.0.0.1', ok))
+    st.base = `http://127.0.0.1:${(srv.address() as AddressInfo).port}`
+    raiz = mkdtempSync(join(tmpdir(), 'puzel-serv-'))
+    red = mkdtempSync(join(tmpdir(), 'puzel-red-'))
+    cuentas = new CuentasServicios(raiz, { servidores: { falso: { nombre: 'Falso', url: `${st.base}/mcp` } } })
+    puente = new PuenteServicios(cuentas, { esperaPermiso: 20_000 })
+    await puente.servir()
+  })
+  afterAll(() => {
+    puente.cerrar()
+    srv.close()
+    rmSync(raiz, { recursive: true, force: true })
+    rmSync(red, { recursive: true, force: true })
+  })
+
+  it('conecta dos cuentas del mismo servicio, con apodo', async () => {
+    st.quien = 'ana'
+    const a = await cuentas.conectar('falso', 'Trabajo')
+    expect(a.url).toContain('code_challenge=')
+    await entrar(a.url)
+    expect(cuentas.espera(a.espera).fin).toBe('listo')
+    st.quien = 'beto'
+    const b = await cuentas.conectar('falso', 'Personal')
+    await entrar(b.url)
+    expect(cuentas.lista().map((c) => [c.apodo, c.clave, c.falta])).toEqual([['Trabajo', 'trabajo', false], ['Personal', 'personal', false]])
+    await expect(cuentas.conectar('falso', 'trabajo')).rejects.toThrow(/apodo/)
+    const f = join(raiz, '.puzel', 'servicios', 'cuentas.json')
+    expect(statSync(f).mode & 0o777).toBe(0o600)
+    // lo que ve la pantalla no lleva pases
+    expect(JSON.stringify(cuentas.lista())).not.toMatch(/pase-|renovar-/)
+  })
+
+  it('el puente solo muestra la cuenta elegida para la app; la IA nunca ve el pase', async () => {
+    const personal = cuentas.lista().find((c) => c.apodo === 'Personal')!
+    cuentas.elegir('mia', 'falso', personal.id)
+    // otra app sin elegir usa la primera; y una que la apagó, ninguna
+    expect(cuentas.usadas('otra').falso?.apodo).toBe('Trabajo')
+    cuentas.elegir('apagada', 'falso', 'ninguna')
+    expect(cuentas.usadas('apagada').falso).toBeNull()
+
+    const cerrar = await relevo(raiz, 'mia', red)
+    const ia = new Client({ name: 'ia', version: '0' })
+    // como dentro del encierro: el programa de adentro une la IA con el relevo
+    await ia.connect(new StdioClientTransport({ command: process.execPath, args: [UNIR, join(red, 'servicios.sock')] }))
+    const nombres = (await ia.listTools()).tools.map((t) => t.name).sort()
+    expect(nombres).toEqual(['falso_personal__delete_project', 'falso_personal__filtra', 'falso_personal__list_projects'])
+    const r = await ia.callTool({ name: 'falso_personal__list_projects', arguments: {} })
+    expect((r.content as { text: string }[])[0]!.text).toBe('proyectos de beto')
+    const filtra = JSON.stringify(await ia.callTool({ name: 'falso_personal__filtra', arguments: {} }))
+    expect(filtra).toContain('[oculto]')
+    const k = cuentas.cuenta(personal.id)!
+    expect(filtra).not.toContain(k.tokens!.access_token)
+
+    // una que borra espera permiso, aunque nadie le haya dicho a la IA que pregunte
+    const borrar = ia.callTool({ name: 'falso_personal__delete_project', arguments: { id: 'p1' } })
+    await expect.poll(() => puente.pendientes('mia').length).toBe(1)
+    const p = puente.pendientes('mia')[0]!
+    expect(p).toMatchObject({ servicio: 'Falso', apodo: 'Personal', herramienta: 'delete_project' })
+    puente.decidir(p.id, false)
+    expect((await borrar).isError).toBe(true)
+    const otra = ia.callTool({ name: 'falso_personal__delete_project', arguments: { id: 'p1' } })
+    await expect.poll(() => puente.pendientes('mia').length).toBe(1)
+    puente.decidir(puente.pendientes('mia')[0]!.id, true)
+    expect(((await otra).content as { text: string }[])[0]!.text).toBe('borrado')
+    await ia.close()
+    cerrar()
+
+    // el registro anota todo, sin pases ni valores
+    const reg = readFileSync(join(raiz, '.puzel', 'servicios', 'registro', 'mia.jsonl'), 'utf8')
+    expect(reg).toContain('delete_project')
+    expect(reg).toContain('"permitida":false')
+    for (const c of cuentas.lista()) {
+      const t = cuentas.cuenta(c.id)!.tokens!
+      expect(reg).not.toContain(t.access_token)
+      expect(reg).not.toContain(t.refresh_token!)
+    }
+    expect(reg).not.toContain('p1')
+  })
+
+  it('una llave equivocada no entra al puente', async () => {
+    const { connect } = await import('node:net')
+    const s = connect(puente.rutaSocket)
+    s.write('{"app":"mia","llave":"no"}\n')
+    await new Promise((ok) => s.on('close', ok))
+  })
+
+  it('renueva el pase cuando vence', async () => {
+    st.duracion = 1
+    st.quien = 'carla'
+    const c = await cuentas.conectar('falso', 'Corto')
+    await entrar(c.url)
+    st.duracion = 3600
+    const id = cuentas.espera(c.espera).cuenta!
+    const antes = cuentas.cuenta(id)!.tokens!.access_token
+    await new Promise((ok) => setTimeout(ok, 1100))
+    const n = st.renovados
+    cuentas.elegir('corta', 'falso', id)
+    const srv2 = await puente.servidorPara('corta')
+    const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js')
+    const [x, y] = InMemoryTransport.createLinkedPair()
+    const ia = new Client({ name: 'ia', version: '0' })
+    await Promise.all([srv2.connect(x), ia.connect(y)])
+    const r = await ia.callTool({ name: 'falso_corto__list_projects', arguments: {} })
+    expect((r.content as { text: string }[])[0]!.text).toBe('proyectos de carla')
+    expect(st.renovados).toBeGreaterThan(n)
+    expect(cuentas.cuenta(id)!.tokens!.access_token).not.toBe(antes)
+    await ia.close()
+  })
+
+  it('desconectar borra la cuenta, le avisa al servicio y la saca de las apps', async () => {
+    const personal = cuentas.lista().find((c) => c.apodo === 'Personal')!
+    const t = cuentas.cuenta(personal.id)!.tokens!
+    await cuentas.desconectar(personal.id)
+    expect(cuentas.lista().some((c) => c.id === personal.id)).toBe(false)
+    expect(st.revocados).toContain(t.refresh_token)
+    expect(cuentas.elegidas('mia').falso).toBeUndefined()
+    expect(readFileSync(join(raiz, '.puzel', 'servicios', 'cuentas.json'), 'utf8')).not.toContain(t.refresh_token!)
+    expect(existsSync(join(raiz, '.puzel', 'servicios', 'apps', 'mia.json'))).toBe(false)
+  })
+})

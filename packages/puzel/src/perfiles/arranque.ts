@@ -9,8 +9,8 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import YAML from 'yaml'
-import { leer, listar, mainsDeGo, seccion, toml } from './detectar'
-import type { FichaArranque, Paso, Perfil } from './tipos'
+import { detectar, leer, listar, mainsDeGo, seccion, toml } from './detectar'
+import type { FichaArranque, Paso, Perfil, TareaAgente } from './tipos'
 
 const VENV = '.puzel-venv'
 const PY = `${VENV}/bin/python`
@@ -146,7 +146,31 @@ export function deducirArranque(dir: string, lista = listar(dir), perfil?: Perfi
     f.notas.push('Se enciende con Docker. Por ahora no la enciendo yo: solo anoto cómo se hace.')
   }
   if (!f.desde.length) f.notas.push('No encontré cómo se instala ni cómo se prueba. Puedes escribirlo tú.')
+  if ((perfil ?? detectar(dir, lista)).tipos?.includes('agentes')) {
+    f.agente = tareaDeAgente(dir, lista, f)
+    if (!f.agente) f.notas.push('Es un agente de IA, pero no encontré cómo se le da una tarea. Escríbelo para que pueda probarlo.')
+  }
   return f
+}
+
+/** Cómo se le da una tarea a un agente, deducido de sus archivos. null si no se sabe. */
+export function tareaDeAgente(dir: string, lista: string[], f: FichaArranque): TareaAgente | null {
+  if (f.programa) return { modo: 'comando', cmd: [...f.programa, '{tarea}'] }
+  if (f.lenguaje === 'python') {
+    const py = lista.includes(PY) ? PY : f.instalar.length ? PY : 'python3'
+    const entrada = ['main.py', 'agent.py', 'app.py', 'run.py', 'cli.py', 'src/main.py', 'src/agent.py'].find((x) => lista.includes(x) && /__name__\s*==\s*["']__main__["']/.test(leer(dir, x, 256 * 1024) ?? ''))
+    return entrada ? { modo: 'comando', cmd: [py, entrada, '{tarea}'] } : null
+  }
+  if (f.lenguaje === 'javascript') {
+    let pkg: { scripts?: Record<string, string> } = {}
+    try {
+      pkg = JSON.parse(leer(dir, 'package.json') ?? '{}')
+    } catch {}
+    if (pkg.scripts?.start && !/\b(next|vite|nuxt|astro|react-scripts)\b/.test(pkg.scripts.start)) return { modo: 'comando', cmd: ['npm', 'start', '--silent', '--', '{tarea}'] }
+    const entrada = ['index.js', 'main.js', 'agent.js', 'index.mjs', 'main.mjs', 'agent.mjs'].find((x) => lista.includes(x))
+    return entrada ? { modo: 'comando', cmd: ['node', entrada, '{tarea}'] } : null
+  }
+  return null
 }
 
 // ---------------------------------------------------------------- guardar y confirmar
@@ -181,7 +205,24 @@ export function validarArranque(x: unknown, base: FichaArranque): FichaArranque 
     desde: 'desde' in o ? lista(o.desde, 200, 20) : base.desde,
     confirmada: o.confirmada === true,
     notas: 'notas' in o ? lista(o.notas, 300, 10) : base.notas,
+    ...('agente' in o ? { agente: validarTarea(o.agente) } : base.agente !== undefined ? { agente: base.agente } : {}),
   }
+}
+function validarTarea(x: unknown): TareaAgente | null {
+  const o = (x ?? {}) as Record<string, unknown>
+  if (o.modo === 'comando') {
+    const cmd = lista(o.cmd, 300, 40).filter(Boolean)
+    return cmd.length ? { modo: 'comando', cmd } : null
+  }
+  if (o.modo === 'http') {
+    const encender = lista(o.encender, 300, 40).filter(Boolean)
+    const puerto = Number(o.puerto)
+    const ruta = texto(o.ruta, 200)
+    const campo = texto(o.campo, 60)
+    if (!encender.length || !Number.isInteger(puerto) || puerto < 1 || puerto > 65535 || !ruta.startsWith('/') || !/^[\w.-]+$/.test(campo)) return null
+    return { modo: 'http', encender, puerto, ruta, campo }
+  }
+  return null
 }
 
 export function leerArranque(raiz: string, id: string): FichaArranque | null {

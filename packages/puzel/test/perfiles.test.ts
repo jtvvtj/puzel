@@ -25,7 +25,7 @@ afterEach(() => {
 })
 const m0 = (x: Partial<U.Medidas> = {}): U.Medidas => ({ porQue: {}, ...x })
 const est = (r: ReglaPerfil) => r.estado
-const PERFIL = { lenguajes: ['javascript'], manifiestos: [], terminal: true, motivo: '', web: false }
+const PERFIL = { lenguajes: ['javascript'], manifiestos: [], terminal: true, motivo: '', web: false, tipos: [] }
 const existe = (d: string) => (rel: string) => listar(d).includes(rel) || listar(d).some((f) => f.startsWith(`${rel}/`))
 
 describe('qué tipo de software es', () => {
@@ -289,3 +289,12 @@ describe.runIf(puedeUsarEncierro() && !process.env.PUZEL_SIN_RED)('gitleaks y OS
     expect(JSON.stringify(r)).not.toContain('sk_live')
   }, 300_000)
 })
+
+it('una carpeta de electrónica muestra su sección de reglas que leen el código', async () => {
+  const d = nueva({ 'platformio.ini': '[env:esp32]\nplatform = espressif32\nboard = esp32dev\nframework = arduino\n', 'src/main.cpp': '#include <Arduino.h>\nconst char* clave = "miwifi12345";\nvoid setup() { pinMode(6, OUTPUT); }\nvoid loop() { delay(1000); }\n' })
+  const r = await revisarPerfil(d, { sinInternet: true, saltar: ['ficha', 'herramientas'] })
+  expect(r.perfil.tipos).toContain('electronica')
+  const s = r.secciones.find((x) => x.id === 'electronica')
+  expect(s?.reglas.length).toBeGreaterThan(5)
+  expect(s?.reglas.some((x) => x.estado === 'falta')).toBe(true)
+}, 120_000)

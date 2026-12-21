@@ -37,12 +37,17 @@ export async function dentro(agente: string, dirPedida: string, args: string[], 
   }
   const guardada = join(raiz, '.puzel', 'conversaciones', `${abierta?.id ?? basename(dir)}-${agente}`)
   mkdirSync(guardada, { recursive: true, mode: 0o700 })
-  const e = await encerrarAgente(dir, agente, '', args, {
+  // las cuentas de servicios que usa esta app (Vercel, Supabase…) llegan por el puente de Puzel, sin la sesión
+  const serv = await import('./puente-servicios').then((p) => p.paraEncierro(raiz, abierta?.id ?? basename(dir))).catch(() => null)
+  const servConfig: Record<string, string> = serv && agente === 'claude' ? { 'servicios-mcp.json': JSON.stringify({ mcpServers: { servicios: serv.mcp } }) } : {}
+  const e = await encerrarAgente(dir, agente, '', serv && agente === 'claude' ? ['--mcp-config', '/tmp/casa/servicios-mcp.json', ...args] : args, {
     terminal: true,
+    ...(serv ? { enRed: serv.enRed } : {}),
     conserva: { de: guardada, en: CONVERSA[agente] },
     // Claude Code pregunta el color y si confía en la carpeta la primera vez: ya va contestado
-    ...(agente === 'claude' ? { archivos: { '.claude.json': JSON.stringify({ theme: 'dark', hasCompletedOnboarding: true, projects: { [dir]: { hasTrustDialogAccepted: true, enabledMcpjsonServers: ['puzel'] } } }) } } : {}),
+    ...(agente === 'claude' ? { archivos: { '.claude.json': JSON.stringify({ theme: 'dark', hasCompletedOnboarding: true, projects: { [dir]: { hasTrustDialogAccepted: true, enabledMcpjsonServers: ['puzel'] } } }), ...servConfig } } : {}),
   })
+  if (serv && agente === 'opencode') e.env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ mcp: { servicios: { type: 'local', command: [serv.mcp.command, ...serv.mcp.args], enabled: true, timeout: 600_000 } } })
   // Ctrl+C es para el asistente, no para esto que lo cuida
   process.on('SIGINT', () => {})
   // si la terminal se cierra de golpe, el asistente se cierra con ella

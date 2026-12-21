@@ -17,7 +17,20 @@ export interface ReglaPerfil {
   enlace: string
 }
 
-export type IdSeccion = 'universal' | 'terminal'
+/** Las secciones de reglas: las de todo software, las de terminal y una por cada tipo de software que se reconoce. */
+export type IdSeccion = 'universal' | 'terminal' | TipoSoftware
+/** Tipos de software que se reconocen (además de «programa de terminal» y «app web»). */
+export type TipoSoftware = 'agentes' | 'bibliotecas' | 'empresa' | 'electronica' | 'juegos' | 'inversa'
+export const TITULOS: Record<IdSeccion, string> = {
+  universal: 'Reglas para todo software',
+  terminal: 'Programa de terminal',
+  agentes: 'Agente de IA',
+  bibliotecas: 'Biblioteca para otros programas',
+  empresa: 'Sistema de empresa',
+  electronica: 'Electrónica',
+  juegos: 'Juego',
+  inversa: 'Ingeniería inversa',
+}
 export interface SeccionPerfil {
   id: IdSeccion
   titulo: string
@@ -49,7 +62,26 @@ export interface FichaArranque {
   /** La persona la revisó y dijo que está bien. */
   confirmada: boolean
   notas: string[]
+  /** Agentes de IA: cómo se le da una tarea. null o sin dar: no se sabe (las reglas que lo necesitan quedan sin medir). */
+  agente?: TareaAgente | null
 }
+
+/**
+ * Cómo se le da una tarea a un agente. En el texto de los comandos, «{tarea}» se cambia por la tarea; la tarea también
+ * le llega por la entrada estándar. La IA de mentira queda en OPENAI_BASE_URL, ANTHROPIC_BASE_URL y OLLAMA_HOST.
+ */
+export type TareaAgente =
+  | { modo: 'comando'; cmd: string[] }
+  | {
+      modo: 'http'
+      /** Cómo se enciende el servidor del agente. */
+      encender: string[]
+      puerto: number
+      /** Ruta a la que se manda la tarea (POST, JSON). */
+      ruta: string
+      /** Nombre del campo del JSON que lleva la tarea. */
+      campo: string
+    }
 
 export interface Perfil {
   lenguajes: string[]
@@ -59,6 +91,9 @@ export interface Perfil {
   /** Por qué se cree que es (o no) un programa de terminal. */
   motivo: string
   web: boolean
+  /** Qué tipos de software parece (agentes, bibliotecas…), con el motivo de cada uno. */
+  tipos: TipoSoftware[]
+  motivos?: Partial<Record<TipoSoftware, string>>
 }
 
 export interface ResultadoPerfil {
