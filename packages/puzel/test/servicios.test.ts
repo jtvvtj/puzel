@@ -96,7 +96,15 @@ async function entrar(url: string) {
 describe('frenos', () => {
   it('lo que borra, cuesta o publica espera permiso; lo que solo lee, no', () => {
     expect(frena({ name: 'x', annotations: { destructiveHint: true } })).toBeTruthy()
-    expect(frena({ name: 'delete_project', annotations: { readOnlyHint: true } })).toBeNull()
+    // si dice que solo lee pero su nombre borra, se pregunta igual
+    expect(frena({ name: 'delete_project', annotations: { readOnlyHint: true } })).toBeTruthy()
+    expect(frena({ name: 'get_logs', annotations: { readOnlyHint: true } })).toBeNull()
+    // falla cerrado: lo que no se sabe que solo lee, espera permiso
+    expect(frena({ name: 'update_settings' })).toBeTruthy()
+    expect(frena({ name: 'vercel_trabajo__list_projects' })).toBeNull()
+    expect(frena({ name: 'execute_sql' }, { query: 'select 1; drop table x' })).toMatch(/datos/)
+    expect(frena({ name: 'execute_sql' }, { query: 'with t as (select 1) select * from t' })).toBeNull()
+    expect(frena({ name: 'apply_migration' }, { query: 'select 1' })).toMatch(/datos/)
     expect(frena({ name: 'list_projects' })).toBeNull()
     expect(frena({ name: 'delete_branch' })).toMatch(/borra/)
     expect(frena({ name: 'buy_domain' })).toMatch(/plata/)
