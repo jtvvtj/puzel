@@ -66,7 +66,8 @@ async function electron(plat: string, en: string) {
   mkdirSync(en, { recursive: true })
   // los de Linux y Mac traen permisos y enlaces que hay que respetar
   if (process.platform === 'darwin') corre('ditto', ['-x', '-k', zip, en])
-  else if (process.platform === 'win32') corre('tar', ['-xf', zip, '-C', en])
+  // el tar de Windows (bsdtar) abre .zip; el de Git Bash, que puede ir antes en el PATH, confunde «C:» con un servidor
+  else if (process.platform === 'win32') corre(join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe'), ['-xf', zip, '-C', en])
   else if (plat.startsWith('win32')) corre('python3', ['-I', '-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])', zip, en])
   else corre('unzip', ['-q', zip, '-d', en])
 }
