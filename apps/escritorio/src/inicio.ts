@@ -1,5 +1,5 @@
 /** La primera vez: deja el motor de Puzel dentro de Linux (WSL, este Linux o la máquina del Mac), revisa el computador y pregunta qué IA escribe. */
-import { execFile, spawn } from 'node:child_process'
+import { type ChildProcess, execFile, spawn } from 'node:child_process'
 import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { leerDonde, type Donde } from './motor'
@@ -38,11 +38,24 @@ export async function distros(): Promise<string[]> {
 export const prepararWsl = (idioma: Idioma = 'es') => new Promise<void>((ok, mal) => execFile('powershell.exe', ['-NoProfile', '-Command', "$p = Start-Process wsl.exe -ArgumentList '--install','-d','Ubuntu' -Verb RunAs -Wait -PassThru; exit $p.ExitCode"], { windowsHide: true }, (e) => (e ? mal(new Error(texto(idioma, 'inicio.wsl_no_preparado'))) : ok())))
 
 const DEJAR = `set -e
-v=$1; d=$HOME/.local/share/puzel/motor; mkdir -p "$d"; t=$(mktemp -d "$d/.bajando.XXXXXX"); trap 'rm -rf "$t"' EXIT
+v=$1; d=$HOME/.local/share/puzel/motor; mkdir -p "$d"; t=$(mktemp -d "$d/.bajando.XXXXXX"); trap 'rm -rf "$t"' EXIT; trap 'exit 1' INT TERM HUP
 tar xz -C "$t"; test -x "$t/node/bin/node"; "$t/node/bin/node" -e 0
 rm -rf "$d/$v"; mv "$t" "$d/$v"; trap - EXIT
 for x in "$d"/*/; do if [ "$x" != "$d/$v/" ]; then rm -rf "$x"; fi; done
 echo "LISTO $d/$v"`
+let copiando: ChildProcess | null = null
+/** Si Puzel se cierra mientras copia el motor, la copia se detiene (y su carpeta temporal se borra) en vez de seguir sola. */
+export function detenerCopia() {
+  const h = copiando
+  if (!h?.pid) return
+  copiando = null
+  try {
+    if (process.platform !== 'win32') process.kill(-h.pid, 'SIGTERM')
+    else h.kill()
+  } catch {
+    h.kill()
+  }
+}
 /** Pone el motor en Linux. Lo nuevo se prepara aparte y recién entonces reemplaza a lo anterior; las apps no se tocan. */
 export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: number) => void, idioma: Idioma = 'es'): Promise<Donde> {
   const s = sistema()
@@ -51,7 +64,10 @@ export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: nu
   const total = statSync(p.archivo).size
   const raiz = await new Promise<string>((ok, mal) => {
     const [cmd, args] = enLinux(s, ['bash', '-c', DEJAR, 'puzel', p.version], lugar(distro))
-    const h = spawn(cmd, args, { windowsHide: true })
+    // en su propio grupo (Linux y Mac), para poder detenerla entera si se cierra Puzel a la mitad
+    const h = spawn(cmd, args, { windowsHide: true, detached: s !== 'windows' })
+    copiando = h
+    h.on('close', () => { if (copiando === h) copiando = null })
     let van = 0
     let out = ''
     let err = ''
