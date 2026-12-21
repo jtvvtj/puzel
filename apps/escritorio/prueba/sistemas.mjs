@@ -12,8 +12,8 @@ if (!programa || !datos || !fotos) throw new Error('uso: node sistemas.mjs <prog
 mkdirSync(fotos, { recursive: true })
 // PUZEL_SIN_AISLAMIENTO=1: abre como lo hace el AppImage en un Ubuntu que no deja aislar
 // en español: Puzel sigue el idioma del sistema, y los computadores de GitHub están en inglés
-const args = [...(process.env.PUZEL_SIN_AISLAMIENTO ? ['--no-sandbox'] : []), '--lang=es']
-const a = await _electron.launch({ executablePath: programa, args, env: { ...process.env, LANG: 'es_ES.UTF-8', LANGUAGE: 'es', PUZEL_PRUEBA: '1', PUZEL_DATOS: datos }, timeout: 120_000 })
+const args = [...(process.env.PUZEL_SIN_AISLAMIENTO ? ['--no-sandbox'] : []), `--lang=${process.env.PUZEL_PRUEBA_IDIOMA ?? 'es'}`]
+const a = await _electron.launch({ executablePath: programa, args, env: { ...process.env, LANG: process.env.PUZEL_PRUEBA_IDIOMA === 'en' ? 'en_US.UTF-8' : 'es_ES.UTF-8', LANGUAGE: process.env.PUZEL_PRUEBA_IDIOMA ?? 'es', PUZEL_PRUEBA: '1', PUZEL_DATOS: datos }, timeout: 120_000 })
 const p = await a.firstWindow()
 let n = 0
 const foto = async (que) => {

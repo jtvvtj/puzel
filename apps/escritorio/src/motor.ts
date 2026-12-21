@@ -3,6 +3,7 @@ import { spawn, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { enLinux, sistema, type Lima, type Sistema } from './sistema'
+import { texto, type Idioma } from './textos'
 
 export interface Puerta { url: string; llave: string }
 export interface Motor { taller: Puerta; studio: Puerta; carpeta: string; distro: string; nodo: string; bin: string }
@@ -21,26 +22,26 @@ export function comandoMotor(d: Donde, s: Sistema = sistema(), lima?: Lima): [st
   const dentro = ['bash', '-lic', 'exec "$0" "$@"', 'env', ...(d.taller ? [`PUZEL_TALLER=${d.taller}`] : []), d.node, d.puzel, 'escritorio', ...(d.studio ? ['--studio', d.studio] : [])]
   return enLinux(s, dentro, { ...(d.distro ? { distro: d.distro } : {}), ...(lima ? { lima } : {}) })
 }
-const NO_ALCANZA: Record<Sistema, string> = {
-  windows: 'Windows no alcanza el motor de Puzel. Reinicia tu computador y vuelve a abrirlo.',
-  linux: 'No alcanzo el motor de Puzel. Cierra Puzel y vuelve a abrirlo.',
-  mac: 'No alcanzo el motor de Puzel dentro de Linux. Cierra Puzel y vuelve a abrirlo.',
-}
+const noAlcanza = (idioma: Idioma): Record<Sistema, string> => ({
+  windows: texto(idioma, 'motor.no_alcanza.windows'),
+  linux: texto(idioma, 'motor.no_alcanza.linux'),
+  mac: texto(idioma, 'motor.no_alcanza.mac'),
+})
 /** Windows demora un instante en ver un servidor recién encendido en WSL: se espera a que los dos contesten. */
-async function responde(m: Motor) {
+async function responde(m: Motor, idioma: Idioma = 'es') {
   for (let i = 0; i < 100; i++) {
     const r = await Promise.all([m.studio, m.taller].map((p) => fetch(p.url, { headers: { 'x-puzel-llave': p.llave } }).then(() => true, () => false)))
     if (r.every(Boolean)) return
     await new Promise((x) => setTimeout(x, 100))
   }
-  throw new Error(NO_ALCANZA[sistema()])
+  throw new Error(noAlcanza(idioma)[sistema()])
 }
 export class Encendido {
   private h: ChildProcess | null = null
   motor: Promise<Motor> | null = null
   /** antes: lo que hay que hacer primero (en Mac, encender la máquina Linux) */
   constructor(private donde: Donde, private alCaerse: () => void, private lima?: Lima, private antes: () => Promise<void> = async () => {}) {}
-  enciende(): Promise<Motor> {
+  enciende(idioma: Idioma = 'es'): Promise<Motor> {
     return (this.motor ??= this.antes().then(() => new Promise((ok, mal) => {
       const [cmd, args] = comandoMotor(this.donde, sistema(), this.lima)
       const h = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
@@ -48,7 +49,7 @@ export class Encendido {
       let dicho = ''
       let listo = false
       h.stderr!.on('data', (d) => (dicho = (dicho + String(d).replace(/\0/g, '')).slice(-1500)))
-      const reloj = setTimeout(() => mal(new Error('Puzel está demorando demasiado en partir.')), 60_000)
+      const reloj = setTimeout(() => mal(new Error(texto(idioma, 'motor.demorando'))), 60_000)
       createInterface({ input: h.stdout! }).on('line', (l) => {
         // la configuración de la persona puede escribir cosas antes: se espera la línea de Puzel
         if (listo || !/^\{"(puzel|error)":/.test(l)) return
@@ -56,14 +57,14 @@ export class Encendido {
         clearTimeout(reloj)
         const m = JSON.parse(l) as Motor & { error?: string }
         if (m.error) mal(new Error(m.error))
-        else void responde(m).then(() => ok(m), mal)
+        else void responde(m, idioma).then(() => ok(m), mal)
       })
       h.on('error', (e) => mal(e))
       h.on('exit', () => {
         clearTimeout(reloj)
         if (this.h === h) this.h = this.motor = null
         if (listo) this.alCaerse()
-        else mal(new Error(dicho.trim().split('\n').slice(-3).join(' ') || 'El motor de Puzel no partió.'))
+        else mal(new Error(dicho.trim().split('\n').slice(-3).join(' ') || texto(idioma, 'motor.no_partio')))
       })
     })))
   }

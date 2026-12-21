@@ -4,6 +4,7 @@ import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } f
 import { join } from 'node:path'
 import { leerDonde, type Donde } from './motor'
 import { enLinux, sistema, type Lima } from './sistema'
+import { texto, type Idioma } from './textos'
 
 /** En Mac: con qué Lima se habla con la máquina. Lo pone el programa al partir. */
 let LIMA: Lima | undefined
@@ -34,7 +35,7 @@ export async function distros(): Promise<string[]> {
   return r.split(/\r?\n/).map((x) => x.replace(/\0/g, '').trim()).filter((x) => x && !/^docker-desktop/i.test(x))
 }
 /** Pide permiso de administrador y lo hace Windows. Puede hacer falta reiniciar. */
-export const prepararWsl = () => new Promise<void>((ok, mal) => execFile('powershell.exe', ['-NoProfile', '-Command', "$p = Start-Process wsl.exe -ArgumentList '--install','-d','Ubuntu' -Verb RunAs -Wait -PassThru; exit $p.ExitCode"], { windowsHide: true }, (e) => (e ? mal(new Error('Windows no terminó de prepararse. Puedes intentarlo de nuevo.')) : ok())))
+export const prepararWsl = (idioma: Idioma = 'es') => new Promise<void>((ok, mal) => execFile('powershell.exe', ['-NoProfile', '-Command', "$p = Start-Process wsl.exe -ArgumentList '--install','-d','Ubuntu' -Verb RunAs -Wait -PassThru; exit $p.ExitCode"], { windowsHide: true }, (e) => (e ? mal(new Error(texto(idioma, 'inicio.wsl_no_preparado'))) : ok())))
 
 const DEJAR = `set -e
 v=$1; d=$HOME/.local/share/puzel/motor; mkdir -p "$d"; t=$(mktemp -d "$d/.bajando.XXXXXX"); trap 'rm -rf "$t"' EXIT
@@ -43,7 +44,7 @@ rm -rf "$d/$v"; mv "$t" "$d/$v"; trap - EXIT
 for x in "$d"/*/; do if [ "$x" != "$d/$v/" ]; then rm -rf "$x"; fi; done
 echo "LISTO $d/$v"`
 /** Pone el motor en Linux. Lo nuevo se prepara aparte y recién entonces reemplaza a lo anterior; las apps no se tocan. */
-export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: number) => void): Promise<Donde> {
+export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: number) => void, idioma: Idioma = 'es'): Promise<Donde> {
   const s = sistema()
   const distro = s === 'windows' ? leerDonde(join(datos, 'motor.json'))?.distro || (await distros())[0] : ''
   if (s === 'windows' && !distro) throw new Error('SIN_WSL')
@@ -62,7 +63,7 @@ export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: nu
     h.on('close', () => {
       const m = /^LISTO (\/.+)$/m.exec(out)
       if (m) ok(m[1]!)
-      else mal(new Error(/No space/i.test(err) ? 'No queda espacio en el disco.' : err.trim() || 'No pude dejar Puzel en tu computador.'))
+      else mal(new Error(/No space/i.test(err) ? texto(idioma, 'comun.sin_espacio') : err.trim() || texto(idioma, 'inicio.no_pude_dejar')))
     })
   })
   const donde: Donde = { ...(distro ? { distro } : {}), node: `${raiz}/node/bin/node`, puzel: `${raiz}/packages/puzel/bin/puzel.mjs`, studio: `${raiz}/studio`, version: p.version }

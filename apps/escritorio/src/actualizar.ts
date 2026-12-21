@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { enWsl } from './rutas'
 import { archivoDe, sistema } from './sistema'
+import { texto, type Idioma } from './textos'
 
 const REPO = 'jtvvtj/puzel'
 const S = sistema()
@@ -24,31 +25,31 @@ const gh = (distro: string, args: string[]) => new Promise<string>((ok, mal) => 
   const [c, a] = S === 'windows' ? ['wsl.exe', [...(distro ? ['-d', distro] : []), '--cd', '~', '--exec', 'bash', '-lc', 'gh "$@"', 'puzel', ...args]] : ['gh', args]
   execFile(c, a, { windowsHide: true, timeout: 600_000, maxBuffer: 4e6, encoding: 'utf8' }, (e, t) => (e ? mal(e) : ok(t)))
 })
-async function ultima(distro: string): Promise<{ s: Salida; privada: boolean }> {
+async function ultima(distro: string, idioma: Idioma = 'es'): Promise<{ s: Salida; privada: boolean }> {
   const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'Puzel' } }).catch(() => null)
   if (r?.ok) return { s: (await r.json()) as Salida, privada: false }
   const t = await gh(distro, ['api', `repos/${REPO}/releases/latest`]).catch(() => '')
-  if (!t) throw new Error(r ? 'Todavía no hay versiones para bajar.' : 'No pude conectarme. Revisa tu internet.')
+  if (!t) throw new Error(r ? texto(idioma, 'actualizar.sin_versiones') : texto(idioma, 'actualizar.sin_conexion'))
   return { s: JSON.parse(t) as Salida, privada: true }
 }
-export async function buscar(actual: string, distro: string): Promise<{ nueva: string | null }> {
-  const { s } = await ultima(distro)
+export async function buscar(actual: string, distro: string, idioma: Idioma = 'es'): Promise<{ nueva: string | null }> {
+  const { s } = await ultima(distro, idioma)
   return { nueva: masNueva(s.tag_name, actual) && s.assets.some((x) => x.name === ARCHIVO) ? s.tag_name.replace(/^v/, '') : null }
 }
-export async function poner(actual: string, distro: string): Promise<void> {
-  const { s, privada } = await ultima(distro)
+export async function poner(actual: string, distro: string, idioma: Idioma = 'es'): Promise<void> {
+  const { s, privada } = await ultima(distro, idioma)
   const a = s.assets.find((x) => x.name === ARCHIVO)
-  if (!a || !masNueva(s.tag_name, actual) || !/^v?[\w.-]{1,40}$/.test(s.tag_name)) throw new Error('Ya tienes la última versión.')
+  if (!a || !masNueva(s.tag_name, actual) || !/^v?[\w.-]{1,40}$/.test(s.tag_name)) throw new Error(texto(idioma, 'actualizar.ya_actualizado'))
   const d = mkdtempSync(join(tmpdir(), 'puzel-'))
   const f = join(d, ARCHIVO)
   if (privada) await gh(distro, ['release', 'download', s.tag_name, '-R', REPO, '-p', ARCHIVO, '-D', S === 'windows' ? enWsl(d) : d])
   else {
     const r = await fetch(a.browser_download_url)
-    if (!r.ok) throw new Error('La descarga se cortó. Intenta de nuevo.')
+    if (!r.ok) throw new Error(texto(idioma, 'actualizar.descarga_cortada'))
     writeFileSync(f, Buffer.from(await r.arrayBuffer()))
   }
   // sin la huella que publica GitHub, o si no calza, no se abre
-  if (!a.digest || a.digest !== `sha256:${createHash('sha256').update(readFileSync(f)).digest('hex')}`) throw new Error('El archivo no llegó bien, así que no lo abrí. Intenta de nuevo.')
+  if (!a.digest || a.digest !== `sha256:${createHash('sha256').update(readFileSync(f)).digest('hex')}`) throw new Error(texto(idioma, 'actualizar.archivo_mal'))
   if (S === 'windows') return void spawn(f, [], { detached: true, stdio: 'ignore' }).unref()
   if (APPIMAGE) {
     // el nuevo queda en el mismo lugar y con el mismo nombre: los accesos directos siguen sirviendo
