@@ -20,6 +20,12 @@ export interface SalidaDocker {
 }
 export const ETIQUETA = 'puzel=erp'
 export const PREFIJO = 'puzel-erp-'
+/**
+ * Blindaje de cada contenedor: no puede ganar permisos nuevos (setuid), ni crear procesos sin fin, ni comerse la
+ * memoria del computador. (No se quitan todas las capacidades: las imágenes oficiales las usan al arrancar para
+ * cambiar de usuario y de dueño de carpetas.)
+ */
+export const BLINDAJE = ['--security-opt', 'no-new-privileges', '--pids-limit', '2048', '--memory', '4g', '--memory-swap', '4g']
 
 /** Corre `docker` sin shell. `entrada` va por la entrada estándar. */
 export function docker(args: string[], o: { entrada?: Buffer | string; timeout?: number } = {}): Promise<SalidaDocker> {
@@ -115,13 +121,13 @@ export class Instancia {
   /** Enciende un contenedor en la red interna. `args` va entre `run` y la imagen (sin puertos publicados). */
   async correr(parte: string, imagen: string, args: string[], cmd: string[] = []) {
     if (args.some((a) => a === '-p' || a.startsWith('--publish') || a === '--privileged' || a.startsWith('--network'))) throw new Error('opción no permitida')
-    const x = await docker(['run', '-d', '--name', this.nombre(parte), '--label', ETIQUETA, '--network', this.red, '--network-alias', parte, ...args, imagen, ...cmd], { timeout: 120_000 })
+    const x = await docker(['run', '-d', '--name', this.nombre(parte), '--label', ETIQUETA, '--network', this.red, '--network-alias', parte, ...BLINDAJE, ...args, imagen, ...cmd], { timeout: 120_000 })
     if (x.codigo !== 0) throw new Error(`No pude encender ${parte}: ${x.error.slice(-300)}`)
   }
   /** Corre un contenedor de una vez (sin -d) y espera a que termine; se borra solo. */
   async tarea(parte: string, imagen: string, args: string[], cmd: string[], timeout = 15 * 60_000, entrada?: Buffer) {
     if (args.some((a) => a === '-p' || a.startsWith('--publish') || a === '--privileged' || a.startsWith('--network'))) throw new Error('opción no permitida')
-    return docker(['run', '--rm', ...(entrada ? ['-i'] : []), '--name', this.nombre(parte), '--label', ETIQUETA, '--network', this.red, ...args, imagen, ...cmd], { timeout, entrada })
+    return docker(['run', '--rm', ...(entrada ? ['-i'] : []), '--name', this.nombre(parte), '--label', ETIQUETA, '--network', this.red, ...BLINDAJE, ...args, imagen, ...cmd], { timeout, entrada })
   }
   async ejecutar(parte: string, cmd: string[], o: { entrada?: Buffer | string; timeout?: number; usuario?: string } = {}) {
     return docker(['exec', '-i', ...(o.usuario ? ['-u', o.usuario] : []), this.nombre(parte), ...cmd], { entrada: o.entrada, timeout: o.timeout ?? 300_000 })

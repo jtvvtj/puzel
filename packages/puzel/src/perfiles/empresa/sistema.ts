@@ -2,8 +2,7 @@
  * Qué sistema de empresa es una carpeta (para elegir receta y adaptador). Solo lee nombres y algunos archivos chicos.
  * Liviano a propósito: lo usa detectar.ts.
  */
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { leer } from '../detectar'
 
 export type Sistema = 'dolibarr' | 'inventree' | 'odoo' | 'twenty' | 'erpnext'
 export interface SistemaVisto {
@@ -14,13 +13,8 @@ export interface SistemaVisto {
   motivo: string
 }
 
-function leerChico(dir: string, rel: string): string {
-  try {
-    return readFileSync(join(dir, rel), 'utf8').slice(0, 64 * 1024)
-  } catch {
-    return ''
-  }
-}
+/** Lee un archivo chico solo si está en la lista: sin seguir enlaces y con tope (leer de detectar.ts). */
+const leerChico = (dir: string, lista: string[], rel: string) => (lista.includes(rel) ? leer(dir, rel, 64 * 1024) ?? '' : '')
 
 /** La carpeta va en `docker run -v <dir>:<destino>:ro`: con «:» o «,» Docker la leería como otro destino u otras opciones. */
 export const seMontaSegura = (dir: string) => dir.startsWith('/') && !/[:,\n\r\0]/.test(dir)
@@ -39,7 +33,7 @@ export function sistemaDe(dir: string, lista: string[]): SistemaVisto | null {
   }
   if (hay('odoo-bin') || hay('odoo/release.py')) return { sistema: 'odoo', motivo: 'es Odoo' }
   if (lista.some((f) => /^(src\/backend\/)?InvenTree\/InvenTree\/settings\.py$/.test(f))) return { sistema: 'inventree', motivo: 'es InvenTree' }
-  if (lista.some((f) => f.startsWith('packages/twenty-server/')) && /"name":\s*"twenty"/.test(leerChico(dir, 'package.json'))) return { sistema: 'twenty', motivo: 'es Twenty' }
-  if (hay('erpnext/hooks.py') || (hay('hooks.py') && /app_name\s*=\s*["']erpnext["']/.test(leerChico(dir, 'hooks.py')))) return { sistema: 'erpnext', motivo: 'es ERPNext' }
+  if (lista.some((f) => f.startsWith('packages/twenty-server/')) && /"name":\s*"twenty"/.test(leerChico(dir, lista, 'package.json'))) return { sistema: 'twenty', motivo: 'es Twenty' }
+  if (hay('erpnext/hooks.py') || (hay('hooks.py') && /app_name\s*=\s*["']erpnext["']/.test(leerChico(dir, lista, 'hooks.py')))) return { sistema: 'erpnext', motivo: 'es ERPNext' }
   return null
 }
