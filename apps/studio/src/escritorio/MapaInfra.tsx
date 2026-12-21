@@ -532,7 +532,7 @@ function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa;
       {p.falta && (
         <div className="rounded-xl border border-[#f5b544]/50 bg-[#f5b544]/8 p-3.5 text-[15px]">
           <p>{p.falta}</p>
-          <Link to={conectarA} className="pz-boton mt-3 inline-flex h-10 items-center rounded-lg bg-[#f5b544] px-4 font-semibold text-[#17191d] hover:bg-[#ffc861]">Conectarlo</Link>
+          {p.conectar && <Link to={conectarA} className="pz-boton mt-3 inline-flex h-10 items-center rounded-lg bg-[#f5b544] px-4 font-semibold text-[#17191d] hover:bg-[#ffc861]">Conectarlo</Link>}
         </div>
       )}
       {lugar && <Seccion titulo="Dónde vive"><p className="text-[15px]">{lugar.nombre}{lugar.costo ? ` · ${lugar.costo}` : ''}</p><p className="text-sm text-[#9aa3ad]">{lugar.detalle}</p></Seccion>}

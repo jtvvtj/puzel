@@ -56,6 +56,8 @@ it('el primer mensaje pide guiar paso a paso sin escribirlo todo', () => {
   expect(m).toContain('https://build-your-own.org/redis/')
   expect(m).toMatch(/no me escribas todo/)
   expect(m).toMatch(/revisa lo que hice/)
+  // en una prueba real con una IA gratis contestó con voseo («creá», «tenés»); Puzel le habla de tú a la persona
+  expect(m).toMatch(/Háblame de tú/)
 })
 
 const casa = mkdtempSync(join(tmpdir(), 'puzel-aprende-'))

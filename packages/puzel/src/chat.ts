@@ -96,7 +96,10 @@ function relDe(dir: string, f: unknown): string {
 /** Una herramienta → frase para cualquiera. */
 export function frase(nombre: string, e: Record<string, unknown>, dir: string): string {
   const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
-  const archivo = relDe(dir, e.file_path ?? e.filePath ?? e.path ?? e.notebook_path) || corto(e.file_path ?? e.filePath ?? e.path ?? '', 60)
+  const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
+  // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
+  const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
+  const archivo = esLaCarpeta ? 'la carpeta de tu app' : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return `Leí ${archivo || 'un archivo'}`
   if (n === 'grep') return `Busqué «${corto(e.pattern, 50)}»`
   if (n === 'glob' || n === 'list' || n === 'ls') return `Busqué archivos${e.pattern ? ` «${corto(e.pattern, 50)}»` : ''}`

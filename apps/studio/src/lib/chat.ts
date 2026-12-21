@@ -82,7 +82,9 @@ export function useConversacion(app: string, conv: string | null) {
                 setC((x) => {
                   if (!x) return x
                   const trabajando = e.tipo === 'usuario' ? true : e.tipo === 'fin' ? false : x.trabajando
-                  return { ...x, trabajando, costo: e.tipo === 'fin' ? x.costo + e.costo : x.costo, eventos: juntar(x.eventos, e) }
+                  // el primer mensaje le pone nombre a la conversación (el motor hace lo mismo al guardarla)
+                  const titulo = x.titulo === 'Conversación nueva' && e.tipo === 'usuario' ? (String(e.texto ?? '').trim().replace(/\s+/g, ' ').slice(0, 59) || 'Imagen') : x.titulo
+                  return { ...x, titulo, trabajando, costo: e.tipo === 'fin' ? x.costo + e.costo : x.costo, eventos: juntar(x.eventos, e) }
                 })
             }
           }

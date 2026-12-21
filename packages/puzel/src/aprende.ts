@@ -116,7 +116,7 @@ export function primerMensaje(t: Tutorial, lenguaje: string): string {
   return [
     `Quiero aprender construyendo: ${NOMBRES[t.tema] ?? t.tema}, en ${leng}.`,
     `Voy a seguir esta guía: «${t.titulo}» (${t.enlace}). Está abierta al lado; es de su autor, así que no copies su texto: explícamelo con tus palabras.`,
-    'Guíame paso a paso y no me escribas todo el programa:',
+    'Guíame paso a paso y no me escribas todo el programa. Háblame de tú, en palabras simples:',
     '1. Antes de cada paso, explícame en simple qué vamos a hacer y por qué.',
     '2. Déjame intentarlo a mí. Si me trabo, dame una pista; el código completo solo si te lo pido.',
     '3. Cuando te diga «listo», revisa lo que hice en esta carpeta, dime qué está bien y qué arreglar, y recién ahí pasamos al siguiente paso.',
