@@ -118,7 +118,7 @@ function Todas() {
               {a.queEs && <p className="line-clamp-3 text-sm">{a.que}</p>}
               <p className={cn('flex items-center gap-1.5 text-sm font-medium', a.camino === 'conecta' ? 'text-enlace' : 'text-foreground/80')}>{a.camino === 'conecta' ? <Plus className="size-4" aria-hidden /> : <FolderOpen className="size-4" aria-hidden />}{CAMINO[a.camino].titulo}</p>
               <div className="mt-auto">
-                <p className="flex justify-between text-sm"><span className="text-muted-foreground">{tr('pantalla-conectar-hechas.hechas.confianza')}</span><span className="font-semibold">{a.confianza}</span></p>
+                <p className="flex justify-between text-sm"><span className="text-muted-foreground">{tr('pantalla-conectar-hechas.hechas.confianza')}</span><span className="font-semibold">{nivel(a.confianza)}</span></p>
                 <Barra parte={a.puntos} className="mt-1.5" />
               </div>
               <Link to="/hechas" search={{ q: q || undefined, tipo: tipo || undefined, camino: camino || undefined, app: a.repo }} className={btn({ size: 'md', className: 'self-start' })} aria-label={tr('pantalla-conectar-hechas.hechas.verla_aria', { nombre: a.nombre })}>{tr('pantalla-conectar-hechas.hechas.verla')}</Link>
@@ -134,6 +134,8 @@ function Todas() {
   )
 }
 
+/** La palabra del nivel, en el idioma de la pantalla (el valor que manda el motor sigue siendo Alta/Media/Baja). */
+const nivel = (x: string) => (x === 'Alta' || x === 'Media' || x === 'Baja' ? tr(`pantalla-conectar-hechas.nivel.${x.toLowerCase()}`) : x)
 const CONFIANZA: Record<string, string> = {
   get Alta() { return tr('pantalla-conectar-hechas.confianza.alta') },
   get Media() { return tr('pantalla-conectar-hechas.confianza.media') },
@@ -176,7 +178,7 @@ function Una({ repo }: { repo: string }) {
                     [tr('pantalla-conectar-hechas.hecha.que_es'), `${a.terminal ? tr('pantalla-conectar-hechas.hecha.programa_terminal_intro') : ''}${a.tipos.length ? `${a.tipos.filter((t) => !a.terminal || t !== TERMINAL).slice(0, 3).join(', ')}.` : tr('pantalla-conectar-hechas.hecha.un_programa')}`, a.que, a.queEs],
                     [tr('pantalla-conectar-hechas.hecha.en_que_esta_hecha'), a.lenguaje ? tr('pantalla-conectar-hechas.hecha.en_lenguaje', { lenguaje: a.lenguaje }) : tr('pantalla-conectar-hechas.hecha.no_cambia')],
                     [tr('pantalla-conectar-hechas.hecha.la_puedo_usar'), PERMISO[a.permiso](a.licencia)],
-                    [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: a.confianza }), tr('pantalla-conectar-hechas.hecha.baja_sin_ejecutar', { detalle: CONFIANZA[a.confianza] })],
+                    [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: nivel(a.confianza) }), tr('pantalla-conectar-hechas.hecha.baja_sin_ejecutar', { detalle: CONFIANZA[a.confianza] })],
                   ].map(([t, x, original, es]) => (
                     <li key={String(t)} className="px-5 py-3.5">
                       <p className="font-semibold">{t}</p>
@@ -197,7 +199,7 @@ function Una({ repo }: { repo: string }) {
                   {[
                     [tr('pantalla-conectar-hechas.hecha.que_es'), a.tipos.length ? `${a.tipos.slice(0, 3).join(', ')}.` : tr('pantalla-conectar-hechas.hecha.una_app_web'), a.que],
                     [tr('pantalla-conectar-hechas.hecha.la_puedo_usar'), tr('pantalla-conectar-hechas.hecha.permiso_nombrar', { permiso: PERMISO[a.permiso](a.licencia) })],
-                    [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: a.confianza }), tr('pantalla-conectar-hechas.hecha.confianza_arreglo', { detalle: CONFIANZA[a.confianza] })],
+                    [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: nivel(a.confianza) }), tr('pantalla-conectar-hechas.hecha.confianza_arreglo', { detalle: CONFIANZA[a.confianza] })],
                     [tr('pantalla-conectar-hechas.hecha.y_despues'), tr('pantalla-conectar-hechas.hecha.se_conserva')],
                   ].map(([t, x, original]) => (
                     <li key={t} className="px-5 py-3.5">

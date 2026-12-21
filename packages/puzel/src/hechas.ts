@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { AppFinder, PERMISSIVE, wantedCategories, type AppRow } from './base'
-import { t } from './idioma'
+import { idiomaActual, t } from './idioma'
 import { fold } from './lexicon'
 import { APPS_INDEX_PATH, BASES_PATH } from './paths'
 import { abrirSalida } from './salida-red'
@@ -98,8 +98,13 @@ const enSimple = (a: Fila, conectan: Set<string>): Hecha => {
   return { repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: a.es ?? a.d, tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [t('servicios-gasto.hechas.nota_ia_local')] : [], permiso, terminal: a.c.includes('terminal'), queEs: !!a.es }
 }
 /** Los tipos, siempre a mano: la lista no puede vaciarse mientras se busca. Primero las de todo tipo. */
-let tipos: string[] | undefined
-export const tiposHechas = () => (tipos ??= [...new Set(cargar().filas.flatMap((a) => a.c.map((x) => CATEGORIA[x]).filter((x): x is string => !!x)))].sort((a, b) => a.localeCompare(b, 'es')))
+const tipos = new Map<string, string[]>()
+/** Uno por idioma: los nombres cambian con el idioma de la pantalla. */
+export const tiposHechas = () => {
+  const i = idiomaActual()
+  if (!tipos.has(i)) tipos.set(i, [...new Set(cargar().filas.flatMap((a) => a.c.map((x) => CATEGORIA[x]).filter((x): x is string => !!x)))].sort((a, b) => a.localeCompare(b, i)))
+  return tipos.get(i)!
+}
 export function hechas(q = '', tipo = '', desde = 0, camino: Camino | '' = ''): { total: number; apps: Hecha[]; tipos: string[] } {
   const c = cargar()
   const cats = Object.entries(CATEGORIA).filter(([, n]) => n === tipo).map(([id]) => id)
@@ -118,7 +123,7 @@ export const hecha = (repo: string): Hecha | null => {
   return a ? enSimple(a, c.conectan) : null
 }
 /** Para pruebas: vuelve a leer el índice. */
-export const olvidarHechas = () => void ((filas = undefined), (tipos = undefined))
+export const olvidarHechas = () => void ((filas = undefined), tipos.clear())
 
 /** Las que se están esperando → cuándo se preguntó por última vez. */
 const pedidas = new Map<string, { a: Hecha; f: string; cuando: number; orden: number }>()

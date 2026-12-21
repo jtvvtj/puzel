@@ -315,7 +315,7 @@ function TuComputador() {
       {error && <Dicho>{error}</Dicho>}
       <div className="flex flex-wrap items-start gap-5">
         <Caja className="flex-[3_1_420px]">
-          <Cabeza nota={datos && `${datos.partes.filter((p) => p.bien).length} de ${datos.partes.length}`}>{t('pantalla-ajustes-2.tucomputador.titulo')}</Cabeza>
+          <Cabeza nota={datos && t('pantalla-sueltos-1.tucomputador.cuantas_partes', { bien: datos.partes.filter((p) => p.bien).length, total: datos.partes.length })}>{t('pantalla-ajustes-2.tucomputador.titulo')}</Cabeza>
           {datos ? (
             <Lista>
               {datos.partes.map((p) => (

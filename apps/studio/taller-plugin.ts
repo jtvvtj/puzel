@@ -57,7 +57,7 @@ export function taller(bin: string): Plugin {
         if (!desdeElStudio(req.headers)) return error(403, 'Solo desde el Studio.')
         abrir().then(
           ({ url, llave }) => {
-            const r = request(url + req.url!.slice(RUTA.length), { method: req.method, headers: { 'x-puzel-llave': llave, ...(req.headers['content-length'] ? { 'content-length': req.headers['content-length'] } : {}) } }, (x) => {
+            const r = request(url + req.url!.slice(RUTA.length), { method: req.method, headers: { 'x-puzel-llave': llave, ...(req.headers['content-length'] ? { 'content-length': req.headers['content-length'] } : {}), ...(/^(es|en|zh)$/.test(String(req.headers['x-puzel-idioma'] ?? '')) ? { 'x-puzel-idioma': String(req.headers['x-puzel-idioma']) } : {}) } }, (x) => {
               const foto = /^image\/(png|jpeg)$/.test(x.headers['content-type'] ?? '')
               res.writeHead(x.statusCode ?? 502, { 'content-type': foto ? x.headers['content-type']! : 'application/json; charset=utf-8', 'cache-control': foto ? 'private, max-age=86400' : 'no-store', 'x-content-type-options': 'nosniff' })
               x.pipe(res)

@@ -76,9 +76,11 @@ export const andando = (f?: Fase) => f === 'trabajando' || f === 'probando'
 /** Algo que se pide una vez, con su error y cómo pedirlo de nuevo. */
 export function useDatos<T>(ruta: string | null) {
   const [x, setX] = useState<{ ruta: string | null; datos: T | null; error: string }>({ ruta, datos: null, error: '' })
+  // al cambiar de idioma se vuelve a pedir: lo que arma el motor (tipos, avisos, diagnósticos) viene en ese idioma
+  const idioma = useIdioma((s) => s.idioma)
   const pedirlo = useCallback(() => {
     if (ruta) pedir<T>(ruta).then((datos) => setX({ ruta, datos, error: '' }), (e) => setX({ ruta, datos: null, error: textoDe(e) }))
-  }, [ruta])
+  }, [ruta, idioma])
   useEffect(pedirlo, [pedirlo])
   return { datos: x.ruta === ruta ? x.datos : null, error: x.ruta === ruta ? x.error : '', otraVez: pedirlo }
 }

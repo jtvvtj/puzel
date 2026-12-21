@@ -240,6 +240,8 @@ function politica(html: string): string {
   const a = deAfuera(SIN)
   return `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ${deAdentro}; style-src 'self' 'unsafe-inline'; img-src ${a.img}; font-src 'self' data:; connect-src ${a.connect}; media-src ${a.media}; worker-src 'self' blob:; frame-src ${a.frame}; object-src 'none'; base-uri 'none'; form-action 'none'`
 }
+/** El idioma de la pantalla pasa al motor (solo es, en o zh). */
+const idiomaDe = (x: string | null): Record<string, string> => (x === 'es' || x === 'en' || x === 'zh' ? { 'x-puzel-idioma': x } : {})
 const no = (s: number, t: string) => new Response(t, { status: s, headers: { 'content-type': 'text/plain; charset=utf-8' } })
 async function sirve(q: Request): Promise<Response> {
   const u = new URL(q.url)
@@ -254,7 +256,7 @@ async function sirve(q: Request): Promise<Response> {
   if (u.pathname.startsWith('/__tgh/taller/')) {
     if (q.headers.get('x-tgh-action') !== 'taller') return no(403, 'Solo desde Puzel.')
     const cuerpo = q.method === 'POST' ? await q.arrayBuffer() : undefined
-    const r = await net.fetch(m.taller.url + u.pathname.slice('/__tgh/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json' }, ...(cuerpo ? { body: cuerpo } : {}) })
+    const r = await net.fetch(m.taller.url + u.pathname.slice('/__tgh/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json', ...idiomaDe(q.headers.get('x-puzel-idioma')) }, ...(cuerpo ? { body: cuerpo } : {}) })
     if (!r.headers.get('content-type')?.startsWith('application/json')) return r
     // qué apps encendió el motor: solo a esas se les permite verse dentro de Puzel (lo que escribe la app va entre comillas escapadas)
     const t = await r.text()
