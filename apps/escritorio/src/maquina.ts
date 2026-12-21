@@ -6,6 +6,7 @@ import { execFile, spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { MAQUINA, type Lima } from './sistema'
+import { texto, type Idioma } from './textos'
 
 /** Debian 13, la imagen oficial para la nube, con su huella: Lima no arranca otra. Debian deja encerrar sin cambiar nada. */
 export const IMAGENES = {
@@ -80,15 +81,15 @@ export async function estado(l: Lima): Promise<Estado> {
   return !m ? 'falta' : m.status === 'Running' ? 'encendida' : 'apagada'
 }
 /** Lo que va diciendo Lima, en palabras simples. */
-export function queHace(linea: string): string | null {
-  if (/download|Downloading/i.test(linea)) return 'Bajando Linux…'
-  if (/Starting the instance|Starting|booting/i.test(linea)) return 'Encendiendo Linux…'
-  if (/provision|cloud-init/i.test(linea)) return 'Instalando lo básico dentro de Linux…'
-  if (/READY/.test(linea)) return 'Linux está listo.'
+export function queHace(linea: string, idioma: Idioma = 'es'): string | null {
+  if (/download|Downloading/i.test(linea)) return texto(idioma, 'maquina.bajando')
+  if (/Starting the instance|Starting|booting/i.test(linea)) return texto(idioma, 'maquina.encendiendo')
+  if (/provision|cloud-init/i.test(linea)) return texto(idioma, 'maquina.instalando')
+  if (/READY/.test(linea)) return texto(idioma, 'maquina.listo')
   return null
 }
 /** Crea la máquina (la primera vez) o la enciende. Avisa en simple qué está haciendo. */
-export function encender(l: Lima, yaml: string, avisa: (t: string) => void = () => {}, casa = ''): Promise<void> {
+export function encender(l: Lima, yaml: string, avisa: (t: string) => void = () => {}, casa = '', idioma: Idioma = 'es'): Promise<void> {
   return estado(l).then((e) => {
     if (e === 'encendida') return
     mkdirSync(l.home, { recursive: true })
@@ -100,7 +101,7 @@ export function encender(l: Lima, yaml: string, avisa: (t: string) => void = () 
       const lee = (b: Buffer) => {
         for (const x of String(b).split('\n').filter(Boolean)) {
           ultimo = x
-          const t = queHace(x)
+          const t = queHace(x, idioma)
           if (t) avisa(t)
         }
       }
@@ -111,7 +112,7 @@ export function encender(l: Lima, yaml: string, avisa: (t: string) => void = () 
       h.on('close', (c) => {
         clearTimeout(reloj)
         if (c === 0) return ok()
-        mal(new Error(/Virtualization|vz/i.test(ultimo) ? 'Tu Mac no deja crear la máquina Linux (necesita macOS 13 o más nuevo).' : /space/i.test(ultimo) ? 'No queda espacio en el disco.' : `No pude preparar Linux: ${ultimo.replace(/^time="[^"]*" level=\w+ msg=/, '').slice(0, 300)}`))
+        mal(new Error(/Virtualization|vz/i.test(ultimo) ? texto(idioma, 'maquina.sin_virtualizacion') : /space/i.test(ultimo) ? texto(idioma, 'comun.sin_espacio') : texto(idioma, 'maquina.no_pude_preparar', { x: ultimo.replace(/^time="[^"]*" level=\w+ msg=/, '').slice(0, 300) })))
       })
     })
   })
@@ -120,17 +121,17 @@ export function encender(l: Lima, yaml: string, avisa: (t: string) => void = () 
  * Comparte una carpeta más con la máquina. Lima solo suma carpetas con la máquina apagada: se apaga, se cambia y se
  * vuelve a encender (unos segundos). El motor se cae con ella; quien llama lo vuelve a partir.
  */
-export async function compartir(l: Lima, yaml: string, carpeta: string, casa: string, avisa: (t: string) => void = () => {}): Promise<void> {
-  if (!compartible(carpeta, casa)) throw new Error('Esa carpeta no se puede abrir en Puzel.')
+export async function compartir(l: Lima, yaml: string, carpeta: string, casa: string, avisa: (t: string) => void = () => {}, idioma: Idioma = 'es'): Promise<void> {
+  if (!compartible(carpeta, casa)) throw new Error(texto(idioma, 'comun.carpeta_no_abierta'))
   const archivo = join(dirname(yaml), 'carpetas.json')
   const todas = [...new Set([...compartidas(archivo), carpeta])].filter((c) => compartible(c, casa))
   mkdirSync(dirname(yaml), { recursive: true })
   writeFileSync(archivo, JSON.stringify(todas))
   if ((await estado(l)) === 'falta') return
-  avisa('Reiniciando Linux para abrir tu carpeta…')
+  avisa(texto(idioma, 'maquina.reiniciando'))
   await lima(l, ['stop', MAQUINA], 120_000)
   await lima(l, ['edit', '--tty=false', '--set', `.mounts = ${JSON.stringify(todas.map((c) => ({ location: c, writable: true })))}`, MAQUINA], 60_000)
-  await encender(l, yaml, avisa, casa)
+  await encender(l, yaml, avisa, casa, idioma)
 }
 /** Al cerrar Puzel: la máquina se apaga sola unos segundos después, cuando el motor ya guardó todo. */
 export const apagar = (l: Lima) => spawn('/bin/sh', ['-c', 'sleep 8; exec "$0" stop "$1"', l.limactl, MAQUINA], { env: env(l), detached: true, stdio: 'ignore' }).unref()

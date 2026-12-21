@@ -14,8 +14,11 @@ import { apagar, compartible, compartidas, compartir, encender, estado } from '.
 import { Encendido, leerDonde, type Motor } from './motor'
 import { limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
+import { idiomaDe, texto } from './textos'
 
 const AQUI = __dirname
+/** El idioma que ve la persona en los avisos y diálogos del programa. */
+const idioma = idiomaDe(app.getLocale())
 const ORIGEN = 'puzel://app'
 const PIEZAS = 'puzel://piezas'
 const PRUEBA = !!process.env.PUZEL_PRUEBA
@@ -102,8 +105,8 @@ const muestra = () => {
 /** Cierra la ventana y sigue trabajando: queda el ícono junto al reloj, para volver. */
 function esconde() {
   bandeja ??= new Tray(S === 'windows' ? ICONO : nativeImage.createFromPath(ICONO).resize({ height: S === 'mac' ? 18 : 22 }))
-  bandeja.setToolTip('Puzel sigue trabajando')
-  bandeja.setContextMenu(Menu.buildFromTemplate([{ label: 'Abrir Puzel', click: muestra }, { label: 'Detener todo y cerrar', click: () => ((saliendo = true), principal?.close()) }]))
+  bandeja.setToolTip(texto(idioma, 'bandeja.tooltip'))
+  bandeja.setContextMenu(Menu.buildFromTemplate([{ label: texto(idioma, 'menu.abrir'), click: muestra }, { label: texto(idioma, 'menu.detener'), click: () => ((saliendo = true), principal?.close()) }]))
   bandeja.on('click', muestra)
   principal?.hide()
 }
@@ -186,8 +189,8 @@ ipcMain.on('copiar', (e, t) => esPuzel(e) && typeof t === 'string' && clipboard.
 ipcMain.handle('actualizar', async (e, que) => {
   if (!esPuzel(e) || de(e as unknown as IpcMainEvent) !== principal) return null
   const distro = sabe?.distro ?? ''
-  if (que !== 'poner') return buscar(app.getVersion(), distro)
-  await poner(app.getVersion(), distro)
+  if (que !== 'poner') return buscar(app.getVersion(), distro, idioma)
+  await poner(app.getVersion(), distro, idioma)
   saliendo = true
   principal?.close()
   return null
@@ -197,7 +200,8 @@ ipcMain.handle('pegar', (e) => (esPuzel(e) ? clipboard.readText() : ''))
 ipcMain.handle('elegir-carpeta', async (e): Promise<string | null> => {
   if (!esPuzel(e)) return null
   const v = BrowserWindow.fromWebContents(e.sender)
-  const r = await (v ? dialog.showOpenDialog(v, { title: 'Abrir una carpeta', properties: ['openDirectory'] }) : dialog.showOpenDialog({ title: 'Abrir una carpeta', properties: ['openDirectory'] }))
+  const titulo = texto(idioma, 'dialogo.carpeta.titulo')
+  const r = await (v ? dialog.showOpenDialog(v, { title: titulo, properties: ['openDirectory'] }) : dialog.showOpenDialog({ title: titulo, properties: ['openDirectory'] }))
   const p = r.canceled ? null : r.filePaths[0]
   if (!p) return null
   return LIMA ? abrirEnMac(v, p) : rutaParaLinux(S, p, homedir())
@@ -216,20 +220,20 @@ async function abrirEnMac(v: BrowserWindow | null, p: string): Promise<string | 
     r = realpathSync(p)
   } catch {}
   if (!compartible(r, homedir())) {
-    await pregunta({ type: 'info', message: 'Esa carpeta no se puede abrir en Puzel.', detail: 'Elige la carpeta de tu proyecto, dentro de tu carpeta personal. Por seguridad, Linux nunca ve tu carpeta personal entera ni las carpetas escondidas (donde están tus llaves y cuentas).' })
+    await pregunta({ type: 'info', message: texto(idioma, 'comun.carpeta_no_abierta'), detail: texto(idioma, 'mac.carpeta.detalle') })
     return null
   }
   if (compartidas(CARPETAS).includes(r)) return r
-  const { response } = await pregunta({ type: 'question', buttons: ['Abrir', 'Cancelar'], defaultId: 0, cancelId: 1, message: 'Para abrir esta carpeta, Puzel reinicia su Linux.', detail: 'Demora unos segundos. Linux podrá ver y cambiar solo esta carpeta, nada más de tu Mac. Cuando Puzel vuelva a abrirse, elígela de nuevo.' })
+  const { response } = await pregunta({ type: 'question', buttons: [texto(idioma, 'boton.abrir'), texto(idioma, 'boton.cancelar')], defaultId: 0, cancelId: 1, message: texto(idioma, 'mac.reiniciar.mensaje'), detail: texto(idioma, 'mac.reiniciar.detalle') })
   if (response !== 0) return null
   motor?.apaga()
   motor = sabe = null
   partida({})
   try {
-    await compartir(LIMA, YAML, r, homedir())
+    await compartir(LIMA, YAML, r, homedir(), undefined, idioma)
     void parte()
   } catch (e) {
-    partida({ error: e instanceof Error ? e.message.slice(0, 400) : 'No pude abrir la carpeta.' })
+    partida({ error: e instanceof Error ? e.message.slice(0, 400) : texto(idioma, 'error.abrir_carpeta') })
   }
   return null
 }
@@ -241,35 +245,35 @@ function politica(html: string): string {
   return `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ${deAdentro}; style-src 'self' 'unsafe-inline'; img-src ${a.img}; font-src 'self' data:; connect-src ${a.connect}; media-src ${a.media}; worker-src 'self' blob:; frame-src ${a.frame}; object-src 'none'; base-uri 'none'; form-action 'none'`
 }
 /** El idioma de la pantalla pasa al motor (solo es, en o zh). */
-const idiomaDe = (x: string | null): Record<string, string> => (x === 'es' || x === 'en' || x === 'zh' ? { 'x-puzel-idioma': x } : {})
+const cabeceraIdioma = (x: string | null): Record<string, string> => (x === 'es' || x === 'en' || x === 'zh' ? { 'x-puzel-idioma': x } : {})
 const no = (s: number, t: string) => new Response(t, { status: s, headers: { 'content-type': 'text/plain; charset=utf-8' } })
 async function sirve(q: Request): Promise<Response> {
   const u = new URL(q.url)
-  if (u.host === 'app' && u.pathname === AVISO) return new Response(paginaAviso(u.searchParams.get('u') ?? ''), { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'", 'cache-control': 'no-store' } })
-  const m = await motor!.enciende()
+  if (u.host === 'app' && u.pathname === AVISO) return new Response(paginaAviso(u.searchParams.get('u') ?? '', idioma), { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'", 'cache-control': 'no-store' } })
+  const m = await motor!.enciende(idioma)
   if (u.host === 'piezas') {
     // las piezas solo alcanzan su propia vista y sus archivos: ni las páginas de Puzel ni el taller
-    if (!/^\/(preview\.html$|assets\/|thumbs\/|[\w-]+\.(svg|png|webp|jpg|mp4|lottie|json)$)/.test(u.pathname)) return no(404, 'No existe.')
+    if (!/^\/(preview\.html$|assets\/|thumbs\/|[\w-]+\.(svg|png|webp|jpg|mp4|lottie|json)$)/.test(u.pathname)) return no(404, texto(idioma, 'error.no_existe'))
     return net.fetch(m.studio.url + u.pathname + u.search, { headers: { 'x-puzel-llave': m.studio.llave } })
   }
-  if (u.host !== 'app') return no(404, 'No existe.')
+  if (u.host !== 'app') return no(404, texto(idioma, 'error.no_existe'))
   if (u.pathname.startsWith('/__tgh/taller/')) {
-    if (q.headers.get('x-tgh-action') !== 'taller') return no(403, 'Solo desde Puzel.')
+    if (q.headers.get('x-tgh-action') !== 'taller') return no(403, texto(idioma, 'error.solo_puzel'))
     const cuerpo = q.method === 'POST' ? await q.arrayBuffer() : undefined
-    const r = await net.fetch(m.taller.url + u.pathname.slice('/__tgh/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json', ...idiomaDe(q.headers.get('x-puzel-idioma')) }, ...(cuerpo ? { body: cuerpo } : {}) })
+    const r = await net.fetch(m.taller.url + u.pathname.slice('/__tgh/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json', ...cabeceraIdioma(q.headers.get('x-puzel-idioma')) }, ...(cuerpo ? { body: cuerpo } : {}) })
     if (!r.headers.get('content-type')?.startsWith('application/json')) return r
     // qué apps encendió el motor: solo a esas se les permite verse dentro de Puzel (lo que escribe la app va entre comillas escapadas)
     const t = await r.text()
     for (const x of t.matchAll(/"vista":\{"url":"(http:\/\/127\.0\.0\.1:\d{2,5})"/g)) abiertas.add(x[1]!)
     return new Response(t, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   }
-  if (u.pathname.startsWith('/__tgh/')) return no(404, 'No existe.')
+  if (u.pathname.startsWith('/__tgh/')) return no(404, texto(idioma, 'error.no_existe'))
   const r = await net.fetch(m.studio.url + u.pathname + u.search, { headers: { 'x-puzel-llave': m.studio.llave } })
   if (!r.headers.get('content-type')?.startsWith('text/html')) return r
   // las primeras tarjetas de «Piezas» van pintadas para el navegador; aquí se verían un instante al abrir cualquier página
-  const t = (await r.text()).replace(/<div id="tgh-book-head"[\s\S]*?(?=<noscript>)/, '').replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div id="root"><div class="grid h-full place-items-center bg-fondo text-muted-foreground" role="status"><div class="text-center"><img src="/favicon.svg" alt="" class="mx-auto mb-4 size-16">Abriendo Puzel…</div></div></div>`)
+  const t = (await r.text()).replace(/<div id="tgh-book-head"[\s\S]*?(?=<noscript>)/, '').replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div id="root"><div class="grid h-full place-items-center bg-fondo text-muted-foreground" role="status"><div class="text-center"><img src="/favicon.svg" alt="" class="mx-auto mb-4 size-16">${texto(idioma, 'cargando')}</div></div></div>`)
   // sin aislamiento, un aviso fijo en cada página, con la guía para activarlo
-  return new Response(SIN ? t.replace(/<\/body>/, `${avisoFijo()}</body>`) : t, { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': politica(t), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
+  return new Response(SIN ? t.replace(/<\/body>/, `${avisoFijo(idioma)}</body>`) : t, { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': politica(t), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
 }
 /** La app de la persona se ve en un marco dentro de Puzel. Ella misma lo prohíbe (para que no la copien): aquí se permite solo para Puzel. */
 const abiertas = new Set<string>()
@@ -330,15 +334,15 @@ async function parte(ia = '') {
   const paquete = paqueteDe(AQUI)
   // la primera vez, o después de actualizar: se deja el motor nuevo
   if (!donde || (paquete && donde.version && donde.version !== paquete.version)) return partida(donde ? { actualiza: '1' } : { primera: '1' })
-  motor = new Encendido(donde, () => principal && partida({ error: 'El motor de Puzel se cerró.' }), LIMA, LIMA ? () => encender(LIMA, YAML, undefined, homedir()) : undefined)
+  motor = new Encendido(donde, () => principal && partida({ error: texto(idioma, 'error.motor_cerrado') }), LIMA, LIMA ? () => encender(LIMA, YAML, undefined, homedir(), idioma) : undefined)
   try {
-    const m = (sabe = await motor.enciende())
+    const m = (sabe = await motor.enciende(idioma))
     terminales().postMessage({ t: 'config', distro: donde.distro ?? '', raiz: m.carpeta, nodo: m.nodo, bin: m.bin })
     if (!w.isDestroyed()) await w.loadURL(`${ORIGEN}/${ia ? `?ia=${ia}` : ''}`)
   } catch (e) {
     // si el motor anotado ya no está (se borró a mano o quedó a medias), se instala de nuevo en vez de mostrar el error
     const falta = e instanceof Error && /No such file or directory|ENOENT/.test(e.message)
-    if (!w.isDestroyed()) partida(falta ? { actualiza: '1' } : { error: e instanceof Error ? e.message.slice(0, 400) : 'No pude partir.' })
+    if (!w.isDestroyed()) partida(falta ? { actualiza: '1' } : { error: e instanceof Error ? e.message.slice(0, 400) : texto(idioma, 'error.no_pude_partir') })
   }
 }
 /** Solo la página de partida, que viene con el programa, puede pedir estas cosas. */
@@ -348,13 +352,13 @@ ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   const donde = () => leerDonde(join(DATOS, 'motor.json'))!
   const aviso = (t: string) => e.sender.send('aviso', t)
   if (que === 'hayWsl') return LIMA ? (await estado(LIMA)) !== 'falta' : (await distros()).length > 0
-  if (que === 'prepararWsl') return LIMA ? encender(LIMA, YAML, aviso, homedir()) : prepararWsl()
+  if (que === 'prepararWsl') return LIMA ? encender(LIMA, YAML, aviso, homedir(), idioma) : prepararWsl(idioma)
   if (que === 'motor') {
     const p = paqueteDe(AQUI)
-    if (!p) throw new Error('A este Puzel le falta su motor. Vuelve a bajar el instalador.')
+    if (!p) throw new Error(texto(idioma, 'error.sin_motor'))
     mkdirSync(DATOS, { recursive: true })
-    if (LIMA) await encender(LIMA, YAML, aviso, homedir())
-    await instalarMotor(p, DATOS, (n) => e.sender.send('avance', n))
+    if (LIMA) await encender(LIMA, YAML, aviso, homedir(), idioma)
+    await instalarMotor(p, DATOS, (n) => e.sender.send('avance', n), idioma)
     return true
   }
   if (que === 'navegador') return navegador(donde()).then(() => true)
@@ -368,7 +372,7 @@ void app.whenReady().then(async () => {
   // en Mac copiar, pegar y salir con el teclado vienen del menú: se deja solo eso
   Menu.setApplicationMenu(S === 'mac' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null)
   session.defaultSession.setPermissionRequestHandler((_w, _p, ok) => ok(false))
-  protocol.handle('puzel', (q) => sirve(q).catch((e: unknown) => (PRUEBA && console.error('ERROR', q.url, e), no(502, 'El motor de Puzel no responde.'))))
+  protocol.handle('puzel', (q) => sirve(q).catch((e: unknown) => (PRUEBA && console.error('ERROR', q.url, e), no(502, texto(idioma, 'error.motor_no_responde')))))
   dejaVer()
   // el mismo filtro de la IA encerrada: solo https, a direcciones públicas, y a la que se revisó (no a otra que responda después)
   const salida = await abrirSalida({ enPuerto: true })
