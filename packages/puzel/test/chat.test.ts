@@ -2,7 +2,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import { Chats, hunks, LectorClaude, LectorOpencode, revertir, type Evento } from '../src/chat'
+import { Chats, frase, hunks, LectorClaude, LectorOpencode, revertir, type Evento } from '../src/chat'
 import { Taller } from '../src/taller'
 
 const antes = process.env.PATH
@@ -302,3 +302,8 @@ it('en una carpeta tuya («abierta») no borra ni obedece la configuración de I
   }
   for (const [f, x] of Object.entries(trae)) expect(readFileSync(join(mia, f), 'utf8')).toBe(x)
 }, 30_000)
+
+it('al leer la carpeta entera no muestra su ruta completa', () => {
+  expect(frase('Read', { file_path: '/home/alguien/apps/mia' }, '/home/alguien/apps/mia')).toBe('Leí la carpeta de tu app')
+  expect(frase('Read', { file_path: '/home/alguien/apps/mia/src/a.ts' }, '/home/alguien/apps/mia')).toBe('Leí src/a.ts')
+})

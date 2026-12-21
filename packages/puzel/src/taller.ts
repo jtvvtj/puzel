@@ -1628,30 +1628,24 @@ export class Taller {
     this.vistas.get(id)!.url = app.url
     return this.ver(id)
   }
-  /** Una carpeta tuya: se enciende su servidor de prueba (Vite o Next), encerrado y sin internet, como las demás. */
+  /** Una carpeta tuya: se enciende su servidor de prueba (Next, Nuxt, Astro, SvelteKit o Vite), encerrado y sin internet, como las demás. */
   private async encenderAbierta(id: string, d: string): Promise<ReturnType<Taller['ver']>> {
-    let pkg: { scripts?: Record<string, string>; dependencies?: Record<string, string>; devDependencies?: Record<string, string> } = {}
-    try {
-      pkg = JSON.parse(readFileSync(join(d, 'package.json'), 'utf8')) as typeof pkg
-    } catch {
-      throw new Aviso('Esta carpeta no trae una app web que yo sepa encender (falta package.json). Puedes usar la terminal.')
-    }
-    const deps = { ...pkg.dependencies, ...pkg.devDependencies }
+    if (!existsSync(join(d, 'package.json'))) throw new Aviso('Esta carpeta no trae una app web que yo sepa encender (falta package.json). Puedes usar la terminal.')
     const { puertoLibre } = await import('./comprobar/arnes')
+    const { servidorDe } = await import('./servidor-de-prueba')
     const puerto = await puertoLibre()
-    const usa = (p: string, f: string) => deps[p] && existsSync(join(d, 'node_modules', ...f.split('/')))
-    const ver = usa('next', 'next/dist/bin/next') ? ['node', 'node_modules/next/dist/bin/next', 'dev', '-H', '127.0.0.1', '-p', String(puerto)]
-      : usa('vite', 'vite/bin/vite.js') ? ['node', 'node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(puerto), '--strictPort']
-      : null
-    if (!ver) throw new Aviso(deps.next || deps.vite ? 'Faltan sus paquetes. Escribe «npm install» en la terminal de esta app y vuelve a intentar.' : 'No sé encender esta app: no usa Vite ni Next. Puedes encenderla desde la terminal.')
+    const s = servidorDe(d, puerto)
+    if (!s) throw new Aviso('No sé encender esta app: no usa Vite, Next, Nuxt, Astro ni SvelteKit. Puedes encenderla desde la terminal.')
+    if (!s.cmd) throw new Aviso(`Faltan sus paquetes (es una app de ${s.nombre}). Escribe «npm install» en la terminal de esta app y vuelve a intentar.`)
+    const ver = s.cmd
     const puente = puedeEncerrar() ? await abrirPuente(puerto, 0) : null
     const [c, a] = puente ? comando(d, ['node', '--input-type=module', '-e', puente.programa, String(puerto), '0', ...ver], { red: false }) : comando(d, ver)
-    const h = spawn(c, a, { cwd: d, detached: true, stdio: 'ignore', env: entornoLimpio(puente ? { PUZEL_PUENTE: puente.carpeta, PORT: String(puerto) } : { PORT: String(puerto) }) })
+    const h = spawn(c, a, { cwd: d, detached: true, stdio: 'ignore', env: entornoLimpio({ ...s.env, PORT: String(puerto), ...(puente ? { PUZEL_PUENTE: puente.carpeta } : {}) }) })
     h.on('close', () => puente?.cerrar())
     const url = `http://127.0.0.1:${puerto}`
     this.vistas.set(id, { app: null, proceso: h, serv: null, url })
     h.on('exit', () => this.vistas.delete(id))
-    // Next arma la primera página al pedirla: puede tardar
+    // Next, Nuxt y Astro arman la primera página al pedirla: puede tardar
     for (let i = 0; i < 400 && this.vistas.has(id); i++) {
       if (await fetch(url, { signal: AbortSignal.timeout(20_000) }).then((r) => r.status < 500, () => false)) return this.ver(id)
       await new Promise((ok) => setTimeout(ok, 150))

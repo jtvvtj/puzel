@@ -1,6 +1,6 @@
 /**
- * «Así va quedando» en una carpeta tuya (una que abriste, no una que hizo Puzel). Puzel solo sabe encender apps web con
- * Vite o Next; para lo demás deja escrito un pedido para la IA del chat (que pide permiso por cada comando y corre
+ * «Así va quedando» en una carpeta tuya (una que abriste, no una que hizo Puzel). Puzel sabe encender apps web con
+ * Vite (Vue, Svelte, React…), Next, Nuxt, Astro y SvelteKit (ver servidor-de-prueba.ts); para lo demás deja escrito un pedido para la IA del chat (que pide permiso por cada comando y corre
  * encerrada) y muestra lo que salga: la última imagen que quedó en la carpeta o la dirección local que anunció la IA.
  *
  * Solo lee: nunca enciende nada ni sigue enlaces.
@@ -9,10 +9,13 @@ import { lstatSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
 import { arranqueDe } from './perfiles/arranque'
+import { marcoDe } from './servidor-de-prueba'
 
 export interface LadoAbierta {
   /** web: Puzel la sabe encender · otra: la puede encender la IA contigo · nada: no hay nada que encender */
   tipo: 'web' | 'otra' | 'nada'
+  /** con qué está hecha, si es web: «Vue con Vite», «Astro»… */
+  marco: string | null
   leeme: string | null
   /** el mensaje para el chat (no se envía solo) */
   pedido: string
@@ -37,16 +40,6 @@ function arriba(dir: string): { archivos: string[]; carpetas: string[] } {
     else if (e.isDirectory()) carpetas.push(e.name)
   }
   return { archivos, carpetas }
-}
-
-function esWeb(dir: string): boolean {
-  try {
-    const p = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }
-    const d = { ...p.dependencies, ...p.devDependencies }
-    return !!(d.vite || d.next)
-  } catch {
-    return false
-  }
 }
 
 /** La imagen más nueva de la carpeta (hasta 4 niveles), si cambió después de abrirla en Puzel. */
@@ -169,7 +162,8 @@ export function ladoAbierta(raiz: string, id: string, dir: string, creado: strin
   const { archivos, carpetas } = arriba(dir)
   const leeme = archivos.find((a) => LEEME.test(a)) ?? null
   const algo = archivos.some((a) => !SOLO_TEXTO.test(a)) || carpetas.some((c) => !SOLO_TEXTO.test(c) && !/^(docs?|\.github)$/i.test(c))
-  const tipo: LadoAbierta['tipo'] = esWeb(dir) ? 'web' : algo ? 'otra' : 'nada'
+  const web = marcoDe(dir)
+  const tipo: LadoAbierta['tipo'] = web ? 'web' : algo ? 'otra' : 'nada'
   const desde = Date.parse(creado) || 0
   const foto = tipo === 'nada' ? null : ultimaFoto(dir, desde)
   let imagen: LadoAbierta['imagen'] = null
@@ -191,5 +185,5 @@ export function ladoAbierta(raiz: string, id: string, dir: string, creado: strin
     if (pasos.length) partes.push(`- Puzel cree que se enciende así (revísalo): ${pasos.join(' · ')}`)
   }
   partes.push('- Si es una página o un servidor, dime la dirección local donde quedó (http://localhost:…).', '- Si dibuja una imagen, guárdala en esta carpeta (png, jpg o ppm) para que Puzel la muestre.', '- Pídeme permiso antes de instalar algo y explícame en palabras simples qué hace cada paso.')
-  return { tipo, leeme, pedido: partes.join('\n'), imagen, direccion: tipo === 'nada' ? null : direccionDelChat(raiz, id) }
+  return { tipo, marco: web?.nombre ?? null, leeme, pedido: partes.join('\n'), imagen, direccion: tipo === 'nada' ? null : direccionDelChat(raiz, id) }
 }

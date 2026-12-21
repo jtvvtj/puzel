@@ -62,7 +62,7 @@ export interface MapaInfra {
 
 // ---------------------------------------------------------------- leer la carpeta, con cuidado
 const SALTAR = /^(node_modules|dist|build|out|coverage|\.next|\.nuxt|\.svelte-kit|\.turbo|\.vercel|\.git|\.puzel|\.opencode|\.claude|vendor|venv|\.venv|__pycache__|target)$/
-const LEO = /\.(tsx?|jsx?|mjs|cjs|prisma|tf|ya?ml|toml|json|sql|py|go|rb|php)$|^(Dockerfile|\.env\.example|\.env\.ejemplo|\.env\.sample|\.env\.local\.example)$/
+const LEO = /\.(tsx?|jsx?|mjs|cjs|svelte|vue|astro|prisma|tf|ya?ml|toml|json|sql|py|go|rb|php)$|^(Dockerfile|\.env\.example|\.env\.ejemplo|\.env\.sample|\.env\.local\.example)$/
 const MAX_ARCHIVOS = 5000
 const MAX_BYTES = 400_000
 interface Archivo { ruta: string; texto: string }
@@ -134,6 +134,15 @@ function rutasNext(a: Archivo): Camino[] {
   if (p) return [{ metodo: 'ANY', ruta: `/${p[1]!.replace(/\/index$/, '').replace(/\[(\w+)\]/g, ':$1')}`, archivo: a.ruta }]
   return []
 }
+/** SvelteKit: src/routes/**\/+server.ts (GET, POST…) y las acciones de un formulario en +page.server.ts (POST). */
+function rutasSvelteKit(a: Archivo): Camino[] {
+  const m = /^(?:src\/)?routes\/(?:(.*)\/)?\+(server|page\.server)\.(?:t|j)s$/.exec(a.ruta)
+  if (!m) return []
+  const ruta = `/${(m[1] ?? '').split('/').filter((x) => x && !/^\(.*\)$/.test(x)).map((x) => x.replace(/^\[\.{3}[\w=]+\]$/, '*').replace(/^\[\[(\w+)(?:=\w+)?\]\]$/, ':$1').replace(/^\[(\w+)(?:=\w+)?\]$/, ':$1')).join('/')}`
+  if (m[2] === 'page.server') return /export\s+const\s+actions\b/.test(a.texto) ? [{ metodo: 'POST', ruta, archivo: a.ruta }] : []
+  const metodos = [...a.texto.matchAll(/export\s+(?:async\s+)?(?:function|const)\s+(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|fallback)\b/g)].map((x) => (x[1] === 'fallback' ? 'ANY' : x[1]!))
+  return [...new Set(metodos)].map((metodo) => ({ metodo, ruta, archivo: a.ruta }))
+}
 /** Palabras que van delante y no dicen de qué se trata: /api/tienda/pedidos → pedidos. */
 const PREFIJO = new Set(['api', 'tienda', 'store', 'shop', 'v1', 'v2', 'v3', 'public', 'publico', 'publica', 'internal', 'interno', 'rest'])
 export function grupoDe(ruta: string): string {
@@ -148,16 +157,20 @@ export function tablasDe(archivos: Archivo[]): { tablas: string[]; deBase: strin
   const tablas = new Set<string>()
   const deBase = new Set<string>()
   const donde = new Set<string>()
+  // con Prisma, sus migraciones son copias del esquema (y en SQLite rehacen tablas como «new_X»): manda el esquema
+  const conPrisma = archivos.some((a) => a.ruta.endsWith('.prisma') && /^\s*model\s+\w+\s*\{/m.test(a.texto))
   for (const a of archivos) {
     let hay = false
-    if (/\.(tsx?|jsx?|mjs|cjs|sql)$/.test(a.ruta)) {
-      for (const m of a.texto.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?["`[]?(\w+)/gi)) ((/^servidor\/base\//.test(a.ruta) || BASE_PUZEL.test(m[1]!) ? deBase : tablas).add(m[1]!), (hay = true))
+    if (/\.(tsx?|jsx?|mjs|cjs|sql)$/.test(a.ruta) && !(conPrisma && /(^|\/)prisma\/migrations\//.test(a.ruta))) {
+      for (const m of a.texto.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?["`[]?(\w+)/gi)) if (!/^new_/.test(m[1]!)) ((/^servidor\/base\//.test(a.ruta) || BASE_PUZEL.test(m[1]!) ? deBase : tablas).add(m[1]!), (hay = true))
       for (const m of a.texto.matchAll(/\b(?:pg|sqlite|mysql)Table\(\s*['"`](\w+)['"`]/g)) (tablas.add(m[1]!), (hay = true))
     }
     if (a.ruta.endsWith('.prisma')) for (const m of a.texto.matchAll(/^\s*model\s+(\w+)\s*\{/gm)) (tablas.add(m[1]!), (hay = true))
     if (hay) donde.add(a.ruta)
   }
-  return { tablas: [...tablas], deBase: [...deBase], archivos: [...donde] }
+  const vistas = new Set<string>()
+  const unicas = [...tablas].filter((x) => !vistas.has(x.toLowerCase()) && vistas.add(x.toLowerCase()))
+  return { tablas: unicas, deBase: [...deBase], archivos: [...donde] }
 }
 
 // ---------------------------------------------------------------- AWS
@@ -276,7 +289,7 @@ const PAQUETES: [RegExp, Servicio][] = [
   [/^mercadopago$|^@mercadopago\//, { tipo: 'pagos', marca: 'Mercado Pago', claves: ['MP_ACCESS_TOKEN', 'MERCADOPAGO_ACCESS_TOKEN'] }],
   [/^@paypal\//, { tipo: 'pagos', marca: 'PayPal', claves: ['PAYPAL_CLIENT_ID'] }],
   [/^@lemonsqueezy\//, { tipo: 'pagos', marca: 'Lemon Squeezy', claves: ['LEMONSQUEEZY_API_KEY'] }],
-  [/^resend$|^@react-email\//, { tipo: 'correos', marca: 'Resend', claves: ['RESEND_API_KEY'] }],
+  [/^resend$/, { tipo: 'correos', marca: 'Resend', claves: ['RESEND_API_KEY'] }],
   [/^nodemailer$/, { tipo: 'correos', marca: 'Correo (SMTP)', claves: ['SMTP_HOST', 'EMAIL_SERVER'] }],
   [/^@sendgrid\//, { tipo: 'correos', marca: 'SendGrid', claves: ['SENDGRID_API_KEY'] }],
   [/^postmark$/, { tipo: 'correos', marca: 'Postmark', claves: ['POSTMARK_API_TOKEN'] }],
@@ -306,6 +319,10 @@ const IMAGENES: [RegExp, TipoPieza, string][] = [
   [/rabbitmq|nats|kafka/, 'cola', 'Cola de trabajos'], [/meilisearch|elasticsearch|opensearch|typesense/, 'busqueda', 'Búsqueda'], [/minio/, 'fotos', 'Archivos (MinIO)'],
   [/mailpit|mailhog|maildev/, 'correos', 'Correos de prueba'], [/nginx|caddy|traefik/, 'direccion', 'Entrada web'],
 ]
+/** el código lee esa clave del ambiente (process.env.X, import.meta.env.X, env.X, $env/static de SvelteKit, getenv('X'), os.environ['X']) */
+const leeDelEnv = (k: string) => new RegExp(`\\benv\\s*(?:\\.\\s*|\\[\\s*['"\`])${k}\\b|getenv\\(\\s*['"]${k}['"]|environ(?:\\.get\\(|\\[)\\s*['"]${k}['"]|import\\s*\\{[^}]*\\b${k}\\b[^}]*\\}\\s*from\\s*['"]\\$env\\/static\\/`)
+/** provider de Prisma → nombre */
+const MOTORES: Record<string, string> = { sqlite: 'SQLite', postgresql: 'Postgres', postgres: 'Postgres', mysql: 'MySQL', mongodb: 'MongoDB', sqlserver: 'SQL Server', cockroachdb: 'CockroachDB' }
 const QUE: Record<TipoPieza, string> = {
   usuarios: 'Las personas que entran a tu app, desde el celular o el computador.',
   tu: 'Tú: la parte de administración que solo ves tú.',
@@ -372,15 +389,15 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
       noSupe.push(`${a.ruta}: no es un JSON válido.`)
     }
   }
-  const codigo = archivos.filter((a) => /\.(tsx?|jsx?|mjs|cjs)$/.test(a.ruta) && !/(^|\/)(test|tests|__tests__|e2e)\//.test(a.ruta) && !/\.(test|spec)\./.test(a.ruta))
+  const codigo = archivos.filter((a) => /\.(tsx?|jsx?|mjs|cjs|svelte|vue|astro)$/.test(a.ruta) && !/(^|\/)(test|tests|__tests__|e2e)\//.test(a.ruta) && !/\.(test|spec)\./.test(a.ruta))
   const usaEnCodigo = (re: RegExp) => codigo.filter((a) => re.test(a.texto)).map((a) => a.ruta)
 
   // ---- caminos del servidor
   const caminos: Camino[] = []
   for (const a of codigo) {
     if (/^servidor\/base\//.test(a.ruta)) continue
-    const n = rutasNext(a)
-    if (n.length) caminos.push(...n)
+    const n = [...rutasNext(a), ...rutasSvelteKit(a)]
+    if (n.length || /(^|\/)\+page\.server\.[jt]s$/.test(a.ruta)) caminos.push(...n)
     else if (/\.(ts|js|mjs|cjs)$/.test(a.ruta)) caminos.push(...rutasDe(a.texto, a.ruta).filter((c) => !/^\/(@|assets\/|node_modules)/.test(c.ruta)))
   }
   const grupos = new Map<string, Camino[]>()
@@ -396,7 +413,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
     piezas.push(x)
     return x
   }
-  const pagina = codigo.filter((a) => /^(src\/(?!puente\/|base\/).*|(?:src\/)?app\/(?!api\/).*page|(?:src\/)?pages\/(?!api\/).*|components\/.*)\.(tsx|jsx)$/.test(a.ruta)).map((a) => a.ruta)
+  const pagina = codigo.filter((a) => /^(src\/(?!puente\/|base\/).*|(?:src\/)?app\/(?!api\/).*page|(?:src\/)?pages\/(?!api\/).*|components\/.*)\.(tsx|jsx|svelte|vue|astro)$/.test(a.ruta)).map((a) => a.ruta)
   const html = archivos.some((a) => a.ruta === 'package.json') || existsSync(join(dir, 'index.html'))
   pieza({ id: 'usuarios', tipo: 'usuarios', nombre: 'La gente', nota: 'celular y computador', donde: 'gente' })
   pieza({ id: 'direccion', tipo: 'direccion', nombre: 'Tu dirección', nota: 'al publicarla', donde: 'gente' })
@@ -414,7 +431,9 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   const t = tablasDe(archivos)
   const sqliteNode = usaEnCodigo(/from\s+['"]node:sqlite['"]/).length > 0
   if (t.tablas.length || t.deBase.length || sqliteNode) {
-    const b = pieza({ id: 'base', tipo: 'base', nombre: 'Base de datos', nota: t.tablas.length ? `${t.tablas.length} ${t.tablas.length === 1 ? 'tabla' : 'tablas'}` : 'guarda los datos', archivos: ordenar(t.archivos) })
+    const motorDb = MOTORES[archivos.map((a) => (a.ruta.endsWith('.prisma') ? /datasource\s+\w+\s*\{[^}]*provider\s*=\s*["'](\w+)["']/.exec(a.texto)?.[1] : undefined)).find(Boolean) ?? '']
+    const cuantas = t.tablas.length ? `${t.tablas.length} ${t.tablas.length === 1 ? 'tabla' : 'tablas'}` : 'guarda los datos'
+    const b = pieza({ id: 'base', tipo: 'base', nombre: 'Base de datos', nota: motorDb ? `${motorDb} · ${cuantas}` : cuantas, archivos: ordenar(t.archivos) })
     b.tablas = t.tablas
     if (t.deBase.length) b.que += ` Además guarda lo de Puzel que ya viene probado: cuentas, sesiones y cobros (${t.deBase.length} tablas).`
   }
@@ -454,7 +473,12 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
     }
     const conClave = s.claves.length === 0 || s.claves.some(puesta)
     const nombre = NOMBRE[s.tipo] ?? s.marca
-    pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? (conClave ? 'conectado' : 'falta conectar') : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: conClave ? 'funciona' : 'falta', ...(conClave ? {} : { falta: `Falta la clave (${s.claves[0]}) en el archivo .env para que funcione.`, conectar: 'conectar' as const }) })
+    // si ni el .env.example ni el código nombran su clave, se configura de otra forma (por ejemplo, en los ajustes de la app)
+    if (!conClave && !s.claves.some((k) => claves.has(k) || codigo.some((a) => leeDelEnv(k).test(a.texto)))) {
+      pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? 'se configura en la app' : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: 'falta', falta: 'No usa el archivo .env para esto: se configura dentro de la app misma, en sus ajustes, cuando ya está funcionando.' })
+      continue
+    }
+    pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? (conClave ? 'conectado' : 'falta conectar') : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: conClave ? 'funciona' : 'falta', ...(conClave ? {} : { falta: `Falta la clave (${s.claves.find((k) => claves.has(k) || codigo.some((a) => leeDelEnv(k).test(a.texto))) ?? s.claves[0]}) en el archivo .env para que funcione.`, conectar: 'conectar' as const }) })
   }
   // la IA nombrada solo por claves del .env.example
   for (const [re, tipo, marca] of [[/^OPENAI_API_KEY$/, 'ia', 'OpenAI'], [/^ANTHROPIC_API_KEY$/, 'ia', 'Anthropic'], [/^STRIPE_SECRET_KEY$/, 'pagos', 'Stripe'], [/^RESEND_API_KEY$/, 'correos', 'Resend'], [/^TWILIO_/, 'sms', 'Twilio']] as [RegExp, TipoPieza, string][]) {
@@ -465,6 +489,10 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   }
 
   // ---- docker-compose
+  const nombresApp = new Set([o.nombre, dir.split(/[\\/]/).filter(Boolean).pop(), ...archivos.filter((a) => a.ruta === 'package.json').map((a) => { try { return (JSON.parse(a.texto) as { name?: string }).name } catch { return undefined } })].filter((x): x is string => !!x).map((x) => x.toLowerCase().replace(/^@[^/]+\//, '')))
+  /** la imagen es la de la app misma (ghcr.io/dueño/wishlist:latest con la app «wishlist») */
+  const esLaApp = (img: string, servicio: string) => { const base = img.split('/').pop()?.split(/[:@]/)[0] ?? ''; return (!!base && nombresApp.has(base)) || (!img && nombresApp.has(servicio.toLowerCase())) }
+  let laAppEnDocker = false
   for (const a of archivos.filter((x) => /(^|\/)(docker-)?compose\.ya?ml$/.test(x.ruta))) {
     let y: { services?: Record<string, { image?: string; build?: unknown }> }
     try {
@@ -481,8 +509,8 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
         const p = piezas.find((x) => x.id === id) ?? pieza({ id, tipo: t2[1], nombre: NOMBRE[t2[1]] ?? t2[2], nota: t2[2], marca: t2[2] })
         p.archivos = ordenar([...p.archivos, a.ruta])
         if (p.donde === 'app' || p.donde === 'afuera') p.donde = 'docker'
-      } else if (s?.build) {
-        // es la app misma, empaquetada
+      } else if (s?.build || esLaApp(img, n)) {
+        laAppEnDocker = true
       } else noSupe.push(`${a.ruta}: el servicio «${n}»${img ? ` (${img})` : ''} no sé qué es.`)
     }
   }
@@ -548,10 +576,12 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   } else if (usaAws.size) {
     hostId = 'aws'
     lugares.push({ id: 'app', nombre: 'Tu app', detalle: 'El código de tu app; parte de él corre en AWS.', costo: null })
-  } else lugares.push({ id: 'app', nombre: 'Tu computador', detalle: o.abierta ? 'Tu app está en esta carpeta. Todavía no encontré dónde se publica.' : 'Por ahora vive aquí, en tu computador. Cuando la publiques, se verá dónde.', costo: 'US$0 al mes' })
+  } else if (laAppEnDocker) lugares.push({ id: 'app', nombre: 'Tu app', detalle: 'Viene lista para correr en Docker (con docker compose), en tu computador o en un servidor tuyo.', costo: null })
+  else lugares.push({ id: 'app', nombre: 'Tu computador', detalle: o.abierta ? 'Tu app está en esta carpeta. Todavía no encontré dónde se publica.' : 'Por ahora vive aquí, en tu computador. Cuando la publiques, se verá dónde.', costo: 'US$0 al mes' })
   if (piezas.some((p) => p.donde === 'docker')) lugares.push({ id: 'docker', nombre: 'Contenedores (Docker)', detalle: 'Partes que corren cada una en su caja, con docker compose.', costo: null })
   if (usaAws.size) lugares.push({ id: 'aws', nombre: 'AWS', detalle: `Servicios de Amazon Web Services que tu app usa: ${[...usaAws.keys()].map((s) => AWS[s]!.servicio).join(', ')}.`, costo: precio('aws') })
-  const afuera = piezas.filter((p) => p.donde === 'app' && !!p.marca && (!['base', 'cache', 'cola', 'busqueda'].includes(p.tipo) || /Supabase|Firebase|Neon|Upstash/.test(p.marca)))
+  // Auth.js y Better Auth son código que corre dentro de la app, no una empresa de afuera
+  const afuera = piezas.filter((p) => p.donde === 'app' && !!p.marca && !/^(Auth\.js|Better Auth)$/.test(p.marca) && (!['base', 'cache', 'cola', 'busqueda'].includes(p.tipo) || /Supabase|Firebase|Neon|Upstash/.test(p.marca)))
   for (const p of afuera) p.donde = 'afuera'
   if (afuera.length) lugares.push({ id: 'afuera', nombre: 'Servicios de afuera', detalle: 'Empresas que hacen una parte por tu app: cobrar, mandar correos…', costo: null })
 

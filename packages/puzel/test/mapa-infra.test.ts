@@ -177,3 +177,63 @@ it.skipIf(!existsSync(join(raiz, 'servidor', 'rutas.ts')))('la tienda de prueba 
   expect(m.piezas.some((p) => p.aws)).toBe(false)
   for (const p of m.piezas) for (const f of p.archivos) expect(existsSync(join(raiz, f)), f).toBe(true)
 })
+
+it('una app de verdad en SvelteKit (como wishlist): pantallas .svelte, caminos +server, Prisma con migraciones y Docker propio', async () => {
+  const d = join(casa, 'svelte')
+  escribir(d, {
+    'package.json': JSON.stringify({ name: 'wishlist', dependencies: { '@sveltejs/kit': '2', nodemailer: '7', '@prisma/client': '6' } }),
+    'src/routes/+page.svelte': '<h1>Hola</h1>',
+    'src/routes/lists/[id]/+page.svelte': '<p>Lista</p>',
+    'src/lib/components/Tarjeta.svelte': '<div></div>',
+    'src/routes/api/items/+server.ts': 'export const GET: RequestHandler = async () => {}\nexport const DELETE: RequestHandler = async () => {}',
+    'src/routes/api/items/[itemId]/+server.ts': 'export async function PATCH() {}',
+    'src/routes/(app)/logout/+server.ts': 'export const POST = async () => {}',
+    'src/routes/login/+page.server.ts': 'export const actions: Actions = { default: async () => {} }',
+    'src/lib/server/email.ts': "import nodemailer from 'nodemailer'\nconst t = nodemailer.createTransport({ host: config.smtp.host })",
+    'src/lib/server/config.ts': "import { env } from '$env/dynamic/private'\nimport { ORIGIN } from '$env/static/private'\nexport enum Ajuste { SMTP_HOST = 'smtp.host' }",
+    'prisma/schema.prisma': 'datasource db {\n  provider = "sqlite"\n}\nmodel User {\n id Int @id\n}\nmodel Item {\n id Int @id\n}',
+    'prisma/migrations/1_init/migration.sql': 'CREATE TABLE "User" (id INTEGER);\nCREATE TABLE "Item" (id INTEGER);',
+    'prisma/migrations/2_cambio/migration.sql': 'CREATE TABLE "new_Item" (id INTEGER);\nDROP TABLE "Item";\nALTER TABLE "new_Item" RENAME TO "Item";',
+    'docker-compose.yaml': 'services:\n  app:\n    image: ghcr.io/cmintey/wishlist\n',
+    '.env.example': 'ORIGIN=\n',
+  })
+  const m = await mapaInfra(d, { abierta: true, iconoAws: sinAws })
+  const pagina = m.piezas.find((p) => p.id === 'pagina')!
+  expect(pagina.archivos).toEqual(expect.arrayContaining(['src/routes/+page.svelte', 'src/lib/components/Tarjeta.svelte']))
+  expect(pagina.archivos).not.toContain('index.html')
+  const items = m.piezas.find((p) => p.id === 'camino:items')!
+  expect(items.caminos!.map((c) => `${c.metodo} ${c.ruta}`).sort()).toEqual(['DELETE /api/items', 'GET /api/items', 'PATCH /api/items/:itemId'])
+  expect(m.piezas.find((p) => p.id === 'camino:logout')!.caminos![0]!.ruta).toBe('/logout')
+  expect(m.piezas.find((p) => p.id === 'camino:login')!.caminos![0]).toMatchObject({ metodo: 'POST', ruta: '/login' })
+  const base = m.piezas.find((p) => p.id === 'base')!
+  expect(base.tablas!.sort()).toEqual(['Item', 'User'])
+  expect(base.nota).toMatch(/SQLite/)
+  expect(base.archivos[0]).toBe('prisma/schema.prisma')
+  // el correo se configura dentro de la app, no en .env: no se le pide una clave que la app nunca lee
+  const correos = m.piezas.find((p) => p.id === 'correos')!
+  expect(correos.falta).not.toMatch(/SMTP_HOST/)
+  expect(correos.falta).toMatch(/dentro de la app/)
+  expect(correos.conectar).toBeUndefined()
+  // el servicio de docker-compose es la app misma
+  expect(m.noSupe.join('\n')).not.toMatch(/app/)
+  expect(m.lugares.find((l) => l.id === 'app')!.detalle).toMatch(/Docker/)
+})
+
+it('react-email arma los correos pero no los manda: el que manda es nodemailer', async () => {
+  const d = join(casa, 'saas')
+  escribir(d, {
+    'package.json': JSON.stringify({ dependencies: { '@react-email/components': '1', nodemailer: '7', next: '15', 'next-auth': '4' } }),
+    'lib/email.ts': "import nodemailer from 'nodemailer'\nconst t = nodemailer.createTransport({ host: process.env.SMTP_HOST })",
+    'components/Correo.tsx': "import { Html } from '@react-email/components'",
+    '.env.example': 'SMTP_HOST=\nNEXTAUTH_SECRET=\n',
+  })
+  const m = await mapaInfra(d, { abierta: true, iconoAws: sinAws })
+  // la clave que nombra es la que la app usa (NEXTAUTH_SECRET), no otra de la lista
+  expect(m.piezas.find((p) => p.id === 'cuentas')!.falta).toMatch(/NEXTAUTH_SECRET/)
+  expect(m.piezas.find((p) => p.id === 'cuentas')!.donde).toBe('app')
+  const c = m.piezas.find((p) => p.id === 'correos')!
+  expect(c.marca).toBe('Correo (SMTP)')
+  expect(c.estado).toBe('falta')
+  expect(c.falta).toMatch(/SMTP_HOST/)
+  expect(c.archivos).toContain('lib/email.ts')
+})

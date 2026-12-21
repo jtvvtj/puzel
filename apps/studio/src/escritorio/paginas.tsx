@@ -37,7 +37,7 @@ function Mesa({ app }: { app: Resumen }) {
   return <Archivos a={app} compacto lado={(p) => <AppAlLado app={app} panel={p} />} />
 }
 /** Lo que el motor sabe de una carpeta tuya para mostrarla aquí (ver packages/puzel/src/lado-abierta.ts). */
-interface LadoAbierta { tipo: 'web' | 'otra' | 'nada'; leeme: string | null; pedido: string; imagen: { ruta: string; cuando: string; src: string } | null; direccion: string | null }
+interface LadoAbierta { tipo: 'web' | 'otra' | 'nada'; marco?: string | null; leeme: string | null; pedido: string; imagen: { ruta: string; cuando: string; src: string } | null; direccion: string | null }
 
 /** Tu app funcionando, con pagos y correos de prueba. En una carpeta tuya, lo que la IA encendió contigo. */
 export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: PanelLado; className?: string }) {
@@ -49,7 +49,7 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
   // desde «Notas»: se abre en la página de la nota
   const [pagina] = useState(() => { const p = tomarIr(IR.pagina(app.id)) ?? ''; return /^\/(?!\/)\S*$/.test(p) ? p : '' })
   const lado = useLado(app)
-  // una carpeta tuya: Puzel la enciende solo si es una app web con Vite o Next
+  // una carpeta tuya: Puzel la enciende solo si es una app web (Vite con Vue, Svelte o React, Next, Nuxt, Astro o SvelteKit)
   const enciende = !app.abierta || lado?.tipo === 'web'
   const abrir = useCallback(
     async (rearmar: boolean) => {
@@ -92,7 +92,7 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
       </div>
       <div className="min-h-0 flex-1 overflow-hidden bg-fondo p-4">
         {enciende && estado !== 'mal' ? (
-          !vista ? <Espera>Encendiendo tu app…</Espera> : <Marquito url={pagina && vista ? new URL(pagina, vista).href : vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />
+          !vista ? <Espera>{lado?.marco ? `Encendiendo tu app (hecha con ${lado.marco})…` : 'Encendiendo tu app…'}</Espera> : <Marquito url={pagina && vista ? new URL(pagina, vista).href : vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />
         ) : !app.abierta ? (
           <Dicho der={<Button onClick={() => void abrir(true)}>Intentar de nuevo</Button>}>{error}</Dicho>
         ) : !lado ? (
