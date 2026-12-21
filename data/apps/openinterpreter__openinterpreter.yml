@@ -1,0 +1,74 @@
+id: openinterpreter__openinterpreter
+name: openinterpreter
+owner: openinterpreter
+repo: openinterpreter/openinterpreter
+url: https://github.com/openinterpreter/openinterpreter
+homepage: http://openinterpreter.com/
+description: A coding agent for open models like Kimi K3.1 and GLM 5.3
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 69105
+  forks: 5957
+  openIssues: 34
+  pushedAt: 2026-12-14T07:46:15Z
+  createdAt: 2023-07-14T07:10:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Starlark
+    - TypeScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: rust-v0.0.71
+    publishedAt: 2026-12-07T10:20:25Z
+  defaultBranch: main
+  headSha: 60fe0c1209337e5b38000907ee2ea8139923c303
+  isTemplate: false
+  topics:
+    - coding-agent
+    - deepseek
+    - kimi
+    - qwen
+    - rust
+    - acp
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:11.803Z

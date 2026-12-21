@@ -1,0 +1,69 @@
+id: s3tools__s3cmd
+name: s3cmd
+owner: s3tools
+repo: s3tools/s3cmd
+url: https://github.com/s3tools/s3cmd
+homepage: https://s3tools.org/s3cmd
+description: Official s3cmd repo -- Command line tool for managing S3 compatible storage services (including Amazon S3 and CloudFront).
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4916
+  forks: 899
+  openIssues: 271
+  pushedAt: 2025-10-22T23:26:17Z
+  createdAt: 2011-06-07T02:08:24Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Roff
+    - Perl
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v2.4.0
+    publishedAt: 2023-12-12T02:57:32Z
+  defaultBranch: master
+  headSha: cee84f9c539a7bbf5ee73c7bf29a47632119c0c6
+  isTemplate: false
+  topics:
+    - s3cmd
+    - python
+    - cli
+    - s3
+    - storage-service
+    - backup
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 39
+scoreBreakdown:
+  stars: 16.6
+  recency: 3
+  scorecard: 5.7
+  ci: 0
+  license: 8
+  forks: 3.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:35.020Z

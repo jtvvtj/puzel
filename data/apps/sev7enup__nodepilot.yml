@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - ai
+  - por-revisar
+  - devtools
 stack:
   - dotnet
   - typescript

@@ -9,9 +9,9 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - saas
+  - por-revisar
   - dashboard
-  - ai
+  - devtools
 stack:
   - laravel
   - vite

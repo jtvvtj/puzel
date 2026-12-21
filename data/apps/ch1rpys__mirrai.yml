@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - analytics
+  - apps-con-ia
   - ai
 stack:
   - react

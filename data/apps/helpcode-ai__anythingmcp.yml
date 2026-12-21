@@ -1,0 +1,85 @@
+id: helpcode-ai__anythingmcp
+name: anythingmcp
+owner: HelpCode-ai
+repo: HelpCode-ai/anythingmcp
+url: https://github.com/HelpCode-ai/anythingmcp
+homepage: https://anythingmcp.com
+description: "Enterprise Agent Harness & MCP Gateway: connect APIs, databases, file servers and 600+ connectors (SAP, Odoo, Etsy…) to Claude, ChatGPT, Microsoft Copilot and your agents. Memory, skills, knowledge graph, SSO/RBAC, audit log and governance built in. Your AI company brain."
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 889
+  forks: 152
+  openIssues: 27
+  pushedAt: 2026-12-20T11:59:17Z
+  createdAt: 2026-02-28T12:01:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - HTML
+    - PLpgSQL
+  latestRelease:
+    tag: v0.55.40
+    publishedAt: 2026-12-20T11:19:38Z
+  defaultBranch: main
+  headSha: 64a6675af1dc4efbf124696765f9535e47a18067
+  isTemplate: false
+  topics:
+    - model-context-protocol
+    - mcp-gateway
+    - sap
+    - code-execution
+    - company-brain
+    - enterprise-ai
+    - file-search
+    - mcp-proxy
+    - ai-governance
+    - agent-governance
+    - agent-harness
+    - audit-log
+    - enterprise-search
+    - harness-engineering
+    - mcp-security
+    - odata
+    - odoo
+    - openapi-to-mcp
+    - scim
+    - soap
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:55.057Z

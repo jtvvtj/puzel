@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - devtools
-  - ai
+  - por-revisar
 stack:
   - typescript
   - docker

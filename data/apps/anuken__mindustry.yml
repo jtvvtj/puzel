@@ -12,6 +12,7 @@ platforms:
   - desktop
   - server
 categories:
+  - juegos
   - games
 stack:
   - kotlin-android
@@ -19,6 +20,7 @@ license: GPL-3.0
 sources:
   - awesome-selfhosted
   - open-source-ios-apps
+  - curated
 metrics:
   stars: 29820
   forks: 3879

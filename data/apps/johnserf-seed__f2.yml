@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - social
+  - por-revisar
 stack: []
 license: Apache-2.0
 sources:

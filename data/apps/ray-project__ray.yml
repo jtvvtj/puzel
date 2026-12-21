@@ -1,0 +1,83 @@
+id: ray-project__ray
+name: ray
+owner: ray-project
+repo: ray-project/ray
+url: https://github.com/ray-project/ray
+homepage: https://ray.io
+description: Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 44571
+  forks: 8418
+  openIssues: 2921
+  pushedAt: 2026-12-20T23:59:02Z
+  createdAt: 2016-10-25T19:38:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Java
+    - Starlark
+    - TypeScript
+    - Cython
+  latestRelease:
+    tag: ray-2.61.0
+    publishedAt: 2026-12-05T02:07:10Z
+  defaultBranch: master
+  headSha: 2042dd4d051df6fa869307230678d9c64afcb2b4
+  isTemplate: false
+  topics:
+    - ray
+    - distributed
+    - parallel
+    - machine-learning
+    - reinforcement-learning
+    - deep-learning
+    - python
+    - rllib
+    - hyperparameter-search
+    - optimization
+    - data-science
+    - hyperparameter-optimization
+    - serving
+    - deployment
+    - pytorch
+    - tensorflow
+    - llm-serving
+    - large-language-models
+    - llm
+    - llm-inference
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 24.6
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.773Z

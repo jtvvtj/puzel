@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - crm
   - crm-erp
 stack:
   - react
@@ -23,6 +23,7 @@ sources:
   - top
   - awesome-selfhosted
   - awesome-flutter
+  - curated
 metrics:
   stars: 60898
   forks: 10083

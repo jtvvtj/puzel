@@ -9,8 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - herramientas-ia
   - ai
-  - auth
 stack:
   - go
   - typescript

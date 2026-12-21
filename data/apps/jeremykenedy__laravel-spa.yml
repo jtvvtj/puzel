@@ -9,9 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - dashboard
-  - auth
-  - email
+  - por-revisar
 stack:
   - vue
   - laravel

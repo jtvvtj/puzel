@@ -1,0 +1,73 @@
+id: falcosecurity__falco
+name: falco
+owner: falcosecurity
+repo: falcosecurity/falco
+url: https://github.com/falcosecurity/falco
+homepage: https://falco.org
+description: Cloud Native Runtime Security
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 9727
+  forks: 1135
+  openIssues: 28
+  pushedAt: 2026-12-14T06:56:36Z
+  createdAt: 2016-01-19T21:58:12Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Go
+    - CMake
+    - Shell
+    - C
+    - Go Template
+  latestRelease:
+    tag: 0.45.2
+    publishedAt: 2026-10-29T16:48:27Z
+  defaultBranch: master
+  headSha: 7b0da58d853ca24d1a0284d18ec8e5941dc76710
+  isTemplate: false
+  topics:
+    - cncf
+    - containers
+    - security
+    - falco
+    - ebpf
+    - kubernetes
+    - hacktoberfest
+    - cloud-native
+    - cncf-project
+    - runtime-security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-12-21T00:07:22Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

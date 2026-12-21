@@ -9,7 +9,8 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - ciencia
 stack:
   - docker
 license: Apache-2.0

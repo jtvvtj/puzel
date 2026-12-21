@@ -1,0 +1,75 @@
+id: hpcaitech__colossalai
+name: ColossalAI
+owner: hpcaitech
+repo: hpcaitech/ColossalAI
+url: https://github.com/hpcaitech/ColossalAI
+homepage: https://www.colossalai.org
+description: Making large AI models cheaper, faster and more accessible
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 41419
+  forks: 4487
+  openIssues: 292
+  pushedAt: 2026-12-18T06:28:03Z
+  createdAt: 2021-10-28T16:19:44Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cuda
+    - HTML
+    - C++
+    - Shell
+    - C
+  latestRelease:
+    tag: v0.6.0
+    publishedAt: 2026-12-16T11:04:42Z
+  defaultBranch: main
+  headSha: 63b153f45c51ea09aae91bb2794127081984410a
+  isTemplate: false
+  topics:
+    - deep-learning
+    - hpc
+    - large-scale
+    - data-parallelism
+    - pipeline-parallelism
+    - model-parallelism
+    - ai
+    - big-model
+    - distributed-computing
+    - inference
+    - heterogeneous-training
+    - foundation-models
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

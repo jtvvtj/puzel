@@ -1,0 +1,70 @@
+id: pola-rs__polars
+name: polars
+owner: pola-rs
+repo: pola-rs/polars
+url: https://github.com/pola-rs/polars
+homepage: https://docs.pola.rs
+description: Extremely fast Query Engine for DataFrames, written in Rust
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 40827
+  forks: 3337
+  openIssues: 2539
+  pushedAt: 2026-12-18T17:06:06Z
+  createdAt: 2020-05-13T19:45:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Makefile
+    - Nix
+  latestRelease:
+    tag: py-2.2.0
+    publishedAt: 2026-11-24T18:19:22Z
+  defaultBranch: main
+  headSha: 4d5208aa6e71725ce542d64366d66b5ba4a79b12
+  isTemplate: false
+  topics:
+    - dataframe-library
+    - dataframe
+    - dataframes
+    - rust
+    - arrow
+    - python
+    - out-of-core
+    - polars
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.1
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:09.811Z

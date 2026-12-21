@@ -1,0 +1,64 @@
+id: numpy__numpy
+name: numpy
+owner: numpy
+repo: numpy/numpy
+url: https://github.com/numpy/numpy
+homepage: https://numpy.org
+description: The fundamental package for scientific computing with Python.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 33719
+  forks: 13148
+  openIssues: 1880
+  pushedAt: 2026-12-20T05:18:39Z
+  createdAt: 2010-09-13T23:02:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - C++
+    - Cython
+    - Meson
+    - Fortran
+  latestRelease:
+    tag: v2.5.5
+    publishedAt: 2026-11-15T23:35:10Z
+  defaultBranch: main
+  headSha: 13e23cf43bda16af861c446a797441eebd73bb37
+  isTemplate: false
+  topics:
+    - numpy
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.8
+  scorecardDate: 2026-12-20T05:18:59Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 13.2
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.774Z

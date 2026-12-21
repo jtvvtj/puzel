@@ -9,7 +9,7 @@ kind: app
 platforms:
   - android
 categories:
-  - media
+  - por-revisar
 stack:
   - kotlin-android
 license: GPL-3.0

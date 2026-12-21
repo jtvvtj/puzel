@@ -8,7 +8,8 @@ description: OpenStock is an open-source alternative to expensive market platfor
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - finance
 stack:
   - nextjs
   - react

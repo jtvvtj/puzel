@@ -9,6 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - programacion
+  - agentes
   - devtools
   - ai
 stack:
@@ -17,6 +19,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-flutter
+  - awesome-ai-agents
 metrics:
   stars: 667
   forks: 36

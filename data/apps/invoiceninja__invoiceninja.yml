@@ -12,7 +12,7 @@ platforms:
   - android
   - server
 categories:
-  - productivity
+  - erp
   - finance
 stack:
   - flutter
@@ -23,6 +23,7 @@ stack:
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 10582
   forks: 2805

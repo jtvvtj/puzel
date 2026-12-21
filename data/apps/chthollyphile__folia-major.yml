@@ -10,7 +10,6 @@ platforms:
   - web
   - desktop
 categories:
-  - ai
   - media
 stack:
   - react

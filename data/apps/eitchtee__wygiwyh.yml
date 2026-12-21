@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - finanzas-personales
   - finance
 stack:
   - django

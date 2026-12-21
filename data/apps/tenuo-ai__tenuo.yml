@@ -1,0 +1,86 @@
+id: tenuo-ai__tenuo
+name: tenuo
+owner: tenuo-ai
+repo: tenuo-ai/tenuo
+url: https://github.com/tenuo-ai/tenuo
+homepage: https://tenuo.ai
+description: Task-scoped authorization for AI agents. Cryptographic warrants constrain tools and arguments, prevent privilege escalation at every delegation hop, and produce signed evidence of what was allowed or denied.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 115
+  forks: 30
+  openIssues: 79
+  pushedAt: 2026-12-17T16:13:49Z
+  createdAt: 2025-12-03T17:46:35Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - TypeScript
+    - JavaScript
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.3.11
+    publishedAt: 2026-12-13T07:47:52Z
+  defaultBranch: main
+  headSha: 2156b1b75f534a265c442d87148c232457c7aaef
+  isTemplate: false
+  topics:
+    - ai-agents
+    - capabilities
+    - cryptography
+    - langchain
+    - langgraph
+    - llm
+    - rust
+    - security
+    - agents
+    - mcp
+    - authorization
+    - prompt-injection
+    - access-control
+    - agent-security
+    - delegation
+    - proof-of-possession
+    - temporal
+    - python
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

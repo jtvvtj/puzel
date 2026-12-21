@@ -11,8 +11,7 @@ platforms:
   - ios
   - server
 categories:
-  - dashboard
-  - productivity
+  - por-revisar
 stack:
   - docker
   - kubernetes

@@ -8,7 +8,8 @@ description: Veganify is a modern webapp that allows you to easily scan EAN barc
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - health
 stack:
   - nextjs
   - react

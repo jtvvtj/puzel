@@ -1,7 +1,7 @@
 /** La ventana de Puzel: barra con tu app, riel, menú, la página, la barra de abajo y las terminales por encima de todo. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
-import { Archive, BookOpen, Check, ChevronDown, CloudUpload, Download, Eye, FileText, FlaskConical, History, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Plug, Plus, Puzzle, Search, Share2, ShieldCheck, SlidersHorizontal, Sparkles, Star, Terminal, Type } from '@/components/icons'
+import { Archive, BookOpen, Check, ChevronDown, CloudUpload, Download, Eye, FileText, FlaskConical, GraduationCap, History, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Plug, Plus, Puzzle, Search, Share2, ShieldCheck, SlidersHorizontal, Sparkles, Star, Terminal, Type } from '@/components/icons'
 import { openPalette } from '@/components/book/overlays'
 import { Logo } from '@/components/Puzle'
 import { Punto, useMiApp } from '@/components/piezas-ui'
@@ -22,7 +22,7 @@ const foco = 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline
 
 const RIEL = [['/', 'Tu código y tu app', Puzzle], ['/tus-apps', 'Tus apps', LayoutGrid], ['/archivos', 'Archivos', FileText], ['buscar', 'Buscar', Search], ['/book', 'Piezas', BookOpen]] as const
 const DE_APP = [['/mi/falta', 'Qué falta', ListChecks, 'falta'], ['/mi/revisar', 'Revisar', FlaskConical, ''], ['/mi/agregar', 'Qué agregar', Star, ''], ['/mi/pruebas', 'Pruebas', ShieldCheck, 'pruebas'], ['/mi/limpio', 'Código limpio', Sparkles, ''], ['/versiones', 'Historial', History, 'versiones'], ['/mi/copia', 'Guardar copia', Archive, ''], ['/mi/publicar', 'Publicar', CloudUpload, '']] as const
-const PARA_APP = [['/book', 'Piezas', BookOpen], ['/canvas', 'Diseñar a mano', LayoutTemplate], ['/letras', 'Íconos y letras', Type], ['/hechas', 'Apps ya hechas', Download]] as const
+const PARA_APP = [['/book', 'Piezas', BookOpen], ['/canvas', 'Diseñar a mano', LayoutTemplate], ['/letras', 'Íconos y letras', Type], ['/hechas', 'Apps ya hechas', Download], ['/aprende', 'Aprende construyendo', GraduationCap]] as const
 const DE_PUZEL = [['/conectar', 'Conectar', Plug], ['/computador', 'Mi computador', Monitor], ['/ajustes', 'Ajustes', SlidersHorizontal]] as const
 
 function Item({ to, n, I, cuenta }: { to: string; n: string; I: typeof House; cuenta?: number | null }) {
@@ -233,7 +233,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
             </div>
           )}
           <hr className="my-2.5 shrink-0" />
-          {app ? DE_APP.filter(([to]) => !app.abierta || to === '/versiones' || to === '/mi/limpio').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n="Empezar" I={House} /><Item to="/crear" n="Crear una app" I={Plus} /></>}
+          {app ? DE_APP.filter(([to]) => !app.abierta || to === '/versiones' || to === '/mi/limpio' || to === '/mi/pruebas').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n="Empezar" I={House} /><Item to="/crear" n="Crear una app" I={Plus} /></>}
           <hr className="my-2.5 shrink-0" />
           {PARA_APP.map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
           <span className="min-h-3 flex-1" />

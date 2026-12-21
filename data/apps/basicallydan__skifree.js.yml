@@ -1,0 +1,57 @@
+id: basicallydan__skifree.js
+name: skifree.js
+owner: basicallydan
+repo: basicallydan/skifree.js
+url: https://github.com/basicallydan/skifree.js
+homepage: https://basicallydan.github.io/skifree.js
+description: ":ski: The classic PC Game SkiFree, but in JS."
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 554
+  forks: 144
+  openIssues: 7
+  pushedAt: 2026-06-01T16:37:09Z
+  createdAt: 2012-12-25T22:04:26Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: a812f944f7420ab53374b6b983ef3eb54f8a26ce
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 33
+scoreBreakdown:
+  stars: 8.7
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:48.928Z

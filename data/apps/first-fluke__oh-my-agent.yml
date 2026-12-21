@@ -1,0 +1,79 @@
+id: first-fluke__oh-my-agent
+name: oh-my-agent
+owner: first-fluke
+repo: first-fluke/oh-my-agent
+url: https://github.com/first-fluke/oh-my-agent
+homepage: https://firstfluke.com/oh-my-agent/
+description: Agent skills and specialist teams for Claude Code, Codex, Cursor and other coding agents. Load one skill or install domain presets, project hooks and parallel workflows with test gates.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - por-revisar
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1526
+  forks: 163
+  openIssues: 0
+  pushedAt: 2026-12-20T14:43:47Z
+  createdAt: 2026-01-30T11:29:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Python
+    - Rust
+    - HTML
+  latestRelease:
+    tag: cli-v27.8.0
+    publishedAt: 2026-12-20T14:43:47Z
+  defaultBranch: main
+  headSha: 25abf0f8b7ce6b95357f026ff0fc36bcccda2cb6
+  isTemplate: false
+  topics:
+    - multi-agent
+    - agent-harness
+    - agent-skills
+    - claude-code
+    - codex
+    - cursor
+    - cli
+    - developer-tools
+    - agent-orchestration
+    - ai-agents
+    - antigravity
+    - claude-code-hooks
+    - github-copilot
+    - opencode
+    - slash-commands
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

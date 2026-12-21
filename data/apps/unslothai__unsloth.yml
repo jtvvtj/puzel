@@ -10,14 +10,19 @@ platforms:
   - web
   - server
 categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ia-voz
+  - ia-entrenar
+  - por-revisar
   - ai
-  - media
-  - education
 stack:
   - typescript
 license: Apache-2.0
 sources:
   - github-search
+  - awesome-categorias
+  - curated
 metrics:
   stars: 79459
   forks: 7407
@@ -89,4 +94,7 @@ scoreBreakdown:
   vulns: -10
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T01:03:37.865Z

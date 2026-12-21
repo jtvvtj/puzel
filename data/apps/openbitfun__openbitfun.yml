@@ -1,0 +1,79 @@
+id: openbitfun__openbitfun
+name: OpenBitFun
+owner: openBitFun
+repo: openBitFun/OpenBitFun
+url: https://github.com/openBitFun/OpenBitFun
+homepage: openbitfun.com
+description: OpenBitFun combines a high-performance agent runtime written in Rust with a polished desktop application. It pairs the depth of a Code Agent with open, general-purpose capabilities for work beyond software development.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - react
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 4836
+  forks: 341
+  openIssues: 123
+  pushedAt: 2026-12-20T19:16:32Z
+  createdAt: 2026-02-02T09:52:10Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.0.0-preview
+    publishedAt: 2026-12-17T12:29:00Z
+  defaultBranch: main
+  headSha: ca8d5dd841cffb03cda8987647e5aed92ac3ba58
+  isTemplate: false
+  topics:
+    - ai-coding
+    - ai-ide
+    - vibe-coding
+    - cowork
+    - agent-teams
+    - openclaw
+    - agentic-os
+    - agentic-runtime
+    - agentic
+    - ai-sdk
+    - computer-use-agent
+    - bitfun
+    - dsh-plugin
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

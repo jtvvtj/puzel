@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - ecommerce
-  - blog-cms
+  - por-revisar
 stack:
   - nextjs
   - astro

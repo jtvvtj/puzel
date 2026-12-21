@@ -1,0 +1,65 @@
+id: arduino__arduino
+name: Arduino
+owner: arduino
+repo: arduino/Arduino
+url: https://github.com/arduino/Arduino
+homepage: https://www.arduino.cc/en/software
+description: Arduino IDE 1.x
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - programacion
+  - devtools
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 14728
+  forks: 6929
+  openIssues: 634
+  pushedAt: 2025-10-11T09:27:40Z
+  createdAt: 2010-09-17T19:10:36Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Python
+    - Shell
+    - Perl
+    - JavaScript
+  latestRelease:
+    tag: 1.8.19
+    publishedAt: 2021-12-21T08:08:31Z
+  defaultBranch: master
+  headSha: a0df6e0e83b652c72bc78b0a1376c54d6ebc3bee
+  isTemplate: false
+  topics:
+    - arduino
+    - ide
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 20.6
+  recency: 3
+  scorecard: 5.1
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

@@ -11,7 +11,7 @@ platforms:
   - ios
   - server
 categories:
-  - docs
+  - files
 stack:
   - swiftui
   - go

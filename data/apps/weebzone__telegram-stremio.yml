@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - analytics
   - media
 stack:
   - fastapi

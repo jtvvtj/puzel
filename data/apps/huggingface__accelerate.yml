@@ -1,0 +1,60 @@
+id: huggingface__accelerate
+name: accelerate
+owner: huggingface
+repo: huggingface/accelerate
+url: https://github.com/huggingface/accelerate
+homepage: https://huggingface.co/docs/accelerate
+description: 🚀 A simple way to launch, train, and use PyTorch models on almost any device and distributed configuration, automatic mixed precision (including fp8), and easy-to-configure FSDP and DeepSpeed support
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 9989
+  forks: 1649
+  openIssues: 17
+  pushedAt: 2026-12-17T00:04:37Z
+  createdAt: 2020-10-30T13:27:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v1.16.0
+    publishedAt: 2026-11-16T21:01:44Z
+  defaultBranch: main
+  headSha: b68a944facaa1462d92ec05b88e9f9215dc0628d
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 9.6
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

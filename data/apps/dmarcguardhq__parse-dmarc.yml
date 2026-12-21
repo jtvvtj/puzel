@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - analytics
-  - auth
   - email
 stack:
   - vue

@@ -1,0 +1,63 @@
+id: quarto-dev__quarto-cli
+name: quarto-cli
+owner: quarto-dev
+repo: quarto-dev/quarto-cli
+url: https://github.com/quarto-dev/quarto-cli
+homepage: https://quarto.org
+description: Open-source scientific and technical publishing system built on Pandoc.
+kind: app
+platforms:
+  - cli
+categories:
+  - ciencia
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 6287
+  forks: 505
+  openIssues: 1886
+  pushedAt: 2026-12-18T19:09:09Z
+  createdAt: 2020-09-25T13:25:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Lua
+    - SCSS
+    - Python
+    - CSS
+  latestRelease:
+    tag: v1.11.9
+    publishedAt: 2026-10-30T16:05:23Z
+  defaultBranch: main
+  headSha: fff52fa75ca5089c566929e7ff75c09d3fd77de3
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

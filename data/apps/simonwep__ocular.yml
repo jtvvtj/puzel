@@ -1,0 +1,91 @@
+id: simonwep__ocular
+name: ocular
+owner: simonwep
+repo: simonwep/ocular
+url: https://github.com/simonwep/ocular
+homepage: https://simonwep.github.io/ocular
+description: 💰 Ocular - A fancy, simplistic, beautiful and straight-forward, open-source budgeting tracking app to track your budget across the years. Easy to use, to get started and to set up. Zero AI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - vue
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 582
+  forks: 50
+  openIssues: 20
+  pushedAt: 2026-11-10T18:55:38Z
+  createdAt: 2022-03-24T17:36:17Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - TypeScript
+    - Go
+    - SCSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v2.4.1
+    publishedAt: 2026-09-05T13:55:19Z
+  defaultBranch: main
+  headSha: dee54a2bddab16a259fc906233cc9970e17e689e
+  isTemplate: false
+  topics:
+    - budget-app
+    - budgeting
+    - finance
+    - finance-management
+    - self-hosted
+    - budgets
+    - cash-flow
+    - expenses
+    - financial
+    - personal-finance
+    - vue3
+    - budget-manager
+    - modern
+    - budget-analysis
+    - budget-planner
+    - budget-tracker
+    - finance-tracker
+    - financial-analysis
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 6
+    total: 39
+    deps: 948
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 8.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -6
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:28:00.809Z

@@ -10,10 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - ecommerce
-  - chat
-  - ai
+  - crm
   - crm-erp
 stack:
   - nextjs

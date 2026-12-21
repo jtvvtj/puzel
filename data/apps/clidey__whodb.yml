@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - analytics
+  - por-revisar
   - devtools
-  - ai
-  - design
 stack:
   - go
   - postgres

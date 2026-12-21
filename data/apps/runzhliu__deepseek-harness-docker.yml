@@ -9,9 +9,7 @@ kind: app
 platforms:
   - cli
 categories:
-  - blog-cms
-  - ai
-  - media
+  - por-revisar
 stack:
   - typescript
   - docker

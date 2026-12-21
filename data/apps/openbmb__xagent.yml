@@ -1,0 +1,65 @@
+id: openbmb__xagent
+name: XAgent
+owner: OpenBMB
+repo: OpenBMB/XAgent
+url: https://github.com/OpenBMB/XAgent
+homepage: https://blog.x-agent.net/blog/xagent/
+description: An Autonomous LLM Agent for Complex Task Solving
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - vue
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 8541
+  forks: 898
+  openIssues: 49
+  pushedAt: 2026-07-31T03:30:54Z
+  createdAt: 2023-10-16T03:44:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2023-11-22T16:41:32Z
+  defaultBranch: main
+  headSha: 0dea79924347fad46e114621d7334d1136b30691
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 18.6
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

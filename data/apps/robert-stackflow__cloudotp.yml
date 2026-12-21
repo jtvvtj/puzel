@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - files
+  - por-revisar
 stack:
   - flutter
 license: GPL-3.0

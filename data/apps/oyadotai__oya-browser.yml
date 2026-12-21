@@ -11,9 +11,8 @@ platforms:
   - desktop
   - server
 categories:
-  - analytics
-  - ai
   - health
+  - por-revisar
 stack:
   - electron
   - rust

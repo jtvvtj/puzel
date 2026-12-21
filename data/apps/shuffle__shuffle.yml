@@ -1,0 +1,78 @@
+id: shuffle__shuffle
+name: Shuffle
+owner: Shuffle
+repo: Shuffle/Shuffle
+url: https://github.com/Shuffle/Shuffle
+homepage: https://shuffler.io
+description: "Shuffle: A general purpose security automation platform. Our focus is on collaboration and resource sharing."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2528
+  forks: 452
+  openIssues: 489
+  pushedAt: 2026-12-09T19:56:12Z
+  createdAt: 2020-05-07T12:28:51Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Go
+    - Python
+    - Go Template
+    - CSS
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-09-28T13:57:49Z
+  defaultBranch: main
+  headSha: 9d11d6940e2507319a1340e5281e85ee25382bdb
+  isTemplate: false
+  topics:
+    - automation
+    - cybersecurity
+    - openapi
+    - shuffle
+    - security
+    - workflow-editor
+    - integrations
+    - mitre-attack
+    - discord
+    - soar
+    - security-orchestrator
+    - orchestration
+    - security-automation
+    - orchestrator
+    - orchestrator-gui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 14.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

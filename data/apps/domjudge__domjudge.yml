@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - landing
+  - por-revisar
 stack:
   - docker
 license: GPL-2.0

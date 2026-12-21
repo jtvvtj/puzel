@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - aprendizaje-automatico
   - ai
-  - media
 stack:
   - typescript
 license: MIT

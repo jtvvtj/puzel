@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - media
-  - education
+  - por-revisar
 stack: []
 license: GPL-3.0
 sources:

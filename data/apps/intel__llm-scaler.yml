@@ -1,0 +1,63 @@
+id: intel__llm-scaler
+name: llm-scaler
+owner: intel
+repo: intel/llm-scaler
+url: https://github.com/intel/llm-scaler
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 605
+  forks: 96
+  openIssues: 142
+  pushedAt: 2026-12-04T02:44:03Z
+  createdAt: 2025-06-19T06:41:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Dockerfile
+    - Shell
+    - C
+    - Batchfile
+  latestRelease:
+    tag: vllm-1.5
+    publishedAt: 2026-10-16T03:02:10Z
+  defaultBranch: main
+  headSha: 3f107f5a1ef18596d525ae37357db30ede235179
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

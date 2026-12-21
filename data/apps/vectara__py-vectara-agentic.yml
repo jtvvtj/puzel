@@ -1,0 +1,66 @@
+id: vectara__py-vectara-agentic
+name: py-vectara-agentic
+owner: vectara
+repo: vectara/py-vectara-agentic
+url: https://github.com/vectara/py-vectara-agentic
+homepage: https://vectara.com
+description: A python library for creating AI assistants with Vectara, using Agentic RAG
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 114
+  forks: 14
+  openIssues: 0
+  pushedAt: 2025-11-10T21:54:02Z
+  createdAt: 2024-08-12T17:51:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.10
+    publishedAt: 2025-11-10T21:53:50Z
+  defaultBranch: main
+  headSha: 85a099ae46ee418515046e7c33c1715d8bb7b020
+  isTemplate: false
+  topics:
+    - agentic-rag
+    - rag
+    - vectara
+    - agents
+    - framework
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 29
+scoreBreakdown:
+  stars: 3
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

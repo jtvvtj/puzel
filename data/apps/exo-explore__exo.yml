@@ -1,0 +1,67 @@
+id: exo-explore__exo
+name: exo
+owner: exo-explore
+repo: exo-explore/exo
+url: https://github.com/exo-explore/exo
+homepage: null
+description: Run frontier AI locally.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - svelte
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 48889
+  forks: 3661
+  openIssues: 218
+  pushedAt: 2026-11-06T22:00:57Z
+  createdAt: 2024-06-24T18:36:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Svelte
+    - Swift
+    - TypeScript
+    - Rust
+    - Nix
+  latestRelease:
+    tag: v1.0.71
+    publishedAt: 2026-04-23T15:04:10Z
+  defaultBranch: main
+  headSha: a60b95698ca81737d367443674dd5563cbc9559b
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 24.9
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:10.000Z

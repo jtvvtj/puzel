@@ -1,0 +1,58 @@
+id: julialang__ijulia.jl
+name: IJulia.jl
+owner: JuliaLang
+repo: JuliaLang/IJulia.jl
+url: https://github.com/JuliaLang/IJulia.jl
+homepage: https://ijulia.org/
+description: Julia kernel for Jupyter
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2910
+  forks: 428
+  openIssues: 33
+  pushedAt: 2026-12-03T21:19:47Z
+  createdAt: 2013-03-05T18:20:21Z
+  primaryLanguage: Julia
+  languages:
+    - Julia
+    - Python
+  latestRelease:
+    tag: v1.34.5
+    publishedAt: 2026-12-03T14:52:59Z
+  defaultBranch: master
+  headSha: ab94cf078bbf8da7f340e3a4f585621eac5bd769
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 8.4
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:09.811Z

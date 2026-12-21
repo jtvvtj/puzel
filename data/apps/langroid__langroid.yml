@@ -1,0 +1,80 @@
+id: langroid__langroid
+name: langroid
+owner: langroid
+repo: langroid/langroid
+url: https://github.com/langroid/langroid
+homepage: https://langroid.github.io/langroid/
+description: Harness LLMs with Multi-Agent Programming
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 4159
+  forks: 445
+  openIssues: 45
+  pushedAt: 2026-12-20T23:03:04Z
+  createdAt: 2023-04-16T20:47:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Shell
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 0.71.3
+    publishedAt: 2026-12-20T23:03:07Z
+  defaultBranch: main
+  headSha: 3b77a008d365631c1cc468b33995085d2567c6e6
+  isTemplate: false
+  topics:
+    - agents
+    - chatgpt
+    - gpt
+    - gpt-4
+    - gpt4
+    - language-model
+    - llm
+    - llm-agent
+    - multi-agent-systems
+    - openai-api
+    - ai
+    - llm-framework
+    - llama
+    - local-llm
+    - function-calling
+    - information-retrieval
+    - rag
+    - retrieval-augmented-generation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:12.020Z

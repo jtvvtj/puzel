@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - media
+  - chat
 stack:
   - react-native
   - react

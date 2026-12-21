@@ -1,0 +1,75 @@
+id: tock__tock
+name: tock
+owner: tock
+repo: tock/tock
+url: https://github.com/tock/tock
+homepage: https://www.tockos.org
+description: A secure embedded operating system for microcontrollers
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack:
+  - rust
+license: NOASSERTION
+sources:
+  - awesome-embedded
+metrics:
+  stars: 6530
+  forks: 879
+  openIssues: 140
+  pushedAt: 2026-12-20T21:43:25Z
+  createdAt: 2015-05-28T09:26:47Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Makefile
+    - Linker Script
+    - Shell
+    - Nix
+  latestRelease:
+    tag: release-2.3.0
+    publishedAt: 2026-10-08T01:15:32Z
+  defaultBranch: master
+  headSha: ba12df589b0d1206b54658cfd5892a1aed03c66a
+  isTemplate: false
+  topics:
+    - embedded
+    - operating-system
+    - rust
+    - cortex-m
+    - kernel
+    - tock
+    - arm
+    - secure-operating-system
+    - microcontroller
+    - mcu
+    - iot
+    - risc-v
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:12.384Z

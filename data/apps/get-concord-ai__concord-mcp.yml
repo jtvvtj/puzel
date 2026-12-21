@@ -1,0 +1,78 @@
+id: get-concord-ai__concord-mcp
+name: concord-mcp
+owner: Get-Concord-AI
+repo: Get-Concord-AI/concord-mcp
+url: https://github.com/Get-Concord-AI/concord-mcp
+homepage: https://getconcord.ai
+description: Live messaging for coding agents
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - react
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2315
+  forks: 141
+  openIssues: 48
+  pushedAt: 2026-12-18T12:26:50Z
+  createdAt: 2026-07-14T16:30:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.29.1
+    publishedAt: 2026-12-16T15:03:22Z
+  defaultBranch: main
+  headSha: 272de58a3b30f0e49ca06468c1079a0296ee0d29
+  isTemplate: false
+  topics:
+    - agentic-coding
+    - ai-agents
+    - claude-code
+    - code-review
+    - codex
+    - coding-agents
+    - cursor
+    - developer-tools
+    - devtools
+    - mcp
+    - model-context-protocol
+    - mcp-server
+    - mcp-servers
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

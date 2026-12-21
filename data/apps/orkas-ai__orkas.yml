@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - productivity
+  - agentes
   - ai
 stack:
   - electron
@@ -17,6 +17,7 @@ stack:
 license: MIT
 sources:
   - awesome-flutter
+  - awesome-ai-agents
 metrics:
   stars: 9342
   forks: 554

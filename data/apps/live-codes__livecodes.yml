@@ -1,0 +1,84 @@
+id: live-codes__livecodes
+name: livecodes
+owner: live-codes
+repo: live-codes/livecodes
+url: https://github.com/live-codes/livecodes
+homepage: https://livecodes.io
+description: A Code Playground That Just Works!
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - firebase
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1527
+  forks: 275
+  openIssues: 22
+  pushedAt: 2026-11-13T06:16:56Z
+  createdAt: 2021-01-10T01:59:00Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - CSS
+    - PHP
+  latestRelease:
+    tag: v49
+    publishedAt: 2026-05-08T23:34:36Z
+  defaultBranch: develop
+  headSha: e37354253f1250751cfa148e507487c0f307b881
+  isTemplate: false
+  topics:
+    - javascript
+    - typescript
+    - playground
+    - monaco-editor
+    - prettier
+    - code
+    - programming-languages
+    - editor
+    - live
+    - livecodes
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 17
+    criticalUnfixed: 0
+    high: 108
+    total: 254
+    deps: 2883
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 12.4
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:26:57.992Z

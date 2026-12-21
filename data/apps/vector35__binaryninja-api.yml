@@ -1,0 +1,70 @@
+id: vector35__binaryninja-api
+name: binaryninja-api
+owner: Vector35
+repo: Vector35/binaryninja-api
+url: https://github.com/Vector35/binaryninja-api
+homepage: https://binary.ninja/
+description: Public API, examples, documentation and issues for Binary Ninja
+kind: example
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack:
+  - rust
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 1357
+  forks: 308
+  openIssues: 1971
+  pushedAt: 2026-12-18T23:16:17Z
+  createdAt: 2015-10-30T22:07:25Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Rust
+    - C
+    - CSS
+    - CMake
+  latestRelease:
+    tag: stable/6.0.10905
+    publishedAt: 2026-10-20T20:14:35Z
+  defaultBranch: dev
+  headSha: eee8adcae0371920fed21c514218a5eb8f852d1d
+  isTemplate: false
+  topics:
+    - binaryninja
+    - reverseengineering
+    - decompilation
+    - binary-analysis
+    - reverse-engineering
+    - software-analysis
+    - intermediate-representation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5.4
+  ci: 0
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

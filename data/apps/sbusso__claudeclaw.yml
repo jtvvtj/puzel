@@ -1,0 +1,63 @@
+id: sbusso__claudeclaw
+name: claudeclaw
+owner: sbusso
+repo: sbusso/claudeclaw
+url: https://github.com/sbusso/claudeclaw
+homepage: https://sbusso.github.io/claudeclaw/
+description: Use Claude to orchestrate agents like OpenClaw
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 194
+  forks: 59
+  openIssues: 1
+  pushedAt: 2026-08-12T20:02:20Z
+  createdAt: 2026-03-22T08:05:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 1395af4ed2b9be6dd6dc35a3c6596d0eaa80d753
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-ai
+    - claude-code
+    - openclaw
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 4.9
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

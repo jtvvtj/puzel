@@ -1,0 +1,63 @@
+id: aliyun__rdsai-cli
+name: rdsai-cli
+owner: aliyun
+repo: aliyun/rdsai-cli
+url: https://github.com/aliyun/rdsai-cli
+homepage: null
+description: RDSAI CLI is a next-generation, AI-powered RDS CLI that transforms how you interact with the databasea
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 65
+  forks: 8
+  openIssues: 0
+  pushedAt: 2026-05-02T05:39:30Z
+  createdAt: 2025-12-17T08:46:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.1.9
+    publishedAt: 2026-02-06T06:23:30Z
+  defaultBranch: main
+  headSha: ccc9f54fca87a42ac86ae7d246a1f8f82c20a211
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - cli
+    - python
+    - agentic
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 38
+scoreBreakdown:
+  stars: 0.9
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

@@ -1,0 +1,83 @@
+id: endless-sky__endless-sky
+name: endless-sky
+owner: endless-sky
+repo: endless-sky/endless-sky
+url: https://github.com/endless-sky/endless-sky
+homepage: https://endless-sky.github.io/
+description: Space exploration, trading, and combat game.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7820
+  forks: 1386
+  openIssues: 827
+  pushedAt: 2026-12-17T02:18:59Z
+  createdAt: 2015-03-14T20:44:39Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - CMake
+    - GLSL
+    - Shell
+    - C
+  latestRelease:
+    tag: v0.11.4
+    publishedAt: 2026-10-31T18:13:21Z
+  defaultBranch: master
+  headSha: 5ce50d2f8aa9b900c47de947e6695195b267fa48
+  isTemplate: false
+  topics:
+    - 2d-game
+    - game
+    - rpg
+    - c-plus-plus
+    - cpp
+    - free
+    - game-development
+    - gamedev
+    - multiplatform
+    - opensource
+    - adventure-game
+    - opengl
+    - space
+    - open-source
+    - exploration
+    - indie
+    - top-down
+    - arcade-game
+    - endless-sky
+    - modding
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 6
+  ci: 10
+  license: 8
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:18.054Z

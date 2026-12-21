@@ -8,7 +8,8 @@ description: Fluid is an open-source .NET template engine based on the Liquid te
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - dotnet
 license: MIT

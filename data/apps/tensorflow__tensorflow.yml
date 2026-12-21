@@ -1,0 +1,73 @@
+id: tensorflow__tensorflow
+name: tensorflow
+owner: tensorflow
+repo: tensorflow/tensorflow
+url: https://github.com/tensorflow/tensorflow
+homepage: https://tensorflow.org
+description: An Open Source Machine Learning Framework for Everyone
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 200277
+  forks: 76827
+  openIssues: 410
+  pushedAt: 2026-12-21T00:31:32Z
+  createdAt: 2015-11-07T01:19:20Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - MLIR
+    - Starlark
+    - HTML
+    - LLVM TableGen
+  latestRelease:
+    tag: v2.22.0
+    publishedAt: 2026-11-30T18:02:07Z
+  defaultBranch: master
+  headSha: 7c0ff62c48c87393cf2b2c711bb851bea15a8aca
+  isTemplate: false
+  topics:
+    - tensorflow
+    - machine-learning
+    - python
+    - deep-learning
+    - deep-neural-networks
+    - neural-network
+    - ml
+    - distributed
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8
+  scorecardDate: 2026-12-21T00:32:04Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 12
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:01.960Z

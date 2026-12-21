@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - docs
-  - productivity
+  - crm
   - finance
   - crm-erp
 stack: []

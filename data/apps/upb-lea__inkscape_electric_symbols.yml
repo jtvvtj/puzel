@@ -1,0 +1,64 @@
+id: upb-lea__inkscape_electric_symbols
+name: Inkscape_electric_Symbols
+owner: upb-lea
+repo: upb-lea/Inkscape_electric_Symbols
+url: https://github.com/upb-lea/Inkscape_electric_Symbols
+homepage: null
+description: Electrical symbol library for the vector graphics program Inkscape.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: CC0-1.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 600
+  forks: 94
+  openIssues: 3
+  pushedAt: 2026-11-17T19:56:41Z
+  createdAt: 2020-03-24T07:09:13Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: 1.6.0
+    publishedAt: 2024-08-27T05:39:05Z
+  defaultBranch: master
+  headSha: 46618108fedc457c1aa3528ff24fcfd352d36030
+  isTemplate: false
+  topics:
+    - inkscape
+    - inkscape-templates
+    - inkscape-svg
+    - symbols-collection
+    - electrical-engineering
+    - electrical-circuits
+    - electric-circuits
+    - power-electronics
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:21.955Z

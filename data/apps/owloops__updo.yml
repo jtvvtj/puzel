@@ -1,0 +1,73 @@
+id: owloops__updo
+name: updo
+owner: Owloops
+repo: Owloops/updo
+url: https://github.com/Owloops/updo
+homepage: https://owloops.com
+description: Uptime monitoring CLI tool with alerting and advanced settings
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1152
+  forks: 65
+  openIssues: 1
+  pushedAt: 2026-12-14T08:19:43Z
+  createdAt: 2023-12-26T13:01:30Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Nix
+    - Tape
+    - Dockerfile
+  latestRelease:
+    tag: v0.6.2
+    publishedAt: 2026-12-14T08:18:28Z
+  defaultBranch: main
+  headSha: 9d72ea95bc5b8b2835f152c66eafb04fbc82e78f
+  isTemplate: false
+  topics:
+    - cli
+    - monitoring
+    - termui
+    - go
+    - grafana
+    - observability
+    - prometheus
+    - tui
+    - uptime
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.021Z

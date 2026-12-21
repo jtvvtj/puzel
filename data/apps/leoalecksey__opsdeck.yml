@@ -9,11 +9,10 @@ kind: app
 platforms:
   - desktop
 categories:
-  - dashboard
-  - docs
+  - programacion
+  - por-revisar
   - analytics
   - devtools
-  - ai
 stack:
   - tauri
   - typescript

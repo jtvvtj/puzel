@@ -11,7 +11,7 @@ platforms:
   - android
   - desktop
 categories:
-  - chat
+  - apps-con-ia
   - ai
 stack:
   - nextjs
@@ -22,6 +22,7 @@ stack:
 license: MIT
 sources:
   - github-search
+  - curated
 metrics:
   stars: 88960
   forks: 58534

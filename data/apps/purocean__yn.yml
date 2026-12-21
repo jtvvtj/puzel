@@ -10,6 +10,8 @@ platforms:
   - web
   - desktop
 categories:
+  - ciencia
+  - apps-con-ia
   - ai
 stack:
   - vue

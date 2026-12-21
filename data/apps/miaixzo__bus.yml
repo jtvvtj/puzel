@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - ai
-  - finance
+  - por-revisar
 stack:
   - spring
 license: Apache-2.0

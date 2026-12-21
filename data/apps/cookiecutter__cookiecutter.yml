@@ -1,0 +1,64 @@
+id: cookiecutter__cookiecutter
+name: cookiecutter
+owner: cookiecutter
+repo: cookiecutter/cookiecutter
+url: https://github.com/cookiecutter/cookiecutter
+homepage: https://pypi.org/project/cookiecutter/
+description: A cross-platform command-line utility that creates projects from cookiecutters (project templates), e.g. Python package projects, C projects.
+kind: template
+platforms:
+  - cli
+categories:
+  - por-revisar
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 25203
+  forks: 2316
+  openIssues: 234
+  pushedAt: 2026-04-01T17:46:44Z
+  createdAt: 2013-07-14T18:31:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Just
+    - Jinja
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v2.7.1
+    publishedAt: 2026-03-04T04:16:14Z
+  defaultBranch: main
+  headSha: c88fbe921c97c58b65f1883ba90a0ab53cc91b34
+  isTemplate: false
+  topics:
+    - python
+    - cookiecutter
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 22.5
+  recency: 7
+  scorecard: 7.8
+  ci: 0
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

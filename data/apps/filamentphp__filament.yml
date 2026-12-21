@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
-  - blog-cms
-  - forms
+  - por-revisar
 stack:
   - laravel
   - tailwind

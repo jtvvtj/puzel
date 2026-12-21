@@ -1,0 +1,84 @@
+id: linto-ai__whisper-timestamped
+name: whisper-timestamped
+owner: linto-ai
+repo: linto-ai/whisper-timestamped
+url: https://github.com/linto-ai/whisper-timestamped
+homepage: null
+description: Multilingual Automatic Speech Recognition with word-level timestamps and confidence
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2867
+  forks: 214
+  openIssues: 48
+  pushedAt: 2026-09-28T09:57:17Z
+  createdAt: 2023-01-13T11:30:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v1.15.9
+    publishedAt: 2025-09-09T07:04:36Z
+  defaultBranch: master
+  headSha: a7a9605f4e82981666e2888aeb295290d825adfb
+  isTemplate: false
+  topics:
+    - deep-learning
+    - speech
+    - speech-recognition
+    - speech-to-text
+    - asr
+    - machine-learning
+    - python
+    - python3
+    - pytorch
+    - attention-is-all-you-need
+    - attention-mechanism
+    - attention-model
+    - attention-network
+    - attention-seq2seq
+    - attention-visualization
+    - multilingual-models
+    - speaker-diarization
+    - speech-processing
+    - transformers
+    - whisper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 14.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:24.265Z

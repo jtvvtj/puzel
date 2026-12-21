@@ -10,7 +10,8 @@ platforms:
   - ios
   - android
   - server
-categories: []
+categories:
+  - chat
 stack:
   - react-native
   - react

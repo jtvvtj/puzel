@@ -1,0 +1,84 @@
+id: nodecode-ai__nodecode
+name: nodecode
+owner: nodecode-ai
+repo: nodecode-ai/nodecode
+url: https://github.com/nodecode-ai/nodecode
+homepage: https://nodecode.ai
+description: A living agent organism in Lisp.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 335
+  forks: 49
+  openIssues: 5
+  pushedAt: 2026-12-21T00:21:46Z
+  createdAt: 2025-08-21T19:24:33Z
+  primaryLanguage: Common Lisp
+  languages:
+    - Common Lisp
+    - Python
+    - Shell
+    - Lean
+    - PowerShell
+    - Just
+  latestRelease:
+    tag: v0.1.23
+    publishedAt: 2026-12-09T20:58:29Z
+  defaultBranch: main
+  headSha: bd2a3f0f9d4a9a9b490b5a4240ec210556b2d7a3
+  isTemplate: false
+  topics:
+    - ai-agent
+    - coding-agent
+    - common-lisp
+    - lisp
+    - llm
+    - mcp
+    - sbcl
+    - agent-harness
+    - agentic-ai
+    - ai-agents
+    - ai-coding-assistant
+    - tui
+    - anthropic
+    - chatgpt
+    - claude
+    - claude-code
+    - codex
+    - nodecode
+    - openai
+    - deepseek
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 6.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

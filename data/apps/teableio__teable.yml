@@ -9,8 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - por-revisar
   - devtools
-  - ai
 stack:
   - postgres
   - typescript

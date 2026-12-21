@@ -12,7 +12,7 @@ platforms:
   - android
   - cli
 categories:
-  - ai
+  - devtools
 stack:
   - react-native
   - expo

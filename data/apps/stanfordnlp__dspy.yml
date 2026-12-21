@@ -1,0 +1,60 @@
+id: stanfordnlp__dspy
+name: dspy
+owner: stanfordnlp
+repo: stanfordnlp/dspy
+url: https://github.com/stanfordnlp/dspy
+homepage: https://dspy.ai
+description: "DSPy: The framework for programming—not prompting—language models"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 39598
+  forks: 3633
+  openIssues: 377
+  pushedAt: 2026-12-19T14:13:02Z
+  createdAt: 2023-01-09T21:01:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 3.5.1
+    publishedAt: 2026-12-18T22:02:53Z
+  defaultBranch: main
+  headSha: 7137cc4306e2414fcb9def5d9979810c9a6f9c9c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

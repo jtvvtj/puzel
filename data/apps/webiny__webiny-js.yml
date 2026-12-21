@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - blog-cms
-  - ai
 stack:
   - nextjs
   - react

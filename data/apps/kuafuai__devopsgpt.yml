@@ -1,0 +1,64 @@
+id: kuafuai__devopsgpt
+name: DevOpsGPT
+owner: kuafuai
+repo: kuafuai/DevOpsGPT
+url: https://github.com/kuafuai/DevOpsGPT
+homepage: https://www.kuafuai.net
+description: Multi agent system for AI-driven software development. Combine LLM with DevOps tools to convert natural language requirements into working software. Supports any development language and extends the existing code.
+kind: app
+platforms:
+  - web
+categories:
+  - apps-con-ia
+  - ai
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 5970
+  forks: 719
+  openIssues: 20
+  pushedAt: 2026-12-15T02:20:59Z
+  createdAt: 2023-07-12T08:12:04Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - Python
+    - Less
+    - CSS
+    - Go Template
+  latestRelease:
+    tag: v0.6.20
+    publishedAt: 2023-08-04T02:33:47Z
+  defaultBranch: master
+  headSha: 91ca559e13108d21585e1240ffff008fb8bb8dd8
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 3.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:05.371Z

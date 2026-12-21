@@ -10,7 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - docs
   - media
+  - auth
 stack:
   - angular
   - spring

@@ -1,0 +1,70 @@
+id: jeromedevome__grr
+name: GRR
+owner: JeromeDevome
+repo: JeromeDevome/GRR
+url: https://github.com/JeromeDevome/GRR
+homepage: https://grr.devome.com
+description: GRR Officiel - Copyright Team DEVOME
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+  - finance
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 114
+  forks: 78
+  openIssues: 20
+  pushedAt: 2026-11-09T17:59:48Z
+  createdAt: 2015-07-23T16:14:09Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - CSS
+    - JavaScript
+    - Twig
+    - SCSS
+    - HTML
+  latestRelease:
+    tag: v4.6.8
+    publishedAt: 2026-10-26T18:28:45Z
+  defaultBranch: master
+  headSha: cd7326ea9d1e283c2563ddbeba5f2bfe903a1077
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 100
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:40.197Z

@@ -1,0 +1,91 @@
+id: sourceweft__sourceweft
+name: SourceWeft
+owner: SourceWeft
+repo: SourceWeft/SourceWeft
+url: https://github.com/SourceWeft/SourceWeft
+homepage: https://SourceWeft.com/
+description: "Open-source, self-hostable alternative to ChatGPT and NotebookLM — agents, skills, MCP, and cited knowledge in one AI workstation. Your models, your infrastructure. Free to use GPT 6: https://SourceWeft.com/"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - nextjs
+  - react
+  - postgres
+  - tailwind
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 467
+  forks: 39
+  openIssues: 44
+  pushedAt: 2026-11-13T23:57:25Z
+  createdAt: 2026-05-09T11:09:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v0.3.0-rc.8
+    publishedAt: 2026-10-11T15:58:00Z
+  defaultBranch: main
+  headSha: 005124c5310c6cbd22fd454e4c55016973e1eab0
+  isTemplate: false
+  topics:
+    - agents
+    - chatbot
+    - notebooklm
+    - agentic-ai
+    - agentic-rag
+    - ai
+    - ai-agents
+    - generative-ai
+    - knowledge-base
+    - llm
+    - mcp
+    - multi-agent
+    - rag
+    - self-hosted
+    - skills
+    - workbuddy
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 29
+    deps: 2647
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 8.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:59:49.378Z

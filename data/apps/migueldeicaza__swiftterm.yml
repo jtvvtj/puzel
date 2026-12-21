@@ -9,7 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - blog-cms
+  - por-revisar
 stack:
   - swiftui
   - typescript

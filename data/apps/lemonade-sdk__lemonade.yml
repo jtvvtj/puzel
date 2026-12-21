@@ -1,0 +1,84 @@
+id: lemonade-sdk__lemonade
+name: lemonade
+owner: lemonade-sdk
+repo: lemonade-sdk/lemonade
+url: https://github.com/lemonade-sdk/lemonade
+homepage: https://lemonade-server.ai/
+description: "Lemonade helps users discover and run local AI apps by serving optimized LLMs right from their own GPUs and NPUs. Join our discord: https://discord.gg/5xXzkMu8Zk"
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6494
+  forks: 610
+  openIssues: 521
+  pushedAt: 2026-12-21T01:15:35Z
+  createdAt: 2025-05-15T19:17:39Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - CMake
+  latestRelease:
+    tag: v2026.51.5
+    publishedAt: 2026-12-16T19:12:28Z
+  defaultBranch: main
+  headSha: 86127ec66c1952cd222fcc9a64282252ad496c53
+  isTemplate: false
+  topics:
+    - amd
+    - llama
+    - llm
+    - llm-inference
+    - local-server
+    - mistral
+    - npu
+    - onnxruntime
+    - qwen
+    - openai-api
+    - mcp
+    - mcp-server
+    - gpu
+    - radeon
+    - ryzen
+    - vulkan
+    - ai
+    - genai
+    - rocm
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:10.000Z

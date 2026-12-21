@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - ai
+  - por-revisar
   - health
 stack:
   - swiftui

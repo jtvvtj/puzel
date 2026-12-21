@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - ecommerce
-  - media
+  - por-revisar
 stack:
   - typescript
 license: MIT

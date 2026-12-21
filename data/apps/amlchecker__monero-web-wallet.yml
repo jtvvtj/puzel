@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - finance
+  - por-revisar
 stack:
   - react
   - express

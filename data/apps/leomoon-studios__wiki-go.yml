@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
   - docs
-  - productivity
+  - por-revisar
 stack:
   - go
   - docker

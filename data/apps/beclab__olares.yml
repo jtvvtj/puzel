@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - aprendizaje-automatico
+  - ia-llm-local
   - ai
 stack:
   - vue
@@ -82,4 +84,7 @@ scoreBreakdown:
   vulns: -10
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T01:02:01.014Z

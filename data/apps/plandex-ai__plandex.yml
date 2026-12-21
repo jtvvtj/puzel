@@ -1,0 +1,83 @@
+id: plandex-ai__plandex
+name: plandex
+owner: plandex-ai
+repo: plandex-ai/plandex
+url: https://github.com/plandex-ai/plandex
+homepage: https://plandex.ai
+description: Open source AI coding agent. Designed for large projects and real world tasks.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 15936
+  forks: 1190
+  openIssues: 47
+  pushedAt: 2025-10-03T21:49:58Z
+  createdAt: 2023-10-24T22:11:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - TypeScript
+    - PLpgSQL
+    - Python
+    - C
+  latestRelease:
+    tag: cli/v2.2.1
+    publishedAt: 2025-07-16T16:54:55Z
+  defaultBranch: main
+  headSha: e2d772072efadbe41d2946d97d79be55532dbab5
+  isTemplate: false
+  topics:
+    - ai
+    - ai-developer-tools
+    - gpt-4
+    - llm
+    - openai
+    - ai-agents
+    - ai-tools
+    - cli
+    - developer-tools
+    - polyglot-programming
+    - terminal-based
+    - golang
+    - git
+    - terminal
+    - terminal-ui
+    - command-line
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 20.9
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

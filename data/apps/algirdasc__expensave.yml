@@ -1,0 +1,72 @@
+id: algirdasc__expensave
+name: expensave
+owner: algirdasc
+repo: algirdasc/expensave
+url: https://github.com/algirdasc/expensave
+homepage: null
+description: Personal and family expense tracking and budgeting application, enabling better financial management
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 59
+  forks: 9
+  openIssues: 4
+  pushedAt: 2026-11-13T15:30:17Z
+  createdAt: 2023-07-06T13:20:52Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - TypeScript
+    - HTML
+    - SCSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v1.1.6
+    publishedAt: 2026-10-24T16:00:49Z
+  defaultBranch: main
+  headSha: 10cc9c94e22c1d8dae96dccbef00ce4b5f6a93f2
+  isTemplate: false
+  topics:
+    - budgeting
+    - calendar
+    - family
+    - finances
+    - personal
+    - planning
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 40
+scoreBreakdown:
+  stars: 0.6
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 0.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:00.490Z

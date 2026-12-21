@@ -1,0 +1,76 @@
+id: eosphoros-ai__db-gpt
+name: DB-GPT
+owner: eosphoros-ai
+repo: eosphoros-ai/DB-GPT
+url: https://github.com/eosphoros-ai/DB-GPT
+homepage: http://docs.dbgpt.cn
+description: Open-Source Product for Controlled Data Agents
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 20428
+  forks: 3069
+  openIssues: 417
+  pushedAt: 2026-12-16T06:49:34Z
+  createdAt: 2023-04-13T14:52:43Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.8.3
+    publishedAt: 2026-11-17T15:31:30Z
+  defaultBranch: main
+  headSha: 95e9ea01b2e6250d387f4219fdc1f22c9f22f422
+  isTemplate: false
+  topics:
+    - database
+    - gpt-4
+    - vicuna
+    - private
+    - security
+    - llm
+    - agents
+    - bgi
+    - gpt
+    - rag
+    - hacktoberfest
+    - deepseek
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

@@ -1,0 +1,82 @@
+id: agentlas-ai__agentlas-os
+name: Agentlas-OS
+owner: agentlas-ai
+repo: agentlas-ai/Agentlas-OS
+url: https://github.com/agentlas-ai/Agentlas-OS
+homepage: https://agentlas.cloud
+description: The Open-Source AI Agent OS inspired by OpenAI Dots, Meta Muse, OpenClaw, Hermes & Mem0. Autonomous 3-tier headhunting, Receipt & Verifier loops, scoped memory, and BYOM for Claude Code, Codex & Cursor.
+kind: app
+platforms:
+  - desktop
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1419
+  forks: 109
+  openIssues: 0
+  pushedAt: 2026-12-07T01:30:18Z
+  createdAt: 2026-06-04T04:33:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Smarty
+    - Go Template
+    - JavaScript
+    - Batchfile
+  latestRelease:
+    tag: os-v1.2.102
+    publishedAt: 2026-12-04T14:26:08Z
+  defaultBranch: main
+  headSha: 53129ba36b6d5900c9459bec61d3909a70750e84
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - agentic-ai
+    - ai-agent
+    - ai-agents
+    - ai-assistant
+    - ai-coworker
+    - autonomous-agents
+    - claude
+    - claude-code
+    - computer-use
+    - cowork
+    - desktop-agent
+    - desktop-app
+    - local-first
+    - mobile-app
+    - multi-agent
+    - multi-agent-systems
+    - ollama
+    - personal-assistant
+    - ai-tools
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

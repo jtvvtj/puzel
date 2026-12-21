@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - analytics
+  - por-revisar
 stack:
   - kotlin-android
 license: Apache-2.0

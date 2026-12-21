@@ -11,9 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - saas
-  - dashboard
-  - auth
+  - devtools
 stack:
   - flutter
   - rust

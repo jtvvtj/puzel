@@ -1,0 +1,84 @@
+id: voltagent__voltagent
+name: voltagent
+owner: VoltAgent
+repo: VoltAgent/voltagent
+url: https://github.com/VoltAgent/voltagent
+homepage: https://voltagent.dev
+description: AI Agent Engineering Platform built on an Open Source TypeScript AI Agent Framework
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 11196
+  forks: 1255
+  openIssues: 67
+  pushedAt: 2026-12-07T18:32:17Z
+  createdAt: 2025-04-16T15:41:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - MDX
+    - Shell
+  latestRelease:
+    tag: "@voltagent/core@2.11.1"
+    publishedAt: 2026-11-04T16:38:41Z
+  defaultBranch: main
+  headSha: 067b472715c863e08dd70db5f761d040b141e43b
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - chatbots
+    - llm
+    - mcp
+    - nodejs
+    - typescript
+    - javascript
+    - tts
+    - framework
+    - llm-observability
+    - observability
+    - ai-agents
+    - ai-agents-framework
+    - rag
+    - aiagentframework
+    - chatgpt
+    - multiagent
+    - open-source
+    - openai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

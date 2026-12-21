@@ -1,0 +1,66 @@
+id: sgl-project__specforge
+name: SpecForge
+owner: sgl-project
+repo: sgl-project/SpecForge
+url: https://github.com/sgl-project/SpecForge
+homepage: https://docs.sglang.ai/SpecForge/
+description: Train speculative decoding models effortlessly and port them smoothly to SGLang serving.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1334
+  forks: 431
+  openIssues: 83
+  pushedAt: 2026-12-19T11:35:20Z
+  createdAt: 2025-06-09T05:28:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: b34f9887fb9e14192491535a4c36316328262587
+  isTemplate: false
+  topics:
+    - eagle
+    - eagle3
+    - pytorch
+    - sglang
+    - fsdp
+    - training
+    - llm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

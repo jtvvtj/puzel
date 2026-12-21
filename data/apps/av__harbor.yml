@@ -1,0 +1,92 @@
+id: av__harbor
+name: harbor
+owner: av
+repo: av/harbor
+url: https://github.com/av/harbor
+homepage: https://discord.gg/8nDRphrhSF
+description: Stop configuring your AI stack. Start using it. One command brings a complete pre-wired LLM stack with hundreds of services to explore.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3279
+  forks: 241
+  openIssues: 4
+  pushedAt: 2026-11-11T12:35:42Z
+  createdAt: 2024-07-27T18:46:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - TypeScript
+    - HTML
+    - Rust
+    - JavaScript
+  latestRelease:
+    tag: v0.5.20
+    publishedAt: 2026-11-11T12:35:42Z
+  defaultBranch: main
+  headSha: efae4270a29c06e5e2ec7096d0fbf015c0c49fd7
+  isTemplate: false
+  topics:
+    - cli
+    - docker
+    - docker-compose
+    - llm
+    - tools
+    - ai
+    - self-hosted
+    - tool
+    - bash
+    - container
+    - local
+    - npm
+    - package
+    - pypi
+    - safetensors
+    - mcp
+    - automation
+    - homelab
+    - server
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 45
+    total: 252
+    deps: 1138
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 15.1
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:26:57.992Z

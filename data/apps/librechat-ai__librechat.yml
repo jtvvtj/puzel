@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - ai
-  - auth
+  - por-revisar
 stack:
   - typescript
   - docker
@@ -22,6 +20,8 @@ sources:
   - top
   - awesome-selfhosted
   - awesome-flutter
+  - awesome-categorias
+  - curated
 metrics:
   stars: 47106
   forks: 9692

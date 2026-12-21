@@ -1,0 +1,70 @@
+id: ahmedkhlief__apt-hunter
+name: APT-Hunter
+owner: ahmedkhlief
+repo: ahmedkhlief/APT-Hunter
+url: https://github.com/ahmedkhlief/APT-Hunter
+homepage: https://shells.systems/introducing-apt-hunter-threat-hunting-tool-via-windows-event-log/
+description: APT-Hunter is Threat Hunting tool for windows event logs which made by purple team mindset to provide detect APT movements hidden in the sea of windows event logs to decrease the time to uncover suspicious activity
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1439
+  forks: 247
+  openIssues: 7
+  pushedAt: 2026-09-20T13:51:23Z
+  createdAt: 2020-12-26T21:52:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - PowerShell
+    - HTML
+    - Shell
+  latestRelease:
+    tag: V4.0
+    publishedAt: 2026-09-20T13:51:23Z
+  defaultBranch: main
+  headSha: e7e5ec2d574822712140c36ce2267494302584fb
+  isTemplate: false
+  topics:
+    - threat-hunting
+    - purpleteam
+    - python3
+    - windows-eventlog
+    - apt-attacks
+    - incident-response
+    - forensic-analysis
+    - windows-event-logs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 12.2
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

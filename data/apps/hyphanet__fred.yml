@@ -10,7 +10,8 @@ platforms:
   - web
   - android
   - server
-categories: []
+categories:
+  - chat
 stack:
   - kotlin-android
 license: GPL-2.0

@@ -9,10 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - ai
-  - auth
-  - email
-  - crm-erp
+  - por-revisar
 stack:
   - nextjs
   - react

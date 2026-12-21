@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - ecommerce
-  - blog-cms
-  - ai
 stack:
   - vue
   - symfony

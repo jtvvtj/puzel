@@ -1,0 +1,75 @@
+id: atoll92__agent-standup
+name: agent-standup
+owner: Atoll92
+repo: Atoll92/agent-standup
+url: https://github.com/Atoll92/agent-standup
+homepage: https://agent-standup.com
+description: "Your Claude Code, Codex and Mistral Vibe sessions as a live, animated team call: who is working, who waits on whom, who needs you. VS Code extension, terminal command, desktop app. Runs locally, zero tokens."
+kind: app
+platforms:
+  - desktop
+categories:
+  - programacion
+  - devtools
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 483
+  forks: 86
+  openIssues: 1
+  pushedAt: 2026-12-16T04:20:48Z
+  createdAt: 2026-10-10T07:48:17Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - TypeScript
+    - CSS
+  latestRelease:
+    tag: v1.55.1
+    publishedAt: 2026-12-16T04:20:49Z
+  defaultBranch: main
+  headSha: 15689e2d26a852c1dd8924cf939063eee8b2ccd7
+  isTemplate: false
+  topics:
+    - claude-code
+    - visualization
+    - vscode-extension
+    - ai-agents
+    - claude
+    - codex
+    - developer-tools
+    - monitoring
+    - subagents
+    - mistral
+    - mistral-vibe
+    - claude-code-mod
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

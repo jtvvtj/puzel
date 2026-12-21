@@ -9,6 +9,7 @@ kind: app
 platforms:
   - web
 categories:
+  - apps-con-ia
   - ai
 stack:
   - nextjs

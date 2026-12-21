@@ -1,0 +1,60 @@
+id: particlefuture__1mcpserver
+name: 1mcpserver
+owner: particlefuture
+repo: particlefuture/1mcpserver
+url: https://github.com/particlefuture/1mcpserver
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 54
+  forks: 15
+  openIssues: 2
+  pushedAt: 2025-12-31T12:01:46Z
+  createdAt: 2025-08-02T15:21:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 33a02a3af79b6160a64e90c0025679a5515f1589
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 23
+scoreBreakdown:
+  stars: 0.3
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

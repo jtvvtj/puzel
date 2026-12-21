@@ -1,0 +1,67 @@
+id: sympy__sympy
+name: sympy
+owner: sympy
+repo: sympy/sympy
+url: https://github.com/sympy/sympy
+homepage: https://sympy.org/
+description: A computer algebra system written in pure Python
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 15214
+  forks: 5937
+  openIssues: 4758
+  pushedAt: 2026-12-20T16:11:00Z
+  createdAt: 2010-04-30T20:37:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - XSLT
+    - ANTLR
+    - Perl
+    - Shell
+    - Scheme
+  latestRelease:
+    tag: 1.14.0
+    publishedAt: 2025-04-27T18:05:25Z
+  defaultBranch: master
+  headSha: 25840cae62b70c4f3cd5ed6f534f0d377718a561
+  isTemplate: false
+  topics:
+    - python
+    - math
+    - computer-algebra
+    - science
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 8.4
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

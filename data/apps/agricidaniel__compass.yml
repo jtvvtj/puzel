@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - productivity
-  - ai
+  - docs
 stack: []
 license: MIT
 sources:

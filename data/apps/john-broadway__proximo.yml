@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - files
+  - por-revisar
 stack:
   - docker
 license: AGPL-3.0

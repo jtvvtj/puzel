@@ -1,0 +1,83 @@
+id: teamhypersomnia__hypersomnia
+name: Hypersomnia
+owner: TeamHypersomnia
+repo: TeamHypersomnia/Hypersomnia
+url: https://github.com/TeamHypersomnia/Hypersomnia
+homepage: https://hypersomnia.io/
+description: "Multiplayer top-down shooter made from scratch in C++. Web version: https://play.hypersomnia.io Made in 🇵🇱"
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1734
+  forks: 126
+  openIssues: 12
+  pushedAt: 2026-11-12T02:55:26Z
+  createdAt: 2013-07-11T13:46:49Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Shell
+    - C
+    - CMake
+    - HTML
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6388105856a7d93d1b322f137c3a8a65bea76277
+  isTemplate: false
+  topics:
+    - game
+    - free-software
+    - top-down-shooter
+    - shooter-game
+    - 2d-game
+    - cpp
+    - multiplayer
+    - multiplayer-game
+    - indie-game
+    - shooter
+    - game-development
+    - gamedev
+    - top-down-game
+    - pixel-art
+    - pixelart
+    - pixelart-game
+    - 2d-shooter
+    - topdown-shooter
+    - editor
+    - browser-game
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 12.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:26:03.999Z

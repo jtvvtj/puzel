@@ -1,0 +1,93 @@
+id: off-grid-ai__ogam
+name: OGAM
+owner: off-grid-ai
+repo: off-grid-ai/OGAM
+url: https://github.com/off-grid-ai/OGAM
+homepage: https://getoffgridai.co/pro?utm_ref=github
+description: The Swiss Army Knife of Offline AI. Chat, see, speak, and generate images on your phone or Mac — GGUF LLMs, vision, Whisper speech-to-text, Stable Diffusion, tool calling, and local-network servers. Runs on your CPU, GPU, or NPU. No account, no API key, zero data leaves your device.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - por-revisar
+stack:
+  - react-native
+  - react
+  - kotlin-android
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3944
+  forks: 408
+  openIssues: 140
+  pushedAt: 2026-12-20T22:16:15Z
+  createdAt: 2026-01-29T11:00:58Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Kotlin
+    - Swift
+    - Shell
+    - Ruby
+  latestRelease:
+    tag: v0.0.136
+    publishedAt: 2026-12-20T22:17:30Z
+  defaultBranch: main
+  headSha: 8ec6f408f458b7a110522ac5c7639bafaba9c14b
+  isTemplate: false
+  topics:
+    - privacy-first
+    - gguf
+    - llama-cpp
+    - local-ai
+    - edge-ai
+    - offline-llm
+    - stable-diffusion-android
+    - whisper-android
+    - offline-ai
+    - mobile-ai
+    - ondevice
+    - ondevice-ai
+    - tool-calling
+    - android
+    - ios
+    - macos
+    - mcp
+    - react-native
+    - vision-language-model
+    - whisper-cpp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 10
+    total: 63
+    deps: 1322
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:32.580Z

@@ -1,0 +1,78 @@
+id: ckormanyos__real-time-cpp
+name: real-time-cpp
+owner: ckormanyos
+repo: ckormanyos/real-time-cpp
+url: https://github.com/ckormanyos/real-time-cpp
+homepage: null
+description: Source code for the book Real-Time C++, by Christopher Kormanyos
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: BSL-1.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 828
+  forks: 198
+  openIssues: 10
+  pushedAt: 2026-12-19T09:00:04Z
+  createdAt: 2012-09-23T13:31:08Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Assembly
+    - C
+    - Shell
+    - Linker Script
+    - CMake
+  latestRelease: null
+  defaultBranch: master
+  headSha: 3ec206bc37001fc6d98cf9c0664d43a432b88336
+  isTemplate: false
+  topics:
+    - embedded-systems
+    - high-performance
+    - microcontroller
+    - realtime
+    - arduino
+    - cortex-m
+    - cpp11
+    - embedded
+    - stm32
+    - cpp
+    - cpp14
+    - cpp17
+    - cpp20
+    - bare-metal
+    - arm
+    - avr
+    - avr-microcontroller
+    - cpp23
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:52.572Z

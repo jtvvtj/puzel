@@ -11,7 +11,6 @@ platforms:
 categories:
   - dashboard
   - blog-cms
-  - analytics
 stack:
   - react
   - laravel

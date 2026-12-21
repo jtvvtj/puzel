@@ -11,9 +11,9 @@ platforms:
   - server
   - cli
 categories:
-  - chat
-  - ai
+  - herramientas-ia
   - education
+  - ai
 stack:
   - typescript
   - docker

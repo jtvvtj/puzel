@@ -1,0 +1,84 @@
+id: marmelab__atomic-crm
+name: atomic-crm
+owner: marmelab
+repo: marmelab/atomic-crm
+url: https://github.com/marmelab/atomic-crm
+homepage: http://marmelab.com/atomic-crm/
+description: A full-featured CRM built with React, shadcn/ui, and Supabase.
+kind: app
+platforms:
+  - web
+categories:
+  - crm
+  - dashboard
+  - crm-erp
+stack:
+  - react
+  - supabase
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 1443
+  forks: 924
+  openIssues: 5
+  pushedAt: 2026-11-13T18:02:29Z
+  createdAt: 2024-05-30T14:40:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - PLpgSQL
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v1.6.2
+    publishedAt: 2026-11-13T16:00:29Z
+  defaultBranch: main
+  headSha: ae3e3b25ed38ed4a8c344fbd1bb2a883f8bc468a
+  isTemplate: false
+  topics:
+    - crm
+    - react
+    - react-admin
+    - supabase
+    - react-hook-form
+    - react-query
+    - react-router
+    - shadcn-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 12
+    deps: 1510
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 12.2
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T08:58:38.493Z

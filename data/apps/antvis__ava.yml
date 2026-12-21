@@ -1,0 +1,77 @@
+id: antvis__ava
+name: AVA
+owner: antvis
+repo: antvis/AVA
+url: https://github.com/antvis/AVA
+homepage: https://ava.antv.vision
+description: 👾 AI-native Visual Analytics framework build for agents.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1739
+  forks: 189
+  openIssues: 18
+  pushedAt: 2026-12-17T06:17:04Z
+  createdAt: 2020-01-02T07:32:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - Python
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v4.0.8
+    publishedAt: 2026-12-17T06:17:05Z
+  defaultBranch: ai
+  headSha: 7552a4d687d514c6cda65de9ff8b9f4b84335e8c
+  isTemplate: false
+  topics:
+    - augmented-analytics
+    - agent-skills
+    - ai-agents
+    - data-analysis
+    - data-exploration
+    - data-visualizations
+    - duckdb
+    - javascript
+    - llm
+    - nodejs
+    - text-to-sql
+    - typescript
+    - visual-analytics
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

@@ -1,0 +1,59 @@
+id: mpaepper__llm_agents
+name: llm_agents
+owner: mpaepper
+repo: mpaepper/llm_agents
+url: https://github.com/mpaepper/llm_agents
+homepage: https://www.paepper.com/blog/posts/intelligent-agents-guided-by-llms/
+description: Build agents which are controlled by LLMs
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1061
+  forks: 86
+  openIssues: 1
+  pushedAt: 2026-12-04T15:29:28Z
+  createdAt: 2023-04-04T21:25:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 2a319dc1125019e38972950626f87f3d5d0a5964
+  isTemplate: false
+  topics:
+    - deep-learning
+    - langchain
+    - llms
+    - machine-learning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:12.020Z

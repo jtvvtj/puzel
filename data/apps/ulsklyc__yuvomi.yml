@@ -10,11 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - ecommerce
-  - productivity
-  - finance
-  - health
+  - por-revisar
 stack:
   - express
   - typescript

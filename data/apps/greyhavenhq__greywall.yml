@@ -1,0 +1,78 @@
+id: greyhavenhq__greywall
+name: greywall
+owner: GreyhavenHQ
+repo: GreyhavenHQ/greywall
+url: https://github.com/GreyhavenHQ/greywall
+homepage: https://greywall.io
+description: Container-free, deny-by-default sandbox for AI coding agents. Kernel-enforced filesystem, network, and syscall isolation for Linux and macOS
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 322
+  forks: 41
+  openIssues: 20
+  pushedAt: 2026-10-17T01:18:15Z
+  createdAt: 2026-03-04T20:58:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Python
+  latestRelease:
+    tag: v0.3.7
+    publishedAt: 2026-06-01T15:05:14Z
+  defaultBranch: main
+  headSha: 60ab1b5bfd41c1683220435a85fc116dc29fd04f
+  isTemplate: false
+  topics:
+    - agents
+    - claude-code
+    - llm
+    - macos
+    - opencode
+    - sandbox
+    - sandbox-ai
+    - security
+    - greyproxy
+    - ai-security
+    - developer-tools
+    - landlock
+    - linux
+    - seccomp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 6.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - docs
-  - ai
+  - por-revisar
 stack:
   - go
   - typescript

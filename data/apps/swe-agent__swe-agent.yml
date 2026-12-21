@@ -1,0 +1,73 @@
+id: swe-agent__swe-agent
+name: SWE-agent
+owner: SWE-agent
+repo: SWE-agent/SWE-agent
+url: https://github.com/SWE-agent/SWE-agent
+homepage: https://swe-agent.com
+description: SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can also be employed for offensive cybersecurity or competitive coding challenges. [NeurIPS 2024]
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - education
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 21007
+  forks: 2299
+  openIssues: 72
+  pushedAt: 2026-12-14T22:56:36Z
+  createdAt: 2024-04-02T04:09:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - C++
+    - Perl
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2025-05-22T16:11:39Z
+  defaultBranch: main
+  headSha: 3ea751c087f32b16e039a2233dd6eefecef325d5
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - developer-tools
+    - llm
+    - agent-based-model
+    - lms
+    - cybersecurity
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

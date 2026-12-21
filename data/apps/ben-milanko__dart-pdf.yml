@@ -12,7 +12,7 @@ platforms:
   - android
   - desktop
 categories:
-  - forms
+  - por-revisar
 stack:
   - flutter
 license: Apache-2.0

@@ -10,7 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - productivity
+  - apps-con-ia
+  - chat
   - ai
 stack:
   - typescript

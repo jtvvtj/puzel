@@ -10,8 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - saas
-  - devtools
+  - programacion
+  - agentes
   - ai
 stack:
   - react

@@ -1,0 +1,69 @@
+id: mawww__kakoune
+name: kakoune
+owner: mawww
+repo: mawww/kakoune
+url: https://github.com/mawww/kakoune
+homepage: http://kakoune.org
+description: mawww's experiment for a better code editor
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - por-revisar
+stack: []
+license: Unlicense
+sources:
+  - awesome-categorias
+metrics:
+  stars: 11185
+  forks: 789
+  openIssues: 764
+  pushedAt: 2026-12-19T23:13:04Z
+  createdAt: 2011-11-03T12:43:55Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - KakouneScript
+    - Python
+    - Shell
+    - Perl
+    - Makefile
+  latestRelease:
+    tag: v2026.05.21
+    publishedAt: 2026-05-21T01:32:00Z
+  defaultBranch: master
+  headSha: 4c57a24166894ceab3d47e9c9122dc2373e93630
+  isTemplate: false
+  topics:
+    - text-editor
+    - c-plus-plus
+    - console-application
+    - kakoune
+    - vim
+    - modal-editing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5.9
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

@@ -1,0 +1,83 @@
+id: lightseekorg__tokenspeed
+name: tokenspeed
+owner: lightseekorg
+repo: lightseekorg/tokenspeed
+url: https://github.com/lightseekorg/tokenspeed
+homepage: https://lightseek.org/tokenspeed/
+description: TokenSpeed is a speed-of-light LLM inference engine.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3095
+  forks: 454
+  openIssues: 13
+  pushedAt: 2026-12-21T01:16:45Z
+  createdAt: 2026-05-06T13:13:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - C++
+    - Shell
+    - Cuda
+    - CMake
+  latestRelease:
+    tag: v0.1.1
+    publishedAt: 2026-10-06T05:42:25Z
+  defaultBranch: main
+  headSha: 75b5e7e12f1383b58c94704b3cef827c2d0c1b5a
+  isTemplate: false
+  topics:
+    - deepseek
+    - kimi
+    - lightseek
+    - llm
+    - minimax
+    - qwen
+    - speed-of-light
+    - tokenspeed
+    - blackwell
+    - glm
+    - vlm
+    - inkling
+    - b200
+    - b300
+    - gb200
+    - gb300
+    - mi355x
+    - mi455x
+    - rubin
+    - muse-spark
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

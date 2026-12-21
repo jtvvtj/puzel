@@ -1,0 +1,64 @@
+id: trampolinertos__trampoline
+name: trampoline
+owner: TrampolineRTOS
+repo: TrampolineRTOS/trampoline
+url: https://github.com/TrampolineRTOS/trampoline
+homepage: null
+description: Trampoline is a static RTOS for small embedded systems. Its API is aligned with OSEK/VDX OS and AUTOSAR OS 4.2 standards.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 766
+  forks: 311
+  openIssues: 17
+  pushedAt: 2026-10-19T12:20:44Z
+  createdAt: 2015-09-11T09:19:28Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Assembly
+    - Objective-C
+    - Linker Script
+    - Swift
+  latestRelease: null
+  defaultBranch: master
+  headSha: 09e2dcb1206fb6ebaa73c84558f26ac21f57b2dd
+  isTemplate: false
+  topics:
+    - autosar
+    - rtos
+    - osek-vdx
+    - trampoline
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 9.9
+  recency: 16
+  scorecard: 4.1
+  ci: 2
+  license: 8
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:12.384Z

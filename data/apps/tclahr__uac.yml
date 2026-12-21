@@ -1,0 +1,78 @@
+id: tclahr__uac
+name: uac
+owner: tclahr
+repo: tclahr/uac
+url: https://github.com/tclahr/uac
+homepage: https://tclahr.github.io/uac-docs
+description: UAC is a powerful and extensible incident response tool designed for forensic investigators, security analysts, and IT professionals. It automates the collection of artifacts from a wide range of Unix-like systems, including AIX, ESXi, FreeBSD, Linux, macOS, NetBSD, NetScaler, OpenBSD and Solaris.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1568
+  forks: 215
+  openIssues: 2
+  pushedAt: 2026-12-10T11:41:04Z
+  createdAt: 2020-01-08T17:19:35Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Perl
+  latestRelease:
+    tag: v3.5.0
+    publishedAt: 2026-12-07T21:17:42Z
+  defaultBranch: main
+  headSha: 04c24b960c5eab0fee87c557144a5fce4e4897ba
+  isTemplate: false
+  topics:
+    - incident-response
+    - forensics
+    - computer-forensics
+    - triage
+    - linux
+    - aix
+    - solaris
+    - macos
+    - openbsd
+    - freebsd
+    - netbsd
+    - dfir
+    - netscaler
+    - esxi
+    - live-response
+    - shell
+    - security
+    - terminal
+    - script
+    - collector
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

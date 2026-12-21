@@ -10,9 +10,8 @@ platforms:
   - desktop
   - cli
 categories:
-  - saas
+  - programacion
   - devtools
-  - ai
 stack:
   - tauri
   - typescript

@@ -1,0 +1,78 @@
+id: root-project__root
+name: root
+owner: root-project
+repo: root-project/root
+url: https://github.com/root-project/root
+homepage: https://root.cern
+description: "The official repository for ROOT: analyzing, storing and visualizing big data, scientifically"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 3391
+  forks: 1651
+  openIssues: 380
+  pushedAt: 2026-12-20T22:51:40Z
+  createdAt: 2013-06-27T10:46:59Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - LLVM TableGen
+    - C
+    - Python
+    - CMake
+    - HTML
+  latestRelease:
+    tag: v6-40-06
+    publishedAt: 2026-12-09T07:13:29Z
+  defaultBranch: master
+  headSha: b06a5b06fb91eec745c8a52a1826fbdd03eeecc9
+  isTemplate: false
+  topics:
+    - data-analysis
+    - root-cern
+    - root
+    - c-plus-plus
+    - python
+    - physics
+    - statistics
+    - mathematics
+    - machine-learning
+    - interpreter
+    - cling
+    - graphics
+    - visualization
+    - geometry
+    - parallel
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 7.4
+  ci: 2
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

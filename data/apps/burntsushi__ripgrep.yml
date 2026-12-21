@@ -1,0 +1,73 @@
+id: burntsushi__ripgrep
+name: ripgrep
+owner: BurntSushi
+repo: BurntSushi/ripgrep
+url: https://github.com/BurntSushi/ripgrep
+homepage: null
+description: ripgrep recursively searches directories for a regex pattern while respecting your gitignore
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - rust
+license: Unlicense
+sources:
+  - curated
+metrics:
+  stars: 71195
+  forks: 3159
+  openIssues: 86
+  pushedAt: 2026-11-24T14:57:01Z
+  createdAt: 2016-03-11T02:02:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - Roff
+    - Ruby
+    - Lua
+  latestRelease:
+    tag: 16.0.0
+    publishedAt: 2026-11-22T22:59:48Z
+  defaultBranch: master
+  headSha: 3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f
+  isTemplate: false
+  topics:
+    - ripgrep
+    - recursively-search
+    - search
+    - regex
+    - gitignore
+    - grep
+    - command-line-tool
+    - command-line
+    - cli
+    - rust
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

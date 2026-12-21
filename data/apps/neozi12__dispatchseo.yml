@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - analytics
-  - ai
-  - files
+  - programacion
+  - devtools
 stack:
   - nextjs
   - react

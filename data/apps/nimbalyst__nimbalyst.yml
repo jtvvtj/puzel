@@ -11,10 +11,8 @@ platforms:
   - android
   - desktop
 categories:
-  - productivity
+  - programacion
   - devtools
-  - ai
-  - design
 stack:
   - react
   - electron

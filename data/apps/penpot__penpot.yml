@@ -9,7 +9,8 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - design
 stack:
   - typescript
 license: MPL-2.0

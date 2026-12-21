@@ -8,7 +8,8 @@ description: Non-opinionated TypeScript starter for Next.js 16. All the tools yo
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - nextjs
   - react

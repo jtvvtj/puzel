@@ -1,0 +1,82 @@
+id: rabbitstack__fibratus
+name: fibratus
+owner: rabbitstack
+repo: rabbitstack/fibratus
+url: https://github.com/rabbitstack/fibratus
+homepage: https://fibratus.io
+description: Security sensor for realtime threat detection and protection
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2592
+  forks: 223
+  openIssues: 34
+  pushedAt: 2026-12-20T21:56:35Z
+  createdAt: 2016-03-25T11:28:46Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C
+    - Python
+    - PowerShell
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v3.1.1
+    publishedAt: 2026-08-19T16:53:23Z
+  defaultBranch: master
+  headSha: 7284fbd2add823113c7c39421516b34925047130
+  isTemplate: false
+  topics:
+    - windows
+    - windows-kernel
+    - instrumentation
+    - security
+    - etw
+    - blue-team
+    - detection-engineering
+    - endpoint-detection-response
+    - endpoint-security
+    - malware-detection
+    - mitre-attack
+    - purple-team
+    - red-team
+    - security-tools
+    - threat-detection
+    - threat-hunting
+    - windows-security
+    - yara
+    - forencics
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.3
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 6.5
+  ci: 2
+  license: 3
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:35.464Z

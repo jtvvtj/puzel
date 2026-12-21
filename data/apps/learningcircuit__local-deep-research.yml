@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - ciencia
+  - apps-con-ia
   - ai
-  - iot
 stack:
   - vite
   - docker

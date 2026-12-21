@@ -12,7 +12,7 @@ platforms:
   - android
   - cli
 categories:
-  - auth
+  - por-revisar
 stack:
   - nextjs
   - sveltekit

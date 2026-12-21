@@ -1,0 +1,83 @@
+id: selimfirat__pysad
+name: pysad
+owner: selimfirat
+repo: selimfirat/pysad
+url: https://github.com/selimfirat/pysad
+homepage: https://pysad.readthedocs.io/en/stable/
+description: "Streaming anomaly detection in Python: 50+ online multivariate and univariate detectors (LODA, RRCF, Half-Space Trees, xStream, DAMP, SAND) with calibrated alerts, drift handling, and prequential evaluation."
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - education
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 328
+  forks: 137
+  openIssues: 1
+  pushedAt: 2026-12-21T00:38:46Z
+  createdAt: 2020-06-05T01:17:44Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - HTML
+    - Jupyter Notebook
+    - C++
+    - C
+  latestRelease:
+    tag: v0.10.1
+    publishedAt: 2026-12-16T00:22:58Z
+  defaultBranch: master
+  headSha: 8d08fecb939505ecaa10e31c4ce9e84f7c751141
+  isTemplate: false
+  topics:
+    - anomaly-detection
+    - outlier-detection
+    - incremental-learning
+    - streaming-data
+    - python
+    - machine-learning
+    - unsupervised-learning
+    - real-time
+    - intrusion-detection
+    - fraud-detection
+    - online-learning
+    - streaming
+    - time-series
+    - time-series-anomaly-detection
+    - ai-agents
+    - concept-drift
+    - conformal-prediction
+    - mcp-server
+    - pyo3
+    - streaming-anomaly-detection
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.2
+  scorecardDate: 2026-12-21T00:39:22Z
+  scorecardVulns: 7
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 12.3
+  ci: 6
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:15.072Z

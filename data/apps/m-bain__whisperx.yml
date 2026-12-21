@@ -1,0 +1,68 @@
+id: m-bain__whisperx
+name: whisperX
+owner: m-bain
+repo: m-bain/whisperX
+url: https://github.com/m-bain/whisperX
+homepage: null
+description: "WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)"
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 27009
+  forks: 2803
+  openIssues: 186
+  pushedAt: 2026-11-21T12:32:21Z
+  createdAt: 2022-12-09T02:34:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v3.8.6
+    publishedAt: 2026-05-25T12:35:47Z
+  defaultBranch: main
+  headSha: 8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365
+  isTemplate: false
+  topics:
+    - asr
+    - speech
+    - speech-recognition
+    - speech-to-text
+    - whisper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:24.265Z

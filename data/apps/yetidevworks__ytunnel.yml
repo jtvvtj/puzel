@@ -1,0 +1,68 @@
+id: yetidevworks__ytunnel
+name: ytunnel
+owner: yetidevworks
+repo: yetidevworks/ytunnel
+url: https://github.com/yetidevworks/ytunnel
+homepage: https://yetidevworks.com/ytunnel
+description: A TUI-first CLI for managing Cloudflare Tunnels with custom domains
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 80
+  forks: 5
+  openIssues: 1
+  pushedAt: 2026-11-30T17:45:44Z
+  createdAt: 2026-01-20T13:40:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+  latestRelease:
+    tag: v1.1.2
+    publishedAt: 2026-11-30T18:03:01Z
+  defaultBranch: master
+  headSha: 1c8c8bc43ef39e81a517e4c5e433d9b214481794
+  isTemplate: false
+  topics:
+    - cli
+    - cloudflare
+    - cloudflare-tunnel
+    - networking
+    - ngrok-alternative
+    - ratatui
+    - rust
+    - terminal
+    - tui
+    - tunnel
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 1.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

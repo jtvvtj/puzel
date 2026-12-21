@@ -9,8 +9,8 @@ kind: app
 platforms:
   - desktop
 categories:
+  - herramientas-ia
   - ai
-  - media
 stack:
   - electron
 license: MIT

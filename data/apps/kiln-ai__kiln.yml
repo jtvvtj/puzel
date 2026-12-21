@@ -1,0 +1,89 @@
+id: kiln-ai__kiln
+name: Kiln
+owner: Kiln-AI
+repo: Kiln-AI/Kiln
+url: https://github.com/Kiln-AI/Kiln
+homepage: https://kiln.app
+description: Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, synthetic data generation, dataset management, MCP, and more.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-entrenar
+  - ai
+stack:
+  - svelte
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5349
+  forks: 408
+  openIssues: 26
+  pushedAt: 2026-12-19T18:59:20Z
+  createdAt: 2024-07-23T23:10:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Svelte
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.3.1
+    publishedAt: 2026-12-03T22:50:13Z
+  defaultBranch: main
+  headSha: 0d6bc6ad7a031af901aa085961378e87732558b4
+  isTemplate: false
+  topics:
+    - ai
+    - chain-of-thought
+    - collaboration
+    - dataset-generation
+    - fine-tuning
+    - machine-learning
+    - macos
+    - ml
+    - ollama
+    - openai
+    - prompt
+    - prompt-engineering
+    - python
+    - rlhf
+    - synthetic-data
+    - windows
+    - evals
+    - evaluation
+    - evaluation-framework
+    - mcp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:19.069Z

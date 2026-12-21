@@ -1,0 +1,72 @@
+id: joinly-ai__joinly
+name: joinly
+owner: joinly-ai
+repo: joinly-ai/joinly
+url: https://github.com/joinly-ai/joinly
+homepage: https://joinly.ai
+description: Make your meetings accessible to AI Agents
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 583
+  forks: 101
+  openIssues: 10
+  pushedAt: 2026-09-01T11:27:36Z
+  createdAt: 2025-05-29T01:21:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.5.4
+    publishedAt: 2026-09-01T10:29:44Z
+  defaultBranch: main
+  headSha: 4ea1259de329aa6965d9fdb806db64a7cdeeb683
+  isTemplate: false
+  topics:
+    - mcp
+    - python
+    - meeting-assistant
+    - transcription
+    - agentic-ai
+    - ai-agent
+    - ai-tool
+    - conversational-ai
+    - llm
+    - meeting-notes
+    - productivity
+    - voice-ai
+    - meeting-agent
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 8.9
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

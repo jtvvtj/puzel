@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - ciencia
   - dashboard
-  - analytics
 stack:
   - react
   - postgres
@@ -21,6 +21,7 @@ stack:
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 50317
   forks: 7010

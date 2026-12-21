@@ -10,9 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - dashboard
-  - ai
-  - crm-erp
+  - devtools
 stack:
   - nextjs
   - react

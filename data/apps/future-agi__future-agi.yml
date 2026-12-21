@@ -1,0 +1,85 @@
+id: future-agi__future-agi
+name: future-agi
+owner: future-agi
+repo: future-agi/future-agi
+url: https://github.com/future-agi/future-agi
+homepage: https://futureagi.com
+description: Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3643
+  forks: 769
+  openIssues: 1401
+  pushedAt: 2026-12-21T00:38:03Z
+  createdAt: 2026-04-23T14:11:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Go
+    - TypeScript
+    - Shell
+    - Bru
+  latestRelease:
+    tag: v1.68.0
+    publishedAt: 2026-12-16T07:16:47Z
+  defaultBranch: main
+  headSha: b3bd5403426b21f808efee6eaf65b8e034c4b75a
+  isTemplate: false
+  topics:
+    - ai-gateway
+    - observability
+    - simulation
+    - ai-agents
+    - ai-evals
+    - evaluation-framework
+    - llm-evaluation
+    - llm-observability
+    - llmops
+    - opentelemetry
+    - rag-evaluation
+    - tracing
+    - guardrails
+    - hallucination-detection
+    - telemetry
+    - model-evaluation
+    - agent-evaluation
+    - ai-observability
+    - evals
+    - llm-tracing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

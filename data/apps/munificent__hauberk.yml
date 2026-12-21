@@ -1,0 +1,61 @@
+id: munificent__hauberk
+name: hauberk
+owner: munificent
+repo: munificent/hauberk
+url: https://github.com/munificent/hauberk
+homepage: http://munificent.github.io/hauberk/
+description: A web-based roguelike written in Dart.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - juegos
+stack:
+  - flutter
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2175
+  forks: 218
+  openIssues: 17
+  pushedAt: 2026-09-18T01:05:42Z
+  createdAt: 2014-07-07T19:12:22Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - HTML
+    - CSS
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 6c5c684c91082742857972f5c93607d52c189929
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 36
+scoreBreakdown:
+  stars: 13.7
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:02.288Z

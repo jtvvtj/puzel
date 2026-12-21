@@ -12,11 +12,7 @@ platforms:
   - android
   - web
 categories:
-  - blog-cms
-  - docs
-  - productivity
-  - analytics
-  - ai
+  - por-revisar
 stack:
   - flutter
 license: AGPL-3.0

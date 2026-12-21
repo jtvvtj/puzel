@@ -1,0 +1,83 @@
+id: milvus-io__milvus
+name: milvus
+owner: milvus-io
+repo: milvus-io/milvus
+url: https://github.com/milvus-io/milvus
+homepage: https://milvus.io
+description: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 46919
+  forks: 4381
+  openIssues: 1166
+  pushedAt: 2026-12-21T00:28:57Z
+  createdAt: 2019-09-16T06:43:43Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C++
+    - Python
+    - Shell
+    - Groovy
+    - C
+  latestRelease:
+    tag: v3.0.8
+    publishedAt: 2026-12-16T04:03:10Z
+  defaultBranch: master
+  headSha: 6f8ad49576a4123f602c3f195af67be45b554db7
+  isTemplate: false
+  topics:
+    - anns
+    - nearest-neighbor-search
+    - faiss
+    - vector-search
+    - image-search
+    - hnsw
+    - vector-database
+    - embedding-database
+    - embedding-store
+    - vector-store
+    - vector-similarity
+    - embedding-similarity
+    - distributed
+    - golang
+    - llm
+    - cloud-native
+    - diskann
+    - rag
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

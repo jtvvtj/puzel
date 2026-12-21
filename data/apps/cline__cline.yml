@@ -9,12 +9,13 @@ kind: app
 platforms:
   - cli
 categories:
-  - ai
+  - por-revisar
 stack:
   - typescript
 license: Apache-2.0
 sources:
   - awesome-flutter
+  - awesome-ai-agents
 metrics:
   stars: 71609
   forks: 7921

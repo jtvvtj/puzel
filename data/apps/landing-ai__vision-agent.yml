@@ -1,0 +1,56 @@
+id: landing-ai__vision-agent
+name: vision-agent
+owner: landing-ai
+repo: landing-ai/vision-agent
+url: https://github.com/landing-ai/vision-agent
+homepage: null
+description: This tool has been deprecated. Use Agentic Document Extraction instead.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 5303
+  forks: 593
+  openIssues: 8
+  pushedAt: 2026-01-29T06:23:55Z
+  createdAt: 2024-02-13T02:06:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 545651c8899a81f49fbfa2fac797111e5f0a6be3
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 16.9
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

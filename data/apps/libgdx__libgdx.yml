@@ -1,0 +1,81 @@
+id: libgdx__libgdx
+name: libgdx
+owner: libgdx
+repo: libgdx/libgdx
+url: https://github.com/libgdx/libgdx
+homepage: http://www.libgdx.com/
+description: Desktop/Android/HTML5/iOS Java game development framework
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - juegos
+  - games
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 25637
+  forks: 6533
+  openIssues: 252
+  pushedAt: 2026-12-20T22:39:33Z
+  createdAt: 2012-08-10T19:34:38Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - C++
+    - C
+    - SWIG
+    - GLSL
+    - CSS
+  latestRelease:
+    tag: 1.14.2
+    publishedAt: 2026-06-05T08:18:26Z
+  defaultBranch: master
+  headSha: 4cac8d9389b4deff4f6ea265b9cd30f9c8c9cac1
+  isTemplate: false
+  topics:
+    - libgdx
+    - java
+    - game
+    - cross-platform
+    - android
+    - ios
+    - html5
+    - windows
+    - linux
+    - macosx
+    - 2d
+    - 3d
+    - framework
+    - game-development
+    - game-engine
+    - gamedev
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 7.7
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

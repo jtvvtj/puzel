@@ -1,0 +1,66 @@
+id: vectara__open-rag-eval
+name: open-rag-eval
+owner: vectara
+repo: vectara/open-rag-eval
+url: https://github.com/vectara/open-rag-eval
+homepage: https://github.com/vectara/open-rag-eval
+description: RAG evaluation without the need for "golden answers"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 428
+  forks: 34
+  openIssues: 11
+  pushedAt: 2026-10-08T18:51:33Z
+  createdAt: 2024-11-26T19:32:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2025-12-15T23:29:13Z
+  defaultBranch: dev
+  headSha: e05341bc19bbc2944a1e28634a6f98b32e7a3238
+  isTemplate: false
+  topics:
+    - evaluation-metrics
+    - rag
+    - retrieval-augmented-generation
+    - vectara
+    - metrics
+    - rag-evaluation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 7.8
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

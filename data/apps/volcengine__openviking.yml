@@ -1,0 +1,77 @@
+id: volcengine__openviking
+name: OpenViking
+owner: volcengine
+repo: volcengine/OpenViking
+url: https://github.com/volcengine/OpenViking
+homepage: https://openviking.ai
+description: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - rust
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 43891
+  forks: 3734
+  openIssues: 609
+  pushedAt: 2026-12-20T17:09:25Z
+  createdAt: 2026-01-05T07:11:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - JavaScript
+    - CSS
+    - MDX
+  latestRelease:
+    tag: v0.5.9
+    publishedAt: 2026-12-14T09:39:47Z
+  defaultBranch: main
+  headSha: 4a94e6f37ec219e4128255c1f3304c2474f19047
+  isTemplate: false
+  topics:
+    - context-database
+    - agentic-rag
+    - agent-memory
+    - self-evolving
+    - agent-plugins
+    - dsh-plugin
+    - agent-context
+    - memory-management
+    - knowledge-base
+    - memory
+    - vector-database
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 24.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

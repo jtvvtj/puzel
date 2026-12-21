@@ -9,6 +9,7 @@ kind: app
 platforms:
   - web
 categories:
+  - agentes
   - ecommerce
   - ai
 stack:

@@ -10,6 +10,9 @@ platforms:
   - desktop
   - cli
 categories:
+  - programacion
+  - agentes
+  - devtools
   - ai
 stack:
   - electron

@@ -10,8 +10,8 @@ platforms:
   - ios
   - android
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - flutter
   - graphql

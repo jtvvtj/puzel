@@ -1,0 +1,78 @@
+id: usebruno__bruno
+name: bruno
+owner: usebruno
+repo: usebruno/bruno
+url: https://github.com/usebruno/bruno
+homepage: https://www.usebruno.com/
+description: Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 48938
+  forks: 3284
+  openIssues: 1427
+  pushedAt: 2026-12-19T07:37:18Z
+  createdAt: 2022-09-27T20:51:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Bru
+    - HTML
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v4.4.0
+    publishedAt: 2026-11-24T17:37:49Z
+  defaultBranch: main
+  headSha: aec4ed015f2231355680bdd61e684e37f099e5a3
+  isTemplate: false
+  topics:
+    - api-client
+    - git
+    - graphql-client
+    - opensource
+    - automation
+    - javascript
+    - testing
+    - api-testing
+    - developer-tools
+    - http-client
+    - openapi
+    - openapi3
+    - rest-api
+    - testing-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

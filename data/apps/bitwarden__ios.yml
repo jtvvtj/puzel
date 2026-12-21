@@ -9,7 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - auth
+  - por-revisar
 stack:
   - swiftui
 license: GPL-3.0

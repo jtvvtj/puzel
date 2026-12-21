@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - media
   - files
 stack:
   - docker

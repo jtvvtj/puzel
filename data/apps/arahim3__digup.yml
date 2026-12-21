@@ -10,7 +10,8 @@ platforms:
   - ios
   - desktop
 categories:
-  - media
+  - aprendizaje-automatico
+  - ai
 stack:
   - tauri
   - swiftui

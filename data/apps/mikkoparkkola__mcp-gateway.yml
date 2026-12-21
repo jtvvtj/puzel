@@ -1,0 +1,84 @@
+id: mikkoparkkola__mcp-gateway
+name: mcp-gateway
+owner: MikkoParkkola
+repo: MikkoParkkola/mcp-gateway
+url: https://github.com/MikkoParkkola/mcp-gateway
+homepage: https://mikkoparkkola.github.io/mcp-gateway/
+description: "Unlimited MCP servers, tools and APIs. One fixed context cost. Plug every tool you own into Claude, Cursor, Codex or any MCP client: your agent sees a handful, finds the rest on demand, and never drowns in tool definitions. Self-hosted MCP gateway and proxy in one Rust binary, 100+ API integrations built in, one-command import of existing servers."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - rust
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 85
+  forks: 18
+  openIssues: 3
+  pushedAt: 2026-11-14T00:53:27Z
+  createdAt: 2026-01-25T00:55:03Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - HTML
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v3.5.2
+    publishedAt: 2026-11-12T16:49:53Z
+  defaultBranch: main
+  headSha: 0c563a5d83aa2e97c7f9ea26b3f668e9f7cbb61c
+  isTemplate: false
+  topics:
+    - ai
+    - anthropic
+    - claude
+    - gateway
+    - llm
+    - mcp
+    - model-context-protocol
+    - proxy
+    - rust
+    - mcp-gateway
+    - mcp-server
+    - protocol-bridge
+    - agent-security
+    - ai-agents
+    - mcp-aggregator
+    - mcp-proxy
+    - openapi
+    - self-hosted
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 1.9
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:53:58.528Z

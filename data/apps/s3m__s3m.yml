@@ -1,0 +1,72 @@
+id: s3m__s3m
+name: s3m
+owner: s3m
+repo: s3m/s3m
+url: https://github.com/s3m/s3m
+homepage: https://s3m.stream
+description: CLI for streams of data in S3 buckets
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - rust
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 60
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-12-20T08:34:45Z
+  createdAt: 2019-04-05T12:09:52Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Just
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: 0.29.1
+    publishedAt: 2026-12-20T08:31:21Z
+  defaultBranch: main
+  headSha: 9c0419ef00b13bff532ba4f1f50283c7c793223c
+  isTemplate: false
+  topics:
+    - aws-s3
+    - stream
+    - s3
+    - upload
+    - backup
+    - storage
+    - amazon-s3
+    - cloudflare-r2
+    - blackblaze-b2
+    - rusfs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 0.7
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.021Z

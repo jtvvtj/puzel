@@ -11,15 +11,16 @@ platforms:
   - desktop
   - server
 categories:
-  - analytics
+  - ciencia
+  - aprendizaje-automatico
   - ai
-  - education
 stack:
   - electron
 license: MIT
 sources:
   - awesome-selfhosted
   - awesome-electron
+  - awesome-categorias
 metrics:
   stars: 33691
   forks: 3200

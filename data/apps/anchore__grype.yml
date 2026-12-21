@@ -1,0 +1,79 @@
+id: anchore__grype
+name: grype
+owner: anchore
+repo: anchore/grype
+url: https://github.com/anchore/grype
+homepage: null
+description: A vulnerability scanner for container images and filesystems
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 13502
+  forks: 1005
+  openIssues: 378
+  pushedAt: 2026-12-18T20:37:58Z
+  createdAt: 2020-05-26T13:44:38Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Shell
+    - Makefile
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.124.0
+    publishedAt: 2026-12-17T13:51:48Z
+  defaultBranch: main
+  headSha: 6b0f2cddd74bdd45a7381c2466465ecccfacb768
+  isTemplate: false
+  topics:
+    - containers
+    - security
+    - vulnerability
+    - docker
+    - golang
+    - go
+    - static-analysis
+    - container-image
+    - tool
+    - oci
+    - cyclonedx
+    - vulnerabilities
+    - hacktoberfest
+    - openvex
+    - vex
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.2
+  scorecardDate: 2026-05-18T16:39:15Z
+  scorecardVulns: 7
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 12.3
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

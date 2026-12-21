@@ -1,0 +1,68 @@
+id: mandiant__capa
+name: capa
+owner: mandiant
+repo: mandiant/capa
+url: https://github.com/mandiant/capa
+homepage: https://mandiant.github.io/capa/
+description: The FLARE team's open-source tool to identify capabilities in executable files.
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack:
+  - vue
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 6477
+  forks: 795
+  openIssues: 286
+  pushedAt: 2026-12-18T23:21:07Z
+  createdAt: 2020-06-16T21:24:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v10.0.0
+    publishedAt: 2026-10-16T14:03:38Z
+  defaultBranch: master
+  headSha: b05c38f890c9e2be93145e3cc23afe6557e8617a
+  isTemplate: false
+  topics:
+    - malware-analysis
+    - reverse-engineering
+    - binary-analysis
+    - threat-intelligence
+    - gsoc-2026
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-12-18T20:14:56Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

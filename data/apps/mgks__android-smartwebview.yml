@@ -9,7 +9,7 @@ kind: app
 platforms:
   - android
 categories:
-  - analytics
+  - files
 stack:
   - kotlin-android
   - firebase

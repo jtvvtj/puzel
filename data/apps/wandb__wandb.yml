@@ -1,0 +1,83 @@
+id: wandb__wandb
+name: wandb
+owner: wandb
+repo: wandb/wandb
+url: https://github.com/wandb/wandb
+homepage: https://wandb.ai
+description: The AI developer platform. Use Weights & Biases to train and fine-tune models, and manage models from experimentation to production.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 11364
+  forks: 934
+  openIssues: 525
+  pushedAt: 2026-12-20T22:53:42Z
+  createdAt: 2017-03-24T05:46:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - Rust
+    - C#
+    - Shell
+    - C++
+  latestRelease:
+    tag: v0.32.0
+    publishedAt: 2026-12-19T07:12:28Z
+  defaultBranch: main
+  headSha: 6beae1f99cae3dc6620847bdc67c69b18e6f3229
+  isTemplate: false
+  topics:
+    - machine-learning
+    - experiment-track
+    - deep-learning
+    - keras
+    - tensorflow
+    - pytorch
+    - hyperparameter-search
+    - reinforcement-learning
+    - mlops
+    - data-science
+    - collaboration
+    - hyperparameter-optimization
+    - reproducibility
+    - hyperparameter-tuning
+    - data-versioning
+    - model-versioning
+    - ml-platform
+    - jax
+    - ai
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.773Z

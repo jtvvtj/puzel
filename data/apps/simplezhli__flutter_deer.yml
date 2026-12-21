@@ -11,8 +11,7 @@ platforms:
   - ios
   - android
 categories:
-  - files
-  - design
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

@@ -1,0 +1,68 @@
+id: comet-ml__comet-examples
+name: comet-examples
+owner: comet-ml
+repo: comet-ml/comet-examples
+url: https://github.com/comet-ml/comet-examples
+homepage: null
+description: Examples of Machine Learning code using Comet.ml
+kind: example
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 177
+  forks: 69
+  openIssues: 1
+  pushedAt: 2026-12-03T17:43:09Z
+  createdAt: 2018-11-21T18:00:34Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 2ee901618371179fd3b4a967f1af7c23a08e5bad
+  isTemplate: false
+  topics:
+    - machine-learning
+    - comet-ml
+    - python
+    - deep-learning
+    - deep-learning-algorithms
+    - deep-learning-python
+    - machine-learning-platform
+    - deep-learning-libraries
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 4.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:16.773Z

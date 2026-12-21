@@ -12,8 +12,6 @@ platforms:
 categories:
   - analytics
   - devtools
-  - ai
-  - forms
 stack:
   - react
   - django

@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - ai
+  - por-revisar
+  - health
 stack:
   - react
   - nestjs

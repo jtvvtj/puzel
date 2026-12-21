@@ -1,0 +1,70 @@
+id: google__osv-scanner
+name: osv-scanner
+owner: google
+repo: google/osv-scanner
+url: https://github.com/google/osv-scanner
+homepage: https://google.github.io/osv-scanner/
+description: Vulnerability scanner written in Go which uses the data provided by https://osv.dev
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 11837
+  forks: 914
+  openIssues: 94
+  pushedAt: 2026-12-21T00:29:50Z
+  createdAt: 2022-11-14T01:05:20Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Go Template
+    - JavaScript
+    - CSS
+    - Java
+  latestRelease:
+    tag: v2.8.0
+    publishedAt: 2026-12-17T03:46:48Z
+  defaultBranch: main
+  headSha: 7088b0e93655e9059cff70c4ef16ec21aca39b3c
+  isTemplate: false
+  topics:
+    - scanner
+    - security-audit
+    - security-tools
+    - vulnerability-scanner
+    - osv
+    - osv-scanner
+    - osv-schema
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 8.6
+  scorecardDate: 2026-12-21T00:30:14Z
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 12.9
+  ci: 2
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

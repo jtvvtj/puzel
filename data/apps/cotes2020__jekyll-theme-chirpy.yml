@@ -8,7 +8,8 @@ description: A minimal, responsive, and feature-rich Jekyll theme for technical 
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - blog-cms
 stack: []
 license: MIT
 sources:

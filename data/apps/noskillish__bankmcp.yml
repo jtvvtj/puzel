@@ -10,8 +10,10 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - herramientas-ia
+  - finanzas-personales
   - finance
+  - ai
 stack:
   - express
   - typescript

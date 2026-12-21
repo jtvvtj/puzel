@@ -9,7 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - iot
+  - por-revisar
 stack:
   - swiftui
 license: EPL-2.0

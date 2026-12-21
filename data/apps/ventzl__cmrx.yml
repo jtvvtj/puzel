@@ -1,0 +1,76 @@
+id: ventzl__cmrx
+name: cmrx
+owner: ventZl
+repo: ventZl/cmrx
+url: https://github.com/ventZl/cmrx
+homepage: https://cmrxrtos.org
+description: Memory protected microkernel realtime operating system for microcontrollers without MMU.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 151
+  forks: 26
+  openIssues: 19
+  pushedAt: 2026-12-14T23:09:25Z
+  createdAt: 2021-02-24T21:24:52Z
+  primaryLanguage: C
+  languages:
+    - C
+    - CMake
+    - Python
+    - Assembly
+    - Shell
+    - Linker Script
+  latestRelease:
+    tag: v0.2.2
+    publishedAt: 2026-10-29T10:27:59Z
+  defaultBranch: master
+  headSha: ea06645b78e6d7b59bcbe91a094b7568be26b47d
+  isTemplate: false
+  topics:
+    - cortex-m
+    - embedded
+    - rtos
+    - arm
+    - iot
+    - mcu
+    - microcontroller
+    - microkernel
+    - real-time
+    - unit-testing
+    - operating-system
+    - memory-protection
+    - riscv
+    - cmrx-rtos
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:12.384Z

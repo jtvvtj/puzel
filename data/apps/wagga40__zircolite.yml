@@ -1,0 +1,80 @@
+id: wagga40__zircolite
+name: Zircolite
+owner: wagga40
+repo: wagga40/Zircolite
+url: https://github.com/wagga40/Zircolite
+homepage: https://wagga40.github.io/Zircolite/
+description: A standalone SIGMA-based detection tool for EVTX, Auditd and Sysmon for Linux logs
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - svelte
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 912
+  forks: 128
+  openIssues: 0
+  pushedAt: 2026-12-13T07:44:39Z
+  createdAt: 2021-03-02T23:17:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Svelte
+    - JavaScript
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v4.11.0
+    publishedAt: 2026-12-13T07:52:15Z
+  defaultBranch: master
+  headSha: b5e15df09eb0e1eb9d812b36a11a8ecef97817e3
+  isTemplate: false
+  topics:
+    - sigma
+    - python3
+    - evtx
+    - sigma-rules
+    - detection
+    - auditd
+    - sysmon
+    - pysigma
+    - evtxtract
+    - forensics
+    - forensics-tools
+    - dfir
+    - dfir-automation
+    - dfir-tools
+    - logs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

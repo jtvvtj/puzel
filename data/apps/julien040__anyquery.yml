@@ -1,0 +1,82 @@
+id: julien040__anyquery
+name: anyquery
+owner: julien040
+repo: julien040/anyquery
+url: https://github.com/julien040/anyquery
+homepage: https://anyquery.dev
+description: One SQL interface for 60+ tools (e.g., GitHub, Notion, Airtable). Plug into any LLM through MCP.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack:
+  - go
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1795
+  forks: 144
+  openIssues: 3
+  pushedAt: 2026-10-08T18:53:36Z
+  createdAt: 2024-04-06T17:17:25Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Yacc
+    - Astro
+    - CSS
+    - Shell
+    - MDX
+  latestRelease:
+    tag: 0.5.1
+    publishedAt: 2026-10-08T18:53:36Z
+  defaultBranch: main
+  headSha: b85153e638ad34ffde003db6e7c154db88d730f9
+  isTemplate: false
+  topics:
+    - api
+    - business-intelligence
+    - csv
+    - data-visualization
+    - database
+    - json
+    - mysql
+    - parquet
+    - sql
+    - sqlite
+    - analytics
+    - go
+    - github
+    - notion
+    - salesforce
+    - ai
+    - chatgpt
+    - llm
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 13
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:55.057Z

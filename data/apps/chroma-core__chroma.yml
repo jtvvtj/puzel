@@ -1,0 +1,72 @@
+id: chroma-core__chroma
+name: chroma
+owner: chroma-core
+repo: chroma-core/chroma
+url: https://github.com/chroma-core/chroma
+homepage: https://www.trychroma.com/
+description: Search infrastructure for AI
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - rust
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 29917
+  forks: 2677
+  openIssues: 403
+  pushedAt: 2026-12-18T21:07:57Z
+  createdAt: 2022-10-05T17:58:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - TypeScript
+    - Go
+    - Jupyter Notebook
+    - Shell
+  latestRelease:
+    tag: 1.5.9
+    publishedAt: 2026-05-05T05:55:40Z
+  defaultBranch: main
+  headSha: de23e66316caa9edbc571427c9d9e617a8abf458
+  isTemplate: false
+  topics:
+    - database
+    - rust
+    - rust-lang
+    - ai
+    - agents
+    - ai-agents
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 8
+  ci: 2
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

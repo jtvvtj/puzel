@@ -1,0 +1,64 @@
+id: merterbak__grok-mcp
+name: Grok-MCP
+owner: merterbak
+repo: merterbak/Grok-MCP
+url: https://github.com/merterbak/Grok-MCP
+homepage: null
+description: MCP server for xAI’s Grok API with Web/X search, vision, image/video generation and file support
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 57
+  forks: 20
+  openIssues: 0
+  pushedAt: 2026-11-24T20:41:00Z
+  createdAt: 2025-09-29T20:32:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.4
+    publishedAt: 2026-10-13T15:52:23Z
+  defaultBranch: main
+  headSha: db7b8403cfccacc8cf3b1e97bc8fc102b59fea03
+  isTemplate: false
+  topics:
+    - grok
+    - mcp
+    - mcp-server
+    - xai
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 0.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:56.642Z

@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - chat
-  - ai
 stack:
   - nextjs
   - react

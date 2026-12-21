@@ -1,0 +1,85 @@
+id: rocketride-org__rocketride-server
+name: rocketride-server
+owner: rocketride-org
+repo: rocketride-org/rocketride-server
+url: https://github.com/rocketride-org/rocketride-server
+homepage: https://rocketride.ai
+description: RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in production.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 19831
+  forks: 8532
+  openIssues: 491
+  pushedAt: 2026-12-21T00:34:14Z
+  createdAt: 2026-02-11T17:02:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - C++
+    - JavaScript
+    - Java
+    - C
+  latestRelease:
+    tag: server-v3.7.0
+    publishedAt: 2026-12-11T19:46:43Z
+  defaultBranch: develop
+  headSha: 4787e237d7c3858c7fa256cd78925ccdc7d3e2e1
+  isTemplate: false
+  topics:
+    - cpp
+    - mcp
+    - vscode-extension
+    - agent-framework
+    - agent-harness
+    - agent-orchestration
+    - agentic-ai
+    - ai-agents
+    - ai-observability
+    - document-processing
+    - llm
+    - llmops
+    - mcp-server
+    - meta-harness
+    - model-context-protocol
+    - open-source
+    - rag
+    - self-hosted
+    - visual-programming
+    - workflow-engine
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.3
+  scorecardDate: 2026-12-20T21:26:05Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 21.7
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

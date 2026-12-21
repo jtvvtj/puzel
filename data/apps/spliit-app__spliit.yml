@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - finance
+  - por-revisar
 stack:
   - nextjs
   - react

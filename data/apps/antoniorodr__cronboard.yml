@@ -1,0 +1,75 @@
+id: antoniorodr__cronboard
+name: cronboard
+owner: antoniorodr
+repo: antoniorodr/cronboard
+url: https://github.com/antoniorodr/cronboard
+homepage: https://cronboard.dev/
+description: A terminal-based dashboard for managing cron jobs locally and on servers.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1484
+  forks: 64
+  openIssues: 2
+  pushedAt: 2026-11-27T10:31:16Z
+  createdAt: 2025-10-10T13:33:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - Nix
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-11-27T10:32:03Z
+  defaultBranch: main
+  headSha: 5ddb0d312cd3b940ec38072879c91b4315e36931
+  isTemplate: false
+  topics:
+    - cli
+    - cron
+    - cronjobs
+    - crontab
+    - terminal-based
+    - textual
+    - devops
+    - devops-tools
+    - tui
+    - tui-app
+    - cron-job
+    - cron-jobs
+    - cronjob
+    - cronjob-scheduler
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.021Z

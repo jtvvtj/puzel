@@ -9,7 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - ai
+  - por-revisar
 stack:
   - swiftui
   - graphql

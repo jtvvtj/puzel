@@ -1,0 +1,71 @@
+id: mlpack__mlpack
+name: mlpack
+owner: mlpack
+repo: mlpack/mlpack
+url: https://github.com/mlpack/mlpack
+homepage: https://www.mlpack.org/
+description: "mlpack: a fast, header-only C++ machine learning library"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5747
+  forks: 1746
+  openIssues: 3
+  pushedAt: 2026-12-18T14:40:45Z
+  createdAt: 2014-12-17T18:16:59Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - Python
+    - Shell
+    - Go
+  latestRelease:
+    tag: 4.8.0
+    publishedAt: 2026-06-09T20:58:02Z
+  defaultBranch: master
+  headSha: 47be30ce569681358b08bfeffcee107a546ff8a3
+  isTemplate: false
+  topics:
+    - machine-learning-library
+    - c-plus-plus
+    - deep-learning
+    - nearest-neighbor-search
+    - regression
+    - machine-learning
+    - scientific-computing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 6.4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

@@ -1,0 +1,75 @@
+id: tetsuo-ai__agenc-core
+name: agenc-core
+owner: tetsuo-ai
+repo: tetsuo-ai/agenc-core
+url: https://github.com/tetsuo-ai/agenc-core
+homepage: https://get.agenc.ag
+description: Our goal is to multiply model capability per dollar of inference. AgenC is an open source framework that improves how any model plans, uses tools and checks its work.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 150
+  forks: 22
+  openIssues: 127
+  pushedAt: 2026-12-20T00:03:14Z
+  createdAt: 2026-03-18T05:18:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Shell
+    - PowerShell
+    - C
+  latestRelease:
+    tag: agenc-v0.19.38
+    publishedAt: 2026-11-18T10:18:52Z
+  defaultBranch: main
+  headSha: 53490e1f687803b6071c78d875b6e410049ce1f4
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-coding-assistant
+    - cli
+    - coding-agent
+    - deepseek
+    - llm
+    - terminal
+    - tui
+    - agenc
+    - ai-agents
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

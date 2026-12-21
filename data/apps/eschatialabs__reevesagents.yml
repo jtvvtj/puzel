@@ -1,0 +1,84 @@
+id: eschatialabs__reevesagents
+name: reevesagents
+owner: EschatiaLabs
+repo: EschatiaLabs/reevesagents
+url: https://github.com/EschatiaLabs/reevesagents
+homepage: https://reevesagents.com
+description: Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - react
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 411
+  forks: 82
+  openIssues: 15
+  pushedAt: 2026-12-20T17:22:14Z
+  createdAt: 2026-05-04T10:55:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v2.10.0
+    publishedAt: 2026-12-19T18:30:50Z
+  defaultBranch: master
+  headSha: 50f09d847a3f1f36b9999b3b4791cd394d07b771
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - codex
+    - hermes-agent
+    - kimi-cli
+    - opencode
+    - multi-agent
+    - cli
+    - coding-agents
+    - mcp
+    - terminal
+    - tmux
+    - typescript
+    - agent-orchestration
+    - gemini-cli
+    - good-first-issue
+    - help-wanted
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 7.9
+  scorecardDate: 2026-12-14T15:58:14Z
+  scorecardVulns: 9
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 7.6
+  recency: 20
+  scorecard: 11.9
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

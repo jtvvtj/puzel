@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - finanzas-personales
   - finance
 stack:
   - vue
@@ -19,6 +19,7 @@ stack:
 license: AGPL-3.0
 sources:
   - github-search
+  - curated
 metrics:
   stars: 238
   forks: 92

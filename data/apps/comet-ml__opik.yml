@@ -10,14 +10,18 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - analytics
+  - programacion
+  - ciencia
+  - herramientas-ia
+  - devtools
   - ai
 stack:
   - typescript
 license: Apache-2.0
 sources:
   - awesome-selfhosted
+  - awesome-categorias
+  - curated
 metrics:
   stars: 23399
   forks: 1949

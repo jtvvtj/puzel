@@ -1,0 +1,68 @@
+id: balajz__pgxcli
+name: pgxcli
+owner: balajz
+repo: balajz/pgxcli
+url: https://github.com/balajz/pgxcli
+homepage: https://pgxcli.vercel.app
+description: Postgres CLI with autocompletion and syntax highlighting
+kind: app
+platforms:
+  - cli
+categories:
+  - por-revisar
+stack:
+  - go
+  - postgres
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 77
+  forks: 17
+  openIssues: 3
+  pushedAt: 2026-12-12T16:11:55Z
+  createdAt: 2025-11-24T12:04:45Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.4.0
+    publishedAt: 2026-09-27T17:50:14Z
+  defaultBranch: main
+  headSha: f8a123bfbc3e99340c4b71fffac406fa9cb0892b
+  isTemplate: false
+  topics:
+    - golang
+    - postgresql
+    - psql
+    - pgx
+    - database
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 1.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:35.020Z

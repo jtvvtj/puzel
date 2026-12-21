@@ -10,7 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - saas
+  - aprendizaje-automatico
+  - ia-voz
+  - por-revisar
   - ai
 stack: []
 license: MIT
@@ -79,4 +81,7 @@ scoreBreakdown:
   vulns: 0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T01:01:45.064Z

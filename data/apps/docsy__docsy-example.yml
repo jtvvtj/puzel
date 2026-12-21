@@ -9,6 +9,7 @@ kind: example
 platforms:
   - web
 categories:
+  - blog-cms
   - docs
 stack:
   - go

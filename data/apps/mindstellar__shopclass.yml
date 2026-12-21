@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
   - blog-cms
 stack:
   - docker

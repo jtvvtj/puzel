@@ -1,0 +1,92 @@
+id: vsys-host__shkeeper.io
+name: shkeeper.io
+owner: vsys-host
+repo: vsys-host/shkeeper.io
+url: https://github.com/vsys-host/shkeeper.io
+homepage: https://shkeeper.io/
+description: SHKeeper is a self-hosted and open-source cryptocurrency gateway payment processor. It's integrate with popular CMS, any e-commerce, your own code or product
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+  - finance
+stack:
+  - django
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 648
+  forks: 164
+  openIssues: 14
+  pushedAt: 2026-09-09T09:40:38Z
+  createdAt: 2022-05-04T09:04:43Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Mako
+  latestRelease:
+    tag: v2.5.32
+    publishedAt: 2026-08-31T15:16:29Z
+  defaultBranch: main
+  headSha: e6a41284cf36c3837a155339912480c4371e7b63
+  isTemplate: false
+  topics:
+    - accept-crypto
+    - accept-crypto-payments
+    - crypto
+    - crypto-gateway
+    - crypto-payment
+    - crypto-payment-api
+    - crypto-payment-gateway
+    - crypto-payments
+    - crypto-processor
+    - cryptocurrency-payments
+    - gateway
+    - gateway-api
+    - gateway-service
+    - gateway-services
+    - open-source
+    - payment-gateway
+    - payment-processing
+    - payment-processor
+    - self-hosted
+    - self-hosted-api
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 32
+    deps: 19
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 9.3
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:29:53.914Z

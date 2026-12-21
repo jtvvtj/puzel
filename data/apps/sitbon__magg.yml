@@ -1,0 +1,81 @@
+id: sitbon__magg
+name: magg
+owner: sitbon
+repo: sitbon/magg
+url: https://github.com/sitbon/magg
+homepage: https://pypi.org/project/magg/
+description: "Magg: The MCP Aggregator"
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 143
+  forks: 24
+  openIssues: 3
+  pushedAt: 2026-09-27T19:05:55Z
+  createdAt: 2025-06-20T08:54:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-09-26T16:29:41Z
+  defaultBranch: main
+  headSha: dafa9c9ccbfc7209f7bd8e5f303d51598d19f59c
+  isTemplate: false
+  topics:
+    - aggregator
+    - ai
+    - docker
+    - docker-compose
+    - fastmcp
+    - json-rpc
+    - llm
+    - mcp
+    - mcp-sdk
+    - mcp-server
+    - mcp-servers
+    - modelcontextprotocol
+    - proxy
+    - pydantic
+    - pydantic-v2
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 3
+    criticalUnfixed: 0
+    high: 15
+    total: 68
+    deps: 92
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 3.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T09:03:08.032Z

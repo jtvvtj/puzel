@@ -10,8 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - ai
-  - health
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

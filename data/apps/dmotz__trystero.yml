@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - chat
+  - por-revisar
 stack:
   - supabase
   - firebase

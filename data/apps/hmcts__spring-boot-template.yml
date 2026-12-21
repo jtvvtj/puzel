@@ -10,7 +10,7 @@ platforms:
   - web
   - android
 categories:
-  - docs
+  - por-revisar
 stack:
   - kotlin-android
   - spring

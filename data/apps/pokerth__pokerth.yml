@@ -1,0 +1,80 @@
+id: pokerth__pokerth
+name: pokerth
+owner: pokerth
+repo: pokerth/pokerth
+url: https://github.com/pokerth/pokerth
+homepage: https://www.pokerth.net
+description: PokerTH is a poker game written in C++/Qt.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 721
+  forks: 277
+  openIssues: 4
+  pushedAt: 2026-12-20T18:36:42Z
+  createdAt: 2012-05-10T18:53:03Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - QML
+    - Shell
+    - Python
+    - Java
+    - CMake
+  latestRelease:
+    tag: v2.1.12
+    publishedAt: 2026-11-30T12:36:18Z
+  defaultBranch: stable
+  headSha: 8c5be5ef889f72c26ab9cfbfc1f0fe463aeddff3
+  isTemplate: false
+  topics:
+    - board-game
+    - family-game
+    - multiplayer
+    - poker
+    - pokerth
+    - texas-holdem
+    - card-game
+    - cpp
+    - cross-platform
+    - game-server
+    - open-source-game
+    - qml
+    - qt
+    - qt-quick
+    - qt6
+    - texas-holdem-poker
+    - tournament
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5.1
+  ci: 0
+  license: 8
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:18.054Z

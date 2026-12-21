@@ -1,0 +1,67 @@
+id: tensorforce__tensorforce
+name: tensorforce
+owner: tensorforce
+repo: tensorforce/tensorforce
+url: https://github.com/tensorforce/tensorforce
+homepage: null
+description: "Tensorforce: a TensorFlow library for applied reinforcement learning"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3303
+  forks: 516
+  openIssues: 41
+  pushedAt: 2026-09-02T16:44:22Z
+  createdAt: 2017-03-19T16:24:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 0.6.5
+    publishedAt: 2021-08-30T20:20:58Z
+  defaultBranch: master
+  headSha: b05defa283d8054d3165740c74c6604aa38c81d4
+  isTemplate: false
+  topics:
+    - reinforcement-learning
+    - tensorflow
+    - deep-reinforcement-learning
+    - tensorflow-library
+    - tensorforce
+    - control
+    - system-control
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.6
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 15.2
+  recency: 12
+  scorecard: 3.9
+  ci: 0
+  license: 10
+  forks: 3.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:01.960Z

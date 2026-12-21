@@ -1,0 +1,59 @@
+id: forensicartifacts__artifacts
+name: artifacts
+owner: ForensicArtifacts
+repo: ForensicArtifacts/artifacts
+url: https://github.com/ForensicArtifacts/artifacts
+homepage: null
+description: Digital Forensics artifact repository
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1299
+  forks: 231
+  openIssues: 38
+  pushedAt: 2026-12-14T05:27:12Z
+  createdAt: 2014-10-31T19:13:44Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: "20260127"
+    publishedAt: 2026-01-27T05:44:22Z
+  defaultBranch: main
+  headSha: 504928db8eb7aa26dfa3f8969af9ec34d5e1dddc
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

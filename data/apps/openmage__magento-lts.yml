@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - ecommerce
-  - ai
 stack: []
 license: OSL-3.0
 sources:

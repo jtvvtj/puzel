@@ -1,0 +1,73 @@
+id: ggml-org__whisper.cpp
+name: whisper.cpp
+owner: ggml-org
+repo: ggml-org/whisper.cpp
+url: https://github.com/ggml-org/whisper.cpp
+homepage: null
+description: Port of OpenAI's Whisper model in C/C++
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 56298
+  forks: 6432
+  openIssues: 196
+  pushedAt: 2026-12-11T11:43:49Z
+  createdAt: 2022-09-25T18:26:37Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Cuda
+    - Metal
+    - GLSL
+    - CMake
+  latestRelease:
+    tag: v1.9.6
+    publishedAt: 2026-11-23T17:51:11Z
+  defaultBranch: master
+  headSha: c331e9ca30b539cb5104150cabd654b6d6cd011c
+  isTemplate: false
+  topics:
+    - openai
+    - speech-to-text
+    - transformer
+    - whisper
+    - inference
+    - speech-recognition
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:32.580Z

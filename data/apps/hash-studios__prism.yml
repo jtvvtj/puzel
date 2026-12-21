@@ -10,8 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - ecommerce
-  - ai
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

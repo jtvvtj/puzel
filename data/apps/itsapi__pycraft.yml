@@ -1,0 +1,62 @@
+id: itsapi__pycraft
+name: pycraft
+owner: itsapi
+repo: itsapi/pycraft
+url: https://github.com/itsapi/pycraft
+homepage: null
+description: A Minecraft-inspired game for the terminal
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 207
+  forks: 23
+  openIssues: 36
+  pushedAt: 2026-04-09T13:36:52Z
+  createdAt: 2014-04-18T22:05:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+  latestRelease:
+    tag: v2.2
+    publishedAt: 2020-12-13T00:22:44Z
+  defaultBranch: master
+  headSha: 94b40d6a59752ab3b0e831e8866a7df8864fc367
+  isTemplate: false
+  topics:
+    - python
+    - pycraft
+    - game
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 28
+scoreBreakdown:
+  stars: 5.1
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:18.054Z

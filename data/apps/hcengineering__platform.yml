@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
   - chat
-  - productivity
-  - crm-erp
+  - por-revisar
 stack:
   - svelte
   - typescript

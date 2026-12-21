@@ -1,0 +1,73 @@
+id: kayba-ai__agentic-context-engine
+name: agentic-context-engine
+owner: kayba-ai
+repo: kayba-ai/agentic-context-engine
+url: https://github.com/kayba-ai/agentic-context-engine
+homepage: https://www.kayba.ai
+description: 🧠 Make your agents learn from experience. Now available as a hosted solution at kayba.ai
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2623
+  forks: 313
+  openIssues: 8
+  pushedAt: 2026-09-24T08:13:44Z
+  createdAt: 2025-10-15T15:36:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - TypeScript
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.13.0
+    publishedAt: 2026-09-23T14:10:51Z
+  defaultBranch: main
+  headSha: 3a319831785ede6ba4a3a4002756233095c59e17
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-tools
+    - context-engineering
+    - llm
+    - python
+    - agent-memory
+    - agents
+    - ai
+    - memory
+    - agent-learning
+    - machine-learning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

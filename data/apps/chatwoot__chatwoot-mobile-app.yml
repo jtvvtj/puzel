@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - crm-erp
+  - por-revisar
 stack:
   - react-native
   - expo

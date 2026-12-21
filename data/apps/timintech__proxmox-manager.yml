@@ -8,7 +8,8 @@ description: Proxmox VM/CT Management Tool – A robust Bash TUI for managing Pr
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack: []
 license: MIT
 sources:

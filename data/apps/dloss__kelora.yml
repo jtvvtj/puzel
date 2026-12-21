@@ -1,0 +1,62 @@
+id: dloss__kelora
+name: kelora
+owner: dloss
+repo: dloss/kelora
+url: https://github.com/dloss/kelora
+homepage: https://kelora.dev
+description: CLI log processor that turns messy log streams into structured events you can filter, transform, and aggregate with embedded scripts — replacing grep-awk-jq pipelines with a single stateful tool.
+kind: app
+platforms:
+  - cli
+categories:
+  - seguridad
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 51
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-11-21T12:59:22Z
+  createdAt: 2024-07-27T18:09:41Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+    - Just
+    - Tape
+  latestRelease:
+    tag: v2.3.0
+    publishedAt: 2026-11-15T13:01:24Z
+  defaultBranch: main
+  headSha: fb8f0cef6ebe91af1d3aa28f546b0c73c42f4326
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 0.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

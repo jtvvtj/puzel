@@ -9,6 +9,7 @@ kind: template
 platforms:
   - web
 categories:
+  - herramientas-ia
   - ai
 stack:
   - supabase

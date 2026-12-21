@@ -1,0 +1,75 @@
+id: mochow13__keen-code
+name: keen-code
+owner: mochow13
+repo: mochow13/keen-code
+url: https://github.com/mochow13/keen-code
+homepage: https://mochow13.github.io/keen-code/
+description: A context-aware terminal-based coding agent written in Go. Supports multiple-providers, MCPs, Subagents, Agent Skills, controllable tool output retention, hashline edits, and more.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - ai
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 92
+  forks: 14
+  openIssues: 9
+  pushedAt: 2026-12-18T17:51:46Z
+  createdAt: 2026-02-16T00:49:00Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.77.0
+    publishedAt: 2026-12-18T18:01:37Z
+  defaultBranch: main
+  headSha: 3effdc2a2465f65b2a6baffd62b1c3963a341498
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agent
+    - ai-assistant
+    - ai-coding-agent
+    - ai-coding-tool
+    - coding-assistant
+    - ai-agents
+    - ai-coding
+    - ai-tools
+    - coding-agent
+    - terminal-based
+    - terminal-ui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

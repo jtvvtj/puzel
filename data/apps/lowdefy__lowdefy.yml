@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
+  - programacion
   - devtools
-  - ai
 stack:
   - nextjs
   - mongodb

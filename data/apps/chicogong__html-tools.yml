@@ -9,9 +9,9 @@ kind: app
 platforms:
   - web
 categories:
-  - productivity
+  - programacion
+  - por-revisar
   - devtools
-  - ai
 stack: []
 license: MIT
 sources:

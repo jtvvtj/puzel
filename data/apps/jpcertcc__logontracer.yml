@@ -1,0 +1,69 @@
+id: jpcertcc__logontracer
+name: LogonTracer
+owner: JPCERTCC
+repo: JPCERTCC/LogonTracer
+url: https://github.com/JPCERTCC/LogonTracer
+homepage: null
+description: Investigate malicious Windows logon by visualizing and analyzing Windows event log
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3317
+  forks: 490
+  openIssues: 21
+  pushedAt: 2026-08-02T02:31:38Z
+  createdAt: 2017-11-24T06:07:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-04-22T15:21:00Z
+  defaultBranch: master
+  headSha: 638c1a4e6095cbf530ada057e7403ff8636f601c
+  isTemplate: false
+  topics:
+    - security
+    - dfir
+    - javascript
+    - visualization
+    - active-directory
+    - event-log
+    - blueteam
+    - python-3
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 15.2
+  recency: 12
+  scorecard: 4.8
+  ci: 10
+  license: 3
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

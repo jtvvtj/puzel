@@ -1,0 +1,62 @@
+id: gnucash__gnucash
+name: gnucash
+owner: Gnucash
+repo: Gnucash/gnucash
+url: https://github.com/Gnucash/gnucash
+homepage: http://code.gnucash.org/website/
+description: GnuCash Double-Entry Accounting Program.
+kind: app
+platforms:
+  - web
+categories:
+  - finanzas-personales
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 4459
+  forks: 1019
+  openIssues: 0
+  pushedAt: 2026-12-20T19:06:52Z
+  createdAt: 2013-02-01T21:22:29Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - JavaScript
+    - Scheme
+    - Python
+    - CMake
+  latestRelease:
+    tag: "5.18"
+    publishedAt: 2026-12-20T17:45:56Z
+  defaultBranch: stable
+  headSha: 6301106e3ab787122df64b5b96a0207923d297b0
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 16.3
+  recency: 20
+  scorecard: 7.1
+  ci: 2
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:07.096Z

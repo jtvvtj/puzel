@@ -1,0 +1,65 @@
+id: pycontribs__mk
+name: mk
+owner: pycontribs
+repo: pycontribs/mk
+url: https://github.com/pycontribs/mk
+homepage: https://mk.readthedocs.io/
+description: mk ease contributing to any open source repository by exposing most common actions you can run. Inspired by make, tox and other cool tools!
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 143
+  forks: 11
+  openIssues: 7
+  pushedAt: 2026-12-20T14:24:00Z
+  createdAt: 2020-06-07T10:52:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-03-06T17:56:25Z
+  defaultBranch: main
+  headSha: db4de3f4ede5bbcd0cce4f2b3666027caad3786d
+  isTemplate: false
+  topics:
+    - tox
+    - git
+    - cli
+    - productivity
+    - pep-621
+    - mk
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 4.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 3.8
+  recency: 20
+  scorecard: 6.8
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

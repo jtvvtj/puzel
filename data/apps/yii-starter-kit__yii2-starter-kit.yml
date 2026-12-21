@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - blog-cms
+  - por-revisar
 stack:
   - docker
 license: NOASSERTION

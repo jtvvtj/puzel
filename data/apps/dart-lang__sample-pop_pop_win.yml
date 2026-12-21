@@ -1,0 +1,64 @@
+id: dart-lang__sample-pop_pop_win
+name: sample-pop_pop_win
+owner: dart-lang
+repo: dart-lang/sample-pop_pop_win
+url: https://github.com/dart-lang/sample-pop_pop_win
+homepage: https://dart-lang.github.io/sample-pop_pop_win/
+description: '"Pop, Pop, Win!" is an implementation of Minesweeper in Dart.'
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - juegos
+  - games
+stack:
+  - flutter
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 155
+  forks: 69
+  openIssues: 7
+  pushedAt: 2026-12-01T05:49:29Z
+  createdAt: 2012-10-08T00:24:56Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - HTML
+    - Nix
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: 2d24f87cb63b0e8a3a3eda3d001352c3353a0add
+  isTemplate: false
+  topics:
+    - dart
+    - game
+    - games-2d
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:59.251Z

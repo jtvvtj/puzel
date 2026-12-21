@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - design
+  - iot
+  - por-revisar
 stack:
   - typescript
   - docker

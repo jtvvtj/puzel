@@ -1,0 +1,69 @@
+id: anative-lab__evoagentx
+name: EvoAgentX
+owner: ANative-Lab
+repo: ANative-Lab/EvoAgentX
+url: https://github.com/ANative-Lab/EvoAgentX
+homepage: https://anative-lab.github.io/EvoAgentX/
+description: "🚀 EvoAgentX: Building a Self-Evolving Ecosystem of AI Agents"
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3470
+  forks: 338
+  openIssues: 20
+  pushedAt: 2026-10-31T01:50:36Z
+  createdAt: 2025-04-15T21:48:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v0.1.4
+    publishedAt: 2026-06-28T10:24:06Z
+  defaultBranch: main
+  headSha: e3df900662443e94dd92141be5633b040a69a70a
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - ai-agents
+    - llms
+    - multi-agent-systems
+    - natural-language-processing
+    - self-evolving
+    - memory
+    - rag
+    - tool
+    - tools
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 15.3
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

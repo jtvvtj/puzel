@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - blog-cms
+  - por-revisar
 stack: []
 license: GPL-2.0
 sources:

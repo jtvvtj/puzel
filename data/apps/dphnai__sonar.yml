@@ -1,0 +1,73 @@
+id: dphnai__sonar
+name: sonar
+owner: dphnAI
+repo: dphnAI/sonar
+url: https://github.com/dphnAI/sonar
+homepage: https://sonar.dphn.ai
+description: Large-scale LLM inference engine
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1921
+  forks: 213
+  openIssues: 33
+  pushedAt: 2026-12-04T07:58:24Z
+  createdAt: 2023-06-23T02:34:29Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Rust
+    - Cuda
+    - C
+    - Metal
+  latestRelease:
+    tag: v0.26.0
+    publishedAt: 2026-11-17T13:01:58Z
+  defaultBranch: main
+  headSha: ae6ff77175f2696e08bb9b5ea9da181d95fd467c
+  isTemplate: false
+  topics:
+    - api-rest
+    - inference-engine
+    - machine-learning
+    - cuda
+    - inferentia
+    - rocm
+    - intel
+    - lora
+    - speculative-decoding
+    - tpu
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

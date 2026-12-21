@@ -10,14 +10,14 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - education
+  - ciencia
 stack:
   - typescript
   - docker
 license: Apache-2.0
 sources:
   - awesome-selfhosted
+  - awesome-categorias
 metrics:
   stars: 47472
   forks: 18359

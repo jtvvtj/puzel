@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - iot
+  - por-revisar
 stack:
   - kotlin-android
   - docker

@@ -8,13 +8,16 @@ description: Code at the speed of thought – Zed is a high-performance, multipl
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - rust
   - docker
 license: NOASSERTION
 sources:
   - awesome-flutter
+  - curated
 metrics:
   stars: 94990
   forks: 11698

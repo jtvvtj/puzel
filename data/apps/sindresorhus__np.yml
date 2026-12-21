@@ -1,0 +1,66 @@
+id: sindresorhus__np
+name: np
+owner: sindresorhus
+repo: sindresorhus/np
+url: https://github.com/sindresorhus/np
+homepage: null
+description: A better `npm publish`
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7710
+  forks: 313
+  openIssues: 3
+  pushedAt: 2026-10-24T13:44:01Z
+  createdAt: 2015-08-16T09:06:06Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: v12.1.1
+    publishedAt: 2026-09-09T18:34:57Z
+  defaultBranch: main
+  headSha: 5ca53e9a04158b2fa544fb9523ecb7e6b2db7ddc
+  isTemplate: false
+  topics:
+    - npm
+    - npm-package
+    - publish
+    - javascript
+    - nodejs
+    - npm-publish
+    - yarn
+    - cli
+    - cli-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 18.2
+  recency: 16
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:34.054Z

@@ -10,7 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - media
+  - chat
 stack:
   - react
   - electron

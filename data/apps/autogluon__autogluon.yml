@@ -1,0 +1,82 @@
+id: autogluon__autogluon
+name: autogluon
+owner: autogluon
+repo: autogluon/autogluon
+url: https://github.com/autogluon/autogluon
+homepage: https://auto.gluon.ai/
+description: Fast and Accurate ML in 3 Lines of Code
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 10870
+  forks: 1236
+  openIssues: 371
+  pushedAt: 2026-12-17T19:07:06Z
+  createdAt: 2019-07-29T18:51:24Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - Batchfile
+  latestRelease:
+    tag: v1.6.4
+    publishedAt: 2026-12-16T12:30:45Z
+  defaultBranch: master
+  headSha: 2de1564fdd094bdbc2cd168f54608863aa0fe7c3
+  isTemplate: false
+  topics:
+    - automl
+    - machine-learning
+    - data-science
+    - deep-learning
+    - ensemble-learning
+    - computer-vision
+    - natural-language-processing
+    - structured-data
+    - object-detection
+    - gluon
+    - transfer-learning
+    - pytorch
+    - automated-machine-learning
+    - scikit-learn
+    - autogluon
+    - tabular-data
+    - hyperparameter-optimization
+    - time-series
+    - forecasting
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.773Z

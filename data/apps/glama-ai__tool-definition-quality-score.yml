@@ -1,0 +1,56 @@
+id: glama-ai__tool-definition-quality-score
+name: tool-definition-quality-score
+owner: glama-ai
+repo: glama-ai/tool-definition-quality-score
+url: https://github.com/glama-ai/tool-definition-quality-score
+homepage: https://tdqs.dev
+description: An open framework for scoring how well an MCP tool definition communicates to an AI agent – the Tool Definition Quality Score (TDQS).
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack: []
+license: CC-BY-4.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 56
+  forks: 4
+  openIssues: 4
+  pushedAt: 2026-12-18T20:37:25Z
+  createdAt: 2026-06-07T21:11:41Z
+  primaryLanguage: null
+  languages: []
+  latestRelease: null
+  defaultBranch: main
+  headSha: f26ae1edfa2f8bb0a5eb03351555dc8cc4ea7f2b
+  isTemplate: false
+  topics:
+    - mcp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 28
+scoreBreakdown:
+  stars: 0.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 0
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:38.819Z

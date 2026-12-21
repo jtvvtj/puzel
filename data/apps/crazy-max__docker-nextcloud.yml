@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - media
   - files
-  - email
 stack:
   - docker
 license: MIT

@@ -1,0 +1,84 @@
+id: platformio__platformio-core
+name: platformio-core
+owner: platformio
+repo: platformio/platformio-core
+url: https://github.com/platformio/platformio-core
+homepage: https://platformio.org
+description: "Your Gateway to Embedded Software Development Excellence :alien:"
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - programacion
+  - devtools
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 9714
+  forks: 929
+  openIssues: 272
+  pushedAt: 2026-12-18T13:06:55Z
+  createdAt: 2014-05-09T09:38:42Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go Template
+    - Smarty
+    - C++
+    - Makefile
+    - Processing
+  latestRelease:
+    tag: v6.2.0
+    publishedAt: 2026-09-05T20:23:59Z
+  defaultBranch: develop
+  headSha: 20f40cdd21613c91bd21bec2ff16b7c876460db1
+  isTemplate: false
+  topics:
+    - iot
+    - embedded
+    - arduino
+    - esp8266
+    - esp32
+    - avr
+    - arm
+    - platformio
+    - ide
+    - unit-testing
+    - microcontroller
+    - risc-v
+    - zephyr-rtos
+    - cmsis
+    - build-system
+    - firmware
+    - libraries
+    - package-manager
+    - debugging
+    - rtos
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

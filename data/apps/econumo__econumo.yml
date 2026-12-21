@@ -1,0 +1,79 @@
+id: econumo__econumo
+name: econumo
+owner: econumo
+repo: econumo/econumo
+url: https://github.com/econumo/econumo
+homepage: https://econumo.com
+description: Econumo - A personal and family budgeting app with multi-currency support, shared accounts, and flexible budgets
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - curated
+metrics:
+  stars: 128
+  forks: 10
+  openIssues: 6
+  pushedAt: 2026-11-13T22:00:43Z
+  createdAt: 2024-11-11T00:45:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Makefile
+    - Python
+  latestRelease:
+    tag: v1.7.3
+    publishedAt: 2026-11-01T20:30:24Z
+  defaultBranch: main
+  headSha: 0f1d339b4c71a0890f4fb87f51dbee0071566ed3
+  isTemplate: false
+  topics:
+    - budget
+    - budget-app
+    - expense-tracker
+    - money-tracker
+    - pfm
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 589
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 3.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

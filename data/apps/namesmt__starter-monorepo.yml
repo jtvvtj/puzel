@@ -9,8 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - chat
-  - ai
+  - por-revisar
 stack:
   - nuxt
   - vue

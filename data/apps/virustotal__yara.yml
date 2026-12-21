@@ -1,0 +1,62 @@
+id: virustotal__yara
+name: yara
+owner: VirusTotal
+repo: VirusTotal/yara
+url: https://github.com/VirusTotal/yara
+homepage: https://virustotal.github.io/yara/
+description: The pattern matching swiss knife
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 10121
+  forks: 1615
+  openIssues: 143
+  pushedAt: 2026-12-05T19:00:35Z
+  createdAt: 2012-12-06T15:33:08Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Yacc
+    - C++
+    - Lex
+    - M4
+    - Makefile
+  latestRelease:
+    tag: v4.6.0
+    publishedAt: 2026-10-27T12:10:10Z
+  defaultBranch: master
+  headSha: 4d25502506a3681f85ca7f281324878654512484
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

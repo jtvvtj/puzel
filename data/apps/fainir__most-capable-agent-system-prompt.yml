@@ -1,0 +1,68 @@
+id: fainir__most-capable-agent-system-prompt
+name: most-capable-agent-system-prompt
+owner: fainir
+repo: fainir/most-capable-agent-system-prompt
+url: https://github.com/fainir/most-capable-agent-system-prompt
+homepage: https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=about&utm_campaign=lead-follow-up-demo-en#sample-enquiry
+description: A copy-paste system prompt that has your coding agent (Claude Code, Codex, Cursor) build a self-improving agent system for any computer work. Try the lead follow-up demo at the website link.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 901
+  forks: 130
+  openIssues: 0
+  pushedAt: 2026-12-17T02:42:08Z
+  createdAt: 2026-03-28T15:40:10Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+  latestRelease:
+    tag: csv-practice-2026-12-15
+    publishedAt: 2026-12-15T04:40:36Z
+  defaultBranch: main
+  headSha: fc4857133e0288f6b4db640baef9d4fafa358af4
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agents
+    - autonomous-agents
+    - claude-code
+    - codex
+    - cursor
+    - llm
+    - prompt-engineering
+    - self-improving-ai
+    - system-prompt
+    - harness-engineering
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

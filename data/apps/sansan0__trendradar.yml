@@ -9,6 +9,9 @@ kind: template
 platforms:
   - web
 categories:
+  - ciencia
+  - apps-con-ia
+  - email
   - ai
 stack:
   - docker

@@ -1,0 +1,69 @@
+id: volatilityfoundation__volatility3
+name: volatility3
+owner: volatilityfoundation
+repo: volatilityfoundation/volatility3
+url: https://github.com/volatilityfoundation/volatility3
+homepage: https://volatilityfoundation.org/
+description: Volatility 3.0 development
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+  - seguridad
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+  - awesome-categorias
+metrics:
+  stars: 4702
+  forks: 782
+  openIssues: 58
+  pushedAt: 2026-12-18T11:36:27Z
+  createdAt: 2014-01-26T18:09:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.28.2
+    publishedAt: 2026-09-17T19:47:09Z
+  defaultBranch: develop
+  headSha: d65e75a24caed84751a27a2e18c6917b2ea7e09d
+  isTemplate: false
+  topics:
+    - digital-investigation
+    - forensics
+    - incident-response
+    - malware
+    - memory
+    - python
+    - ram
+    - volatility
+    - volatility-framework
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

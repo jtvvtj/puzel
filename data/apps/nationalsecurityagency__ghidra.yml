@@ -1,0 +1,66 @@
+id: nationalsecurityagency__ghidra
+name: ghidra
+owner: NationalSecurityAgency
+repo: NationalSecurityAgency/ghidra
+url: https://github.com/NationalSecurityAgency/ghidra
+homepage: null
+description: Ghidra is a software reverse engineering (SRE) framework
+kind: app
+platforms:
+  - android
+categories:
+  - ingenieria-inversa
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 103567
+  forks: 11893
+  openIssues: 1614
+  pushedAt: 2026-12-17T17:00:47Z
+  createdAt: 2019-03-01T03:27:48Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - C++
+    - HTML
+    - C
+    - Python
+    - Shell
+  latestRelease:
+    tag: Ghidra_12.2_build
+    publishedAt: 2026-10-22T08:31:12Z
+  defaultBranch: master
+  headSha: 795a611813042edadcb77ecf783d031cae70b24d
+  isTemplate: false
+  topics:
+    - software-analysis
+    - disassembler
+    - reverse-engineering
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - auth
+  - por-revisar
 stack: []
 license: NOASSERTION
 sources:

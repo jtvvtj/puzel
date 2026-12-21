@@ -1,0 +1,60 @@
+id: fox-it__dissect
+name: dissect
+owner: fox-it
+repo: fox-it/dissect
+url: https://github.com/fox-it/dissect
+homepage: https://docs.dissect.tools/en/latest/
+description: Dissect is a digital forensics & incident response framework and toolset that allows you to quickly access and analyse forensic artefacts from various disk and file formats, developed by Fox-IT (part of NCC Group).
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1201
+  forks: 91
+  openIssues: 9
+  pushedAt: 2026-11-01T12:49:11Z
+  createdAt: 2022-07-21T08:26:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: "3.22"
+    publishedAt: 2026-02-26T16:12:00Z
+  defaultBranch: main
+  headSha: 4beb282bca5fecb2675fd6c32ecf259e1e1b4146
+  isTemplate: false
+  topics:
+    - dfir
+    - dissect
+    - python
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 11.5
+  recency: 16
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

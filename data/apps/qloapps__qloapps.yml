@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - productivity
+  - por-revisar
 stack: []
 license: OSL-3.0
 sources:

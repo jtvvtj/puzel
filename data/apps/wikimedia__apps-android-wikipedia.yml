@@ -9,7 +9,7 @@ kind: app
 platforms:
   - android
 categories:
-  - blog-cms
+  - docs
 stack:
   - kotlin-android
 license: Apache-2.0

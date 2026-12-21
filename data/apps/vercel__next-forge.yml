@@ -8,7 +8,8 @@ description: Production-grade Turborepo template for Next.js apps.
 kind: boilerplate
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - nextjs
   - react

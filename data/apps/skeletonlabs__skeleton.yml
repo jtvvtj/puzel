@@ -8,7 +8,8 @@ description: Skeleton is an adaptive design system powered by Tailwind CSS.
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - mobile-ui
 stack:
   - nextjs
   - astro

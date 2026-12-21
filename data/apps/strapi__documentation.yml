@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - blog-cms
-  - docs
+  - por-revisar
 stack: []
 license: NOASSERTION
 sources:

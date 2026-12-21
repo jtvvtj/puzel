@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
+  - herramientas-ia
   - analytics
+  - files
   - ai
 stack:
   - rust

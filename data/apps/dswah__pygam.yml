@@ -1,0 +1,70 @@
+id: dswah__pygam
+name: pyGAM
+owner: dswah
+repo: dswah/pyGAM
+url: https://github.com/dswah/pyGAM
+homepage: https://pygam.readthedocs.io
+description: "[CONTRIBUTORS WELCOME] Generalized Additive Models in Python"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1028
+  forks: 308
+  openIssues: 129
+  pushedAt: 2026-04-21T15:12:58Z
+  createdAt: 2017-01-19T03:54:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.12.0
+    publishedAt: 2025-12-18T21:45:33Z
+  defaultBranch: main
+  headSha: b6a48ab5d1ef7df07ce2a34bbe572bca75e83e7d
+  isTemplate: false
+  topics:
+    - machine-learning
+    - data-science
+    - scientific-computing
+    - python
+    - interpretable-machine-learning
+    - gams
+    - explainable-ai
+    - explainable-ml
+    - interpretable-ai
+    - interpretable-ml
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 40
+scoreBreakdown:
+  stars: 10.9
+  recency: 7
+  scorecard: 6.9
+  ci: 0
+  license: 10
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

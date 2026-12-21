@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - ai
-  - iot
+  - electronica
+  - por-revisar
 stack:
   - go
   - typescript

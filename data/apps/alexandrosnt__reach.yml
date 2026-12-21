@@ -11,9 +11,8 @@ platforms:
   - android
   - desktop
 categories:
-  - dashboard
-  - analytics
-  - ai
+  - programacion
+  - por-revisar
 stack:
   - sveltekit
   - svelte

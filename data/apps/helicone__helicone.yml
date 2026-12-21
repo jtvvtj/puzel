@@ -1,0 +1,86 @@
+id: helicone__helicone
+name: helicone
+owner: Helicone
+repo: Helicone/helicone
+url: https://github.com/Helicone/helicone
+homepage: https://www.helicone.ai
+description: 🧊 Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23 🍓
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - analytics
+  - ai
+stack:
+  - supabase
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 6320
+  forks: 723
+  openIssues: 66
+  pushedAt: 2026-12-20T22:20:27Z
+  createdAt: 2023-01-31T22:34:44Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - Python
+    - PLpgSQL
+    - Shell
+    - HCL
+  latestRelease:
+    tag: v2025.08.21-1
+    publishedAt: 2025-08-21T18:47:38Z
+  defaultBranch: main
+  headSha: e50da43d7689a41fb3f51998591656d2b9fd3577
+  isTemplate: false
+  topics:
+    - large-language-models
+    - prompt-engineering
+    - agent-monitoring
+    - analytics
+    - evaluation
+    - gpt
+    - langchain
+    - llama-index
+    - llm
+    - llm-cost
+    - llm-evaluation
+    - llm-observability
+    - llmops
+    - monitoring
+    - open-source
+    - openai
+    - playground
+    - prompt-management
+    - ycombinator
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

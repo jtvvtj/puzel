@@ -1,0 +1,73 @@
+id: capitalone__datacompy
+name: datacompy
+owner: capitalone
+repo: capitalone/datacompy
+url: https://github.com/capitalone/datacompy
+homepage: https://capitalone.github.io/datacompy/
+description: Pandas, Polars, Spark, and Snowpark DataFrame comparison for humans and more!
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 675
+  forks: 191
+  openIssues: 5
+  pushedAt: 2026-12-14T00:21:17Z
+  createdAt: 2018-03-23T13:16:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - Makefile
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-12-03T16:18:20Z
+  defaultBranch: main
+  headSha: 92ea5de8e84f6dac4d99c509ed8c22ec622bb77e
+  isTemplate: false
+  topics:
+    - python
+    - pandas
+    - spark
+    - data
+    - data-science
+    - compare
+    - dataframes
+    - numpy
+    - pyspark
+    - fugue
+    - dask
+    - polars
+    - snowflake
+    - snowpark
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 6.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

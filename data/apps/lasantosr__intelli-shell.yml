@@ -1,0 +1,75 @@
+id: lasantosr__intelli-shell
+name: intelli-shell
+owner: lasantosr
+repo: lasantosr/intelli-shell
+url: https://github.com/lasantosr/intelli-shell
+homepage: https://lasantosr.github.io/intelli-shell/
+description: Like IntelliSense, but for shells
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1321
+  forks: 23
+  openIssues: 5
+  pushedAt: 2026-12-11T16:38:08Z
+  createdAt: 2023-01-20T15:28:32Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - PowerShell
+    - Nushell
+    - Tape
+    - Dockerfile
+  latestRelease:
+    tag: v4.0.0
+    publishedAt: 2026-12-11T17:19:07Z
+  defaultBranch: main
+  headSha: d7ed15373ba9c00ec41c46ec2529cdf8adcfe8d3
+  isTemplate: false
+  topics:
+    - autocomplete
+    - bash
+    - rust
+    - fish
+    - zsh
+    - cli
+    - bookmark
+    - command-line
+    - terminal
+    - tool
+    - productivity
+    - rust-lang
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

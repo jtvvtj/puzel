@@ -1,0 +1,75 @@
+id: phaserjs__phaser
+name: phaser
+owner: phaserjs
+repo: phaserjs/phaser
+url: https://github.com/phaserjs/phaser
+homepage: https://phaser.io
+description: Phaser is a fun, free and fast game framework for making HTML5 games for desktop and mobile web browsers.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack:
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 41108
+  forks: 7237
+  openIssues: 3
+  pushedAt: 2026-12-10T16:40:27Z
+  createdAt: 2013-04-12T12:27:51Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - GLSL
+    - TypeScript
+    - HTML
+  latestRelease:
+    tag: v4.3.0
+    publishedAt: 2026-12-10T16:03:13Z
+  defaultBranch: master
+  headSha: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+  isTemplate: false
+  topics:
+    - phaser
+    - phaserjs
+    - javascript
+    - html5-game-development
+    - webgl
+    - game-frameworks
+    - game-development
+    - gamedev
+    - canvas
+    - phaser-development
+    - facebook-instant-games
+    - discord-activities
+    - youtube-playables
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 6
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

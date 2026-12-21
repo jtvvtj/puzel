@@ -10,11 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - docs
-  - chat
+  - aprendizaje-automatico
   - ai
-  - files
-  - email
 stack:
   - vue
   - symfony

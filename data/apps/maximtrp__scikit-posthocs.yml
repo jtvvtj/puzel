@@ -1,0 +1,68 @@
+id: maximtrp__scikit-posthocs
+name: scikit-posthocs
+owner: maximtrp
+repo: maximtrp/scikit-posthocs
+url: https://github.com/maximtrp/scikit-posthocs
+homepage: https://scikit-posthocs.rtfd.io
+description: Multiple Pairwise Comparisons (Post Hoc) Tests in Python
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 389
+  forks: 57
+  openIssues: 0
+  pushedAt: 2026-12-20T18:47:45Z
+  createdAt: 2017-06-22T19:41:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Ruby
+    - R
+    - TeX
+  latestRelease:
+    tag: v0.20.0
+    publishedAt: 2026-12-20T12:50:04Z
+  defaultBranch: master
+  headSha: fad18c8ed0cd0e44c16a33b4fec5c2f2f32c3bbb
+  isTemplate: false
+  topics:
+    - posthoc-comparisons
+    - posthoc-tests
+    - python
+    - scikit
+    - statistical-analysis
+    - statistics
+    - stats
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 7.4
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

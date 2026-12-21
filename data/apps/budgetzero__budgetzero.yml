@@ -1,0 +1,77 @@
+id: budgetzero__budgetzero
+name: budgetzero
+owner: budgetzero
+repo: budgetzero/budgetzero
+url: https://github.com/budgetzero/budgetzero
+homepage: https://app.budgetzero.io
+description: Open-source, self-hosted, zero-based budgeting.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - vue
+  - electron
+  - firebase
+  - docker
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 657
+  forks: 50
+  openIssues: 37
+  pushedAt: 2026-12-18T13:39:01Z
+  createdAt: 2021-01-04T16:52:36Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - JavaScript
+    - SCSS
+    - HTML
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.1.21
+    publishedAt: 2021-06-06T18:07:49Z
+  defaultBranch: master
+  headSha: 3b901f4c2771c96dccbdfca8661d3360ba93a161
+  isTemplate: false
+  topics:
+    - budgeting
+    - cloud-sync
+    - transactions
+    - offline
+    - ynab
+    - envelope-budget
+    - envelope-budgeting
+    - open-source
+    - free
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 9.3
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:07.096Z

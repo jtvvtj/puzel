@@ -1,0 +1,65 @@
+id: raineorshine__npm-check-updates
+name: npm-check-updates
+owner: raineorshine
+repo: raineorshine/npm-check-updates
+url: https://github.com/raineorshine/npm-check-updates
+homepage: null
+description: Find newer versions of package dependencies than what your package.json allows
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - vite
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 10335
+  forks: 390
+  openIssues: 31
+  pushedAt: 2026-12-19T19:26:49Z
+  createdAt: 2013-09-07T01:36:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v23.1.1
+    publishedAt: 2026-10-10T22:01:14Z
+  defaultBranch: main
+  headSha: a6038ed5d031db1f9020b82967d8332955b9ffae
+  isTemplate: false
+  topics:
+    - npm
+    - npm-check-updates
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 7.2
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 10.8
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:34.054Z

@@ -1,0 +1,87 @@
+id: the-vibe-company__quivr
+name: quivr
+owner: The-Vibe-Company
+repo: The-Vibe-Company/quivr
+url: https://github.com/The-Vibe-Company/quivr
+homepage: https://www.thevibecompany.co/en/portfolio/quivr
+description: An open-source engine that turns continuous content streams into search and monitoring. Durable ingestion, hybrid search, alerts, and plugins for formats, models and business rules.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - react
+  - go
+  - postgres
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 39711
+  forks: 3723
+  openIssues: 13
+  pushedAt: 2026-12-14T08:18:53Z
+  createdAt: 2023-05-12T23:53:30Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - TypeScript
+    - JavaScript
+    - MDX
+    - CSS
+  latestRelease:
+    tag: v2.29.1
+    publishedAt: 2026-12-10T13:15:22Z
+  defaultBranch: main
+  headSha: f3db6062445656c6353f635a9c1cdcd620dc6693
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - api
+    - chatbot
+    - chatgpt
+    - database
+    - docker
+    - frontend
+    - openai
+    - postgresql
+    - privacy
+    - security
+    - typescript
+    - html
+    - javascript
+    - react
+    - rag
+    - vector
+    - groq
+    - framework
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.999Z

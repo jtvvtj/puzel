@@ -11,7 +11,9 @@ platforms:
   - server
   - cli
 categories:
-  - productivity
+  - programacion
+  - herramientas-ia
+  - devtools
   - ai
 stack:
   - rust

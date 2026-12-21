@@ -1,0 +1,71 @@
+id: sharkdp__bat
+name: bat
+owner: sharkdp
+repo: sharkdp/bat
+url: https://github.com/sharkdp/bat
+homepage: null
+description: A cat(1) clone with wings.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 61907
+  forks: 2032
+  openIssues: 330
+  pushedAt: 2026-12-19T20:45:43Z
+  createdAt: 2018-04-21T10:52:23Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - Nix
+    - Batchfile
+  latestRelease:
+    tag: v0.27.0
+    publishedAt: 2026-11-28T07:21:06Z
+  defaultBranch: master
+  headSha: 486090bdb6aa222eef5fe41dc5d7b10315ba0ba2
+  isTemplate: false
+  topics:
+    - command-line
+    - tool
+    - syntax-highlighting
+    - git
+    - terminal
+    - cli
+    - rust
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.4
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

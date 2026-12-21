@@ -1,0 +1,91 @@
+id: multitheftauto__mtasa-blue
+name: mtasa-blue
+owner: multitheftauto
+repo: multitheftauto/mtasa-blue
+url: https://github.com/multitheftauto/mtasa-blue
+homepage: https://multitheftauto.com
+description: "Multi Theft Auto is a game engine that turns Grand Theft Auto: San Andreas into networked multiplayer."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - email
+  - games
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1896
+  forks: 602
+  openIssues: 829
+  pushedAt: 2026-11-12T07:32:51Z
+  createdAt: 2015-03-20T23:05:59Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - NSIS
+    - C
+    - Lua
+    - Python
+    - HTML
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2023-06-16T20:33:45Z
+  defaultBranch: master
+  headSha: 11789773e438b1e3ba890699b5ac0d517906e5e4
+  isTemplate: false
+  topics:
+    - multiplayer
+    - multi-theft-auto
+    - scripting
+    - lua
+    - reverse-engineering
+    - game-mod
+    - grand-theft-auto
+    - gtasa
+    - game-engine
+    - modding
+    - mtasa
+    - mta-san-andreas
+    - mta
+    - gta-sa
+    - mp-mod
+    - game
+    - gaming
+    - cpp
+    - multiplayer-game
+    - grandtheftauto
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 6
+    total: 9
+    deps: 152
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 13.2
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

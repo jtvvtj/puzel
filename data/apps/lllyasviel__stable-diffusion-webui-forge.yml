@@ -1,0 +1,63 @@
+id: lllyasviel__stable-diffusion-webui-forge
+name: stable-diffusion-webui-forge
+owner: lllyasviel
+repo: lllyasviel/stable-diffusion-webui-forge
+url: https://github.com/lllyasviel/stable-diffusion-webui-forge
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 13223
+  forks: 1698
+  openIssues: 1131
+  pushedAt: 2025-07-31T01:33:17Z
+  createdAt: 2024-01-14T11:39:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Cuda
+    - C++
+    - CSS
+    - HTML
+  latestRelease:
+    tag: latest
+    publishedAt: 2024-02-05T03:21:31Z
+  defaultBranch: main
+  headSha: dfdcbab685e57677014f05a3309b48cc87383167
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 20.2
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:32.580Z

@@ -1,0 +1,75 @@
+id: zephyrproject-rtos__zephyr
+name: zephyr
+owner: zephyrproject-rtos
+repo: zephyrproject-rtos/zephyr
+url: https://github.com/zephyrproject-rtos/zephyr
+homepage: https://docs.zephyrproject.org
+description: Primary Git Repository for the Zephyr Project. Zephyr is a new generation, scalable, optimized, secure RTOS for multiple hardware architectures.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - iot
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 17398
+  forks: 10781
+  openIssues: 2218
+  pushedAt: 2026-12-21T00:29:07Z
+  createdAt: 2016-05-26T17:54:19Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - CMake
+    - Linker Script
+    - Shell
+    - Assembly
+  latestRelease:
+    tag: v4.5.1
+    publishedAt: 2026-12-17T18:16:29Z
+  defaultBranch: main
+  headSha: 0b2eef3fa26e079cbc33f09088ba6bdafaa8abfd
+  isTemplate: false
+  topics:
+    - rtos
+    - iot
+    - embedded
+    - real-time
+    - mcu
+    - microcontroller
+    - zephyr
+    - zephyr-rtos
+    - zephyros
+    - bluetooth
+    - bluetooth-le
+    - embedded-c
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.8
+  scorecardDate: 2026-12-19T17:39:46Z
+  scorecardVulns: 6
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 21.2
+  recency: 20
+  scorecard: 11.7
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -4
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

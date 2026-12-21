@@ -12,9 +12,7 @@ platforms:
   - android
   - desktop
 categories:
-  - chat
-  - finance
-  - forms
+  - por-revisar
 stack:
   - react-native
   - expo

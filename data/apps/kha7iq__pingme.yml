@@ -1,0 +1,83 @@
+id: kha7iq__pingme
+name: pingme
+owner: kha7iq
+repo: kha7iq/pingme
+url: https://github.com/kha7iq/pingme
+homepage: https://pingme.lmno.pk
+description: PingMe - A unified CLI and web service for sending notifications across multiple messaging platforms
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - email
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 874
+  forks: 47
+  openIssues: 3
+  pushedAt: 2026-12-15T08:14:33Z
+  createdAt: 2021-04-13T13:49:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.2.7
+    publishedAt: 2025-11-20T07:22:00Z
+  defaultBranch: master
+  headSha: 3f9d7afcc6b3b4173bbc3f807d16a018686e4eb6
+  isTemplate: false
+  topics:
+    - pingme
+    - slack
+    - telegram
+    - email
+    - rocketchat
+    - microsoft-teams
+    - discord
+    - cli
+    - alert
+    - messaging
+    - pushover
+    - mattermost
+    - twillio
+    - mastodon
+    - pushbullet
+    - line
+    - wechat
+    - gotify
+    - golang
+    - webhook
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.8
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 10.4
+  recency: 20
+  scorecard: 4.2
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:35.020Z

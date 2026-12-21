@@ -1,0 +1,71 @@
+id: ozeranskii__httptap
+name: httptap
+owner: ozeranskii
+repo: ozeranskii/httptap
+url: https://github.com/ozeranskii/httptap
+homepage: https://docs.httptap.dev/
+description: Rich-powered CLI that breaks each HTTP request into DNS, connect, TLS, wait, and transfer phases with waterfall timelines, compact summaries, or metrics-only output.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - analytics
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 854
+  forks: 42
+  openIssues: 1
+  pushedAt: 2026-12-14T08:43:43Z
+  createdAt: 2025-10-22T22:05:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-12-07T09:47:28Z
+  defaultBranch: main
+  headSha: cb4bce03a3123ff413f018a7889431ef9f5ad49e
+  isTemplate: false
+  topics:
+    - cli
+    - diagnostics
+    - http
+    - http2
+    - monitoring
+    - networking
+    - performance
+    - profiling
+    - rich
+    - tls
+    - visualization
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

@@ -1,0 +1,77 @@
+id: latitude-dev__latitude-llm
+name: latitude-llm
+owner: latitude-dev
+repo: latitude-dev/latitude-llm
+url: https://github.com/latitude-dev/latitude-llm
+homepage: https://latitude.so
+description: Open-source observability for AI agents. Find where your agents fail, dispatch your coding agent to fix it, and verify the fix against real traces.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 4777
+  forks: 406
+  openIssues: 4
+  pushedAt: 2026-12-18T00:03:11Z
+  createdAt: 2024-06-28T11:16:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Rust
+    - Shell
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: cli-7.18.0
+    publishedAt: 2026-10-27T12:48:29Z
+  defaultBranch: development
+  headSha: aefab7c39e4f3ed55d9715daea9adb8d3ed37e6f
+  isTemplate: false
+  topics:
+    - llm-observability
+    - agent-monitoring
+    - agent-observability
+    - ai-error-monitor
+    - ai-monitoring
+    - ai-observability
+    - llm-error-tracing
+    - llm-tools
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

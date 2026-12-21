@@ -1,0 +1,81 @@
+id: trpc-group__trpc-agent-go
+name: trpc-agent-go
+owner: trpc-group
+repo: trpc-group/trpc-agent-go
+url: https://github.com/trpc-group/trpc-agent-go
+homepage: https://trpc-group.github.io/trpc-agent-go/
+description: A Go framework for building production agent systems with graph workflows, tools, memory, A2A, AG-UI, MCP, evaluation, and observability.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1974
+  forks: 352
+  openIssues: 110
+  pushedAt: 2026-12-20T06:21:49Z
+  createdAt: 2025-05-14T13:51:35Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.13.0
+    publishedAt: 2026-12-04T03:10:07Z
+  defaultBranch: main
+  headSha: 44ca07aa1aa4f355b9f7fc20eac9149d37c84cc3
+  isTemplate: false
+  topics:
+    - a2a
+    - agent
+    - ai
+    - llm
+    - mcp
+    - a2a-protocol
+    - ag-ui
+    - agent-framework
+    - ai-agents
+    - evaluation
+    - go
+    - golang
+    - graph-workflows
+    - model-context-protocol
+    - multi-agent
+    - observability
+    - opentelemetry
+    - rag
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

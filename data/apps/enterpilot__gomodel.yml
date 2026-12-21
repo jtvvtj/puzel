@@ -10,9 +10,10 @@ platforms:
   - web
   - server
 categories:
-  - analytics
+  - programacion
+  - herramientas-ia
+  - por-revisar
   - ai
-  - media
 stack:
   - svelte
   - go

@@ -1,0 +1,84 @@
+id: firecrawl__firecrawl
+name: firecrawl
+owner: firecrawl
+repo: firecrawl/firecrawl
+url: https://github.com/firecrawl/firecrawl
+homepage: https://firecrawl.dev
+description: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 222351
+  forks: 11699
+  openIssues: 193
+  pushedAt: 2026-12-20T21:05:26Z
+  createdAt: 2024-04-15T21:02:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Rust
+    - Java
+    - PHP
+    - Go
+  latestRelease:
+    tag: v2.11.0
+    publishedAt: 2026-06-19T15:09:30Z
+  defaultBranch: main
+  headSha: 9d4422dcd4fd8894a565bffa9d9dfecc3dff73c0
+  isTemplate: false
+  topics:
+    - ai
+    - crawler
+    - markdown
+    - scraper
+    - html-to-markdown
+    - llm
+    - scraping
+    - web-crawler
+    - ai-scraping
+    - webscraping
+    - web-scraping
+    - web-data
+    - web-data-extraction
+    - ai-agents
+    - data-extraction
+    - ai-crawler
+    - ai-search
+    - web-scraper
+    - web-search
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

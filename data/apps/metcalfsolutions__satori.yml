@@ -1,0 +1,82 @@
+id: metcalfsolutions__satori
+name: Satori
+owner: MetcalfSolutions
+repo: MetcalfSolutions/Satori
+url: https://github.com/MetcalfSolutions/Satori
+homepage: https://metcalf.solutions/satori/
+description: "Free, open-source AI wisdom skill for Claude Code, Cursor, Gemini CLI, Codex and web chat. 18 traditions, local SQLite memory, 350-case benchmark, Apache 2.0. Install: npx skills add metcalfsolutions/satori. Built to be outgrown."
+kind: app
+platforms:
+  - cli
+categories:
+  - health
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 133
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-12-19T09:42:05Z
+  createdAt: 2026-03-28T10:37:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v6.8.0
+    publishedAt: 2026-12-11T12:41:01Z
+  defaultBranch: main
+  headSha: 3f4d784c0589dad32660e618cd585d869fc3e91b
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude
+    - llm
+    - mental-health
+    - self-reflection
+    - skill
+    - buddhism
+    - claude-skills
+    - coaching
+    - inner-work
+    - stoicism
+    - wisdom
+    - claude-code
+    - ifs-therapy
+    - claude-code-skills
+    - agent-skills
+    - antigravity
+    - cbt
+    - codex
+    - opencode
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

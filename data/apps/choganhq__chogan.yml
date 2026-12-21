@@ -8,7 +8,9 @@ description: "Fifty short, finishable games in one free, offline, open-source ap
 kind: app
 platforms:
   - android
-categories: []
+categories:
+  - juegos
+  - games
 stack:
   - kotlin-android
 license: MIT

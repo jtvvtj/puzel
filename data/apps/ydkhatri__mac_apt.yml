@@ -1,0 +1,64 @@
+id: ydkhatri__mac_apt
+name: mac_apt
+owner: ydkhatri
+repo: ydkhatri/mac_apt
+url: https://github.com/ydkhatri/mac_apt
+homepage: https://swiftforensics.com
+description: macOS (& ios) Artifact Parsing Tool
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1114
+  forks: 128
+  openIssues: 9
+  pushedAt: 2026-11-09T10:37:49Z
+  createdAt: 2017-08-24T15:37:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Kaitai Struct
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v.1.39.0
+    publishedAt: 2026-11-06T12:38:21Z
+  defaultBranch: master
+  headSha: 0056bfa4e1d09c0ec6c944b793a862c466376c5e
+  isTemplate: false
+  topics:
+    - dfir
+    - forensics
+    - macos
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.2
+  recency: 16
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:27.903Z

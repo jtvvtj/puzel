@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - productivity
   - finance
 stack:
   - symfony
@@ -20,6 +18,7 @@ license: AGPL-3.0
 sources:
   - awesome-selfhosted
   - github-search
+  - curated
 metrics:
   stars: 5161
   forks: 887

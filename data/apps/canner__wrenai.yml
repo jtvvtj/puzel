@@ -1,0 +1,86 @@
+id: canner__wrenai
+name: WrenAI
+owner: Canner
+repo: Canner/WrenAI
+url: https://github.com/Canner/WrenAI
+homepage: https://www.getwren.ai/en/open-core
+description: GenBI (Generative BI) for AI agents, an open-source, governed text-to-SQL through an open context layer that turns natural-language questions into trusted dashboards, charts, and SQL across 20+ data sources, such as BigQuery, Snowflake, PostgreSQL, ClickHouse, Amazon Redshift, Databricks and more.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - dashboard
+  - ai
+stack:
+  - postgres
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 18592
+  forks: 2158
+  openIssues: 142
+  pushedAt: 2026-12-18T11:24:21Z
+  createdAt: 2024-03-13T06:18:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - HTML
+    - JavaScript
+    - Shell
+    - TypeScript
+  latestRelease:
+    tag: wren-v0.19.0
+    publishedAt: 2026-12-18T04:01:18Z
+  defaultBranch: main
+  headSha: 8062c1b620a134739e36ea20fc8df9d5ae218be0
+  isTemplate: false
+  topics:
+    - bigquery
+    - duckdb
+    - llm
+    - postgresql
+    - rag
+    - text-to-sql
+    - sql
+    - text2sql
+    - charts
+    - context-engineering
+    - genbi
+    - ai-agents
+    - business-intelligence
+    - clickhouse
+    - dashboard
+    - databricks
+    - generative-ai
+    - mcp
+    - semantic-layer
+    - snowflake
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

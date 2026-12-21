@@ -1,0 +1,88 @@
+id: splashxmoon__friday-code
+name: friday-code
+owner: splashxmoon
+repo: splashxmoon/friday-code
+url: https://github.com/splashxmoon/friday-code
+homepage: https://www.tryfridaywork.com
+description: Run a swarm of AI agents with your claude, codex, etc including local models to help you build and ship faster.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - programacion
+  - devtools
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 172
+  forks: 34
+  openIssues: 7
+  pushedAt: 2026-12-20T07:13:45Z
+  createdAt: 2026-10-26T04:31:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Go
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.4.20
+    publishedAt: 2026-12-20T07:25:26Z
+  defaultBranch: main
+  headSha: 6ead4aebcf9a8eea2f25d33b4d1d8586f2318660
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - codex
+    - coding-agents
+    - cursor
+    - developer-tools
+    - agent-orchestration
+    - agentic-coding
+    - ai-coding
+    - multi-agent
+    - mcp
+    - desktop-app
+    - opencode
+    - parallel-agents
+    - vibe-coding
+    - worktrees
+    - grok-bot
+    - orchestration
+    - runtime
+    - swarm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

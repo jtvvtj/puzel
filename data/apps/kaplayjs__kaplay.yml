@@ -1,0 +1,71 @@
+id: kaplayjs__kaplay
+name: kaplay
+owner: kaplayjs
+repo: kaplayjs/kaplay
+url: https://github.com/kaplayjs/kaplay
+homepage: https://kaplayjs.com
+description: 🦖 A JavaScript/TypeScript Game Library that feels like a game.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack:
+  - express
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 1860
+  forks: 143
+  openIssues: 58
+  pushedAt: 2026-12-20T15:32:41Z
+  createdAt: 2024-05-21T15:14:33Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - EJS
+    - Shell
+  latestRelease:
+    tag: 4000.0.0-alpha.28
+    publishedAt: 2026-12-08T20:32:39Z
+  defaultBranch: master
+  headSha: a46f6bd5fba2a53aa28178e1643dfc53c9a0e2da
+  isTemplate: false
+  topics:
+    - javascript
+    - game-dev
+    - game-library
+    - kaboom-js
+    - kaboomjs
+    - game-development
+    - game-engine
+    - typescript
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

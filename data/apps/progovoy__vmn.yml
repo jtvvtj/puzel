@@ -1,0 +1,80 @@
+id: progovoy__vmn
+name: vmn
+owner: progovoy
+repo: progovoy/vmn
+url: https://github.com/progovoy/vmn
+homepage: null
+description: git checkout for releases that span many repos. Version tags that restore your whole product. No server, no database, any language.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 70
+  forks: 13
+  openIssues: 33
+  pushedAt: 2026-11-18T00:55:47Z
+  createdAt: 2019-03-27T12:38:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Shell
+    - Makefile
+    - PLpgSQL
+  latestRelease:
+    tag: vmn_0.9.5
+    publishedAt: 2026-08-01T21:52:19Z
+  defaultBranch: master
+  headSha: b91074fa100e90962a950c8f13c8e575bcc5b67b
+  isTemplate: false
+  topics:
+    - ai-agents
+    - changelog
+    - ci-cd
+    - claude-code
+    - cli
+    - conventional-commits
+    - devops
+    - git-tags
+    - git-worktree
+    - monorepo
+    - multi-repo
+    - python
+    - release-automation
+    - semver
+    - versioning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 1.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:34.054Z

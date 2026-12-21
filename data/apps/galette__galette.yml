@@ -1,0 +1,77 @@
+id: galette__galette
+name: galette
+owner: galette
+repo: galette/galette
+url: https://github.com/galette/galette
+homepage: https://galette.eu
+description: Free your association management! Open source association management software
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+  - finance
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 87
+  forks: 34
+  openIssues: 0
+  pushedAt: 2026-11-13T23:24:05Z
+  createdAt: 2013-01-14T22:48:07Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Twig
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: 1.3.3
+    publishedAt: 2026-11-11T08:21:46Z
+  defaultBranch: develop
+  headSha: e6ac19785224ccb7e26a9fe945992e8b91345826
+  isTemplate: false
+  topics:
+    - assocation
+    - gestion-adherents
+    - members-management
+    - non-profit-organizations
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 7
+    total: 28
+    deps: 886
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 2
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -7
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

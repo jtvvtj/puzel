@@ -1,0 +1,66 @@
+id: sindresorhus__fkill-cli
+name: fkill-cli
+owner: sindresorhus
+repo: sindresorhus/fkill-cli
+url: https://github.com/sindresorhus/fkill-cli
+homepage: null
+description: Fabulously kill processes. Cross-platform.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7012
+  forks: 221
+  openIssues: 5
+  pushedAt: 2025-11-09T09:58:29Z
+  createdAt: 2015-06-20T21:57:57Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: v9.0.0
+    publishedAt: 2025-11-09T09:58:46Z
+  defaultBranch: main
+  headSha: 2afe64c9110612ef377d0aa8fdcf8c0ba8d940a1
+  isTemplate: false
+  topics:
+    - nodejs
+    - cli-app
+    - cli
+    - kill
+    - unicorns
+    - javascript
+    - cross-platform
+    - fabulous
+    - process
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 40
+scoreBreakdown:
+  stars: 17.9
+  recency: 3
+  scorecard: 4.5
+  ci: 0
+  license: 10
+  forks: 2.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

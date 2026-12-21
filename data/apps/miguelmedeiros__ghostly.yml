@@ -12,7 +12,6 @@ platforms:
   - cli
 categories:
   - chat
-  - finance
 stack:
   - react
   - tauri

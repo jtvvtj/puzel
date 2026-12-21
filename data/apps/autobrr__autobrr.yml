@@ -9,7 +9,9 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - chat
+  - media
 stack:
   - go
   - typescript

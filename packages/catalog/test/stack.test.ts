@@ -75,9 +75,10 @@ describe('detectPlatforms', () => {
 })
 
 describe('detectCategories', () => {
-  it('detecta varias categorías por texto/topics', () => {
-    const c = detectCategories({ name: 'acme-saas-starter', description: 'SaaS starter with Stripe billing and an admin dashboard', topics: ['nextjs'] })
+  it('detecta varias categorías por los temas, no por la descripción', () => {
+    const c = detectCategories({ name: 'acme-saas-starter', description: 'SaaS starter with Stripe billing and an admin dashboard', topics: ['nextjs', 'saas-boilerplate', 'admin-dashboard'] })
     expect(c).toEqual(expect.arrayContaining(['saas', 'dashboard']))
+    expect(detectCategories({ name: 'my-blog', description: 'A blog with image gallery and logs', topics: ['nextjs'] })).toEqual([])
   })
 })
 

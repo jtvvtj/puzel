@@ -1,0 +1,75 @@
+id: angelnicolasc__graymatter
+name: graymatter
+owner: angelnicolasc
+repo: angelnicolasc/graymatter
+url: https://github.com/angelnicolasc/graymatter
+homepage: https://graymatter.nickcerutti.workers.dev
+description: 30 sec to give your AI agents persistent memory. Reduce 90% token consumption while also maintaining quality.
+kind: app
+platforms:
+  - web
+  - server
+  - cli
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 491
+  forks: 43
+  openIssues: 7
+  pushedAt: 2026-10-09T19:07:15Z
+  createdAt: 2026-04-08T20:04:36Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+  latestRelease:
+    tag: v0.20.1
+    publishedAt: 2026-10-09T18:41:32Z
+  defaultBranch: main
+  headSha: 55b7ed80954bc893d86edeb7fea9813f8288f6da
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-tools
+    - claude-code
+    - persistent-memory
+    - agent-memory
+    - go
+    - cli
+    - self-hosted
+    - offline-first
+    - context-management
+    - mcp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 8.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:59:46.440Z

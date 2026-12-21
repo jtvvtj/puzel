@@ -9,9 +9,9 @@ kind: app
 platforms:
   - cli
 categories:
-  - dashboard
+  - programacion
   - devtools
-  - ai
+  - files
 stack:
   - rust
 license: MIT

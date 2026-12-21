@@ -1,0 +1,68 @@
+id: ionicabizau__git-stats
+name: git-stats
+owner: IonicaBizau
+repo: IonicaBizau/git-stats
+url: https://github.com/IonicaBizau/git-stats
+homepage: null
+description: 🍀 Local git statistics with GitHub-like calendars.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - ciencia
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6597
+  forks: 187
+  openIssues: 0
+  pushedAt: 2026-12-08T06:16:49Z
+  createdAt: 2015-02-09T14:06:20Z
+  primaryLanguage: HTML
+  languages:
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 4.0.0
+    publishedAt: 2026-12-08T06:16:46Z
+  defaultBranch: master
+  headSha: bcf4942844390e7d5eaa5a81b4762c2729357452
+  isTemplate: false
+  topics:
+    - contributions-calendar
+    - gitstats
+    - calendar
+    - statistics
+    - cli
+    - git
+    - nodejs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.9
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 4.4
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

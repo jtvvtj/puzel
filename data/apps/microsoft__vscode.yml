@@ -8,7 +8,8 @@ description: Visual Studio Code
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - programacion
 stack:
   - electron
   - typescript
@@ -16,6 +17,7 @@ license: MIT
 sources:
   - awesome-electron
   - github-search
+  - curated
 metrics:
   stars: 195349
   forks: 43829

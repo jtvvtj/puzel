@@ -1,0 +1,79 @@
+id: cleanlab__cleanlab
+name: cleanlab
+owner: cleanlab
+repo: cleanlab/cleanlab
+url: https://github.com/cleanlab/cleanlab
+homepage: https://cleanlab.ai
+description: Cleanlab's open-source library is the standard data-centric AI package for data quality and machine learning with messy, real-world data and labels.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 11795
+  forks: 952
+  openIssues: 84
+  pushedAt: 2026-01-13T17:39:04Z
+  createdAt: 2018-05-11T01:55:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v2.9.0
+    publishedAt: 2026-01-13T17:39:04Z
+  defaultBranch: master
+  headSha: 750625747de1b26d8530954f51f0530bd0b51d3c
+  isTemplate: false
+  topics:
+    - weak-supervision
+    - data-cleaning
+    - data-quality
+    - noisy-labels
+    - data-centric-ai
+    - out-of-distribution-detection
+    - outlier-detection
+    - active-learning
+    - data-labeling
+    - data-profiling
+    - data-validation
+    - labeling
+    - data-curation
+    - annotation
+    - datasets
+    - exploratory-data-analysis
+    - data-annotation
+    - machine-learning
+    - anomaly-detection
+    - data-science
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 19.8
+  recency: 7
+  scorecard: 4.8
+  ci: 0
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:16.773Z

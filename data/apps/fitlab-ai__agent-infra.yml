@@ -9,6 +9,8 @@ kind: template
 platforms:
   - cli
 categories:
+  - programacion
+  - herramientas-ia
   - devtools
   - ai
 stack:

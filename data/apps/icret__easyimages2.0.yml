@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - ecommerce
-  - media
+  - por-revisar
 stack: []
 license: GPL-2.0
 sources:

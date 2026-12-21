@@ -1,0 +1,71 @@
+id: pythagora-io__gpt-pilot
+name: gpt-pilot
+owner: Pythagora-io
+repo: Pythagora-io/gpt-pilot
+url: https://github.com/Pythagora-io/gpt-pilot
+homepage: null
+description: The first real AI developer
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - apps-con-ia
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 33610
+  forks: 3431
+  openIssues: 245
+  pushedAt: 2026-06-18T18:38:25Z
+  createdAt: 2023-08-16T11:56:07Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Smarty
+    - CSS
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9b763fdaf0020c7d8abacc7b58b2b09e57494623
+  isTemplate: false
+  topics:
+    - ai
+    - codegen
+    - developer-tools
+    - gpt-4
+    - coding-assistant
+    - research-project
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 23.6
+  recency: 7
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:12.020Z

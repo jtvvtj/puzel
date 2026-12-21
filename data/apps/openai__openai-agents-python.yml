@@ -1,0 +1,68 @@
+id: openai__openai-agents-python
+name: openai-agents-python
+owner: openai
+repo: openai/openai-agents-python
+url: https://github.com/openai/openai-agents-python
+homepage: https://openai.github.io/openai-agents-python/
+description: A lightweight, powerful framework for multi-agent workflows
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 31414
+  forks: 5284
+  openIssues: 20
+  pushedAt: 2026-12-20T22:44:04Z
+  createdAt: 2025-03-11T03:42:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v0.28.0
+    publishedAt: 2026-12-18T17:02:54Z
+  defaultBranch: main
+  headSha: dc5035536fd64e1c4ee17f7faa31cf1ec02ea506
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - framework
+    - llm
+    - python
+    - openai
+    - harness
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 23.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:52.572Z

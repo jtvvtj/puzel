@@ -1,0 +1,69 @@
+id: kdabir__has
+name: has
+owner: kdabir
+repo: kdabir/has
+url: https://github.com/kdabir/has
+homepage: null
+description: ✅ checks presence of various command line tools and their versions on the path
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 829
+  forks: 59
+  openIssues: 10
+  pushedAt: 2026-09-11T04:25:13Z
+  createdAt: 2014-02-20T16:09:25Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-09-11T04:25:22Z
+  defaultBranch: master
+  headSha: db06a135d94eb1bafbfd885fc8ab27ec0bd7ab70
+  isTemplate: false
+  topics:
+    - bash
+    - check
+    - cli
+    - shell
+    - commands
+    - terminal
+    - macos
+    - linux
+    - hacktoberfest
+    - hacktoberfest2021
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 10.2
+  recency: 12
+  scorecard: 6
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

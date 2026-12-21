@@ -1,0 +1,85 @@
+id: qdrant__qdrant
+name: qdrant
+owner: qdrant
+repo: qdrant/qdrant
+url: https://github.com/qdrant/qdrant
+homepage: https://qdrant.tech
+description: Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 36110
+  forks: 2938
+  openIssues: 547
+  pushedAt: 2026-12-20T18:24:17Z
+  createdAt: 2020-05-30T21:37:01Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - HTML
+    - C
+    - Nix
+  latestRelease:
+    tag: v1.20.4
+    publishedAt: 2026-12-15T13:04:42Z
+  defaultBranch: master
+  headSha: f3b7a4fba9f7876d436d11018c106e1f2f14e926
+  isTemplate: false
+  topics:
+    - neural-network
+    - search-engine
+    - knn-algorithm
+    - hnsw
+    - vector-search
+    - nearest-neighbor-search
+    - image-search
+    - embeddings-similarity
+    - recommender-system
+    - vector-search-engine
+    - mlops
+    - search-engines
+    - neural-search
+    - similarity-search
+    - vector-database
+    - machine-learning
+    - search
+    - ai-search
+    - ai-search-engine
+    - hybrid-search
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 23.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

@@ -9,7 +9,7 @@ kind: template
 platforms:
   - cli
 categories:
-  - dashboard
+  - devtools
 stack:
   - go
   - docker

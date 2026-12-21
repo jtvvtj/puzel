@@ -1,0 +1,79 @@
+id: piskvorky__gensim
+name: gensim
+owner: piskvorky
+repo: piskvorky/gensim
+url: https://github.com/piskvorky/gensim
+homepage: https://radimrehurek.com/gensim
+description: Topic Modelling for Humans
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: LGPL-2.1
+sources:
+  - awesome-categorias
+metrics:
+  stars: 16522
+  forks: 4403
+  openIssues: 403
+  pushedAt: 2025-11-01T12:01:39Z
+  createdAt: 2011-02-10T07:43:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cython
+    - Objective-C++
+    - Shell
+    - C++
+    - C
+  latestRelease:
+    tag: 4.4.0
+    publishedAt: 2025-10-16T11:15:52Z
+  defaultBranch: develop
+  headSha: 37f90ec121eb7cd401448a947e80953e0c53ccdc
+  isTemplate: false
+  topics:
+    - gensim
+    - topic-modeling
+    - information-retrieval
+    - machine-learning
+    - natural-language-processing
+    - nlp
+    - data-science
+    - python
+    - data-mining
+    - word2vec
+    - word-embeddings
+    - neural-network
+    - document-similarity
+    - word-similarity
+    - fasttext
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 21
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:15.072Z

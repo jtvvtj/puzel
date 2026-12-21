@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - media
-  - files
 stack:
   - docker
 license: MIT

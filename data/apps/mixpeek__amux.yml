@@ -1,0 +1,90 @@
+id: mixpeek__amux
+name: amux
+owner: mixpeek
+repo: mixpeek/amux
+url: https://github.com/mixpeek/amux
+homepage: https://amux.io
+description: "The agent control plane: run Claude Code, Codex and Gemini CLI agents in parallel with a shared task board, schedules and usage-limit recovery. Native iPhone, iPad and Mac apps plus a web dashboard. Self-host (Rust + SQLite, Tailscale remote access) or use amux Cloud. MIT + Commons Clause."
+kind: app
+platforms:
+  - web
+  - ios
+  - server
+  - cli
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 560
+  forks: 75
+  openIssues: 1
+  pushedAt: 2026-11-13T23:34:24Z
+  createdAt: 2026-02-18T14:30:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - JavaScript
+    - Shell
+    - Python
+    - TypeScript
+  latestRelease:
+    tag: v0.9.108
+    publishedAt: 2026-07-13T17:39:01Z
+  defaultBranch: main
+  headSha: 39df43ebe71ebafce633c58f346f8fcf367194d6
+  isTemplate: false
+  topics:
+    - tmux
+    - agent-orchestration
+    - ai-agents
+    - claude
+    - claude-code
+    - developer-tools
+    - agentic-ai
+    - ai-coding-assistant
+    - codex
+    - coding-agent
+    - gemini
+    - multi-agent
+    - orchestration
+    - self-hosted
+    - control-plane
+    - rust
+    - ios
+    - macos
+    - mobile
+    - tailscale
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 8.7
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:59:41.194Z

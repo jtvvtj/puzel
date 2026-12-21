@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - ecommerce
-  - chat
+  - herramientas-ia
   - ai
 stack:
   - typescript

@@ -9,7 +9,8 @@ kind: app
 platforms:
   - web
 categories:
-  - blog-cms
+  - herramientas-ia
+  - por-revisar
   - ai
 stack:
   - typescript

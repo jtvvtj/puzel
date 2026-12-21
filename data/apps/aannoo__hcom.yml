@@ -1,0 +1,85 @@
+id: aannoo__hcom
+name: hcom
+owner: aannoo
+repo: aannoo/hcom
+url: https://github.com/aannoo/hcom
+homepage: https://pypi.org/project/hcom/
+description: Let AI agents message, watch, and spawn each other across terminals. Claude Code, Codex, Antigravity CLI, Cursor CLI, OpenCode, Kilo, Pi, Kimi
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 729
+  forks: 119
+  openIssues: 41
+  pushedAt: 2026-11-28T22:30:50Z
+  createdAt: 2025-07-21T02:32:38Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - Shell
+    - JavaScript
+    - PowerShell
+  latestRelease:
+    tag: v0.7.31
+    publishedAt: 2026-10-21T03:55:43Z
+  defaultBranch: main
+  headSha: 47e6d9f94618e695f2e6125c2fe1553149dd62eb
+  isTemplate: false
+  topics:
+    - claude
+    - cli
+    - agent
+    - ai
+    - claude-code
+    - terminal
+    - ai-tools
+    - claude-code-hooks
+    - automation
+    - codex
+    - multi-agent
+    - orchestration
+    - agent-skills
+    - communication
+    - developer-tools
+    - ai-agents
+    - opencode
+    - antigravity
+    - cursor-ai
+    - pi-coding-agent
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

@@ -1,0 +1,60 @@
+id: rurik__noriben
+name: Noriben
+owner: Rurik
+repo: Rurik/Noriben
+url: https://github.com/Rurik/Noriben
+homepage: null
+description: Noriben - Portable, Simple, Malware Analysis Sandbox
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-reversing
+metrics:
+  stars: 1332
+  forks: 225
+  openIssues: 9
+  pushedAt: 2026-11-03T15:38:51Z
+  createdAt: 2013-04-10T20:37:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: 2.1.0
+    publishedAt: 2026-11-03T15:38:51Z
+  defaultBranch: main
+  headSha: 4c84a98601fd7a9559c8b225b5968159efb7dcc0
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 11.9
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

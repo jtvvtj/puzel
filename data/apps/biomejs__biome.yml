@@ -1,0 +1,75 @@
+id: biomejs__biome
+name: biome
+owner: biomejs
+repo: biomejs/biome
+url: https://github.com/biomejs/biome
+homepage: https://biomejs.dev
+description: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - programacion
+stack:
+  - vue
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 26434
+  forks: 1486
+  openIssues: 287
+  pushedAt: 2026-12-20T21:20:39Z
+  createdAt: 2023-07-27T20:30:22Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Vue
+    - SCSS
+  latestRelease:
+    tag: "@biomejs/biome@2.6.11"
+    publishedAt: 2026-12-12T14:36:07Z
+  defaultBranch: main
+  headSha: 1309b6fdd848942c59d758e2b764f63974d38691
+  isTemplate: false
+  topics:
+    - css
+    - formatter
+    - javascript
+    - jsx
+    - linter
+    - static-code-analysis
+    - typescript
+    - web
+    - json
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 22.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

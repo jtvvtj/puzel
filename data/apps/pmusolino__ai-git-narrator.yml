@@ -1,0 +1,73 @@
+id: pmusolino__ai-git-narrator
+name: AI-Git-Narrator
+owner: pmusolino
+repo: pmusolino/AI-Git-Narrator
+url: https://github.com/pmusolino/AI-Git-Narrator
+homepage: null
+description: Command-line tool for generating Git commit messages and PR descriptions with AI. Supports staged/unstaged changes and customizable AI parameters.
+kind: app
+platforms:
+  - ios
+  - cli
+categories:
+  - programacion
+  - apps-con-ia
+  - devtools
+  - ai
+stack:
+  - swiftui
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 121
+  forks: 6
+  openIssues: 4
+  pushedAt: 2026-01-18T18:10:46Z
+  createdAt: 2024-08-31T14:58:22Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+  latestRelease:
+    tag: 1.1.0
+    publishedAt: 2026-01-18T18:14:09Z
+  defaultBranch: main
+  headSha: c97fa9a778066261c26ed9d6a58bad7b70e5a7e1
+  isTemplate: false
+  topics:
+    - ai
+    - chatgpt
+    - commit
+    - generation
+    - git
+    - github
+    - llm
+    - openai
+    - pr
+    - command-line-tool
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 30
+scoreBreakdown:
+  stars: 3.2
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

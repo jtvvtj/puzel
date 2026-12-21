@@ -11,9 +11,9 @@ platforms:
   - server
   - cli
 categories:
-  - analytics
+  - herramientas-ia
+  - devtools
   - ai
-  - email
 stack:
   - rust
   - typescript

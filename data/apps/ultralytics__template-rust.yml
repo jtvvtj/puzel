@@ -9,7 +9,7 @@ kind: example
 platforms:
   - cli
 categories:
-  - blog-cms
+  - por-revisar
 stack:
   - rust
 license: AGPL-3.0

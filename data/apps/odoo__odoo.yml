@@ -10,11 +10,13 @@ platforms:
   - web
   - server
 categories:
+  - erp
   - crm-erp
 stack: []
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 55775
   forks: 34295

@@ -1,0 +1,72 @@
+id: velocidex__velociraptor
+name: velociraptor
+owner: Velocidex
+repo: Velocidex/velociraptor
+url: https://github.com/Velocidex/velociraptor
+homepage: https://docs.velociraptor.app/
+description: Digging Deeper....
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+  - por-revisar
+stack:
+  - go
+license: NOASSERTION
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 4638
+  forks: 785
+  openIssues: 59
+  pushedAt: 2026-12-21T00:40:36Z
+  createdAt: 2018-03-24T07:39:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - Shell
+    - C
+    - Python
+  latestRelease:
+    tag: v0.77.5
+    publishedAt: 2026-12-17T06:01:58Z
+  defaultBranch: master
+  headSha: 9a422a467187c1213c4515444782603084bfb7ac
+  isTemplate: false
+  topics:
+    - incident-response
+    - forensics-investigations
+    - inventory-management
+    - endpoint-security
+    - endpoint-protection
+    - endpoint-discovery
+    - digital-forensics
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

@@ -1,0 +1,69 @@
+id: semantic-release__semantic-release
+name: semantic-release
+owner: semantic-release
+repo: semantic-release/semantic-release
+url: https://github.com/semantic-release/semantic-release
+homepage: https://semantic-release.org
+description: 📦🚀 Fully automated version management and package publishing
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 24239
+  forks: 1811
+  openIssues: 336
+  pushedAt: 2026-12-19T23:33:41Z
+  createdAt: 2014-09-15T16:18:28Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: v26.0.3
+    publishedAt: 2026-12-18T22:47:15Z
+  defaultBranch: master
+  headSha: 01b51b878730def2688c59405bf9946ed402c6b3
+  isTemplate: false
+  topics:
+    - automation
+    - changelog
+    - package
+    - publish
+    - release
+    - release-workflow
+    - release-automation
+    - semver
+    - semver-release
+    - version
+    - semantic-release
+    - semantic-version
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.1
+  scorecardDate: 2026-12-19T19:52:53Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:34.054Z

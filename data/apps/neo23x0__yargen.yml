@@ -1,0 +1,64 @@
+id: neo23x0__yargen
+name: yarGen
+owner: Neo23x0
+repo: Neo23x0/yarGen
+url: https://github.com/Neo23x0/yarGen
+homepage: null
+description: yarGen is a generator for YARA rules
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-reversing
+metrics:
+  stars: 1827
+  forks: 304
+  openIssues: 11
+  pushedAt: 2026-01-10T15:02:41Z
+  createdAt: 2013-12-28T15:10:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 0.23.4
+    publishedAt: 2020-12-29T12:59:13Z
+  defaultBranch: master
+  headSha: 34c1464eaf46d02e8807d7ef465cd884279def29
+  isTemplate: false
+  topics:
+    - python
+    - yara
+    - malware
+    - malware-research
+    - malware-analysis
+    - malwareanalysis
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 33
+scoreBreakdown:
+  stars: 13
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

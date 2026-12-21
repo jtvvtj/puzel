@@ -10,7 +10,7 @@ platforms:
   - web
 categories:
   - docs
-  - design
+  - education
 stack:
   - typescript
 license: MIT

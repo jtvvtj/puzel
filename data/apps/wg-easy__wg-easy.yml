@@ -1,0 +1,65 @@
+id: wg-easy__wg-easy
+name: wg-easy
+owner: wg-easy
+repo: wg-easy/wg-easy
+url: https://github.com/wg-easy/wg-easy
+homepage: https://wg-easy.github.io/wg-easy/latest/
+description: The easiest way to run WireGuard VPN + Web-based Admin UI.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - vue
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 27797
+  forks: 2650
+  openIssues: 33
+  pushedAt: 2026-12-18T14:59:03Z
+  createdAt: 2021-05-22T09:12:05Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - CSS
+    - Dockerfile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v15.5.0
+    publishedAt: 2026-10-24T17:13:44Z
+  defaultBranch: master
+  headSha: 8fc4dd8e30fbe85b4afb06fdd4d5d002e7b296ec
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

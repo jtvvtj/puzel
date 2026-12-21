@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - apps-con-ia
   - health
+  - ai
 stack:
   - nextjs
   - react

@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - media
+  - por-revisar
 stack:
   - rust
 license: GPL-2.0

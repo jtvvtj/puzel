@@ -1,0 +1,67 @@
+id: diyago__tabular-data-generation
+name: Tabular-data-generation
+owner: Diyago
+repo: Diyago/Tabular-data-generation
+url: https://github.com/Diyago/Tabular-data-generation
+homepage: https://towardsdatascience.com/review-of-gans-for-tabular-data-a30a2199342
+description: We well know GANs for success in the realistic image generation. However, they can be applied in tabular data generation. We will review and examine some recent papers about tabular GANs in action.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 570
+  forks: 81
+  openIssues: 0
+  pushedAt: 2026-03-29T14:52:07Z
+  createdAt: 2020-03-21T10:31:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v3.2.0
+    publishedAt: 2026-03-29T15:12:40Z
+  defaultBranch: master
+  headSha: fc970d792566f26074501e83c9290593793d7b2c
+  isTemplate: false
+  topics:
+    - tabular-data
+    - gans
+    - train-dataframe
+    - adversarial-filtering
+    - deep-learning
+    - feature-engineering
+    - gan
+    - machine-learning
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 8.8
+  recency: 7
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:04.784Z

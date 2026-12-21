@@ -10,9 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - docs
+  - crm
+  - por-revisar
   - chat
-  - ai
   - crm-erp
 stack:
   - vue

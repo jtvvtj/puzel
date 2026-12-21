@@ -1,0 +1,82 @@
+id: solectrus__solectrus
+name: solectrus
+owner: solectrus
+repo: solectrus/solectrus
+url: https://github.com/solectrus/solectrus
+homepage: https://solectrus.de
+description: Self-hosted photovoltaic dashboard for monitoring solar production, consumption, battery usage, grid exchange, and financial performance.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - electronica
+  - analytics
+stack:
+  - rails
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 166
+  forks: 21
+  openIssues: 47
+  pushedAt: 2026-11-13T17:00:46Z
+  createdAt: 2020-12-19T18:28:37Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - TypeScript
+    - Slim
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v1.3.5
+    publishedAt: 2026-11-04T06:51:37Z
+  defaultBranch: develop
+  headSha: e10110b3f1d34cdd31b25f9ba7e6ac76d3d1f776
+  isTemplate: false
+  topics:
+    - photovoltaic
+    - photovoltaics
+    - photovoltaics-dashboard
+    - influxdb
+    - monitoring
+    - homelab
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 164
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 4.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:30:28.842Z

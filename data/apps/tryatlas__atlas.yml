@@ -11,8 +11,8 @@ platforms:
   - desktop
   - server
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - react
   - tauri

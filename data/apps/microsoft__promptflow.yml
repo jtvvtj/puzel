@@ -1,0 +1,70 @@
+id: microsoft__promptflow
+name: promptflow
+owner: microsoft
+repo: microsoft/promptflow
+url: https://github.com/microsoft/promptflow
+homepage: https://microsoft.github.io/promptflow/
+description: Build high-quality LLM apps - from prototyping, testing to production deployment and monitoring.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 11297
+  forks: 1125
+  openIssues: 61
+  pushedAt: 2026-11-22T21:33:23Z
+  createdAt: 2023-06-30T06:03:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Jinja
+    - Jupyter Notebook
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: promptflow_1.17.1
+    publishedAt: 2025-01-09T21:00:17Z
+  defaultBranch: main
+  headSha: 33a68c9d3cf349d7fdfad1f41969af27543c0406
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - chatgpt
+    - gpt
+    - prompt
+    - prompt-engineering
+    - ai-application-development
+    - ai-applications
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 19.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

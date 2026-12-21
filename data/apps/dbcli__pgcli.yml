@@ -1,0 +1,67 @@
+id: dbcli__pgcli
+name: pgcli
+owner: dbcli
+repo: dbcli/pgcli
+url: https://github.com/dbcli/pgcli
+homepage: http://pgcli.com
+description: Postgres CLI with autocompletion and syntax highlighting
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - postgres
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 13463
+  forks: 622
+  openIssues: 28
+  pushedAt: 2026-12-18T15:44:41Z
+  createdAt: 2014-10-12T17:32:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Gherkin
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v4.7.1
+    publishedAt: 2026-09-20T06:51:49Z
+  defaultBranch: main
+  headSha: 9df5212879c12787dd4223d76454a14714226e69
+  isTemplate: false
+  topics:
+    - python
+    - postgresql
+    - postgres
+    - psql
+    - database
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

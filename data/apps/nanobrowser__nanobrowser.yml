@@ -1,0 +1,85 @@
+id: nanobrowser__nanobrowser
+name: nanobrowser
+owner: nanobrowser
+repo: nanobrowser/nanobrowser
+url: https://github.com/nanobrowser/nanobrowser
+homepage: https://nanobrowser.ai
+description: Open-source AI agent for web automation. Use your real, logged-in browser to automate daily tasks.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 14622
+  forks: 1584
+  openIssues: 64
+  pushedAt: 2026-12-04T13:37:49Z
+  createdAt: 2024-12-31T08:11:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.3.0
+    publishedAt: 2026-10-15T15:44:39Z
+  defaultBranch: master
+  headSha: 09ffdf47e53b1f2b35ccc815fbc83c56f266965f
+  isTemplate: false
+  topics:
+    - chrome-extension
+    - agent
+    - ai-agents
+    - ai-tools
+    - automation
+    - browser-use
+    - web-automation
+    - manus
+    - browser
+    - browser-automation
+    - dia
+    - n8n
+    - playwright
+    - web-agent
+    - chrome-agent
+    - browser-agent
+    - cdp
+    - web-scraping
+    - puppeteer
+    - muse
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

@@ -10,6 +10,8 @@ platforms:
   - web
   - desktop
 categories:
+  - programacion
+  - herramientas-ia
   - devtools
   - ai
 stack:

@@ -9,7 +9,6 @@ kind: app
 platforms:
   - ios
 categories:
-  - media
   - files
 stack:
   - swiftui

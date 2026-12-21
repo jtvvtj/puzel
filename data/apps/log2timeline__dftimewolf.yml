@@ -1,0 +1,57 @@
+id: log2timeline__dftimewolf
+name: dftimewolf
+owner: log2timeline
+repo: log2timeline/dftimewolf
+url: https://github.com/log2timeline/dftimewolf
+homepage: null
+description: A framework for orchestrating forensic collection, processing and data export
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 363
+  forks: 81
+  openIssues: 0
+  pushedAt: 2026-12-06T23:09:06Z
+  createdAt: 2016-07-29T13:54:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: cc97bb94564e1fa1b08d2502a582c04bb41866a3
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 7.2
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

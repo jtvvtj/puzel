@@ -1,0 +1,75 @@
+id: deepchecks__deepchecks
+name: deepchecks
+owner: deepchecks
+repo: deepchecks/deepchecks
+url: https://github.com/deepchecks/deepchecks
+homepage: https://docs.deepchecks.com/stable
+description: "Deepchecks: Tests for Continuous Validation of ML Models & Data. Deepchecks is a holistic open-source solution for all of your AI & ML validation needs, enabling to thoroughly test your data and models from research to production."
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4077
+  forks: 303
+  openIssues: 258
+  pushedAt: 2025-12-28T12:07:44Z
+  createdAt: 2021-10-11T14:48:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: 0.19.1
+    publishedAt: 2024-12-15T15:25:39Z
+  defaultBranch: main
+  headSha: 98475d17b08a21fca29d533b94b8ec3c70544a85
+  isTemplate: false
+  topics:
+    - machine-learning
+    - ml
+    - model-validation
+    - data-validation
+    - mlops
+    - data-science
+    - python
+    - jupyter-notebook
+    - model-monitoring
+    - data-drift
+    - html-report
+    - deep-learning
+    - pytorch
+    - pandas-dataframe
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 37
+scoreBreakdown:
+  stars: 15.9
+  recency: 7
+  scorecard: 6.3
+  ci: 0
+  license: 3
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

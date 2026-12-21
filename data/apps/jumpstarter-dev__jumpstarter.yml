@@ -1,0 +1,85 @@
+id: jumpstarter-dev__jumpstarter
+name: jumpstarter
+owner: jumpstarter-dev
+repo: jumpstarter-dev/jumpstarter
+url: https://github.com/jumpstarter-dev/jumpstarter
+homepage: https://jumpstarter.dev/
+description: Hardware testing for the software world. Real or virtual, local or remote, human, automated or agentic.
+kind: app
+platforms:
+  - android
+categories:
+  - electronica
+  - por-revisar
+  - devtools
+stack:
+  - kotlin-android
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 240
+  forks: 51
+  openIssues: 20
+  pushedAt: 2026-12-20T16:20:30Z
+  createdAt: 2026-01-20T13:07:42Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - Shell
+    - Rust
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-08-18T08:01:59Z
+  defaultBranch: main
+  headSha: 8b79e6d8552a637135f6a32b442d2042351423ca
+  isTemplate: false
+  topics:
+    - hardware
+    - hardware-in-the-loop
+    - hil
+    - testing-framework
+    - board-farm
+    - ci-cd
+    - cloud-native
+    - embedded-systems
+    - grpc
+    - hardware-testing
+    - kubernetes
+    - pytest
+    - python
+    - test-automation
+    - lab
+    - agentic
+    - mcp
+    - android
+    - cuttlefish
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 5.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:21.955Z

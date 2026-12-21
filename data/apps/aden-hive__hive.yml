@@ -10,12 +10,14 @@ platforms:
   - web
   - server
 categories:
+  - agentes
   - ai
 stack:
   - typescript
 license: Apache-2.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 11162
   forks: 5630

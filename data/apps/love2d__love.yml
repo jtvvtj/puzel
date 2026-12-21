@@ -1,0 +1,68 @@
+id: love2d__love
+name: love
+owner: love2d
+repo: love2d/love
+url: https://github.com/love2d/love
+homepage: https://love2d.org
+description: LÖVE is an awesome 2D game framework for Lua.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 9090
+  forks: 698
+  openIssues: 118
+  pushedAt: 2026-12-19T22:09:53Z
+  createdAt: 2019-05-25T18:43:48Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Lua
+    - Objective-C++
+    - CMake
+    - HTML
+  latestRelease:
+    tag: "11.5"
+    publishedAt: 2023-12-03T13:39:06Z
+  defaultBranch: main
+  headSha: ad0304f286a863108f69afe32f60f230ffe6eaf2
+  isTemplate: false
+  topics:
+    - love2d
+    - lua
+    - luajit
+    - gamedev
+    - game-development
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

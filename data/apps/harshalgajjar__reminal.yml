@@ -11,8 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - blog-cms
-  - ai
+  - por-revisar
 stack:
   - go
   - typescript

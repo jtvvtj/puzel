@@ -1,0 +1,81 @@
+id: vizzuhq__vizzu-lib
+name: vizzu-lib
+owner: vizzuhq
+repo: vizzuhq/vizzu-lib
+url: https://github.com/vizzuhq/vizzu-lib
+homepage: https://lib.vizzuhq.com
+description: Library for animated data visualizations and data stories.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - dashboard
+stack:
+  - express
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2056
+  forks: 88
+  openIssues: 1
+  pushedAt: 2026-04-20T13:02:16Z
+  createdAt: 2021-06-07T19:53:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - C++
+    - TypeScript
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.18.0
+    publishedAt: 2026-04-20T13:02:16Z
+  defaultBranch: main
+  headSha: d81a7e9abf32830093c7b37101dc89898c700f7c
+  isTemplate: false
+  topics:
+    - chart
+    - charts
+    - charting-library
+    - charting
+    - data-visualization
+    - data-analysis
+    - dashboard
+    - animation
+    - datavisualization
+    - dataviz
+    - storytelling
+    - javascript
+    - javascript-library
+    - plotting
+    - graph
+    - graphs
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 13.5
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:04.784Z

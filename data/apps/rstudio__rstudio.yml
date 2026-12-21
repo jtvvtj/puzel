@@ -1,0 +1,69 @@
+id: rstudio__rstudio
+name: rstudio
+owner: rstudio
+repo: rstudio/rstudio
+url: https://github.com/rstudio/rstudio
+homepage: https://posit.co/products/open-source/rstudio/
+description: RStudio is an integrated development environment (IDE) for R
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 5113
+  forks: 1223
+  openIssues: 1360
+  pushedAt: 2026-11-13T23:11:43Z
+  createdAt: 2010-12-07T19:10:25Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - C++
+    - JavaScript
+    - TypeScript
+    - R
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 5b0977b4783d1d09e50c2327bad03797b296d85f
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 4
+    total: 9
+    deps: 1058
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 16.7
+  recency: 16
+  scorecard: 5.7
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -4
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:29:35.258Z

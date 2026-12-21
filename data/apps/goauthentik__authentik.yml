@@ -1,0 +1,85 @@
+id: goauthentik__authentik
+name: authentik
+owner: goauthentik
+repo: goauthentik/authentik
+url: https://github.com/goauthentik/authentik
+homepage: https://goauthentik.io
+description: The authentication glue you need.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+  - auth
+stack:
+  - django
+  - go
+  - rust
+  - typescript
+  - kubernetes
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 26722
+  forks: 2195
+  openIssues: 569
+  pushedAt: 2026-12-20T23:01:55Z
+  createdAt: 2019-12-30T09:19:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - CSS
+    - Go
+    - JavaScript
+  latestRelease:
+    tag: version/2026.11.1
+    publishedAt: 2026-12-17T16:07:10Z
+  defaultBranch: main
+  headSha: e3adcabb1797e3c59a855262bcaacd797835c425
+  isTemplate: false
+  topics:
+    - saml
+    - saml-idp
+    - saml-sp
+    - oauth2
+    - oauth2-server
+    - oauth2-client
+    - oidc
+    - oidc-provider
+    - oidc-client
+    - sso
+    - proxy
+    - reverse-proxy
+    - authentication
+    - authorization
+    - authentik
+    - kubernetes
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

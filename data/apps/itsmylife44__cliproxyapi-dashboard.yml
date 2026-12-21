@@ -11,9 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - analytics
-  - ai
-  - auth
 stack:
   - nextjs
   - typescript

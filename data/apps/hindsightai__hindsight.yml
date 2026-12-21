@@ -1,0 +1,69 @@
+id: hindsightai__hindsight
+name: hindsight
+owner: hindsightai
+repo: hindsightai/hindsight
+url: https://github.com/hindsightai/hindsight
+homepage: https://hindsight.ai/oss
+description: "Hindsight: Agent Memory That Learns"
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+  - kubernetes
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 75377
+  forks: 9276
+  openIssues: 170
+  pushedAt: 2026-12-19T20:25:17Z
+  createdAt: 2025-10-30T11:49:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - MDX
+    - Rust
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v1.3.3
+    publishedAt: 2026-12-18T15:01:27Z
+  defaultBranch: main
+  headSha: 8fab6bae82c5f10056434c5b014df2dbd7fc7b5c
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - memory
+    - agents
+    - ai-memory
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

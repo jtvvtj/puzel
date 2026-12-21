@@ -12,7 +12,6 @@ platforms:
 categories:
   - docs
   - productivity
-  - design
 stack:
   - nextjs
   - react

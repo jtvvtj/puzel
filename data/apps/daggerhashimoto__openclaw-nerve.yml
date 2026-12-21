@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - dashboard
-  - productivity
-  - ai
 stack:
   - react
   - hono

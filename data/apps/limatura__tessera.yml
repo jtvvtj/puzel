@@ -11,8 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - docs
-  - ai
+  - por-revisar
   - files
 stack:
   - react

@@ -8,7 +8,9 @@ description: "Supabase Postgres Linter: Performance and Security Advisors"
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - supabase
   - postgres

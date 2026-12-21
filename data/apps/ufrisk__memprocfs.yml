@@ -1,0 +1,62 @@
+id: ufrisk__memprocfs
+name: MemProcFS
+owner: ufrisk
+repo: ufrisk/MemProcFS
+url: https://github.com/ufrisk/MemProcFS
+homepage: null
+description: MemProcFS is an easy and convenient way of analyzing physical memory via API or by viewing the physical memory as files in a virtual file system.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4452
+  forks: 525
+  openIssues: 8
+  pushedAt: 2026-12-19T15:18:07Z
+  createdAt: 2018-11-18T18:19:49Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C#
+    - Rust
+    - Java
+    - PowerShell
+    - Python
+  latestRelease:
+    tag: v5.19
+    publishedAt: 2026-10-05T17:38:01Z
+  defaultBranch: master
+  headSha: 630c6925da65bf5fd516f8b8909618ea083f7c78
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 16.2
+  recency: 20
+  scorecard: 3.6
+  ci: 0
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:27.903Z

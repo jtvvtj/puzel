@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - iot
+  - electronica
 stack: []
 license: EPL-2.0
 sources:

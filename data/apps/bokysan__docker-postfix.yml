@@ -9,8 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - chat
-  - media
   - email
 stack:
   - docker

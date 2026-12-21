@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - landing
-  - analytics
-  - ai
+  - finance
+  - por-revisar
 stack:
   - fastapi
   - typescript

@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
   - media
 stack:
   - docker

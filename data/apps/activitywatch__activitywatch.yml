@@ -11,8 +11,8 @@ platforms:
   - server
 categories:
   - dashboard
-  - productivity
-  - analytics
+  - health
+  - por-revisar
 stack: []
 license: MPL-2.0
 sources:

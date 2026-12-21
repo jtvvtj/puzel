@@ -1,0 +1,80 @@
+id: orwa-mahmoud__nightshift
+name: nightshift
+owner: orwa-mahmoud
+repo: orwa-mahmoud/nightshift
+url: https://github.com/orwa-mahmoud/nightshift
+homepage: https://nightshift.orwamahmoud.com
+description: Brainstorm, compare approaches, and agree on a plan and what evidence to collect. Run it as an autonomous shift with automatic recovery. Get reviewable results with a receipt for each item showing what changed, which checks ran, and what needs your attention. Available for Claude Code, Codex, and Cursor.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 399
+  forks: 46
+  openIssues: 13
+  pushedAt: 2026-12-20T22:19:24Z
+  createdAt: 2026-07-14T09:23:55Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - Python
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v0.61.2
+    publishedAt: 2026-12-20T22:19:25Z
+  defaultBranch: main
+  headSha: 0ba063ba4da7a7b025d302cd6e490d8e757dae5d
+  isTemplate: false
+  topics:
+    - ai-agents
+    - autonomous-agents
+    - claude-code
+    - agentic-coding
+    - codex
+    - automation
+    - coding-agents
+    - developer-tools
+    - long-running-agents
+    - open-source
+    - ai-assisted-development
+    - ai-friendly
+    - good-first-issue
+    - cursor
+    - cursor-plugin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

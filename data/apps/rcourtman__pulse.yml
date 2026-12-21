@@ -10,11 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - dashboard
   - analytics
-  - ai
-  - files
-  - health
 stack:
   - go
   - typescript

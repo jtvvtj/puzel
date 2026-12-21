@@ -1,0 +1,62 @@
+id: letta-ai__letta
+name: letta
+owner: letta-ai
+repo: letta-ai/letta
+url: https://github.com/letta-ai/letta
+homepage: https://docs.letta.com/
+description: "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time."
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 25786
+  forks: 2707
+  openIssues: 0
+  pushedAt: 2026-10-18T22:28:04Z
+  createdAt: 2023-10-11T07:38:37Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: 0.16.8
+    publishedAt: 2026-05-14T17:14:24Z
+  defaultBranch: main
+  headSha: 8816d3a8516893bfdc0fa14bfb1235226012e295
+  isTemplate: false
+  topics:
+    - llm
+    - llm-agent
+    - ai
+    - ai-agents
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 22.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

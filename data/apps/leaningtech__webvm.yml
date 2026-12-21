@@ -8,7 +8,8 @@ description: Virtual Machine for the Web
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - devtools
 stack:
   - sveltekit
   - svelte

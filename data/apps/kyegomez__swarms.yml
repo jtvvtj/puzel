@@ -1,0 +1,78 @@
+id: kyegomez__swarms
+name: swarms
+owner: kyegomez
+repo: kyegomez/swarms
+url: https://github.com/kyegomez/swarms
+homepage: https://docs.swarms.world
+description: "The Enterprise-Grade Multi-Agent Orchestration Framework. Website: https://swarms.ai"
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 7475
+  forks: 1124
+  openIssues: 362
+  pushedAt: 2026-12-20T21:26:37Z
+  createdAt: 2023-05-11T01:09:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: 6.8.1
+    publishedAt: 2024-12-27T20:30:59Z
+  defaultBranch: master
+  headSha: dffd480bff7fcd66b111bad332906849c1543a72
+  isTemplate: false
+  topics:
+    - artificial-intelligence
+    - langchain
+    - machine-learning
+    - swarms
+    - agents
+    - prompt-engineering
+    - prompt-toolkit
+    - prompting
+    - tree-of-thoughts
+    - ai
+    - chatgpt
+    - gpt4all
+    - huggingface
+    - langchain-python
+    - agentic-workflow
+    - multi-agent-systems
+    - agentic-ai
+    - claude-code
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

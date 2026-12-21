@@ -11,7 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - ai
+  - por-revisar
 stack:
   - typescript
 license: MIT

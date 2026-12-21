@@ -10,8 +10,11 @@ platforms:
   - ios
   - android
 categories:
+  - juegos
+  - programacion
   - devtools
-  - ai
+  - games
+  - por-revisar
 stack:
   - swiftui
   - kotlin-android

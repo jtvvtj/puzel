@@ -9,6 +9,8 @@ kind: app
 platforms:
   - desktop
 categories:
+  - aprendizaje-automatico
+  - ia-voz
   - ai
 stack:
   - rust
@@ -16,6 +18,7 @@ stack:
 license: MIT
 sources:
   - awesome-flutter
+  - awesome-categorias
 metrics:
   stars: 8097
   forks: 586
@@ -74,4 +77,7 @@ scoreBreakdown:
   vulns: -10
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T08:42:20.050Z

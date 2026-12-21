@@ -1,0 +1,82 @@
+id: orbi-build__orbi
+name: orbi
+owner: orbi-build
+repo: orbi-build/orbi
+url: https://github.com/orbi-build/orbi
+homepage: https://orbi.build
+description: "Open-source (AGPL-3.0), self-hostable lights-out software factory for the agent era: label a GitHub Issue, get an independently reviewed, merged PR and a tagged release."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 248
+  forks: 32
+  openIssues: 7
+  pushedAt: 2026-11-10T14:54:50Z
+  createdAt: 2026-08-24T16:08:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - JavaScript
+    - TypeScript
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.41
+    publishedAt: 2026-11-08T13:27:30Z
+  defaultBranch: main
+  headSha: 4080f741dbb21d870b1b52262dfa3ba482f5dce9
+  isTemplate: false
+  topics:
+    - autonomous-coding
+    - agpl
+    - ai-agent
+    - ai-coding-agent
+    - autonomous-agents
+    - autonomous-coding-agent
+    - background-agent
+    - background-agents
+    - ci-cd
+    - coding-agent
+    - devin-alternative
+    - devops
+    - github-automation
+    - issue-to-pr
+    - open-source
+    - pi-coding-agent
+    - self-hosted
+    - software-delivery
+    - codex-alternative
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 5.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T01:00:55.907Z

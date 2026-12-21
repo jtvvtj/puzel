@@ -9,6 +9,7 @@ kind: template
 platforms:
   - web
 categories:
+  - agentes
   - ai
 stack:
   - typescript

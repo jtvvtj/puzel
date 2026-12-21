@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - social
   - media
 stack:
   - go

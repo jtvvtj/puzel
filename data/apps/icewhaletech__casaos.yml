@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - iot
+  - por-revisar
 stack:
   - vue
   - go

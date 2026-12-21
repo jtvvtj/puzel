@@ -192,3 +192,20 @@ it('detener un cambio no bloquea la app; una app nueva a medias no se da por lis
   expect(await hasta(quieta)).toMatchObject({ fase: 'lista', aMedias: '' })
   expect(pedido()).toMatch(/segundo cambio[\s\S]*a medias[\s\S]*primer cambio/)
 }), 30_000)
+it('«Arreglarla» una copia que no arma: manda a arreglar lo que no deja armarla y anota lo que tardó', () => conAsistente('arreglarla', async ({ t, d, modo, hasta, pedido }) => {
+  t.crear({ ...base, tipo: 'pagina' })
+  await hasta(quieta)
+  // como si fuera la copia de una app, sin IA, que todavía no compila
+  writeFileSync(join(d, 'package.json'), '{"scripts":{"build":"echo \\"error TS2304: no existe\\" && exit 1"}}')
+  const rasgos = { paginas: 1, noSeVen: 1, paquetes: 0, errores: 1, arma: 0, servidor: 0, textos: 0, lineas: 10 }
+  ;(t as any).guardar('cafe-andino', { pausa: 'copia', fase: 'detenida', base: { nombre: 'x', tipo: 'otra', servidor: false, original: { repo: 'a/b', licencia: 'MIT', autor: 'a', commit: 'c' }, paginas: 1, lineas: 10, porConectar: 0, textos: 0, traducir: false, sinFotos: false }, diagnostico: { ...rasgos, cuales: [], faltan: [], muestra: [], mirada: true } })
+  modo('bien')
+  t.continuar('cafe-andino')
+  expect(await hasta((p) => quieta(p) && !(t as any).ocupados.has('cafe-andino') && !(t as any).trabajos.has('cafe-andino'))).toMatchObject({ fase: 'lista', arregloDesde: 0 })
+  expect(pedido()).toContain('todavía no compila')
+  expect(pedido()).toContain('error TS2304')
+  const m = JSON.parse(readFileSync(join(t.raiz, '.puzel', 'gastos.json'), 'utf8'))
+  expect(m).toHaveLength(1)
+  expect(m[0]).toMatchObject({ base: true, rasgos })
+  expect(m[0].minutos).toBeGreaterThan(0)
+}), 30_000)

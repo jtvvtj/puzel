@@ -11,8 +11,7 @@ platforms:
   - ios
   - android
 categories:
-  - auth
-  - forms
+  - por-revisar
 stack:
   - nextjs
   - react-native

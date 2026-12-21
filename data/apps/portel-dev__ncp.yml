@@ -1,0 +1,71 @@
+id: portel-dev__ncp
+name: ncp
+owner: portel-dev
+repo: portel-dev/ncp
+url: https://github.com/portel-dev/ncp
+homepage: https://portel-dev.github.io/ncp/
+description: Natural Context Provider (NCP). Your MCPs, supercharged. Find any tool instantly, load on demand, run on schedule, ready for any   client. Smart loading saves tokens and energy.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 102
+  forks: 10
+  openIssues: 1
+  pushedAt: 2026-11-02T01:12:38Z
+  createdAt: 2025-09-15T08:16:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: 3.0.0
+    publishedAt: 2026-10-19T12:42:06Z
+  defaultBranch: main
+  headSha: 74498cce770c03464ab9d9e7f4d1b8b17088d39f
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude
+    - claude-desktop
+    - gemini
+    - mcp
+    - mcp-client
+    - mcp-server
+    - openai
+    - orchestrator
+    - vector-search
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 2.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 0.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

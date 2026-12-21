@@ -1,0 +1,64 @@
+id: google__grr
+name: grr
+owner: google
+repo: google/grr
+url: https://github.com/google/grr
+homepage: https://grr-doc.readthedocs.io/
+description: "GRR Rapid Response: remote live forensics for incident response"
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5123
+  forks: 798
+  openIssues: 139
+  pushedAt: 2026-11-26T15:12:29Z
+  createdAt: 2013-12-04T00:17:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - Jupyter Notebook
+    - SCSS
+    - Shell
+  latestRelease:
+    tag: v.4.0.0.0-release
+    publishedAt: 2025-12-15T17:12:33Z
+  defaultBranch: master
+  headSha: 4054999a5eff57ecfbcde95dfd7f2aa4787704ce
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 7.2
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

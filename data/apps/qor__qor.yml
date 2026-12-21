@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
-  - ecommerce
-  - blog-cms
+  - por-revisar
 stack:
   - go
 license: MIT

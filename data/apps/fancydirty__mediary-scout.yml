@@ -11,9 +11,8 @@ platforms:
   - desktop
   - server
 categories:
-  - ai
+  - por-revisar
   - media
-  - files
 stack:
   - nextjs
   - react

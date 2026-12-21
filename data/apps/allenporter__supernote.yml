@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - docs
-  - ai
+  - por-revisar
 stack:
   - docker
 license: Apache-2.0

@@ -1,0 +1,73 @@
+id: ota-run__ota
+name: ota
+owner: ota-run
+repo: ota-run/ota
+url: https://github.com/ota-run/ota
+homepage: https://ota.run
+description: The execution contract for AI agents. Execution governance for software repositories, shared with humans and CI.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 86
+  forks: 1
+  openIssues: 0
+  pushedAt: 2026-11-04T04:23:58Z
+  createdAt: 2026-03-21T14:53:55Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v1.6.28
+    publishedAt: 2026-09-25T10:54:10Z
+  defaultBranch: main
+  headSha: 23ca11096211c8fc25c945ed0d684dc5859c8cbc
+  isTemplate: false
+  topics:
+    - cli
+    - configuration
+    - contracts
+    - developer-tools
+    - infrastructure
+    - ota
+    - productivity
+    - rust
+    - terminal
+    - validation
+    - workspace
+    - repo-readiness
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

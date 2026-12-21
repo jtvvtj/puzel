@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - ai
+  - por-revisar
 stack:
   - kotlin-android
   - typescript

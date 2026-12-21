@@ -1,0 +1,66 @@
+id: pytorch__vision
+name: vision
+owner: pytorch
+repo: pytorch/vision
+url: https://github.com/pytorch/vision
+homepage: https://pytorch.org/vision
+description: Datasets, Transforms and Models specific to Computer Vision
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 18087
+  forks: 7319
+  openIssues: 917
+  pushedAt: 2026-12-20T11:34:47Z
+  createdAt: 2016-11-09T23:11:43Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - C
+    - Objective-C++
+    - CMake
+  latestRelease:
+    tag: v0.29.2
+    publishedAt: 2026-10-28T16:02:36Z
+  defaultBranch: main
+  headSha: 4174d08e42fb04453a373a1208bb086913347adf
+  isTemplate: false
+  topics:
+    - computer-vision
+    - machine-learning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 21.3
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

@@ -1,0 +1,76 @@
+id: aider-ai__aider
+name: aider
+owner: Aider-AI
+repo: Aider-AI/aider
+url: https://github.com/Aider-AI/aider
+homepage: https://aider.chat/
+description: aider is AI pair programming in your terminal
+kind: app
+platforms:
+  - cli
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 50554
+  forks: 5195
+  openIssues: 1453
+  pushedAt: 2026-05-22T14:02:20Z
+  createdAt: 2023-05-09T18:57:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - Shell
+    - Tree-sitter Query
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v0.86.0
+    publishedAt: 2025-08-09T17:42:19Z
+  defaultBranch: main
+  headSha: 5dc9490bb35f9729ef2c95d00a19ccd30c26339c
+  isTemplate: false
+  topics:
+    - chatgpt
+    - cli
+    - command-line
+    - gpt-4
+    - openai
+    - gpt-3
+    - gpt-35-turbo
+    - claude-3
+    - gpt-4o
+    - anthropic
+    - gemini
+    - llama
+    - sonnet
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 25
+  recency: 7
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

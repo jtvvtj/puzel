@@ -11,6 +11,8 @@ platforms:
   - server
   - cli
 categories:
+  - programacion
+  - aprendizaje-automatico
   - devtools
   - ai
 stack:

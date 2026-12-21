@@ -1,0 +1,91 @@
+id: rustrak__rustrak
+name: rustrak
+owner: rustrak
+repo: rustrak/rustrak
+url: https://github.com/rustrak/rustrak
+homepage: https://rustrak.dev
+description: Self-hosted, open-source Sentry alternative in Rust. Error tracking, performance, logs and AI agent traces in one small container that works with the Sentry SDKs. SQLite or PostgreSQL.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - rust
+  - postgres
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 879
+  forks: 59
+  openIssues: 48
+  pushedAt: 2026-11-12T11:07:53Z
+  createdAt: 2026-01-22T10:36:38Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - MDX
+    - CSS
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: v0.26.0
+    publishedAt: 2026-11-11T17:36:35Z
+  defaultBranch: main
+  headSha: db6290dd99153e49f88535a48573b4335d99bb9f
+  isTemplate: false
+  topics:
+    - rust
+    - sentry
+    - error-tracking
+    - apm
+    - application-monitoring
+    - crash-reporting
+    - error-monitoring
+    - error-reporting
+    - logging
+    - monitoring
+    - observability
+    - self-hosted
+    - selfhosted
+    - docker
+    - open-source
+    - postgresql
+    - sentry-alternative
+    - sqlite
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 45
+    total: 127
+    deps: 2265
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 38
+scoreBreakdown:
+  stars: 10.4
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:30:18.016Z

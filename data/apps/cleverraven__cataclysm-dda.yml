@@ -1,0 +1,67 @@
+id: cleverraven__cataclysm-dda
+name: Cataclysm-DDA
+owner: CleverRaven
+repo: CleverRaven/Cataclysm-DDA
+url: https://github.com/CleverRaven/Cataclysm-DDA
+homepage: http://cataclysmdda.org
+description: Cataclysm - Dark Days Ahead. A turn-based survival game set in a post-apocalyptic world.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 13684
+  forks: 4782
+  openIssues: 1771
+  pushedAt: 2026-12-20T17:24:07Z
+  createdAt: 2012-09-26T22:57:43Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - CMake
+    - Java
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 0.I-1
+    publishedAt: 2026-09-20T10:46:58Z
+  defaultBranch: master
+  headSha: 5c7b8718dcf8eee856ad22b1d03c2d03ed836c5f
+  isTemplate: false
+  topics:
+    - cataclysm
+    - c-plus-plus
+    - game
+    - zombies
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 7.8
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:10.625Z

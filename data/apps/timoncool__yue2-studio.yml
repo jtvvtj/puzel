@@ -9,8 +9,8 @@ kind: app
 platforms:
   - desktop
 categories:
+  - aprendizaje-automatico
   - ai
-  - media
 stack:
   - tauri
   - rust

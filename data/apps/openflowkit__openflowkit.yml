@@ -11,8 +11,9 @@ platforms:
   - server
   - cli
 categories:
+  - programacion
+  - por-revisar
   - devtools
-  - ai
   - design
 stack:
   - react

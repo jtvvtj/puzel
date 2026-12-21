@@ -11,6 +11,7 @@ platforms:
   - desktop
   - server
 categories:
+  - erp
   - finance
 stack:
   - docker

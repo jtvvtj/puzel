@@ -1,0 +1,69 @@
+id: farama-foundation__chatarena
+name: ChatArena
+owner: Farama-Foundation
+repo: Farama-Foundation/ChatArena
+url: https://github.com/Farama-Foundation/ChatArena
+homepage: null
+description: ChatArena (or Chat Arena) is a Multi-Agent Language Game Environments for LLMs. The goal is to develop communication and collaboration capabilities of AIs.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1578
+  forks: 154
+  openIssues: 5
+  pushedAt: 2025-08-11T20:19:17Z
+  createdAt: 2023-03-06T21:47:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+  latestRelease:
+    tag: v0.1.18
+    publishedAt: 2023-12-21T00:41:25Z
+  defaultBranch: main
+  headSha: a15802dd89c0d69165bb0b07e70c2bac5a7c4e36
+  isTemplate: false
+  topics:
+    - large-language-models
+    - multi-agent
+    - natural-language-processing
+    - multi-agent-reinforcement-learning
+    - multi-agent-simulation
+    - ai
+    - python
+    - artificial-intelligence
+    - chatgpt
+    - gpt-4
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 37
+scoreBreakdown:
+  stars: 12.5
+  recency: 3
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:05.369Z

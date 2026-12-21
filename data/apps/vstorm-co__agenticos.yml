@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - ai
-  - finance
+  - por-revisar
 stack:
   - fastapi
   - typescript
@@ -21,6 +19,7 @@ stack:
 license: Apache-2.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 269
   forks: 52

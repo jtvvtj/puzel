@@ -1,0 +1,77 @@
+id: nousresearch__hermes-agent
+name: hermes-agent
+owner: NousResearch
+repo: NousResearch/hermes-agent
+url: https://github.com/NousResearch/hermes-agent
+homepage: https://hermesagent.com
+description: The agent that grows with you
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 274881
+  forks: 62837
+  openIssues: 22145
+  pushedAt: 2026-12-21T00:33:52Z
+  createdAt: 2025-07-22T22:22:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - MDX
+  latestRelease:
+    tag: v1.0.8
+    publishedAt: 2026-12-20T08:07:16Z
+  defaultBranch: main
+  headSha: 5ed9f859d02d6cf711a23576700905dc7d913ae4
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agent
+    - ai-agents
+    - llm
+    - anthropic
+    - chatgpt
+    - claude
+    - claude-code
+    - codex
+    - hermes
+    - hermes-agent
+    - nous-research
+    - openai
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

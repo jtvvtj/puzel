@@ -1,0 +1,72 @@
+id: emirmrkaljevic__usb-rea
+name: usb-rea
+owner: emirmrkaljevic
+repo: emirmrkaljevic/usb-rea
+url: https://github.com/emirmrkaljevic/usb-rea
+homepage: https://emirmrkaljevic.github.io/usb-rea/
+description: "Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server."
+kind: app
+platforms:
+  - cli
+categories:
+  - electronica
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 607
+  forks: 38
+  openIssues: 0
+  pushedAt: 2026-12-20T18:23:31Z
+  createdAt: 2026-10-13T22:37:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.7.26
+    publishedAt: 2026-12-20T18:23:31Z
+  defaultBranch: main
+  headSha: 27c1188126b328ac5034f128f9db9a8b84f76aed
+  isTemplate: false
+  topics:
+    - cli
+    - drivers
+    - libusb
+    - linux
+    - mcp
+    - mcp-server
+    - python
+    - pyusb
+    - reverse-engineering
+    - usb
+    - usbmon
+    - wireshark
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

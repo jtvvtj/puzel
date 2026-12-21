@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - health
+  - por-revisar
 stack:
   - go
   - typescript

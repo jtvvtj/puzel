@@ -1,0 +1,67 @@
+id: ledger__ledger
+name: ledger
+owner: ledger
+repo: ledger/ledger
+url: https://github.com/ledger/ledger
+homepage: https://www.ledger-cli.org
+description: Double-entry accounting system with a command-line reporting interface
+kind: app
+platforms:
+  - cli
+categories:
+  - finanzas-personales
+  - finance
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 6088
+  forks: 559
+  openIssues: 37
+  pushedAt: 2026-12-02T09:04:13Z
+  createdAt: 2008-05-12T19:39:49Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Perl
+    - CMake
+    - Shell
+    - Emacs Lisp
+  latestRelease:
+    tag: v3.4.1
+    publishedAt: 2025-10-26T05:57:54Z
+  defaultBranch: main
+  headSha: 81c26c7b97cb511a5d274dd4017a289ef820877b
+  isTemplate: false
+  topics:
+    - ledger
+    - plaintext-accounting
+    - accounting
+    - command-line-tool
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 17.4
+  recency: 20
+  scorecard: 7.5
+  ci: 10
+  license: 3
+  forks: 3.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:07.096Z

@@ -10,6 +10,11 @@ platforms:
   - ios
   - android
 categories:
+  - juegos
+  - aprendizaje-automatico
+  - ia-voz
+  - ia-llm-local
+  - games
   - ai
 stack:
   - react-native
@@ -93,4 +98,7 @@ scoreBreakdown:
   vulns: -10
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T08:44:09.824Z

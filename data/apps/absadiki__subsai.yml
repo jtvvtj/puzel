@@ -1,0 +1,68 @@
+id: absadiki__subsai
+name: subsai
+owner: absadiki
+repo: absadiki/subsai
+url: https://github.com/absadiki/subsai
+homepage: https://absadiki.github.io/subsai/
+description: 🎞️ Subtitles generation tool (Web-UI + CLI + Python package) powered by OpenAI's Whisper and its variants 🎞️
+kind: app
+platforms:
+  - cli
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1680
+  forks: 135
+  openIssues: 76
+  pushedAt: 2026-04-20T01:29:19Z
+  createdAt: 2023-02-28T02:16:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 5ed78a85d2b868a907c811404f7cd9179db39968
+  isTemplate: false
+  topics:
+    - cli
+    - webui
+    - whisper
+    - whisper-ai
+    - subtitles
+    - subtitles-generator
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 37
+scoreBreakdown:
+  stars: 12.7
+  recency: 7
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:26.235Z

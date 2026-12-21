@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - education
+  - por-revisar
 stack:
   - vue
 license: MIT

@@ -12,9 +12,7 @@ platforms:
   - android
   - server
 categories:
-  - ecommerce
-  - ai
-  - files
+  - devtools
 stack:
   - react
   - typescript

@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - blog-cms
-  - analytics
-  - media
 stack:
   - docker
 license: MIT

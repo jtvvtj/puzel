@@ -1,0 +1,77 @@
+id: paulpierre__rasagpt
+name: RasaGPT
+owner: paulpierre
+repo: paulpierre/RasaGPT
+url: https://github.com/paulpierre/RasaGPT
+homepage: https://rasagpt.dev
+description: 💬 RasaGPT is the first headless LLM chatbot platform built on top of Rasa and Langchain. Built w/ Rasa, FastAPI, Langchain, LlamaIndex, SQLModel, pgvector, ngrok, telegram
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - fastapi
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2451
+  forks: 246
+  openIssues: 53
+  pushedAt: 2025-11-12T14:43:36Z
+  createdAt: 2023-04-25T14:33:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 2f1051031a3883397879ae113ac9dd35b4c8d0cf
+  isTemplate: false
+  topics:
+    - ai
+    - chatbot
+    - fastapi
+    - gpt-3
+    - gpt-4
+    - langchain
+    - llama-index
+    - llm
+    - ml
+    - openai
+    - rasa
+    - rasa-chatbot
+    - rasa-core
+    - rasa-nlu
+    - telegram
+    - telegram-bot
+    - chatgpt
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 35
+scoreBreakdown:
+  stars: 14.1
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

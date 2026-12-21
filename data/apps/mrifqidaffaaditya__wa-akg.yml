@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - dashboard
-  - chat
-  - ai
-  - auth
 stack:
   - nextjs
   - react

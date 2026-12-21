@@ -9,8 +9,8 @@ kind: app
 platforms:
   - desktop
 categories:
-  - docs
-  - ai
+  - programacion
+  - devtools
 stack:
   - tauri
   - rust

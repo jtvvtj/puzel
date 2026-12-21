@@ -1,0 +1,77 @@
+id: zhengqbbb__cz-git
+name: cz-git
+owner: Zhengqbbb
+repo: Zhengqbbb/cz-git
+url: https://github.com/Zhengqbbb/cz-git
+homepage: https://cz-git.qbb.sh
+description: cz-git | czg  🛠️ DX first and more engineered, lightweight, customizable, standard output format Commitizen adapter and CLI
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1547
+  forks: 54
+  openIssues: 0
+  pushedAt: 2026-12-02T07:21:36Z
+  createdAt: 2022-02-15T07:17:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.14.1
+    publishedAt: 2026-11-28T08:48:56Z
+  defaultBranch: main
+  headSha: c0e4c1660b40be0fc14881d8386372c13755ec54
+  isTemplate: false
+  topics:
+    - commitizen-adapter
+    - commitizen
+    - commitlint
+    - nodejs
+    - emoji
+    - workflow
+    - commit
+    - node
+    - workflows
+    - emojis
+    - commit-message
+    - cli
+    - cz-git
+    - czg
+    - vitepress
+    - openai
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

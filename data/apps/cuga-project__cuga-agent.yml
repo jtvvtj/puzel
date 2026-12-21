@@ -1,0 +1,84 @@
+id: cuga-project__cuga-agent
+name: cuga-agent
+owner: cuga-project
+repo: cuga-project/cuga-agent
+url: https://github.com/cuga-project/cuga-agent
+homepage: https://cuga.dev
+description: CUGA is an open-source generalist agent harness for the enterprise, supporting complex task execution on web and APIs, OpenAPI/MCP integrations, composable architecture, reasoning modes, and policy-aware features.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1221
+  forks: 225
+  openIssues: 296
+  pushedAt: 2026-12-20T09:55:02Z
+  createdAt: 2025-09-11T11:58:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - Shell
+    - Jinja
+    - HTML
+  latestRelease:
+    tag: v0.4.6
+    publishedAt: 2026-11-22T12:26:12Z
+  defaultBranch: main
+  headSha: a65c9e005f3d3a3d0af87e43afeaf03053cdb8a1
+  isTemplate: false
+  topics:
+    - computer-use
+    - enterprise
+    - generalist-agent
+    - mcp
+    - coding-agent
+    - guardrails
+    - harness
+    - knowledge
+    - policies
+    - sandbox
+    - agentic-ai
+    - agents
+    - ai-agents
+    - hacktoberfest
+    - langgraph
+    - llm
+    - multi-agent
+    - openapi
+    - python
+    - rag
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

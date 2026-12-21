@@ -11,7 +11,6 @@ platforms:
   - android
   - server
 categories:
-  - ai
   - media
 stack:
   - go

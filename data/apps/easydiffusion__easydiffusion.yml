@@ -1,0 +1,67 @@
+id: easydiffusion__easydiffusion
+name: easydiffusion
+owner: easydiffusion
+repo: easydiffusion/easydiffusion
+url: https://github.com/easydiffusion/easydiffusion
+homepage: https://easydiffusion.github.io/
+description: An easy 1-click way to create beautiful artwork on your PC using AI, with no tech knowledge. Provides a browser UI for generating images from text prompts and images. Just enter your text prompt, and see the generated image.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 10489
+  forks: 860
+  openIssues: 93
+  pushedAt: 2026-11-05T06:21:41Z
+  createdAt: 2022-08-23T20:27:59Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+    - Batchfile
+    - Shell
+  latestRelease:
+    tag: v3.0.16
+    publishedAt: 2026-03-31T10:59:22Z
+  defaultBranch: main
+  headSha: 7caaf64acd47b6bc40ba2379571d48ea4cc29a6a
+  isTemplate: false
+  topics:
+    - art
+    - diffusion
+    - generative-art
+    - gui
+    - stable
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 19.3
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:32.580Z

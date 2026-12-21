@@ -9,9 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - landing
-  - analytics
-  - finance
+  - por-revisar
 stack:
   - swiftui
 license: MIT

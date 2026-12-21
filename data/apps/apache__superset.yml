@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - analytics
+  - ciencia
 stack:
   - react
   - flask
@@ -20,6 +20,7 @@ stack:
 license: Apache-2.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 75519
   forks: 18613

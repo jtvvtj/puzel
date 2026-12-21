@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - files
+  - por-revisar
 stack:
   - docker
 license: GPL-3.0

@@ -1,0 +1,81 @@
+id: baidu-baige__loongflow
+name: LoongFlow
+owner: baidu-baige
+repo: baidu-baige/LoongFlow
+url: https://github.com/baidu-baige/LoongFlow
+homepage: https://arxiv.org/abs/2512.24077
+description: LoongFlow is an expert-grade Agent framework for Loop Engineering. Through a Plan-Execute-Summary loop and structured experiential memory, it enables AI to continuously think, execute, reflect, and evolve across complex software engineering, mathematical, and machine learning tasks.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 490
+  forks: 59
+  openIssues: 2
+  pushedAt: 2026-04-09T12:12:52Z
+  createdAt: 2025-12-31T05:36:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.0.2
+    publishedAt: 2026-02-11T08:30:30Z
+  defaultBranch: main
+  headSha: 945c78bc1554f8281aac40320b3599bd68d528d7
+  isTemplate: false
+  topics:
+    - agent
+    - evolutionary-algorithms
+    - llm
+    - multi-agent
+    - baidu
+    - discovery
+    - evolutionary-computation
+    - genetic-algorithm
+    - iterative-methods
+    - iterative-refinement
+    - llm-ensemble
+    - optimize
+    - loongflow
+    - ai
+    - ai-agent
+    - evolve
+    - sota
+    - openevolve-alternative
+    - loop-engineering
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 8.3
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:18.648Z

@@ -1,0 +1,65 @@
+id: magnitudedev__magnitude
+name: magnitude
+owner: magnitudedev
+repo: magnitudedev/magnitude
+url: https://github.com/magnitudedev/magnitude
+homepage: https://magnitude.dev
+description: Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 23404
+  forks: 1969
+  openIssues: 107
+  pushedAt: 2026-12-21T00:57:59Z
+  createdAt: 2026-06-12T09:06:26Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - Cuda
+    - C++
+    - Metal
+  latestRelease:
+    tag: "@magnitudedev/cli@0.3.45"
+    publishedAt: 2026-12-20T22:13:53Z
+  defaultBranch: main
+  headSha: 780b37ccd4c828bc795fc141b1db90d615428d98
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.963Z

@@ -1,0 +1,74 @@
+id: kantorge__yaffa
+name: yaffa
+owner: kantorge
+repo: kantorge/yaffa
+url: https://github.com/kantorge/yaffa
+homepage: null
+description: Yaffa is a personal finance web application, focusing on the support of long term financial planning.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - vue
+  - laravel
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+  - curated
+metrics:
+  stars: 113
+  forks: 11
+  openIssues: 4
+  pushedAt: 2026-11-13T22:04:56Z
+  createdAt: 2020-09-21T18:41:45Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Vue
+    - Blade
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v4.6.0
+    publishedAt: 2026-11-07T21:39:32Z
+  defaultBranch: develop
+  headSha: e3936669c7906550024f56e61aca80cf0d834da8
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 567
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

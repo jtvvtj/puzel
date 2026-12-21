@@ -1,0 +1,78 @@
+id: marph91__jimmy
+name: jimmy
+owner: marph91
+repo: marph91/jimmy
+url: https://github.com/marph91/jimmy
+homepage: https://marph91.github.io/jimmy/
+description: Convert your notes to Markdown
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 556
+  forks: 32
+  openIssues: 7
+  pushedAt: 2026-12-20T15:49:33Z
+  createdAt: 2024-04-01T11:31:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v1.1.31
+    publishedAt: 2026-10-22T17:47:47Z
+  defaultBranch: master
+  headSha: ca059632c069105d268642cdbc3160b34f7f4004
+  isTemplate: false
+  topics:
+    - google-keep
+    - markdown
+    - pandoc
+    - simplenote
+    - tiddlywiki
+    - notion
+    - obsidian
+    - synology
+    - zoho
+    - standard-notes
+    - standardnotes
+    - textbundle
+    - bear
+    - markdown-converter
+    - joplin
+    - microsoft-office
+    - telegram
+    - cherrytree
+    - onenote
+    - signal
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 8.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

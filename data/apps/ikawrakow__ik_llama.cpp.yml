@@ -1,0 +1,61 @@
+id: ikawrakow__ik_llama.cpp
+name: ik_llama.cpp
+owner: ikawrakow
+repo: ikawrakow/ik_llama.cpp
+url: https://github.com/ikawrakow/ik_llama.cpp
+homepage: null
+description: llama.cpp fork with additional SOTA quants and improved performance
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3624
+  forks: 579
+  openIssues: 74
+  pushedAt: 2026-12-20T16:17:56Z
+  createdAt: 2024-06-27T06:01:47Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Cuda
+    - C
+    - Python
+    - Jinja
+    - Metal
+  latestRelease: null
+  defaultBranch: main
+  headSha: 578feec68ce5f0322332888417319172cfb1c54a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

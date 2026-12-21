@@ -1,0 +1,74 @@
+id: nvidia__tensorrt-llm
+name: TensorRT-LLM
+owner: NVIDIA
+repo: NVIDIA/TensorRT-LLM
+url: https://github.com/NVIDIA/TensorRT-LLM
+homepage: https://nvidia.github.io/TensorRT-LLM
+description: TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ia-llm-local
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 15316
+  forks: 3051
+  openIssues: 832
+  pushedAt: 2026-12-20T22:39:37Z
+  createdAt: 2023-08-16T17:14:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - C
+    - Groovy
+    - CMake
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-11-20T02:45:00Z
+  defaultBranch: main
+  headSha: 7222c8345248b9b10692c3427571eb36381708c4
+  isTemplate: false
+  topics:
+    - blackwell
+    - cuda
+    - moe
+    - pytorch
+    - llm-serving
+    - rubin
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:09.963Z

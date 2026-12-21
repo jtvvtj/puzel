@@ -8,7 +8,9 @@ description: Security-focused linter for Docker Compose files. Catches dangerous
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - docker
 license: MIT

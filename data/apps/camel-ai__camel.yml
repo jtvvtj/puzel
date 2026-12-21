@@ -1,0 +1,73 @@
+id: camel-ai__camel
+name: camel
+owner: camel-ai
+repo: camel-ai/camel
+url: https://github.com/camel-ai/camel
+homepage: https://docs.camel-ai.org/
+description: "🐫 CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 18147
+  forks: 2187
+  openIssues: 353
+  pushedAt: 2026-12-16T07:16:29Z
+  createdAt: 2023-03-17T21:41:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.2.90
+    publishedAt: 2026-03-22T08:37:36Z
+  defaultBranch: master
+  headSha: 09d0ffaf6d2091247a41d497e79fc21c6eb15ea6
+  isTemplate: false
+  topics:
+    - ai-societies
+    - artificial-intelligence
+    - deep-learning
+    - large-language-models
+    - multi-agent-systems
+    - natural-language-processing
+    - communicative-ai
+    - cooperative-ai
+    - agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.7
+  scorecardDate: 2026-12-17T07:19:25Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 21.3
+  recency: 20
+  scorecard: 10.1
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:05.369Z

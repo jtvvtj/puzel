@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - analytics
+  - por-revisar
 stack:
   - react-native
   - react

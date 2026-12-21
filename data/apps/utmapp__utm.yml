@@ -8,7 +8,8 @@ description: Virtual machines for iOS and macOS
 kind: app
 platforms:
   - ios
-categories: []
+categories:
+  - games
 stack:
   - swiftui
 license: Apache-2.0

@@ -9,8 +9,7 @@ kind: example
 platforms:
   - web
 categories:
-  - saas
-  - ecommerce
+  - por-revisar
 stack: []
 license: MIT-0
 sources:

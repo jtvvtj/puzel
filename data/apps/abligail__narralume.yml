@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - apps-con-ia
   - ai
-  - forms
 stack:
   - react
   - typescript

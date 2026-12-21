@@ -9,10 +9,8 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - ecommerce
+  - programacion
   - devtools
-  - ai
 stack:
   - typescript
 license: MIT

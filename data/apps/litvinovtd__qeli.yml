@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - finance
+  - por-revisar
 stack:
   - kotlin-android
   - rust

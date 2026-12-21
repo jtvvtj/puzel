@@ -11,6 +11,7 @@ platforms:
   - server
 categories:
   - media
+  - files
 stack:
   - typescript
   - docker

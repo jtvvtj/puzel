@@ -1,0 +1,68 @@
+id: nvidia__cuml
+name: cuml
+owner: NVIDIA
+repo: NVIDIA/cuml
+url: https://github.com/NVIDIA/cuml
+homepage: https://docs.nvidia.com/cuml/
+description: "NVIDIA cuML: GPU-Accelerated Machine Learning"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5343
+  forks: 693
+  openIssues: 746
+  pushedAt: 2026-12-18T16:07:04Z
+  createdAt: 2018-10-11T15:45:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - Cython
+    - Jupyter Notebook
+    - CMake
+  latestRelease:
+    tag: v26.12.00
+    publishedAt: 2026-12-09T20:05:15Z
+  defaultBranch: main
+  headSha: bcb88a9907db3fb791ef92b50803a7d7c7ac07ea
+  isTemplate: false
+  topics:
+    - machine-learning-algorithms
+    - machine-learning
+    - cuda
+    - gpu
+    - nvidia
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

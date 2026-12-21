@@ -8,7 +8,9 @@ description: 📝 CodeEdit App for macOS – Elevate your code editing experienc
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - swiftui
 license: MIT

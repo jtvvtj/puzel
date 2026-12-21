@@ -12,6 +12,7 @@ platforms:
   - server
 categories:
   - docs
+  - files
 stack:
   - react
   - electron

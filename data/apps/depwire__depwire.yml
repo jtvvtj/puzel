@@ -1,0 +1,82 @@
+id: depwire__depwire
+name: depwire
+owner: depwire
+repo: depwire/depwire
+url: https://github.com/depwire/depwire
+homepage: https://depwire.dev/
+description: The missing context layer for AI-assisted refactoring
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - express
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 75
+  forks: 7
+  openIssues: 1
+  pushedAt: 2026-12-02T22:04:37Z
+  createdAt: 2026-02-25T11:43:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Python
+    - CSS
+    - Text
+  latestRelease:
+    tag: v1.29.1
+    publishedAt: 2026-12-02T20:32:06Z
+  defaultBranch: main
+  headSha: 781ccc253f85f2fb09b5f28e8d7d9c981ad1e1ab
+  isTemplate: false
+  topics:
+    - ai-coding-assistant
+    - arc-diagram
+    - cli
+    - code-analysis
+    - dead-code
+    - dependency-graph
+    - developer-tools
+    - go
+    - javascript
+    - mcp
+    - python
+    - rust
+    - typescript
+    - model-context-protocl
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 1.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:48.055Z

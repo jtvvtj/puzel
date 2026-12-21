@@ -1,0 +1,79 @@
+id: speakeasy-api__gram
+name: gram
+owner: speakeasy-api
+repo: speakeasy-api/gram
+url: https://github.com/speakeasy-api/gram
+homepage: https://www.speakeasy.com
+description: The AI control plane for every agent in your enterprise, built around an enterprise-grade MCP gateway. Give each team one governed path to its MCP servers, provisioned by role from the IdP you already run, with security policy enforced on every action.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 288
+  forks: 37
+  openIssues: 0
+  pushedAt: 2026-12-19T14:42:53Z
+  createdAt: 2025-08-06T19:24:20Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - PLpgSQL
+    - Python
+    - Rust
+    - Shell
+  latestRelease:
+    tag: server@2.49.0
+    publishedAt: 2026-12-08T02:47:04Z
+  defaultBranch: main
+  headSha: f4354633ab65eaadd3abe8acda00d64b8bc8c948
+  isTemplate: false
+  topics:
+    - mcp
+    - openapi
+    - agents
+    - golang
+    - serverless
+    - typescript
+    - aisdk
+    - openrouter
+    - mcp-servers
+    - clis
+    - mcp-gateway
+    - mcp-server
+    - mcp-tools
+    - skills
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

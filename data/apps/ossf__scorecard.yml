@@ -1,0 +1,65 @@
+id: ossf__scorecard
+name: scorecard
+owner: ossf
+repo: ossf/scorecard
+url: https://github.com/ossf/scorecard
+homepage: https://scorecard.dev
+description: OpenSSF Scorecard - Security health metrics for Open Source
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 5953
+  forks: 832
+  openIssues: 274
+  pushedAt: 2026-12-18T08:24:20Z
+  createdAt: 2020-10-09T14:48:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v5.7.0
+    publishedAt: 2026-11-19T03:18:48Z
+  defaultBranch: main
+  headSha: 315fcf486ec33d15721263037cf7d5394251e386
+  isTemplate: false
+  topics:
+    - scorecard
+    - openssf-scorecard
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.6
+  scorecardDate: 2026-12-19T01:37:51Z
+  scorecardVulns: 5
+  osv: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 12.9
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -5
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

@@ -1,0 +1,84 @@
+id: cherryhq__cherry-studio
+name: cherry-studio
+owner: CherryHQ
+repo: CherryHQ/cherry-studio
+url: https://github.com/CherryHQ/cherry-studio
+homepage: https://cherryai.com
+description: Your AI workspace for models, agents, and productivity.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - apps-con-ia
+  - ai
+stack:
+  - react
+  - electron
+  - drizzle
+  - tailwind
+  - shadcn
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 54649
+  forks: 5426
+  openIssues: 2583
+  pushedAt: 2026-12-21T01:12:40Z
+  createdAt: 2024-05-24T01:56:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - HTML
+    - CSS
+    - C++
+  latestRelease:
+    tag: v2.2.9
+    publishedAt: 2026-12-20T03:50:04Z
+  defaultBranch: main
+  headSha: cf5e95e778ad85e64a24fc514be0e234f12cf267
+  isTemplate: false
+  topics:
+    - ai-agents
+    - agent-workspace
+    - agentic-workspace
+    - ai-models
+    - ai-productivity
+    - ai-workspace
+    - agent-skills
+    - llm
+    - mcp-client
+    - ollama
+    - computer-use
+    - mcp
+    - rag
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.999Z

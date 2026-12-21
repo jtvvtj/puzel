@@ -1,0 +1,70 @@
+id: ridgelinecyberdefence__vanguard
+name: vanguard
+owner: ridgelinecyberdefence
+repo: ridgelinecyberdefence/vanguard
+url: https://github.com/ridgelinecyberdefence/vanguard
+homepage: https://github.com/ridgelinecyberdefence/vanguard
+description: "Cross-platform incident response toolkit. 28 pre-built use cases in a single zero-install binary: triage, threat hunting, memory forensics, disk collection, remote operations, and Velociraptor management. Works air-gapped, with automated timeline generation."
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 168
+  forks: 12
+  openIssues: 0
+  pushedAt: 2026-07-28T22:40:12Z
+  createdAt: 2026-05-03T12:27:13Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - HTML
+    - Go Template
+    - Python
+    - PowerShell
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-07-06T12:14:32Z
+  defaultBranch: main
+  headSha: 1da6a9d611d9f28c9e15debdb0dff4b26e588712
+  isTemplate: false
+  topics:
+    - blue-team
+    - cybersecurity
+    - dfir
+    - forensics
+    - incident-response-management
+    - memory-forensics
+    - threat-hunting
+    - velociraptor
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 4.4
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

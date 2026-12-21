@@ -11,8 +11,7 @@ platforms:
   - ios
   - desktop
 categories:
-  - docs
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - react

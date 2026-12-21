@@ -11,6 +11,8 @@ platforms:
   - android
   - desktop
 categories:
+  - programacion
+  - herramientas-ia
   - devtools
   - ai
 stack:

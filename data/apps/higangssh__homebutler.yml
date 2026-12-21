@@ -11,9 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - analytics
-  - ai
-  - files
+  - por-revisar
 stack:
   - svelte
   - go

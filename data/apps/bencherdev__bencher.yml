@@ -9,7 +9,9 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - rust
   - typescript
@@ -17,6 +19,7 @@ stack:
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - awesome-categorias
 metrics:
   stars: 929
   forks: 42

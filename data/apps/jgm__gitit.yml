@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - devtools
+  - docs
 stack: []
 license: GPL-2.0
 sources:

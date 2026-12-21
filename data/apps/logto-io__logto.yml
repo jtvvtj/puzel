@@ -9,8 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - ai
   - auth
   - email
 stack:

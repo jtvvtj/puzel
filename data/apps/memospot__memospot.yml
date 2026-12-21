@@ -12,8 +12,6 @@ platforms:
   - server
 categories:
   - docs
-  - social
-  - analytics
 stack:
   - svelte
   - tauri

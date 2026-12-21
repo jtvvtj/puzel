@@ -8,7 +8,8 @@ description: 🚀 Replicate your production environment locally using Docker. Ju
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - laravel
   - docker

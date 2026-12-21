@@ -1,0 +1,96 @@
+id: tyktechnologies__tyk
+name: tyk
+owner: TykTechnologies
+repo: TykTechnologies/tyk
+url: https://github.com/TykTechnologies/tyk
+homepage: https://tyk.io/docs/getting-started/quick-start
+description: Open Source API and AI Gateway supporting REST, GraphQL, TCP, gRPC and MCP (Model Context Protocol)
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - go
+  - graphql
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 10883
+  forks: 1170
+  openIssues: 195
+  pushedAt: 2026-11-13T23:33:30Z
+  createdAt: 2014-05-07T14:38:24Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Python
+    - JavaScript
+    - Java
+    - Lua
+  latestRelease:
+    tag: v5.16.0
+    publishedAt: 2026-10-27T07:39:50Z
+  defaultBranch: master
+  headSha: d6faaedeaccc351e65a116e68b53013c397276c5
+  isTemplate: false
+  topics:
+    - go
+    - api
+    - api-management
+    - api-gateway
+    - tyk
+    - microservices
+    - kubernetes
+    - k8s
+    - graphql
+    - grpc
+    - cloudnative
+    - reverse-proxy
+    - ai
+    - ai-gateway
+    - llm
+    - mcp
+    - model-context-protocol
+    - llm-gateway
+    - llm-ops
+    - mcp-gateway
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 11
+    criticalUnfixed: 0
+    high: 67
+    total: 188
+    deps: 916
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 19.5
+  recency: 16
+  scorecard: 7.2
+  ci: 2
+  license: 3
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:32:44.619Z

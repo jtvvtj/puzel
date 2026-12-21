@@ -1,0 +1,81 @@
+id: skyvern-ai__skyvern
+name: skyvern
+owner: Skyvern-AI
+repo: Skyvern-AI/skyvern
+url: https://github.com/Skyvern-AI/skyvern
+homepage: https://www.skyvern.com
+description: Automate browser based workflows with AI
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 23724
+  forks: 2285
+  openIssues: 61
+  pushedAt: 2026-12-20T23:56:27Z
+  createdAt: 2024-02-28T15:45:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Jinja
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.0.59
+    publishedAt: 2026-12-19T23:22:24Z
+  defaultBranch: main
+  headSha: 752ab551ee80c848e23c4fd3459d5e630c238587
+  isTemplate: false
+  topics:
+    - api
+    - automation
+    - browser
+    - computer
+    - gpt
+    - llm
+    - playwright
+    - python
+    - rpa
+    - vision
+    - workflow
+    - browser-automation
+    - ai
+    - powerautomate
+    - puppeteer
+    - selenium
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

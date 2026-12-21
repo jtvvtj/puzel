@@ -1,0 +1,88 @@
+id: ghost-in-the-droid__android-agent
+name: android-agent
+owner: ghost-in-the-droid
+repo: ghost-in-the-droid/android-agent
+url: https://github.com/ghost-in-the-droid/android-agent
+homepage: https://ghostinthedroid.com
+description: "Give any AI agent a real phone: Android over ADB, iPhone over WebDriverAgent. 66 MCP tools, a Skill Hub with 117 skills for 113 apps, and human-in-the-loop steps (a person solves the captcha, the agent carries on)."
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - por-revisar
+stack:
+  - vue
+  - kotlin-android
+  - fastapi
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 446
+  forks: 55
+  openIssues: 6
+  pushedAt: 2026-11-15T00:22:49Z
+  createdAt: 2026-04-08T01:31:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - Astro
+    - TypeScript
+    - Swift
+    - Kotlin
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-11-14T19:30:09Z
+  defaultBranch: main
+  headSha: 8974838fd74c06944583c9dcea66570bc4c5c161
+  isTemplate: false
+  topics:
+    - adb
+    - android
+    - android-automation
+    - automation
+    - fastapi
+    - mcp
+    - open-source
+    - phone-farm
+    - python
+    - skill-system
+    - vue
+    - ios
+    - iphone
+    - webdriveragent
+    - ai-agents
+    - claude-code
+    - human-in-the-loop
+    - llm
+    - mobile-automation
+    - skill-hub
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 7.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

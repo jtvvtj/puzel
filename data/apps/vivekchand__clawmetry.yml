@@ -1,0 +1,88 @@
+id: vivekchand__clawmetry
+name: clawmetry
+owner: vivekchand
+repo: vivekchand/clawmetry
+url: https://github.com/vivekchand/clawmetry
+homepage: https://clawmetry.com
+description: "Observability and governance for digital agents and physical AI. Monitor Claude Code, Codex, Cursor and OpenClaw: sessions, tool calls, tokens and spend. Connect robot intent, telemetry and operator policies in scoped pilots for humanoids, robot dogs and drones."
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - herramientas-ia
+  - analytics
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 443
+  forks: 75
+  openIssues: 64
+  pushedAt: 2026-12-20T18:35:29Z
+  createdAt: 2026-02-13T06:49:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - TypeScript
+    - Shell
+  latestRelease:
+    tag: v0.12.972
+    publishedAt: 2026-12-19T21:31:49Z
+  defaultBranch: main
+  headSha: 09e5a6c72ee7c1db952e6ec89d804a65ac962a64
+  isTemplate: false
+  topics:
+    - ai-agent
+    - monitoring
+    - observability
+    - openclaw
+    - opentelemetry
+    - python
+    - clawmetry
+    - agent-monitoring
+    - ai-agents
+    - aider
+    - claude-code
+    - codex
+    - cost-tracking
+    - cursor
+    - developer-tools
+    - goose
+    - llm
+    - llm-observability
+    - gemini-cli
+    - github-copilot
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.2
+  scorecardDate: 2026-12-20T18:36:02Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 7.9
+  recency: 20
+  scorecard: 13.8
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

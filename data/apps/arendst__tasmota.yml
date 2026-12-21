@@ -10,12 +10,13 @@ platforms:
   - web
   - server
 categories:
-  - docs
+  - electronica
   - iot
 stack: []
 license: GPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 24988
   forks: 5212

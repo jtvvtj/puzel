@@ -1,0 +1,67 @@
+id: superagent-ai__superagent
+name: superagent
+owner: superagent-ai
+repo: superagent-ai/superagent
+url: https://github.com/superagent-ai/superagent
+homepage: https://superagent.sh
+description: Superagent protects your AI applications against prompt injections, data leaks, and harmful outputs. Embed safety directly into your app and prove compliance to your customers.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 6917
+  forks: 969
+  openIssues: 11
+  pushedAt: 2026-08-25T09:45:01Z
+  createdAt: 2023-05-10T18:50:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+  latestRelease:
+    tag: node-v0.0.9
+    publishedAt: 2025-09-14T06:34:49Z
+  defaultBranch: main
+  headSha: c9e646271bf15cf7ea7b8e2de9de98008ea1099d
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - anthropic
+    - openai
+    - security
+    - guardrails
+    - prompt-injection
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 17.8
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

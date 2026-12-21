@@ -1,0 +1,73 @@
+id: lazyagi__lazymind
+name: LazyMind
+owner: LazyAGI
+repo: LazyAGI/LazyMind
+url: https://github.com/LazyAGI/LazyMind
+homepage: null
+description: An AI Skill Runtime for knowledge-intensive work which makes everything under your control.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1115
+  forks: 95
+  openIssues: 9
+  pushedAt: 2026-12-18T09:28:59Z
+  createdAt: 2024-07-03T11:00:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - HTML
+    - JavaScript
+    - SCSS
+  latestRelease:
+    tag: v0.5.1
+    publishedAt: 2026-11-18T07:06:31Z
+  defaultBranch: main
+  headSha: ea9b67ab745c61b4f341f136d0e2ab937e13dca7
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agent
+    - harness
+    - rag
+    - work
+    - workflow
+    - ai-agents
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

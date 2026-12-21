@@ -1,0 +1,64 @@
+id: openbmb__bmtrain
+name: BMTrain
+owner: OpenBMB
+repo: OpenBMB/BMTrain
+url: https://github.com/OpenBMB/BMTrain
+homepage: null
+description: Efficient Training (including pre-training and fine-tuning) for Big Models
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 627
+  forks: 90
+  openIssues: 4
+  pushedAt: 2026-07-07T14:07:23Z
+  createdAt: 2021-12-01T02:58:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - CMake
+    - C
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2025-05-13T07:16:28Z
+  defaultBranch: main
+  headSha: 36a44fe525342f84b082682aaabbe30ae5e22a14
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 40
+scoreBreakdown:
+  stars: 9.2
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:24.265Z

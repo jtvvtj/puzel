@@ -1,0 +1,66 @@
+id: microsoft__jarvis
+name: JARVIS
+owner: microsoft
+repo: microsoft/JARVIS
+url: https://github.com/microsoft/JARVIS
+homepage: null
+description: "JARVIS, a system to connect LLMs with ML community. Paper: https://arxiv.org/pdf/2303.17580.pdf"
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - vue
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 25963
+  forks: 2335
+  openIssues: 4396
+  pushedAt: 2025-07-29T13:44:13Z
+  createdAt: 2023-03-30T02:57:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - TypeScript
+    - Shell
+    - JavaScript
+    - PowerShell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 7624cf388b47334ff8a0868e7d862dde18cfda86
+  isTemplate: false
+  topics:
+    - deep-learning
+    - platform
+    - pytorch
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 22.6
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:12.020Z

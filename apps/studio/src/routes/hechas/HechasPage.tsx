@@ -1,14 +1,25 @@
 /** «Apps ya hechas»: se miran con foto, se abre una, y se usa como base conservándola entera. */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { ArrowUpRight, ChevronLeft, Download, Plus, Search } from '@/components/icons'
+import { ArrowUpRight, ChevronLeft, Download, FolderOpen, Plus, Search } from '@/components/icons'
 import { Barra, Caja, Dicho, entrada, Espera, Foto, Hoja, Lista, Pestanas } from '@/components/piezas-ui'
 import { QuienConstruye, SinAsistente } from '@/components/QuienConstruye'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { pedir, textoDe, useDatos, useMia, type Opciones, type Resumen } from '@/lib/taller'
 
-interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: string; puntos: number; licencia: string; sitio: string | null; estrellas: number }
+type Camino = 'conecta' | 'abre'
+interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: string; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas?: string[]; permiso: 'libre' | 'compartir' | 'revisar' }
+/** Los dos caminos, dichos en simple en cada base. */
+export const CAMINO: Record<Camino, { titulo: string; detalle: string }> = {
+  conecta: { titulo: 'Puzel la conecta por ti', detalle: 'La paso a la forma de Puzel: piezas, pruebas, servicios conectados y publicarla.' },
+  abre: { titulo: 'La abres y la IA te acompaña', detalle: 'Se baja tal como viene, en su propio lenguaje, y la abres como una carpeta tuya: archivos, terminal, chat con la IA, historial y el mapa de tu app.' },
+}
+const PERMISO: Record<Hecha['permiso'], (l: string) => string> = {
+  libre: (l) => `Sí, gratis, también para vender (${l}). Hay que nombrar a quien la hizo.`,
+  compartir: (l) => `Sí, gratis (${l}). Si la compartes cambiada, esa licencia pide que también compartas tu código con la misma licencia.`,
+  revisar: (l) => `Su licencia (${l}) no es de las conocidas. Léela antes de venderla o compartirla.`,
+}
 interface Pagina { total: number; apps: Hecha[]; tipos: string[] }
 /** Se guardan al llegar la primera vez: al buscar otra cosa, la lista no se vacía. */
 let TIPOS: string[] = []
@@ -33,35 +44,39 @@ function FotoAlVerla({ a, className }: { a: Hecha; className: string }) {
   )
 }
 function Todas() {
-  const { q = '', tipo = '' } = useSearch({ from: '/hechas' })
+  const { q = '', tipo = '', camino = '' } = useSearch({ from: '/hechas' })
   const ir = useNavigate()
   const [texto, setTexto] = useState(q)
   const [mas, setMas] = useState<{ de: string; apps: Hecha[] }>({ de: '', apps: [] })
   const [error, setError] = useState('')
-  const ruta = `/hechas?q=${encodeURIComponent(q)}&tipo=${encodeURIComponent(tipo)}`
+  const ruta = `/hechas?q=${encodeURIComponent(q)}&tipo=${encodeURIComponent(tipo)}&camino=${encodeURIComponent(camino)}`
+  const buscarCon = (x: { q?: string; tipo?: string; camino?: string }) => void ir({ to: '/hechas', search: { q: (x.q ?? q) || undefined, tipo: (x.tipo ?? tipo) || undefined, camino: (x.camino ?? camino) || undefined } })
   const d = useDatos<Pagina>(ruta)
   if (d.datos) TIPOS = d.datos.tipos
   const apps = [...(d.datos?.apps ?? []), ...(mas.de === ruta ? mas.apps : [])]
   const verMas = () => pedir<Pagina>(`${ruta}&desde=${apps.length}`).then((x) => setMas({ de: ruta, apps: [...(mas.de === ruta ? mas.apps : []), ...x.apps] }), (e) => setError(textoDe(e)))
   return (
-    <Hoja titulo="Apps ya hechas" bajada="Otras personas las hicieron y las regalan. Mira cómo son, y cambia a tu gusto la que te sirva." acciones={<Link to="/apps" className={btn({ variant: 'ghost', size: 'md' })}>Ver el catálogo completo</Link>}>
+    <Hoja titulo="Apps ya hechas" bajada="Otras personas las hicieron y las regalan: apps, apps con IA, agentes, modelos de IA para tu computador, programas para electrónica, juegos y más. Mira cómo son y elige la que te sirva." acciones={<Link to="/apps" className={btn({ variant: 'ghost', size: 'md' })}>Ver el catálogo completo</Link>}>
       <Caja className="p-4">
         <form
           className="flex flex-wrap gap-3"
           onSubmit={(e) => {
             e.preventDefault()
-            void ir({ to: '/hechas', search: { q: texto.trim() || undefined, tipo: tipo || undefined } })
+            buscarCon({ q: texto.trim() })
           }}
         >
           <label htmlFor="buscar-app" className="sr-only">Qué app buscas</label>
           <input id="buscar-app" type="search" className={cn(entrada, 'flex-[1_1_240px]')} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Una tienda, un blog, reservas…" />
           <label className="sr-only" htmlFor="tipo-app">De qué tipo</label>
-          <select id="tipo-app" className="tgh-select h-[46px] min-w-0 flex-[0_1_220px] rounded-[9px] border border-input bg-fondo pr-9 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" value={tipo} onChange={(e) => void ir({ to: '/hechas', search: { q: q || undefined, tipo: e.target.value || undefined } })}>
+          <select id="tipo-app" className="tgh-select h-[46px] min-w-0 flex-[0_1_220px] rounded-[9px] border border-input bg-fondo pr-9 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" value={tipo} onChange={(e) => buscarCon({ tipo: e.target.value })}>
             <option value="">De cualquier tipo</option>
             {(tipo && !TIPOS.includes(tipo) ? [tipo, ...TIPOS] : TIPOS).map((t) => <option key={t}>{t}</option>)}
           </select>
           <Button type="submit" size="md" className="h-[46px]"><Search /> Buscar</Button>
         </form>
+        <div className="mt-3">
+          <Pestanas etiqueta="Cómo se usa" valor={(camino || 'todas') as 'todas' | Camino} alCambiar={(v) => buscarCon({ camino: v === 'todas' ? '' : v })} opciones={[['todas', 'Todas'], ['conecta', CAMINO.conecta.titulo], ['abre', CAMINO.abre.titulo]]} />
+        </div>
       </Caja>
       {(d.error || error) && <Dicho der={<Button size="md" onClick={d.otraVez}>Intentar de nuevo</Button>}>{d.error || error}</Dicho>}
       {!d.datos && !d.error && (
@@ -78,13 +93,14 @@ function Todas() {
             <div className="flex flex-1 flex-col gap-3 p-4">
               <div>
                 <h2 className="font-semibold break-words">{a.nombre}</h2>
-                <p className="text-sm text-muted-foreground">{a.tipos.slice(0, 2).join(' · ') || 'App web'}</p>
+                <p className="text-sm text-muted-foreground">{a.tipos.slice(0, 2).join(' · ') || (a.camino === 'conecta' ? 'App web' : 'Programa')}{a.lenguaje ? ` · ${a.lenguaje}` : ''}</p>
               </div>
+              <p className={cn('flex items-center gap-1.5 text-sm font-medium', a.camino === 'conecta' ? 'text-enlace' : 'text-foreground/80')}>{a.camino === 'conecta' ? <Plus className="size-4" aria-hidden /> : <FolderOpen className="size-4" aria-hidden />}{CAMINO[a.camino].titulo}</p>
               <div className="mt-auto">
                 <p className="flex justify-between text-sm"><span className="text-muted-foreground">Confianza</span><span className="font-semibold">{a.confianza}</span></p>
                 <Barra parte={a.puntos} className="mt-1.5" />
               </div>
-              <Link to="/hechas" search={{ q: q || undefined, tipo: tipo || undefined, app: a.repo }} className={btn({ size: 'md', className: 'self-start' })} aria-label={`Verla en grande: ${a.nombre}`}>Verla en grande</Link>
+              <Link to="/hechas" search={{ q: q || undefined, tipo: tipo || undefined, camino: camino || undefined, app: a.repo }} className={btn({ size: 'md', className: 'self-start' })} aria-label={`Verla en grande: ${a.nombre}`}>Verla en grande</Link>
             </div>
           </li>
         ))}
@@ -112,7 +128,7 @@ function Una({ repo }: { repo: string }) {
       bajada={`La hizo ${a.autor} y la regala.`}
       acciones={
         <>
-          <Link to="/hechas" search={{ q: s.q, tipo: s.tipo }} className={btn({ variant: 'ghost', size: 'md' })}><ChevronLeft /> Ver otras</Link>
+          <Link to="/hechas" search={{ q: s.q, tipo: s.tipo, camino: s.camino }} className={btn({ variant: 'ghost', size: 'md' })}><ChevronLeft /> Ver otras</Link>
           {a.sitio && <a href={a.sitio} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>Probarla en internet <ArrowUpRight /></a>}
         </>
       }
@@ -120,10 +136,33 @@ function Una({ repo }: { repo: string }) {
       <div className="flex flex-wrap items-start gap-6">
         <div className="min-w-0 flex-[3_1_460px] space-y-3">
           <Foto ruta={a.sitio ? `/hechas/foto?repo=${encodeURIComponent(a.repo)}` : null} alt={`Portada de ${a.nombre}`} sin="No hay foto de esta app" className="aspect-[16/10] rounded-xl border border-input" />
-          <p className="text-sm text-muted-foreground">Es una foto de su sitio web: la app puede verse distinta. Si sus imágenes no vienen incluidas, verás dibujos hasta que pongas las tuyas.</p>
+          <p className="text-sm text-muted-foreground">{a.camino === 'conecta' ? 'Es una foto de su sitio web: la app puede verse distinta. Si sus imágenes no vienen incluidas, verás dibujos hasta que pongas las tuyas.' : 'Es una foto de su sitio web, si tiene uno.'}</p>
         </div>
         <div className="min-w-0 flex-[2_1_300px] space-y-4">
-          {usar && op ? (
+          <Dicho tono="azul" titulo={CAMINO[a.camino].titulo}>{CAMINO[a.camino].detalle}</Dicho>
+          {a.avisos.map((x) => <Dicho key={x} tono="aviso" titulo="Antes de usarla">{x}</Dicho>)}
+          {a.notas?.map((x) => <p key={x} className="text-sm text-muted-foreground">{x}</p>)}
+          {a.camino === 'abre' ? (
+            <>
+              <Caja>
+                <Lista>
+                  {[
+                    ['¿Qué es?', a.tipos.length ? `${a.tipos.slice(0, 3).join(', ')}.` : 'Un programa.', a.que],
+                    ['¿En qué está hecha?', a.lenguaje ? `En ${a.lenguaje}. Puzel no la cambia de lenguaje: la abre tal como viene.` : 'Puzel no la cambia: la abre tal como viene.'],
+                    ['¿La puedo usar?', PERMISO[a.permiso](a.licencia)],
+                    [`¿Es de confiar? ${a.confianza}`, `${CONFIANZA[a.confianza]} Se baja sin ejecutar nada de ella.`],
+                  ].map(([t, x, original]) => (
+                    <li key={t} className="px-5 py-3.5">
+                      <p className="font-semibold">{t}</p>
+                      <p className="text-muted-foreground">{x}</p>
+                      {original && <p className="mt-1 text-sm text-muted-foreground" lang="en">«{original}»</p>}
+                    </li>
+                  ))}
+                </Lista>
+              </Caja>
+              <BajarYAbrir a={a} />
+            </>
+          ) : usar && op ? (
             <Partir a={a} op={op} alCancelar={() => setUsar(false)} />
           ) : (
             <>
@@ -131,7 +170,7 @@ function Una({ repo }: { repo: string }) {
                 <Lista>
                   {[
                     ['¿Qué es?', a.tipos.length ? `${a.tipos.slice(0, 3).join(', ')}.` : 'Una app web.', a.que],
-                    ['¿La puedo usar?', `Sí, gratis, también para vender (${a.licencia}). Hay que nombrar a quien la hizo, y eso lo hago yo.`],
+                    ['¿La puedo usar?', `${PERMISO[a.permiso](a.licencia)} Eso de nombrarla lo hago yo.`],
                     [`¿Es de confiar? ${a.confianza}`, `${CONFIANZA[a.confianza]} Si la usas, la pruebo y arreglo lo que falle.`],
                     ['¿Y después?', 'Se conserva entera. Cuando esté lista, me pides los cambios conversando.'],
                   ].map(([t, x, original]) => (
@@ -149,6 +188,33 @@ function Una({ repo }: { repo: string }) {
         </div>
       </div>
     </Hoja>
+  )
+}
+/** Baja la base tal como viene a ~/Puzel-abiertas/<nombre> y la abre como una carpeta tuya. */
+function BajarYAbrir({ a }: { a: Hecha }) {
+  const ir = useNavigate()
+  const { elegir, cargar } = useMia()
+  const [bajando, setBajando] = useState(false)
+  const [error, setError] = useState('')
+  const bajar = async () => {
+    setBajando(true)
+    setError('')
+    try {
+      const p = await pedir<Resumen>('/hechas/bajar', { repo: a.repo })
+      await cargar()
+      elegir(p.id)
+      void ir({ to: '/archivos' })
+    } catch (e) {
+      setError(textoDe(e))
+      setBajando(false)
+    }
+  }
+  return (
+    <div className="space-y-3">
+      {error && <Dicho>{error}</Dicho>}
+      <Button variant="primary" size="lg" className="w-full" onClick={() => void bajar()} disabled={bajando}><FolderOpen /> {bajando ? 'Bajándola… (puede tardar un par de minutos)' : 'Bajarla y abrirla'}</Button>
+      <p className="text-sm text-muted-foreground">Queda en la carpeta Puzel-abiertas, dentro de tu carpeta personal. Si la quitas de la lista, la carpeta no se borra.</p>
+    </div>
   )
 }
 function Partir({ a, op, alCancelar }: { a: Hecha; op: Opciones; alCancelar: () => void }) {

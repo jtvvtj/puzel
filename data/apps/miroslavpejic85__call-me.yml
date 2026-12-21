@@ -12,7 +12,6 @@ platforms:
 categories:
   - chat
   - media
-  - crm-erp
 stack:
   - express
   - docker

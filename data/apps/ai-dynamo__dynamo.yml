@@ -1,0 +1,74 @@
+id: ai-dynamo__dynamo
+name: dynamo
+owner: ai-dynamo
+repo: ai-dynamo/dynamo
+url: https://github.com/ai-dynamo/dynamo
+homepage: https://docs.nvidia.com/dynamo/latest
+description: A Datacenter Scale Distributed Inference Serving Framework
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - rust
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 8745
+  forks: 2048
+  openIssues: 1055
+  pushedAt: 2026-12-21T00:36:17Z
+  createdAt: 2025-03-03T18:40:07Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - HTML
+    - Go
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2026-12-18T06:50:11Z
+  defaultBranch: main
+  headSha: 3eb17bdf7c466d4e995bb732046d72e126347959
+  isTemplate: false
+  topics:
+    - diffusion
+    - disaggregated-serving
+    - kubernetes
+    - llm-inference
+    - omni
+    - routing-engine
+    - rust
+    - sglang
+    - tensorrt-llm
+    - vllm
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.963Z

@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - aprendizaje-automatico
+  - ia-llm-local
   - ai
 stack:
   - go
@@ -18,6 +20,8 @@ stack:
 license: MIT
 sources:
   - awesome-selfhosted
+  - awesome-categorias
+  - curated
 metrics:
   stars: 186896
   forks: 19069
@@ -83,4 +87,7 @@ scoreBreakdown:
   vulns: -10
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T00:28:09.198Z

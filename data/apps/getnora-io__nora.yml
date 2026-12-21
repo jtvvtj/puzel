@@ -9,7 +9,9 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - aprendizaje-automatico
+  - ai
 stack:
   - rust
   - typescript

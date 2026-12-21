@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - analytics
+  - programacion
   - devtools
 stack:
   - react

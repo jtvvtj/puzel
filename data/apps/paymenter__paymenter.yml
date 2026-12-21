@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - ecommerce
-  - finance
+  - por-revisar
 stack:
   - laravel
   - tailwind

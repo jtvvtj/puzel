@@ -1,0 +1,78 @@
+id: tenequm__pond
+name: pond
+owner: tenequm
+repo: tenequm/pond
+url: https://github.com/tenequm/pond
+homepage: https://pond.locker
+description: Lossless storage and search for AI agent sessions, across every agentic client.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 115
+  forks: 17
+  openIssues: 58
+  pushedAt: 2026-12-10T01:02:38Z
+  createdAt: 2026-05-07T11:25:10Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - CSS
+    - Nix
+    - Shell
+  latestRelease:
+    tag: v0.22.1
+    publishedAt: 2026-12-10T01:02:07Z
+  defaultBranch: main
+  headSha: 51e5efc5e50d76c627eb7f47268100d58c895c45
+  isTemplate: false
+  topics:
+    - ai-agents
+    - lance
+    - mcp
+    - mcp-server
+    - rust
+    - vector-search
+    - session-logs
+    - fts
+    - claude-code
+    - codex
+    - opencode
+    - pi-coding-agent
+    - memory
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 3
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

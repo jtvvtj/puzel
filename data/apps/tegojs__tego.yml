@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - crm
   - dashboard
-  - devtools
-  - crm-erp
 stack:
   - react
   - typescript

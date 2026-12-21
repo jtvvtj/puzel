@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - ecommerce
+  - por-revisar
 stack:
   - tauri
   - rust

@@ -1,0 +1,84 @@
+id: gy15901580825__argus
+name: Argus
+owner: gy15901580825
+repo: gy15901580825/Argus
+url: https://github.com/gy15901580825/Argus
+homepage: https://www.at-helper.com/?utm_source=github&utm_medium=homepage
+description: Open-source red-team testing for AI agents. 335 bundled probes with OWASP LLM Top 10, MITRE ATLAS, and NIST AI RMF mappings. Selected probes use recorded browser requests, MCP tool calls, or mock payments. CLI, SARIF, GitHub Action.
+kind: app
+platforms:
+  - cli
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 230
+  forks: 43
+  openIssues: 9
+  pushedAt: 2026-12-21T00:22:59Z
+  createdAt: 2026-05-28T04:30:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Jinja
+    - Dockerfile
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v1.31.1
+    publishedAt: 2026-12-20T22:51:17Z
+  defaultBranch: main
+  headSha: 705ff0ebcd8a99746460d42d616cf0f5ebd36c17
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-security
+    - browser-agents
+    - llm-security
+    - mcp
+    - owasp
+    - prompt-injection
+    - red-teaming
+    - sarif
+    - security-testing
+    - agent-security
+    - ai-red-teaming
+    - devsecops
+    - github-actions
+    - jailbreak
+    - llm
+    - mitre-atlas
+    - nist-ai-rmf
+    - owasp-llm-top-10
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

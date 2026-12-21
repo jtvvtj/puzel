@@ -1,0 +1,70 @@
+id: markeljan__web3gpt
+name: web3gpt
+owner: markeljan
+repo: markeljan/web3gpt
+url: https://github.com/markeljan/web3gpt
+homepage: https://w3gpt.ai
+description: Develop and deploy smart contracts using natural language.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - shadcn
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 118
+  forks: 49
+  openIssues: 1
+  pushedAt: 2026-12-18T04:58:20Z
+  createdAt: 2023-05-12T20:22:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Solidity
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 08bcb5ac8f26a84fbc4d8c9ce2189f3962589e30
+  isTemplate: false
+  topics:
+    - ai-web3
+    - web3-agents
+    - web3-ai
+    - agents-web3
+    - solidity
+    - ai-solidity
+    - solidity-ai
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 3.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

@@ -10,8 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - chat
-  - ai
+  - por-revisar
 stack:
   - react
   - electron

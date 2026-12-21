@@ -1,0 +1,86 @@
+id: agent-field__codeaf
+name: CodeAF
+owner: Agent-Field
+repo: Agent-Field/CodeAF
+url: https://github.com/Agent-Field/CodeAF
+homepage: agentfield.ai/codeaf
+description: Open-Source Software factory for Open Models
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 972
+  forks: 125
+  openIssues: 325
+  pushedAt: 2026-12-20T21:19:43Z
+  createdAt: 2026-08-05T16:00:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - Shell
+    - Dockerfile
+    - HCL
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-12-12T03:40:44Z
+  defaultBranch: dev
+  headSha: 8a478f2f44cf4b7bea64320b3b7d9a1f84218db1
+  isTemplate: false
+  topics:
+    - agent-fleet
+    - agentfield
+    - coding-agent
+    - coding-assistant
+    - harness-engineering
+    - open-models
+    - software-factory
+    - agent-harness
+    - agentic-coding
+    - ai
+    - ai-coding
+    - cli-agent
+    - coding-agents
+    - coding-harness
+    - developer-tools
+    - llm
+    - open-source-models
+    - terminal-agent
+    - ai-coding-agents
+    - openai-compatible
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 10.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

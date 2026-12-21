@@ -1,0 +1,67 @@
+id: openscopeproject__interactivehtmlbom
+name: InteractiveHtmlBom
+owner: openscopeproject
+repo: openscopeproject/InteractiveHtmlBom
+url: https://github.com/openscopeproject/InteractiveHtmlBom
+homepage: null
+description: Interactive HTML BOM generation plugin for KiCad, EasyEDA, Eagle, Fusion360 and Allegro PCB designer
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+  - curated
+metrics:
+  stars: 4713
+  forks: 607
+  openIssues: 34
+  pushedAt: 2026-12-20T02:32:11Z
+  createdAt: 2018-07-25T07:25:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Batchfile
+  latestRelease:
+    tag: v2.13.0
+    publishedAt: 2026-12-20T02:46:44Z
+  defaultBranch: master
+  headSha: e014cadb1be0d5b6e8484423d0fd6defacf10cce
+  isTemplate: false
+  topics:
+    - kicad
+    - pcbnew
+    - action-plugin
+    - bom-tool
+    - pcb
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.9
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

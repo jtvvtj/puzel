@@ -1,0 +1,67 @@
+id: colobot__colobot
+name: colobot
+owner: colobot
+repo: colobot/colobot
+url: https://github.com/colobot/colobot
+homepage: http://colobot.info/
+description: "Source code of open-source Colobot: Gold Edition project developed by Epsitec and TerranovaTeam"
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1269
+  forks: 218
+  openIssues: 347
+  pushedAt: 2026-10-25T17:20:01Z
+  createdAt: 2012-03-08T18:06:46Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - Python
+    - GLSL
+    - Shell
+  latestRelease:
+    tag: colobot-gold-0.2.2-alpha
+    publishedAt: 2024-12-23T21:58:24Z
+  defaultBranch: dev
+  headSha: 5c0fb16bb8caeba0e6bc27c700bc9119e1bcd03f
+  isTemplate: false
+  topics:
+    - game
+    - programming
+    - colobot
+    - colobot-gold
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 11.7
+  recency: 16
+  scorecard: 6.3
+  ci: 2
+  license: 8
+  forks: 2.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

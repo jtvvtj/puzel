@@ -1,0 +1,67 @@
+id: nosarthur__gita
+name: gita
+owner: nosarthur
+repo: nosarthur/gita
+url: https://github.com/nosarthur/gita
+homepage: null
+description: Manage many git repos with sanity 从容管理多个git库
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1978
+  forks: 96
+  openIssues: 27
+  pushedAt: 2026-10-21T11:51:07Z
+  createdAt: 2018-01-31T15:30:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 8344f2fe94dffe84769fa56efcf91a0feaa62076
+  isTemplate: false
+  topics:
+    - git
+    - command-line-tool
+    - productivity
+    - git-delegation
+    - management
+    - cli
+    - developer-tools
+    - command-line
+    - terminal
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 13.3
+  recency: 16
+  scorecard: 6
+  ci: 2
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

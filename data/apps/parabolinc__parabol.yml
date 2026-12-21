@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - productivity
+  - por-revisar
 stack:
   - react
   - graphql

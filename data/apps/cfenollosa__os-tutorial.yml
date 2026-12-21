@@ -1,0 +1,57 @@
+id: cfenollosa__os-tutorial
+name: os-tutorial
+owner: cfenollosa
+repo: cfenollosa/os-tutorial
+url: https://github.com/cfenollosa/os-tutorial
+homepage: null
+description: How to create an OS from scratch
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-embedded
+metrics:
+  stars: 30858
+  forks: 3542
+  openIssues: 76
+  pushedAt: 2026-02-04T09:33:56Z
+  createdAt: 2014-09-29T08:39:34Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 8002382ee56f876119f77217220b8a5034e9bac1
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 23.3
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:08.709Z

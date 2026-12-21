@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - dashboard
-  - blog-cms
 stack:
   - laravel
   - tailwind

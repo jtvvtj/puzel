@@ -12,9 +12,8 @@ platforms:
   - server
   - cli
 categories:
+  - por-revisar
   - chat
-  - ai
-  - media
 stack:
   - go
 license: GPL-3.0

@@ -1,0 +1,84 @@
+id: ghorbelhamdi__buddy-android
+name: buddy-android
+owner: ghorbelhamdi
+repo: ghorbelhamdi/buddy-android
+url: https://github.com/ghorbelhamdi/buddy-android
+homepage: https://ghorbelhamdi.github.io/buddy-android/
+description: "Android AI assistant in a floating bubble: Claude Code, Codex, OpenCode, Gemini (Antigravity CLI) or Grok use your phone for you — read the screen, tap, type. Runs on your own plan, open source, no root, no adb, no PC."
+kind: app
+platforms:
+  - android
+  - cli
+categories:
+  - por-revisar
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 574
+  forks: 104
+  openIssues: 37
+  pushedAt: 2026-12-20T19:47:56Z
+  createdAt: 2026-10-07T12:12:13Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Shell
+    - HTML
+    - Python
+    - JavaScript
+    - C
+  latestRelease:
+    tag: v2.9.1
+    publishedAt: 2026-12-20T19:52:42Z
+  defaultBranch: main
+  headSha: cba0dd17642475e7bfee8787cf55423b043179d5
+  isTemplate: false
+  topics:
+    - accessibility
+    - ai-agent
+    - android
+    - claude
+    - claude-code
+    - codex
+    - computer-use
+    - mcp
+    - mcp-server
+    - opencode
+    - phone-automation
+    - antigravity
+    - ai-assistant
+    - android-app
+    - android-automation
+    - chatgpt
+    - gemini
+    - llm
+    - no-root
+    - grok
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

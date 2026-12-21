@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - dashboard
-  - productivity
-  - analytics
   - devtools
 stack:
   - nextjs

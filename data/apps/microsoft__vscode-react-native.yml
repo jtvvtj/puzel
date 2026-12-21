@@ -9,7 +9,9 @@ kind: app
 platforms:
   - ios
   - android
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - react-native
   - expo

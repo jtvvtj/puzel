@@ -1,0 +1,73 @@
+id: teeworlds__teeworlds
+name: teeworlds
+owner: teeworlds
+repo: teeworlds/teeworlds
+url: https://github.com/teeworlds/teeworlds
+homepage: https://www.teeworlds.com
+description: A retro multiplayer shooter
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2669
+  forks: 659
+  openIssues: 303
+  pushedAt: 2025-07-12T18:34:36Z
+  createdAt: 2010-06-02T12:17:21Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Python
+    - CMake
+    - Lua
+    - Shell
+  latestRelease:
+    tag: 0.7.5
+    publishedAt: 2020-04-19T21:44:41Z
+  defaultBranch: master
+  headSha: 5d682733e482950f686663c129adc4b751c8d790
+  isTemplate: false
+  topics:
+    - teeworlds
+    - game
+    - multiplayer
+    - c
+    - c-plus-plus
+    - windows
+    - linux
+    - macos
+    - sdl2
+    - opengl
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 31
+scoreBreakdown:
+  stars: 14.4
+  recency: 3
+  scorecard: 5.4
+  ci: 0
+  license: 3
+  forks: 3.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:07.144Z

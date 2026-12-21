@@ -1,0 +1,73 @@
+id: oisf__suricata
+name: suricata
+owner: OISF
+repo: OISF/suricata
+url: https://github.com/OISF/suricata
+homepage: https://suricata.io
+description: Suricata is a network Intrusion Detection System, Intrusion Prevention System and Network Security Monitoring engine developed by the OISF and the Suricata community.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: GPL-2.0
+sources:
+  - curated
+metrics:
+  stars: 7047
+  forks: 1829
+  openIssues: 0
+  pushedAt: 2026-12-19T08:06:31Z
+  createdAt: 2012-08-14T08:30:06Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Rust
+    - Shell
+    - M4
+    - Python
+    - Makefile
+  latestRelease:
+    tag: suricata-8.0.9
+    publishedAt: 2026-12-15T14:13:39Z
+  defaultBranch: main
+  headSha: 1699232e2e7565f30823dbc2964ce0639dc382a1
+  isTemplate: false
+  topics:
+    - security
+    - ids
+    - ips
+    - nsm
+    - network-monitoring
+    - suricata
+    - intrusion-detection-system
+    - intrusion-prevention-system
+    - threat-hunting
+    - cybersecurity
+    - network-monitor
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-12-19T08:11:29Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 8
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

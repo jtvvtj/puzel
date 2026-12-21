@@ -1,0 +1,71 @@
+id: zeek__zeek
+name: zeek
+owner: zeek
+repo: zeek/zeek
+url: https://github.com/zeek/zeek
+homepage: https://www.zeek.org
+description: Zeek is a powerful network analysis framework that is much different from the typical IDS you may know.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+  - analytics
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 8385
+  forks: 1497
+  openIssues: 236
+  pushedAt: 2026-12-19T06:09:31Z
+  createdAt: 2012-07-06T20:30:16Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Zeek
+    - Python
+    - CMake
+    - Yacc
+    - Shell
+  latestRelease:
+    tag: v9.0.2
+    publishedAt: 2026-12-02T17:10:44Z
+  defaultBranch: master
+  headSha: 13366d62d5eff903623ccc9bd00491f438098b85
+  isTemplate: false
+  topics:
+    - bro
+    - network-monitoring
+    - pcap
+    - security
+    - nsm
+    - dfir
+    - zeek
+    - ndr
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

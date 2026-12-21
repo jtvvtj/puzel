@@ -1,0 +1,68 @@
+id: hashicorp__vault
+name: vault
+owner: hashicorp
+repo: hashicorp/vault
+url: https://github.com/hashicorp/vault
+homepage: https://developer.hashicorp.com/vault
+description: A tool for secrets management, encryption as a service, and privileged access management
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 36646
+  forks: 4858
+  openIssues: 1212
+  pushedAt: 2026-12-08T03:13:52Z
+  createdAt: 2015-02-25T00:15:59Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - TypeScript
+    - Handlebars
+    - HCL
+    - Shell
+  latestRelease:
+    tag: v2.2.2
+    publishedAt: 2026-11-12T00:08:40Z
+  defaultBranch: main
+  headSha: 1dbd3f21bceca24be1b451bdc071e2d8711686a3
+  isTemplate: false
+  topics:
+    - vault
+    - go
+    - secrets
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 9.8
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

@@ -1,0 +1,75 @@
+id: clearml__clearml
+name: clearml
+owner: clearml
+repo: clearml/clearml
+url: https://github.com/clearml/clearml
+homepage: https://clear.ml/docs
+description: ClearML - Auto-Magical CI/CD to streamline your AI workload. Experiment Management, Data Management, Pipeline, Orchestration, Scheduling & Serving in one MLOps/LLMOps solution
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - herramientas-ia
+  - ai
+stack:
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6984
+  forks: 825
+  openIssues: 425
+  pushedAt: 2026-12-15T09:26:50Z
+  createdAt: 2019-06-10T08:18:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v2.4.2
+    publishedAt: 2026-12-13T11:59:44Z
+  defaultBranch: master
+  headSha: 84504c3463a98aa01220c83ba4d8f1a8406ed73b
+  isTemplate: false
+  topics:
+    - version-control
+    - experiment-manager
+    - version
+    - control
+    - experiment
+    - deeplearning
+    - deep-learning
+    - machine-learning
+    - machinelearning
+    - ai
+    - clearml
+    - k8s
+    - devops
+    - mlops
+    - llmops
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 17.9
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:15.071Z

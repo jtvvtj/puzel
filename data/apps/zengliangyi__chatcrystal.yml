@@ -10,7 +10,6 @@ platforms:
   - desktop
 categories:
   - docs
-  - ai
 stack:
   - electron
   - typescript

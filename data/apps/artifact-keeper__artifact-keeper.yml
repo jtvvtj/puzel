@@ -9,7 +9,9 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - rust
   - docker

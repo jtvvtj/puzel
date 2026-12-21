@@ -1,0 +1,68 @@
+id: gitui-org__gitui
+name: gitui
+owner: gitui-org
+repo: gitui-org/gitui
+url: https://github.com/gitui-org/gitui
+homepage: null
+description: Blazing 💥 fast terminal-ui for git written in rust 🦀
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 22745
+  forks: 812
+  openIssues: 250
+  pushedAt: 2026-10-06T07:08:04Z
+  createdAt: 2020-03-16T14:38:01Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Makefile
+  latestRelease:
+    tag: v0.28.1
+    publishedAt: 2026-03-24T23:26:28Z
+  defaultBranch: master
+  headSha: d7214eccb3cac52ce3f8d9ca18f218671821eeee
+  isTemplate: false
+  topics:
+    - rust
+    - tui
+    - terminal
+    - git
+    - command-line-tool
+    - command-line-interface
+    - async
+    - hacktoberfest
+    - bash
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

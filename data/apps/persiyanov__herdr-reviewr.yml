@@ -1,0 +1,82 @@
+id: persiyanov__herdr-reviewr
+name: herdr-reviewr
+owner: persiyanov
+repo: persiyanov/herdr-reviewr
+url: https://github.com/persiyanov/herdr-reviewr
+homepage: null
+description: Review your agent's diff in a terminal pane and send comments back to Claude Code, Codex, OpenCode or Pi. A herdr plugin.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1068
+  forks: 126
+  openIssues: 24
+  pushedAt: 2026-12-19T06:12:36Z
+  createdAt: 2026-06-26T12:50:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - PowerShell
+    - Shell
+    - Just
+    - Tape
+  latestRelease:
+    tag: v0.52.2
+    publishedAt: 2026-11-15T12:12:48Z
+  defaultBranch: main
+  headSha: bb71050caa5d3a0b1a414527783eb7a772447f9f
+  isTemplate: false
+  topics:
+    - code-review
+    - herdr
+    - herdr-plugin
+    - rust
+    - tui
+    - agentic-coding
+    - ai-agents
+    - claude-code
+    - cli
+    - code-review-tool
+    - codex
+    - coding-agents
+    - developer-tools
+    - diff
+    - git
+    - opencode
+    - ratatui
+    - terminal
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

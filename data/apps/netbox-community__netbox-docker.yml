@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - media
+  - por-revisar
 stack:
   - docker
 license: Apache-2.0

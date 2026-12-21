@@ -9,7 +9,7 @@ kind: example
 platforms:
   - web
 categories:
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - react
@@ -23,6 +23,7 @@ sources:
   - top
   - official-examples
   - github-search
+  - curated
 metrics:
   stars: 21049
   forks: 6780

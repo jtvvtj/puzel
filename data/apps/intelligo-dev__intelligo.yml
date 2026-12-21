@@ -9,10 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - por-revisar
   - saas
-  - chat
-  - ai
-  - auth
 stack:
   - postgres
   - shadcn

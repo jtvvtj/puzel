@@ -1,0 +1,88 @@
+id: rsxdalv__tts-webui
+name: TTS-WebUI
+owner: rsxdalv
+repo: rsxdalv/TTS-WebUI
+url: https://github.com/rsxdalv/TTS-WebUI
+homepage: http://TTSWebUI.com/
+description: A single Gradio + React WebUI with extensions for ACE-Step, OmniVoice, Kimi Audio, Piper TTS, GPT-SoVITS, CosyVoice, XTTSv2, DIA, Kokoro, OpenVoice, ParlerTTS, Stable Audio, MMS, StyleTTS2, MAGNet, AudioGen, MusicGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, and Bark!
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - media
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3334
+  forks: 335
+  openIssues: 43
+  pushedAt: 2026-12-17T22:55:45Z
+  createdAt: 2023-04-27T18:32:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - JavaScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v1.5.2
+    publishedAt: 2026-08-31T21:03:01Z
+  defaultBranch: main
+  headSha: 62810338050d276abeee57591a0d9946e413f3da
+  isTemplate: false
+  topics:
+    - gradio
+    - text-to-speech
+    - tts
+    - ai
+    - audio-generation
+    - generator
+    - music
+    - musicgen
+    - rvc
+    - tortoise-tts
+    - vocos
+    - styletts2
+    - generative-ai
+    - openai-api
+    - ace-step
+    - cosyvoice
+    - openvoice
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:32.580Z

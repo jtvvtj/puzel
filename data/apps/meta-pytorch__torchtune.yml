@@ -1,0 +1,58 @@
+id: meta-pytorch__torchtune
+name: torchtune
+owner: meta-pytorch
+repo: meta-pytorch/torchtune
+url: https://github.com/meta-pytorch/torchtune
+homepage: https://pytorch.org/torchtune/main/
+description: PyTorch native post-training library
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 5840
+  forks: 784
+  openIssues: 348
+  pushedAt: 2026-11-19T19:07:55Z
+  createdAt: 2023-10-20T21:10:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.6.1
+    publishedAt: 2025-04-07T19:01:38Z
+  defaultBranch: main
+  headSha: adf8db3311f433ad0cf1cd4cf2792e9aa284ea52
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:38.819Z

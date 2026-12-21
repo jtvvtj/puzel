@@ -1,6 +1,8 @@
 /** Cuánto uso de IA lleva una app, explicado en simple: en qué se fue, si va bien y cuándo conviene preguntar. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { distancia, PARECIDA, type Arreglo, type Rasgos } from './diagnostico'
+import { SEMILLA } from './gasto-semilla'
 
 /** en qué se gasta: armarla, conservar lo de la original (o arreglar lo que se ve) y cumplir las reglas */
 export interface Gasto { armar: number; conservar: number; reglas: number }
@@ -25,7 +27,8 @@ export function plata(d: number): string {
   return `${(c / 100).toFixed(2).replace('.', ',')} dólares`
 }
 
-interface Medida { tipo: string; base: boolean; modelo: string; paginas: number; costo: number }
+/** Lo que costó una app. Las que partieron de una copia guardan también su diagnóstico de antes y los minutos que tardó. */
+export interface Medida { tipo: string; base: boolean; modelo: string; paginas: number; costo: number; rasgos?: Rasgos; minutos?: number }
 const archivo = (raiz: string) => join(raiz, '.puzel', 'gastos.json')
 export function medidas(raiz: string): Medida[] {
   try {
@@ -36,7 +39,8 @@ export function medidas(raiz: string): Medida[] {
   }
 }
 export function anotarMedida(raiz: string, m: Medida) {
-  if (!(m.costo > 0)) return
+  // con un modelo gratis no hay costo, pero los minutos con su diagnóstico sirven igual
+  if (!(m.costo > 0) && !(m.rasgos && (m.minutos ?? 0) > 0)) return
   const f = archivo(raiz)
   if (!existsSync(dirname(f))) mkdirSync(dirname(f), { recursive: true })
   writeFileSync(f, JSON.stringify([...medidas(raiz), m].slice(-200), null, 1))
@@ -44,10 +48,22 @@ export function anotarMedida(raiz: string, m: Medida) {
 /** Lo normal para una app así, según las ya hechas en este computador. Con menos de tres no se inventa un número. */
 export function esperado(raiz: string, x: Omit<Medida, 'costo'>): number | null {
   const familia = (m: string) => m.replace(/^opencode(-go)?\//, '').replace(/-free$/, '')
-  const iguales = medidas(raiz).filter((m) => m.base === x.base && familia(m.modelo) === familia(x.modelo) && (x.base ? Math.abs(Math.log((m.paginas + 1) / (x.paginas + 1))) < 0.8 : m.tipo === x.tipo))
+  // con diagnóstico: lo de las apps arregladas con fallas más parecidas, si hay al menos tres
+  if (x.rasgos) {
+    const r = x.rasgos
+    const cerca = arreglos(raiz).filter((h) => h.costo > 0 && familia(h.modelo) === familia(x.modelo)).map((h) => ({ c: h.costo, d: distancia(r, h.rasgos) })).filter((h) => h.d <= PARECIDA).sort((a, b) => a.d - b.d).slice(0, 5)
+    if (cerca.length >= 3) return cerca.map((h) => h.c).sort((a, b) => a - b)[Math.floor(cerca.length / 2)]!
+  }
+  const iguales = medidas(raiz).filter((m) => m.costo > 0).filter((m) => m.base === x.base && familia(m.modelo) === familia(x.modelo) && (x.base ? Math.abs(Math.log((m.paginas + 1) / (x.paginas + 1))) < 0.8 : m.tipo === x.tipo))
   if (iguales.length < 3) return null
   const cs = iguales.map((m) => m.costo).sort((a, b) => a - b)
   return cs[Math.floor(cs.length / 2)]!
+}
+
+/** Los arreglos de copias hechos en este computador y, detrás, los de la calibración que viene con Puzel. */
+export function arreglos(raiz: string): Arreglo[] {
+  const propios = medidas(raiz).flatMap((m) => (m.base && m.rasgos && (m.minutos ?? 0) > 0 ? [{ modelo: m.modelo, costo: m.costo, minutos: m.minutos!, rasgos: m.rasgos }] : []))
+  return [...propios, ...SEMILLA]
 }
 
 /** Antes de empezar. */

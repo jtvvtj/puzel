@@ -1,0 +1,60 @@
+id: dmitrystu__libusb_stm32
+name: libusb_stm32
+owner: dmitrystu
+repo: dmitrystu/libusb_stm32
+url: https://github.com/dmitrystu/libusb_stm32
+homepage: null
+description: Lightweight USB device Stack for STM32 microcontrollers
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 834
+  forks: 179
+  openIssues: 21
+  pushedAt: 2025-10-06T05:06:54Z
+  createdAt: 2016-09-07T17:47:30Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - Makefile
+    - Pawn
+  latestRelease: null
+  defaultBranch: master
+  headSha: 7725b17e889f73792198a029590ccc5080c7c4fd
+  isTemplate: false
+  topics:
+    - stm32
+    - usb
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 31
+scoreBreakdown:
+  stars: 10.2
+  recency: 3
+  scorecard: 5.1
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:57.545Z

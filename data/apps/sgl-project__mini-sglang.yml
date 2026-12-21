@@ -1,0 +1,61 @@
+id: sgl-project__mini-sglang
+name: mini-sglang
+owner: sgl-project
+repo: sgl-project/mini-sglang
+url: https://github.com/sgl-project/mini-sglang
+homepage: null
+description: A compact implementation of SGLang, designed to demystify the complexities of modern LLM serving systems.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5801
+  forks: 1042
+  openIssues: 25
+  pushedAt: 2026-05-17T12:37:42Z
+  createdAt: 2025-09-01T22:31:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - Cuda
+    - C++
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9a91cfafe754aa85daee49998176275667eb58f2
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 17.2
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

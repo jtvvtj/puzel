@@ -1,0 +1,71 @@
+id: ytreister__gibr
+name: gibr
+owner: ytreister
+repo: ytreister/gibr
+url: https://github.com/ytreister/gibr
+homepage: null
+description: A smarter CLI for creating Git branches.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 110
+  forks: 6
+  openIssues: 6
+  pushedAt: 2026-01-18T13:22:27Z
+  createdAt: 2025-09-26T09:15:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 0.10.2
+    publishedAt: 2025-12-10T19:54:20Z
+  defaultBranch: main
+  headSha: 85d11f78e3bd0e1048d46e080a4a05bd084f2e5e
+  isTemplate: false
+  topics:
+    - automation
+    - cli
+    - developer-tools
+    - git
+    - github
+    - gitlab
+    - jira
+    - python
+    - devtools
+    - linear
+    - productivity
+    - youtrack
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 27
+scoreBreakdown:
+  stars: 2.9
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

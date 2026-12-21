@@ -1,0 +1,70 @@
+id: pytorch__ignite
+name: ignite
+owner: pytorch
+repo: pytorch/ignite
+url: https://github.com/pytorch/ignite
+homepage: https://pytorch-ignite.ai
+description: High-level library to help with training and evaluating neural networks in PyTorch flexibly and transparently.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4817
+  forks: 819
+  openIssues: 121
+  pushedAt: 2026-12-17T17:34:32Z
+  createdAt: 2017-11-23T17:31:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Shell
+    - Apex
+  latestRelease:
+    tag: v0.5.5
+    publishedAt: 2026-07-22T15:12:17Z
+  defaultBranch: master
+  headSha: 643c3d91dd315d783ae9e3e8af0c905abb1837d4
+  isTemplate: false
+  topics:
+    - pytorch
+    - neural-network
+    - python
+    - machine-learning
+    - deep-learning
+    - metrics
+    - hacktoberfest
+    - closember
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.7
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 8.6
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

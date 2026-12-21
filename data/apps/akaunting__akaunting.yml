@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - saas
   - finance
-  - crm-erp
 stack:
   - vue
   - express
@@ -22,6 +20,7 @@ license: NOASSERTION
 sources:
   - awesome-selfhosted
   - awesome-vue
+  - curated
 metrics:
   stars: 10306
   forks: 3018

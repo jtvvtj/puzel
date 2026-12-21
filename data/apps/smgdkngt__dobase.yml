@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - productivity
-  - media
+  - por-revisar
 stack:
   - rails
   - typescript

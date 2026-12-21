@@ -10,8 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - ai
-  - media
+  - por-revisar
 stack:
   - nextjs
   - react
@@ -23,6 +22,7 @@ stack:
 license: AGPL-3.0
 sources:
   - github-search
+  - curated
 metrics:
   stars: 52527
   forks: 2752

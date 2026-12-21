@@ -10,9 +10,6 @@ platforms:
   - web
 categories:
   - saas
-  - dashboard
-  - ai
-  - media
 stack:
   - react
   - hono

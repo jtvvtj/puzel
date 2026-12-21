@@ -1,0 +1,56 @@
+id: enclavegames__captain-rogers
+name: Captain-Rogers
+owner: EnclaveGames
+repo: EnclaveGames/Captain-Rogers
+url: https://github.com/EnclaveGames/Captain-Rogers
+homepage: http://enclavegames.com/games/captain-rogers/
+description: "Captain Rogers: Asteroid Belt of Sirius - HTML5 mobile game created using ImpactJS"
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 51
+  forks: 34
+  openIssues: 0
+  pushedAt: 2026-12-03T16:29:59Z
+  createdAt: 2013-05-27T17:44:45Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: 5b4336d66828e5688b3bffbc4c4aa8af04598583
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 30
+scoreBreakdown:
+  stars: 0.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 1.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:39.441Z

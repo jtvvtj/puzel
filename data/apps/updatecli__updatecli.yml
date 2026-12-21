@@ -1,0 +1,69 @@
+id: updatecli__updatecli
+name: updatecli
+owner: updatecli
+repo: updatecli/updatecli
+url: https://github.com/updatecli/updatecli
+homepage: https://www.updatecli.io
+description: Updatecli is an automation engine for keeping the entire software supply chain continuously up to date.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1037
+  forks: 164
+  openIssues: 107
+  pushedAt: 2026-12-20T10:59:21Z
+  createdAt: 2020-01-25T16:23:48Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+    - Python
+    - Shell
+    - Makefile
+    - Slim
+  latestRelease:
+    tag: v0.127.0
+    publishedAt: 2026-12-15T11:34:23Z
+  defaultBranch: main
+  headSha: dba677c119646bfca1a2590b4ace8689ca5b4d8f
+  isTemplate: false
+  topics:
+    - gitops
+    - continuous-updates
+    - hacktoberfest
+    - dependency-manager
+    - good-first-issue
+    - devops
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 8.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 12.3
+  ci: 0
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.021Z

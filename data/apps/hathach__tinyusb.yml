@@ -1,0 +1,73 @@
+id: hathach__tinyusb
+name: tinyusb
+owner: hathach
+repo: hathach/tinyusb
+url: https://github.com/hathach/tinyusb
+homepage: https://www.tinyusb.org
+description: An open source  cross-platform USB stack for embedded system
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 7344
+  forks: 1605
+  openIssues: 380
+  pushedAt: 2026-12-20T19:30:49Z
+  createdAt: 2012-11-26T06:24:00Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - Linker Script
+    - CMake
+    - Makefile
+    - Assembly
+  latestRelease:
+    tag: 0.21.0
+    publishedAt: 2026-06-30T15:29:00Z
+  defaultBranch: master
+  headSha: 90a3b7cea80c662d453fc393b436f22398c6a482
+  isTemplate: false
+  topics:
+    - embedded
+    - usb
+    - usb-host
+    - usb-devices
+    - usb-hid
+    - usb-cdc
+    - usb-drive
+    - midi
+    - webusb
+    - msc
+    - tinyusb
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.7
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 10.1
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:12.384Z

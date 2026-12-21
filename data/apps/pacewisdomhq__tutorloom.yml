@@ -12,7 +12,6 @@ platforms:
   - android
   - server
 categories:
-  - saas
   - education
 stack:
   - react

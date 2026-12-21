@@ -9,7 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - auth
+  - por-revisar
 stack:
   - nextjs
   - react

@@ -11,9 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - saas
-  - ai
-  - auth
+  - por-revisar
 stack:
   - hono
   - postgres
@@ -22,6 +20,7 @@ stack:
 license: NOASSERTION
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 6241
   forks: 606

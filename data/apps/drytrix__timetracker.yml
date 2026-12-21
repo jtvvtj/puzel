@@ -11,8 +11,8 @@ platforms:
   - android
   - server
 categories:
-  - productivity
-  - media
+  - finance
+  - por-revisar
 stack:
   - flutter
   - flask

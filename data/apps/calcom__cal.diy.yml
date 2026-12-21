@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - productivity
-  - auth
 stack:
   - nextjs
   - react
@@ -27,6 +26,7 @@ sources:
   - top
   - awesome-selfhosted
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 50015
   forks: 15634

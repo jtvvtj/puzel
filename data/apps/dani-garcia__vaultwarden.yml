@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - seguridad
   - auth
 stack:
   - rust
@@ -18,6 +19,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 70701
   forks: 3449

@@ -12,6 +12,7 @@ platforms:
 categories:
   - dashboard
   - analytics
+  - devtools
 stack:
   - react
   - electron

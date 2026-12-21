@@ -9,10 +9,9 @@ kind: template
 platforms:
   - web
 categories:
+  - ciencia
+  - aprendizaje-automatico
   - ai
-  - media
-  - education
-  - health
 stack: []
 license: MIT
 sources:

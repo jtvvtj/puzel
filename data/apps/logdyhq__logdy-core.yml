@@ -1,0 +1,76 @@
+id: logdyhq__logdy-core
+name: logdy-core
+owner: logdyhq
+repo: logdyhq/logdy-core
+url: https://github.com/logdyhq/logdy-core
+homepage: https://logdy.dev
+description: Realtime log viewer with web UI, tail -f for logs with a web interface browser.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2319
+  forks: 76
+  openIssues: 36
+  pushedAt: 2025-08-25T14:43:56Z
+  createdAt: 2024-01-24T23:12:45Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v0.17.1
+    publishedAt: 2025-06-02T00:22:11Z
+  defaultBranch: main
+  headSha: 3d870d951f968d45fd5d4e373a2c98db0a2a8d8b
+  isTemplate: false
+  topics:
+    - log
+    - logger
+    - logging
+    - logging-library
+    - logging-server
+    - logs
+    - developer-experience
+    - log-viewer
+    - logs-view
+    - logviewer
+    - self-hosted
+    - selfhosted
+    - developer-productivity
+    - golang-logger
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 36
+scoreBreakdown:
+  stars: 13.9
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T01:02:22.098Z

@@ -1,0 +1,71 @@
+id: neovim__neovim
+name: neovim
+owner: neovim
+repo: neovim/neovim
+url: https://github.com/neovim/neovim
+homepage: https://neovim.io
+description: Vim-fork focused on extensibility and usability
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 104503
+  forks: 7389
+  openIssues: 1676
+  pushedAt: 2026-12-20T16:07:39Z
+  createdAt: 2014-01-31T13:39:22Z
+  primaryLanguage: Vim Script
+  languages:
+    - Vim Script
+    - Lua
+    - C
+    - Vim9 Script
+    - CMake
+    - Zig
+  latestRelease:
+    tag: v0.13.0
+    publishedAt: 2026-12-09T17:42:01Z
+  defaultBranch: master
+  headSha: 45a6de49c079f960f5fffda32700ce98f5e1f690
+  isTemplate: false
+  topics:
+    - neovim
+    - c
+    - vim
+    - lua
+    - nvim
+    - text-editor
+    - api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

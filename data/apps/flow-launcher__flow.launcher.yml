@@ -10,7 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - productivity
+  - por-revisar
 stack:
   - dotnet
 license: MIT

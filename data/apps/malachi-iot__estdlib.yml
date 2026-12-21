@@ -1,0 +1,63 @@
+id: malachi-iot__estdlib
+name: estdlib
+owner: malachi-iot
+repo: malachi-iot/estdlib
+url: https://github.com/malachi-iot/estdlib
+homepage: null
+description: C++ Standard Lib adapted to embedded environments
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 85
+  forks: 8
+  openIssues: 111
+  pushedAt: 2026-12-18T18:03:24Z
+  createdAt: 2018-04-06T17:56:03Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Makefile
+    - CMake
+    - Python
+    - Assembly
+  latestRelease:
+    tag: v0.8.12
+    publishedAt: 2026-07-28T19:49:43Z
+  defaultBranch: master
+  headSha: cd080bc99d52b8fefcd68f4637b1e67e45a35e74
+  isTemplate: false
+  topics:
+    - embedded
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 1.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 0.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

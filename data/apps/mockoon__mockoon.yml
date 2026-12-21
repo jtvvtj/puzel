@@ -8,7 +8,8 @@ description: Mockoon is the easiest and quickest way to run mock APIs locally. N
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - devtools
 stack:
   - electron
   - typescript

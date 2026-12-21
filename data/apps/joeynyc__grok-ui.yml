@@ -10,9 +10,10 @@ platforms:
   - web
   - server
 categories:
+  - programacion
+  - por-revisar
   - dashboard
   - devtools
-  - ai
 stack:
   - react
   - express

@@ -1,0 +1,62 @@
+id: espressif__esp-idf
+name: esp-idf
+owner: espressif
+repo: espressif/esp-idf
+url: https://github.com/espressif/esp-idf
+homepage: null
+description: Espressif IoT Development Framework. Official development framework for Espressif SoCs.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 19792
+  forks: 8681
+  openIssues: 1701
+  pushedAt: 2026-12-20T16:31:44Z
+  createdAt: 2016-08-17T10:40:35Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - C++
+    - CMake
+    - Linker Script
+    - Assembly
+  latestRelease:
+    tag: v6.1.1
+    publishedAt: 2026-11-16T09:06:51Z
+  defaultBranch: master
+  headSha: 910013c2c49e0c1fd10448d788b15ef71490a592
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 2.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 4.2
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

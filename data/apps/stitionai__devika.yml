@@ -1,0 +1,62 @@
+id: stitionai__devika
+name: devika
+owner: stitionai
+repo: stitionai/devika
+url: https://github.com/stitionai/devika
+homepage: https://winfunc.com
+description: Devika is the first open-source implementation of an Agentic Software Engineer. Initially started as an open-source alternative to Devin.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - svelte
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 19540
+  forks: 2549
+  openIssues: 148
+  pushedAt: 2025-09-25T08:47:36Z
+  createdAt: 2024-03-21T03:03:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Svelte
+    - Jinja
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 80bb343cbe4a4e5f5a0ba08d2524920139baceb6
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 21.6
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:05.371Z

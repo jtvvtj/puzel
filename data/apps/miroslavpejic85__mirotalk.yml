@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - chat
-  - media
-  - design
 stack:
   - express
   - docker

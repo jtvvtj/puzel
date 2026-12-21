@@ -1,0 +1,74 @@
+id: huggingface__diffusers
+name: diffusers
+owner: huggingface
+repo: huggingface/diffusers
+url: https://github.com/huggingface/diffusers
+homepage: https://huggingface.co/docs/diffusers
+description: "🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 35148
+  forks: 7602
+  openIssues: 1038
+  pushedAt: 2026-12-20T06:33:08Z
+  createdAt: 2022-05-30T16:04:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.43.0
+    publishedAt: 2026-11-12T05:22:22Z
+  defaultBranch: main
+  headSha: 0a0bdb377aa7716a1f5033faaa370c088f6903a8
+  isTemplate: false
+  topics:
+    - deep-learning
+    - diffusion
+    - image-generation
+    - pytorch
+    - score-based-generative-modeling
+    - image2image
+    - text2image
+    - stable-diffusion
+    - stable-diffusion-diffusers
+    - latent-diffusion-models
+    - flux
+    - image2video
+    - text2video
+    - video2video
+    - qwen-image
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 23.7
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:32.442Z

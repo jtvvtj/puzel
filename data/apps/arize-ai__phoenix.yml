@@ -1,0 +1,82 @@
+id: arize-ai__phoenix
+name: phoenix
+owner: Arize-ai
+repo: Arize-ai/phoenix
+url: https://github.com/Arize-ai/phoenix
+homepage: https://arize.com/docs/phoenix
+description: AI Observability & Evaluation
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 12745
+  forks: 1424
+  openIssues: 1129
+  pushedAt: 2026-12-20T20:00:56Z
+  createdAt: 2022-11-09T23:44:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Jupyter Notebook
+    - HTML
+    - C
+    - Shell
+  latestRelease:
+    tag: arize-phoenix-v23.2.0
+    publishedAt: 2026-12-19T00:26:40Z
+  defaultBranch: main
+  headSha: 36bb7c62e11529ba3da34dd34190d05020f89b7c
+  isTemplate: false
+  topics:
+    - llmops
+    - ai-monitoring
+    - ai-observability
+    - llm-eval
+    - aiengineering
+    - datasets
+    - agents
+    - llms
+    - prompt-engineering
+    - anthropic
+    - evals
+    - llm-evaluation
+    - openai
+    - langchain
+    - llamaindex
+    - smolagents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

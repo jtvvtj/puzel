@@ -8,7 +8,8 @@ description: LangChain + Next.js starter template
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - nextjs
   - react

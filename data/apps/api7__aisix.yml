@@ -1,0 +1,91 @@
+id: api7__aisix
+name: aisix
+owner: api7
+repo: api7/aisix
+url: https://github.com/api7/aisix
+homepage: https://api7.ai/ai-gateway
+description: Open-source AI gateway for LLMs & AI agents, built in Rust. One OpenAI-compatible API for OpenAI, Anthropic, Gemini, Bedrock & more — routing, guardrails, caching, rate limits, observability.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - rust
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 219
+  forks: 48
+  openIssues: 56
+  pushedAt: 2026-11-14T00:13:10Z
+  createdAt: 2026-04-17T03:44:47Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Shell
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: v1.10.0
+    publishedAt: 2026-11-12T08:42:37Z
+  defaultBranch: main
+  headSha: 87c05b8549bef0a92e9d7f14aa35a44731d8a116
+  isTemplate: false
+  topics:
+    - ai-agents
+    - ai-gateway
+    - anthropic
+    - bedrock
+    - gateway
+    - gemini
+    - guardrails
+    - inference-gateway
+    - llm
+    - llm-gateway
+    - llm-proxy
+    - llm-router
+    - llmops
+    - observability
+    - openai
+    - openai-compatible
+    - rust
+    - self-hosted
+    - ai-gateway-rust
+    - aisix
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 34
+    deps: 825
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 5.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T01:01:15.432Z

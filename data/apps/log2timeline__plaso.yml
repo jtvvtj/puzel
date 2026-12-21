@@ -1,0 +1,64 @@
+id: log2timeline__plaso
+name: plaso
+owner: log2timeline
+repo: log2timeline/plaso
+url: https://github.com/log2timeline/plaso
+homepage: https://plaso.readthedocs.io
+description: Super timeline all the things
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2227
+  forks: 449
+  openIssues: 253
+  pushedAt: 2026-11-25T06:10:05Z
+  createdAt: 2014-09-08T23:29:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - YARA
+    - Makefile
+  latestRelease:
+    tag: "20261027"
+    publishedAt: 2026-10-27T10:23:33Z
+  defaultBranch: main
+  headSha: 34d63daad1beee52006f93de75ff17934700e3af
+  isTemplate: false
+  topics:
+    - forensics
+    - parsing
+    - timeline
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.1
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 10.6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:27.903Z

@@ -1,0 +1,60 @@
+id: k-dense-ai__claude-skills-mcp
+name: claude-skills-mcp
+owner: K-Dense-AI
+repo: K-Dense-AI/claude-skills-mcp
+url: https://github.com/K-Dense-AI/claude-skills-mcp
+homepage: null
+description: MCP server for searching and retrieving Scientific Agent Skills using vector search
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 410
+  forks: 75
+  openIssues: 0
+  pushedAt: 2026-07-20T18:02:06Z
+  createdAt: 2025-10-21T03:53:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-07-20T18:02:06Z
+  defaultBranch: main
+  headSha: 72a7b502237cb3e697d3944be1b778498eed2d87
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 7.6
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:55.058Z

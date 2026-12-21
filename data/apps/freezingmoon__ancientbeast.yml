@@ -1,0 +1,87 @@
+id: freezingmoon__ancientbeast
+name: AncientBeast
+owner: FreezingMoon
+repo: FreezingMoon/AncientBeast
+url: https://github.com/FreezingMoon/AncientBeast
+homepage: https://AncientBeast.com
+description: The Turn Based Strategy Game/eSport. Master your beasts! 🐺
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack:
+  - hono
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1898
+  forks: 728
+  openIssues: 325
+  pushedAt: 2026-12-04T07:05:15Z
+  createdAt: 2011-07-22T16:08:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Less
+    - HTML
+    - JavaScript
+    - EJS
+    - CSS
+  latestRelease:
+    tag: v0.5
+    publishedAt: 2026-06-06T19:45:24Z
+  defaultBranch: master
+  headSha: 12946c2446ac680112aaadcaf67907e7c5bef349
+  isTemplate: false
+  topics:
+    - game
+    - javascript
+    - strategy-game
+    - strategy
+    - nodejs
+    - multiplayer
+    - multiplayer-browser-game
+    - multiplayer-game
+    - chess
+    - pokemon
+    - 2d-game
+    - phaser-game
+    - turn-based-strategy
+    - strategy-game-engine
+    - html5-game
+    - hacktoberfest
+    - typescript
+    - esport
+    - spritesheet
+    - hacktoberfest2025
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:52.248Z

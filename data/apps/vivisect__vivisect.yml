@@ -1,0 +1,64 @@
+id: vivisect__vivisect
+name: vivisect
+owner: vivisect
+repo: vivisect/vivisect
+url: https://github.com/vivisect/vivisect
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+  - juegos
+  - games
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-reversing
+metrics:
+  stars: 1006
+  forks: 198
+  openIssues: 96
+  pushedAt: 2026-12-17T00:08:50Z
+  createdAt: 2014-11-14T18:28:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - CSS
+    - Shell
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 66c93f0c1caa949434b9b1ba8bb64c8bad0eb3d9
+  isTemplate: false
+  topics:
+    - reverse-engineering
+    - emulation
+    - disassembler
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5.3
+  ci: 0
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

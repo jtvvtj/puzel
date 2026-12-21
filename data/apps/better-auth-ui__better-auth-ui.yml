@@ -9,7 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - auth
   - mobile-ui
 stack:
   - shadcn

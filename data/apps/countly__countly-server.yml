@@ -10,11 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - dashboard
   - analytics
-  - ai
-  - forms
-  - iot
 stack:
   - express
   - mongodb

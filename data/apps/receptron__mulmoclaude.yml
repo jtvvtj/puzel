@@ -10,10 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - chat
-  - ai
-  - forms
+  - por-revisar
 stack:
   - vue
   - express

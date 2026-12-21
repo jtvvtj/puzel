@@ -1,0 +1,81 @@
+id: bigcapitalhq__bigcapital
+name: bigcapital
+owner: bigcapitalhq
+repo: bigcapitalhq/bigcapital
+url: https://github.com/bigcapitalhq/bigcapital
+homepage: https://bigcapital.app
+description: 💵 Independent financial accounting with intelligent reporting, alternative to Quickbooks, Xero, Wave.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finance
+  - crm-erp
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - curated
+  - awesome-selfhosted
+metrics:
+  stars: 4122
+  forks: 591
+  openIssues: 198
+  pushedAt: 2026-11-13T21:22:23Z
+  createdAt: 2021-09-21T15:11:30Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - SCSS
+    - JavaScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.25.45
+    publishedAt: 2026-10-23T08:25:30Z
+  defaultBranch: develop
+  headSha: a35c9f2399a76781251a97211a62847a830c156d
+  isTemplate: false
+  topics:
+    - accounting
+    - financial
+    - inventory
+    - bills
+    - expenses
+    - double-entry-accounting
+    - payments
+    - invoicing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 145
+    total: 322
+    deps: 2847
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 16
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:23:51.251Z

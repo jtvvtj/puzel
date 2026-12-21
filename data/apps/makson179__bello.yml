@@ -1,0 +1,84 @@
+id: makson179__bello
+name: Bello
+owner: Makson179
+repo: Makson179/Bello
+url: https://github.com/Makson179/Bello
+homepage: null
+description: 3x more usage on your coding agent, same quality. Have a multi-agent setup in mind? Bello already supports it. Mix models, run agents in parallel, have them check each other’s work, and reduce unnecessary model calls and noisy tool output. Turn on only what you need.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 450
+  forks: 57
+  openIssues: 1
+  pushedAt: 2026-12-20T22:34:31Z
+  createdAt: 2026-05-24T12:11:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - CSS
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v0.9.0
+    publishedAt: 2026-12-17T21:59:18Z
+  defaultBranch: main
+  headSha: 85f6b98a2d55f279db55f51cad3a24bc70e474b4
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - agentic-workflow
+    - ai-agents
+    - ai-coding
+    - automation
+    - autonomous-agents
+    - cli
+    - codex
+    - codex-cli
+    - coding-agent
+    - developer-tools
+    - generative-ai
+    - guardrails
+    - llm
+    - multi-agent
+    - openai-codex
+    - python
+    - sandbox
+    - security
+    - software-engineering
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

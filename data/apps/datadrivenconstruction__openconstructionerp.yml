@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - forms
-  - crm-erp
+  - por-revisar
 stack:
   - fastapi
   - postgres

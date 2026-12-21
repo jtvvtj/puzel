@@ -1,0 +1,66 @@
+id: zylon-ai__private-gpt
+name: private-gpt
+owner: zylon-ai
+repo: zylon-ai/private-gpt
+url: https://github.com/zylon-ai/private-gpt
+homepage: https://www.zylon.ai/private-gpt
+description: "Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compatible inference server."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 57690
+  forks: 7636
+  openIssues: 2
+  pushedAt: 2026-12-18T14:38:28Z
+  createdAt: 2023-05-02T09:15:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - MDX
+    - Jinja
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-06-18T13:56:00Z
+  defaultBranch: main
+  headSha: a140cf5cc7f1dd70fcf3378c9033d00d2e2205e5
+  isTemplate: false
+  topics:
+    - ai
+    - ai-tools
+    - on-premise
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.025Z

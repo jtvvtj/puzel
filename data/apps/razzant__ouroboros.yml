@@ -10,13 +10,14 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - docker
 license: MIT
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 1654
   forks: 696

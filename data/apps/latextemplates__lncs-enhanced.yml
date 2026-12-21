@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - blog-cms
-  - docs
+  - devtools
 stack:
   - docker
 license: 0BSD

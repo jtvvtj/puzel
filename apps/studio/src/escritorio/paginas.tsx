@@ -1,7 +1,7 @@
 /** Las páginas que solo tienen sentido en el programa, y las nuevas: la mesa de trabajo, bienvenida, tus apps, archivos, versiones y ajustes. */
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowUpRight, Download, FolderOpen, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
+import { ArrowUpRight, Download, FolderOpen, GraduationCap, Monitor, Package, Plus, RefreshCw, Smartphone } from '@/components/icons'
 import { AbrirCarpeta } from '@/components/AbrirCarpeta'
 import { Historial } from './Historial'
 import { BorrarApp } from '@/components/BorrarApp'
@@ -100,6 +100,7 @@ export function BienvenidaPage() {
   const O = [
     { i: <Plus />, t: 'Crear una app', d: 'Cuéntame qué necesitas y la hago', a: <Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}>Empezar</Link> },
     { i: <Download />, t: 'Empezar con una app ya hecha', d: 'Gratis, hechas por otras personas', a: <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir</Link> },
+    { i: <GraduationCap />, t: 'Aprende construyendo', d: 'Tu propia base de datos, Git, un juego… con una guía y la IA a tu lado', a: <Link to="/aprende" className={btn({ size: 'md' })}>Ver qué construir</Link> },
     { i: <FolderOpen />, t: 'Abrir una app tuya', d: 'Una carpeta de tu computador, tal como está', a: <AbrirCarpeta variant="ghost" /> },
     { i: <Package />, t: 'Buscar una pieza', d: 'Botones, menús, portadas y más', a: <Link to="/book" search={{}} className={btn({ size: 'md' })}>Mirar</Link> },
   ]

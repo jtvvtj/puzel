@@ -10,7 +10,6 @@ platforms:
   - desktop
 categories:
   - docs
-  - files
 stack:
   - electron
 license: AGPL-3.0

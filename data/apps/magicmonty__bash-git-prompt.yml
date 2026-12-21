@@ -1,0 +1,59 @@
+id: magicmonty__bash-git-prompt
+name: bash-git-prompt
+owner: magicmonty
+repo: magicmonty/bash-git-prompt
+url: https://github.com/magicmonty/bash-git-prompt
+homepage: null
+description: An informative and fancy bash prompt for Git users
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6941
+  forks: 973
+  openIssues: 36
+  pushedAt: 2026-11-16T06:57:37Z
+  createdAt: 2012-12-04T20:44:35Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - Ruby
+  latestRelease:
+    tag: 2.7.1
+    publishedAt: 2017-12-21T20:21:34Z
+  defaultBranch: master
+  headSha: 8fd8cb066993c3d2e154075743e74c09b8a06065
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 17.9
+  recency: 16
+  scorecard: 6
+  ci: 0
+  license: 10
+  forks: 3.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

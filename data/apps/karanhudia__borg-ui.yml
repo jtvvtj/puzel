@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
-  - files
+  - por-revisar
 stack:
   - typescript
   - docker

@@ -9,7 +9,7 @@ kind: template
 platforms:
   - android
 categories:
-  - analytics
+  - por-revisar
 stack:
   - kotlin-android
   - firebase

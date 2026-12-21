@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - herramientas-ia
   - auth
+  - ai
 stack:
   - nextjs
   - react

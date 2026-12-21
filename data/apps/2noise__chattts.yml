@@ -1,0 +1,81 @@
+id: 2noise__chattts
+name: ChatTTS
+owner: 2noise
+repo: 2noise/ChatTTS
+url: https://github.com/2noise/ChatTTS
+homepage: https://2noise.com
+description: A generative speech model for daily dialogue.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 40070
+  forks: 4241
+  openIssues: 56
+  pushedAt: 2026-04-10T16:33:48Z
+  createdAt: 2024-05-27T18:26:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - Shell
+  latestRelease:
+    tag: v0.2.5
+    publishedAt: 2026-04-10T16:33:49Z
+  defaultBranch: main
+  headSha: 77b89ee281cd479f5b1a787ada330dc975ca1f2a
+  isTemplate: false
+  topics:
+    - agent
+    - text-to-speech
+    - chat
+    - chatgpt
+    - chattts
+    - chinese
+    - chinese-language
+    - english
+    - english-language
+    - gpt
+    - llm
+    - llm-agent
+    - natural-language-inference
+    - python
+    - torch
+    - torchaudio
+    - tts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 24.2
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

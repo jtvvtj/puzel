@@ -11,7 +11,8 @@ platforms:
   - server
   - cli
 categories:
-  - ai
+  - electronica
+  - auth
 stack:
   - go
   - typescript

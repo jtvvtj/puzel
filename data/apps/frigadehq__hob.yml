@@ -9,6 +9,8 @@ kind: app
 platforms:
   - desktop
 categories:
+  - aprendizaje-automatico
+  - ia-llm-local
   - ai
 stack:
   - electron
@@ -81,4 +83,7 @@ scoreBreakdown:
   vulns: 0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T08:50:43.071Z

@@ -9,9 +9,8 @@ kind: app
 platforms:
   - web
 categories:
-  - productivity
+  - herramientas-ia
   - ai
-  - auth
 stack:
   - express
   - typescript

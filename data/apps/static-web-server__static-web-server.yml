@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - media
+  - files
 stack:
   - kotlin-android
   - rust

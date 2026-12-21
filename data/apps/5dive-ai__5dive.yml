@@ -10,13 +10,14 @@ platforms:
   - web
   - server
 categories:
-  - productivity
+  - agentes
   - ai
 stack:
   - typescript
 license: MIT
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 116
   forks: 13

@@ -11,8 +11,8 @@ platforms:
   - android
   - server
 categories:
+  - por-revisar
   - analytics
-  - ai
 stack:
   - flutter
   - go

@@ -11,11 +11,8 @@ platforms:
   - server
   - cli
 categories:
-  - saas
-  - dashboard
-  - ai
+  - media
   - files
-  - iot
 stack:
   - go
   - typescript

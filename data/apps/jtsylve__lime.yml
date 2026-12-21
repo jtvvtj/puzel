@@ -1,0 +1,61 @@
+id: jtsylve__lime
+name: LiME
+owner: jtsylve
+repo: jtsylve/LiME
+url: https://github.com/jtsylve/LiME
+homepage: null
+description: LiME (formerly DMD) is a Loadable Kernel Module (LKM), which allows the acquisition of volatile memory from Linux and Linux-based devices, such as those powered by Android. The tool supports acquiring memory either to the file system of the device or over the network. LiME is unique in that it is the first tool that allows full memory captures from Android devices. It also minimizes its interaction between user and kernel space processes during acquisition, which allows it to produce memory captures that are more forensically sound than those of other tools designed for Linux memory acquisition.
+kind: app
+platforms:
+  - android
+categories:
+  - por-revisar
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-reversing
+  - awesome-categorias
+metrics:
+  stars: 2068
+  forks: 375
+  openIssues: 34
+  pushedAt: 2026-04-05T13:42:51Z
+  createdAt: 2014-09-23T16:23:46Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.12.0
+    publishedAt: 2026-03-31T14:21:08Z
+  defaultBranch: master
+  headSha: 7511bffe797df9d87ae4db853ef123745cc5bc2c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 13.5
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

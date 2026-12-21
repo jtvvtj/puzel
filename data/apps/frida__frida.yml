@@ -1,0 +1,63 @@
+id: frida__frida
+name: frida
+owner: frida
+repo: frida/frida
+url: https://github.com/frida/frida
+homepage: https://frida.re
+description: Main repo for hosting release binaries
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 23291
+  forks: 2422
+  openIssues: 1969
+  pushedAt: 2026-12-16T12:45:07Z
+  createdAt: 2013-04-12T22:35:05Z
+  primaryLanguage: Meson
+  languages:
+    - Meson
+    - Python
+    - Batchfile
+    - Makefile
+  latestRelease:
+    tag: 17.32.1
+    publishedAt: 2026-12-16T16:08:40Z
+  defaultBranch: main
+  headSha: ca8bd8f32cbea6fbf02d4444c5de94d8b9a46b4c
+  isTemplate: false
+  topics:
+    - frida
+    - instrumentation
+    - vala
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 22.2
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

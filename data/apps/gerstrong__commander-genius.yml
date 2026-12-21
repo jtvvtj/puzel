@@ -1,0 +1,66 @@
+id: gerstrong__commander-genius
+name: Commander-Genius
+owner: gerstrong
+repo: gerstrong/Commander-Genius
+url: https://github.com/gerstrong/Commander-Genius
+homepage: http://clonekeenplus.sourceforge.net/
+description: "Modern Interpreter for the Commander Keen (Vorticon Dreams and Galaxy) and also Cosmos Cosmic Adventure games. This is a mirror repo: The main gitlab repository is at: https://gitlab.com/Dringgstein/Commander-Genius"
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 229
+  forks: 52
+  openIssues: 21
+  pushedAt: 2026-09-30T16:16:38Z
+  createdAt: 2011-12-30T10:58:40Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - Shell
+    - Lua
+    - Objective-C
+  latestRelease: null
+  defaultBranch: master
+  headSha: 58a3c4fd0782fa2a087e38a039599b2ecf69ccc9
+  isTemplate: false
+  topics:
+    - commander
+    - keen
+    - dos
+    - c-plus-plus
+    - c
+    - lua
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 41
+scoreBreakdown:
+  stars: 5.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:10.625Z

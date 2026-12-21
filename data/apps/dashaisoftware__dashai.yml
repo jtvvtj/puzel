@@ -1,0 +1,70 @@
+id: dashaisoftware__dashai
+name: dashAI
+owner: DashAISoftware
+repo: DashAISoftware/dashAI
+url: https://github.com/DashAISoftware/dashAI
+homepage: http://dash-ai.com/
+description: "dashAI: an interactive platform for training, evaluating and deploying AI models"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 516
+  forks: 64
+  openIssues: 36
+  pushedAt: 2026-12-19T00:44:39Z
+  createdAt: 2022-08-09T21:27:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - Shell
+    - CSS
+    - Inno Setup
+  latestRelease:
+    tag: v0.11.0
+    publishedAt: 2026-11-06T02:18:33Z
+  defaultBranch: production
+  headSha: 66dbccd3f756ecee6be360b17c311c3d198eaa24
+  isTemplate: false
+  topics:
+    - artificial-intelligence
+    - deep-learning
+    - machine-learning
+    - workbench
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:09.811Z

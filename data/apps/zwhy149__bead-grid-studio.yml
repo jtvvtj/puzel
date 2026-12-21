@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - media
-  - design
+  - por-revisar
 stack:
   - vite
 license: Apache-2.0

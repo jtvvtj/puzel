@@ -1,0 +1,82 @@
+id: deepset-ai__haystack
+name: haystack
+owner: deepset-ai
+repo: deepset-ai/haystack
+url: https://github.com/deepset-ai/haystack
+homepage: https://haystack.deepset.ai
+description: Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 27290
+  forks: 3631
+  openIssues: 118
+  pushedAt: 2026-12-19T02:08:49Z
+  createdAt: 2019-11-14T09:05:28Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Gherkin
+    - Shell
+    - HCL
+    - Dockerfile
+  latestRelease:
+    tag: v3.6.0
+    publishedAt: 2026-12-10T15:04:44Z
+  defaultBranch: main
+  headSha: fc840b52459c78ea3964767feb70983746b3843f
+  isTemplate: false
+  topics:
+    - semantic-search
+    - information-retrieval
+    - ai
+    - python
+    - large-language-models
+    - generative-ai
+    - llm
+    - rag
+    - retrieval-augmented-generation
+    - agents
+    - orchestration
+    - agent-framework
+    - agentic-ai
+    - agentic-rag
+    - ai-agents
+    - context-engineering
+    - framework
+    - genai
+    - mcp
+    - multi-agent
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.4
+  scorecardDate: 2026-12-14T07:02:18Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 97
+scoreBreakdown:
+  stars: 22.8
+  recency: 20
+  scorecard: 14.1
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

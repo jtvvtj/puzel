@@ -10,7 +10,7 @@ platforms:
   - desktop
   - cli
 categories:
-  - ai
+  - por-revisar
 stack:
   - electron
   - typescript

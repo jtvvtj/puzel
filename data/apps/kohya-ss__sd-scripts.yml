@@ -1,0 +1,64 @@
+id: kohya-ss__sd-scripts
+name: sd-scripts
+owner: kohya-ss
+repo: kohya-ss/sd-scripts
+url: https://github.com/kohya-ss/sd-scripts
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 7310
+  forks: 1239
+  openIssues: 794
+  pushedAt: 2026-11-26T00:48:19Z
+  createdAt: 2022-12-18T04:32:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: v0.13.1
+    publishedAt: 2026-11-23T05:25:12Z
+  defaultBranch: main
+  headSha: 88ff6b5391e89822d0463df8769591273d0d28b1
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

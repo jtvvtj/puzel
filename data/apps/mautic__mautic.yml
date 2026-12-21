@@ -16,6 +16,7 @@ stack:
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 10986
   forks: 3541

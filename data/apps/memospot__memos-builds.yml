@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - docs
-  - social
-  - analytics
 stack:
   - go
 license: BlueOak-1.0.0

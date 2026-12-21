@@ -10,9 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - blog-cms
+  - por-revisar
   - docs
-  - ai
 stack:
   - react
   - electron

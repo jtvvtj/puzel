@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - finance
+  - por-revisar
 stack:
   - typescript
   - docker

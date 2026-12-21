@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - ai
+  - files
 stack:
   - express
 license: Apache-2.0

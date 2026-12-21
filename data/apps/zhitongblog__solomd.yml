@@ -12,11 +12,8 @@ platforms:
   - android
   - desktop
 categories:
-  - blog-cms
+  - por-revisar
   - docs
-  - devtools
-  - ai
-  - files
 stack:
   - vue
   - tauri

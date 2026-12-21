@@ -1,0 +1,69 @@
+id: primaprashant__hns
+name: hns
+owner: primaprashant
+repo: primaprashant/hns
+url: https://github.com/primaprashant/hns
+homepage: https://hns-cli.dev
+description: hns is a speech-to-text CLI tool to transcribe your voice from your microphone directly to clipboard. Integrate hns with Claude Code, Ollama, LLM, and more CLI tools for powerful workflows.
+kind: app
+platforms:
+  - cli
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 121
+  forks: 15
+  openIssues: 2
+  pushedAt: 2026-09-26T14:19:47Z
+  createdAt: 2025-06-30T06:43:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+  latestRelease:
+    tag: 1.1.0
+    publishedAt: 2026-07-21T12:22:46Z
+  defaultBranch: main
+  headSha: be1201184e20ac97b4f948f7e9a9b26ed9ad88f9
+  isTemplate: false
+  topics:
+    - cli
+    - clipboard
+    - faster-whisper
+    - python
+    - speech-to-text
+    - whisper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 40
+scoreBreakdown:
+  stars: 3.2
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:26.235Z

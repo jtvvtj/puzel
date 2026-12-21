@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - devtools
+  - por-revisar
 stack: []
 license: MIT
 sources:

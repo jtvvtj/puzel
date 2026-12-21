@@ -1,0 +1,64 @@
+id: yeoman__yo
+name: yo
+owner: yeoman
+repo: yeoman/yo
+url: https://github.com/yeoman/yo
+homepage: http://yeoman.io
+description: CLI tool for running Yeoman generators
+kind: template
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - typescript
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3967
+  forks: 405
+  openIssues: 30
+  pushedAt: 2026-12-07T02:54:30Z
+  createdAt: 2013-02-11T13:24:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: v8.1.0
+    publishedAt: 2026-12-07T02:54:30Z
+  defaultBranch: main
+  headSha: cef6f610c34186c54bfe9093d75d86a2178c2fd4
+  isTemplate: false
+  topics:
+    - scaffolding
+    - templates
+    - generator
+    - yeoman
+    - javascript
+    - nodejs
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-08-25T07:59:09Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 15.8
+  recency: 20
+  scorecard: 7.8
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:34.055Z

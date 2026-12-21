@@ -10,7 +10,9 @@ platforms:
   - web
   - desktop
   - server
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - tauri
   - rust

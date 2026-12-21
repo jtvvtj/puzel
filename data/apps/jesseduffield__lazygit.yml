@@ -1,0 +1,69 @@
+id: jesseduffield__lazygit
+name: lazygit
+owner: jesseduffield
+repo: jesseduffield/lazygit
+url: https://github.com/jesseduffield/lazygit
+homepage: null
+description: simple terminal UI for git commands
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 84572
+  forks: 3263
+  openIssues: 873
+  pushedAt: 2026-12-20T21:51:00Z
+  createdAt: 2018-05-19T00:53:06Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - PowerShell
+    - Nix
+    - Just
+    - Makefile
+  latestRelease:
+    tag: v0.68.0
+    publishedAt: 2026-12-12T15:26:25Z
+  defaultBranch: master
+  headSha: 0747dc69c4e983e6acf2a7f80bcdf9aa1b3161ad
+  isTemplate: false
+  topics:
+    - cli
+    - git
+    - terminal
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 7.4
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

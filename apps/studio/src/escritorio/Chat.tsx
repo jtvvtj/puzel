@@ -10,6 +10,7 @@ import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
+import { tomarBorrador } from '@/lib/borrador-chat'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
 export interface ChatProps {
@@ -66,6 +67,11 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const creadas = useRef(new Set<string>())
 
   useEffect(() => setConv(leerUltima(app)), [app])
+  // un primer mensaje que dejó otra página: se escribe en la caja y no se envía solo
+  useEffect(() => {
+    const b = tomarBorrador(app)
+    if (b) setTexto(b)
+  }, [app])
   // la conversación guardada ya no existe: se parte con una nueva
   useEffect(() => {
     if (l && conv && !creadas.current.has(conv) && !l.conversaciones.some((x) => x.id === conv)) (setConv(null), guardarUltima(app, null))

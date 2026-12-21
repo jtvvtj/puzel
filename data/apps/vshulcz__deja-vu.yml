@@ -1,0 +1,86 @@
+id: vshulcz__deja-vu
+name: deja-vu
+owner: vshulcz
+repo: vshulcz/deja-vu
+url: https://github.com/vshulcz/deja-vu
+homepage: https://vshulcz.github.io/deja-vu/
+description: Zero-cloud local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+50 more). Indexes session logs on disk, local MCP server, sub-ms search.
+kind: app
+platforms:
+  - cli
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1958
+  forks: 285
+  openIssues: 6
+  pushedAt: 2026-12-21T00:30:14Z
+  createdAt: 2026-07-14T07:45:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - Python
+    - Shell
+    - TypeScript
+    - Lua
+  latestRelease:
+    tag: v0.26.1
+    publishedAt: 2026-12-18T14:29:32Z
+  defaultBranch: main
+  headSha: c7c8990998d0f953533927da726c4823b2ebef4a
+  isTemplate: false
+  topics:
+    - claude-code
+    - codex
+    - cursor
+    - openclaw
+    - llm-memory
+    - opencode
+    - agent-memory
+    - claude-code-memory
+    - session-history
+    - claude-code-hooks
+    - cline
+    - gemini-cli-extension
+    - qwen-code
+    - codex-memory
+    - cursor-mcp
+    - mcp
+    - dsh-plugin
+    - kimi-code
+    - zed-extension
+    - memory
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.3
+  scorecardDate: 2026-12-21T00:30:33Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 13.3
+  recency: 20
+  scorecard: 14
+  ci: 6
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

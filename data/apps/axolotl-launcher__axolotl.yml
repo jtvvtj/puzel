@@ -9,7 +9,9 @@ kind: app
 platforms:
   - web
   - desktop
-categories: []
+categories:
+  - juegos
+  - games
 stack:
   - vue
   - tauri

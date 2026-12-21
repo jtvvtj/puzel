@@ -1,0 +1,79 @@
+id: agentset-ai__agentset
+name: agentset
+owner: agentset-ai
+repo: agentset-ai/agentset
+url: https://github.com/agentset-ai/agentset
+homepage: https://agentset.ai
+description: "The open-source RAG platform: built-in citations, deep research, 22+ file formats, partitions, MCP server, and more."
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - nextjs
+  - react
+  - trpc
+  - postgres
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2139
+  forks: 188
+  openIssues: 9
+  pushedAt: 2026-12-21T00:36:56Z
+  createdAt: 2025-03-10T04:52:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Python
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 35336a233e64ccbfde7ec2e669dabb787c8f47b2
+  isTemplate: false
+  topics:
+    - embeddings
+    - rag
+    - ai
+    - agentic-rag
+    - ai-agents
+    - ai-sdk
+    - chatbots
+    - genai
+    - llms
+    - memory
+    - memory-management
+    - vercel-ai-sdk
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

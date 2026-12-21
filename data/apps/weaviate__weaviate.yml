@@ -1,0 +1,85 @@
+id: weaviate__weaviate
+name: weaviate
+owner: weaviate
+repo: weaviate/weaviate
+url: https://github.com/weaviate/weaviate
+homepage: https://weaviate.io/developers/weaviate/
+description: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - go
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 17002
+  forks: 1458
+  openIssues: 544
+  pushedAt: 2026-12-20T15:45:28Z
+  createdAt: 2016-03-30T15:03:17Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Assembly
+    - Shell
+    - C
+    - JavaScript
+  latestRelease:
+    tag: v1.41.3
+    publishedAt: 2026-12-10T10:37:53Z
+  defaultBranch: main
+  headSha: 9ad68ee6cb8a7f37a6ab2237bcbb8d6b76feee39
+  isTemplate: false
+  topics:
+    - search-engine
+    - semantic-search
+    - semantic-search-engine
+    - vector-search
+    - vector-search-engine
+    - vector-database
+    - approximate-nearest-neighbor-search
+    - image-search
+    - hnsw
+    - information-retrieval
+    - mlops
+    - nearest-neighbor-search
+    - neural-search
+    - recommender-system
+    - similarity-search
+    - vectors
+    - generative-search
+    - hybrid-search
+    - weaviate
+    - grpc
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

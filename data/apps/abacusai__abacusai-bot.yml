@@ -13,9 +13,8 @@ platforms:
   - desktop
   - cli
 categories:
-  - chat
+  - programacion
   - devtools
-  - ai
 stack:
   - react
   - electron

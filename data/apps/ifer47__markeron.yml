@@ -10,7 +10,6 @@ platforms:
   - web
   - desktop
 categories:
-  - productivity
   - design
 stack:
   - vue

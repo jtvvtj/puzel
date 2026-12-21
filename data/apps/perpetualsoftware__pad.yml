@@ -11,9 +11,9 @@ platforms:
   - server
   - cli
 categories:
-  - productivity
+  - programacion
   - devtools
-  - ai
+  - por-revisar
 stack:
   - sveltekit
   - svelte

@@ -1,0 +1,67 @@
+id: lirantal__dockly
+name: dockly
+owner: lirantal
+repo: lirantal/dockly
+url: https://github.com/lirantal/dockly
+homepage: https://lirantal.github.io/dockly/
+description: Immersive terminal interface for managing docker containers and services
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4044
+  forks: 162
+  openIssues: 3
+  pushedAt: 2026-11-30T06:05:34Z
+  createdAt: 2016-10-22T21:47:48Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v3.24.7
+    publishedAt: 2026-11-04T13:12:53Z
+  defaultBranch: main
+  headSha: da4c815ab091f3a643d10b7f7c33a0f99ca1a514
+  isTemplate: false
+  topics:
+    - nodejs
+    - docker
+    - console
+    - containers
+    - command-line-tool
+    - cli
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 15.9
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:34.053Z

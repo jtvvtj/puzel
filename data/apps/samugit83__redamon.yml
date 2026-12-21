@@ -1,0 +1,85 @@
+id: samugit83__redamon
+name: redamon
+owner: samugit83
+repo: samugit83/redamon
+url: https://github.com/samugit83/redamon
+homepage: https://www.redamon.org
+description: "Open-source, self-hosted AI penetration testing framework: maps your attack surface into a graph, autonomously exploits it from a Kali sandbox with human approval gates, and opens PRs that fix what it finds. MCP both ways: plug in any MCP server as a tool, or drive RedAmon from Claude Code or your own agent."
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3857
+  forks: 855
+  openIssues: 6
+  pushedAt: 2026-12-18T18:52:48Z
+  createdAt: 2025-12-29T14:59:18Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: v8.0.0
+    publishedAt: 2026-11-28T20:32:44Z
+  defaultBranch: master
+  headSha: c0dc5f833dc84e791175e0072c5b0001efd95eb7
+  isTemplate: false
+  topics:
+    - ai-pentesting
+    - autonomous-agents
+    - bug-bounty
+    - kali-linux
+    - llm-agents
+    - mcp
+    - penetration-testing-tools
+    - agentic-ai
+    - ai
+    - cybersecurity
+    - ethical-hacking
+    - ethical-hacking-tools
+    - exploitation
+    - metasploit
+    - osint
+    - penetration-testing
+    - red-team
+    - neo4j
+    - skills
+    - ai-penetration-testing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 15.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

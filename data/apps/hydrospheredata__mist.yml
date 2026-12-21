@@ -1,0 +1,65 @@
+id: hydrospheredata__mist
+name: mist
+owner: Hydrospheredata
+repo: Hydrospheredata/mist
+url: https://github.com/Hydrospheredata/mist
+homepage: http://hydrosphere.io/mist/
+description: Serverless proxy for Spark cluster
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 324
+  forks: 69
+  openIssues: 30
+  pushedAt: 2026-04-13T17:08:02Z
+  createdAt: 2016-01-15T07:22:05Z
+  primaryLanguage: Scala
+  languages:
+    - Scala
+    - Python
+    - Shell
+    - Groovy
+    - Java
+  latestRelease:
+    tag: v1.1.3
+    publishedAt: 2019-07-24T16:36:53Z
+  defaultBranch: master
+  headSha: 9a79b31259f1dea5e7389af660320628d42da003
+  isTemplate: false
+  topics:
+    - apache-spark
+    - api
+    - big-data
+    - serverless
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 1.9
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 31
+scoreBreakdown:
+  stars: 6.8
+  recency: 7
+  scorecard: 2.9
+  ci: 0
+  license: 10
+  forks: 1.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:09.811Z

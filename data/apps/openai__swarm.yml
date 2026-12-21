@@ -1,0 +1,55 @@
+id: openai__swarm
+name: swarm
+owner: openai
+repo: openai/swarm
+url: https://github.com/openai/swarm
+homepage: null
+description: Educational framework exploring ergonomic, lightweight multi-agent orchestration. Managed by OpenAI Solution team.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 22336
+  forks: 2369
+  openIssues: 29
+  pushedAt: 2026-04-15T17:10:28Z
+  createdAt: 2024-02-22T20:53:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 22.1
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

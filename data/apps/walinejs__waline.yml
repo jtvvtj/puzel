@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - analytics
+  - social
 stack:
   - vue
   - postgres

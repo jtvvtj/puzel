@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
   - blog-cms
-  - chat
 stack:
   - vue
   - laravel

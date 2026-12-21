@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - apps-con-ia
   - ai
-  - education
 stack:
   - nextjs
   - react
@@ -23,6 +23,7 @@ license: MIT
 sources:
   - awesome-selfhosted
   - awesome-flutter
+  - curated
 metrics:
   stars: 38196
   forks: 4300

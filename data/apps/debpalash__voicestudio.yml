@@ -9,13 +9,15 @@ kind: app
 platforms:
   - web
 categories:
+  - aprendizaje-automatico
+  - ia-voz
   - ai
-  - media
 stack:
   - typescript
 license: AGPL-3.0
 sources:
   - awesome-flutter
+  - awesome-categorias
 metrics:
   stars: 110201
   forks: 12215
@@ -86,4 +88,7 @@ scoreBreakdown:
   vulns: -1
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T08:42:20.050Z

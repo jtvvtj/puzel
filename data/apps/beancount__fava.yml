@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - finanzas-personales
   - finance
 stack:
   - svelte
@@ -17,6 +18,7 @@ stack:
 license: MIT
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 2604
   forks: 425

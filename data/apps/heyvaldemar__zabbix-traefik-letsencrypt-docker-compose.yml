@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - ai
-  - media
-  - health
+  - por-revisar
 stack:
   - docker
 license: MIT

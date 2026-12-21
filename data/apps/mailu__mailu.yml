@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - media
-  - auth
   - email
 stack:
   - docker

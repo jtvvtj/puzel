@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
+  - crm-erp
 stack:
   - docker
 license: NOASSERTION

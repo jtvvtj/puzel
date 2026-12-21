@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
+  - por-revisar
 stack:
   - laravel
   - typescript

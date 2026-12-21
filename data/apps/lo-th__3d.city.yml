@@ -1,0 +1,58 @@
+id: lo-th__3d.city
+name: 3d.city
+owner: lo-th
+repo: lo-th/3d.city
+url: https://github.com/lo-th/3d.city
+homepage: http://lo-th.github.io/3d.city/index.html
+description: 3d city builder game
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1778
+  forks: 375
+  openIssues: 1
+  pushedAt: 2026-04-16T23:19:25Z
+  createdAt: 2014-06-07T00:55:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Roff
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: gh-pages
+  headSha: 60fc6de2451ac6cf4df211a7cdae6c55c97e73c7
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 41
+scoreBreakdown:
+  stars: 12.9
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:52.248Z

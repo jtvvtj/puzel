@@ -1,0 +1,62 @@
+id: simonw__llm
+name: llm
+owner: simonw
+repo: simonw/llm
+url: https://github.com/simonw/llm
+homepage: https://llm.datasette.io
+description: Access large language models from the command-line
+kind: app
+platforms:
+  - cli
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 12976
+  forks: 1195
+  openIssues: 442
+  pushedAt: 2026-12-14T15:48:15Z
+  createdAt: 2023-04-01T21:16:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Just
+  latestRelease:
+    tag: "0.38"
+    publishedAt: 2026-11-17T19:00:11Z
+  defaultBranch: main
+  headSha: 57caccaf48cd7cac0db6b8c20d38d2d24bb1e077
+  isTemplate: false
+  topics:
+    - llms
+    - openai
+    - ai
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:32.580Z

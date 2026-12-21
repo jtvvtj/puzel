@@ -1,0 +1,81 @@
+id: socai-io__socai
+name: socai
+owner: socai-io
+repo: socai-io/socai
+url: https://github.com/socai-io/socai
+homepage: https://socai.io/
+description: Agent that actually understands social platforms. Fast. Precise. Deep.
+kind: app
+platforms:
+  - web
+categories:
+  - social
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 273
+  forks: 34
+  openIssues: 5
+  pushedAt: 2026-12-16T08:43:07Z
+  createdAt: 2026-05-02T06:42:25Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - JavaScript
+    - TypeScript
+    - CSS
+    - Astro
+    - Python
+  latestRelease:
+    tag: v0.6.18
+    publishedAt: 2026-11-08T05:05:39Z
+  defaultBranch: main
+  headSha: 284b84fa73f8b0aeace67449a25ebb4b4c8baa3d
+  isTemplate: false
+  topics:
+    - agent
+    - browser-use
+    - compute-use
+    - tiktok
+    - xhs
+    - xiaohongshu
+    - claude
+    - codex
+    - linkedin
+    - compute
+    - computer-use
+    - jev
+    - social-media
+    - browser-agent
+    - instagram
+    - research-agent
+    - social-media-research
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

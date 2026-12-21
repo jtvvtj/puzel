@@ -10,11 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - docs
-  - productivity
+  - crm
+  - apps-con-ia
   - ai
-  - crm-erp
 stack:
   - laravel
   - postgres

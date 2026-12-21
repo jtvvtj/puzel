@@ -12,7 +12,7 @@ platforms:
   - android
   - cli
 categories:
-  - ai
+  - por-revisar
 stack:
   - react-native
   - expo

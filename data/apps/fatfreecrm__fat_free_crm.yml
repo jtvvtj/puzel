@@ -1,0 +1,64 @@
+id: fatfreecrm__fat_free_crm
+name: fat_free_crm
+owner: fatfreecrm
+repo: fatfreecrm/fat_free_crm
+url: https://github.com/fatfreecrm/fat_free_crm
+homepage: http://www.fatfreecrm.com
+description: Ruby on Rails CRM platform
+kind: app
+platforms:
+  - web
+categories:
+  - crm
+stack:
+  - rails
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 3632
+  forks: 1316
+  openIssues: 60
+  pushedAt: 2026-12-19T14:52:42Z
+  createdAt: 2008-11-25T03:09:44Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Haml
+    - CoffeeScript
+    - SCSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v0.28.0
+    publishedAt: 2026-04-19T09:10:34Z
+  defaultBranch: master
+  headSha: 6ac8d4fca7362a941afa23a125a08f30ca9c8874
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.6
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 8.4
+  ci: 0
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

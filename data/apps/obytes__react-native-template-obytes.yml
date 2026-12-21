@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - forms
+  - por-revisar
 stack:
   - react-native
   - expo

@@ -1,0 +1,88 @@
+id: vllm-project__vllm
+name: vllm
+owner: vllm-project
+repo: vllm-project/vllm
+url: https://github.com/vllm-project/vllm
+homepage: https://vllm.ai
+description: A high-throughput and memory-efficient inference and serving engine for LLMs
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 99211
+  forks: 26516
+  openIssues: 3485
+  pushedAt: 2026-12-21T01:03:33Z
+  createdAt: 2023-02-09T11:23:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - Cuda
+    - C++
+    - Shell
+    - HIP
+  latestRelease:
+    tag: v0.35.0
+    publishedAt: 2026-12-08T11:07:57Z
+  defaultBranch: main
+  headSha: 69117b113bd8110697292b221e6aa1f6a74850e8
+  isTemplate: false
+  topics:
+    - gpt
+    - llm
+    - pytorch
+    - model-serving
+    - transformer
+    - llm-serving
+    - inference
+    - llama
+    - amd
+    - cuda
+    - tpu
+    - deepseek
+    - qwen
+    - blackwell
+    - deepseek-v3
+    - gpt-oss
+    - kimi
+    - moe
+    - openai
+    - qwen3
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:10.000Z

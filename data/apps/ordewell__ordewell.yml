@@ -1,0 +1,85 @@
+id: ordewell__ordewell
+name: ordewell
+owner: ordewell
+repo: ordewell/ordewell
+url: https://github.com/ordewell/ordewell
+homepage: https://ordewell.ai
+description: Open source agent orchestrator. One goal becomes an editable plan of tasks that run in parallel on Claude Code, Codex, OpenCode and more, each on its own git branch.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 233
+  forks: 38
+  openIssues: 33
+  pushedAt: 2026-12-20T19:14:59Z
+  createdAt: 2026-07-31T15:20:40Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Swift
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.17.10
+    publishedAt: 2026-12-20T19:34:13Z
+  defaultBranch: main
+  headSha: 17051028db8539a56f2f40be282ccbd42b99b8c6
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - cli
+    - codex
+    - coding-agents
+    - developer-tools
+    - open-source
+    - opencode
+    - task-orchestration
+    - tui
+    - agentic
+    - multi-agent
+    - orchestration
+    - parallel
+    - agent-orchestration
+    - agent-orchestrator
+    - agentic-coding
+    - desktop-app
+    - git-worktrees
+    - parallel-agents
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

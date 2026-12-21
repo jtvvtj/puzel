@@ -1,0 +1,60 @@
+id: trebisky__stm32f103
+name: stm32f103
+owner: trebisky
+repo: trebisky/stm32f103
+url: https://github.com/trebisky/stm32f103
+homepage: http://cholla.mmto.org/stm32
+description: Bare metal programming on a generic STM32F103c8 board
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 122
+  forks: 22
+  openIssues: 2
+  pushedAt: 2026-10-17T00:46:27Z
+  createdAt: 2016-09-25T00:22:54Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Makefile
+    - Assembly
+    - Linker Script
+    - Ruby
+  latestRelease: null
+  defaultBranch: master
+  headSha: 341f9de04a4028f18aeb6768440a7dee77c51ba4
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 33
+scoreBreakdown:
+  stars: 3.2
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:57.545Z

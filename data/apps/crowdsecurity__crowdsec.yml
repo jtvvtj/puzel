@@ -1,0 +1,83 @@
+id: crowdsecurity__crowdsec
+name: crowdsec
+owner: crowdsecurity
+repo: crowdsecurity/crowdsec
+url: https://github.com/crowdsecurity/crowdsec
+homepage: https://docs.crowdsec.net
+description: Open-source IDS/IPS, WAF and bot detection for Linux, Windows, Docker and Kubernetes, with a crowdsourced blocklist of malicious IPs.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 16200
+  forks: 814
+  openIssues: 254
+  pushedAt: 2026-12-18T16:15:03Z
+  createdAt: 2020-05-15T09:38:05Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Python
+    - Go Template
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v1.8.3
+    publishedAt: 2026-12-07T12:21:53Z
+  defaultBranch: master
+  headSha: 78d381b65791a6a7363628c21cb7d9f7b9e43c86
+  isTemplate: false
+  topics:
+    - security
+    - waf
+    - anti-bot
+    - blocklist
+    - bot-detection
+    - bot-protection
+    - cybersecurity
+    - docker
+    - firewall
+    - ids-ips
+    - intrusion-detection
+    - intrusion-prevention
+    - kubernetes
+    - modsecurity
+    - threat-intelligence
+    - waap
+    - web-application-firewall
+    - web-security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 11
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

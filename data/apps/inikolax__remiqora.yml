@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - apps-con-ia
   - ai
-  - media
 stack:
   - vue
   - typescript

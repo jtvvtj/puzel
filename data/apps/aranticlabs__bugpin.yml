@@ -1,0 +1,71 @@
+id: aranticlabs__bugpin
+name: bugpin
+owner: aranticlabs
+repo: aranticlabs/bugpin
+url: https://github.com/aranticlabs/bugpin
+homepage: https://bugpin.io
+description: Self-hosted, visual bug reporting tool
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 52
+  forks: 18
+  openIssues: 6
+  pushedAt: 2026-11-13T19:42:07Z
+  createdAt: 2025-12-29T18:16:14Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v1.3.0
+    publishedAt: 2026-11-09T22:14:36Z
+  defaultBranch: main
+  headSha: f33e2c815906ecd3a8b7fee0112016b3030df763
+  isTemplate: false
+  topics:
+    - bug
+    - bug-reporter
+    - bugreport
+    - bug-tracker
+    - bugs
+    - issue-tracker
+    - issues
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 0.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:23:55.264Z

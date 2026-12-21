@@ -10,7 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - programacion
+  - por-revisar
+  - devtools
 stack:
   - go
   - typescript

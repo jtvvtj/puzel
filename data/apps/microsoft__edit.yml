@@ -1,0 +1,68 @@
+id: microsoft__edit
+name: edit
+owner: microsoft
+repo: microsoft/edit
+url: https://github.com/microsoft/edit
+homepage: null
+description: We all edit.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 14881
+  forks: 763
+  openIssues: 128
+  pushedAt: 2026-12-12T09:31:53Z
+  createdAt: 2025-03-21T18:58:21Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Inno Setup
+    - Zig
+    - PLpgSQL
+    - PowerShell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-04-28T16:03:19Z
+  defaultBranch: main
+  headSha: 800c01c2744bfe429ea7e9b8f64ee2b35b0c5130
+  isTemplate: false
+  topics:
+    - editor
+    - rust
+    - text-editor
+    - terminal
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 20.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

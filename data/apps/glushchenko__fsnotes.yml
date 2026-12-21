@@ -9,6 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
+  - ciencia
   - docs
 stack:
   - swiftui

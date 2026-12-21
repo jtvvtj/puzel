@@ -1,0 +1,70 @@
+id: the-powder-toy__the-powder-toy
+name: The-Powder-Toy
+owner: The-Powder-Toy
+repo: The-Powder-Toy/The-Powder-Toy
+url: https://github.com/The-Powder-Toy/The-Powder-Toy
+homepage: http://powdertoy.co.uk
+description: Written in C++ and using SDL, The Powder Toy is a desktop version of the classic 'falling sand' physics sandbox, it simulates air pressure and velocity as well as heat.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - ciencia
+  - games
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5460
+  forks: 943
+  openIssues: 31
+  pushedAt: 2026-12-11T11:24:14Z
+  createdAt: 2010-07-25T13:47:06Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Meson
+    - Python
+    - C
+    - Lua
+    - Shell
+  latestRelease:
+    tag: v100.1.400
+    publishedAt: 2026-08-08T03:15:47Z
+  defaultBranch: master
+  headSha: b3e723a7ad4d21e89c3632305d8d16bc5f3512d5
+  isTemplate: false
+  topics:
+    - simulation
+    - game
+    - powder
+    - powder-toy
+    - cellular-automata
+    - sandbox
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:18.054Z

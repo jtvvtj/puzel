@@ -1,0 +1,83 @@
+id: iflytek__astron-agent
+name: astron-agent
+owner: iflytek
+repo: iflytek/astron-agent
+url: https://github.com/iflytek/astron-agent
+homepage: http://astron.ai/
+description: Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 8952
+  forks: 919
+  openIssues: 53
+  pushedAt: 2026-12-16T09:40:18Z
+  createdAt: 2025-09-19T08:46:01Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-12-15T08:19:55Z
+  defaultBranch: main
+  headSha: bbaa5df09731f597efc6369cb2c335646b2b7dab
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-workflow
+    - ai
+    - enterprise
+    - low-code
+    - mcp
+    - multi-agent
+    - superagent
+    - workflow
+    - llm
+    - next-gen
+    - orchestration
+    - python
+    - iflytek-astron
+    - agentic-ai
+    - enterprise-automation
+    - llm-ops
+    - rpa
+    - workflow-engine
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

@@ -9,7 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - saas
+  - por-revisar
 stack:
   - rails
   - tailwind

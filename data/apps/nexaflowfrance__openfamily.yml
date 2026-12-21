@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - productivity
-  - finance
+  - finanzas-personales
 stack:
   - react
   - postgres

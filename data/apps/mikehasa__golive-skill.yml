@@ -9,10 +9,10 @@ kind: app
 platforms:
   - cli
 categories:
+  - programacion
+  - herramientas-ia
   - devtools
   - ai
-  - finance
-  - email
 stack:
   - supabase
   - typescript

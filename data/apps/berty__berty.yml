@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - chat
+  - por-revisar
 stack:
   - react-native
   - kotlin-android

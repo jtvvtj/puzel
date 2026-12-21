@@ -1,0 +1,62 @@
+id: tj__git-extras
+name: git-extras
+owner: tj
+repo: tj/git-extras
+url: https://github.com/tj/git-extras
+homepage: null
+description: GIT utilities -- repo summary, repl, changelog population, author commit percentages and more
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 18131
+  forks: 1255
+  openIssues: 87
+  pushedAt: 2026-12-17T04:27:49Z
+  createdAt: 2010-08-04T16:32:07Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Python
+    - Batchfile
+    - Makefile
+  latestRelease:
+    tag: 7.5.0
+    publishedAt: 2026-05-10T02:29:23Z
+  defaultBranch: main
+  headSha: 44285d2ecc0919ee59790e715257fb1771731ba5
+  isTemplate: false
+  topics:
+    - git
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 21.3
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

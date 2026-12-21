@@ -9,7 +9,8 @@ kind: app
 platforms:
   - cli
 categories:
-  - ai
+  - programacion
+  - devtools
 stack:
   - typescript
   - docker

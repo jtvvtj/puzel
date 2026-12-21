@@ -1,0 +1,77 @@
+id: sysadminsmedia__homebox
+name: homebox
+owner: sysadminsmedia
+repo: sysadminsmedia/homebox
+url: https://github.com/sysadminsmedia/homebox
+homepage: https://homebox.software
+description: A continuation of HomeBox the inventory and organization system built for the Home User
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 7861
+  forks: 621
+  openIssues: 77
+  pushedAt: 2026-11-13T00:47:37Z
+  createdAt: 2024-06-17T18:07:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Vue
+    - TypeScript
+    - CSS
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: v0.27.1
+    publishedAt: 2026-10-23T18:27:49Z
+  defaultBranch: main
+  headSha: 4ebea7c3d360676fc94e7c7bdc8933c2e17cff33
+  isTemplate: false
+  topics:
+    - inventory
+    - selfhosted
+    - hacktoberfest
+    - homebox
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 6
+    criticalUnfixed: 0
+    high: 35
+    total: 102
+    deps: 2220
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 18.3
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:44.615Z

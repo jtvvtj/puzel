@@ -1,0 +1,76 @@
+id: cyrus-and__gdb-dashboard
+name: gdb-dashboard
+owner: cyrus-and
+repo: cyrus-and/gdb-dashboard
+url: https://github.com/cyrus-and/gdb-dashboard
+homepage: null
+description: Modular visual interface for GDB in Python
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - dashboard
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 12304
+  forks: 824
+  openIssues: 13
+  pushedAt: 2026-07-17T09:53:53Z
+  createdAt: 2015-09-09T16:53:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: 7b9b1260a8b3e9dd57b6cbf302bdfba71cec4014
+  isTemplate: false
+  topics:
+    - subcommands
+    - gdb-command
+    - dashboard-styles
+    - gdb-commands
+    - divide
+    - stylable-attributes
+    - gdb
+    - python
+    - debugger
+    - visual
+    - dashboard
+    - terminal
+    - console
+    - interface
+    - tty
+    - pygments
+    - syntax-highlighting
+    - ansi
+    - assembly
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 19.9
+  recency: 12
+  scorecard: 3.5
+  ci: 0
+  license: 10
+  forks: 3.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

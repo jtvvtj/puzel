@@ -8,7 +8,8 @@ description: 🚀 Kick-start your C++! A template for modern C++ projects using 
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - devtools
 stack: []
 license: Unlicense
 sources:

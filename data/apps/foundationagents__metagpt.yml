@@ -1,0 +1,69 @@
+id: foundationagents__metagpt
+name: MetaGPT
+owner: FoundationAgents
+repo: FoundationAgents/MetaGPT
+url: https://github.com/FoundationAgents/MetaGPT
+homepage: https://atoms.dev/
+description: "🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming"
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 71825
+  forks: 9171
+  openIssues: 12
+  pushedAt: 2026-01-21T10:12:33Z
+  createdAt: 2023-06-30T09:04:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.8.1
+    publishedAt: 2024-04-22T10:56:23Z
+  defaultBranch: main
+  headSha: 11cdf466d042aece04fc6cfd13b28e1a70341b1f
+  isTemplate: false
+  topics:
+    - agent
+    - gpt
+    - llm
+    - metagpt
+    - multi-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 25
+  recency: 7
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

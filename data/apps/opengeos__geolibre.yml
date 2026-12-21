@@ -8,7 +8,8 @@ description: A lightweight, cloud-native GIS platform for visualizing, exploring
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - ciencia
 stack:
   - tauri
   - typescript

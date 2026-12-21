@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - analytics
   - education
+  - por-revisar
 stack:
   - nextjs
   - react

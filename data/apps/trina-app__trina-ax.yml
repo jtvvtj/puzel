@@ -10,12 +10,13 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - por-revisar
 stack:
   - typescript
 license: AGPL-3.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 117
   forks: 8

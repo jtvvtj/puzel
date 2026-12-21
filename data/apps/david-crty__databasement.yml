@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
-  - files
+  - devtools
 stack:
   - laravel
   - postgres

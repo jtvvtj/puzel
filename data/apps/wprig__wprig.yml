@@ -8,7 +8,8 @@ description: A modern performance-focused theme development toolkit for WordPres
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - react
   - typescript

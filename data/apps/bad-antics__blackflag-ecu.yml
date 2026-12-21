@@ -1,0 +1,74 @@
+id: bad-antics__blackflag-ecu
+name: blackflag-ecu
+owner: bad-antics
+repo: bad-antics/blackflag-ecu
+url: https://github.com/bad-antics/blackflag-ecu
+homepage: null
+description: Professional ECU Diagnostics & Tuning Suite
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack:
+  - dotnet
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 54
+  forks: 12
+  openIssues: 4
+  pushedAt: 2026-02-27T05:47:27Z
+  createdAt: 2025-12-31T16:55:22Z
+  primaryLanguage: null
+  languages: []
+  latestRelease:
+    tag: v2.1
+    publishedAt: 2025-12-31T16:56:41Z
+  defaultBranch: master
+  headSha: ac68bf5e2fcb4700d9b0baf4d6a009c923aaed46
+  isTemplate: false
+  topics:
+    - automotive
+    - csharp
+    - diagnostics
+    - dotnet
+    - ecu
+    - j2534
+    - obd2
+    - performance
+    - tuning
+    - windows
+    - wpf
+    - ecuflash
+    - cybersecurity
+    - hacking
+    - infosec
+    - pentesting
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 33
+scoreBreakdown:
+  stars: 0.3
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:12.384Z

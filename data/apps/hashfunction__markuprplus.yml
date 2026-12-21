@@ -11,7 +11,10 @@ platforms:
   - desktop
   - cli
 categories:
+  - programacion
+  - herramientas-ia
   - devtools
+  - media
   - ai
 stack:
   - react

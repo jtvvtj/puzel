@@ -1,0 +1,68 @@
+id: julien-cpsn__atac
+name: ATAC
+owner: Julien-cpsn
+repo: Julien-cpsn/ATAC
+url: https://github.com/Julien-cpsn/ATAC
+homepage: https://atac.julien-cpsn.com/
+description: A simple API client (postman like) in your terminal
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3763
+  forks: 147
+  openIssues: 13
+  pushedAt: 2026-10-19T19:12:45Z
+  createdAt: 2024-02-05T19:57:09Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Dockerfile
+  latestRelease:
+    tag: v0.24.0
+    publishedAt: 2026-10-11T22:09:57Z
+  defaultBranch: main
+  headSha: f976ee50ec8dd81ca35f895f07f31ae5311f1db1
+  isTemplate: false
+  topics:
+    - api
+    - insomnia
+    - postman
+    - tui
+    - rust
+    - api-client
+    - ratatui
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 15.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

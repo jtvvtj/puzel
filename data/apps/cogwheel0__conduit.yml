@@ -11,8 +11,8 @@ platforms:
   - android
   - server
 categories:
+  - por-revisar
   - chat
-  - ai
 stack:
   - flutter
   - kotlin-android

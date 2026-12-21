@@ -9,7 +9,7 @@ kind: example
 platforms:
   - web
 categories:
-  - productivity
+  - por-revisar
 stack:
   - express
 license: NOASSERTION

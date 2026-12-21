@@ -10,7 +10,6 @@ platforms:
   - ios
   - android
 categories:
-  - ecommerce
   - auth
 stack:
   - flutter

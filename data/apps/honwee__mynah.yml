@@ -10,7 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
 stack:
   - go
 license: Apache-2.0
@@ -71,4 +73,7 @@ scoreBreakdown:
   vulns: 0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T01:00:34.721Z

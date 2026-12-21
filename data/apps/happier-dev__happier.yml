@@ -1,0 +1,92 @@
+id: happier-dev__happier
+name: happier
+owner: happier-dev
+repo: happier-dev/happier
+url: https://github.com/happier-dev/happier
+homepage: https://happier.dev
+description: Web, Desktop & Mobile client and orchestrator for Codex, Claude Code, OpenCode, Pi, Cursor, Grok, Antigravity, Kimi, Augment Code, Qwen, fully end-to-end encrypted
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2207
+  forks: 222
+  openIssues: 231
+  pushedAt: 2026-11-13T12:48:57Z
+  createdAt: 2025-12-16T08:44:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - MDX
+    - PowerShell
+    - Rust
+  latestRelease:
+    tag: ui-web-v0.2.21
+    publishedAt: 2026-11-03T13:40:57Z
+  defaultBranch: dev
+  headSha: dff0d106e604efb7c9d7e6006e3bd5fb955a4ddf
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude
+    - claude-code
+    - codex
+    - gemini
+    - opencode
+    - vibecoding
+    - ade
+    - coding-agent
+    - developer-tools
+    - development
+    - ide
+    - pi
+    - agent-ide
+    - agent-orchestration
+    - devtools
+    - mobile-app
+    - orchestration
+    - worktrees
+    - mobile-ade
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 12
+    criticalUnfixed: 0
+    high: 124
+    total: 384
+    deps: 3255
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 13.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:37:40.644Z

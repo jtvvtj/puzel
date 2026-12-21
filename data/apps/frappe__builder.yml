@@ -10,7 +10,7 @@ platforms:
   - web
 categories:
   - blog-cms
-  - ai
+  - design
 stack:
   - vue
   - typescript

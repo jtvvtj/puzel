@@ -1,0 +1,82 @@
+id: kyonew__dvinyl
+name: DVinyl
+owner: Kyonew
+repo: Kyonew/DVinyl
+url: https://github.com/Kyonew/DVinyl
+homepage: https://kyonew.me/dvinyl
+description: DVinyl is a self-hostable collection management platform for collectors. Catalog, organize and track physical media and collectibles with custom item types, rich metadata, multi-collection support, authentication, and powerful import tools.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack:
+  - express
+  - mongodb
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 284
+  forks: 23
+  openIssues: 24
+  pushedAt: 2026-11-11T12:15:57Z
+  createdAt: 2026-01-25T14:52:01Z
+  primaryLanguage: EJS
+  languages:
+    - EJS
+    - TypeScript
+    - Makefile
+    - Dockerfile
+    - CSS
+  latestRelease:
+    tag: v3.3.0
+    publishedAt: 2026-10-17T11:17:32Z
+  defaultBranch: main
+  headSha: 6adf8648b14f66547cc649e1bbb493677d684bb2
+  isTemplate: false
+  topics:
+    - book-inventory
+    - collection-management
+    - discogs-api
+    - hardcover-api
+    - homelab
+    - media-manager
+    - physical-media
+    - self-hosted
+    - tmdb-api
+    - vinyl-collection
+    - dvd-collection
+    - personnal-library
+    - video-games
+    - lego-collection
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 6.3
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

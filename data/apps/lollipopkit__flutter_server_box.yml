@@ -11,7 +11,7 @@ platforms:
   - ios
   - android
 categories:
-  - ai
+  - por-revisar
 stack:
   - svelte
   - flutter

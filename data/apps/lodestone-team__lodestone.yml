@@ -10,7 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - dashboard
+  - juegos
+  - games
 stack:
   - react
   - tauri

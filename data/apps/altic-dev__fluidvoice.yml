@@ -10,6 +10,7 @@ platforms:
   - ios
   - android
 categories:
+  - aprendizaje-automatico
   - ai
 stack:
   - swiftui

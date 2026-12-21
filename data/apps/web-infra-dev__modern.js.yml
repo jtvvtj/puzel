@@ -8,7 +8,9 @@ description: A progressive web framework based on React and Rsbuild.
 kind: boilerplate
 platforms:
   - web
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - react
   - typescript

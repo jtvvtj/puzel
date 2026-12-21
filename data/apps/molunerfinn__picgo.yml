@@ -10,7 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - media
+  - por-revisar
 stack:
   - react
   - vue

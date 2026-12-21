@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - blog-cms
-  - social
 stack: []
 license: GPL-3.0
 sources:

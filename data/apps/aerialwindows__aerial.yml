@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - media
+  - por-revisar
 stack:
   - electron
 license: MIT

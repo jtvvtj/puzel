@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - devtools
-  - education
 stack:
   - express
   - typescript

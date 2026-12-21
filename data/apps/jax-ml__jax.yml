@@ -1,0 +1,66 @@
+id: jax-ml__jax
+name: jax
+owner: jax-ml
+repo: jax-ml/jax
+url: https://github.com/jax-ml/jax
+homepage: https://docs.jax.dev
+description: "Composable transformations of Python+NumPy programs: differentiate, vectorize, JIT to GPU/TPU, and more"
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 36813
+  forks: 4013
+  openIssues: 1715
+  pushedAt: 2026-12-20T09:26:37Z
+  createdAt: 2018-10-25T21:25:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Starlark
+    - Shell
+    - Jupyter Notebook
+    - LLVM TableGen
+  latestRelease:
+    tag: jax-v0.12.1
+    publishedAt: 2026-11-18T14:05:43Z
+  defaultBranch: main
+  headSha: 7f1f22d57bb7423f282fad741346a0c2ea528943
+  isTemplate: false
+  topics:
+    - jax
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

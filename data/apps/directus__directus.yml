@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - blog-cms
-  - auth
+  - ciencia
 stack:
   - vue
   - graphql

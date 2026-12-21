@@ -1,0 +1,75 @@
+id: slavaganzin__await
+name: await
+owner: slavaGanzin
+repo: slavaGanzin/await
+url: https://github.com/slavaGanzin/await
+homepage: https://await.beer
+description: 40K, small memory footprint, single binary that run list of commands in parallel and waits for their termination
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 290
+  forks: 12
+  openIssues: 2
+  pushedAt: 2026-09-27T22:51:49Z
+  createdAt: 2020-12-25T09:49:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - Shell
+    - CMake
+    - Nix
+    - Ruby
+  latestRelease:
+    tag: 2.11.0
+    publishedAt: 2026-09-27T22:30:07Z
+  defaultBranch: main
+  headSha: 896068ec9468cbc081e67ad29bd980a6b528a730
+  isTemplate: false
+  topics:
+    - cli
+    - wait
+    - util
+    - bash
+    - zsh
+    - fish
+    - parallel
+    - runner
+    - async
+    - posix
+    - devops
+    - ci
+    - command-line-tool
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 6.4
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

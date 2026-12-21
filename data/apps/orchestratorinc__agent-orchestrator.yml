@@ -1,0 +1,85 @@
+id: orchestratorinc__agent-orchestrator
+name: agent-orchestrator
+owner: OrchestratorInc
+repo: OrchestratorInc/agent-orchestrator
+url: https://github.com/OrchestratorInc/agent-orchestrator
+homepage: https://orchestrator.inc
+description: Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude Code, Codex & 35+ coding agents.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 16044
+  forks: 2182
+  openIssues: 1397
+  pushedAt: 2026-12-21T00:34:28Z
+  createdAt: 2026-02-13T09:52:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - CSS
+    - MDX
+    - Swift
+  latestRelease:
+    tag: v0.16.2
+    publishedAt: 2026-12-19T14:48:09Z
+  defaultBranch: main
+  headSha: ff5cd9d9bdfa769b27501c0f8b0e60547f397551
+  isTemplate: false
+  topics:
+    - claude-code
+    - codex-cli
+    - orchestration
+    - orchestrator
+    - skills
+    - agent-fleet
+    - agent-swarm
+    - git-worktrees
+    - multi-agent
+    - parallel-agents
+    - parallel-coding
+    - agent-ide
+    - agent-orchestration
+    - agentic-coding
+    - ai-agents
+    - ai-coding
+    - codex
+    - coding-agents
+    - developer-tools
+    - mobile
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

@@ -9,7 +9,9 @@ kind: app
 platforms:
   - android
   - desktop
-categories: []
+categories:
+  - juegos
+  - games
 stack:
   - electron
   - kotlin-android

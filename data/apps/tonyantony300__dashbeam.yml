@@ -12,7 +12,7 @@ platforms:
   - desktop
   - server
 categories:
-  - ai
+  - files
 stack:
   - react
   - tauri

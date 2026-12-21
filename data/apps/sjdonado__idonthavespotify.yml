@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - media
+  - por-revisar
 stack:
   - tailwind
   - typescript

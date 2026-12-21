@@ -1,0 +1,62 @@
+id: openenv__openenv
+name: OpenEnv
+owner: openenv
+repo: openenv/OpenEnv
+url: https://github.com/openenv/OpenEnv
+homepage: https://openenv.github.io/OpenEnv/
+description: An interface library for RL post training with environments.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2984
+  forks: 566
+  openIssues: 44
+  pushedAt: 2026-12-18T07:04:13Z
+  createdAt: 2025-10-01T16:13:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Shell
+    - Dockerfile
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-12-17T06:43:01Z
+  defaultBranch: main
+  headSha: 5aa41a884fae11344a83667fc8c3bd1284f595b1
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

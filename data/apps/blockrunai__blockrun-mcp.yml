@@ -1,0 +1,72 @@
+id: blockrunai__blockrun-mcp
+name: blockrun-mcp
+owner: BlockRunAI
+repo: BlockRunAI/blockrun-mcp
+url: https://github.com/BlockRunAI/blockrun-mcp
+homepage: https://www.npmjs.com/package/@blockrun/mcp
+description: Live data for AI agents — search, research, markets, crypto, X/Twitter. Pay-per-call via x402 micropayments.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 393
+  forks: 42
+  openIssues: 3
+  pushedAt: 2026-12-16T16:32:44Z
+  createdAt: 2026-01-12T07:37:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.60.3
+    publishedAt: 2026-12-12T21:36:43Z
+  defaultBranch: main
+  headSha: b1126904321b4ac76e22865bff97968f26e0c5e7
+  isTemplate: false
+  topics:
+    - ai
+    - claude-code
+    - llm
+    - mcp
+    - mcp-server
+    - x402
+    - gemini-cli-extension
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 7.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:48.055Z

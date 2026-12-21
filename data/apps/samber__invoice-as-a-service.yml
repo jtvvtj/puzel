@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - devtools
   - finance
 stack:
   - laravel

@@ -1,0 +1,71 @@
+id: alibaba__open-code-review
+name: open-code-review
+owner: alibaba
+repo: alibaba/open-code-review
+url: https://github.com/alibaba/open-code-review
+homepage: https://open-codereview.ai
+description: "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible."
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+  - por-revisar
+stack:
+  - go
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 59703
+  forks: 4724
+  openIssues: 126
+  pushedAt: 2026-12-19T14:20:04Z
+  createdAt: 2026-05-18T02:16:36Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - Kotlin
+    - CSS
+    - Python
+  latestRelease:
+    tag: v1.14.16
+    publishedAt: 2026-12-19T14:35:24Z
+  defaultBranch: main
+  headSha: 0ec4f613d66e1d291b7d424f154235bebafc58bb
+  isTemplate: false
+  topics:
+    - agent
+    - code-review
+    - code-review-assistant
+    - harness
+    - repository-level-context
+    - agent-skills
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

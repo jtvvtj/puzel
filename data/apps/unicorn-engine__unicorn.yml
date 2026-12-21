@@ -1,0 +1,84 @@
+id: unicorn-engine__unicorn
+name: unicorn
+owner: unicorn-engine
+repo: unicorn-engine/unicorn
+url: https://github.com/unicorn-engine/unicorn
+homepage: http://www.unicorn-engine.org
+description: Unicorn CPU emulator framework (ARM, AArch64, M68K, Mips, Sparc, PowerPC, RiscV, S390x, TriCore, X86)
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+  - juegos
+  - games
+stack:
+  - go
+  - rust
+license: GPL-2.0
+sources:
+  - awesome-reversing
+metrics:
+  stars: 9683
+  forks: 1628
+  openIssues: 168
+  pushedAt: 2026-11-10T13:58:02Z
+  createdAt: 2015-08-20T16:35:45Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Java
+    - Python
+    - C++
+    - Rust
+    - Pascal
+  latestRelease:
+    tag: 2.1.4
+    publishedAt: 2025-09-09T17:21:00Z
+  defaultBranch: master
+  headSha: 7c5db94191defc1e04a4f66f4eb1220903cba837
+  isTemplate: false
+  topics:
+    - emulator
+    - framework
+    - cpu
+    - arm
+    - arm64
+    - mips
+    - m68k
+    - sparc
+    - x86
+    - x86-64
+    - security
+    - reverse-engineering
+    - riscv
+    - powerpc
+    - s390x
+    - systemz
+    - tricore
+    - cpu-emulator
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.9
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 19.1
+  recency: 16
+  scorecard: 5.9
+  ci: 0
+  license: 8
+  forks: 4.2
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

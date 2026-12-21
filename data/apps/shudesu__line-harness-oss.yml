@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - forms
-  - crm-erp
+  - por-revisar
 stack:
   - nextjs
   - react

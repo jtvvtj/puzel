@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
   - media
 stack: []
 license: GPL-2.0

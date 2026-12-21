@@ -10,9 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - dashboard
-  - chat
-  - ai
+  - devtools
 stack:
   - vue
   - typescript

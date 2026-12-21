@@ -9,13 +9,14 @@ kind: app
 platforms:
   - web
 categories:
-  - ai
-  - media
+  - por-revisar
 stack:
   - typescript
 license: Apache-2.0
 sources:
   - awesome-flutter
+  - awesome-categorias
+  - curated
 metrics:
   stars: 29087
   forks: 3109

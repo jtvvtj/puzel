@@ -1,0 +1,68 @@
+id: treeverse__dvc
+name: dvc
+owner: treeverse
+repo: treeverse/dvc
+url: https://github.com/treeverse/dvc
+homepage: https://dvc.org
+description: 🦉 Data Versioning and ML Experiments
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - programacion
+  - por-revisar
+  - devtools
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 16059
+  forks: 1364
+  openIssues: 197
+  pushedAt: 2026-12-19T08:27:44Z
+  createdAt: 2017-03-04T08:16:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 3.67.1
+    publishedAt: 2026-03-31T05:06:44Z
+  defaultBranch: main
+  headSha: b91f3bfbf6f4125ebbc945f669a46a228ccc28f5
+  isTemplate: false
+  topics:
+    - data-science
+    - machine-learning
+    - reproducibility
+    - data-version-control
+    - developer-tools
+    - ai
+    - unstructured-data
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 20.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:15.071Z

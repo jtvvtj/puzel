@@ -1,0 +1,62 @@
+id: cornellius-gp__gpytorch
+name: gpytorch
+owner: cornellius-gp
+repo: cornellius-gp/gpytorch
+url: https://github.com/cornellius-gp/gpytorch
+homepage: null
+description: A highly efficient implementation of Gaussian Processes in PyTorch
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3953
+  forks: 630
+  openIssues: 373
+  pushedAt: 2026-10-02T15:06:34Z
+  createdAt: 2017-06-09T14:48:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v1.15.2
+    publishedAt: 2026-02-28T01:06:19Z
+  defaultBranch: main
+  headSha: e1302d24cbd334649ada70608cbe98e903a47a83
+  isTemplate: false
+  topics:
+    - pytorch
+    - gaussian-processes
+    - gpu-acceleration
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.8
+  recency: 16
+  scorecard: 6.9
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

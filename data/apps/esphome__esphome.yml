@@ -1,0 +1,73 @@
+id: esphome__esphome
+name: esphome
+owner: esphome
+repo: esphome/esphome
+url: https://github.com/esphome/esphome
+homepage: https://esphome.io/
+description: ESPHome is a system to control your ESP32, ESP8266, BK72xx, RP2040 by simple yet powerful configuration files and control them remotely through Home Automation systems.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - iot
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 12326
+  forks: 5908
+  openIssues: 225
+  pushedAt: 2026-12-20T23:56:51Z
+  createdAt: 2018-04-06T23:23:25Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Shell
+    - C
+    - JavaScript
+    - Jinja
+  latestRelease:
+    tag: 2026.12.2
+    publishedAt: 2026-12-20T23:53:06Z
+  defaultBranch: dev
+  headSha: cd1200a913158e5c9cb171d6306074421c9a266b
+  isTemplate: false
+  topics:
+    - home-automation
+    - iot
+    - esp8266
+    - esp32
+    - home-assistant
+    - mqtt
+    - python
+    - platformio
+    - yaml
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

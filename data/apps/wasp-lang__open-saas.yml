@@ -10,10 +10,6 @@ platforms:
   - web
 categories:
   - saas
-  - landing
-  - ai
-  - finance
-  - auth
 stack:
   - react
   - prisma

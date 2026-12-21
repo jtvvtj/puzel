@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - electronica
   - iot
 stack: []
 license: Apache-2.0

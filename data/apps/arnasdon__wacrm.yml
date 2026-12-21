@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - devtools
+  - crm
   - crm-erp
 stack:
   - nextjs

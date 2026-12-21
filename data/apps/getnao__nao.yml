@@ -11,9 +11,8 @@ platforms:
   - server
   - cli
 categories:
-  - chat
-  - analytics
-  - ai
+  - ciencia
+  - por-revisar
 stack:
   - postgres
   - typescript

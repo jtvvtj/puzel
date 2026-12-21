@@ -1,0 +1,80 @@
+id: spider-rs__spider
+name: spider
+owner: spider-rs
+repo: spider-rs/spider
+url: https://github.com/spider-rs/spider
+homepage: https://spider.cloud/github
+description: Web crawler and scraper in Rust. The engine behind Spider Cloud.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2897
+  forks: 336
+  openIssues: 0
+  pushedAt: 2026-12-20T17:34:31Z
+  createdAt: 2018-01-07T18:49:20Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Nix
+  latestRelease:
+    tag: v2.54.10
+    publishedAt: 2026-12-13T12:04:33Z
+  defaultBranch: main
+  headSha: 5fd7f5de545f91b49e18d18fee5006f962cac11f
+  isTemplate: false
+  topics:
+    - crawler
+    - rust
+    - spider
+    - headless-chrome
+    - scraping
+    - automation
+    - ai-agent
+    - web-crawler
+    - web-scraping
+    - web-data
+    - web-scraper
+    - ai
+    - crawling
+    - data-extraction
+    - headless-browser
+    - llm
+    - markdown
+    - mcp
+    - rag
+    - web-crawling
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 14.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

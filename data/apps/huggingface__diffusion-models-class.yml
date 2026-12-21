@@ -1,0 +1,57 @@
+id: huggingface__diffusion-models-class
+name: diffusion-models-class
+owner: huggingface
+repo: huggingface/diffusion-models-class
+url: https://github.com/huggingface/diffusion-models-class
+homepage: null
+description: Materials for the Hugging Face Diffusion Models Course
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4405
+  forks: 501
+  openIssues: 23
+  pushedAt: 2026-11-17T06:14:19Z
+  createdAt: 2022-10-13T09:13:48Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 72bf3dd739da641075dcff0ee54ce28e7a38a8ab
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 16.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:32.580Z

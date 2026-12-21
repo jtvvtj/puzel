@@ -11,10 +11,7 @@ platforms:
   - android
   - desktop
 categories:
-  - docs
-  - productivity
-  - media
-  - files
+  - por-revisar
 stack:
   - react
   - tauri

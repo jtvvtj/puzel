@@ -1,0 +1,72 @@
+id: starmel__opensuperwhisper
+name: OpenSuperWhisper
+owner: Starmel
+repo: Starmel/OpenSuperWhisper
+url: https://github.com/Starmel/OpenSuperWhisper
+homepage: null
+description: macOS dictation app
+kind: app
+platforms:
+  - ios
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - swiftui
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3202
+  forks: 306
+  openIssues: 58
+  pushedAt: 2026-12-08T08:12:55Z
+  createdAt: 2025-02-06T23:16:13Z
+  primaryLanguage: Swift
+  languages:
+    - Swift
+    - Shell
+    - Python
+    - CMake
+    - C
+    - Ruby
+  latestRelease:
+    tag: 0.1.0
+    publishedAt: 2026-03-03T17:09:09Z
+  defaultBranch: develop
+  headSha: c8e6fe79d6851078940f459ab7dbc8ee39e2a97d
+  isTemplate: false
+  topics:
+    - macos
+    - whisper
+    - parakeet
+    - dictation
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 15.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:26.235Z

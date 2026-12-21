@@ -11,8 +11,7 @@ platforms:
   - android
   - desktop
 categories:
-  - chat
-  - ai
+  - por-revisar
 stack:
   - vue
   - tauri

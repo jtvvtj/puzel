@@ -1,0 +1,82 @@
+id: aws__aws-sdk-pandas
+name: aws-sdk-pandas
+owner: aws
+repo: aws/aws-sdk-pandas
+url: https://github.com/aws/aws-sdk-pandas
+homepage: https://aws-sdk-pandas.readthedocs.io
+description: pandas on AWS - Easy integration with Athena, Glue, Redshift, Timestream, Neptune, OpenSearch, QuickSight, Chime, CloudWatchLogs, DynamoDB, EMR, SecretManager, PostgreSQL, MySQL, SQLServer and S3 (Parquet, CSV, JSON and EXCEL).
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - health
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4126
+  forks: 776
+  openIssues: 38
+  pushedAt: 2026-12-19T09:05:42Z
+  createdAt: 2019-02-26T01:39:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Shell
+    - Dockerfile
+    - Batchfile
+  latestRelease:
+    tag: 3.19.0
+    publishedAt: 2026-12-17T23:18:42Z
+  defaultBranch: main
+  headSha: 1c42c9b4ae5a75e3a45694c921215415735af8c2
+  isTemplate: false
+  topics:
+    - python
+    - aws
+    - pandas
+    - apache-arrow
+    - apache-parquet
+    - data-engineering
+    - etl
+    - data-science
+    - redshift
+    - athena
+    - lambda
+    - aws-lambda
+    - aws-glue
+    - emr
+    - amazon-athena
+    - glue-catalog
+    - mysql
+    - amazon-sagemaker-notebook
+    - modin
+    - ray
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:15.071Z

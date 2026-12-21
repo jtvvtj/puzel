@@ -9,8 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - productivity
-  - ai
+  - por-revisar
 stack:
   - electron
   - fastify

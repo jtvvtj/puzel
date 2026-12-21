@@ -11,7 +11,8 @@ platforms:
   - android
   - desktop
   - server
-categories: []
+categories:
+  - media
 stack:
   - kotlin-android
 license: MPL-2.0

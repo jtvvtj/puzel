@@ -1,0 +1,58 @@
+id: lpinca__binb
+name: binb
+owner: lpinca
+repo: lpinca/binb
+url: https://github.com/lpinca/binb
+homepage: https://binb.co
+description: ":notes: Competitive, multiplayer, realtime, guess the song game"
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack:
+  - express
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 307
+  forks: 70
+  openIssues: 0
+  pushedAt: 2025-10-04T16:46:53Z
+  createdAt: 2012-02-16T17:12:48Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Pug
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: 75e71af68ce20d8e849477db631430893e495e2e
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 27
+scoreBreakdown:
+  stars: 6.6
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:59.251Z

@@ -9,7 +9,8 @@ kind: app
 platforms:
   - ios
   - android
-categories: []
+categories:
+  - health
 stack:
   - flutter
   - kotlin-android

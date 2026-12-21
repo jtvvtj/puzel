@@ -11,8 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - blog-cms
-  - analytics
+  - por-revisar
 stack:
   - vue
   - kotlin-android

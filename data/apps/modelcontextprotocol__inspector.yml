@@ -1,0 +1,75 @@
+id: modelcontextprotocol__inspector
+name: inspector
+owner: modelcontextprotocol
+repo: modelcontextprotocol/inspector
+url: https://github.com/modelcontextprotocol/inspector
+homepage: https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector
+description: Deterministic testing tools for MCP servers
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - react
+  - express
+  - hono
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 11526
+  forks: 1621
+  openIssues: 26
+  pushedAt: 2026-12-20T08:46:44Z
+  createdAt: 2024-10-03T21:47:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: 2.20.0
+    publishedAt: 2026-12-18T07:43:20Z
+  defaultBranch: main
+  headSha: 635d44578c626287ecc31344199f28aaa1372c36
+  isTemplate: false
+  topics:
+    - tool
+    - debug
+    - mcp
+    - cli
+    - tui
+    - web
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

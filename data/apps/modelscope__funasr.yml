@@ -1,0 +1,82 @@
+id: modelscope__funasr
+name: FunASR
+owner: modelscope
+repo: modelscope/FunASR
+url: https://github.com/modelscope/FunASR
+homepage: www.funasr.com
+description: Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pipelines, and OpenAI-compatible/MCP serving.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 21351
+  forks: 2183
+  openIssues: 48
+  pushedAt: 2026-12-21T00:08:34Z
+  createdAt: 2022-11-24T02:28:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - HTML
+    - C++
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v1.4.29
+    publishedAt: 2026-11-23T11:50:21Z
+  defaultBranch: main
+  headSha: 66708a1575351bac7094aa1ce7680d0857e4358d
+  isTemplate: false
+  topics:
+    - pytorch
+    - speech-recognition
+    - paraformer
+    - punctuation
+    - speaker-diarization
+    - voice-activity-detection
+    - asr
+    - multilingual-asr
+    - speech-to-text
+    - transcription
+    - whisper-alternative
+    - audio
+    - chinese
+    - emotion-recognition
+    - mcp-server
+    - openai-compatible-api
+    - streaming-asr
+    - vllm
+    - funasr
+    - real-time-asr
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 21.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:09.811Z

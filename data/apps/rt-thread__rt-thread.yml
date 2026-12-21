@@ -1,0 +1,75 @@
+id: rt-thread__rt-thread
+name: rt-thread
+owner: RT-Thread
+repo: RT-Thread/rt-thread
+url: https://github.com/RT-Thread/rt-thread
+homepage: https://www.rt-thread.io
+description: RT-Thread is an open source IoT Real-Time Operating System (RTOS).                                                                                                https://rt-thread.github.io/rt-thread/
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 12403
+  forks: 5507
+  openIssues: 343
+  pushedAt: 2026-12-18T07:51:24Z
+  createdAt: 2013-01-02T14:49:21Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - Python
+    - Linker Script
+    - CMake
+    - Batchfile
+  latestRelease:
+    tag: v5.3.0
+    publishedAt: 2026-09-10T10:05:54Z
+  defaultBranch: master
+  headSha: 310cafd2029829f3d6b20ec559bef7a8026b56fc
+  isTemplate: false
+  topics:
+    - embedded-systems
+    - kernel
+    - iot
+    - rtos
+    - arm
+    - cortex-m
+    - cortex-a
+    - risc-v
+    - mips
+    - microcontroller
+    - microkernel
+    - real-time
+    - aiot
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 6.1
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:08.709Z

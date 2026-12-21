@@ -1,0 +1,72 @@
+id: cpq__bare-metal-programming-guide
+name: bare-metal-programming-guide
+owner: cpq
+repo: cpq/bare-metal-programming-guide
+url: https://github.com/cpq/bare-metal-programming-guide
+homepage: null
+description: A bare metal programming guide (ARM microcontrollers)
+kind: example
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 5124
+  forks: 469
+  openIssues: 3
+  pushedAt: 2026-07-03T05:44:31Z
+  createdAt: 2022-09-15T13:35:24Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Makefile
+    - Linker Script
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4f6b45ba25eec45bb50cb027365fa381465bb9e8
+  isTemplate: false
+  topics:
+    - baremetal
+    - gcc
+    - make
+    - stm32
+    - arm
+    - cmsis
+    - ethernet
+    - gpio
+    - tutorial
+    - uart
+    - irq
+    - embedded-web-server
+    - embedded-webserver
+    - webserver
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 16.8
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:52.572Z

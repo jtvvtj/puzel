@@ -1,0 +1,72 @@
+id: pytorch__audio
+name: audio
+owner: pytorch
+repo: pytorch/audio
+url: https://github.com/pytorch/audio
+homepage: https://pytorch.org/audio
+description: Data manipulation and transformation for audio signal processing, powered by PyTorch
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - media
+  - ai
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2979
+  forks: 821
+  openIssues: 251
+  pushedAt: 2026-12-20T11:34:47Z
+  createdAt: 2017-05-05T00:38:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cuda
+    - C++
+    - Shell
+    - Batchfile
+    - C
+  latestRelease:
+    tag: v2.11.1
+    publishedAt: 2026-10-28T16:02:58Z
+  defaultBranch: main
+  headSha: 7840e7deba8b3f0e04d6d402cff41e4c7dc3279c
+  isTemplate: false
+  topics:
+    - audio
+    - python
+    - io
+    - speech
+    - machine-learning
+    - pytorch
+    - audio-processing
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 7.1
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

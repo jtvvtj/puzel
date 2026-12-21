@@ -10,10 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - docs
-  - productivity
+  - herramientas-ia
   - ai
-  - design
 stack:
   - react
   - electron

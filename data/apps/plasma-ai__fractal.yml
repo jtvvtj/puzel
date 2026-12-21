@@ -1,0 +1,56 @@
+id: plasma-ai__fractal
+name: fractal
+owner: plasma-ai
+repo: plasma-ai/fractal
+url: https://github.com/plasma-ai/fractal
+homepage: null
+description: Hierarchical agent loops with recursive self-organization.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 805
+  forks: 57
+  openIssues: 8
+  pushedAt: 2026-12-20T02:02:01Z
+  createdAt: 2026-07-01T02:34:56Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 5e1c65c0a5dc367d3d4f223a997b5f010d568722
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

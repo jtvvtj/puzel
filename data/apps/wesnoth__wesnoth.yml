@@ -1,0 +1,74 @@
+id: wesnoth__wesnoth
+name: wesnoth
+owner: wesnoth
+repo: wesnoth/wesnoth
+url: https://github.com/wesnoth/wesnoth
+homepage: https://www.wesnoth.org/
+description: An open source, turn-based strategy game with a high fantasy theme.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6995
+  forks: 1282
+  openIssues: 1369
+  pushedAt: 2026-11-13T03:59:12Z
+  createdAt: 2013-04-14T17:13:06Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Lua
+    - Python
+    - Emacs Lisp
+    - Java
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 39f64458e811dbf98f1fdaf03ea2b30a4269cfda
+  isTemplate: false
+  topics:
+    - opensource
+    - game
+    - free
+    - strategy-game
+    - turn-based-strategy
+    - fantasy
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.1
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 24
+    total: 43
+    deps: 574
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 17.9
+  recency: 16
+  scorecard: 7.7
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:32:38.837Z

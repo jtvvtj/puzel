@@ -8,7 +8,8 @@ description: Convert Telegram sessions between Telethon, Pyrogram, Kurigram, Gra
 kind: app
 platforms:
   - cli
-categories: []
+categories:
+  - por-revisar
 stack:
   - typescript
 license: MIT

@@ -1,0 +1,71 @@
+id: neywa-labs__mlx-vlm
+name: mlx-vlm
+owner: Neywa-Labs
+repo: Neywa-Labs/mlx-vlm
+url: https://github.com/Neywa-Labs/mlx-vlm
+homepage: https://neywa-labs.github.io/mlx-vlm/
+description: MLX-VLM is a package for inference and fine-tuning of Vision Language Models (VLMs) on your Mac using MLX.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6028
+  forks: 980
+  openIssues: 120
+  pushedAt: 2026-12-19T15:48:31Z
+  createdAt: 2024-04-16T15:10:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v0.8.5
+    publishedAt: 2026-12-15T18:48:33Z
+  defaultBranch: main
+  headSha: 658fdab8e6a899402ebc9b534bb87f53c1d04615
+  isTemplate: false
+  topics:
+    - llava
+    - llm
+    - mlx
+    - vision-transformer
+    - apple-silicon
+    - idefics
+    - local-ai
+    - paligemma
+    - vision-framework
+    - vision-language-model
+    - florence2
+    - molmo
+    - pixtral
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

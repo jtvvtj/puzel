@@ -1,0 +1,65 @@
+id: vim__vim
+name: vim
+owner: vim
+repo: vim/vim
+url: https://github.com/vim/vim
+homepage: https://www.vim.org
+description: The official Vim repository
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack: []
+license: Vim
+sources:
+  - awesome-categorias
+metrics:
+  stars: 41461
+  forks: 6263
+  openIssues: 1625
+  pushedAt: 2026-12-20T10:09:44Z
+  createdAt: 2015-08-18T21:03:56Z
+  primaryLanguage: Vim Script
+  languages:
+    - Vim Script
+    - C
+    - Vim9 Script
+    - Roff
+    - Makefile
+    - C++
+  latestRelease: null
+  defaultBranch: master
+  headSha: 4828f9294bc654b5c274ec3cfbf1ca5e087910f9
+  isTemplate: false
+  topics:
+    - vim
+    - c
+    - text-editor
+    - cross-platform
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 8.9
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

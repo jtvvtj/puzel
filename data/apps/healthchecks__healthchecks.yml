@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - productivity
   - analytics
-  - health
 stack:
   - django
 license: BSD-3-Clause

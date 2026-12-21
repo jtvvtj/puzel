@@ -1,0 +1,70 @@
+id: msoap__shell2http
+name: shell2http
+owner: msoap
+repo: msoap/shell2http
+url: https://github.com/msoap/shell2http
+homepage: null
+description: Executing shell commands via HTTP server
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1519
+  forks: 152
+  openIssues: 2
+  pushedAt: 2026-11-26T22:14:57Z
+  createdAt: 2015-03-11T19:39:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Roff
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.18.0
+    publishedAt: 2026-10-11T18:34:58Z
+  defaultBranch: master
+  headSha: 6e400733c61d75bf7ef5012eeaab397afaac4c57
+  isTemplate: false
+  topics:
+    - golang
+    - cli
+    - http
+    - server
+    - proxy
+    - shell
+    - docker
+    - bash
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.4
+  recency: 20
+  scorecard: 5.7
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - forms
+  - por-revisar
 stack:
   - nextjs
   - react

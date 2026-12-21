@@ -1,0 +1,67 @@
+id: mahmoudashraf97__whisper-diarization
+name: whisper-diarization
+owner: MahmoudAshraf97
+repo: MahmoudAshraf97/whisper-diarization
+url: https://github.com/MahmoudAshraf97/whisper-diarization
+homepage: null
+description: Automatic Speech Recognition with Speaker Diarization based on OpenAI Whisper
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5675
+  forks: 501
+  openIssues: 35
+  pushedAt: 2026-08-15T09:11:27Z
+  createdAt: 2023-01-25T23:18:09Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: c6614d717764592c4261f2590c1eb29e87948c3e
+  isTemplate: false
+  topics:
+    - asr
+    - speaker-diarization
+    - speech
+    - speech-recognition
+    - speech-to-text
+    - whisper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 17.1
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:26.235Z

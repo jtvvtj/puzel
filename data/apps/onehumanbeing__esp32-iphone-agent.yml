@@ -9,12 +9,13 @@ kind: app
 platforms:
   - ios
 categories:
-  - ai
+  - electronica
 stack:
   - swiftui
 license: MIT
 sources:
   - open-source-ios-apps
+  - awesome-ai-agents
 metrics:
   stars: 4913
   forks: 673

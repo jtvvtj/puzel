@@ -9,14 +9,13 @@ kind: app
 platforms:
   - cli
 categories:
-  - blog-cms
-  - analytics
   - devtools
 stack:
   - typescript
 license: MIT
 sources:
   - awesome-sveltekit
+  - awesome-categorias
 metrics:
   stars: 9083
   forks: 578

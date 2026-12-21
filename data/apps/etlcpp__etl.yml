@@ -1,0 +1,74 @@
+id: etlcpp__etl
+name: etl
+owner: ETLCPP
+repo: ETLCPP/etl
+url: https://github.com/ETLCPP/etl
+homepage: https://www.etlcpp.com
+description: Embedded Template Library
+kind: template
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 3191
+  forks: 576
+  openIssues: 57
+  pushedAt: 2026-12-20T16:18:16Z
+  createdAt: 2014-10-16T11:12:24Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - Shell
+    - CSS
+    - Python
+  latestRelease:
+    tag: 20.49.0
+    publishedAt: 2026-09-08T21:53:23Z
+  defaultBranch: master
+  headSha: 831a9a28699838cef7a5e262779dcfca4bee871c
+  isTemplate: false
+  topics:
+    - c-plus-plus
+    - embedded-applications
+    - cpp
+    - templates
+    - library
+    - algorithms
+    - containers
+    - estd
+    - std
+    - stl
+    - embedded
+    - embedded-systems
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 15
+  recency: 20
+  scorecard: 7.1
+  ci: 2
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

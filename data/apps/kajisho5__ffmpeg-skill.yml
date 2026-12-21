@@ -9,7 +9,8 @@ kind: template
 platforms:
   - web
 categories:
-  - ai
+  - programacion
+  - devtools
   - media
 stack: []
 license: MIT

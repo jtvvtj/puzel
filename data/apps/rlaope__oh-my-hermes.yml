@@ -1,0 +1,83 @@
+id: rlaope__oh-my-hermes
+name: oh-my-hermes
+owner: rlaope
+repo: rlaope/oh-my-hermes
+url: https://github.com/rlaope/oh-my-hermes
+homepage: https://omher.app/
+description: ⚚ The agentic coding framework built for hermes agent
+kind: app
+platforms:
+  - desktop
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - tauri
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 6824
+  forks: 575
+  openIssues: 88
+  pushedAt: 2026-12-20T18:25:13Z
+  createdAt: 2026-06-03T13:00:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - HTML
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v5.0.8
+    publishedAt: 2026-12-19T08:41:20Z
+  defaultBranch: main
+  headSha: 9290cd318b44d8c524ce5296f5aa694ff86a38e0
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - ai-agent
+    - ai-tools
+    - claude-code
+    - codex
+    - hermes-agent
+    - hermes-skill
+    - skills
+    - desktop-app
+    - multi-agent
+    - tauri
+    - coding-agent
+    - deepseek
+    - ollama
+    - qwen
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

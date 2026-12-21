@@ -1,0 +1,74 @@
+id: monicahq__monica
+name: monica
+owner: monicahq
+repo: monicahq/monica
+url: https://github.com/monicahq/monica
+homepage: https://www.monicahq.com
+description: Personal CRM and backend for your agents. Remember everything about your friends, family and business relationships.
+kind: app
+platforms:
+  - web
+categories:
+  - crm
+  - crm-erp
+stack:
+  - laravel
+  - tailwind
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 26116
+  forks: 2668
+  openIssues: 374
+  pushedAt: 2026-12-20T23:11:29Z
+  createdAt: 2017-02-17T00:02:58Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Python
+    - HTML
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v4.1.2
+    publishedAt: 2024-05-04T08:06:50Z
+  defaultBranch: main
+  headSha: 30ba3fba668a0ffcf184dbbdc113ad9a4f997f23
+  isTemplate: false
+  topics:
+    - laravel
+    - crm
+    - friends
+    - family
+    - social
+    - prm
+    - php
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 7.8
+  ci: 2
+  license: 8
+  forks: 4.5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

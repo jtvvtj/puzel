@@ -1,0 +1,70 @@
+id: bad-antics__nullsec-logreaper
+name: nullsec-logreaper
+owner: bad-antics
+repo: bad-antics/nullsec-logreaper
+url: https://github.com/bad-antics/nullsec-logreaper
+homepage: null
+description: 🪓 High-Speed Log Analysis & Forensics Tool - Part of NullSec Toolkit
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+  - analytics
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 83
+  forks: 6
+  openIssues: 6
+  pushedAt: 2026-04-16T04:43:53Z
+  createdAt: 2026-01-27T19:33:50Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Makefile
+  latestRelease:
+    tag: v1.1.0
+    publishedAt: 2026-03-21T17:05:07Z
+  defaultBranch: main
+  headSha: ab4b7698583fa4205e59c4a871445b23f0102153
+  isTemplate: false
+  topics:
+    - c
+    - forensics
+    - log-analysis
+    - security
+    - high-performance
+    - nullsec
+    - cybersecurity
+    - dfir
+    - incident-response
+    - ioc
+    - threat-detection
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 1.8
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

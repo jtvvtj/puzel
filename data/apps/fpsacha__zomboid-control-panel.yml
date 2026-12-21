@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - juegos
   - dashboard
-  - ecommerce
-  - chat
-  - files
   - games
 stack:
   - express

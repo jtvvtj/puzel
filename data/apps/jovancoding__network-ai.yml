@@ -1,0 +1,85 @@
+id: jovancoding__network-ai
+name: Network-AI
+owner: Jovancoding
+repo: Jovancoding/Network-AI
+url: https://github.com/Jovancoding/Network-AI
+homepage: https://network-ai.org/
+description: The traffic light for AI agents — decide which agents go, wait, or stop. Shared state, guardrails, budgets, and a kill switch across 32 frameworks. TypeScript/Node.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 92
+  forks: 18
+  openIssues: 0
+  pushedAt: 2026-12-14T23:07:25Z
+  createdAt: 2026-02-04T14:37:22Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - HTML
+    - JavaScript
+    - Lean
+    - Dockerfile
+  latestRelease:
+    tag: v8.0.1
+    publishedAt: 2026-12-14T19:53:39Z
+  defaultBranch: main
+  headSha: cb3e55e55ca06c012e0dfaf0efbb106b082ca8d9
+  isTemplate: false
+  topics:
+    - agent-framework
+    - agent-orchestration
+    - ai-agents
+    - autogen
+    - blackboard
+    - crewai
+    - langchain
+    - llm
+    - mcp
+    - multi-agent
+    - orchestration
+    - typescript
+    - blackboard-architecture
+    - nodejs
+    - openclaw
+    - workflow-engine
+    - nemoclaw
+    - hermes
+    - hermes-agent
+    - rlm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.1
+  scorecardDate: 2026-12-14T19:10:37Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 2.2
+  recency: 20
+  scorecard: 12.1
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:55.057Z

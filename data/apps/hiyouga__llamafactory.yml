@@ -1,0 +1,79 @@
+id: hiyouga__llamafactory
+name: LlamaFactory
+owner: hiyouga
+repo: hiyouga/LlamaFactory
+url: https://github.com/hiyouga/LlamaFactory
+homepage: https://llamafactory.readthedocs.io
+description: Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 76636
+  forks: 9470
+  openIssues: 1040
+  pushedAt: 2026-12-18T12:07:41Z
+  createdAt: 2023-05-28T10:09:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.9.5
+    publishedAt: 2026-05-30T15:57:58Z
+  defaultBranch: main
+  headSha: 6f0ec85c4aca070985c00aaf9f4984f6d84bc759
+  isTemplate: false
+  topics:
+    - fine-tuning
+    - llama
+    - llm
+    - peft
+    - transformers
+    - rlhf
+    - qlora
+    - quantization
+    - qwen
+    - instruction-tuning
+    - gpt
+    - lora
+    - large-language-models
+    - agent
+    - ai
+    - moe
+    - llama3
+    - deepseek
+    - gemma
+    - nlp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

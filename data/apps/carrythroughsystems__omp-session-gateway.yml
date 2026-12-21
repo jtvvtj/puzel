@@ -11,8 +11,8 @@ platforms:
   - android
   - server
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - kotlin-android
   - typescript

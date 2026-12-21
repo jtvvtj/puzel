@@ -10,7 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - devtools
+  - programacion
+  - por-revisar
 stack:
   - react
   - electron

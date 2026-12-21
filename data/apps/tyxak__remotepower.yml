@@ -9,10 +9,8 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
   - analytics
-  - ai
-  - health
+  - por-revisar
 stack:
   - docker
 license: MIT

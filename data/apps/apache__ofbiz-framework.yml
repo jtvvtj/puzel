@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - ecommerce
+  - erp
   - crm-erp
 stack:
   - kotlin-android
@@ -19,6 +19,7 @@ stack:
 license: Apache-2.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 1151
   forks: 764

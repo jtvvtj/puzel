@@ -10,10 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - crm
   - dashboard
   - chat
-  - media
-  - email
   - crm-erp
 stack:
   - vue
@@ -26,6 +25,7 @@ sources:
   - top
   - awesome-selfhosted
   - awesome-flutter
+  - curated
 metrics:
   stars: 39818
   forks: 9675

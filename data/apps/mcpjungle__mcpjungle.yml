@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - herramientas-ia
   - ai
 stack:
   - go
@@ -18,6 +19,7 @@ stack:
 license: MPL-2.0
 sources:
   - github-search
+  - awesome-categorias
 metrics:
   stars: 1624
   forks: 203

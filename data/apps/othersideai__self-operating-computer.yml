@@ -1,0 +1,61 @@
+id: othersideai__self-operating-computer
+name: self-operating-computer
+owner: OthersideAI
+repo: OthersideAI/self-operating-computer
+url: https://github.com/OthersideAI/self-operating-computer
+homepage: https://www.hyperwriteai.com/self-operating-computer
+description: A framework to enable a multimodal model to operate a computer.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 10326
+  forks: 1410
+  openIssues: 81
+  pushedAt: 2026-10-19T21:08:11Z
+  createdAt: 2023-11-04T03:13:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v1.5.8
+    publishedAt: 2025-02-28T22:54:05Z
+  defaultBranch: main
+  headSha: eb8165a2efb1b34d66a28ecebf8ca97ae67cbb79
+  isTemplate: false
+  topics:
+    - automation
+    - openai
+    - pyautogui
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 19.3
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:11.804Z

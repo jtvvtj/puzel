@@ -10,12 +10,14 @@ platforms:
   - ios
   - android
 categories:
+  - finanzas-personales
   - finance
 stack:
   - flutter
 license: MIT
 sources:
   - awesome-flutter
+  - curated
 metrics:
   stars: 1417
   forks: 217

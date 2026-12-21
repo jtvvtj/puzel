@@ -8,7 +8,8 @@ description: 飞鼠格式 FlyingMouse Format - Windows 免费文件格式转换�
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - media
 stack:
   - electron
   - express
