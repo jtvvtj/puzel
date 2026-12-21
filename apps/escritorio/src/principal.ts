@@ -1,20 +1,33 @@
 /** Puzel de escritorio: abre la ventana, une cada una con las terminales y cuida qué puede pedir cada página. */
 import { createHash } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, realpathSync } from 'node:fs'
 import { isIP } from 'node:net'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
-import { deWsl, enWsl } from './rutas'
+import { rutaParaLinux } from './rutas'
 import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
-import { distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar } from './inicio'
+import { distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar, usarLima } from './inicio'
+import { apagar, compartible, compartidas, compartir, encender, estado } from './maquina'
 import { Encendido, leerDonde, type Motor } from './motor'
+import { limaDe, sistema } from './sistema'
+import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
 
 const AQUI = __dirname
 const ORIGEN = 'puzel://app'
 const PIEZAS = 'puzel://piezas'
 const PRUEBA = !!process.env.PUZEL_PRUEBA
+const S = sistema()
+/** En Mac, Lima (que viene dentro del programa) maneja la máquina Linux donde corre el motor. */
+const LIMA = S === 'mac' ? limaDe(join(AQUI, '..'), homedir()) : undefined
+if (LIMA) (process.env.LIMA_HOME = LIMA.home), usarLima(LIMA)
+// en Linux el motor corre aquí mismo y parte en tu carpeta personal, como en WSL
+if (S === 'linux') process.chdir(homedir())
+const ICONO = join(AQUI, S === 'windows' ? 'puzel.ico' : 'puzel.png')
+/** Abierto sin el aislamiento de Chromium (ver AppRun del AppImage): dentro de Puzel solo se muestra lo que es de Puzel. */
+const SIN = sinAislamiento(process.argv, process.env, app.commandLine.hasSwitch('no-sandbox'))
 protocol.registerSchemesAsPrivileged([{ scheme: 'puzel', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }])
 if (!PRUEBA && !app.requestSingleInstanceLock()) app.quit()
 
@@ -31,7 +44,7 @@ function terminales(): UtilityProcess {
   if (casa) return casa
   const p = utilityProcess.fork(join(AQUI, 'terminales.cjs'), [], { serviceName: 'Puzel: terminales', stdio: PRUEBA ? 'inherit' : 'ignore' })
   p.on('exit', () => (casa = null))
-  p.postMessage({ t: 'config', rc: join(AQUI, 'puzel.bashrc') })
+  p.postMessage({ t: 'config', rc: join(AQUI, 'puzel.bashrc'), lima: LIMA?.limactl ?? '' })
   return (casa = p)
 }
 function conecta(w: BrowserWindow) {
@@ -49,7 +62,12 @@ function ventana(pagina: string | null, o: Electron.BrowserWindowConstructorOpti
   // nada de afuera se abre dentro de Puzel
   w.webContents.setWindowOpenHandler(({ url }) => (enlace(url), { action: 'deny' }))
   w.webContents.on('will-navigate', (e, url) => !suya(url) && (e.preventDefault(), enlace(url)))
-  w.webContents.on('will-frame-navigate', (e) => !e.isMainFrame && !/^(puzel:\/\/piezas\/|http:\/\/127\.0\.0\.1:|https:|about:|data:|blob:)/.test(e.url) && e.preventDefault())
+  w.webContents.on('will-frame-navigate', (e) => {
+    if (e.isMainFrame || marcoPermitido(e.url, SIN)) return
+    e.preventDefault()
+    // sin aislamiento, una app o página de afuera no se carga aquí: en su lugar, un aviso con el botón para verla en el navegador
+    if (SIN && /^https?:\/\//.test(e.url) && e.frame?.parent) void e.frame.parent.executeJavaScript(`for (const f of document.querySelectorAll('iframe')) if (f.src === ${JSON.stringify(e.url)}) f.src = ${JSON.stringify(`${ORIGEN}${AVISO}?u=${encodeURIComponent(e.url)}`)}`).catch(() => {})
+  })
   w.webContents.on('will-attach-webview', (e) => e.preventDefault())
   w.webContents.on('did-finish-load', () => zoom !== 1 && w.webContents.setZoomFactor(zoom))
   if (pagina) void w.loadURL(`${ORIGEN}/${pagina}`)
@@ -83,7 +101,7 @@ const muestra = () => {
 }
 /** Cierra la ventana y sigue trabajando: queda el ícono junto al reloj, para volver. */
 function esconde() {
-  bandeja ??= new Tray(join(AQUI, 'puzel.ico'))
+  bandeja ??= new Tray(S === 'windows' ? ICONO : nativeImage.createFromPath(ICONO).resize({ height: S === 'mac' ? 18 : 22 }))
   bandeja.setToolTip('Puzel sigue trabajando')
   bandeja.setContextMenu(Menu.buildFromTemplate([{ label: 'Abrir Puzel', click: muestra }, { label: 'Detener todo y cerrar', click: () => ((saliendo = true), principal?.close()) }]))
   bandeja.on('click', muestra)
@@ -93,7 +111,7 @@ const frase = (t: unknown) => String(t ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').s
 ipcMain.on('ocupado', (e, x) => esPuzel(e) && de(e) === principal && (ocupado = Array.isArray(x) ? x.slice(0, 20).map(frase) : []))
 ipcMain.on('avisar', (e, t) => {
   if (!esPuzel(e) || principal?.isFocused() || PRUEBA) return
-  const n = new Notification({ title: 'Puzel', body: frase(t), icon: join(AQUI, 'puzel.ico') })
+  const n = new Notification({ title: 'Puzel', body: frase(t), icon: ICONO })
   n.on('click', muestra)
   n.show()
 })
@@ -104,7 +122,8 @@ ipcMain.on('zoom', (e, k) => {
 })
 let zoom = 1
 ipcMain.on('carpeta', (e) => {
-  if (!esPuzel(e) || !sabe) return
+  // en Mac las apps viven dentro de la máquina Linux: no hay carpeta que mostrar en el Finder
+  if (!esPuzel(e) || !sabe || S === 'mac') return
   void shell.openPath(process.platform === 'win32' && sabe.carpeta.startsWith('/') ? `\\\\wsl.localhost\\${sabe.distro}${sabe.carpeta.replace(/\//g, '\\')}` : sabe.carpeta)
 })
 /** Muestra una letra o un ícono en la app que se está viendo. Es solo pintura: se va al recargar. */
@@ -181,18 +200,50 @@ ipcMain.handle('elegir-carpeta', async (e): Promise<string | null> => {
   const r = await (v ? dialog.showOpenDialog(v, { title: 'Abrir una carpeta', properties: ['openDirectory'] }) : dialog.showOpenDialog({ title: 'Abrir una carpeta', properties: ['openDirectory'] }))
   const p = r.canceled ? null : r.filePaths[0]
   if (!p) return null
-  return deWsl(p) ?? (/^[A-Za-z]:[\\/]/.test(p) ? enWsl(p) : null)
+  return LIMA ? abrirEnMac(v, p) : rutaParaLinux(S, p, homedir())
 })
 ipcMain.on('enlace', (e, u) => esPuzel(e) && enlace(u))
+ipcMain.on('compartir', (e, p) => esPuzel(e) && typeof p === 'string' && void abrirEnMac(de(e), p))
+/**
+ * En Mac la máquina Linux solo ve las carpetas que abres en Puzel. Una nueva se comparte (con escritura, solo esa) y
+ * la máquina se reinicia para verla. Tu carpeta personal entera y las carpetas escondidas no se comparten nunca.
+ */
+async function abrirEnMac(v: BrowserWindow | null, p: string): Promise<string | null> {
+  if (!LIMA) return null
+  const pregunta = (o: Electron.MessageBoxOptions) => (v ? dialog.showMessageBox(v, o) : dialog.showMessageBox(o))
+  let r = ''
+  try {
+    r = realpathSync(p)
+  } catch {}
+  if (!compartible(r, homedir())) {
+    await pregunta({ type: 'info', message: 'Esa carpeta no se puede abrir en Puzel.', detail: 'Elige la carpeta de tu proyecto, dentro de tu carpeta personal. Por seguridad, Linux nunca ve tu carpeta personal entera ni las carpetas escondidas (donde están tus llaves y cuentas).' })
+    return null
+  }
+  if (compartidas(CARPETAS).includes(r)) return r
+  const { response } = await pregunta({ type: 'question', buttons: ['Abrir', 'Cancelar'], defaultId: 0, cancelId: 1, message: 'Para abrir esta carpeta, Puzel reinicia su Linux.', detail: 'Demora unos segundos. Linux podrá ver y cambiar solo esta carpeta, nada más de tu Mac. Cuando Puzel vuelva a abrirse, elígela de nuevo.' })
+  if (response !== 0) return null
+  motor?.apaga()
+  motor = sabe = null
+  partida({})
+  try {
+    await compartir(LIMA, YAML, r, homedir())
+    void parte()
+  } catch (e) {
+    partida({ error: e instanceof Error ? e.message.slice(0, 400) : 'No pude abrir la carpeta.' })
+  }
+  return null
+}
 
 /** Lo que puede hacer la página de Puzel: nada de programas de afuera, salvo mostrarlos en un marco aparte. */
 function politica(html: string): string {
   const deAdentro = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]!).digest('base64')}'`).join(' ')
-  return `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ${deAdentro}; style-src 'self' 'unsafe-inline'; img-src 'self' ${PIEZAS} data: blob: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' blob: https:; worker-src 'self' blob:; frame-src ${PIEZAS} http://127.0.0.1:* https:; object-src 'none'; base-uri 'none'; form-action 'none'`
+  const a = deAfuera(SIN)
+  return `default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ${deAdentro}; style-src 'self' 'unsafe-inline'; img-src ${a.img}; font-src 'self' data:; connect-src ${a.connect}; media-src ${a.media}; worker-src 'self' blob:; frame-src ${a.frame}; object-src 'none'; base-uri 'none'; form-action 'none'`
 }
 const no = (s: number, t: string) => new Response(t, { status: s, headers: { 'content-type': 'text/plain; charset=utf-8' } })
 async function sirve(q: Request): Promise<Response> {
   const u = new URL(q.url)
+  if (u.host === 'app' && u.pathname === AVISO) return new Response(paginaAviso(u.searchParams.get('u') ?? ''), { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'", 'cache-control': 'no-store' } })
   const m = await motor!.enciende()
   if (u.host === 'piezas') {
     // las piezas solo alcanzan su propia vista y sus archivos: ni las páginas de Puzel ni el taller
@@ -215,7 +266,8 @@ async function sirve(q: Request): Promise<Response> {
   if (!r.headers.get('content-type')?.startsWith('text/html')) return r
   // las primeras tarjetas de «Piezas» van pintadas para el navegador; aquí se verían un instante al abrir cualquier página
   const t = (await r.text()).replace(/<div id="tgh-book-head"[\s\S]*?(?=<noscript>)/, '').replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div id="root"><div class="grid h-full place-items-center bg-fondo text-muted-foreground" role="status"><div class="text-center"><img src="/favicon.svg" alt="" class="mx-auto mb-4 size-16">Abriendo Puzel…</div></div></div>`)
-  return new Response(t, { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': politica(t), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
+  // sin aislamiento, un aviso fijo en cada página, con la guía para activarlo
+  return new Response(SIN ? t.replace(/<\/body>/, `${avisoFijo()}</body>`) : t, { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': politica(t), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
 }
 /** La app de la persona se ve en un marco dentro de Puzel. Ella misma lo prohíbe (para que no la copien): aquí se permite solo para Puzel. */
 const abiertas = new Set<string>()
@@ -243,6 +295,8 @@ function dejaVer() {
     const a = origen(d.url.replace(/^ws/, 'http'))
     if (!/^(https?|wss?):/.test(d.url)) return ok({})
     // a internet salen todos por el filtro de abajo, que mira la dirección a la que se conecta de verdad
+    // sin aislamiento, ningún marco carga una app ni una página de afuera (además de lo que ya frena la ventana)
+    if (SIN && d.resourceType === 'subFrame' && d.webContentsId !== undefined) return ok({ cancel: true })
     if (!esLocal(d.url)) return ok({ cancel: d.webContentsId === undefined })
     // el propio programa, y solo hacia su motor, que además pide llave
     if (d.webContentsId === undefined) return ok({ cancel: !sabe || ![origen(sabe.studio.url), origen(sabe.taller.url)].includes(a) })
@@ -264,6 +318,9 @@ function dejaVer() {
 const DATOS = process.env.PUZEL_DATOS ?? app.getPath('userData')
 let motor: Encendido | null = null
 let sabe: Motor | null = null
+/** En Mac: cómo se arma la máquina Linux (la escribe el programa la primera vez). */
+const YAML = join(DATOS, 'maquina.yaml')
+const CARPETAS = join(DATOS, 'carpetas.json')
 const partida = (q: Record<string, string>) => void principal?.loadFile(join(AQUI, 'partida.html'), { query: q })
 async function parte(ia = '') {
   const w = principal!
@@ -271,7 +328,7 @@ async function parte(ia = '') {
   const paquete = paqueteDe(AQUI)
   // la primera vez, o después de actualizar: se deja el motor nuevo
   if (!donde || (paquete && donde.version && donde.version !== paquete.version)) return partida(donde ? { actualiza: '1' } : { primera: '1' })
-  motor = new Encendido(donde, () => principal && partida({ error: 'El motor de Puzel se cerró.' }))
+  motor = new Encendido(donde, () => principal && partida({ error: 'El motor de Puzel se cerró.' }), LIMA, LIMA ? () => encender(LIMA, YAML, undefined, homedir()) : undefined)
   try {
     const m = (sabe = await motor.enciende())
     terminales().postMessage({ t: 'config', distro: donde.distro ?? '', raiz: m.carpeta, nodo: m.nodo, bin: m.bin })
@@ -287,12 +344,14 @@ const PARTIDA = pathToFileURL(join(AQUI, 'partida.html')).href
 ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   if (!principal || e.sender !== principal.webContents || e.senderFrame !== e.sender.mainFrame || e.senderFrame.url.split('?')[0] !== PARTIDA) return null
   const donde = () => leerDonde(join(DATOS, 'motor.json'))!
-  if (que === 'hayWsl') return (await distros()).length > 0
-  if (que === 'prepararWsl') return prepararWsl()
+  const aviso = (t: string) => e.sender.send('aviso', t)
+  if (que === 'hayWsl') return LIMA ? (await estado(LIMA)) !== 'falta' : (await distros()).length > 0
+  if (que === 'prepararWsl') return LIMA ? encender(LIMA, YAML, aviso, homedir()) : prepararWsl()
   if (que === 'motor') {
     const p = paqueteDe(AQUI)
     if (!p) throw new Error('A este Puzel le falta su motor. Vuelve a bajar el instalador.')
     mkdirSync(DATOS, { recursive: true })
+    if (LIMA) await encender(LIMA, YAML, aviso, homedir())
     await instalarMotor(p, DATOS, (n) => e.sender.send('avance', n))
     return true
   }
@@ -304,7 +363,8 @@ ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   return null
 })
 void app.whenReady().then(async () => {
-  Menu.setApplicationMenu(null)
+  // en Mac copiar, pegar y salir con el teclado vienen del menú: se deja solo eso
+  Menu.setApplicationMenu(S === 'mac' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null)
   session.defaultSession.setPermissionRequestHandler((_w, _p, ok) => ok(false))
   protocol.handle('puzel', (q) => sirve(q).catch((e: unknown) => (PRUEBA && console.error('ERROR', q.url, e), no(502, 'El motor de Puzel no responde.'))))
   dejaVer()
@@ -328,6 +388,7 @@ void app.whenReady().then(async () => {
     for (const w of sueltas.keys()) w.destroy()
     casa?.postMessage({ t: 'fin' })
     motor?.apaga()
+    if (LIMA && !PRUEBA) apagar(LIMA)
     setTimeout(() => app.quit(), 250)
   })
 })

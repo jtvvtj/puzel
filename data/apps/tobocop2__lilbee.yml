@@ -12,6 +12,7 @@ platforms:
 categories:
   - aprendizaje-automatico
   - ai
+  - terminal
 stack: []
 license: MIT
 sources:

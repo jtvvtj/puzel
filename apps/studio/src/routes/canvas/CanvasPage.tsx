@@ -23,6 +23,7 @@ import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config
 import { buildProject, downloadBlob, pageSource, useExcludeRestricted } from '@/lib/canvas/export'
 import { items, itemsById, librariesById } from '@/lib/registry-full'
 import { Button, Dialog, MenuItem, Popover, toast } from '@/components/ui'
+import { useT } from '@/lib/idioma'
 import { CodeView } from '@/components/CodeView'
 import { ExportExpoButton } from './ExportExpoButton'
 import { ExportDialog } from './ExportDialog'
@@ -105,6 +106,7 @@ const searchText = new Map(webItems.map((i) => [i.id, norm(`${i.title} ${i.name}
 const MAX_RESULTS = 80
 
 function DrawerOverride() {
+  const tr = useT()
   const [q, setQ] = useState('')
   const terms = norm(q).split(/\s+/).filter(Boolean)
   const results = useMemo(() => {
@@ -119,7 +121,7 @@ function DrawerOverride() {
     <div className="flex flex-col gap-3 p-3 text-sm">
       <label data-tour="search" className="flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
         <Search size={14} className="opacity-60" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Buscar en ${webItems.length} componentes…`} className="w-full bg-transparent outline-none" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('pantalla-lienzo.canvas.buscar_placeholder', { n: webItems.length })} className="w-full bg-transparent outline-none" />
       </label>
       <BlockHoverPreview />
       {groups.map(([cat, list], gi) => (
@@ -136,11 +138,14 @@ function DrawerOverride() {
       ))}
       <section data-tour="book">
         <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Del libro {terms.length ? `· ${results.length}${results.length === MAX_RESULTS ? '+' : ''} resultados` : '· probados'}
+          {tr('pantalla-lienzo.canvas.del_libro')}{' '}
+          {terms.length
+            ? tr('pantalla-lienzo.canvas.resultados', { n: results.length, mas: results.length === MAX_RESULTS ? '+' : '' })
+            : tr('pantalla-lienzo.canvas.probados')}
         </h3>
-        <p className="mb-2 text-[11px] leading-4 text-muted-foreground">Pasa el cursor para verlo en vivo; arrástralo al lienzo para usarlo.</p>
+        <p className="mb-2 text-[11px] leading-4 text-muted-foreground">{tr('pantalla-lienzo.canvas.explica_componentes')}</p>
         {results.length === 0 ? (
-          <p className="text-xs text-neutral-500">Sin resultados.</p>
+          <p className="text-xs text-neutral-500">{tr('pantalla-lienzo.comun.sin_resultados')}</p>
         ) : (
           <Drawer>
             {results.map((i) => (
@@ -167,18 +172,19 @@ function ViewportSync() {
 }
 
 function HeaderActions() {
+  const tr = useT()
   const a = useContext(ActionsContext)
   const dispatch = usePuckSel((s) => s.dispatch)
   // vaciar con una acción de Puck: queda en el historial y se puede deshacer
   const clear = () => {
-    if (window.confirm('¿Vaciar el canvas? Puedes deshacerlo con Ctrl+Z.')) dispatch({ type: 'setData', data: { content: [], zones: {} } })
+    if (window.confirm(tr('pantalla-lienzo.canvas.vaciar_confirmar'))) dispatch({ type: 'setData', data: { content: [], zones: {} } })
   }
   if (!a) return <></>
   return (
     <div className="flex items-center gap-1.5">
       <ViewportSync />
-      <Button size="sm" variant="ghost" onClick={() => a.switchMode('free')} title={a.hasFree ? 'Volver al diseño libre' : 'Empezar un diseño libre'} data-testid="to-free">
-        <Shapes size={14} /> Modo libre
+      <Button size="sm" variant="ghost" onClick={() => a.switchMode('free')} title={a.hasFree ? tr('pantalla-lienzo.canvas.volver_libre') : tr('pantalla-lienzo.canvas.empezar_libre')} data-testid="to-free">
+        <Shapes size={14} /> {tr('pantalla-lienzo.comun.modo_libre')}
       </Button>
       <HeaderMenus onClear={clear} />
     </div>
@@ -189,9 +195,10 @@ const OVERRIDES: Partial<Overrides> = { iframe: FrameOverride, drawer: DrawerOve
 
 /* ───────────── página ───────────── */
 
-type Session = { id: string; name: string; data: Data; viewport: number | '100%'; key: number; mode: CanvasMode; free: FreeDoc | null }
+type Session = { id: string; name: string; data: Data; viewport: number | '100%'; key: number; mode: CanvasMode; free: FreeDoc | null; panel?: 'letras' }
 
 export function CanvasPage() {
+  const tr = useT()
   const config = useMemo(() => buildConfig(), [])
   const search = useSearch({ from: '/canvas' })
   const navigate = useNavigate()
@@ -208,6 +215,7 @@ export function CanvasPage() {
   const [projectsOpen, setProjectsOpen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const started = useRef(false)
+  const pidioLetras = useRef(search.panel === 'letras')
 
   /* ── autoguardado con debounce ── */
   const pending = useRef<{ data?: Data; viewport?: number | '100%'; free?: FreeDoc; mode?: CanvasMode }>({})
@@ -222,9 +230,9 @@ export function CanvasPage() {
     try {
       await updateProject(s.id, patch)
     } catch (e) {
-      toast(`No se pudo guardar: ${(e as Error).message}`)
+      toast(tr('pantalla-lienzo.proyecto.no_guardar', { error: (e as Error).message }))
     }
-  }, [])
+  }, [tr])
   const schedule = useCallback(
     (patch: { data?: Data; viewport?: number | '100%'; free?: FreeDoc; mode?: CanvasMode }) => {
       pending.current = { ...pending.current, ...patch }
@@ -250,8 +258,9 @@ export function CanvasPage() {
       const vp = viewportFor(p.viewport)
       const free = sanitizeFree(p.free, (id) => itemsById.has(id))
       // proyectos viejos sin modo: libre si tienen diseño libre o están vacíos; si no, estructura
-      const mode: CanvasMode = p.mode ?? (free || !data.content?.length ? 'free' : 'structure')
-      const s: Session = { id: p.id, name: p.name, data, viewport: vp.width, key: (sessionRef.current?.key ?? 0) + 1, mode, free: free ?? (mode === 'free' ? emptyDoc(deviceOf(vp.width)) : null) }
+      // desde la dirección vieja /letras se abre en modo libre, donde están las letras (inspector) y los íconos («Agregar»)
+      const mode: CanvasMode = pidioLetras.current ? 'free' : (p.mode ?? (free || !data.content?.length ? 'free' : 'structure'))
+      const s: Session = { id: p.id, name: p.name, data, viewport: vp.width, key: (sessionRef.current?.key ?? 0) + 1, mode, free: free ?? (mode === 'free' ? emptyDoc(deviceOf(vp.width)) : null), ...(pidioLetras.current && { panel: 'letras' as const }) }
       sessionRef.current = s
       // en modo libre, el código y la exportación usan la conversión al vuelo
       latest.current = mode === 'free' && s.free ? (sanitizeData(toPuck(s.free, p.name) as Data, config) as Data) : data
@@ -266,7 +275,7 @@ export function CanvasPage() {
     async (id: string) => {
       await flush()
       const p = await getProject(id)
-      if (!p) return toast('Ese proyecto ya no existe')
+      if (!p) return toast(tr('pantalla-lienzo.proyecto.no_existe'))
       show(p, sanitizeData((p.data ?? EMPTY) as Data, config))
     },
     [flush, show, config],
@@ -298,15 +307,16 @@ export function CanvasPage() {
           const nodes = add.map((id) => ({ type: id, props: { ...itemDefaultProps(itemsById.get(id)!), id: uid(id) } }))
           data = { ...data, content: [...(data.content ?? []), ...nodes] } as Data
           await updateProject(p.id, { data })
-          toast(`${add.length} componente(s) agregado(s) a "${p.name}"`)
+          toast(tr('pantalla-lienzo.proyecto.componentes_agregados', { n: add.length, nombre: p.name }))
         }
         show(p, data)
       } catch (e) {
-        toast(`No se pudo abrir el proyecto guardado: ${(e as Error).message}`)
-        show({ id: 'memoria', name: 'Sin guardar' }, EMPTY)
+        toast(tr('pantalla-lienzo.proyecto.abrir_error', { error: (e as Error).message }))
+        show({ id: 'memoria', name: tr('pantalla-lienzo.proyecto.sin_guardar') }, EMPTY)
       }
       // limpiar ?add= / ?project= para que recargar no duplique componentes
-      if (search.add || search.project) void navigate({ to: '/canvas', search: {}, replace: true })
+      if (search.add || search.project || search.panel) void navigate({ to: '/canvas', search: {}, replace: true })
+      pidioLetras.current = false
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -330,9 +340,9 @@ export function CanvasPage() {
       schedule({ data, free: d, mode: 'structure' })
       await flush()
       show({ id: s.id, name: s.name, viewport: s.viewport, free: d, mode: 'structure' }, data)
-      toast('Listo: tu diseño quedó como página. Afínalo aquí o vuelve con «Modo libre».')
+      toast(tr('pantalla-lienzo.libre.convertido'))
     },
-    [config, schedule, flush, show],
+    [config, schedule, flush, show, tr],
   )
 
   const switchMode = useCallback(
@@ -370,21 +380,21 @@ export function CanvasPage() {
   const importFile = useCallback(
     async (file: File) => {
       try {
-        if (file.size > 5_000_000) throw new Error('el archivo pesa más de 5 MB')
+        if (file.size > 5_000_000) throw new Error(tr('pantalla-lienzo.importar.tamano_error'))
         const raw = JSON.parse(await file.text()) as unknown
         // acepta Data de Puck directo o { name, data } (formato con nombre)
         const wrapped = raw && typeof raw === 'object' && 'data' in raw ? (raw as { name?: unknown; data: unknown }) : null
         const d = (wrapped ? wrapped.data : raw) as Data
-        if (!d || typeof d !== 'object' || !Array.isArray(d.content)) throw new Error('no parece un proyecto del canvas')
-        if (hasCustomJsx(d) && !window.confirm('Este proyecto trae bloques de JSX personalizado: su código se ejecutará en tu navegador. ¿Lo abres solo si confías en quien lo hizo?')) return
-        const name = cleanName(wrapped?.name, cleanName(file.name.replace(/\.json$/i, ''), 'Importado'))
+        if (!d || typeof d !== 'object' || !Array.isArray(d.content)) throw new Error(tr('pantalla-lienzo.importar.formato_error'))
+        if (hasCustomJsx(d) && !window.confirm(tr('pantalla-lienzo.importar.confirmar_jsx'))) return
+        const name = cleanName(wrapped?.name, cleanName(file.name.replace(/\.json$/i, ''), tr('pantalla-lienzo.importar.nombre_default')))
         await openNew(name, d)
-        toast(`Importado como proyecto nuevo: "${name}"`)
+        toast(tr('pantalla-lienzo.importar.como_nuevo', { nombre: name }))
       } catch (e) {
-        toast(`JSON inválido: ${(e as Error).message}`)
+        toast(tr('pantalla-lienzo.importar.json_invalido', { error: (e as Error).message }))
       }
     },
-    [openNew],
+    [openNew, tr],
   )
 
   const actions = useMemo<Actions | null>(() => {
@@ -397,15 +407,15 @@ export function CanvasPage() {
       switchMode: (to) => void switchMode(to),
       getData: () => latest.current,
       openProjects: () => setProjectsOpen(true),
-      newBlank: () => void openNew('Sin título', EMPTY, { mode: 'free' }).then(() => toast('Proyecto nuevo')),
+      newBlank: () => void openNew(tr('pantalla-lienzo.proyecto.sin_titulo'), EMPTY, { mode: 'free' }).then(() => toast(tr('pantalla-lienzo.proyecto.nuevo'))),
       fromTemplate: (t) => {
         let data: Data
         try {
           data = t.build() as unknown as Data
         } catch (e) {
-          return toast(`No se pudo crear la plantilla: ${(e as Error).message}`)
+          return toast(tr('pantalla-lienzo.proyecto.plantilla_error', { error: (e as Error).message }))
         }
-        void openNew(t.name, data, { template: t.id, viewport: t.viewport === 'phone' ? PHONE_DEFAULT.width : DESKTOP.width }).then(() => toast(`Plantilla "${t.name}" abierta como proyecto nuevo`))
+        void openNew(t.name, data, { template: t.id, viewport: t.viewport === 'phone' ? PHONE_DEFAULT.width : DESKTOP.width }).then(() => toast(tr('pantalla-lienzo.proyecto.plantilla_abierta', { nombre: t.name })))
       },
       importJson: () => fileRef.current?.click(),
       exportJson: () =>
@@ -415,12 +425,12 @@ export function CanvasPage() {
         setBusy(true)
         buildProject(latest.current as unknown as PuckData, sessionRef.current?.name || 'mi-vista', { excludeRestricted: excludeRef.current })
           .then(setExporting)
-          .catch((e: unknown) => toast(`No se pudo exportar: ${(e as Error).message}`))
+          .catch((e: unknown) => toast(tr('pantalla-lienzo.export.no_pudo', { error: (e as Error).message })))
           .finally(() => setBusy(false))
       },
       onViewport,
     }
-  }, [session, busy, openNew, onViewport, switchMode])
+  }, [session, busy, openNew, onViewport, switchMode, tr])
 
   const ready = !!session && !!actions
   // accesibilidad: Puck deja su selector de zoom sin nombre y su loader sin rol; se corrigen (y en cada re-render)
@@ -429,7 +439,7 @@ export function CanvasPage() {
     const root = canvasRef.current
     if (!root) return
     const label = () => {
-      root.querySelectorAll<HTMLSelectElement>('select[class*="zoomSelect"]:not([aria-label])').forEach((s) => s.setAttribute('aria-label', 'Zoom del lienzo'))
+      root.querySelectorAll<HTMLSelectElement>('select[class*="zoomSelect"]:not([aria-label])').forEach((s) => s.setAttribute('aria-label', tr('pantalla-lienzo.canvas.zoom_aria')))
       // el loader de Puck es un <span aria-label="cargando"> sin rol (aria-label no permitido en un genérico)
       root.querySelectorAll('span[class*="_Loader_"][aria-label]:not([role])').forEach((s) => s.setAttribute('role', 'status'))
     }
@@ -437,10 +447,10 @@ export function CanvasPage() {
     const mo = new MutationObserver(label)
     mo.observe(root, { childList: true, subtree: true })
     return () => mo.disconnect()
-  }, [ready])
+  }, [ready, tr])
 
   if (!session || !actions) {
-    return <div className="grid h-full place-items-center text-sm text-muted-foreground">Abriendo proyecto…</div>
+    return <div className="grid h-full place-items-center text-sm text-muted-foreground">{tr('pantalla-lienzo.comun.abriendo')}</div>
   }
 
   const vp = viewportFor(session.viewport)
@@ -449,7 +459,7 @@ export function CanvasPage() {
     <div ref={canvasRef} className="tgh-canvas h-full" data-device={device} data-mode={session.mode}>
       <ActionsContext.Provider value={actions}>
         {session.mode === 'free' && session.free ? (
-          <FreeEditor key={session.key} initial={session.free} projectName={session.name} onChange={onFreeChange} onConvert={(d) => void onConvert(d)} />
+          <FreeEditor key={session.key} initial={session.free} projectName={session.name} onChange={onFreeChange} onConvert={(d) => void onConvert(d)} avisoLetras={session.panel === 'letras'} />
         ) : (
         <Puck
           key={session.key}
@@ -484,7 +494,7 @@ export function CanvasPage() {
         currentId={session.id}
         beforeList={flush}
         onOpen={(id) => void openById(id)}
-        onNew={() => void openNew('Sin título', EMPTY)}
+        onNew={() => void openNew(tr('pantalla-lienzo.proyecto.sin_titulo'), EMPTY)}
         onRenamed={(id, name) => {
           const s = sessionRef.current
           if (s?.id === id) {
@@ -495,7 +505,7 @@ export function CanvasPage() {
         }}
       />
 
-      <Dialog open={code !== null} onClose={() => setCode(null)} title="page.tsx" description="El código de la vista tal como se exporta." className="max-w-4xl">
+      <Dialog open={code !== null} onClose={() => setCode(null)} title="page.tsx" description={tr('pantalla-lienzo.canvas.codigo_desc')} className="max-w-4xl">
         {code !== null && (
           <div className="px-5 pb-4">
             <CodeView code={code} maxHeight={600} />
@@ -513,7 +523,7 @@ export function CanvasPage() {
           setBusy(true)
           buildProject(latest.current as unknown as PuckData, sessionRef.current?.name || 'mi-vista', { excludeRestricted: v })
             .then(setExporting)
-            .catch((e: unknown) => toast(`No se pudo exportar: ${(e as Error).message}`))
+            .catch((e: unknown) => toast(tr('pantalla-lienzo.export.no_pudo', { error: (e as Error).message })))
             .finally(() => setBusy(false))
         }}
       />

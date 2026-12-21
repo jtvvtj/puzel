@@ -12,7 +12,9 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { AlertTriangle, PackageSearch, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from '@/components/icons'
 import type { IndexFile, IndexRow, Kind, Tier } from '../../../../../packages/catalog/src/index-format'
 import { Button, Dialog, EmptyState } from '@/components/ui'
+import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { VirtualGrid } from '../book/VirtualGrid'
 import { AppsFilters, type Facet, type FacetSet } from './AppsFilters'
 import {
@@ -44,10 +46,10 @@ const indexUrl = Object.values(indexUrls)[0]
 
 async function fetchIndex(url: string, signal: AbortSignal): Promise<IndexFile> {
   const r = await fetch(url, { signal })
-  if (!r.ok) throw new Error(`El servidor respondió HTTP ${r.status}`)
+  if (!r.ok) throw new Error(tr('catalogo-inicio.pagina.error_http', { status: r.status }))
   const data = (await r.json()) as Partial<IndexFile> | null
-  if (!data || typeof data !== 'object' || !Array.isArray(data.rows)) throw new Error('El archivo no tiene el formato esperado (falta "rows")')
-  if (data.v !== 2) throw new Error(`Versión de índice no soportada (${String(data.v)}); se esperaba la 2`)
+  if (!data || typeof data !== 'object' || !Array.isArray(data.rows)) throw new Error(tr('catalogo-inicio.pagina.error_formato'))
+  if (data.v !== 2) throw new Error(tr('catalogo-inicio.pagina.error_version', { version: String(data.v) }))
   // filas mínimamente bien formadas: los datos vienen de fuentes externas
   const rows = data.rows.filter((x): x is IndexRow => !!x && typeof x.id === 'string' && typeof x.r === 'string' && Array.isArray(x.sb) && typeof x.sc === 'number')
   return { ...(data as IndexFile), rows }
@@ -127,7 +129,7 @@ function buildFacets(rows: IndexRow[]): FacetSet {
       .map((f) => ({ value: f, count: famCounts.get(f)!, label: LICENSE_FAMILIES[f].label, hint: LICENSE_FAMILIES[f].hint })),
     licenses: asFacets(
       countValues(rows, (r) => r.l ?? 'NOASSERTION'),
-      (v) => (v === 'NOASSERTION' ? 'Sin aserción' : undefined),
+      (v) => (v === 'NOASSERTION' ? tr('catalogo-inicio.pagina.sin_aserccion') : undefined),
     ),
     stacks: asFacets(countValues(rows, (r) => r.s)),
     cats: asFacets(countValues(rows, (r) => r.c)),
@@ -137,6 +139,7 @@ function buildFacets(rows: IndexRow[]): FacetSet {
 // ---------------------------------------------------------------- página
 
 export function AppsPage() {
+  const t = useT()
   const [state, setState] = useState<LoadState>(indexUrl ? { status: 'loading' } : { status: 'missing' })
   const [attempt, setAttempt] = useState(0)
 
@@ -157,8 +160,8 @@ export function AppsPage() {
   if (state.status === 'missing') {
     return (
       <div className="mx-auto max-w-2xl p-8">
-        <EmptyState icon={<PackageSearch />} title="Aún no hay índice de apps">
-          Genera el catálogo con <code className="rounded bg-muted px-1">pnpm --filter @tgh/catalog refresh</code> (usa tu sesión de <code>gh</code>) y recarga la página.
+        <EmptyState icon={<PackageSearch />} title={t('catalogo-inicio.pagina.sin_indice')}>
+          {t('catalogo-inicio.pagina.genera_con')} <code className="rounded bg-muted px-1">pnpm --filter @tgh/catalog refresh</code> {t('catalogo-inicio.pagina.usa_sesion')} <code>gh</code>{t('catalogo-inicio.pagina.recarga')}
         </EmptyState>
       </div>
     )
@@ -168,16 +171,16 @@ export function AppsPage() {
       <div className="mx-auto max-w-2xl p-8">
         <EmptyState
           icon={<AlertTriangle />}
-          title="No se pudo cargar el catálogo"
+          title={t('catalogo-inicio.pagina.no_carga')}
           action={
             <Button variant="primary" onClick={() => setAttempt((n) => n + 1)}>
-              <RefreshCw /> Reintentar
+              <RefreshCw /> {t('catalogo-inicio.pagina.reintentar')}
             </Button>
           }
         >
           <span className="block">{state.message}.</span>
           <span className="mt-1 block text-xs">
-            Si el problema sigue, regenera el índice con <code className="rounded bg-muted px-1">pnpm --filter @tgh/catalog build</code>.
+            {t('catalogo-inicio.pagina.sigue')} <code className="rounded bg-muted px-1">pnpm --filter @tgh/catalog build</code>.
           </span>
         </EmptyState>
       </div>
@@ -188,6 +191,7 @@ export function AppsPage() {
 }
 
 function LoadingSkeleton() {
+  const t = useT()
   return (
     <div className="flex h-full" aria-busy="true" aria-live="polite">
       <div className="hidden w-64 shrink-0 space-y-4 border-r p-4 lg:block">
@@ -196,7 +200,7 @@ function LoadingSkeleton() {
         ))}
       </div>
       <div className="flex-1 p-6">
-        <p className="mb-4 text-sm text-muted-foreground">Cargando catálogo…</p>
+        <p className="mb-4 text-sm text-muted-foreground">{t('catalogo-inicio.pagina.cargando')}</p>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 9 }, (_, i) => (
             <div key={i} className="animate-pulse rounded-xl border bg-card" style={{ height: CARD_H }} />
@@ -208,6 +212,7 @@ function LoadingSkeleton() {
 }
 
 function Catalog({ index }: { index: IndexFile }) {
+  const t = useT()
   const rows = index.rows
   const saved = useMemo(loadSaved, [])
   const [filters, setFilters] = useState<Filters>(saved.filters)
@@ -272,7 +277,7 @@ function Catalog({ index }: { index: IndexFile }) {
   return (
     <div className="flex h-full">
       <aside
-        aria-label="Filtros del catálogo"
+        aria-label={t('catalogo-inicio.pagina.filtros_catalogo')}
         className={cn('hidden shrink-0 overflow-y-auto border-r bg-sidebar/60 lg:block', sidebar ? 'w-72 px-4 pt-4' : 'w-0 overflow-hidden border-r-0 p-0')}
         hidden={!sidebar}
       >
@@ -283,44 +288,43 @@ function Catalog({ index }: { index: IndexFile }) {
         open={drawer}
         onClose={() => setDrawer(false)}
         side="left"
-        title="Filtros"
-        description={`${filtered.length.toLocaleString('es')} resultados`}
+        title={t('catalogo-inicio.comun.filtros')}
+        description={t('catalogo-inicio.pagina.resultados', { n: filtered.length.toLocaleString('es') })}
         footer={
           <Button variant="primary" onClick={() => setDrawer(false)} className="w-full">
-            Ver {filtered.length.toLocaleString('es')} resultados
+            {t('catalogo-inicio.pagina.ver_resultados', { n: filtered.length.toLocaleString('es') })}
           </Button>
         }
       >
         <div className="px-4">{filtersPanel}</div>
       </Dialog>
 
-      <section ref={scrollRef} tabIndex={-1} data-scroll-restoration-id="apps-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label="Catálogo de apps">
+      <section ref={scrollRef} tabIndex={-1} data-scroll-restoration-id="apps-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label={t('catalogo-inicio.pagina.catalogo_apps')}>
         <header className="px-4 pt-6 pb-4 md:px-6">
-          <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">Catálogo de apps</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">Apps, templates y boilerplates para partir rápido</h1>
+          <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">{t('catalogo-inicio.pagina.catalogo_apps')}</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">{t('catalogo-inicio.pagina.titulo')}</h1>
           <p className="mt-2 max-w-3xl text-sm text-pretty text-muted-foreground">
-            {rows.length.toLocaleString('es')} repos públicos con un puntaje automático (0–100) de calidad y seguridad: estrellas, actividad, licencia, CI, OpenSSF Scorecard y
-            vulnerabilidades conocidas. <b className="text-foreground">Auto-filtrado</b> (T1) solo significa que pasa ese puntaje; únicamente los marcados{' '}
+            {t('catalogo-inicio.pagina.intro', { n: rows.length.toLocaleString('es') })} <b className="text-foreground">{t('catalogo-inicio.comun.auto_filtrado')}</b>{t('catalogo-inicio.pagina.t1_significa')}{' '}
             <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-800 dark:text-emerald-300">
-              <ShieldCheck className="size-3.5" aria-hidden /> Verificado
+              <ShieldCheck className="size-3.5" aria-hidden /> {t('catalogo-inicio.comun.verificado')}
             </span>{' '}
-            (T2/T3) se compilaron de verdad en un sandbox.
+            {t('catalogo-inicio.pagina.t2_t3')}
           </p>
           <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
             <div>
-              <dt className="inline">Verificados: </dt>
+              <dt className="inline">{t('catalogo-inicio.pagina.verificados')}</dt>
               <dd className="inline font-semibold text-foreground tabular-nums">{stats.verified.toLocaleString('es')}</dd>
             </div>
             <div>
-              <dt className="inline">Auto-filtrados: </dt>
+              <dt className="inline">{t('catalogo-inicio.pagina.autofiltrados')}</dt>
               <dd className="inline font-semibold text-foreground tabular-nums">{stats.t1.toLocaleString('es')}</dd>
             </div>
             <div>
-              <dt className="inline">Top curado: </dt>
+              <dt className="inline">{t('catalogo-inicio.pagina.top_curado')}</dt>
               <dd className="inline font-semibold text-foreground tabular-nums">{stats.top.toLocaleString('es')}</dd>
             </div>
             <div>
-              <dt className="inline">Índice del </dt>
+              <dt className="inline">{t('catalogo-inicio.pagina.indice_del')}</dt>
               <dd className="inline">{fmtDate(index.generatedAt)}</dd>
             </div>
           </dl>
@@ -334,17 +338,17 @@ function Catalog({ index }: { index: IndexFile }) {
               size="icon"
               className="hidden lg:inline-flex"
               onClick={() => setSidebar(!sidebar)}
-              aria-label={sidebar ? 'Ocultar filtros' : 'Mostrar filtros'}
-              title={sidebar ? 'Ocultar filtros' : 'Mostrar filtros'}
+              aria-label={sidebar ? t('catalogo-inicio.pagina.ocultar_filtros') : t('catalogo-inicio.pagina.mostrar_filtros')}
+              title={sidebar ? t('catalogo-inicio.pagina.ocultar_filtros') : t('catalogo-inicio.pagina.mostrar_filtros')}
             >
               {sidebar ? <PanelLeftClose /> : <PanelLeftOpen />}
             </Button>
-            <Button className="relative lg:hidden" size="icon" onClick={() => setDrawer(true)} aria-label={`Filtros${count ? ` (${count} activos)` : ''}`}>
+            <Button className="relative lg:hidden" size="icon" onClick={() => setDrawer(true)} aria-label={count ? t('catalogo-inicio.pagina.filtros_activos', { n: count }) : t('catalogo-inicio.comun.filtros')}>
               <SlidersHorizontal />
               {count > 0 && <span className="absolute -top-1 -right-1 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">{count}</span>}
             </Button>
             <label className="relative min-w-0 flex-1">
-              <span className="sr-only">Buscar en el catálogo</span>
+              <span className="sr-only">{t('catalogo-inicio.pagina.buscar_catalogo')}</span>
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 ref={searchRef}
@@ -360,26 +364,17 @@ function Catalog({ index }: { index: IndexFile }) {
                     scrollRef.current?.querySelector<HTMLElement>('[data-card-index="0"] a')?.focus()
                   }
                 }}
-                placeholder="Buscar por repo, descripción, stack, categoría o licencia…"
+                placeholder={t('catalogo-inicio.pagina.buscar_placeholder')}
                 className="h-9 w-full rounded-lg border bg-card pr-3 pl-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
-            <label className="shrink-0">
-              <span className="sr-only">Ordenar por</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="tgh-select h-9 rounded-lg border bg-card pr-7 pl-2 text-sm">
-                {(Object.keys(SORT_LABELS) as Sort[]).map((k) => (
-                  <option key={k} value={k}>
-                    {SORT_LABELS[k]}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <Selector etiqueta={t('catalogo-inicio.pagina.ordenar_por')} estilo="campo" className="font-normal" anchoMenu={200} valor={sort} onCambio={(v) => setSort(v as Sort)} opciones={(Object.keys(SORT_LABELS) as Sort[]).map((k) => ({ valor: k, texto: SORT_LABELS[k] }))} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-            <b className={cn('text-foreground tabular-nums', pending && 'opacity-60')}>{filtered.length.toLocaleString('es')}</b> de {rows.length.toLocaleString('es')} repos
+            <b className={cn('text-foreground tabular-nums', pending && 'opacity-60')}>{filtered.length.toLocaleString('es')}</b>{t('catalogo-inicio.pagina.de_repos', { m: rows.length.toLocaleString('es') })}
             {count > 0 && (
               <button type="button" onClick={clear} className="ml-3 underline-offset-2 hover:text-foreground hover:underline">
-                limpiar filtros ({count})
+                {t('catalogo-inicio.pagina.limpiar_filtros', { n: count })}
               </button>
             )}
           </p>
@@ -393,7 +388,7 @@ function Catalog({ index }: { index: IndexFile }) {
               scrollRef={scrollRef}
               rowHeight={CARD_H}
               minColumnWidth={320}
-              label="Repos del catálogo"
+              label={t('catalogo-inicio.pagina.repos_catalogo')}
               renderItem={(r, k) => <RepoCard r={r} index={k} onOpen={openRepo} />}
             />
           ) : (
@@ -413,20 +408,21 @@ const fmtDate = (iso: string) => {
 }
 
 function NoResults({ q, hasFilters, onClear, onQuery }: { q: string; hasFilters: boolean; onClear: () => void; onQuery: (q: string) => void }) {
+  const t = useT()
   const ideas = ['dashboard', 'ecommerce', 'chat', 'notes', 'nextjs', 'expo', 'tauri']
   return (
     <EmptyState
       icon={<PackageSearch />}
-      title={q.trim() ? `Nada coincide con “${q.trim()}”` : 'Sin resultados con estos filtros'}
+      title={q.trim() ? t('catalogo-inicio.pagina.sin_coincidencia', { q: q.trim() }) : t('catalogo-inicio.pagina.sin_resultados')}
       action={
         hasFilters ? (
           <Button variant="primary" onClick={onClear}>
-            Limpiar filtros
+            {t('catalogo-inicio.comun.limpiar_filtros')}
           </Button>
         ) : undefined
       }
     >
-      <span className="block">Prueba con menos filtros, baja el score mínimo o busca en inglés (las descripciones vienen de GitHub).</span>
+      <span className="block">{t('catalogo-inicio.pagina.prueba_menos')}</span>
       <span className="mt-3 flex flex-wrap justify-center gap-1.5">
         {ideas.map((i) => (
           <button key={i} type="button" onClick={() => onQuery(i)} className="rounded-full border bg-card px-2.5 py-0.5 text-xs hover:bg-accent">

@@ -57,4 +57,26 @@ describe('Convertir en página', () => {
     expect(d.elements[2]!.y).toBe(40000)
   })
   void types
+  it('la letra elegida en «Íconos y letras» se guarda saneada y llega al código exportado', () => {
+    const d = sanitizeFree({ device: 'desktop', elements: [
+      { id: 't', type: 'text', x: 80, y: 80, w: 400, h: 60, props: { text: 'Hola', size: 40, font: 'Lora' } },
+      { id: 'b', type: 'button', x: 80, y: 200, w: 160, h: 48, props: { label: 'Ir', font: 'Comic"; background:url(x)' } },
+    ] }, () => false)!
+    expect(d.elements[0]!.props.font).toBe('Lora')
+    // una letra que no está en la lista no se guarda
+    expect(d.elements[1]!.props).not.toHaveProperty('font')
+    const json = JSON.stringify(toPuck(d))
+    expect(json).toContain('Lora Variable')
+    const { code } = generatePageSource(toPuck(d), { items: [], libraries: [] })
+    expect(code).toContain('fontFamily')
+    expect(code).toContain('Lora Variable')
+  })
+  it('un ícono guarda su nombre, color y grosor saneados (para volver a dibujarlo)', () => {
+    const d = sanitizeFree({ elements: [
+      { id: 'i', type: 'image', x: 0, y: 0, w: 96, h: 96, props: { src: 'data:image/svg+xml;base64,PHN2Zy8+', icono: 'Heart', iconoColor: '#ff0000', iconoTrazo: 'gruesa' } },
+      { id: 'j', type: 'image', x: 0, y: 0, w: 96, h: 96, props: { src: 'https://x.test/a.png', icono: '<script>', iconoColor: 'red;x', iconoTrazo: 'nada' } },
+    ] }, () => false)!
+    expect(d.elements[0]!.props).toMatchObject({ icono: 'Heart', iconoColor: '#ff0000', iconoTrazo: 'gruesa' })
+    expect(d.elements[1]!.props).not.toHaveProperty('icono')
+  })
 })

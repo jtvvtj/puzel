@@ -1,5 +1,5 @@
 /**
- * Los íconos del «Mapa de tu app». Un juego propio de Puzel con el mismo lenguaje visual que los íconos de
+ * Los íconos de «Arquitectura». Un juego propio de Puzel con el mismo lenguaje visual que los íconos de
  * arquitectura de AWS: cuadrado de un solo color plano según su categoría y un dibujo blanco de línea pareja, limpio y
  * con detalle. Sin degradados, sin reflejos y sin sombras. Sobre el tablero cada uno es un botón: marco blanco fino y
  * nítido; al pasar el mouse se aclara y al elegirlo aparece un anillo de foco.
@@ -8,6 +8,7 @@
  * de ese servicio (bajado del sitio de AWS, tal como viene): nunca se usa uno de AWS para algo que no lo es.
  */
 import type { ReactNode } from 'react'
+import { t as tr, useT } from '@/lib/idioma'
 
 export type TipoIcono =
   | 'usuarios' | 'tu' | 'direccion' | 'pagina' | 'entrada' | 'camino' | 'base' | 'fotos' | 'pagos' | 'correos' | 'ia' | 'sms'
@@ -15,16 +16,16 @@ export type TipoIcono =
 
 /** Categorías con los colores de AWS (los mismos de su paquete de íconos de arquitectura). */
 export const CATEGORIA = {
-  personas: { nombre: 'Personas', color: '#5A6B86' },
-  web: { nombre: 'Páginas', color: '#DD344C' },
-  red: { nombre: 'Red', color: '#8C4FFF' },
-  calcular: { nombre: 'Calcular', color: '#ED7100' },
-  guardar: { nombre: 'Guardar', color: '#7AA116' },
-  datos: { nombre: 'Bases de datos', color: '#C925D1' },
-  seguridad: { nombre: 'Seguridad', color: '#DD344C' },
-  integrar: { nombre: 'Mensajes y pagos', color: '#E7157B' },
-  ia: { nombre: 'Inteligencia artificial', color: '#01A88D' },
-  vigilar: { nombre: 'Vigilar', color: '#E7157B' },
+  personas: { get nombre() { return tr('pantalla-mapas.categoria.personas') }, color: '#5A6B86' },
+  web: { get nombre() { return tr('pantalla-mapas.categoria.paginas') }, color: '#DD344C' },
+  red: { get nombre() { return tr('pantalla-mapas.categoria.red') }, color: '#8C4FFF' },
+  calcular: { get nombre() { return tr('pantalla-mapas.categoria.calcular') }, color: '#ED7100' },
+  guardar: { get nombre() { return tr('pantalla-mapas.categoria.guardar') }, color: '#7AA116' },
+  datos: { get nombre() { return tr('pantalla-mapas.categoria.bases_datos') }, color: '#C925D1' },
+  seguridad: { get nombre() { return tr('pantalla-mapas.categoria.seguridad') }, color: '#DD344C' },
+  integrar: { get nombre() { return tr('pantalla-mapas.categoria.mensajes_pagos') }, color: '#E7157B' },
+  ia: { get nombre() { return tr('pantalla-mapas.categoria.inteligencia_artificial') }, color: '#01A88D' },
+  vigilar: { get nombre() { return tr('pantalla-mapas.categoria.vigilar') }, color: '#E7157B' },
 } as const
 export type Categoria = keyof typeof CATEGORIA
 export const CATEGORIA_DE: Record<TipoIcono, Categoria> = {
@@ -34,9 +35,26 @@ export const CATEGORIA_DE: Record<TipoIcono, Categoria> = {
 }
 export const colorDe = (t: TipoIcono) => CATEGORIA[CATEGORIA_DE[t]].color
 export const NOMBRE_ICONO: Record<TipoIcono, string> = {
-  usuarios: 'Celular y computador', tu: 'Tú, administración', direccion: 'Dirección web', pagina: 'Página web', entrada: 'Entrada del servidor', camino: 'Camino',
-  base: 'Base de datos', fotos: 'Fotos y archivos', pagos: 'Pagos', correos: 'Correos', ia: 'IA', sms: 'Avisos y SMS', cuentas: 'Cuentas y entrar',
-  cola: 'Cola de trabajos', cache: 'Memoria rápida', busqueda: 'Búsqueda', nube: 'Publicar en la nube', contenedor: 'Contenedor', funcion: 'Función', errores: 'Aviso de errores',
+  get usuarios() { return tr('pantalla-mapas.icono.usuarios') },
+  get tu() { return tr('pantalla-mapas.icono.tu') },
+  get direccion() { return tr('pantalla-mapas.icono.direccion') },
+  get pagina() { return tr('pantalla-mapas.icono.pagina') },
+  get entrada() { return tr('pantalla-mapas.icono.entrada') },
+  get camino() { return tr('pantalla-mapas.icono.camino') },
+  get base() { return tr('pantalla-mapas.icono.base') },
+  get fotos() { return tr('pantalla-mapas.icono.fotos') },
+  get pagos() { return tr('pantalla-mapas.icono.pagos') },
+  get correos() { return tr('pantalla-mapas.icono.correos') },
+  get ia() { return tr('pantalla-mapas.icono.ia') },
+  get sms() { return tr('pantalla-mapas.icono.sms') },
+  get cuentas() { return tr('pantalla-mapas.icono.cuentas') },
+  get cola() { return tr('pantalla-mapas.icono.cola') },
+  get cache() { return tr('pantalla-mapas.icono.cache') },
+  get busqueda() { return tr('pantalla-mapas.icono.busqueda') },
+  get nube() { return tr('pantalla-mapas.icono.nube') },
+  get contenedor() { return tr('pantalla-mapas.icono.contenedor') },
+  get funcion() { return tr('pantalla-mapas.icono.funcion') },
+  get errores() { return tr('pantalla-mapas.icono.errores') },
 }
 
 const W = '#fff'
@@ -287,12 +305,13 @@ export const CSS_PIEZA = `
 
 /** Lámina para revisar el juego completo en foto, al lado de íconos oficiales de AWS si los hay. */
 export function LaminaIconos({ oficiales = [] }: { oficiales?: { nombre: string; icono: string }[] }) {
+  const tr = useT()
   const tipos = Object.keys(DIBUJO) as TipoIcono[]
   return (
-    <section aria-label="Juego de íconos del mapa" className="rounded-2xl border border-[#2a2f36] bg-[#1b1e23] p-6 text-[#e9edf1]">
+    <section aria-label={tr('pantalla-mapas.lamina.aria')} className="rounded-2xl border border-[#2a2f36] bg-[#1b1e23] p-6 text-[#e9edf1]">
       <style>{CSS_PIEZA}</style>
-      <h2 className="text-lg font-semibold">Íconos del mapa</h2>
-      <p className="mt-1 text-sm text-[#9aa3ad]">Juego propio de Puzel con el lenguaje visual de AWS. {oficiales.length ? 'A la derecha, íconos oficiales de AWS para comparar.' : ''}</p>
+      <h2 className="text-lg font-semibold">{tr('pantalla-mapas.lamina.titulo')}</h2>
+      <p className="mt-1 text-sm text-[#9aa3ad]">{tr('pantalla-mapas.lamina.explica')} {oficiales.length ? tr('pantalla-mapas.lamina.comparar') : ''}</p>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-5">
         {tipos.map((t) => (
           <figure key={t} className="flex w-[104px] flex-col items-center gap-2 text-center">
@@ -303,14 +322,14 @@ export function LaminaIconos({ oficiales = [] }: { oficiales?: { nombre: string;
         {oficiales.map((o) => (
           <figure key={o.nombre} className="flex w-[104px] flex-col items-center gap-2 text-center">
             <span className="pz-pieza"><CaraPieza cara={{ tipo: 'nube', aws: o.icono }} /></span>
-            <figcaption className="text-[12px] leading-tight">{o.nombre}<br /><span className="text-[11px] text-[#9aa3ad]">oficial de AWS</span></figcaption>
+            <figcaption className="text-[12px] leading-tight">{o.nombre}<br /><span className="text-[11px] text-[#9aa3ad]">{tr('pantalla-mapas.lamina.oficial_aws')}</span></figcaption>
           </figure>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-6 text-sm">
-        <span className="flex items-center gap-2"><span className="pz-pieza"><CaraPieza cara={{ tipo: 'correos', estado: 'prueba' }} size={48} /></span> De prueba</span>
-        <span className="flex items-center gap-2"><span className="pz-pieza"><CaraPieza cara={{ tipo: 'ia', estado: 'falta' }} size={48} /></span> Falta conectar</span>
-        <span className="flex items-center gap-2"><button type="button" aria-pressed="true" className="pz-pieza"><CaraPieza cara={{ tipo: 'base' }} size={48} /></button> Elegida</span>
+        <span className="flex items-center gap-2"><span className="pz-pieza"><CaraPieza cara={{ tipo: 'correos', estado: 'prueba' }} size={48} /></span> {tr('pantalla-mapas.estado.prueba')}</span>
+        <span className="flex items-center gap-2"><span className="pz-pieza"><CaraPieza cara={{ tipo: 'ia', estado: 'falta' }} size={48} /></span> {tr('pantalla-mapas.estado.falta')}</span>
+        <span className="flex items-center gap-2"><button type="button" aria-pressed="true" className="pz-pieza"><CaraPieza cara={{ tipo: 'base' }} size={48} /></button> {tr('pantalla-mapas.lamina.elegida')}</span>
       </div>
     </section>
   )

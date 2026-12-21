@@ -84,6 +84,12 @@ export function safeUrl(v: unknown, kind: 'href' | 'src' = 'href'): string {
   return ''
 }
 
+/** Una lista de letras CSS («"Lora Variable", Georgia, serif»): solo nombres, comillas y comas; nada más pasa. */
+export function safeFont(v: unknown): string {
+  const s = str(v).trim().slice(0, 200)
+  return /^[\w\s"',-]+$/.test(s) ? s : ''
+}
+
 const BOOL: Option[] = [
   { label: 'Sí', value: true },
   { label: 'No', value: false },
@@ -683,13 +689,16 @@ const FREE_PRIMITIVES: PrimitiveDef[] = [
       color: { type: 'color', label: 'Color' },
       align: { type: 'radio', label: 'Alineación', options: opts(TEXT_ALIGN, TEXT_ALIGN_LABELS) },
       width: { type: 'number', label: 'Ancho (px, 0 = automático)', min: 0, max: 4000 },
+      font: { type: 'text', label: 'Tipo de letra (vacío = el de la página)' },
     },
-    defaultProps: { text: 'Texto', tag: 'p', size: 16, weight: '400', color: '', align: 'left', width: 0 },
+    defaultProps: { text: 'Texto', tag: 'p', size: 16, weight: '400', color: '', align: 'left', width: 0, font: '' },
     spec: (p) => {
       const tag = ['h1', 'h2', 'h3', 'p'].includes(str(p.tag)) ? str(p.tag) : 'p'
       const style: Record<string, string> = { margin: '0', fontSize: px(p.size, 16), fontWeight: String(num(p.weight, 400, 100, 900)), lineHeight: num(p.size, 16) >= 28 ? '1.15' : '1.5', textAlign: ['left', 'center', 'right'].includes(str(p.align)) ? str(p.align) : 'left', whiteSpace: 'pre-wrap', ...sizeStyle(p) }
       const c = safeColor(p.color)
       if (c) style.color = c
+      const f = safeFont(p.font)
+      if (f) style.fontFamily = f
       return { tag, style, children: [str(p.text)] }
     },
   },
@@ -744,15 +753,16 @@ const FREE_PRIMITIVES: PrimitiveDef[] = [
       radius: { type: 'number', label: 'Bordes redondeados (px)', min: 0, max: 999 },
       width: { type: 'number', label: 'Ancho (px, 0 = automático)', min: 0, max: 4000 },
       height: { type: 'number', label: 'Alto (px)', min: 16, max: 400 },
+      font: { type: 'text', label: 'Tipo de letra (vacío = el de la página)' },
     },
-    defaultProps: { label: 'Comenzar', href: '', background: '#18181b', color: '#ffffff', size: 15, radius: 10, width: 0, height: 44 },
+    defaultProps: { label: 'Comenzar', href: '', background: '#18181b', color: '#ffffff', size: 15, radius: 10, width: 0, height: 44, font: '' },
     spec: (p) => {
       const href = safeUrl(p.href)
       return {
         tag: href ? 'a' : 'button',
         attrs: href ? { href } : { type: 'button' },
         className: 'inline-flex items-center justify-center font-semibold transition-opacity hover:opacity-90',
-        style: { backgroundColor: safeColor(p.background) || '#18181b', color: safeColor(p.color) || '#ffffff', fontSize: px(p.size, 15), borderRadius: px(p.radius, 10), height: px(p.height, 44), padding: `0 ${Math.round(num(p.height, 44) * 0.5)}px`, ...sizeStyle(p) },
+        style: { backgroundColor: safeColor(p.background) || '#18181b', color: safeColor(p.color) || '#ffffff', fontSize: px(p.size, 15), borderRadius: px(p.radius, 10), height: px(p.height, 44), padding: `0 ${Math.round(num(p.height, 44) * 0.5)}px`, ...sizeStyle(p), ...(safeFont(p.font) && { fontFamily: safeFont(p.font) }) },
         children: [str(p.label)],
       }
     },

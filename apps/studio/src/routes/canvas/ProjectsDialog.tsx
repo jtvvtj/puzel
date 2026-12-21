@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Check, Copy, FolderOpen, Pencil, Plus, Trash2, X } from '@/components/icons'
 import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { deleteProject, duplicateProject, listProjects, MAX_NAME, updateProject, type ProjectSummary } from './projects'
 
 const fmt = new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium', timeStyle: 'short' })
@@ -26,6 +27,7 @@ export function ProjectsDialog({
   /** guarda lo pendiente antes de listar (para que "actualizado" y el conteo sean reales) */
   beforeList?: () => Promise<void>
 }) {
+  const t = useT()
   const [list, setList] = useState<ProjectSummary[] | null>(null)
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null)
 
@@ -34,7 +36,7 @@ export function ProjectsDialog({
       await beforeList?.()
       setList(await listProjects())
     } catch (e) {
-      toast(`No se pudieron leer los proyectos: ${(e as Error).message}`)
+      toast(t('pantalla-lienzo.proyectos.leer_error', { error: (e as Error).message }))
       setList([])
     }
   }
@@ -57,9 +59,9 @@ export function ProjectsDialog({
   }
 
   const remove = async (p: ProjectSummary) => {
-    if (!window.confirm(`¿Borrar "${p.name}"? No se puede deshacer.`)) return
+    if (!window.confirm(t('pantalla-lienzo.proyectos.borrar_confirmar', { nombre: p.name }))) return
     await deleteProject(p.id)
-    toast(`"${p.name}" borrado`)
+    toast(t('pantalla-lienzo.proyectos.borrado', { nombre: p.name }))
     if (p.id === currentId) {
       const rest = (await listProjects()).filter((x) => x.id !== p.id)
       if (rest[0]) onOpen(rest[0].id)
@@ -72,7 +74,7 @@ export function ProjectsDialog({
 
   const duplicate = async (p: ProjectSummary) => {
     const copy = await duplicateProject(p.id)
-    if (copy) toast(`Creado "${copy.name}"`)
+    if (copy) toast(t('pantalla-lienzo.proyectos.creado', { nombre: copy.name }))
     void refresh()
   }
 
@@ -80,8 +82,8 @@ export function ProjectsDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title="Proyectos"
-      description="Se guardan en este navegador (IndexedDB). Exporta a JSON para respaldarlos o llevarlos a otro equipo."
+      title={t('pantalla-lienzo.comun.proyectos')}
+      description={t('pantalla-lienzo.proyectos.descripcion')}
       className="max-w-2xl"
       footer={
         <Button
@@ -91,15 +93,15 @@ export function ProjectsDialog({
             onClose()
           }}
         >
-          <Plus /> Proyecto en blanco
+          <Plus /> {t('pantalla-lienzo.proyectos.en_blanco')}
         </Button>
       }
     >
       <div className="px-5 pb-4">
         {list === null ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">Cargando…</p>
+          <p className="py-6 text-center text-sm text-muted-foreground">{t('pantalla-lienzo.comun.cargando')}</p>
         ) : list.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted-foreground">No hay proyectos guardados.</p>
+          <p className="py-6 text-center text-sm text-muted-foreground">{t('pantalla-lienzo.proyectos.vacio')}</p>
         ) : (
           <ul className="divide-y rounded-xl border">
             {list.map((p) => {
@@ -122,13 +124,13 @@ export function ProjectsDialog({
                           maxLength={MAX_NAME}
                           onChange={(e) => setEditing({ id: p.id, name: e.target.value })}
                           onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), setEditing(null))}
-                          aria-label="Nuevo nombre"
+                          aria-label={t('pantalla-lienzo.proyectos.nuevo_nombre')}
                           className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm"
                         />
-                        <Button type="submit" size="icon-sm" variant="ghost" aria-label="Guardar nombre">
+                        <Button type="submit" size="icon-sm" variant="ghost" aria-label={t('pantalla-lienzo.proyectos.guardar_nombre')}>
                           <Check />
                         </Button>
-                        <Button type="button" size="icon-sm" variant="ghost" aria-label="Cancelar" onClick={() => setEditing(null)}>
+                        <Button type="button" size="icon-sm" variant="ghost" aria-label={t('pantalla-lienzo.comun.cancelar')} onClick={() => setEditing(null)}>
                           <X />
                         </Button>
                       </form>
@@ -136,10 +138,10 @@ export function ProjectsDialog({
                       <>
                         <p className="truncate text-sm font-medium">
                           {p.name}
-                          {isCurrent && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">abierto</span>}
+                          {isCurrent && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">{t('pantalla-lienzo.proyectos.abierto')}</span>}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {p.blocks} bloque{p.blocks === 1 ? '' : 's'} · actualizado {fmt.format(p.updatedAt)}
+                          {t('pantalla-lienzo.proyectos.bloques_actualizado', { n: p.blocks, fecha: fmt.format(p.updatedAt) })}
                         </p>
                       </>
                     )}
@@ -155,16 +157,16 @@ export function ProjectsDialog({
                             onClose()
                           }}
                         >
-                          <FolderOpen /> Abrir
+                          <FolderOpen /> {t('pantalla-lienzo.comun.abrir')}
                         </Button>
                       )}
-                      <Button size="icon-sm" variant="ghost" title="Renombrar" aria-label={`Renombrar ${p.name}`} onClick={() => setEditing({ id: p.id, name: p.name })}>
+                      <Button size="icon-sm" variant="ghost" title={t('pantalla-lienzo.comun.renombrar')} aria-label={t('pantalla-lienzo.proyectos.renombrar_aria', { nombre: p.name })} onClick={() => setEditing({ id: p.id, name: p.name })}>
                         <Pencil />
                       </Button>
-                      <Button size="icon-sm" variant="ghost" title="Duplicar" aria-label={`Duplicar ${p.name}`} onClick={() => void duplicate(p)}>
+                      <Button size="icon-sm" variant="ghost" title={t('pantalla-lienzo.comun.duplicar')} aria-label={t('pantalla-lienzo.proyectos.duplicar_aria', { nombre: p.name })} onClick={() => void duplicate(p)}>
                         <Copy />
                       </Button>
-                      <Button size="icon-sm" variant="ghost" title="Borrar" aria-label={`Borrar ${p.name}`} onClick={() => void remove(p)}>
+                      <Button size="icon-sm" variant="ghost" title={t('pantalla-lienzo.comun.borrar')} aria-label={t('pantalla-lienzo.proyectos.borrar_aria', { nombre: p.name })} onClick={() => void remove(p)}>
                         <Trash2 />
                       </Button>
                     </div>

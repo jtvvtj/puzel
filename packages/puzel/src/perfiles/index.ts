@@ -14,6 +14,7 @@
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync, writeFileSync as fsWrite, closeSync, openSync, readSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { sinEnlaces } from '../comprobar/codigo'
+import { t } from '../idioma'
 import { arranqueDe, deducirArranque, guardarArranque, leerArranque, validarArranque } from './arranque'
 import { detectar, leer, listar } from './detectar'
 import { borrarTrabajo, carpetaDeTrabajo, encerrado, herramienta, puedeUsarEncierro, raizPerfiles, SIN_ENCIERRO, SinHerramienta, type OpcEncierro, type Salida } from './herramientas'
@@ -133,7 +134,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
     const enc = (d: string, cmd: string[], x: OpcEncierro = {}) => encerrado(d, cmd, x)
     // ---- git (encerrado y sin red: la configuración del repo podría pedir correr programas)
     if (encierro && git) {
-      const t = Date.now()
+      const tiempo = Date.now()
       const gitEnv = { GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' }
       const [ls, log, tag] = await Promise.all([
         enc(dir, ['git', '-c', 'core.fsmonitor=false', 'ls-files', '-z'], { env: gitEnv, timeout: MIN, tope: 32 * 1024 * 1024 }),
@@ -143,14 +144,14 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
       m.enGit = ls.codigo === 0 ? ls.salida.split('\0').filter(Boolean) : null
       m.ultimoCambio = log.codigo === 0 && /^\d+$/.test(log.salida.trim()) ? Number(log.salida.trim()) : null
       m.etiqueta = tag.codigo === 0 ? tag.salida.trim().split('\n')[0]!.slice(0, 60) : null
-      if (m.ultimoCambio == null) m.porQue.ultimoCambio = 'El historial de git no tiene versiones guardadas.'
-      marca('git', t)
+      if (m.ultimoCambio == null) m.porQue.ultimoCambio = t('perfiles-universales.index.porque.ultimo_cambio.git_sin_versiones')
+      marca('git', tiempo)
     } else if (!git) {
       m.enGit = null
       m.ultimoCambio = null
-      m.porQue.ultimoCambio = 'No tiene historial de git para saber cuándo cambió.'
+      m.porQue.ultimoCambio = t('perfiles-universales.porque.ultimo_cambio')
       m.historial = null
-      m.porQue.historial = 'No tiene historial de git que revisar.'
+      m.porQue.historial = t('perfiles-universales.index.porque.historial.sin_git')
     }
 
     const copia = join(trabajo, 'app')
@@ -158,7 +159,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
 
     // ---- herramientas: claves (gitleaks) y paquetes (OSV-Scanner)
     if (encierro && !saltar.has('herramientas')) {
-      const t = Date.now()
+      const tiempo = Date.now()
       mkdirSync(join(raiz, 'vacio'), { recursive: true })
       const cfgGitleaks = join(raiz, 'gitleaks.toml')
       if (!existsSync(cfgGitleaks)) writeFileSync(cfgGitleaks, '# Reglas de siempre de gitleaks; no se usa la configuración de la app\n[extend]\nuseDefault = true\n')
@@ -175,32 +176,32 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
           if (d.codigo !== 0) throw new Error(d.error)
           m.claves = leerGitleaks(d.salida)
         } catch {
-          sinPoder(['claves'], d.vencido ? 'Buscar claves tardó demasiado.' : 'No pude leer lo que encontró la búsqueda de claves.')
+          sinPoder(['claves'], d.vencido ? t('perfiles-universales.index.porque.claves.tiempo') : t('perfiles-universales.index.porque.claves.lectura'))
         }
         if (h) {
           try {
             if (h.codigo !== 0) throw new Error(h.error)
             m.historial = leerGitleaks(h.salida)
           } catch {
-            sinPoder(['historial'], h.vencido ? 'Revisar el historial tardó demasiado.' : 'No pude leer lo que encontró la búsqueda en el historial.')
+            sinPoder(['historial'], h.vencido ? t('perfiles-universales.index.porque.historial.tiempo') : t('perfiles-universales.index.porque.historial.lectura'))
           }
         }
       } else sinPoder(['claves', 'historial'], gl.message)
       if (typeof osv === 'string') {
         const x = await enc(copia, [osv, 'scan', 'source', '-r', '--format', 'json', '--licenses', '--config', cfgOsv, '.'], { red: true, timeout: 5 * MIN, tope: 64 * 1024 * 1024 })
         if (x.codigo === 128) {
-          if (perfil.manifiestos.length) sinPoder(['paquetes'], 'No encontré la lista exacta de versiones de los paquetes, así que no puedo saber si tienen fallas.')
+          if (perfil.manifiestos.length) sinPoder(['paquetes'], t('perfiles-universales.index.porque.paquetes.sin_lista'))
           else m.paquetes = []
         } else {
           try {
             m.paquetes = leerOsv(x.salida)
           } catch {
-            sinPoder(['paquetes'], x.vencido ? 'Revisar los paquetes tardó demasiado.' : 'No pude revisar los paquetes (¿hay internet?).')
+            sinPoder(['paquetes'], x.vencido ? t('perfiles-universales.index.porque.paquetes.tiempo') : t('perfiles-universales.index.porque.paquetes.internet'))
           }
         }
       } else sinPoder(['paquetes'], osv.message)
-      marca('herramientas', t)
-    } else if (saltar.has('herramientas')) sinPoder(['claves', 'historial', 'paquetes'], 'No lo revisé esta vez.')
+      marca('herramientas', tiempo)
+    } else if (saltar.has('herramientas')) sinPoder(['claves', 'historial', 'paquetes'], t('perfiles-universales.index.porque.no_revisado'))
 
     // ---- ficha de arranque: instalar, compilar y sus pruebas, en la copia encerrada
     const prestada = ficha.lenguaje === 'javascript' || ficha.lenguaje === 'typescript' ? 'node' : 'herramientas'
@@ -212,7 +213,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
         try {
           await herramienta(h)
         } catch (e) {
-          avisos.push(e instanceof SinHerramienta ? e.message : `No pude preparar ${h}.`)
+          avisos.push(e instanceof SinHerramienta ? e.message : t('perfiles-universales.index.aviso.preparar', { herramienta: h }))
         }
       }
       const correrPasos = async (ps: Paso[], tope: number): Promise<PasoCorrido[]> => {
@@ -224,23 +225,23 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
         }
         return fuera
       }
-      let t = Date.now()
+      let tiempo = Date.now()
       m.instalar = await correrPasos(ficha.instalar, 10 * MIN)
-      marca('instalar', t)
+      marca('instalar', tiempo)
       const instalo = m.instalar.every((p) => p.codigo === 0)
-      t = Date.now()
+      tiempo = Date.now()
       m.compilar = instalo ? await correrPasos(ficha.compilar, 10 * MIN) : null
-      if (!instalo) m.porQue.compilar = 'No se pudo instalar.'
-      marca('compilar', t)
+      if (!instalo) m.porQue.compilar = t('perfiles-universales.index.porque.compilar.sin_instalar')
+      marca('compilar', tiempo)
       const compilo = instalo && (m.compilar ?? []).every((p) => p.codigo === 0)
       compilado = compilo
-      t = Date.now()
+      tiempo = Date.now()
       m.probar = compilo ? await correrPasos(ficha.probar, 10 * MIN) : null
-      marca('probar', t)
+      marca('probar', tiempo)
 
       // ---- programa de terminal
       if (perfil.terminal && ficha.programa && compilo && !saltar.has('terminal')) {
-        t = Date.now()
+        tiempo = Date.now()
         const prog = ficha.programa
         const mu = muestras(copia)
         const base: OpcEncierro = { env, prestada }
@@ -254,41 +255,41 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
         terminal = r.reglas
         m.ayuda = paso([nombre, '--help'], r.corridas.ayuda)
         m.version = r.corridas.version.codigo === 0 ? (r.corridas.version.salida || r.corridas.version.error).trim().slice(0, 200) : null
-        marca('terminal', t)
+        marca('terminal', tiempo)
       } else if (perfil.terminal) {
-        m.porQue.ayuda = !ficha.programa ? 'No sé cómo se llama al programa. Escríbelo en la ficha de arranque.' : 'No compiló, así que no lo pude encender.'
+        m.porQue.ayuda = !ficha.programa ? t('perfiles-universales.porque.ayuda') : t('perfiles-universales.index.porque.ayuda.no_compilo')
       }
-    } else if (saltar.has('ficha')) sinPoder(['instalar', 'compilar', 'probar', 'ayuda'], 'No lo corrí esta vez.')
+    } else if (saltar.has('ficha')) sinPoder(['instalar', 'compilar', 'probar', 'ayuda'], t('perfiles-universales.index.porque.no_corrido'))
 
     // ---- agentes de IA: se corren en la copia ya instalada, con la IA y los servicios de mentira
     if (perfil.tipos.includes('agentes') && !saltar.has('agentes')) {
-      const t = Date.now()
+      const tiempo = Date.now()
       const prestada = ficha.lenguaje === 'javascript' || ficha.lenguaje === 'typescript' ? 'node' : 'herramientas'
       const puede = encierro && !!ficha.agente && compilado
-      const sinCorrer = !encierro ? SIN_ENCIERRO : !ficha.agente ? 'No sé cómo darle una tarea al agente. Escríbelo en «Cómo se instala y se prueba».' : saltar.has('ficha') ? 'No lo corrí esta vez.' : 'No se pudo instalar o compilar, así que no lo pude correr.'
+      const sinCorrer = !encierro ? SIN_ENCIERRO : !ficha.agente ? t('perfiles-universales.index.sincorrer.agente') : saltar.has('ficha') ? t('perfiles-universales.index.porque.no_corrido') : t('perfiles-universales.index.sincorrer.no_compilo')
       porTipo.agentes = await reglasAgentes({
         dir, lista, probar: m.probar ?? null, sinCorrer,
         correr: puede ? (g, x) => correrAgente(copia, ficha.agente!, g, { ...x, env: entornoDe(copia), prestada }) : undefined,
         buscar: encierro ? (p, l) => buscar(dir, p, l) : undefined,
-      }).catch((e: Error) => (avisos.push(e instanceof SinHerramienta ? e.message : `No pude terminar de revisar el agente: ${e.message}`), null)) ?? undefined
-      marca('agentes', t)
+      }).catch((e: Error) => (avisos.push(e instanceof SinHerramienta ? e.message : t('perfiles-universales.index.aviso.agente', { error: e.message })), null)) ?? undefined
+      marca('agentes', tiempo)
     }
 
     // ---- bibliotecas: se arman e instalan en un proyecto limpio, en la copia (encerrado)
     if (perfil.tipos.includes('bibliotecas') && !saltar.has('bibliotecas')) {
-      const t = Date.now()
+      const tiempo = Date.now()
       const { reglasBibliotecas } = await import('./bibliotecas')
       porTipo.bibliotecas = await reglasBibliotecas(copia, { sinInternet: o.sinInternet, ...(encierro ? {} : { correr: false as const }) })
-        .catch((e: Error) => (avisos.push(`No pude terminar de revisar la biblioteca: ${e.message}`), null)) ?? undefined
-      marca('bibliotecas', t)
+        .catch((e: Error) => (avisos.push(t('perfiles-universales.index.aviso.biblioteca', { error: e.message })), null)) ?? undefined
+      marca('bibliotecas', tiempo)
     }
 
     // ---- Scorecard (solo repos públicos de GitHub)
     if (!o.sinInternet) {
-      const t = Date.now()
+      const tiempo = Date.now()
       await scorecard(dir, m)
-      marca('scorecard', t)
-    } else m.porQue.scorecard = 'No lo consulté esta vez.'
+      marca('scorecard', tiempo)
+    } else m.porQue.scorecard = t('perfiles-universales.index.porque.scorecard.no_consultado')
   } finally {
     if (trabajo) borrarTrabajo(trabajo)
   }
@@ -314,7 +315,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
     },
     primeros: (rel) => primerosBytes(join(dir, rel)),
   })
-  const secciones = [seccion('universal', 'Reglas para todo software', universales)]
+  const secciones = [seccion('universal', t('perfiles-universales.index.seccion.universal'), universales)]
   if (terminal) secciones.push(seccion('terminal', TITULOS.terminal, terminal))
   else if (perfil.terminal) secciones.push(seccion('terminal', TITULOS.terminal, []))
   // una sección por tipo detectado (los que todavía no tienen reglas, sin sección)
@@ -322,9 +323,9 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
     let rs = porTipo[tipo] ?? (await reglasEstaticas(tipo, dir, lista))
     // sistema de empresa: además, con la app encendida (Docker, imagen oficial, sin internet adentro)
     if (tipo === 'empresa' && rs) {
-      const t = Date.now()
+      const tiempo = Date.now()
       rs = await empresaEnVivo(dir, lista, rs, { saltar: saltar.has('empresa'), sinInternet: o.sinInternet, avisos })
-      marca('empresa', t)
+      marca('empresa', tiempo)
     }
     if (rs) secciones.push(seccion(tipo, TITULOS[tipo], rs))
   }
@@ -336,10 +337,10 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
 async function empresaEnVivo(dir: string, lista: string[], estaticas: ReglaPerfil[], o: { saltar: boolean; sinInternet?: boolean; avisos: string[] }): Promise<ReglaPerfil[]> {
   const vivo = await import('./empresa')
   const visto = vivo.sistemaDe(dir, lista)
-  const motivo = o.saltar ? 'No encendí la app esta vez.' : o.sinInternet ? 'No encendí la app esta vez (sin internet no puedo bajar su imagen).' : !visto ? 'Todavía no sé encender esta app para probarla (sé Dolibarr, InvenTree, Odoo, Twenty y ERPNext).' : ''
+  const motivo = o.saltar ? t('perfiles-universales.index.motivo.no_encendida') : o.sinInternet ? t('perfiles-universales.index.motivo.no_encendida_sin_internet') : !visto ? t('perfiles-universales.index.motivo.no_se_encender') : ''
   // sin encenderla: solo se suman, «sin medir», las que no tienen parte leyendo el código
   if (motivo) return vivo.juntar(estaticas, vivo.sinMedirVivo(motivo).filter((x) => !estaticas.some((e) => e.id === x.id)))
-  const r = await vivo.empresaEnVivo(dir, lista, { visto }).catch((e: Error) => ({ reglas: vivo.sinMedirVivo(`No pude encender la app: ${e.message}`), avisos: [], sistema: null }))
+  const r = await vivo.empresaEnVivo(dir, lista, { visto }).catch((e: Error) => ({ reglas: vivo.sinMedirVivo(t('perfiles-universales.index.motivo.no_pude_encender', { error: e.message })), avisos: [], sistema: null }))
   o.avisos.push(...r.avisos)
   return vivo.juntar(estaticas, r.reglas)
 }
@@ -380,17 +381,17 @@ export function repoDeGitHub(dir: string): string | null {
 }
 async function scorecard(dir: string, m: Medidas) {
   const repo = repoDeGitHub(dir)
-  if (!repo) return void (m.porQue.scorecard = 'No está en GitHub (o no tiene historial de git).')
+  if (!repo) return void (m.porQue.scorecard = t('perfiles-universales.index.scorecard.no_github'))
   // primero se pregunta a GitHub si es público: el nombre de un repo privado no sale a otro servicio
   const gh = await fetch(`https://api.github.com/repos/${repo}`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'puzel' }, signal: AbortSignal.timeout(10_000) }).catch(() => null)
-  if (!gh?.ok) return void (m.porQue.scorecard = gh?.status === 404 ? 'El repositorio es privado o no existe en GitHub: no lo consulto afuera.' : gh?.status === 403 || gh?.status === 429 ? 'GitHub no respondió porque se hicieron muchas consultas seguidas. Intenta en una hora.' : 'No pude consultar GitHub (¿hay internet?).')
+  if (!gh?.ok) return void (m.porQue.scorecard = gh?.status === 404 ? t('perfiles-universales.index.scorecard.privado_no_existe') : gh?.status === 403 || gh?.status === 429 ? t('perfiles-universales.index.scorecard.muchas_consultas') : t('perfiles-universales.index.scorecard.no_consulte'))
   const info = (await gh.json().catch(() => ({}))) as { private?: boolean; archived?: boolean }
-  if (info.private) return void (m.porQue.scorecard = 'El repositorio es privado: no lo consulto afuera.')
+  if (info.private) return void (m.porQue.scorecard = t('perfiles-universales.index.scorecard.privado'))
   if (info.archived) m.archivado = true
   const sc = await fetch(`https://api.securityscorecards.dev/projects/github.com/${repo}`, { signal: AbortSignal.timeout(10_000) }).catch(() => null)
-  if (!sc?.ok) return void (m.porQue.scorecard = 'OpenSSF todavía no revisó este repositorio.')
+  if (!sc?.ok) return void (m.porQue.scorecard = t('perfiles-universales.index.scorecard.openssf_sin_revisar'))
   const j = (await sc.json().catch(() => null)) as { score?: number; checks?: { name?: string; score?: number }[] } | null
-  if (typeof j?.score !== 'number') return void (m.porQue.scorecard = 'OpenSSF no tiene puntaje para este repositorio.')
+  if (typeof j?.score !== 'number') return void (m.porQue.scorecard = t('perfiles-universales.index.scorecard.openssf_sin_puntaje'))
   m.scorecard = { puntaje: Math.round(j.score * 10) / 10, ceros: (j.checks ?? []).filter((c) => c.score === 0).map((c) => String(c.name)) }
 }
 
@@ -415,7 +416,7 @@ export async function pedirPerfil(raiz: string, id: string, dir: string, x: Reco
     guardarArranque(raiz, id, { ...validarArranque(x.arranque, base), confirmada: x.arranque !== null })
     return leerPerfil(raiz, id, dir)
   }
-  if (ocupados.has(id)) throw new Error('Ya estoy revisando esta app. Espera a que termine.')
+  if (ocupados.has(id)) throw new Error(t('perfiles-universales.index.error.ocupado'))
   ocupados.add(id)
   try {
     const resultado = await revisarPerfil(dir, { ficha: arranqueDe(raiz, id, dir) })

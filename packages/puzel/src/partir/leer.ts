@@ -9,6 +9,7 @@ import { builtinModules } from 'node:module'
 import { dirname, join, posix, relative, sep } from 'node:path'
 import type { Node, SourceFile } from 'typescript'
 import { parse, ts } from '../ast'
+import { t as tr } from '../idioma'
 import { stripJsonComments } from '../scan'
 
 export class NoPuedo extends Error {}
@@ -96,7 +97,7 @@ const esDeServidor = (s: string) => NODO.has(s) || DE_SERVIDOR.test(s) || DE_SER
 
 const existe = (p: string) => existsSync(p) && statSync(p).isFile()
 export function archivos(dir: string, rel = '', out: string[] = []): string[] {
-  if (out.length > 20_000) throw new NoPuedo('Esta app es demasiado grande para usarla como base.')
+  if (out.length > 20_000) throw new NoPuedo(tr('partir-limpio.leer.error.demasiado_grande'))
   for (const e of readdirSync(join(dir, rel), { withFileTypes: true })) {
     if (e.isSymbolicLink() || /^(node_modules|\.git|\.next|dist|build|out|coverage|vendor|\.turbo|\.vercel)$/.test(e.name)) continue
     const r = rel ? `${rel}/${e.name}` : e.name
@@ -576,12 +577,12 @@ function leerVelite(archivo: string, codigo: string): { salida: string; raiz: st
 }
 export function leerApp(raiz: string): Lectura {
   const pj = join(raiz, 'package.json')
-  if (!existe(pj)) throw new NoPuedo('Todavía no puedo usar esta como base: no es una app web hecha con React.')
+  if (!existe(pj)) throw new NoPuedo(tr('partir-limpio.leer.error.no_web'))
   const pkg = JSON.parse(readFileSync(pj, 'utf8')) as Lectura['pkg']
   const deps = { ...pkg.devDependencies, ...pkg.dependencies }
-  if (!deps.react) throw new NoPuedo('Todavía no puedo usar esta como base: no está hecha con React.')
-  if (deps['react-native'] || deps.expo) throw new NoPuedo('Todavía no puedo usar una app de celular como base.')
-  if (deps.vue || deps.svelte || deps['solid-js'] || deps.preact || deps['@angular/core']) throw new NoPuedo('Todavía no puedo usar esta como base: no está hecha con React.')
+  if (!deps.react) throw new NoPuedo(tr('partir-limpio.leer.error.no_react'))
+  if (deps['react-native'] || deps.expo) throw new NoPuedo(tr('partir-limpio.leer.error.celular'))
+  if (deps.vue || deps.svelte || deps['solid-js'] || deps.preact || deps['@angular/core']) throw new NoPuedo(tr('partir-limpio.leer.error.no_react'))
   const todos = archivos(raiz)
   const alias = aliasDe(raiz)
   // los alias que una app de Vite declara solo en su vite.config («'@': path.resolve(__dirname, './src')»)
@@ -602,7 +603,7 @@ export function leerApp(raiz: string): Lectura {
   const tc = config && deps.velite ? readFileSync(join(raiz, config), 'utf8') : ''
   // se copia y corre (encerrada) cada vez que se arma la app: por eso solo se acepta si es nada más que una configuración
   const v = tc ? leerVelite(config!, tc) : null
-  if (tc && !v) throw new NoPuedo('Todavía no puedo usar esta como base: guarda sus textos de una forma que no conozco.')
+  if (tc && !v) throw new NoPuedo(tr('partir-limpio.leer.error.textos_desconocidos'))
   const contenido = v ? { config: config!, ...v } : undefined
   const esquema = todos.filter((f) => /(^|\/)prisma\/.*\.prisma$|^schema\.prisma$/.test(f))
   const prisma = esquema.length ? esquema.map((f) => readFileSync(join(raiz, f), 'utf8')).join('\n') : undefined
@@ -617,16 +618,16 @@ export function leerApp(raiz: string): Lectura {
     const n = paginasPages(pagesDir, todos)
     l = { tipo: 'next-pages', raiz, fuente, pkg, alias, ...n, ...(contenido ? { contenido } : {}), ...(prisma ? { prisma } : {}) }
     partida.push(...n.paginas.map((p) => p.archivo), ...[n.marcoRaiz, n.noExiste].filter((x): x is string => !!x))
-  } else if (deps.next) throw new NoPuedo('Todavía no puedo usar esta como base: no encontré sus páginas.')
+  } else if (deps.next) throw new NoPuedo(tr('partir-limpio.leer.error.sin_paginas'))
   else if (deps.vite) {
     const html = existe(join(raiz, 'index.html')) ? readFileSync(join(raiz, 'index.html'), 'utf8') : ''
     // el primero que está en la app (antes puede venir uno de otro sitio, https://…)
     const entrada = [...html.matchAll(/<script[^>]+src=["'](?:\.?\/)?([^"':]+\.[tj]sx?)["']/g)].map((x) => x[1]!).find((x) => !x.includes('..') && existe(join(raiz, x)))
-    if (!entrada || !existe(join(raiz, entrada))) throw new NoPuedo('Todavía no puedo usar esta como base: no encontré dónde parte.')
+    if (!entrada || !existe(join(raiz, entrada))) throw new NoPuedo(tr('partir-limpio.leer.error.sin_partida'))
     l = { tipo: 'vite', raiz, fuente, pkg, alias, entrada, paginas: [], ranuras: [] }
     partida.push(entrada)
-  } else throw new NoPuedo('Todavía no puedo usar esta como base: solo conozco las hechas con Next.js o Vite.')
-  if (!partida.length) throw new NoPuedo('No encontré páginas en esta app.')
+  } else throw new NoPuedo(tr('partir-limpio.leer.error.solo_conozco'))
+  if (!partida.length) throw new NoPuedo(tr('partir-limpio.leer.error.sin_paginas_encontradas'))
   // next-intl: los textos de cada idioma los arma su configuración (i18n/request), que Next carga solo; aquí viene con la app
   if (deps['next-intl']) {
     const cfg = todos.find((f) => /^(src\/)?i18n(\/request)?\.[tj]sx?$/.test(f) && /getRequestConfig/.test(readFileSync(join(raiz, f), 'utf8')))

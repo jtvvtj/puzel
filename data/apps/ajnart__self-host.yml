@@ -13,6 +13,7 @@ platforms:
 categories:
   - media
   - files
+  - terminal
 stack:
   - go
   - typescript

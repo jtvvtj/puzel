@@ -11,10 +11,12 @@ platforms:
   - server
 categories:
   - files
+  - programas-base
 stack: []
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 41590
   forks: 4986

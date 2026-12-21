@@ -7,16 +7,20 @@ homepage: https://www.meilisearch.com
 description: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 kind: app
 platforms:
+  - cli
   - web
   - server
 categories:
   - por-revisar
+  - programas-base
+  - terminal
 stack:
   - rust
   - docker
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 59858
   forks: 2791

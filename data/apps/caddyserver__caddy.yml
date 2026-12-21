@@ -7,14 +7,18 @@ homepage: https://caddyserver.com
 description: Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
 kind: app
 platforms:
+  - cli
   - web
   - server
-categories: []
+categories:
+  - programas-base
+  - terminal
 stack:
   - go
 license: Apache-2.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 79027
   forks: 5258

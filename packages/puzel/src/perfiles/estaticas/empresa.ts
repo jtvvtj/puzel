@@ -5,25 +5,26 @@
  * Lo que necesita la app encendida (con datos y usuarios) queda para la etapa pesada.
  */
 import YAML from 'yaml'
+import { t } from '../../idioma'
 import type { ReglaPerfil } from '../tipos'
 import { buscar, constructor, fuentes, hay, leer, listar, lugar, type Fuente, type Visto } from './codigo'
 
 const ASVS = 'https://github.com/OWASP/ASVS/tree/master/5.0/en'
 export const META_WEB = {
-  'WEB-05': { regla: 'Tiene una ruta de salud', porque: 'Sin ella no se sabe si está viva; los reinicios automáticos dependen de eso.', enlace: 'https://github.com/twentyhq/twenty/blob/main/packages/twenty-docker/docker-compose.yml' },
-  'WEB-07': { regla: 'Las rutas delicadas piden sesión y permiso', porque: 'Un vendedor que puede borrar facturas o ver sueldos es fraude esperando ocurrir.', enlace: ASVS },
-  'WEB-18': { regla: 'Las horas se guardan con zona horaria', porque: '«14:00» sin zona no sirve para reconstruir qué pasó en una empresa con sucursales.', enlace: ASVS },
-  'WEB-20': { regla: 'Un documento emitido no se borra', porque: 'La ley pide cancelar o revertir las facturas, nunca borrarlas.', enlace: 'https://github.com/frappe/frappe/blob/develop/frappe/model/delete_doc.py' },
-  'WEB-21': { regla: 'Los números de factura no se repiten ni saltan', porque: 'Números repetidos o saltos son motivo de multa y de sospecha de facturas ocultas.', enlace: 'https://www.legislation.gov.uk/eudr/2006/112/article/226' },
-  'WEB-25': { regla: 'El dinero no se guarda con coma flotante', porque: 'Con FLOAT, 0,1 + 0,2 no da 0,3 y los centavos descuadran el libro.', enlace: 'https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html#odoo.fields.Monetary' },
-  'WEB-39': { regla: 'Las exportaciones a planilla no ejecutan fórmulas', porque: 'Un nombre como «=HYPERLINK(…)» se vuelve una fórmula al abrir el archivo en Excel.', enlace: 'https://owasp.org/www-community/attacks/CSV_Injection' },
-  'WEB-42': { regla: 'Hay un comando documentado para respaldar', porque: 'Sin respaldo probado, un disco que falla se lleva la empresa.', enlace: 'https://docs.inventree.org/en/stable/start/backup/' },
-  'WEB-46': { regla: 'La traducción al español está completa', porque: 'Pantallas a medio traducir confunden y parecen descuidadas.', enlace: 'https://github.com/inventree/InvenTree/blob/master/.github/workflows/check_translations.yaml' },
-  'WEB-49': { regla: 'La API está descrita (OpenAPI)', porque: 'Sin descripción, cada integración adivina y se rompe.', enlace: 'https://spec.openapis.org/oas/latest.html' },
-  'WEB-56': { regla: 'Las cookies de sesión son seguras', porque: 'Una cookie sin HttpOnly ni Secure se roba fácil y con ella la cuenta.', enlace: ASVS },
-  'WEB-57': { regla: 'Las acciones que cambian datos tienen protección CSRF', porque: 'Sin ella, otra página puede hacer cambios en tu nombre.', enlace: 'https://owasp.org/www-community/attacks/csrf' },
-  'WEB-58': { regla: 'Las contraseñas se guardan con bcrypt, argon2 o similar', porque: 'Con MD5 o SHA1, una base robada entrega todas las contraseñas en horas.', enlace: 'https://www.bestpractices.dev/es/criteria/0#0.crypto_password_storage' },
-  'WEB-59': { regla: 'Las consultas SQL no se arman pegando texto del usuario', porque: 'Es la forma más común de que alguien lea o borre toda la base.', enlace: 'https://owasp.org/www-community/attacks/SQL_Injection' },
+  'WEB-05': { get regla() { return t('perfiles-empresa.meta.web05.regla') }, get porque() { return t('perfiles-empresa.meta.web05.porque') }, enlace: 'https://github.com/twentyhq/twenty/blob/main/packages/twenty-docker/docker-compose.yml' },
+  'WEB-07': { get regla() { return t('perfiles-empresa.meta.web07.regla') }, get porque() { return t('perfiles-empresa.meta.web07.porque') }, enlace: ASVS },
+  'WEB-18': { get regla() { return t('perfiles-empresa.meta.web18.regla') }, get porque() { return t('perfiles-empresa.meta.web18.porque') }, enlace: ASVS },
+  'WEB-20': { get regla() { return t('perfiles-empresa.meta.web20.regla') }, get porque() { return t('perfiles-empresa.meta.web20.porque') }, enlace: 'https://github.com/frappe/frappe/blob/develop/frappe/model/delete_doc.py' },
+  'WEB-21': { get regla() { return t('perfiles-empresa.meta.web21.regla') }, get porque() { return t('perfiles-empresa.meta.web21.porque') }, enlace: 'https://www.legislation.gov.uk/eudr/2006/112/article/226' },
+  'WEB-25': { get regla() { return t('perfiles-empresa.meta.web25.regla') }, get porque() { return t('perfiles-empresa.meta.web25.porque') }, enlace: 'https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html#odoo.fields.Monetary' },
+  'WEB-39': { get regla() { return t('perfiles-empresa.meta.web39.regla') }, get porque() { return t('perfiles-empresa.meta.web39.porque') }, enlace: 'https://owasp.org/www-community/attacks/CSV_Injection' },
+  'WEB-42': { get regla() { return t('perfiles-empresa.meta.web42.regla') }, get porque() { return t('perfiles-empresa.meta.web42.porque') }, enlace: 'https://docs.inventree.org/en/stable/start/backup/' },
+  'WEB-46': { get regla() { return t('perfiles-empresa.meta.web46.regla') }, get porque() { return t('perfiles-empresa.meta.web46.porque') }, enlace: 'https://github.com/inventree/InvenTree/blob/master/.github/workflows/check_translations.yaml' },
+  'WEB-49': { get regla() { return t('perfiles-empresa.meta.web49.regla') }, get porque() { return t('perfiles-empresa.meta.web49.porque') }, enlace: 'https://spec.openapis.org/oas/latest.html' },
+  'WEB-56': { get regla() { return t('perfiles-empresa.meta.web56.regla') }, get porque() { return t('perfiles-empresa.meta.web56.porque') }, enlace: ASVS },
+  'WEB-57': { get regla() { return t('perfiles-empresa.meta.web57.regla') }, get porque() { return t('perfiles-empresa.meta.web57.porque') }, enlace: 'https://owasp.org/www-community/attacks/csrf' },
+  'WEB-58': { get regla() { return t('perfiles-empresa.meta.web58.regla') }, get porque() { return t('perfiles-empresa.meta.web58.porque') }, enlace: 'https://www.bestpractices.dev/es/criteria/0#0.crypto_password_storage' },
+  'WEB-59': { get regla() { return t('perfiles-empresa.meta.web59.regla') }, get porque() { return t('perfiles-empresa.meta.web59.porque') }, enlace: 'https://owasp.org/www-community/attacks/SQL_Injection' },
 }
 const r = constructor(META_WEB)
 
@@ -45,11 +46,11 @@ function app(dir: string): App {
 
 function web05(a: App): ReglaPerfil {
   const compose = a.lista.filter((f) => /(^|\/)(docker-)?compose[\w.-]*\.ya?ml$/.test(f)).map((f) => leer(a.dir, f) ?? '').join('\n')
-  if (/^\s+healthcheck:/m.test(compose)) return r('WEB-05', 'cumple', 'El compose revisa la salud de la app (healthcheck).')
+  if (/^\s+healthcheck:/m.test(compose)) return r('WEB-05', 'cumple', t('perfiles-empresa.web05.compose'))
   const docker = a.lista.filter((f) => /(^|\/)Dockerfile[\w.-]*$/.test(f)).some((f) => /^\s*HEALTHCHECK\s+(?!NONE)/m.test(leer(a.dir, f) ?? ''))
-  if (docker) return r('WEB-05', 'cumple', 'El Dockerfile revisa la salud de la app (HEALTHCHECK).')
+  if (docker) return r('WEB-05', 'cumple', t('perfiles-empresa.web05.dockerfile'))
   const rutas = buscar(a.codigo.filter((c) => !/migrat/i.test(c.archivo)), /['"`]\/(?:api\/)?(?:v\d\/)?(?:health|healthz|healthcheck|ping|readyz?|livez|up)\/?['"`]|api\/method\/ping|['"]health_check['"]|health_check\.urls|HealthCheckController|Route::health|->health\s*\(/)
-  return rutas.length ? r('WEB-05', 'cumple', `Tiene ruta de salud (${lugar(rutas[0]!)}). Que responda sin datos internos se probará con la app encendida.`) : r('WEB-05', 'falta', 'No encontré una ruta de salud. Agrega /health que responda 200 sin pedir sesión ni mostrar datos.')
+  return rutas.length ? r('WEB-05', 'cumple', t('perfiles-empresa.web05.ruta', { donde: lugar(rutas[0]!) })) : r('WEB-05', 'falta', t('perfiles-empresa.web05.sin_ruta'))
 }
 
 const DELICADO = /(delete|destroy|borrar|eliminar|remove|admin|approve|aprobar|anular|void|refund|reembols|payroll|n[oó]mina|sueldo|salar|users?|usuarios?|roles?|permission|permiso|settings|ajustes|config|export|import|invoice|factura|payment|pago)/i
@@ -74,9 +75,9 @@ function web07(a: App): ReglaPerfil {
     }
     return false
   }
-  if (!rutas.length) return r('WEB-07', 'sin-medir', 'No encontré cómo se declaran las rutas (Express, Laravel, Flask/FastAPI, Nest o Django).')
+  if (!rutas.length) return r('WEB-07', 'sin-medir', t('perfiles-empresa.web07.sin_declaracion'))
   const delicadas = rutas.filter((v) => DELICADO.test(v.texto))
-  if (!delicadas.length) return r('WEB-07', 'sin-medir', 'No encontré rutas delicadas (borrar, administrar, aprobar, pagos, usuarios).')
+  if (!delicadas.length) return r('WEB-07', 'sin-medir', t('perfiles-empresa.web07.sin_delicadas'))
   const malas = delicadas.filter((v) => {
     const f = a.codigo.find((c) => c.archivo === v.archivo)!
     const ls = f.limpio.split('\n')
@@ -89,8 +90,8 @@ function web07(a: App): ReglaPerfil {
     return !GUARDIA.test(cerca) && !GUARDIA.test(grupo) && !archivo
   })
   const global = hay(a.codigo, /DEFAULT_PERMISSION_CLASSES[^\n]*IsAuthenticated|LoginRequiredMiddleware|app\.use\s*\(\s*(auth|requireAuth|authenticate|passport\.authenticate|clerkMiddleware)\w*/)
-  if (global) return r('WEB-07', 'cumple', 'Toda la app pide sesión antes de llegar a las rutas. Que cada rol vea solo lo suyo se probará con dos usuarios.')
-  return malas.length ? r('WEB-07', 'falta', `Hay ${malas.length} rutas delicadas sin control de sesión ni de rol a la vista. Agrega el control (middleware, decorador o guard) en cada una.`, malas.map(lugar)) : r('WEB-07', 'cumple', `Las ${delicadas.length} rutas delicadas piden sesión o permiso (revisado leyendo el código).`)
+  if (global) return r('WEB-07', 'cumple', t('perfiles-empresa.web07.global'))
+  return malas.length ? r('WEB-07', 'falta', t('perfiles-empresa.web07.falta', { n: malas.length }), malas.map(lugar)) : r('WEB-07', 'cumple', t('perfiles-empresa.web07.cumple', { n: delicadas.length }))
 }
 
 function web18(a: App): ReglaPerfil {
@@ -101,8 +102,8 @@ function web18(a: App): ReglaPerfil {
     ...buscar(a.codigo, /config\.active_record\.default_timezone\s*=\s*:local/),
   ]
   const medibles = ajustes.length || a.esquema.some((f) => /\.sql$/.test(f.archivo)) || hay(a.codigo, /active_record/)
-  if (!medibles) return r('WEB-18', 'sin-medir', 'Leyendo el código solo puedo revisar Django, Rails y SQL; lo demás se mirará con la app encendida.')
-  return malos.length ? r('WEB-18', 'falta', 'Guarda horas sin zona horaria. En Django: USE_TZ = True; en SQL: «timestamp with time zone».', malos.map(lugar)) : r('WEB-18', 'cumple', 'Las horas se guardan con zona horaria.')
+  if (!medibles) return r('WEB-18', 'sin-medir', t('perfiles-empresa.web18.sin_medir'))
+  return malos.length ? r('WEB-18', 'falta', t('perfiles-empresa.web18.falta'), malos.map(lugar)) : r('WEB-18', 'cumple', t('perfiles-empresa.web18.cumple'))
 }
 
 const DOC = /(invoice|factura|boleta|receipt|recibo|journal|asiento|ledger|credit_?note|nota_?credito|bill\b|voucher|comprobante)/i
@@ -116,19 +117,19 @@ function web20(a: App): ReglaPerfil {
     const cerca = f.limpio.split('\n').slice(Math.max(0, v.linea - 3), v.linea + 3).join('\n')
     return DOC.test(cerca) || DOC.test(v.archivo)
   })
-  if (!borra.length) return r('WEB-20', 'sin-medir', hay(a.codigo, DOC) ? 'No encontré dónde se borran facturas o asientos (que no se pueda se probará con la app encendida).' : 'No maneja facturas ni asientos.')
+  if (!borra.length) return r('WEB-20', 'sin-medir', hay(a.codigo, DOC) ? t('perfiles-empresa.web20.sin_borrado') : t('perfiles-empresa.web20.sin_documentos'))
   const malos = borra.filter((v) => {
     const f = a.codigo.find((c) => c.archivo === v.archivo)!
     return !ESTADO.test(f.limpio.split('\n').slice(Math.max(0, v.linea - 4), v.linea + 25).join('\n'))
   })
   const vistos = new Map(malos.map((v) => [`${v.archivo}:${Math.floor(v.linea / 20)}`, v]))
-  return malos.length ? r('WEB-20', 'falta', 'Se pueden borrar facturas o asientos sin revisar si ya fueron emitidos. Permite borrar solo borradores; lo emitido se cancela o se revierte con una nota de crédito.', [...vistos.values()].map(lugar)) : r('WEB-20', 'cumple', 'Antes de borrar un documento revisa su estado (solo borradores).')
+  return malos.length ? r('WEB-20', 'falta', t('perfiles-empresa.web20.falta'), [...vistos.values()].map(lugar)) : r('WEB-20', 'cumple', t('perfiles-empresa.web20.cumple'))
 }
 function web21(a: App): ReglaPerfil {
   const numera = buscar(a.codigo, /(?:number|numero|número|folio|correlativo|sequence|consecutivo|invoice_?no|nro)\w*\s*(?:=|:|=>)[^\n;]*(?:count\s*\(\s*\)|\.count\b|Count\s*\(|len\s*\(|max\s*\(|Max\s*\(|MAX\s*\(|\.length|\.last\s*\(|->last\s*\(|aggregate\s*\()[^\n;]*\+\s*1/i)
   const seguro = hay(a.codigo, /nextval\s*\(|select_for_update|lockForUpdate|FOR UPDATE|SERIAL|IDENTITY|AUTO_INCREMENT|autoincrement|ir\.sequence|naming_series|make_autoname|getNextSequence|\$inc\b|F\(\s*['"]\w+['"]\s*\)\s*\+\s*1|increment\s*\(|transaction\s*\([^)]*SERIALIZABLE|advisory_lock|SELECT[^;]*FOR UPDATE/i)
-  if (!numera.length) return r('WEB-21', 'sin-medir', 'No encontré dónde se calcula el número siguiente (se probará emitiendo muchas a la vez con la app encendida).')
-  return seguro ? r('WEB-21', 'cumple', 'Calcula el número siguiente, pero con bloqueo o secuencia. Que no haya saltos al emitir muchas a la vez se probará con la app encendida.') : r('WEB-21', 'falta', 'El número siguiente se calcula contando o con el máximo + 1, sin bloqueo: dos facturas emitidas a la vez reciben el mismo número. Usa una secuencia de la base o bloquea la fila (SELECT … FOR UPDATE).', numera.map(lugar))
+  if (!numera.length) return r('WEB-21', 'sin-medir', t('perfiles-empresa.web21.sin_calculo'))
+  return seguro ? r('WEB-21', 'cumple', t('perfiles-empresa.web21.cumple')) : r('WEB-21', 'falta', t('perfiles-empresa.web21.falta'), numera.map(lugar))
 }
 
 const PLATA = /(amount|total|subtotal|price|precio|monto|importe|cost|costo|tax|impuesto|iva|debit|credit|debe|haber|saldo|balance|valor|payment|pago|fee|discount|descuento|salary|sueldo)\w*/i
@@ -143,18 +144,18 @@ function web25(a: App): ReglaPerfil {
     ...buscar(a.esquema, /(\w+)\s*(?::\s*Mapped\[[^\]]+\]\s*=\s*mapped_column|=\s*(?:db\.)?Column)\s*\(\s*(?:db\.)?Float\b/),
     ...buscar(a.esquema, /^\s*["`]?(\w+)["`]?\s+(?:FLOAT|DOUBLE|REAL|DOUBLE PRECISION)\b/im),
   ].filter((v) => PLATA.test(v.texto))
-  if (!a.esquema.length) return r('WEB-25', 'sin-medir', 'No encontré modelos, migraciones ni esquemas de la base.')
-  return malos.length ? r('WEB-25', 'falta', 'Hay montos guardados con coma flotante (FLOAT/DOUBLE). Usa DECIMAL/NUMERIC (o enteros en centavos).', malos.map((v) => `${lugar(v)}: ${v.texto.trim().slice(0, 60)}`)) : r('WEB-25', 'cumple', 'Los montos se guardan como DECIMAL o enteros.')
+  if (!a.esquema.length) return r('WEB-25', 'sin-medir', t('perfiles-empresa.web25.sin_esquema'))
+  return malos.length ? r('WEB-25', 'falta', t('perfiles-empresa.web25.falta'), malos.map((v) => t('perfiles-empresa.web25.donde', { donde: lugar(v), texto: v.texto.trim().slice(0, 60) }))) : r('WEB-25', 'cumple', t('perfiles-empresa.web25.cumple'))
 }
 function web39(a: App): ReglaPerfil {
   const exporta = buscar(a.codigo, /csv\.(?:writer|DictWriter)\s*\(|\bfputcsv\s*\(|\.to_csv\s*\(|\.to_excel\s*\(|json2csv|Papa\.unparse|XLSX\.utils\.\w+_to_sheet|openpyxl|xlsxwriter|stringify\s*\(\s*\w+\s*,\s*\{[^}]*header|ExcelJS|Maatwebsite\\Excel|FromCollection|CSV\.generate|text\/csv/)
-  if (!exporta.length) return r('WEB-39', 'sin-medir', 'No exporta a planilla (CSV o Excel).')
+  if (!exporta.length) return r('WEB-39', 'sin-medir', t('perfiles-empresa.web39.sin_exportar'))
   const escapa = hay(a.codigo, /startswith\s*\(\s*\(\s*['"]=|\[\s*['"]=['"]\s*,\s*['"]\+['"]|\^\[=\+\\?-@|\[=\+\-@|'=',\s*'\+',\s*'-',\s*'@'|"=",\s*"\+",\s*"-",\s*"@"|escape_?formula|sanitize_?(csv|cell|formula)|csv_?injection|escapeFormulae|['"]'['"]\s*\+/i)
-  return escapa ? r('WEB-39', 'cumple', 'Al exportar, las celdas que empiezan con =, +, - o @ se escapan.') : r('WEB-39', 'falta', 'Exporta a planilla sin escapar celdas que empiezan con =, +, - o @: al abrirlas en Excel se ejecutan como fórmulas. Antepón un apóstrofo a esas celdas.', exporta.map(lugar))
+  return escapa ? r('WEB-39', 'cumple', t('perfiles-empresa.web39.cumple')) : r('WEB-39', 'falta', t('perfiles-empresa.web39.falta'), exporta.map(lugar))
 }
 function web42(a: App): ReglaPerfil {
   const docs = `${a.readme}\n${a.lista.filter((f) => /backup|respaldo/i.test(f)).join('\n')}`
-  return /(pg_dump|mysqldump|mongodump|bench\s+(--site\s+\S+\s+)?backup|dumpdata|invoke\s+backup|artisan\s+backup|backup:run|sqlite3?\s+\S+\s+\.backup|restic|borg\s+create|\/web\/database\/backup|dbbackup)/i.test(docs) || (/backup|respald/i.test(a.readme) && /```/.test(a.readme)) ? r('WEB-42', 'cumple', 'La documentación dice cómo respaldar. Que el respaldo se restaure se probará con la app encendida.') : r('WEB-42', 'falta', 'La documentación no dice cómo respaldar los datos. Agrega el comando (por ejemplo «pg_dump» o «bench backup») y cómo restaurarlo.')
+  return /(pg_dump|mysqldump|mongodump|bench\s+(--site\s+\S+\s+)?backup|dumpdata|invoke\s+backup|artisan\s+backup|backup:run|sqlite3?\s+\S+\s+\.backup|restic|borg\s+create|\/web\/database\/backup|dbbackup)/i.test(docs) || (/backup|respald/i.test(a.readme) && /```/.test(a.readme)) ? r('WEB-42', 'cumple', t('perfiles-empresa.web42.cumple')) : r('WEB-42', 'falta', t('perfiles-empresa.web42.falta'))
 }
 function web46(a: App): ReglaPerfil {
   const po = a.lista.filter((f) => /(^|\/)(es|es_\w+)(\/LC_MESSAGES\/[\w-]+)?\.po$|(^|\/)es(_\w+)?\/[\w-]+\.po$|\/es[_-]?\w*\.po$/i.test(f))
@@ -162,12 +163,12 @@ function web46(a: App): ReglaPerfil {
   let total = 0
   let vacias = 0
   for (const f of po) {
-    const t = leer(a.dir, f, 8 * 1024 * 1024) ?? ''
-    const entradas = t.split(/\n\s*\n/).filter((b) => /^msgid\s+"(?!")/m.test(b) || /^msgid\s+""\s*\n\s*"/m.test(b))
+    const texto = leer(a.dir, f, 8 * 1024 * 1024) ?? ''
+    const entradas = texto.split(/\n\s*\n/).filter((b) => /^msgid\s+"(?!")/m.test(b) || /^msgid\s+""\s*\n\s*"/m.test(b))
     const sin = entradas.filter((b) => /^msgstr\s+""\s*$/m.test(b) && !/^msgstr\s+""\s*\n\s*"/m.test(b) && !/^#,.*fuzzy/m.test(b) || /^#,.*fuzzy/m.test(b))
     total += entradas.length
     vacias += sin.length
-    if (sin.length) malos.push(`${f}: ${sin.length} de ${entradas.length} sin traducir`)
+    if (sin.length) malos.push(t('perfiles-empresa.web46.sin_traducir', { archivo: f, n: sin.length, total: entradas.length }))
   }
   const json = a.lista.filter((f) => /(^|\/)(locales?|i18n|lang|translations?|messages)\/(es|es[-_]\w+)(\.json|\/[\w-]+\.json)$/i.test(f))
   for (const f of json) {
@@ -181,24 +182,24 @@ function web46(a: App): ReglaPerfil {
       const faltan = en.filter((k) => !es.has(k))
       total += en.length
       vacias += faltan.length
-      if (faltan.length) malos.push(`${f}: faltan ${faltan.length} de ${en.length} textos (por ejemplo «${faltan[0]}»)`)
+      if (faltan.length) malos.push(t('perfiles-empresa.web46.faltan', { archivo: f, n: faltan.length, total: en.length, ejemplo: faltan[0]! }))
     } catch {}
   }
-  if (!po.length && !json.length) return r('WEB-46', 'sin-medir', 'No tiene archivos de traducción al español (.po o JSON de idiomas).')
-  if (!total) return r('WEB-46', 'sin-medir', 'No pude leer los archivos de traducción.')
-  return vacias / total > 0.05 ? r('WEB-46', 'falta', `Falta traducir ${Math.round((vacias / total) * 100)} % de los textos al español.`, malos) : r('WEB-46', 'cumple', `La traducción al español está casi completa (${total - vacias} de ${total}).`, malos)
+  if (!po.length && !json.length) return r('WEB-46', 'sin-medir', t('perfiles-empresa.web46.sin_archivos'))
+  if (!total) return r('WEB-46', 'sin-medir', t('perfiles-empresa.web46.sin_leer'))
+  return vacias / total > 0.05 ? r('WEB-46', 'falta', t('perfiles-empresa.web46.falta', { porcentaje: Math.round((vacias / total) * 100) }), malos) : r('WEB-46', 'cumple', t('perfiles-empresa.web46.cumple', { n: total - vacias, total }), malos)
 }
 function web49(a: App): ReglaPerfil {
   for (const f of a.lista.filter((x) => /(^|\/)(openapi|swagger|api-?docs?)[\w.-]*\.(json|ya?ml)$/i.test(x))) {
     try {
-      const t = leer(a.dir, f, 16 * 1024 * 1024) ?? ''
-      const j = (f.endsWith('.json') ? JSON.parse(t) : YAML.parse(t)) as { openapi?: unknown; swagger?: unknown; paths?: unknown }
-      if ((j.openapi || j.swagger) && j.paths && typeof j.paths === 'object') return r('WEB-49', 'cumple', `La API está descrita en ${f} (${Object.keys(j.paths).length} rutas).`)
+      const texto = leer(a.dir, f, 16 * 1024 * 1024) ?? ''
+      const j = (f.endsWith('.json') ? JSON.parse(texto) : YAML.parse(texto)) as { openapi?: unknown; swagger?: unknown; paths?: unknown }
+      if ((j.openapi || j.swagger) && j.paths && typeof j.paths === 'object') return r('WEB-49', 'cumple', t('perfiles-empresa.web49.descrita', { archivo: f, n: Object.keys(j.paths).length }))
     } catch {}
   }
-  if (hay(a.codigo, /from fastapi import|FastAPI\s*\(|drf_spectacular|drf_yasg|@nestjs\/swagger|SwaggerModule|L5Swagger|rswag|springdoc|swagger-jsdoc|@fastify\/swagger|hono\/zod-openapi|apispec|flask_smorest|flasgger/)) return r('WEB-49', 'cumple', 'La app genera la descripción OpenAPI sola (que esté servida se mira con la app encendida).')
-  if (!hay(a.codigo, /\/api\/|api\./)) return r('WEB-49', 'sin-medir', 'No parece tener API.')
-  return r('WEB-49', 'falta', 'No encontré la descripción de la API (openapi.yaml o generada por el marco). Sin ella, cada integración adivina.')
+  if (hay(a.codigo, /from fastapi import|FastAPI\s*\(|drf_spectacular|drf_yasg|@nestjs\/swagger|SwaggerModule|L5Swagger|rswag|springdoc|swagger-jsdoc|@fastify\/swagger|hono\/zod-openapi|apispec|flask_smorest|flasgger/)) return r('WEB-49', 'cumple', t('perfiles-empresa.web49.genera'))
+  if (!hay(a.codigo, /\/api\/|api\./)) return r('WEB-49', 'sin-medir', t('perfiles-empresa.web49.sin_api'))
+  return r('WEB-49', 'falta', t('perfiles-empresa.web49.falta'))
 }
 function web56(a: App): ReglaPerfil {
   const malos = [
@@ -208,8 +209,8 @@ function web56(a: App): ReglaPerfil {
     ...buscar(a.codigo, /sameSite\s*:\s*['"]none['"](?![^\n}]*secure\s*:\s*true)/i),
   ]
   const ve = malos.length || hay(a.codigo, /SESSION_COOKIE|express-session|cookie-session|cookieOptions|cookies\(\)\.set|res\.cookie\s*\(|setcookie\s*\(|'http_only'|session_set_cookie_params|SessionMiddleware/)
-  if (!ve) return r('WEB-56', 'sin-medir', 'No vi cómo configura la cookie de sesión (se mirará con la app encendida).')
-  return malos.length ? r('WEB-56', 'falta', 'La cookie de sesión se configura sin HttpOnly, sin Secure o con SameSite=None. Así se roba fácil.', malos.map(lugar)) : r('WEB-56', 'cumple', 'No vi cookies de sesión configuradas de forma insegura.')
+  if (!ve) return r('WEB-56', 'sin-medir', t('perfiles-empresa.web56.sin_medir'))
+  return malos.length ? r('WEB-56', 'falta', t('perfiles-empresa.web56.falta'), malos.map(lugar)) : r('WEB-56', 'cumple', t('perfiles-empresa.web56.cumple'))
 }
 const WEBHOOK = /webhook|stripe|callback|notify|ipn|hook|mercadopago|paypal|api\//i
 function web57(a: App): ReglaPerfil {
@@ -219,11 +220,11 @@ function web57(a: App): ReglaPerfil {
   })
   const exceptTodo = buscar(a.codigo, /\$except\s*=\s*\[\s*['"]\*['"]/)
   const django = a.codigo.find((c) => /settings[\w/]*\.py$/.test(c.archivo) && /MIDDLEWARE\s*=/.test(c.limpio))
-  const sinMiddleware = django && !/CsrfViewMiddleware/.test(django.limpio) ? [`${django.archivo}: MIDDLEWARE no tiene CsrfViewMiddleware`] : []
+  const sinMiddleware = django && !/CsrfViewMiddleware/.test(django.limpio) ? [t('perfiles-empresa.web57.sin_middleware', { archivo: django.archivo })] : []
   const malos = [...exentos.map(lugar), ...exceptTodo.map(lugar), ...sinMiddleware]
   const ve = malos.length || django || hay(a.codigo, /csrf|VerifyCsrfToken|protect_from_forgery|csurf|SameSite/i)
-  if (!ve) return r('WEB-57', 'sin-medir', 'No vi cómo se protege de CSRF (se probará con la app encendida).')
-  return malos.length ? r('WEB-57', 'falta', 'Hay acciones con la protección CSRF apagada (fuera de los avisos de pagos). Vuelve a encenderla.', malos) : r('WEB-57', 'cumple', 'La protección CSRF está encendida.')
+  if (!ve) return r('WEB-57', 'sin-medir', t('perfiles-empresa.web57.sin_medir'))
+  return malos.length ? r('WEB-57', 'falta', t('perfiles-empresa.web57.falta'), malos) : r('WEB-57', 'cumple', t('perfiles-empresa.web57.cumple'))
 }
 function web58(a: App): ReglaPerfil {
   const malos = [
@@ -233,8 +234,8 @@ function web58(a: App): ReglaPerfil {
     ...buscar(a.codigo, /PASSWORD_HASHERS\s*=\s*\[\s*['"][\w.]*(?:MD5|SHA1|UnsaltedSHA1|UnsaltedMD5|Crypt)PasswordHasher/),
   ]
   const bien = hay(a.codigo, /bcrypt|argon2|scrypt|pbkdf2|password_hash\s*\(|Hash::make|make_password|check_password|has_secure_password|passlib|werkzeug\.security|generate_password_hash|devise|better-auth|next-auth|@supabase|clerk|lucia|PasswordHasher|BCryptPasswordEncoder/i)
-  if (!malos.length && !bien) return r('WEB-58', 'sin-medir', 'No encontré dónde guarda las contraseñas.')
-  return malos.length ? r('WEB-58', 'falta', 'Guarda contraseñas con MD5 o SHA, que se rompen rápido. Usa bcrypt o argon2 (o el que trae el marco).', malos.map(lugar)) : r('WEB-58', 'cumple', 'Las contraseñas se guardan con bcrypt, argon2 o el sistema del marco.')
+  if (!malos.length && !bien) return r('WEB-58', 'sin-medir', t('perfiles-empresa.web58.sin_medir'))
+  return malos.length ? r('WEB-58', 'falta', t('perfiles-empresa.web58.falta'), malos.map(lugar)) : r('WEB-58', 'cumple', t('perfiles-empresa.web58.cumple'))
 }
 function web59(a: App): ReglaPerfil {
   const SQL = String.raw`(?:SELECT|INSERT|UPDATE|DELETE|WHERE|ORDER BY)\b`
@@ -244,9 +245,9 @@ function web59(a: App): ReglaPerfil {
     ...buscar(a.codigo, /f["']\s*(?:SELECT|INSERT|UPDATE|DELETE)\b[^"'\n]*\{/i),
     ...buscar(a.codigo, /["'](?:SELECT|INSERT|UPDATE|DELETE)\b[^"'\n]*\$_(?:GET|POST|REQUEST)/i),
   ]
-  if (!hay(a.codigo, /\b(SELECT|INSERT INTO|UPDATE \w+ SET|DELETE FROM)\b|\.query\s*\(|execute\s*\(|\.raw\s*\(/i)) return r('WEB-59', 'sin-medir', 'No arma consultas SQL a mano (usa el ORM).')
+  if (!hay(a.codigo, /\b(SELECT|INSERT INTO|UPDATE \w+ SET|DELETE FROM)\b|\.query\s*\(|execute\s*\(|\.raw\s*\(/i)) return r('WEB-59', 'sin-medir', t('perfiles-empresa.web59.sin_orm'))
   const unicos = new Map(malos.map((v) => [`${v.archivo}:${v.linea}`, v]))
-  return unicos.size ? r('WEB-59', 'falta', 'Hay consultas SQL armadas pegando texto. Usa parámetros (? o %s, o los del ORM) en vez de juntar el texto.', [...unicos.values()].map(lugar)) : r('WEB-59', 'cumple', 'Las consultas a mano usan parámetros, no texto pegado.')
+  return unicos.size ? r('WEB-59', 'falta', t('perfiles-empresa.web59.falta'), [...unicos.values()].map(lugar)) : r('WEB-59', 'cumple', t('perfiles-empresa.web59.cumple'))
 }
 
 /** Las reglas de web empresarial que se ven leyendo el código. */

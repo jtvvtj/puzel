@@ -13,6 +13,7 @@ categories:
   - aprendizaje-automatico
   - ia-llm-local
   - ai
+  - terminal
 stack:
   - react
   - typescript

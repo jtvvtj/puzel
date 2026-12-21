@@ -7,13 +7,17 @@ homepage: https://nginx.org/
 description: The official NGINX Open Source repository.
 kind: app
 platforms:
+  - cli
   - web
   - server
-categories: []
+categories:
+  - programas-base
+  - terminal
 stack: []
 license: BSD-2-Clause
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 32119
   forks: 8392

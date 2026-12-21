@@ -8,6 +8,7 @@ import { dirname, join, posix, resolve, sep } from 'node:path'
 import { codeOnlyFiles, exportProject, type ManifestLike, type ManifestEntry } from '@tgh/exporter'
 import { VIEW_PROP } from '@tgh/exporter/registry-node'
 import { REGISTRY_DIR, TGH_ROOT } from './paths'
+import { t } from './idioma'
 import { propSummary, usageSnippet } from './build'
 import { CREDITS_FILE, LEGACY_NOTICES_FILE, creditsMd, pieceOfPath, withOrigin } from './credits'
 import { saveOriginal, sha, updateEstado } from './estado'
@@ -83,13 +84,13 @@ export function relativizeImports(code: string, fromFile: string, srcDir: string
 export function safeTarget(projectDir: string, rel: string): string {
   const root = realpathSync(projectDir)
   const abs = resolve(root, rel)
-  if (abs !== root && !abs.startsWith(root + sep)) throw new Error(`Ruta fuera del proyecto: ${rel}`)
+  if (abs !== root && !abs.startsWith(root + sep)) throw new Error(t('cli-2.add.ruta_fuera', { ruta: rel }))
   let p = abs
   while (p !== root) {
     if (existsSync(p) || isLink(p)) {
       if (isLink(p)) throw new Error(`No escribo a través de un enlace simbólico: ${posix.relative(root, p) || rel}`)
       const real = realpathSync(p)
-      if (real !== root && !real.startsWith(root + sep)) throw new Error(`Ruta fuera del proyecto: ${rel}`)
+      if (real !== root && !real.startsWith(root + sep)) throw new Error(t('cli-2.add.ruta_fuera', { ruta: rel }))
     }
     p = dirname(p)
   }
@@ -119,10 +120,10 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const chosen: ManifestEntry[] = []
   for (const id of [...new Set(ids)]) {
     const it = byId.get(id)
-    if (!it) skipped.push({ id, reason: 'no existe en la biblioteca' })
-    else if (it.status === 'broken') skipped.push({ id, reason: 'marcada como rota en el smoke test' })
-    else if (!o.allowRestricted && (it.source.licenseKind === 'restricted' || libs.get(it.library)?.licenseKind === 'restricted')) skipped.push({ id, reason: `licencia restringida (${it.source.license}): no se puede redistribuir` })
-    else if ((it as { remote?: true }).remote) skipped.push({ id, reason: `se descarga desde su autor: corre «pnpm registry:fetch ${it.library}» (o «Descargar librería» en el Studio) y vuelve a intentar` })
+    if (!it) skipped.push({ id, reason: t('cli-2.add.no_existe') })
+    else if (it.status === 'broken') skipped.push({ id, reason: t('cli-2.add.rota') })
+    else if (!o.allowRestricted && (it.source.licenseKind === 'restricted' || libs.get(it.library)?.licenseKind === 'restricted')) skipped.push({ id, reason: t('cli-2.add.licencia_restringida', { licencia: it.source.license }) })
+    else if ((it as { remote?: true }).remote) skipped.push({ id, reason: t('cli-2.add.descarga_autor', { lib: it.library }) })
     else chosen.push(it)
   }
   const empty: AddResult = { added: [], transitive: [], skipped, written: [], existing: [], install: null, installPkgs: [], scaffolded: false, router: false, css: null, usage: [], warnings: [] }
@@ -192,7 +193,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   if (!scaffold && cssContent.trim() && fp.runtime !== 'react-native') {
     put(cssRel, cssContent + '\n', true)
     const imported = write ? importCss(fp.dir, src, cssRel) : null
-    cssOut = { file: cssRel, hint: `importa "${cssRel}" en tu CSS principal (después de @import "tailwindcss")`, ...(imported ? { imported } : {}) }
+    cssOut = { file: cssRel, hint: t('cli-2.add.css.importa', { archivo: cssRel }), ...(imported ? { imported } : {}) }
   }
   // créditos acumulativos: todas las piezas instaladas con Puzel (también las de antes), con la fecha en que llegaron
   const today = new Date().toISOString().slice(0, 10)
@@ -200,7 +201,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const credits = creditsMd(all.map((id) => ({ id, addedAt: added[id]! })), manifest, (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')))
   put(CREDITS_FILE, credits + '\n', true)
   const warnings = result.warnings.slice(0, 8)
-  if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(`${LEGACY_NOTICES_FILE} quedó reemplazado por ${CREDITS_FILE}; puedes borrarlo.`)
+  if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(t('cli-2.add.notices_reemplazado', { archivo: LEGACY_NOTICES_FILE, nuevo: CREDITS_FILE }))
   // se conserva lo demás de puzel.json (agente y modelos elegidos con `puzel open`)
   if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
   if (write && Object.keys(hashes).length) {
@@ -280,7 +281,7 @@ export function importCss(dir: string, src: string, cssRel: string): string | nu
  */
 export function regenerateCredits(projectDir: string, o: { write?: boolean } = {}, manifest: ManifestLike = loadManifest()): string {
   const raw = readOr(join(projectDir, MANIFEST_FILE))
-  if (!raw) throw new Error(`No hay ${MANIFEST_FILE} en ${projectDir}: todavía no agregaste piezas con Puzel.`)
+  if (!raw) throw new Error(t('cli-2.add.credits.sin_manifiesto', { archivo: MANIFEST_FILE, dir: projectDir }))
   const saved = JSON.parse(raw) as { pieces: string[]; added?: Record<string, string> }
   const today = new Date().toISOString().slice(0, 10)
   const md = creditsMd(saved.pieces.map((id) => ({ id, addedAt: saved.added?.[id] ?? today })), manifest, (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')))

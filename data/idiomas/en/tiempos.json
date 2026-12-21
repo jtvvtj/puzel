@@ -1,0 +1,7 @@
+{
+  "tiempos.no-se": "I don't know yet how long it takes",
+  "tiempos.faltan-min": "about {n} min left",
+  "tiempos.faltan-h": "about {h} h left",
+  "tiempos.faltan-h-min": "about {h} h {n} min left",
+  "tiempos.solo-copia": "the copy: {falta}"
+}

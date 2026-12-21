@@ -9,12 +9,14 @@ import type { AddressInfo } from 'node:net'
 import { join, normalize, sep } from 'node:path'
 import type { BrowserContextOptions, Page } from '@playwright/test'
 import type { Falta } from '../partir/inventario'
+import { t } from '../idioma'
 import { App, type Cliente, esperar, Servicios } from './arnes'
 import { conNavegador } from './generales'
 import { sinEnlaces } from './codigo'
 
 const ANCHOS = [['el celular', 375, 780], ['la tablet', 820, 1100], ['el computador', 1280, 800]] as const
 const MAX_PAGINAS = 28
+const LUGAR = (lugar: string) => (lugar === 'el celular' ? t('comprobar-generales.pantalla.lugar_celular') : lugar === 'la tablet' ? t('comprobar-generales.pantalla.lugar_tablet') : t('comprobar-generales.pantalla.lugar_computador'))
 
 /** Corre dentro de la página. Devuelve frases ya escritas para la persona. */
 function mirar(): string[] {
@@ -171,6 +173,7 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
     }
     await conNavegador(app, async (nav) => {
       const galletas = (c: Cliente | null) => [...(c?.cookies ?? [])].map(([name, value]) => ({ name, value, url: app.url }))
+      const comoDe = (como: string) => (como === 'administración' ? t('comprobar-generales.pantalla.como_administracion') : como === 'persona' ? t('comprobar-generales.pantalla.como_persona') : t('comprobar-generales.pantalla.como_visita'))
       const quien: [string, Cliente | null][] = [['visita', null], ...(persona ? [['persona', persona] as [string, Cliente]] : []), ...(admin ? [['administración', admin] as [string, Cliente]] : [])]
       // el navegador sí tiene red: solo puede hablar con la app, ni con internet ni con otros programas de este computador
       const contexto = async (o: BrowserContextOptions, c: Cliente | null) => {
@@ -198,10 +201,10 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
           // una página de administración que no deja entrar a otra persona está bien
           if (como !== 'administración' && /\/(admin|dashboard|backoffice|panel)\b/.test(ruta)) errores.length = 0
           const falta = errores.map((e) => /Falta conectar ([\w.]+)/.exec(e)?.[1]).find(Boolean)
-          if (falta) anota(ruta, `se cae porque falta conectar ${falta}`)
-          else if (errores.length) anota(ruta, `da un error como ${como}: ${errores[0]!.replace(/\s+/g, ' ').slice(0, 260)}`)
-          if (/Esta parte no cargó/.test(texto)) anota(ruta, `una parte no carga (como ${como})`)
-          if (texto.trim().length < 2) anota(ruta, `queda en blanco (como ${como})`)
+          if (falta) anota(ruta, t('comprobar-generales.pantalla.se_cae_falta_conectar', { que: falta }))
+          else if (errores.length) anota(ruta, t('comprobar-generales.pantalla.da_un_error', { como: comoDe(como), error: errores[0]!.replace(/\s+/g, ' ').slice(0, 260) }))
+          if (/Esta parte no cargó/.test(texto)) anota(ruta, t('comprobar-generales.pantalla.una_parte_no_carga', { como: comoDe(como) }))
+          if (texto.trim().length < 2) anota(ruta, t('comprobar-generales.pantalla.queda_en_blanco', { como: comoDe(como) }))
           const enlaces = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => (a as HTMLAnchorElement).href).filter((h) => h.startsWith(location.origin)).map((h) => h.slice(location.origin.length)))
           if (mira) {
             let v = await p.evaluate(mirar)
@@ -211,11 +214,11 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
               const otra = await p.evaluate(mirar)
               v = v.filter((q) => otra.includes(q))
             }
-            for (const q of v) anota(`${ruta} en ${lugar}`, q)
+            for (const q of v) anota(`${ruta} en ${lugar ? LUGAR(lugar) : ''}`, q)
           }
           return enlaces
         } catch (e) {
-          anota(ruta, `no abre (como ${como}): ${(e as Error).message.split('\n')[0]!.slice(0, 160)}`)
+          anota(ruta, t('comprobar-generales.pantalla.no_abre', { como: comoDe(como), error: (e as Error).message.split('\n')[0]!.slice(0, 160) }))
           return []
         } finally {
           p.off('pageerror', alError).off('console', alDecir)
@@ -250,8 +253,8 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
         for (const [ruta, pagado] of pagos) {
           await abrir(p, ruta, 'persona', false, '')
           await esperar(1500)
-          const t = await p.evaluate(() => `${document.body.innerText} ${document.body.textContent}`)
-          if (pagado ? !/gracias|recibimos|pago (realizado|aprobado|confirmado)|compra (lista|realizada)/i.test(t) : !/no se hizo|rechazad|no pudimos|no se pudo|intent(a|ar) de nuevo|no te cobramos/i.test(t)) anota(ruta.split('?')[0]!, pagado ? 'después de pagar, no dice que la compra quedó hecha' : 'cuando rechazan el pago, no lo dice ni ofrece intentar de nuevo')
+          const texto = await p.evaluate(() => `${document.body.innerText} ${document.body.textContent}`)
+          if (pagado ? !/gracias|recibimos|pago (realizado|aprobado|confirmado)|compra (lista|realizada)/i.test(texto) : !/no se hizo|rechazad|no pudimos|no se pudo|intent(a|ar) de nuevo|no te cobramos/i.test(texto)) anota(ruta.split('?')[0]!, pagado ? t('comprobar-generales.pantalla.pago_no_confirmado') : t('comprobar-generales.pantalla.pago_rechazado_sin_aviso'))
           vistas.set(ruta, 'persona')
         }
         await ctx.close()

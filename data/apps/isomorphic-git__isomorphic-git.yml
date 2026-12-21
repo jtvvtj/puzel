@@ -1,0 +1,67 @@
+id: isomorphic-git__isomorphic-git
+name: isomorphic-git
+owner: isomorphic-git
+repo: isomorphic-git/isomorphic-git
+url: https://github.com/isomorphic-git/isomorphic-git
+homepage: https://isomorphic-git.org
+description: A pure JavaScript implementation of git for node and browsers!
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - devtools
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 8415
+  forks: 547
+  openIssues: 264
+  pushedAt: 2026-12-21T16:43:25Z
+  createdAt: 2017-07-30T02:26:00Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v1.45.15
+    publishedAt: 2026-12-21T16:44:21Z
+  defaultBranch: main
+  headSha: 9456e01367995fe228912467b1add19b8f62479d
+  isTemplate: false
+  topics:
+    - javascript
+    - git
+    - vcs
+    - nodejs
+    - browser
+    - isomorphic-javascript
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: 5.5
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 18.6
+  recency: 20
+  scorecard: 8.3
+  ci: 2
+  license: 3
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

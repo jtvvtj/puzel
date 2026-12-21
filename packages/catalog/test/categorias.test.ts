@@ -4,7 +4,7 @@ import { detectCategories } from '../src/stack'
 
 describe('categorías de todo tipo', () => {
   it('están las pedidas (y las de IA y dinero separadas), cada una con al menos 10 proyectos conocidos o listas', () => {
-    expect(CATEGORIA_IDS).toEqual(['agentes', 'electronica', 'crm', 'erp', 'ingenieria-inversa', 'juegos', 'programacion', 'ciencia', 'seguridad', 'apps-con-ia', 'aprendizaje-automatico', 'herramientas-ia', 'finanzas-personales'])
+    expect(CATEGORIA_IDS).toEqual(['agentes', 'electronica', 'crm', 'erp', 'ingenieria-inversa', 'juegos', 'programacion', 'ciencia', 'seguridad', 'apps-con-ia', 'aprendizaje-automatico', 'herramientas-ia', 'finanzas-personales', 'programas-base', 'terminal'])
     for (const c of CATEGORIAS_NUEVAS) expect(c.semillas.length + c.listas.length * 10, c.id).toBeGreaterThanOrEqual(10)
   })
   it('las marcas de lista y los temas del repo dan la categoría; la descripción sola no', () => {

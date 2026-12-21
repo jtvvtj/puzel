@@ -1,0 +1,62 @@
+id: classicube__classicube
+name: ClassiCube
+owner: ClassiCube
+repo: ClassiCube/ClassiCube
+url: https://github.com/ClassiCube/ClassiCube
+homepage: null
+description: Custom Minecraft Classic / ClassiCube client written in C  from scratch (formerly ClassicalSharp in C#)
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 2116
+  forks: 366
+  openIssues: 542
+  pushedAt: 2026-12-16T18:31:28Z
+  createdAt: 2014-12-17T03:42:16Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - C++
+    - Objective-C
+    - Makefile
+    - JavaScript
+  latestRelease:
+    tag: 1.4.0
+    publishedAt: 2026-11-18T20:52:20Z
+  defaultBranch: master
+  headSha: d899f75d458586f3af292609e0e1fe37e3eb1407
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 13.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:12.882Z

@@ -1,0 +1,71 @@
+id: sharkdp__fd
+name: fd
+owner: sharkdp
+repo: sharkdp/fd
+url: https://github.com/sharkdp/fd
+homepage: null
+description: A simple, fast and user-friendly alternative to 'find'
+kind: app
+platforms:
+  - cli
+categories:
+  - programas-base
+  - terminal
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 45485
+  forks: 1384
+  openIssues: 132
+  pushedAt: 2026-12-13T06:34:55Z
+  createdAt: 2017-05-09T21:27:10Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Makefile
+    - Awk
+  latestRelease:
+    tag: v10.5.2
+    publishedAt: 2026-11-07T07:23:35Z
+  defaultBranch: master
+  headSha: d5e53849ce96ee1dd8a9a8daa50942bc820d7811
+  isTemplate: false
+  topics:
+    - command-line
+    - tool
+    - filesystem
+    - search
+    - regex
+    - rust
+    - cli
+    - terminal
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

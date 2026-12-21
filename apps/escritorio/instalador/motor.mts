@@ -1,14 +1,23 @@
 /**
  * Arma el motor que va dentro del instalador: Node, Puzel, la biblioteca y las páginas, en un solo archivo para Linux.
  * Corre desde la copia limpia (~/puzel), que no trae código de librerías que no se pueden repartir.
- *   tsx instalador/motor.mts <carpeta de salida>
+ *   tsx instalador/motor.mts <carpeta de salida> [--arch arm64]
+ * Con --arch arm64 arma el de Linux arm64 (la máquina de los Mac con Apple Silicon) desde un Linux x64: Node oficial de
+ * arm64 con su huella y los paquetes de esa plataforma. Ese no se puede probar aquí: se prueba al abrirlo en el Mac.
  */
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 
 const raiz = resolve(import.meta.dirname, '../../..')
-const sale = resolve(process.argv[2] ?? join(raiz, 'apps/escritorio/dist'))
+const sale = resolve(process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : join(raiz, 'apps/escritorio/dist'))
+const i = process.argv.indexOf('--arch')
+const arch = i > 0 ? process.argv[i + 1]! : process.arch
+if (!['x64', 'arm64'].includes(arch)) throw new Error(`No sé armar el motor para ${arch}.`)
+const cruzado = arch !== process.arch
+const destino = join(sale, arch === 'x64' ? 'motor' : `motor-${arch}`)
 const t = join(sale, 'motor-arbol')
 const version = (JSON.parse(readFileSync(join(raiz, 'apps/escritorio/package.json'), 'utf8')) as { version: string }).version
 const corre = (c: string, a: string[], cwd = raiz) => execFileSync(c, a, { cwd, stdio: ['ignore', 'ignore', 'inherit'] })
@@ -31,11 +40,12 @@ for (const [n, v] of Object.entries(fijos.dependencies)) {
   if (probada !== v) throw new Error(`instalador/motor pide ${n} ${v}, pero aquí se prueba ${probada ?? 'ninguna'}: ponlas iguales y rehaz su package-lock.json.`)
 }
 for (const f of ['package.json', 'package-lock.json']) cpSync(join(import.meta.dirname, 'motor', f), join(t, f))
-corre('npm', ['ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--silent'], t)
+corre('npm', ['ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', ...(cruzado ? [`--cpu=${arch}`, '--os=linux'] : [])], t)
+if (cruzado && !existsSync(join(t, 'node_modules', '@esbuild', `linux-${arch}`))) throw new Error(`npm no dejó las partes de ${arch}.`)
 mkdirSync(join(t, 'node_modules/@tgh'), { recursive: true })
 for (const p of ['exporter', 'registry', 'puzel', 'catalog']) symlinkSync(`../../packages/${p}`, join(t, 'node_modules/@tgh', p))
-// el mismo Node con que se armó, con npm: la persona no tiene que instalar nada
-const nodo = dirname(dirname(process.execPath))
+// el mismo Node con que se armó (o su gemelo oficial de la otra plataforma), con npm: la persona no tiene que instalar nada
+const nodo = cruzado ? await nodeDe(arch) : dirname(dirname(process.execPath))
 // LICENSE, README y CHANGELOG: con ellos el encierro reconoce un Node oficial y se lo presta a la app
 for (const f of ['bin/node', 'LICENSE', 'README.md', 'CHANGELOG.md', 'lib/node_modules/npm']) cpSync(join(nodo, f), join(t, 'node', f), { recursive: true, verbatimSymlinks: true })
 for (const x of ['npm', 'npx']) symlinkSync(`../lib/node_modules/npm/bin/${x}-cli.js`, join(t, 'node/bin', x))
@@ -46,12 +56,31 @@ const falta = [...new Set(pide.flatMap((c) => [...c.matchAll(/join\(TGH_ROOT,\s*
 if (falta.length) throw new Error(`Al motor le falta ${falta.join(', ')}.`)
 // el motor tiene que encerrar algo de verdad, con su propio Node y sin nada de este repositorio
 const prueba = join(sale, 'prueba')
+if (!cruzado) {
 rmSync(prueba, { recursive: true, force: true })
 mkdirSync(prueba)
 const dijo = execFileSync(join(t, 'node/bin/node'), ['--import', 'tsx', '--input-type=module', '-e', "const { comando, entornoLimpio } = await import('./packages/puzel/src/comprobar/arnes.ts'); const { spawnSync } = await import('node:child_process'); const [c, a] = comando(process.argv[1], ['node', '-e', 'console.log(\"ENCERRADO\", require(\"fs\").readdirSync(process.env.PUZEL_MIRA).length)'], { red: false }); const r = spawnSync(c, a, { encoding: 'utf8', env: entornoLimpio({ PUZEL_MIRA: '/home' }) }); console.log(r.stdout, r.stderr)", prueba], { cwd: t, encoding: 'utf8', env: { PATH: '/usr/bin:/bin', HOME: process.env.HOME } })
 rmSync(prueba, { recursive: true, force: true })
 if (!dijo.includes('ENCERRADO')) throw new Error(`El motor no puede encerrar una app: ${dijo.trim()}`)
-mkdirSync(join(sale, 'motor'), { recursive: true })
-corre('tar', ['-C', t, '-czf', join(sale, 'motor', 'motor.tar.gz'), '.'])
-writeFileSync(join(sale, 'motor', 'version.json'), JSON.stringify({ version }))
-console.log(`motor ${version}: ${Math.round(statSync(join(sale, 'motor', 'motor.tar.gz')).size / 1e6)} MB`)
+}
+mkdirSync(destino, { recursive: true })
+corre('tar', ['-C', t, '-czf', join(destino, 'motor.tar.gz'), '.'])
+writeFileSync(join(destino, 'version.json'), JSON.stringify({ version }))
+console.log(`motor ${version} ${arch}: ${Math.round(statSync(join(destino, 'motor.tar.gz')).size / 1e6)} MB`)
+
+/** Node oficial de la misma versión para otra plataforma, comprobado contra la lista de huellas de nodejs.org. */
+async function nodeDe(a: string): Promise<string> {
+  const v = process.version
+  const nombre = `node-${v}-linux-${a}`
+  const listo = join(homedir(), '.cache', 'puzel-escritorio', nombre)
+  if (existsSync(join(listo, 'bin', 'node'))) return listo
+  const base = `https://nodejs.org/dist/${v}`
+  const archivo = await (await fetch(`${base}/${nombre}.tar.xz`)).arrayBuffer()
+  const huellas = await (await fetch(`${base}/SHASUMS256.txt`)).text()
+  if (!huellas.includes(`${createHash('sha256').update(Buffer.from(archivo)).digest('hex')}  ${nombre}.tar.xz`)) throw new Error(`Node ${v} para ${a} no llegó bien.`)
+  const tar = `${listo}.tar.xz`
+  writeFileSync(tar, Buffer.from(archivo))
+  execFileSync('tar', ['-xJf', tar, '-C', dirname(listo)])
+  rmSync(tar)
+  return listo
+}

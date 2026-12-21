@@ -4,6 +4,7 @@ import { Chat, type ChatProps } from './Chat'
 import { Divisor } from './Divisor'
 import { hayEscritorio, pe } from './conexion'
 import { useVentanas } from './ventanas'
+import { useT } from '@/lib/idioma'
 
 const MIN = 300
 const MAX = 760
@@ -45,9 +46,10 @@ export async function abrirEnTerminal(x: { agente: string; modelo: string; sesio
 }
 
 export function LadoIa({ ancho, ponerAncho, ...chat }: ChatProps & { ancho: number; ponerAncho: (n: number) => void }) {
+  const t = useT()
   return (
     <div className="relative flex h-full min-h-0 shrink-0" style={{ width: ancho }}>
-      <Divisor ancho={ancho} ponerAncho={ponerAncho} min={MIN} max={MAX} inicial={INICIAL} etiqueta="Achicar o agrandar el chat" lado="derecha" />
+      <Divisor ancho={ancho} ponerAncho={ponerAncho} min={MIN} max={MAX} inicial={INICIAL} etiqueta={t('pantalla-chat.lado.achicar')} lado="derecha" />
       <Chat {...chat} onAbrirEnTerminal={chat.onAbrirEnTerminal ?? ((x) => void abrirEnTerminal(x))} className="w-full" />
     </div>
   )

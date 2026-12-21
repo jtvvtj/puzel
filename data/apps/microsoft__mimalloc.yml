@@ -1,0 +1,62 @@
+id: microsoft__mimalloc
+name: mimalloc
+owner: microsoft
+repo: microsoft/mimalloc
+url: https://github.com/microsoft/mimalloc
+homepage: https://microsoft.github.io/mimalloc
+description: mimalloc is a compact general purpose allocator with excellent performance.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 13651
+  forks: 1245
+  openIssues: 83
+  pushedAt: 2026-12-19T22:20:15Z
+  createdAt: 2019-06-19T21:14:44Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - CMake
+    - Rust
+    - Shell
+    - Swift
+  latestRelease:
+    tag: v3.7.2
+    publishedAt: 2026-12-01T01:15:36Z
+  defaultBranch: main3
+  headSha: a959ed113802407dfc01bc6a53a5a60fc6ec6f54
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

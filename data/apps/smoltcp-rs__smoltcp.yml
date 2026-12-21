@@ -1,0 +1,63 @@
+id: smoltcp-rs__smoltcp
+name: smoltcp
+owner: smoltcp-rs
+repo: smoltcp-rs/smoltcp
+url: https://github.com/smoltcp-rs/smoltcp
+homepage: null
+description: a smol tcp/ip stack
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - electronica
+stack:
+  - rust
+license: 0BSD
+sources:
+  - curated
+metrics:
+  stars: 4747
+  forks: 629
+  openIssues: 128
+  pushedAt: 2026-12-19T09:46:13Z
+  createdAt: 2016-12-02T15:21:02Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-08-17T01:46:18Z
+  defaultBranch: main
+  headSha: 9061cfcd2806fba9c4e8352140ebc61fbe14ae24
+  isTemplate: false
+  topics:
+    - networking-stack
+    - embedded
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

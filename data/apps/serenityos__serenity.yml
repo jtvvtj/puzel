@@ -1,0 +1,67 @@
+id: serenityos__serenity
+name: serenity
+owner: SerenityOS
+repo: SerenityOS/serenity
+url: https://github.com/SerenityOS/serenity
+homepage: https://serenityos.org
+description: The Serenity Operating System 🐞
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: BSD-2-Clause
+sources:
+  - curated
+metrics:
+  stars: 34100
+  forks: 3440
+  openIssues: 727
+  pushedAt: 2026-12-21T14:09:28Z
+  createdAt: 2018-12-02T19:28:41Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - JavaScript
+    - HTML
+    - Shell
+    - CMake
+    - C
+  latestRelease: null
+  defaultBranch: master
+  headSha: 8a1b92ca218615cecd683ad6908dd0b4b183153b
+  isTemplate: false
+  topics:
+    - operating-system
+    - c-plus-plus
+    - os
+    - unix
+    - desktop-environment
+    - kernel
+    - browser
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5.9
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

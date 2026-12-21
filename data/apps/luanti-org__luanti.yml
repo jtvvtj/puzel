@@ -12,12 +12,14 @@ platforms:
 categories:
   - juegos
   - games
+  - programas-base
 stack:
   - docker
 license: NOASSERTION
 sources:
   - awesome-selfhosted
   - awesome-categorias
+  - curated
 metrics:
   stars: 13858
   forks: 2526

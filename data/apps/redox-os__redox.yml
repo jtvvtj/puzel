@@ -1,0 +1,78 @@
+id: redox-os__redox
+name: redox
+owner: redox-os
+repo: redox-os/redox
+url: https://github.com/redox-os/redox
+homepage: null
+description: Mirror of https://gitlab.redox-os.org/redox-os/redox
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - rust
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 16838
+  forks: 1043
+  openIssues: 0
+  pushedAt: 2026-12-21T01:00:02Z
+  createdAt: 2015-04-20T17:35:19Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Makefile
+    - C
+    - HTML
+    - CSS
+  latestRelease:
+    tag: 0.9.0
+    publishedAt: 2025-09-22T02:27:02Z
+  defaultBranch: master
+  headSha: f252245ea3d2802a20b18b450f88937a6455eb73
+  isTemplate: false
+  topics:
+    - redox
+    - rust
+    - microkernel
+    - operating-system
+    - bsd
+    - freebsd
+    - gnu
+    - gnu-hurd
+    - linux
+    - minix
+    - open-source
+    - openbsd
+    - posix
+    - sel4
+    - plan9
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 21.1
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

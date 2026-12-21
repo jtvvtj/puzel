@@ -29,6 +29,7 @@ import {
   X,
 } from '@/components/icons'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { HERO_DEFAULT, POS, STAGE, THUMBS, TYPE_MS, typed, type Block, type Caption, type Chapter, type StageState } from './timeline'
 
 const thumb = (id: string) => `${import.meta.env.BASE_URL}thumbs/${id}.webp`
@@ -168,13 +169,14 @@ function HeaderButton({ left, w, children, primary, outline, active }: { left: n
 }
 
 function EditorHeader({ s }: { s: StageState }) {
+  const t = useT()
   return (
     <div className="absolute inset-x-0 top-0 h-[60px] border-b bg-background">
       <div className="absolute top-[18px] left-[76px] flex gap-2 text-muted-foreground">
         <PanelLeft className="size-5" />
         <PanelRight className="size-5" />
       </div>
-      <div className="absolute top-[17px] left-[372px] text-[17px] font-semibold tracking-tight">Mi proyecto</div>
+      <div className="absolute top-[17px] left-[372px] text-[17px] font-semibold tracking-tight">{t('pantalla-lienzo.video_escena.mi_proyecto')}</div>
       <div className="absolute top-[20px] left-[478px] flex gap-2 text-muted-foreground/70">
         <Undo2 className="size-4" />
         <Redo2 className="size-4" />
@@ -187,33 +189,34 @@ function EditorHeader({ s }: { s: StageState }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
           >
-            ✓ Guardado
+            ✓ {t('pantalla-lienzo.video_escena.guardado')}
           </motion.div>
         )}
       </AnimatePresence>
       <HeaderButton left={610} w={72}>
-        <HelpCircle className="size-3.5" /> Ayuda
+        <HelpCircle className="size-3.5" /> {t('pantalla-lienzo.comun.ayuda')}
       </HeaderButton>
       <HeaderButton left={690} w={84}>
-        <FolderOpen className="size-3.5" /> Archivo
+        <FolderOpen className="size-3.5" /> {t('pantalla-lienzo.comun.archivo')}
       </HeaderButton>
       <HeaderButton left={782} w={110} active={s.menu === 'templates'}>
-        <LayoutTemplate className="size-3.5" /> Plantillas
+        <LayoutTemplate className="size-3.5" /> {t('pantalla-lienzo.header.plantillas')}
       </HeaderButton>
       <HeaderButton left={958} w={86} outline active={!!s.code}>
-        <Code2 className="size-3.5" /> Código
+        <Code2 className="size-3.5" /> {t('pantalla-lienzo.comun.codigo')}
       </HeaderButton>
       <HeaderButton left={1052} w={118} outline>
-        <Smartphone className="size-3.5" /> Exportar Expo
+        <Smartphone className="size-3.5" /> {t('pantalla-lienzo.comun.exportar_expo')}
       </HeaderButton>
       <HeaderButton left={1178} w={90} primary>
-        <Download className="size-3.5" /> Exportar
+        <Download className="size-3.5" /> {t('pantalla-lienzo.comun.exportar')}
       </HeaderButton>
     </div>
   )
 }
 
 function LeftNav({ nav, instant }: { nav: StageState['nav']; instant: boolean }) {
+  const t = useT()
   const item = (k: 'blocks' | 'outline', icon: ReactNode, label: string, y: number) => (
     <div className={cn('absolute left-0 flex w-[60px] flex-col items-center gap-1 text-[10px] font-medium', nav === k ? 'text-enlace' : 'text-muted-foreground')} style={{ top: y - 22 }}>
       {icon}
@@ -223,15 +226,15 @@ function LeftNav({ nav, instant }: { nav: StageState['nav']; instant: boolean })
   return (
     <div className="absolute top-[60px] bottom-0 left-0 w-[60px] border-r bg-background">
       <motion.div className="absolute right-0 w-[3px] rounded-full bg-primary" animate={{ top: (nav === 'blocks' ? POS.nav.blocks.y : POS.nav.outline.y) - 60 - 26 }} style={{ height: 52 }} transition={instant ? { duration: 0 } : spring} />
-      {item('blocks', <Wrench className="size-5" />, 'Bloques', POS.nav.blocks.y - 60)}
-      {item('outline', <Layers className="size-5" />, 'Estructura', POS.nav.outline.y - 60)}
+      {item('blocks', <Wrench className="size-5" />, t('pantalla-lienzo.comun.bloques'), POS.nav.blocks.y - 60)}
+      {item('outline', <Layers className="size-5" />, t('pantalla-lienzo.comun.estructura'), POS.nav.outline.y - 60)}
     </div>
   )
 }
 
 /* ───────────── panel izquierdo ───────────── */
 
-const PRIMS = ['Sección', 'Columnas', 'Pila', 'Texto']
+const prims = (): string[] => [tr('pantalla-lienzo.video_escena.seccion'), tr('pantalla-lienzo.video_escena.columnas'), tr('pantalla-lienzo.video_escena.pila'), tr('pantalla-lienzo.comun.texto')]
 const LIB_TITLES: Record<string, string> = {
   [THUMBS.heroDusk]: 'Hero 9 · Tailark',
   [THUMBS.heroData]: 'Hero 38 · Watermelon UI',
@@ -260,11 +263,12 @@ function ResultCard({ id, y, hovered }: { id: string; y: number; hovered: boolea
 }
 
 function outlineRows(blocks: Block[]) {
-  const label = (b: Block) => (b.kind === 'section' ? 'Sección' : b.kind === 'heading' ? `Texto · ${b.label}` : b.kind === 'hero' ? 'Hero 38' : b.kind === 'navbar' ? 'Navbar' : (LIB_TITLES[b.thumb ?? ''] ?? 'Bloque').split(' · ')[0])
+  const label = (b: Block) => (b.kind === 'section' ? tr('pantalla-lienzo.video_escena.seccion') : b.kind === 'heading' ? `${tr('pantalla-lienzo.comun.texto')} · ${b.label}` : b.kind === 'hero' ? 'Hero 38' : b.kind === 'navbar' ? 'Navbar' : (LIB_TITLES[b.thumb ?? ''] ?? tr('pantalla-lienzo.video_escena.bloque')).split(' · ')[0])
   return blocks.map((b) => ({ id: b.id, label: label(b), depth: b.in ? 1 : 0 }))
 }
 
 function Drawer({ s, local, searching, instant }: { s: StageState; local: number; searching: string; instant: boolean }) {
+  const t = useT()
   const typing = s.query && searching.length < s.query.text.length && local >= s.query.at
   return (
     <div className="absolute top-[60px] bottom-0 left-[60px] w-[240px] overflow-hidden border-r bg-sidebar/50">
@@ -276,14 +280,14 @@ function Drawer({ s, local, searching, instant }: { s: StageState; local: number
             {typing && <span className="ml-px inline-block h-3.5 w-px translate-y-0.5 animate-pulse bg-foreground" />}
           </span>
         ) : (
-          <span className="truncate whitespace-nowrap text-muted-foreground">Buscar en 9.644 componentes…</span>
+          <span className="truncate whitespace-nowrap text-muted-foreground">{t('pantalla-lienzo.video_escena.buscar', { n: '9.644' })}</span>
         )}
       </div>
       <div className="absolute inset-0 -top-[60px] -left-[60px]">
         <AnimatePresence mode="popLayout">
           {s.nav === 'outline' ? (
             <motion.div key="outline" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={instant ? { duration: 0 } : { duration: 0.3 }}>
-              <div className="absolute top-[100px] left-[72px] text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Estructura de la página</div>
+              <div className="absolute top-[100px] left-[72px] text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{t('pantalla-lienzo.video_escena.estructura_pagina')}</div>
               <LayoutGroup>
                 {outlineRows(s.blocks).map((r, k) => (
                   <motion.div
@@ -304,14 +308,14 @@ function Drawer({ s, local, searching, instant }: { s: StageState; local: number
               <AnimatePresence>
                 {!searching && (
                   <motion.div key="prims" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }}>
-                    <div className="absolute top-[118px] left-[72px] text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Layout</div>
-                    {PRIMS.map((p, k) => (
+                    <div className="absolute top-[118px] left-[72px] text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{t('pantalla-lienzo.video_escena.layout')}</div>
+                    {prims().map((p, k) => (
                       <div key={p} className="absolute flex h-[34px] w-[216px] items-center rounded-md border bg-card px-3 text-[13px] font-medium shadow-xs" style={{ left: 72, top: POS.primitive(k).y - 17 }}>
                         {p}
                         <span className="ml-auto text-muted-foreground/60">⠿</span>
                       </div>
                     ))}
-                    <div className="absolute top-[316px] left-[72px] text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">Del libro · probados</div>
+                    <div className="absolute top-[316px] left-[72px] text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">{t('pantalla-lienzo.video_escena.del_libro')}</div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -333,6 +337,7 @@ function Drawer({ s, local, searching, instant }: { s: StageState; local: number
 const FRAME_W = { desktop: 640, tablet: 400, phone: 232 }
 
 function HeroMock({ s, local, compact }: { s: StageState; local: number; compact?: boolean }) {
+  const t = useT()
   const title = s.heroTitle ? typed(s.heroTitle, local, TYPE_MS.title) || ' ' : HERO_DEFAULT
   const typing = s.heroTitle && local >= s.heroTitle.at && title.length < s.heroTitle.text.length
   return (
@@ -341,7 +346,7 @@ function HeroMock({ s, local, compact }: { s: StageState; local: number; compact
       <AnimatePresence>
         {s.badge && (
           <motion.div className="relative mx-auto mb-2 w-fit rounded-full border border-white/30 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium" initial={{ opacity: 0, y: -6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }}>
-            ✦ Nuevo
+            ✦ {t('pantalla-lienzo.video_escena.nuevo')}
           </motion.div>
         )}
       </AnimatePresence>
@@ -349,22 +354,23 @@ function HeroMock({ s, local, compact }: { s: StageState; local: number; compact
         {title}
         {typing && <span className="ml-0.5 inline-block h-[0.9em] w-0.5 translate-y-0.5 animate-pulse bg-white" />}
       </div>
-      <p className={cn('relative mx-auto mt-2 max-w-[380px] text-white/70', compact ? 'text-[10px]' : 'text-[12px]')}>Descubre patrones y decide con datos, sin hojas de cálculo eternas.</p>
+      <p className={cn('relative mx-auto mt-2 max-w-[380px] text-white/70', compact ? 'text-[10px]' : 'text-[12px]')}>{t('pantalla-lienzo.video_escena.hero_bajada')}</p>
       <motion.div className="relative mx-auto mt-3.5 w-fit rounded-full px-4 py-1.5 text-[12px] font-semibold text-white shadow-lg" animate={{ backgroundColor: s.accent }} transition={{ duration: 0.5 }}>
-        Empezar gratis
+        {t('pantalla-lienzo.video_escena.empezar_gratis')}
       </motion.div>
     </div>
   )
 }
 
 function BlockView({ b, s, local, compact }: { b: Block; s: StageState; local: number; compact: boolean }) {
+  const t = useT()
   const selected = s.selected === b.id
   const inner = (() => {
     switch (b.kind) {
       case 'section':
         return (
           <div className={cn('relative min-h-[84px] rounded-lg border-2 border-dashed p-3 pt-6 transition-colors', s.drop === 'section' ? 'border-primary bg-primary/5' : 'border-border')}>
-            <span className="absolute top-1.5 left-2 rounded bg-muted px-1.5 text-[9px] font-medium text-muted-foreground">Sección</span>
+            <span className="absolute top-1.5 left-2 rounded bg-muted px-1.5 text-[9px] font-medium text-muted-foreground">{t('pantalla-lienzo.video_escena.seccion')}</span>
             <AnimatePresence>
               {s.blocks
                 .filter((c) => c.in === b.id)
@@ -386,12 +392,12 @@ function BlockView({ b, s, local, compact }: { b: Block; s: StageState; local: n
             <b className="text-[12px]">Acme</b>
             {!compact && (
               <span className="ml-auto flex gap-3 text-muted-foreground">
-                <span>Producto</span>
-                <span>Precios</span>
+                <span>{t('pantalla-lienzo.video_escena.producto')}</span>
+                <span>{t('pantalla-lienzo.video_escena.precios')}</span>
                 <span>Blog</span>
               </span>
             )}
-            <span className={cn('rounded-md bg-foreground px-2 py-0.5 text-background', compact && 'ml-auto')}>Entrar</span>
+            <span className={cn('rounded-md bg-foreground px-2 py-0.5 text-background', compact && 'ml-auto')}>{t('pantalla-lienzo.comun.entrar')}</span>
           </div>
         )
       case 'image':
@@ -419,6 +425,7 @@ function BlockView({ b, s, local, compact }: { b: Block; s: StageState; local: n
 }
 
 function CanvasArea({ s, local, instant }: { s: StageState; local: number; instant: boolean }) {
+  const t = useT()
   const w = FRAME_W[s.device]
   const compact = s.device !== 'desktop'
   const roots = s.blocks.filter((b) => !b.in)
@@ -455,11 +462,11 @@ function CanvasArea({ s, local, instant }: { s: StageState; local: number; insta
                   animate={{ opacity: 1, height: 64 }}
                   exit={{ opacity: 0, height: 0 }}
                 >
-                  Suelta aquí
+                  {t('pantalla-lienzo.video_escena.suelta_aqui')}
                 </motion.div>
               )}
             </AnimatePresence>
-            {!roots.length && !s.drop && <div className="grid h-[480px] place-items-center text-[13px] text-muted-foreground">Arrastra un bloque aquí</div>}
+            {!roots.length && !s.drop && <div className="grid h-[480px] place-items-center text-[13px] text-muted-foreground">{t('pantalla-lienzo.video_escena.arrastra_bloque')}</div>}
           </motion.div>
         </motion.div>
       </div>
@@ -470,6 +477,7 @@ function CanvasArea({ s, local, instant }: { s: StageState; local: number; insta
 /* ───────────── panel derecho ───────────── */
 
 function RightPanel({ s, local }: { s: StageState; local: number }) {
+  const t = useT()
   const sel = s.selected === 'h1'
   const title = s.heroTitle ? typed(s.heroTitle, local, TYPE_MS.title) : HERO_DEFAULT
   const typing = s.heroTitle && local >= s.heroTitle.at && title.length < s.heroTitle.text.length
@@ -478,44 +486,48 @@ function RightPanel({ s, local }: { s: StageState; local: number }) {
       <div className="flex h-[52px] items-center gap-1.5 border-b px-4 text-[14px] font-semibold">
         {sel ? (
           <>
-            <span className="text-enlace">Página</span> <span className="text-muted-foreground">›</span> Hero 38
+            <span className="text-enlace">{t('pantalla-lienzo.video_escena.pagina')}</span> <span className="text-muted-foreground">›</span> Hero 38
           </>
         ) : (
-          'Página'
+          t('pantalla-lienzo.video_escena.pagina')
         )}
       </div>
       <AnimatePresence mode="wait">
         {sel ? (
           <motion.div key="hero" className="absolute inset-x-0 top-[52px]" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
-            <p className="absolute top-[52px] left-4 text-[12px] font-medium text-muted-foreground">Título</p>
+            <p className="absolute top-[52px] left-4 text-[12px] font-medium text-muted-foreground">{t('pantalla-lienzo.comun.titulo')}</p>
             <div className={cn('absolute top-[70px] left-4 flex h-[30px] w-[248px] items-center overflow-hidden rounded-md border bg-card px-2.5 text-[12px] whitespace-nowrap', typing && 'border-primary ring-2 ring-primary/25')}>
               {title}
               {typing && <span className="ml-px inline-block h-3.5 w-px animate-pulse bg-foreground" />}
             </div>
-            <p className="absolute top-[130px] left-4 text-[12px] font-medium text-muted-foreground">Color del botón</p>
+            <p className="absolute top-[130px] left-4 text-[12px] font-medium text-muted-foreground">{t('pantalla-lienzo.video_escena.color_boton')}</p>
             <div className="absolute top-[152px] left-[25px] flex gap-2">
               {['#f97316', '#14b8a6', '#6366f1', '#e11d48'].map((c) => (
                 <span key={c} className={cn('size-[22px] rounded-md border-2 border-background shadow-sm', s.accent === c && 'ring-2 ring-foreground')} style={{ background: c }} />
               ))}
             </div>
-            <p className="absolute top-[216px] left-4 text-[12px] font-medium text-muted-foreground">Mostrar insignia</p>
+            <p className="absolute top-[216px] left-4 text-[12px] font-medium text-muted-foreground">{t('pantalla-lienzo.video_escena.mostrar_insignia')}</p>
             <motion.div className="absolute top-[218px] left-[222px] h-5 w-9 rounded-full" animate={{ backgroundColor: s.badge ? 'var(--color-primary)' : 'var(--color-muted)' }}>
               <motion.span className="absolute top-0.5 size-4 rounded-full bg-white shadow" animate={{ left: s.badge ? 18 : 2 }} transition={spring} />
             </motion.div>
-            <p className="absolute top-[268px] left-4 text-[12px] font-medium text-muted-foreground">Alineación</p>
+            <p className="absolute top-[268px] left-4 text-[12px] font-medium text-muted-foreground">{t('pantalla-lienzo.inspector.alineacion')}</p>
             <div className="absolute top-[288px] left-4 flex w-[248px] overflow-hidden rounded-md border text-[11px]">
-              {['Izquierda', 'Centro', 'Derecha'].map((x) => (
-                <span key={x} className={cn('flex-1 py-1 text-center', x === 'Centro' && 'bg-accent font-medium')}>
-                  {x}
+              {([
+                ['Izquierda', t('pantalla-lienzo.video_escena.izquierda')],
+                ['Centro', t('pantalla-lienzo.inspector.centro')],
+                ['Derecha', t('pantalla-lienzo.video_escena.derecha')],
+              ] as const).map(([v, etiqueta]) => (
+                <span key={v} className={cn('flex-1 py-1 text-center', v === 'Centro' && 'bg-accent font-medium')}>
+                  {etiqueta}
                 </span>
               ))}
             </div>
           </motion.div>
         ) : (
           <motion.div key="page" className="p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <p className="text-[12px] font-medium text-muted-foreground">Título de la página</p>
+            <p className="text-[12px] font-medium text-muted-foreground">{t('pantalla-lienzo.video_escena.titulo_pagina')}</p>
             <div className="mt-1.5 h-[30px] rounded-md border bg-card" />
-            <p className="mt-6 text-[12px] text-muted-foreground">Selecciona un bloque del lienzo para editar sus propiedades.</p>
+            <p className="mt-6 text-[12px] text-muted-foreground">{t('pantalla-lienzo.video_escena.selecciona_bloque')}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -526,6 +538,7 @@ function RightPanel({ s, local }: { s: StageState; local: number }) {
 /* ───────────── capas flotantes ───────────── */
 
 function LivePreview({ s, local }: { s: StageState; local: number }) {
+  const t = useT()
   return (
     <motion.div
       className="absolute top-[200px] left-[310px] z-40 w-[460px] overflow-hidden rounded-2xl border bg-popover shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)]"
@@ -544,7 +557,7 @@ function LivePreview({ s, local }: { s: StageState; local: number }) {
         </div>
         <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
           <motion.span className="size-1.5 rounded-full bg-emerald-500" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
-          En vivo
+          {t('pantalla-lienzo.video_escena.en_vivo')}
         </span>
       </div>
     </motion.div>
@@ -552,11 +565,12 @@ function LivePreview({ s, local }: { s: StageState; local: number }) {
 }
 
 function TemplatesMenu() {
+  const t = useT()
   const items = [
-    ['Landing', 'Navbar, hero, funciones, precios y testimonios'],
-    ['Dashboard', 'KPIs, gráfico y ventas recientes'],
-    ['Login', 'Inicio de sesión con email y redes'],
-    ['Perfil móvil', 'Avatar, estadísticas y galería'],
+    ['Landing', t('pantalla-lienzo.video_escena.landing_desc')],
+    ['Dashboard', t('pantalla-lienzo.video_escena.dashboard_desc')],
+    ['Login', t('pantalla-lienzo.video_escena.login_desc')],
+    [t('pantalla-lienzo.video_escena.perfil_movil'), t('pantalla-lienzo.video_escena.perfil_desc')],
   ]
   return (
     <motion.div
@@ -601,6 +615,7 @@ const CODE: [string, string][] = [
 const CODE_COLOR: Record<string, string> = { k: 'text-sky-300', f: 'text-violet-300', p: 'text-zinc-300', t: 'text-amber-200', '': '' }
 
 function CodePanel({ at, local }: { at: number; local: number }) {
+  const t = useT()
   const shown = Math.max(0, Math.floor((local - at - 300) / 110))
   return (
     <motion.div
@@ -612,7 +627,7 @@ function CodePanel({ at, local }: { at: number; local: number }) {
     >
       <div className="flex h-11 items-center gap-2 border-b border-zinc-800 px-4 font-sans text-[13px]">
         <Code2 className="size-4 text-zinc-400" /> page.tsx
-        <span className="ml-2 rounded bg-emerald-500/15 px-1.5 text-[10px] text-emerald-400">TSX · listo para copiar</span>
+        <span className="ml-2 rounded bg-emerald-500/15 px-1.5 text-[10px] text-emerald-400">{t('pantalla-lienzo.video_escena.tsx_listo')}</span>
         <X className="ml-auto size-4 text-zinc-400" />
       </div>
       <div className="p-4 leading-6">
@@ -627,23 +642,29 @@ function CodePanel({ at, local }: { at: number; local: number }) {
   )
 }
 
-const STEPS = ['Resolviendo componentes…', 'Copiando 5 componentes y sus estilos…', 'Generando package.json y vite.config…', 'Comprimiendo…']
+const exportSteps = (): string[] => [
+  tr('pantalla-lienzo.video_escena.paso_resolviendo'),
+  tr('pantalla-lienzo.video_escena.paso_copiando'),
+  tr('pantalla-lienzo.video_escena.paso_generando'),
+  tr('pantalla-lienzo.video_escena.paso_comprimiendo'),
+]
 
 function ExportDialog({ at, local }: { at: number; local: number }) {
+  const t = useT()
   const p = Math.min(1, Math.max(0, (local - at - 700) / 2200))
   const done = local - at > 3000
   return (
     <motion.div className="absolute inset-0 z-40 grid place-items-center bg-black/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <motion.div className="w-[500px] overflow-hidden rounded-2xl border bg-popover shadow-2xl" initial={{ y: 30, scale: 0.95 }} animate={{ y: 0, scale: 1 }} transition={spring}>
         <div className="border-b px-5 py-4">
-          <p className="text-[16px] font-semibold">Exportar proyecto</p>
-          <p className="text-[12px] text-muted-foreground">Un proyecto Vite + React + Tailwind listo para correr.</p>
+          <p className="text-[16px] font-semibold">{t('pantalla-lienzo.video_escena.exportar_proyecto')}</p>
+          <p className="text-[12px] text-muted-foreground">{t('pantalla-lienzo.video_escena.exportar_bajada')}</p>
         </div>
         <div className="space-y-2 px-5 py-4">
           {[
-            ['Proyecto Vite (ZIP)', 'npm install && npm run dev', true],
-            ['Proyecto Expo', 'Para iOS y Android', false],
-            ['Solo el código', 'page.tsx y componentes', false],
+            [t('pantalla-lienzo.video_escena.opcion_vite'), 'npm install && npm run dev', true],
+            [t('pantalla-lienzo.video_escena.opcion_expo'), t('pantalla-lienzo.video_escena.opcion_expo_desc'), false],
+            [t('pantalla-lienzo.video_escena.opcion_codigo'), t('pantalla-lienzo.video_escena.opcion_codigo_desc'), false],
           ].map(([a, b, on]) => (
             <div key={a as string} className={cn('flex items-center gap-3 rounded-lg border px-3 py-2', on && 'border-primary bg-primary/5')}>
               <Package className={cn('size-4', on ? 'text-enlace' : 'text-muted-foreground')} />
@@ -658,7 +679,7 @@ function ExportDialog({ at, local }: { at: number; local: number }) {
             <div className="h-2 overflow-hidden rounded-full bg-muted">
               <motion.div className="h-full rounded-full bg-primary" style={{ width: `${p * 100}%` }} />
             </div>
-            <p className="mt-1.5 text-[11px] text-muted-foreground">{done ? '¡Listo!' : STEPS[Math.min(STEPS.length - 1, Math.floor(p * STEPS.length))]}</p>
+            <p className="mt-1.5 text-[11px] text-muted-foreground">{done ? t('pantalla-lienzo.comun.listo') : exportSteps()[Math.min(exportSteps().length - 1, Math.floor(p * exportSteps().length))]}</p>
           </div>
           <AnimatePresence>
             {done && (
@@ -668,7 +689,7 @@ function ExportDialog({ at, local }: { at: number; local: number }) {
                 </motion.span>
                 <div>
                   <p className="text-[13px] font-semibold">mi-proyecto.zip</p>
-                  <p className="text-[11px] text-muted-foreground">84 KB · descargado</p>
+                  <p className="text-[11px] text-muted-foreground">{t('pantalla-lienzo.video_escena.descargado')}</p>
                 </div>
               </motion.div>
             )}
@@ -689,6 +710,7 @@ const TERM: { cmd?: string; out?: string; ok?: boolean }[] = [
 ]
 
 function TerminalPanel({ at, local }: { at: number; local: number }) {
+  const t = useT()
   const elapsed = local - at - 300
   let budget = elapsed
   return (
@@ -703,7 +725,7 @@ function TerminalPanel({ at, local }: { at: number; local: number }) {
         <span className="size-2.5 rounded-full bg-red-500/80" />
         <span className="size-2.5 rounded-full bg-amber-400/80" />
         <span className="size-2.5 rounded-full bg-emerald-500/80" />
-        <Terminal className="ml-2 size-3.5" /> Terminal
+        <Terminal className="ml-2 size-3.5" /> {t('pantalla-lienzo.comun.terminal')}
       </div>
       <div className="space-y-1 p-4">
         {TERM.map((l, k) => {
@@ -768,7 +790,8 @@ function Backdrop() {
 }
 
 function Intro() {
-  const title = 'El canvas de Puzel'
+  const t = useT()
+  const title = t('pantalla-lienzo.video_escena.intro_titulo')
   return (
     <motion.div className="absolute inset-0 z-[70] overflow-hidden text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.06, filter: 'blur(12px)' }} transition={{ duration: 0.6 }}>
       <Backdrop />
@@ -792,7 +815,7 @@ function Intro() {
       <div className="absolute inset-0 grid place-items-center">
         <div className="text-center">
           <motion.div className="mx-auto mb-5 w-fit rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[14px] font-medium backdrop-blur" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-            Guía en video · 1 min 30 s
+            {t('pantalla-lienzo.video_escena.intro_guia')}
           </motion.div>
           <h1 className="font-serif text-[84px] leading-none font-semibold tracking-tight">
             {title.split('').map((ch, k) => (
@@ -802,10 +825,10 @@ function Intro() {
             ))}
           </h1>
           <motion.p className="mx-auto mt-5 max-w-[640px] text-[22px] text-white/75" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.6 }}>
-            Arma páginas con 9.644 componentes reales, edítalas sin código y llévatelas como proyecto.
+            {t('pantalla-lienzo.video_escena.intro_bajada', { n: '9.644' })}
           </motion.p>
           <div className="mt-7 flex justify-center gap-3">
-            {['Arrastra', 'Edita', 'Prueba', 'Exporta'].map((w, k) => (
+            {[t('pantalla-lienzo.video_escena.arrastra'), t('pantalla-lienzo.video_escena.edita'), t('pantalla-lienzo.video_escena.prueba'), t('pantalla-lienzo.video_escena.exporta')].map((w, k) => (
               <motion.span key={w} className="rounded-full bg-white px-4 py-1.5 text-[15px] font-semibold text-zinc-900" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8 + k * 0.15, type: 'spring', stiffness: 400, damping: 18 }}>
                 {k + 1}. {w}
               </motion.span>
@@ -818,14 +841,23 @@ function Intro() {
 }
 
 function Outro({ children }: { children?: ReactNode }) {
-  const done = ['Arrastra bloques', 'Encuentra componentes', 'Edita sin código', 'Ordena con Estructura', 'Cada pantalla', 'Plantillas', 'Llévala a código']
+  const t = useT()
+  const done = [
+    t('pantalla-lienzo.video_escena.hecho_arrastra'),
+    t('pantalla-lienzo.video_escena.hecho_encuentra'),
+    t('pantalla-lienzo.video_escena.hecho_edita'),
+    t('pantalla-lienzo.video_escena.hecho_ordena'),
+    t('pantalla-lienzo.video_escena.hecho_pantalla'),
+    t('pantalla-lienzo.header.plantillas'),
+    t('pantalla-lienzo.video_escena.hecho_codigo'),
+  ]
   return (
     <motion.div className="absolute inset-0 z-[70] overflow-hidden text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
       <Backdrop />
       <div className="absolute inset-0 grid place-items-center">
         <div className="text-center">
           <motion.h2 className="font-serif text-[64px] font-semibold tracking-tight" initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.7, ease: EASE }}>
-            Listo para construir
+            {t('pantalla-lienzo.video_escena.outro_titulo')}
           </motion.h2>
           <div className="mx-auto mt-6 grid max-w-[760px] grid-cols-2 gap-x-10 gap-y-2.5 text-left text-[18px]">
             {done.map((d, k) => (

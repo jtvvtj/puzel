@@ -11,6 +11,7 @@ platforms:
 categories:
   - finanzas-personales
   - finance
+  - terminal
 stack:
   - docker
 license: GPL-3.0

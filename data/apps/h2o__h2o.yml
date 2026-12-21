@@ -1,0 +1,64 @@
+id: h2o__h2o
+name: h2o
+owner: h2o
+repo: h2o/h2o
+url: https://github.com/h2o/h2o
+homepage: https://h2o.examp1e.net
+description: H2O - the optimized HTTP/1, HTTP/2, HTTP/3 server
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 11592
+  forks: 901
+  openIssues: 628
+  pushedAt: 2026-12-08T06:54:22Z
+  createdAt: 2014-08-16T23:59:03Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Perl
+    - Wolfram Language
+    - Shell
+    - Ruby
+    - CMake
+  latestRelease:
+    tag: tag-no-more-releases
+    publishedAt: 2026-01-19T04:00:41Z
+  defaultBranch: master
+  headSha: 52a347613224200d184b8272815bc5fa8cdd5878
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.7
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:12.882Z

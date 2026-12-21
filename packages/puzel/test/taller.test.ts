@@ -209,3 +209,31 @@ it('«Arreglarla» una copia que no arma: manda a arreglar lo que no deja armarl
   expect(m[0]).toMatchObject({ base: true, rasgos })
   expect(m[0].minutos).toBeGreaterThan(0)
 }), 30_000)
+it('anota cuánto tarda cada paso y dice en cuál va y cuánto falta', () => conAsistente('tiempos', async ({ t, modo, hasta }) => {
+  t.crear({ ...base, tipo: 'pagina' })
+  await hasta(quieta)
+  const ficha = () => JSON.parse(readFileSync(join(t.raiz, '.puzel', 'cafe-andino.json'), 'utf8'))
+  expect(ficha().tiempos.length).toBeGreaterThan(0)
+  expect(ficha().tiempos.at(-1)).toMatchObject({ proceso: 'crear', fin: true })
+  // la lista para la pantalla no lleva los tiempos, y una app quieta no tiene avance
+  expect(t.apps()[0]).toMatchObject({ id: 'cafe-andino', avance: null })
+  expect(t.apps()[0]).not.toHaveProperty('tiempos')
+  // primer cambio: todavía no hay cambios medidos
+  modo('mudo')
+  const { tokens } = t.cambiar('cafe-andino', 'otro color')
+  const v = await hasta((p) => p.fase === 'trabajando' && p.avance && p.tokens > tokens)
+  expect(v.avance).toMatchObject({ proceso: 'cambiar', n: 2, de: 4, falta: 'todavía no sé cuánto tarda' })
+  // el mismo número que la lista de «Tu app»
+  expect([v.avance.de, v.etapas[v.avance.n - 1].paso]).toEqual([v.etapas.length, v.paso])
+  expect(t.apps()[0]!.avance).toMatchObject({ proceso: 'cambiar' })
+  // detenido no cuenta como medida
+  t.detener('cafe-andino')
+  expect(ficha().tiempos.every((x: any) => x.hasta !== undefined)).toBe(true)
+  modo('bien')
+  t.cambiar('cafe-andino', 'letra más grande')
+  await hasta(quieta)
+  modo('mudo')
+  const otra = t.cambiar('cafe-andino', 'botón azul')
+  expect((await hasta((p) => p.fase === 'trabajando' && p.avance && p.tokens > otra.tokens)).avance.falta).toMatch(/^faltan? ~\d+ min aprox\.$/)
+  t.detener('cafe-andino')
+}), 30_000)

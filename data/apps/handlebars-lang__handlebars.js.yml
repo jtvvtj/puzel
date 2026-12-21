@@ -1,0 +1,66 @@
+id: handlebars-lang__handlebars.js
+name: handlebars.js
+owner: handlebars-lang
+repo: handlebars-lang/handlebars.js
+url: https://github.com/handlebars-lang/handlebars.js
+homepage: http://handlebarsjs.com
+description: Minimal templating on steroids.
+kind: template
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 18701
+  forks: 2096
+  openIssues: 77
+  pushedAt: 2026-10-06T20:39:21Z
+  createdAt: 2010-07-31T18:54:46Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Shell
+    - HTML
+    - Ruby
+    - Handlebars
+  latestRelease:
+    tag: v4.7.10
+    publishedAt: 2026-10-05T23:07:23Z
+  defaultBranch: master
+  headSha: 13a7a679910d2adbfe7f6fad61ce8f98426b0378
+  isTemplate: false
+  topics:
+    - handlebars
+    - mustache
+    - templates
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 21.4
+  recency: 16
+  scorecard: 7.8
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

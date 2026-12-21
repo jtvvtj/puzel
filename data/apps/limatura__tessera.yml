@@ -13,6 +13,7 @@ platforms:
 categories:
   - por-revisar
   - files
+  - terminal
 stack:
   - react
   - rust

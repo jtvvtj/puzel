@@ -15,8 +15,10 @@ import { libTitle } from '@/components/book/catalog'
 import { getItem } from '@/lib/registry-detail'
 import { librariesById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 
 export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number }) {
+  const tr = useT()
   const [open, setOpen] = useState(false)
   const [text, setText] = useState<string | null>(null)
   useEffect(() => {
@@ -39,17 +41,17 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
             <LicenseBadge kind={lib.licenseKind} />
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            {count} {count === 1 ? 'pieza' : 'piezas'} · Licencia <b className="font-medium text-foreground">{lib.license}</b> — {info.title.toLowerCase()}.
+            {tr('piezas.comun.pieza_cuantas', { n: count })} · {tr('piezas.comun.licencia')} <b className="font-medium text-foreground">{lib.license}</b> — {info.title.toLowerCase()}.
           </p>
           {lib.notes && <p className="mt-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{lib.notes}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           <a href={lib.url} target="_blank" rel="noreferrer" className={btn({ size: 'sm' })}>
-            <ExternalLink /> Sitio
+            <ExternalLink /> {tr('piezas.detalle.sitio')}
           </a>
           {lib.repo && (
             <a href={lib.repo} target="_blank" rel="noreferrer" className={btn({ size: 'sm' })}>
-              <GitBranch /> Repositorio
+              <GitBranch /> {tr('piezas.detalle.repositorio')}
             </a>
           )}
         </div>
@@ -62,12 +64,12 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
             onClick={() => setOpen((o) => !o)}
             className="flex w-full items-center gap-2 px-5 py-2.5 text-left text-[13px] font-medium hover:bg-accent/60 focus-visible:bg-accent focus-visible:outline-none"
           >
-            <Scale className="size-4 text-muted-foreground" /> Texto de la licencia
+            <Scale className="size-4 text-muted-foreground" /> {tr('piezas.detalle.texto_licencia')}
             <ChevronDown className={cn('ml-auto size-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
           </button>
           {open && (
             <pre className="max-h-80 overflow-auto border-t bg-muted/30 px-5 py-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">
-              {text ?? 'Cargando…'}
+              {text ?? tr('piezas.comun.cargando')}
             </pre>
           )}
         </div>
@@ -83,12 +85,13 @@ type ListHeaderProps = {
 }
 
 export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
+  const tr = useT()
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(collection?.name ?? '')
   const [confirm, setConfirm] = useState(false)
   useEffect(() => setName(collection?.name ?? ''), [collection?.name])
-  const title = kind === 'favorites' ? 'Favoritos' : (collection?.name ?? 'Colección')
+  const title = kind === 'favorites' ? tr('piezas.comun.favoritos') : (collection?.name ?? tr('piezas.comun.coleccion'))
   const ids = items.map((i) => i.id)
 
   const exportAs = async (format: ExportFormat) => {
@@ -98,12 +101,12 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
     const list = items.map((i, k) => ({ id: i.id, title: i.title, library: libTitle(i.library), license: i.source.license, url: full[k]?.source.url ?? librariesById.get(i.library)?.url ?? '' }))
     const text = serializeList(title, list, format)
     if (format === 'ids') {
-      void navigator.clipboard.writeText(text).then(() => toast('Ids copiados al portapapeles'))
+      void navigator.clipboard.writeText(text).then(() => toast(tr('piezas.detalle.ids_copiados')))
       return
     }
     const ext = format === 'json' ? 'json' : 'md'
     downloadText(`${slugify(title)}.${ext}`, text, format === 'json' ? 'application/json' : 'text/markdown')
-    toast(`Exportado ${slugify(title)}.${ext}`)
+    toast(tr('piezas.detalle.exportado', { archivo: `${slugify(title)}.${ext}` }))
   }
 
   const save = () => {
@@ -127,7 +130,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
           >
             <input
               autoFocus
-              aria-label="Nombre de la colección"
+              aria-label={tr('piezas.comun.nombre_coleccion')}
               value={name}
               maxLength={60}
               onChange={(e) => setName(e.target.value)}
@@ -140,16 +143,16 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
           <h2 id="col-title" className="flex items-center gap-2 truncate font-serif text-2xl font-semibold tracking-tight">
             <span className="truncate">{title}</span>
             {collection && (
-              <button type="button" onClick={() => setEditing(true)} aria-label="Renombrar colección" className={btn({ variant: 'ghost', size: 'icon-sm' })}>
+              <button type="button" onClick={() => setEditing(true)} aria-label={tr('piezas.detalle.renombrar_coleccion')} className={btn({ variant: 'ghost', size: 'icon-sm' })}>
                 <Pencil />
               </button>
             )}
           </h2>
         )}
         <p className="text-sm text-muted-foreground">
-          {items.length} {items.length === 1 ? 'pieza' : 'piezas'}
-          {collection && <> · actualizada {new Date(collection.updatedAt).toLocaleDateString('es', { day: 'numeric', month: 'short' })}</>}
-          <span className="hidden sm:inline"> · guardado solo en este navegador</span>
+          {tr('piezas.comun.pieza_cuantas', { n: items.length })}
+          {collection && <> · {tr('piezas.detalle.actualizada')} {new Date(collection.updatedAt).toLocaleDateString('es', { day: 'numeric', month: 'short' })}</>}
+          <span className="hidden sm:inline"> · {tr('piezas.detalle.guardado_navegador')}</span>
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -157,43 +160,43 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
           variant="primary"
           disabled={!ids.length}
           onClick={() => navigate({ to: '/canvas', search: { add: canvasAddParam(ids) } })}
-          title="Abre el canvas con todas estas piezas"
+          title={tr('piezas.detalle.abre_canvas')}
         >
-          <LayoutTemplate /> Agregar {kind === 'favorites' ? 'favoritos' : 'colección'} al canvas
+          <LayoutTemplate /> {tr('piezas.detalle.agregar_canvas', { lista: (kind === 'favorites' ? tr('piezas.comun.favoritos') : tr('piezas.comun.coleccion')).toLowerCase() })}
         </Button>
         <Popover
-          label="Exportar"
+          label={tr('piezas.detalle.exportar')}
           trigger={({ toggle, props }) => (
             <Button {...props} onClick={toggle} disabled={!ids.length}>
-              <Download /> Exportar
+              <Download /> {tr('piezas.detalle.exportar')}
             </Button>
           )}
         >
           {(close) => (
             <>
               <MenuItem icon={<FileText />} onClick={() => (close(), exportAs('markdown'))} hint=".md">
-                Lista en Markdown
+                {tr('piezas.detalle.lista_markdown')}
               </MenuItem>
               <MenuItem icon={<Download />} onClick={() => (close(), exportAs('json'))} hint=".json">
-                JSON con metadatos
+                {tr('piezas.detalle.json_metadatos')}
               </MenuItem>
               <MenuItem icon={<Copy />} onClick={() => (close(), exportAs('ids'))}>
-                Copiar ids
+                {tr('piezas.detalle.copiar_ids')}
               </MenuItem>
             </>
           )}
         </Popover>
         <Popover
-          label="Más acciones"
+          label={tr('piezas.detalle.mas_acciones')}
           trigger={({ toggle, props }) => (
-            <Button {...props} onClick={toggle} size="icon" aria-label="Más acciones">
+            <Button {...props} onClick={toggle} size="icon" aria-label={tr('piezas.detalle.mas_acciones')}>
               <MoreHorizontal />
             </Button>
           )}
         >
           {(close) => (
             <MenuItem icon={<Trash2 />} danger onClick={() => (close(), setConfirm(true))}>
-              {kind === 'favorites' ? 'Vaciar favoritos' : 'Eliminar colección'}
+              {kind === 'favorites' ? tr('piezas.detalle.vaciar_favoritos') : tr('piezas.detalle.eliminar_coleccion')}
             </MenuItem>
           )}
         </Popover>
@@ -201,11 +204,11 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
       <Dialog
         open={confirm}
         onClose={() => setConfirm(false)}
-        title={kind === 'favorites' ? '¿Vaciar favoritos?' : `¿Eliminar «${title}»?`}
-        description="Las piezas siguen en el libro; solo se borra esta lista. No se puede deshacer."
+        title={kind === 'favorites' ? tr('piezas.detalle.vaciar_favoritos_pregunta') : tr('piezas.detalle.eliminar_pregunta', { nombre: title })}
+        description={tr('piezas.detalle.eliminar_descripcion')}
         footer={
           <>
-            <Button onClick={() => setConfirm(false)}>Cancelar</Button>
+            <Button onClick={() => setConfirm(false)}>{tr('piezas.comun.cancelar')}</Button>
             <Button
               variant="danger"
               onClick={async () => {
@@ -213,11 +216,11 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
                 if (kind === 'favorites') await clearFavorites()
                 else if (collection) {
                   await deleteCollection(collection.id)
-                  toast(`Colección «${title}» eliminada`)
+                  toast(tr('piezas.detalle.coleccion_eliminada', { nombre: title }))
                 }
               }}
             >
-              <Trash2 /> {kind === 'favorites' ? 'Vaciar' : 'Eliminar'}
+              <Trash2 /> {kind === 'favorites' ? tr('piezas.detalle.vaciar') : tr('piezas.detalle.eliminar')}
             </Button>
           </>
         }

@@ -14,6 +14,7 @@ categories:
   - ciencia
   - dashboard
   - analytics
+  - terminal
 stack:
   - docker
 license: MIT

@@ -11,17 +11,19 @@ import { librariesById } from '@/lib/registry-index'
 import { Button, Dialog, toast } from '@/components/ui'
 import { CodeView } from '@/components/CodeView'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 
 type Tab = 'vite' | 'code' | 'commands' | 'licenses'
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
-  { id: 'vite', label: 'Proyecto Vite', icon: <FolderArchive size={14} /> },
-  { id: 'code', label: 'Solo código', icon: <FileCode2 size={14} /> },
-  { id: 'commands', label: 'Comandos', icon: <Terminal size={14} /> },
-  { id: 'licenses', label: 'Licencias', icon: <Scale size={14} /> },
+  { id: 'vite', get label() { return tr('pantalla-lienzo.export.tab_vite') }, icon: <FolderArchive size={14} /> },
+  { id: 'code', get label() { return tr('pantalla-lienzo.export.tab_code') }, icon: <FileCode2 size={14} /> },
+  { id: 'commands', get label() { return tr('pantalla-lienzo.export.tab_comandos') }, icon: <Terminal size={14} /> },
+  { id: 'licenses', get label() { return tr('pantalla-lienzo.export.tab_licencias') }, icon: <Scale size={14} /> },
 ]
 
 function CopyBlock({ text, label }: { text: string; label: string }) {
+  const t = useT()
   const [done, setDone] = useState(false)
   return (
     <div className="relative">
@@ -29,7 +31,7 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
       <Button
         size="icon-sm"
         variant="ghost"
-        aria-label={`Copiar ${label}`}
+        aria-label={t('pantalla-lienzo.export.copiar', { etiqueta: label })}
         className="absolute top-1.5 right-1.5 text-neutral-300 hover:bg-white/10 hover:text-white"
         onClick={() => {
           void navigator.clipboard
@@ -38,7 +40,7 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
               setDone(true)
               setTimeout(() => setDone(false), 1500)
             })
-            .catch(() => toast('No se pudo copiar'))
+            .catch(() => toast(t('pantalla-lienzo.export.copiar_error')))
         }}
       >
         {done ? <Check /> : <Copy />}
@@ -49,6 +51,7 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
 
 /** Checkbox compartido por los diálogos de export (Vite y Expo). */
 export function ExcludeRestrictedToggle({ checked, disabled, onChange }: { checked: boolean; disabled?: boolean; onChange: (v: boolean) => void }) {
+  const t = useT()
   return (
     <label className="flex cursor-pointer items-start gap-2 text-xs">
       <input
@@ -60,8 +63,8 @@ export function ExcludeRestrictedToggle({ checked, disabled, onChange }: { check
         data-testid="export-exclude-restricted"
       />
       <span>
-        Excluir componentes con licencia restringida
-        <span className="block text-muted-foreground">Se reemplazan por un comentario en el código y no se copian, ni suman dependencias ni avisos de licencia.</span>
+        {t('pantalla-lienzo.export.excluir_restringidos')}
+        <span className="block text-muted-foreground">{t('pantalla-lienzo.export.excluir_detalle')}</span>
       </span>
     </label>
   )
@@ -80,6 +83,7 @@ export function ExportDialog({
   onExcludeRestrictedChange?: (v: boolean) => void
   busy?: boolean
 }) {
+  const t = useT()
   const [tab, setTab] = useState<Tab>('vite')
   const restricted = result ? result.items.filter((i) => isRestricted(i, librariesById.get(i.library)?.licenseKind)) : []
   const codeFiles = result ? codeOnlyFiles(result) : {}
@@ -88,29 +92,29 @@ export function ExportDialog({
     if (!result) return
     const bytes = await zipFiles(codeFiles, `${result.name}-codigo`)
     downloadBlob(new Blob([bytes as BlobPart], { type: 'application/zip' }), `${result.name}-codigo.zip`)
-    toast('ZIP de código descargado')
+    toast(t('pantalla-lienzo.export.zip_codigo'))
   }
 
   return (
     <Dialog
       open={result !== null}
       onClose={onClose}
-      title="Exportar"
-      description="Proyecto Vite + React 19 + TypeScript + Tailwind v4, o solo el código para pegarlo en tu proyecto."
+      title={t('pantalla-lienzo.comun.exportar')}
+      description={t('pantalla-lienzo.export.descripcion')}
       className="max-w-3xl"
       footer={
         result && (
           <>
             <Button variant="ghost" onClick={onClose}>
-              Cerrar
+              {t('pantalla-lienzo.comun.cerrar')}
             </Button>
             {tab === 'code' ? (
               <Button variant="primary" disabled={busy} onClick={() => void downloadCode()}>
-                <Download size={14} /> Descargar {result.name}-codigo.zip
+                <Download size={14} /> {t('pantalla-lienzo.export.descargar_codigo', { nombre: result.name })}
               </Button>
             ) : (
-              <Button variant="primary" disabled={busy} data-testid="export-download-zip" onClick={() => void downloadZip(result).then(() => toast('ZIP descargado'))}>
-                <Download size={14} /> Descargar {result.name}.zip
+              <Button variant="primary" disabled={busy} data-testid="export-download-zip" onClick={() => void downloadZip(result).then(() => toast(t('pantalla-lienzo.export.zip_descargado')))}>
+                <Download size={14} /> {t('pantalla-lienzo.export.descargar_zip', { nombre: result.name })}
               </Button>
             )}
           </>
@@ -119,7 +123,7 @@ export function ExportDialog({
     >
       {result && (
         <div className="space-y-3 px-5 pb-3 text-sm">
-          <div role="tablist" aria-label="Formato de exportación" className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
+          <div role="tablist" aria-label={t('pantalla-lienzo.export.formato_aria')} className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -138,25 +142,30 @@ export function ExportDialog({
 
           {result.excluded.length > 0 && (
             <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs" data-testid="export-excluded">
-              Se excluyeron {result.excluded.length} componente(s) con licencia restringida o que dependen de uno: {result.excluded.map((r) => r.id).join(', ')}. Quedan como comentario en{' '}
+              {t('pantalla-lienzo.export.excluidos', { n: result.excluded.length, ids: result.excluded.map((r) => r.id).join(', ') })}{' '}
               <code>src/page.tsx</code>.
             </p>
           )}
 
           {restricted.length > 0 && (
             <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs">
-              Incluye {restricted.length} componente(s) de uso privado (licencia restringida: {restricted.map((r) => r.id).join(', ')}). No publiques ni redistribuyas ese código.
+              {t('pantalla-lienzo.export.incluye_privados', { n: restricted.length, ids: restricted.map((r) => r.id).join(', ') })}
             </p>
           )}
 
           {tab === 'vite' && (
             <>
               <p>
-                {Object.keys(result.files).length} archivos · {result.items.length} componentes de {result.libraries.length} librerías · {Object.keys(result.dependencies).length} dependencias.
+                {t('pantalla-lienzo.export.resumen', {
+                  archivos: Object.keys(result.files).length,
+                  componentes: result.items.length,
+                  librerias: result.libraries.length,
+                  dependencias: Object.keys(result.dependencies).length,
+                })}
               </p>
-              <CopyBlock label="comandos" text={`cd ${result.name}\n${result.commands.slice(0, 2).map((c) => c.command).join('\n')}`} />
+              <CopyBlock label={t('pantalla-lienzo.export.etiqueta_comandos')} text={`cd ${result.name}\n${result.commands.slice(0, 2).map((c) => c.command).join('\n')}`} />
               <details className="text-xs">
-                <summary className="cursor-pointer">Archivos del ZIP</summary>
+                <summary className="cursor-pointer">{t('pantalla-lienzo.export.archivos_zip')}</summary>
                 <ul className="mt-1 max-h-48 overflow-y-auto font-mono">
                   {Object.keys(result.files).map((f) => (
                     <li key={f}>{f}</li>
@@ -169,25 +178,28 @@ export function ExportDialog({
           {tab === 'code' && (
             <>
               <p>
-                Solo <code>src/page.tsx</code>, los componentes, <code>lib/</code>, un CSS con el tema y <code>THIRD_PARTY_NOTICES.md</code>. Necesitas Tailwind v4 y el alias <code>@/</code> → <code>src/</code>.
+                {t('pantalla-lienzo.export.codigo_solo')} <code>src/page.tsx</code>
+                {t('pantalla-lienzo.export.codigo_componentes')} <code>lib/</code>
+                {t('pantalla-lienzo.export.codigo_css')} <code>THIRD_PARTY_NOTICES.md</code>
+                {t('pantalla-lienzo.export.codigo_alias')} <code>@/</code> → <code>src/</code>.
               </p>
-              <CopyBlock label="instalación" text={result.installCommand} />
+              <CopyBlock label={t('pantalla-lienzo.export.etiqueta_instalacion')} text={result.installCommand} />
               <CodeView code={result.page} maxHeight={320} />
             </>
           )}
 
           {tab === 'commands' && (
             <>
-              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Dependencias npm</h3>
-              <CopyBlock label="instalación" text={result.installCommand} />
-              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Con el CLI de shadcn</h3>
+              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t('pantalla-lienzo.export.dependencias_npm')}</h3>
+              <CopyBlock label={t('pantalla-lienzo.export.etiqueta_instalacion')} text={result.installCommand} />
+              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{t('pantalla-lienzo.export.cli_shadcn')}</h3>
               {result.shadcnCommands.length ? (
                 <>
-                  <p className="text-xs text-muted-foreground">Alternativa a copiar el código: trae cada componente desde su registry original (los imports de page.tsx pueden necesitar ajuste).</p>
-                  <CopyBlock label="comandos shadcn" text={result.shadcnCommands.join('\n')} />
+                  <p className="text-xs text-muted-foreground">{t('pantalla-lienzo.export.alternativa_shadcn')}</p>
+                  <CopyBlock label={t('pantalla-lienzo.export.etiqueta_comandos_shadcn')} text={result.shadcnCommands.join('\n')} />
                 </>
               ) : (
-                <p className="text-xs text-muted-foreground">Ningún componente de esta vista viene de un registry shadcn (solo primitivas o librerías sin CLI): usa el ZIP.</p>
+                <p className="text-xs text-muted-foreground">{t('pantalla-lienzo.export.sin_shadcn')}</p>
               )}
             </>
           )}
@@ -195,10 +207,10 @@ export function ExportDialog({
           {tab === 'licenses' && (
             <>
               <ul className="space-y-1 text-xs">
-                {result.libraries.length === 0 && <li>Solo primitivas propias: no hay código de terceros.</li>}
+                {result.libraries.length === 0 && <li>{t('pantalla-lienzo.export.solo_primitivas')}</li>}
                 {result.libraries.map((l) => (
                   <li key={l.library}>
-                    <strong>{l.title}</strong> · {l.license} ({l.licenseKind}) · {l.items.length} componente(s)
+                    <strong>{l.title}</strong> · {l.license} ({l.licenseKind}) · {l.items.length} {t('pantalla-lienzo.comun.componente_cuenta')}
                   </li>
                 ))}
               </ul>
@@ -208,7 +220,7 @@ export function ExportDialog({
 
           {result.warnings.length > 0 && (
             <details className="text-xs">
-              <summary className="cursor-pointer">{result.warnings.length} aviso(s)</summary>
+              <summary className="cursor-pointer">{t('pantalla-lienzo.comun.avisos', { n: result.warnings.length })}</summary>
               <ul className="mt-1 list-disc pl-5">
                 {result.warnings.map((w, i) => (
                   <li key={i}>{w}</li>

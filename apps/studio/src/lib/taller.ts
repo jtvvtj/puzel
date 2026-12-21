@@ -1,4 +1,5 @@
 /** Habla con el taller de Puzel (otro proceso de este computador, ver taller-plugin.ts). */
+import { useIdioma } from './idioma'
 import { useCallback, useEffect, useState } from 'react'
 import { create } from 'zustand'
 
@@ -31,7 +32,11 @@ export interface Resumen {
   lento: boolean
   base?: { paginas: number; original: { repo: string; autor: string } }
   origen?: { repo: string }
+  /** se detuvo a esperar a la persona: «copia» (mirar la copia y decir si se arregla) o «gasto» (llegó al tope) */
+  pausa?: string
   detalles: Detalle[]
+  /** mientras trabaja: en qué paso va, de cuántos, y cuánto falta («faltan ~5 min aprox.») */
+  avance?: { proceso: string; n: number; de: number; falta: string; minutos: number | null } | null
 }
 export type Presupuesto =
   | { que: 'lista' | 'sin-datos'; dice: string }
@@ -40,6 +45,8 @@ export interface Version { id: string; cuando: string; texto: string; foto: bool
 export interface AppT extends Resumen {
   carpeta: string
   pasos: string[]
+  /** los pasos que se muestran, con su índice: la misma lista de la que sale «paso n de m» en la barra de abajo */
+  etapas?: { texto: string; paso: number }[]
   pausa?: string
   distinta?: { parecido: number; copia: string } | null
   /** la copia sin IA: lo que tiene en frases simples, y cuánto costaría arreglarla con cada modelo */
@@ -57,7 +64,7 @@ export interface AppT extends Resumen {
 
 const CABECERA = { 'x-tgh-action': 'taller' }
 export async function pedir<T>(ruta: string, cuerpo?: object): Promise<T> {
-  const r = await fetch(`/__tgh/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
+  const r = await fetch(`/__tgh/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
   const j = await r?.json().catch(() => null)
   if (!r?.ok || !j) throw new Error(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.')
   return j as T
@@ -81,7 +88,7 @@ const fotos = new Map<string, string | null>()
 /** undefined: todavía se está sacando. */
 const traer = async (ruta: string): Promise<string | null | undefined> => {
   if (fotos.has(ruta)) return fotos.get(ruta)
-  const r = await fetch(`/__tgh/taller${ruta}`, { headers: CABECERA }).catch(() => null)
+  const r = await fetch(`/__tgh/taller${ruta}`, { headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma } }).catch(() => null)
   if (r?.status === 202) return undefined
   const u = r?.ok ? URL.createObjectURL(await r.blob()) : null
   fotos.set(ruta, u)

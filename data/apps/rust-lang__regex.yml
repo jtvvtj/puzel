@@ -1,0 +1,71 @@
+id: rust-lang__regex
+name: regex
+owner: rust-lang
+repo: rust-lang/regex
+url: https://github.com/rust-lang/regex
+homepage: https://docs.rs/regex
+description: An implementation of regular expressions for Rust. This implementation uses finite automata and guarantees linear time matching on all inputs.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 4081
+  forks: 561
+  openIssues: 52
+  pushedAt: 2026-11-18T21:15:37Z
+  createdAt: 2014-12-11T20:39:09Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - C
+    - Shell
+  latestRelease:
+    tag: 1.0.0
+    publishedAt: 2018-05-01T20:53:36Z
+  defaultBranch: master
+  headSha: fde4946d4a3cb367338a21493ec91ec7106a12b4
+  isTemplate: false
+  topics:
+    - regex
+    - regexp
+    - regular-expressions
+    - regex-engine
+    - regex-syntax
+    - regex-parser
+    - rust
+    - dfa
+    - nfa
+    - automata
+    - automaton
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 15.9
+  recency: 16
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

@@ -1,10 +1,13 @@
 /** Las partes que se repiten en las páginas de «Mi app», con el mismo aspecto en todas. */
 import { useEffect, useId, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { AlertTriangle, Check, ChevronDown, Image, ImageOff, Puzzle } from '@/components/icons'
+import { AlertTriangle, Check, Image, ImageOff, Puzzle } from '@/components/icons'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { useFoto, useMia } from '@/lib/taller'
 import { btn } from './ui'
+import { Selector } from './Selector'
+import { IndicadorApp } from './EstadoApp'
 
 export function Hoja({ titulo, bajada, acciones, ancho = 'max-w-[1120px]', children }: { titulo: ReactNode; bajada?: ReactNode; acciones?: ReactNode; ancho?: string; children: ReactNode }) {
   return (
@@ -46,7 +49,8 @@ export function Renglon({ antes, titulo, detalle, children }: { antes?: ReactNod
   )
 }
 export function Punto({ estado = 'listo' }: { estado?: 'listo' | 'ahora' | 'falta' | 'mal' }) {
-  const texto = { listo: 'Listo', ahora: 'Sigue este', falta: 'Pendiente', mal: 'Con un problema' }[estado]
+  const t = useT()
+  const texto = { listo: t('pantalla-marco.punto.listo'), ahora: t('pantalla-marco.punto.ahora'), falta: t('pantalla-marco.punto.falta'), mal: t('pantalla-marco.punto.mal') }[estado]
   return (
     <span role="img" aria-label={texto} className={cn('grid size-6 shrink-0 place-items-center rounded-[7px]', estado === 'listo' && 'pz-azul', estado === 'ahora' && 'border-2 border-ring', estado === 'falta' && 'border border-dashed border-tenue', estado === 'mal' && 'border border-destructive text-destructive')}>
       {estado === 'listo' && <Check className="size-3.5" />}
@@ -102,11 +106,12 @@ export function Pestanas<T extends string>({ opciones, valor, alCambiar, etiquet
 export const entrada = 'w-full min-w-0 rounded-[9px] border border-input bg-background px-3.5 py-2.5 text-base dark:bg-fondo shadow-[inset_0_1px_3px_rgb(0_0_0/0.15)] outline-none placeholder:text-tenue focus-visible:ring-2 focus-visible:ring-ring dark:shadow-[inset_0_1px_3px_rgb(0_0_0/0.35)]'
 
 /** Una foto que se pide al taller. Si no hay, lo dice: nunca una imagen inventada. */
-export function Foto({ ruta, alt, sin = 'Todavía no hay foto', className }: { ruta: string | null; alt: string; sin?: string; className?: string }) {
+export function Foto({ ruta, alt, sin = tr('pantalla-marco.foto.sin'), className }: { ruta: string | null; alt: string; sin?: string; className?: string }) {
+  const t = useT()
   const u = useFoto(ruta)
-  if (u) return <img src={u} alt={alt} className={cn('block w-full object-cover object-top', className)} />
+  if (u) return <img src={u} alt={alt} draggable={false} className={cn('block w-full object-cover object-top', className)} />
   return (
-    <span role={u === undefined ? 'status' : 'img'} aria-label={u === undefined ? 'Cargando la foto' : sin} className={cn('flex w-full flex-col items-center justify-center gap-2 bg-fondo text-center text-sm text-muted-foreground', className)}>
+    <span role={u === undefined ? 'status' : 'img'} aria-label={u === undefined ? t('pantalla-marco.foto.cargando') : sin} className={cn('flex w-full flex-col items-center justify-center gap-2 bg-fondo text-center text-sm text-muted-foreground', className)}>
       {u === undefined ? <Image className="size-6 motion-safe:animate-pulse" /> : <><ImageOff className="size-6" />{sin}</>}
     </span>
   )
@@ -121,43 +126,43 @@ export function useMiApp() {
   return { apps, error, app: apps?.find((a) => a.id === id) ?? null }
 }
 export function ElegirApp() {
+  const t = useT()
   const { apps, id, elegir } = useMia()
   if (!apps || apps.length < 2) return null
   return (
-    <label className="pz-gris relative inline-flex h-10 max-w-full items-center gap-2 rounded-lg pr-9 pl-3 text-[15px] has-focus-visible:outline-2 has-focus-visible:outline-ring">
-      <Puzzle className="size-4 shrink-0 opacity-80" aria-hidden />
-      <span className="sr-only">Con qué app trabajas</span>
-      <select value={id ?? ''} onChange={(e) => elegir(e.target.value)} className="max-w-52 cursor-pointer appearance-none truncate bg-transparent outline-none [&>option]:bg-background [&>option]:text-foreground">
-        {apps.map((a) => (
-          <option key={a.id} value={a.id}>
-            {a.nombre}
-          </option>
-        ))}
-      </select>
-      <ChevronDown className="pointer-events-none absolute right-2.5 size-4" aria-hidden />
-    </label>
+    <Selector
+      etiqueta={t('pantalla-marco.elegir.etiqueta')}
+      tamano="grande"
+      className="h-10 max-w-72 text-[15px]"
+      icono={<Puzzle className="opacity-80" />}
+      valor={id ?? ''}
+      onCambio={elegir}
+      opciones={apps.map((a) => ({ valor: a.id, texto: a.nombre, detalle: <IndicadorApp app={a} /> }))}
+      anchoMenu={240}
+    />
   )
 }
 /** Lo que se muestra en «Mi app» cuando todavía no hay ninguna. */
 export function SinApp({ para }: { para: string }) {
+  const t = useT()
   return (
     <div className="grid h-full place-items-center px-6 text-center">
       <div className="max-w-md">
-        <h1 className="text-2xl font-semibold">Todavía no tienes una app</h1>
+        <h1 className="text-2xl font-semibold">{t('pantalla-marco.sinapp.titulo')}</h1>
         <p className="mt-2 text-base text-muted-foreground">{para}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'lg' })}>
-            Crear una app
+            {t('pantalla-marco.comun.crear_app')}
           </Link>
           <Link to="/hechas" search={{}} className={btn({ size: 'lg' })}>
-            Empezar con una ya hecha
+            {t('pantalla-marco.sinapp.ya_hecha')}
           </Link>
         </div>
       </div>
     </div>
   )
 }
-export const Espera = ({ children = 'Un momento…' }: { children?: ReactNode }) => (
+export const Espera = ({ children = tr('pantalla-marco.espera.momento') }: { children?: ReactNode }) => (
   <p role="status" className="p-8 text-base text-muted-foreground">
     {children}
   </p>

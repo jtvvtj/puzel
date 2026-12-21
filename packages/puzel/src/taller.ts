@@ -6,6 +6,8 @@
  * Cada app es una carpeta normal en ~/Puzel (o PUZEL_TALLER). Su avance, su gasto, su conversación y sus versiones viven
  * aparte, en ~/Puzel/.puzel: el asistente escribe en la carpeta de la app y no debe poder cambiar lo que Puzel decide.
  */
+import { ponerIdioma, t as tr } from './idioma'
+import { anotarTiempo, avanceDe, type Proceso, type Tiempo } from './tiempos'
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -38,30 +40,30 @@ import { buscar as buscarArchivos, escribir, huellaDe, leer as leerArchivo, list
 import { abiertaDe, abiertas, anotar, quitar } from './abiertas'
 import { Vigia } from './vigia'
 import { correr as correrGit, GitError } from './git'
-import { asegurarRepo, borrarVersiones, cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
+import { asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
 export const QUE_HACER: Record<Exclude<Tipo, 'otra'>, { titulo: string; ejemplo: string; frase: string }> = {
-  pagina: { titulo: 'Una página para mostrar mi negocio', ejemplo: 'Quién eres, qué ofreces, dónde estás y cómo contactarte', frase: 'página web de presentación' },
-  tienda: { titulo: 'Vender productos', ejemplo: 'Catálogo, carrito, pagos y pedidos', frase: 'tienda en línea' },
-  reservas: { titulo: 'Que reserven hora', ejemplo: 'Peluquería, dentista, clases, entradas a eventos', frase: 'reservas de horas y entradas para eventos, en Santiago de Chile' },
-  aprendizaje: { titulo: 'Enseñar algo', ejemplo: 'Cursos, tarjetas, pruebas y certificados', frase: 'aprender con cursos, tarjetas, pruebas y certificados' },
-  contenido: { titulo: 'Publicar noticias o un blog', ejemplo: 'Artículos, secciones y boletín por correo', frase: 'diario digital con artículos y boletín por correo' },
-  chat: { titulo: 'Conversar en comunidad', ejemplo: 'Mensajes, publicaciones y avisos', frase: 'red social con chat' },
-  suscripciones: { titulo: 'Cobrar un servicio todos los meses', ejemplo: 'Planes, equipos y permisos', frase: 'servicio por suscripción para ordenar los proyectos de una empresa' },
-  archivos: { titulo: 'Guardar y compartir archivos', ejemplo: 'Fotos, documentos, papelera y enlaces', frase: 'guardar archivos y fotos, y compartirlos' },
-  ia: { titulo: 'Un asistente que responda solo', ejemplo: 'Contesta con tus documentos y deriva a una persona', frase: 'asistente con IA para atender a la clientela' },
-  salud: { titulo: 'Fichas de pacientes', ejemplo: 'Historial, permisos y registro de accesos', frase: 'fichas de pacientes para una clínica' },
-  contabilidad: { titulo: 'Llevar las cuentas', ejemplo: 'Asientos, saldos y pagos a proveedores', frase: 'contabilidad con pagos a proveedores, en pesos chilenos' },
-  delivery: { titulo: 'Repartir a domicilio', ejemplo: 'Pedidos, mapa en vivo, repartidoras y zonas', frase: 'delivery de comida a domicilio con mapa, en Santiago de Chile' },
-  juego: { titulo: 'Un juego entre dos personas', ejemplo: 'Partidas por turnos, ranking y premios', frase: 'juego de batalla naval por turnos entre dos personas' },
-  video: { titulo: 'Publicar videos', ejemplo: 'Subir, ver, subtítulos y privacidad', frase: 'videos: subirlos, verlos y compartirlos' },
-  celular: { titulo: 'Una app para el celular', ejemplo: 'Notas con fotos que funcionan sin señal', frase: 'app de celular para tomar notas con fotos, con su servidor y una página web para crear la cuenta' },
+  pagina: { get titulo() { return tr('taller.que_hacer.pagina.titulo') }, get ejemplo() { return tr('taller.que_hacer.pagina.ejemplo') }, frase: 'página web de presentación' },
+  tienda: { get titulo() { return tr('taller.que_hacer.tienda.titulo') }, get ejemplo() { return tr('taller.que_hacer.tienda.ejemplo') }, frase: 'tienda en línea' },
+  reservas: { get titulo() { return tr('taller.que_hacer.reservas.titulo') }, get ejemplo() { return tr('taller.que_hacer.reservas.ejemplo') }, frase: 'reservas de horas y entradas para eventos, en Santiago de Chile' },
+  aprendizaje: { get titulo() { return tr('taller.que_hacer.aprendizaje.titulo') }, get ejemplo() { return tr('taller.que_hacer.aprendizaje.ejemplo') }, frase: 'aprender con cursos, tarjetas, pruebas y certificados' },
+  contenido: { get titulo() { return tr('taller.que_hacer.contenido.titulo') }, get ejemplo() { return tr('taller.que_hacer.contenido.ejemplo') }, frase: 'diario digital con artículos y boletín por correo' },
+  chat: { get titulo() { return tr('taller.que_hacer.chat.titulo') }, get ejemplo() { return tr('taller.que_hacer.chat.ejemplo') }, frase: 'red social con chat' },
+  suscripciones: { get titulo() { return tr('taller.que_hacer.suscripciones.titulo') }, get ejemplo() { return tr('taller.que_hacer.suscripciones.ejemplo') }, frase: 'servicio por suscripción para ordenar los proyectos de una empresa' },
+  archivos: { get titulo() { return tr('taller.que_hacer.archivos.titulo') }, get ejemplo() { return tr('taller.que_hacer.archivos.ejemplo') }, frase: 'guardar archivos y fotos, y compartirlos' },
+  ia: { get titulo() { return tr('taller.que_hacer.ia.titulo') }, get ejemplo() { return tr('taller.que_hacer.ia.ejemplo') }, frase: 'asistente con IA para atender a la clientela' },
+  salud: { get titulo() { return tr('taller.que_hacer.salud.titulo') }, get ejemplo() { return tr('taller.que_hacer.salud.ejemplo') }, frase: 'fichas de pacientes para una clínica' },
+  contabilidad: { get titulo() { return tr('taller.que_hacer.contabilidad.titulo') }, get ejemplo() { return tr('taller.que_hacer.contabilidad.ejemplo') }, frase: 'contabilidad con pagos a proveedores, en pesos chilenos' },
+  delivery: { get titulo() { return tr('taller.que_hacer.delivery.titulo') }, get ejemplo() { return tr('taller.que_hacer.delivery.ejemplo') }, frase: 'delivery de comida a domicilio con mapa, en Santiago de Chile' },
+  juego: { get titulo() { return tr('taller.que_hacer.juego.titulo') }, get ejemplo() { return tr('taller.que_hacer.juego.ejemplo') }, frase: 'juego de batalla naval por turnos entre dos personas' },
+  video: { get titulo() { return tr('taller.que_hacer.video.titulo') }, get ejemplo() { return tr('taller.que_hacer.video.ejemplo') }, frase: 'videos: subirlos, verlos y compartirlos' },
+  celular: { get titulo() { return tr('taller.que_hacer.celular.titulo') }, get ejemplo() { return tr('taller.que_hacer.celular.ejemplo') }, frase: 'app de celular para tomar notas con fotos, con su servidor y una página web para crear la cuenta' },
 }
 export const ESTILOS = {
-  claro: { titulo: 'Claro y tranquilo', pedido: 'Estilo claro y tranquilo: fondo claro, mucho aire, un solo color de acento.' },
-  alegre: { titulo: 'Alegre y colorido', pedido: 'Estilo alegre y colorido, con buen contraste y letra grande.' },
-  elegante: { titulo: 'Elegante y oscuro', pedido: 'Estilo elegante, con fondo oscuro, letra clara y detalles finos.' },
+  claro: { get titulo() { return tr('taller.estilos.claro.titulo') }, pedido: 'Estilo claro y tranquilo: fondo claro, mucho aire, un solo color de acento.' },
+  alegre: { get titulo() { return tr('taller.estilos.alegre.titulo') }, pedido: 'Estilo alegre y colorido, con buen contraste y letra grande.' },
+  elegante: { get titulo() { return tr('taller.estilos.elegante.titulo') }, pedido: 'Estilo elegante, con fondo oscuro, letra clara y detalles finos.' },
 } as const
 
 /**
@@ -75,9 +77,23 @@ const MODELOS: Partial<Record<AgentName, Modelo[]>> = {
   claude: CLAUDE,
 }
 
-export const PASOS = ['Preparo la base', 'Escribo el servidor', 'Hago las páginas', 'Reviso que funcione', 'La pruebo como si la usara mucha gente'] as const
+const listaPasos = (...claves: string[]): string[] => {
+  const a: string[] = []
+  claves.forEach((clave, i) => Object.defineProperty(a, i, { get: () => tr(clave), enumerable: true }))
+  a.length = claves.length
+  return a
+}
+export const PASOS = listaPasos('taller.pasos.preparo_base', 'taller.pasos.escribo_servidor', 'taller.pasos.hago_paginas', 'taller.pasos.reviso_funcione', 'taller.pasos.pruebo_mucha_gente')
 /** Los mismos cinco, cuando se parte de una app que ya existe. */
-export const PASOS_BASE = ['Copio la original completa', 'Paso sus textos a tu idioma', 'Conecto sus datos', 'Reviso que no falte nada', 'La pruebo como si la usara mucha gente'] as const
+export const PASOS_BASE = listaPasos('taller.pasos_base.copio_original', 'taller.pasos_base.paso_textos', 'taller.ahora.conecto_datos', 'taller.pasos_base.reviso_falte', 'taller.pasos.pruebo_mucha_gente')
+/**
+ * Los pasos que ve la persona, con su índice: una sola fuente para la lista y la tarjeta de «Tu app», la barra de abajo
+ * («paso 1 de 5») y el cálculo de lo que falta. Una página sola no tiene servidor.
+ */
+export function etapasDe(p: { base?: unknown; origen?: unknown; tipo: string }): { texto: string; paso: number }[] {
+  const l = p.base || p.origen ? PASOS_BASE : PASOS
+  return l.map((texto, paso) => ({ texto, paso })).filter((x) => p.tipo !== 'pagina' || x.paso !== 1)
+}
 /** Qué está haciendo la IA en este turno. */
 type Etapa = 'crear' | 'cambiar' | 'textos' | 'conectar' | 'arreglar'
 export interface Mensaje { de: 'tu' | 'puzel'; texto: string; cuando: string; /** versión con que quedó la app después de este mensaje */ version?: string }
@@ -113,6 +129,8 @@ export interface Proyecto {
   base?: Preparada
   /** lo que eligió la persona, aunque la copia todavía no resulte: reintentar es repetir esto, nunca otra cosa */
   origen?: { repo: string; pista: string; idioma: 'suyo' | 'es' }
+  /** ya se hizo el primer guardado de Git de la copia («Copia de dueño/repo») */
+  copiaGuardada?: boolean
   etapa?: Etapa
   gasto: Gasto
   /** lo normal para una app así (null: todavía no se sabe) y hasta dónde llega sin preguntar, en dólares */
@@ -137,6 +155,9 @@ export interface Proyecto {
   antesDe?: string
   /** es una copia para probar un cambio en esta app: no sale en la lista y se borra al decidir */
   pruebaDe?: string
+  /** qué está haciendo (copiar, crear, arreglar, cambiar, volver), y cuándo empezó y terminó cada paso: con eso se estima cuánto falta */
+  proceso?: Proceso
+  tiempos?: Tiempo[]
 }
 export interface NuevaApp {
   tipo: Exclude<Tipo, 'otra'>
@@ -154,12 +175,12 @@ export const slug = (nombre: string) => fold(nombre).replace(/[^a-z0-9]+/g, '-')
 export class Aviso extends Error {}
 export function validar(x: Record<string, unknown>): NuevaApp {
   const tipo = x.tipo as NuevaApp['tipo']
-  if (!Object.hasOwn(QUE_HACER, tipo)) throw new Aviso('Elige qué quieres hacer.')
+  if (!Object.hasOwn(QUE_HACER, tipo)) throw new Aviso(tr('taller.validar.elige_que_hacer'))
   const nombre = limpio(x.nombre, 60).replace(/[«»`$\n]/g, '')
-  if (!nombre) throw new Aviso('Ponle un nombre.')
+  if (!nombre) throw new Aviso(tr('taller.validar.ponle_nombre'))
   const agente = x.agente as AgentName
   const modelo = String(x.modelo ?? '')
-  if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso('Elige quién la construye.')
+  if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso(tr('taller.validar.elige_quien'))
   return {
     tipo,
     nombre,
@@ -199,8 +220,8 @@ export const limiteAgotado = (linea: string): boolean =>
   !/\bsmall=true\b/.test(linea) && /usage limit (has been )?(reached|exceeded)|(hit|reached) your (\w+[ -]){0,2}limit|insufficient (balance|credits?|quota)|out of credits|credit balance is too low|exceeded your current quota/i.test(linea)
 function avisoLimite(agente: AgentName, modelo: string): string {
   const nombre = MODELOS[agente]?.find((m) => m.id === modelo)?.titulo.split(',')[0] ?? modelo
-  const que = agente === 'claude' ? 'el uso de tu cuenta de Claude' : modelo.endsWith('-free') ? `el uso gratis de ${nombre}` : 'el uso de tu plan OpenCode Go'
-  return `Se acabó ${que} por ahora. Espera unas horas o sigue con otro asistente${modelo.endsWith('-free') ? ' (los gratis suelen compartir el límite)' : ''}. Lo que llevaba hecho quedó guardado.`
+  const que = agente === 'claude' ? tr('taller.aviso_limite.claude') : modelo.endsWith('-free') ? tr('taller.aviso_limite.gratis', { nombre }) : tr('taller.aviso_limite.plan')
+  return tr('taller.aviso_limite.final', { que, extra: modelo.endsWith('-free') ? tr('taller.aviso_limite.comparten') : '' })
 }
 
 /** Un evento del agente (OpenCode o Claude Code) → qué paso es y una frase que entiende cualquiera. */
@@ -233,11 +254,11 @@ export function traducir(linea: string): { dice?: string; paso?: number; ahora?:
     const parte = /(\d+) de (\d+) reglas cumplen/.exec(u.salida)
     if (todas) r.reglas = { cumple: Number(todas[1]), total: Number(todas[1]) }
     else if (parte) r.reglas = { cumple: Number(parte[1]), total: Number(parte[2]) }
-    if (/puzel_reglas$/.test(u.nombre)) Object.assign(r, { paso: 4, ahora: 'Pruebo pagos repetidos, claves equivocadas, mucha gente a la vez…' })
-    else if (/puzel_(plan|add|base)$/.test(u.nombre)) Object.assign(r, { paso: 0, ahora: 'Preparo la carpeta y lo que necesita la app' })
-    else if (/\bbuild\b|\btsc\b/.test(orden)) Object.assign(r, { paso: 3, ahora: 'Reviso que todo calce' })
-    else if (/(^|\/)(servidor|server)\//.test(archivo)) Object.assign(r, { paso: 1, ahora: 'Escribo lo que guarda los datos y cuida las cuentas' })
-    else if (/\.(tsx|css|html)$/.test(archivo)) Object.assign(r, { paso: 2, ahora: 'Dibujo las páginas' })
+    if (/puzel_reglas$/.test(u.nombre)) Object.assign(r, { paso: 4, ahora: tr('taller.traducir.pagos') })
+    else if (/puzel_(plan|add|base)$/.test(u.nombre)) Object.assign(r, { paso: 0, ahora: tr('taller.traducir.preparo_carpeta') })
+    else if (/\bbuild\b|\btsc\b/.test(orden)) Object.assign(r, { paso: 3, ahora: tr('taller.traducir.calce') })
+    else if (/(^|\/)(servidor|server)\//.test(archivo)) Object.assign(r, { paso: 1, ahora: tr('taller.traducir.guardo_datos') })
+    else if (/\.(tsx|css|html)$/.test(archivo)) Object.assign(r, { paso: 2, ahora: tr('taller.traducir.dibujo_paginas') })
   }
   return r
 }
@@ -284,15 +305,15 @@ export class Taller {
   }
 
   private dir(id: string): string {
-    if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(id)) throw new Aviso('Esa app no existe.')
+    if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(id)) throw new Aviso(tr('taller.aviso.app_no_existe'))
     // una carpeta tuya abierta en Puzel: está donde la dejaste
     const ab = abiertaDe(this.raiz, id)
     if (ab) {
-      if (!existsSync(ab.ruta) || lstatSync(ab.ruta).isSymbolicLink() || !statSync(ab.ruta).isDirectory()) throw new Aviso('No encuentro la carpeta de esa app. ¿La moviste o la borraste? Quítala de la lista y ábrela de nuevo.')
+      if (!existsSync(ab.ruta) || lstatSync(ab.ruta).isSymbolicLink() || !statSync(ab.ruta).isDirectory()) throw new Aviso(tr('taller.aviso.carpeta_no_encontrada'))
       return ab.ruta
     }
     const d = join(this.raiz, id)
-    if (!existsSync(join(d, '.puzel', 'taller.json')) || lstatSync(d).isSymbolicLink()) throw new Aviso('Esa app no existe.')
+    if (!existsSync(join(d, '.puzel', 'taller.json')) || lstatSync(d).isSymbolicLink()) throw new Aviso(tr('taller.aviso.app_no_existe'))
     return d
   }
   /** Lo que Puzel sabe de la app, fuera del alcance del asistente. */
@@ -352,13 +373,19 @@ export class Taller {
     if (x.modelo === undefined) return
     const agente = x.agente as AgentName
     const modelo = String(x.modelo)
-    if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso('Elige quién la construye.')
-    if (!detectAgents().includes(agente)) throw new Aviso(`${AGENT_LABEL[agente]} no está instalado.`)
+    if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso(tr('taller.validar.elige_quien'))
+    if (!detectAgents().includes(agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[agente] }))
     this.leer(id)
     this.guardar(id, { agente, modelo })
   }
   private guardar(id: string, cambio: Partial<Proyecto>): Proyecto {
-    const p = { ...this.leer(id), ...cambio }
+    const antes = this.leer(id)
+    const p = { ...antes, ...cambio }
+    if (cambio.fase !== undefined || cambio.paso !== undefined || cambio.proceso) {
+      try {
+        p.tiempos = anotarTiempo(antes.tiempos, cambio, { fase: p.fase, paso: p.paso, proceso: p.proceso, tam: p.diagnostico?.paginas || p.base?.paginas || undefined })
+      } catch {}
+    }
     this.escribir(id, p)
     return p
   }
@@ -374,6 +401,16 @@ export class Taller {
       })
       .filter((p) => !p.pruebaDe)
       .sort((a, b) => b.creado.localeCompare(a.creado))
+  }
+  /** Los tramos medidos de todas las apps: de ahí sale cuánto falta. */
+  private historia(ps: Proyecto[]): Tiempo[] {
+    return ps.flatMap((p) => p.tiempos ?? [])
+  }
+  /** La lista para la pantalla: sin los tiempos, y con en qué paso va y cuánto falta a las que trabajan. */
+  apps() {
+    const ps = this.lista()
+    const h = this.historia(ps)
+    return ps.map(({ tiempos, ...p }) => ({ ...p, avance: avanceDe({ ...p, tiempos }, h, etapasDe(p).map((e) => e.paso)) }))
   }
   ver(id: string) {
     const p = this.leer(id)
@@ -391,7 +428,9 @@ export class Taller {
     return {
       ...p,
       carpeta: this.dir(id),
-      pasos: p.base ? PASOS_BASE : PASOS,
+      pasos: p.base || p.origen ? PASOS_BASE : PASOS,
+      etapas: etapasDe(p),
+      avance: andando ? avanceDe(p, this.historia(this.lista()), etapasDe(p).map((e) => e.paso)) : null,
       cobro: cobroDe(p.agente, p.modelo),
       avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
       conserva: p.base ? this.queConserva(id) : null,
@@ -466,7 +505,7 @@ export class Taller {
   copiar(id: string, x: Record<string, unknown>) {
     this.libre(id)
     this.leer(id)
-    if (x.confirmo !== true) throw new Aviso('Falta tu confirmación.')
+    if (x.confirmo !== true) throw new Aviso(tr('taller.aviso.falta_confirmacion'))
     try {
       const c = copiarAGitHub(this.raiz, id, { usuario: limpio(x.usuario, 60), nombre: limpio(x.nombre, 100), publica: x.publica === true, antes: leerCopia(this.raiz, id) })
       anotarCopia(this.raiz, id, c)
@@ -498,7 +537,7 @@ export class Taller {
       const c = o.carpeta ?? ''
       return { ...listar(d, c), ...(c ? {} : { portada: portada(d), cambiados: cambio() }) }
     } catch (e) {
-      throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : 'No pude mirar esa carpeta.')
+      throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : tr('taller.aviso.no_pude_mirar_carpeta'))
     }
   }
   /** Un archivo para el editor; con soloHuella, solo para saber si cambió afuera. */
@@ -515,22 +554,22 @@ export class Taller {
       }
       return { ...a, nuevos }
     } catch (e) {
-      throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : 'No pude abrirlo.')
+      throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : tr('taller.aviso.no_pude_abrir'))
     }
   }
   /** Un cambio a mano: se guarda cómo estaba, se escribe y se mira si la app todavía compila. */
   async escribirArchivo(id: string, x: Record<string, unknown>) {
     this.libre(id)
     const [ruta, texto, era] = [String(x.ruta ?? ''), x.texto, String(x.huella ?? '')]
-    if (typeof texto !== 'string') throw new Aviso('Falta el texto.')
+    if (typeof texto !== 'string') throw new Aviso(tr('taller.aviso.falta_texto'))
     const d = this.dir(id)
     sinEnlaces(d)
     this.ocupados.add(id)
     try {
       let huella: string
       try {
-        if (huellaDe(d, ruta) !== era) throw new Aviso('Este archivo cambió mientras lo tenías abierto. Ábrelo de nuevo para no perder lo otro.')
-        this.version(id, `Antes de: cambiar ${ruta.split('/').pop()} a mano`)
+        if (huellaDe(d, ruta) !== era) throw new Aviso(tr('taller.aviso.archivo_cambio'))
+        this.version(id, tr('taller.version.antes_cambiar_a_mano', { archivo: ruta.split('/').pop() }))
         // el historial dice «Tú»: la vigía ve el cambio y sabe de quién es
         this.vigia.marcar(id, 'Tú', true)
         try {
@@ -539,11 +578,11 @@ export class Taller {
           this.vigia.marcar(id, 'Tú', false)
         }
       } catch (e) {
-        throw e instanceof Aviso ? e : new Aviso(e instanceof Error ? e.message : 'No pude guardarlo.')
+        throw e instanceof Aviso ? e : new Aviso(e instanceof Error ? e.message : tr('taller.aviso.no_pude_guardar'))
       }
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
-      this.version(id, `Cambié ${ruta.split('/').pop()} a mano`)
+      this.version(id, tr('taller.version.cambie_a_mano', { archivo: ruta.split('/').pop() }))
       const error = b.codigo === 0 ? '' : limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · ') || b.salida, 400)
       let nuevos: [number, number][] = []
       try {
@@ -566,19 +605,19 @@ export class Taller {
     if (x.probar === true && !cambio(this.raiz, id, ultima.id)) {
       // ya estaba guardado: se prueba lo de ahora contra la versión anterior que tenía foto
       const antes = versiones(this.raiz, id).slice(1).find((v) => v.foto) ?? versiones(this.raiz, id)[1]
-      this.guardar(id, { porAceptar: null, antesDe: antes?.id ?? '', aMedias: ultima.texto, vueltas: 99 })
+      this.guardar(id, { proceso: 'cambiar', porAceptar: null, antesDe: antes?.id ?? '', aMedias: ultima.texto, vueltas: 99 })
       void this.revisar(id, '')
       return { cambio: true }
     }
     if (!cambio(this.raiz, id, ultima.id)) return { cambio: false }
-    const t = limpio(x.texto, 200) || 'Cambio hecho en la terminal'
+    const t = limpio(x.texto, 200) || tr('taller.version.cambio_terminal')
     if (x.probar !== true) {
       // guardar es rápido y se hace siempre; probar demora, y lo decide la persona
       this.version(id, t)
       return { cambio: true }
     }
     // sin vueltas de arreglo: gastar en otra IA lo decide la persona
-    this.guardar(id, { porAceptar: null, antesDe: ultima.id, aMedias: t, cambios: [...p.cambios, t].slice(-50), vueltas: 99 })
+    this.guardar(id, { proceso: 'cambiar', porAceptar: null, antesDe: ultima.id, aMedias: t, cambios: [...p.cambios, t].slice(-50), vueltas: 99 })
     void this.revisar(id, '')
     return { cambio: true }
   }
@@ -588,23 +627,23 @@ export class Taller {
     const d = this.dir(id)
     sinEnlaces(d)
     const nombre = limpio(x.nombre, 40)
-    const antes = this.version(id, `Antes de: usar la letra ${nombre}`)
+    const antes = this.version(id, tr('taller.version.antes_usar_letra', { nombre }))
     await this.cerrar(id)
     this.ocupados.add(id)
     try {
       try {
         ponerLetra(d, { nombre, woff2: Buffer.from(String(x.woff2 ?? ''), 'base64'), licencia: String(x.licencia ?? '') })
       } catch (e) {
-        throw new Aviso(e instanceof Error ? e.message : 'No pude ponerla.')
+        throw new Aviso(e instanceof Error ? e.message : tr('taller.aviso.no_pude_poner_letra'))
       }
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
       if (b.codigo !== 0) {
         if (antes) volverA(this.raiz, id, antes)
-        throw new Aviso('Con esa letra tu app no arma, así que la dejé como estaba.')
+        throw new Aviso(tr('taller.aviso.letra_no_arma'))
       }
-      this.version(id, `Usé la letra ${nombre}`)
-      this.anotar(id, 'puzel', `Los títulos ahora usan la letra ${nombre}.`)
+      this.version(id, tr('taller.version.use_letra', { nombre }))
+      this.anotar(id, 'puzel', tr('taller.chat.titulos_letra', { nombre }))
     } finally {
       this.ocupados.delete(id)
     }
@@ -633,13 +672,13 @@ export class Taller {
   }
   async probar(id: string, x: Record<string, unknown>) {
     const texto = limpio(x.texto, 2000)
-    if (!texto) throw new Aviso('Cuéntame qué quieres probar.')
+    if (!texto) throw new Aviso(tr('taller.aviso.cuentame_probar'))
     this.libre(id)
     const de = this.leer(id)
-    if (!de.hecha) throw new Aviso('Primero hay que terminar tu app.')
+    if (!de.hecha) throw new Aviso(tr('taller.aviso.primero_terminar'))
     const [d, pid] = [this.dir(id), this.idPrueba(id)]
     if (this.prueba(id)) await this.dejarPrueba(id)
-    else if (existsSync(join(this.raiz, pid)) || existsSync(this.ficha(pid))) throw new Aviso(`Ya tienes una app que se llama ${pid}. Cámbiale el nombre para poder probar aquí.`)
+    else if (existsSync(join(this.raiz, pid)) || existsSync(this.ficha(pid))) throw new Aviso(tr('taller.aviso.ya_tienes_app', { pid }))
     sinEnlaces(d)
     this.ocupados.add(id)
     try {
@@ -657,15 +696,15 @@ export class Taller {
   async usarPrueba(id: string) {
     this.libre(id)
     const p = this.prueba(id)
-    if (!p) throw new Aviso('No hay ninguna prueba.')
+    if (!p) throw new Aviso(tr('taller.aviso.no_hay_prueba'))
     this.libre(p.id)
     const [d, c] = [this.dir(id), this.dir(p.id)]
     await this.cerrar(id)
     await this.cerrar(p.id)
     sinEnlaces(d)
     sinEnlaces(c)
-    const texto = p.cambios.at(-1) ?? 'Lo que probé'
-    this.version(id, `Antes de: ${texto.slice(0, 80)}`)
+    const texto = p.cambios.at(-1) ?? tr('taller.version.lo_que_probe')
+    this.version(id, tr('taller.version.antes_de', { texto: texto.slice(0, 80) }))
     this.ocupados.add(id)
     try {
       const lock = (x: string) => (existsSync(join(x, 'package-lock.json')) ? readFileSync(join(x, 'package-lock.json'), 'utf8') : '')
@@ -683,7 +722,7 @@ export class Taller {
         if (f) writeFileSync(join(this.raiz, '.puzel', 'versiones', id, `${v}-${t}.png`), f)
       }
       this.anotar(id, 'tu', texto)
-      this.anotar(id, 'puzel', 'Listo, ya está en tu app.')
+      this.anotar(id, 'puzel', tr('taller.chat.listo_en_app'))
     } finally {
       this.ocupados.delete(id)
     }
@@ -695,7 +734,7 @@ export class Taller {
     const p = this.prueba(id)
     if (!p) return { prueba: null }
     if (this.trabajos.has(p.id)) this.detener(p.id)
-    if (this.ocupados.has(p.id)) throw new Aviso('Estoy terminando de revisar la prueba. Espera un momento.')
+    if (this.ocupados.has(p.id)) throw new Aviso(tr('taller.aviso.revisando_prueba'))
     await this.cerrar(p.id)
     if (!usada && p.costo) this.guardar(id, { costo: this.leer(id).costo + p.costo })
     await rm(join(this.raiz, p.id), { recursive: true, force: true })
@@ -711,7 +750,7 @@ export class Taller {
     try {
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
-      if (b.codigo !== 0) throw new Aviso(`Todavía no compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 2).join(' · ') || b.salida, 300)}`)
+      if (b.codigo !== 0) throw new Aviso(tr('taller.aviso.no_compila', { error: limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 2).join(' · ') || b.salida, 300) }))
     } finally {
       this.ocupados.delete(id)
     }
@@ -738,13 +777,13 @@ export class Taller {
     if (x) {
       if (x.tope !== undefined) {
         const tope = Number(x.tope)
-        if (![0.2, 0.5, 1, 2, 5].includes(tope)) throw new Aviso('Elige uno de los montos.')
+        if (![0.2, 0.5, 1, 2, 5].includes(tope)) throw new Aviso(tr('taller.aviso.elige_monto'))
         era.tope = tope
       }
       // «No usar en Puzel»: solo se deja de ofrecer aquí; la sesión de la persona no se toca
       if (x.apagar !== undefined || x.prender !== undefined) {
         const a = String(x.apagar ?? x.prender)
-        if (!['claude', 'opencode', 'codex'].includes(a)) throw new Aviso('No conozco esa IA.')
+        if (!['claude', 'opencode', 'codex'].includes(a)) throw new Aviso(tr('taller.aviso.no_conozco_ia'))
         const s = new Set(era.apagadas ?? [])
         if (x.apagar !== undefined) s.add(a)
         else s.delete(a)
@@ -812,7 +851,7 @@ export class Taller {
   /** «Me gusta»: lo nuevo se queda. */
   aceptar(id: string) {
     this.libre(id)
-    if (this.leer(id).porAceptar) this.anotar(id, 'puzel', 'Listo, quedó así.')
+    if (this.leer(id).porAceptar) this.anotar(id, 'puzel', tr('taller.chat.listo_quedo_asi'))
     this.guardar(id, { porAceptar: null })
     return this.ver(id)
   }
@@ -822,12 +861,12 @@ export class Taller {
     const p = this.leer(id)
     const a = String(v ?? p.porAceptar?.antes ?? '')
     const de = versiones(this.raiz, id).find((x) => x.id === a)
-    if (!de) throw new Aviso('Esa versión no existe.')
+    if (!de) throw new Aviso(tr('taller.aviso.version_no_existe'))
     const d = this.dir(id)
     this.ocupados.add(id)
     try {
       await this.cerrar(id)
-      this.guardar(id, { fase: 'probando', ahora: 'Vuelvo a como estaba', paso: 3 })
+      this.guardar(id, { proceso: 'volver', fase: 'probando', ahora: tr('taller.ahora.vuelvo'), paso: 3 })
       const { paquetes } = volverA(this.raiz, id, a)
       this.inventarioDe(id, a, 'recuperar')
       const nueva = versiones(this.raiz, id)[0]
@@ -836,14 +875,14 @@ export class Taller {
         // los paquetes de una app que escribió un asistente se instalan encerrados y sin ejecutar sus instaladores
         rmSync(safeTarget(d, '.npmrc'), { force: true })
         if (!puedeEncerrar() && !process.env.PUZEL_SIN_ENCIERRO) throw new Aviso(NO_AISLA)
-        if (!paquetesSanos(d)) throw new Aviso('Esa versión pide paquetes de un lugar que no conozco, así que no los instalé.')
+        if (!paquetesSanos(d)) throw new Aviso(tr('taller.aviso.paquetes_desconocidos'))
         const [ci, ai] = comando(d, ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', '--registry=https://registry.npmjs.org/'])
         await correr(ci, ai, d)
       }
       const [c, x] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, x, d)
-      this.anotar(id, 'puzel', p.porAceptar?.antes === a ? 'La dejé como estaba antes del cambio.' : `Volví a «${de.texto}». Tus pedidos y cuentas siguen igual.`, a)
-      this.guardar(id, { fase: b.codigo === 0 ? 'lista' : 'con_pendientes', ahora: '', error: b.codigo === 0 ? '' : 'Esa versión no compila.', porAceptar: null, aMedias: '', detalles: [] })
+      this.anotar(id, 'puzel', p.porAceptar?.antes === a ? tr('taller.chat.deje_como_estaba') : tr('taller.chat.volvi', { texto: de.texto }), a)
+      this.guardar(id, { fase: b.codigo === 0 ? 'lista' : 'con_pendientes', ahora: '', error: b.codigo === 0 ? '' : tr('taller.aviso.version_no_compila'), porAceptar: null, aMedias: '', detalles: [] })
     } finally {
       this.ocupados.delete(id)
     }
@@ -859,10 +898,10 @@ export class Taller {
   /** «Usar esta como base»: copia una app abierta entera y después la conecta. */
   partir(datos: Record<string, unknown>): Proyecto {
     const repo = String(datos.base ?? '')
-    if (!/^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(repo) || repo.includes('..')) throw new Aviso('Elige una app de la lista.')
+    if (!/^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(repo) || repo.includes('..')) throw new Aviso(tr('taller.aviso.elige_app_lista'))
     const n = validar({ ...datos, tipo: 'tienda' })
     if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
-    if (!detectAgents().includes(n.agente)) throw new Aviso(`${AGENT_LABEL[n.agente]} no está instalado.`)
+    if (!detectAgents().includes(n.agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[n.agente] }))
     const p = this.nueva(n, 'otra')
     this.guardar(p.id, { origen: { repo, pista: limpio(datos.pista, 200), idioma: datos.idioma === 'es' ? 'es' : 'suyo' } })
     this.copiarBase(p.id)
@@ -876,10 +915,11 @@ export class Taller {
     rmSync(d, { recursive: true, force: true })
     mkdirSync(join(d, '.puzel'), { recursive: true })
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ id, nombre, creado }, null, 2))
+    this.guardar(id, { copiaGuardada: false })
     rmSync(this.aparte(id), { recursive: true, force: true })
     updateEstado(d, (e) => void (e.pedidos = []))
     const [cmd, ...a] = this.mcp.slice(0, -1)
-    this.guardar(id, { fase: 'trabajando', paso: 0, ahora: 'Bajo la app original', error: '', lento: false })
+    this.guardar(id, { proceso: 'copiar', fase: 'trabajando', paso: 0, ahora: tr('taller.ahora.bajo_original'), error: '', lento: false })
     const p = this.leer(id)
     const h = spawn(cmd!, [...a, 'partir', repo, '--dir', d, '--nombre', p.nombre, '--json', ...(pista ? ['--pista', pista] : []), ...(idioma === 'es' ? ['--espanol', 'true'] : [])], { cwd: d, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoAgente() })
     this.trabajos.set(id, h)
@@ -906,7 +946,7 @@ export class Taller {
     h.on('close', () => this.sinCaerse(id, () => {
       if (this.trabajos.get(id) !== h) return // la detuvo la persona
       this.trabajos.delete(id)
-      if (!listo) return void this.guardar(id, { fase: 'fallo', ahora: '', error: error || limpio(cola, 300) || 'No pude copiar la app.' })
+      if (!listo) return void this.guardar(id, { fase: 'fallo', ahora: '', error: error || limpio(cola, 300) || tr('taller.aviso.no_pude_copiar') })
       const b: Preparada = listo
       // antes de que entre un asistente: lo que Puzel va a creer después sale de la carpeta de la app
       mkdirSync(this.aparte(id), { recursive: true })
@@ -921,7 +961,7 @@ export class Taller {
   private async verCopia(id: string) {
     const d = this.dir(id)
     this.ocupados.add(id)
-    this.guardar(id, { fase: 'probando', paso: 1, ahora: 'Armo la copia para que la veas' })
+    this.guardar(id, { fase: 'probando', paso: 0, ahora: tr('taller.ahora.armo_copia') })
     const fotos = mkdtempSync(join(tmpdir(), 'puzel-copia-'))
     let arma = false
     try {
@@ -938,6 +978,7 @@ export class Taller {
         if (!arma) salida += `\n${v.salida}`
       }
       const f = arma ? await (await import('./partir/fotos')).fotosDe(d, fotos).catch(() => null) : null
+      this.guardarCopia(id, true)
       this.version(id, 'La copia de la original, sin IA', fotos)
       // el diagnóstico sale de la copia, del armado y de las fotos; nada de esto usa IA
       const base = this.leer(id).base
@@ -950,7 +991,16 @@ export class Taller {
       rmSync(fotos, { recursive: true, force: true })
       this.ocupados.delete(id)
     }
-    this.guardar(id, { fase: 'detenida', ahora: '', pausa: 'copia', error: arma ? '' : 'La copia todavía no se puede abrir sola: le faltan cosas que la IA conecta.' })
+    this.guardar(id, { fase: 'detenida', ahora: '', pausa: 'copia', error: arma ? '' : tr('taller.aviso.copia_no_abrir') })
+  }
+  /** El primer guardado de Git de una copia, una sola vez: así el panel de Git parte en 0 cambios. */
+  private guardarCopia(id: string, alCopiar = false) {
+    const p = this.leer(id)
+    if (!p.origen?.repo || !p.base || p.copiaGuardada || this.trabajos.has(id) || (!alCopiar && this.ocupados.has(id))) return
+    try {
+      guardarCopia(this.raiz, id, p.origen.repo)
+      this.guardar(id, { copiaGuardada: true })
+    } catch {}
   }
   /** Lo que deja un asistente puede hacer fallar una lectura: eso detiene esa app, no el taller entero. */
   private sinCaerse(id: string, f: () => void) {
@@ -1010,10 +1060,11 @@ export class Taller {
     if (datos.base) return this.partir(datos)
     const n = validar(datos)
     if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
-    if (!detectAgents().includes(n.agente)) throw new Aviso(`${AGENT_LABEL[n.agente]} no está instalado.`)
+    if (!detectAgents().includes(n.agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[n.agente] }))
     const p = this.nueva(n, n.tipo)
     const pedido = armarPedido(n)
     updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = [pedido]))
+    this.guardar(p.id, { proceso: 'crear' })
     void this.lanzar(p.id, pedido, 'crear')
     return p
   }
@@ -1024,7 +1075,7 @@ export class Taller {
     const d = join(this.raiz, id)
     mkdirSync(join(d, '.puzel'), { recursive: true })
     const normal = esperado(this.raiz, { tipo, base: false, modelo: n.modelo, paginas: 0 })
-    const p: Proyecto = { id, nombre: n.nombre, tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: 'Empiezo', reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false, gasto: { ...GASTO_CERO }, esperado: normal, tope: Math.max(this.ajustes().tope, (normal ?? 0) * 3), alEmpezar: avisoInicial({ paginas: 0, base: false, esperado: normal, cobro: cobroDe(n.agente, n.modelo) }), detalles: [], vueltas: 0 }
+    const p: Proyecto = { id, nombre: n.nombre, tipo, agente: n.agente, modelo: n.modelo, creado: new Date().toISOString(), fase: 'trabajando', paso: 0, ahora: tr('taller.ahora.empiezo'), reglas: null, costo: 0, tokens: 0, cambios: [], error: '', hecha: false, aMedias: '', lento: false, gasto: { ...GASTO_CERO }, esperado: normal, tope: Math.max(this.ajustes().tope, (normal ?? 0) * 3), alEmpezar: avisoInicial({ paginas: 0, base: false, esperado: normal, cobro: cobroDe(n.agente, n.modelo) }), detalles: [], vueltas: 0 }
     // en su carpeta solo queda la marca de que la hizo Puzel
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ id, nombre: n.nombre, creado: p.creado }, null, 2))
     this.escribir(id, p)
@@ -1032,7 +1083,7 @@ export class Taller {
   }
   cambiar(id: string, texto: unknown, quien: Record<string, unknown> = {}) {
     const t = limpio(texto, 2000)
-    if (!t) throw new Aviso('Cuéntame qué quieres cambiar.')
+    if (!t) throw new Aviso(tr('taller.aviso.cuentame_cambiar'))
     this.libre(id)
     this.elegir(id, quien)
     const antes = this.leer(id)
@@ -1047,13 +1098,13 @@ export class Taller {
     this.anotar(id, 'tu', t)
     // «pásala al español» en una app que parte de otra: se traduce la lista de textos, sin tocar el código
     if (antes.base && antes.base.traducir === false && /^\W*(p[aá]sa|traduc|pon|deja|quiero)\S*\b.{0,40}\bespa[nñ]ol\b.{0,12}$/i.test(t) && this.prepararTextos(id)) {
-      const antesDe = this.version(id, 'Antes de: pasarla al español')
-      const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: '', vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
+      const antesDe = this.version(id, tr('taller.version.antes_pasar_espanol'))
+      const p = this.guardar(id, { proceso: 'cambiar', porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: '', vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
       void this.lanzar(id, pedidoTextos(antes.nombre), 'textos')
       return p
     }
-    const antesDe = this.version(id, guardadas.length ? `Antes de: ${t.slice(0, 80)}` : 'Como estaba')
-    const p = this.guardar(id, { porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: 'Leo lo que pediste', vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
+    const antesDe = this.version(id, guardadas.length ? tr('taller.version.antes_de', { texto: t.slice(0, 80) }) : tr('taller.version.como_estaba'))
+    const p = this.guardar(id, { proceso: 'cambiar', porAceptar: null, antesDe: antesDe ?? '', cambios: [...antes.cambios, t].slice(-50), aMedias: t, paso: 2, ahora: tr('taller.ahora.leo_pediste'), vueltas: 0, pausa: '', tope: antes.costo + this.ajustes().tope })
     void this.lanzar(id, pedidoCambio(t, antes.aMedias, !!antes.base, charla), 'cambiar')
     return p
   }
@@ -1061,9 +1112,10 @@ export class Taller {
     this.libre(id)
     this.elegir(id, quien)
     const { aMedias, base, origen, etapa, costo, hecha, pausa } = this.leer(id)
-    // seguir es decir que sí a gastar otro tanto
-    this.guardar(id, { pausa: '', tope: costo + this.ajustes().tope, vueltas: 0 })
     const inv = leerInventario(this.aparte(id))
+    // seguir es decir que sí a gastar otro tanto; y es otra vuelta del mismo proceso
+    const proceso: Proceso = (pausa === 'copia' && base) || (inv && !aMedias) ? 'arreglar' : origen && !base && !hecha ? 'copiar' : aMedias ? 'cambiar' : 'crear'
+    this.guardar(id, { proceso, pausa: '', tope: costo + this.ajustes().tope, vueltas: 0 })
     // dijo que sí a la copia: recién ahora se usa la IA
     if (pausa === 'copia' && base) {
       this.guardar(id, { error: '', arregloDesde: Date.now() })
@@ -1084,7 +1136,7 @@ export class Taller {
     }
     const pedido = readEstado(this.dir(id))?.pedidos[0]
     // sin saber qué pidió la persona, la IA inventaría: mejor preguntar
-    if (!aMedias && !hecha && !pedido) throw new Aviso('No tengo anotado qué querías hacer aquí, así que no sigo: inventaría otra cosa. Créala de nuevo y cuéntame.')
+    if (!aMedias && !hecha && !pedido) throw new Aviso(tr('taller.aviso.no_anotado'))
     void this.lanzar(id, aMedias ? terminarCambio(aMedias) : existsSync(join(this.dir(id), 'package.json')) ? CONTINUAR : pedido!, aMedias ? 'cambiar' : 'crear')
     return this.leer(id)
   }
@@ -1095,7 +1147,7 @@ export class Taller {
     try {
       a = anotar(this.raiz, String(x.ruta ?? ''), limpio(x.nombre, 60) || undefined)
     } catch (e) {
-      throw new Aviso(e instanceof Error ? e.message : 'No pude abrir esa carpeta.')
+      throw new Aviso(e instanceof Error ? e.message : tr('taller.aviso.no_pude_abrir_carpeta'))
     }
     if (!existsSync(this.ficha(a.id))) {
       const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
@@ -1108,7 +1160,7 @@ export class Taller {
       // cómo estaba al abrirla, para poder volver; en una carpeta grande tarda, así que no se espera
       setTimeout(() => {
         try {
-          guardarVersion(this.raiz, a.id, 'Así estaba al abrirla en Puzel')
+          guardarVersion(this.raiz, a.id, tr('taller.version.asi_al_abrir'))
         } catch {}
       }, 0)
     }
@@ -1117,24 +1169,12 @@ export class Taller {
   /** «Bajarla y abrirla»: una base del catálogo, tal como viene, en ~/Puzel-abiertas/<nombre>. */
   async bajarYAbrir(x: Record<string, unknown>) {
     const a = hecha(String(x.repo ?? ''))
-    if (!a) throw new Aviso('Elige una app de la lista.')
+    if (!a) throw new Aviso(tr('taller.aviso.elige_app_lista'))
     const { bajarParaAbrir, NoSePudo } = await import('./bajar-abierta')
     const dir = await bajarParaAbrir(a.repo).catch((e: unknown) => {
-      throw new Aviso(e instanceof NoSePudo ? e.message : 'No pude bajar la app. Intenta de nuevo.')
+      throw new Aviso(e instanceof NoSePudo ? e.message : tr('taller.aviso.no_pude_bajar'))
     })
     return this.abrirCarpeta({ ruta: dir, nombre: a.nombre })
-  }
-  /** «Aprende construyendo»: carpeta vacía para el tema, abierta como carpeta tuya, con el enlace y un primer mensaje. */
-  async aprender(x: Record<string, unknown>) {
-    const ap = await import('./aprende')
-    const lista = ap.cargarAprende().tutoriales
-    const n = Number(x.n)
-    const tut = Number.isInteger(n) && n >= 0 ? lista[n] : undefined
-    if (!tut) throw new Aviso('Elige un tutorial de la lista.')
-    const lenguaje = typeof x.lenguaje === 'string' && tut.lenguajes.includes(x.lenguaje) ? x.lenguaje : (tut.lenguajes[0] ?? '')
-    const dir = ap.carpetaParaAprender(tut, lenguaje)
-    const v = this.abrirCarpeta({ ruta: dir, nombre: ap.NOMBRES[tut.tema] ?? tut.tema })
-    return { ...v, enlace: tut.enlace, mensaje: ap.primerMensaje(tut, lenguaje) }
   }
   esAbierta = (id: string) => !!abiertaDe(this.raiz, id)
   /** La carpeta de la app (para las notas): falla si la app no existe o la carpeta tuya ya no está. */
@@ -1146,13 +1186,13 @@ export class Taller {
     configurarChat(this, {
       mcp: this.mcp,
       antesDeMensaje: (id) => {
-        if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Puzel está trabajando en esta app. Espera a que termine.')
+        if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.puzel_trabajando'))
         this.vigia.marcar(id, 'Chat', true)
-        this.puntoDeRegreso(id, 'Punto de regreso: antes de un mensaje del chat')
+        this.puntoDeRegreso(id, tr('taller.version.punto_chat'))
       },
       despuesDeMensaje: (id, r) => {
         this.vigia.marcar(id, 'Chat', false)
-        if (r.archivos.length) this.puntoDeRegreso(id, `El chat cambió ${r.archivos.length === 1 ? r.archivos[0] : `${r.archivos.length} archivos`}`, 'Chat')
+        if (r.archivos.length) this.puntoDeRegreso(id, tr('taller.version.chat_cambio', { que: r.archivos.length === 1 ? r.archivos[0] : tr('taller.version.n_archivos', { n: r.archivos.length }) }), 'Chat')
       },
       puedeGastar: (id) => {
         const p = this.leer(id)
@@ -1196,8 +1236,8 @@ export class Taller {
         this.ocupados.delete(id)
       }
     }
-    if (g.modo !== 'arreglar') throw new Aviso('Primero elige «Avisar y arreglar».')
-    if (this.leer(id).abierta) throw new Aviso('En una carpeta tuya no arreglo por mi cuenta: pídeselo a la IA en el chat o en la terminal, con esta lista.')
+    if (g.modo !== 'arreglar') throw new Aviso(tr('taller.aviso.primero_avisa_arregla'))
+    if (this.leer(id).abierta) throw new Aviso(tr('taller.aviso.carpeta_tuya_no_arreglo'))
     const p = this.leer(id)
     const hay = detectAgents()
     const disponibles = (['opencode', 'claude'] as const).filter((a) => hay.includes(a) && !this.ajustes().apagadas.includes(a)).flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, modelo: m.id })))
@@ -1221,7 +1261,7 @@ export class Taller {
     return this.guardarLimpio(id, { ...g, resultado: r.despues ?? r.antes, arreglo: r.texto })
   }
   /** Quién trabaja en cada app, para anotar en el historial quién cambió qué. */
-  readonly vigia = new Vigia((id, quien) => this.puntoDeRegreso(id, `Cambios de ${quien}`, quien))
+  readonly vigia = new Vigia((id, quien) => this.puntoDeRegreso(id, tr('taller.version.cambios_de', { quien }), quien))
   private puntoDeRegreso(id: string, texto: string, quien = '') {
     // lo que hace Puzel por su cuenta ya guarda sus versiones
     if (this.trabajos.has(id) || this.ocupados.has(id)) return
@@ -1232,7 +1272,7 @@ export class Taller {
   /** La terminal, el chat o Archivos avisan que alguien empieza o termina de trabajar. */
   actividad(x: Record<string, unknown>) {
     const quien = limpio(x.quien, 40)
-    if (!/^[\p{L}\p{N} ,.-]{2,40}$/u.test(quien)) throw new Aviso('¿Quién?')
+    if (!/^[\p{L}\p{N} ,.-]{2,40}$/u.test(quien)) throw new Aviso(tr('taller.aviso.quien'))
     let id = typeof x.id === 'string' ? x.id : ''
     if (!id && typeof x.carpeta === 'string') {
       const c = x.carpeta.replace(/\/+$/, '')
@@ -1246,7 +1286,7 @@ export class Taller {
     }
     if (!id) return { otras: [] }
     this.dir(id)
-    if (this.vigia.marcar(id, quien, x.trabajando === true)) this.puntoDeRegreso(id, `Punto de regreso: antes de que trabaje ${quien}`)
+    if (this.vigia.marcar(id, quien, x.trabajando === true)) this.puntoDeRegreso(id, tr('taller.version.punto_trabaje', { quien }))
     return { otras: this.vigia.ocupada(id, quien) }
   }
   /** «Control de código»: el Git de verdad de la app, como en VS Code (cambios.ts). */
@@ -1255,7 +1295,7 @@ export class Taller {
     const d = this.dir(id)
     try {
       const lee: Record<string, () => unknown> = {
-        cambios: () => (asegurarRepo(this.raiz, id), x.traer === '1' ? C.traer(d) : C.estado(d)),
+        cambios: () => (this.guardarCopia(id), asegurarRepo(this.raiz, id), x.traer === '1' ? C.traer(d) : C.estado(d)),
         diferencia: () => C.diferencia(d, x.ruta, x.preparado === '1'),
         historial: () => ({ commits: C.historial(d) }),
         'commit-archivos': () => ({ archivos: C.archivosDe(d, x.hash) }),
@@ -1281,14 +1321,14 @@ export class Taller {
       if (Object.hasOwn(hace, que)) return await hace[que]!()
       // lo que cambia o borra archivos: antes, un punto de regreso, y la vigía sabe que fuiste tú
       const tocan: Record<string, [string, () => unknown]> = {
-        rama: ['Antes de cambiar de rama', () => C.cambiarRama(d, x)],
-        bajar: ['Antes de traer lo nuevo de GitHub (Pull)', () => C.bajar(d)],
-        sincronizar: ['Antes de sincronizar con GitHub (Sync)', () => C.sincronizar(d)],
-        descartar: ['Antes de descartar cambios', () => C.descartar(d, x)],
-        stash: ['Antes de usar el Stash', () => C.stash(d, x)],
-        resolver: ['Antes de resolver un choque', () => C.resolver(d, x)],
+        rama: [tr('taller.version.antes_rama'), () => C.cambiarRama(d, x)],
+        bajar: [tr('taller.version.antes_pull'), () => C.bajar(d)],
+        sincronizar: [tr('taller.version.antes_sync'), () => C.sincronizar(d)],
+        descartar: [tr('taller.version.antes_descartar'), () => C.descartar(d, x)],
+        stash: [tr('taller.version.antes_stash'), () => C.stash(d, x)],
+        resolver: [tr('taller.version.antes_resolver'), () => C.resolver(d, x)],
       }
-      if (!Object.hasOwn(tocan, que)) throw new Aviso('No existe.')
+      if (!Object.hasOwn(tocan, que)) throw new Aviso(tr('taller.aviso.no_existe'))
       this.libre(id)
       this.puntoDeRegreso(id, tocan[que]![0], 'Tú')
       this.vigia.marcar(id, 'Tú', true)
@@ -1307,12 +1347,12 @@ export class Taller {
     try {
       return deshacerSolo(this.raiz, id, String(v ?? ''))
     } catch (e) {
-      throw new Aviso(e instanceof Error ? e.message : 'No pude deshacerlo.')
+      throw new Aviso(e instanceof Error ? e.message : tr('taller.aviso.no_pude_deshacer'))
     }
   }
   async borrar(id: string, x: Record<string, unknown>) {
     const p = this.leer(id)
-    if (x.confirmo !== p.nombre) throw new Aviso('Falta tu confirmación.')
+    if (x.confirmo !== p.nombre) throw new Aviso(tr('taller.aviso.falta_confirmacion'))
     // una carpeta tuya: solo sale de la lista. La carpeta no se toca
     if (p.abierta) {
       if (this.trabajos.has(id)) this.detener(id)
@@ -1326,7 +1366,7 @@ export class Taller {
     }
     if (this.prueba(id)) await this.dejarPrueba(id)
     if (this.trabajos.has(id)) this.detener(id)
-    if (this.ocupados.has(id)) throw new Aviso('Estoy terminando de revisarla. Espera un momento.')
+    if (this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.revisando_app'))
     await this.cerrar(id)
     const guarda = join(this.raiz, '.puzel')
     await rm(join(this.raiz, id), { recursive: true, force: true })
@@ -1334,8 +1374,8 @@ export class Taller {
     return this.lista()
   }
   private libre(id: string) {
-    if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Todavía estoy trabajando en esa app. Espera a que termine.')
-    if (this.trabajos.size >= 2) throw new Aviso('Ya estoy haciendo dos apps a la vez. Espera a que termine una.')
+    if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.trabajando_app'))
+    if (this.trabajos.size >= 2) throw new Aviso(tr('taller.aviso.dos_apps'))
   }
   detener(id: string) {
     this.dir(id)
@@ -1360,10 +1400,10 @@ export class Taller {
     // no le agregue permisos ni programas propios
     // en una carpeta tuya no se borra tu configuración, y Puzel no lanza una IA por su cuenta que la obedezca: ahí se usa
     // la terminal o el chat, donde la ves trabajar
-    if (this.leer(id).abierta) throw new Aviso('En una carpeta tuya, pídeselo a la IA en la terminal o en el chat.')
+    if (this.leer(id).abierta) throw new Aviso(tr('taller.aviso.carpeta_tuya_pide_ia'))
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
-    this.guardar(id, { fase: 'trabajando', error: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: 'Traduzco sus textos' } : etapa === 'conectar' ? { paso: 2, ahora: 'Conecto sus datos' } : {}) })
+    this.guardar(id, { fase: 'trabajando', error: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: tr('taller.ahora.traduzco_textos') } : etapa === 'conectar' ? { paso: 2, ahora: tr('taller.ahora.conecto_datos') } : {}) })
     let yaProbo = false
     let dijo = ''
     if (etapa === 'cambiar') sinEnlaces(d)
@@ -1399,13 +1439,13 @@ export class Taller {
       razon ||= por
       matar(h)
     }
-    const tope = setTimeout(() => cortar('El asistente tardó demasiado y lo detuve. Lo que llevaba hecho quedó guardado.'), 75 * 60_000)
+    const tope = setTimeout(() => cortar(tr('taller.aviso.tardo_demasiado')), 75 * 60_000)
     // se cuenta de a pasos y no con la hora: si el computador se suspende, ese rato no es silencio
     let quieto = 0
     const reloj = setInterval(() => {
       if (this.trabajos.get(id) !== h) return
       quieto += this.espera.cada
-      if (quieto >= this.espera.corta) cortar('El asistente dejó de responder y lo detuve. Puedes seguir desde donde quedó, o hacerlo con otro asistente.')
+      if (quieto >= this.espera.corta) cortar(tr('taller.aviso.dejo_responder'))
       else if (quieto >= this.espera.avisa && !this.leer(id).lento) this.guardar(id, { lento: true })
     }, this.espera.cada)
     const lineas = (f: (l: string) => void) => {
@@ -1462,14 +1502,14 @@ export class Taller {
       // era una pregunta: no cambió nada, solo se responde
       const q = this.leer(id)
       if (etapa === 'cambiar' && !error && codigo === 0 && q.antesDe && !cambio(this.raiz, id, q.antesDe) && marca(d) === compilado) {
-        this.anotar(id, 'puzel', dijo || 'No cambié nada.')
+        this.anotar(id, 'puzel', dijo || tr('taller.chat.no_cambie_nada'))
         return void this.guardar(id, { fase: q.detalles.length || (q.reglas && q.reglas.cumple < q.reglas.total) ? 'con_pendientes' : 'lista', ahora: '', lento: false, aMedias: '', cambios: q.cambios.slice(0, -1) })
       }
       if (etapa === 'cambiar' && dijo) this.anotar(id, 'puzel', dijo)
       // con la original copiada ya hay proyecto: si falló antes de terminar, se sigue desde ahí
-      if (etapa === 'textos' || (etapa === 'conectar' && (error || codigo !== 0))) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: error || 'El asistente se cerró antes de terminar.' })
-      if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', lento: false, error: error || limpio(cola, 300) || `El asistente terminó sin crear nada (código ${codigo}).` })
-      if (!error && codigo !== 0) error = 'El asistente se cerró antes de terminar.'
+      if (etapa === 'textos' || (etapa === 'conectar' && (error || codigo !== 0))) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: error || tr('taller.aviso.asistente_cerro') })
+      if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', lento: false, error: error || limpio(cola, 300) || tr('taller.aviso.termino_sin_crear', { codigo }) })
+      if (!error && codigo !== 0) error = tr('taller.aviso.asistente_cerro')
       // una app nueva sin terminar también puede compilar: es la base vacía, y no hay que decir que está lista
       if (error && !this.leer(id).hecha) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error })
       void this.revisar(id, error)
@@ -1488,7 +1528,7 @@ export class Taller {
     try {
       // lo que escribió el asistente se prueba sin red: solo ve los servicios de mentira
       App.aislar = true
-      this.guardar(id, { fase: 'probando', lento: false, paso: 4, ahora: 'Compruebo el resultado por mi cuenta' })
+      this.guardar(id, { fase: 'probando', lento: false, paso: 4, ahora: tr('taller.ahora.compruebo_resultado') })
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
       if (b.codigo !== 0) {
@@ -1496,13 +1536,13 @@ export class Taller {
         const q0 = this.leer(id)
         if (!fallo && q0.arregloDesde && q0.vueltas < 3 && q0.pausa !== 'gasto') {
           const errores = b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 25).map((l) => ({ donde: 'al armarla (npm run build)', que: limpio(l, 300) }))
-          this.guardar(id, { vueltas: q0.vueltas + 1, fase: 'trabajando', ahora: 'Arreglo lo que no deja armarla', detalles: errores })
+          this.guardar(id, { vueltas: q0.vueltas + 1, fase: 'trabajando', ahora: tr('taller.ahora.arreglo_armarla'), detalles: errores })
           this.ocupados.delete(id)
           sigue = true
           void this.lanzar(id, `Esta copia todavía no compila. ${pedidoArreglar(errores, 0, true, '')}`, 'arreglar')
           return this.leer(id)
         }
-        return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
+        return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || tr('taller.aviso.no_compila_dos', { error: limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400) }) })
       }
       this.guardar(id, { hecha: true })
       const p = this.leer(id)
@@ -1520,14 +1560,14 @@ export class Taller {
         reglasP = sinPruebas ? null : { cumple: r.filter((x) => x.estado === 'cumple').length, total: r.length }
         faltanReglas = reglasP ? r.length - reglasP.cumple : 0
       }
-      this.guardar(id, { reglas: reglasP, paso: 3, ahora: 'Abro cada página en celular, tablet y computador' })
+      this.guardar(id, { reglas: reglasP, paso: 3, ahora: tr('taller.ahora.abro_paginas') })
       const { revisarPantalla } = await import('./comprobar/pantalla')
       const fotos = mkdtempSync(join(tmpdir(), 'puzel-fotos-'))
       const pantalla = !existsSync(join(d, 'servidor')) && !existsSync(join(d, 'dist', 'index.html')) ? { faltas: [] } : await revisarPantalla(d, { fotos, ...(inv ? { paginas: inv.paginas } : {}) }).catch((e: unknown) => ({ faltas: [{ donde: 'la app', que: `no pude abrirla para mirarla: ${limpio(e instanceof Error ? e.message : e, 200)}` }] }))
       const detalles = [...perdido, ...pantalla.faltas]
       const q = this.guardar(id, { detalles })
       if (!fallo && (detalles.length || faltanReglas) && q.vueltas < (q.base ? 3 : 1) && q.pausa !== 'gasto') {
-        this.guardar(id, { vueltas: q.vueltas + 1, fase: 'trabajando', ahora: 'Arreglo lo que encontré al revisar' })
+        this.guardar(id, { vueltas: q.vueltas + 1, fase: 'trabajando', ahora: tr('taller.ahora.arreglo_revision') })
         this.ocupados.delete(id)
         sigue = true
         rmSync(fotos, { recursive: true, force: true })
@@ -1536,14 +1576,14 @@ export class Taller {
       }
       if (!fallo && inv && p.aMedias) aceptarCambio(d, this.aparte(id), p.aMedias)
       const bien = !detalles.length && !faltanReglas && !sinPruebas
-      const v = this.version(id, p.aMedias || (q.base ? 'Quedó conectada, con todo lo de la original' : 'La app quedó completa'), fotos)
+      const v = this.version(id, p.aMedias || (q.base ? tr('taller.version.quedo_conectada') : tr('taller.version.app_completa')), fotos)
       rmSync(fotos, { recursive: true, force: true })
       // se compara con la copia que la persona vio y aprobó: si ya no se parece, se le dice
       if (q.base && v) await this.compararConCopia(id, v).catch(() => {})
       // la persona mira el antes y el después y decide
       if (!fallo && p.aMedias && q.antesDe && v && v !== q.antesDe) this.guardar(id, { porAceptar: { antes: q.antesDe, ahora: v } })
       if (!fallo && !p.cambios.length && q.costo && !q.arregloDesde) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
-      return this.guardar(id, { ...cierre, error: fallo || (sinPruebas ? 'Compila y abre, pero no tengo pruebas para lo que hace, así que no puedo decir que esté lista.' : ''), reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
+      return this.guardar(id, { ...cierre, error: fallo || (sinPruebas ? tr('taller.aviso.sin_pruebas') : ''), reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
     } catch (e) {
       return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || limpio(e instanceof Error ? e.message : e, 400) })
     } finally {
@@ -1583,9 +1623,9 @@ export class Taller {
   private async encender(id: string): Promise<ReturnType<Taller['ver']>> {
     const d = this.dir(id)
     if (this.vistas.has(id)) return this.ver(id)
-    if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso('Todavía estoy trabajando en esa app. Espera a que termine.')
+    if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.trabajando_app'))
     if (this.leer(id).abierta) return this.encenderAbierta(id, d)
-    if (!existsSync(join(d, 'dist'))) throw new Aviso('Todavía no hay nada que mostrar.')
+    if (!existsSync(join(d, 'dist'))) throw new Aviso(tr('taller.aviso.nada_mostrar'))
     if (this.leer(id).tipo === 'pagina') {
       const { puertoLibre } = await import('./comprobar/arnes')
       const puerto = await puertoLibre()
@@ -1604,7 +1644,7 @@ export class Taller {
         await new Promise((ok) => setTimeout(ok, 150))
       }
       await this.apagar(id)
-      throw new Aviso('La página no abrió.')
+      throw new Aviso(tr('taller.aviso.pagina_no_abrio'))
     }
     const serv = await new Servicios().abrir()
     const datos = safeTarget(d, '.puzel/vista')
@@ -1614,7 +1654,7 @@ export class Taller {
       await fetch(`${app.url}/api/pagos/aviso`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-firma': firma }, body: crudo, signal: AbortSignal.timeout(10_000) }).catch(() => {})
       return `${app.url}/pago?pedido=${encodeURIComponent(c.pedidoId)}&estado=${c.estado === 'aprobado' ? 'pagado' : 'rechazado'}`
     }
-    serv.extra['POST /ia'] = () => ({ texto: 'Esta es una respuesta de prueba. Cuando publiques, aquí contestará la IA de verdad.', tokens: 20 })
+    serv.extra['POST /ia'] = () => ({ texto: tr('taller.vista.respuesta_ia_prueba'), tokens: 20 })
     serv.extra['POST /push'] = serv.extra['POST /sms'] = () => ({ ok: true })
     serv.extra['POST /convertidor'] = () => ({ estado: 'listo', duracion: 60 })
     serv.extra['POST /transferencias'] = () => ({ estado: 'pagada' })
@@ -1623,20 +1663,20 @@ export class Taller {
       await app.iniciar()
     } catch (e) {
       await this.apagar(id)
-      throw new Aviso(this.leer(id).aMedias ? 'La app no abrió, porque quedó un cambio a medias. Termínalo y vuelve a abrirla.' : `La app no abrió: ${limpio(e instanceof Error ? e.message : e, 300)}`)
+      throw new Aviso(this.leer(id).aMedias ? tr('taller.aviso.app_no_abrio_a_medias') : tr('taller.aviso.app_no_abrio', { error: limpio(e instanceof Error ? e.message : e, 300) }))
     }
     this.vistas.get(id)!.url = app.url
     return this.ver(id)
   }
   /** Una carpeta tuya: se enciende su servidor de prueba (Next, Nuxt, Astro, SvelteKit o Vite), encerrado y sin internet, como las demás. */
   private async encenderAbierta(id: string, d: string): Promise<ReturnType<Taller['ver']>> {
-    if (!existsSync(join(d, 'package.json'))) throw new Aviso('Esta carpeta no trae una app web que yo sepa encender (falta package.json). Puedes usar la terminal.')
+    if (!existsSync(join(d, 'package.json'))) throw new Aviso(tr('taller.aviso.carpeta_sin_app_web'))
     const { puertoLibre } = await import('./comprobar/arnes')
     const { servidorDe } = await import('./servidor-de-prueba')
     const puerto = await puertoLibre()
     const s = servidorDe(d, puerto)
-    if (!s) throw new Aviso('No sé encender esta app: no usa Vite, Next, Nuxt, Astro ni SvelteKit. Puedes encenderla desde la terminal.')
-    if (!s.cmd) throw new Aviso(`Faltan sus paquetes (es una app de ${s.nombre}). Escribe «npm install» en la terminal de esta app y vuelve a intentar.`)
+    if (!s) throw new Aviso(tr('taller.aviso.no_se_encender'))
+    if (!s.cmd) throw new Aviso(tr('taller.aviso.faltan_paquetes', { nombre: s.nombre }))
     const ver = s.cmd
     const puente = puedeEncerrar() ? await abrirPuente(puerto, 0) : null
     const [c, a] = puente ? comando(d, ['node', '--input-type=module', '-e', puente.programa, String(puerto), '0', ...ver], { red: false }) : comando(d, ver)
@@ -1651,7 +1691,7 @@ export class Taller {
       await new Promise((ok) => setTimeout(ok, 150))
     }
     await this.apagar(id)
-    throw new Aviso('La app no abrió. Prueba encenderla desde la terminal con «npm run dev» para ver qué dice.')
+    throw new Aviso(tr('taller.aviso.prueba_terminal'))
   }
   async cerrar(id: string) {
     await this.abriendo.get(id)?.catch(() => {})
@@ -1689,8 +1729,8 @@ export class Taller {
     const conServidor = p.tipo !== 'pagina'
     return {
       lista: p.fase === 'lista',
-      avisos: [...(p.fase !== 'lista' ? ['La última prueba no terminó bien: termina la app antes de publicarla.'] : []), ...(faltan ? [`Quedan ${faltan} reglas sin cumplir.`] : [])],
-      opciones: (conServidor ? CON_DISCO : SIN_SERVIDOR).map(([h, nota, desde]) => {
+      avisos: [...(p.fase !== 'lista' ? [tr('taller.publicar.aviso_ultima_prueba')] : []), ...(faltan ? [tr('taller.publicar.aviso_reglas_faltan', { n: faltan })] : [])],
+      opciones: (conServidor ? CON_DISCO() : SIN_SERVIDOR()).map(([h, nota, desde]) => {
         const x = datos.precios.hosting[h]!
         const n = x.precio
         // donde lo gratis no guarda datos, el precio parte del plan que sí
@@ -1698,34 +1738,34 @@ export class Taller {
       }),
       revisado: datos.revisado,
       pasos: [
-        { titulo: 'Elige dónde va a vivir', detalle: 'Es un computador que está siempre encendido. Arriba tienes lugares que usan apps parecidas, con su precio aproximado. La cuenta la creas tú.' },
+        { titulo: tr('taller.publicar.paso1.titulo'), detalle: tr('taller.publicar.paso1.detalle') },
         ...(conServidor
           ? [
-              { titulo: 'Sube la carpeta', detalle: `Está en ${join(this.raiz, id)}. Trae un Dockerfile: casi todos esos lugares lo reconocen solos.` },
-              { titulo: 'Guarda los datos en un disco fijo', detalle: 'Pide un «disco» o «volumen» y conéctalo a la carpeta datos. Sin eso, los datos se borran cada vez que publiques.' },
-              { titulo: 'Escribe las claves', detalle: 'APP_SECRETO (una clave larga inventada), APP_URL (la dirección de tu app), ADMIN_EMAIL y ADMIN_CLAVE (tu cuenta), y PROXY_CONFIABLE=1 (esos lugares ponen un intermediario delante). Van en la sección «variables» del lugar que elegiste, nunca en un correo ni en el código.' },
-              { titulo: 'Conecta los correos', detalle: 'En la prueba son de mentira. Crea una cuenta en resend.com, verifica tu dominio y escribe dos variables: RESEND_API_KEY y CORREO_DESDE. Sin esto nadie puede confirmar su cuenta.' },
-              ...(codigoDe(join(d, 'servidor')).some((f) => !f.archivo.startsWith('base/') && f.texto.includes('PAGO_URL')) ? [{ titulo: 'Conecta los pagos', detalle: 'La app ya sabe cobrar con Mercado Pago: crea una aplicación solo para ella y escribe MP_ACCESS_TOKEN y MP_WEBHOOK_SECRETO. Parte con las credenciales de prueba y compra algo tú antes de poner las reales. El paso a paso está en OPERACION.md.' }] : []),
-              ...(p.tipo === 'ia' ? [{ titulo: 'Conecta la IA', detalle: 'En la prueba responde una de mentira. Elige un servicio y pídelo aquí mismo como un cambio, diciendo cuál.' }] : []),
+              { titulo: tr('taller.publicar.paso2_servidor.titulo'), detalle: tr('taller.publicar.paso2_servidor.detalle', { carpeta: join(this.raiz, id) }) },
+              { titulo: tr('taller.publicar.paso3.titulo'), detalle: tr('taller.publicar.paso3.detalle') },
+              { titulo: tr('taller.publicar.paso4.titulo'), detalle: tr('taller.publicar.paso4.detalle') },
+              { titulo: tr('taller.publicar.paso_correos.titulo'), detalle: tr('taller.publicar.paso_correos.detalle') },
+              ...(codigoDe(join(d, 'servidor')).some((f) => !f.archivo.startsWith('base/') && f.texto.includes('PAGO_URL')) ? [{ titulo: tr('taller.publicar.paso_pagos.titulo'), detalle: tr('taller.publicar.paso_pagos.detalle') }] : []),
+              ...(p.tipo === 'ia' ? [{ titulo: tr('taller.publicar.paso_ia.titulo'), detalle: tr('taller.publicar.paso_ia.detalle') }] : []),
             ]
-          : [{ titulo: 'Sube la página', detalle: `La carpeta lista es ${join(this.raiz, id, 'dist')}. En la mayoría de los lugares basta con arrastrarla.` }]),
-        { titulo: 'Pruébala antes de compartirla', detalle: `Entra desde tu celular con datos móviles${conServidor ? ', crea una cuenta y úsala como lo haría tu clientela' : ' y revisa que los teléfonos, precios y horarios estén bien'}.` },
-        ...(conServidor ? [{ titulo: 'Cuida los respaldos', detalle: 'La app guarda una copia diaria. En OPERACION.md está cómo volver atrás y cómo recuperar los datos.' }] : []),
+          : [{ titulo: tr('taller.publicar.paso2_pagina.titulo'), detalle: tr('taller.publicar.paso2_pagina.detalle', { carpeta: join(this.raiz, id, 'dist') }) }]),
+        { titulo: tr('taller.publicar.paso_prueba.titulo'), detalle: conServidor ? tr('taller.publicar.paso_prueba.detalle_servidor') : tr('taller.publicar.paso_prueba.detalle_pagina') },
+        ...(conServidor ? [{ titulo: tr('taller.publicar.paso_respaldos.titulo'), detalle: tr('taller.publicar.paso_respaldos.detalle') }] : []),
       ],
     }
   }
 }
 
 /** Una app de Puzel guarda sus datos en un archivo: solo sirve un lugar con disco fijo. [lugar, aviso, precio mínimo con disco] */
-const CON_DISCO: [string, string, number?][] = [
-  ['render', 'Tiene un plan gratis, pero ese borra los datos: hace falta el pagado, con un disco.', 7],
-  ['railway', 'Se le agrega un «volumen» para los datos.'],
-  ['fly', 'El más barato, pero se usa desde la terminal.'],
+const CON_DISCO = (): [string, string, number?][] => [
+  ['render', tr('taller.publicar.disco.render'), 7],
+  ['railway', tr('taller.publicar.disco.railway')],
+  ['fly', tr('taller.publicar.disco.fly')],
 ]
-const SIN_SERVIDOR: [string, string, number?][] = [
-  ['cloudflare', 'Gratis para una página como esta, también si vendes algo.'],
-  ['netlify', 'Se puede arrastrar la carpeta, sin instalar nada.'],
-  ['vercel', 'Gratis solo si no es para un negocio.'],
+const SIN_SERVIDOR = (): [string, string, number?][] => [
+  ['cloudflare', tr('taller.publicar.sin_servidor.cloudflare')],
+  ['netlify', tr('taller.publicar.sin_servidor.netlify')],
+  ['vercel', tr('taller.publicar.sin_servidor.vercel')],
 ]
 
 let funciones: Record<string, { apps: [string, string][]; funciones: [string, string][] }> | undefined
@@ -1819,11 +1859,11 @@ async function cuerpo(req: IncomingMessage, tope = 50_000): Promise<Record<strin
   let n = 0
   for await (const c of req) {
     n += (c as Buffer).length
-    if (n > tope) throw new Aviso('Es demasiado texto.')
+    if (n > tope) throw new Aviso(tr('taller.aviso.demasiado_texto'))
     p.push(c as Buffer)
   }
   const j = p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}
-  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Aviso('No entendí el pedido.')
+  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Aviso(tr('taller.aviso.no_entendi_pedido'))
   return j
 }
 /** ¿Entró a su cuenta? Se pregunta al propio programa; las claves no se leen ni se muestran. null: no se sabe. */
@@ -1867,33 +1907,31 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
   setTimeout(() => void t.servicios().catch(() => {}), 3000)
   const server = createServer((req, res) => {
     const json = (s: number, x: unknown) => res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
-    if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: 'Falta la llave.' })
+    if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: tr('taller.http.falta_llave') })
+    ponerIdioma(req.headers['x-puzel-idioma'])
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
-    if (/^\/servicios(\/|$)/.test(ruta)) return void import('./servicios-rutas').then(({ rutasServicios }) => rutasServicios(t.raiz, req, res, ruta)).catch(() => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
-    if (/^\/apps\/[a-z0-9-]+\/notas(\/|$)/.test(ruta)) return void import('./notas').then(({ rutasNotas }) => rutasNotas(t, req, res, ruta)).catch(() => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
-    if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void import('./chat').then(({ rutasChat }) => rutasChat(t, req, res, ruta)).then((hecho) => hecho || json(404, { error: 'No existe.' }), () => json(500, { error: 'Algo falló. Intenta de nuevo.' }))
+    if (/^\/servicios(\/|$)/.test(ruta)) return void import('./servicios-rutas').then(({ rutasServicios }) => rutasServicios(t.raiz, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
+    if (/^\/apps\/[a-z0-9-]+\/notas(\/|$)/.test(ruta)) return void import('./notas').then(({ rutasNotas }) => rutasNotas(t, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
+    if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void import('./chat').then(({ rutasChat }) => rutasChat(t, req, res, ruta)).then((hecho) => hecho || json(404, { error: tr('taller.aviso.no_existe') }), () => json(500, { error: tr('taller.http.algo_fallo') }))
     const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+(?:-[a-z]+)?))?$/.exec(ruta)
     void (async () => {
       const GET = req.method === 'GET'
       if (GET && ruta === '/opciones') return json(200, t.opciones())
-      if (GET && ruta === '/apps') return json(200, t.lista())
+      if (GET && ruta === '/apps') return json(200, t.apps())
       if (req.method === 'POST' && ruta === '/apps') return json(201, t.crear(await cuerpo(req)))
       if (GET && m && !m[2]) return json(200, t.ver(m[1]!))
       const q = new URL(req.url ?? '/', 'http://x').searchParams
       if (GET && ruta === '/hechas') return json(200, hechas((q.get('q') ?? '').slice(0, 200), q.get('tipo') ?? '', Math.max(0, Number(q.get('desde')) || 0), q.get('camino') === 'conecta' || q.get('camino') === 'abre' ? q.get('camino') as 'conecta' | 'abre' : ''))
       if (req.method === 'POST' && ruta === '/hechas/bajar') return json(200, await t.bajarYAbrir(await cuerpo(req)))
-      if (GET && ruta === '/aprende') return json(200, await import('./aprende').then((x) => ({ temas: x.temas(), fuente: x.FUENTE })))
-      if (GET && ruta === '/aprende/tema') return json(200, await import('./aprende').then((x) => ({ tutoriales: x.tutorialesDe(q.get('id') ?? '', q.get('lenguaje') ?? '') })))
-      if (req.method === 'POST' && ruta === '/aprende/empezar') return json(200, await t.aprender(await cuerpo(req)))
       if (GET && ruta === '/hecha') {
         const a = hecha(q.get('repo') ?? '')
-        return a ? json(200, a) : json(404, { error: 'No conozco esa app.' })
+        return a ? json(200, a) : json(404, { error: tr('taller.http.no_conozco_app') })
       }
       if (GET && ruta === '/hechas/foto') {
         const f = fotoDeSitio(q.get('repo') ?? '')
         // todavía no está: se contesta al tiro, y la página vuelve a preguntar mientras la estén mirando
         if (f === 'pendiente') return json(202, { pendiente: true })
-        return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'No hay foto de esta app.' })
+        return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: tr('taller.http.no_hay_foto') })
       }
       if (req.method === 'POST' && ruta === '/actividad') return json(200, t.actividad(await cuerpo(req)))
       if (req.method === 'POST' && ruta === '/abrir-carpeta') return json(200, t.abrirCarpeta(await cuerpo(req)))
@@ -1909,7 +1947,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (GET && foto) {
         t.ver(foto[1]!)
         const f = fotoDe(t.raiz, foto[1]!, foto[2]!, foto[3])
-        return f ? void res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: 'Sin foto.' })
+        return f ? void res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: tr('taller.http.sin_foto') })
       }
       if (GET && m?.[2] === 'publicar') return json(200, await t.publicar(m[1]!))
       if (GET && m?.[2] === 'comparar') return json(200, { html: await t.comparar(m[1]!) })
@@ -1940,10 +1978,10 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           abrir: () => t.abrir(id),
           cerrar: async () => (await t.cerrar(id), t.ver(id)),
         }
-        if (['cambiar', 'continuar', 'revisar', 'aceptar', 'recoger', 'refrescar', 'letra', 'probar', 'usarprueba', 'dejarprueba', 'copia'].includes(m[2]) && t.esAbierta(id)) throw new Aviso('Esto es para las apps que hace Puzel. En una carpeta tuya, usa Archivos, la terminal o la IA.')
+        if (['cambiar', 'continuar', 'revisar', 'aceptar', 'recoger', 'refrescar', 'letra', 'probar', 'usarprueba', 'dejarprueba', 'copia'].includes(m[2]) && t.esAbierta(id)) throw new Aviso(tr('taller.aviso.solo_apps_puzel'))
         if (Object.hasOwn(hacer, m[2])) return json(200, await hacer[m[2]]!())
       }
-      json(404, { error: 'No existe.' })
+      json(404, { error: tr('taller.aviso.no_existe') })
     })().catch((e) => json(e instanceof Aviso || e instanceof SyntaxError ? 400 : 500, { error: e instanceof Aviso ? e.message : 'Algo falló. Intenta de nuevo.', ...(e instanceof Aviso ? {} : { detalle: String(e).slice(0, 300) }) }))
   })
   return new Promise((ok, no) => {

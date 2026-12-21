@@ -16,8 +16,9 @@ const nuevas = [
   // Historial y Guardar copia viven ahora en el panel Cambios de Archivos
   createRoute({ getParentRoute: () => rootRoute, path: '/versiones', beforeLoad: () => { throw redirect({ to: '/archivos', search: { ver: 'cambios' }, replace: true }) } }),
   createRoute({ getParentRoute: () => rootRoute, path: '/notas', component: lazyRouteComponent(() => import('./escritorio/Notas'), 'NotasPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', component: lazyRouteComponent(del, 'AjustesPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/aprende', component: lazyRouteComponent(() => import('./escritorio/Aprende'), 'AprendePage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', validateSearch: (s: Record<string, unknown>): { ver?: 'computador' } => (s.ver === 'computador' ? { ver: 'computador' } : {}), component: lazyRouteComponent(del, 'AjustesPage') }),
+  // «Aprende construyendo» se cambió por programas ya hechos de esos temas, en «Apps ya hechas»
+  createRoute({ getParentRoute: () => rootRoute, path: '/aprende', beforeLoad: () => { throw redirect({ to: '/hechas', search: { tipo: 'Programas de base (bases de datos, Git, emuladores…)' }, replace: true }) } }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/probar',
@@ -47,9 +48,11 @@ const hechasRoute = createRoute({
   component: lazyRouteComponent(() => import('./routes/hechas/HechasPage'), 'HechasPage'),
 })
 const puzelRoutes = [
-  createRoute({ getParentRoute: () => rootRoute, path: '/letras', component: escritorio ? lazyRouteComponent(probar, 'LetrasEnMiApp') : lazyRouteComponent(() => import('./routes/puzel/LetrasPage'), 'LetrasPage') }),
+  // «Íconos y letras» vive ahora dentro de «Diseñar a mano», como panel
+  createRoute({ getParentRoute: () => rootRoute, path: '/letras', beforeLoad: () => { throw redirect({ to: '/canvas', search: { panel: 'letras' }, replace: true }) } }),
   createRoute({ getParentRoute: () => rootRoute, path: '/conectar', component: lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ConectarPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/computador', component: escritorio ? lazyRouteComponent(del, 'TuComputadorPage') : lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ComputadorPage') }),
+  // en el programa, «Tu computador» es una pestaña de Ajustes
+  createRoute({ getParentRoute: () => rootRoute, path: '/computador', ...(escritorio ? { beforeLoad: () => { throw redirect({ to: '/ajustes', search: { ver: 'computador' }, replace: true }) } } : { component: lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ComputadorPage') }) }),
 ]
 
 export type BookSearch = { q?: string; cat?: string; lib?: string; lic?: string; platform?: string }
@@ -73,9 +76,10 @@ const itemRoute = createRoute({
 const canvasRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/canvas',
-  validateSearch: (s: Record<string, unknown>): { project?: string; add?: string } => ({
+  validateSearch: (s: Record<string, unknown>): { project?: string; add?: string; panel?: 'letras' } => ({
     project: typeof s.project === 'string' ? s.project : undefined,
     add: typeof s.add === 'string' ? s.add : undefined,
+    panel: s.panel === 'letras' ? 'letras' : undefined,
   }),
   component: lazyRouteComponent(() => import('./routes/canvas/CanvasPage'), 'CanvasPage'),
 })

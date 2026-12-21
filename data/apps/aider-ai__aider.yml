@@ -10,6 +10,7 @@ platforms:
   - cli
 categories:
   - por-revisar
+  - terminal
 stack: []
 license: Apache-2.0
 sources:

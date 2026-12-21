@@ -1,0 +1,77 @@
+id: rqlite__rqlite
+name: rqlite
+owner: rqlite
+repo: rqlite/rqlite
+url: https://github.com/rqlite/rqlite
+homepage: https://rqlite.io
+description: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 18026
+  forks: 844
+  openIssues: 33
+  pushedAt: 2026-12-21T14:07:41Z
+  createdAt: 2014-08-23T04:31:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v10.10.2
+    publishedAt: 2026-12-15T14:02:11Z
+  defaultBranch: master
+  headSha: f6ea8c2d6d52492ae7290713318ddb449ef1dc2d
+  isTemplate: false
+  topics:
+    - go
+    - sqlite
+    - distributed-systems
+    - database
+    - relational-database
+    - raft
+    - consensus
+    - distributed-database
+    - sql
+    - fault-tolerance
+    - high-availability
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 21.3
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

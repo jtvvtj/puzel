@@ -12,6 +12,7 @@ categories:
   - programacion
   - devtools
   - media
+  - terminal
 stack:
   - go
 license: BSD-3-Clause

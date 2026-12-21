@@ -10,6 +10,7 @@ platforms:
   - cli
 categories:
   - programacion
+  - terminal
 stack:
   - rust
 license: Apache-2.0

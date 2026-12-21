@@ -11,6 +11,7 @@ platforms:
   - server
 categories:
   - por-revisar
+  - terminal
 stack:
   - typescript
 license: Apache-2.0

@@ -5,6 +5,7 @@ import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import { AGENT_LABEL, detectAgents } from './open'
+import { t } from './idioma'
 import { INDEX_PATH, MANIFEST_PATH, TGH_ROOT } from './paths'
 
 export interface Revision {
@@ -58,29 +59,29 @@ export function revisar(): Revision[] {
     }
   })()
   return [
-    { que: 'Node', bien: node >= 24, detalle: node >= 24 ? process.versions.node : `tienes ${process.versions.node}; hace falta 24 o más (https://nodejs.org)` },
+    { que: 'Node', bien: node >= 24, detalle: node >= 24 ? process.versions.node : t('cli-2.doctor.node.falta', { version: process.versions.node }) },
     // en el programa de escritorio Puzel ya viene armado: pnpm no hace falta
-    ...(process.env.PUZEL_ESCRITORIO ? [] : [{ que: 'pnpm', bien: !!pnpm, detalle: pnpm || 'no está: npm install -g pnpm@10', arreglo: 'npm install -g pnpm@10' }]),
-    { que: 'git', bien: git ? true : null, detalle: git || 'no está: hace falta para «puzel update»' },
-    { que: 'Biblioteca', bien: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH), detalle: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH) ? 'lista' : `falta el índice: en ${TGH_ROOT}, pnpm registry:build && pnpm puzel build-index` },
-    { que: 'Asistente', bien: agentes.length > 0, detalle: agentes.map((a) => AGENT_LABEL[a]).join(', ') || 'instala uno; el más simple es OpenCode, con modelos gratis (https://opencode.ai)', arreglo: 'npm install -g opencode-ai' },
-    { que: 'Aislamiento', bien: mezclado ? false : puedeEncerrar() ? true : null, detalle: mezclado || (puedeEncerrar() ? 'el asistente de «Crear» no ve tus otros archivos' : bloqueaUbuntu() ? 'tu Ubuntu lo bloquea, y sin él «Crear» no abre al asistente. Para permitirlo: echo kernel.apparmor_restrict_unprivileged_userns=0 | sudo tee /etc/sysctl.d/60-puzel.conf && sudo sysctl --system (quita una protección extra de Ubuntu para todos los programas)' : 'este sistema no lo permite: «Crear» no abre al asistente (sirve en Linux y en Windows con WSL)') },
-    { que: 'Navegador de pruebas', bien: abre ? true : null, detalle: abre ? 'listo' : `sin él no se prueban las páginas: ${ponerNavegador}`, arreglo: ponerNavegador },
-    { que: 'Espacio en disco', bien: gb >= 2 ? true : null, detalle: `${gb.toFixed(1)} GB libres` },
+    ...(process.env.PUZEL_ESCRITORIO ? [] : [{ que: 'pnpm', bien: !!pnpm, detalle: pnpm || t('cli-2.doctor.pnpm.falta'), arreglo: 'npm install -g pnpm@10' }]),
+    { que: 'git', bien: git ? true : null, detalle: git || t('cli-2.doctor.git.falta') },
+    { que: t('cli-2.doctor.biblioteca'), bien: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH), detalle: existsSync(MANIFEST_PATH) && existsSync(INDEX_PATH) ? t('cli-2.doctor.lista') : t('cli-2.doctor.biblioteca.falta_indice', { dir: TGH_ROOT }) },
+    { que: t('cli-2.doctor.asistente'), bien: agentes.length > 0, detalle: agentes.map((a) => AGENT_LABEL[a]).join(', ') || t('cli-2.doctor.asistente.falta'), arreglo: 'npm install -g opencode-ai' },
+    { que: t('cli-2.doctor.aislamiento'), bien: mezclado ? false : puedeEncerrar() ? true : null, detalle: mezclado || (puedeEncerrar() ? t('cli-2.doctor.aislamiento.sin_archivos') : bloqueaUbuntu() ? t('cli-2.doctor.aislamiento.ubuntu') : t('cli-2.doctor.aislamiento.no_permitido')) },
+    { que: t('cli-2.doctor.navegador'), bien: abre ? true : null, detalle: abre ? t('cli-2.doctor.listo') : t('cli-2.doctor.navegador.falta', { comando: ponerNavegador }), arreglo: ponerNavegador },
+    { que: t('cli-2.doctor.espacio'), bien: gb >= 2 ? true : null, detalle: t('cli-2.doctor.espacio.libres', { n: gb.toFixed(1) }) },
   ]
 }
 export const formatRevision = (r: Revision[]) =>
-  `${r.map((x) => `${x.bien ? '✔' : x.bien === null ? '!' : '✖'} ${x.que}: ${x.detalle}`).join('\n')}\n\n${r.some((x) => x.bien === false) ? 'Falta lo marcado con ✖.' : 'Puzel puede trabajar.'}`
+  `${r.map((x) => `${x.bien ? '✔' : x.bien === null ? '!' : '✖'} ${x.que}: ${x.detalle}`).join('\n')}\n\n${r.some((x) => x.bien === false) ? t('cli-2.doctor.falta_marcado') : t('cli-2.doctor.puede_trabajar')}`
 
 export function actualizar() {
   const git = (...a: string[]) => spawnSync('git', a, { cwd: TGH_ROOT, encoding: 'utf8' })
-  if (!existsSync(join(TGH_ROOT, '.git'))) throw new Error(`${TGH_ROOT} no se instaló con git: vuelve a correr el instalador.`)
-  if (git('status', '--porcelain', '--untracked-files=no').stdout.trim()) throw new Error(`Hay cambios sin guardar en ${TGH_ROOT}: guárdalos o deshazlos antes de actualizar.`)
+  if (!existsSync(join(TGH_ROOT, '.git'))) throw new Error(t('cli-2.doctor.actualizar.no_git', { dir: TGH_ROOT }))
+  if (git('status', '--porcelain', '--untracked-files=no').stdout.trim()) throw new Error(t('cli-2.doctor.actualizar.cambios', { dir: TGH_ROOT }))
   const antes = git('rev-parse', 'HEAD').stdout.trim()
   const pull = git('pull', '--ff-only')
-  if (pull.status !== 0) throw new Error(`No pude bajar la última versión: ${pull.stderr.trim().split('\n').at(-1)}`)
-  if (git('rev-parse', 'HEAD').stdout.trim() === antes) return 'Ya tienes la última versión.'
+  if (pull.status !== 0) throw new Error(t('cli-2.doctor.actualizar.no_bajar', { error: pull.stderr.trim().split('\n').at(-1) }))
+  if (git('rev-parse', 'HEAD').stdout.trim() === antes) return t('cli-2.doctor.actualizar.ya_al_dia')
   for (const a of [['install', '--frozen-lockfile'], ['registry:build'], ['puzel', 'build-index']])
-    if (spawnSync('pnpm', a, { cwd: TGH_ROOT, stdio: 'inherit' }).status !== 0) throw new Error(`Falló «pnpm ${a.join(' ')}».`)
-  return `Puzel quedó al día.\n${git('log', '--oneline', `${antes}..HEAD`).stdout.trim().split('\n').slice(0, 10).join('\n')}`
+    if (spawnSync('pnpm', a, { cwd: TGH_ROOT, stdio: 'inherit' }).status !== 0) throw new Error(t('cli-2.doctor.actualizar.fallo_comando', { comando: a.join(' ') }))
+  return t('cli-2.doctor.actualizar.al_dia', { cambios: git('log', '--oneline', `${antes}..HEAD`).stdout.trim().split('\n').slice(0, 10).join('\n') })
 }

@@ -10,6 +10,8 @@ platforms:
   - cli
 categories:
   - programacion
+  - programas-base
+  - terminal
 stack:
   - rust
 license: Unlicense

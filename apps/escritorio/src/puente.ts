@@ -1,6 +1,7 @@
 /** Lo único que la ventana de Puzel puede pedirle al programa. Corre aislado: la página nunca ve Node ni Electron. */
 import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
-import { deWsl, enWsl } from './rutas'
+import { rutaParaLinux } from './rutas'
+import { sistema } from './sistema'
 import type { AlProceso, DelProceso, Escritorio } from '../../studio/src/escritorio/protocolo'
 
 let puerto: MessagePort | null = null
@@ -42,7 +43,10 @@ const puente: Escritorio = {
   rutaArrastrada: (f) => {
     try {
       const p = webUtils.getPathForFile(f)
-      return p ? (deWsl(p) ?? (/^[A-Za-z]:[\\/]/.test(p) ? enWsl(p) : null)) : null
+      if (!p) return null
+      // en Mac la carpeta primero se comparte con la máquina Linux: lo pregunta y lo hace el programa
+      if (sistema() === 'mac') return void ipcRenderer.send('compartir', p), null
+      return rutaParaLinux(sistema(), p, process.env.HOME ?? '')
     } catch {
       return null
     }
@@ -54,5 +58,7 @@ contextBridge.exposeInMainWorld('puzelInicio', {
   pedir: (que: string, x?: string) => ipcRenderer.invoke('inicio', que, x) as Promise<unknown>,
   avance: (f: (parte: number) => void) => void ipcRenderer.on('avance', (_, p: number) => f(p)),
   ventana: (que: string) => ipcRenderer.send('ventana', que),
+  sistema: sistema(),
+  aviso: (f: (t: string) => void) => void ipcRenderer.on('aviso', (_, t: string) => f(String(t))),
 })
 ipcRenderer.send('lista')

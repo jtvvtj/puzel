@@ -108,6 +108,8 @@ export interface IndexRow {
   sb: number[]
   /** lo que pide para usarla: tarjeta gráfica y modelos grandes que baja al usarla (solo IA en tu computador) */
   nx?: ('tarjeta-grafica' | 'modelos-grandes')[]
+  /** qué hace, en español simple (solo los «programas de base»: src/programas-base.ts) */
+  es?: string
 }
 
 export interface CatalogStats {

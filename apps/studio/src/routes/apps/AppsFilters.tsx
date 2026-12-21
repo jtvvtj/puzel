@@ -4,6 +4,7 @@
  */
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { activeFilterCount, LICENSE_FAMILIES, type Filters } from './catalog'
 
 export type Facet = { value: string; count: number; label?: string; hint?: string }
@@ -22,6 +23,7 @@ function FacetGroup({
   initial?: number
 }) {
   const [all, setAll] = useState(false)
+  const t = useT()
   if (!values.length) return null
   // los seleccionados siempre visibles aunque estén fuera del corte
   const shown = all ? values : values.filter((v, i) => i < initial || selected.has(v.value))
@@ -53,7 +55,7 @@ function FacetGroup({
       </div>
       {values.length > initial && (
         <button type="button" onClick={() => setAll(!all)} className="mt-1.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
-          {all ? 'Ver menos' : `Ver todos (${values.length})`}
+          {all ? t('catalogo-inicio.filtros.ver_menos') : t('catalogo-inicio.filtros.ver_todos', { n: values.length })}
         </button>
       )}
     </fieldset>
@@ -82,6 +84,7 @@ export function AppsFilters({
   onChange: (f: Filters) => void
   onClear: () => void
 }) {
+  const t = useT()
   const toggle = (key: SetKey) => (v: string) => {
     const n = new Set(filters[key])
     if (n.has(v)) n.delete(v)
@@ -94,26 +97,26 @@ export function AppsFilters({
   return (
     <div className="space-y-5 pb-8">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold">Filtros</h2>
+        <h2 className="text-sm font-semibold">{t('catalogo-inicio.comun.filtros')}</h2>
         {count > 0 && (
           <button type="button" onClick={onClear} className="text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
-            Limpiar ({count})
+            {t('catalogo-inicio.filtros.limpiar', { n: count })}
           </button>
         )}
       </div>
 
       <label className="flex cursor-pointer items-center gap-2 text-sm">
         <input type="checkbox" checked={filters.onlyTop} onChange={(e) => onChange({ ...filters, onlyTop: e.target.checked })} className="accent-primary" />
-        Solo top curado
+        {t('catalogo-inicio.filtros.solo_top')}
       </label>
 
       <fieldset>
         <legend className="mb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-          Score: {filters.minScore}–{filters.maxScore}
+          {t('catalogo-inicio.filtros.score_rango', { min: filters.minScore, max: filters.maxScore })}
         </legend>
         <div className="space-y-1">
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="w-8">mín</span>
+            <span className="w-8">{t('catalogo-inicio.filtros.min')}</span>
             <input
               type="range"
               min={0}
@@ -122,11 +125,11 @@ export function AppsFilters({
               value={filters.minScore}
               onChange={(e) => setScore(Number(e.target.value), filters.maxScore)}
               className="w-full accent-primary"
-              aria-label="Score mínimo"
+              aria-label={t('catalogo-inicio.filtros.score_minimo')}
             />
           </label>
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="w-8">máx</span>
+            <span className="w-8">{t('catalogo-inicio.filtros.max')}</span>
             <input
               type="range"
               min={0}
@@ -135,13 +138,13 @@ export function AppsFilters({
               value={filters.maxScore}
               onChange={(e) => setScore(filters.minScore, Number(e.target.value))}
               className="w-full accent-primary"
-              aria-label="Score máximo"
+              aria-label={t('catalogo-inicio.filtros.score_maximo')}
             />
           </label>
         </div>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {[
-            ['Todos', 0, 100],
+            [t('catalogo-inicio.filtros.todos'), 0, 100],
             ['≥ 60', 60, 100],
             ['≥ 75', 75, 100],
             ['≥ 90', 90, 100],
@@ -162,19 +165,18 @@ export function AppsFilters({
         </div>
       </fieldset>
 
-      <FacetGroup title="Nivel" values={facets.tiers} selected={filters.tiers} onToggle={toggle('tiers')} />
-      <FacetGroup title="Tipo" values={facets.kinds} selected={filters.kinds} onToggle={toggle('kinds')} />
-      <FacetGroup title="Plataforma" values={facets.plats} selected={filters.plats} onToggle={toggle('plats')} />
-      <FacetGroup title="Licencia" values={facets.licFamilies} selected={filters.licFamilies} onToggle={toggle('licFamilies')} />
-      <FacetGroup title="Licencia (SPDX)" values={facets.licenses} selected={filters.licenses} onToggle={toggle('licenses')} initial={8} />
-      <FacetGroup title="Stack" values={facets.stacks} selected={filters.stacks} onToggle={toggle('stacks')} initial={18} />
-      <FacetGroup title="Categoría" values={facets.cats} selected={filters.cats} onToggle={toggle('cats')} initial={18} />
+      <FacetGroup title={t('catalogo-inicio.filtros.nivel')} values={facets.tiers} selected={filters.tiers} onToggle={toggle('tiers')} />
+      <FacetGroup title={t('catalogo-inicio.filtros.tipo')} values={facets.kinds} selected={filters.kinds} onToggle={toggle('kinds')} />
+      <FacetGroup title={t('catalogo-inicio.filtros.plataforma')} values={facets.plats} selected={filters.plats} onToggle={toggle('plats')} />
+      <FacetGroup title={t('catalogo-inicio.comun.licencia')} values={facets.licFamilies} selected={filters.licFamilies} onToggle={toggle('licFamilies')} />
+      <FacetGroup title={t('catalogo-inicio.comun.licencia_spdx')} values={facets.licenses} selected={filters.licenses} onToggle={toggle('licenses')} initial={8} />
+      <FacetGroup title={t('catalogo-inicio.filtros.stack')} values={facets.stacks} selected={filters.stacks} onToggle={toggle('stacks')} initial={18} />
+      <FacetGroup title={t('catalogo-inicio.filtros.categoria')} values={facets.cats} selected={filters.cats} onToggle={toggle('cats')} initial={18} />
 
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        Las familias de licencia son orientativas ({Object.values(LICENSE_FAMILIES)
+        {t('catalogo-inicio.filtros.familias_nota', { lista: Object.values(LICENSE_FAMILIES)
           .map((f) => f.label.toLowerCase())
-          .join(', ')}
-        ). Antes de usar un repo lee su LICENSE.
+          .join(', ') })}
       </p>
     </div>
   )

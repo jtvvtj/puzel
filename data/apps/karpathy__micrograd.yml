@@ -1,0 +1,56 @@
+id: karpathy__micrograd
+name: micrograd
+owner: karpathy
+repo: karpathy/micrograd
+url: https://github.com/karpathy/micrograd
+homepage: null
+description: A tiny scalar-valued autograd engine and a neural net library on top of it with PyTorch-like API
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 19472
+  forks: 3095
+  openIssues: 31
+  pushedAt: 2026-08-03T04:04:05Z
+  createdAt: 2020-04-13T04:31:18Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: 7bc720e951fe422b8f8814aa5aa1b64121d26b4c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 21.6
+  recency: 12
+  scorecard: 3
+  ci: 0
+  license: 10
+  forks: 4.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

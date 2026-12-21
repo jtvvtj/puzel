@@ -13,6 +13,7 @@ import { PreviewFrame } from '@/components/PreviewFrame'
 import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { catLabel, missingThumbs, thumbUrl } from '@/components/book/catalog'
 import { useTheme } from '@/lib/theme'
+import { useT } from '@/lib/idioma'
 import { cn } from '@/lib/cn'
 
 type Item = Pick<ManifestIndexEntry, 'id' | 'library' | 'name' | 'title' | 'status' | 'categories'>
@@ -55,6 +56,7 @@ function isBlank(img: HTMLImageElement): boolean {
 
 /** Miniatura del libro; sin miniatura, si falla o si está en blanco, un ícono de su categoría. */
 function Thumb({ item }: { item: Item }) {
+  const t = useT()
   const url = thumbUrl(item)
   const [failed, setFailed] = useState(item.status !== 'ok' || missingThumbs.has(url))
   const [blank, setBlank] = useState(blankThumbs.has(url))
@@ -65,7 +67,7 @@ function Thumb({ item }: { item: Item }) {
           <span className="grid size-9 place-items-center rounded-lg border bg-card shadow-xs">
             <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-4" />
           </span>
-          {blank && <span className="text-[10px]">Pasa el cursor para verlo</span>}
+          {blank && <span className="text-[10px]">{t('pantalla-lienzo.bloques.pasa_cursor')}</span>}
         </span>
       </div>
     )
@@ -144,6 +146,7 @@ const PANEL_H = 260
 
 /** Panel flotante con el componente en vivo, a la derecha de la tarjeta. Se monta una vez en el canvas. */
 export function BlockHoverPreview() {
+  const t = useT()
   const hover = useHover((s) => s.hover)
   const theme = useTheme((s) => s.theme)
   useEffect(() => {
@@ -177,7 +180,7 @@ export function BlockHoverPreview() {
           <p className="truncate text-sm font-medium">{hover.item.title}</p>
           <p className="truncate text-xs text-muted-foreground">{hover.libTitle}</p>
         </div>
-        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">Arrástralo al lienzo</span>
+        <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">{t('pantalla-lienzo.bloques.arrastra_lienzo')}</span>
       </div>
     </div>,
     document.body,

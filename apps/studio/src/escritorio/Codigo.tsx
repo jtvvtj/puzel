@@ -9,6 +9,7 @@ import { tags as t } from '@lezer/highlight'
 import { Button } from '@/components/ui'
 import { Espera } from '@/components/piezas-ui'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { useTheme } from '@/lib/theme'
 import { pedir, textoDe, useMia } from '@/lib/taller'
 import { IR } from '@/lib/notas'
@@ -58,6 +59,7 @@ const lenguaje = (r: string): Extension[] => (/\.(tsx?|jsx?|mjs|cjs|json)$/.test
  * `onSucio`: avisa si quedó algo sin guardar, para el punto de la pestaña.
  */
 export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: string; nombre?: string; activo?: boolean; onSucio?: (sucio: boolean) => void; onSeleccion?: (s: { desde: number; hasta: number; texto: string } | null) => void }) {
+  const tr = useT()
   const id = useMia((s) => s.id)!
   const oscuro = useTheme((s) => s.theme === 'dark')
   const [a, setA] = useState<Abierto | null>(null)
@@ -179,7 +181,7 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
       colores(oscuro),
       nuevosCampo,
       margenGit,
-      EditorView.contentAttributes.of({ 'aria-label': `Código de ${ruta}` }),
+      EditorView.contentAttributes.of({ 'aria-label': tr('pantalla-archivos.codigo.aria', { ruta }) }),
       EditorView.updateListener.of((u) => {
         if (!u.selectionSet) return
         const r = u.state.selection.main
@@ -188,12 +190,12 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
         alSeleccionar.current?.({ desde: d.lineAt(r.from).number, hasta: d.lineAt(r.to).number, texto: d.sliceString(r.from, r.to).slice(0, 20_000) })
       }),
     ],
-    [ruta, oscuro],
+    [ruta, oscuro, tr],
   )
   const dif = useMemo(() => (verDif && afuera ? resumir(diferencias(texto, afuera.texto)) : []), [verDif, afuera, texto])
 
   if (error && !a) return <Mensaje>{error}</Mensaje>
-  if (!a) return <Espera>Abriendo…</Espera>
+  if (!a) return <Espera>{tr('pantalla-archivos.comun.abriendo')}</Espera>
   const nuevos = a.nuevos.reduce((s, [, n]) => s + n, 0)
   const partes = ruta.split('/')
   return (
@@ -216,27 +218,27 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
           ))}
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-3">
-          {a.soloLectura && !a.binario && <span>Solo para mirar</span>}
-          {nuevos > 0 && <span className="text-enlace">{nuevos === 1 ? '1 renglón nuevo' : `${nuevos} renglones nuevos`}</span>}
+          {a.soloLectura && !a.binario && <span>{tr('pantalla-archivos.codigo.solo_mirar')}</span>}
+          {nuevos > 0 && <span className="text-enlace">{tr('pantalla-archivos.codigo.renglones_nuevos', { n: nuevos })}</span>}
           <Estado g={guardado} sucio={sucio} soloLectura={a.soloLectura} porQue={porQue} setPorQue={setPorQue} />
         </span>
       </div>
-      {porQue && guardado && 'texto' in guardado && <div className="border-b bg-destructive/8 px-4 py-2 font-mono text-xs whitespace-pre-wrap">{guardado.texto || 'No dijo por qué.'} Puedes arreglarlo, o volver a la versión anterior en «Versiones».</div>}
-      {seFue && <div role="status" className="border-b px-4 py-2 text-sm text-muted-foreground">Este archivo ya no está en la carpeta. Si guardas, no se vuelve a crear.</div>}
+      {porQue && guardado && 'texto' in guardado && <div className="border-b bg-destructive/8 px-4 py-2 font-mono text-xs whitespace-pre-wrap">{guardado.texto || tr('pantalla-archivos.codigo.no_dijo')} {tr('pantalla-archivos.codigo.puedes_arreglar')}</div>}
+      {seFue && <div role="status" className="border-b px-4 py-2 text-sm text-muted-foreground">{tr('pantalla-archivos.codigo.se_fue')}</div>}
       {afuera && (
         <div role="alert" className="flex flex-wrap items-center gap-2 border-b border-aviso/60 bg-aviso/10 px-4 py-2 text-sm">
-          <span className="mr-auto font-medium">Este archivo cambió afuera</span>
-          <Button size="xs" onClick={() => (ponerA(afuera), ponerTexto(afuera.texto), ponerAfuera(null))}>Usar lo nuevo</Button>
-          <Button size="xs" onClick={() => void guardar(afuera.huella)}>Quedarme con lo mío</Button>
-          <Button size="xs" variant="ghost" aria-pressed={verDif} onClick={() => setVerDif((v) => !v)}>{verDif ? 'Volver a lo mío' : 'Ver diferencias'}</Button>
+          <span className="mr-auto font-medium">{tr('pantalla-archivos.codigo.cambio_afuera')}</span>
+          <Button size="xs" onClick={() => (ponerA(afuera), ponerTexto(afuera.texto), ponerAfuera(null))}>{tr('pantalla-archivos.codigo.usar_nuevo')}</Button>
+          <Button size="xs" onClick={() => void guardar(afuera.huella)}>{tr('pantalla-archivos.codigo.quedarme')}</Button>
+          <Button size="xs" variant="ghost" aria-pressed={verDif} onClick={() => setVerDif((v) => !v)}>{verDif ? tr('pantalla-archivos.codigo.volver_mio') : tr('pantalla-archivos.codigo.ver_diferencias')}</Button>
         </div>
       )}
       {verDif && afuera && (
-        <div aria-label="Diferencias" className="min-h-0 flex-1 overflow-auto py-2 font-mono text-[13px] leading-[1.65]">
-          <div className="flex gap-4 px-4 pb-2 font-sans text-xs text-muted-foreground"><span><span className="text-destructive">−</span> lo tuyo</span><span><span className="text-enlace">+</span> lo nuevo de afuera</span></div>
+        <div aria-label={tr('pantalla-archivos.codigo.diferencias')} className="min-h-0 flex-1 overflow-auto py-2 font-mono text-[13px] leading-[1.65]">
+          <div className="flex gap-4 px-4 pb-2 font-sans text-xs text-muted-foreground"><span><span className="text-destructive">−</span> {tr('pantalla-archivos.codigo.lo_tuyo')}</span><span><span className="text-enlace">+</span> {tr('pantalla-archivos.codigo.lo_nuevo')}</span></div>
           {dif.map((r, i) =>
             r.tipo === 'salto' ? (
-              <div key={i} className="px-4 py-0.5 font-sans text-xs text-muted-foreground">{r.cuantos === 1 ? '1 renglón igual' : `${r.cuantos} renglones iguales`}</div>
+              <div key={i} className="px-4 py-0.5 font-sans text-xs text-muted-foreground">{tr('pantalla-archivos.codigo.renglones_iguales', { n: r.cuantos })}</div>
             ) : (
               <div key={i} className={cn('px-4 whitespace-pre-wrap', r.tipo === 'sale' && 'bg-destructive/12', r.tipo === 'entra' && 'bg-ring/18')}>
                 <span className="inline-block w-4 select-none text-muted-foreground">{r.tipo === 'sale' ? '−' : r.tipo === 'entra' ? '+' : ' '}</span>
@@ -249,7 +251,7 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
       {a.imagen ? (
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6"><img src={a.imagen} alt={partes.at(-1)} className="max-h-full max-w-full rounded border bg-[repeating-conic-gradient(#8882_0_25%,transparent_0_50%)] bg-[length:16px_16px]" /></div>
       ) : a.binario ? (
-        <Mensaje>Este archivo no se puede ver aquí: no es texto.</Mensaje>
+        <Mensaje>{tr('pantalla-archivos.codigo.no_texto')}</Mensaje>
       ) : (
         <CodeMirror
           className={cn('min-h-0 flex-1 overflow-hidden', verDif && afuera && 'hidden')}
@@ -295,16 +297,17 @@ function renglonDeNota(app: string, ruta: string): { desde: number; hasta: numbe
 const Mensaje = ({ children }: { children: ReactNode }) => <div className="flex min-h-0 flex-1 items-center justify-center p-8 text-center text-muted-foreground">{children}</div>
 
 function Estado({ g, sucio, soloLectura, porQue, setPorQue }: { g: Guardado; sucio: boolean; soloLectura: boolean; porQue: boolean; setPorQue: (x: boolean) => void }) {
+  const tr = useT()
   if (soloLectura) return null
-  if (g?.estado === 'guardando') return <span role="status">Guardando y revisando que la app arme…</span>
+  if (g?.estado === 'guardando') return <span role="status">{tr('pantalla-archivos.codigo.guardando_revisando')}</span>
   if (g?.estado === 'mal' || g?.estado === 'error')
     return (
       <button type="button" onClick={() => setPorQue(!porQue)} className="cursor-pointer text-destructive hover:underline">
-        {g.estado === 'mal' ? 'Guardado, pero la app ya no arma' : g.texto}
-        {g.estado === 'mal' && <span className="ml-1">{porQue ? '· Ocultar' : '· Ver por qué'}</span>}
+        {g.estado === 'mal' ? tr('pantalla-archivos.codigo.guardado_no_arma') : g.texto}
+        {g.estado === 'mal' && <span className="ml-1">{porQue ? tr('pantalla-archivos.codigo.ocultar') : tr('pantalla-archivos.codigo.ver_porque')}</span>}
       </button>
     )
-  if (sucio) return <span>Sin guardar · Ctrl+S</span>
-  if (g?.estado === 'bien') return <span role="status" className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-enlace" aria-hidden />Guardado. La app arma bien.</span>
+  if (sucio) return <span>{tr('pantalla-archivos.codigo.sin_guardar')}</span>
+  if (g?.estado === 'bien') return <span role="status" className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-enlace" aria-hidden />{tr('pantalla-archivos.codigo.guardado_bien')}</span>
   return null
 }

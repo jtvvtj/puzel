@@ -9,6 +9,7 @@ import { slugify } from '@tgh/exporter'
 import { Button, MenuItem, Popover } from '@/components/ui'
 import { CanvasHelpButton } from './CanvasHelpButton'
 import { ExportExpoButton } from './ExportExpoButton'
+import { useT } from '@/lib/idioma'
 import { TEMPLATES, type PageTemplate } from './templates'
 
 export type CanvasMode = 'free' | 'structure'
@@ -42,56 +43,57 @@ const TEMPLATE_ICONS: Record<PageTemplate['icon'], ReactNode> = {
 
 /** Menús y botones comunes. `onClear` vacía el canvas del modo actual. */
 export function HeaderMenus({ onClear }: { onClear: () => void }) {
+  const tr = useT()
   const a = useActions()
   if (!a) return null
   return (
     <>
       <CanvasHelpButton />
-      <Button size="sm" variant="ghost" onClick={a.openProjects} title="Proyectos guardados" className="max-w-48">
+      <Button size="sm" variant="ghost" onClick={a.openProjects} title={tr('pantalla-lienzo.header.proyectos_guardados')} className="max-w-48">
         <FolderOpen size={14} /> <span className="truncate">{a.projectName}</span>
       </Button>
       <Popover
-        label="Archivo"
+        label={tr('pantalla-lienzo.comun.archivo')}
         trigger={({ toggle, props }) => (
           <Button size="sm" variant="ghost" onClick={toggle} data-tour="file" {...props}>
-            Archivo <ChevronDown size={12} />
+            {tr('pantalla-lienzo.comun.archivo')} <ChevronDown size={12} />
           </Button>
         )}
       >
         {(close) => (
           <>
             <MenuItem icon={<FolderOpen />} onClick={() => (close(), a.openProjects())}>
-              Proyectos…
+              {tr('pantalla-lienzo.header.proyectos_menu')}
             </MenuItem>
             <MenuItem icon={<FilePlus2 />} onClick={() => (close(), a.newBlank())}>
-              Nuevo en blanco
+              {tr('pantalla-lienzo.header.nuevo_en_blanco')}
             </MenuItem>
             <MenuItem icon={<Upload />} onClick={() => (close(), a.importJson())}>
-              Importar JSON…
+              {tr('pantalla-lienzo.header.importar_json')}
             </MenuItem>
             <MenuItem icon={<FileJson />} onClick={() => (close(), a.exportJson())}>
-              Descargar JSON
+              {tr('pantalla-lienzo.header.descargar_json')}
             </MenuItem>
             <MenuItem icon={<Trash2 />} danger onClick={() => (close(), onClear())}>
-              Vaciar canvas
+              {tr('pantalla-lienzo.comun.vaciar_canvas')}
             </MenuItem>
           </>
         )}
       </Popover>
       <Popover
-        label="Plantillas"
+        label={tr('pantalla-lienzo.header.plantillas')}
         className="w-80"
         trigger={({ toggle, props }) => (
           <Button size="sm" variant="ghost" onClick={toggle} data-tour="templates" {...props}>
-            <LayoutTemplate size={14} /> Plantillas <ChevronDown size={12} />
+            <LayoutTemplate size={14} /> {tr('pantalla-lienzo.header.plantillas')} <ChevronDown size={12} />
           </Button>
         )}
       >
         {(close) => (
           <>
-            <p className="px-2.5 pt-1.5 pb-1 text-[11px] text-muted-foreground">Se abre como proyecto nuevo (no pisa el actual).</p>
+            <p className="px-2.5 pt-1.5 pb-1 text-[11px] text-muted-foreground">{tr('pantalla-lienzo.header.plantillas_nota')}</p>
             {TEMPLATES.map((t) => (
-              <MenuItem key={t.id} icon={TEMPLATE_ICONS[t.icon]} hint={t.viewport === 'phone' ? 'móvil' : undefined} onClick={() => (close(), a.fromTemplate(t))}>
+              <MenuItem key={t.id} icon={TEMPLATE_ICONS[t.icon]} hint={t.viewport === 'phone' ? tr('pantalla-lienzo.header.movil') : undefined} onClick={() => (close(), a.fromTemplate(t))}>
                 <span className="flex flex-col items-start text-left">
                   <span>{t.name}</span>
                   <span className="text-[11px] font-normal text-muted-foreground">{t.description}</span>
@@ -103,11 +105,11 @@ export function HeaderMenus({ onClear }: { onClear: () => void }) {
       </Popover>
       <div data-tour="export" className="flex items-center gap-1.5">
         <Button size="sm" variant="outline" onClick={a.showCode}>
-          <Code2 size={14} /> Código
+          <Code2 size={14} /> {tr('pantalla-lienzo.comun.codigo')}
         </Button>
         <ExportExpoButton getData={a.getData} projectName={slugify(a.projectName)} />
         <Button size="sm" variant="primary" onClick={a.prepareExport} disabled={a.busy} data-testid="canvas-export">
-          <Download size={14} /> {a.busy ? 'Preparando…' : 'Exportar'}
+          <Download size={14} /> {a.busy ? tr('pantalla-lienzo.comun.preparando') : tr('pantalla-lienzo.comun.exportar')}
         </Button>
       </div>
     </>

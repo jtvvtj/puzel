@@ -1,0 +1,70 @@
+id: lapce__lapce
+name: lapce
+owner: lapce
+repo: lapce/lapce
+url: https://github.com/lapce/lapce
+homepage: https://lap.dev/lapce/
+description: Lightning-fast and Powerful Code Editor written in Rust
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - programacion
+  - devtools
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 39259
+  forks: 1375
+  openIssues: 836
+  pushedAt: 2026-12-21T16:39:39Z
+  createdAt: 2018-02-06T08:41:06Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Dockerfile
+    - HCL
+    - Makefile
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.4.6
+    publishedAt: 2026-01-21T21:44:37Z
+  defaultBranch: master
+  headSha: dd3e554e38d7252f60da2bf5353b30afa297a1d6
+  isTemplate: false
+  topics:
+    - code-editor
+    - developer-tools
+    - rust
+    - text-editor
+    - vim
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 24.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:12.882Z

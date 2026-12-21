@@ -14,6 +14,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, relative, resolve } from 'node:path'
 import { relativizeImports, safeTarget } from './add'
+import { t } from './idioma'
 import { RECOMMENDED_MODELS, readConfig, type AgentName } from './open'
 import { scan } from './scan'
 
@@ -93,7 +94,7 @@ export function fixWithRules(dir: string, errors: TsError[]): { did: string[]; m
       const next = relativizeImports(code, file.split('\\').join('/'), src)
       if (next !== code) {
         writeFileSync(abs, next)
-        did.push(`${file}: imports @/ → relativos (el proyecto no tiene alias @/)`)
+        did.push(t('cli-3.fit.imports_relativos', { file }))
       }
     }
     for (const s of specs) if (!s.startsWith('.') && !s.startsWith('@/')) missing.add(s.startsWith('@') ? s.split('/').slice(0, 2).join('/') : s.split('/')[0]!)
@@ -170,7 +171,7 @@ export function fit(dirIn: string, o: FitOptions = {}): FitResult {
   const models = { ...(agent ? RECOMMENDED_MODELS[agent] : {}), ...(cfg.models ?? {}), ...(o.models ?? {}) }
   const maxLevel = o.maxLevel ?? (agent ? 2 : 0)
   const first = tc(dir)
-  if (!first) return { errorsBefore: 0, errorsAfter: 0, steps: [], install: null, remaining: [], note: 'El proyecto no tiene sus dependencias instaladas: corre la instalación y vuelve a intentar.' }
+  if (!first) return { errorsBefore: 0, errorsAfter: 0, steps: [], install: null, remaining: [], note: t('cli-3.fit.sin_dependencias') }
   const steps: FitStep[] = []
   let errors = first
   let install: string | null = null
@@ -179,7 +180,7 @@ export function fit(dirIn: string, o: FitOptions = {}): FitResult {
     const { did, missing } = fixWithRules(dir, errors)
     if (missing.length) install = `npm install ${missing.join(' ')}`
     if (did.length) errors = tc(dir) ?? errors
-    steps.push({ level: 0, did: did.length ? did : ['sin cambios con reglas fijas'], errorsAfter: errors.length })
+    steps.push({ level: 0, did: did.length ? did : [t('cli-3.fit.sin_cambios')], errorsAfter: errors.length })
   }
   // los errores de paquetes faltantes no los arregla un modelo: primero hay que instalar
   const fixable = (es: TsError[]) => es.filter((e) => !(e.code === 'TS2307' && !MODULE.exec(e.message)?.[1]?.startsWith('.')))
@@ -194,11 +195,11 @@ export function fit(dirIn: string, o: FitOptions = {}): FitResult {
     for (const [file, es] of byFile) {
       // la ruta viene del compilador y termina en un permiso de edición: solo rutas simples dentro del proyecto
       if (!safeFile(dir, file)) {
-        did.push(`${file}: ruta fuera del proyecto o con caracteres no permitidos; no se le pasa al modelo`)
+        did.push(t('cli-3.fit.ruta_fuera', { file }))
         continue
       }
       const ok = run(agent, dir, fitPrompt(dir, file, es), model, file)
-      did.push(`${file}: ${es.length} error(es) → ${agent}${model ? ` (${model})` : ''}${ok ? '' : ' (falló)'}`)
+      did.push(`${file}: ${es.length} ${t('cli-3.fit.error_es')} → ${agent}${model ? ` (${model})` : ''}${ok ? '' : ` ${t('cli-3.fit.fallo')}`}`)
     }
     errors = tc(dir) ?? errors
     steps.push({ level, did, errorsAfter: errors.length })
@@ -208,10 +209,10 @@ export function fit(dirIn: string, o: FitOptions = {}): FitResult {
 
 export function formatFit(r: FitResult): string {
   if (r.note) return r.note
-  if (!r.errorsBefore) return 'Encaja: el proyecto compila sin errores de tipos.'
-  const lines = [`Errores de tipos: ${r.errorsBefore} → ${r.errorsAfter}`]
-  for (const s of r.steps) lines.push(`Escalón ${s.level}${s.level === 0 ? ' (reglas fijas, 0 tokens)' : s.level === 1 ? ' (modelo barato)' : ' (modelo fuerte)'}: ${s.did.join('; ')} → quedan ${s.errorsAfter}`)
-  if (r.install) lines.push(`Faltan paquetes: ${r.install}`)
-  if (r.remaining.length) lines.push('Quedan:', ...r.remaining.slice(0, 8).map((e) => `- ${e.file}:${e.line} ${e.code} ${e.message.slice(0, 160)}`))
+  if (!r.errorsBefore) return t('cli-3.fit.encaja')
+  const lines = [t('cli-3.fit.errores_tipos', { antes: r.errorsBefore, despues: r.errorsAfter })]
+  for (const s of r.steps) lines.push(`${t('cli-3.fit.escalon')} ${s.level}${s.level === 0 ? ` ${t('cli-3.fit.reglas_fijas')}` : s.level === 1 ? ` ${t('cli-3.fit.modelo_barato')}` : ` ${t('cli-3.fit.modelo_fuerte')}`}: ${s.did.join('; ')} → ${t('cli-3.fit.quedan')} ${s.errorsAfter}`)
+  if (r.install) lines.push(t('cli-3.fit.faltan_paquetes', { cmd: r.install }))
+  if (r.remaining.length) lines.push(t('cli-3.fit.quedan_dos_puntos'), ...r.remaining.slice(0, 8).map((e) => `- ${e.file}:${e.line} ${e.code} ${e.message.slice(0, 160)}`))
   return lines.join('\n')
 }

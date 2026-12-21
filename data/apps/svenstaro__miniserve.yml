@@ -12,6 +12,7 @@ platforms:
   - cli
 categories:
   - files
+  - terminal
 stack:
   - rust
 license: MIT

@@ -8,7 +8,8 @@ description: web development for the rest of us
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - programas-base
 stack:
   - sveltekit
   - svelte
@@ -16,6 +17,7 @@ stack:
 license: MIT
 sources:
   - github-search
+  - curated
 metrics:
   stars: 88733
   forks: 6055

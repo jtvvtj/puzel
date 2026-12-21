@@ -12,6 +12,7 @@ platforms:
 categories:
   - herramientas-ia
   - ai
+  - terminal
 stack:
   - react
   - express

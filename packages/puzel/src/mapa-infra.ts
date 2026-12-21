@@ -15,6 +15,7 @@ import { join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 import { parse as parseYaml } from 'yaml'
 import { safeTarget } from './add'
+import { t as tr } from './idioma'
 import { TGH_ROOT } from './paths'
 
 export type TipoPieza =
@@ -290,17 +291,17 @@ const PAQUETES: [RegExp, Servicio][] = [
   [/^@paypal\//, { tipo: 'pagos', marca: 'PayPal', claves: ['PAYPAL_CLIENT_ID'] }],
   [/^@lemonsqueezy\//, { tipo: 'pagos', marca: 'Lemon Squeezy', claves: ['LEMONSQUEEZY_API_KEY'] }],
   [/^resend$/, { tipo: 'correos', marca: 'Resend', claves: ['RESEND_API_KEY'] }],
-  [/^nodemailer$/, { tipo: 'correos', marca: 'Correo (SMTP)', claves: ['SMTP_HOST', 'EMAIL_SERVER'] }],
+  [/^nodemailer$/, { tipo: 'correos', get marca() { return tr('mapa.mapa.marca.correo_smtp') }, claves: ['SMTP_HOST', 'EMAIL_SERVER'] }],
   [/^@sendgrid\//, { tipo: 'correos', marca: 'SendGrid', claves: ['SENDGRID_API_KEY'] }],
   [/^postmark$/, { tipo: 'correos', marca: 'Postmark', claves: ['POSTMARK_API_TOKEN'] }],
   [/^openai$|^@ai-sdk\/openai$/, { tipo: 'ia', marca: 'OpenAI', claves: ['OPENAI_API_KEY'] }],
   [/^@anthropic-ai\/sdk$|^@ai-sdk\/anthropic$/, { tipo: 'ia', marca: 'Anthropic', claves: ['ANTHROPIC_API_KEY'] }],
   [/^@google\/(generative-ai|genai)$|^@ai-sdk\/google$/, { tipo: 'ia', marca: 'Google Gemini', claves: ['GOOGLE_API_KEY', 'GEMINI_API_KEY', 'GOOGLE_GENERATIVE_AI_API_KEY'] }],
-  [/^ai$|^langchain$|^@langchain\//, { tipo: 'ia', marca: 'IA', claves: ['OPENAI_API_KEY', 'ANTHROPIC_API_KEY'] }],
+  [/^ai$|^langchain$|^@langchain\//, { tipo: 'ia', get marca() { return tr('mapa.mapa.marca.ia') }, claves: ['OPENAI_API_KEY', 'ANTHROPIC_API_KEY'] }],
   [/^twilio$/, { tipo: 'sms', marca: 'Twilio', claves: ['TWILIO_AUTH_TOKEN'] }],
   [/^next-auth$|^@auth\//, { tipo: 'cuentas', marca: 'Auth.js', claves: ['AUTH_SECRET', 'NEXTAUTH_SECRET'] }],
   [/^@clerk\//, { tipo: 'cuentas', marca: 'Clerk', claves: ['CLERK_SECRET_KEY'] }],
-  [/^@boxyhq\/saml-jackson$/, { id: 'cuentas:saml', tipo: 'cuentas', marca: 'SAML (Jackson)', nombre: 'Entrar con la empresa', claves: [] }],
+  [/^@boxyhq\/saml-jackson$/, { id: 'cuentas:saml', tipo: 'cuentas', marca: 'SAML (Jackson)', get nombre() { return tr('mapa.mapa.marca.entrar_empresa') }, claves: [] }],
   [/^@sentry\//, { tipo: 'errores', marca: 'Sentry', claves: ['SENTRY_DSN', 'NEXT_PUBLIC_SENTRY_DSN'] }],
   [/^better-auth$/, { tipo: 'cuentas', marca: 'Better Auth', claves: ['BETTER_AUTH_SECRET'] }],
   [/^@supabase\/supabase-js$/, { tipo: 'base', marca: 'Supabase', claves: ['SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL'] }],
@@ -311,43 +312,43 @@ const PAQUETES: [RegExp, Servicio][] = [
   [/^(mongodb|mongoose)$/, { tipo: 'base', marca: 'MongoDB', claves: ['MONGODB_URI', 'MONGO_URL', 'DATABASE_URL'] }],
   [/^(better-sqlite3|sqlite3|@libsql\/client)$/, { tipo: 'base', marca: 'SQLite', claves: [] }],
   [/^(redis|ioredis|@upstash\/redis)$/, { tipo: 'cache', marca: 'Redis', claves: ['REDIS_URL', 'UPSTASH_REDIS_REST_URL'] }],
-  [/^(bullmq|bull|bee-queue|@upstash\/qstash|inngest|@trigger\.dev\/sdk)$/, { tipo: 'cola', marca: 'Cola de trabajos', claves: [] }],
-  [/^(meilisearch|algoliasearch|typesense|@elastic\/elasticsearch)$/, { tipo: 'busqueda', marca: 'Búsqueda', claves: ['MEILI_MASTER_KEY', 'ALGOLIA_API_KEY'] }],
-  [/^(cloudinary|uploadthing|@vercel\/blob)$/, { tipo: 'fotos', marca: 'Fotos en la nube', claves: ['CLOUDINARY_URL', 'UPLOADTHING_TOKEN', 'BLOB_READ_WRITE_TOKEN'] }],
+  [/^(bullmq|bull|bee-queue|@upstash\/qstash|inngest|@trigger\.dev\/sdk)$/, { tipo: 'cola', get marca() { return tr('mapa.mapa.marca.cola_trabajos') }, claves: [] }],
+  [/^(meilisearch|algoliasearch|typesense|@elastic\/elasticsearch)$/, { tipo: 'busqueda', get marca() { return tr('mapa.mapa.marca.busqueda') }, claves: ['MEILI_MASTER_KEY', 'ALGOLIA_API_KEY'] }],
+  [/^(cloudinary|uploadthing|@vercel\/blob)$/, { tipo: 'fotos', get marca() { return tr('mapa.mapa.marca.fotos_nube') }, claves: ['CLOUDINARY_URL', 'UPLOADTHING_TOKEN', 'BLOB_READ_WRITE_TOKEN'] }],
 ]
 /** Imagen de docker-compose → qué es. */
-const IMAGENES: [RegExp, TipoPieza, string][] = [
+const IMAGENES = (): [RegExp, TipoPieza, string][] => [
   [/postgres|postgis|timescale/, 'base', 'Postgres'], [/mysql|mariadb/, 'base', 'MySQL'], [/mongo/, 'base', 'MongoDB'], [/redis|valkey|dragonfly|keydb/, 'cache', 'Redis'],
-  [/rabbitmq|nats|kafka/, 'cola', 'Cola de trabajos'], [/meilisearch|elasticsearch|opensearch|typesense/, 'busqueda', 'Búsqueda'], [/minio/, 'fotos', 'Archivos (MinIO)'],
-  [/mailpit|mailhog|maildev/, 'correos', 'Correos de prueba'], [/nginx|caddy|traefik/, 'direccion', 'Entrada web'],
+  [/rabbitmq|nats|kafka/, 'cola', tr('mapa.mapa.marca.cola_trabajos')], [/meilisearch|elasticsearch|opensearch|typesense/, 'busqueda', tr('mapa.mapa.marca.busqueda')], [/minio/, 'fotos', tr('mapa.mapa.imagen.archivos_minio')],
+  [/mailpit|mailhog|maildev/, 'correos', tr('mapa.mapa.imagen.correos_prueba')], [/nginx|caddy|traefik/, 'direccion', tr('mapa.mapa.imagen.entrada_web')],
 ]
 /** el código lee esa clave del ambiente (process.env.X, import.meta.env.X, env.X, $env/static de SvelteKit, getenv('X'), os.environ['X']) */
 const leeDelEnv = (k: string) => new RegExp(`\\benv\\s*(?:\\.\\s*|\\[\\s*['"\`])${k}\\b|getenv\\(\\s*['"]${k}['"]|environ(?:\\.get\\(|\\[)\\s*['"]${k}['"]|import\\s*\\{[^}]*\\b${k}\\b[^}]*\\}\\s*from\\s*['"]\\$env\\/static\\/`)
 /** provider de Prisma → nombre */
 const MOTORES: Record<string, string> = { sqlite: 'SQLite', postgresql: 'Postgres', postgres: 'Postgres', mysql: 'MySQL', mongodb: 'MongoDB', sqlserver: 'SQL Server', cockroachdb: 'CockroachDB' }
 const QUE: Record<TipoPieza, string> = {
-  usuarios: 'Las personas que entran a tu app, desde el celular o el computador.',
-  tu: 'Tú: la parte de administración que solo ves tú.',
-  direccion: 'La dirección que la gente escribe para llegar a tu app (por ejemplo, tutienda.cl).',
-  pagina: 'Lo que la gente ve y toca: las pantallas de tu app.',
-  entrada: 'La puerta del servidor: recibe cada pedido de la página y lo manda al camino que corresponde.',
-  camino: 'Un grupo de caminos del servidor: cada uno hace una cosa (mostrar, guardar, cambiar o borrar).',
-  base: 'Donde se guardan los datos para que no se pierdan: productos, pedidos, cuentas…',
-  fotos: 'Donde se guardan las fotos y archivos que sube la gente.',
-  pagos: 'El servicio que cobra con tarjeta. Tu app nunca ve los números de la tarjeta.',
-  correos: 'El servicio que manda los correos: confirmaciones, avisos y recuperar la clave.',
-  ia: 'Una inteligencia artificial de afuera a la que tu app le pide cosas.',
-  sms: 'Mensajes y avisos al celular.',
-  errores: 'Te avisa cuando algo falla en tu app, con lo que estaba pasando en ese momento.',
-  cuentas: 'Crear cuenta, entrar y salir. Cada persona ve solo lo suyo.',
-  cola: 'Una fila de tareas que se hacen por detrás, sin que la persona espere.',
-  cache: 'Una memoria rápida: guarda respuestas a mano para contestar más rápido.',
-  busqueda: 'El buscador: encuentra cosas escribiendo.',
-  nube: 'El lugar donde tu app queda funcionando en internet.',
-  contenedor: 'Una parte que corre en una caja aparte (Docker), con todo lo que necesita adentro.',
-  funcion: 'Un pedazo de código que corre solo cuando lo llaman, en la nube.',
+  get usuarios() { return tr('mapa.mapa.que.usuarios') },
+  get tu() { return tr('mapa.mapa.que.tu') },
+  get direccion() { return tr('mapa.mapa.que.direccion') },
+  get pagina() { return tr('mapa.mapa.que.pagina') },
+  get entrada() { return tr('mapa.mapa.que.entrada') },
+  get camino() { return tr('mapa.mapa.que.camino') },
+  get base() { return tr('mapa.mapa.que.base') },
+  get fotos() { return tr('mapa.mapa.que.fotos') },
+  get pagos() { return tr('mapa.mapa.que.pagos') },
+  get correos() { return tr('mapa.mapa.que.correos') },
+  get ia() { return tr('mapa.mapa.que.ia') },
+  get sms() { return tr('mapa.mapa.que.sms') },
+  get errores() { return tr('mapa.mapa.que.errores') },
+  get cuentas() { return tr('mapa.mapa.que.cuentas') },
+  get cola() { return tr('mapa.mapa.que.cola') },
+  get cache() { return tr('mapa.mapa.que.cache') },
+  get busqueda() { return tr('mapa.mapa.que.busqueda') },
+  get nube() { return tr('mapa.mapa.que.nube') },
+  get contenedor() { return tr('mapa.mapa.que.contenedor') },
+  get funcion() { return tr('mapa.mapa.que.funcion') },
 }
-const NOMBRE: Partial<Record<TipoPieza, string>> = { base: 'Base de datos', fotos: 'Fotos y archivos', pagos: 'Pagos', correos: 'Correos', ia: 'IA', sms: 'Avisos', cuentas: 'Cuentas', cola: 'Tareas de fondo', cache: 'Memoria rápida', busqueda: 'Buscador', errores: 'Aviso de errores' }
+const NOMBRE: Partial<Record<TipoPieza, string>> = { get base() { return tr('mapa.mapa.nombre.base') }, get fotos() { return tr('mapa.mapa.nombre.fotos') }, get pagos() { return tr('mapa.mapa.nombre.pagos') }, get correos() { return tr('mapa.mapa.nombre.correos') }, get ia() { return tr('mapa.mapa.nombre.ia') }, get sms() { return tr('mapa.mapa.nombre.sms') }, get cuentas() { return tr('mapa.mapa.nombre.cuentas') }, get cola() { return tr('mapa.mapa.nombre.cola') }, get cache() { return tr('mapa.mapa.nombre.cache') }, get busqueda() { return tr('mapa.mapa.nombre.busqueda') }, get errores() { return tr('mapa.mapa.nombre.errores') } }
 
 /** Hosting → nombre e id en precios.yml. */
 const HOSTS: [string, string, string][] = [['render.yaml', 'render', 'Render'], ['render.yml', 'render', 'Render'], ['vercel.json', 'vercel', 'Vercel'], ['netlify.toml', 'netlify', 'Netlify'], ['fly.toml', 'fly', 'Fly.io'], ['railway.json', 'railway', 'Railway'], ['railway.toml', 'railway', 'Railway'], ['wrangler.toml', 'cloudflare', 'Cloudflare'], ['wrangler.jsonc', 'cloudflare', 'Cloudflare'], ['app.yaml', 'gcp', 'Google Cloud'], ['Procfile', 'heroku', 'Heroku']]
@@ -358,7 +359,7 @@ function precio(id: string): string | null {
     const y = parseYaml(readFileSync(raiz, 'utf8')) as { hosting?: Record<string, { precio: number[]; estimado?: boolean }> }
     const p = y.hosting?.[id]?.precio
     if (!p) return null
-    return p[0] === 0 ? `desde US$0 al mes (plan gratis)${p[1] ? `; con más gente, unos US$${p[1]}` : ''}` : `desde unos US$${p[0]} al mes`
+    return p[0] === 0 ? tr('mapa.mapa.precio.gratis', { extra: p[1] ? tr('mapa.mapa.precio.gratis_extra', { p1: p[1] }) : '' }) : tr('mapa.mapa.precio.desde', { p0: p[0] })
   } catch {
     return null
   }
@@ -375,8 +376,8 @@ export interface Opciones {
 export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfra> {
   const { archivos, enlaces, cortado } = leerCarpeta(dir)
   const noSupe: string[] = []
-  if (enlaces.length) noSupe.push(`${enlaces.length === 1 ? 'Un enlace' : `${enlaces.length} enlaces`} a otras carpetas (${enlaces.slice(0, 3).join(', ')}): no los sigo, por seguridad.`)
-  if (cortado) noSupe.push(`La carpeta es muy grande: leí los primeros ${MAX_ARCHIVOS} archivos.`)
+  if (enlaces.length) noSupe.push(tr(enlaces.length === 1 ? 'mapa.mapa.nosupe.enlace_uno' : 'mapa.mapa.nosupe.enlaces_varios', { n: enlaces.length, lista: enlaces.slice(0, 3).join(', ') }))
+  if (cortado) noSupe.push(tr('mapa.mapa.nosupe.carpeta_grande', { n: MAX_ARCHIVOS }))
   const porRuta = new Map(archivos.map((a) => [a.ruta, a]))
   const env = uno(dir, '.env') ?? ''
   const puesta = (k: string) => new RegExp(`^[ \\t]*(?:export[ \\t]+)?${k}[ \\t]*=[ \\t]*["']?[^\\s"'#]`, 'm').test(env)
@@ -389,7 +390,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
       const j = JSON.parse(a.texto) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }
       for (const n of Object.keys({ ...j.dependencies, ...j.devDependencies })) if (!deps.has(n)) deps.set(n, a.ruta)
     } catch {
-      noSupe.push(`${a.ruta}: no es un JSON válido.`)
+      noSupe.push(tr('mapa.mapa.nosupe.json_invalido', { ruta: a.ruta }))
     }
   }
   const codigo = archivos.filter((a) => /\.(tsx?|jsx?|mjs|cjs|svelte|vue|astro)$/.test(a.ruta) && !/(^|\/)(test|tests|__tests__|e2e)\//.test(a.ruta) && !/\.(test|spec)\./.test(a.ruta))
@@ -418,15 +419,15 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   }
   const pagina = codigo.filter((a) => /^(src\/(?!puente\/|base\/).*|(?:src\/)?app\/(?!api\/).*page|(?:src\/)?pages\/(?!api\/).*|components\/.*)\.(tsx|jsx|svelte|vue|astro)$/.test(a.ruta)).map((a) => a.ruta)
   const html = archivos.some((a) => a.ruta === 'package.json') || existsSync(join(dir, 'index.html'))
-  pieza({ id: 'usuarios', tipo: 'usuarios', nombre: 'La gente', nota: 'celular y computador', donde: 'gente' })
-  pieza({ id: 'direccion', tipo: 'direccion', nombre: 'Tu dirección', nota: 'al publicarla', donde: 'gente' })
-  if (pagina.length || html) pieza({ id: 'pagina', tipo: 'pagina', nombre: 'Página web', nota: pagina.length > 1 ? `${pagina.length} pantallas y partes` : 'lo que ve la gente', archivos: ordenar(pagina.length ? pagina : ['index.html']) })
+  pieza({ id: 'usuarios', tipo: 'usuarios', nombre: tr('mapa.mapa.nombre.usuarios'), nota: tr('mapa.mapa.nota.celular_computador'), donde: 'gente' })
+  pieza({ id: 'direccion', tipo: 'direccion', nombre: tr('mapa.mapa.nombre.direccion'), nota: tr('mapa.mapa.nota.al_publicarla'), donde: 'gente' })
+  if (pagina.length || html) pieza({ id: 'pagina', tipo: 'pagina', nombre: tr('mapa.mapa.nombre.pagina'), nota: pagina.length > 1 ? tr('mapa.mapa.nota.pagina_varias', { n: pagina.length }) : tr('mapa.mapa.nota.pagina_una'), archivos: ordenar(pagina.length ? pagina : ['index.html']) })
   const admin = pagina.filter((f) => /admin/i.test(f))
-  if (admin.length || grupos.has('admin')) pieza({ id: 'tu', tipo: 'tu', nombre: 'Tú', nota: 'administración', archivos: ordenar([...admin, ...(grupos.get('admin') ?? []).map((c) => c.archivo)]), donde: 'gente' })
+  if (admin.length || grupos.has('admin')) pieza({ id: 'tu', tipo: 'tu', nombre: tr('mapa.mapa.nombre.tu'), nota: tr('mapa.mapa.nota.administracion'), archivos: ordenar([...admin, ...(grupos.get('admin') ?? []).map((c) => c.archivo)]), donde: 'gente' })
   if (caminos.length) {
-    pieza({ id: 'entrada', tipo: 'entrada', nombre: 'Entrada', nota: 'recibe los pedidos', archivos: ordenar(['servidor/index.ts', 'servidor/base/app.ts'].filter((f) => porRuta.has(f)).concat(servidores)) })
+    pieza({ id: 'entrada', tipo: 'entrada', nombre: tr('mapa.mapa.nombre.entrada'), nota: tr('mapa.mapa.nota.recibe_pedidos'), archivos: ordenar(['servidor/index.ts', 'servidor/base/app.ts'].filter((f) => porRuta.has(f)).concat(servidores)) })
     for (const [g, cs] of [...grupos].sort((x, y) => y[1].length - x[1].length)) {
-      pieza({ id: `camino:${g}`, tipo: 'camino', nombre: `/${g}`, nota: `${cs.length} ${cs.length === 1 ? 'camino' : 'caminos'}`, caminos: cs, archivos: [...new Set(cs.map((c) => c.archivo))], enServidor: true })
+      pieza({ id: `camino:${g}`, tipo: 'camino', nombre: `/${g}`, nota: tr('mapa.mapa.nota.caminos', { n: cs.length }), caminos: cs, archivos: [...new Set(cs.map((c) => c.archivo))], enServidor: true })
     }
   }
 
@@ -435,10 +436,10 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   const sqliteNode = usaEnCodigo(/from\s+['"]node:sqlite['"]/).length > 0
   if (t.tablas.length || t.deBase.length || sqliteNode) {
     const motorDb = MOTORES[archivos.map((a) => (a.ruta.endsWith('.prisma') ? /datasource\s+\w+\s*\{[^}]*provider\s*=\s*["'](\w+)["']/.exec(a.texto)?.[1] : undefined)).find(Boolean) ?? '']
-    const cuantas = t.tablas.length ? `${t.tablas.length} ${t.tablas.length === 1 ? 'tabla' : 'tablas'}` : 'guarda los datos'
-    const b = pieza({ id: 'base', tipo: 'base', nombre: 'Base de datos', nota: motorDb ? `${motorDb} · ${cuantas}` : cuantas, archivos: ordenar(t.archivos) })
+    const cuantas = t.tablas.length ? tr('mapa.mapa.nota.tabla_cuantas', { n: t.tablas.length }) : tr('mapa.mapa.nota.guarda_datos')
+    const b = pieza({ id: 'base', tipo: 'base', nombre: tr('mapa.mapa.nombre.base'), nota: motorDb ? `${motorDb} · ${cuantas}` : cuantas, archivos: ordenar(t.archivos) })
     b.tablas = t.tablas
-    if (t.deBase.length) b.que += ` Además guarda lo de Puzel que ya viene probado: cuentas, sesiones y cobros (${t.deBase.length} tablas).`
+    if (t.deBase.length) b.que += tr('mapa.mapa.que.base_extra', { n: t.deBase.length })
   }
 
   // ---- fotos y archivos
@@ -446,21 +447,21 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   const tocaArchivos = /\b(readFile|createReadStream|writeFile|createWriteStream|sendFile|formData\(|multer|busboy|formidable|putObject|uploads?\/)/
   const subeFotos = [...grupos.keys()].filter((g) => /^(archivos|fotos|imagenes|images|uploads?|subir|media|files)$/.test(g)
     || (g === 'assets' && grupos.get(g)!.some((c) => tocaArchivos.test(porRuta.get(c.archivo)?.texto ?? ''))))
-  if (subeFotos.length) pieza({ id: 'fotos', tipo: 'fotos', nombre: 'Fotos y archivos', nota: 'las que sube la gente', archivos: subeFotos.flatMap((g) => grupos.get(g)!.map((c) => c.archivo)).filter((x, i, xs) => xs.indexOf(x) === i) })
+  if (subeFotos.length) pieza({ id: 'fotos', tipo: 'fotos', nombre: tr('mapa.mapa.nombre.fotos'), nota: tr('mapa.mapa.nota.las_sube_gente'), archivos: subeFotos.flatMap((g) => grupos.get(g)!.map((c) => c.archivo)).filter((x, i, xs) => xs.indexOf(x) === i) })
 
   // ---- lo de Puzel: cuentas, correos, pagos, tareas de fondo (servidor/base)
   if (deApp && existsSync(join(dir, 'servidor', 'base'))) {
-    if (porRuta.has('servidor/base/cuentas.ts')) pieza({ id: 'cuentas', tipo: 'cuentas', nombre: 'Cuentas', nota: 'ya viene probado', archivos: ['servidor/base/cuentas.ts', 'servidor/base/seguridad.ts'].filter((f) => porRuta.has(f)) })
+    if (porRuta.has('servidor/base/cuentas.ts')) pieza({ id: 'cuentas', tipo: 'cuentas', nombre: tr('mapa.mapa.nombre.cuentas'), nota: tr('mapa.mapa.nota.ya_probado'), archivos: ['servidor/base/cuentas.ts', 'servidor/base/seguridad.ts'].filter((f) => porRuta.has(f)) })
     if (porRuta.has('servidor/base/correo.ts')) {
       const ok = puesta('RESEND_API_KEY')
-      pieza({ id: 'correos', tipo: 'correos', nombre: 'Correos', nota: ok ? 'conectado' : 'de prueba', marca: 'Resend', estado: ok ? 'funciona' : 'prueba', archivos: ['servidor/base/correo.ts'], ...(ok ? {} : { falta: 'Ahora los correos se guardan sin mandarse. Conéctalo con tu cuenta de Resend para que lleguen de verdad.', conectar: 'correos' as const }) })
+      pieza({ id: 'correos', tipo: 'correos', nombre: tr('mapa.mapa.nombre.correos'), nota: ok ? tr('mapa.mapa.nota.conectado') : tr('mapa.mapa.nota.de_prueba'), marca: 'Resend', estado: ok ? 'funciona' : 'prueba', archivos: ['servidor/base/correo.ts'], ...(ok ? {} : { falta: tr('mapa.mapa.falta.correos'), conectar: 'correos' as const }) })
     }
     const cobra = codigo.some((a) => /^servidor\/(?!base\/)/.test(a.ruta) && /PAGO_URL|\/cobros/.test(a.texto))
     if (cobra) {
       const ok = puesta('MP_ACCESS_TOKEN')
-      pieza({ id: 'pagos', tipo: 'pagos', nombre: 'Pagos', nota: ok ? 'conectado' : 'de prueba', marca: 'Mercado Pago', estado: ok ? 'funciona' : 'prueba', archivos: ['servidor/base/mercadopago.ts'].filter((f) => porRuta.has(f)), ...(ok ? {} : { falta: 'Ahora los cobros son de prueba: no se cobra de verdad. Conéctalo con tu cuenta de Mercado Pago.', conectar: 'pagos' as const }) })
+      pieza({ id: 'pagos', tipo: 'pagos', nombre: tr('mapa.mapa.nombre.pagos'), nota: ok ? tr('mapa.mapa.nota.conectado') : tr('mapa.mapa.nota.de_prueba'), marca: 'Mercado Pago', estado: ok ? 'funciona' : 'prueba', archivos: ['servidor/base/mercadopago.ts'].filter((f) => porRuta.has(f)), ...(ok ? {} : { falta: tr('mapa.mapa.falta.pagos'), conectar: 'pagos' as const }) })
     }
-    if (porRuta.has('servidor/base/cola.ts')) pieza({ id: 'cola', tipo: 'cola', nombre: 'Tareas de fondo', nota: 'correos y respaldos', archivos: ['servidor/base/cola.ts', 'servidor/base/respaldo.ts'].filter((f) => porRuta.has(f)) })
+    if (porRuta.has('servidor/base/cola.ts')) pieza({ id: 'cola', tipo: 'cola', nombre: tr('mapa.mapa.nombre.cola'), nota: tr('mapa.mapa.nota.correos_respaldos'), archivos: ['servidor/base/cola.ts', 'servidor/base/respaldo.ts'].filter((f) => porRuta.has(f)) })
   }
 
   // ---- paquetes de servicios de afuera
@@ -481,17 +482,17 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
     const nombre = s.nombre ?? NOMBRE[s.tipo] ?? s.marca
     // si ni el .env.example ni el código nombran su clave, se configura de otra forma (por ejemplo, en los ajustes de la app)
     if (!conClave && !s.claves.some((k) => claves.has(k) || codigo.some((a) => leeDelEnv(k).test(a.texto)))) {
-      pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? 'se configura en la app' : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: 'falta', falta: 'No usa el archivo .env para esto: se configura dentro de la app misma, en sus ajustes, cuando ya está funcionando.' })
+      pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? tr('mapa.mapa.nota.configura_app') : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: 'falta', falta: tr('mapa.mapa.falta.sin_env') })
       continue
     }
-    pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? (conClave ? 'conectado' : 'falta conectar') : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: conClave ? 'funciona' : 'falta', ...(conClave ? {} : { falta: `Falta la clave (${s.claves.find((k) => claves.has(k) || codigo.some((a) => leeDelEnv(k).test(a.texto))) ?? s.claves[0]}) en el archivo .env para que funcione.`, conectar: 'conectar' as const }) })
+    pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? (conClave ? tr('mapa.mapa.nota.conectado') : tr('mapa.mapa.nota.falta_conectar')) : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: conClave ? 'funciona' : 'falta', ...(conClave ? {} : { falta: tr('mapa.mapa.falta.clave_env', { clave: s.claves.find((k) => claves.has(k) || codigo.some((a) => leeDelEnv(k).test(a.texto))) ?? s.claves[0] }), conectar: 'conectar' as const }) })
   }
   // la IA nombrada solo por claves del .env.example
   for (const [re, tipo, marca] of [[/^OPENAI_API_KEY$/, 'ia', 'OpenAI'], [/^ANTHROPIC_API_KEY$/, 'ia', 'Anthropic'], [/^STRIPE_SECRET_KEY$/, 'pagos', 'Stripe'], [/^RESEND_API_KEY$/, 'correos', 'Resend'], [/^TWILIO_/, 'sms', 'Twilio']] as [RegExp, TipoPieza, string][]) {
     const k = [...claves].find((x) => re.test(x))
     if (!k || piezas.some((x) => x.tipo === tipo)) continue
     const ok = puesta(k)
-    pieza({ id: tipo, tipo, nombre: NOMBRE[tipo] ?? marca, nota: marca, marca, estado: ok ? 'funciona' : 'falta', archivos: [...archivos.filter((a) => /\.env\.(example|ejemplo|sample)/.test(a.ruta)).map((a) => a.ruta)], ...(ok ? {} : { falta: `Falta poner ${k} en el archivo .env.`, conectar: 'conectar' as const }) })
+    pieza({ id: tipo, tipo, nombre: NOMBRE[tipo] ?? marca, nota: marca, marca, estado: ok ? 'funciona' : 'falta', archivos: [...archivos.filter((a) => /\.env\.(example|ejemplo|sample)/.test(a.ruta)).map((a) => a.ruta)], ...(ok ? {} : { falta: tr('mapa.mapa.falta.clave_env_simple', { clave: k }), conectar: 'conectar' as const }) })
   }
 
   // ---- docker-compose
@@ -504,12 +505,12 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
     try {
       y = parseYaml(a.texto) as typeof y
     } catch {
-      noSupe.push(`${a.ruta}: no pude leerlo (no es un YAML válido).`)
+      noSupe.push(tr('mapa.mapa.nosupe.yaml_invalido', { ruta: a.ruta }))
       continue
     }
     for (const [n, s] of Object.entries(y?.services ?? {})) {
       const img = String(s?.image ?? '').toLowerCase()
-      const t2 = IMAGENES.find(([re]) => re.test(img) || re.test(n.toLowerCase()))
+      const t2 = IMAGENES().find(([re]) => re.test(img) || re.test(n.toLowerCase()))
       if (t2) {
         const id = t2[1] === 'direccion' ? 'direccion' : t2[1]
         const p = piezas.find((x) => x.id === id) ?? pieza({ id, tipo: t2[1], nombre: NOMBRE[t2[1]] ?? t2[2], nota: t2[2], marca: t2[2] })
@@ -517,7 +518,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
         if (p.donde === 'app' || p.donde === 'afuera') p.donde = 'docker'
       } else if (s?.build || esLaApp(img, n)) {
         laAppEnDocker = true
-      } else noSupe.push(`${a.ruta}: el servicio «${n}»${img ? ` (${img})` : ''} no sé qué es.`)
+      } else noSupe.push(tr('mapa.mapa.nosupe.servicio_desconocido', { ruta: a.ruta, servicio: n, extra: img ? ` (${img})` : '' }))
     }
   }
 
@@ -527,7 +528,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   for (const [n] of deps) {
     const m = /^@aws-sdk\/client-([\w-]+)$/.exec(n)
     if (m && SDK[m[1]!]) for (const f of usaEnCodigo(new RegExp(`['"]@aws-sdk/(client-${m[1]}|lib-dynamodb)['"]`))) anota(SDK[m[1]!]!, f)
-    else if (m && !SDK[m[1]!]) noSupe.push(`Usa el servicio de AWS «${m[1]}» (${n}): todavía no sé dibujarlo.`)
+    else if (m && !SDK[m[1]!]) noSupe.push(tr('mapa.mapa.nosupe.aws_desconocido', { servicio: m[1], paquete: n }))
   }
   for (const a of codigo) for (const m of a.texto.matchAll(/['"]aws-cdk-lib\/(aws-[\w-]+)['"]/g)) if (CDK[m[1]!] && new RegExp(`new\\s+\\w+\\.(Function|NodejsFunction|Bucket|Table|RestApi|HttpApi|LambdaRestApi|Distribution|Queue|Topic|UserPool|Rule|StateMachine|DatabaseInstance|DatabaseCluster|CfnCacheCluster|FargateService|Ec2Service|Secret|Domain|EmailIdentity)\\b`).test(a.texto)) anota(CDK[m[1]!]!, a.ruta)
   const tfDesconocidos = new Set<string>()
@@ -538,7 +539,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
       else if (!TF_DETALLE.test(m[1]!)) tfDesconocidos.add(m[1]!)
     }
   }
-  if (tfDesconocidos.size) noSupe.push(`Terraform: ${[...tfDesconocidos].slice(0, 6).join(', ')}${tfDesconocidos.size > 6 ? '…' : ''}: no sé qué son.`)
+  if (tfDesconocidos.size) noSupe.push(tr('mapa.mapa.nosupe.terraform_desconocido', { lista: `${[...tfDesconocidos].slice(0, 6).join(', ')}${tfDesconocidos.size > 6 ? '…' : ''}` }))
   const icono = o.iconoAws ?? ((f: string) => iconoAws(f))
   for (const [svc, fs] of usaAws) {
     const d = AWS[svc]!
@@ -557,13 +558,13 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   }
 
   // ---- lo que no sé leer
-  if (archivos.some((a) => /(^|\/)(requirements\.txt|pyproject\.toml)$/.test(a.ruta) || a.ruta.endsWith('.py'))) noSupe.push('Hay partes en Python: todavía no sé leer sus caminos.')
-  if (archivos.some((a) => a.ruta.endsWith('.go'))) noSupe.push('Hay partes en Go: todavía no sé leer sus caminos.')
-  if (archivos.some((a) => a.ruta.endsWith('.php') || a.ruta.endsWith('.rb'))) noSupe.push('Hay partes en PHP o Ruby: todavía no sé leer sus caminos.')
-  if (!caminos.length && codigo.some((a) => /express\(\)|new Hono\(|fastify\(|createServer\(/.test(a.texto))) noSupe.push('Tiene un servidor, pero no encontré sus caminos escritos de una forma que conozca.')
+  if (archivos.some((a) => /(^|\/)(requirements\.txt|pyproject\.toml)$/.test(a.ruta) || a.ruta.endsWith('.py'))) noSupe.push(tr('mapa.mapa.nosupe.python'))
+  if (archivos.some((a) => a.ruta.endsWith('.go'))) noSupe.push(tr('mapa.mapa.nosupe.go'))
+  if (archivos.some((a) => a.ruta.endsWith('.php') || a.ruta.endsWith('.rb'))) noSupe.push(tr('mapa.mapa.nosupe.php_ruby'))
+  if (!caminos.length && codigo.some((a) => /express\(\)|new Hono\(|fastify\(|createServer\(/.test(a.texto))) noSupe.push(tr('mapa.mapa.nosupe.servidor_sin_caminos'))
 
   // ---- dónde vive
-  const lugares: Lugar[] = [{ id: 'gente', nombre: 'Donde está la gente', detalle: 'Celulares y computadores, en cualquier parte.', costo: null }]
+  const lugares: Lugar[] = [{ id: 'gente', nombre: tr('mapa.mapa.lugar.gente_nombre'), detalle: tr('mapa.mapa.lugar.gente_detalle'), costo: null }]
   const host = HOSTS.find(([f]) => porRuta.has(f) || existsSync(join(dir, f)))
   let hostId = 'computador'
   if (host) {
@@ -573,23 +574,23 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
       try {
         const y = parseYaml(f) as { services?: { type?: string; name?: string }[]; databases?: unknown[] }
         const n = y?.services?.length ?? 0
-        lugares.push({ id: 'app', nombre: host[2], detalle: `Tu app se publica en ${host[2]}${n ? ` (${n} ${n === 1 ? 'servicio' : 'servicios'}${y.databases?.length ? ' y base de datos' : ''})` : ''}.`, costo: precio(hostId) })
+        lugares.push({ id: 'app', nombre: host[2], detalle: tr('mapa.mapa.lugar.publica', { host: host[2], extra: n ? ` (${tr('mapa.mapa.lugar.servicios', { n, bd: y.databases?.length ? tr('mapa.mapa.lugar.y_base') : '' })})` : '' }), costo: precio(hostId) })
       } catch {
-        noSupe.push(`${host[0]}: no pude leerlo.`)
-        lugares.push({ id: 'app', nombre: host[2], detalle: `Tu app se publica en ${host[2]}.`, costo: precio(hostId) })
+        noSupe.push(tr('mapa.mapa.nosupe.host_invalido', { archivo: host[0] }))
+        lugares.push({ id: 'app', nombre: host[2], detalle: tr('mapa.mapa.lugar.publica', { host: host[2], extra: '' }), costo: precio(hostId) })
       }
-    } else lugares.push({ id: 'app', nombre: host[2], detalle: `Tu app se publica en ${host[2]}.`, costo: precio(hostId) })
+    } else lugares.push({ id: 'app', nombre: host[2], detalle: tr('mapa.mapa.lugar.publica', { host: host[2], extra: '' }), costo: precio(hostId) })
   } else if (usaAws.size) {
     hostId = 'aws'
-    lugares.push({ id: 'app', nombre: 'Tu app', detalle: 'El código de tu app; parte de él corre en AWS.', costo: null })
-  } else if (laAppEnDocker) lugares.push({ id: 'app', nombre: 'Tu app', detalle: 'Viene lista para correr en Docker (con docker compose), en tu computador o en un servidor tuyo.', costo: null })
-  else lugares.push({ id: 'app', nombre: 'Tu computador', detalle: o.abierta ? 'Tu app está en esta carpeta. Todavía no encontré dónde se publica.' : 'Por ahora vive aquí, en tu computador. Cuando la publiques, se verá dónde.', costo: 'US$0 al mes' })
-  if (piezas.some((p) => p.donde === 'docker')) lugares.push({ id: 'docker', nombre: 'Contenedores (Docker)', detalle: 'Partes que corren cada una en su caja, con docker compose.', costo: null })
-  if (usaAws.size) lugares.push({ id: 'aws', nombre: 'AWS', detalle: `Servicios de Amazon Web Services que tu app usa: ${[...usaAws.keys()].map((s) => AWS[s]!.servicio).join(', ')}.`, costo: precio('aws') })
+    lugares.push({ id: 'app', nombre: tr('mapa.mapa.nombre.tu_app'), detalle: tr('mapa.mapa.lugar.aws_detalle'), costo: null })
+  } else if (laAppEnDocker) lugares.push({ id: 'app', nombre: tr('mapa.mapa.nombre.tu_app'), detalle: tr('mapa.mapa.lugar.docker_detalle'), costo: null })
+  else lugares.push({ id: 'app', nombre: tr('mapa.mapa.nombre.tu_computador'), detalle: o.abierta ? tr('mapa.mapa.lugar.computador_abierta') : tr('mapa.mapa.lugar.computador_cerrada'), costo: tr('mapa.mapa.lugar.costo_cero') })
+  if (piezas.some((p) => p.donde === 'docker')) lugares.push({ id: 'docker', nombre: tr('mapa.mapa.lugar.contenedores_nombre'), detalle: tr('mapa.mapa.lugar.contenedores_detalle'), costo: null })
+  if (usaAws.size) lugares.push({ id: 'aws', nombre: 'AWS', detalle: tr('mapa.mapa.lugar.aws_servicios', { lista: [...usaAws.keys()].map((s) => AWS[s]!.servicio).join(', ') }), costo: precio('aws') })
   // Auth.js y Better Auth son código que corre dentro de la app, no una empresa de afuera
   const afuera = piezas.filter((p) => p.donde === 'app' && !!p.marca && !/^(Auth\.js|Better Auth)$/.test(p.marca) && (!['base', 'cache', 'cola', 'busqueda'].includes(p.tipo) || /Supabase|Firebase|Neon|Upstash/.test(p.marca)))
   for (const p of afuera) p.donde = 'afuera'
-  if (afuera.length) lugares.push({ id: 'afuera', nombre: 'Servicios de afuera', detalle: 'Empresas que hacen una parte por tu app: cobrar, mandar correos…', costo: null })
+  if (afuera.length) lugares.push({ id: 'afuera', nombre: tr('mapa.mapa.lugar.afuera_nombre'), detalle: tr('mapa.mapa.lugar.afuera_detalle'), costo: null })
 
   // ---- líneas
   const lineas: Linea[] = []
@@ -597,7 +598,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   const une = (de: string, a: string, x: Partial<Linea> = {}) => hay(de) && hay(a) && lineas.push({ de, a, ...x })
   une('usuarios', 'direccion')
   une('usuarios', 'pagina')
-  une('tu', 'pagina', { soloIda: true, nota: 'administra' })
+  une('tu', 'pagina', { soloIda: true, nota: tr('mapa.mapa.nota.administra') })
   const servidor = hay('entrada') ? 'entrada' : null
   if (servidor) {
     une('pagina', 'entrada')

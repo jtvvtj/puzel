@@ -1,0 +1,60 @@
+id: etcd-io__bbolt
+name: bbolt
+owner: etcd-io
+repo: etcd-io/bbolt
+url: https://github.com/etcd-io/bbolt
+homepage: https://go.etcd.io/bbolt
+description: An embedded key/value database for Go.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - go
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 9939
+  forks: 812
+  openIssues: 28
+  pushedAt: 2026-12-21T14:52:06Z
+  createdAt: 2017-06-17T01:42:09Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v1.5.1
+    publishedAt: 2026-12-07T16:25:00Z
+  defaultBranch: main
+  headSha: 8f90189b920e196ee3aa9cd1d466eaee4ad851cf
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 11
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

@@ -16,23 +16,28 @@ import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { HeaderMenus, useActions } from '../header'
 import { AddPanel, type AddKind } from './AddPanel'
+import { cargarLetras, iconoSrc } from './iconos-letras'
 import { boxesOf } from './convert'
 import { useFreeHistory } from './history'
 import { fileToImage, fitSize } from './image'
 import { Inspector, type AlignOp } from './Inspector'
 import { DEFAULTS, DEVICES, TEXT_PRESETS, contentBottom, freeSpot, newId, type FreeDevice, type FreeDoc, type FreeEl } from './model'
 import { FreeStage } from './Stage'
+import { useT } from '@/lib/idioma'
 
 type Props = {
   initial: FreeDoc
   projectName: string
   onChange: (d: FreeDoc) => void
   onConvert: (d: FreeDoc) => void
+  /** viene de la dirección vieja /letras: se avisa dónde están ahora las letras y los íconos */
+  avisoLetras?: boolean
 }
 
 const DEVICE_ICONS: Record<FreeDevice, React.ReactNode> = { phone: <Smartphone size={16} />, tablet: <Tablet size={16} />, desktop: <Monitor size={16} /> }
 
-export function FreeEditor({ initial, projectName, onChange, onConvert }: Props) {
+export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLetras }: Props) {
+  const tr = useT()
   const h = useFreeHistory(initial, onChange)
   const { doc, set, commit, undo, redo } = h
   const [sel, setSel] = useState<string[]>([])
@@ -106,12 +111,12 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
           const s = fitSize(img.w, img.h, Math.min(W - 32, 720))
           place([{ id: newId('image'), type: 'image', ...centered(s.w, s.h, at), props: { ...DEFAULTS.image.props, src: img.src, alt: f.name.replace(/\.\w+$/, '') } }], !at)
         } catch (e) {
-          toast(`No se pudo agregar «${f.name}»: ${(e as Error).message}`)
+          toast(tr('pantalla-lienzo.libre.imagen_error', { nombre: f.name, error: (e as Error).message }))
         }
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [W, commit, place, viewCenter],
+    [W, commit, place, viewCenter, tr],
   )
 
   const add = (k: AddKind) => {
@@ -120,9 +125,9 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
       return fileInput.current?.click()
     }
     if (k === 'image-url') {
-      const url = window.prompt('URL de la imagen (https://…)')?.trim()
+      const url = window.prompt(tr('pantalla-lienzo.libre.url_prompt'))?.trim()
       if (!url) return
-      if (!/^https?:\/\//i.test(url)) return toast('La URL tiene que empezar con http:// o https://')
+      if (!/^https?:\/\//i.test(url)) return toast(tr('pantalla-lienzo.libre.url_error'))
       return place([{ id: newId('image'), type: 'image', ...centered(480, 300), props: { ...DEFAULTS.image.props, src: url } }])
     }
     if (k === 'title' || k === 'subtitle' || k === 'body') {
@@ -132,6 +137,25 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
     if (k === 'rect' || k === 'circle') return place([{ id: newId('shape'), type: 'shape', ...centered(220, 220), props: { ...DEFAULTS.shape.props, radius: k === 'circle' ? 999 : 24 } }])
     place([{ id: newId('button'), type: 'button', ...centered(DEFAULTS.button.w, DEFAULTS.button.h), props: { ...DEFAULTS.button.props } }])
   }
+
+  /* ── letras e íconos ── */
+  /** La letra de los textos y botones elegidos; sin nada elegido, la de todo el diseño. */
+  const ponerLetra = (nombre: string) =>
+    commit((d) => {
+      const conLetra = d.elements.filter((e) => e.type === 'text' || e.type === 'button')
+      const elegidos = conLetra.some((e) => sel.includes(e.id)) ? new Set(sel) : new Set(conLetra.map((e) => e.id))
+      return { ...d, elements: d.elements.map((e) => {
+        if (!elegidos.has(e.id) || (e.type !== 'text' && e.type !== 'button')) return e
+        const { font: _, ...props } = e.props
+        return { ...e, props: nombre ? { ...props, font: nombre } : props }
+      }) }
+    })
+  const agregarIcono = (lucide: string, nombre: string) =>
+    place([{ id: newId('image'), type: 'image', ...centered(96, 96), props: { ...DEFAULTS.image.props, src: iconoSrc(lucide, '#18181b', 'normal'), alt: `Ícono: ${nombre.toLowerCase()}`, radius: 0, fit: 'contain', icono: lucide, iconoColor: '#18181b', iconoTrazo: 'normal' } }])
+  useEffect(() => {
+    void cargarLetras()
+    if (avisoLetras) toast(tr('pantalla-lienzo.libre.aviso_letras'))
+  }, [avisoLetras, tr])
 
   /* ── edición ── */
   const update = (id: string, patch: Partial<FreeEl>) => commit((d) => ({ ...d, elements: d.elements.map((e) => (e.id === id ? { ...e, ...patch } : e)) }))
@@ -185,11 +209,11 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
   /* ── ordenar ── */
   const doTidy = () => {
     const moved = tidy(boxesOf(doc.elements))
-    if (!moved.size) return toast('Ya está ordenado ✨')
+    if (!moved.size) return toast(tr('pantalla-lienzo.libre.ya_ordenado'))
     const before = doc
     commit((d) => ({ ...d, elements: d.elements.map((e) => (moved.has(e.id) ? { ...e, ...moved.get(e.id)! } : e)) }))
     setTidied(before)
-    toast(`Ordené ${moved.size} elemento${moved.size === 1 ? '' : 's'}: mismas filas y columnas, espacios parejos.`)
+    toast(tr('pantalla-lienzo.libre.ordene', { n: moved.size }))
   }
   useEffect(() => {
     if (!tidied) return
@@ -245,39 +269,39 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
         <span className="mr-1 max-w-40 truncate text-[15px] font-semibold" title={projectName}>
           {projectName}
         </span>
-        <Button size="icon-sm" variant="ghost" onClick={undo} disabled={!h.canUndo} aria-label="Deshacer (Ctrl+Z)" title="Deshacer (Ctrl+Z)">
+        <Button size="icon-sm" variant="ghost" onClick={undo} disabled={!h.canUndo} aria-label={tr('pantalla-lienzo.comun.deshacer_ctrl')} title={tr('pantalla-lienzo.comun.deshacer_ctrl')}>
           <Undo2 />
         </Button>
-        <Button size="icon-sm" variant="ghost" onClick={redo} disabled={!h.canRedo} aria-label="Rehacer (Ctrl+Shift+Z)" title="Rehacer (Ctrl+Shift+Z)">
+        <Button size="icon-sm" variant="ghost" onClick={redo} disabled={!h.canRedo} aria-label={tr('pantalla-lienzo.comun.rehacer_ctrl')} title={tr('pantalla-lienzo.comun.rehacer_ctrl')}>
           <Redo2 />
         </Button>
         <span className="mx-1 h-6 w-px bg-border" />
-        <Button size="sm" variant="outline" onClick={doTidy} disabled={doc.elements.length < 2} data-testid="free-tidy" title="Alinea y empareja espacios respetando cómo lo armaste">
-          <WandSparkles size={14} /> Ordenar
+        <Button size="sm" variant="outline" onClick={doTidy} disabled={doc.elements.length < 2} data-testid="free-tidy" title={tr('pantalla-lienzo.libre.ordenar_titulo')}>
+          <WandSparkles size={14} /> {tr('pantalla-lienzo.libre.ordenar')}
         </Button>
         <AnimatePresence>
           {tidied && (
             <motion.span initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
               <Button size="sm" variant="ghost" onClick={() => (commit(tidied), setTidied(null))}>
-                Deshacer orden
+                {tr('pantalla-lienzo.libre.deshacer_orden')}
               </Button>
             </motion.span>
           )}
         </AnimatePresence>
-        <Button size="sm" variant="primary" onClick={() => setConvertOpen(true)} disabled={empty} data-testid="free-convert" title="Lo vuelve una página con filas y columnas, lista para exportar">
-          <LayoutTemplate size={14} /> Convertir en página
+        <Button size="sm" variant="primary" onClick={() => setConvertOpen(true)} disabled={empty} data-testid="free-convert" title={tr('pantalla-lienzo.libre.convertir_titulo')}>
+          <LayoutTemplate size={14} /> {tr('pantalla-lienzo.comun.convertir_pagina')}
         </Button>
         {a && (
-          <Button size="sm" variant="ghost" onClick={() => a.switchMode('structure')} title="Editor por estructura (secciones, pilas, columnas)" data-testid="to-structure">
-            Modo estructura
+          <Button size="sm" variant="ghost" onClick={() => a.switchMode('structure')} title={tr('pantalla-lienzo.libre.estructura_titulo')} data-testid="to-structure">
+            {tr('pantalla-lienzo.comun.modo_estructura')}
           </Button>
         )}
-        <div className="ml-auto flex flex-wrap items-center gap-1.5 max-xl:ml-0">{a && <HeaderMenus onClear={() => window.confirm('¿Vaciar la mesa? Puedes deshacerlo con Ctrl+Z.') && (commit((d) => ({ ...d, elements: [] })), setSel([]))} />}</div>
+        <div className="ml-auto flex flex-wrap items-center gap-1.5 max-xl:ml-0">{a && <HeaderMenus onClear={() => window.confirm(tr('pantalla-lienzo.libre.vaciar_confirmar')) && (commit((d) => ({ ...d, elements: [] })), setSel([]))} />}</div>
       </header>
 
       <div className="relative flex min-h-0 flex-1">
-        <aside className={cn('w-72 shrink-0 overflow-y-auto border-r bg-background max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full', parte !== 'agregar' && 'max-xl:hidden')} aria-label="Agregar elementos">
-          <AddPanel onAdd={(k) => (add(k), alAgregar())} onAddItem={(id) => (void addItem(id), alAgregar())} />
+        <aside className={cn('w-72 shrink-0 overflow-y-auto border-r bg-background max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full', parte !== 'agregar' && 'max-xl:hidden')} aria-label={tr('pantalla-lienzo.libre.agregar_elementos_aria')}>
+          <AddPanel onAdd={(k) => (add(k), alAgregar())} onAddItem={(id) => (void addItem(id), alAgregar())} onAddIcon={(l, n) => (agregarIcono(l, n), alAgregar())} />
         </aside>
 
         <main className="relative min-w-0 flex-1 overflow-hidden bg-muted/50">
@@ -297,13 +321,13 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
               </button>
             ))}
             <span className="mx-1 h-5 w-px bg-border" />
-            <Button size="icon-sm" variant="ghost" onClick={() => zoomBy(1 / 1.2)} aria-label="Alejar">
+            <Button size="icon-sm" variant="ghost" onClick={() => zoomBy(1 / 1.2)} aria-label={tr('pantalla-lienzo.comun.alejar')}>
               <ZoomOut />
             </Button>
-            <button type="button" onClick={() => setZoom('fit')} className="w-14 text-center text-[12px] tabular-nums hover:underline" title="Ajustar al ancho">
+            <button type="button" onClick={() => setZoom('fit')} className="w-14 text-center text-[12px] tabular-nums hover:underline" title={tr('pantalla-lienzo.libre.ajustar_ancho')}>
               {Math.round(scale * 100)} %
             </button>
-            <Button size="icon-sm" variant="ghost" onClick={() => zoomBy(1.2)} aria-label="Acercar">
+            <Button size="icon-sm" variant="ghost" onClick={() => zoomBy(1.2)} aria-label={tr('pantalla-lienzo.comun.acercar')}>
               <ZoomIn />
             </Button>
           </div>
@@ -329,14 +353,14 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
             {empty && (
               <motion.div className="pointer-events-none absolute inset-0 grid place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <div className="pointer-events-auto max-w-md rounded-2xl border bg-background/95 p-6 text-center shadow-xl backdrop-blur">
-                  <p className="font-serif text-2xl font-semibold tracking-tight">Arma algo lindo</p>
-                  <p className="mt-2 text-sm text-muted-foreground">Suelta una imagen, escribe un título o trae un componente del libro. Acomódalos a gusto; después «Ordenar» y «Convertir en página» se encargan del resto.</p>
+                  <p className="font-serif text-2xl font-semibold tracking-tight">{tr('pantalla-lienzo.libre.arma_algo')}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{tr('pantalla-lienzo.libre.arma_explica')}</p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     <Button size="sm" variant="primary" onClick={() => add('image')}>
-                      Subir una imagen
+                      {tr('pantalla-lienzo.libre.subir_una_imagen')}
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => add('title')}>
-                      Escribir un título
+                      {tr('pantalla-lienzo.libre.escribir_titulo')}
                     </Button>
                   </div>
                 </div>
@@ -351,6 +375,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
             sel={sel}
             update={update}
             updateDoc={updateDoc}
+            ponerLetra={ponerLetra}
             actions={{
               duplicate,
               remove,
@@ -366,7 +391,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
         </aside>
       </div>
       <div className="flex shrink-0 justify-center border-t bg-background p-2 xl:hidden">
-        <Pestanas etiqueta="Qué ver" valor={parte} alCambiar={setParte} opciones={[['agregar', 'Agregar'], ['mesa', 'Ver la mesa'], ['cambiar', 'Cambiar']]} />
+        <Pestanas etiqueta={tr('pantalla-lienzo.libre.que_ver')} valor={parte} alCambiar={setParte} opciones={[['agregar', tr('pantalla-lienzo.comun.agregar')], ['mesa', tr('pantalla-lienzo.libre.ver_mesa')], ['cambiar', tr('pantalla-lienzo.libre.cambiar')]]} />
       </div>
 
       <input
@@ -386,12 +411,12 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
       <Dialog
         open={convertOpen}
         onClose={() => setConvertOpen(false)}
-        title="Convertir en página"
-        description="Deduzco filas, columnas y fondos desde cómo dejaste las cosas, con las mismas medidas, y abro el resultado en el modo estructura para afinarlo y exportarlo."
+        title={tr('pantalla-lienzo.comun.convertir_pagina')}
+        description={tr('pantalla-lienzo.libre.convertir_descripcion')}
         footer={
           <>
             <Button variant="ghost" onClick={() => setConvertOpen(false)}>
-              Cancelar
+              {tr('pantalla-lienzo.comun.cancelar')}
             </Button>
             <Button
               variant="primary"
@@ -401,15 +426,15 @@ export function FreeEditor({ initial, projectName, onChange, onConvert }: Props)
                 onConvert(h.current.current)
               }}
             >
-              Convertir
+              {tr('pantalla-lienzo.libre.convertir')}
             </Button>
           </>
         }
       >
         <ul className="list-disc space-y-1 px-9 pb-4 text-sm text-muted-foreground">
-          <li>Lo que está lado a lado queda en filas, que en el teléfono se apilan.</li>
-          <li>Lo que pusiste encima de una imagen o forma queda como contenido sobre ese fondo.</li>
-          <li>Tu diseño libre queda guardado: puedes volver con «Modo libre» (los cambios que hagas en estructura no vuelven al modo libre).</li>
+          <li>{tr('pantalla-lienzo.libre.convertir_paso1')}</li>
+          <li>{tr('pantalla-lienzo.libre.convertir_paso2')}</li>
+          <li>{tr('pantalla-lienzo.libre.convertir_paso3')}</li>
         </ul>
       </Dialog>
     </div>

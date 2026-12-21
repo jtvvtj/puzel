@@ -7,7 +7,8 @@ import { memo, useLayoutEffect, useRef, useState, type PointerEvent as RPointerE
 import { ImagePlus } from '@/components/icons'
 import { PreviewFrame } from '@/components/PreviewFrame'
 import { cn } from '@/lib/cn'
-import { DEVICES, contentBottom, type FreeDoc, type FreeEl } from './model'
+import { useT } from '@/lib/idioma'
+import { DEVICES, contentBottom, fuenteCss, type FreeDoc, type FreeEl } from './model'
 
 type Rect = { x: number; y: number; w: number; h: number }
 type Guides = { v: number[]; h: number[] }
@@ -283,6 +284,7 @@ type ElProps = {
 }
 
 const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDoubleClick, onTextDone, onMeasure, onPickImage }: ElProps) {
+  const t = useT()
   const p = el.props
   const textRef = useRef<HTMLDivElement>(null)
 
@@ -317,7 +319,7 @@ const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDo
             if (e.key === 'Escape') (e.currentTarget as HTMLElement).blur()
           }}
           className={cn('w-full outline-none', editing && 'cursor-text')}
-          style={{ fontSize: Number(p.size), fontWeight: Number(p.weight), color: String(p.color), textAlign: p.align as 'left', lineHeight: Number(p.size) >= 28 ? 1.15 : 1.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+          style={{ fontFamily: fuenteCss(p.font) || undefined, fontSize: Number(p.size), fontWeight: Number(p.weight), color: String(p.color), textAlign: p.align as 'left', lineHeight: Number(p.size) >= 28 ? 1.15 : 1.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
         >
           {String(p.text ?? '')}
         </div>
@@ -335,7 +337,7 @@ const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDo
           style={{ borderRadius: Number(p.radius) }}
         >
           <span className="flex flex-col items-center gap-2 text-sm font-medium">
-            <ImagePlus className="size-8" /> Subir imagen
+            <ImagePlus className="size-8" /> {t('pantalla-lienzo.comun.subir_imagen')}
           </span>
         </button>
       )
@@ -345,7 +347,7 @@ const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDo
       break
     case 'button':
       inner = (
-        <div className="grid size-full place-items-center font-semibold" style={{ background: String(p.background), color: String(p.color), fontSize: Number(p.size), borderRadius: Number(p.radius) }}>
+        <div className="grid size-full place-items-center font-semibold" style={{ fontFamily: fuenteCss(p.font) || undefined, background: String(p.background), color: String(p.color), fontSize: Number(p.size), borderRadius: Number(p.radius) }}>
           {String(p.label ?? '')}
         </div>
       )

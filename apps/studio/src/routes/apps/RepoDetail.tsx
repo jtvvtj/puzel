@@ -7,6 +7,7 @@ import { useState, type ReactNode } from 'react'
 import type { IndexRow } from '../../../../../packages/catalog/src/index-format'
 import { btn, Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import {
   ACTIVITY_LABELS,
   activityOf,
@@ -26,8 +27,17 @@ import {
 } from './catalog'
 import { scoreTone, TierBadge } from './RepoCard'
 
-const CI_LABELS = { success: 'En verde', pending: 'En curso', failure: 'Fallando', none: 'Sin CI detectado' } as const
-const BOT_LABELS = { dependabot: 'Dependabot', renovate: 'Renovate', none: 'Ninguno' } as const
+const CI_LABELS: Record<'success' | 'pending' | 'failure' | 'none', string> = {
+  get success() { return tr('catalogo-inicio.detalle.ci_verde') },
+  get pending() { return tr('catalogo-inicio.detalle.ci_curso') },
+  get failure() { return tr('catalogo-inicio.detalle.ci_fallando') },
+  get none() { return tr('catalogo-inicio.detalle.ci_sin') },
+}
+const BOT_LABELS: Record<'dependabot' | 'renovate' | 'none', string> = {
+  dependabot: 'Dependabot',
+  renovate: 'Renovate',
+  get none() { return tr('catalogo-inicio.detalle.ninguno') },
+}
 
 function Row({ k, children }: { k: string; children: ReactNode }) {
   return (
@@ -48,23 +58,24 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function CloneCommand({ id }: { id: string }) {
+  const t = useT()
   const cmd = cloneCommand(id)
   const [done, setDone] = useState(false)
-  if (!cmd) return <p className="text-sm text-muted-foreground">El id de este repo no es apto para la línea de comandos.</p>
+  if (!cmd) return <p className="text-sm text-muted-foreground">{t('catalogo-inicio.detalle.id_no_valido')}</p>
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(cmd)
       setDone(true)
-      toast('Comando copiado')
+      toast(t('catalogo-inicio.detalle.comando_copiado'))
       setTimeout(() => setDone(false), 1600)
     } catch {
-      toast('No se pudo copiar: selecciónalo a mano')
+      toast(t('catalogo-inicio.detalle.copiar_fallo'))
     }
   }
   return (
     <div className="flex items-center gap-2 rounded-lg border bg-muted/40 py-1 pr-1 pl-3">
       <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap select-all">{cmd}</code>
-      <Button size="icon-sm" variant="ghost" onClick={copy} aria-label="Copiar comando" title="Copiar">
+      <Button size="icon-sm" variant="ghost" onClick={copy} aria-label={t('catalogo-inicio.detalle.copiar_comando')} title={t('catalogo-inicio.detalle.copiar')}>
         {done ? <Check /> : <Copy />}
       </Button>
     </div>
@@ -72,14 +83,16 @@ function CloneCommand({ id }: { id: string }) {
 }
 
 export function RepoDetail({ r, onClose }: { r: IndexRow | null; onClose: () => void }) {
+  const t = useT()
   return (
-    <Dialog open={!!r} onClose={onClose} side="right" title={r?.r ?? ''} description={r ? `${KIND_LABELS[r.k]} · ${r.lang ?? 'lenguaje ?'}` : undefined} className="w-[min(94vw,38rem)]">
+    <Dialog open={!!r} onClose={onClose} side="right" title={r?.r ?? ''} description={r ? `${KIND_LABELS[r.k]} · ${r.lang ?? t('catalogo-inicio.detalle.lenguaje_incognito')}` : undefined} className="w-[min(94vw,38rem)]">
       {r && <DetailBody r={r} />}
     </Dialog>
   )
 }
 
 function DetailBody({ r }: { r: IndexRow }) {
+  const t = useT()
   const repo = repoHref(r.r)
   const home = safeHref(r.h)
   const parts = scoreBreakdown(r)
@@ -92,7 +105,7 @@ function DetailBody({ r }: { r: IndexRow }) {
       <div className="space-y-3 px-5 pb-4">
         <div className="flex flex-wrap items-center gap-1.5">
           <TierBadge tier={r.t} observations={r.v?.ob?.length ?? 0} />
-          {r.top === 1 && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-200">Top curado</span>}
+          {r.top === 1 && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-200">{t('catalogo-inicio.detalle.top_curado')}</span>}
           {platformGroupsOf(r.p).map((p) => (
             <span key={p} className="rounded-full border px-2 py-0.5 text-[11px]">
               {PLATFORM_GROUPS[p].label}
@@ -104,34 +117,34 @@ function DetailBody({ r }: { r: IndexRow }) {
         <div className="flex flex-wrap gap-2">
           {repo && (
             <a href={repo} target="_blank" rel="noopener noreferrer" className={btn({ variant: 'primary' })}>
-              <FolderGit2 /> Repositorio <ExternalLink className="opacity-60" />
+              <FolderGit2 /> {t('catalogo-inicio.detalle.repositorio')} <ExternalLink className="opacity-60" />
             </a>
           )}
           {home && (
             <a href={home} target="_blank" rel="noopener noreferrer nofollow" className={btn()} title={home}>
-              <Globe /> Sitio <ExternalLink className="opacity-60" />
+              <Globe /> {t('catalogo-inicio.detalle.sitio')} <ExternalLink className="opacity-60" />
             </a>
           )}
         </div>
         <p className={cn('flex items-start gap-2 rounded-lg px-3 py-2 text-xs', verified ? 'bg-emerald-500/10 text-emerald-900 dark:text-emerald-100' : 'bg-muted text-muted-foreground')}>
           {verified ? <ShieldCheck className="mt-px size-4 shrink-0" /> : <ShieldExclamationPoint className="mt-px size-4 shrink-0" />}
           <span>
-            <b>{TIER_INFO[r.t].label}.</b> {TIER_INFO[r.t].hint} Ningún puntaje automático garantiza que una app esté libre de fallas.
+            <b>{TIER_INFO[r.t].label}.</b> {TIER_INFO[r.t].hint} {t('catalogo-inicio.detalle.aviso_score')}
           </span>
         </p>
       </div>
 
-      <Section title="Clonar en local">
+      <Section title={t('catalogo-inicio.detalle.clonar')}>
         <CloneCommand id={r.id} />
         <p className="mt-2 text-xs text-muted-foreground">
-          Lo deja en <code>vendor-apps/{r.id}</code> (gitignored){r.sha ? <> fijado al SHA <code>{r.sha}</code></> : null}.
+          {t('catalogo-inicio.detalle.clonar_deja')} <code>vendor-apps/{r.id}</code> {t('catalogo-inicio.detalle.gitignored')}{r.sha ? <> {t('catalogo-inicio.detalle.clonar_sha')} <code>{r.sha}</code></> : null}.
         </p>
       </Section>
 
-      <Section title={`Score ${r.sc}/100`}>
+      <Section title={t('catalogo-inicio.detalle.seccion_score', { n: r.sc })}>
         <div className="mb-3 flex items-center gap-3">
           <span className={cn('rounded-lg px-2.5 py-1 font-mono text-xl font-bold tabular-nums', scoreTone(r.sc))}>{r.sc}</span>
-          <p className="text-xs text-muted-foreground">Suma de los componentes de abajo; las vulnerabilidades restan.</p>
+          <p className="text-xs text-muted-foreground">{t('catalogo-inicio.detalle.score_explica')}</p>
         </div>
         <ul className="space-y-1.5">
           {parts.map((b) => {
@@ -152,58 +165,58 @@ function DetailBody({ r }: { r: IndexRow }) {
         </ul>
       </Section>
 
-      <Section title="Métricas">
+      <Section title={t('catalogo-inicio.detalle.metricas')}>
         <dl>
-          <Row k="Estrellas">
+          <Row k={t('catalogo-inicio.detalle.estrellas')}>
             <span className="inline-flex items-center gap-1">
               <Star className="size-3.5" /> {r.st.toLocaleString('es')}
             </span>
           </Row>
-          <Row k="Forks">
+          <Row k={t('catalogo-inicio.detalle.forks')}>
             <span className="inline-flex items-center gap-1">
               <GitFork className="size-3.5" /> {r.fo.toLocaleString('es')}
             </span>
           </Row>
-          <Row k="Issues abiertos">{r.is.toLocaleString('es')}</Row>
-          <Row k="Último push">
+          <Row k={t('catalogo-inicio.detalle.issues_abiertos')}>{r.is.toLocaleString('es')}</Row>
+          <Row k={t('catalogo-inicio.detalle.ultimo_push')}>
             {relativeDate(r.pu)} <span className="text-muted-foreground">({r.pu} · {ACTIVITY_LABELS[act].toLowerCase()})</span>
           </Row>
-          {r.cr && <Row k="Creado">{r.cr}</Row>}
-          {r.rel && <Row k="Último release">{r.rel}</Row>}
-          <Row k="Licencia">
-            {r.l ?? 'sin dato'} <span className="text-muted-foreground">· {LICENSE_FAMILIES[fam].label}</span>
+          {r.cr && <Row k={t('catalogo-inicio.detalle.creado')}>{r.cr}</Row>}
+          {r.rel && <Row k={t('catalogo-inicio.detalle.ultimo_release')}>{r.rel}</Row>}
+          <Row k={t('catalogo-inicio.comun.licencia')}>
+            {r.l ?? t('catalogo-inicio.detalle.sin_dato')} <span className="text-muted-foreground">· {LICENSE_FAMILIES[fam].label}</span>
           </Row>
         </dl>
       </Section>
 
-      <Section title="Seguridad y mantenimiento">
+      <Section title={t('catalogo-inicio.detalle.seguridad')}>
         <dl>
           <Row k="CI">{CI_LABELS[r.ci]}</Row>
-          <Row k="OpenSSF Scorecard">{r.sec.ssf != null ? `${r.sec.ssf}/10` : 'sin dato'}</Row>
-          <Row k="Política de seguridad">{r.sec.pol ? 'Sí (SECURITY.md)' : 'No'}</Row>
-          <Row k="Bot de dependencias">{BOT_LABELS[r.sec.bot]}</Row>
-          <Row k="Verificación T2">
+          <Row k="OpenSSF Scorecard">{r.sec.ssf != null ? `${r.sec.ssf}/10` : t('catalogo-inicio.detalle.sin_dato')}</Row>
+          <Row k={t('catalogo-inicio.detalle.politica_seguridad')}>{r.sec.pol ? t('catalogo-inicio.detalle.si_seguridad') : t('catalogo-inicio.detalle.no')}</Row>
+          <Row k={t('catalogo-inicio.detalle.bot_dependencias')}>{BOT_LABELS[r.sec.bot]}</Row>
+          <Row k={t('catalogo-inicio.detalle.verificacion_t2')}>
             {r.v ? (
               <>
-                {r.v.ok ? 'OK' : 'Falló'} · {r.v.at} · {r.v.pm} · <code>{r.v.sha}</code>
+                {r.v.ok ? 'OK' : t('catalogo-inicio.detalle.fallo')} · {r.v.at} · {r.v.pm} · <code>{r.v.sha}</code>
               </>
             ) : (
-              'No compilado aún'
+              t('catalogo-inicio.detalle.no_compilado')
             )}
           </Row>
         </dl>
       </Section>
 
       {r.v?.ob?.length ? (
-        <Section title="Observaciones de seguridad">
+        <Section title={t('catalogo-inicio.detalle.observaciones_seguridad')}>
           <p className="mb-2 text-sm text-muted-foreground">
-            Problemas reales encontrados en la revisión manual. No impiden usarla, pero conviene tenerlos en cuenta.
+            {t('catalogo-inicio.detalle.observaciones_explica')}
           </p>
           <ul className="space-y-2">
             {r.v.ob.map((o) => (
               <li key={`${o.k}-${o.r}`} className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-sm">
                 <div className="font-mono text-xs text-amber-800 dark:text-amber-300">
-                  {o.k === 'osv' ? 'Dependencia' : 'Código'} · {o.r}
+                  {o.k === 'osv' ? t('catalogo-inicio.detalle.dependencia') : t('catalogo-inicio.detalle.codigo')} · {o.r}
                 </div>
                 <div>{o.d}</div>
               </li>
@@ -213,7 +226,7 @@ function DetailBody({ r }: { r: IndexRow }) {
       ) : null}
 
       {(r.s.length > 0 || r.c.length > 0) && (
-        <Section title="Stack y categorías">
+        <Section title={t('catalogo-inicio.detalle.stack_categorias')}>
           <div className="flex flex-wrap gap-1.5">
             {r.s.map((s) => (
               <span key={`s-${s}`} className="rounded-full bg-muted px-2 py-0.5 text-xs">
@@ -229,7 +242,7 @@ function DetailBody({ r }: { r: IndexRow }) {
         </Section>
       )}
 
-      <Section title="Fuentes">
+      <Section title={t('catalogo-inicio.detalle.fuentes')}>
         <p className="text-xs text-muted-foreground">{r.src.join(' · ')}</p>
       </Section>
     </div>

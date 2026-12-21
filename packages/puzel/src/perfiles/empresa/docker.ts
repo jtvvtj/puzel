@@ -12,6 +12,7 @@
 import { spawn } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, statfsSync } from 'node:fs'
+import { t } from '../../idioma'
 
 export interface SalidaDocker {
   codigo: number | null
@@ -84,7 +85,7 @@ export class Instancia {
     readonly sistema: string,
     readonly o: { sinInternet?: boolean; minimoMB?: number; log?: (s: string) => void } = {},
   ) {
-    if (!/^[a-z0-9-]+$/.test(sistema)) throw new Error('nombre de sistema inválido')
+    if (!/^[a-z0-9-]+$/.test(sistema)) throw new Error(t('perfiles-empresa.docker.sistema_invalido'))
     this.red = `${PREFIJO}${sistema}`
   }
   nombre(parte: string) {
@@ -96,22 +97,22 @@ export class Instancia {
 
   /** Deja la imagen lista. Si falta, la baja, pero solo si queda espacio. */
   async imagen(imagen: string, tamanoMB: number) {
-    if (!/:[\w][\w.-]*$/.test(imagen) || /:latest$/.test(imagen)) throw new Error(`La imagen ${imagen} no tiene versión fija.`)
+    if (!/:[\w][\w.-]*$/.test(imagen) || /:latest$/.test(imagen)) throw new Error(t('perfiles-empresa.docker.sin_version', { imagen }))
     if (await hayImagen(imagen)) return
-    if (this.o.sinInternet) throw new SinEspacio(`No tengo la imagen ${imagen} y no hay internet para bajarla.`)
+    if (this.o.sinInternet) throw new SinEspacio(t('perfiles-empresa.docker.sin_internet', { imagen }))
     const libre = libreMB()
     const minimo = this.o.minimoMB ?? 2500
-    if (libre - tamanoMB < minimo) throw new SinEspacio(`Para bajar ${imagen} (~${tamanoMB} MB) quedarían ${libre - tamanoMB} MB libres en el disco y necesito dejar al menos ${minimo} MB.`)
-    this.log(`bajando ${imagen} (libres: ${libre} MB)`)
+    if (libre - tamanoMB < minimo) throw new SinEspacio(t('perfiles-empresa.docker.sin_espacio', { imagen, tamano: tamanoMB, libres: libre - tamanoMB, minimo }))
+    this.log(t('perfiles-empresa.docker.bajando', { imagen, libres: libre }))
     const x = await docker(['pull', '-q', imagen], { timeout: 30 * 60_000 })
-    if (x.codigo !== 0) throw new Error(`No pude bajar ${imagen}: ${x.error.slice(-200)}`)
+    if (x.codigo !== 0) throw new Error(t('perfiles-empresa.docker.no_bajar', { imagen, error: x.error.slice(-200) }))
     this.bajadas.push(imagen)
   }
 
   async crearRed() {
     if ((await docker(['network', 'inspect', this.red])).codigo === 0) return
     const x = await docker(['network', 'create', '--internal', '--label', ETIQUETA, this.red])
-    if (x.codigo !== 0) throw new Error(`No pude crear la red: ${x.error.slice(-200)}`)
+    if (x.codigo !== 0) throw new Error(t('perfiles-empresa.docker.no_crear_red', { error: x.error.slice(-200) }))
   }
   async volumen(parte: string) {
     const n = this.nombre(parte)
@@ -120,13 +121,13 @@ export class Instancia {
   }
   /** Enciende un contenedor en la red interna. `args` va entre `run` y la imagen (sin puertos publicados). */
   async correr(parte: string, imagen: string, args: string[], cmd: string[] = []) {
-    if (args.some((a) => a === '-p' || a.startsWith('--publish') || a === '--privileged' || a.startsWith('--network'))) throw new Error('opción no permitida')
+    if (args.some((a) => a === '-p' || a.startsWith('--publish') || a === '--privileged' || a.startsWith('--network'))) throw new Error(t('perfiles-empresa.docker.opcion_no_permitida'))
     const x = await docker(['run', '-d', '--name', this.nombre(parte), '--label', ETIQUETA, '--network', this.red, '--network-alias', parte, ...BLINDAJE, ...args, imagen, ...cmd], { timeout: 120_000 })
-    if (x.codigo !== 0) throw new Error(`No pude encender ${parte}: ${x.error.slice(-300)}`)
+    if (x.codigo !== 0) throw new Error(t('perfiles-empresa.docker.no_encender', { parte, error: x.error.slice(-300) }))
   }
   /** Corre un contenedor de una vez (sin -d) y espera a que termine; se borra solo. */
   async tarea(parte: string, imagen: string, args: string[], cmd: string[], timeout = 15 * 60_000, entrada?: Buffer) {
-    if (args.some((a) => a === '-p' || a.startsWith('--publish') || a === '--privileged' || a.startsWith('--network'))) throw new Error('opción no permitida')
+    if (args.some((a) => a === '-p' || a.startsWith('--publish') || a === '--privileged' || a.startsWith('--network'))) throw new Error(t('perfiles-empresa.docker.opcion_no_permitida'))
     return docker(['run', '--rm', ...(entrada ? ['-i'] : []), '--name', this.nombre(parte), '--label', ETIQUETA, '--network', this.red, ...BLINDAJE, ...args, imagen, ...cmd], { timeout, entrada })
   }
   async ejecutar(parte: string, cmd: string[], o: { entrada?: Buffer | string; timeout?: number; usuario?: string } = {}) {
@@ -135,7 +136,7 @@ export class Instancia {
   async ip(parte: string): Promise<string> {
     const x = await docker(['inspect', '-f', '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}', this.nombre(parte)])
     const ip = texto(x)
-    if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) throw new Error(`No sé la dirección de ${parte}.`)
+    if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) throw new Error(t('perfiles-empresa.docker.no_direccion', { parte }))
     return ip
   }
   async quitar(parte: string) {

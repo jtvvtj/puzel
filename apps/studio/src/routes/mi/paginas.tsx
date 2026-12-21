@@ -7,6 +7,7 @@ import { LogoDe } from '@/components/LogoDe'
 import { Muro, Tablero, type Tono } from '@/components/Puzle'
 import { Barra, Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Hoja, Lista, Numero, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { btn, Button } from '@/components/ui'
+import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
@@ -24,11 +25,25 @@ function Marco({ p, ver }: { p: Pagina; ver: (a: Resumen) => ReactNode }) {
       {app.hecha || p.sinHacer ? (
         <div key={app.id} className="contents">{ver(app)}</div>
       ) : (
-        <Dicho tono="azul" titulo={andando(app.fase) ? 'Todavía la estoy haciendo' : 'Todavía no está hecha'} der={<Link to="/mi" className={btn({ variant: 'primary', size: 'md' })}>Ver cómo va</Link>}>
-          Cuando termine, aquí verás todo.
-        </Dicho>
+        <SinTerminar app={app} />
       )}
     </Hoja>
+  )
+}
+/** Lo que se dice mientras la app no está hecha: si trabaja, si espera una decisión, y cómo llegar ahí. */
+export function SinTerminar({ app }: { app: Resumen }) {
+  const espera = !andando(app.fase) && (app.pausa === 'copia' || app.pausa === 'gasto')
+  const ir = (t: string) => <Link to="/mi" className={btn({ variant: 'primary', size: 'md' })}>{t}</Link>
+  if (espera)
+    return (
+      <Dicho tono="azul" titulo="Esta app espera que la revises" der={ir('Ir a decidir')}>
+        {app.pausa === 'copia' ? 'Mira cómo quedó la copia y toca «Arreglarla».' : 'Llegó al límite de gasto que pusiste: dime si sigue.'}
+      </Dicho>
+    )
+  return (
+    <Dicho tono="azul" titulo={andando(app.fase) ? 'Todavía la estoy haciendo' : 'Todavía no está hecha'} der={ir(andando(app.fase) ? 'Ver cómo va' : 'Ver cómo quedó')}>
+      Cuando termine, aquí verás todo.
+    </Dicho>
   )
 }
 export const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: string; otraVez: () => void }; children: (x: T) => ReactNode }) =>
@@ -252,7 +267,7 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
 // ---------------------------------------------------------------- mapa
 interface Pieza { nombre: string; tipo: 'base' | 'adentro' | 'pagina' | 'prueba' | 'falta'; detalle: string }
 const TIPO: Record<Pieza['tipo'], [string, Tono]> = { base: ['Lo que pone Puzel', 1], adentro: ['Por dentro', 2], pagina: ['Páginas', 3], prueba: ['Pruebas', 5], falta: ['Podrías agregar', 'falta'] }
-export const MapaPage = () => <Marco p={{ titulo: (a) => `El mapa de ${a.nombre}`, bajada: 'Cada pieza es una parte de tu app. Las punteadas son ideas que podrías agregar.' }} ver={(a) => <Mapa a={a} />} />
+export const MapaPage = () => <Marco p={{ titulo: (a) => `Mapa de piezas de ${a.nombre}`, bajada: 'Cada pieza es una parte de tu app. Las punteadas son ideas que podrías agregar.' }} ver={(a) => <Mapa a={a} />} />
 function Mapa({ a }: { a: Resumen }) {
   const d = useDatos<{ piezas: Pieza[] }>(`/apps/${a.id}/mapa`)
   const [i, setI] = useState(0)
@@ -360,10 +375,9 @@ export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas>
               </Caja>
               <Caja className="flex-[3_1_440px]">
                 <Cabeza der={<Pestanas etiqueta="Cuáles ver" valor={cual} alCambiar={setCual} opciones={[['todas', 'Todas'], ['mal', 'Fallan'], ['aparte', 'Sin probar']]} />}>{GRUPO[actual.grupo] ?? actual.grupo}</Cabeza>
-                <label className="block border-b p-3 md:hidden">
-                  <span className="sr-only">Tema</span>
-                  <select className={entrada} value={actual.grupo} onChange={(e) => setG(e.target.value)}>{grupos.map((x) => <option key={x.grupo} value={x.grupo}>{GRUPO[x.grupo] ?? x.grupo}</option>)}</select>
-                </label>
+                <div className="border-b p-3 md:hidden">
+                  <Selector etiqueta="Tema" estilo="campo" tamano="grande" className="w-full" valor={actual.grupo} onCambio={setG} opciones={grupos.map((x) => ({ valor: x.grupo, texto: GRUPO[x.grupo] ?? x.grupo }))} />
+                </div>
                 {ver.length ? (
                   <Lista>
                     {ver.map((p) => (

@@ -7,6 +7,7 @@ import type { EstadoT, Que } from './protocolo'
 import { esTecla, useAjustes } from './ajustes'
 import { dentro, LADOS, MIN, type Lado, useVentanas, vistas, type Caja, type VentanaT } from './ventanas'
 import { preparar } from './vista'
+import { t as tr, useT } from '@/lib/idioma'
 
 const I = ({ d, s = 16 }: { d: string; s?: number }) => (
   <svg width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -34,13 +35,15 @@ const Bot = ({ n, children, alPulsar, className }: { n: string; children: ReactN
 )
 
 const OPCIONES: { que: Que; nombre: string; dice: string; e: Pick<EstadoT, 'programa' | 'simbolo'> }[] = [
-  { que: 'claude', nombre: 'Claude Code', dice: 'Usa tu cuenta de Claude', e: { programa: 'claude', simbolo: '' } },
-  { que: 'opencode', nombre: 'OpenCode', dice: 'Tiene opciones gratis', e: { programa: 'opencode', simbolo: '' } },
-  { que: 'codex', nombre: 'Codex', dice: 'Con tu cuenta de ChatGPT. Ve todo tu computador', e: { programa: 'codex', simbolo: '' } },
-  { que: 'vacia', nombre: 'Terminal vacía', dice: 'Para escribir tus comandos', e: { programa: '', simbolo: '' } },
-  { que: 'windows', nombre: 'Terminal de Windows', dice: 'PowerShell', e: { programa: '', simbolo: '' } },
+  { que: 'claude', nombre: 'Claude Code', get dice() { return tr('pantalla-chat.terminal.opcion_claude') }, e: { programa: 'claude', simbolo: '' } },
+  { que: 'opencode', nombre: 'OpenCode', get dice() { return tr('pantalla-chat.terminal.opcion_opencode') }, e: { programa: 'opencode', simbolo: '' } },
+  { que: 'codex', nombre: 'Codex', get dice() { return tr('pantalla-chat.terminal.opcion_codex') }, e: { programa: 'codex', simbolo: '' } },
+  { que: 'vacia', get nombre() { return tr('pantalla-chat.terminal.nombre_vacia') }, get dice() { return tr('pantalla-chat.terminal.opcion_vacia') }, e: { programa: '', simbolo: '' } },
+  { que: 'windows', get nombre() { return tr('pantalla-chat.terminal.nombre_windows') }, dice: 'PowerShell', e: { programa: '', simbolo: '' } },
 ]
+const LADO_CLAVE: Record<Lado, string> = { medio: 'pantalla-chat.terminal.lado.medio', arriba: 'pantalla-chat.terminal.lado.arriba', abajo: 'pantalla-chat.terminal.lado.abajo', izquierda: 'pantalla-chat.terminal.lado.izquierda', derecha: 'pantalla-chat.terminal.lado.derecha' }
 function Elegir({ alElegir, alCerrar }: { alElegir: (q: Que) => void; alCerrar: () => void }) {
+  const t = useT()
   const ref = useRef<HTMLDivElement>(null)
   const { soloApp: solo, poner } = useAjustes()
   useEffect(() => {
@@ -66,14 +69,14 @@ function Elegir({ alElegir, alCerrar }: { alElegir: (q: Que) => void; alCerrar: 
     </button>
   )
   return (
-    <div ref={ref} role="menu" aria-label="Elegir qué abrir" onKeyDown={mueve} className="absolute top-11 left-2 z-20 max-h-[var(--alto)] w-[320px] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_30px_70px_rgb(0_0_0/0.8)]">
+    <div ref={ref} role="menu" aria-label={t('pantalla-chat.comun.elegir_que_abrir')} onKeyDown={mueve} className="absolute top-11 left-2 z-20 max-h-[var(--alto)] w-[320px] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_30px_70px_rgb(0_0_0/0.8)]">
       {OPCIONES.map((o) => fila(o, o.que))}
       <div className="my-1.5 h-px bg-[#35393b]" />
-      {fila({ que: 'seguir', nombre: 'Seguir una conversación', dice: 'De Claude Code: eliges cuál', e: { programa: 'claude', simbolo: '' } }, 'seguir')}
+      {fila({ que: 'seguir', nombre: t('pantalla-chat.terminal.seguir'), dice: t('pantalla-chat.terminal.seguir_detalle'), e: { programa: 'claude', simbolo: '' } }, 'seguir')}
       <div className="my-1.5 h-px bg-[#35393b]" />
       <label className="flex cursor-pointer items-start gap-3 rounded-lg px-3 py-2 hover:bg-white/10">
         <input type="checkbox" className="tgh-check mt-1" checked={solo} onChange={(e) => poner({ soloApp: e.target.checked })} />
-        <span><span className="block font-medium text-white">Que vea solo mi app</span><span className="block text-[13px] text-[#9aa0a3]">Para Claude Code y OpenCode. La terminal vacía puede ver y cambiar todo tu computador.</span></span>
+        <span><span className="block font-medium text-white">{t('pantalla-chat.terminal.solo_app')}</span><span className="block text-[13px] text-[#9aa0a3]">{t('pantalla-chat.terminal.solo_app_detalle')}</span></span>
       </label>
     </div>
   )
@@ -81,11 +84,12 @@ function Elegir({ alElegir, alCerrar }: { alElegir: (q: Que) => void; alCerrar: 
 
 /** La barra de arriba con las pestañas, igual dentro de Puzel y afuera. */
 export function Barra({ ids, activa, alElegir, alCerrar, alAbrir, derecha, ...resto }: { ids: string[]; activa: string | null; alElegir: (id: string) => void; alCerrar: (id: string) => void; alAbrir: (q: Que) => void; derecha: ReactNode } & Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>) {
+  const t = useT()
   const estados = useEstados((s) => s.lista)
   const [menu, setMenu] = useState(false)
   return (
     <div {...resto} className={cn('relative flex h-11 shrink-0 items-end bg-[#202224] pl-2 text-[15px] select-none', resto.className)}>
-      <div role="tablist" aria-label="Terminales" className="flex min-w-0 items-end gap-0.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+      <div role="tablist" aria-label={t('pantalla-chat.terminal.terminales')} className="flex min-w-0 items-end gap-0.5 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
         {ids.map((id) => {
           const e = estados.find((x) => x.id === id)
           const on = id === activa
@@ -93,16 +97,16 @@ export function Barra({ ids, activa, alElegir, alCerrar, alAbrir, derecha, ...re
             <div key={id} className={cn('group flex h-9 max-w-[240px] min-w-[128px] items-center gap-1 rounded-t-[9px] pl-3', on ? 'bg-[#0c0d0e] text-white' : 'text-[#9aa0a3] hover:bg-white/5')} style={{ WebkitAppRegion: 'no-drag' } as CSSProperties}>
               <button type="button" role="tab" aria-selected={on} onClick={() => alElegir(id)} title={e?.titulo} className="flex h-full min-w-0 cursor-pointer items-center gap-2.5 outline-none focus-visible:underline">
                 <Simbolo e={e} />
-                <span className="truncate">{e?.titulo ?? 'Terminal'}</span>
-                {e?.aviso && !on && <span className="size-2 shrink-0 rounded-full bg-[#62b4d8]" role="img" aria-label="Terminó" />}
+                <span className="truncate">{e?.titulo ?? t('pantalla-chat.comun.terminal')}</span>
+                {e?.aviso && !on && <span className="size-2 shrink-0 rounded-full bg-[#62b4d8]" role="img" aria-label={t('pantalla-chat.comun.termino')} />}
               </button>
-              <button type="button" aria-label={`Cerrar ${e?.titulo ?? 'terminal'}`} onClick={() => alCerrar(id)} className="mr-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md opacity-70 hover:bg-white/10 hover:opacity-100"><I d={D.x} s={13} /></button>
+              <button type="button" aria-label={t('pantalla-chat.terminal.cerrar_pestana', { titulo: e?.titulo ?? t('pantalla-chat.terminal.terminal_generico') })} onClick={() => alCerrar(id)} className="mr-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-md opacity-70 hover:bg-white/10 hover:opacity-100"><I d={D.x} s={13} /></button>
             </div>
           )
         })}
       </div>
-      <Bot n="Otra terminal" alPulsar={() => alAbrir('vacia')}><I d={D.mas} /></Bot>
-      <Bot n="Elegir qué abrir" alPulsar={() => setMenu((x) => !x)} className="w-8"><I d={D.abajo} s={14} /></Bot>
+      <Bot n={t('pantalla-chat.terminal.otra')} alPulsar={() => alAbrir('vacia')}><I d={D.mas} /></Bot>
+      <Bot n={t('pantalla-chat.comun.elegir_que_abrir')} alPulsar={() => setMenu((x) => !x)} className="w-8"><I d={D.abajo} s={14} /></Bot>
       <span className="min-w-10 flex-1 self-stretch" />
       {derecha}
       {menu && <Elegir alCerrar={() => setMenu(false)} alElegir={(q) => (setMenu(false), alAbrir(q))} />}
@@ -124,6 +128,7 @@ export function Hueco({ id }: { id: string | null }) {
 
 const BORDES = [['n', 'top-0 left-3 right-3 h-1.5 cursor-ns-resize'], ['s', 'bottom-0 left-3 right-3 h-1.5 cursor-ns-resize'], ['o', 'left-0 top-3 bottom-3 w-1.5 cursor-ew-resize'], ['e', 'right-0 top-3 bottom-3 w-1.5 cursor-ew-resize'], ['no', 'top-0 left-0 size-3 cursor-nwse-resize'], ['ne', 'top-0 right-0 size-3 cursor-nesw-resize'], ['so', 'bottom-0 left-0 size-3 cursor-nesw-resize'], ['se', 'right-0 bottom-0 size-4 cursor-nwse-resize']] as const
 function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
+  const t = useT()
   const { poner, alFrente, abrir, esconder, centrar } = useVentanas.getState()
   const ref = useRef<HTMLElement>(null)
   const [marca, setMarca] = useState<Lado | null>(null)
@@ -173,7 +178,7 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
   return (
     <section
       ref={ref}
-      aria-label="Terminal"
+      aria-label={t('pantalla-chat.comun.terminal')}
       onPointerDownCapture={() => alFrente(v.clave)}
       className={cn('fixed flex flex-col overflow-hidden border bg-[#0c0d0e] text-[#d5d9db]', grande ? 'rounded-none' : 'rounded-[13px] shadow-[0_40px_90px_rgb(0_0_0/0.6),0_10px_26px_rgb(0_0_0/0.45)]', frente ? 'border-[#5a6064]' : 'border-[#3a3f42]')}
       style={grande ? { inset: 0 } : { left: v.x, top: v.y, width: v.w, height: v.h }}
@@ -190,10 +195,10 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
         derecha={
           <>
             <Anclar alElegir={(l) => poner(v.clave, { anclada: l, grande: false })} />
-            <Bot n="Sacar de Puzel" alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
-            <Bot n="Minimizar" alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
-            <Bot n={grande ? 'Volver a su tamaño' : 'Agrandar'} alPulsar={() => poner(v.clave, { grande: !grande })}><I d={D.cuadro} s={15} /></Bot>
-            <Bot n="Cerrar" alPulsar={() => v.ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
+            <Bot n={t('pantalla-chat.comun.sacar_de_puzel')} alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
+            <Bot n={t('pantalla-chat.comun.minimizar')} alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
+            <Bot n={grande ? t('pantalla-chat.terminal.volver_tamano') : t('pantalla-chat.comun.agrandar')} alPulsar={() => poner(v.clave, { grande: !grande })}><I d={D.cuadro} s={15} /></Bot>
+            <Bot n={t('pantalla-chat.comun.cerrar')} alPulsar={() => v.ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
           </>
         }
       />
@@ -205,6 +210,7 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
 }
 /** Menú «Anclar en…»: al medio o a cualquier lado. */
 function Anclar({ actual, alElegir }: { actual?: Lado; alElegir: (l: Lado) => void }) {
+  const t = useT()
   const [abierto, setAbierto] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -215,10 +221,10 @@ function Anclar({ actual, alElegir }: { actual?: Lado; alElegir: (l: Lado) => vo
   }, [abierto])
   return (
     <div ref={ref} className="relative" style={{ WebkitAppRegion: 'no-drag' } as CSSProperties}>
-      <Bot n="Anclar en…" alPulsar={() => setAbierto((x) => !x)}><I d={D.anclaAbajo} /></Bot>
+      <Bot n={t('pantalla-chat.terminal.anclar_menu')} alPulsar={() => setAbierto((x) => !x)}><I d={D.anclaAbajo} /></Bot>
       {abierto && (
-        <div role="menu" aria-label="Anclar en" className="absolute top-11 right-0 z-30 w-48 rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_20px_50px_rgb(0_0_0/0.7)]">
-          {LADOS.map(([l, n]) => <button key={l} type="button" role="menuitem" disabled={l === actual} onClick={() => (setAbierto(false), alElegir(l))} className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 disabled:opacity-50">{n}</button>)}
+        <div role="menu" aria-label={t('pantalla-chat.terminal.anclar')} className="absolute top-11 right-0 z-30 w-48 rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_20px_50px_rgb(0_0_0/0.7)]">
+          {LADOS.map(([l]) => <button key={l} type="button" role="menuitem" disabled={l === actual} onClick={() => (setAbierto(false), alElegir(l))} className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 disabled:opacity-50">{t(LADO_CLAVE[l])}</button>)}
         </div>
       )}
     </div>
@@ -226,6 +232,7 @@ function Anclar({ actual, alElegir }: { actual?: Lado; alElegir: (l: Lado) => vo
 }
 /** Pegada a un lado de la página: la página se achica para dejarle lugar. El borde de adentro cambia su tamaño. */
 function Anclada({ v }: { v: VentanaT }) {
+  const t = useT()
   const { poner, abrir, esconder } = useVentanas.getState()
   const medio = v.anclada === 'medio'
   const abajo = v.anclada === 'abajo' || v.anclada === 'arriba'
@@ -247,8 +254,8 @@ function Anclada({ v }: { v: VentanaT }) {
     agarra.addEventListener('lostpointercapture', () => (agarra.removeEventListener('pointermove', mueve), poner(v.clave, { tam: t })), { once: true })
   }
   return (
-    <section ref={ref} aria-label="Terminal anclada" className={cn('relative flex flex-col overflow-hidden border-[#3a3f42] bg-[#0c0d0e] text-[#d5d9db]', medio ? 'min-h-0 flex-1' : 'shrink-0', v.anclada === 'abajo' && 'border-t', v.anclada === 'arriba' && 'border-b', v.anclada === 'derecha' && 'border-l', v.anclada === 'izquierda' && 'border-r')} style={medio ? undefined : abajo ? { height: tam } : { width: tam }}>
-      {!medio && <span role="separator" aria-orientation={abajo ? 'horizontal' : 'vertical'} aria-label="Cambiar el tamaño" onPointerDown={estira} onDoubleClick={() => poner(v.clave, { tam: 320 })} className={cn('absolute z-10 touch-none hover:bg-[#62b4d8]/40', abajo ? `inset-x-0 h-1.5 cursor-ns-resize ${fin ? 'top-0' : 'bottom-0'}` : `inset-y-0 w-1.5 cursor-ew-resize ${fin ? 'left-0' : 'right-0'}`)} />}
+    <section ref={ref} aria-label={t('pantalla-chat.terminal.anclada')} className={cn('relative flex flex-col overflow-hidden border-[#3a3f42] bg-[#0c0d0e] text-[#d5d9db]', medio ? 'min-h-0 flex-1' : 'shrink-0', v.anclada === 'abajo' && 'border-t', v.anclada === 'arriba' && 'border-b', v.anclada === 'derecha' && 'border-l', v.anclada === 'izquierda' && 'border-r')} style={medio ? undefined : abajo ? { height: tam } : { width: tam }}>
+      {!medio && <span role="separator" aria-orientation={abajo ? 'horizontal' : 'vertical'} aria-label={t('pantalla-chat.terminal.cambiar_tamano')} onPointerDown={estira} onDoubleClick={() => poner(v.clave, { tam: 320 })} className={cn('absolute z-10 touch-none hover:bg-[#62b4d8]/40', abajo ? `inset-x-0 h-1.5 cursor-ns-resize ${fin ? 'top-0' : 'bottom-0'}` : `inset-y-0 w-1.5 cursor-ew-resize ${fin ? 'left-0' : 'right-0'}`)} />}
       <Barra
         ids={v.ids}
         activa={v.activa}
@@ -257,12 +264,12 @@ function Anclada({ v }: { v: VentanaT }) {
         alAbrir={(q) => void abrir(q, { en: v.clave })}
         derecha={
           <>
-            {medio && <Bot n="Ver la página" alPulsar={() => esconder(true)}><I d={D.soltar} /></Bot>}
+            {medio && <Bot n={t('pantalla-chat.terminal.ver_pagina')} alPulsar={() => esconder(true)}><I d={D.soltar} /></Bot>}
             <Anclar actual={v.anclada!} alElegir={(l) => poner(v.clave, { anclada: l })} />
-            <Bot n="Soltar" alPulsar={() => poner(v.clave, { anclada: null })}><I d={D.soltar} /></Bot>
-            <Bot n="Sacar de Puzel" alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
-            <Bot n="Minimizar" alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
-            <Bot n="Cerrar" alPulsar={() => v.ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
+            <Bot n={t('pantalla-chat.terminal.soltar')} alPulsar={() => poner(v.clave, { anclada: null })}><I d={D.soltar} /></Bot>
+            <Bot n={t('pantalla-chat.comun.sacar_de_puzel')} alPulsar={() => sacar(v)}><I d={D.sacar} /></Bot>
+            <Bot n={t('pantalla-chat.comun.minimizar')} alPulsar={() => esconder(true)}><I d={D.menos} /></Bot>
+            <Bot n={t('pantalla-chat.comun.cerrar')} alPulsar={() => v.ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
           </>
         }
       />
@@ -280,6 +287,7 @@ function sacar(v: VentanaT) {
 
 /** Todas las ventanas de terminal de esta página, y el botón de abajo cuando están minimizadas. */
 export function Terminales() {
+  const t = useT()
   const { ventanas, escondidas, error, recibir, mostrar, abrir, esconder } = useVentanas()
   const estados = useEstados((s) => s.lista)
   useEffect(() => {
@@ -309,8 +317,8 @@ export function Terminales() {
       {escondidas && ventanas.length > 0 && (
         <button type="button" onClick={() => mostrar(e?.id)} className="fixed bottom-14 left-1/2 z-50 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-3 rounded-xl border border-[#4b5054] bg-[#202224] px-4 text-[15px] text-white shadow-[0_18px_44px_rgb(0_0_0/0.6)] focus-visible:outline-2 focus-visible:outline-[#62b4d8]">
           <Simbolo e={e} />
-          <span className="max-w-60 truncate">{e?.titulo ?? 'Terminal'}</span>
-          {e && (e.trabajando || e.aviso) && <span className="text-[#62b4d8]">{e.trabajando ? 'Trabajando' : 'Terminó'}</span>}
+          <span className="max-w-60 truncate">{e?.titulo ?? t('pantalla-chat.comun.terminal')}</span>
+          {e && (e.trabajando || e.aviso) && <span className="text-[#62b4d8]">{e.trabajando ? t('pantalla-chat.terminal.trabajando') : t('pantalla-chat.comun.termino')}</span>}
         </button>
       )}
       {error && <p role="alert" className="fixed right-6 bottom-12 z-50 rounded-xl border border-[#f0857c] bg-[#202224] px-4 py-3 text-white">{error}</p>}
@@ -320,6 +328,7 @@ export function Terminales() {
 
 /** La misma terminal cuando está afuera, en su propia ventana de Windows. */
 export function Suelta({ ids: primeras }: { ids: string[] }) {
+  const t = useT()
   const [ids, setIds] = useState<string[]>([])
   const [activa, setActiva] = useState<string | null>(null)
   useEffect(() => {
@@ -350,10 +359,10 @@ export function Suelta({ ids: primeras }: { ids: string[] }) {
         alAbrir={(q) => void abre(q)}
         derecha={
           <>
-            <Bot n="Devolver a Puzel" alPulsar={() => pe().devolver(ids)}><I d={D.meter} /></Bot>
-            <Bot n="Minimizar" alPulsar={() => pe().ventana('minimizar')}><I d={D.menos} /></Bot>
-            <Bot n="Agrandar" alPulsar={() => pe().ventana('agrandar')}><I d={D.cuadro} s={15} /></Bot>
-            <Bot n="Cerrar" alPulsar={() => ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
+            <Bot n={t('pantalla-chat.terminal.devolver')} alPulsar={() => pe().devolver(ids)}><I d={D.meter} /></Bot>
+            <Bot n={t('pantalla-chat.comun.minimizar')} alPulsar={() => pe().ventana('minimizar')}><I d={D.menos} /></Bot>
+            <Bot n={t('pantalla-chat.comun.agrandar')} alPulsar={() => pe().ventana('agrandar')}><I d={D.cuadro} s={15} /></Bot>
+            <Bot n={t('pantalla-chat.comun.cerrar')} alPulsar={() => ids.forEach(cerrar)} className="hover:bg-[#b5443b]"><I d={D.x} s={15} /></Bot>
           </>
         }
       />

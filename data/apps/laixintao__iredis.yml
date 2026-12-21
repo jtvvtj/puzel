@@ -10,6 +10,7 @@ platforms:
   - web
 categories:
   - programacion
+  - terminal
 stack:
   - docker
 license: BSD-3-Clause

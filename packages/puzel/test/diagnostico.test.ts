@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { diagnosticar, distancia, enSimple, erroresDe, paquetesQueFaltan, perfecta, presupuestar, soloRasgos, type Arreglo, type Rasgos } from '../src/diagnostico'
+import { diagnosticar, distancia, enSimple, nombreDePagina, erroresDe, paquetesQueFaltan, perfecta, presupuestar, soloRasgos, type Arreglo, type Rasgos } from '../src/diagnostico'
 import { anotarMedida, arreglos, esperado, medidas } from '../src/gasto'
 
 const r = (x: Partial<Rasgos> = {}): Rasgos => ({ paginas: 5, noSeVen: 0, paquetes: 0, errores: 0, arma: 1, servidor: 0, textos: 0, lineas: 2000, ...x })
@@ -33,14 +33,34 @@ describe('diagnóstico de una copia', () => {
     expect(d.cuales).toEqual(['/blog'])
     const otra = diagnosticar({ inv: null, base, salida: '', compila: true, arma: true, fotos: { malas: 1, dice: '/, /a en el celular: queda en blanco · / en el computador: no carga' } })
     expect(otra.cuales).toEqual(['/', '/a'])
-    expect(enSimple(diagnosticar({ inv: { paginas: ['/'], huecos: [], notas: [] }, base, salida: '', compila: true, arma: true, fotos: { malas: 1, dice: '/: queda en blanco' } }))[0]).toBe('Su página todavía no se ve.')
+    expect(enSimple(diagnosticar({ inv: { paginas: ['/'], huecos: [], notas: [] }, base, salida: '', compila: true, arma: true, fotos: { malas: 1, dice: '/: queda en blanco' } }))[0]).toBe('Su página todavía no se ve (sale en blanco o no carga).')
     const t = enSimple(d).join(' ')
-    expect(t).toContain('Se ven 3 de 4 páginas. No se ven: /blog.')
-    expect(t).toContain('1 pieza de otros que no vino')
-    expect(t).toContain('1 error al armarla')
-    expect(t).toContain('2 partes necesitan su servidor')
+    expect(t).toContain('Se ven 3 de sus 4 páginas. No se ve la página «blog»: sale en blanco o no carga.')
+    expect(t).toContain('Le falta 1 pieza que usa y no venía incluida (zod). La IA la agrega.')
+    expect(t).toContain('aparece 1 error en su código. La IA lo corrige.')
+    expect(t).toContain('2 partes necesitan un servidor que guarde cosas')
     expect(t).toContain('40 textos por pasar al español')
     expect(t).not.toMatch(/TS\d|paquete|build|npm/)
+  })
+  it('nombra las páginas en simple: la portada, «precios», y si son muchas, «y N más»', () => {
+    expect(nombreDePagina('/')).toBe('la portada (la página de inicio)')
+    expect(nombreDePagina('/precios')).toBe('la página «precios»')
+    expect(nombreDePagina('/mi-cuenta/ajustes')).toBe('la página «mi cuenta › ajustes»')
+    expect(nombreDePagina('/blog/[slug]')).toBe('la página de cada «blog»')
+    expect(nombreDePagina('/:id')).toBe('la página de cada elemento')
+    const una = diagnosticar({ inv: { paginas: ['/', '/a', '/b', '/c', '/d', '/e', '/f', '/g', '/h'], huecos: Array(26).fill('x.ts'), notas: [] }, base, salida: 'src/a.ts(1,2): error TS1: x\n'.repeat(7), compila: false, arma: true, fotos: { malas: 1, dice: '/: queda en blanco' } })
+    // los paquetes que faltan los dice el armado
+    const t = enSimple({ ...una, paquetes: 1, faltan: ['drizzle-orm'] })
+    expect(t).toEqual([
+      'Se ven 8 de sus 9 páginas. No se ve la portada (la página de inicio): sale en blanco o no carga.',
+      'Le falta 1 pieza que usa y no venía incluida (drizzle-orm). La IA la agrega.',
+      'Al prepararla para abrirla aparecen 7 errores en su código. La IA los corrige.',
+      '26 partes necesitan un servidor que guarde cosas (datos, cuentas, pedidos); en la copia todavía no funcionan. La IA las conecta.',
+    ])
+    const muchas = enSimple({ ...una, noSeVen: 6, cuales: ['/', '/precios', '/blog', '/contacto'], paquetes: 5, faltan: ['a', 'b', 'c', 'd'] }).join(' ')
+    expect(muchas).toContain('Se ven 3 de sus 9 páginas. No se ven la portada (la página de inicio), la página «precios», la página «blog» y 3 más: salen en blanco o no cargan.')
+    expect(muchas).toContain('Le faltan 5 piezas que usa y no venían incluidas (a, b, c y 2 más). La IA las agrega.')
+    expect(muchas).not.toMatch(/: \/\.|No se ven: /)
   })
   it('si ni Vite la arma, no se ve ninguna página', () => {
     const d = diagnosticar({ inv: null, base, salida: 'error during build', compila: false, arma: false, fotos: null })
@@ -139,7 +159,7 @@ describe('el taller muestra el diagnóstico y el presupuesto de la copia', () =>
     // dos arreglos parecidos hechos antes en este computador
     for (const [c, m] of [[0.03, 6], [0.05, 9]] as const) anotarMedida(raiz, { tipo: 'otra', base: true, modelo: 'opencode-go/hy4-flash', paginas: 2, costo: c, minutos: m, rasgos: soloRasgos(d) })
     const v = t.ver(id) as unknown as { enSimple: string[]; presupuestos: Record<string, { que: string; dice: string }> }
-    expect(v.enSimple.join(' ')).toContain('1 parte necesita su servidor')
+    expect(v.enSimple.join(' ')).toContain('1 parte necesita un servidor')
     expect(v.presupuestos['opencode-go/hy4-flash']).toMatchObject({ que: 'estimado' })
     expect(v.presupuestos['opencode/hy4-flash-free']!.dice).toMatch(/No cuesta/)
     expect(v.presupuestos['sonnet']).toMatchObject({ que: 'estimado', mismaIA: false })

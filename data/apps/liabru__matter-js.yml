@@ -1,0 +1,62 @@
+id: liabru__matter-js
+name: matter-js
+owner: liabru
+repo: liabru/matter-js
+url: https://github.com/liabru/matter-js
+homepage: null
+description: a 2D rigid body physics engine for the web ▲● ■
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - ciencia
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 18801
+  forks: 2031
+  openIssues: 234
+  pushedAt: 2026-09-30T17:14:46Z
+  createdAt: 2014-02-19T14:16:17Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease: null
+  defaultBranch: master
+  headSha: b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5
+  isTemplate: false
+  topics:
+    - physics
+    - javascript
+    - rigid-bodies
+    - web
+    - canvas
+    - physics-engine
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 6.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 21.5
+  recency: 16
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

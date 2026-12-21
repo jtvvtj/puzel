@@ -12,6 +12,7 @@ categories:
   - programacion
   - devtools
   - files
+  - terminal
 stack:
   - rust
 license: MIT

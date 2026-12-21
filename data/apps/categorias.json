@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T01:20:32.170Z",
+  "generatedAt": "2026-12-21T17:01:46.084Z",
   "porLista": {
     "e2b-dev/awesome-ai-agents": 92,
     "kyrolabs/awesome-agents": 249,
@@ -19,19 +19,21 @@
     "punkpeye/awesome-mcp-servers": 120
   },
   "porCategoria": {
-    "agentes": 260,
-    "electronica": 87,
-    "crm": 39,
-    "erp": 15,
-    "ingenieria-inversa": 23,
-    "juegos": 114,
-    "programacion": 387,
-    "ciencia": 138,
-    "seguridad": 70,
-    "apps-con-ia": 14,
-    "aprendizaje-automatico": 130,
-    "herramientas-ia": 44,
-    "finanzas-personales": 18
+    "agentes": 207,
+    "electronica": 123,
+    "crm": 51,
+    "erp": 28,
+    "ingenieria-inversa": 22,
+    "juegos": 332,
+    "programacion": 817,
+    "ciencia": 248,
+    "seguridad": 66,
+    "apps-con-ia": 189,
+    "aprendizaje-automatico": 437,
+    "herramientas-ia": 351,
+    "finanzas-personales": 87,
+    "programas-base": 81,
+    "terminal": 103
   },
   "revision": {
     "agentes": {
@@ -333,52 +335,42 @@
         "beancount/beancount",
         "beancount/fava"
       ]
+    },
+    "programas-base": {
+      "candidatos": 81,
+      "noExiste": 0,
+      "prohibido": 0,
+      "excluidos": {},
+      "revisados": 81,
+      "nuevos": 0,
+      "copyleft": 6,
+      "otraLicencia": 14,
+      "ejemplos": [
+        "mitsuba-renderer/mitsuba3",
+        "LuxCoreRender/LuxCore",
+        "ssloy/tinyrenderer",
+        "karpathy/nanoGPT",
+        "karpathy/nanochat",
+        "AR-js-org/AR.js"
+      ]
+    },
+    "terminal": {
+      "candidatos": 38,
+      "noExiste": 0,
+      "prohibido": 0,
+      "excluidos": {},
+      "revisados": 38,
+      "nuevos": 0,
+      "copyleft": 5,
+      "otraLicencia": 8,
+      "ejemplos": [
+        "mitsuba-renderer/mitsuba3",
+        "ssloy/tinyrenderer",
+        "karpathy/nanoGPT",
+        "bitcoin/bitcoin",
+        "ethereum/go-ethereum",
+        "errbotio/errbot"
+      ]
     }
-  },
-  "reclasificadoEn": "2026-12-21T02:09:40.193Z",
-  "porCategoriaFinal": {
-    "ciencia": 246,
-    "electronica": 119,
-    "iot": 77,
-    "por-revisar": 3901,
-    "aprendizaje-automatico": 437,
-    "ai": 1184,
-    "programacion": 815,
-    "devtools": 870,
-    "herramientas-ia": 351,
-    "files": 287,
-    "media": 791,
-    "blog-cms": 409,
-    "docs": 207,
-    "mobile-ui": 121,
-    "seguridad": 66,
-    "ingenieria-inversa": 22,
-    "finance": 184,
-    "agentes": 207,
-    "chat": 190,
-    "email": 152,
-    "analytics": 163,
-    "auth": 113,
-    "ecommerce": 256,
-    "juegos": 328,
-    "games": 304,
-    "apps-con-ia": 189,
-    "dashboard": 505,
-    "crm": 51,
-    "crm-erp": 92,
-    "productivity": 141,
-    "ia-llm-local": 64,
-    "social": 75,
-    "health": 91,
-    "erp": 28,
-    "design": 66,
-    "ia-imagenes": 63,
-    "education": 92,
-    "ia-entrenar": 11,
-    "ia-voz": 135,
-    "saas": 39,
-    "forms": 29,
-    "finanzas-personales": 87,
-    "landing": 127
   }
 }

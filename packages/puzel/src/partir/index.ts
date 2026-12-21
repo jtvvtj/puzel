@@ -12,6 +12,7 @@ import { safeTarget } from '../add'
 import { PERMISSIVE } from '../base'
 import { pedidoDe, CIERRE, COMUN, CONTRATOS } from '../contratos'
 import { updateEstado } from '../estado'
+import { t as tr } from '../idioma'
 import { installDeps } from '../install'
 import { Puzel } from '../index'
 import { listaReglas } from '../reglas'
@@ -44,13 +45,13 @@ const git = (args: string[], cwd?: string) => spawnSync('git', ['-c', 'core.hook
 
 /** Baja el repositorio (sin historia, sin enlaces y sin ejecutar nada de él) a una carpeta temporal. */
 export function bajar(repo: string): { dir: string; commit: string; limpiar: () => void } {
-  if (!REPO.test(repo) || repo.includes('..')) throw new NoPuedo('Esa app no tiene una dirección de GitHub válida.')
+  if (!REPO.test(repo) || repo.includes('..')) throw new NoPuedo(tr('partir-limpio.partir.error.direccion_invalida'))
   const tmp = mkdtempSync(join(tmpdir(), 'puzel-base-'))
   const limpiar = () => rmSync(tmp, { recursive: true, force: true })
   const r = git(['clone', '--depth', '1', '--no-tags', '--single-branch', '--', `https://github.com/${repo}.git`, join(tmp, 'app')])
   if (r.status !== 0) {
     limpiar()
-    throw new NoPuedo(/not found|could not read Username/i.test(r.stderr) ? 'Esa app ya no está en GitHub.' : 'No pude bajar la app. Revisa tu internet e intenta de nuevo.')
+    throw new NoPuedo(/not found|could not read Username/i.test(r.stderr) ? tr('partir-limpio.partir.error.ya_no_esta') : tr('partir-limpio.partir.error.no_pude_bajar'))
   }
   return { dir: join(tmp, 'app'), commit: git(['rev-parse', 'HEAD'], join(tmp, 'app')).stdout.trim(), limpiar }
 }
@@ -136,31 +137,31 @@ export interface OpcionesPartir { /** 'suyo': queda en su idioma, y no se gasta 
 export async function preparar(repo: string, dirIn: string, o: OpcionesPartir): Promise<Preparada> {
   const dir = resolve(dirIn)
   const avisa = o.avisa ?? (() => {})
-  avisa('Bajo la app original')
+  avisa(tr('partir-limpio.partir.bajo'))
   const b = o.carpeta ? { dir: resolve(o.carpeta), commit: '', limpiar: () => {} } : bajar(repo)
   try {
     const lic = licenciaDe(b.dir)
-    if (!PERMISSIVE.test(lic.id)) throw new NoPuedo('Esta app no trae un permiso que deje usarla como base. Elige otra.')
-    avisa('Miro qué tiene')
+    if (!PERMISSIVE.test(lic.id)) throw new NoPuedo(tr('partir-limpio.partir.error.sin_permiso'))
+    avisa(tr('partir-limpio.partir.miro'))
     // la app puede estar en una subcarpeta del repositorio (apps/web): se copia esa, con el permiso de la raíz
     const sub = o.carpeta ? '' : (baseDe(repo)?.carpeta ?? '')
-    if (sub && !/^[\w.-]+(\/[\w.-]+)*$/.test(sub)) throw new NoPuedo('Esa app está guardada de una forma que no conozco.')
+    if (sub && !/^[\w.-]+(\/[\w.-]+)*$/.test(sub)) throw new NoPuedo(tr('partir-limpio.partir.error.forma_desconocida'))
     if (sub) safeTarget(b.dir, sub)
     const l = leerApp(sub ? aplanar(b.dir, sub) : b.dir)
     const tipo = o.tipo ?? tipoDeBase(l, o.pista)
     const servidor = tipo !== 'pagina'
     const pedido = pedidoBase(tipo, o.nombre)
-    avisa('Preparo la base')
+    avisa(tr('partir-limpio.partir.preparo'))
     mkdirSync(dir, { recursive: true })
     const pz = new Puzel()
     // la base de siempre; si el pedido no nombra servidor, sale solo el proyecto
     await pz.planAndAddText(servidor ? pedido : `página web de una sola página, sin servidor, «${o.nombre}»`, dir, { install: false })
-    if (!existsSync(join(dir, 'package.json'))) throw new Error('No pude crear el proyecto.')
+    if (!existsSync(join(dir, 'package.json'))) throw new Error(tr('partir-limpio.partir.error.no_pude_crear'))
     if (servidor && !existsSync(join(dir, 'servidor'))) ponerServidor(dir)
-    avisa('Copio todas sus páginas')
+    avisa(tr('partir-limpio.partir.copio'))
     const c = copiar(l, dir, servidor)
     ajustarConfig(dir, l)
-    avisa('Instalo lo que usa')
+    avisa(tr('partir-limpio.partir.instalo'))
     const propios = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }
     const ya = { ...propios.dependencies, ...propios.devDependencies, 'react-router-dom': '' }
     const pide = [...Object.entries(c.paquetes).filter(([n]) => !(n in ya)).map(([n, v]) => `${n}@${/^[\w.^~<>=| *-]+$/.test(v) ? v : 'latest'}`), ...(existsSync(join(dir, 'node_modules')) || 'react-router-dom' in (propios.dependencies ?? {}) ? [] : ['react-router-dom'])]

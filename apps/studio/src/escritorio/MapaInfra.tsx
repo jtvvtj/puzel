@@ -1,6 +1,6 @@
 /**
- * «Mapa de tu app»: un tablero con las partes de la app. Dos vistas con las mismas piezas: «Cómo funciona» (las partes
- * y cómo se hablan) y «Dónde vive» (dónde corre cada una). Al cambiar de vista las piezas se mueven a su lugar nuevo,
+ * «Arquitectura»: un tablero con las partes de la app. Dos vistas con las mismas piezas: «Diseño del sistema» (las
+ * partes y cómo se conectan) e «Infraestructura» (dónde corre cada una y cuánto cuesta). Al cambiar de vista las piezas se mueven a su lugar nuevo,
  * sin animación si la persona pidió reducir movimiento. HTML + SVG, sin paquetes.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as PE, type ReactNode } from 'react'
@@ -9,6 +9,7 @@ import { logoDe } from '@/components/LogoDe'
 import { Dicho, ElegirApp, Espera, SinApp, useMiApp } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { pedir, useDatos, type Resumen } from '@/lib/taller'
 import { CaraPieza, CSS_PIEZA, LaminaIconos, type TipoIcono } from './iconos-mapa'
 import { Anotar, Puntito, useNotasDe } from './Notas'
@@ -36,7 +37,7 @@ const MEDIO = 32 // medio ícono
 const GRUPO = 'grupo:servidor'
 const ADENTRO = ['base', 'fotos', 'cuentas', 'cola', 'cache', 'busqueda']
 
-/** «Cómo funciona»: de izquierda a derecha, la gente → la página → la entrada → los caminos → lo que guarda y lo de afuera. */
+/** «Diseño del sistema»: de izquierda a derecha, la gente → la página → la entrada → los caminos → lo que guarda y lo de afuera. */
 function planoFunciona(m: Mapa): Plano {
   const ps = m.piezas
   const caminos = ps.filter((p) => p.enServidor)
@@ -64,7 +65,7 @@ function planoFunciona(m: Mapa): Plano {
     const top = cy - (filasC * CH) / 2 + 10
     caminos.forEach((p, i) => (pos[p.id] = { x: gx + 30 + CW / 2 + Math.floor(i / R) * CW, y: top + 30 + MEDIO + (i % R) * CH }))
     const w = colsC * CW + 60
-    cajas.push({ id: GRUPO, titulo: 'SERVIDOR', x: gx, y: top - 10, w, h: filasC * CH + 10 })
+    cajas.push({ id: GRUPO, get titulo() { return tr('pantalla-mapas.infra.servidor') }, x: gx, y: top - 10, w, h: filasC * CH + 10 })
     x = gx + w + 40
   }
   x += 110
@@ -88,7 +89,7 @@ const orden = (p: Pieza) => {
   const i = ADENTRO.indexOf(p.tipo)
   return i < 0 ? 50 : i
 }
-/** «Dónde vive»: un recuadro por lugar (la gente, tu computador o donde se publica, AWS, servicios de afuera). */
+/** «Infraestructura»: un recuadro por lugar (la gente, tu computador o donde se publica, AWS, servicios de afuera). */
 function planoVive(m: Mapa): Plano {
   const pos: Record<string, P> = {}
   const cajas: Caja[] = []
@@ -189,13 +190,17 @@ function abrirEnArchivos(app: string, ruta: string) {
   const pestanas = antes.pestanas.includes(ruta) ? antes.pestanas : [...antes.pestanas, ruta].slice(-20)
   localStorage.setItem(k, JSON.stringify({ pestanas, activa: ruta }))
 }
-const ESTADO: Record<Estado, string> = { funciona: 'Funciona', prueba: 'De prueba', falta: 'Falta conectar' }
+const ESTADO: Record<Estado, string> = {
+  get funciona() { return tr('pantalla-mapas.estado.funciona') },
+  get prueba() { return tr('pantalla-mapas.estado.prueba') },
+  get falta() { return tr('pantalla-mapas.estado.falta') },
+}
 const PASO: Partial<Record<TipoIcono, string>> = {
-  pagina: 'La persona aprieta un botón en la página.',
-  entrada: 'La página le manda el pedido a la entrada del servidor.',
-  camino: 'La entrada lo pasa al camino que corresponde.',
-  pagos: 'Si hay que cobrar, se le pide al servicio de pagos.',
-  base: 'Lo que pasó queda guardado en la base de datos.',
+  get pagina() { return tr('pantalla-mapas.paso.pagina') },
+  get entrada() { return tr('pantalla-mapas.paso.entrada') },
+  get camino() { return tr('pantalla-mapas.paso.camino') },
+  get pagos() { return tr('pantalla-mapas.paso.pagos') },
+  get base() { return tr('pantalla-mapas.paso.base') },
 }
 function useAngosto(ref: React.RefObject<HTMLElement | null>) {
   const [angosto, setAngosto] = useState(false)
@@ -211,12 +216,14 @@ function useAngosto(ref: React.RefObject<HTMLElement | null>) {
 
 // ---------------------------------------------------------------- la página
 export function MapaInfraPage() {
+  const tr = useT()
   const { app, apps, error } = useMiApp()
   if (!apps) return <Espera />
-  if (!app) return error ? <div className="p-8"><Dicho>{error}</Dicho></div> : <SinApp para="Cuando tengas una, aquí verás cómo funciona por dentro." />
+  if (!app) return error ? <div className="p-8"><Dicho>{error}</Dicho></div> : <SinApp para={tr('pantalla-mapas.infra.sin_app')} />
   return <MapaDe key={app.id} a={app} />
 }
 function MapaDe({ a }: { a: Resumen }) {
+  const tr = useT()
   const d0 = useDatos<Mapa>(`/apps/${a.id}/mapa-infra`)
   // se vuelve a leer solo cuando la app cambia: cada cambio queda como una versión en el historial (la vigía)
   const recargar = d0.otraVez
@@ -242,21 +249,22 @@ function MapaDe({ a }: { a: Resumen }) {
           <Tablero a={a} m={d0.datos} otraVez={d0.otraVez} />
         )
       ) : d0.error ? (
-        <div className="p-8"><Dicho der={<Button size="md" onClick={d0.otraVez}>Intentar de nuevo</Button>}>{d0.error}</Dicho></div>
+        <div className="p-8"><Dicho der={<Button size="md" onClick={d0.otraVez}>{tr('pantalla-mapas.comun.intentar_de_nuevo')}</Button>}>{d0.error}</Dicho></div>
       ) : (
-        <p role="status" className="p-8 text-base text-[#9aa3ad]">Estoy leyendo tu app para dibujar su mapa…</p>
+        <p role="status" className="p-8 text-base text-[#9aa3ad]">{tr('pantalla-mapas.infra.leyendo')}</p>
       )}
     </div>
   )
 }
 
 function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }) {
+  const tr = useT()
   const [vista, setVista] = useState<Vista>('funciona')
   // desde «Notas»: queda elegida la pieza de la nota
   const [elegida, setElegida] = useState<string | null>(() => { const x = tomarIr(IR.infra); return x && m.piezas.some((p) => p.id === x) ? x : null })
   const notas = useNotasDe(a.id)
   const planos = useMemo(() => ({ funciona: planoFunciona(m), vive: planoVive(m) }), [m])
-  const [t, setT] = useState(0) // 0 = «Cómo funciona», 1 = «Dónde vive»
+  const [t, setT] = useState(0) // 0 = «Diseño del sistema», 1 = «Infraestructura»
   const animando = t > 0 && t < 1
   const ver = useRef<HTMLDivElement>(null)
   const angosto = useAngosto(ver)
@@ -380,18 +388,18 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
     <>
       <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-[#2a2f36] px-5 py-3">
         <div className="min-w-0 flex-[1_1_220px]">
-          <h1 className="text-[22px] leading-tight font-semibold">Mapa de {a.nombre}</h1>
-          <p className="text-sm text-[#9aa3ad]">{vista === 'funciona' ? 'Las partes de tu app y cómo se hablan.' : 'Dónde corre cada parte, y cuánto cuesta si se sabe.'}</p>
+          <h1 className="text-[22px] leading-tight font-semibold">{tr('pantalla-mapas.infra.titulo', { nombre: a.nombre })}</h1>
+          <p className="text-sm text-[#9aa3ad]">{vista === 'funciona' ? tr('pantalla-mapas.infra.como_conectan') : tr('pantalla-mapas.infra.donde_corre')}</p>
         </div>
-        <div role="group" aria-label="Qué ver" className="flex rounded-xl border border-[#2a2f36] bg-[#15171b] p-1">
+        <div role="group" aria-label={tr('pantalla-mapas.infra.que_ver')} className="flex rounded-xl border border-[#2a2f36] bg-[#15171b] p-1">
           {(['funciona', 'vive'] as const).map((v) => (
             <button key={v} type="button" aria-pressed={vista === v} onClick={() => cambiar(v)} className={cn('pz-vista h-9 cursor-pointer rounded-lg px-4 text-[15px] font-semibold', vista === v ? 'bg-[#e9edf1] text-[#0f1114]' : 'text-[#c9d1d9] hover:bg-[#262a30]')}>
-              {v === 'funciona' ? 'Cómo funciona' : 'Dónde vive'}
+              {v === 'funciona' ? tr('pantalla-mapas.infra.diseno_sistema') : tr('pantalla-mapas.infra.infraestructura')}
             </button>
           ))}
         </div>
         <button type="button" onClick={viajar} disabled={!ruta.length} className="pz-boton h-10 cursor-pointer rounded-xl border border-[#ff8a3d] bg-[#ff8a3d]/12 px-4 text-[15px] font-semibold text-[#ffb27a] hover:bg-[#ff8a3d]/22 disabled:opacity-40">
-          Ver cómo viaja un pedido
+          {tr('pantalla-mapas.infra.ver_viaje')}
         </button>
         <ElegirApp />
       </header>
@@ -402,7 +410,7 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
           ) : (
             <>
               <div className="pz-tablero absolute top-0 left-0 origin-top-left" style={{ width: planos.funciona.w + (planos.vive.w - planos.funciona.w) * t, height: planos.funciona.h + (planos.vive.h - planos.funciona.h) * t, transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.k})` }}>
-                {/* recuadros: el del servidor en «Cómo funciona», uno por lugar en «Dónde vive» */}
+                {/* recuadros: el del servidor en «Diseño del sistema», uno por lugar en «Infraestructura» */}
                 {planos.funciona.cajas.map((c) => <Recuadro key={c.id} c={c} opacidad={1 - t} />)}
                 {planos.vive.cajas.map((c) => <Recuadro key={c.id} c={c} opacidad={t} />)}
                 <svg className="pointer-events-none absolute inset-0 overflow-visible" width={ancho} height={alto} aria-hidden>
@@ -417,7 +425,7 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
                       const f = l.falta ? '#pz-flecha-falta' : '#pz-flecha'
                       return <path key={i} d={d(ps)} fill="none" stroke={l.falta ? '#ff9a7a' : '#e9edf1'} strokeWidth={2} strokeDasharray={l.falta ? '6 6' : undefined} strokeLinejoin="round" opacity={0.9} markerEnd={`url(${f})`} markerStart={l.soloIda ? undefined : `url(${f})`} />
                     })}
-                  {/* en «Dónde vive» se unen los lugares, no cada pieza: así se lee qué lugar le habla a cuál */}
+                  {/* en «Infraestructura» se unen los lugares, no cada pieza: así se lee qué lugar le habla a cuál */}
                   {!animando && vista === 'vive' &&
                     unionesDeLugares(m, planos.vive).map((u) => <path key={u.k} d={d(u.ps)} fill="none" stroke={u.falta ? '#ff9a7a' : '#e9edf1'} strokeWidth={2.5} strokeDasharray={u.falta ? '6 6' : undefined} markerEnd="url(#pz-flecha)" markerStart="url(#pz-flecha)" />)}
                   {viaje?.punto && (
@@ -432,7 +440,7 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
                   return (
                     <div key={p.id} className="absolute flex w-[140px] flex-col items-center text-center" style={{ left: q.x - 70, top: q.y - MEDIO }}>
                       <Puntito n={pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id)} className="absolute -top-2 right-8 z-[1]" />
-                      <button type="button" className="pz-pieza rounded-[14px]" aria-pressed={elegida === p.id} aria-label={`${p.nombre}: ${p.nota}. ${ESTADO[p.estado]}${p.aws ? `. Servicio de AWS: ${p.aws.servicio}` : ''}`} onClick={() => setElegida(p.id === elegida ? null : p.id)}>
+                      <button type="button" className="pz-pieza rounded-[14px]" aria-pressed={elegida === p.id} aria-label={`${p.nombre}: ${p.nota}. ${ESTADO[p.estado]}${p.aws ? `. ${tr('pantalla-mapas.pieza.servicio_aws', { servicio: p.aws.servicio })}` : ''}`} onClick={() => setElegida(p.id === elegida ? null : p.id)}>
                         <CaraPieza cara={cara(p)} />
                       </button>
                       <span className="mt-2.5 text-[13px] leading-4 font-bold">{p.nombre}</span>
@@ -446,12 +454,12 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
               {viaje && (
                 <div role="status" className="absolute bottom-20 left-1/2 max-w-[90%] -translate-x-1/2 rounded-xl border border-[#2a2f36] bg-[#15171b]/95 px-4 py-2.5 text-[15px]">
                   {viaje.punto ? (
-                    <><b className="text-[#ffb27a]">Paso {viaje.paso}.</b> {(pasoActual && PASO[pasoActual.tipo]) ?? `Llega a ${pasoActual?.nombre ?? ''}.`}</>
+                    <><b className="text-[#ffb27a]">{tr('pantalla-mapas.viaje.paso', { n: viaje.paso })}</b> {(pasoActual && PASO[pasoActual.tipo]) ?? tr('pantalla-mapas.viaje.llega', { nombre: pasoActual?.nombre ?? '' })}</>
                   ) : (
                     <span>
-                      <b>Así viaja un pedido:</b>{' '}
+                      <b>{tr('pantalla-mapas.viaje.encabezado')}</b>{' '}
                       {ruta.map((r, i) => m.piezas.find((p) => p.id === r.a)?.nombre).filter(Boolean).join(' → ')}.{' '}
-                      <button type="button" className="ml-1 cursor-pointer underline" onClick={() => setViaje(null)}>Cerrar</button>
+                      <button type="button" className="ml-1 cursor-pointer underline" onClick={() => setViaje(null)}>{tr('pantalla-mapas.viaje.cerrar')}</button>
                     </span>
                   )}
                 </div>
@@ -461,10 +469,10 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
           <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-3">
             {!angosto && <Leyenda />}
             {!angosto && (
-              <div className="pointer-events-auto flex gap-1.5" role="group" aria-label="Acercar y alejar">
-                <button type="button" aria-label="Acercar" onClick={() => zoom(1.2)} className="pz-boton grid size-10 cursor-pointer place-items-center rounded-lg border border-[#2a2f36] bg-[#15171b] text-lg font-bold hover:bg-[#262a30]">+</button>
-                <button type="button" aria-label="Alejar" onClick={() => zoom(1 / 1.2)} className="pz-boton grid size-10 cursor-pointer place-items-center rounded-lg border border-[#2a2f36] bg-[#15171b] text-lg font-bold hover:bg-[#262a30]">−</button>
-                <button type="button" onClick={ajustar} className="pz-boton h-10 cursor-pointer rounded-lg border border-[#2a2f36] bg-[#15171b] px-3 text-sm font-semibold hover:bg-[#262a30]">Ver todo</button>
+              <div className="pointer-events-auto flex gap-1.5" role="group" aria-label={tr('pantalla-mapas.zoom.grupo')}>
+                <button type="button" aria-label={tr('pantalla-mapas.zoom.acercar')} onClick={() => zoom(1.2)} className="pz-boton grid size-10 cursor-pointer place-items-center rounded-lg border border-[#2a2f36] bg-[#15171b] text-lg font-bold hover:bg-[#262a30]">+</button>
+                <button type="button" aria-label={tr('pantalla-mapas.zoom.alejar')} onClick={() => zoom(1 / 1.2)} className="pz-boton grid size-10 cursor-pointer place-items-center rounded-lg border border-[#2a2f36] bg-[#15171b] text-lg font-bold hover:bg-[#262a30]">−</button>
+                <button type="button" onClick={ajustar} className="pz-boton h-10 cursor-pointer rounded-lg border border-[#2a2f36] bg-[#15171b] px-3 text-sm font-semibold hover:bg-[#262a30]">{tr('pantalla-mapas.zoom.ver_todo')}</button>
               </div>
             )}
           </div>
@@ -473,9 +481,9 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
       </div>
       {!!m.noSupe.length && (
         <details className="border-t border-[#2a2f36] px-5 py-2 text-sm text-[#c9d1d9]">
-          <summary className="cursor-pointer py-1 font-semibold">No supe leer {m.noSupe.length === 1 ? '1 cosa' : `${m.noSupe.length} cosas`}</summary>
+          <summary className="cursor-pointer py-1 font-semibold">{tr('pantalla-mapas.nosupe.titulo', { n: m.noSupe.length })}</summary>
           <ul className="list-disc space-y-1 pb-2 pl-5 text-[#9aa3ad]">{m.noSupe.map((x) => <li key={x}>{x}</li>)}</ul>
-          <button type="button" onClick={otraVez} className="mb-2 cursor-pointer underline">Volver a leer</button>
+          <button type="button" onClick={otraVez} className="mb-2 cursor-pointer underline">{tr('pantalla-mapas.nosupe.volver')}</button>
         </details>
       )}
     </>
@@ -494,16 +502,18 @@ function Recuadro({ c, opacidad }: { c: Caja; opacidad: number }) {
 }
 
 function Leyenda() {
+  const tr = useT()
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-1 rounded-lg bg-[#0f1114]/85 px-3 py-2 text-[13px] text-[#c9d1d9]">
-      <span>Con marco blanco: <b>funciona</b></span>
-      <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-full bg-[#f5b544]" /> De prueba: todavía no cobra ni envía de verdad</span>
-      <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm border-2 border-dashed border-[#ff9a7a]" /> Falta conectar</span>
+      <span>{tr('pantalla-mapas.leyenda.marco')} <b>{tr('pantalla-mapas.leyenda.funciona')}</b></span>
+      <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-full bg-[#f5b544]" /> {tr('pantalla-mapas.leyenda.de_prueba')}</span>
+      <span className="flex items-center gap-1.5"><span className="inline-block size-2.5 rounded-sm border-2 border-dashed border-[#ff9a7a]" /> {tr('pantalla-mapas.estado.falta')}</span>
     </div>
   )
 }
 
 function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa; p: Pieza; lugar?: Lugar; cara: Parameters<typeof CaraPieza>[0]['cara']; cerrar: () => void; angosto: boolean }) {
+  const tr = useT()
   const ir = useNavigate()
   const notas = useNotasDe(a.id)
   const ref = useRef<HTMLElement>(null)
@@ -514,30 +524,30 @@ function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa;
   }
   const conectarA = p.conectar === 'correos' || p.conectar === 'pagos' ? (m.abierta ? '/conectar' : '/mi/terminar') : '/conectar'
   return (
-    <aside ref={ref} tabIndex={-1} aria-label={`Sobre ${p.nombre}`} className={cn('flex flex-col gap-4 overflow-y-auto border-[#2a2f36] bg-[#15171b] p-5 outline-none', angosto ? 'absolute inset-0 z-10' : 'w-[360px] shrink-0 border-l')}>
+    <aside ref={ref} tabIndex={-1} aria-label={tr('pantalla-mapas.panel.sobre', { nombre: p.nombre })} className={cn('flex flex-col gap-4 overflow-y-auto border-[#2a2f36] bg-[#15171b] p-5 outline-none', angosto ? 'absolute inset-0 z-10' : 'w-[360px] shrink-0 border-l')}>
       <div className="flex items-start gap-3">
         <span className="pz-pieza"><CaraPieza cara={cara} size={52} /></span>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg leading-tight font-semibold">{p.nombre}</h2>
           <p className="text-sm text-[#9aa3ad]">{p.aws ? `${p.aws.servicio} (AWS)` : p.marca ?? p.nota}</p>
         </div>
-        <button type="button" onClick={cerrar} aria-label="Cerrar este panel" className="pz-boton grid size-9 cursor-pointer place-items-center rounded-lg text-xl hover:bg-[#262a30]">×</button>
+        <button type="button" onClick={cerrar} aria-label={tr('pantalla-mapas.panel.cerrar')} className="pz-boton grid size-9 cursor-pointer place-items-center rounded-lg text-xl hover:bg-[#262a30]">×</button>
       </div>
       <p className={cn('w-fit rounded-full px-3 py-1 text-sm font-semibold', p.estado === 'funciona' ? 'bg-[#22a06b]/20 text-[#7ee2b0]' : p.estado === 'prueba' ? 'bg-[#f5b544]/18 text-[#f5c86e]' : 'bg-[#ff9a7a]/18 text-[#ffb39e]')}>{ESTADO[p.estado]}</p>
       <p className="text-[15px] leading-relaxed text-[#e9edf1]">{p.que}</p>
       <div className="flex flex-wrap items-center gap-3">
         <Anotar app={a.id} ligada={{ tipo: 'infra', id: p.id, nombre: p.nombre }} className="pz-boton inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#2a2f36] bg-[#1b1e23] px-4 text-[15px] font-semibold hover:bg-[#262a30]" />
-        {pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id) > 0 && <Link to="/notas" className="pz-boton text-sm text-[#9cc8ff] hover:underline">{pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id)} {pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id) === 1 ? 'nota pendiente' : 'notas pendientes'}</Link>}
+        {pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id) > 0 && <Link to="/notas" className="pz-boton text-sm text-[#9cc8ff] hover:underline">{tr('pantalla-mapas.panel.notas_pendientes', { n: pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id) })}</Link>}
       </div>
       {p.falta && (
         <div className="rounded-xl border border-[#f5b544]/50 bg-[#f5b544]/8 p-3.5 text-[15px]">
           <p>{p.falta}</p>
-          {p.conectar && <Link to={conectarA} className="pz-boton mt-3 inline-flex h-10 items-center rounded-lg bg-[#f5b544] px-4 font-semibold text-[#17191d] hover:bg-[#ffc861]">Conectarlo</Link>}
+          {p.conectar && <Link to={conectarA} className="pz-boton mt-3 inline-flex h-10 items-center rounded-lg bg-[#f5b544] px-4 font-semibold text-[#17191d] hover:bg-[#ffc861]">{tr('pantalla-mapas.panel.conectar')}</Link>}
         </div>
       )}
-      {lugar && <Seccion titulo="Dónde vive"><p className="text-[15px]">{lugar.nombre}{lugar.costo ? ` · ${lugar.costo}` : ''}</p><p className="text-sm text-[#9aa3ad]">{lugar.detalle}</p></Seccion>}
+      {lugar && <Seccion titulo={tr('pantalla-mapas.panel.donde_vive')}><p className="text-[15px]">{lugar.nombre}{lugar.costo ? ` · ${lugar.costo}` : ''}</p><p className="text-sm text-[#9aa3ad]">{lugar.detalle}</p></Seccion>}
       {!!p.caminos?.length && (
-        <Seccion titulo={`Sus caminos (${p.caminos.length})`}>
+        <Seccion titulo={tr('pantalla-mapas.panel.sus_caminos', { n: p.caminos.length })}>
           <ul className="space-y-1 font-mono text-[13px]">
             {p.caminos.slice(0, 30).map((c, i) => (
               <li key={i} className="flex gap-2"><span className="w-14 shrink-0 font-bold text-[#f0a070]">{c.metodo}</span><span className="break-all">{c.ruta}</span></li>
@@ -546,22 +556,22 @@ function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa;
         </Seccion>
       )}
       {!!p.tablas?.length && (
-        <Seccion titulo={`Qué datos guarda (${p.tablas.length} tablas)`}>
+        <Seccion titulo={tr('pantalla-mapas.panel.que_datos', { n: p.tablas.length })}>
           <p className="text-[15px]">{p.tablas.join(', ')}</p>
         </Seccion>
       )}
       {!!p.archivos.length && (
-        <Seccion titulo="Sus archivos">
+        <Seccion titulo={tr('pantalla-mapas.panel.sus_archivos')}>
           <ul className="space-y-1">
             {p.archivos.map((f) => (
               <li key={f}>
-                <button type="button" onClick={() => abrir(f)} className="pz-boton w-full cursor-pointer truncate rounded-md px-2 py-1 text-left font-mono text-[13px] text-[#9cc8ff] hover:bg-[#262a30]" title={`Abrir ${f} en Archivos`}>{f}</button>
+                <button type="button" onClick={() => abrir(f)} className="pz-boton w-full cursor-pointer truncate rounded-md px-2 py-1 text-left font-mono text-[13px] text-[#9cc8ff] hover:bg-[#262a30]" title={tr('pantalla-mapas.panel.abrir_archivo', { archivo: f })}>{f}</button>
               </li>
             ))}
           </ul>
         </Seccion>
       )}
-      {p.aws && <p className="text-xs text-[#7d858f]">Ícono oficial de AWS, usado solo para nombrar ese servicio. AWS y sus íconos son marcas de Amazon.</p>}
+      {p.aws && <p className="text-xs text-[#7d858f]">{tr('pantalla-mapas.panel.nota_aws')}</p>}
     </aside>
   )
 }

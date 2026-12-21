@@ -12,6 +12,7 @@ platforms:
   - server
 categories:
   - por-revisar
+  - terminal
 stack:
   - docker
   - kubernetes

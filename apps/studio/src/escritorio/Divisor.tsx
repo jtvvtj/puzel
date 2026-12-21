@@ -1,6 +1,7 @@
 /** La barra fina entre dos paneles: se arrastra con el mouse, con las flechas del teclado, y doble clic la deja como estaba. */
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 
 /** Un ancho recordado por pantalla (`clave`), siempre entre `min` y `max`. */
 export function useAncho(clave: string, inicial: number, min: number, max: number) {
@@ -18,6 +19,7 @@ export function useAncho(clave: string, inicial: number, min: number, max: numbe
  * (las carpetas); «derecha»: arrastrar a la izquierda lo agranda (la app y el chat).
  */
 export function Divisor({ ancho, ponerAncho, min, max, inicial, etiqueta, lado, className }: { ancho: number; ponerAncho: (n: number) => void; min: number; max: number; inicial: number; etiqueta: string; lado: 'izquierda' | 'derecha'; className?: string }) {
+  const t = useT()
   const [moviendo, setMoviendo] = useState(false)
   const poner = useRef(ponerAncho)
   poner.current = ponerAncho
@@ -49,7 +51,7 @@ export function Divisor({ ancho, ponerAncho, min, max, inicial, etiqueta, lado, 
         aria-valuenow={ancho}
         aria-valuemin={min}
         aria-valuemax={max}
-        title={`${etiqueta}. Doble clic para dejarlo como estaba.`}
+        title={`${etiqueta}. ${t('pantalla-archivos.divisor.doble_clic')}`}
         tabIndex={0}
         onKeyDown={(e) => {
           const paso = e.shiftKey ? 96 : 24

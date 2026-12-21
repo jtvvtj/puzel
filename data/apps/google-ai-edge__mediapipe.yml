@@ -1,0 +1,84 @@
+id: google-ai-edge__mediapipe
+name: mediapipe
+owner: google-ai-edge
+repo: google-ai-edge/mediapipe
+url: https://github.com/google-ai-edge/mediapipe
+homepage: https://ai.google.dev/edge/mediapipe
+description: Cross-platform, customizable ML solutions for live and streaming media.
+kind: app
+platforms:
+  - android
+categories:
+  - programas-base
+  - media
+  - ai
+stack:
+  - kotlin-android
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 38267
+  forks: 6293
+  openIssues: 139
+  pushedAt: 2026-12-21T15:52:36Z
+  createdAt: 2019-06-13T19:16:41Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Starlark
+    - Java
+    - TypeScript
+    - Swift
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-12-18T18:08:14Z
+  defaultBranch: master
+  headSha: 54cedb27f0e5003c28842e24f8f50780785315fd
+  isTemplate: false
+  topics:
+    - mediapipe
+    - c-plus-plus
+    - computer-vision
+    - deep-learning
+    - android
+    - video-processing
+    - audio-processing
+    - mobile-development
+    - machine-learning
+    - inference
+    - graph-framework
+    - graph-based
+    - calculator
+    - framework
+    - pipeline-framework
+    - stream-processing
+    - perception
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 24
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

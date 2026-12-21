@@ -13,6 +13,7 @@ import { indexById as itemsById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import { CopyButton } from '@/components/CodeView'
 import { installCommand, libTitle, PMS, readPref, shadcnCommand, writePref, type PackageManager } from '@/components/book/catalog'
+import { useT } from '@/lib/idioma'
 
 const CN_SNIPPET = `import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
@@ -22,6 +23,7 @@ export function cn(...inputs: ClassValue[]) {
 }`
 
 export function InstallSteps({ item }: { item: ManifestEntry }) {
+  const t = useT()
   const [pm, setPmState] = useState<PackageManager>(() => {
     const v = readPref<PackageManager>('tgh-pm', 'pnpm')
     return PMS.includes(v) ? v : 'pnpm'
@@ -40,9 +42,9 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
     <section aria-labelledby="install-title" className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs">
       <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
         <h2 id="install-title" className="flex items-center gap-2 text-sm font-semibold">
-          <Terminal className="size-4 text-muted-foreground" /> Instalación
+          <Terminal className="size-4 text-muted-foreground" /> {t('piezas.instalar.titulo')}
         </h2>
-        <div role="radiogroup" aria-label="Gestor de paquetes" className="ml-auto flex rounded-lg border bg-muted/50 p-0.5">
+        <div role="radiogroup" aria-label={t('piezas.instalar.gestor_paquetes')} className="ml-auto flex rounded-lg border bg-muted/50 p-0.5">
           {PMS.map((p) => (
             <button
               key={p}
@@ -63,24 +65,24 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
 
       <ol className="flex flex-col gap-5 p-4">
         {cli && (
-          <Step n={++step} icon={<Wand2 />} title="Con la CLI de shadcn (recomendado)">
-            <p>Copia la pieza y sus dependencias en tu proyecto en un solo paso.</p>
+          <Step n={++step} icon={<Wand2 />} title={t('piezas.instalar.cli_shadcn')}>
+            <p>{t('piezas.instalar.cli_texto')}</p>
             <Command text={cli} />
-            <p className="text-xs">O hazlo a mano con los pasos siguientes.</p>
+            <p className="text-xs">{t('piezas.instalar.cli_manual')}</p>
           </Step>
         )}
 
-        <Step n={++step} icon={<Package />} title="Instala las dependencias">
+        <Step n={++step} icon={<Package />} title={t('piezas.instalar.instalar_dependencias')}>
           {depCmd ? (
             <Command text={depCmd} />
           ) : (
-            <p>No necesita paquetes además de React{item.runtime === 'react-native' ? ' Native' : ''} y Tailwind CSS v4.</p>
+            <p>{t('piezas.instalar.sin_deps_antes')}{item.runtime === 'react-native' ? ' Native' : ''}{t('piezas.instalar.sin_deps_fin')}</p>
           )}
-          {item.runtime === 'react-native' && <p className="text-xs">Componente React Native: en web se ve con react-native-web.</p>}
+          {item.runtime === 'react-native' && <p className="text-xs">{t('piezas.instalar.react_native_nota')}</p>}
         </Step>
 
         {regDeps.length > 0 && (
-          <Step n={++step} icon={<Puzzle />} title="Agrega las piezas de las que depende">
+          <Step n={++step} icon={<Puzzle />} title={t('piezas.instalar.agregar_dependencias')}>
             <ul className="flex flex-wrap gap-1.5">
               {regDeps.map((d) =>
                 typeof d === 'string' ? (
@@ -103,34 +105,33 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
           </Step>
         )}
 
-        <Step n={++step} icon={<FileCode2 />} title="Copia el código">
+        <Step n={++step} icon={<FileCode2 />} title={t('piezas.instalar.copiar_codigo')}>
           <p>
-            Pega {copyFiles.length === 1 ? 'el archivo' : 'los archivos'}{' '}
+            {t('piezas.instalar.pega')} {copyFiles.length === 1 ? t('piezas.instalar.el_archivo') : t('piezas.instalar.los_archivos')}{' '}
             {copyFiles.map((f, k) => (
               <span key={f}>
-                {k > 0 && (k === copyFiles.length - 1 ? ' y ' : ', ')}
+                {k > 0 && (k === copyFiles.length - 1 ? t('piezas.instalar.y') : t('piezas.instalar.coma'))}
                 <code className="rounded bg-muted px-1 py-px font-mono text-xs text-foreground">{f}</code>
               </span>
             ))}{' '}
-            en <code className="rounded bg-muted px-1 py-px font-mono text-xs text-foreground">components/</code> (pestaña Código). Cambia los imports{' '}
-            <code className="rounded bg-muted px-1 py-px font-mono text-xs text-foreground">@reg/lib/utils</code> por tu ruta, p. ej.{' '}
+            {t('piezas.instalar.en')} <code className="rounded bg-muted px-1 py-px font-mono text-xs text-foreground">components/</code>{t('piezas.instalar.pestana_codigo_cambia_imports')}{' '}
+            <code className="rounded bg-muted px-1 py-px font-mono text-xs text-foreground">@reg/lib/utils</code>{t('piezas.instalar.por_tu_ruta')}
             <code className="rounded bg-muted px-1 py-px font-mono text-xs text-foreground">@/lib/utils</code>.
           </p>
           {item.tailwindCss && (
             <p className="text-xs">
-              <code className="font-mono">{item.tailwindCss}</code> trae <code className="font-mono">@theme</code>/<code className="font-mono">@keyframes</code>: impórtalo en tu CSS global
-              después de <code className="font-mono">@import 'tailwindcss'</code>.
+              <code className="font-mono">{item.tailwindCss}</code>{t('piezas.instalar.trae')}<code className="font-mono">@theme</code>/<code className="font-mono">@keyframes</code>{t('piezas.instalar.importa_css')}<code className="font-mono">@import 'tailwindcss'</code>{t('piezas.instalar.despues_de')}
             </p>
           )}
           {item.css && (
             <p className="text-xs">
-              <code className="font-mono">{item.css}</code> es CSS propio de la pieza: impórtalo junto a ella.
+              <code className="font-mono">{item.css}</code>{t('piezas.instalar.css_propio')}
             </p>
           )}
           {usesCn && (
             <details className="group rounded-lg border bg-background">
               <summary className="cursor-pointer list-none px-3 py-2 text-xs font-medium select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-                <span className="mr-1 inline-block transition-transform group-open:rotate-90">›</span> Utilidad <code className="font-mono">cn()</code> (lib/utils.ts)
+                <span className="mr-1 inline-block transition-transform group-open:rotate-90">›</span> {t('piezas.instalar.utilidad')} <code className="font-mono">cn()</code> (lib/utils.ts)
               </summary>
               <div className="relative border-t">
                 <pre className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">{CN_SNIPPET}</pre>

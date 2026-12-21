@@ -10,6 +10,7 @@ platforms:
   - cli
 categories:
   - programacion
+  - terminal
 stack:
   - typescript
 license: MIT

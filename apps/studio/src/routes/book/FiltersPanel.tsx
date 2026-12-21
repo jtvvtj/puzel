@@ -14,6 +14,7 @@ import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { LicenseBadge } from '@/components/LicenseBadge'
 import { toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { t, useT } from '@/lib/idioma'
 
 export type FacetKey = 'cat' | 'lib' | 'lic' | 'platform' | 'status'
 export type FacetOption = { value: string; label: string; count: number }
@@ -32,15 +33,16 @@ type Props = {
 }
 
 export function FiltersPanel({ view, onView, totalCount, favoritesCount, collections, facets, selected, onToggle, onClear, activeCount }: Props) {
+  const tr = useT()
   const [newName, setNewName] = useState<string | null>(null)
   return (
-    <nav aria-label="Filtros" className="flex flex-col gap-5 pb-6 text-sm">
-      <Section title="Mi biblioteca">
+    <nav aria-label={tr('piezas.comun.filtros')} className="flex flex-col gap-5 pb-6 text-sm">
+      <Section title={tr('piezas.filtros.mi_biblioteca')}>
         <ViewButton active={view.kind === 'all'} onClick={() => onView({ kind: 'all' })} icon={<LayoutGrid />} count={totalCount}>
-          Todas las piezas
+          {tr('piezas.filtros.todas_piezas')}
         </ViewButton>
         <ViewButton active={view.kind === 'favorites'} onClick={() => onView({ kind: 'favorites' })} icon={<Heart />} count={favoritesCount}>
-          Favoritos
+          {tr('piezas.comun.favoritos')}
         </ViewButton>
         {collections.map((c) => (
           <ViewButton
@@ -59,7 +61,7 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
             onClick={() => setNewName('')}
             className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
-            <Plus className="size-4" /> Nueva colección
+            <Plus className="size-4" /> {tr('piezas.filtros.nueva_coleccion')}
           </button>
         ) : (
           <form
@@ -71,20 +73,20 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
               const id = await createCollection(name)
               setNewName(null)
               if (id) {
-                toast(`Colección «${name}» creada`)
+                toast(tr('piezas.filtros.coleccion_creada', { nombre: name }))
                 onView({ kind: 'collection', id })
               }
             }}
           >
             <input
               autoFocus
-              aria-label="Nombre de la colección"
+              aria-label={tr('piezas.comun.nombre_coleccion')}
               value={newName}
               maxLength={60}
               onChange={(e) => setNewName(e.target.value)}
               onBlur={() => !newName.trim() && setNewName(null)}
               onKeyDown={(e) => e.key === 'Escape' && setNewName(null)}
-              placeholder="Ej. Proyecto X"
+              placeholder={tr('piezas.comun.ej_proyecto_x')}
               className="h-8 w-full rounded-lg border bg-background px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </form>
@@ -92,25 +94,25 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
       </Section>
 
       <div className="flex items-center justify-between border-t pt-4">
-        <span className="px-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Filtros</span>
+        <span className="px-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{tr('piezas.comun.filtros')}</span>
         {activeCount > 0 && (
           <button type="button" onClick={onClear} className="rounded px-2 text-xs font-medium text-enlace hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-            Limpiar ({activeCount})
+            {tr('piezas.filtros.limpiar', { n: activeCount })}
           </button>
         )}
       </div>
 
-      <Facet title="Categoría" options={facets.cat} selected={selected.cat} onToggle={(v) => onToggle('cat', v)} limit={10} icon={(v) => <CategoryIcon category={v} className="size-3.5" />} />
-      <Facet title="Librería" options={facets.lib} selected={selected.lib} onToggle={(v) => onToggle('lib', v)} limit={8} searchable />
+      <Facet title={tr('piezas.facetas.categoria')} options={facets.cat} selected={selected.cat} onToggle={(v) => onToggle('cat', v)} limit={10} icon={(v) => <CategoryIcon category={v} className="size-3.5" />} />
+      <Facet title={tr('piezas.facetas.libreria')} options={facets.lib} selected={selected.lib} onToggle={(v) => onToggle('lib', v)} limit={8} searchable />
       <Facet
-        title="Licencia"
+        title={tr('piezas.comun.licencia')}
         options={facets.lic}
         selected={selected.lic}
         onToggle={(v) => onToggle('lic', v)}
         render={(o) => <LicenseBadge kind={o.value as 'permissive'} />}
       />
-      <Facet title="Plataforma" options={facets.platform} selected={selected.platform} onToggle={(v) => onToggle('platform', v)} />
-      <Facet title="Estado" options={facets.status} selected={selected.status} onToggle={(v) => onToggle('status', v)} />
+      <Facet title={tr('piezas.facetas.plataforma')} options={facets.platform} selected={selected.platform} onToggle={(v) => onToggle('platform', v)} />
+      <Facet title={tr('piezas.facetas.estado')} options={facets.status} selected={selected.status} onToggle={(v) => onToggle('status', v)} />
     </nav>
   )
 }
@@ -161,6 +163,7 @@ function Facet({
   icon?: (v: string) => ReactNode
   render?: (o: FacetOption) => ReactNode
 }) {
+  const tr = useT()
   const [open, setOpen] = useState(true)
   const [all, setAll] = useState(false)
   const [filter, setFilter] = useState('')
@@ -192,11 +195,11 @@ function Facet({
           {searchable && options.length > limit! && (
             <label className="relative mx-1 mb-1 block">
               <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-              <span className="sr-only">Filtrar {title.toLowerCase()}</span>
+              <span className="sr-only">{tr('piezas.facetas.filtrar', { titulo: title.toLowerCase() })}</span>
               <input
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
-                placeholder={`Filtrar ${title.toLowerCase()}…`}
+                placeholder={tr('piezas.facetas.filtrar_placeholder', { titulo: title.toLowerCase() })}
                 className="h-7 w-full rounded-md border bg-background pr-2 pl-7 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
@@ -220,12 +223,12 @@ function Facet({
           })}
           {hidden > 0 && (
             <button type="button" onClick={() => setAll(true)} className="rounded-lg px-2 py-1 text-left text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-              Ver {hidden} más…
+              {tr('piezas.facetas.ver_mas', { n: hidden })}
             </button>
           )}
           {all && limit && options.length > limit && !filter && (
             <button type="button" onClick={() => setAll(false)} className="rounded-lg px-2 py-1 text-left text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-              Ver menos
+              {tr('piezas.facetas.ver_menos')}
             </button>
           )}
         </div>
@@ -235,7 +238,7 @@ function Facet({
 }
 
 /** Estados visibles en el libro (los `broken` se ocultan antes). */
-export const STATUS_LABELS: Record<string, string> = { ok: 'Verificado', untested: 'Sin probar' }
+export const STATUS_LABELS: Record<string, string> = { get ok() { return t('piezas.comun.verificado') }, get untested() { return t('piezas.comun.sin_probar') } }
 
 export const facetLabel = (key: FacetKey, value: string) =>
-  key === 'cat' ? catLabel(value) : key === 'lic' ? ({ permissive: 'Libre', attribution: 'Atribución', restricted: 'Uso privado' } as Record<string, string>)[value] ?? value : key === 'platform' ? (value === 'web' ? 'Web' : 'Mobile') : key === 'status' ? (STATUS_LABELS[value] ?? value) : libTitle(value)
+  key === 'cat' ? catLabel(value) : key === 'lic' ? ({ permissive: t('piezas.facetas.licencia_libre'), attribution: t('piezas.facetas.licencia_atribucion'), restricted: t('piezas.facetas.licencia_uso_privado') } as Record<string, string>)[value] ?? value : key === 'platform' ? (value === 'web' ? t('piezas.facetas.web') : t('piezas.facetas.mobile')) : key === 'status' ? (STATUS_LABELS[value] ?? value) : libTitle(value)

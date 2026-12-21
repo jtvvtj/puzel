@@ -10,6 +10,7 @@ platforms:
   - cli
 categories:
   - electronica
+  - terminal
 stack:
   - go
 license: GPL-3.0

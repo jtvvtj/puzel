@@ -1,0 +1,75 @@
+id: gvisor__gvisor
+name: gvisor
+owner: gvisor
+repo: gvisor/gvisor
+url: https://github.com/gvisor/gvisor
+homepage: https://gvisor.dev
+description: Application Kernel for Containers
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 20367
+  forks: 2161
+  openIssues: 587
+  pushedAt: 2026-12-21T15:06:09Z
+  createdAt: 2018-04-26T21:28:49Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - C++
+    - Starlark
+    - Assembly
+    - Shell
+    - Python
+  latestRelease:
+    tag: release-20261221.0
+    publishedAt: 2026-12-21T00:37:29Z
+  defaultBranch: master
+  headSha: e7fb25c694449b35a6efe523052ab7868bbaa865
+  isTemplate: false
+  topics:
+    - sandbox
+    - containers
+    - oci
+    - docker
+    - kubernetes
+    - linux
+    - kernel
+    - cncf
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 21.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

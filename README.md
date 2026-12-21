@@ -16,7 +16,7 @@ Sirve con la IA que ya tienes: [OpenCode](https://opencode.ai) (con modelos grat
 
 <table>
 <tr><td><b>Sin saber programar</b></td><td>Cuentas qué quieres, ves el avance, pruebas la app con pagos y correos de mentira, y la cambias conversando. Cada cambio se puede deshacer. Publicar siempre lo decides tú.</td></tr>
-<tr><td><b>Todo en una ventana</b></td><td>Tu app funcionando, su código y la terminal, que flota encima y puedes sacar a otra pantalla sin cortar lo que corre. <a href="docs/escritorio.md">El programa para Windows</a>.</td></tr>
+<tr><td><b>Todo en una ventana</b></td><td>Tu app funcionando, su código y la terminal, que flota encima y puedes sacar a otra pantalla sin cortar lo que corre. <a href="docs/escritorio.md">El programa para Windows, Linux y Mac</a>.</td></tr>
 <tr><td><b>Parte de una app que ya existe</b></td><td>La eliges mirando su foto. Puzel la conserva entera, le pone debajo cuentas y pagos ya probados, y revisa que no se pierda nada.</td></tr>
 <tr><td><b>273 reglas de calidad</b></td><td>No cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro. Salen de apps grandes de código abierto, y Puzel las prueba de verdad en la tuya.</td></tr>
 <tr><td><b>La IA ve solo tu app</b></td><td>Claude Code y OpenCode abren encerrados en la carpeta de tu app: no ven tus otros archivos. <a href="SECURITY.md">Cómo funciona y qué no cubre</a>.</td></tr>
@@ -60,9 +60,18 @@ Estas dos son de otras personas, con permiso libre. Puzel conservó sus páginas
 
 ## Instalar
 
-### Windows, con el programa
+### El programa, en Windows, Linux o Mac
 
-El programa con ventana propia ya funciona, pero todavía no hay un instalador para bajar: por ahora se arma desde el código. Cómo se hace: [docs/escritorio.md](docs/escritorio.md#armarlo).
+Baja el de tu sistema desde [Versiones](https://github.com/jtvvtj/puzel/releases) y revisa su huella con `SHA256SUMS.txt`:
+
+| Sistema | Archivo | Cómo se abre |
+|---|---|---|
+| Windows 10 u 11 | `Puzel-Instalador.exe` | Doble clic. Si no tienes WSL, la primera vez ofrece prepararlo |
+| Linux (Ubuntu 22.04 o más nuevo, Debian 12 o más nuevo) | `Puzel-x86_64.AppImage` o `Puzel-amd64.deb` | El AppImage no se instala: se abre. El `.deb`, con el instalador de programas |
+| Mac con Apple Silicon (M1 o más nuevo) | `Puzel-Mac-AppleSilicon.dmg` | Arrastra Puzel a Aplicaciones. La primera vez, ver abajo |
+| Mac con Intel | `Puzel-Mac-Intel.dmg` | Igual |
+
+Los pasos de cada sistema, y cómo armarlo tú desde el código: [docs/escritorio.md](docs/escritorio.md#instalarlo).
 
 ### Linux, macOS y Windows con WSL
 
@@ -72,7 +81,7 @@ curl -fsSL https://raw.githubusercontent.com/jtvvtj/puzel/main/install.sh | bash
 
 Instala todo en `~/.puzel` (si te falta Node 24, también lo deja ahí) y agrega el comando `puzel`. No usa `sudo`. Ocupa unos 3 GB. Si prefieres mirar antes de correrlo: [install.sh](install.sh). Otras formas: [docs/instalacion.md](docs/instalacion.md).
 
-«Crear» necesita Windows con WSL o Linux, porque ahí se puede aislar al asistente ([en Ubuntu nuevo hay que permitirlo](docs/instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl)). En macOS funciona lo demás.
+«Crear» necesita Windows con WSL o Linux, porque ahí se puede aislar al asistente ([en Ubuntu nuevo hay que permitirlo](docs/instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl)). En macOS, con este comando funciona lo demás; el programa de Mac sí puede crear, porque trae su propio Linux.
 
 Después:
 
@@ -120,7 +129,7 @@ Incluye 68 de los 70 requisitos básicos de [OWASP ASVS](https://owasp.org/www-p
 | Guía | De qué trata |
 |---|---|
 | [Instalación](docs/instalacion.md) | Formas de instalar, actualizar y desinstalar |
-| [El programa para Windows](docs/escritorio.md) | La ventana, la terminal y qué tan rápida es |
+| [El programa de escritorio](docs/escritorio.md) | Instalarlo en Windows, Linux o Mac, la ventana y la terminal |
 | [Crear una app](docs/crear.md) | De la idea a tenerla andando, sin programar |
 | [Puzel en la terminal](packages/puzel/README.md) | Herramientas, agentes y servidor MCP |
 | [Reglas de calidad](docs/reglas.md) | Las 273, por grupo, y cómo se comprueban |

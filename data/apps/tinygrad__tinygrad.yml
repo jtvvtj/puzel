@@ -1,0 +1,62 @@
+id: tinygrad__tinygrad
+name: tinygrad
+owner: tinygrad
+repo: tinygrad/tinygrad
+url: https://github.com/tinygrad/tinygrad
+homepage: null
+description: You like pytorch? You like micrograd? You love tinygrad! ❤️
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 34278
+  forks: 4466
+  openIssues: 0
+  pushedAt: 2026-12-21T16:37:24Z
+  createdAt: 2020-10-18T16:23:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - Cuda
+    - C++
+    - Assembly
+    - JavaScript
+  latestRelease:
+    tag: v0.14.0
+    publishedAt: 2026-08-24T22:52:44Z
+  defaultBranch: master
+  headSha: f64436c1ae771061a627044ef627453bfdc6f78d
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

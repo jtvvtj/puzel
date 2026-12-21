@@ -1,0 +1,57 @@
+id: karpathy__nanogpt
+name: nanoGPT
+owner: karpathy
+repo: karpathy/nanoGPT
+url: https://github.com/karpathy/nanoGPT
+homepage: null
+description: The simplest, fastest repository for training/finetuning medium-sized GPTs.
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 65781
+  forks: 11290
+  openIssues: 250
+  pushedAt: 2025-11-12T19:52:34Z
+  createdAt: 2022-12-28T00:51:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: 3adf61e154c3fe3fca428ad6bc3818b27a3b8291
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 25
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

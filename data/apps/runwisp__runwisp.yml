@@ -12,6 +12,7 @@ platforms:
 categories:
   - programacion
   - devtools
+  - terminal
 stack:
   - svelte
   - go

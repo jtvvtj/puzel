@@ -1,0 +1,69 @@
+id: spinalhdl__vexriscv
+name: VexRiscv
+owner: SpinalHDL
+repo: SpinalHDL/VexRiscv
+url: https://github.com/SpinalHDL/VexRiscv
+homepage: null
+description: A FPGA friendly 32 bit RISC-V CPU implementation
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - electronica
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 3321
+  forks: 529
+  openIssues: 154
+  pushedAt: 2026-10-13T06:45:57Z
+  createdAt: 2017-03-08T21:14:28Z
+  primaryLanguage: Assembly
+  languages:
+    - Assembly
+    - Scala
+    - C++
+    - C
+    - Tcl
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: baf7dc82f855eddaf5b0a20a6802c526f127e38a
+  isTemplate: false
+  topics:
+    - riscv
+    - soc
+    - cpu
+    - spinalhdl
+    - vhdl
+    - verilog
+    - fpga
+    - softcore
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 15.2
+  recency: 16
+  scorecard: 5.4
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

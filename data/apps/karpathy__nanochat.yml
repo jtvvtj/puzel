@@ -1,0 +1,57 @@
+id: karpathy__nanochat
+name: nanochat
+owner: karpathy
+repo: karpathy/nanochat
+url: https://github.com/karpathy/nanochat
+homepage: null
+description: The best ChatGPT that $100 can buy.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 61451
+  forks: 8636
+  openIssues: 30
+  pushedAt: 2026-09-07T20:06:43Z
+  createdAt: 2025-10-13T13:46:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 92d63d4e8bb4df75c3b71618f31ddde2378b2bcd
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 25
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

@@ -1,0 +1,62 @@
+id: quickwit-oss__tantivy
+name: tantivy
+owner: quickwit-oss
+repo: quickwit-oss/tantivy
+url: https://github.com/quickwit-oss/tantivy
+homepage: null
+description: Tantivy is a full-text search engine library inspired by Apache Lucene and written in Rust
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - rust
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 16614
+  forks: 1092
+  openIssues: 367
+  pushedAt: 2026-12-18T12:04:40Z
+  createdAt: 2016-01-11T08:32:16Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Makefile
+  latestRelease:
+    tag: 0.26.1
+    publishedAt: 2026-05-10T18:38:25Z
+  defaultBranch: main
+  headSha: 8909d7283288dceb397bbbd10aae746b77529c16
+  isTemplate: false
+  topics:
+    - search-engine
+    - rust
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.8
+  scorecardDate: 2026-12-20T00:08:04Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 13.2
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

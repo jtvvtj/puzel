@@ -17,6 +17,7 @@ import { CONFIG_FILE } from '../../catalog/src/infra-fetch'
 import { envFeatureVars, extractFeatures } from '../../catalog/src/infra-features'
 import { loadPrecios, priceOf, type Precios, type Price } from '../../catalog/src/infra-price'
 import { safeTarget } from './add'
+import { t as tr } from './idioma'
 import { clip } from './format'
 import { mergeJson } from './open'
 import { TGH_ROOT } from './paths'
@@ -133,7 +134,7 @@ export function projectInfra(dir: string): ProjectInfra {
       const used = ks.filter((k) => code.includes(k))
       if (ks.length && !used.length) sinUsar[f] = ks
       // la explicación nombra la variable que el código usa de verdad, no la primera del archivo
-      else if (used.length) all.evidence[f] = `${envFiles[0]}: ${used[0]} (usada en el código)`
+      else if (used.length) all.evidence[f] = `${envFiles[0]}: ${used[0]} ${tr('mapa.infra.usada_codigo')}`
     }
   }
   // Supabase trae Postgres y login: si Supabase no se usa, tampoco lo que vino con él
@@ -281,25 +282,25 @@ export function formatInfra(dir: string, data: InfraData, res: ReturnType<typeof
   const p = res.project
   const needs = p.features.filter((f) => f.startsWith('svc:') || f.startsWith('cf:'))
   const unused = Object.entries(p.sinUsar)
-  const lines = [`Infra para ${dir}`, ...(unused.length ? [`En .env.example pero sin usar en el código (no se cuentan): ${unused.map(([f, ks]) => `${label(f)} (${ks.slice(0, 2).join(', ')})`).join('; ')}`] : []), needs.length ? `Tu app usa: ${needs.map((f) => `${label(f)} (${p.evidence[f]})`).join('; ')}` : 'No encontré servicios (base de datos, colas, archivos…): se trata como app sin backend propio.']
-  if (!res.picks.length) lines.push('No hay arquetipos cargados: corre «pnpm --filter @tgh/catalog exec tsx src/infra-cluster.ts».')
+  const lines = [tr('mapa.infra.titulo', { dir }), ...(unused.length ? [tr('mapa.infra.sin_usar', { lista: unused.map(([f, ks]) => `${label(f)} (${ks.slice(0, 2).join(', ')})`).join('; ') })] : []), needs.length ? tr('mapa.infra.usa', { lista: needs.map((f) => `${label(f)} (${p.evidence[f]})`).join('; ') }) : tr('mapa.infra.sin_servicios')]
+  if (!res.picks.length) lines.push(tr('mapa.infra.sin_arquetipos', { comando: 'pnpm --filter @tgh/catalog exec tsx src/infra-cluster.ts' }))
   res.picks.forEach((pk, k) => {
     const a = pk.arquetipo
-    lines.push('', `${k + 1}. ${a.nombre} — como ${a.apps} apps del catálogo (p. ej. ${a.ejemplos.slice(0, 3).map((e) => e.repo).join(', ')})`)
-    if (pk.faltan.length) lines.push(`   Además necesitas: ${pk.faltan.map(label).join(', ')} (ya sumado al precio)`)
+    lines.push('', tr('mapa.infra.arquetipo', { k: k + 1, nombre: a.nombre, n: a.apps, ejemplos: a.ejemplos.slice(0, 3).map((e) => e.repo).join(', ') }))
+    if (pk.faltan.length) lines.push(`   ${tr('mapa.infra.ademas', { lista: pk.faltan.map(label).join(', ') })}`)
     const admin = pk.precio.administrada
-    lines.push(`   Administrada: ${money(admin.total)} al mes (${admin.lineas.map((l) => l.pieza).join(' + ')})${pk.precio.estimado ? ' · parte estimada' : ''}`)
-    lines.push(`   En un VPS:    ${money(pk.precio.vps.total)} al mes (${pk.precio.vps.lineas.map((l) => l.pieza).join(' + ')})`)
-    if (pk.mcp.length) lines.push(`   MCP: ${pk.mcp.map((id) => `${data.mcp[id]!.nombre} (${data.mcp[id]!.tipo === 'remote' ? 'remoto' : 'local'}${data.mcp[id]!.verificado ? '' : ', sin verificar'})`).join(', ')}`)
+    lines.push(`   ${tr('mapa.infra.administrada', { precio: money(admin.total), piezas: admin.lineas.map((l) => l.pieza).join(' + '), extra: pk.precio.estimado ? tr('mapa.infra.parte_estimada') : '' })}`)
+    lines.push(`   ${tr('mapa.infra.vps', { precio: money(pk.precio.vps.total), piezas: pk.precio.vps.lineas.map((l) => l.pieza).join(' + ') })}`)
+    if (pk.mcp.length) lines.push(`   ${tr('mapa.infra.mcp', { lista: pk.mcp.map((id) => `${data.mcp[id]!.nombre} (${data.mcp[id]!.tipo === 'remote' ? tr('mapa.infra.mcp_remoto') : tr('mapa.infra.mcp_local')}${data.mcp[id]!.verificado ? '' : tr('mapa.infra.mcp_sin_verificar')})`).join(', ') })}`)
     const sin = sinMcp(pk, data).filter((x) => otroProveedor(x, data, p) === null)
-    if (sin.length) lines.push(`   Sin MCP: ${sin.map((x) => data.consolas[x]!.proveedor).join(', ')} → puzel infra --guia${k ? ` --opcion ${k + 1}` : ''} (tarea para Skydive, Claude en Chrome u otro agente que maneje el computador)`)
-    for (const c of pk.consejos) lines.push(`   Ojo: ${c}`)
+    if (sin.length) lines.push(`   ${tr('mapa.infra.sin_mcp', { lista: sin.map((x) => data.consolas[x]!.proveedor).join(', '), opcion: k ? ` --opcion ${k + 1}` : '' })}`)
+    for (const c of pk.consejos) lines.push(`   ${tr('mapa.infra.ojo', { texto: c })}`)
   })
   for (const { receta: r, calza } of res.probadas) {
-    lines.push('', `Receta probada: ${r.nombre} — US$ ${r.precio.prototipo} / ${r.precio.medio} / ${r.precio.alto} al mes (calza: ${calza.join(', ')})`, `   ${r.sirve_para.trim()}`)
-    if (r.trampas?.length) lines.push(`   Ojo: ${r.trampas[0]}`)
+    lines.push('', tr('mapa.infra.receta', { nombre: r.nombre, prototipo: r.precio.prototipo, medio: r.precio.medio, alto: r.precio.alto, calza: calza.join(', ') }), `   ${r.sirve_para.trim()}`)
+    if (r.trampas?.length) lines.push(`   ${tr('mapa.infra.ojo', { texto: r.trampas[0] })}`)
   }
-  lines.push('', '(prototipo / ~25 mil / ~250 mil visitas al mes)', `Precios aproximados al ${data.revisado}; fuentes en data/infra/precios.yml. Conectar los MCP: puzel infra --mcp claude|opencode|codex [--write]`)
+  lines.push('', tr('mapa.infra.escalas'), tr('mapa.infra.precio_nota', { fecha: data.revisado }))
   return clip(lines.join('\n'))
 }
 
@@ -314,7 +315,7 @@ function otroProveedor(p: string, data: InfraData, project: ProjectInfra): strin
   const own = project.envVars[p] ?? []
   const c = data.consolas[p]
   if (!c || !own.length || own.some((v) => c.variables.includes(v))) return null
-  return `${label(p)}: tu app usa ${own.slice(0, 2).join(', ')} (otro proveedor o propio, no ${c.proveedor})`
+  return tr('mapa.infra.otro_proveedor', { pieza: label(p), vars: own.slice(0, 2).join(', '), proveedor: c.proveedor })
 }
 
 /**
@@ -410,7 +411,7 @@ export function infraLine(dir: string, data: InfraData = loadInfraData()): strin
   const best = recommend(dir, data, { limit: 1 }).picks[0]
   if (!best) return null
   const t = best.precio.administrada.total
-  return `Infra sugerida: ${HOST_LABEL[best.arquetipo.host] ?? best.arquetipo.host} (~US$${t[0]}–${t[1]}/mes) · detalle y MCP en «puzel infra»`
+  return tr('mapa.infra.sugerida', { host: HOST_LABEL[best.arquetipo.host] ?? best.arquetipo.host, min: t[0], max: t[1] })
 }
 
 export type Agent = 'claude' | 'opencode' | 'codex'
@@ -423,13 +424,13 @@ export function mcpSetup(ids: string[], data: InfraData, agent: Agent): { lines:
   for (const id of ids) {
     const m = data.mcp[id]
     if (!m) continue
-    const note = `${m.nombre} — ${m.auth}${m.verificado ? '' : ' · SIN VERIFICAR: confírmalo en ' + m.fuente}`
+    const note = tr('mapa.mcp.nota', { nombre: m.nombre, auth: m.auth, extra: m.verificado ? '' : tr('mapa.mcp.sin_verificar', { fuente: m.fuente }) })
     if (m.tipo === 'remote') {
       const hdr = Object.entries(m.header ?? {})
       claude[id] = { type: 'http', url: m.url, ...(hdr.length ? { headers: m.header } : {}) }
       opencode[id] = { type: 'remote', url: m.url, enabled: true, ...(hdr.length ? { headers: m.header } : {}) }
       if (agent === 'claude') lines.push(`# ${note}`, `claude mcp add --transport http ${id} ${m.url}${hdr.map(([k, v]) => ` --header "${k}: ${v.replace(/\$\{(\w+)\}/g, '$$$1')}"`).join('')}`)
-      if (agent === 'codex') lines.push(`# ${note}`, `# en ~/.codex/config.toml:`, `[mcp_servers.${id}]`, `url = "${m.url}"`, ...(hdr.length ? [`# encabezado ${hdr[0]![0]}: usa la variable de entorno, no la escribas aquí`] : []))
+      if (agent === 'codex') lines.push(`# ${note}`, tr('mapa.mcp.codex_config'), `[mcp_servers.${id}]`, `url = "${m.url}"`, ...(hdr.length ? [tr('mapa.mcp.encabezado', { nombre: hdr[0]![0] })] : []))
     } else {
       const [cmd, ...args] = m.comando!
       const env = Object.fromEntries((m.env ?? []).map((e) => [e, `\${${e}}`]))
@@ -440,7 +441,7 @@ export function mcpSetup(ids: string[], data: InfraData, agent: Agent): { lines:
     }
     if (agent === 'opencode') lines.push(`# ${note}`)
   }
-  if (agent === 'opencode' && ids.length) lines.push('# en opencode.json, dentro de "mcp":', JSON.stringify(opencode, null, 2))
+  if (agent === 'opencode' && ids.length) lines.push(tr('mapa.mcp.opencode_config'), JSON.stringify(opencode, null, 2))
   return { lines, claude, opencode }
 }
 

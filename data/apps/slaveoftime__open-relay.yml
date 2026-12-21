@@ -15,6 +15,7 @@ categories:
   - herramientas-ia
   - devtools
   - ai
+  - terminal
 stack:
   - rust
   - typescript

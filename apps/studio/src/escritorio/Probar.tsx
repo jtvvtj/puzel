@@ -1,7 +1,5 @@
 /** Probar en tu app: las letras y los íconos se ven al instante; un cambio se hace en una copia y se compara con la de ahora. */
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
-import { createRoot } from 'react-dom/client'
-import { flushSync } from 'react-dom'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import * as L from '@/components/icons'
 import { Dicho, entrada, Espera, Hoja, Pestanas, SinApp, useMiApp } from '@/components/piezas-ui'
@@ -9,10 +7,11 @@ import { PreviewFrame } from '@/components/PreviewFrame'
 import { ElegirModelo } from '@/components/ElegirModelo'
 import { btn, Button, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { andando, pedir, textoDe, useMia, type AppT, type Opciones, type Resumen } from '@/lib/taller'
 import { pe } from './conexion'
 import { pedirEnTerminal } from './pedir'
-import { ICONOS_BOTON, LETRAS } from './letras'
+import { ICONOS_BOTON, LETRAS, svgDe } from './letras'
 
 /** La app abierta, con sus datos de prueba. */
 function useAbierta(id: string) {
@@ -50,9 +49,10 @@ const Pie = ({ dice, children }: { dice: string; children: React.ReactNode }) =>
 
 // ---------------------------------------------------------------- letras e íconos
 export function LetrasEnMiApp() {
+  const tr = useT()
   const { app, apps } = useMiApp()
   if (!apps) return <Espera />
-  if (!app?.hecha) return <SinApp para="Con una app hecha, aquí la verás con cada letra y cada ícono antes de elegir." />
+  if (!app?.hecha) return <SinApp para={tr('pantalla-mapas.letras.sin_app')} />
   return <LetrasDe key={app.id} app={app} />
 }
 const tarjeta = (on: boolean) => cn('block w-full shrink-0 cursor-pointer rounded-[11px] border bg-card px-4 py-3 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', on ? 'border-ring ring-1 ring-ring' : 'hover:border-input')
@@ -62,16 +62,8 @@ const aBase64 = (b: ArrayBuffer) => {
   for (let i = 0; i < u.length; i += 32_768) s += String.fromCharCode(...u.subarray(i, i + 32_768))
   return btoa(s)
 }
-/** Un ícono como texto, para ponerlo en la página de la app. */
-function svgDe(I: ComponentType<{ className?: string }>): string {
-  const d = document.createElement('div')
-  const r = createRoot(d)
-  flushSync(() => r.render(<I />))
-  const s = d.innerHTML
-  r.unmount()
-  return s
-}
 function LetrasDe({ app }: { app: Resumen }) {
+  const tr = useT()
   const { url, error, abrir } = useAbierta(app.id)
   const [que, setQue] = useState<'letras' | 'iconos'>('letras')
   const [letra, setLetra] = useState<number | null>(null)
@@ -99,7 +91,7 @@ function LetrasDe({ app }: { app: Resumen }) {
     try {
       const [archivo, licencia] = await Promise.all([fetch(l.archivo).then((r) => r.arrayBuffer()), l.licencia()])
       await pedir(`/apps/${app.id}/letra`, { nombre: l.nombre, woff2: aBase64(archivo), licencia })
-      toast(`Tu app ya usa la letra ${l.nombre}. Si te arrepientes, está en «Versiones».`)
+      toast(tr('pantalla-mapas.letras.toast', { letra: l.nombre }))
       setLetra(null)
       void useMia.getState().cargar()
       abrir()
@@ -114,8 +106,8 @@ function LetrasDe({ app }: { app: Resumen }) {
   return (
     <div className="flex h-full min-h-0">
       <aside className="flex w-[260px] shrink-0 flex-col gap-3 overflow-y-auto border-r p-4">
-        <h1 className="sr-only">Íconos y letras</h1>
-        <Pestanas etiqueta="Qué mirar" valor={que} alCambiar={setQue} opciones={[['letras', <><L.Type /> Letras</>], ['iconos', <><L.Heart /> Íconos</>]]} />
+        <h1 className="sr-only">{tr('pantalla-mapas.letras.aria_titulo')}</h1>
+        <Pestanas etiqueta={tr('pantalla-mapas.comun.que_mirar')} valor={que} alCambiar={setQue} opciones={[['letras', <><L.Type /> {tr('pantalla-mapas.letras.letras')}</>], ['iconos', <><L.Heart /> {tr('pantalla-mapas.letras.iconos')}</>]]} />
         {que === 'letras' ? (
           LETRAS.map((x, n) => (
             <button key={x.nombre} type="button" aria-pressed={n === letra} onClick={() => setLetra(n === letra ? null : n)} className={tarjeta(n === letra)}>
@@ -125,23 +117,23 @@ function LetrasDe({ app }: { app: Resumen }) {
           ))
         ) : (
           <>
-            <input type="search" aria-label="Buscar un ícono" placeholder="Busca: casa, corazón…" value={q} onChange={(e) => setQ(e.target.value)} className={cn(entrada, '!py-2 !text-sm')} />
-            <h2 className="text-sm font-semibold">{boton ? `Para el botón «${boton}»` : 'Para tus botones'}</h2>
+            <input type="search" aria-label={tr('pantalla-mapas.letras.buscar_aria')} placeholder={tr('pantalla-mapas.letras.buscar_placeholder')} value={q} onChange={(e) => setQ(e.target.value)} className={cn(entrada, '!py-2 !text-sm')} />
+            <h2 className="text-sm font-semibold">{boton ? tr('pantalla-mapas.letras.para_boton', { boton }) : tr('pantalla-mapas.letras.para_botones')}</h2>
             {ver.map(([x, n]) => (
               <button key={x.nombre} type="button" aria-pressed={n === icono} onClick={() => setIcono(n === icono ? null : n)} className={cn(tarjeta(n === icono), 'flex items-center gap-3')}><x.I className="size-5 text-enlace" aria-hidden /><span className="font-medium">{x.nombre}</span></button>
             ))}
-            {!ver.length && <p className="text-sm text-muted-foreground">No tengo uno así. Pídelo en la terminal.</p>}
+            {!ver.length && <p className="text-sm text-muted-foreground">{tr('pantalla-mapas.letras.sin_icono')}</p>}
           </>
         )}
       </aside>
-      <section aria-label="Cómo queda" className="flex min-w-0 flex-1 flex-col">
+      <section aria-label={tr('pantalla-mapas.comun.como_queda')} className="flex min-w-0 flex-1 flex-col">
         <div className="tgh-dots min-h-0 flex-1 overflow-auto bg-fondo p-6">
           {mal && <div className="mb-4"><Dicho>{mal}</Dicho></div>}
-          {error ? <Dicho der={<Button onClick={abrir}>Intentar de nuevo</Button>}>{error}</Dicho> : !url ? <Espera>Encendiendo tu app…</Espera> : <div className="flex gap-6"><Pagina url={url} ancho={1180} alto={1000} elegida titulo={que === 'letras' && l ? `Tu app con la letra ${l.nombre}` : i ? `Tu app con ${i.nombre.toLowerCase()} en los botones` : 'Tu app, como está hoy'} alCargar={() => setVez((n) => n + 1)} /></div>}
+          {error ? <Dicho der={<Button onClick={abrir}>{tr('pantalla-mapas.comun.intentar_de_nuevo')}</Button>}>{error}</Dicho> : !url ? <Espera>{tr('pantalla-mapas.comun.encendiendo_app')}</Espera> : <div className="flex gap-6"><Pagina url={url} ancho={1180} alto={1000} elegida titulo={que === 'letras' && l ? tr('pantalla-mapas.letras.vista_letra', { letra: l.nombre }) : i ? tr('pantalla-mapas.letras.vista_icono', { icono: i.nombre.toLowerCase() }) : tr('pantalla-mapas.letras.vista_actual')} alCargar={() => setVez((n) => n + 1)} /></div>}
         </div>
-        <Pie dice={elegido ? 'Es una prueba. Nada cambia en tu app hasta que aceptes.' : 'Elige una y mírala puesta en tu app.'}>
-          <Button size="md" disabled={!elegido || poniendo} onClick={() => (setLetra(null), setIcono(null))}>Quitarla</Button>
-          <Button size="md" variant="primary" disabled={!elegido || poniendo} onClick={() => void usar()}><L.Check /> {poniendo ? 'Poniéndola…' : que === 'letras' ? 'Usar esta letra' : 'Pedir este ícono'}</Button>
+        <Pie dice={elegido ? tr('pantalla-mapas.comun.prueba_aviso') : tr('pantalla-mapas.letras.elige')}>
+          <Button size="md" disabled={!elegido || poniendo} onClick={() => (setLetra(null), setIcono(null))}>{tr('pantalla-mapas.letras.quitar')}</Button>
+          <Button size="md" variant="primary" disabled={!elegido || poniendo} onClick={() => void usar()}><L.Check /> {poniendo ? tr('pantalla-mapas.letras.poniendo') : que === 'letras' ? tr('pantalla-mapas.letras.usar') : tr('pantalla-mapas.letras.pedir_icono')}</Button>
         </Pie>
       </section>
     </div>
@@ -151,12 +143,14 @@ function LetrasDe({ app }: { app: Resumen }) {
 // ---------------------------------------------------------------- un cambio, en una copia
 const MEDIDA = { computador: [1180, 900], tablet: [820, 1000], celular: [390, 780] } as const
 export function ProbarPage() {
+  const tr = useT()
   const { app, apps } = useMiApp()
   if (!apps) return <Espera />
-  if (!app?.hecha) return <SinApp para="Con una app hecha, aquí puedes probar cambios sin tocarla." />
+  if (!app?.hecha) return <SinApp para={tr('pantalla-mapas.probar.sin_app')} />
   return <ProbarEn key={app.id} app={app} />
 }
 function ProbarEn({ app }: { app: Resumen }) {
+  const tr = useT()
   const { pieza, titulo, texto: pedido } = useSearch({ from: '/probar' })
   const ir = useNavigate()
   const [p, setP] = useState<AppT | null | undefined>(undefined)
@@ -192,32 +186,33 @@ function ProbarEn({ app }: { app: Resumen }) {
   if (p && !anda && p.fase !== 'fallo' && p.fase !== 'detenida')
     return (
       <Comparar app={app} p={p} error={error} ocupado={haciendo}
-        alUsar={() => void hacer('usarprueba').then((ok) => ok && (toast('Listo, ya está en tu app. La de antes quedó en «Versiones».'), void useMia.getState().cargar(), void ir({ to: '/' })))}
+        alUsar={() => void hacer('usarprueba').then((ok) => ok && (toast(tr('pantalla-mapas.probar.toast_listo')), void useMia.getState().cargar(), void ir({ to: '/' })))}
         alDejar={() => void hacer('dejarprueba')} />
     )
   return (
-    <Hoja titulo="Probar un cambio" bajada="Lo hago en una copia de tu app. La tuya no se toca hasta que veas cómo queda y digas que sí." ancho="max-w-[1000px]">
+    <Hoja titulo={tr('pantalla-mapas.probar.titulo')} bajada={tr('pantalla-mapas.probar.bajada')} ancho="max-w-[1000px]">
       {error && <Dicho>{error}</Dicho>}
       {p && anda ? (
-        <Dicho tono="azul" titulo={`${(p.ahora || 'Trabajando').replace(/[.…]+$/, '')}…`} der={<Button size="md" disabled={haciendo} onClick={() => void hacer('dejarprueba')}>Dejarlo</Button>}>Estoy haciendo el cambio en la copia. Puedes seguir en otra página. {p.avisoGasto}</Dicho>
+        <Dicho tono="azul" titulo={`${(p.ahora || tr('pantalla-mapas.comun.trabajando')).replace(/[.…]+$/, '')}…`} der={<Button size="md" disabled={haciendo} onClick={() => void hacer('dejarprueba')}>{tr('pantalla-mapas.probar.dejarlo')}</Button>}>{tr('pantalla-mapas.probar.haciendo')} {p.avisoGasto}</Dicho>
       ) : (
         <>
-          {p && <Dicho titulo="Esta vez no resultó" der={<Button size="md" disabled={haciendo} onClick={() => void hacer('dejarprueba')}>Borrar la prueba</Button>}>{p.error || 'La prueba quedó a medias.'} Tu app sigue igual.</Dicho>}
+          {p && <Dicho titulo={tr('pantalla-mapas.probar.no_resulto')} der={<Button size="md" disabled={haciendo} onClick={() => void hacer('dejarprueba')}>{tr('pantalla-mapas.probar.borrar')}</Button>}>{p.error || tr('pantalla-mapas.probar.a_medias')} {tr('pantalla-mapas.probar.app_igual')}</Dicho>}
           {pieza && <div className="overflow-hidden rounded-xl border bg-card"><PreviewFrame id={pieza} height={320} lazy={false} showLoader /></div>}
           <form className="space-y-4" onSubmit={(e) => (e.preventDefault(), texto.trim() && void hacer('probar', { texto, agente: con?.agente, modelo: con?.modelo }))}>
-            <div><label htmlFor="que-probar" className="mb-2 block font-semibold">Qué quieres probar</label><textarea id="que-probar" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} className={entrada} placeholder="Por ejemplo: pon la foto más grande en la portada" /></div>
+            <div><label htmlFor="que-probar" className="mb-2 block font-semibold">{tr('pantalla-mapas.probar.que_probar')}</label><textarea id="que-probar" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} className={entrada} placeholder={tr('pantalla-mapas.probar.placeholder')} /></div>
             <div className="flex flex-wrap items-end gap-3">
-              <div className="flex-[1_1_260px]"><label htmlFor="quien-prueba" className="mb-2 block font-semibold">Quién lo hace</label><ElegirModelo id="quien-prueba" opciones={op?.constructores ?? []} valor={con?.modelo ?? ''} alElegir={(c) => setQuien(c.modelo)} /></div>
-              <Button type="submit" size="lg" variant="primary" disabled={haciendo || !texto.trim() || !con}>{haciendo ? 'Haciendo la copia…' : 'Probarlo en una copia'}</Button>
+              <div className="flex-[1_1_260px]"><label htmlFor="quien-prueba" className="mb-2 block font-semibold">{tr('pantalla-mapas.probar.quien')}</label><ElegirModelo id="quien-prueba" opciones={op?.constructores ?? []} valor={con?.modelo ?? ''} alElegir={(c) => setQuien(c.modelo)} /></div>
+              <Button type="submit" size="lg" variant="primary" disabled={haciendo || !texto.trim() || !con}>{haciendo ? tr('pantalla-mapas.probar.haciendo_copia') : tr('pantalla-mapas.probar.probar_copia')}</Button>
             </div>
           </form>
         </>
       )}
-      {pieza && <Link to="/book" search={{}} className={btn({ variant: 'ghost', className: 'self-start' })}>Elegir otra pieza</Link>}
+      {pieza && <Link to="/book" search={{}} className={btn({ variant: 'ghost', className: 'self-start' })}>{tr('pantalla-mapas.probar.otra_pieza')}</Link>}
     </Hoja>
   )
 }
 function Comparar({ app, p, error, ocupado, alUsar, alDejar }: { app: Resumen; p: AppT; error: string; ocupado: boolean; alUsar: () => void; alDejar: () => void }) {
+  const tr = useT()
   const hoy = useAbierta(app.id)
   const nueva = useAbierta(p.id)
   const [vista, setVista] = useState<'queda' | 'ambas'>('ambas')
@@ -228,21 +223,21 @@ function Comparar({ app, p, error, ocupado, alUsar, alDejar }: { app: Resumen; p
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex shrink-0 flex-wrap items-center gap-3 border-b px-5 py-2.5">
-        <h1 className="sr-only">Antes y después</h1>
-        <Pestanas etiqueta="Qué mirar" valor={vista} alCambiar={setVista} opciones={[['queda', <><L.Eye /> Cómo queda</>], ['ambas', <><L.PanelRight /> Antes y después</>]]} />
-        <Pestanas etiqueta="En qué pantalla" valor={en} alCambiar={setEn} opciones={[['todo', 'Todo'], ['computador', <><L.Monitor /> Computador</>], ['tablet', <><L.Tablet /> Tablet</>], ['celular', <><L.Smartphone /> Celular</>]]} />
+        <h1 className="sr-only">{tr('pantalla-mapas.comparar.antes_despues')}</h1>
+        <Pestanas etiqueta={tr('pantalla-mapas.comun.que_mirar')} valor={vista} alCambiar={setVista} opciones={[['queda', <><L.Eye /> {tr('pantalla-mapas.comun.como_queda')}</>], ['ambas', <><L.PanelRight /> {tr('pantalla-mapas.comparar.antes_despues')}</>]]} />
+        <Pestanas etiqueta={tr('pantalla-mapas.comparar.en_pantalla')} valor={en} alCambiar={setEn} opciones={[['todo', tr('pantalla-mapas.comparar.todo')], ['computador', <><L.Monitor /> {tr('pantalla-mapas.comparar.computador')}</>], ['tablet', <><L.Tablet /> {tr('pantalla-mapas.comparar.tablet')}</>], ['celular', <><L.Smartphone /> {tr('pantalla-mapas.comparar.celular')}</>]]} />
       </div>
       <div className="tgh-dots min-h-0 flex-1 space-y-5 overflow-auto bg-fondo p-6">
         {mal && <Dicho>{mal}</Dicho>}
-        {p.detalles.length > 0 && <Dicho tono="aviso" titulo="Encontré algo al probarlo">{p.detalles.slice(0, 3).map((d) => `${d.donde}: ${d.que}`).join(' · ')}</Dicho>}
+        {p.detalles.length > 0 && <Dicho tono="aviso" titulo={tr('pantalla-mapas.comparar.encontre')}>{p.detalles.slice(0, 3).map((d) => `${d.donde}: ${d.que}`).join(' · ')}</Dicho>}
         <div className="mx-auto flex max-w-[1800px] items-start justify-center gap-6">
-          {vista === 'ambas' && (hoy.url ? tam.map((t) => <Pagina key={`a${t}`} url={hoy.url!} titulo="Antes: como está hoy" ancho={MEDIDA[t][0]} alto={MEDIDA[t][1]} />) : <Espera>Encendiendo tu app…</Espera>)}
-          {nueva.url ? tam.map((t) => <Pagina key={`b${t}`} url={nueva.url!} titulo={`Después: ${bajo.current || 'con el cambio'}`} elegida ancho={MEDIDA[t][0]} alto={MEDIDA[t][1]} />) : !mal && <Espera>Encendiendo la copia…</Espera>}
+          {vista === 'ambas' && (hoy.url ? tam.map((t) => <Pagina key={`a${t}`} url={hoy.url!} titulo={tr('pantalla-mapas.comparar.antes')} ancho={MEDIDA[t][0]} alto={MEDIDA[t][1]} />) : <Espera>{tr('pantalla-mapas.comun.encendiendo_app')}</Espera>)}
+          {nueva.url ? tam.map((t) => <Pagina key={`b${t}`} url={nueva.url!} titulo={tr('pantalla-mapas.comparar.despues', { cambio: bajo.current || tr('pantalla-mapas.comparar.con_cambio') })} elegida ancho={MEDIDA[t][0]} alto={MEDIDA[t][1]} />) : !mal && <Espera>{tr('pantalla-mapas.comun.encendiendo_copia')}</Espera>}
         </div>
       </div>
-      <Pie dice={`Es una prueba. Nada cambia en tu app hasta que aceptes.${p.reglas ? ` La copia pasa ${p.reglas.cumple} de ${p.reglas.total} pruebas.` : ''}`}>
-        <Button size="md" disabled={ocupado} onClick={alDejar}>Dejarla como está</Button>
-        <Button size="md" variant="primary" disabled={ocupado} onClick={alUsar}><L.Check /> {ocupado ? 'Un momento…' : 'Me gusta el después'}</Button>
+      <Pie dice={`${tr('pantalla-mapas.comun.prueba_aviso')}${p.reglas ? ` ${tr('pantalla-mapas.comparar.reglas', { cumple: p.reglas.cumple, total: p.reglas.total })}` : ''}`}>
+        <Button size="md" disabled={ocupado} onClick={alDejar}>{tr('pantalla-mapas.comparar.dejar')}</Button>
+        <Button size="md" variant="primary" disabled={ocupado} onClick={alUsar}><L.Check /> {ocupado ? tr('pantalla-mapas.comparar.un_momento') : tr('pantalla-mapas.comparar.me_gusta')}</Button>
       </Pie>
     </div>
   )

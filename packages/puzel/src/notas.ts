@@ -10,6 +10,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, writeFileSy
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join } from 'node:path'
 import { leer as leerArchivo } from './archivos'
+import { t as tr } from './idioma'
 import type { Taller } from './taller'
 
 export type Ligada =
@@ -36,7 +37,7 @@ export const TOPES = { texto: 2000, nombre: 120, ruta: 400, pagina: 300, renglon
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/
 
 const archivoDe = (raiz: string, app: string) => {
-  if (!ID_APP.test(app)) throw new NotaMal('Esa app no existe.')
+  if (!ID_APP.test(app)) throw new NotaMal(tr('git-cambios.notas.app_no_existe'))
   return join(raiz, '.puzel', 'notas', `${app}.json`)
 }
 
@@ -66,22 +67,22 @@ function guardar(raiz: string, app: string, notas: Nota[]) {
   const f = archivoDe(raiz, app)
   const dir = join(raiz, '.puzel', 'notas')
   mkdirSync(dir, { recursive: true })
-  if (lstatSync(dir).isSymbolicLink() || (existsSync(f) && lstatSync(f).isSymbolicLink())) throw new NotaMal('No puedo guardar las notas ahí.')
+  if (lstatSync(dir).isSymbolicLink() || (existsSync(f) && lstatSync(f).isSymbolicLink())) throw new NotaMal(tr('git-cambios.notas.no_guardar'))
   const tmp = `${f}.${process.pid}.tmp`
   writeFileSync(tmp, JSON.stringify({ notas }, null, 1))
   renameSync(tmp, f)
 }
 
 const textoSano = (x: unknown, tope: number, que: string): string => {
-  if (typeof x !== 'string') throw new NotaMal(`Falta ${que}.`)
+  if (typeof x !== 'string') throw new NotaMal(tr('git-cambios.notas.falta', { que }))
   const t = x.replace(/\r\n?/g, '\n').trim()
-  if (!t) throw new NotaMal(`Falta ${que}.`)
-  if (t.length > tope) throw new NotaMal(`${que[0]!.toUpperCase()}${que.slice(1)} es demasiado largo.`)
+  if (!t) throw new NotaMal(tr('git-cambios.notas.falta', { que }))
+  if (t.length > tope) throw new NotaMal(tr('git-cambios.notas.demasiado_largo', { que: `${que[0]!.toUpperCase()}${que.slice(1)}` }))
   return t
 }
 const corto = (x: unknown, tope: number, que: string) => {
   const t = textoSano(x, tope, que)
-  if (CONTROL.test(t) || t.includes('\n')) throw new NotaMal(`${que[0]!.toUpperCase()}${que.slice(1)} no se entiende.`)
+  if (CONTROL.test(t) || t.includes('\n')) throw new NotaMal(tr('git-cambios.notas.no_entiende', { que: `${que[0]!.toUpperCase()}${que.slice(1)}` }))
   return t
 }
 const entero = (x: unknown) => (typeof x === 'number' && Number.isInteger(x) && x >= 1 && x <= 1_000_000 ? x : null)
@@ -89,35 +90,35 @@ const entero = (x: unknown) => (typeof x === 'number' && Number.isInteger(x) && 
 /** Revisa a qué se liga. `guardada`: viene del archivo propio (no se vuelve a mirar el archivo de la app). */
 function ligadaSana(x: unknown, guardada = false): Ligada {
   if (x == null) return { tipo: 'app' }
-  if (typeof x !== 'object' || Array.isArray(x)) throw new NotaMal('No entendí a qué va ligada la nota.')
+  if (typeof x !== 'object' || Array.isArray(x)) throw new NotaMal(tr('git-cambios.notas.no_entiende_ligada'))
   const l = x as Record<string, unknown>
   switch (l.tipo) {
     case 'app':
       return { tipo: 'app' }
     case 'pieza':
-      return { tipo: 'pieza', nombre: corto(l.nombre, TOPES.nombre, 'el nombre de la pieza') }
+      return { tipo: 'pieza', nombre: corto(l.nombre, TOPES.nombre, tr('git-cambios.notas.que_nombre_pieza')) }
     case 'infra': {
-      const id = corto(l.id, 80, 'la pieza')
-      if (!/^[\w:.-]+$/.test(id)) throw new NotaMal('No entendí qué pieza es.')
-      return { tipo: 'infra', id, nombre: corto(l.nombre, TOPES.nombre, 'el nombre de la pieza') }
+      const id = corto(l.id, 80, tr('git-cambios.notas.que_pieza'))
+      if (!/^[\w:.-]+$/.test(id)) throw new NotaMal(tr('git-cambios.notas.no_entiende_pieza'))
+      return { tipo: 'infra', id, nombre: corto(l.nombre, TOPES.nombre, tr('git-cambios.notas.que_nombre_pieza')) }
     }
     case 'pagina': {
-      const ruta = corto(l.ruta, TOPES.pagina, 'la dirección de la página')
-      if (!ruta.startsWith('/') || ruta.startsWith('//') || /\s|\\/.test(ruta)) throw new NotaMal('La dirección de la página empieza con «/», por ejemplo /carrito.')
+      const ruta = corto(l.ruta, TOPES.pagina, tr('git-cambios.notas.que_direccion_pagina'))
+      if (!ruta.startsWith('/') || ruta.startsWith('//') || /\s|\\/.test(ruta)) throw new NotaMal(tr('git-cambios.notas.direccion_pagina'))
       return { tipo: 'pagina', ruta }
     }
     case 'archivo': {
-      const ruta = corto(l.ruta, TOPES.ruta, 'el archivo')
-      if (ruta.includes('\0') || ruta.startsWith('/') || ruta.split('/').includes('..')) throw new NotaMal('Ese archivo no se puede anotar.')
+      const ruta = corto(l.ruta, TOPES.ruta, tr('git-cambios.notas.que_archivo'))
+      if (ruta.includes('\0') || ruta.startsWith('/') || ruta.split('/').includes('..')) throw new NotaMal(tr('git-cambios.notas.archivo_no_anotable'))
       const [desde, hasta] = [entero(l.desde), entero(l.hasta)]
       if (desde === null) return { tipo: 'archivo', ruta }
       const h = hasta !== null && hasta >= desde ? hasta : desde
-      if (h - desde + 1 > TOPES.renglones) throw new NotaMal(`Marca menos renglones (hasta ${TOPES.renglones}).`)
+      if (h - desde + 1 > TOPES.renglones) throw new NotaMal(tr('git-cambios.notas.menos_renglones', { n: TOPES.renglones }))
       const texto = guardada && typeof l.texto === 'string' ? l.texto.slice(0, TOPES.guardado) : undefined
       return { tipo: 'archivo', ruta, desde, hasta: h, ...(texto !== undefined ? { texto } : {}) }
     }
     default:
-      throw new NotaMal('No entendí a qué va ligada la nota.')
+      throw new NotaMal(tr('git-cambios.notas.no_entiende_ligada'))
   }
 }
 
@@ -135,32 +136,32 @@ function textoDelArchivo(carpeta: string, ruta: string): string {
   try {
     a = leerArchivo(carpeta, ruta)
   } catch (e) {
-    throw new NotaMal(e instanceof Error && /ENOENT/.test(e.message) ? 'Ese archivo no está en la app.' : 'Ese archivo no se puede anotar.')
+    throw new NotaMal(e instanceof Error && /ENOENT/.test(e.message) ? tr('git-cambios.notas.archivo_no_app') : tr('git-cambios.notas.archivo_no_anotable'))
   }
-  if (a.binario) throw new NotaMal('Ese archivo no es texto: anótalo sin marcar renglones.')
+  if (a.binario) throw new NotaMal(tr('git-cambios.notas.archivo_no_texto'))
   return a.texto
 }
 
 export function crearNota(raiz: string, app: string, carpeta: string, x: Record<string, unknown>): Nota {
-  const texto = textoSano(x.texto, TOPES.texto, 'el texto de la nota')
+  const texto = textoSano(x.texto, TOPES.texto, tr('git-cambios.notas.que_texto_nota'))
   let ligada = ligadaSana(x.ligada)
   if (ligada.tipo === 'archivo') {
     // el archivo existe y es de la app; el texto de los renglones se toma del archivo, no de lo que llega
     if (ligada.desde) {
       const t = textoDelArchivo(carpeta, ligada.ruta)
       const s = sacar(t, ligada.desde, ligada.hasta!)
-      if (s === null) throw new NotaMal('Esos renglones no están en el archivo.')
+      if (s === null) throw new NotaMal(tr('git-cambios.notas.renglones_no_archivo'))
       ligada = { ...ligada, texto: s.slice(0, TOPES.guardado) }
     } else {
       try {
         leerArchivo(carpeta, ligada.ruta)
       } catch {
-        throw new NotaMal('Ese archivo no se puede anotar.')
+        throw new NotaMal(tr('git-cambios.notas.archivo_no_anotable'))
       }
     }
   }
   const notas = notasDe(raiz, app)
-  if (notas.length >= TOPES.notas) throw new NotaMal(`Ya hay ${TOPES.notas} notas en esta app: borra las hechas para anotar más.`)
+  if (notas.length >= TOPES.notas) throw new NotaMal(tr('git-cambios.notas.tope_notas', { n: TOPES.notas }))
   const ahora = new Date().toISOString()
   const n: Nota = { id: `n${randomBytes(6).toString('hex')}`, texto, ligada, estado: 'pendiente', creada: ahora, cambiada: ahora }
   guardar(raiz, app, [n, ...notas])
@@ -168,14 +169,14 @@ export function crearNota(raiz: string, app: string, carpeta: string, x: Record<
 }
 
 export function cambiarNota(raiz: string, app: string, id: string, x: Record<string, unknown>): Nota {
-  if (!ID_NOTA.test(id)) throw new NotaMal('Esa nota no existe.')
+  if (!ID_NOTA.test(id)) throw new NotaMal(tr('git-cambios.notas.nota_no_existe'))
   const notas = notasDe(raiz, app)
   const i = notas.findIndex((n) => n.id === id)
-  if (i < 0) throw new NotaMal('Esa nota no existe.')
+  if (i < 0) throw new NotaMal(tr('git-cambios.notas.nota_no_existe'))
   const n = { ...notas[i]! }
   if (x.texto !== undefined) n.texto = textoSano(x.texto, TOPES.texto, 'el texto de la nota')
   if (x.estado !== undefined) {
-    if (x.estado !== 'pendiente' && x.estado !== 'hecha') throw new NotaMal('No entendí cómo quedó la nota.')
+    if (x.estado !== 'pendiente' && x.estado !== 'hecha') throw new NotaMal(tr('git-cambios.notas.no_entiende_estado'))
     n.estado = x.estado
   }
   n.cambiada = new Date().toISOString()
@@ -185,9 +186,9 @@ export function cambiarNota(raiz: string, app: string, id: string, x: Record<str
 }
 
 export function borrarNota(raiz: string, app: string, id: string): { borrada: true } {
-  if (!ID_NOTA.test(id)) throw new NotaMal('Esa nota no existe.')
+  if (!ID_NOTA.test(id)) throw new NotaMal(tr('git-cambios.notas.nota_no_existe'))
   const notas = notasDe(raiz, app)
-  if (!notas.some((n) => n.id === id)) throw new NotaMal('Esa nota no existe.')
+  if (!notas.some((n) => n.id === id)) throw new NotaMal(tr('git-cambios.notas.nota_no_existe'))
   guardar(raiz, app, notas.filter((n) => n.id !== id))
   return { borrada: true }
 }
@@ -243,16 +244,16 @@ async function leerCuerpo(req: IncomingMessage, tope = 20_000): Promise<Record<s
   let n = 0
   for await (const c of req) {
     n += (c as Buffer).length
-    if (n > tope) throw new NotaMal('Es demasiado texto.')
+    if (n > tope) throw new NotaMal(tr('git-cambios.notas.demasiado_texto'))
     p.push(c as Buffer)
   }
   let j: unknown
   try {
     j = p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}
   } catch {
-    throw new NotaMal('No entendí el pedido.')
+    throw new NotaMal(tr('git-cambios.notas.no_entiende_pedido'))
   }
-  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new NotaMal('No entendí el pedido.')
+  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new NotaMal(tr('git-cambios.notas.no_entiende_pedido'))
   return j as Record<string, unknown>
 }
 
@@ -260,7 +261,7 @@ async function leerCuerpo(req: IncomingMessage, tope = 20_000): Promise<Record<s
 export async function rutasNotas(t: Pick<Taller, 'raiz' | 'carpeta'>, req: IncomingMessage, res: ServerResponse, ruta: string): Promise<void> {
   const json = (s: number, x: unknown) => void res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
   const m = /^\/apps\/([a-z0-9-]+)\/notas(?:\/(n[a-f0-9]{12})\/(cambiar|borrar))?$/.exec(ruta)
-  if (!m) return json(404, { error: 'No existe.' })
+  if (!m) return json(404, { error: tr('git-cambios.notas.no_existe') })
   const [, app, nota, accion] = m as unknown as [string, string, string | undefined, string | undefined]
   try {
     // que la app exista (y si es una carpeta tuya, que siga donde estaba)
@@ -268,15 +269,15 @@ export async function rutasNotas(t: Pick<Taller, 'raiz' | 'carpeta'>, req: Incom
     try {
       carpeta = t.carpeta(app)
     } catch (e) {
-      throw new NotaMal(e instanceof Error && e.message.length < 300 ? e.message : 'Esa app no existe.')
+      throw new NotaMal(e instanceof Error && e.message.length < 300 ? e.message : tr('git-cambios.notas.app_no_existe'))
     }
     if (req.method === 'GET' && !nota) return json(200, { notas: notasConDonde(t.raiz, app, carpeta) })
-    if (req.method !== 'POST') return json(404, { error: 'No existe.' })
+    if (req.method !== 'POST') return json(404, { error: tr('git-cambios.notas.no_existe') })
     if (!nota) return json(201, crearNota(t.raiz, app, carpeta, await leerCuerpo(req)))
     if (accion === 'cambiar') return json(200, cambiarNota(t.raiz, app, nota, await leerCuerpo(req)))
     return json(200, borrarNota(t.raiz, app, nota))
   } catch (e) {
     const aviso = e instanceof NotaMal
-    if (!res.headersSent) json(aviso ? 400 : 500, { error: aviso ? (e as Error).message : 'Algo falló. Intenta de nuevo.' })
+    if (!res.headersSent) json(aviso ? 400 : 500, { error: aviso ? (e as Error).message : tr('git-cambios.notas.algo_fallo') })
   }
 }

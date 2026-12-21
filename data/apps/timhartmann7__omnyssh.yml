@@ -11,6 +11,7 @@ platforms:
   - desktop
 categories:
   - analytics
+  - terminal
 stack:
   - svelte
   - tauri

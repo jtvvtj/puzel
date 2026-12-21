@@ -5,24 +5,36 @@ import { Bike, Bot, Calculator, CalendarDays, FolderOpen, Gamepad2, GraduationCa
 import { Tablero, type Tono } from '@/components/Puzle'
 import { Barra, Cabeza, Caja, Dicho, Espera, Foto, Hoja, Lista, Renglon } from '@/components/piezas-ui'
 import { btn } from '@/components/ui'
+import { t as tr, useT } from '@/lib/idioma'
 import { andando, ESTADO, useDatos, useMia, type Opciones, type Resumen, type Version } from '@/lib/taller'
 
 const ICONO: Record<string, typeof Store> = { tienda: Store, pagina: User, reservas: CalendarDays, aprendizaje: GraduationCap, contenido: Newspaper, chat: MessagesSquare, suscripciones: Repeat, archivos: FolderOpen, ia: Bot, salud: Stethoscope, contabilidad: Calculator, delivery: Bike, juego: Gamepad2, video: Video, celular: Smartphone }
-const CORTO: Record<string, string> = { pagina: 'Mostrar mi negocio', contenido: 'Noticias o un blog', suscripciones: 'Cobrar cada mes', archivos: 'Compartir archivos', ia: 'Asistente que responde', contabilidad: 'Llevar las cuentas', juego: 'Un juego de dos', celular: 'App para el celular', chat: 'Conversar en comunidad' }
+const CORTO: Record<string, string> = {
+  get pagina() { return tr('catalogo-inicio.inicio.corto.pagina') },
+  get contenido() { return tr('catalogo-inicio.inicio.corto.contenido') },
+  get suscripciones() { return tr('catalogo-inicio.inicio.corto.suscripciones') },
+  get archivos() { return tr('catalogo-inicio.inicio.corto.archivos') },
+  get ia() { return tr('catalogo-inicio.inicio.corto.ia') },
+  get contabilidad() { return tr('catalogo-inicio.inicio.corto.contabilidad') },
+  get juego() { return tr('catalogo-inicio.inicio.corto.juego') },
+  get celular() { return tr('catalogo-inicio.inicio.corto.celular') },
+  get chat() { return tr('catalogo-inicio.inicio.corto.chat') },
+}
 const TONOS: Tono[] = [1, 2, 3, 2, 1, 2, 3, 1, 3, 2, 3, 1, 2, 1, 3]
 
 export function InicioPage() {
+  const t = useT()
   const ir = useNavigate()
   const { datos: op, error } = useDatos<Opciones>('/opciones')
   const { apps, cargar } = useMia()
   useEffect(() => void cargar(), [cargar])
   return (
-    <Hoja titulo="¿Qué quieres hacer?" bajada="Elige la pieza que más se parezca. Después lo cuentas con tus palabras." acciones={<Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Empezar con una app ya hecha</Link>}>
+    <Hoja titulo={t('catalogo-inicio.inicio.titulo')} bajada={t('catalogo-inicio.inicio.bajada')} acciones={<Link to="/hechas" search={{}} className={btn({ size: 'md' })}>{t('catalogo-inicio.inicio.empezar_hecha')}</Link>}>
       {error && <Dicho>{error}</Dicho>}
       {!op && !error && <Espera />}
       {op && (
         <Tablero
-          etiqueta="Qué puedes crear"
+          etiqueta={t('catalogo-inicio.inicio.que_crear')}
           alto={0.62}
           piezas={op.tipos.map((t, i) => {
             const I = ICONO[t.id] ?? Store
@@ -32,7 +44,7 @@ export function InicioPage() {
       )}
       {!!apps?.length && (
         <Caja>
-          <Cabeza nota={apps.length}>Tus apps</Cabeza>
+          <Cabeza nota={apps.length}>{t('catalogo-inicio.inicio.tus_apps')}</Cabeza>
           <Lista>
             {apps.map((a) => (
               <Fila key={a.id} a={a} />
@@ -44,25 +56,26 @@ export function InicioPage() {
   )
 }
 function Fila({ a }: { a: Resumen }) {
+  const t = useT()
   const { elegir } = useMia()
   const { datos } = useDatos<{ versiones: Version[] }>(a.hecha ? `/apps/${a.id}` : null)
   const v = datos?.versiones.find((x) => x.foto)
   return (
     <Renglon
-      antes={<Foto ruta={v ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={`Portada de ${a.nombre}`} sin="Sin foto" className="h-[68px] !w-[110px] shrink-0 rounded-md border border-input text-xs [&_svg]:size-4" />}
+      antes={<Foto ruta={v ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={t('catalogo-inicio.inicio.portada', { nombre: a.nombre })} sin={t('catalogo-inicio.inicio.sin_foto')} className="h-[68px] !w-[110px] shrink-0 rounded-md border border-input text-xs [&_svg]:size-4" />}
       titulo={a.nombre}
-      detalle={a.base ? `${ESTADO[a.fase]} · parte de ${a.base.original.repo.split('/')[1]}` : ESTADO[a.fase]}
+      detalle={a.base ? `${ESTADO[a.fase]} · ${t('catalogo-inicio.inicio.parte_de', { repo: a.base.original.repo.split('/')[1] })}` : ESTADO[a.fase]}
     >
       {a.reglas ? (
         <span className="flex min-w-0 flex-[1_1_200px] items-center gap-3 text-sm tabular-nums">
           <Barra parte={(a.reglas.cumple / Math.max(1, a.reglas.total)) * 100} />
-          {a.reglas.cumple} de {a.reglas.total} pruebas
+          {t('catalogo-inicio.inicio.pruebas', { n: a.reglas.cumple, m: a.reglas.total })}
         </span>
       ) : (
-        <span className="flex-[1_1_200px] text-sm text-muted-foreground">{andando(a.fase) ? `${a.ahora}…` : a.tipo === 'pagina' ? 'Página simple, no necesita pruebas' : ''}</span>
+        <span className="flex-[1_1_200px] text-sm text-muted-foreground">{andando(a.fase) ? `${a.ahora}…` : a.tipo === 'pagina' ? t('catalogo-inicio.inicio.pagina_simple') : ''}</span>
       )}
       <Link to="/mi" onClick={() => elegir(a.id)} className={btn({ size: 'md' })}>
-        {andando(a.fase) ? 'Ver avance' : 'Abrir'}
+        {andando(a.fase) ? t('catalogo-inicio.inicio.ver_avance') : t('catalogo-inicio.inicio.abrir')}
       </Link>
     </Renglon>
   )

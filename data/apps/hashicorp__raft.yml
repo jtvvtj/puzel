@@ -1,0 +1,60 @@
+id: hashicorp__raft
+name: raft
+owner: hashicorp
+repo: hashicorp/raft
+url: https://github.com/hashicorp/raft
+homepage: null
+description: Golang implementation of the Raft consensus protocol
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - go
+license: MPL-2.0
+sources:
+  - curated
+metrics:
+  stars: 9191
+  forks: 1127
+  openIssues: 61
+  pushedAt: 2026-11-29T14:12:28Z
+  createdAt: 2013-11-05T00:41:20Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v1.8.0
+    publishedAt: 2026-09-16T14:45:55Z
+  defaultBranch: main
+  headSha: dd4346dbb127604c840301273c1441db09728bad
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 18.9
+  recency: 20
+  scorecard: 11.4
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

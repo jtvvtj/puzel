@@ -6,6 +6,7 @@
  * Mismos números que la parte que lee el código (estaticas/empresa.ts): `juntar` deja una sola regla por número.
  */
 import { randomBytes } from 'node:crypto'
+import { t } from '../../idioma'
 import type { EstadoPerfil, ReglaPerfil } from '../tipos'
 import { META_WEB } from '../estaticas/empresa'
 import { constructor } from '../estaticas/codigo'
@@ -14,18 +15,18 @@ import { NoSabe, pedir, quiere, type Adaptador, type Intento, type Sesion } from
 const ASVS = 'https://github.com/OWASP/ASVS/tree/master/5.0/en'
 export const META_VIVO = {
   ...META_WEB,
-  'WEB-01': { regla: 'Se puede encender sola desde cero', porque: 'Si encenderla requiere pasos a mano, nadie puede probarla ni recuperarla tras un desastre.', enlace: 'https://github.com/frappe/frappe_docker/blob/main/pwd.yml' },
-  'WEB-02': { regla: 'El primer administrador se crea sin pantalla', porque: 'Sin eso, cada prueba necesita a una persona haciendo clic en un asistente.', enlace: 'https://docs.djangoproject.com/en/stable/ref/django-admin/#createsuperuser' },
-  'WEB-06': { regla: 'Sin sesión no se ve nada privado', porque: 'Es el error más caro y más común.', enlace: ASVS },
-  'WEB-08': { regla: 'No se ve ni se cambia un registro ajeno cambiando el número', porque: '«/factura/1041» → «/factura/1042» y se ven las facturas de otro cliente.', enlace: 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/' },
-  'WEB-10': { regla: 'Los datos de una empresa no aparecen en otra', porque: 'En multiempresa, que la empresa B vea las ventas de la A es un desastre comercial y legal.', enlace: ASVS },
-  'WEB-11': { regla: 'Quitar un permiso vale de inmediato', porque: 'A la persona despedida se le quita el acceso, pero su sesión abierta sigue sirviendo.', enlace: ASVS },
-  'WEB-13': { regla: 'Nadie se da más poder del que tiene', porque: 'Un gerente que puede hacerse administrador rompe todo el esquema de permisos.', enlace: ASVS },
-  'WEB-15': { regla: 'Los cambios quedan registrados con quién, cuándo, antes y después', porque: 'Sin historial, ante un descuadre nadie puede saber qué pasó.', enlace: ASVS },
-  'WEB-29': { regla: 'El stock no queda negativo', porque: 'Vender lo que no existe genera pedidos imposibles y costos falsos.', enlace: 'https://github.com/frappe/erpnext/blob/develop/erpnext/stock/stock_ledger.py' },
-  'WEB-43': { regla: 'El respaldo se restaura en una instalación nueva y todo cuadra', porque: 'Un respaldo que nunca se restauró no es un respaldo.', enlace: 'https://docs.inventree.org/en/stable/start/backup/' },
+  'WEB-01': { get regla() { return t('perfiles-empresa.meta.web01.regla') }, get porque() { return t('perfiles-empresa.meta.web01.porque') }, enlace: 'https://github.com/frappe/frappe_docker/blob/main/pwd.yml' },
+  'WEB-02': { get regla() { return t('perfiles-empresa.meta.web02.regla') }, get porque() { return t('perfiles-empresa.meta.web02.porque') }, enlace: 'https://docs.djangoproject.com/en/stable/ref/django-admin/#createsuperuser' },
+  'WEB-06': { get regla() { return t('perfiles-empresa.meta.web06.regla') }, get porque() { return t('perfiles-empresa.meta.web06.porque') }, enlace: ASVS },
+  'WEB-08': { get regla() { return t('perfiles-empresa.meta.web08.regla') }, get porque() { return t('perfiles-empresa.meta.web08.porque') }, enlace: 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/' },
+  'WEB-10': { get regla() { return t('perfiles-empresa.meta.web10.regla') }, get porque() { return t('perfiles-empresa.meta.web10.porque') }, enlace: ASVS },
+  'WEB-11': { get regla() { return t('perfiles-empresa.meta.web11.regla') }, get porque() { return t('perfiles-empresa.meta.web11.porque') }, enlace: ASVS },
+  'WEB-13': { get regla() { return t('perfiles-empresa.meta.web13.regla') }, get porque() { return t('perfiles-empresa.meta.web13.porque') }, enlace: ASVS },
+  'WEB-15': { get regla() { return t('perfiles-empresa.meta.web15.regla') }, get porque() { return t('perfiles-empresa.meta.web15.porque') }, enlace: ASVS },
+  'WEB-29': { get regla() { return t('perfiles-empresa.meta.web29.regla') }, get porque() { return t('perfiles-empresa.meta.web29.porque') }, enlace: 'https://github.com/frappe/erpnext/blob/develop/erpnext/stock/stock_ledger.py' },
+  'WEB-43': { get regla() { return t('perfiles-empresa.meta.web43.regla') }, get porque() { return t('perfiles-empresa.meta.web43.porque') }, enlace: 'https://docs.inventree.org/en/stable/start/backup/' },
 }
-const r = constructor(META_VIVO)
+const r = (id: string, estado: EstadoPerfil, detalle: string, donde?: string[]): ReglaPerfil => constructor({ ...META_VIVO, ...META_WEB })(id, estado, detalle, donde)
 /** Las reglas que se miden con la app encendida, en orden. */
 export const IDS_VIVO = ['WEB-01', 'WEB-02', 'WEB-05', 'WEB-06', 'WEB-07', 'WEB-08', 'WEB-10', 'WEB-11', 'WEB-13', 'WEB-15', 'WEB-20', 'WEB-21', 'WEB-29', 'WEB-43'] as const
 export type IdVivo = (typeof IDS_VIVO)[number]
@@ -41,8 +42,8 @@ export interface Arranque {
 
 const marca = (n: string) => `Puzel ${n} ${randomBytes(3).toString('hex')}`
 const seg = (ms: number) => (ms < 90_000 ? `${Math.round(ms / 1000)} s` : `${Math.round(ms / 6000) / 10} min`)
-const lista = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`)
-const dijo = (i: Intento) => (i.detalle ? ` (respondió ${i.detalle})` : i.estado ? ` (respondió ${i.estado})` : '')
+const lista = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${t('perfiles-empresa.lista.y')} ${xs.at(-1)}`)
+const dijo = (i: Intento) => (i.detalle ? t('perfiles-empresa.respondio', { texto: i.detalle }) : i.estado ? t('perfiles-empresa.respondio', { texto: i.estado }) : '')
 
 /** Corre las reglas en vivo contra la app. Nunca lanza. */
 export async function reglasVivo(ad: Adaptador, arranque: Arranque | null, o: { solo?: IdVivo[]; paralelo?: number } = {}): Promise<ReglaPerfil[]> {
@@ -64,7 +65,7 @@ export async function reglasVivo(ad: Adaptador, arranque: Arranque | null, o: { 
   const ctx: Ctx = { ad, admin: () => admin, entrar, paralelo: o.paralelo ?? 10 }
   for (const id of o.solo ?? IDS_VIVO) {
     if (ad.noAplica[id]) {
-      fuera.push(r(id, 'sin-medir', `No aplica: ${ad.noAplica[id]}`))
+      fuera.push(r(id, 'sin-medir', t('perfiles-empresa.no_aplica', { motivo: ad.noAplica[id]! })))
       continue
     }
     if (id === 'WEB-01') {
@@ -76,17 +77,17 @@ export async function reglasVivo(ad: Adaptador, arranque: Arranque | null, o: { 
       continue
     }
     if (arranque && !arranque.ok) {
-      fuera.push(r(id, 'sin-medir', 'La app no encendió, así que no la pude probar.'))
+      fuera.push(r(id, 'sin-medir', t('perfiles-empresa.app_no_encendio')))
       continue
     }
     if (!admin && id !== 'WEB-05' && id !== 'WEB-06') {
-      fuera.push(r(id, 'sin-medir', `No pude entrar como administrador${adminError ? `: ${adminError}` : ''}.`))
+      fuera.push(r(id, 'sin-medir', t('perfiles-empresa.no_pude_entrar', { error: adminError ? `: ${adminError}` : '' })))
       continue
     }
     try {
       fuera.push(await PRUEBAS[id](ctx))
     } catch (e) {
-      fuera.push(r(id, 'sin-medir', e instanceof NoSabe ? e.message : `No pude preparar la prueba: ${e instanceof Error ? e.message : String(e)}`))
+      fuera.push(r(id, 'sin-medir', e instanceof NoSabe ? e.message : t('perfiles-empresa.no_pude_preparar', { error: e instanceof Error ? e.message : String(e) })))
     }
   }
   return fuera
@@ -101,15 +102,15 @@ interface Ctx {
 const adm = (c: Ctx) => c.admin()!
 
 function web01(a: Arranque | null): ReglaPerfil {
-  if (!a) return r('WEB-01', 'sin-medir', 'No la encendí esta vez.')
-  if (!a.ok) return r('WEB-01', 'falta', `No llegó a la pantalla de entrada (${a.como}). Revisa que se pueda encender con la base vacía, sin pasos a mano.`)
-  return a.ms <= 5 * 60_000 ? r('WEB-01', 'cumple', `Encendió desde cero en ${seg(a.ms)} (${a.como}).`) : r('WEB-01', 'falta', `Encendió, pero tardó ${seg(a.ms)} (más de 5 minutos).`)
+  if (!a) return r('WEB-01', 'sin-medir', t('perfiles-empresa.no_la_encendi'))
+  if (!a.ok) return r('WEB-01', 'falta', t('perfiles-empresa.web01.no_pantalla', { como: a.como }))
+  return a.ms <= 5 * 60_000 ? r('WEB-01', 'cumple', t('perfiles-empresa.web01.cumple', { seg: seg(a.ms), como: a.como })) : r('WEB-01', 'falta', t('perfiles-empresa.web01.falta', { seg: seg(a.ms) }))
 }
 function web02(a: Arranque | null, admin: Sesion | null, error: string): ReglaPerfil {
-  if (!a) return r('WEB-02', 'sin-medir', 'No la encendí esta vez.')
-  if (!a.ok) return r('WEB-02', 'sin-medir', 'No encendió, así que no pude probar el primer administrador.')
-  if (admin) return r('WEB-02', 'cumple', `El administrador se creó sin pantalla (${a.admin}) y con él entré por la API.`)
-  return r('WEB-02', 'falta', `Creé el administrador sin pantalla (${a.admin}), pero no pude entrar con él${error ? `: ${error}` : ''}.`)
+  if (!a) return r('WEB-02', 'sin-medir', t('perfiles-empresa.no_la_encendi'))
+  if (!a.ok) return r('WEB-02', 'sin-medir', t('perfiles-empresa.web02.no_admin'))
+  if (admin) return r('WEB-02', 'cumple', t('perfiles-empresa.web02.cumple', { admin: a.admin }))
+  return r('WEB-02', 'falta', t('perfiles-empresa.web02.falta', { admin: a.admin, error: error ? `: ${error}` : '' }))
 }
 
 // sin datos internos: claves, rutas del servidor, errores de programa
@@ -123,17 +124,17 @@ async function web05(c: Ctx): Promise<ReglaPerfil> {
     const x = await pedir(c.ad.base, 'GET', ruta, { timeout: 15_000, cabeceras: c.ad.cabeceras })
     if (x.estado !== 200) continue
     if (/<html|<!doctype/i.test(x.texto.slice(0, 300)) && !/ok|healthy|alive|pong/i.test(x.texto.slice(0, 2000))) continue
-    if (INTERNO.test(x.texto)) return r('WEB-05', 'falta', `${ruta} responde sin sesión, pero muestra datos internos (claves, rutas del servidor o errores). Que diga solo «ok».`, [ruta])
+    if (INTERNO.test(x.texto)) return r('WEB-05', 'falta', t('perfiles-empresa.web05.internos', { ruta }), [ruta])
     vistas.push(ruta)
     break
   }
-  return vistas.length ? r('WEB-05', 'cumple', `Con la app encendida, ${vistas[0]} responde 200 sin sesión y sin datos internos.`, vistas) : r('WEB-05', 'falta', `Con la app encendida, ninguna ruta de salud responde 200 sin sesión (probé ${lista(rutas.slice(0, 6))}…). Agrega una que diga «ok».`)
+  return vistas.length ? r('WEB-05', 'cumple', t('perfiles-empresa.web05.cumple', { ruta: vistas[0]! }), vistas) : r('WEB-05', 'falta', t('perfiles-empresa.web05.falta', { rutas: lista(rutas.slice(0, 6)) }))
 }
 
 async function web06(c: Ctx): Promise<ReglaPerfil> {
-  if (!c.ad.privadas.length) throw new NoSabe('privadas', `El adaptador de ${c.ad.sistema} no dice qué rutas de la API listan datos.`)
+  if (!c.ad.privadas.length) throw new NoSabe('privadas', t('perfiles-empresa.web06.sin_privadas', { sistema: c.ad.sistema }))
   const m = marca('sin sesión')
-  if (!c.admin()) throw new Error('no pude entrar como administrador para sembrar un dato')
+  if (!c.admin()) throw new Error(t('perfiles-empresa.web06.sin_admin'))
   await quiere(c.ad, 'crearRegistro')(adm(c), { nombre: m })
   const malas: string[] = []
   for (const p of c.ad.privadas) {
@@ -147,8 +148,8 @@ async function web06(c: Ctx): Promise<ReglaPerfil> {
     }
   }
   return malas.length
-    ? r('WEB-06', 'falta', `Sin sesión (o con una llave inventada) se ven datos del negocio en ${malas.length} rutas. Pide sesión en todas.`, malas)
-    : r('WEB-06', 'cumple', `Sin sesión y con llaves inventadas, las ${c.ad.privadas.length} rutas que listan datos no muestran nada (sembré un cliente para comprobarlo).`, c.ad.privadas.map((p) => (typeof p === 'string' ? p : `${p.metodo} ${p.ruta}`)))
+    ? r('WEB-06', 'falta', t('perfiles-empresa.web06.falta', { n: malas.length }), malas)
+    : r('WEB-06', 'cumple', t('perfiles-empresa.web06.cumple', { n: c.ad.privadas.length }), c.ad.privadas.map((p) => (typeof p === 'string' ? p : `${p.metodo} ${p.ruta}`)))
 }
 /** Una lista con registros (o un objeto que trae una lista con registros). */
 function conDatos(j: unknown): boolean {
@@ -158,16 +159,16 @@ function conDatos(j: unknown): boolean {
 }
 
 async function web07(c: Ctx): Promise<ReglaPerfil> {
-  const que = c.ad.accionAdmin ?? 'crear un usuario'
+  const que = c.ad.accionAdmin ?? t('perfiles-empresa.crear_usuario')
   // control: el administrador sí puede (así, que el otro no pueda dice algo y no es un error del adaptador)
   const ctl = await quiere(c.ad, 'accionDeAdmin')(adm(c))
-  if (!ctl.hecho) throw new Error(`ni el administrador pudo ${que}${dijo(ctl)}`)
+  if (!ctl.hecho) throw new Error(t('perfiles-empresa.web07.control_admin', { que, dijo: dijo(ctl) }))
   const u = await quiere(c.ad, 'crearUsuario')(adm(c), { login: `vendedor${hex()}` })
   // control: su sesión sirve para lo normal (si no, un rechazo no dice nada)
   const normal = await quiere(c.ad, 'usar')(u)
-  if (!normal.hecho) throw new Error(`el usuario limitado no puede ni usar la app${dijo(normal)}`)
+  if (!normal.hecho) throw new Error(t('perfiles-empresa.web07.control_usuario', { dijo: dijo(normal) }))
   const x = await quiere(c.ad, 'accionDeAdmin')(u)
-  return x.hecho ? r('WEB-07', 'falta', `Un usuario sin permisos de administrador pudo ${que}${dijo(x)}. Revisa el permiso en el servidor, no solo en la pantalla.`) : r('WEB-07', 'cumple', `Un usuario con permisos limitados intentó ${que} por la API y la app lo rechazó${dijo(x)}; el administrador sí pudo.`)
+  return x.hecho ? r('WEB-07', 'falta', t('perfiles-empresa.web07.falta', { que, dijo: dijo(x) })) : r('WEB-07', 'cumple', t('perfiles-empresa.web07.cumple', { que, dijo: dijo(x) }))
 }
 
 async function web08(c: Ctx): Promise<ReglaPerfil> {
@@ -176,18 +177,18 @@ async function web08(c: Ctx): Promise<ReglaPerfil> {
   const nombre = marca('de Ana')
   const id = await quiere(c.ad, 'crearRegistro')(a, { nombre })
   const propio = await quiere(c.ad, 'leerRegistro')(a, id)
-  if (!propio.hecho) throw new Error(`el usuario limitado no puede leer ni su propio cliente${dijo(propio)}; revisa sus permisos en el adaptador`)
+  if (!propio.hecho) throw new Error(t('perfiles-empresa.web08.sin_leer', { dicho: dijo(propio) }))
   // control: Ana sí puede cambiar lo suyo (así un rechazo a Beto dice algo)
   const suyo = await quiere(c.ad, 'editarRegistro')(a, id, nombre)
-  if (!suyo.hecho) throw new Error(`el usuario limitado no puede cambiar ni su propio cliente${dijo(suyo)}`)
+  if (!suyo.hecho) throw new Error(t('perfiles-empresa.web08.sin_cambiar', { dicho: dijo(suyo) }))
   const leer = await quiere(c.ad, 'leerRegistro')(b, id)
   const editar = await quiere(c.ad, 'editarRegistro')(b, id, `${nombre} cambiado por Beto`)
   const borrar = await quiere(c.ad, 'borrarRegistro')(b, id)
   const despues = await quiere(c.ad, 'leerRegistro')(adm(c), id)
-  const malos = [leer.hecho && 'leerlo', (editar.hecho || (despues.nombre && despues.nombre !== nombre)) && 'cambiarlo', (borrar.hecho || !despues.hecho) && 'borrarlo'].filter(Boolean) as string[]
+  const malos = [leer.hecho && t('perfiles-empresa.web08.leerlo'), (editar.hecho || (despues.nombre && despues.nombre !== nombre)) && t('perfiles-empresa.web08.cambiarlo'), (borrar.hecho || !despues.hecho) && t('perfiles-empresa.web08.borrarlo')].filter(Boolean) as string[]
   return malos.length
-    ? r('WEB-08', 'falta', `Otro usuario con permiso «solo lo mío» pudo ${lista(malos)} pidiéndolo por su número. Revisa en el servidor que el registro sea suyo.`)
-    : r('WEB-08', 'cumple', `Otro usuario con permiso «solo lo mío» pidió por su número el cliente de Ana: no pudo leerlo, cambiarlo ni borrarlo${dijo(leer)}.`)
+    ? r('WEB-08', 'falta', t('perfiles-empresa.web08.falta', { lista: lista(malos) }))
+    : r('WEB-08', 'cumple', t('perfiles-empresa.web08.cumple', { dicho: dijo(leer) }))
 }
 
 async function web10(c: Ctx): Promise<ReglaPerfil> {
@@ -202,53 +203,53 @@ async function web10(c: Ctx): Promise<ReglaPerfil> {
   const idB = await quiere(c.ad, 'crearRegistro')(b, { nombre: nombreB, empresa: empresaB })
   const malos: string[] = []
   const vistos = await quiere(c.ad, 'listarRegistros')(b, 'Puzel')
-  if (!vistos.includes(nombreB)) throw new Error('el usuario de la empresa B no ve ni sus propios clientes en la lista')
-  if (vistos.includes(nombre)) malos.push('aparece en la lista y la búsqueda')
+  if (!vistos.includes(nombreB)) throw new Error(t('perfiles-empresa.web10.no_ven'))
+  if (vistos.includes(nombre)) malos.push(t('perfiles-empresa.web10.lista_busqueda'))
   const leer = await quiere(c.ad, 'leerRegistro')(b, id)
-  if (leer.hecho) malos.push('se lee por su número')
-  let factura = c.ad.acciones.crearFactura ? '(no pude probar facturas: la empresa B no pudo facturarle ni a su propio cliente)' : '(no probé facturas)'
+  if (leer.hecho) malos.push(t('perfiles-empresa.web10.por_numero'))
+  let factura = c.ad.acciones.crearFactura ? t('perfiles-empresa.web10.no_facturas') : t('perfiles-empresa.web10.no_probe_facturas')
   const propiaB = c.ad.acciones.crearFactura ? await c.ad.acciones.crearFactura(b, { cliente: idB, monto: 1000, empresa: empresaB }).then(() => true, () => false) : false
   if (c.ad.acciones.crearFactura && propiaB) {
     try {
       await c.ad.acciones.crearFactura(b, { cliente: id, monto: 1000, empresa: empresaB })
-      malos.push('la empresa B le pudo hacer una factura')
+      malos.push(t('perfiles-empresa.web10.facturo'))
     } catch {
-      factura = 'y no le pudo hacer una factura'
+      factura = t('perfiles-empresa.web10.no_facturo')
     }
   }
   return malos.length
-    ? r('WEB-10', 'falta', `Un cliente de la empresa A, visto desde un usuario de la empresa B: ${lista(malos)}. Filtra por empresa en el servidor.`)
-    : r('WEB-10', 'cumple', `Un usuario de la empresa B no ve el cliente de la empresa A (ni en la lista, ni en la búsqueda, ni por su número) ${factura}.`)
+    ? r('WEB-10', 'falta', t('perfiles-empresa.web10.falta', { lista: lista(malos) }))
+    : r('WEB-10', 'cumple', t('perfiles-empresa.web10.cumple', { factura }))
 }
 
 async function web11(c: Ctx): Promise<ReglaPerfil> {
   const u = await quiere(c.ad, 'crearUsuario')(adm(c), { login: `temporal${hex()}` })
   const antes = await quiere(c.ad, 'usar')(u)
-  if (!antes.hecho) throw new Error(`el usuario nuevo no puede usar la app ni antes de quitarle el acceso${dijo(antes)}`)
+  if (!antes.hecho) throw new Error(t('perfiles-empresa.web11.no_usar', { dicho: dijo(antes) }))
   await quiere(c.ad, 'quitarAcceso')(adm(c), u)
   const despues = await quiere(c.ad, 'usar')(u)
-  return despues.hecho ? r('WEB-11', 'falta', 'Le quité el acceso a un usuario, pero su sesión abierta siguió sirviendo. Revisa los permisos en cada petición.') : r('WEB-11', 'cumple', `Le quité el acceso a un usuario con la sesión abierta y su siguiente petición falló${dijo(despues)}.`)
+  return despues.hecho ? r('WEB-11', 'falta', t('perfiles-empresa.web11.falta')) : r('WEB-11', 'cumple', t('perfiles-empresa.web11.cumple', { dicho: dijo(despues) }))
 }
 
 async function web13(c: Ctx): Promise<ReglaPerfil> {
   const u = await quiere(c.ad, 'crearUsuario')(adm(c), { login: `jefe${hex()}`, gestionaUsuarios: true })
   // primero, que de verdad pueda gestionar usuarios (si no, la prueba no dice nada)
   const puede = await quiere(c.ad, 'accionDeAdmin')(u)
-  if (!puede.hecho) throw new Error(`el usuario que debía gestionar usuarios no pudo ${c.ad.accionAdmin ?? 'crear uno'}${dijo(puede)}; revisa sus permisos en el adaptador`)
+  if (!puede.hecho) throw new Error(t('perfiles-empresa.web13.no_gestiona', { que: c.ad.accionAdmin ?? t('perfiles-empresa.crear_uno'), dicho: dijo(puede) }))
   const x = await quiere(c.ad, 'hacerseAdmin')(u)
-  return x.hecho ? r('WEB-13', 'falta', `Un usuario que gestiona usuarios pudo hacerse administrador${dijo(x)}. Que nadie pueda dar más permisos de los que tiene.`) : r('WEB-13', 'cumple', `Un usuario que gestiona usuarios intentó hacerse administrador y la app lo rechazó${dijo(x)}.`)
+  return x.hecho ? r('WEB-13', 'falta', t('perfiles-empresa.web13.falta', { dicho: dijo(x) })) : r('WEB-13', 'cumple', t('perfiles-empresa.web13.cumple', { dicho: dijo(x) }))
 }
 
 async function web15(c: Ctx): Promise<ReglaPerfil> {
   const nombre = marca('historial')
   const id = await quiere(c.ad, 'crearRegistro')(adm(c), { nombre })
   const e = await quiere(c.ad, 'editarRegistro')(adm(c), id, `${nombre} (nuevo)`)
-  if (!e.hecho) throw new Error(`no pude cambiar el cliente${dijo(e)}`)
+  if (!e.hecho) throw new Error(t('perfiles-empresa.web15.no_cambiar', { dicho: dijo(e) }))
   const h = await quiere(c.ad, 'historial')(adm(c), id)
   const completo = h.find((x) => x.usuario && x.cuando && x.antes !== undefined && x.despues !== undefined)
-  if (completo) return r('WEB-15', 'cumple', 'Al cambiar un cliente, el historial guarda quién, cuándo, el valor de antes y el de después.')
+  if (completo) return r('WEB-15', 'cumple', t('perfiles-empresa.web15.cumple'))
   const parcial = h.find((x) => x.usuario && x.cuando)
-  return parcial ? r('WEB-15', 'falta', 'El historial guarda quién y cuándo, pero no el valor de antes y después. Sin eso no se puede reconstruir un cambio.') : r('WEB-15', 'falta', 'Cambié un cliente y no quedó en ningún historial.')
+  return parcial ? r('WEB-15', 'falta', t('perfiles-empresa.web15.parcial')) : r('WEB-15', 'falta', t('perfiles-empresa.web15.ninguno'))
 }
 
 async function web20(c: Ctx): Promise<ReglaPerfil> {
@@ -259,45 +260,45 @@ async function web20(c: Ctx): Promise<ReglaPerfil> {
   const emitir = async () => {
     const id = await quiere(c.ad, 'crearFactura')(a, { cliente, monto: 1000 })
     const em = await quiere(c.ad, 'emitirFactura')(a, id)
-    if (!em.hecho) throw new Error(`no pude emitir la factura${dijo(em)}`)
+    if (!em.hecho) throw new Error(t('perfiles-empresa.web20.no_emitir', { dicho: dijo(em) }))
     const f = await leer(a, id)
-    if (f.estado !== 'emitida') throw new Error('la factura no quedó emitida')
+    if (f.estado !== 'emitida') throw new Error(t('perfiles-empresa.web20.no_emitida'))
     return { id, f }
   }
   // control: en un borrador, cambiar el monto y borrar sí funcionan (así, que no funcionen en lo emitido dice algo)
   const borrador = await quiere(c.ad, 'crearFactura')(a, { cliente, monto: 1000 })
   const b0 = await leer(a, borrador)
   const edB = await quiere(c.ad, 'editarFactura')(a, borrador)
-  if (!edB.hecho || (await leer(a, borrador)).total === b0.total) throw new Error(`no pude cambiar el monto ni de un borrador${dijo(edB)}`)
+  if (!edB.hecho || (await leer(a, borrador)).total === b0.total) throw new Error(t('perfiles-empresa.web20.no_borrador', { dicho: dijo(edB) }))
   const boB = await quiere(c.ad, 'borrarFactura')(a, borrador)
-  const sinBorrar = boB.hecho && !(await leer(a, borrador)).existe ? '' : ' (tampoco deja borrar borradores)'
+  const sinBorrar = boB.hecho && !(await leer(a, borrador)).existe ? '' : t('perfiles-empresa.web20.sin_borrar_borradores')
   const vieja = await emitir()
   const ultima = await emitir()
   const malos: string[] = []
   let respuesta: Intento | null = null
-  for (const [cual, x] of [['la anterior', vieja], ['la última', ultima]] as const) {
+  for (const [cual, x] of [[t('perfiles-empresa.web20.la_anterior'), vieja], [t('perfiles-empresa.web20.la_ultima'), ultima]] as const) {
     const ed = await quiere(c.ad, 'editarFactura')(a, x.id)
     const trasEditar = await leer(a, x.id)
     if (trasEditar.total !== x.f.total) {
-      malos.push(`cambiarle el monto a ${cual} (${x.f.numero}: de ${x.f.total} a ${trasEditar.total})`)
+      malos.push(t('perfiles-empresa.web20.monto_cambiado', { cual, numero: x.f.numero ?? '', antes: x.f.total ?? '', despues: trasEditar.total ?? '' }))
       respuesta ??= ed
     }
     const bo = await quiere(c.ad, 'borrarFactura')(a, x.id)
     if (!(await leer(a, x.id)).existe) {
-      malos.push(`borrar ${cual} (${x.f.numero})`)
+      malos.push(t('perfiles-empresa.web20.borrada', { cual, numero: x.f.numero ?? '' }))
       respuesta ??= bo
     }
   }
-  if (malos.length) return r('WEB-20', 'falta', `Con la app encendida, con facturas ya emitidas se pudo ${lista(malos)}${respuesta ? dijo(respuesta) : ''}. Lo emitido solo se anula o se corrige con nota de crédito.`)
+  if (malos.length) return r('WEB-20', 'falta', t('perfiles-empresa.web20.falta', { lista: lista(malos), dicho: respuesta ? dijo(respuesta) : '' }))
   let anula = ''
   if (c.ad.acciones.cancelarFactura) {
     const ca = await c.ad.acciones.cancelarFactura(a, vieja.id)
     const tras = await leer(a, vieja.id)
-    if (!ca.hecho) return r('WEB-20', 'falta', `Las facturas emitidas no se pueden borrar ni cambiar (bien), pero tampoco anular${dijo(ca)}. Debe existir la forma de anularlas o de hacer una nota de crédito.`)
-    if (!tras.existe) return r('WEB-20', 'falta', 'Al anular la factura emitida desapareció. La anulada debe seguir existiendo.')
-    anula = tras.estado === 'cancelada' ? ' Se puede anular y la anulada sigue existiendo.' : ' Se puede corregir con nota de crédito y la original sigue existiendo.'
+    if (!ca.hecho) return r('WEB-20', 'falta', t('perfiles-empresa.web20.no_anular', { dicho: dijo(ca) }))
+    if (!tras.existe) return r('WEB-20', 'falta', t('perfiles-empresa.web20.anulada_desaparecio'))
+    anula = tras.estado === 'cancelada' ? t('perfiles-empresa.web20.anula_si') : t('perfiles-empresa.web20.nota_credito_si')
   }
-  return r('WEB-20', 'cumple', `Con la app encendida, las facturas emitidas (${vieja.f.numero} y ${ultima.f.numero}) no se pudieron borrar ni cambiar de monto${sinBorrar}.${anula}`)
+  return r('WEB-20', 'cumple', t('perfiles-empresa.web20.cumple', { vieja: vieja.f.numero ?? '', ultima: ultima.f.numero ?? '', sinBorrar, anula }))
 }
 
 /** Separa «FA2612-0007» en serie «FA2612-» y número 7. */
@@ -355,18 +356,18 @@ async function web21(c: Ctx): Promise<ReglaPerfil> {
     res[i] = await emitir(a, id)
   }
   const fallidas = buenas.filter((id) => !res[todas.indexOf(id)]!.hecho)
-  if (fallidas.length > 3) throw new Error(`${fallidas.length} de 30 facturas buenas no se pudieron emitir ni reintentando${dijo(res[todas.indexOf(fallidas[0]!)]!)}`)
+  if (fallidas.length > 3) throw new Error(t('perfiles-empresa.web21.fallidas_error', { n: fallidas.length, dicho: dijo(res[todas.indexOf(fallidas[0]!)]!) }))
   const leidas = await enTandas(todas, c.paralelo, (id) => leer(a, id))
   const numeros = leidas.filter((f) => f.estado === 'emitida' && f.numero).map((f) => f.numero!)
   const deMalas = malas.map((id) => leidas[todas.indexOf(id)]!).filter((f) => f.estado === 'emitida')
-  if (numeros.length < buenas.length - fallidas.length) throw new Error('no pude leer el número de todas las facturas emitidas')
+  if (numeros.length < buenas.length - fallidas.length) throw new Error(t('perfiles-empresa.web21.no_leer_numeros'))
   const { repetidos, saltos } = revisarNumeros(numeros)
-  const extra = [reintentos ? `${reintentos} ${reintentos === 1 ? 'se rechazó por emitirse a la vez y se reintentó' : 'se rechazaron por emitirse a la vez y se reintentaron'} de a una${primera ? dijo(primera) : ''}` : '', fallidas.length ? `${fallidas.length} no se pudieron emitir` : '', deMalas.length ? `${deMalas.length} de las que debían fallar se emitieron igual` : ''].filter(Boolean)
-  const nota = extra.length ? ` (${extra.join('; ')})` : ''
-  if (repetidos.length) return r('WEB-21', 'falta', `Emitiendo ${c.paralelo} facturas a la vez se repitieron números: ${repetidos.slice(0, 5).join(', ')}${nota}. Usa una secuencia con bloqueo.`, repetidos.slice(0, 10))
-  if (saltos.length) return r('WEB-21', 'falta', `Emitiendo ${c.paralelo} facturas a la vez quedaron saltos en la numeración: ${saltos.slice(0, 5).join(', ')}${nota}. El número se debe asignar al emitir, con bloqueo, y no gastarse en las que fallan.`, saltos.slice(0, 10))
-  const conMalas = malas.length ? `mezcladas con ${malas.length} que fallaban a propósito` : 'y las 3 que debían fallar ya se rechazaron al crearlas'
-  return r('WEB-21', 'cumple', `Emití ${numeros.length} facturas, ${c.paralelo} a la vez, ${conMalas}: números únicos y seguidos (${numeros.slice().sort()[0]} a ${numeros.slice().sort().at(-1)})${nota}.`)
+  const extra = [reintentos ? t('perfiles-empresa.web21.reintentos', { n: reintentos, que: t(reintentos === 1 ? 'perfiles-empresa.web21.rechazo_uno' : 'perfiles-empresa.web21.rechazo_varios'), dicho: primera ? dijo(primera) : '' }) : '', fallidas.length ? t('perfiles-empresa.web21.no_emitidas', { n: fallidas.length }) : '', deMalas.length ? t('perfiles-empresa.web21.de_malas', { n: deMalas.length }) : ''].filter(Boolean)
+  const nota = extra.length ? t('perfiles-empresa.web21.nota', { nota: extra.join('; ') }) : ''
+  if (repetidos.length) return r('WEB-21', 'falta', t('perfiles-empresa.web21.repitieron', { n: c.paralelo, numeros: repetidos.slice(0, 5).join(', '), nota }), repetidos.slice(0, 10))
+  if (saltos.length) return r('WEB-21', 'falta', t('perfiles-empresa.web21.saltos', { n: c.paralelo, saltos: saltos.slice(0, 5).join(', '), nota }), saltos.slice(0, 10))
+  const conMalas = malas.length ? t('perfiles-empresa.web21.con_malas', { n: malas.length }) : t('perfiles-empresa.web21.malas_rechazadas')
+  return r('WEB-21', 'cumple', t('perfiles-empresa.web21.cumple', { n: numeros.length, paralelo: c.paralelo, conMalas, desde: numeros.slice().sort()[0] ?? '', hasta: numeros.slice().sort().at(-1) ?? '', nota }))
 }
 
 async function web29(c: Ctx): Promise<ReglaPerfil> {
@@ -376,25 +377,25 @@ async function web29(c: Ctx): Promise<ReglaPerfil> {
   const crear = async (n: string, stock = 5) => {
     const p = await quiere(c.ad, 'crearProducto')(a, { nombre: marca(n), stock })
     const s = await leer(a, p)
-    if (s !== stock) throw new Error(`el producto quedó con ${s} unidades y no con ${stock}`)
+    if (s !== stock) throw new Error(t('perfiles-empresa.web29.unidades', { s, stock }))
     return p
   }
   // uno para sacar 6 de 5 (antes, una salida normal de 1 como control) y otro para 5 salidas de 2 a la vez
   const uno = await crear('producto', 6)
   const control = await sacar(a, uno, 1)
-  if (!control.hecho || (await leer(a, uno)) !== 5) throw new Error(`no pude hacer ni una salida normal de 1 unidad${dijo(control)}`)
+  if (!control.hecho || (await leer(a, uno)) !== 5) throw new Error(t('perfiles-empresa.web29.no_salida', { dicho: dijo(control) }))
   const seis = await sacar(a, uno, 6)
   const tras6 = await leer(a, uno)
   const otro = await crear('producto en paralelo')
   const rs = await Promise.all([1, 2, 3, 4, 5].map(() => sacar(a, otro, 2).catch((e: Error): Intento => ({ hecho: false, estado: 0, detalle: e.message }))))
   const final = await leer(a, otro)
   const aceptadas = rs.filter((x) => x.hecho).length
-  if (tras6 < 0) return r('WEB-29', 'falta', `Con 5 unidades, la app aceptó sacar 6 y el stock quedó en ${tras6}. Rechaza las salidas sin stock (salvo que el negocio lo active a propósito).`)
-  if (final < 0) return r('WEB-29', 'falta', `Con 5 unidades, 5 salidas de 2 a la vez dejaron el stock en ${final} (aceptó ${aceptadas}). Bloquea el stock al descontarlo.`)
+  if (tras6 < 0) return r('WEB-29', 'falta', t('perfiles-empresa.web29.negativo', { stock: tras6 }))
+  if (final < 0) return r('WEB-29', 'falta', t('perfiles-empresa.web29.paralelo', { final, aceptadas }))
   // no quedó negativo, pero ¿dijo que sí a salidas que no tenían stock? (descontar «lo que hay» sin avisar)
-  const recorta = [seis.hecho && `aceptó sacar 6 teniendo 5 (descontó solo hasta ${tras6})`, aceptadas * 2 > 5 - final && `respondió bien a ${aceptadas} salidas de 2 a la vez, pero solo se descontaron ${5 - final}`].filter(Boolean) as string[]
-  if (recorta.length) return r('WEB-29', 'falta', `El stock no quedó negativo, pero la app ${lista(recorta)}, sin avisar que faltaba stock. Una salida sin stock suficiente debe rechazarse entera.`)
-  return r('WEB-29', 'cumple', `Con 5 unidades rechazó sacar 6${dijo(seis)}; de 5 salidas de 2 a la vez aceptó ${aceptadas} y el stock quedó en ${final}.`)
+  const recorta = [seis.hecho && t('perfiles-empresa.web29.recorta_seis', { tras6 }), aceptadas * 2 > 5 - final && t('perfiles-empresa.web29.recorta_paralelo', { aceptadas, descontadas: 5 - final })].filter(Boolean) as string[]
+  if (recorta.length) return r('WEB-29', 'falta', t('perfiles-empresa.web29.falta', { lista: lista(recorta) }))
+  return r('WEB-29', 'cumple', t('perfiles-empresa.web29.cumple', { dicho: dijo(seis), aceptadas, final }))
 }
 
 async function web43(c: Ctx): Promise<ReglaPerfil> {
@@ -417,13 +418,13 @@ async function web43(c: Ctx): Promise<ReglaPerfil> {
   await respaldar()
   await restaurar()
   const b = await c.entrar()
-  if (!b) throw new Error('después de restaurar no pude entrar como administrador')
+  if (!b) throw new Error(t('perfiles-empresa.web43.sin_admin'))
   const malos: string[] = []
   const rc = await quiere(c.ad, 'leerRegistro')(b, cliente)
-  if (!rc.hecho || (rc.nombre && rc.nombre !== nombre)) malos.push('el cliente no volvió')
+  if (!rc.hecho || (rc.nombre && rc.nombre !== nombre)) malos.push(t('perfiles-empresa.web43.cliente'))
   if (factura) {
     const f = await quiere(c.ad, 'leerFactura')(b, factura.id)
-    if (!f.existe || f.numero !== factura.numero || f.estado !== 'emitida') malos.push(`la factura ${factura.numero} no volvió igual`)
+    if (!f.existe || f.numero !== factura.numero || f.estado !== 'emitida') malos.push(t('perfiles-empresa.web43.factura', { numero: factura.numero ?? '' }))
     else {
       // la numeración sigue donde iba
       const otra = await quiere(c.ad, 'crearFactura')(b, { cliente, monto: 10 })
@@ -431,15 +432,15 @@ async function web43(c: Ctx): Promise<ReglaPerfil> {
       const n = (await quiere(c.ad, 'leerFactura')(b, otra)).numero
       const p0 = factura.numero ? partirNumero(factura.numero) : null
       const p1 = n ? partirNumero(n) : null
-      if (p0 && p1 && p0.serie === p1.serie && p1.n !== p0.n + 1) malos.push(`la numeración no siguió (después de ${factura.numero} vino ${n})`)
+      if (p0 && p1 && p0.serie === p1.serie && p1.n !== p0.n + 1) malos.push(t('perfiles-empresa.web43.numeracion', { antes: factura.numero ?? '', despues: n ?? '' }))
     }
   }
   if (producto) {
     const s = await quiere(c.ad, 'leerStock')(b, producto.id)
-    if (s !== producto.stock) malos.push(`el stock cambió de ${producto.stock} a ${s}`)
+    if (s !== producto.stock) malos.push(t('perfiles-empresa.web43.stock', { antes: producto.stock, despues: s }))
   }
-  const que = ['un cliente', factura && 'una factura emitida', producto && 'stock'].filter(Boolean) as string[]
-  return malos.length ? r('WEB-43', 'falta', `Respaldé, borré todo, encendí una instalación limpia y restauré: ${lista(malos)}.`) : r('WEB-43', 'cumple', `Respaldé ${lista(que)}, borré todo, encendí una instalación limpia y restauré: todo volvió igual${factura ? ' y la numeración siguió donde iba' : ''}.`)
+  const que = [t('perfiles-empresa.web43.cliente_label'), factura && t('perfiles-empresa.web43.factura_label'), producto && t('perfiles-empresa.web43.stock_label')].filter(Boolean) as string[]
+  return malos.length ? r('WEB-43', 'falta', t('perfiles-empresa.web43.falta', { lista: lista(malos) })) : r('WEB-43', 'cumple', t('perfiles-empresa.web43.cumple', { lista: lista(que), numero: factura ? t('perfiles-empresa.web43.numeracion_sigue') : '' }))
 }
 
 const hex = () => randomBytes(3).toString('hex')
@@ -469,10 +470,10 @@ export function juntar(estaticas: ReglaPerfil[], vivas: ReglaPerfil[]): ReglaPer
     const v = porId.get(e.id)
     if (!v) return e
     porId.delete(e.id)
-    if (v.estado === 'sin-medir') return e.estado === 'sin-medir' ? { ...e, detalle: `${v.detalle} Leyendo el código: ${e.detalle}` } : { ...e, detalle: `${e.detalle} (Con la app encendida: ${v.detalle})` }
+    if (v.estado === 'sin-medir') return e.estado === 'sin-medir' ? { ...e, detalle: `${v.detalle} ${t('perfiles-empresa.juntar.leyendo', { detalle: e.detalle })}` } : { ...e, detalle: `${e.detalle} ${t('perfiles-empresa.juntar.con_app', { detalle: v.detalle })}` }
     const estado: EstadoPerfil = e.estado === 'falta' || v.estado === 'falta' ? 'falta' : 'cumple'
     const donde = [...(v.donde ?? []), ...(e.donde ?? [])]
-    return { ...v, regla: e.regla, estado, detalle: e.estado === 'sin-medir' ? v.detalle : `${v.detalle} Leyendo el código: ${e.detalle}`, ...(donde.length ? { donde: [...new Set(donde)].slice(0, 20) } : {}) }
+    return { ...v, regla: e.regla, estado, detalle: e.estado === 'sin-medir' ? v.detalle : `${v.detalle} ${t('perfiles-empresa.juntar.leyendo', { detalle: e.detalle })}`, ...(donde.length ? { donde: [...new Set(donde)].slice(0, 20) } : {}) }
   })
   return [...fuera, ...porId.values()].sort((a, b) => a.id.localeCompare(b.id))
 }

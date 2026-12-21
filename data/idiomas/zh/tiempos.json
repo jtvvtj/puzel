@@ -1,0 +1,7 @@
+{
+  "tiempos.no-se": "还不知道需要多久",
+  "tiempos.faltan-min": "大约还需 {n} 分钟",
+  "tiempos.faltan-h": "大约还需 {h} 小时",
+  "tiempos.faltan-h-min": "大约还需 {h} 小时 {n} 分钟",
+  "tiempos.solo-copia": "复制：{falta}"
+}
