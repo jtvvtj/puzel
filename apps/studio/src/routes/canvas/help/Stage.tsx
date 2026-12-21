@@ -394,7 +394,7 @@ function BlockView({ b, s, local, compact }: { b: Block; s: StageState; local: n
               <span className="ml-auto flex gap-3 text-muted-foreground">
                 <span>{t('pantalla-lienzo.video_escena.producto')}</span>
                 <span>{t('pantalla-lienzo.video_escena.precios')}</span>
-                <span>Blog</span>
+                <span>{t('pantalla-lienzo-2.video_escena.blog')}</span>
               </span>
             )}
             <span className={cn('rounded-md bg-foreground px-2 py-0.5 text-background', compact && 'ml-auto')}>{t('pantalla-lienzo.comun.entrar')}</span>

@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Download, Loader2, Sparkles } from '@/components/icons'
 import { Button, Dialog } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import type { DownloadableLib, FetchJob } from '../../../lib-fetch-plugin'
 
 async function loadLibs(): Promise<DownloadableLib[] | null> {
@@ -65,6 +66,7 @@ export function useDownloadableLibs() {
 
 /** Vista previa en vivo del sitio del autor (se sirve desde su web; si no carga, queda el degradado). */
 function LivePreview({ lib, tall }: { lib: DownloadableLib; tall?: boolean }) {
+  const t = useT()
   const [inView, setInView] = useState(false)
   return (
     <div
@@ -78,7 +80,7 @@ function LivePreview({ lib, tall }: { lib: DownloadableLib; tall?: boolean }) {
       {inView && (
         <iframe
           src={lib.showcase}
-          title={`Vista previa de ${lib.title} (sitio oficial)`}
+          title={t('pantalla-shell.librerias.vista_previa', { titulo: lib.title })}
           loading="lazy"
           sandbox="allow-scripts allow-same-origin"
           referrerPolicy="no-referrer"
@@ -87,12 +89,13 @@ function LivePreview({ lib, tall }: { lib: DownloadableLib; tall?: boolean }) {
           style={{ width: '250%', height: '250%', transform: 'scale(0.4)' }}
         />
       )}
-      <span className="absolute right-2 bottom-2 rounded-full bg-background/85 px-2 py-0.5 text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur">en vivo desde {new URL(lib.showcase).host}</span>
+      <span className="absolute right-2 bottom-2 rounded-full bg-background/85 px-2 py-0.5 text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur">{t('pantalla-shell.librerias.en_vivo_desde', { host: new URL(lib.showcase).host })}</span>
     </div>
   )
 }
 
 function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local: boolean; job: FetchJob | null; onStart: () => void }) {
+  const t = useT()
   const [error, setError] = useState<string | null>(null)
   const mine = job?.lib === lib.library ? job : null
   const running = !!mine?.running
@@ -105,7 +108,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
   async function download() {
     setError(null)
     const r = await fetch(`/__tgh/libs/${lib.library}/fetch?thumbs=1`, { method: 'POST', headers: { 'x-tgh-action': 'fetch-lib' } }).catch(() => null)
-    if (!r || !r.ok) return setError(r?.status === 409 ? 'Ya hay una descarga en curso.' : 'No se pudo iniciar la descarga.')
+    if (!r || !r.ok) return setError(r?.status === 409 ? t('pantalla-shell.librerias.error_ya_descargando') : t('pantalla-shell.librerias.error_no_iniciar'))
     onStart()
   }
 
@@ -117,12 +120,12 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
           <h3 className="text-base font-semibold tracking-tight">{lib.title}</h3>
           {downloaded && (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-              <Check className="size-3" /> descargada
+              <Check className="size-3" /> {t('pantalla-shell.librerias.badge_descargada')}
             </span>
           )}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">{lib.tagline}</p>
-        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Qué trae">
+        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t('pantalla-shell.librerias.que_trae')}>
           {lib.highlights.map((h) => (
             <li key={h} className="rounded-full border px-2 py-0.5 text-[11px]">
               {h}
@@ -130,19 +133,19 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
           ))}
         </ul>
         <p className="mt-2 text-xs text-muted-foreground">
-          {lib.total} piezas · Licencia {lib.license}: puedes usarlas en tus apps; su código no se redistribuye, por eso cada uno lo descarga desde el autor.
+          {t('pantalla-shell.librerias.licencia_piezas', { total: lib.total, licencia: lib.license })}
         </p>
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-2">
         {local && (!downloaded || running) && (
           <Button variant="primary" onClick={download} disabled={running || !!job?.running}>
             {running ? <Loader2 className="animate-spin" /> : <Download />}
-            {running ? 'Descargando…' : `Descargar librería (${lib.missing})`}
+            {running ? t('pantalla-shell.librerias.descargando') : t('pantalla-shell.librerias.descargar', { faltan: lib.missing })}
           </Button>
         )}
         {!local && !downloaded && <code className="rounded-md bg-muted px-2 py-1 text-xs">pnpm registry:fetch {lib.library}</code>}
         <a href={lib.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-enlace hover:underline">
-          Sitio del autor <ArrowUpRight className="size-3" />
+          {t('pantalla-shell.librerias.sitio_autor')} <ArrowUpRight className="size-3" />
         </a>
       </div>
       {(mine || error) && (
@@ -153,7 +156,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
             </div>
           ) : null}
           <p className={cn('truncate', (error || mine?.ok === false) && 'text-destructive')}>
-            {error ?? (end ? (mine?.ok ? `Listo: ${end.fetched ?? 0} piezas nuevas en tu libro, con miniaturas generadas en tu máquina.` : end.message) : last?.message)}
+            {error ?? (end ? (mine?.ok ? t('pantalla-shell.librerias.listo', { nuevas: end.fetched ?? 0 }) : end.message) : last?.message)}
           </p>
         </div>
       )}
@@ -162,6 +165,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
 }
 
 export function MoreLibraries({ variant }: { variant: 'banner' | 'full' }) {
+  const t = useT()
   const { libs, local, reload } = useDownloadableLibs()
   const { job, refresh } = useFetchJob(reload)
   const [open, setOpen] = useState(false)
@@ -182,11 +186,10 @@ export function MoreLibraries({ variant }: { variant: 'banner' | 'full' }) {
     return (
       <section id="descargables" aria-labelledby="descargables-t" className="mb-10">
         <h2 id="descargables-t" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-          <Sparkles className="size-5 text-enlace" /> Librerías para descargar
+          <Sparkles className="size-5 text-enlace" /> {t('pantalla-shell.librerias.titulo_full')}
         </h2>
         <p className="mt-1 mb-4 max-w-2xl text-sm text-muted-foreground">
-          Sus autores permiten usarlas en tus apps pero no redistribuirlas, así que tgh trae solo sus fichas. Con un clic se descargan desde la fuente oficial, en tu máquina, con la versión fijada y sus
-          créditos.
+          {t('pantalla-shell.librerias.explicacion_full')}
         </p>
         {grid}
       </section>
@@ -197,18 +200,18 @@ export function MoreLibraries({ variant }: { variant: 'banner' | 'full' }) {
       <div className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl border bg-gradient-to-r from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-4 py-3 md:mx-6" data-testid="more-libraries">
         <Sparkles className="size-5 shrink-0 text-enlace" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">Más librerías para descargar</p>
+          <p className="text-sm font-semibold">{t('pantalla-shell.librerias.banner_titulo')}</p>
           <p className="text-xs text-muted-foreground">
             {pending.length
-              ? `${pending.map((l) => l.title).join(', ')}: ${pending.reduce((a, l) => a + l.missing, 0)} piezas con animaciones y efectos. Se descargan desde su autor, en tu máquina.`
-              : 'Todas las librerías están descargadas.'}
+              ? t('pantalla-shell.librerias.banner_pendientes', { librerias: pending.map((l) => l.title).join(', '), n: pending.reduce((a, l) => a + l.missing, 0) })
+              : t('pantalla-shell.librerias.banner_todas')}
           </p>
         </div>
         <Button variant="primary" onClick={() => setOpen(true)}>
-          Ver y descargar
+          {t('pantalla-shell.librerias.banner_ver')}
         </Button>
       </div>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Más librerías para descargar" description="Vista previa en vivo desde el sitio de cada autor." className="max-w-5xl">
+      <Dialog open={open} onClose={() => setOpen(false)} title={t('pantalla-shell.librerias.banner_titulo')} description={t('pantalla-shell.librerias.dialogo_descripcion')} className="max-w-5xl">
         <div className="max-h-[70vh] overflow-y-auto p-4">{grid}</div>
       </Dialog>
     </>

@@ -10,6 +10,7 @@ import { Component, lazy, Suspense, type ComponentType, type ErrorInfo, type Laz
 import type { ManifestEntry } from '@tgh/registry/schema'
 import { fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from '@tgh/exporter/registry-node'
 import { loadComponent, loadDemo, loadSource } from '@/lib/registry-detail'
+import { t } from '@/lib/idioma'
 import { useFrameStyle } from './frame-context'
 
 type AnyComponent = ComponentType<Record<string, unknown>>
@@ -22,7 +23,7 @@ function lazyFor(item: ManifestEntry, view: 'component' | 'demo'): LazyExoticCom
     C = lazy(async () => {
       if (view === 'demo') {
         const D = await loadDemo(item)
-        if (!D) throw new Error('Este componente no tiene demo.')
+        if (!D) throw new Error(t('pantalla-lienzo-2.registry.sin_demo'))
         return { default: D as AnyComponent }
       }
       return { default: await loadComponent(item) }
@@ -54,9 +55,9 @@ class NodeBoundary extends Component<{ item: ManifestEntry; children: ReactNode;
     const { item } = this.props
     return (
       <div role="alert" className="m-2 rounded-lg border border-red-500/40 bg-red-500/10 p-3 font-sans text-xs text-red-700 dark:text-red-300">
-        <p className="font-semibold">No se pudo renderizar «{item.title}»</p>
+        <p className="font-semibold">{t('pantalla-lienzo-2.registry.no_renderizar', { titulo: item.title })}</p>
         <p className="mt-1 font-mono break-words opacity-80">{this.state.error.message}</p>
-        <p className="mt-1 opacity-70">Prueba cambiar sus propiedades, la vista (Demo/Componente) o elimínalo.</p>
+        <p className="mt-1 opacity-70">{t('pantalla-lienzo-2.registry.prueba')}</p>
       </div>
     )
   }
@@ -66,7 +67,7 @@ function Skeleton({ item }: { item: ManifestEntry }) {
   return (
     <div className="flex min-h-16 items-center justify-center gap-2 rounded-lg border border-dashed border-current/15 p-4 font-sans text-xs opacity-60">
       <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
-      Cargando {item.title}…
+      {t('pantalla-lienzo-2.registry.cargando', { titulo: item.title })}
     </div>
   )
 }

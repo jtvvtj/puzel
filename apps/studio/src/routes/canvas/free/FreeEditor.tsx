@@ -151,7 +151,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
       }) }
     })
   const agregarIcono = (lucide: string, nombre: string) =>
-    place([{ id: newId('image'), type: 'image', ...centered(96, 96), props: { ...DEFAULTS.image.props, src: iconoSrc(lucide, '#18181b', 'normal'), alt: `Ícono: ${nombre.toLowerCase()}`, radius: 0, fit: 'contain', icono: lucide, iconoColor: '#18181b', iconoTrazo: 'normal' } }])
+    place([{ id: newId('image'), type: 'image', ...centered(96, 96), props: { ...DEFAULTS.image.props, src: iconoSrc(lucide, '#18181b', 'normal'), alt: tr('pantalla-lienzo-2.libre.icono_alt', { nombre: nombre.toLowerCase() }), radius: 0, fit: 'contain', icono: lucide, iconoColor: '#18181b', iconoTrazo: 'normal' } }])
   useEffect(() => {
     void cargarLetras()
     if (avisoLetras) toast(tr('pantalla-lienzo.libre.aviso_letras'))
@@ -369,7 +369,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
           </AnimatePresence>
         </main>
 
-        <aside className={cn('w-72 shrink-0 overflow-y-auto border-l max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full max-xl:bg-background', parte !== 'cambiar' && 'max-xl:hidden')} aria-label="Propiedades">
+        <aside className={cn('w-72 shrink-0 overflow-y-auto border-l max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full max-xl:bg-background', parte !== 'cambiar' && 'max-xl:hidden')} aria-label={tr('pantalla-lienzo-2.libre.propiedades_aria')}>
           <Inspector
             doc={doc}
             sel={sel}

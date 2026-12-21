@@ -1,0 +1,12 @@
+{
+  "pantalla-piezas-2.codigo.archivos": "Archivos",
+  "pantalla-piezas-2.codigo.codigo_fuente": "Código fuente",
+  "pantalla-piezas-2.codigo.copiado": "Copiado",
+  "pantalla-piezas-2.codigo.copiar": "Copiar",
+  "pantalla-piezas-2.codigo.copiar_portapapeles": "Copiar al portapapeles",
+  "pantalla-piezas-2.codigo.descargar": "Descargar",
+  "pantalla-piezas-2.codigo.descargar_archivo": "Descargar {archivo}",
+  "pantalla-piezas-2.codigo.lineas": "{n} líneas",
+  "pantalla-piezas-2.vista_previa.cargando": "Cargando vista previa",
+  "pantalla-piezas-2.vista_previa.titulo": "Vista previa de {id}"
+}

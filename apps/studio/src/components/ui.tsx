@@ -6,6 +6,7 @@ import { forwardRef, useEffect, useId, useRef, useState, type ButtonHTMLAttribut
 import { X } from '@/components/icons'
 import { create } from 'zustand'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { normalize } from './book/text'
 
 // ---------------------------------------------------------------- botones
@@ -67,6 +68,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descId = useId()
+  const t = useT()
   useEffect(() => {
     const d = ref.current
     if (!d) return
@@ -117,7 +119,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
                 </p>
               )}
             </div>
-            <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Cerrar" className="-mt-1 -mr-2">
+            <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t('pantalla-resto-2.ui.cerrar')} className="-mt-1 -mr-2">
               <X />
             </Button>
           </div>
@@ -269,8 +271,9 @@ export function toast(message: ReactNode, action?: Toast['action'], ms = 3200) {
 
 export function Toaster() {
   const list = useToasts((s) => s.list)
+  const tr = useT()
   return (
-    <div aria-live="polite" role="status" aria-label="Notificaciones" className="pointer-events-none fixed inset-x-0 bottom-12 z-[100] flex flex-col items-center gap-2 px-4">
+    <div aria-live="polite" role="status" aria-label={tr('pantalla-resto-2.ui.notificaciones')} className="pointer-events-none fixed inset-x-0 bottom-12 z-[100] flex flex-col items-center gap-2 px-4">
       {list.map((t) => (
         <div key={t.id} className="tgh-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
           <span className="min-w-0 flex-1">{t.message}</span>

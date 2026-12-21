@@ -1,0 +1,14 @@
+{
+  "pantalla-resto-2.propsform.deslizador": "{label}（滑块）",
+  "pantalla-resto-2.propsform.selector": "{label}（选择器）",
+  "pantalla-resto-2.propsform.sin_props": "此组件没有可编辑的 props。使用 Playground 标签页实时修改其代码。",
+  "pantalla-resto-2.propsform.slot_placeholder": "示例文本（在画布中：放置区域）",
+  "pantalla-resto-2.quien.cobro.claude": "从你的 Claude 账户中扣除。",
+  "pantalla-resto-2.quien.cobro.gratis": "免费。可能中途用完：我会保存已完成的部分并通知你。",
+  "pantalla-resto-2.quien.cobro.opencode_go": "从你的 OpenCode Go 套餐中扣除。不是单独收费。",
+  "pantalla-resto-2.quien.ir_a_opencode": "前往 OpenCode",
+  "pantalla-resto-2.quien.leyenda": "哪个 AI 构建它？",
+  "pantalla-resto-2.quien.sin_asistente": "你还需要安装一个助手。最简单的是 OpenCode，它有免费选项。",
+  "pantalla-resto-2.ui.cerrar": "关闭",
+  "pantalla-resto-2.ui.notificaciones": "通知"
+}

@@ -9,6 +9,7 @@ import { Barra, Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Hoja, Lista, Nu
 import { btn, Button } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
 import { Anotar, Puntito, useNotasDe } from '@/escritorio/Notas'
@@ -17,9 +18,10 @@ import { IR, pendientes, tomarIr } from '@/lib/notas'
 type Pagina = { titulo: (a: Resumen) => ReactNode; bajada: ReactNode; ancho?: string; acciones?: (a: Resumen) => ReactNode; sinHacer?: boolean }
 /** Lo que se repite: cuál app, si ya está hecha, y la carga de sus datos. */
 function Marco({ p, ver }: { p: Pagina; ver: (a: Resumen) => ReactNode }) {
+  const tr = useT()
   const { app, apps, error } = useMiApp()
   if (!apps) return <Espera />
-  if (!app) return error ? <Hoja titulo="Mi app"><Dicho>{error}</Dicho></Hoja> : <SinApp para="Cuando tengas una, esta página te ayudará con ella." />
+  if (!app) return error ? <Hoja titulo={tr('pantalla-mi-3.comun.mi_app')}><Dicho>{error}</Dicho></Hoja> : <SinApp para={tr('pantalla-mi-3.marco.sin_app')} />
   return (
     <Hoja titulo={p.titulo(app)} bajada={p.bajada} ancho={p.ancho} acciones={<><ElegirApp />{p.acciones?.(app)}</>}>
       {app.hecha || p.sinHacer ? (
@@ -32,30 +34,44 @@ function Marco({ p, ver }: { p: Pagina; ver: (a: Resumen) => ReactNode }) {
 }
 /** Lo que se dice mientras la app no está hecha: si trabaja, si espera una decisión, y cómo llegar ahí. */
 export function SinTerminar({ app }: { app: Resumen }) {
+  const tr = useT()
   const espera = !andando(app.fase) && (app.pausa === 'copia' || app.pausa === 'gasto')
   const ir = (t: string) => <Link to="/mi" className={btn({ variant: 'primary', size: 'md' })}>{t}</Link>
   if (espera)
     return (
-      <Dicho tono="azul" titulo="Esta app espera que la revises" der={ir('Ir a decidir')}>
-        {app.pausa === 'copia' ? 'Mira cómo quedó la copia y toca «Arreglarla».' : 'Llegó al límite de gasto que pusiste: dime si sigue.'}
+      <Dicho tono="azul" titulo={tr('pantalla-mi-3.sin_terminar.espera_titulo')} der={ir(tr('pantalla-mi-3.sin_terminar.ir_decidir'))}>
+        {app.pausa === 'copia' ? tr('pantalla-mi-3.sin_terminar.mira_copia') : tr('pantalla-mi-3.sin_terminar.limite_gasto')}
       </Dicho>
     )
   return (
-    <Dicho tono="azul" titulo={andando(app.fase) ? 'Todavía la estoy haciendo' : 'Todavía no está hecha'} der={ir(andando(app.fase) ? 'Ver cómo va' : 'Ver cómo quedó')}>
-      Cuando termine, aquí verás todo.
+    <Dicho tono="azul" titulo={andando(app.fase) ? tr('pantalla-mi-3.sin_terminar.haciendo') : tr('pantalla-mi-3.sin_terminar.sin_hacer')} der={ir(andando(app.fase) ? tr('pantalla-mi-3.sin_terminar.ver_como_va') : tr('pantalla-mi-3.sin_terminar.ver_como_quedo'))}>
+      {tr('pantalla-mi-3.sin_terminar.cuando_termine')}
     </Dicho>
   )
 }
-export const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: string; otraVez: () => void }; children: (x: T) => ReactNode }) =>
-  d.datos ? children(d.datos) : d.error ? <Dicho der={<Button size="md" onClick={d.otraVez}>Intentar de nuevo</Button>}>{d.error}</Dicho> : <Espera>Estoy mirando tu app…</Espera>
+export const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: string; otraVez: () => void }; children: (x: T) => ReactNode }) => {
+  const tr = useT()
+  return d.datos ? children(d.datos) : d.error ? <Dicho der={<Button size="md" onClick={d.otraVez}>{tr('pantalla-mi-3.comun.reintentar')}</Button>}>{d.error}</Dicho> : <Espera>{tr('pantalla-mi-3.cargada.mirando')}</Espera>
+}
 
 // ---------------------------------------------------------------- qué falta
 export interface Paso { id: string; titulo: string; porque: string; listo: boolean; hacer?: string }
-const CORTO: Record<string, string> = { hecha: 'Hecha', probada: 'Probada', detalles: 'Detalles', fotos: 'Fotos', textos: 'Textos', copia: 'Copia', correos: 'Correos', pagos: 'Pagos', publicar: 'Internet' }
+const CORTO: Record<string, string> = {
+  get hecha() { return tr('pantalla-mi-3.corto.hecha') },
+  get probada() { return tr('pantalla-mi-3.corto.probada') },
+  get detalles() { return tr('pantalla-mi-3.corto.detalles') },
+  get fotos() { return tr('pantalla-mi-3.corto.fotos') },
+  get textos() { return tr('pantalla-mi-3.corto.textos') },
+  get copia() { return tr('pantalla-mi-3.corto.copia') },
+  get correos() { return tr('pantalla-mi-3.corto.correos') },
+  get pagos() { return tr('pantalla-mi-3.corto.pagos') },
+  get publicar() { return tr('pantalla-mi-3.corto.publicar') },
+}
 export type DatosFalta = { pasos: Paso[]; detalles: Detalle[] }
 type Cargable<T> = { datos: T | null; error: string; otraVez: () => void }
 /** `d`: los datos ya pedidos (la vista «Terminar» los usa también para contar). */
 export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) {
+  const tr = useT()
   const propio = useDatos<DatosFalta>(dado ? null : `/apps/${a.id}/falta`)
   const d = dado ?? propio
   const pedirle = usePedirle()
@@ -66,20 +82,20 @@ export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) 
         const sigue = pasos.find((p) => !p.listo)
         const boton = (p: Paso) => {
           const v = p === sigue ? ('primary' as const) : ('outline' as const)
-          if (p.id === 'hecha' || p.hacer === 'seguir') return <Link to={p.id === 'probada' && p.listo ? '/mi/revisar' : '/mi'} search={p.id === 'probada' && p.listo ? { pestana: 'pruebas' } : undefined} className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? (p.id === 'hecha' ? 'Abrirla' : 'Ver pruebas') : 'Seguir'}</Link>
-          if (p.hacer === 'copia') return <Link to="/mi/copia" className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? 'Ver' : 'Guardar copia'}</Link>
-          if (p.hacer === 'fotos') return <Link to="/mi" className={btn({ variant: v, size: 'md' })}>Ponerlas</Link>
-          if (p.hacer === 'textos') return <Button variant={v} size="md" onClick={() => pedirle(`Completa los textos que quedaron en blanco (${p.porque.split(': ')[1] ?? ''}). Estos son los míos:\n`)}>Ayúdame</Button>
-          return p.listo ? null : <Link to="/mi/terminar" search={{ pestana: 'internet' }} className={btn({ variant: v, size: 'md' })}>Ayúdame</Link>
+          if (p.id === 'hecha' || p.hacer === 'seguir') return <Link to={p.id === 'probada' && p.listo ? '/mi/revisar' : '/mi'} search={p.id === 'probada' && p.listo ? { pestana: 'pruebas' } : undefined} className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? (p.id === 'hecha' ? tr('pantalla-mi-3.falta.abrirla') : tr('pantalla-mi-3.falta.ver_pruebas')) : tr('pantalla-mi-3.falta.seguir')}</Link>
+          if (p.hacer === 'copia') return <Link to="/mi/copia" className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? tr('pantalla-mi-3.comun.ver') : tr('pantalla-mi-3.falta.guardar_copia')}</Link>
+          if (p.hacer === 'fotos') return <Link to="/mi" className={btn({ variant: v, size: 'md' })}>{tr('pantalla-mi-3.falta.ponerlas')}</Link>
+          if (p.hacer === 'textos') return <Button variant={v} size="md" onClick={() => pedirle(`Completa los textos que quedaron en blanco (${p.porque.split(': ')[1] ?? ''}). Estos son los míos:\n`)}>{tr('pantalla-mi-3.comun.ayudame')}</Button>
+          return p.listo ? null : <Link to="/mi/terminar" search={{ pestana: 'internet' }} className={btn({ variant: v, size: 'md' })}>{tr('pantalla-mi-3.comun.ayudame')}</Link>
         }
         return (
           <>
             <section className="rounded-xl border bg-fondo p-5 sm:p-6">
               <p className="flex flex-wrap items-baseline gap-x-3">
                 <span className="text-4xl font-semibold tabular-nums">{listos}</span>
-                <span className="text-muted-foreground">de {pasos.length} listos.{sigue ? ` Sigue: ${sigue.titulo.toLowerCase()}.` : ' No falta nada.'}</span>
+                <span className="text-muted-foreground">{tr('pantalla-mi-3.falta.de_listos', { n: pasos.length })}{sigue ? tr('pantalla-mi-3.falta.sigue', { titulo: sigue.titulo.toLowerCase() }) : tr('pantalla-mi-3.falta.no_falta_nada')}</span>
               </p>
-              <Tablero className="mt-4" etiqueta="Avance para terminarla" cols={pasos.length} colsChico={3} alto={pasos.length > 7 ? 0.95 : 0.75} semilla={7} piezas={pasos.map((p, i) => ({ nombre: CORTO[p.id] ?? p.titulo, tono: p.listo ? (((i % 3) + 1) as Tono) : p === sigue ? 'falta' : 'espera' }))} />
+              <Tablero className="mt-4" etiqueta={tr('pantalla-mi-3.falta.etiqueta_avance')} cols={pasos.length} colsChico={3} alto={pasos.length > 7 ? 0.95 : 0.75} semilla={7} piezas={pasos.map((p, i) => ({ nombre: CORTO[p.id] ?? p.titulo, tono: p.listo ? (((i % 3) + 1) as Tono) : p === sigue ? 'falta' : 'espera' }))} />
             </section>
             <div className="flex flex-wrap items-start gap-5">
               <Caja className="flex-[3_1_440px]">
@@ -94,7 +110,7 @@ export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) 
               <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-5">
                 {!!detalles.length && (
                   <Caja>
-                    <Cabeza nota={detalles.length}>Lo que se ve mal</Cabeza>
+                    <Cabeza nota={detalles.length}>{tr('pantalla-mi-3.falta.lo_que_se_ve_mal')}</Cabeza>
                     <ul className="max-h-72 space-y-2.5 overflow-y-auto px-5 py-4">
                       {detalles.map((x, i) => (
                         <li key={i} className="text-sm">
@@ -105,13 +121,13 @@ export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) 
                   </Caja>
                 )}
                 <Caja>
-                  <Cabeza>Si quieres, además</Cabeza>
+                  <Cabeza>{tr('pantalla-mi-3.falta.si_quieres')}</Cabeza>
                   <Lista>
-                    <Renglon titulo="Agregarle algo" detalle="Lo que tienen las apps grandes">
-                      <Link to="/mi/terminar" search={{ pestana: 'opcional' }} className={btn({ variant: 'ghost', size: 'md' })}>Ver</Link>
+                    <Renglon titulo={tr('pantalla-mi-3.falta.agregarle_algo')} detalle={tr('pantalla-mi-3.falta.lo_que_tienen_grandes')}>
+                      <Link to="/mi/terminar" search={{ pestana: 'opcional' }} className={btn({ variant: 'ghost', size: 'md' })}>{tr('pantalla-mi-3.comun.ver')}</Link>
                     </Renglon>
-                    <Renglon titulo="Ordenarla por dentro" detalle="Para cambiarla más fácil después">
-                      <Link to="/mi/revisar" search={{ pestana: 'como' }} className={btn({ variant: 'ghost', size: 'md' })}>Ver</Link>
+                    <Renglon titulo={tr('pantalla-mi-3.falta.ordenarla_por_dentro')} detalle={tr('pantalla-mi-3.falta.cambiarla_mas_facil')}>
+                      <Link to="/mi/revisar" search={{ pestana: 'como' }} className={btn({ variant: 'ghost', size: 'md' })}>{tr('pantalla-mi-3.comun.ver')}</Link>
                     </Renglon>
                   </Lista>
                 </Caja>
@@ -127,6 +143,7 @@ export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) 
 // ---------------------------------------------------------------- revisar
 export interface Revision { partes: number; colores: { archivo: string; nombre: string; colores: number }[]; huecos: { nombre: string; usadoEn: string[] }[]; problemas: { nombre: string; archivo: string; que: string[] }[]; conServidor: boolean; reglas: Resumen['reglas']; pagina: boolean }
 export function Revisar({ a, d: dado }: { a: Resumen; d?: Cargable<Revision> }) {
+  const tr = useT()
   const propio = useDatos<Revision>(dado ? null : `/apps/${a.id}/revision`)
   const d = dado ?? propio
   const pedirle = usePedirle()
@@ -138,39 +155,39 @@ export function Revisar({ a, d: dado }: { a: Resumen; d?: Cargable<Revision> }) 
         return (
           <>
             <div className="flex flex-wrap gap-4">
-              <Numero titulo="Partes" valor={r.partes} />
-              <Numero titulo="Por mejorar" valor={r.problemas.length} nota={r.problemas.length === 1 ? 'lugar' : 'lugares'} />
-              <Numero titulo="Colores sueltos" valor={suma} />
-              {r.reglas && <Numero titulo="Pruebas pasadas" valor={r.reglas.cumple} nota={`de ${r.reglas.total}`} />}
+              <Numero titulo={tr('pantalla-mi-3.revisar.partes')} valor={r.partes} />
+              <Numero titulo={tr('pantalla-mi-3.revisar.por_mejorar')} valor={r.problemas.length} nota={r.problemas.length === 1 ? tr('pantalla-mi-3.comun.lugar') : tr('pantalla-mi-3.comun.lugares')} />
+              <Numero titulo={tr('pantalla-mi-3.revisar.colores_sueltos')} valor={suma} />
+              {r.reglas && <Numero titulo={tr('pantalla-mi-3.revisar.pruebas_pasadas')} valor={r.reglas.cumple} nota={tr('pantalla-mi-3.revisar.de_total', { n: r.reglas.total })} />}
             </div>
             <div className="flex flex-wrap items-start gap-5">
               <Caja className="flex-[3_1_440px]">
-                <Cabeza nota={r.colores.length ? `en ${r.colores.length} ${r.colores.length === 1 ? 'lugar' : 'lugares'}` : undefined} der={r.colores.length > 0 && <Button variant="primary" onClick={() => pedirle(`Junta los colores sueltos en un solo lugar para poder cambiarlos de una vez, sin que cambie cómo se ve nada. Están en: ${r.colores.slice(0, 12).map((c) => c.archivo).join(', ')}.`)}><Pencil /> Pedir que los junte</Button>}>
-                  Colores sueltos
+                <Cabeza nota={r.colores.length ? tr('pantalla-mi-3.revisar.en_lugares', { n: r.colores.length }) : undefined} der={r.colores.length > 0 && <Button variant="primary" onClick={() => pedirle(`Junta los colores sueltos en un solo lugar para poder cambiarlos de una vez, sin que cambie cómo se ve nada. Están en: ${r.colores.slice(0, 12).map((c) => c.archivo).join(', ')}.`)}><Pencil /> {tr('pantalla-mi-3.revisar.pedir_que_los_junte')}</Button>}>
+                  {tr('pantalla-mi-3.revisar.colores_sueltos')}
                 </Cabeza>
-                <p className="px-5 pt-4 pb-1 text-muted-foreground">{r.colores.length ? 'Si un día cambias el color de tu marca, habría que cambiarlo en cada lugar. Juntos, se cambian una sola vez.' : 'Tus colores ya están juntos en un solo lugar.'}</p>
+                <p className="px-5 pt-4 pb-1 text-muted-foreground">{r.colores.length ? tr('pantalla-mi-3.revisar.colores_detalle_muchos') : tr('pantalla-mi-3.revisar.colores_detalle_juntos')}</p>
                 <div className="mt-3 border-t" />
                 <Lista>
                   {r.colores.slice(0, 12).map((c) => (
                     <li key={c.archivo} className="flex items-center gap-4 px-5 py-3" title={c.archivo}>
                       <span className="min-w-0 flex-1 truncate font-medium">{c.nombre}</span>
                       <Barra parte={(c.colores / max) * 100} className="max-w-32" />
-                      <span className="w-20 text-right text-sm text-muted-foreground tabular-nums">{c.colores} colores</span>
+                      <span className="w-20 text-right text-sm text-muted-foreground tabular-nums">{tr('pantalla-mi-3.revisar.colores_cuenta', { n: c.colores })}</span>
                     </li>
                   ))}
                 </Lista>
               </Caja>
               <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-5">
                 <Caja>
-                  <Cabeza>Qué es</Cabeza>
+                  <Cabeza>{tr('pantalla-mi-3.revisar.que_es')}</Cabeza>
                   <Lista>
-                    <Renglon titulo={r.pagina ? 'Una página' : 'Una app web'} detalle="Se ve en computador, tablet y celular" />
-                    <Renglon titulo={r.conServidor ? 'Guarda datos' : 'No guarda datos'} detalle={r.conServidor ? 'Cuentas y lo que la gente hace en ella' : 'Solo muestra información'} />
+                    <Renglon titulo={r.pagina ? tr('pantalla-mi-3.revisar.una_pagina') : tr('pantalla-mi-3.revisar.una_app_web')} detalle={tr('pantalla-mi-3.revisar.se_ve_en')} />
+                    <Renglon titulo={r.conServidor ? tr('pantalla-mi-3.revisar.guarda_datos') : tr('pantalla-mi-3.revisar.no_guarda_datos')} detalle={r.conServidor ? tr('pantalla-mi-3.revisar.cuentas_y_gente') : tr('pantalla-mi-3.revisar.solo_informacion')} />
                   </Lista>
                 </Caja>
                 {!!r.problemas.length && (
                   <Caja>
-                    <Cabeza nota={r.problemas.length}>Conviene ordenar</Cabeza>
+                    <Cabeza nota={r.problemas.length}>{tr('pantalla-mi-3.revisar.conviene_ordenar')}</Cabeza>
                     <Lista>
                       {r.problemas.slice(0, 8).map((p) => (
                         <Renglon key={p.archivo} titulo={p.nombre} detalle={p.que.join('. ')} />
@@ -190,6 +207,7 @@ export function Revisar({ a, d: dado }: { a: Resumen; d?: Cargable<Revision> }) 
 // ---------------------------------------------------------------- qué agregar
 export interface Agregar { faltan: { nombre: string; pieza: { id: string; titulo: string; libreria: string } | null }[]; tienes: string[]; grandes: [string, string][]; aMano: unknown[] }
 export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> }) {
+  const tr = useT()
   const propio = useDatos<Agregar>(dado ? null : `/apps/${a.id}/agregar`)
   const d = dado ?? propio
   const [q, setQ] = useState('')
@@ -199,7 +217,7 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
     <Cargada d={d}>
       {(x) => (
         <>
-          {!!x.grandes.length && <p className="text-muted-foreground">Comparé con {x.grandes.slice(0, 3).map(([n]) => n).join(', ')}.</p>}
+          {!!x.grandes.length && <p className="text-muted-foreground">{tr('pantalla-mi-3.agregar.compare_con', { nombres: x.grandes.slice(0, 3).map(([n]) => n).join(', ') })}</p>}
           {x.faltan.length ? (
             <div className="grid gap-5 md:grid-cols-2">
               {x.faltan.map((f) => {
@@ -212,17 +230,17 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
                         {f.pieza && !sinFoto.has(f.pieza.id) ? <img src={`${import.meta.env.BASE_URL}thumbs/${lib}/${nombre}.webp`} alt="" loading="lazy" className="size-full object-cover" /> : <Sparkles className="size-5" />}
                       </span>
                       <span className="min-w-0">
-                        <span className="block font-semibold break-words">{f.pieza?.titulo ?? 'Se hace a tu medida'}</span>
-                        <span className="block text-sm text-muted-foreground">{f.pieza ? 'Una pieza que puede servir de punto de partida' : 'Te la muestro antes de que la aceptes'}</span>
+                        <span className="block font-semibold break-words">{f.pieza?.titulo ?? tr('pantalla-mi-3.agregar.a_tu_medida')}</span>
+                        <span className="block text-sm text-muted-foreground">{f.pieza ? tr('pantalla-mi-3.agregar.pieza_partida') : tr('pantalla-mi-3.agregar.anteces_aceptes')}</span>
                       </span>
                     </div>
                     <div className="mt-4 flex flex-wrap gap-2">
                       <Button size="md" variant="primary" onClick={() => pedirle(`Agrega esto a mi app: ${f.nombre}.${f.pieza ? ` Puedes partir de la pieza ${f.pieza.id}.` : ''} Que se vea como el resto y no quites nada.`)}>
-                        Pedirlo
+                        {tr('pantalla-mi-3.comun.pedirlo')}
                       </Button>
                       {f.pieza && (
                         <Link to="/book/$lib/$name" params={{ lib: lib!, name: nombre! }} className={btn({ variant: 'ghost', size: 'md' })}>
-                          <Eye /> Ver la pieza
+                          <Eye /> {tr('pantalla-mi-3.agregar.ver_la_pieza')}
                         </Link>
                       )}
                     </div>
@@ -231,7 +249,7 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
               })}
             </div>
           ) : (
-            <Dicho tono="azul" titulo={x.grandes.length ? 'No le falta nada de lo habitual' : 'No tengo con qué compararla'}>{x.grandes.length ? 'Tiene todo lo que reviso en las apps grandes de su tipo.' : 'De este tipo de app todavía no conozco las funciones habituales. Dime tú qué te gustaría.'}</Dicho>
+            <Dicho tono="azul" titulo={x.grandes.length ? tr('pantalla-mi-3.agregar.no_le_falta') : tr('pantalla-mi-3.agregar.no_tengo_comparacion')}>{x.grandes.length ? tr('pantalla-mi-3.agregar.tiene_todo') : tr('pantalla-mi-3.agregar.no_conozco')}</Dicho>
           )}
           <Caja className="p-4">
             <form
@@ -241,15 +259,15 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
                 void ir({ to: '/book', search: { q: q.trim() || undefined } })
               }}
             >
-              <label htmlFor="otra" className="sr-only">Qué te gustaría agregar</label>
-              <input id="otra" className={cn(entrada, 'flex-[1_1_240px]')} value={q} onChange={(e) => setQ(e.target.value)} placeholder="O dime qué te gustaría agregar" />
-              <Button type="submit" size="md" className="h-auto min-h-11"><Search /> Buscar piezas</Button>
-              <Button size="md" variant="primary" className="h-auto min-h-11" disabled={!q.trim()} onClick={() => pedirle(`Agrega esto a mi app: ${q.trim()}`)}>Pedirlo</Button>
+              <label htmlFor="otra" className="sr-only">{tr('pantalla-mi-3.agregar.que_te_gustaria')}</label>
+              <input id="otra" className={cn(entrada, 'flex-[1_1_240px]')} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('pantalla-mi-3.agregar.placeholder')} />
+              <Button type="submit" size="md" className="h-auto min-h-11"><Search /> {tr('pantalla-mi-3.agregar.buscar_piezas')}</Button>
+              <Button size="md" variant="primary" className="h-auto min-h-11" disabled={!q.trim()} onClick={() => pedirle(`Agrega esto a mi app: ${q.trim()}`)}>{tr('pantalla-mi-3.comun.pedirlo')}</Button>
             </form>
           </Caja>
           {!!x.tienes.length && (
             <Caja>
-              <Cabeza nota={`${x.tienes.length} de ${x.tienes.length + x.faltan.length} funciones habituales`}>Ya lo tienes</Cabeza>
+              <Cabeza nota={tr('pantalla-mi-3.agregar.funciones_habituales', { n: x.tienes.length, total: x.tienes.length + x.faltan.length })}>{tr('pantalla-mi-3.agregar.ya_lo_tienes')}</Cabeza>
               <ul className="grid gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-2 lg:grid-cols-3">
                 {x.tienes.map((t) => (
                   <li key={t} className="flex items-center gap-3"><Punto />{t}</li>
@@ -257,7 +275,7 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
               </ul>
             </Caja>
           )}
-          <p className="text-sm text-muted-foreground">Es una pista: quizás ya tengas alguna con otro nombre.</p>
+          <p className="text-sm text-muted-foreground">{tr('pantalla-mi-3.agregar.es_pista')}</p>
         </>
       )}
     </Cargada>
@@ -266,9 +284,19 @@ export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> })
 
 // ---------------------------------------------------------------- mapa
 interface Pieza { nombre: string; tipo: 'base' | 'adentro' | 'pagina' | 'prueba' | 'falta'; detalle: string }
-const TIPO: Record<Pieza['tipo'], [string, Tono]> = { base: ['Lo que pone Puzel', 1], adentro: ['Por dentro', 2], pagina: ['Páginas', 3], prueba: ['Pruebas', 5], falta: ['Podrías agregar', 'falta'] }
-export const MapaPage = () => <Marco p={{ titulo: (a) => `Mapa de piezas de ${a.nombre}`, bajada: 'Cada pieza es una parte de tu app. Las punteadas son ideas que podrías agregar.' }} ver={(a) => <Mapa a={a} />} />
+const TIPO: Record<Pieza['tipo'], [string, Tono]> = {
+  get base(): [string, Tono] { return [tr('pantalla-mi-3.tipo.base'), 1] },
+  get adentro(): [string, Tono] { return [tr('pantalla-mi-3.tipo.adentro'), 2] },
+  get pagina(): [string, Tono] { return [tr('pantalla-mi-3.tipo.pagina'), 3] },
+  get prueba(): [string, Tono] { return [tr('pantalla-mi-3.tipo.prueba'), 5] },
+  get falta(): [string, Tono] { return [tr('pantalla-mi-3.tipo.falta'), 'falta'] },
+}
+export const MapaPage = () => {
+  const tr = useT()
+  return <Marco p={{ titulo: (a) => tr('pantalla-mi-3.mapa.titulo', { nombre: a.nombre }), bajada: tr('pantalla-mi-3.mapa.bajada') }} ver={(a) => <Mapa a={a} />} />
+}
 function Mapa({ a }: { a: Resumen }) {
+  const tr = useT()
   const d = useDatos<{ piezas: Pieza[] }>(`/apps/${a.id}/mapa`)
   const [i, setI] = useState(0)
   const pedirle = usePedirle()
@@ -287,11 +315,11 @@ function Mapa({ a }: { a: Resumen }) {
         return (
           <div className="flex flex-wrap items-start gap-5">
             <section className="min-w-0 flex-[3_1_460px] rounded-xl border bg-fondo">
-              <Cabeza nota={tienes < piezas.length ? `y ${piezas.length - tienes} ideas` : undefined}>{tienes} piezas puestas</Cabeza>
+              <Cabeza nota={tienes < piezas.length ? tr('pantalla-mi-3.mapa.y_ideas', { n: piezas.length - tienes }) : undefined}>{tr('pantalla-mi-3.mapa.piezas_puestas', { n: tienes })}</Cabeza>
               <div className="p-5 sm:p-7">
-                <Tablero etiqueta="Partes de tu app" cols={5} alto={0.68} semilla={9} piezas={piezas.map((x, j) => ({ nombre: <>{x.nombre}<Puntito n={pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === x.nombre)} /></>, titulo: x.nombre, tono: TIPO[x.tipo][1], activa: j === i, alElegir: () => setI(j) }))} />
+                <Tablero etiqueta={tr('pantalla-mi-3.mapa.partes_de_tu_app')} cols={5} alto={0.68} semilla={9} piezas={piezas.map((x, j) => ({ nombre: <>{x.nombre}<Puntito n={pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === x.nombre)} /></>, titulo: x.nombre, tono: TIPO[x.tipo][1], activa: j === i, alElegir: () => setI(j) }))} />
               </div>
-              <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t px-5 py-3.5 text-sm text-muted-foreground" aria-label="Qué significa cada color">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t px-5 py-3.5 text-sm text-muted-foreground" aria-label={tr('pantalla-mi-3.mapa.que_significa_color')}>
                 {Object.values(TIPO).map(([t, c]) => (
                   <li key={t} className="flex items-center gap-2"><span className={cn('size-3 rounded-[3px]', c === 'falta' && 'border border-dashed border-ring')} style={c === 'falta' ? undefined : { background: `var(--color-pz${c})` }} />{t}</li>
                 ))}
@@ -302,14 +330,14 @@ function Mapa({ a }: { a: Resumen }) {
               <div className="space-y-4 px-5 py-4" aria-live="polite">
                 <p>{p.detalle}</p>
                 {p.tipo === 'falta' ? (
-                  <Button size="md" variant="primary" onClick={() => pedirle(`Agrega esto a mi app: ${p.nombre}. Que se vea como el resto y no quites nada.`)}>Pedirla</Button>
+                  <Button size="md" variant="primary" onClick={() => pedirle(`Agrega esto a mi app: ${p.nombre}. Que se vea como el resto y no quites nada.`)}>{tr('pantalla-mi-3.mapa.pedirla')}</Button>
                 ) : p.tipo === 'prueba' ? (
-                  <Link to="/mi/revisar" search={{ pestana: 'pruebas' }} className={btn({ size: 'md' })}>Ver las pruebas</Link>
+                  <Link to="/mi/revisar" search={{ pestana: 'pruebas' }} className={btn({ size: 'md' })}>{tr('pantalla-mi-3.mapa.ver_pruebas')}</Link>
                 ) : (
-                  <Button size="md" onClick={() => pedirle(`En la parte de ${p.nombre.toLowerCase()}, quiero `)}><Pencil /> Cambiarla</Button>
+                  <Button size="md" onClick={() => pedirle(`En la parte de ${p.nombre.toLowerCase()}, quiero `)}><Pencil /> {tr('pantalla-mi-3.mapa.cambiarla')}</Button>
                 )}
                 <Anotar app={a.id} ligada={{ tipo: 'pieza', nombre: p.nombre }} className={btn({ size: 'md', variant: 'ghost' })} />
-                {pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === p.nombre) > 0 && <Link to="/notas" className="block text-sm text-enlace hover:underline">Ver sus notas pendientes ({pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === p.nombre)})</Link>}
+                {pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === p.nombre) > 0 && <Link to="/notas" className="block text-sm text-enlace hover:underline">{tr('pantalla-mi-3.mapa.notas_pendientes', { n: pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === p.nombre) })}</Link>}
               </div>
             </Caja>
           </div>
@@ -321,21 +349,51 @@ function Mapa({ a }: { a: Resumen }) {
 
 // ---------------------------------------------------------------- pruebas
 export interface Prueba { n: number; regla: string; estado: string; detalle: string; ejemplo?: { repo: string; url: string } }
-export const GRUPO: Record<string, string> = { api: 'Datos que entran y salen', aprendizaje: 'Cursos', archivos: 'Archivos', ataques: 'Ataques', celular: 'Celular', chat: 'Conversaciones', contabilidad: 'Cuentas y plata', contenido: 'Publicaciones', cuentas: 'Cuentas', datos: 'Datos', delivery: 'Repartos', experiencia: 'Fácil de usar', externos: 'Otros servicios', ia: 'Inteligencia artificial', juego: 'Juego', operacion: 'Que siga andando', pagos: 'Pagos', permisos: 'Permisos', privacidad: 'Privacidad', reservas: 'Reservas', salud: 'Salud', secretos: 'Claves secretas', suscripciones: 'Cobros cada mes', tareas: 'Tareas que corren solas', tienda: 'Tienda', velocidad: 'Velocidad', video: 'Video' }
+export const GRUPO: Record<string, string> = {
+  get api() { return tr('pantalla-mi-3.grupo.api') },
+  get aprendizaje() { return tr('pantalla-mi-3.grupo.aprendizaje') },
+  get archivos() { return tr('pantalla-mi-3.grupo.archivos') },
+  get ataques() { return tr('pantalla-mi-3.grupo.ataques') },
+  get celular() { return tr('pantalla-mi-3.grupo.celular') },
+  get chat() { return tr('pantalla-mi-3.grupo.chat') },
+  get contabilidad() { return tr('pantalla-mi-3.grupo.contabilidad') },
+  get contenido() { return tr('pantalla-mi-3.grupo.contenido') },
+  get cuentas() { return tr('pantalla-mi-3.grupo.cuentas') },
+  get datos() { return tr('pantalla-mi-3.grupo.datos') },
+  get delivery() { return tr('pantalla-mi-3.grupo.delivery') },
+  get experiencia() { return tr('pantalla-mi-3.grupo.experiencia') },
+  get externos() { return tr('pantalla-mi-3.grupo.externos') },
+  get ia() { return tr('pantalla-mi-3.grupo.ia') },
+  get juego() { return tr('pantalla-mi-3.grupo.juego') },
+  get operacion() { return tr('pantalla-mi-3.grupo.operacion') },
+  get pagos() { return tr('pantalla-mi-3.grupo.pagos') },
+  get permisos() { return tr('pantalla-mi-3.grupo.permisos') },
+  get privacidad() { return tr('pantalla-mi-3.grupo.privacidad') },
+  get reservas() { return tr('pantalla-mi-3.grupo.reservas') },
+  get salud() { return tr('pantalla-mi-3.grupo.salud') },
+  get secretos() { return tr('pantalla-mi-3.grupo.secretos') },
+  get suscripciones() { return tr('pantalla-mi-3.grupo.suscripciones') },
+  get tareas() { return tr('pantalla-mi-3.grupo.tareas') },
+  get tienda() { return tr('pantalla-mi-3.grupo.tienda') },
+  get velocidad() { return tr('pantalla-mi-3.grupo.velocidad') },
+  get video() { return tr('pantalla-mi-3.grupo.video') },
+}
 type Cual = 'todas' | 'mal' | 'aparte'
 export function Repetir({ a }: { a: Resumen }) {
+  const tr = useT()
   const ir = useNavigate()
   const [error, setError] = useState('')
   const probar = () => pedir(`/apps/${a.id}/revisar`, {}).then(() => ir({ to: '/mi' }), (e) => setError(textoDe(e)))
   return (
     <>
-      <Button variant="primary" size="md" disabled={andando(a.fase)} onClick={() => void probar()}><RefreshCw /> Probar de nuevo</Button>
+      <Button variant="primary" size="md" disabled={andando(a.fase)} onClick={() => void probar()}><RefreshCw /> {tr('pantalla-mi-3.pruebas.probar_de_nuevo')}</Button>
       {error && <span role="alert" className="basis-full text-sm text-destructive">{error}</span>}
     </>
   )
 }
 export type DatosPruebas = { reglas: Resumen['reglas']; grupos: { grupo: string; lista: Prueba[] }[] }
 export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas> }) {
+  const tr = useT()
   const propio = useDatos<DatosPruebas>(dado ? null : `/apps/${a.id}/pruebas`)
   const d = dado ?? propio
   const [g, setG] = useState('')
@@ -343,7 +401,7 @@ export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas>
   return (
     <Cargada d={d}>
       {({ reglas, grupos }) => {
-        if (!reglas || !grupos.length) return <Dicho tono="azul" titulo={a.tipo === 'pagina' ? 'Esta página no necesita pruebas' : 'Todavía no la pruebo'}>{a.tipo === 'pagina' ? 'Solo muestra información: no tiene cuentas, pagos ni datos que cuidar.' : 'Las pruebas se hacen al terminar de armarla.'}</Dicho>
+        if (!reglas || !grupos.length) return <Dicho tono="azul" titulo={a.tipo === 'pagina' ? tr('pantalla-mi-3.pruebas.pagina_no_necesita') : tr('pantalla-mi-3.pruebas.todavia_no_pruebo')}>{a.tipo === 'pagina' ? tr('pantalla-mi-3.pruebas.pagina_solo_informacion') : tr('pantalla-mi-3.pruebas.al_terminar')}</Dicho>
         const actual = grupos.find((x) => x.grupo === g) ?? grupos[0]!
         const mal = (p: Prueba) => p.estado === 'falta'
         const aparte = (p: Prueba) => p.estado !== 'cumple' && !mal(p)
@@ -353,7 +411,7 @@ export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas>
             <section className="flex flex-wrap items-center gap-x-10 gap-y-5 rounded-xl border bg-fondo p-6">
               <p>
                 <span className="block text-5xl font-semibold tabular-nums">{reglas.cumple}</span>
-                <span className="text-muted-foreground">de {reglas.total} pasadas</span>
+                <span className="text-muted-foreground">{tr('pantalla-mi-3.pruebas.de_pasadas', { n: reglas.total })}</span>
               </p>
               <div className="min-w-0 flex-[1_1_320px]"><Muro hechas={reglas.cumple} total={reglas.total} /></div>
             </section>
@@ -366,28 +424,28 @@ export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas>
                       <li key={x.grupo}>
                         <button type="button" onClick={() => setG(x.grupo)} aria-pressed={x === actual} className={cn('flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', x === actual && 'bg-accent')}>
                           <span className="min-w-0 flex-1 truncate">{GRUPO[x.grupo] ?? x.grupo}</span>
-                          {ok ? <Check className="size-4 text-enlace" aria-label="Todas pasadas" /> : <span className="text-sm text-muted-foreground tabular-nums">{x.lista.filter((p) => p.estado === 'cumple').length} de {x.lista.length}</span>}
+                          {ok ? <Check className="size-4 text-enlace" aria-label={tr('pantalla-mi-3.pruebas.todas_pasadas')} /> : <span className="text-sm text-muted-foreground tabular-nums">{tr('pantalla-mi-3.pruebas.cuantas_de', { n: x.lista.filter((p) => p.estado === 'cumple').length, total: x.lista.length })}</span>}
                         </button>
                       </li>
                     )
                   })}
                 </ul>
               </Caja>
-              <Caja className="flex-[3_1_440px]">
-                <Cabeza der={<Pestanas etiqueta="Cuáles ver" valor={cual} alCambiar={setCual} opciones={[['todas', 'Todas'], ['mal', 'Fallan'], ['aparte', 'Sin probar']]} />}>{GRUPO[actual.grupo] ?? actual.grupo}</Cabeza>
-                <div className="border-b p-3 md:hidden">
-                  <Selector etiqueta="Tema" estilo="campo" tamano="grande" className="w-full" valor={actual.grupo} onCambio={setG} opciones={grupos.map((x) => ({ valor: x.grupo, texto: GRUPO[x.grupo] ?? x.grupo }))} />
-                </div>
+                <Caja className="flex-[3_1_440px]">
+                  <Cabeza der={<Pestanas etiqueta={tr('pantalla-mi-3.pruebas.cuales_ver')} valor={cual} alCambiar={setCual} opciones={[['todas', tr('pantalla-mi-3.pruebas.op_todas')], ['mal', tr('pantalla-mi-3.pruebas.op_fallan')], ['aparte', tr('pantalla-mi-3.pruebas.op_sin_probar')]]} />}>{GRUPO[actual.grupo] ?? actual.grupo}</Cabeza>
+                  <div className="border-b p-3 md:hidden">
+                    <Selector etiqueta={tr('pantalla-mi-3.pruebas.tema')} estilo="campo" tamano="grande" className="w-full" valor={actual.grupo} onCambio={setG} opciones={grupos.map((x) => ({ valor: x.grupo, texto: GRUPO[x.grupo] ?? x.grupo }))} />
+                  </div>
                 {ver.length ? (
                   <Lista>
                     {ver.map((p) => (
                       <Renglon key={p.n} antes={<Punto estado={p.estado === 'cumple' ? 'listo' : mal(p) ? 'mal' : 'falta'} />} titulo={<span className="font-medium">{p.regla}</span>} detalle={p.detalle}>
-                        {p.ejemplo && <a href={p.ejemplo.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-enlace hover:underline">Así lo hace {p.ejemplo.repo.split('/')[1]} <ArrowUpRight className="size-3.5" /></a>}
+                        {p.ejemplo && <a href={p.ejemplo.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-enlace hover:underline">{tr('pantalla-mi-3.pruebas.asi_lo_hace', { repo: p.ejemplo.repo.split('/')[1] })} <ArrowUpRight className="size-3.5" /></a>}
                       </Renglon>
                     ))}
                   </Lista>
                 ) : (
-                  <p className="px-5 py-6 text-muted-foreground">{cual === 'mal' ? 'Aquí no falla ninguna.' : 'Aquí no queda ninguna sin probar.'}</p>
+                  <p className="px-5 py-6 text-muted-foreground">{cual === 'mal' ? tr('pantalla-mi-3.pruebas.no_falla_ninguna') : tr('pantalla-mi-3.pruebas.sin_probar_queda')}</p>
                 )}
               </Caja>
             </div>
@@ -400,23 +458,27 @@ export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas>
 
 // ---------------------------------------------------------------- guardar copia
 interface Copias { copia: { cuenta: string; repo: string; url: string; publica: boolean; cuando: string } | null; cuentas: { usuario: string; activa: boolean }[] | null; nombre: string }
-export const CopiaPage = () => <Marco p={{ titulo: () => 'Guardar una copia segura', bajada: 'Para no perder tu app si le pasa algo a tu computador.' }} ver={(a) => <Copia a={a} />} />
+export const CopiaPage = () => {
+  const tr = useT()
+  return <Marco p={{ titulo: () => tr('pantalla-mi-3.copia.titulo'), bajada: tr('pantalla-mi-3.copia.bajada') }} ver={(a) => <Copia a={a} />} />
+}
 function Copia({ a }: { a: Resumen }) {
+  const tr = useT()
   const d = useDatos<Copias>(`/apps/${a.id}/copia`)
   return (
     <div className="flex flex-wrap items-start gap-5">
       <div className="min-w-0 flex-[3_1_400px]"><Cargada d={d}>{(c) => <Guardar key={c.copia?.cuando ?? ''} a={a} c={c} alGuardar={d.otraVez} />}</Cargada></div>
       <div className="flex min-w-0 flex-[2_1_280px] flex-col gap-5">
         <Caja>
-          <Cabeza der={<LogoDe nombre="GitHub" />}>¿Qué es GitHub?</Cabeza>
-          <p className="px-5 py-4 text-muted-foreground">Es como una caja fuerte en internet para tu app. Es gratis, y es la que usa la mayoría de la gente que hace apps.</p>
+          <Cabeza der={<LogoDe nombre="GitHub" />}>{tr('pantalla-mi-3.copia.que_es_github')}</Cabeza>
+          <p className="px-5 py-4 text-muted-foreground">{tr('pantalla-mi-3.copia.github_explica')}</p>
         </Caja>
         <Caja>
-          <Cabeza>Qué se guarda</Cabeza>
+          <Cabeza>{tr('pantalla-mi-3.copia.que_se_guarda')}</Cabeza>
           <Lista>
-            <Renglon antes={<Punto />} titulo="Tu app completa" detalle="Páginas, textos y todo lo que hicimos" />
-            <Renglon antes={<Lock className="size-5 text-aviso" aria-hidden />} titulo="Tus claves no" detalle="Se quedan solo en tu computador" />
-            <Renglon antes={<Lock className="size-5 text-aviso" aria-hidden />} titulo="Los datos de tu gente tampoco" detalle="No salen de donde están" />
+            <Renglon antes={<Punto />} titulo={tr('pantalla-mi-3.copia.app_completa')} detalle={tr('pantalla-mi-3.copia.paginas_textos')} />
+            <Renglon antes={<Lock className="size-5 text-aviso" aria-hidden />} titulo={tr('pantalla-mi-3.copia.claves_no')} detalle={tr('pantalla-mi-3.copia.claves_donde')} />
+            <Renglon antes={<Lock className="size-5 text-aviso" aria-hidden />} titulo={tr('pantalla-mi-3.copia.datos_gente_no')} detalle={tr('pantalla-mi-3.copia.datos_donde')} />
           </Lista>
         </Caja>
       </div>
@@ -424,6 +486,7 @@ function Copia({ a }: { a: Resumen }) {
   )
 }
 function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => void }) {
+  const tr = useT()
   // sin elegir una cuenta no se guarda: hay gente con más de una, y equivocarse publica en el lugar que no era
   const [usuario, setUsuario] = useState(c.copia?.cuenta ?? (c.cuentas?.length === 1 ? c.cuentas[0]!.usuario : ''))
   const [nombre, setNombre] = useState(c.copia?.repo.split('/')[1] ?? c.nombre)
@@ -432,8 +495,8 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
   const [estado, setEstado] = useState<'' | 'guardando' | string>('')
   const { cargar } = useMia()
   if (!c.cuentas) return (
-    <Dicho tono="azul" titulo="Primero entra a tu cuenta de GitHub" der={<a className={btn({ size: 'md' })} href="https://cli.github.com" target="_blank" rel="noreferrer">Bajar el programa <ArrowUpRight /></a>}>
-      Instala el programa «GitHub CLI», abre una terminal, escribe <strong className="select-all">gh auth login</strong> y sigue los pasos. Después vuelve aquí.
+    <Dicho tono="azul" titulo={tr('pantalla-mi-3.guardar.primero_entrar')} der={<a className={btn({ size: 'md' })} href="https://cli.github.com" target="_blank" rel="noreferrer">{tr('pantalla-mi-3.guardar.bajar_programa')} <ArrowUpRight /></a>}>
+      {tr('pantalla-mi-3.guardar.instala_antes')}<strong className="select-all">gh auth login</strong>{tr('pantalla-mi-3.guardar.instala_despues')}
     </Dicho>
   )
   const guardar = async () => {
@@ -454,10 +517,10 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
         <div className="flex flex-wrap items-center gap-3">
           <Punto />
           <p className="min-w-0 flex-1">
-            <span className="font-semibold">Guardada en {c.copia.cuenta}</span>
-            <span className="block text-sm text-muted-foreground">{c.copia.publica ? 'La puede ver cualquier persona' : 'Solo la ves tú'} · {new Intl.DateTimeFormat('es', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(c.copia.cuando))}</span>
+            <span className="font-semibold">{tr('pantalla-mi-3.guardar.guardada_en', { cuenta: c.copia.cuenta })}</span>
+            <span className="block text-sm text-muted-foreground">{c.copia.publica ? tr('pantalla-mi-3.guardar.cualquiera_puede') : tr('pantalla-mi-3.guardar.solo_tu_ves')} · {new Intl.DateTimeFormat('es', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(c.copia.cuando))}</span>
           </p>
-          <a href={c.copia.url} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>Verla <ArrowUpRight /></a>
+          <a href={c.copia.url} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>{tr('pantalla-mi-3.guardar.verla')} <ArrowUpRight /></a>
         </div>
       )}
       <form
@@ -471,7 +534,7 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
         {!c.copia && (
           <>
             <fieldset>
-              <legend className="font-semibold">¿En qué cuenta la guardo?</legend>
+              <legend className="font-semibold">{tr('pantalla-mi-3.guardar.en_que_cuenta')}</legend>
               <div className="mt-2 flex flex-wrap gap-2">
                 {c.cuentas.map((x) => (
                   <label key={x.usuario} className={cn('relative flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 font-medium has-focus-visible:ring-2 has-focus-visible:ring-ring', usuario === x.usuario ? 'border-ring bg-accent' : 'border-input')}>
@@ -483,13 +546,13 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
               </div>
             </fieldset>
             <div>
-              <label htmlFor="repo" className="font-semibold">¿Qué nombre le ponemos?</label>
+              <label htmlFor="repo" className="font-semibold">{tr('pantalla-mi-3.guardar.que_nombre')}</label>
               <input id="repo" required className={cn(entrada, 'mt-2')} maxLength={100} value={nombre} onChange={(e) => (setNombre(e.target.value), setSeguro(false))} />
             </div>
             <fieldset>
-              <legend className="font-semibold">¿Quién la puede ver?</legend>
+              <legend className="font-semibold">{tr('pantalla-mi-3.guardar.quien_puede_ver')}</legend>
               <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                {([[false, Lock, 'Solo yo', 'Nadie más la ve. Es lo recomendado.'], [true, Eye, 'Cualquier persona', 'Todo el mundo puede ver cómo está hecha.']] as const).map(([v, I, t, s]) => (
+                {([[false, Lock, tr('pantalla-mi-3.guardar.solo_yo'), tr('pantalla-mi-3.guardar.nadie_mas')], [true, Eye, tr('pantalla-mi-3.guardar.cualquiera'), tr('pantalla-mi-3.guardar.todo_mundo')]] as const).map(([v, I, t, s]) => (
                   <label key={t} className={cn('relative flex cursor-pointer gap-3 rounded-lg border px-4 py-3 has-focus-visible:ring-2 has-focus-visible:ring-ring', publica === v ? 'border-ring bg-accent' : 'border-input')}>
                     <input type="radio" name="quien-ve" className="sr-only" checked={publica === v} onChange={() => (setPublica(v), setSeguro(false))} />
                     <I className="mt-0.5 size-5 shrink-0 text-enlace" aria-hidden />
@@ -501,10 +564,10 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
           </>
         )}
         {estado && !guardando && <Dicho>{estado}</Dicho>}
-        {seguro && <Dicho tono={publica && !c.copia ? 'aviso' : 'azul'}>Voy a guardarla en <strong>{usuario}/{nombre}</strong>, y {(c.copia ? c.copia.publica : publica) ? <strong>la podrá ver cualquier persona</strong> : 'solo la verás tú'}. ¿Está bien?</Dicho>}
+        {seguro && <Dicho tono={publica && !c.copia ? 'aviso' : 'azul'}>{tr('pantalla-mi-3.guardar.voy_a_guardar')}<strong>{usuario}/{nombre}</strong>{tr('pantalla-mi-3.guardar.y')}{(c.copia ? c.copia.publica : publica) ? <strong>{tr('pantalla-mi-3.guardar.podra_ver_cualquiera')}</strong> : tr('pantalla-mi-3.guardar.solo_la_veras_tu')}{tr('pantalla-mi-3.guardar.esta_bien')}</Dicho>}
         <div className="flex gap-3">
-          {seguro && <Button size="lg" disabled={guardando} onClick={() => setSeguro(false)}>No, corregir</Button>}
-          <Button type="submit" variant="primary" size="lg" className="flex-1" disabled={!usuario || !nombre.trim() || guardando}>{guardando ? 'Guardando…' : seguro ? 'Sí, guardarla' : c.copia ? 'Guardar los últimos cambios' : 'Guardar mi copia'}</Button>
+          {seguro && <Button size="lg" disabled={guardando} onClick={() => setSeguro(false)}>{tr('pantalla-mi-3.guardar.no_corregir')}</Button>}
+          <Button type="submit" variant="primary" size="lg" className="flex-1" disabled={!usuario || !nombre.trim() || guardando}>{guardando ? tr('pantalla-mi-3.guardar.guardando') : seguro ? tr('pantalla-mi-3.guardar.si_guardarla') : c.copia ? tr('pantalla-mi-3.guardar.ultimos_cambios') : tr('pantalla-mi-3.guardar.mi_copia')}</Button>
         </div>
       </form>
     </Caja>
@@ -516,6 +579,7 @@ interface Publicar { lista: boolean; avisos: string[]; opciones: { nombre: strin
 const US = (n: number) => `US$${n % 1 ? n.toFixed(2) : n}`
 /** En «Terminar»: `pendientes` (lo que queda del tramo 1) va en el mismo aviso, y su botón lleva a ese tramo. */
 export function Publica({ a, pendientes = 0, alVerFalta }: { a: Resumen; pendientes?: number; alVerFalta?: () => void }) {
+  const tr = useT()
   const d = useDatos<Publicar>(`/apps/${a.id}/publicar`)
   const [elegida, setElegida] = useState(0)
   return (
@@ -523,11 +587,11 @@ export function Publica({ a, pendientes = 0, alVerFalta }: { a: Resumen; pendien
       {(x) => (
         <>
           {(!!x.avisos.length || pendientes > 0) && (
-            <Dicho tono="aviso" titulo="Antes de publicarla" der={alVerFalta ? <Button size="md" onClick={alVerFalta}>Ver lo obligatorio</Button> : <Link to="/mi/terminar" search={{ pestana: 'obligatorio' }} className={btn({ size: 'md' })}>Ver qué falta</Link>}>
-              {pendientes > 0 && `Todavía ${pendientes === 1 ? 'falta una cosa' : `faltan ${pendientes} cosas`} de lo obligatorio. `}{x.avisos.join(' ')}
+            <Dicho tono="aviso" titulo={tr('pantalla-mi-3.publicar.antes_de_publicar')} der={alVerFalta ? <Button size="md" onClick={alVerFalta}>{tr('pantalla-mi-3.publicar.ver_obligatorio')}</Button> : <Link to="/mi/terminar" search={{ pestana: 'obligatorio' }} className={btn({ size: 'md' })}>{tr('pantalla-mi-3.publicar.ver_que_falta')}</Link>}>
+              {pendientes > 0 && (pendientes === 1 ? tr('pantalla-mi-3.publicar.falta_una') : tr('pantalla-mi-3.publicar.faltan', { n: pendientes }))}{x.avisos.join(' ')}
             </Dicho>
           )}
-          <div role="radiogroup" aria-label="Dónde puede vivir" className="grid gap-4 md:grid-cols-3">
+          <div role="radiogroup" aria-label={tr('pantalla-mi-3.publicar.donde_vive')} className="grid gap-4 md:grid-cols-3">
             {x.opciones.slice(0, 3).map((o, i) => (
               <label key={o.nombre} className={cn('relative cursor-pointer rounded-xl border bg-card px-5 py-4 has-focus-visible:ring-2 has-focus-visible:ring-ring', i === elegida && 'border-ring ring-1 ring-ring')}>
                 <input type="radio" name="lugar" className="sr-only" checked={i === elegida} onChange={() => setElegida(i)} />
@@ -538,16 +602,16 @@ export function Publica({ a, pendientes = 0, alVerFalta }: { a: Resumen; pendien
                 </span>
                 <span className="mt-2 block text-sm text-muted-foreground">{o.nota}</span>
                 <span className="mt-3.5 grid grid-cols-3 gap-x-3">
-                  {['al partir', '25 mil visitas', '250 mil'].map((t, j) => (
+                  {[tr('pantalla-mi-3.publicar.al_partir'), tr('pantalla-mi-3.publicar.visitas_25mil'), tr('pantalla-mi-3.publicar.visitas_250mil')].map((t, j) => (
                     <span key={t}><span className="block text-lg font-semibold tabular-nums">{US(o.precios[j] ?? 0)}</span><span className="block text-[13px] text-muted-foreground">{t}</span></span>
                   ))}
                 </span>
               </label>
             ))}
           </div>
-          <p className="text-sm text-muted-foreground">Precios aproximados al mes, revisados el {new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(x.revisado))}. Pueden cambiar: míralos antes de pagar en <a className="text-enlace underline underline-offset-2" href={x.opciones[elegida]?.url} target="_blank" rel="noreferrer">el sitio de {x.opciones[elegida]?.nombre}</a>.</p>
+          <p className="text-sm text-muted-foreground">{tr('pantalla-mi-3.publicar.precios_antes')}{new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(x.revisado))}{tr('pantalla-mi-3.publicar.precios_despues')}<a className="text-enlace underline underline-offset-2" href={x.opciones[elegida]?.url} target="_blank" rel="noreferrer">{tr('pantalla-mi-3.publicar.el_sitio_de', { nombre: x.opciones[elegida]?.nombre })}</a>{tr('pantalla-mi-3.publicar.punto')}</p>
           <Caja>
-            <Cabeza nota={x.pasos.length}>Los pasos</Cabeza>
+            <Cabeza nota={x.pasos.length}>{tr('pantalla-mi-3.publicar.los_pasos')}</Cabeza>
             <ol className="divide-y">
               {x.pasos.map((p, i) => (
                 <li key={p.titulo} className="flex gap-4 px-5 py-4">

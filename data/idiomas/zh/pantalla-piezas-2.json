@@ -1,0 +1,12 @@
+{
+  "pantalla-piezas-2.codigo.archivos": "文件",
+  "pantalla-piezas-2.codigo.codigo_fuente": "源代码",
+  "pantalla-piezas-2.codigo.copiado": "已复制",
+  "pantalla-piezas-2.codigo.copiar": "复制",
+  "pantalla-piezas-2.codigo.copiar_portapapeles": "复制到剪贴板",
+  "pantalla-piezas-2.codigo.descargar": "下载",
+  "pantalla-piezas-2.codigo.descargar_archivo": "下载 {archivo}",
+  "pantalla-piezas-2.codigo.lineas": "{n} 行",
+  "pantalla-piezas-2.vista_previa.cargando": "正在加载预览",
+  "pantalla-piezas-2.vista_previa.titulo": "{id} 的预览"
+}

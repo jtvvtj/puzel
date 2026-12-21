@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { PropField } from '@tgh/registry/schema'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { Selector } from '@/components/Selector'
 
 const input =
@@ -10,8 +11,9 @@ const input =
 export function PropsForm({ fields, value, onChange }: { fields: Record<string, PropField>; value: Record<string, unknown>; onChange: (v: Record<string, unknown>) => void }) {
   const entries = Object.entries(fields)
   const base = useId()
+  const t = useT()
   if (!entries.length)
-    return <p className="text-[13px] text-pretty text-muted-foreground">Este componente no expone props editables. Usa la pestaña Playground para modificar su código en vivo.</p>
+    return <p className="text-[13px] text-pretty text-muted-foreground">{t('pantalla-resto-2.propsform.sin_props')}</p>
   const set = (k: string, v: unknown) => onChange({ ...value, [k]: v })
   return (
     <div className="flex flex-col gap-4">
@@ -59,7 +61,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                 id={id}
                 className={input}
                 value={typeof v === 'string' ? v : ''}
-                placeholder={f.type === 'slot' ? 'Texto de ejemplo (en el canvas: zona para soltar)' : ''}
+                placeholder={f.type === 'slot' ? t('pantalla-resto-2.propsform.slot_placeholder') : ''}
                 onChange={(e) => set(k, e.target.value)}
               />
             ) : f.type === 'textarea' ? (
@@ -69,7 +71,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                 {f.min != null && f.max != null && (
                   <input
                     type="range"
-                    aria-label={`${label} (deslizador)`}
+                    aria-label={t('pantalla-resto-2.propsform.deslizador', { label })}
                     className="tgh-range min-w-0 flex-1"
                     min={f.min}
                     max={f.max}
@@ -93,7 +95,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
               <div className="flex gap-2">
                 <input
                   type="color"
-                  aria-label={`${label} (selector)`}
+                  aria-label={t('pantalla-resto-2.propsform.selector', { label })}
                   className="h-8 w-10 shrink-0 cursor-pointer rounded-lg border bg-background p-0.5"
                   value={typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'}
                   onChange={(e) => set(k, e.target.value)}

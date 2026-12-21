@@ -13,6 +13,7 @@ import { loadSource } from '@/lib/registry-detail'
 import { useTheme } from '@/lib/theme'
 import { previewUrl, type FromPreview, type ToPreview } from '@/preview/protocol'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { Button } from '../ui'
 import { CopyButton } from '../CodeView'
 
@@ -27,6 +28,7 @@ const editorTheme = EditorView.theme({
 })
 
 export default function LiveEditor({ item, theme: previewTheme }: { item: ManifestEntry; theme?: 'light' | 'dark' }) {
+  const t = useT()
   const appTheme = useTheme((t) => t.theme)
   const theme = previewTheme ?? appTheme
   const editable = useMemo(() => [...(item.demo ? [item.demo] : []), ...item.files.filter((f) => /\.(tsx|ts|jsx|js)$/.test(f))], [item])
@@ -72,7 +74,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
       lastCompiled.current = m.files
       if (ready.current) send({ type: 'tgh:code', files: m.files, entry })
     }
-    w.onerror = (e) => setStatus({ kind: 'error', message: `El compilador falló: ${e.message}` })
+    w.onerror = (e) => setStatus({ kind: 'error', message: tr('pantalla-shell.editor.compilador_fallo', { mensaje: e.message }) })
     return () => w.terminate()
   }, [entry])
 
@@ -127,7 +129,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
       <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
-        <div role="tablist" aria-label="Archivo a editar" className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+        <div role="tablist" aria-label={t('pantalla-shell.editor.archivo_a_editar')} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {editable.map((f) => (
             <button
               key={f}
@@ -140,16 +142,16 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
               )}
             >
               {f}
-              {originals && drafts[f] !== originals[f] && <span className="ml-1 text-enlace" aria-label="modificado">●</span>}
+              {originals && drafts[f] !== originals[f] && <span className="ml-1 text-enlace" aria-label={t('pantalla-shell.editor.modificado')}>●</span>}
             </button>
           ))}
         </div>
         <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <input type="checkbox" className="tgh-check" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Auto
+          <input type="checkbox" className="tgh-check" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> {t('pantalla-shell.editor.auto')}
         </label>
         {!auto && (
           <Button size="xs" variant="primary" onClick={() => compile(drafts)}>
-            <Play /> Ejecutar
+            <Play /> {t('pantalla-shell.editor.ejecutar')}
           </Button>
         )}
         <Button
@@ -162,7 +164,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
             ready.current = false
           }}
         >
-          <RotateCcw /> Restablecer
+          <RotateCcw /> {t('pantalla-shell.editor.restablecer')}
         </Button>
         <CopyButton text={drafts[active] ?? ''} />
       </div>
@@ -178,7 +180,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
               extensions={[javascript({ jsx: true, typescript: /\.tsx?$/.test(active) }), editorTheme, EditorView.lineWrapping]}
               onChange={(v) => setDrafts((d) => ({ ...d, [active]: v }))}
               basicSetup={{ foldGutter: false, highlightActiveLineGutter: true }}
-              aria-label={`Editor de ${active}`}
+              aria-label={t('pantalla-shell.editor.editor_de', { archivo: active })}
               className="h-full"
             />
           ) : (
@@ -189,7 +191,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
         </div>
         <div className="flex min-w-0 flex-col">
           <div className="tgh-dots relative h-[420px] lg:h-[560px]">
-            <iframe key={frameKey} ref={iframe} src={src} title={`Playground de ${item.title}`} className="block h-full w-full border-0 bg-background" />
+            <iframe key={frameKey} ref={iframe} src={src} title={t('pantalla-shell.editor.playground_de', { titulo: item.title })} className="block h-full w-full border-0 bg-background" />
           </div>
         </div>
       </div>
@@ -204,15 +206,15 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
       >
         {status.kind === 'compiling' && (
           <>
-            <Loader2 className="size-3.5 animate-spin" /> Compilando…
+            <Loader2 className="size-3.5 animate-spin" /> {t('pantalla-shell.editor.compilando')}
           </>
         )}
         {status.kind === 'ok' && (
           <>
-            <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400" /> Renderizado. {dirty ? 'Los cambios viven solo en esta pestaña.' : 'Edita el código y la vista se actualiza sola.'}
+            <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400" /> {dirty ? t('pantalla-shell.editor.renderizado_cambios') : t('pantalla-shell.editor.renderizado_edita')}
           </>
         )}
-        {status.kind === 'idle' && 'Preparando el compilador…'}
+        {status.kind === 'idle' && t('pantalla-shell.editor.preparando')}
         {status.kind === 'error' && (
           <>
             <AlertTriangle className="mt-px size-3.5 shrink-0" />
@@ -222,12 +224,12 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
             </span>
             {status.line && status.file === active && (
               <button type="button" className="shrink-0 font-medium underline" onClick={() => jumpTo(status.line)}>
-                Ir a la línea {status.line}
+                {t('pantalla-shell.editor.ir_a_linea', { linea: status.line })}
               </button>
             )}
           </>
         )}
-        <span className="ml-auto hidden shrink-0 md:inline">Las clases de Tailwind que no existan en el libro no tendrán estilo.</span>
+        <span className="ml-auto hidden shrink-0 md:inline">{t('pantalla-shell.editor.tailwind_aviso')}</span>
       </div>
     </div>
   )
