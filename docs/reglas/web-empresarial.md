@@ -98,14 +98,14 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: la ficha de arranque enciende la app con base de datos vacía y llega a la pantalla de entrada (HTTP 200 en la ruta de entrada) en menos de 5 minutos.
 - Herramienta: Docker/Podman o el runtime del lenguaje; arnés de Puzel.
 - Base: Twenty `ci-test-docker-compose.yaml`; frappe_docker `pwd.yml`.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (`perfiles/empresa/`, imágenes oficiales de Dolibarr, InvenTree, Odoo, Twenty y ERPNext).
 
 **WEB-02 · Hay una forma de crear el primer administrador sin pantalla.**
 - Por qué: sin eso, cada prueba necesita a una persona haciendo clic en un asistente de instalación.
 - Prueba sola: la ficha tiene un comando (`createsuperuser --noinput`, `bench new-site --admin-password`, `artisan`, variables de la imagen Docker) y con él se puede iniciar sesión por la API.
 - Herramienta: arnés de Puzel.
 - Base: Django, Frappe, imágenes Docker oficiales de Odoo y Dolibarr.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (variables de la imagen, `odoo -i`, `bench new-site` o registro por la API).
 
 **WEB-03 · Las migraciones funcionan en una base vacía y en cada motor que dice soportar.**
 - Por qué: una migración que solo funciona en SQLite rompe la instalación de quien usa PostgreSQL.
@@ -126,7 +126,7 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: busca rutas `/health`, `/healthz`, `/api/health`, `/api/method/ping` (Frappe) o `healthcheck` en el compose; responde 200 sin sesión y sin datos internos.
 - Herramienta: arnés.
 - Base: compose de Twenty (`curl --fail http://localhost:3000/healthz`).
-- Estado: **Infra** (detección en el compose: **Hoy**).
+- Estado: **Hoy**: en el compose y el código (estático) y con la app encendida (pide la ruta sin sesión).
 
 ### B. Permisos por rol, por registro, por campo y por empresa
 
@@ -135,21 +135,21 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: se listan las rutas de la API (del OpenAPI, del adaptador o rastreando la app con sesión) y se piden sin sesión; falta si alguna devuelve datos de negocio (200 con registros).
 - Herramienta: arnés; ZAP (Apache-2.0) para el rastreo.
 - Base: ASVS 8.2.1; regla del molde en `owasp.ts`.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (rutas que declara el adaptador, sin sesión y con llaves inventadas).
 
 **WEB-07 · Cada rol solo hace lo que le toca.**
 - Por qué: un vendedor que puede aprobar sus propios descuentos o ver sueldos es fraude esperando ocurrir.
 - Prueba sola: con el adaptador se crean dos usuarios (p. ej. «vendedor» y «contador»); el vendedor intenta acciones del contador (emitir asiento, ver nómina, cambiar impuestos); falta si alguna funciona.
 - Herramienta: arnés + adaptador.
 - Base: ASVS 8.2.1 (BFLA); roles de Odoo, Frappe («Role Permission»), EspoCRM.
-- Estado: **Infra**.
+- Estado: **Hoy**: rutas sin control (estático) y con la app encendida (un usuario limitado intenta algo de administrador; antes, el administrador lo hace como control).
 
 **WEB-08 · No se puede ver ni cambiar un registro ajeno cambiando el número en la dirección.**
 - Por qué: «/factura/1041» → «/factura/1042» y se ven las facturas de otro cliente (IDOR).
 - Prueba sola: el usuario A crea un registro; el usuario B (con permiso «solo lo mío») lo pide por id por la API y por el navegador, y lo intenta editar y borrar; falta si alguna funciona.
 - Herramienta: arnés + adaptador.
 - Base: ASVS 8.2.2; OWASP API1 (BOLA); nivel `own` de EspoCRM.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida donde la app tiene «solo lo mío» (Dolibarr); en InvenTree, Odoo, Twenty y ERPNext «no aplica» con el motivo. Solo por la API (falta el navegador).
 
 **WEB-09 · Los campos protegidos no se ven ni se cambian sin permiso.**
 - Por qué: aunque el vendedor vea al empleado, no debe ver su sueldo; ni cambiar el «costo» de un producto mandando un campo extra.
@@ -163,14 +163,14 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: dos empresas con un usuario cada una; se crea de todo en A; desde B se prueba listar, buscar, pedir por id, exportar, reportes y autocompletar; además se intenta crear en B un documento que apunte a un cliente de A. Falta si algo de A aparece o se acepta.
 - Herramienta: arnés + adaptador.
 - Base: ASVS 8.4.1; `_check_company` de Odoo; `DOLAPIENTITY` de Dolibarr; regla 164 del molde.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida en Odoo (empresas) y Twenty (espacios de trabajo); Dolibarr necesita Multicompany y en ERPNext los clientes son compartidos: sin medir.
 
 **WEB-11 · Quitar un permiso vale de inmediato.**
 - Por qué: a la persona despedida se le quita el acceso, pero su sesión abierta sigue sirviendo.
 - Prueba sola: con sesión abierta del usuario, el admin le quita el rol (o lo desactiva); la siguiente petición del usuario debe fallar.
 - Herramienta: arnés + adaptador.
 - Base: ASVS 8.3.2.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida.
 
 **WEB-12 · La API respeta exactamente los mismos permisos que las pantallas.**
 - Por qué: es común que la pantalla oculte un botón pero la API acepte la acción.
@@ -184,7 +184,7 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: un usuario con permiso de gestionar usuarios intenta darse rol admin, crear un admin o editar a alguien de rango mayor.
 - Herramienta: arnés + adaptador.
 - Base: regla 166 del molde; ASVS 8.2.1.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (Dolibarr, InvenTree, Odoo); en Twenty y ERPNext sin medir (no hay un rol que gestione usuarios sin ser administrador).
 
 **WEB-14 · Los archivos adjuntos tienen los mismos permisos que su documento.**
 - Por qué: la factura está protegida, pero su PDF queda en una URL pública adivinable.
@@ -200,7 +200,7 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: se edita un cliente, un precio y una factura en borrador; el adaptador lee el historial (Frappe `Version`, Odoo `mail.tracking.value`, tablas de log) y verifica usuario, hora, valor viejo y nuevo.
 - Herramienta: arnés + adaptador.
 - Base: ASVS 16.2.1; DocType `Version` de Frappe; seguimiento de campos de Odoo.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (solo el cambio de un cliente; falta precio y factura en borrador).
 
 **WEB-16 · El historial no se puede editar ni borrar por usuarios normales.**
 - Por qué: un historial que el culpable puede borrar no sirve.
@@ -237,14 +237,14 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: se emite una factura (y un asiento); se intenta editarla, borrarla y cambiar su monto por la API; debe fallar. Debe existir la forma de cancelar/emitir nota de crédito y, tras hacerlo, el original sigue existiendo.
 - Herramienta: arnés + adaptador.
 - Base: `docstatus` y `check_permission_and_not_submitted` de Frappe; hash de Odoo; regla 175.
-- Estado: **Infra**.
+- Estado: **Hoy**: borrado sin mirar el estado (estático) y con la app encendida (la anterior y la última emitida; antes, cambiar y borrar un borrador como control).
 
 **WEB-21 · Las facturas se numeran en orden, sin saltos y sin repetidos, aunque se emitan muchas a la vez.**
 - Por qué: números repetidos o saltos son motivo de multa y de sospecha de facturas ocultas.
 - Prueba sola: se emiten 30 facturas en paralelo (10 a la vez) más algunas que fallan a propósito a mitad del proceso; se leen los números de esa serie: deben ser consecutivos y únicos.
 - Herramienta: arnés + adaptador.
 - Base: Directiva IVA UE art. 226(2); `no_gap` de `ir_sequence` en Odoo (Odoo advierte que el modo `standard` sí puede dejar saltos).
-- Estado: **Infra**.
+- Estado: **Hoy**: cálculo del número (estático) y con la app encendida (30 emisiones, 10 a la vez, con 3 que fallan).
 
 **WEB-22 · Borrar un borrador no deja un hueco en la numeración.**
 - Por qué: si el número se asigna al crear el borrador, borrarlo deja un salto inexplicable.
@@ -302,7 +302,7 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: con 5 unidades se intenta despachar 6, y luego 5 despachos de 2 en paralelo; el stock final no baja de 0. Si la app tiene la opción de permitirlo, se prueba con la opción apagada (por defecto).
 - Herramienta: arnés + adaptador.
 - Base: `NegativeStockError` / `allow_negative_stock` de ERPNext; ASVS 2.3.4; regla 123.
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (con una salida normal de control; también marca «acepta y recorta sin avisar»).
 
 **WEB-30 · Cada movimiento de stock queda en un historial que cuadra con el saldo.**
 - Por qué: si el saldo no se puede explicar con movimientos, no se puede auditar el inventario.
@@ -406,7 +406,7 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Prueba sola: siembra datos y adjuntos → respaldo → instalación limpia → restaurar → comparar conteos, saldos, numeración y que los adjuntos se descarguen.
 - Herramienta: arnés + adaptador.
 - Base: práctica de InvenTree (`test-db`) y Twenty (actualización con datos sembrados).
-- Estado: **Infra**.
+- Estado: **Hoy** con la app encendida (respaldo con el comando de la app o de su base, instalación limpia, restaurar y comparar; los adjuntos todavía no).
 
 **WEB-44 · El respaldo no queda accesible sin permiso.**
 - Por qué: un `.sql` con toda la empresa en una carpeta pública es la peor filtración.
@@ -534,6 +534,8 @@ reutiliza a través del adaptador. Donde una regla ya existe para el molde, se i
 - Estado: **Infra**.
 
 **Total: 60 reglas** (≈7 **Hoy** o parcialmente Hoy; el resto **Infra**, porque necesitan encender la app ajena).
+Desde el 2026-12-21, 14 de ellas se miden también **con la app encendida** (WEB-01, 02, 05, 06, 07, 08, 10, 11, 13, 15, 20,
+21, 29 y 43) en Dolibarr, InvenTree, Odoo, Twenty y ERPNext: ver [INFORME.md](INFORME.md#web-empresarial-con-la-app-encendida).
 
 ## 5. Qué infraestructura le falta a Puzel
 

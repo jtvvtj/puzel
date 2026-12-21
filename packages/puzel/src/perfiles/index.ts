@@ -92,7 +92,7 @@ export interface OpcPerfil {
   /** Para pruebas: no consulta servicios de internet (Scorecard) ni baja herramientas. */
   sinInternet?: boolean
   /** Para pruebas: saltar partes. */
-  saltar?: ('herramientas' | 'ficha' | 'terminal' | 'agentes' | 'bibliotecas')[]
+  saltar?: ('herramientas' | 'ficha' | 'terminal' | 'agentes' | 'bibliotecas' | 'empresa')[]
 }
 
 /** Revisa una carpeta con las reglas universales y, si es programa de terminal, con las de terminal. */
@@ -319,11 +319,29 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
   else if (perfil.terminal) secciones.push(seccion('terminal', TITULOS.terminal, []))
   // una sección por tipo detectado (los que todavía no tienen reglas, sin sección)
   for (const tipo of perfil.tipos) {
-    const rs = porTipo[tipo] ?? (await reglasEstaticas(tipo, dir, lista))
+    let rs = porTipo[tipo] ?? (await reglasEstaticas(tipo, dir, lista))
+    // sistema de empresa: además, con la app encendida (Docker, imagen oficial, sin internet adentro)
+    if (tipo === 'empresa' && rs) {
+      const t = Date.now()
+      rs = await empresaEnVivo(dir, lista, rs, { saltar: saltar.has('empresa'), sinInternet: o.sinInternet, avisos })
+      marca('empresa', t)
+    }
     if (rs) secciones.push(seccion(tipo, TITULOS[tipo], rs))
   }
   marca('total', t0)
   return { cuando: new Date().toISOString(), perfil, arranque: ficha, secciones, avisos: [...new Set(avisos)], tiempos }
+}
+
+/** Suma a las reglas que leen el código las que se miden con la app encendida (perfiles/empresa). Nunca lanza. */
+async function empresaEnVivo(dir: string, lista: string[], estaticas: ReglaPerfil[], o: { saltar: boolean; sinInternet?: boolean; avisos: string[] }): Promise<ReglaPerfil[]> {
+  const vivo = await import('./empresa')
+  const visto = vivo.sistemaDe(dir, lista)
+  const motivo = o.saltar ? 'No encendí la app esta vez.' : o.sinInternet ? 'No encendí la app esta vez (sin internet no puedo bajar su imagen).' : !visto ? 'Todavía no sé encender esta app para probarla (sé Dolibarr, InvenTree, Odoo, Twenty y ERPNext).' : ''
+  // sin encenderla: solo se suman, «sin medir», las que no tienen parte leyendo el código
+  if (motivo) return vivo.juntar(estaticas, vivo.sinMedirVivo(motivo).filter((x) => !estaticas.some((e) => e.id === x.id)))
+  const r = await vivo.empresaEnVivo(dir, lista, { visto }).catch((e: Error) => ({ reglas: vivo.sinMedirVivo(`No pude encender la app: ${e.message}`), avisos: [], sistema: null }))
+  o.avisos.push(...r.avisos)
+  return vivo.juntar(estaticas, r.reglas)
 }
 
 /**
