@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { TGH_ROOT } from './paths'
 import { readEstado, updateEstado, type EstadoRegla } from './estado'
+import { t as tr } from './idioma'
 import { fold } from './lexicon'
 import type { Resultado, Sonda } from './comprobar/arnes'
 import { GUIAS } from './comprobar/guias'
@@ -89,10 +90,10 @@ export async function listaReglas(pedido: string, conBase: boolean): Promise<str
   const deBase = conBase ? probadas.filter((r) => !GUIAS[r.n]) : []
   const otras = toca.filter((r) => !sondas[r.n])
   return [
-    `Reglas de calidad para esta app (${probadas.length} se comprueban solas). Tenlas en cuenta desde el diseño de las tablas:`,
+    tr('servicios-gasto.reglas.lista_titulo', { n: probadas.length }),
     ...propias.map(linea),
-    ...(conBase ? (deBase.length ? [`Otras ${deBase.length} ya vienen resueltas en la base (cuentas, sesiones, permisos de administración, ataques comunes, secretos, errores, límites, cola, correos, respaldos, privacidad, publicación): no las rehagas ni las desarmes.`] : []) : probadas.filter((r) => !GUIAS[r.n]).map(linea)),
-    ...(otras.length ? [`Otras ${otras.length} aplican y por ahora se revisan a mano (puzel reglas --todas).`] : []),
+    ...(conBase ? (deBase.length ? [tr('servicios-gasto.reglas.lista_base', { n: deBase.length })] : []) : probadas.filter((r) => !GUIAS[r.n]).map(linea)),
+    ...(otras.length ? [tr('servicios-gasto.reglas.lista_mano', { n: otras.length })] : []),
     'Cuando la app compile y arranque, llama puzel_reglas con comprobar: true: la prueba de verdad y te devuelve solo lo que falla, de a 4.',
   ].join('\n')
 }
@@ -108,7 +109,7 @@ const INSISTE = 3
 /** Levanta la app y corre las comprobaciones que le tocan. Guarda el avance en .puzel/estado.json. */
 export async function comprobar(dirIn: string, pedido?: string, solo?: number[]): Promise<Comprobacion> {
   const dir = resolve(dirIn)
-  if (!existsSync(join(dir, 'package.json'))) throw new Error(`No hay una app en ${dir} (falta package.json).`)
+  if (!existsSync(join(dir, 'package.json'))) throw new Error(tr('servicios-gasto.reglas.no_hay_app', { dir }))
   // se leen desde afuera del encierro: un enlace dejado por el asistente mostraría archivos de la persona
   sinEnlaces(dir)
   const texto = pedido ?? readEstado(dir)?.pedidos.join('\n') ?? ''
@@ -143,17 +144,17 @@ export async function comprobar(dirIn: string, pedido?: string, solo?: number[])
 
 export function formatComprobacion(c: Comprobacion, antes: Record<number, EstadoRegla> = {}, o: { todas?: boolean } = {}): string {
   const total = c.resultados.length
-  if (!total) return `No tengo comprobaciones automáticas para esta app todavía (rasgos: ${c.rasgos.join(', ') || 'ninguno'}).`
+  if (!total) return tr('servicios-gasto.reglas.comp_no_auto', { rasgos: c.rasgos.join(', ') || tr('servicios-gasto.reglas.ningun_rasgo') })
   const bien = c.resultados.filter((r) => r.estado === 'cumple')
   const mal = c.resultados.filter((r) => r.estado !== 'cumple')
-  if (!mal.length) return `Cumple las ${total} reglas que se comprueban solas. Listo.`
+  if (!mal.length) return tr('servicios-gasto.reglas.comp_cumple_las', { n: total })
   const por = new Map(reglas().map((r) => [r.n, r]))
   // si casi todo está sin comprobar, la causa suele ser una sola (no arranca, falta una ruta): se dice una vez
   const causas = new Map<string, number[]>()
   for (const r of mal.filter((x) => x.estado === 'no_comprobada')) causas.set(r.detalle, [...(causas.get(r.detalle) ?? []), r.regla])
   const comun = [...causas].sort((a, b) => b[1].length - a[1].length)[0]
-  const out = [`${bien.length} de ${total} reglas cumplen.`]
-  if (comun && comun[1].length >= 3) out.push(`Primero arregla esto: impide comprobar ${comun[1].length} reglas.\n  ${comun[0]}`)
+  const out = [tr('servicios-gasto.reglas.comp_n_de_total', { bien: bien.length, total })]
+  if (comun && comun[1].length >= 3) out.push(tr('servicios-gasto.reglas.comp_primero', { n: comun[1].length, detalle: comun[0] }))
   const propias = mal.filter((r) => !(comun && comun[1].length >= 3 && comun[1].includes(r.regla)))
   // a la cuarta vez por lo mismo, seguir intentando solo gasta: se deja dicho y la persona decide
   const trabadas = o.todas ? [] : propias.filter((r) => repetida(r, antes) >= INSISTE)
@@ -165,11 +166,11 @@ export function formatComprobacion(c: Comprobacion, antes: Record<number, Estado
   const ver = o.todas ? resto : resto.slice(0, resto.length > 12 ? LOTE * 2 : LOTE)
   for (const r of ver) {
     const g = por.get(r.regla)!
-    out.push(`✖ ${r.regla}. ${g.regla}${antes[r.regla]?.cumplio ? ' (antes cumplía: se rompió)' : ''}\n  Pasó: ${r.detalle}\n  Debe: ${GUIAS[r.regla] ?? g.prueba}`)
+    out.push(tr('servicios-gasto.reglas.comp_linea', { n: r.regla, regla: g.regla, antes: antes[r.regla]?.cumplio ? tr('servicios-gasto.reglas.comp_antes') : '', paso: r.detalle, debe: GUIAS[r.regla] ?? g.prueba }))
   }
-  if (resto.length > ver.length) out.push(`Quedan ${resto.length - ver.length} más: corrige estas y vuelve a comprobar.`)
-  else if (resto.length || !trabadas.length) out.push('Corrige y vuelve a comprobar.')
-  if (trabadas.length) out.push(`Estas ya fallaron ${INSISTE} veces por lo mismo. No sigas intentando: al terminar, dile a la persona que quedaron sin cumplir.\n${trabadas.map((r) => `  ${r.regla}. ${por.get(r.regla)!.regla}: ${r.detalle}`).join('\n')}`)
+  if (resto.length > ver.length) out.push(tr('servicios-gasto.reglas.comp_quedan', { n: resto.length - ver.length }))
+  else if (resto.length || !trabadas.length) out.push(tr('servicios-gasto.reglas.comp_corrige'))
+  if (trabadas.length) out.push(tr('servicios-gasto.reglas.comp_trabadas', { n: INSISTE, lista: trabadas.map((r) => `  ${r.regla}. ${por.get(r.regla)!.regla}: ${r.detalle}`).join('\n') }))
   return out.join('\n')
 }
 
@@ -179,7 +180,7 @@ export async function tablaReglas(pedido: string, estado: Record<number, EstadoR
   const sondas = await sondasDe(tipoDe(pedido))
   const marca = { cumple: '✔', falta: '✖', no_comprobada: '?' } as const
   return aplicables(rasgos)
-    .map((r) => `${estado[r.n] ? marca[estado[r.n]!.estado] : sondas[r.n] ? '·' : 'a mano'} ${r.n}. ${r.regla}${r.ejemplos[0] ? ` — ${r.ejemplos[0].repo}: ${r.ejemplos[0].url}` : ''}`)
+    .map((r) => `${estado[r.n] ? marca[estado[r.n]!.estado] : sondas[r.n] ? '·' : tr('servicios-gasto.reglas.tabla_a_mano')} ${r.n}. ${r.regla}${r.ejemplos[0] ? ` — ${r.ejemplos[0].repo}: ${r.ejemplos[0].url}` : ''}`)
     .join('\n')
 }
 
@@ -188,7 +189,7 @@ export function calidadLine(dir: string): string {
   const r = Object.values(readEstado(resolve(dir))?.reglas ?? {})
   if (!r.length) return ''
   const bien = r.filter((x) => x.estado === 'cumple').length
-  return `\nCalidad: cumple ${bien} de ${r.length} reglas comprobadas${bien < r.length ? ' (puzel reglas --comprobar)' : ''}. Al lado de las grandes: puzel comparar`
+  return tr('servicios-gasto.reglas.calidad_linea', { bien, total: r.length, comprobar: bien < r.length ? tr('servicios-gasto.reglas.calidad_comprobar') : '' })
 }
 
 interface Owasp {
@@ -206,7 +207,7 @@ export function tablaOwasp(dir: string): string {
     // falta si alguna falla; cumple solo si todas las que aplican a esta app se probaron bien
     const v = e.includes('falta') ? 'falta' : e.length && e.every((x) => x === 'cumple') ? 'cumple' : 'otra'
     cuenta[v]++
-    return `${{ cumple: '✔', falta: '✖', otra: '·' }[v]} ${r.id} ${r.que}${r.reglas.length ? ` (regla${r.reglas.length > 1 ? 's' : ''} ${r.reglas.join(', ')})` : ''}${r.nota && v !== 'cumple' ? ` — ${r.nota}` : ''}`
+    return `${{ cumple: '✔', falta: '✖', otra: '·' }[v]} ${r.id} ${r.que}${r.reglas.length ? tr('servicios-gasto.reglas.owasp_regla', { n: r.reglas.length, lista: r.reglas.join(', ') }) : ''}${r.nota && v !== 'cumple' ? ` — ${r.nota}` : ''}`
   })
-  return `${lineas.join('\n')}\n\nCumple ${cuenta.cumple} de ${o.requisitos.length}; ${cuenta.falta} faltan y ${cuenta.otra} no se han comprobado en esta app.\n${o.fuente}\n${o.url}`
+  return `${lineas.join('\n')}\n\n${tr('servicios-gasto.reglas.owasp_cumple', { bien: cuenta.cumple, total: o.requisitos.length, falta: cuenta.falta, otra: cuenta.otra })}\n${o.fuente}\n${o.url}`
 }

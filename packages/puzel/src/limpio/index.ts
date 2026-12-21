@@ -14,6 +14,7 @@
 import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { sinEnlaces } from '../comprobar/codigo'
+import { t as tr } from '../idioma'
 import { problemasDeCirculos } from './ciclos'
 import { archivosDe, bibliotecasDe, extension, lenguajeDe, MOTIVOS, originalDe, type Motivo } from './cuales'
 import { correr, prepararHerramientas, type Herramientas } from './herramientas'
@@ -27,9 +28,9 @@ export { reglasLimpias } from './reglas'
 export type ModoLimpio = 'apagado' | 'avisar' | 'arreglar'
 export const MODO_POR_DEFECTO: ModoLimpio = 'avisar'
 export const MODOS: { id: ModoLimpio; nombre: string; detalle: string }[] = [
-  { id: 'apagado', nombre: 'Apagado', detalle: 'No reviso cómo está escrito el código.' },
-  { id: 'avisar', nombre: 'Solo avisar', detalle: 'Reviso y te muestro lo que encuentro. Es gratis: no usa IA.' },
-  { id: 'arreglar', nombre: 'Avisar y arreglar', detalle: 'Otra IA arregla lo que encuentro. Si algo que funcionaba deja de funcionar, deshago el cambio. Usa tu plan de IA.' },
+  { id: 'apagado', get nombre() { return tr('partir-limpio.limpio.modo.apagado.nombre') }, get detalle() { return tr('partir-limpio.limpio.modo.apagado.detalle') } },
+  { id: 'avisar', get nombre() { return tr('partir-limpio.limpio.modo.avisar.nombre') }, get detalle() { return tr('partir-limpio.limpio.modo.avisar.detalle') } },
+  { id: 'arreglar', get nombre() { return tr('partir-limpio.limpio.modo.arreglar.nombre') }, get detalle() { return tr('partir-limpio.limpio.modo.arreglar.detalle') } },
 ]
 export const leerModo = (x: unknown): ModoLimpio => (x === 'apagado' || x === 'avisar' || x === 'arreglar' ? x : MODO_POR_DEFECTO)
 
@@ -67,7 +68,7 @@ export function resumir(hallazgos: Hallazgo[], reglas: ReglaLimpia[], lenguajes:
     const fuentes = MIDE[r.id] ?? []
     const n = problemas.filter((p) => p.regla === r.id).length
     const medida = fuentes.some((f) => corrio.has(f))
-    const nota = medida ? undefined : fuentes.map((f) => porQueNo[f]).find(Boolean) ?? 'No la pude medir esta vez.'
+    const nota = medida ? undefined : fuentes.map((f) => porQueNo[f]).find(Boolean) ?? tr('partir-limpio.limpio.sin_medir')
     filas.push({ id: r.id, regla: r.regla, tema: r.tema, capa: r.capa, estado: !medida ? 'sin-medir' : n ? 'falta' : 'cumple', problemas: n, nota, enlace: enlace(r.id) })
   }
   const medidas = filas.filter((f) => f.estado !== 'sin-medir')
@@ -86,7 +87,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   const arch = archivosDe(dir, ctx)
   const avisos: string[] = []
   if (arch.revisar.length > TOPE_ARCHIVOS) {
-    avisos.push(`La app tiene ${arch.revisar.length} archivos de código: revisé los primeros ${TOPE_ARCHIVOS}.`)
+    avisos.push(tr('partir-limpio.limpio.aviso.tope_archivos', { n: arch.revisar.length, tope: TOPE_ARCHIVOS }))
     arch.revisar = arch.revisar.slice(0, TOPE_ARCHIVOS)
   }
   const revisar = new Set(arch.revisar)
@@ -94,7 +95,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   const fuera = (Object.entries(arch.saltados) as [Motivo, number][]).map(([m, cuantos]) => ({ motivo: MOTIVOS[m], cuantos }))
   tiempos.archivos = Date.now() - t0
   const base = { cuando: new Date().toISOString(), revisados: arch.revisar.length, fuera, lenguajes: [...lenguajes].sort(), tiempos }
-  if (!arch.revisar.length) return { ...base, ...resumir([], reglas, lenguajes, new Set()), avisos: ['No encontré código escrito por ti o por la IA para revisar.'] }
+  if (!arch.revisar.length) return { ...base, ...resumir([], reglas, lenguajes, new Set()), avisos: [tr('partir-limpio.limpio.aviso.sin_codigo')] }
 
   const textos = new Map(arch.todos.map((a) => [a, readFileSync(join(dir, a), 'utf8')]))
   const hallazgos: Hallazgo[] = []
@@ -134,7 +135,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
       if (r.vencido) return vencido('Medir las funciones')
       return leerLizard(r.salida, dir, revisar, { largo: lim('funciones-cortas', 60), largoPantallas: reglas.find((x) => x.id === 'funciones-cortas')?.limitePantallas ?? 100, caminos: lim('pocos-caminos', 15), datos: lim('pocos-datos-de-entrada', 5) })
     })
-  else porQueNo.lizard = h.python ? 'No hay código en un lenguaje que sepa medir.' : 'Falta Python para medirla.'
+  else porQueNo.lizard = h.python ? tr('partir-limpio.limpio.razon.no_lenguaje') : tr('partir-limpio.limpio.razon.falta_python')
   if (h.jscpd) {
     paso('copias', 'jscpd', async () => {
       const o = join(salida, 'copias')
@@ -151,7 +152,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
         if (r.vencido) return vencido('Buscar código sin usar')
         return leerSinUsar(leerJsonDe(o), dir, revisar)
       })
-  } else porQueNo.copias = porQueNo.sinUsar = 'No pude bajar la herramienta que la mide.'
+  } else porQueNo.copias = porQueNo.sinUsar = tr('partir-limpio.limpio.razon.no_herramienta')
   const js = arch.revisar.filter(JSTS)
   if (h.eslint && js.length)
     paso('eslint', 'ESLint', async () => {
@@ -160,7 +161,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
       if (r.codigo !== 0 && r.codigo !== 1) return 'La revisión de JavaScript falló.'
       return leerEslint(r.salida, dir, revisar)
     })
-  else if (js.length) porQueNo.eslint = 'No pude bajar la herramienta que la mide.'
+  else if (js.length) porQueNo.eslint = tr('partir-limpio.limpio.razon.no_herramienta')
   const py = arch.revisar.filter((a) => a.endsWith('.py'))
   if (h.ruff && py.length)
     paso('ruff', 'Ruff', async () => {
@@ -169,7 +170,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
       if (r.codigo !== 0) return 'La revisión de Python falló.'
       return leerRuff(r.salida, dir, revisar)
     })
-  else if (py.length) porQueNo.ruff = h.python ? 'No pude bajar la herramienta que la mide.' : 'Falta Python para medirla.'
+  else if (py.length) porQueNo.ruff = h.python ? tr('partir-limpio.limpio.razon.no_herramienta') : tr('partir-limpio.limpio.razon.falta_python')
   try {
     await Promise.all(pasos)
   } finally {
@@ -255,21 +256,21 @@ export interface ResultadoArreglo { fin: FinArreglo; antes: ResultadoLimpio; des
 /** Modo «arreglar», de punta a punta. Las piezas con efectos llegan de afuera, para poder probarlo sin IA. */
 export async function arreglarLimpio(ficha: Partial<IA>, disponibles: IA[], p: PiezasArreglo): Promise<ResultadoArreglo> {
   const antes = await p.revisar()
-  if (!antes.problemas.length) return { fin: 'nada', antes, perdidas: [], texto: 'El código ya cumple todo lo que reviso.' }
+  if (!antes.problemas.length) return { fin: 'nada', antes, perdidas: [], texto: tr('partir-limpio.limpio.arreglo.ya_cumple') }
   const ia = otraIA(ficha, disponibles)
-  if (!ia) return { fin: 'sin-otra-ia', antes, perdidas: [], texto: 'Para arreglarlo necesito otra IA distinta de la que hizo la app. Conecta otra en «Conectar».' }
+  if (!ia) return { fin: 'sin-otra-ia', antes, perdidas: [], texto: tr('partir-limpio.limpio.arreglo.sin_otra_ia') }
   const pruebasAntes = await p.probarReglas()
   const version = p.guardarVersion('Antes de ordenar el código')
   await p.pedirA(ia, pedidoLimpieza(antes.problemas))
   const perdidas = pruebasPerdidas(pruebasAntes, await p.probarReglas())
   if (perdidas.length) {
     p.volverA(version)
-    return { fin: 'deshecho', antes, ia, perdidas, texto: `Al ordenar el código dejaron de pasar ${perdidas.length === 1 ? 'una prueba' : `${perdidas.length} pruebas`}. Deshice el cambio: tu app quedó como estaba.` }
+    return { fin: 'deshecho', antes, ia, perdidas, texto: tr('partir-limpio.limpio.arreglo.deshecho_pruebas', { n: perdidas.length }) }
   }
   const despues = await p.revisar()
   if (despues.puntaje.cumple < antes.puntaje.cumple || despues.problemas.length > antes.problemas.length) {
     p.volverA(version)
-    return { fin: 'deshecho', antes, despues, ia, perdidas, texto: 'El cambio dejó el código peor que antes. Lo deshice: tu app quedó como estaba.' }
+    return { fin: 'deshecho', antes, despues, ia, perdidas, texto: tr('partir-limpio.limpio.arreglo.peor') }
   }
-  return { fin: 'arreglado', antes, despues, ia, perdidas, texto: `Ordené el código: de ${antes.problemas.length} puntos quedan ${despues.problemas.length}, y todas las pruebas siguen pasando.` }
+  return { fin: 'arreglado', antes, despues, ia, perdidas, texto: tr('partir-limpio.limpio.arreglo.arreglado', { antes: antes.problemas.length, despues: despues.problemas.length }) }
 }

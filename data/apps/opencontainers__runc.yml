@@ -1,0 +1,67 @@
+id: opencontainers__runc
+name: runc
+owner: opencontainers
+repo: opencontainers/runc
+url: https://github.com/opencontainers/runc
+homepage: https://www.opencontainers.org/
+description: CLI tool for spawning and running containers according to the OCI specification
+kind: app
+platforms:
+  - cli
+categories:
+  - programas-base
+  - terminal
+stack:
+  - go
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 13631
+  forks: 2359
+  openIssues: 111
+  pushedAt: 2026-12-21T04:51:50Z
+  createdAt: 2015-06-05T23:30:45Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - C
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2026-12-18T06:46:04Z
+  defaultBranch: main
+  headSha: e1a1ad5b5b6c90e7afa5b43db4f153d7caf4d2f0
+  isTemplate: false
+  topics:
+    - containers
+    - docker
+    - oci
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 20.3
+  recency: 20
+  scorecard: 13.4
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

@@ -1,7 +1,8 @@
 /**
  * CATEGORÍAS — bases de todo tipo (plan, sección 7): agentes de IA, electrónica, CRM, ERP, ingeniería inversa,
  * juegos, programación, ciencia y seguridad (para protegerte).
- *   pnpm --filter @tgh/catalog categorias [--dry-run] [--no-scorecard]
+ *   pnpm --filter @tgh/catalog categorias [--dry-run] [--no-scorecard] [--solo programas-base,terminal]
+ * --solo: solo esas categorías (sus listas y proyectos conocidos); a las demás filas solo se les SUMAN esas, nada se quita.
  *
  * Junta repos de listas «awesome» del tema, de proyectos conocidos y de etiquetas de awesome-selfhosted, y los pasa por
  * la misma revisión del catálogo: que existan, que tengan actividad (no archivados, con cambios en 18 meses, ≥50★) y
@@ -19,6 +20,7 @@ import { buildEntry, readEntry, scoreInputOf, writeEntry } from '../src/entry'
 import { fetchBatch, fetchScorecard, normalize, waitRateLimit } from '../src/enrich'
 import { fetchReadme, githubToken, repoId } from '../src/github'
 import { toRow } from '../src/index-row'
+import { programaBase } from '../src/programas-base'
 import { extractRepoLinks } from '../src/markdown'
 import type { OsvCache } from '../src/osv'
 import { DATA_DIR, P, enforceCacheBudget, log, parseArgs, readJson, writeJson } from '../src/paths'
@@ -30,6 +32,10 @@ interface Candidato { repo: string; sources: Set<SourceName>; cats: Set<string> 
 async function main() {
   const { flags } = parseArgs()
   const seco = !!flags['dry-run']
+  const solo = typeof flags.solo === 'string' ? new Set(flags.solo.split(',')) : null
+  if (solo) for (const id of solo) if (!CATEGORIAS_NUEVAS.some((c) => c.id === id)) throw new Error(`No conozco la categoría «${id}».`)
+  /** Con --solo, a lo que ya estaba solo se le suman las categorías pedidas. */
+  const juntar = (antes: readonly string[], nuevas: readonly string[]) => (solo ? [...new Set([...antes, ...nuevas.filter((id) => solo.has(id))])] : conNuevas(antes, nuevas))
   if (!githubToken()) throw new Error('Falta token de GitHub (CATALOG_TOKEN/GITHUB_TOKEN o `gh auth login`).')
   const disc = readJson<DiscoveredFile | null>(P.discovered, null)
   const enr = readJson<EnrichedFile | null>(P.enriched, null)
@@ -49,6 +55,7 @@ async function main() {
   }
   const porLista: Record<string, number> = {}
   for (const cat of CATEGORIAS_NUEVAS) {
+    if (solo && !solo.has(cat.id)) continue
     for (const l of cat.listas) {
       const md = await fetchReadme(l.repo).catch(() => null)
       if (!md) {
@@ -141,12 +148,14 @@ async function main() {
     let entry: AppEntry
     if (prev) {
       // ya estaba revisada: se le ponen la categoría y la fuente, sin rehacer sus números
-      entry = { ...prev, categories: conNuevas(prev.categories, todas), sources: [...new Set([...prev.sources, ...c.sources])] }
+      entry = { ...prev, categories: juntar(prev.categories, todas), sources: [...new Set([...prev.sources, ...c.sources])] }
     } else {
       entry = buildEntry({ e, sources: [...c.sources], tags: d?.tags, sc: sc[canon(k)], osv: osv[canon(k)], now })
       entry.categories = conNuevas(entry.categories, todas)
       for (const x of cats) informe[x]!.nuevos++
     }
+    // los «programas de base» que se usan en la terminal lo dicen también en sus plataformas
+    if (programaBase(entry.repo)?.terminal && !entry.platforms.includes('cli')) entry.platforms = ['cli', ...entry.platforms]
     const lic = entry.license ?? ''
     for (const x of cats) {
       const inf = informe[x]!
@@ -168,11 +177,11 @@ async function main() {
     const d = disc.repos[r.r.toLowerCase()]
     // solo lo que dice de sí mismo: las marcas de lista (cat:) valen si pasó la revisión de arriba
     const nuevas = categoriasPorTexto({ name: r.r.split('/')[1]!, description: r.d, topics: prev?.success ? prev.data.metrics.topics : [], tags: d?.tags })
-    const c = conNuevas(r.c, nuevas)
+    const c = juntar(r.c, nuevas)
     if (c.join() === r.c.join()) continue
     r.c = c
     sumadas++
-    if (prev?.success && !seco) writeEntry({ ...prev.data, categories: conNuevas(prev.data.categories, nuevas) })
+    if (prev?.success && !seco) writeEntry({ ...prev.data, categories: juntar(prev.data.categories, nuevas) })
   }
   log(`  ${sumadas} repos que ya estaban cambian sus categorías nuevas`)
 
@@ -185,7 +194,10 @@ async function main() {
     writeJson(P.enriched, enr)
     writeJson(P.scorecard, sc)
     writeJson(P.index, { ...index, generatedAt: new Date().toISOString(), stats: { ...index.stats, indexed: rows.length, bySource }, rows } satisfies IndexFile)
-    writeJson(join(DATA_DIR, 'categorias.json'), { generatedAt: new Date().toISOString(), porLista, porCategoria, revision: informe }, true)
+    // con --solo se conserva lo de las otras categorías
+    const antes = solo ? readJson<{ porLista?: object; revision?: object }>(join(DATA_DIR, 'categorias.json'), {}) : {}
+    const revision = solo ? { ...antes.revision, ...Object.fromEntries(Object.entries(informe).filter(([id]) => solo.has(id))) } : informe
+    writeJson(join(DATA_DIR, 'categorias.json'), { generatedAt: new Date().toISOString(), porLista: { ...antes.porLista, ...porLista }, porCategoria, revision }, true)
   }
   log('✔ por categoría (en el índice):', JSON.stringify(porCategoria))
   for (const [id, x] of Object.entries(informe)) log(`  ${id}: ${x.candidatos} candidatos, ${x.revisados} pasan la revisión (${x.nuevos} nuevos, ${x.copyleft} copyleft, ${x.otraLicencia} otra licencia), ${x.noExiste} no existen, ${x.prohibido} fuera por su uso, excluidos ${JSON.stringify(x.excluidos)}`)

@@ -1,0 +1,62 @@
+id: mit-pdos__xv6-riscv
+name: xv6-riscv
+owner: mit-pdos
+repo: mit-pdos/xv6-riscv
+url: https://github.com/mit-pdos/xv6-riscv
+homepage: https://pdos.csail.mit.edu/6.1810
+description: Xv6 for RISC-V
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 10996
+  forks: 4760
+  openIssues: 1
+  pushedAt: 2026-11-05T16:38:32Z
+  createdAt: 2019-08-26T11:15:28Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - Python
+    - Makefile
+    - Linker Script
+    - Perl
+  latestRelease: null
+  defaultBranch: riscv
+  headSha: fa2ddcb7ca87a77af579380a6eafd5aff163b44f
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 19.5
+  recency: 16
+  scorecard: 6
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

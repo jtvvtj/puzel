@@ -26,6 +26,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { agentFiles } from './agent'
+import { t as tr } from './idioma'
 import { Puzel } from './index'
 
 // lo que Puzel lance (npm, node) es del mismo Node con que corre, aunque el sistema no tenga ninguno
@@ -41,68 +42,33 @@ const flag = (k: string) => {
 const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas', '--pantallas', '--owasp']
 const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
-const USAGE = `puzel — arma tu app con piezas de la biblioteca de tgh
-
-  puzel crear                          crea una app completa respondiendo preguntas (en el navegador)
-  puzel doctor                         revisa que esté todo lo que hace falta
-  puzel update                         baja la última versión
-
-  puzel [open] [agente] [--dir d]      abre Claude Code, OpenCode o Codex ya conectado a Puzel
-  puzel fit [--dir d] [--level 0|1|2]  deja compilando las piezas: reglas fijas → modelo barato → fuerte
-  puzel studio                         abre el libro, el canvas y el catálogo (Studio local en el navegador)
-  puzel ide [carpeta]                  abre el IDE Puzel: editor + libro + agente en una ventana
-
-  puzel mapa [--dir d]                 el puzzle de tu app: piezas encajadas, cambiadas, a mano y huecos
-                                       (--web: el rompecabezas en el navegador)
-  puzel analizar [--dir d]             proyecto existente: qué piezas tiene, huecos, problemas y qué le falta
-                                       (--compilar: también errores de tsc · --all: sin recortar · --json)
-                                       "<pedido>": suma lo que quieres armar · --watch: se redibuja solo
-                                       --check: compila también · --json · --ascii (sin símbolos Unicode)
-  puzel reglas [--dir d]               reglas de calidad que le tocan a tu app
-                                       (--comprobar: la prueba de verdad · --todas: lista completa con ejemplos)
-  puzel comparar [--dir d]             tu app al lado de las grandes: qué tienen ellas y tú no, y cómo lo resuelven
-                                       (--pantallas: con capturas de ambas)
-  puzel infra [--dir d]                dónde publicar la app: 3 opciones según apps parecidas del catálogo, con precio
-                                       (--guia: tareas para Skydive/Claude en Chrome con lo que no tiene MCP)
-                                       --mcp claude|opencode|codex [--write] [--opcion n]: conecta los MCP de esa infra
-  puzel scan [dir]                     huella del proyecto
-  puzel plan "<pedido>" [--dir d]      ve la app como un puzzle y propone piezas
-                                       --add: carpeta vacía → crea el proyecto; piezas con puzel add
-  puzel find "<búsqueda>" [--dir d]    busca piezas (--category, --limit)
-  puzel show <id>                      ficha de una pieza
-  puzel add <id...> [--dir d]          encaja piezas, instala y compila (--dry-run, --no-install, --allow-restricted)
-  puzel base "<pedido>"                apps del catálogo para partir
-  puzel partir usuario/repo --dir d    usa una app abierta como base: conserva todo lo que se ve y la pone sobre Puzel
-  puzel credits [--dir d] [--print]    regenera CREDITS.md con autor, licencia y enlace de cada pieza
-  puzel mcp [--http 8787 --root dir]   servidor MCP (stdio por defecto; --allow-host para un túnel)
-  puzel agents [--out dir]             agente y config para Claude Code, OpenCode, AGENTS.md y ChatGPT
-  puzel build-index                    regenera el índice`
+const USAGE = () => tr('cli-1.uso')
 
 const mcpCommand = () => ['node', resolve(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'puzel.mjs'), 'mcp']
 
 async function openAgent(wanted: string | undefined, dir: string) {
   const { AGENT_LABEL, AGENTS, detectAgents, launch, prepareProject, readConfig, writeConfig } = await import('./open')
-  if (!existsSync(dir)) throw new Error(`No existe la carpeta ${dir}.`)
+  if (!existsSync(dir)) throw new Error(tr('cli-1.open.carpeta_no_existe', { dir }))
   const installed = detectAgents()
-  if (!installed.length) throw new Error('No encontré Claude Code, OpenCode ni Codex. Instala uno (p. ej. «npm i -g opencode-ai») y vuelve a correr puzel.')
+  if (!installed.length) throw new Error(tr('cli-1.open.sin_agentes'))
   const cfg = readConfig(dir)
   let agent = (AGENTS as readonly string[]).includes(wanted ?? '') ? (wanted as (typeof AGENTS)[number]) : cfg.agent && installed.includes(cfg.agent) ? cfg.agent : null
   if (!agent && installed.length === 1) agent = installed[0]!
   if (!agent) {
-    if (!process.stdin.isTTY) throw new Error(`Elige un agente: puzel open ${installed.join('|')}`)
+    if (!process.stdin.isTTY) throw new Error(tr('cli-1.open.elige', { agentes: installed.join('|') }))
     const { createInterface } = await import('node:readline/promises')
     const rl = createInterface({ input: process.stdin, output: process.stdout })
-    console.log('¿Con qué agente trabajas?')
+    console.log(tr('cli-1.open.con_que'))
     installed.forEach((a, i) => console.log(`  ${i + 1}. ${AGENT_LABEL[a]}`))
-    const n = Number(await rl.question(`Número [1]: `)) || 1
+    const n = Number(await rl.question(tr('cli-1.open.numero'))) || 1
     rl.close()
     agent = installed[Math.min(Math.max(n, 1), installed.length) - 1]!
   }
-  if (!installed.includes(agent)) throw new Error(`${AGENT_LABEL[agent]} no está instalado. Tienes: ${installed.map((a) => AGENT_LABEL[a]).join(', ')}.`)
+  if (!installed.includes(agent)) throw new Error(tr('cli-1.open.no_instalado', { agente: AGENT_LABEL[agent], agentes: installed.map((a) => AGENT_LABEL[a]).join(', ') }))
   const touched = prepareProject(dir, agent, mcpCommand())
   if (cfg.agent !== agent) writeConfig(dir, { agent })
-  if (touched.length) console.log(`Preparé ${touched.join(', ')} para ${AGENT_LABEL[agent]}.`)
-  console.log(`Abriendo ${AGENT_LABEL[agent]} con Puzel en ${dir}…`)
+  if (touched.length) console.log(tr('cli-1.open.preparado', { archivos: touched.join(', '), agente: AGENT_LABEL[agent] }))
+  console.log(tr('cli-1.abrir.open', { agente: AGENT_LABEL[agent], dir }))
   process.exitCode = await launch(agent, dir, mcpCommand(), flag('model'))
 }
 
@@ -114,7 +80,7 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
     const { serveMapa } = await import('./web')
     const port = flag('port')
     const { url } = await serveMapa(pz, dir, { port: port && port !== 'true' ? Number(port) : undefined })
-    console.log(`El rompecabezas de ${dir}:\n\n  ${url}\n\nÁbrelo en el navegador (se actualiza solo al cambiar archivos). Ctrl+C para cerrar.`)
+    console.log(tr('cli-1.mapa.web', { dir, url }))
     return void (await new Promise(() => {}))
   }
   const view = () => ({ color: !!process.stdout.isTTY && !process.env.NO_COLOR, ascii: !!flag('ascii'), width: process.stdout.columns || 100 })
@@ -135,7 +101,7 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
     } catch (e) {
       body = `✖ ${e instanceof Error ? e.message : String(e)}`
     }
-    process.stdout.write(`\x1b[2J\x1b[H${body}\n\n${new Date().toLocaleTimeString()} · mirando ${dir} · Ctrl+C para salir\n`)
+    process.stdout.write(`\x1b[2J\x1b[H${body}\n\n${new Date().toLocaleTimeString()} · ${tr('cli-1.mapa.mirando', { dir })}\n`)
   }
   if (request) pz.map(dir, { request })
   draw()
@@ -156,9 +122,9 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
 }
 
 async function main() {
-  if (cmd === 'help' || cmd === '--help') return console.log(USAGE)
+  if (cmd === 'help' || cmd === '--help') return console.log(USAGE())
   if (!cmd || cmd.startsWith('--')) {
-    if (!process.stdin.isTTY) return console.log(USAGE)
+    if (!process.stdin.isTTY) return console.log(USAGE())
     return openAgent(undefined, resolve(flag('dir') ?? '.'))
   }
   if (cmd === 'open') return openAgent(positional[0], resolve(flag('dir') ?? '.'))
@@ -174,7 +140,7 @@ async function main() {
     const { spawn } = await import('node:child_process')
     const { TGH_ROOT } = await import('./paths')
     const pagina = cmd === 'crear' ? '/crear' : '/'
-    console.log(`Abriendo Puzel en http://localhost:5173${pagina} (la primera vez demora un poco). Ctrl+C para cerrar.`)
+    console.log(tr('cli-1.abrir.studio', { pagina }))
     const child = spawn('pnpm', ['--filter', '@tgh/studio', 'dev', '--open', pagina], { cwd: TGH_ROOT, stdio: 'inherit', env: { ...process.env, PWD: TGH_ROOT } })
     return void (await new Promise((res) => child.on('exit', (code) => res((process.exitCode = code ?? 0)))))
   }
@@ -183,10 +149,10 @@ async function main() {
     const { spawn } = await import('node:child_process')
     const { homedir } = await import('node:os')
     const bin = process.env.PUZEL_IDE ?? join(homedir(), 'puzel-ide-build', 'VSCode-linux-x64', 'bin', 'puzel-ide')
-    if (!existsSync(bin)) throw new Error(`No encontré el IDE en ${bin}. Compílalo con apps/ide/build.sh (o indica su ruta en PUZEL_IDE).`)
+    if (!existsSync(bin)) throw new Error(tr('cli-1.ide.no_encontrado', { bin }))
     const target = resolve(positional[0] ?? flag('dir') ?? '.')
     spawn(bin, [target], { detached: true, stdio: 'ignore' }).unref()
-    return console.log(`Abriendo Puzel en ${target}…`)
+    return console.log(tr('cli-1.abrir.ide', { dir: target }))
   }
   if (cmd === 'fit') {
     const { fit, formatFit } = await import('./fit')
@@ -200,7 +166,7 @@ async function main() {
     const http = flag('http')
     if (!http) return void (await serveStdio())
     const root = flag('root')
-    if (!root) throw new Error('En modo HTTP indica --root <carpeta>: Puzel solo escribirá dentro de ella.')
+    if (!root) throw new Error(tr('cli-1.http.sin_root'))
     const allow = rest.flatMap((a, i) => (rest[i - 1] === '--allow-host' ? [a] : []))
     return void (await serveHttp(Number(http === 'true' ? 8787 : http), root, { allowHosts: allow }))
   }
@@ -211,7 +177,7 @@ async function main() {
       mkdirSync(dirname(join(out, p)), { recursive: true })
       writeFileSync(join(out, p), c)
     }
-    return console.log(`Escribí ${Object.keys(files).length} archivos en ${out}:\n  ${Object.keys(files).join('\n  ')}`)
+    return console.log(tr('cli-1.agents.escribi', { n: Object.keys(files).length, dir: out, lista: Object.keys(files).join('\n  ') }))
   }
   const pz = new Puzel()
   const dir = flag('dir')
@@ -231,7 +197,7 @@ async function main() {
       const { comparar, escribirComparacion, formatComparacion } = await import('./comparar')
       const c = await comparar(dir ?? '.', positional.join(' ') || undefined)
       if (flag('json')) return console.log(JSON.stringify(c, null, 2))
-      return console.log(`${formatComparacion(c)}\n\nPara verlo en el navegador: ${await escribirComparacion(dir ?? '.', c, !!flag('pantallas'))}`)
+      return console.log(`${formatComparacion(c)}\n\n${tr('cli-1.comparar.ver', { url: await escribirComparacion(dir ?? '.', c, !!flag('pantallas')) })}`)
     }
     case 'taller': {
       // lo lanza el Studio (página «Crear»): la primera línea dice dónde quedó y con qué llave
@@ -259,7 +225,7 @@ async function main() {
       // lo lanza el programa de escritorio: las páginas ya armadas y el taller, cada uno con su llave
       const [{ servirTaller, Taller }, { servirStudio }, { existsSync: hay }] = await Promise.all([import('./taller'), import('./servidor-studio'), import('node:fs')])
       const dist = flag('studio') ?? process.env.PUZEL_STUDIO ?? join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'apps', 'studio', 'dist')
-      if (!hay(join(dist, 'index.html'))) return console.log(JSON.stringify({ error: 'Faltan las páginas de Puzel. Vuelve a instalarlo.' }))
+      if (!hay(join(dist, 'index.html'))) return console.log(JSON.stringify({ error: tr('cli-1.escritorio.sin_paginas') }))
       process.env.PUZEL_ESCRITORIO = '1'
       const t = new Taller(dir, mcpCommand())
       const [taller, studio] = await Promise.all([servirTaller(t), servirStudio(dist)])
@@ -276,12 +242,12 @@ async function main() {
     case 'partir': {
       // «Usar esta como base», la parte sin IA. Con --json (lo lanza el taller) va contando el avance, una línea por paso
       const { preparar } = await import('./partir')
-      if (!positional[0] || !dir) throw new Error('Uso: puzel partir usuario/repositorio --dir carpeta-nueva [--nombre "Mi tienda"]')
+      if (!positional[0] || !dir) throw new Error(tr('cli-1.partir.uso', { cmd: 'puzel partir usuario/repositorio --dir carpeta-nueva [--nombre "Mi tienda"]' }))
       const json = !!flag('json')
       const avisa = (t: string) => console.log(json ? JSON.stringify({ ahora: t }) : t)
       try {
         const r = await preparar(positional[0], dir, { nombre: flag('nombre') ?? positional[0].split('/')[1] ?? 'Mi app', avisa, ...(flag('tipo') ? { tipo: flag('tipo') as never } : {}), ...(flag('pista') ? { pista: flag('pista') } : {}), idioma: flag('espanol') ? 'es' as const : 'suyo' as const, ...(flag('carpeta') ? { carpeta: flag('carpeta') } : {}) })
-        return console.log(json ? JSON.stringify({ listo: r }) : `Lista para conectar: ${r.paginas} páginas, ${r.porConectar} cosas por conectar, ${r.textos} textos${r.traducir ? ' por traducir' : ''}.`)
+        return console.log(json ? JSON.stringify({ listo: r }) : tr('cli-1.partir.listo', { paginas: r.paginas, porConectar: r.porConectar, textos: r.textos, traducir: r.traducir ? tr('cli-1.partir.por_traducir') : '' }))
       } catch (e) {
         if (!json) throw e
         console.log(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }))
@@ -296,11 +262,11 @@ async function main() {
         const { loadInfraData, recommend, writeGuias } = await import('./infra')
         const data = loadInfraData()
         const { files, saltadas } = writeGuias(target, data, recommend(target, data), Number(flag('opcion') ?? 1))
-        if (saltadas.length) console.log(`Sin guía:\n${saltadas.map((x) => `  ${x}`).join('\n')}\n`)
+        if (saltadas.length) console.log(`${tr('cli-1.infra.sin_guia')}\n${saltadas.map((x) => `  ${x}`).join('\n')}\n`)
         return console.log(
           files.length
-            ? `Escribí ${files.length} tarea(s) para un agente que maneje el computador (Skydive, Claude en Chrome…):\n${files.map((f) => `  ${f}`).join('\n')}\n\nDale cada archivo al agente. Se detiene antes de pagar, crear cuentas, publicar o borrar, y pega las claves solo en .env.`
-            : 'Todas las piezas de esta opción tienen MCP o vienen incluidas en el hosting: no hace falta guía (puzel infra --mcp claude|opencode|codex).',
+            ? tr('cli-1.infra.tareas', { n: files.length, lista: files.map((f) => `  ${f}`).join('\n') })
+            : tr('cli-1.infra.todas_mcp'),
         )
       }
       if (!agent && !flag('json')) return console.log(pz.infraText(target))
@@ -308,14 +274,14 @@ async function main() {
       const data = loadInfraData()
       const res = recommend(target, data)
       if (flag('json')) return console.log(JSON.stringify({ proyecto: { ...res.project, traits: [...res.project.traits] }, opciones: res.picks }, null, 2))
-      if (!['claude', 'opencode', 'codex'].includes(agent!)) throw new Error('Indica el agente: puzel infra --mcp claude|opencode|codex [--write]')
+      if (!['claude', 'opencode', 'codex'].includes(agent!)) throw new Error(tr('cli-1.infra.indica_agente'))
       const pick = res.picks[Number(flag('opcion') ?? 1) - 1] ?? res.picks[0]
-      if (!pick?.mcp.length) return console.log('La opción recomendada no tiene servidores MCP conocidos.')
+      if (!pick?.mcp.length) return console.log(tr('cli-1.infra.sin_mcp'))
       const setup = mcpSetup(pick.mcp, data, agent as 'claude' | 'opencode' | 'codex')
-      console.log(`MCP para «${pick.arquetipo.nombre}»:\n\n${setup.lines.join('\n')}`)
+      console.log(`${tr('cli-1.infra.mcp_para', { nombre: pick.arquetipo.nombre })}\n\n${setup.lines.join('\n')}`)
       if (flag('write')) {
         const file = writeMcp(target, agent as 'claude' | 'opencode' | 'codex', setup)
-        console.log(file ? `\nAgregados a ${file} (las claves quedan como \${VARIABLE}: defínelas en tu entorno, no en el archivo).` : '\nCodex usa su config global: copia los comandos de arriba.')
+        console.log(file ? tr('cli-1.infra.agregados', { archivo: file }) : tr('cli-1.infra.codex'))
       }
       return
     }
@@ -334,7 +300,7 @@ async function main() {
     case 'add':
       return console.log(await pz.addText(positional, dir ?? '.', { write: !flag('dry-run'), allowRestricted: !!flag('allow-restricted'), install: !flag('no-install') }))
     default:
-      console.error(`Comando desconocido: ${cmd}\n\n${USAGE}`)
+      console.error(`${tr('cli-1.desconocido', { cmd })}\n\n${USAGE()}`)
       process.exitCode = 2
   }
 }

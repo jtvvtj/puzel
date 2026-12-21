@@ -3,6 +3,7 @@
  * necesitan su servidor; y cuánto podría costar y tardar que la IA la arregle, comparando con arreglos de apps con fallas
  * parecidas (no solo por tamaño). Sin datos parecidos lo dice, en vez de inventar un número.
  */
+import { t as tr } from './idioma'
 import type { Inventario } from './partir/inventario'
 
 /** Lo que se mide de una copia. Todo son números para poder comparar apps entre sí. */
@@ -89,20 +90,47 @@ export function diagnosticar(o: {
 /** Una app que no necesita nada de la IA. */
 export const perfecta = (d: Rasgos & { mirada?: boolean }) => d.mirada !== false && d.arma === 1 && !d.noSeVen && !d.paquetes && !d.errores && !d.servidor && !d.textos
 
-/** El diagnóstico en frases simples, una por renglón. */
+/**
+ * Una página dicha como la entendería alguien que no programa: «/» es la portada; «/precios», la página «precios»; una
+ * con parte variable («/blog/[slug]», «/p/:id»), la de cada «blog».
+ */
+export function nombreDePagina(r: string): string {
+  const t = r.trim()
+  if (!t.startsWith('/')) return `«${t}»`
+  const partes = t.split(/[?#]/)[0]!.split('/').filter(Boolean)
+  const fijas = partes.filter((x) => !/^(\[.*\]|:.+|\*.*|\(.*\))$/.test(x)).map((x) => decodeURIComponent(x).replace(/[-_]+/g, ' ').trim()).filter(Boolean)
+  if (!partes.length) return tr('diagnostico-tiempos.pagina.portada')
+  if (!fijas.length) return tr('diagnostico-tiempos.pagina.cada_elemento')
+  return fijas.length < partes.length ? tr('diagnostico-tiempos.pagina.cada', { nombre: fijas.join(' › ') }) : tr('diagnostico-tiempos.pagina.con_nombre', { nombre: fijas.join(' › ') })
+}
+/** «a», «a y b», «a, b y c», «a, b, c y 4 más» */
+const enLista = (xs: string[], total = xs.length) => {
+  const vistos = xs.slice(0, total > 3 ? 3 : xs.length)
+  const resto = total - vistos.length
+  const todos = resto > 0 ? [...vistos, tr('diagnostico-tiempos.lista.mas', { n: resto })] : vistos
+  return todos.length === 1 ? todos[0]! : `${todos.slice(0, -1).join(', ')} ${tr('diagnostico-tiempos.lista.y')} ${todos.at(-1)}`
+}
+
+/** El diagnóstico en frases simples, una por renglón, para alguien que no programa: qué pasa y quién lo arregla. */
 export function enSimple(d: Diagnostico): string[] {
-  const n = (k: number, uno: string, varios: string) => `${k} ${k === 1 ? uno : varios}`
-  if (perfecta(d)) return [d.paginas === 1 ? 'Su página se ve y no le falta nada.' : `Se ven sus ${d.paginas} páginas y no le falta nada.`]
+  if (perfecta(d)) return [d.paginas === 1 ? tr('diagnostico-tiempos.simple.perfecta_una') : tr('diagnostico-tiempos.simple.perfecta_muchas', { n: d.paginas })]
   const xs: string[] = []
-  if (!d.arma) xs.push('Todavía no se puede abrir: le faltan cosas para armarse.')
-  else if (!d.mirada) xs.push('Se arma, pero no pude mirar sus páginas para ver cuáles se ven.')
-  else if (!d.noSeVen) xs.push(d.paginas === 1 ? 'Su página se ve.' : `Se ven sus ${d.paginas} páginas.`)
-  else if (d.noSeVen >= d.paginas) xs.push(d.paginas === 1 ? 'Su página todavía no se ve.' : `Ninguna de sus ${d.paginas} páginas se ve todavía.`)
-  else xs.push(`Se ven ${d.paginas - d.noSeVen} de ${n(d.paginas, 'página', 'páginas')}.${d.cuales.length ? ` No se ven: ${d.cuales.join(', ')}.` : ''}`)
-  if (d.paquetes) xs.push(`Usa ${n(d.paquetes, 'pieza de otros que no vino', 'piezas de otros que no vinieron')} con ella${d.faltan.length ? ` (${d.faltan.join(', ')}${d.paquetes > d.faltan.length ? '…' : ''})` : ''}.`)
-  if (d.errores) xs.push(`Tiene ${n(d.errores, 'error', 'errores')} al armarla.`)
-  if (d.servidor) xs.push(`${d.servidor === 1 ? '1 parte necesita' : `${d.servidor} partes necesitan`} su servidor (guardar datos, cuentas, pedidos): esas las conecta la IA.`)
-  if (d.textos) xs.push(`Tiene ${n(d.textos, 'texto', 'textos')} por pasar al español.`)
+  if (!d.arma) xs.push(tr('diagnostico-tiempos.simple.no_arma'))
+  else if (!d.mirada) xs.push(tr('diagnostico-tiempos.simple.no_mirada'))
+  else if (!d.noSeVen) xs.push(d.paginas === 1 ? tr('diagnostico-tiempos.simple.ve_una') : tr('diagnostico-tiempos.simple.ve_muchas', { n: d.paginas }))
+  else if (d.noSeVen >= d.paginas) xs.push(d.paginas === 1 ? tr('diagnostico-tiempos.simple.no_ve_una') : tr('diagnostico-tiempos.simple.no_ve_muchas', { n: d.paginas }))
+  else {
+    const nombres = [...new Set(d.cuales.map(nombreDePagina))]
+    const no = nombres.length ? ` ${d.noSeVen === 1 ? tr('diagnostico-tiempos.simple.no_ve_frag_una') : tr('diagnostico-tiempos.simple.no_ve_frag_muchas')} ${enLista(nombres, Math.max(d.noSeVen, nombres.length))}: ${d.noSeVen === 1 ? tr('diagnostico-tiempos.simple.blanco_una') : tr('diagnostico-tiempos.simple.blanco_muchas')}.` : ''
+    xs.push(`${tr('diagnostico-tiempos.simple.ven_de', { vistas: d.paginas - d.noSeVen, total: d.paginas })}${no}`)
+  }
+  if (d.paquetes) {
+    const cuales = d.faltan.length ? ` (${d.faltan.slice(0, 3).join(', ')}${d.paquetes > Math.min(3, d.faltan.length) ? ` ${tr('diagnostico-tiempos.lista.y')} ${tr('diagnostico-tiempos.lista.mas', { n: d.paquetes - Math.min(3, d.faltan.length) })}` : ''})` : ''
+    xs.push(d.paquetes === 1 ? tr('diagnostico-tiempos.simple.falta_pieza_una', { cuales }) : tr('diagnostico-tiempos.simple.falta_pieza_muchas', { n: d.paquetes, cuales }))
+  }
+  if (d.errores) xs.push(d.errores === 1 ? tr('diagnostico-tiempos.simple.error_una') : tr('diagnostico-tiempos.simple.error_muchas', { n: d.errores }))
+  if (d.servidor) xs.push(d.servidor === 1 ? tr('diagnostico-tiempos.simple.servidor_una') : tr('diagnostico-tiempos.simple.servidor_muchas', { n: d.servidor }))
+  if (d.textos) xs.push(d.textos === 1 ? tr('diagnostico-tiempos.simple.textos_una') : tr('diagnostico-tiempos.simple.textos_muchas', { n: d.textos }))
   return xs
 }
 
@@ -130,12 +158,12 @@ const redondeo = (x: number) => Math.round(x * 1000) / 1000
  * se miran las de otros modelos y se dice. Con menos de 2 parecidas, no se inventa.
  */
 export function presupuestar(d: Rasgos & { mirada?: boolean }, modelo: string, hechos: Arreglo[], gratis = modelo.endsWith('-free')): Presupuesto {
-  if (perfecta(d)) return { que: 'lista', dice: 'Está lista: no hay nada que arreglar, así que no cuesta nada.' }
+  if (perfecta(d)) return { que: 'lista', dice: tr('diagnostico-tiempos.presupuesto.lista') }
   const vecinos = (xs: Arreglo[]) => xs.map((h) => ({ h, dist: distancia(d, h.rasgos) })).filter((x) => x.dist <= PARECIDA).sort((a, b) => a.dist - b.dist).slice(0, 5)
   let v = vecinos(hechos.filter((h) => familia(h.modelo) === familia(modelo)))
   const mismaIA = v.length >= 2
   if (!mismaIA) v = vecinos(hechos)
-  if (v.length < 2) return { que: 'sin-datos', dice: 'Es la primera vez con una app así: no tengo con qué comparar, así que no te puedo decir cuánto costaría. Puedes probar igual; si pasa de lo normal, me detengo y te pregunto.' }
+  if (v.length < 2) return { que: 'sin-datos', dice: tr('diagnostico-tiempos.presupuesto.sin_datos') }
   const rango = (xs: number[]): [number, number] => {
     const s = [...xs].sort((a, b) => a - b)
     // con pocas, se abre un poco el rango: es una estimación, no una promesa
@@ -143,14 +171,14 @@ export function presupuestar(d: Rasgos & { mirada?: boolean }, modelo: string, h
   }
   const costo = gratis ? ([0, 0] as [number, number]) : rango(v.map((x) => x.h.costo).filter((c) => c > 0).concat(v.every((x) => !(x.h.costo > 0)) ? [0] : []))
   const minutos = rango(v.map((x) => x.h.minutos)).map((m) => Math.max(1, Math.round(m))) as [number, number]
-  const cuanto = gratis ? 'No cuesta: usa un modelo gratis.' : `Costaría entre ${plataCorta(costo[0])} y ${plataCorta(costo[1])}.`
-  return { que: 'estimado', costo, minutos, parecidas: v.length, mismaIA, dice: `${cuanto} Tardaría entre ${minutos[0]} y ${minutos[1]} minutos. Lo calculo con ${v.length} apps con fallas parecidas${mismaIA ? '' : ' arregladas con otra IA'}.` }
+  const cuanto = gratis ? tr('diagnostico-tiempos.presupuesto.gratis') : tr('diagnostico-tiempos.presupuesto.costaria', { desde: plataCorta(costo[0]), hasta: plataCorta(costo[1]) })
+  return { que: 'estimado', costo, minutos, parecidas: v.length, mismaIA, dice: `${cuanto} ${tr('diagnostico-tiempos.presupuesto.tardaria', { desde: minutos[0], hasta: minutos[1] })} ${mismaIA ? tr('diagnostico-tiempos.presupuesto.calculo_misma_ia', { n: v.length }) : tr('diagnostico-tiempos.presupuesto.calculo_otra_ia', { n: v.length })}.` }
 }
 /** 0.034 → «3 centavos»; 0.004 → «menos de 1 centavo»; 1.5 → «1,50 dólares» */
 export function plataCorta(d: number): string {
   const c = Math.round(d * 100)
-  if (d <= 0) return 'nada'
-  if (c < 1) return 'menos de 1 centavo'
-  if (c < 100) return `${c} ${c === 1 ? 'centavo' : 'centavos'}`
-  return `${(c / 100).toFixed(2).replace('.', ',')} dólares`
+  if (d <= 0) return tr('diagnostico-tiempos.plata.nada')
+  if (c < 1) return tr('diagnostico-tiempos.plata.menos_centavo')
+  if (c < 100) return tr('diagnostico-tiempos.plata.centavos', { n: c })
+  return tr('diagnostico-tiempos.plata.dolares', { n: (c / 100).toFixed(2).replace('.', ',') })
 }

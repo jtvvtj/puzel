@@ -6,6 +6,7 @@ import { index as manifest, librariesById } from '@/lib/registry-index'
 import { removeFromCollection, useCollections, useLibrary, startLibrary } from '@/lib/collections'
 import { cn } from '@/lib/cn'
 import { Button, Dialog, EmptyState, Kbd, btn, modKey } from '@/components/ui'
+import { Selector } from '@/components/Selector'
 import { CARD_H, CardButton, ComponentCard } from '@/components/book/ComponentCard'
 import { openPalette } from '@/components/book/overlays'
 import { setLibraryView, useLibraryView, type LibraryView } from '@/components/book/view'
@@ -27,6 +28,7 @@ import { FiltersPanel, facetLabel, type FacetKey, type FacetOption } from './Fil
 import { MoreLibraries } from '@/components/libraries/MoreLibraries'
 import { VirtualGrid } from './VirtualGrid'
 import { CollectionHeader, LibraryHeader } from './Headers'
+import { t, useT } from '@/lib/idioma'
 
 const FACETS: FacetKey[] = ['cat', 'lib', 'lic', 'platform', 'status']
 const parseList = (v?: string) => (v ? v.split(',').filter(Boolean) : [])
@@ -51,6 +53,7 @@ const facetValues = (i: ManifestEntry, key: FacetKey): string[] =>
   key === 'cat' ? i.categories : key === 'lib' ? [i.library] : key === 'lic' ? [i.source.licenseKind] : key === 'status' ? [i.status] : i.platforms
 
 export function BookPage() {
+  const tr = useT()
   const s = useSearch({ from: '/book' })
   const navigate = useNavigate({ from: '/book' })
   const view = useLibraryView((v) => v.view)
@@ -81,7 +84,7 @@ export function BookPage() {
 
   useEffect(() => {
     startLibrary()
-    document.title = 'Piezas · Puzel'
+    document.title = t('piezas.book.titulo')
   }, [])
 
   // el estado (verificado / sin probar) vive en una preferencia local: no forma parte del schema de la URL
@@ -151,7 +154,7 @@ export function BookPage() {
       out[key] = opts
     }
     return out
-  }, [searched, selected])
+  }, [searched, selected, tr])
 
   const singleLib = selected.lib.length === 1 && !viewIds ? librariesById.get(selected.lib[0]!) : undefined
   const terms = useMemo(() => (dq.trim() ? highlightTerms(dq) : undefined), [dq])
@@ -182,7 +185,7 @@ export function BookPage() {
     <div className="flex h-full">
       {/* barra lateral (desktop) */}
       <aside
-        aria-label="Biblioteca y filtros"
+        aria-label={tr('piezas.book.biblioteca_filtros')}
         className={cn('hidden shrink-0 overflow-y-auto border-r bg-sidebar/60 transition-[width] duration-200 lg:block', sidebar ? 'w-64 px-3 pt-4' : 'w-0 overflow-hidden border-r-0 p-0')}
         hidden={!sidebar}
       >
@@ -194,30 +197,30 @@ export function BookPage() {
         open={drawer}
         onClose={() => setDrawer(false)}
         side="left"
-        title="Filtros"
-        description={`${sorted.length} resultados`}
+        title={tr('piezas.comun.filtros')}
+        description={tr('piezas.book.resultados_descripcion', { n: sorted.length })}
         footer={
           <Button variant="primary" onClick={() => setDrawer(false)} className="w-full">
-            Ver {sorted.length} resultados
+            {tr('piezas.book.ver_resultados', { n: sorted.length })}
           </Button>
         }
       >
         <div className="px-3">{filtersPanel}</div>
       </Dialog>
 
-      <section ref={scrollRef} id="contenido" tabIndex={-1} data-scroll-restoration-id="book-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label="Piezas">
+      <section ref={scrollRef} id="contenido" tabIndex={-1} data-scroll-restoration-id="book-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label={tr('piezas.comun.piezas')}>
         {/* barra de búsqueda */}
         <div className="sticky top-0 z-20 border-b bg-background/85 px-4 py-3 backdrop-blur-md md:px-6">
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={() => setSidebar(!sidebar)} aria-label={sidebar ? 'Ocultar filtros' : 'Mostrar filtros'} title={sidebar ? 'Ocultar filtros' : 'Mostrar filtros'}>
+            <Button variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={() => setSidebar(!sidebar)} aria-label={sidebar ? tr('piezas.book.ocultar_filtros') : tr('piezas.book.mostrar_filtros')} title={sidebar ? tr('piezas.book.ocultar_filtros') : tr('piezas.book.mostrar_filtros')}>
               {sidebar ? <PanelLeftClose /> : <PanelLeftOpen />}
             </Button>
-            <Button className="relative lg:hidden" size="icon" onClick={() => setDrawer(true)} aria-label={`Filtros${activeCount ? ` (${activeCount} activos)` : ''}`}>
+            <Button className="relative lg:hidden" size="icon" onClick={() => setDrawer(true)} aria-label={tr('piezas.comun.filtros') + (activeCount ? tr('piezas.book.filtros_activos', { n: activeCount }) : '')}>
               <SlidersHorizontal />
               {activeCount > 0 && <span className="absolute -top-1 -right-1 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">{activeCount}</span>}
             </Button>
             <label className="relative min-w-0 flex-1">
-              <span className="sr-only">Buscar piezas</span>
+              <span className="sr-only">{tr('piezas.book.buscar_piezas')}</span>
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 ref={searchRef}
@@ -234,16 +237,16 @@ export function BookPage() {
                     scrollRef.current?.querySelector<HTMLElement>('[data-card-index="0"] a')?.focus()
                   }
                 }}
-                placeholder={`Buscar en ${bookItems.length.toLocaleString('es')} piezas…`}
+                placeholder={tr('piezas.book.buscar_en', { n: bookItems.length.toLocaleString('es') })}
                 className="h-10 w-full rounded-xl border bg-card pr-24 pl-9 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {q ? (
-                <button type="button" onClick={() => (setQ(''), searchRef.current?.focus())} aria-label="Borrar búsqueda" className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
+                <button type="button" onClick={() => (setQ(''), searchRef.current?.focus())} aria-label={tr('piezas.comun.borrar_busqueda')} className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
                   <X className="size-4" />
                 </button>
               ) : (
                 <button type="button" onClick={openPalette} className="absolute top-1/2 right-2 hidden -translate-y-1/2 items-center gap-0.5 rounded-md px-1 py-0.5 hover:bg-accent sm:flex" aria-keyshortcuts="Control+K Meta+K">
-                  <span className="sr-only">Abrir la paleta de comandos</span>
+                  <span className="sr-only">{tr('piezas.book.abrir_paleta')}</span>
                   <span className="flex items-center gap-0.5" aria-hidden>
                     <Kbd>{modKey}</Kbd>
                     <Kbd>K</Kbd>
@@ -251,23 +254,14 @@ export function BookPage() {
                 </button>
               )}
             </label>
-            <label className="hidden sm:block">
-              <span className="sr-only">Ordenar por</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className={btn({ size: 'md', className: 'tgh-select pr-8 font-normal' })}>
-                {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-                  <option key={k} value={k}>
-                    {SORT_LABELS[k]}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <Selector etiqueta={tr('piezas.book.ordenar_por')} tamano="grande" className="hidden h-10 font-normal sm:inline-flex" anchoMenu={200} valor={sort} onCambio={(v) => setSort(v as SortKey)} opciones={(Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ valor: k, texto: SORT_LABELS[k] }))} />
           </div>
 
           <div className="mt-2 flex min-h-6 flex-wrap items-center gap-1.5 text-xs">
             <p className="mr-1 text-muted-foreground" aria-live="polite" aria-atomic>
-              <b className="font-semibold text-foreground tabular-nums">{sorted.length.toLocaleString('es')}</b> {sorted.length === 1 ? 'resultado' : 'resultados'}
-              {view.kind === 'favorites' && ' en favoritos'}
-              {activeCollection && ` en «${activeCollection.name}»`}
+              <b className="font-semibold text-foreground tabular-nums">{sorted.length.toLocaleString('es')}</b> {sorted.length === 1 ? tr('piezas.book.resultado') : tr('piezas.book.resultados_palabra')}
+              {view.kind === 'favorites' && tr('piezas.book.en_favoritos')}
+              {activeCollection && tr('piezas.book.en_coleccion', { nombre: activeCollection.name })}
             </p>
             {chips.map(({ k, v }) => (
               <button
@@ -275,26 +269,17 @@ export function BookPage() {
                 type="button"
                 onClick={() => toggle(k, v)}
                 className="inline-flex items-center gap-1 rounded-full border bg-card py-0.5 pr-1.5 pl-2.5 font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                aria-label={`Quitar filtro ${facetLabel(k, v)}`}
+                aria-label={tr('piezas.book.quitar_filtro', { filtro: facetLabel(k, v) })}
               >
                 {facetLabel(k, v)} <X className="size-3 text-muted-foreground" />
               </button>
             ))}
             {chips.length > 1 && (
               <button type="button" onClick={clearFilters} className="px-1 font-medium text-enlace hover:underline">
-                Limpiar todo
+                {tr('piezas.book.limpiar_todo')}
               </button>
             )}
-            <label className="ml-auto sm:hidden">
-              <span className="sr-only">Ordenar por</span>
-              <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className="tgh-select h-7 rounded-md border bg-card pr-7 pl-2 text-xs">
-                {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-                  <option key={k} value={k}>
-                    {SORT_LABELS[k]}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <Selector etiqueta={tr('piezas.book.ordenar_por')} tamano="compacto" estilo="campo" className="ml-auto sm:hidden" anchoMenu={180} valor={sort} onCambio={(v) => setSort(v as SortKey)} opciones={(Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ valor: k, texto: SORT_LABELS[k] }))} />
           </div>
         </div>
 
@@ -310,7 +295,7 @@ export function BookPage() {
               getKey={(i) => i.id}
               scrollRef={scrollRef}
               rowHeight={CARD_H}
-              label="Piezas"
+              label={tr('piezas.comun.piezas')}
               renderItem={(i, k) => (
                 <ComponentCard
                   item={i}
@@ -318,7 +303,7 @@ export function BookPage() {
                   terms={terms}
                   extra={
                     activeCollection ? (
-                      <CardButton label="Quitar de la colección" onClick={() => removeFromCollection(activeCollection.id, realId(i.id))}>
+                      <CardButton label={tr('piezas.book.quitar_de_coleccion')} onClick={() => removeFromCollection(activeCollection.id, realId(i.id))}>
                         <X />
                       </CardButton>
                     ) : undefined
@@ -336,29 +321,30 @@ export function BookPage() {
 }
 
 function Empty({ q, view, hasFilters, onClear, onQuery }: { q: string; view: LibraryView; hasFilters: boolean; onClear: () => void; onQuery: (q: string) => void }) {
+  const tr = useT()
   if (!q.trim() && !hasFilters && view.kind === 'favorites')
     return (
-      <EmptyState icon={<Heart />} title="Todavía no tienes favoritos" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Explorar el libro</Button>}>
-        Marca el corazón de cualquier pieza para guardarla aquí y llevarla al canvas en un clic.
+      <EmptyState icon={<Heart />} title={tr('piezas.vacio.favoritos_titulo')} action={<Button onClick={() => setLibraryView({ kind: 'all' })}>{tr('piezas.vacio.explorar_libro')}</Button>}>
+        {tr('piezas.vacio.favoritos_texto')}
       </EmptyState>
     )
   if (!q.trim() && !hasFilters && view.kind === 'collection')
     return (
-      <EmptyState icon={<FolderOpen />} title="Esta colección está vacía" action={<Button onClick={() => setLibraryView({ kind: 'all' })}>Buscar piezas</Button>}>
-        Usa el botón de guardar de cada tarjeta para sumar piezas a esta colección.
+      <EmptyState icon={<FolderOpen />} title={tr('piezas.vacio.coleccion_titulo')} action={<Button onClick={() => setLibraryView({ kind: 'all' })}>{tr('piezas.book.buscar_piezas')}</Button>}>
+        {tr('piezas.vacio.coleccion_texto')}
       </EmptyState>
     )
   const sugg = suggest(q)
   return (
     <EmptyState
       icon={<SearchX />}
-      title={q.trim() ? `Nada para «${q.trim()}»` : 'Ninguna pieza coincide'}
+      title={q.trim() ? tr('piezas.vacio.nada_para', { q: q.trim() }) : tr('piezas.vacio.sin_coincidencias')}
       action={
         <>
-          {hasFilters && <Button onClick={onClear}>Quitar filtros</Button>}
+          {hasFilters && <Button onClick={onClear}>{tr('piezas.book.quitar_filtros')}</Button>}
           {q && (
             <Button variant="ghost" onClick={() => onQuery('')}>
-              Borrar búsqueda
+              {tr('piezas.comun.borrar_busqueda')}
             </Button>
           )}
         </>
@@ -366,7 +352,7 @@ function Empty({ q, view, hasFilters, onClear, onQuery }: { q: string; view: Lib
     >
       {sugg.length > 0 ? (
         <span>
-          ¿Quisiste decir{' '}
+          {tr('piezas.vacio.quisiste_decir')}{' '}
           {sugg.slice(0, 3).map((x, k) => (
             <span key={x}>
               {k > 0 && ', '}
@@ -378,7 +364,7 @@ function Empty({ q, view, hasFilters, onClear, onQuery }: { q: string; view: Lib
           ?
         </span>
       ) : (
-        'Prueba con otras palabras (por ejemplo “botón”, “background” o “pricing”) o quita algunos filtros.'
+        tr('piezas.vacio.prueba_otras_palabras')
       )}
     </EmptyState>
   )

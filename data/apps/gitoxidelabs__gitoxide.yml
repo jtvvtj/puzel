@@ -1,0 +1,70 @@
+id: gitoxidelabs__gitoxide
+name: gitoxide
+owner: GitoxideLabs
+repo: GitoxideLabs/gitoxide
+url: https://github.com/GitoxideLabs/gitoxide
+homepage: null
+description: A tasteful, lean, fast & safe pure Rust implementation of Git
+kind: app
+platforms:
+  - cli
+categories:
+  - programas-base
+  - terminal
+  - devtools
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 12273
+  forks: 629
+  openIssues: 0
+  pushedAt: 2026-12-21T13:11:15Z
+  createdAt: 2018-06-07T17:33:00Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - HTML
+    - C
+    - Just
+    - Makefile
+  latestRelease:
+    tag: v0.62.0
+    publishedAt: 2026-11-22T21:12:12Z
+  defaultBranch: main
+  headSha: cb7fb5c297366f8fde762eed5462e55b90839a62
+  isTemplate: false
+  topics:
+    - git
+    - cli
+    - blazingly-fast
+    - built-with-rust
+    - version-control
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

@@ -1,0 +1,59 @@
+id: shopify__liquid
+name: liquid
+owner: Shopify
+repo: Shopify/liquid
+url: https://github.com/Shopify/liquid
+homepage: https://shopify.github.io/liquid/
+description: Liquid markup language. Safe, customer facing template language for flexible web apps.
+kind: template
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 11940
+  forks: 1556
+  openIssues: 336
+  pushedAt: 2026-12-16T16:35:56Z
+  createdAt: 2008-05-08T15:27:26Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Liquid
+    - Shell
+  latestRelease:
+    tag: v5.14.1
+    publishedAt: 2026-12-09T19:18:14Z
+  defaultBranch: main
+  headSha: 7e1eba28cd217cb92b4024b8b2e715775a88997a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2025-07-21
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 10.5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

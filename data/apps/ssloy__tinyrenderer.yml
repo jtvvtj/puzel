@@ -1,0 +1,80 @@
+id: ssloy__tinyrenderer
+name: tinyrenderer
+owner: ssloy
+repo: ssloy/tinyrenderer
+url: https://github.com/ssloy/tinyrenderer
+homepage: https://haqr.eu/tinyrenderer/
+description: A brief computer graphics / rendering course
+kind: example
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 24674
+  forks: 2323
+  openIssues: 2
+  pushedAt: 2026-07-29T12:13:12Z
+  createdAt: 2015-01-17T16:46:01Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 97eb7a480e762285899a93c5d21e70a79e60782e
+  isTemplate: false
+  topics:
+    - opengl
+    - c-plus-plus
+    - picture
+    - graphics
+    - software-rendering
+    - shaders
+    - rendering
+    - learning
+    - fun
+    - images
+    - pixels
+    - computer-graphics
+    - rasterizer
+    - rendering-engine
+    - rendering-pipeline
+    - engine
+    - tutorial
+    - 3d
+    - 3d-graphics
+    - cpp
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 22.4
+  recency: 12
+  scorecard: 3
+  ci: 0
+  license: 3
+  forks: 4.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

@@ -11,10 +11,12 @@ platforms:
 categories:
   - juegos
   - games
+  - programas-base
 stack: []
 license: GPL-3.0
 sources:
   - open-source-ios-apps
+  - curated
 metrics:
   stars: 14606
   forks: 2355

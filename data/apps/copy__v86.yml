@@ -1,0 +1,67 @@
+id: copy__v86
+name: v86
+owner: copy
+repo: copy/v86
+url: https://github.com/copy/v86
+homepage: https://copy.sh/v86/
+description: x86 PC emulator and x86-to-wasm JIT, running in the browser
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - juegos
+  - games
+stack:
+  - rust
+license: BSD-2-Clause
+sources:
+  - curated
+metrics:
+  stars: 23851
+  forks: 1993
+  openIssues: 110
+  pushedAt: 2026-11-27T23:54:39Z
+  createdAt: 2013-11-06T00:12:12Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Rust
+    - C
+    - WebAssembly
+    - Assembly
+    - HTML
+  latestRelease: null
+  defaultBranch: master
+  headSha: 3d290f2fcdde31e41a70374fc87fc6ba19bc6849
+  isTemplate: false
+  topics:
+    - emulator
+    - virtualization
+    - x86
+    - wasm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

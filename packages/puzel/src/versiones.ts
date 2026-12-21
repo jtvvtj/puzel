@@ -11,7 +11,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { join } from 'node:path'
 import { abiertaDe, carpetaDe } from './abiertas'
 import { sinEnlaces } from './comprobar/codigo'
-import { correr, gitDirDe, GitError, identidad, revisarConfig, type Opciones } from './git'
+import { ARBOL_VACIO, correr, gitDirDe, GitError, identidad, revisarConfig, type Opciones } from './git'
+import { t as tr } from './idioma'
 
 /** quien: «Tú», «Chat», «IA en la terminal», «Afuera»… (vacío en las de antes). archivos: los que cambió esa versión. */
 export interface Version { id: string; cuando: string; texto: string; foto: boolean; quien?: string; archivos?: string[] }
@@ -28,7 +29,7 @@ function git(raiz: string, id: string, args: string[], entrada?: string, aunqueF
   try {
     const r = correr(carpetaDe(raiz, id), args, { entrada, aunqueFalle: true, indice: join(base(raiz, id), 'indice'), ...o })
     if (!r.ok && aunqueFalle) return `\u0000FALLO\u0000${r.out}\n${r.err}`
-    if (!r.ok) throw new Error(`No pude guardar la versión: ${r.err.slice(0, 200)}`)
+    if (!r.ok) throw new Error(tr('git-cambios.versiones.no_guardar', { error: r.err.slice(0, 200) }))
     return r.out.trim()
   } catch (e) {
     if (e instanceof GitError) throw new Error(e.message)
@@ -44,7 +45,7 @@ export function sinRepos(dir: string) {
   const ver = (d: string, rel: string) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (e.name.toLowerCase().replace(/[\u200c\u200d\ufeff]/g, '') === '.git' || /^git~\d+$/i.test(e.name)) {
-        if (rel) throw new Error(`Hay un repositorio escondido en la app (${rel}/${e.name}): bórralo para seguir.`)
+        if (rel) throw new Error(tr('git-cambios.versiones.repo_escondido', { ruta: `${rel}/${e.name}` }))
         continue
       }
       if (e.isDirectory() && !e.isSymbolicLink() && !['node_modules', '.venv', 'venv', '.next'].includes(e.name)) ver(join(d, e.name), rel ? `${rel}/${e.name}` : e.name)
@@ -57,21 +58,21 @@ export function sinRepos(dir: string) {
  * La carpeta tiene su Git: si no, se crea con un primer commit «Así empezó» (con el nombre de la persona si lo configuró).
  * Lo de antes (el Git escondido en .puzel/versiones/<id>/git) se trae una sola vez a refs/puzel/puntos.
  */
-export function asegurarRepo(raiz: string, id: string) {
+export function asegurarRepo(raiz: string, id: string, primero = 'Así empezó') {
   const dir = carpetaDe(raiz, id)
   if (!gitDirDe(dir)) {
     sinEnlaces(dir)
     sinRepos(dir)
     const env = { PATH: process.env.PATH, HOME: '/nonexistent', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', LC_ALL: 'C' } as NodeJS.ProcessEnv
     const r = spawnSync('git', ['-c', 'init.defaultBranch=main', 'init', '-q', '--template=', dir], { encoding: 'utf8', env })
-    if (r.status !== 0) throw new Error(`No pude crear el Git de la app: ${r.stderr.trim().slice(0, 200)}`)
+    if (r.status !== 0) throw new Error(tr('git-cambios.versiones.no_crear_git', { error: r.stderr.trim().slice(0, 200) }))
     mkdirSync(join(dir, '.git', 'info'), { recursive: true })
     writeFileSync(join(dir, '.git', 'info', 'exclude'), [...NO, ...DE_PUZEL].join('\n'))
     const yo = identidad(dir)
     const quien = { GIT_AUTHOR_NAME: yo?.nombre ?? 'Puzel', GIT_AUTHOR_EMAIL: yo?.correo ?? 'puzel@localhost', GIT_COMMITTER_NAME: yo?.nombre ?? 'Puzel', GIT_COMMITTER_EMAIL: yo?.correo ?? 'puzel@localhost' }
     // lo que no va (datos, claves, paquetes, lo de Puzel) ya está en info/exclude
     correr(dir, ['add', '-A'])
-    correr(dir, ['commit', '-q', '--no-verify', '--allow-empty', '-F', '-'], { entrada: 'Así empezó', env: quien })
+    correr(dir, ['commit', '-q', '--no-verify', '--allow-empty', '-F', '-'], { entrada: primero, env: quien })
   }
   const b = base(raiz, id)
   const viejo = join(b, 'git')
@@ -83,6 +84,32 @@ export function asegurarRepo(raiz: string, id: string) {
     if (!hay && tiene) correr(dir, ['-c', 'protocol.file.allow=always', 'fetch', '-q', '--no-tags', '--no-write-fetch-head', viejo, `+HEAD:${REF}`])
     writeFileSync(join(b, 'migrado'), new Date().toISOString())
   }
+}
+
+/**
+ * Primer guardado de una app copiada desde «Apps ya hechas»: un commit «Copia de dueño/repo» en la rama de la persona, para
+ * que el panel de Git parta en 0 cambios. Solo si la rama todavía no tiene nada propio (sin commits, o solo el «Así empezó»
+ * vacío que se crea si se abre el panel mientras se copia). Lo de Puzel, los datos y las claves no entran (info/exclude).
+ * Devuelve si hizo el commit.
+ */
+export function guardarCopia(raiz: string, id: string, repo: string): boolean {
+  if (abiertaDe(raiz, id)) return false // una carpeta propia de la persona: su Git es suyo
+  const dir = carpetaDe(raiz, id)
+  if (!existsSync(dir)) return false
+  sinEnlaces(dir)
+  const mensaje = `Copia de ${repo.replace(/\s+/g, ' ').trim().slice(0, 200)}`
+  if (!gitDirDe(dir)) return asegurarRepo(raiz, id, mensaje), true
+  const head = correr(dir, ['log', '-1', '--format=%T%x00%P%x00%s', 'HEAD'], { aunqueFalle: true })
+  const [arbol, padres, asunto] = head.ok ? head.out.trim().split('\0') : []
+  // solo si la rama todavía no tiene nada propio: sin commits, o solo el primero que hizo Puzel
+  if (head.ok && arbol !== ARBOL_VACIO && !(!padres && asunto === 'Así empezó')) return false
+  sinRepos(dir)
+  correr(dir, ['add', '-A'])
+  if (head.ok && correr(dir, ['diff', '--cached', '--quiet'], { aunqueFalle: true }).ok) return false
+  const yo = identidad(dir)
+  const quien = { GIT_AUTHOR_NAME: yo?.nombre ?? 'Puzel', GIT_AUTHOR_EMAIL: yo?.correo ?? 'puzel@localhost', GIT_COMMITTER_NAME: yo?.nombre ?? 'Puzel', GIT_COMMITTER_EMAIL: yo?.correo ?? 'puzel@localhost' }
+  correr(dir, ['commit', '-q', '--no-verify', '--allow-empty', '-F', '-'], { entrada: mensaje, env: quien })
+  return true
 }
 
 /** Todo menos los datos y las claves, aunque la propia app diga que se ignore. */
@@ -144,13 +171,13 @@ const ponerArbol = (raiz: string, id: string, arbol: string) => git(raiz, id, ['
 export function deshacerSolo(raiz: string, id: string, v: string): { ok: true; version: Version } | { ok: false; choques: string[] } {
   const todas = versiones(raiz, id)
   const de = todas.find((x) => x.id === v)
-  if (!ID.test(v) || !de) throw new Error('Esa versión no existe.')
-  if (todas.at(-1)?.id === v) throw new Error('Esa es la primera: para dejarla así, usa «Volver a este momento».')
+  if (!ID.test(v) || !de) throw new Error(tr('git-cambios.versiones.version_no_existe'))
+  if (todas.at(-1)?.id === v) throw new Error(tr('git-cambios.versiones.es_la_primera'))
   const ahora = guardarVersion(raiz, id, 'Antes de deshacer un cambio')
   const r = git(raiz, id, ['merge-tree', '--write-tree', '--name-only', '--no-messages', `--merge-base=${v}`, ahora.id, `${v}^`], undefined, true)
   if (r.startsWith('\u0000FALLO\u0000')) {
     const ls = r.slice('\u0000FALLO\u0000'.length).split('\n')
-    if (!ID.test(ls[0] ?? '')) throw new Error('No pude deshacerlo.')
+    if (!ID.test(ls[0] ?? '')) throw new Error(tr('git-cambios.versiones.no_deshacer'))
     const choques = [...new Set(ls.slice(1).map((x) => x.trim()).filter((x) => x && !x.startsWith('\u0000')))]
     return { ok: false, choques: choques.length ? choques : de.archivos ?? [] }
   }
@@ -184,7 +211,7 @@ export function renglonesNuevos(raiz: string, id: string, ruta: string): [desde:
 
 /** Deja la app como estaba en esa versión (lo de ahora queda guardado). Dice si cambiaron los paquetes. */
 export function volverA(raiz: string, id: string, v: string): { paquetes: boolean } {
-  if (!ID.test(v) || !versiones(raiz, id).some((x) => x.id === v)) throw new Error('Esa versión no existe.')
+  if (!ID.test(v) || !versiones(raiz, id).some((x) => x.id === v)) throw new Error(tr('git-cambios.versiones.version_no_existe'))
   const de = versiones(raiz, id).find((x) => x.id === v)!
   guardarVersion(raiz, id, 'Antes de volver atrás')
   const pj = join(carpetaDe(raiz, id), 'package.json')

@@ -8,6 +8,7 @@ import { motion } from 'motion/react'
 import { Check, ChevronLeft, ChevronRight, Compass, Maximize2, Minimize2, Pause, Play, RotateCcw } from '@/components/icons'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { STAGE, buildTimeline, captionAt, stateAt } from './timeline'
 import { Stage } from './Stage'
 
@@ -18,6 +19,7 @@ const fmt = (ms: number) => {
 const SPEEDS = [1, 1.5, 2, 0.75]
 
 export function Player({ onTour, onClose }: { onTour: () => void; onClose: () => void }) {
+  const tr = useT()
   const tl = useMemo(() => buildTimeline(), [])
   const [t, setT] = useState(0)
   const [playing, setPlaying] = useState(true)
@@ -116,13 +118,13 @@ export function Player({ onTour, onClose }: { onTour: () => void; onClose: () =>
   const outro: ReactNode = (
     <div className="flex justify-center gap-3">
       <button type="button" onClick={onTour} className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[17px] font-semibold text-zinc-900 shadow-xl transition hover:scale-[1.03]">
-        <Compass className="size-5" /> Hacer el tour en mi pantalla
+        <Compass className="size-5" /> {tr('pantalla-lienzo.video.tour_pantalla')}
       </button>
       <button type="button" onClick={onClose} className="rounded-full border border-white/25 bg-white/10 px-6 py-3 text-[17px] font-semibold text-white backdrop-blur transition hover:bg-white/20">
-        Empezar a armar
+        {tr('pantalla-lienzo.video.empezar_armar')}
       </button>
       <button type="button" onClick={() => goChapter(0)} className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-[17px] font-medium text-white/75 hover:text-white">
-        <RotateCcw className="size-4" /> Ver de nuevo
+        <RotateCcw className="size-4" /> {tr('pantalla-lienzo.video.ver_de_nuevo')}
       </button>
     </div>
   )
@@ -154,31 +156,31 @@ export function Player({ onTour, onClose }: { onTour: () => void; onClose: () =>
 
         {/* controles */}
         <div className="mt-3 flex items-center gap-2 text-white">
-          <Button size="icon-sm" variant="ghost" onClick={toggle} aria-label={playing ? 'Pausar' : 'Reproducir'} className="text-white hover:bg-white/10">
+          <Button size="icon-sm" variant="ghost" onClick={toggle} aria-label={playing ? tr('pantalla-lienzo.video.pausar') : tr('pantalla-lienzo.video.reproducir')} className="text-white hover:bg-white/10">
             {playing ? <Pause /> : ended ? <RotateCcw /> : <Play />}
           </Button>
-          <Button size="icon-sm" variant="ghost" onClick={() => goChapter(chapter - 1)} aria-label="Capítulo anterior" className="text-white hover:bg-white/10">
+          <Button size="icon-sm" variant="ghost" onClick={() => goChapter(chapter - 1)} aria-label={tr('pantalla-lienzo.video.capitulo_anterior')} className="text-white hover:bg-white/10">
             <ChevronLeft />
           </Button>
-          <Button size="icon-sm" variant="ghost" onClick={() => goChapter(chapter + 1)} aria-label="Capítulo siguiente" className="text-white hover:bg-white/10">
+          <Button size="icon-sm" variant="ghost" onClick={() => goChapter(chapter + 1)} aria-label={tr('pantalla-lienzo.video.capitulo_siguiente')} className="text-white hover:bg-white/10">
             <ChevronRight />
           </Button>
           <span className="w-[92px] text-center text-[12px] text-white/70 tabular-nums">
             {fmt(t)} / {fmt(tl.total)}
           </span>
           <Scrubber tl={tl} t={t} onSeek={seek} />
-          <button type="button" onClick={() => setSpeed((s) => SPEEDS[(SPEEDS.indexOf(s) + 1) % SPEEDS.length]!)} className="w-12 rounded-md py-1 text-[12px] font-semibold text-white/80 tabular-nums hover:bg-white/10" aria-label="Velocidad">
+          <button type="button" onClick={() => setSpeed((s) => SPEEDS[(SPEEDS.indexOf(s) + 1) % SPEEDS.length]!)} className="w-12 rounded-md py-1 text-[12px] font-semibold text-white/80 tabular-nums hover:bg-white/10" aria-label={tr('pantalla-lienzo.video.velocidad')}>
             {speed}×
           </button>
-          <Button size="icon-sm" variant="ghost" onClick={fullscreen} aria-label={full ? 'Salir de pantalla completa' : 'Pantalla completa'} className="text-white hover:bg-white/10">
+          <Button size="icon-sm" variant="ghost" onClick={fullscreen} aria-label={full ? tr('pantalla-lienzo.video.salir_pantalla_completa') : tr('pantalla-lienzo.video.pantalla_completa')} className="text-white hover:bg-white/10">
             {full ? <Minimize2 /> : <Maximize2 />}
           </Button>
         </div>
       </div>
 
       {/* capítulos */}
-      <nav aria-label="Capítulos" className="min-h-0 overflow-y-auto rounded-2xl bg-white/[0.04] p-2 ring-1 ring-white/10">
-        <p className="px-3 pt-2 pb-2 text-[11px] font-semibold tracking-wider text-white/50 uppercase">Capítulos</p>
+      <nav aria-label={tr('pantalla-lienzo.comun.capitulos')} className="min-h-0 overflow-y-auto rounded-2xl bg-white/[0.04] p-2 ring-1 ring-white/10">
+        <p className="px-3 pt-2 pb-2 text-[11px] font-semibold tracking-wider text-white/50 uppercase">{tr('pantalla-lienzo.comun.capitulos')}</p>
         {tl.chapters.map((c, k) => {
           const active = k === chapter
           const done = k < chapter
@@ -212,6 +214,7 @@ export function Player({ onTour, onClose }: { onTour: () => void; onClose: () =>
 }
 
 function Scrubber({ tl, t, onSeek }: { tl: ReturnType<typeof buildTimeline>; t: number; onSeek: (ms: number) => void }) {
+  const tr = useT()
   const ref = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<number | null>(null)
   const at = (x: number) => {
@@ -224,7 +227,7 @@ function Scrubber({ tl, t, onSeek }: { tl: ReturnType<typeof buildTimeline>; t: 
       ref={ref}
       role="slider"
       tabIndex={0}
-      aria-label="Línea de tiempo"
+      aria-label={tr('pantalla-lienzo.video.linea_tiempo')}
       aria-valuemin={0}
       aria-valuemax={Math.round(tl.total / 1000)}
       aria-valuenow={Math.round(t / 1000)}

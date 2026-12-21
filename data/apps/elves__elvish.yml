@@ -1,0 +1,71 @@
+id: elves__elvish
+name: elvish
+owner: elves
+repo: elves/elvish
+url: https://github.com/elves/elvish
+homepage: https://elv.sh/
+description: Powerful scripting language & versatile interactive shell
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack:
+  - go
+  - typescript
+  - docker
+license: BSD-2-Clause
+sources:
+  - curated
+metrics:
+  stars: 6404
+  forks: 333
+  openIssues: 337
+  pushedAt: 2026-03-31T22:04:07Z
+  createdAt: 2013-06-16T08:43:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Elvish
+    - HTML
+    - CSS
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v0.21.0
+    publishedAt: 2024-08-14T14:59:37Z
+  defaultBranch: main
+  headSha: 26a8bd5c4ee1eb5c0a2d53578d0368de2b8b3274
+  isTemplate: false
+  topics:
+    - shell
+    - go
+    - unix
+    - programming-language
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 17.6
+  recency: 7
+  scorecard: 6.5
+  ci: 0
+  license: 10
+  forks: 3
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

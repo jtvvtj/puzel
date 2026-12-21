@@ -19,6 +19,7 @@ import { Highlight, toast } from '../ui'
 import { catLabel, libTitle, missingThumbs, realId, sinFoto, thumbUrl } from './catalog'
 import { CategoryIcon } from './CategoryIcon'
 import { openSaveDialog } from './overlays'
+import { useT } from '@/lib/idioma'
 
 /** Solo una tarjeta en vivo a la vez. */
 const useLive = create<{ id: string | null }>(() => ({ id: null }))
@@ -38,6 +39,7 @@ type Props = {
 }
 
 export const ComponentCard = memo(function ComponentCard({ item, terms, index, className, extra }: Props) {
+  const tr = useT()
   const id = realId(item.id)
   const theme = useTheme((t) => t.theme)
   const live = useLive((s) => s.id === item.id)
@@ -91,7 +93,7 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
         {live && (
           <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-background/85 px-2 py-0.5 text-[10px] font-medium text-foreground shadow-sm backdrop-blur">
             <Radio className={cn('size-3', rendered ? 'text-emerald-500' : 'animate-pulse text-muted-foreground')} />
-            {rendered ? 'En vivo' : 'Cargando…'}
+            {rendered ? tr('piezas.tarjeta.en_vivo') : tr('piezas.comun.cargando')}
           </span>
         )}
       </div>
@@ -133,15 +135,15 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
         )}
       >
         {extra}
-        <CardButton label="Guardar en colección" onClick={() => openSaveDialog([id])}>
+        <CardButton label={tr('piezas.guardar.titulo')} onClick={() => openSaveDialog([id])}>
           <BookmarkPlus />
         </CardButton>
         <CardButton
-          label={fav ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+          label={fav ? tr('piezas.tarjeta.quitar_favoritos') : tr('piezas.tarjeta.agregar_favoritos')}
           pressed={fav}
           onClick={async () => {
             const on = await toggleFavorite(id)
-            toast(on ? `«${item.title}» en favoritos` : `«${item.title}» quitado de favoritos`)
+            toast(on ? tr('piezas.tarjeta.toast_agregado', { titulo: item.title }) : tr('piezas.tarjeta.toast_quitado', { titulo: item.title }))
           }}
         >
           <Heart className={cn(fav && 'fill-rose-500 text-rose-500')} />
@@ -218,17 +220,18 @@ function Thumb({ item, theme, priority = false }: { item: ManifestEntry; theme: 
 }
 
 function ThumbFallback({ item, loading }: { item: ManifestEntry; loading: boolean }) {
+  const t = useT()
   return (
     <div className="tgh-dots absolute inset-0 grid place-items-center">
       <div className={cn('flex flex-col items-center gap-2 text-muted-foreground', loading && 'animate-pulse')}>
         <span className="grid size-11 place-items-center rounded-xl border bg-card shadow-xs">
           <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-5" />
         </span>
-        {!loading && sinFoto.has(realId(item.id)) && <span className="px-6 text-center text-xs text-pretty">Pieza base: se ve cuando le pones contenido</span>}
+        {!loading && sinFoto.has(realId(item.id)) && <span className="px-6 text-center text-xs text-pretty">{t('piezas.tarjeta.pieza_base')}</span>}
         {!loading && !sinFoto.has(realId(item.id)) && (
           <span className="text-[11px]">
-            <span className="[@media(hover:none)]:hidden">Vista en vivo al pasar el cursor</span>
-            <span className="[@media(hover:hover)]:hidden">Toca para ver en vivo</span>
+            <span className="[@media(hover:none)]:hidden">{t('piezas.tarjeta.vista_hover')}</span>
+            <span className="[@media(hover:hover)]:hidden">{t('piezas.tarjeta.toca_en_vivo')}</span>
           </span>
         )}
       </div>

@@ -1,0 +1,66 @@
+id: ageitgey__face_recognition
+name: face_recognition
+owner: ageitgey
+repo: ageitgey/face_recognition
+url: https://github.com/ageitgey/face_recognition
+homepage: null
+description: The world's simplest facial recognition api for Python and the command line
+kind: app
+platforms:
+  - cli
+categories:
+  - programas-base
+  - terminal
+  - por-revisar
+stack:
+  - docker
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 56945
+  forks: 13623
+  openIssues: 776
+  pushedAt: 2026-06-25T11:12:50Z
+  createdAt: 2017-03-03T21:52:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.2.2
+    publishedAt: 2018-04-02T17:18:43Z
+  defaultBranch: master
+  headSha: 9f3061aaeed9a8756d2c970f5dfe066617a8281d
+  isTemplate: false
+  topics:
+    - machine-learning
+    - face-detection
+    - face-recognition
+    - python
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 25
+  recency: 12
+  scorecard: 6
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:12.882Z

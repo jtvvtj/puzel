@@ -1,5 +1,7 @@
 /** Las letras y los íconos que se pueden probar al instante en tu app. Las letras son de uso libre (OFL) y se guardan en la app. */
-import type { ComponentType } from 'react'
+import { createElement, type ComponentType } from 'react'
+import { flushSync } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import * as L from '@/components/icons'
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import nunito from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url'
@@ -37,3 +39,13 @@ export const ICONOS_BOTON: { nombre: string; busca: string; lucide: string; I: C
   { nombre: 'Buscar', busca: 'lupa', lucide: 'Search', I: L.Search },
   { nombre: 'Listo', busca: 'visto bien aceptar', lucide: 'Check', I: L.Check },
 ]
+
+/** Un ícono como texto SVG (para ponerlo en la página de la app o en el diseño). */
+export function svgDe(I: ComponentType<{ className?: string; strokeWidth?: number }>, props: { strokeWidth?: number } = {}): string {
+  const d = document.createElement('div')
+  const r = createRoot(d)
+  flushSync(() => r.render(createElement(I, props)))
+  const s = d.innerHTML
+  r.unmount()
+  return s
+}

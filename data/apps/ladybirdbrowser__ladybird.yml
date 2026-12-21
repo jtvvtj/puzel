@@ -1,0 +1,65 @@
+id: ladybirdbrowser__ladybird
+name: ladybird
+owner: LadybirdBrowser
+repo: LadybirdBrowser/ladybird
+url: https://github.com/LadybirdBrowser/ladybird
+homepage: https://ladybird.org
+description: Truly independent web browser
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - rust
+license: BSD-2-Clause
+sources:
+  - curated
+metrics:
+  stars: 72562
+  forks: 3498
+  openIssues: 835
+  pushedAt: 2026-12-21T16:36:41Z
+  createdAt: 2024-05-30T09:18:10Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - HTML
+    - C++
+    - JavaScript
+    - Python
+    - Assembly
+  latestRelease:
+    tag: 2026.51.2
+    publishedAt: 2026-12-21T11:04:59Z
+  defaultBranch: master
+  headSha: 1490686f21b3484f02d6195dcb8d0f0376a7d912
+  isTemplate: false
+  topics:
+    - browser
+    - browser-engine
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:12.882Z

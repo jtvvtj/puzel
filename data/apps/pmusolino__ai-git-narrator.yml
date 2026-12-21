@@ -14,6 +14,7 @@ categories:
   - apps-con-ia
   - devtools
   - ai
+  - terminal
 stack:
   - swiftui
 license: MIT

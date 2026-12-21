@@ -11,6 +11,7 @@ platforms:
 categories:
   - programacion
   - por-revisar
+  - terminal
 stack:
   - express
 license: NOASSERTION

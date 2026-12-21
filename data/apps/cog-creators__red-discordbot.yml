@@ -1,0 +1,77 @@
+id: cog-creators__red-discordbot
+name: Red-DiscordBot
+owner: Cog-Creators
+repo: Cog-Creators/Red-DiscordBot
+url: https://github.com/Cog-Creators/Red-DiscordBot
+homepage: https://docs.discord.red
+description: A multi-function Discord bot
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+  - juegos
+  - por-revisar
+  - media
+stack: []
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 5790
+  forks: 2546
+  openIssues: 196
+  pushedAt: 2026-12-21T10:10:06Z
+  createdAt: 2016-01-02T09:27:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PLpgSQL
+    - PowerShell
+    - Makefile
+    - Batchfile
+    - HTML
+  latestRelease:
+    tag: 3.5.26
+    publishedAt: 2026-12-15T01:24:43Z
+  defaultBranch: V3/develop
+  headSha: 3bdc73969b1aad409785ddf4df1c86c1c998dfda
+  isTemplate: false
+  topics:
+    - discord
+    - bot
+    - trivia
+    - music
+    - moderation
+    - fun
+    - modular
+    - chatbot
+    - discord-bot
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

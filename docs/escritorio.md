@@ -1,4 +1,6 @@
-# El programa para Windows
+# El programa de escritorio
+
+Para Windows, Linux y Mac.
 
 Una sola ventana con tu app funcionando, su código, las páginas de Puzel y la terminal. Es Puzel de siempre: en el navegador funciona igual, sin terminal.
 
@@ -48,17 +50,58 @@ Si algo está trabajando, Puzel pregunta. Puedes detenerlo, o dejarlo seguir con
 - Los enlaces se abren en tu navegador, nunca dentro de Puzel.
 - Lo que se muestra adentro sale a internet solo por https y no llega a otros aparatos de tu red.
 
+## Instalarlo
+
+Baja el archivo de tu sistema desde [Versiones](https://github.com/jtvvtj/puzel/releases). Al lado está `SHA256SUMS.txt`, con la huella de cada uno: si quieres comprobar que llegó entero, `sha256sum -c SHA256SUMS.txt --ignore-missing` (en Mac, `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`).
+
+Puzel no está firmado con un certificado pagado, así que cada sistema avisa la primera vez. El código está aquí mismo para quien quiera revisarlo.
+
+### Windows
+
+1. Abre `Puzel-Instalador.exe`. Si aparece «Windows protegió tu equipo», toca **Más información › Ejecutar de todas formas**.
+2. Se instala solo para tu usuario, sin pedir permiso de administrador.
+3. La primera vez, si no tienes WSL (el Linux de Microsoft), Puzel ofrece prepararlo. Eso sí pide permiso de administrador y a veces reiniciar.
+
+Al desinstalar, tus apps se quedan en la carpeta `Puzel`.
+
+### Linux
+
+Sirve en Ubuntu 22.04 o más nuevo, Debian 12 o más nuevo, y los que se basan en ellos (Mint, Pop!_OS…), en computadores x86-64.
+
+- **AppImage** (no se instala): haz clic derecho en `Puzel-x86_64.AppImage` › Propiedades › «Permitir ejecutar como programa», y ábrelo con doble clic. O en una terminal: `chmod +x Puzel-x86_64.AppImage && ./Puzel-x86_64.AppImage`. Si dice que falta FUSE: `sudo apt install libfuse2t64` (en Ubuntu 22.04, `libfuse2`).
+- **.deb**: ábrelo con el instalador de programas, o `sudo apt install ./Puzel-amd64.deb`. Queda en el menú como Puzel.
+
+El motor corre directo en tu Linux, sin máquinas aparte. Sus archivos quedan en `~/.local/share/puzel` y tus apps en `~/Puzel`.
+
+**Ubuntu 23.10 o más nuevo:** Ubuntu bloquea el mecanismo con que Puzel encierra a la IA. La pantalla «Revisar» lo muestra y [la guía de instalación](instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl) explica cómo permitirlo. Mientras no lo permitas, el AppImage abre sin el aislamiento propio de sus páginas (el `.deb` lo trae siempre) y Puzel no deja que la IA corra código.
+
+### Mac
+
+Sirve en macOS 13 o más nuevo. Baja `Puzel-Mac-AppleSilicon.dmg` si tu Mac tiene chip M1, M2, M3 o más nuevo (menú Apple › Acerca de este Mac › «Chip»), o `Puzel-Mac-Intel.dmg` si dice «Procesador Intel».
+
+1. Abre el `.dmg` y arrastra **Puzel** a **Aplicaciones**.
+2. La primera vez, macOS dice que no puede comprobar quién lo hizo. Tienes dos caminos:
+   - En Aplicaciones, haz **clic derecho (o Control + clic) en Puzel › Abrir**, y en el aviso, **Abrir**.
+   - O ábrelo con doble clic, cierra el aviso, ve a **Ajustes del Sistema › Privacidad y seguridad**, baja hasta el mensaje sobre Puzel y toca **Abrir igualmente**. Te pide tu clave del Mac una vez.
+3. Desde ahí se abre normal.
+
+En Mac, Puzel trabaja dentro de un Linux pequeño y aparte (con [Lima](https://lima-vm.io), que viene dentro del programa): así la IA queda encerrada igual que en Windows y Linux. La primera vez lo prepara solo: baja unos 400 MB y ocupa unos 4 GB de tu disco. Mientras Puzel está abierto usa 4 GB de memoria; al cerrarlo se apaga.
+
+Ese Linux **no ve tus archivos del Mac**. Tus apps viven dentro de él. Cuando abres una carpeta tuya en Puzel («Abrir una carpeta»), se comparte solo esa, y Linux se reinicia unos segundos para verla. Tu carpeta personal entera y las carpetas escondidas (donde están tus llaves y cuentas) no se comparten nunca.
+
+Para borrar ese Linux: cierra Puzel y borra la carpeta `.puzel-maquina` de tu carpeta personal (en el Finder, Cmd + Mayús + . muestra las carpetas escondidas). Puzel lo vuelve a crear si lo abres de nuevo.
+
 ## Armarlo
 
-Desde una copia del repo, en WSL, con Node 24, pnpm y [NSIS](https://nsis.sourceforge.io):
+Desde una copia del repo, con Node 24 y pnpm:
 
 ```bash
 pnpm install
 pnpm registry:build && pnpm puzel build-index
-pnpm --filter @tgh/studio build
-pnpm --filter @tgh/escritorio instalador
+pnpm --filter @tgh/escritorio instalador -- --para linux       # AppImage y .deb (en Linux; necesita mksquashfs y dpkg-deb)
+pnpm --filter @tgh/escritorio instalador -- --para windows     # en Linux o WSL, con NSIS
 ```
 
-Deja `Puzel-Instalador.exe` en `apps/escritorio/dist`. Se instala solo para tu usuario, sin administrador. Como no está firmado, Windows muestra un aviso de «editor desconocido». Si no tienes WSL, la primera vez ofrece prepararlo, y eso sí pide permiso de administrador.
+Quedan en `apps/escritorio/dist`, con `SHA256SUMS.txt`. Electron, el arranque del AppImage y Lima se bajan en versiones fijas y se comprueba su huella antes de usarlos. El motor (lo que corre dentro de Linux) se arma en Linux: para Mac, `node --import tsx instalador/motor.mts dist --arch arm64` lo arma para Apple Silicon, y luego en un Mac `--para mac --arch arm64 --mismo-motor`.
 
-Al desinstalar, tus apps se quedan en la carpeta `Puzel`.
+En GitHub, el flujo **Escritorio** (`.github/workflows/escritorio.yml`) arma y prueba los cuatro instaladores. Corre solo a mano o al crear una etiqueta `v…`, porque en un repo privado los minutos de Mac cuentan diez veces.

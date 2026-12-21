@@ -1,5 +1,5 @@
 /**
- * Un primer mensaje que deja otra página (p. ej. «Aprende construyendo») para el chat de una app: queda escrito en la
+ * Un primer mensaje que deja otra página (p. ej. una nota) para el chat de una app: queda escrito en la
  * caja del chat, y la persona lo lee y lo envía si quiere. Nunca se envía solo.
  */
 const clave = (app: string) => `puzel-chat-borrador-${app}`

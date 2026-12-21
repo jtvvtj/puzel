@@ -3,8 +3,10 @@ import { ArrowUpRight } from '@/components/icons'
 import { LogoDe } from '@/components/LogoDe'
 import { Cabeza, Caja, Dicho, Lista, Renglon, useMiApp } from '@/components/piezas-ui'
 import { btn, Button, Dialog } from '@/components/ui'
+import { Selector } from '@/components/Selector'
 import { useEffect, useState } from 'react'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
+import { useT } from '@/lib/idioma'
 
 export interface Servicio { id: string; nombre: string; url: string }
 interface Cuenta { id: string; servicio: string; apodo: string; falta: boolean }
@@ -14,6 +16,7 @@ interface DeApp { usadas: Record<string, Cuenta | null>; elegidas: Record<string
 const abrirEnlace = (u: string) => (window.puzelEscritorio?.abrirEnlace ? window.puzelEscritorio.abrirEnlace(u) : void window.open(u, '_blank', 'noopener,noreferrer'))
 
 export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; para: Record<string, string> }) {
+  const t = useT()
   const { datos, error, otraVez } = useDatos<Datos>('/servicios')
   const [entrar, setEntrar] = useState<{ s: Servicio; de?: Cuenta } | null>(null)
   const [apodo, setApodo] = useState('')
@@ -27,7 +30,7 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
       void pedir<{ fin: string; problema: string }>(`/servicios/espera?id=${encodeURIComponent(espera.id)}`).then((x) => {
         if (x.fin === 'esperando') return
         setEspera(null)
-        if (x.fin === 'fallo') setMal(x.problema || 'No se conectó. Intenta de nuevo.')
+        if (x.fin === 'fallo') setMal(x.problema || t('pantalla-conectar-hechas.servicios.fallo_conexion'))
         otraVez()
       }, () => {})
     }, 1500)
@@ -46,23 +49,23 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
   return (
     <>
       <div>
-        <h2 className="text-lg font-semibold">Servicios para publicar tu app</h2>
-        <p className="text-muted-foreground">Conecta tu cuenta una vez y la IA la puede usar en todas tus apps. Puedes conectar varias cuentas del mismo servicio y elegir cuál usa cada app.</p>
+        <h2 className="text-lg font-semibold">{t('pantalla-conectar-hechas.servicios.titulo')}</h2>
+        <p className="text-muted-foreground">{t('pantalla-conectar-hechas.servicios.bajada')}</p>
       </div>
-      {(error || mal) && <Dicho der={error ? <Button size="md" onClick={otraVez}>Intentar de nuevo</Button> : <Button size="md" onClick={() => setMal('')}>Entendido</Button>}>{error || mal}</Dicho>}
-      {espera && <Dicho tono="azul" titulo={`Entrando a ${espera.nombre}…`} der={<Button size="md" onClick={() => setEspera(null)}>Ya no</Button>}>Se abrió el navegador. Entra a tu cuenta allá y vuelve: aquí se actualiza solo.</Dicho>}
+      {(error || mal) && <Dicho der={error ? <Button size="md" onClick={otraVez}>{t('pantalla-conectar-hechas.comun.reintentar')}</Button> : <Button size="md" onClick={() => setMal('')}>{t('pantalla-conectar-hechas.comun.entendido')}</Button>}>{error || mal}</Dicho>}
+      {espera && <Dicho tono="azul" titulo={t('pantalla-conectar-hechas.servicios.entrando', { nombre: espera.nombre })} der={<Button size="md" onClick={() => setEspera(null)}>{t('pantalla-conectar-hechas.servicios.ya_no')}</Button>}>{t('pantalla-conectar-hechas.servicios.navegador_abierto')}</Dicho>}
       {datos && (
         <Caja>
-          <Cabeza nota="La IA los usa a través de Puzel">Se conectan con un botón</Cabeza>
+          <Cabeza nota={t('pantalla-conectar-hechas.servicios.nota_ia')}>{t('pantalla-conectar-hechas.servicios.se_conectan_boton')}</Cabeza>
           <Lista>
             {conectables.map((s) => {
               const cs = deServicio(s.id)
               return (
-                <Renglon key={s.id} antes={<LogoDe nombre={s.nombre} />} titulo={s.nombre} detalle={cs.length ? cs.map((c) => (c.falta ? `«${c.apodo}»: falta entrar de nuevo` : `Conectado como «${c.apodo}»`)).join(' · ') : para[s.id] ?? ''}>
+                <Renglon key={s.id} antes={<LogoDe nombre={s.nombre} />} titulo={s.nombre} detalle={cs.length ? cs.map((c) => (c.falta ? t('pantalla-conectar-hechas.servicios.falta_entrar', { apodo: c.apodo }) : t('pantalla-conectar-hechas.servicios.conectado_como', { apodo: c.apodo }))).join(' · ') : para[s.id] ?? ''}>
                   <span className="flex flex-wrap gap-2">
-                    {cs.filter((c) => c.falta).map((c) => <Button key={c.id} size="md" variant="primary" onClick={() => empezar(s, c.apodo, c)}>Entrar de nuevo a «{c.apodo}»</Button>)}
-                    <Button size="md" variant={cs.length ? 'outline' : 'primary'} disabled={!!espera} onClick={() => (setApodo(cs.length ? '' : 'personal'), setEntrar({ s }))}>{cs.length ? 'Agregar otra cuenta' : 'Conectar'}</Button>
-                    {cs.map((c) => <Button key={c.id} size="md" variant="ghost" onClick={() => setSalir(c)} aria-label={`Desconectar la cuenta «${c.apodo}» de ${s.nombre}`}>Desconectar «{c.apodo}»</Button>)}
+                    {cs.filter((c) => c.falta).map((c) => <Button key={c.id} size="md" variant="primary" onClick={() => empezar(s, c.apodo, c)}>{t('pantalla-conectar-hechas.servicios.entrar_de_nuevo', { apodo: c.apodo })}</Button>)}
+                    <Button size="md" variant={cs.length ? 'outline' : 'primary'} disabled={!!espera} onClick={() => (setApodo(cs.length ? '' : 'personal'), setEntrar({ s }))}>{cs.length ? t('pantalla-conectar-hechas.servicios.agregar_otra') : t('pantalla-conectar-hechas.comun.conectar')}</Button>
+                    {cs.map((c) => <Button key={c.id} size="md" variant="ghost" onClick={() => setSalir(c)} aria-label={t('pantalla-conectar-hechas.servicios.desconectar_aria', { apodo: c.apodo, nombre: s.nombre })}>{t('pantalla-conectar-hechas.servicios.desconectar_cuenta', { apodo: c.apodo })}</Button>)}
                   </span>
                 </Renglon>
               )
@@ -74,8 +77,8 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
       {datos && guias.length > 0 && (
         <>
           <div>
-            <h3 className="font-semibold">Con guía (por ahora)</h3>
-            <p className="text-sm text-muted-foreground">Estos todavía no se conectan con un botón: su guía explica cómo poner tu app en internet con ellos.</p>
+            <h3 className="font-semibold">{t('pantalla-conectar-hechas.servicios.con_guias')}</h3>
+            <p className="text-sm text-muted-foreground">{t('pantalla-conectar-hechas.servicios.guias_explica')}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {guias.map((s) => (
@@ -85,32 +88,32 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
                   <span className="block truncate font-semibold">{s.nombre}</span>
                   <span className="block truncate text-sm text-muted-foreground">{para[s.id] ?? ''}</span>
                 </span>
-                <a href={s.url} target="_blank" rel="noreferrer" className={btn()} aria-label={`Ver la guía de ${s.nombre}`}>Ver la guía <ArrowUpRight /></a>
+                <a href={s.url} target="_blank" rel="noreferrer" className={btn()} aria-label={t('pantalla-conectar-hechas.servicios.ver_guia_aria', { nombre: s.nombre })}>{t('pantalla-conectar-hechas.servicios.ver_guia')} <ArrowUpRight /></a>
               </li>
             ))}
           </ul>
         </>
       )}
-      <Dialog open={!!entrar} onClose={() => setEntrar(null)} title={`Conectar ${entrar?.s.nombre ?? ''}`} className="max-w-lg">
+      <Dialog open={!!entrar} onClose={() => setEntrar(null)} title={t('pantalla-conectar-hechas.servicios.conectar_dialog_titulo', { nombre: entrar?.s.nombre ?? '' })} className="max-w-lg">
         <form className="space-y-4 px-6 pb-6" onSubmit={(e) => (e.preventDefault(), entrar && empezar(entrar.s, apodo))}>
           <label className="block space-y-1.5">
-            <span className="font-semibold">¿Cómo le dices a esta cuenta?</span>
-            <span className="block text-sm text-muted-foreground">Por ejemplo «trabajo» o «personal». Sirve para elegirla después en cada app.</span>
+            <span className="font-semibold">{t('pantalla-conectar-hechas.servicios.apodo_pregunta')}</span>
+            <span className="block text-sm text-muted-foreground">{t('pantalla-conectar-hechas.servicios.apodo_ayuda')}</span>
             <input autoFocus value={apodo} maxLength={30} onChange={(e) => setApodo(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" />
           </label>
-          <p className="text-muted-foreground">Se abre el sitio de {entrar?.s.nombre} en tu navegador para que entres a tu cuenta. Puzel guarda la sesión en este computador; la IA nunca la ve.</p>
+          <p className="text-muted-foreground">{t('pantalla-conectar-hechas.servicios.abrir_sitio', { nombre: entrar?.s.nombre ?? '' })}</p>
           <div className="flex justify-end gap-2">
-            <Button size="md" onClick={() => setEntrar(null)}>Cancelar</Button>
-            <Button size="md" variant="primary" type="submit" disabled={!apodo.trim()}>Abrir el navegador</Button>
+            <Button size="md" onClick={() => setEntrar(null)}>{t('pantalla-conectar-hechas.servicios.cancelar')}</Button>
+            <Button size="md" variant="primary" type="submit" disabled={!apodo.trim()}>{t('pantalla-conectar-hechas.servicios.abrir_navegador')}</Button>
           </div>
         </form>
       </Dialog>
-      <Dialog open={!!salir} onClose={() => setSalir(null)} title={`Desconectar «${salir?.apodo ?? ''}»`} className="max-w-lg">
+      <Dialog open={!!salir} onClose={() => setSalir(null)} title={t('pantalla-conectar-hechas.servicios.desconectar_cuenta', { apodo: salir?.apodo ?? '' })} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
-          <p>Puzel borra la sesión de esta cuenta de tu computador y le avisa al servicio. Tu cuenta y tus proyectos allá no cambian. La IA deja de poder usarla en todas tus apps.</p>
+          <p>{t('pantalla-conectar-hechas.servicios.desconectar_explica')}</p>
           <div className="flex justify-end gap-2">
-            <Button size="md" onClick={() => setSalir(null)}>Dejarla</Button>
-            <Button size="md" variant="danger" onClick={() => (salir && void pedir('/servicios/desconectar', { cuenta: salir.id }).then(otraVez, (e) => setMal(textoDe(e))), setSalir(null))}>Desconectar</Button>
+            <Button size="md" onClick={() => setSalir(null)}>{t('pantalla-conectar-hechas.comun.dejarla')}</Button>
+            <Button size="md" variant="danger" onClick={() => (salir && void pedir('/servicios/desconectar', { cuenta: salir.id }).then(otraVez, (e) => setMal(textoDe(e))), setSalir(null))}>{t('pantalla-conectar-hechas.comun.desconectar')}</Button>
           </div>
         </div>
       </Dialog>
@@ -120,6 +123,7 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
 
 /** Qué cuenta de cada servicio usa la app que tienes abierta (o ninguna). */
 function ParaEstaApp({ servicios, cuentas }: { servicios: Servicio[]; cuentas: Cuenta[] }) {
+  const t = useT()
   const { app } = useMiApp()
   const [d, setD] = useState<DeApp | null>(null)
   const [mal, setMal] = useState('')
@@ -128,11 +132,10 @@ function ParaEstaApp({ servicios, cuentas }: { servicios: Servicio[]; cuentas: C
   }, [app, cuentas])
   const con = servicios.filter((s) => cuentas.some((c) => c.servicio === s.id))
   if (!app || !con.length) return null
-  const sel = 'tgh-select h-10 rounded-lg border border-input bg-background pr-9 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring'
   const poner = (servicio: string, v: string) => void pedir<DeApp>('/servicios/app', { app: app.id, servicio, cuenta: v === '' ? null : v }).then(setD, (e) => setMal(textoDe(e)))
   return (
     <Caja>
-      <Cabeza nota="Las demás apps no cambian">Para tu app «{app.nombre}»</Cabeza>
+      <Cabeza nota={t('pantalla-conectar-hechas.paraesta.nota')}>{t('pantalla-conectar-hechas.paraesta.titulo', { nombre: app.nombre })}</Cabeza>
       {mal && <div className="px-5 pt-3"><Dicho>{mal}</Dicho></div>}
       <Lista>
         {con.map((s) => {
@@ -141,17 +144,27 @@ function ParaEstaApp({ servicios, cuentas }: { servicios: Servicio[]; cuentas: C
           const usada = d?.usadas[s.id]
           const id = `cuenta-${s.id}`
           return (
-            <Renglon key={s.id} antes={<LogoDe nombre={s.nombre} />} titulo={<label htmlFor={id}>{s.nombre}</label>} detalle={!d ? 'Reviso…' : usada ? `La IA usa la cuenta «${usada.apodo}»` : 'La IA no lo usa en esta app'}>
-              <select id={id} className={sel} disabled={!d} value={elegida} onChange={(e) => poner(s.id, e.target.value)}>
-                <option value="">Lo de siempre ({cs[0]?.apodo ?? 'la primera'})</option>
-                {cs.map((c) => <option key={c.id} value={c.id}>Cuenta «{c.apodo}»</option>)}
-                <option value="ninguna">Ninguna: que la IA no lo use aquí</option>
-              </select>
+            <Renglon key={s.id} antes={<LogoDe nombre={s.nombre} />} titulo={<label htmlFor={id}>{s.nombre}</label>} detalle={!d ? t('pantalla-conectar-hechas.paraesta.reviso') : usada ? t('pantalla-conectar-hechas.paraesta.usa_cuenta', { apodo: usada.apodo }) : t('pantalla-conectar-hechas.paraesta.no_la_usa')}>
+              <Selector
+                id={id}
+                etiqueta={t('pantalla-conectar-hechas.paraesta.cuenta_de', { nombre: s.nombre })}
+                estilo="campo"
+                tamano="grande"
+                className="h-10 max-w-72 min-w-56"
+                disabled={!d}
+                valor={elegida}
+                onCambio={(v) => poner(s.id, v)}
+                opciones={[
+                  { valor: '', texto: t('pantalla-conectar-hechas.paraesta.lo_de_siempre', { apodo: cs[0]?.apodo ?? t('pantalla-conectar-hechas.paraesta.la_primera') }) },
+                  ...cs.map((c) => ({ valor: c.id, texto: t('pantalla-conectar-hechas.paraesta.cuenta_apodo', { apodo: c.apodo }) })),
+                  { valor: 'ninguna', texto: t('pantalla-conectar-hechas.paraesta.ninguna') },
+                ]}
+              />
             </Renglon>
           )
         })}
       </Lista>
-      <p className="border-t px-5 py-3 text-sm text-muted-foreground">Si cambias la cuenta mientras la IA está trabajando, la usa desde su próxima conversación.</p>
+      <p className="border-t px-5 py-3 text-sm text-muted-foreground">{t('pantalla-conectar-hechas.paraesta.aviso_cambio')}</p>
     </Caja>
   )
 }

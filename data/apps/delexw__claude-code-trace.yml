@@ -12,6 +12,7 @@ platforms:
 categories:
   - programacion
   - por-revisar
+  - terminal
 stack:
   - react
   - tauri

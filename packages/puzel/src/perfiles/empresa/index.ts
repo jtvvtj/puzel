@@ -4,6 +4,7 @@
  *
  * Lo usa perfiles/index.ts (import dinámico) para la sección «Sistema de empresa» de «Revisar tu app».
  */
+import { t } from '../../idioma'
 import type { ReglaPerfil } from '../tipos'
 import { hayDocker, Instancia, SinEspacio } from './docker'
 import { RECETAS } from './recetas'
@@ -29,22 +30,22 @@ export interface OpcVivo {
 export async function empresaEnVivo(dir: string, lista: string[], o: OpcVivo = {}): Promise<{ reglas: ReglaPerfil[]; sistema: string | null; avisos: string[] }> {
   const visto = o.visto === undefined ? sistemaDe(dir, lista) : o.visto
   const avisos: string[] = []
-  if (!visto) return { reglas: sinMedirVivo('Todavía no sé encender esta app para probarla (sé Dolibarr, InvenTree, Odoo, Twenty y ERPNext).'), sistema: null, avisos }
+  if (!visto) return { reglas: sinMedirVivo(t('perfiles-empresa.index.no_se_encender')), sistema: null, avisos }
   const receta = RECETAS[visto.sistema]
-  if (!receta) return { reglas: sinMedirVivo(`Todavía no tengo cómo encender ${visto.sistema}.`), sistema: visto.sistema, avisos }
-  if (!(await hayDocker())) return { reglas: sinMedirVivo('Para encender la app necesito Docker, y no lo encontré (o no responde).'), sistema: receta.nombre, avisos }
+  if (!receta) return { reglas: sinMedirVivo(t('perfiles-empresa.index.no_tengo_receta', { sistema: visto.sistema })), sistema: visto.sistema, avisos }
+  if (!(await hayDocker())) return { reglas: sinMedirVivo(t('perfiles-empresa.index.sin_docker')), sistema: receta.nombre, avisos }
   const m = new Instancia(visto.sistema, { sinInternet: o.sinInternet, minimoMB: o.minimoMB, log: o.log })
   try {
     for (const [img, mb] of receta.imagenes) await m.imagen(img, mb)
     // por si quedó algo de una corrida anterior que se cortó
     await m.limpiar()
     const enc = await receta.encender(m, { modulo: visto.modulo })
-    if (visto.modulo) avisos.push(`Probé ${receta.nombre} ${receta.version} oficial con tu módulo «${visto.modulo.nombre}» montado (solo lectura).`)
-    else avisos.push(`Probé ${receta.nombre} ${receta.version} tal como viene (imagen oficial): los cambios que hayas hecho en su núcleo no se ven así.`)
+    if (visto.modulo) avisos.push(t('perfiles-empresa.index.aviso.modulo', { nombre: receta.nombre, version: receta.version, modulo: visto.modulo.nombre }))
+    else avisos.push(t('perfiles-empresa.index.aviso.tal_cual', { nombre: receta.nombre, version: receta.version }))
     const reglas = enc.adaptador ? await reglasVivo(enc.adaptador, enc.arranque, { solo: o.solo }) : await reglasVivo(sinAdaptador(receta.nombre), enc.arranque, { solo: o.solo })
     return { reglas, sistema: `${receta.nombre} ${receta.version}`, avisos }
   } catch (e) {
-    const motivo = e instanceof SinEspacio ? e.message : `No pude encender ${receta.nombre}: ${e instanceof Error ? e.message : String(e)}`
+    const motivo = e instanceof SinEspacio ? e.message : t('perfiles-empresa.index.no_pude_encender', { nombre: receta.nombre, error: e instanceof Error ? e.message : String(e) })
     return { reglas: sinMedirVivo(motivo), sistema: receta.nombre, avisos: [motivo] }
   } finally {
     await m.limpiar({ imagenes: !o.guardarImagenes }).catch(() => {})

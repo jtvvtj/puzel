@@ -7,6 +7,7 @@ import { PUZEL } from '@/escritorio/origen'
 import '../styles/preview.css'
 import { Component, StrictMode, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { t as tr, useT } from '@/lib/idioma'
 import { getItem, initialProps, loadComponent, loadDemo, loadSource, sanitizeProps } from '../lib/registry-detail'
 import type { FromPreview, ToPreview, PreviewMode } from './protocol'
 // modo playground (editor en vivo del libro): runtime aparte, cargado bajo demanda
@@ -44,7 +45,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: number }, { er
     if (this.state.error)
       return (
         <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
-          <b>Error al renderizar {id}</b>
+          <b>{tr('catalogo-inicio.preview.error_renderizar', { id })}</b>
           <pre className="mt-1 whitespace-pre-wrap">{this.state.error.message}</pre>
         </div>
       )
@@ -67,6 +68,7 @@ function useIsolatedCss() {
 }
 
 function Preview() {
+  const t = useT()
   const [C, setC] = useState<ComponentType<Record<string, unknown>> | null>(null)
   const [props, setProps] = useState<Record<string, unknown>>(() => {
     const fromUrl = params.get('props')
@@ -114,16 +116,16 @@ function Preview() {
     return () => ro.disconnect()
   }, [C])
 
-  if (!item) return <div className="p-4 font-mono text-sm">Componente no encontrado: {id}</div>
+  if (!item) return <div className="p-4 font-mono text-sm">{t('catalogo-inicio.preview.no_encontrado', { id })}</div>
   // sin esto un import roto (p. ej. un export que no existe) deja el preview en «cargando…» para siempre
   if (loadError)
     return (
       <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
-        <b>Error al renderizar {id}</b>
+        <b>{t('catalogo-inicio.preview.error_renderizar', { id })}</b>
         <pre className="mt-1 whitespace-pre-wrap">{loadError}</pre>
       </div>
     )
-  if (!C) return <div className="grid h-full place-items-center text-xs text-muted-foreground">cargando…</div>
+  if (!C) return <div className="grid h-full place-items-center text-xs text-muted-foreground">{t('catalogo-inicio.preview.cargando')}</div>
 
   const layout = item.preview.layout
   const { children, ...rest } = props

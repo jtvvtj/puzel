@@ -11,11 +11,14 @@ platforms:
 categories:
   - programacion
   - devtools
+  - programas-base
+  - terminal
 stack:
   - go
 license: MIT
 sources:
   - awesome-categorias
+  - curated
 metrics:
   stars: 30136
   forks: 1426

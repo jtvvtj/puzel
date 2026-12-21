@@ -1,0 +1,62 @@
+id: karpathy__llm.c
+name: llm.c
+owner: karpathy
+repo: karpathy/llm.c
+url: https://github.com/karpathy/llm.c
+homepage: null
+description: LLM training in simple, raw C/CUDA
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 31760
+  forks: 3860
+  openIssues: 97
+  pushedAt: 2025-06-26T17:03:40Z
+  createdAt: 2024-04-08T16:58:11Z
+  primaryLanguage: Cuda
+  languages:
+    - Cuda
+    - Python
+    - C
+    - C++
+    - Shell
+    - Makefile
+  latestRelease: null
+  defaultBranch: master
+  headSha: f1e2ace651495b74ae22d45d1723443fd00ecd3a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 23.4
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

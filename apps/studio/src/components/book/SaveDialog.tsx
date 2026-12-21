@@ -9,10 +9,12 @@ import { indexById as itemsById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import { Button, Dialog, toast } from '../ui'
 import { closeSaveDialog, useSave } from './overlays'
+import { useT } from '@/lib/idioma'
 
 export { openSaveDialog } from './overlays'
 
 export function SaveDialog() {
+  const t = useT()
   const ids = useSave((s) => s.ids)
   const close = closeSaveDialog
   const collections = useCollections()
@@ -23,8 +25,8 @@ export function SaveDialog() {
   const createNew = async () => {
     if (!ids || !name.trim()) return
     const id = await createCollection(name, ids)
-    if (id) toast(`Colección «${name.trim()}» creada`)
-    else toast('No se pudo guardar (IndexedDB no disponible)')
+    if (id) toast(t('piezas.filtros.coleccion_creada', { nombre: name.trim() }))
+    else toast(t('piezas.guardar.no_disponible'))
     setName('')
   }
   const addAll = async (colId: string) => {
@@ -33,10 +35,10 @@ export function SaveDialog() {
     if (!c) return
     if (ids.length === 1) {
       const inside = await toggleInCollection(colId, ids[0]!)
-      toast(inside ? `Agregado a «${c.name}»` : `Quitado de «${c.name}»`)
+      toast(inside ? t('piezas.guardar.agregado_a', { nombre: c.name }) : t('piezas.guardar.quitado_de', { nombre: c.name }))
     } else {
       await updateCollection(colId, { itemIds: [...new Set([...c.itemIds, ...ids])] })
-      toast(`${ids.length} piezas agregadas a «${c.name}»`)
+      toast(t('piezas.guardar.piezas_agregadas', { n: ids.length, nombre: c.name }))
     }
   }
 
@@ -44,12 +46,12 @@ export function SaveDialog() {
     <Dialog
       open={!!ids}
       onClose={close}
-      title="Guardar en colección"
-      description={single ? single.title : ids ? `${ids.length} piezas` : undefined}
+      title={t('piezas.guardar.titulo')}
+      description={single ? single.title : ids ? t('piezas.comun.pieza_cuantas', { n: ids.length }) : undefined}
       initialFocus="#tgh-new-col"
       footer={
         <Button variant="secondary" onClick={close}>
-          Listo
+          {t('piezas.comun.listo')}
         </Button>
       }
     >
@@ -64,7 +66,7 @@ export function SaveDialog() {
             <span className="grid size-8 place-items-center rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">
               <Heart className={cn('size-4', favorites.has(single.id) && 'fill-current')} />
             </span>
-            <span className="flex-1 font-medium">Favoritos</span>
+            <span className="flex-1 font-medium">{t('piezas.comun.favoritos')}</span>
             {favorites.has(single.id) && <Check className="size-4 text-enlace" />}
           </button>
         )}
@@ -81,7 +83,7 @@ export function SaveDialog() {
               <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-sm font-semibold text-enlace">{c.name.slice(0, 1).toUpperCase()}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{c.name}</span>
-                <span className="block text-xs text-muted-foreground">{c.itemIds.length} piezas</span>
+                <span className="block text-xs text-muted-foreground">{t('piezas.comun.pieza_cuantas', { n: c.itemIds.length })}</span>
               </span>
               {inside && <Check className="size-4 text-enlace" />}
             </button>
@@ -89,7 +91,7 @@ export function SaveDialog() {
         })}
         {!collections.length && (
           <p className="flex items-center gap-2 px-2.5 py-3 text-sm text-muted-foreground">
-            <FolderPlus className="size-4" /> Aún no tienes colecciones. Crea la primera, por ejemplo «Proyecto X».
+            <FolderPlus className="size-4" /> {t('piezas.guardar.sin_colecciones')}
           </p>
         )}
         <form
@@ -100,18 +102,18 @@ export function SaveDialog() {
           }}
         >
           <label htmlFor="tgh-new-col" className="sr-only">
-            Nombre de la nueva colección
+            {t('piezas.guardar.nombre_nueva')}
           </label>
           <input
             id="tgh-new-col"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Nueva colección…"
+            placeholder={t('piezas.guardar.nueva_coleccion')}
             maxLength={60}
             className="h-9 min-w-0 flex-1 rounded-lg border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           <Button type="submit" variant="primary" size="sm" disabled={!name.trim()} className="h-9">
-            <Plus /> Crear
+            <Plus /> {t('piezas.guardar.crear')}
           </Button>
         </form>
       </div>

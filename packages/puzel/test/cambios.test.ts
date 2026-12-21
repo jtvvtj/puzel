@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { agregarRemoto, archivosDe, bajar, borrarRama, cambiarRama, deshacerCommit, descartar, diferencia, estado, guardarCambios, historial, preparar, quitar, resolver, salidaDe, stash, subir } from '../src/cambios'
 import { crearRepositorio } from '../src/copia'
-import { deshacerSolo, guardarVersion, REF, versiones, volverA } from '../src/versiones'
+import { asegurarRepo, deshacerSolo, guardarCopia, guardarVersion, REF, versiones, volverA } from '../src/versiones'
 
 const casa = mkdtempSync(join(tmpdir(), 'puzel-cambios-'))
 const antes = { HOME: process.env.HOME, PATH: process.env.PATH, XDG: process.env.XDG_CONFIG_HOME }
@@ -275,4 +275,35 @@ esac
   expect(existsSync(join(t, 'setup'))).toBe(true)
   expect(estado(d)).toMatchObject({ remoto, upstream: 'origin/main', sinSubir: 0 })
   expect(() => crearRepositorio(d, { usuario: 'ana', nombre: 'otra', remoto })).toThrow('ya está conectada')
+})
+
+it('una app copiada queda con su primer guardado «Copia de dueño/repo» y el panel en 0 cambios', () => {
+  const raiz = join(casa, 'PuzelCopia')
+  // copia nueva, sin Git todavía
+  const d = join(raiz, 'nueva')
+  pon(d, 'index.html', 'hola')
+  pon(d, 'src/main.ts', 'x')
+  pon(d, '.env', 'CLAVE=1')
+  pon(d, '.puzel/taller.json', '{}')
+  expect(guardarCopia(raiz, 'nueva', 'dueno/repo')).toBe(true)
+  expect(git(d, 'log', '--format=%an|%s')).toBe('Ana|Copia de dueno/repo')
+  expect(estado(d).archivos).toEqual([])
+  expect(estado(d).cambios.filter((a) => !a.secreto)).toEqual([])
+  expect(git(d, 'ls-files')).not.toContain('.env')
+  // una ya copiada que quedó con el «Así empezó» vacío (se abrió el panel mientras se copiaba): se arregla una vez
+  const v = join(raiz, 'vieja')
+  pon(v, '.puzel/taller.json', '{}')
+  asegurarRepo(raiz, 'vieja')
+  pon(v, 'index.html', 'hola')
+  pon(v, 'a/b.ts', 'x')
+  expect(estado(v).archivos.length).toBe(2)
+  expect(guardarCopia(raiz, 'vieja', 'dueno/otra')).toBe(true)
+  expect(git(v, 'log', '--format=%s')).toBe('Copia de dueno/otra\nAsí empezó')
+  expect(estado(v).archivos).toEqual([])
+  expect(git(v, 'branch', '--show-current')).toBe('main')
+  // si la persona ya guardó lo suyo, no se toca
+  pon(v, 'index.html', 'cambiado')
+  expect(guardarCopia(raiz, 'vieja', 'dueno/otra')).toBe(false)
+  expect(git(v, 'rev-list', '--count', 'HEAD')).toBe('2')
+  expect(estado(v).archivos.map((a) => a.ruta)).toEqual(['index.html'])
 })

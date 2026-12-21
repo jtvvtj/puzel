@@ -15,6 +15,7 @@ categories:
   - agentes
   - devtools
   - ai
+  - terminal
 stack:
   - rust
   - docker

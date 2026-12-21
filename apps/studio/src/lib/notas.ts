@@ -1,5 +1,6 @@
 /** «Notas de cada app»: las notas de la app elegida, para la página «Notas», los puntitos de los mapas y «Anotar». */
 import { create } from 'zustand'
+import { t } from '@/lib/idioma'
 import { dejarBorrador } from './borrador-chat'
 import { pedir } from './taller'
 
@@ -31,7 +32,7 @@ export const useNotas = create<S>((set, get) => ({
       const r = await pedir<{ notas: NotaT[] }>(`/apps/${app}/notas`)
       if (get().app === app) set({ notas: r.notas, error: '' })
     } catch (e) {
-      if (get().app === app) set({ error: e instanceof Error ? e.message : 'No pude leer las notas.' })
+      if (get().app === app) set({ error: e instanceof Error ? e.message : t('pantalla-textos-lib.notas.error_leer') })
     }
   },
   crear: async (app, texto, ligada) => {
@@ -54,18 +55,18 @@ export const pendientes = (notas: NotaT[] | null, es: (l: Ligada) => boolean) =>
 
 /** A qué va ligada, en palabras. */
 export function ligadaEnPalabras(l: Ligada): string {
-  if (l.tipo === 'pieza') return `Pieza del mapa: ${l.nombre}`
-  if (l.tipo === 'infra') return `Mapa de tu app: ${l.nombre}`
-  if (l.tipo === 'pagina') return `Página ${l.ruta}`
-  if (l.tipo === 'archivo') return l.desde ? `${l.ruta}, ${l.desde === l.hasta ? `renglón ${l.desde}` : `renglones ${l.desde} a ${l.hasta}`}` : `Archivo ${l.ruta}`
-  return 'Toda la app'
+  if (l.tipo === 'pieza') return t('pantalla-textos-lib.notas.ligada.pieza', { nombre: l.nombre })
+  if (l.tipo === 'infra') return t('pantalla-textos-lib.notas.ligada.infra', { nombre: l.nombre })
+  if (l.tipo === 'pagina') return t('pantalla-textos-lib.notas.ligada.pagina', { ruta: l.ruta })
+  if (l.tipo === 'archivo') return l.desde ? t(l.desde === l.hasta ? 'pantalla-textos-lib.notas.ligada.renglon_uno' : 'pantalla-textos-lib.notas.ligada.renglon_varios', { ruta: l.ruta, desde: l.desde, hasta: l.hasta }) : t('pantalla-textos-lib.notas.ligada.archivo', { ruta: l.ruta })
+  return t('pantalla-textos-lib.notas.ligada.app')
 }
 /** Qué pasó con los renglones si el archivo cambió. Vacío si siguen donde estaban. */
 export function dondeEnPalabras(n: NotaT): string {
   const d = n.donde
   if (!d) return ''
-  if (!d.esta) return d.por === 'sin-archivo' ? 'Ese archivo ya no está en la app.' : 'El archivo cambió y no encuentro esos renglones.'
-  return d.movida ? `El archivo cambió: ahora están en ${d.desde === d.hasta ? `el renglón ${d.desde}` : `los renglones ${d.desde} a ${d.hasta}`}.` : ''
+  if (!d.esta) return d.por === 'sin-archivo' ? t('pantalla-textos-lib.notas.donde.sin_archivo') : t('pantalla-textos-lib.notas.donde.sin_renglones')
+  return d.movida ? t(d.desde === d.hasta ? 'pantalla-textos-lib.notas.donde.movido_uno' : 'pantalla-textos-lib.notas.donde.movido_varios', { desde: d.desde, hasta: d.hasta }) : ''
 }
 
 const guardar = (k: string, v: unknown) => {
@@ -121,7 +122,7 @@ export function pedirALaIa(app: string, n: NotaT): string {
     partes.push(`\nEs sobre el archivo ${l.ruta}${l.desde ? `, ${d ? (d.desde === d.hasta ? `renglón ${d.desde}` : `renglones ${d.desde} a ${d.hasta}`) : `renglones que estaban en ${l.desde} a ${l.hasta}`}` : ''}.`)
     if (l.texto) partes.push(`Esto decían:\n\`\`\`\n${l.texto.slice(0, 2500)}\n\`\`\``)
   } else if (l.tipo === 'pieza') partes.push(`\nEs sobre la parte «${l.nombre}» de mi app.`)
-  else if (l.tipo === 'infra') partes.push(`\nEs sobre «${l.nombre}» del mapa de mi app.`)
+  else if (l.tipo === 'infra') partes.push(`\nEs sobre «${l.nombre}» de la arquitectura de mi app.`)
   else if (l.tipo === 'pagina') partes.push(`\nEs sobre la página ${l.ruta} de mi app.`)
   dejarBorrador(app, partes.join('\n'))
   return '/archivos'

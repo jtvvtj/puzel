@@ -1,0 +1,72 @@
+id: valkey-io__valkey
+name: valkey
+owner: valkey-io
+repo: valkey-io/valkey
+url: https://github.com/valkey-io/valkey
+homepage: https://valkey.io
+description: A flexible distributed key-value database that is optimized for caching and other realtime workloads.
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 28104
+  forks: 1582
+  openIssues: 702
+  pushedAt: 2026-12-21T10:14:31Z
+  createdAt: 2024-03-22T00:42:17Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Tcl
+    - C++
+    - Python
+    - CMake
+    - Makefile
+  latestRelease:
+    tag: 9.2.2
+    publishedAt: 2026-12-09T02:45:35Z
+  defaultBranch: unstable
+  headSha: fabd20c02d333031f161bc408d4586286d93a1f7
+  isTemplate: false
+  topics:
+    - cache
+    - database
+    - key-value
+    - key-value-store
+    - nosql
+    - redis
+    - valkey
+    - valkey-client
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.1
+  scorecardDate: 2026-12-21T10:14:51Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 9.2
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

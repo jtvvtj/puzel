@@ -11,6 +11,7 @@ platforms:
 categories:
   - programacion
   - email
+  - terminal
 stack:
   - docker
 license: MIT

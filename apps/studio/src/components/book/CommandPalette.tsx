@@ -18,12 +18,14 @@ import { CategoryIcon } from './CategoryIcon'
 import { setLibraryView } from './view'
 
 import { closePalette, usePalette } from './overlays'
+import { useT } from '@/lib/idioma'
 
 export { openPalette, usePalette } from './overlays'
 
 type Entry = { key: string; group: string; label: ReactNode; hint?: ReactNode; icon: ReactNode; run: () => void; text: string }
 
 export function CommandPalette() {
+  const t = useT()
   const open = usePalette((s) => s.open)
   const close = closePalette
   const navigate = useNavigate()
@@ -60,7 +62,7 @@ export function CommandPalette() {
         const terms = highlightTerms(query, hits.get(i.id))
         out.push({
           key: i.id,
-          group: 'Piezas',
+          group: t('piezas.comun.piezas'),
           text: i.title,
           icon: <CategoryIcon category={i.categories[0] ?? 'misc'} />,
           label: <Highlight text={i.title} terms={terms} />,
@@ -72,7 +74,7 @@ export function CommandPalette() {
       for (const id of getRecent().slice(0, 6)) {
         const i = itemsById.get(id)
         if (!i) continue
-        out.push({ key: 'r:' + id, group: 'Vistos recientemente', text: i.title, icon: <History />, label: i.title, hint: libTitle(i.library), run: () => go(i) })
+        out.push({ key: 'r:' + id, group: t('piezas.paleta.vistos_recientemente'), text: i.title, icon: <History />, label: i.title, hint: libTitle(i.library), run: () => go(i) })
       }
     }
     const nav: Omit<Entry, 'group'>[] = [
@@ -89,25 +91,25 @@ export function CommandPalette() {
           },
         })),
       ),
-      { key: 'n:fav', text: 'Favoritos', icon: <Heart />, label: 'Ver favoritos', run: () => (setLibraryView({ kind: 'favorites' }), navigate({ to: '/book' })) },
+      { key: 'n:fav', text: 'Favoritos', icon: <Heart />, label: t('piezas.paleta.ver_favoritos'), run: () => (setLibraryView({ kind: 'favorites' }), navigate({ to: '/book' })) },
       ...collections.map((c) => ({
         key: 'c:' + c.id,
         text: `Colección ${c.name}`,
         icon: <FolderOpen />,
-        label: `Colección «${c.name}»`,
+        label: t('piezas.paleta.coleccion_label', { nombre: c.name }),
         hint: `${c.itemIds.length}`,
         run: () => (setLibraryView({ kind: 'collection', id: c.id }), navigate({ to: '/book' })),
       })),
-      { key: 'n:apps', text: 'Apps catálogo', icon: <Boxes />, label: 'Catálogo completo de apps', run: () => navigate({ to: '/apps' }) },
-      { key: 'n:res', text: 'Más letras íconos dibujos recursos', icon: <Library />, label: 'Más letras, íconos y dibujos', run: () => navigate({ to: '/resources' }) },
-      { key: 'n:theme', text: 'Tema oscuro claro', icon: theme === 'dark' ? <Sun /> : <Moon />, label: theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro', run: toggle },
+      { key: 'n:apps', text: 'Apps catálogo', icon: <Boxes />, label: t('piezas.paleta.catalogo_apps'), run: () => navigate({ to: '/apps' }) },
+      { key: 'n:res', text: 'Más letras íconos dibujos recursos', icon: <Library />, label: t('piezas.paleta.mas_recursos'), run: () => navigate({ to: '/resources' }) },
+      { key: 'n:theme', text: 'Tema oscuro claro', icon: theme === 'dark' ? <Sun /> : <Moon />, label: theme === 'dark' ? t('piezas.paleta.tema_claro') : t('piezas.paleta.tema_oscuro'), run: toggle },
     ]
     const nq = normalize(q.trim())
-    const van = nav.filter((n) => !nq || normalize(n.text).includes(nq)).map((n) => ({ ...n, group: 'Ir a' }))
+    const van = nav.filter((n) => !nq || normalize(n.text).includes(nq)).map((n) => ({ ...n, group: t('piezas.paleta.ir_a') }))
     // si lo que escribió es el nombre de una sección, va primero
     return nq ? [...van, ...out] : [...out, ...van]
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, q, collections, theme])
+  }, [open, q, collections, theme, t])
 
   useEffect(() => setActive(0), [q])
   useEffect(() => {
@@ -123,7 +125,7 @@ export function CommandPalette() {
   let lastGroup = ''
   const idBase = 'tgh-cmd'
   return (
-    <Dialog open={open} onClose={close} title="Buscar" hideTitle side="top" initialFocus="#tgh-cmd-input" className="max-h-[min(70vh,560px)]">
+    <Dialog open={open} onClose={close} title={t('piezas.comun.buscar')} hideTitle side="top" initialFocus="#tgh-cmd-input" className="max-h-[min(70vh,560px)]">
       <div className="flex items-center gap-2 border-b px-4">
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <input
@@ -133,7 +135,7 @@ export function CommandPalette() {
           aria-controls={`${idBase}-list`}
           aria-activedescendant={entries[active] ? `${idBase}-${active}` : undefined}
           aria-autocomplete="list"
-          aria-label="Buscar piezas y comandos"
+          aria-label={t('piezas.paleta.buscar_piezas_comandos')}
           autoComplete="off"
           spellCheck={false}
           value={q}
@@ -145,13 +147,13 @@ export function CommandPalette() {
             else if (e.key === 'End') e.preventDefault(), setActive(entries.length - 1)
             else if (e.key === 'Enter') e.preventDefault(), run(entries[active])
           }}
-          placeholder="Busca una pieza, colección o acción…"
+          placeholder={t('piezas.paleta.placeholder')}
           className="h-14 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
         />
         <Kbd>Esc</Kbd>
       </div>
-      <ul id={`${idBase}-list`} ref={listRef} role="listbox" aria-label="Resultados" className="max-h-[min(55vh,440px)] overflow-y-auto p-2">
-        {entries.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted-foreground">Sin resultados para «{q}».</li>}
+      <ul id={`${idBase}-list`} ref={listRef} role="listbox" aria-label={t('piezas.paleta.resultados')} className="max-h-[min(55vh,440px)] overflow-y-auto p-2">
+        {entries.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted-foreground">{t('piezas.paleta.sin_resultados', { q })}</li>}
         {entries.map((e, k) => {
           const header = e.group !== lastGroup ? e.group : null
           lastGroup = e.group
@@ -177,7 +179,7 @@ export function CommandPalette() {
                 {e.icon}
                 <span className="min-w-0 flex-1 truncate">{e.label}</span>
                 {e.hint && <span className="shrink-0 truncate text-xs text-muted-foreground">{e.hint}</span>}
-                {k === active && (e.group === 'Piezas' ? <CornerDownLeft className="!size-3.5" aria-hidden /> : <ArrowRight className="!size-3.5" aria-hidden />)}
+                {k === active && (e.group === t('piezas.comun.piezas') ? <CornerDownLeft className="!size-3.5" aria-hidden /> : <ArrowRight className="!size-3.5" aria-hidden />)}
               </div>
             </li>
           )
@@ -186,12 +188,12 @@ export function CommandPalette() {
       <div className="flex items-center gap-3 border-t px-4 py-2 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1">
           <Kbd>↑</Kbd>
-          <Kbd>↓</Kbd> navegar
+          <Kbd>↓</Kbd> {t('piezas.paleta.navegar')}
         </span>
         <span className="flex items-center gap-1">
-          <Kbd>↵</Kbd> abrir
+          <Kbd>↵</Kbd> {t('piezas.paleta.abrir')}
         </span>
-        <span className="ml-auto hidden sm:inline">{bookItems.filter((i) => !i.id.includes('#')).length} piezas</span>
+        <span className="ml-auto hidden sm:inline">{t('piezas.comun.pieza_cuantas', { n: bookItems.filter((i) => !i.id.includes('#')).length })}</span>
       </div>
     </Dialog>
   )

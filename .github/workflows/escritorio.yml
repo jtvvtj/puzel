@@ -1,0 +1,202 @@
+# Arma y prueba el programa de escritorio en Windows, Linux y Mac. Solo a mano o al publicar una versión (v*):
+# en un repo privado, cada minuto de Mac cuenta como 10 y cada minuto de Windows como 2.
+#   gh workflow run escritorio.yml -R jtvvtj/puzel                    (sin crear la máquina Linux en Mac)
+#   gh workflow run escritorio.yml -R jtvvtj/puzel -f maquina=true    (además intenta crearla: más minutos de Mac)
+# Con una etiqueta v*, si todo pasa, deja un borrador de versión con los instaladores y SHA256SUMS.txt (se publica a mano).
+name: Escritorio
+on:
+  workflow_dispatch:
+    inputs:
+      maquina:
+        description: 'En Mac, intentar crear la máquina Linux y abrir Puzel entero (puede no tener virtualización)'
+        type: boolean
+        default: false
+  push:
+    tags: ['v*']
+permissions: { contents: read }
+concurrency:
+  group: escritorio-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  DO_NOT_TRACK: 1
+  ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+jobs:
+  linux:
+    # Ubuntu 22.04: lo que se compila aquí sirve desde ese Linux en adelante (el armado dice qué glibc pide)
+    name: Motor y Linux (armar)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends squashfs-tools
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build && pnpm puzel build-index
+      - name: Motor para x64 y arm64 (el de arm64 es para los Mac con Apple Silicon)
+        working-directory: apps/escritorio
+        run: |
+          node --import tsx instalador/motor.mts dist
+          node --import tsx instalador/motor.mts dist --arch arm64
+      - name: AppImage y .deb
+        working-directory: apps/escritorio
+        run: node --import tsx instalador/armar.mts --para linux --mismo-motor
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: motor
+          path: |
+            apps/escritorio/dist/motor
+            apps/escritorio/dist/motor-arm64
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instalador-linux
+          path: |
+            apps/escritorio/dist/Puzel-x86_64.AppImage
+            apps/escritorio/dist/Puzel-amd64.deb
+          retention-days: 3
+          compression-level: 0
+
+  linux-prueba:
+    # el Ubuntu de ahora: el AppImage y el .deb se abren como lo haría una persona, sin pantalla real
+    name: Linux (probar)
+    needs: linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb fuse3 libgtk-3-0t64 libnss3 libgbm1 libasound2t64 libxss1 libxtst6
+      # el mismo permiso que pide la guía de instalación en Ubuntu 23.10 o más nuevo: sin él, Puzel no encierra a la IA
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: instalador-linux, path: instaladores }
+      - name: AppImage, de la primera pantalla hasta Puzel con su motor
+        run: |
+          chmod +x instaladores/Puzel-x86_64.AppImage
+          xvfb-run -a -s '-screen 0 1440x900x24' node apps/escritorio/prueba/sistemas.mjs "$PWD/instaladores/Puzel-x86_64.AppImage" "$RUNNER_TEMP/datos" fotos/linux-appimage
+      - name: .deb instalado, con el ayudante de aislamiento del sistema
+        run: |
+          sudo apt-get install -yq ./instaladores/Puzel-amd64.deb
+          test "$(stat -c %a:%U /opt/Puzel/chrome-sandbox)" = 4755:root
+          xvfb-run -a -s '-screen 0 1440x900x24' node apps/escritorio/prueba/sistemas.mjs /opt/Puzel/puzel "$RUNNER_TEMP/datos-deb" fotos/linux-deb partida
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: fotos-linux, path: fotos, retention-days: 7, if-no-files-found: ignore }
+
+  windows:
+    name: Windows (armar y probar)
+    needs: linux
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: motor, path: apps/escritorio/dist }
+      - name: NSIS (viene en la máquina de GitHub; si no, la versión fija de Chocolatey)
+        run: |
+          m="/c/Program Files (x86)/NSIS/makensis.exe"
+          test -x "$m" || choco install nsis --version=3.11 -y --no-progress
+          echo "MAKENSIS=$m" >> "$GITHUB_ENV"
+      - working-directory: apps/escritorio
+        run: node --import tsx instalador/armar.mts --para windows --mismo-motor
+      - name: Instalar como una persona (sin preguntas) y abrir la primera pantalla
+        run: |
+          apps/escritorio/dist/Puzel-Instalador.exe //S
+          for i in $(seq 60); do test -f "$LOCALAPPDATA/Programs/Puzel/Puzel.exe" && break; sleep 2; done
+          node apps/escritorio/prueba/sistemas.mjs "$LOCALAPPDATA/Programs/Puzel/Puzel.exe" "$RUNNER_TEMP/datos" fotos/windows partida
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: instalador-windows, path: apps/escritorio/dist/Puzel-Instalador.exe, retention-days: 3, compression-level: 0 }
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: fotos-windows, path: fotos, retention-days: 7, if-no-files-found: ignore }
+
+  mac:
+    name: Mac ${{ matrix.nombre }} (armar y probar)
+    needs: linux
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-latest, arch: arm64, nombre: Apple Silicon, dmg: Puzel-Mac-AppleSilicon.dmg }
+          - { runner: macos-15-intel, arch: x64, nombre: Intel, dmg: Puzel-Mac-Intel.dmg }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: motor, path: apps/escritorio/dist }
+      - working-directory: apps/escritorio
+        run: node --import tsx instalador/armar.mts --para mac --arch ${{ matrix.arch }} --mismo-motor
+      - name: Abrir el .dmg, copiar Puzel y revisar su firma y su Lima
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" "apps/escritorio/dist/${{ matrix.dmg }}"
+          ditto "$RUNNER_TEMP/dmg/Puzel.app" "$RUNNER_TEMP/Puzel.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict "$RUNNER_TEMP/Puzel.app"
+          L="$RUNNER_TEMP/Puzel.app/Contents/Resources/lima/bin/limactl"
+          "$L" --version
+          (cd apps/escritorio && node --import tsx -e "import('./src/maquina.ts').then((m) => process.stdout.write(m.yamlMaquina()))") > "$RUNNER_TEMP/puzel.yaml"
+          LIMA_HOME="$RUNNER_TEMP/lima" "$L" validate "$RUNNER_TEMP/puzel.yaml"
+      - name: La primera pantalla (ofrece preparar Linux)
+        run: node apps/escritorio/prueba/sistemas.mjs "$RUNNER_TEMP/Puzel.app/Contents/MacOS/Electron" "$RUNNER_TEMP/datos" fotos/mac-${{ matrix.arch }} partida
+      - name: Crear la máquina Linux y abrir Puzel entero (a pedido; GitHub no siempre deja virtualizar)
+        if: inputs.maquina
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          echo "virtualización: $(sysctl -n kern.hv_support 2>/dev/null || echo no)"
+          node apps/escritorio/prueba/sistemas.mjs "$RUNNER_TEMP/Puzel.app/Contents/MacOS/Electron" "$RUNNER_TEMP/datos-maquina" fotos/mac-${{ matrix.arch }}-maquina
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instalador-mac-${{ matrix.arch }}
+          path: apps/escritorio/dist/${{ matrix.dmg }}
+          retention-days: 3
+          compression-level: 0
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fotos-mac-${{ matrix.arch }}
+          path: fotos
+          retention-days: 7
+          if-no-files-found: ignore
+
+  borrador:
+    # solo con una etiqueta v* y si todo lo anterior pasó: un borrador, que una persona revisa y publica
+    name: Borrador de versión
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux-prueba, windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: instalador-*, path: sale, merge-multiple: true }
+      - name: Huellas y borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETA: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd sale
+          sha256sum Puzel-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release create "$ETIQUETA" -R "$REPO" --draft --verify-tag --title "Puzel $ETIQUETA" --notes "Instaladores para Windows, Linux y Mac. Revisa cada archivo con SHA256SUMS.txt (sha256sum -c SHA256SUMS.txt). Cómo abrirlo la primera vez: docs/escritorio.md." Puzel-* SHA256SUMS.txt

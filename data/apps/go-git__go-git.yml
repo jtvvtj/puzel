@@ -1,0 +1,68 @@
+id: go-git__go-git
+name: go-git
+owner: go-git
+repo: go-git/go-git
+url: https://github.com/go-git/go-git
+homepage: https://pkg.go.dev/github.com/go-git/go-git/v6
+description: A highly extensible Git implementation in pure Go.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - programacion
+  - devtools
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 7881
+  forks: 1120
+  openIssues: 136
+  pushedAt: 2026-12-20T19:17:43Z
+  createdAt: 2019-12-19T10:27:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v5.19.5
+    publishedAt: 2026-12-16T12:08:58Z
+  defaultBranch: main
+  headSha: fbc7276a924ced83560e1fbfea964c282b87372e
+  isTemplate: false
+  topics:
+    - git
+    - git-client
+    - git-server
+    - go-git
+    - golang
+    - git-library
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 9.2
+  scorecardDate: 2026-12-20T07:08:33Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 13.8
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

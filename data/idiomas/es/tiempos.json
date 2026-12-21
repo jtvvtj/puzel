@@ -1,0 +1,7 @@
+{
+  "tiempos.no-se": "todavía no sé cuánto tarda",
+  "tiempos.faltan-min": "{n|falta|faltan} ~{n} min aprox.",
+  "tiempos.faltan-h": "faltan ~{h} h aprox.",
+  "tiempos.faltan-h-min": "faltan ~{h} h {n} min aprox.",
+  "tiempos.solo-copia": "la copia: {falta}"
+}

@@ -12,11 +12,12 @@ con_logo:
   sentry: { nombre: Sentry, origen: https://sentry.io/branding/, regla: "Se baja de su generador. Sentry es marca de Functional Software, Inc." }
   github: { nombre: GitHub, origen: https://brand.github.com/foundations/logo, regla: "Solo para decir que Puzel se conecta con GitHub, más chico que la marca propia." }
   resend: { nombre: Resend, origen: https://resend.com/brand, regla: "No cambiar los archivos de ninguna forma. «Resend» va con mayúscula." }
+  vercel: { nombre: Vercel, origen: https://vercel.com/geist/brands, regla: "Para nombrar su servicio de forma veraz, sin cambiarlo; el símbolo va donde se muestran símbolos de varias marcas. Pide mostrar su aviso de marca a la vista (está en la página Conectar). Vercel puede cambiar o retirar el permiso.", permiso: 2026-12-21 }
+  railway: { nombre: Railway, origen: https://railway.com/design, regla: "Su página de diseño entrega los archivos sin poner condiciones; se usan tal cual. Los términos de railway.com/legal/terms no se revisaron.", permiso: 2026-12-21 }
   opencode: { nombre: OpenCode, origen: https://opencode.ai/brand, regla: "Sin cambiar colores; para decir que funciona con OpenCode." }
 
 # Su nombre, con un ícono neutro, hasta tener permiso escrito. Los correos están en docs/permisos-logos.md.
 solo_nombre:
-  vercel: "Pide permiso escrito para usos que no sean nombrar sus productos."
   openai: "Pide permiso para usar el logo (Codex, ChatGPT)."
   cloudflare: "El logo pide permiso; el nombre no."
   aws: "Pide aprobación previa; permite solo el nombre en texto."
@@ -25,6 +26,5 @@ solo_nombre:
   firebase: "No se puede usar en un producto de forma que sugiera respaldo."
   anthropic: "Entrega los archivos para prensa, sin reglas publicadas para otros usos."
   heroku: "Su página de marca no abre."
-  railway: "No tiene página de marca."
   docker: "Solo deja nombrarlo; el logo pide permiso escrito y un aviso de marca en el sitio."
   google-cloud: "Sus íconos son para diagramas y documentación; no dice que sirvan en un producto."

@@ -1,0 +1,75 @@
+id: errbotio__errbot
+name: errbot
+owner: errbotio
+repo: errbotio/errbot
+url: https://github.com/errbotio/errbot
+homepage: http://errbot.io
+description: Errbot is a chatbot, a daemon that connects to your favorite chat service and bring your tools and some fun into the conversation.
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+  - por-revisar
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 3317
+  forks: 630
+  openIssues: 33
+  pushedAt: 2026-12-16T02:49:54Z
+  createdAt: 2012-05-20T21:13:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - Go Template
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: 6.2.1
+    publishedAt: 2026-08-17T03:34:04Z
+  defaultBranch: master
+  headSha: bcc1b47b6f960f2d2f2987ee7aa5ac42051e2c6b
+  isTemplate: false
+  topics:
+    - python
+    - chatbot
+    - chatops
+    - chat
+    - chatbots
+    - devops
+    - python3
+    - automation
+    - hacktoberfest
+    - hacktoberfest2020
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 15.2
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 8
+  forks: 3.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

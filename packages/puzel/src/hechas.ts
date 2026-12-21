@@ -4,12 +4,13 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { AppFinder, PERMISSIVE, wantedCategories, type AppRow } from './base'
+import { t } from './idioma'
 import { fold } from './lexicon'
 import { APPS_INDEX_PATH, BASES_PATH } from './paths'
 import { abrirSalida } from './salida-red'
 
 const CACHE = join(homedir(), '.cache', 'puzel', 'fotos')
-type Fila = AppRow & { h?: string | null; lang?: string | null; nx?: string[] }
+type Fila = AppRow & { h?: string | null; lang?: string | null; nx?: string[]; es?: string }
 let filas: Fila[] | undefined
 let buscador: AppFinder | undefined
 export interface Base { forma: 'next-app' | 'next-pages' | 'vite-react'; carpeta: string; comparte?: boolean }
@@ -38,28 +39,63 @@ function cargar() {
 }
 /** Nombres en simple; varias categorías del catálogo pueden tener el mismo nombre (games y juegos). */
 const CATEGORIA: Record<string, string> = {
-  'apps-con-ia': 'Apps con IA', agentes: 'Agentes de IA (trabajan solos)', 'aprendizaje-automatico': 'Modelos de IA (entrenar y correr)', 'ia-imagenes': 'Imágenes y video con IA', 'ia-voz': 'Voz (hablar y transcribir)', 'ia-llm-local': 'Modelos de lenguaje en tu computador', 'ia-entrenar': 'Entrenar y ajustar modelos', 'herramientas-ia': 'Herramientas para hacer cosas con IA', 'por-revisar': 'Por revisar (tipo dudoso)',
-  electronica: 'Electrónica y aparatos', crm: 'Clientes y ventas (CRM)', erp: 'Empresa: inventario y facturas (ERP)', 'finanzas-personales': 'Finanzas personales', 'ingenieria-inversa': 'Ingeniería inversa', juegos: 'Juegos', games: 'Juegos', programacion: 'Herramientas de programación', devtools: 'Herramientas de programación', ciencia: 'Ciencia y datos', seguridad: 'Seguridad (para protegerte)',
-  ecommerce: 'Tienda', 'blog-cms': 'Blog o noticias', dashboard: 'Panel con números', landing: 'Página para presentar algo', saas: 'Servicio con planes', chat: 'Conversaciones', 'crm-erp': 'Atención a clientes y empresa', docs: 'Guías y documentos', finance: 'Finanzas', auth: 'Cuentas de usuario', forms: 'Formularios', productivity: 'Organización', education: 'Cursos', health: 'Salud', media: 'Fotos o videos', analytics: 'Estadísticas', design: 'Diseño', iot: 'Electrónica y aparatos',
+  get 'apps-con-ia'() { return t('servicios-gasto.hechas.categoria.apps_con_ia') },
+  get agentes() { return t('servicios-gasto.hechas.categoria.agentes') },
+  get 'aprendizaje-automatico'() { return t('servicios-gasto.hechas.categoria.aprendizaje_automatico') },
+  get 'ia-imagenes'() { return t('servicios-gasto.hechas.categoria.ia_imagenes') },
+  get 'ia-voz'() { return t('servicios-gasto.hechas.categoria.ia_voz') },
+  get 'ia-llm-local'() { return t('servicios-gasto.hechas.categoria.ia_llm_local') },
+  get 'ia-entrenar'() { return t('servicios-gasto.hechas.categoria.ia_entrenar') },
+  get 'herramientas-ia'() { return t('servicios-gasto.hechas.categoria.herramientas_ia') },
+  get 'por-revisar'() { return t('servicios-gasto.hechas.categoria.por_revisar') },
+  get electronica() { return t('servicios-gasto.hechas.categoria.electronica') },
+  get crm() { return t('servicios-gasto.hechas.categoria.crm') },
+  get erp() { return t('servicios-gasto.hechas.categoria.erp') },
+  get 'finanzas-personales'() { return t('servicios-gasto.hechas.categoria.finanzas_personales') },
+  get 'ingenieria-inversa'() { return t('servicios-gasto.hechas.categoria.ingenieria_inversa') },
+  get juegos() { return t('servicios-gasto.hechas.categoria.juegos') },
+  get games() { return t('servicios-gasto.hechas.categoria.games') },
+  get programacion() { return t('servicios-gasto.hechas.categoria.programacion') },
+  get devtools() { return t('servicios-gasto.hechas.categoria.devtools') },
+  get ciencia() { return t('servicios-gasto.hechas.categoria.ciencia') },
+  get seguridad() { return t('servicios-gasto.hechas.categoria.seguridad') },
+  get 'programas-base'() { return t('servicios-gasto.hechas.categoria.programas_base') },
+  get terminal() { return t('servicios-gasto.hechas.categoria.terminal') },
+  get ecommerce() { return t('servicios-gasto.hechas.categoria.ecommerce') },
+  get 'blog-cms'() { return t('servicios-gasto.hechas.categoria.blog_cms') },
+  get dashboard() { return t('servicios-gasto.hechas.categoria.dashboard') },
+  get landing() { return t('servicios-gasto.hechas.categoria.landing') },
+  get saas() { return t('servicios-gasto.hechas.categoria.saas') },
+  get chat() { return t('servicios-gasto.hechas.categoria.chat') },
+  get 'crm-erp'() { return t('servicios-gasto.hechas.categoria.crm_erp') },
+  get docs() { return t('servicios-gasto.hechas.categoria.docs') },
+  get finance() { return t('servicios-gasto.hechas.categoria.finance') },
+  get auth() { return t('servicios-gasto.hechas.categoria.auth') },
+  get forms() { return t('servicios-gasto.hechas.categoria.forms') },
+  get productivity() { return t('servicios-gasto.hechas.categoria.productivity') },
+  get education() { return t('servicios-gasto.hechas.categoria.education') },
+  get health() { return t('servicios-gasto.hechas.categoria.health') },
+  get media() { return t('servicios-gasto.hechas.categoria.media') },
+  get analytics() { return t('servicios-gasto.hechas.categoria.analytics') },
+  get design() { return t('servicios-gasto.hechas.categoria.design') },
+  get iot() { return t('servicios-gasto.hechas.categoria.iot') },
 }
-/** Nota tranquila para la IA que corre en tu computador: no frena la descarga (el repo pesa poco; los modelos los baja el programa al usarlo). */
-const NOTA_IA_LOCAL = 'Para usarla: tarjeta gráfica y modelos de varios GB que el programa baja cuando lo usas. Esos modelos pueden traer su propia licencia (por ejemplo OpenRAIL): léela antes de vender lo que hagas con ellos.'
 /** Avisos que se dicen siempre en estas categorías. */
 export const AVISOS: Record<string, string> = {
-  electronica: 'La IA puede escribir el programa y Puzel compilarlo encerrado en tu computador, pero no pasarlo a una placa conectada por USB. Eso se pide aparte, con tu permiso.',
-  iot: 'La IA puede escribir el programa y Puzel compilarlo encerrado en tu computador, pero no pasarlo a una placa conectada por USB. Eso se pide aparte, con tu permiso.',
-  'ingenieria-inversa': 'Úsala solo con programas tuyos o con permiso de su dueño, para entender cómo funcionan. Nada para romper protecciones ni licencias de otros.',
-  seguridad: 'Es para proteger lo tuyo. Úsala solo en tus computadores y redes, o con permiso de su dueño.',
+  get electronica() { return t('servicios-gasto.hechas.aviso_electronica') },
+  get iot() { return t('servicios-gasto.hechas.aviso_iot') },
+  get 'ingenieria-inversa'() { return t('servicios-gasto.hechas.aviso_ingenieria_inversa') },
+  get seguridad() { return t('servicios-gasto.hechas.aviso_seguridad') },
 }
 const COPYLEFT = /^(A?GPL|LGPL|MPL-1|EPL-1|OSL|CDDL|EUPL)/
 export type Camino = 'conecta' | 'abre'
-export interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar' }
+export interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal: boolean; queEs: boolean }
 const enSimple = (a: Fila, conectan: Set<string>): Hecha => {
   const tipos = [...new Set(a.c.map((c) => CATEGORIA[c]).filter((x): x is string => !!x))]
   const n = a.r.split('/')[1]!.replace(/[-_.]+/g, ' ').trim()
   const avisos = [...new Set(a.c.map((c) => AVISOS[c]).filter((x): x is string => !!x))]
   const permiso = PERMISSIVE.test(a.l!) ? 'libre' : COPYLEFT.test(a.l!) ? 'compartir' : 'revisar'
-  return { repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: a.d, tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [NOTA_IA_LOCAL] : [], permiso }
+  return { repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: a.es ?? a.d, tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [t('servicios-gasto.hechas.nota_ia_local')] : [], permiso, terminal: a.c.includes('terminal'), queEs: !!a.es }
 }
 /** Los tipos, siempre a mano: la lista no puede vaciarse mientras se busca. Primero las de todo tipo. */
 let tipos: string[] | undefined

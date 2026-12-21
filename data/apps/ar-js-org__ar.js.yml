@@ -1,0 +1,69 @@
+id: ar-js-org__ar.js
+name: AR.js
+owner: AR-js-org
+repo: AR-js-org/AR.js
+url: https://github.com/AR-js-org/AR.js
+homepage: null
+description: Image tracking, Location Based AR, Marker tracking. All on the Web.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 5999
+  forks: 999
+  openIssues: 225
+  pushedAt: 2026-06-21T16:09:10Z
+  createdAt: 2020-02-28T09:03:36Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - G-code
+    - Filebench WML
+    - D
+    - C
+  latestRelease:
+    tag: 3.4.8
+    publishedAt: 2026-03-16T12:11:12Z
+  defaultBranch: master
+  headSha: 147ccd4170bb153f64d7fd9858eaff1d3294990c
+  isTemplate: false
+  topics:
+    - augmented-reality
+    - webar
+    - ar
+    - aframe
+    - threejs
+    - hacktoberfest
+    - hacktoberfest2020
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 2.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 17.3
+  recency: 7
+  scorecard: 4.2
+  ci: 0
+  license: 10
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

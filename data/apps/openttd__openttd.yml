@@ -13,10 +13,12 @@ categories:
   - juegos
   - ciencia
   - games
+  - programas-base
 stack: []
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 8499
   forks: 1344

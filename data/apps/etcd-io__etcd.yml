@@ -1,0 +1,77 @@
+id: etcd-io__etcd
+name: etcd
+owner: etcd-io
+repo: etcd-io/etcd
+url: https://github.com/etcd-io/etcd
+homepage: https://etcd.io
+description: Distributed reliable key-value store for the most critical data of a distributed system
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 52791
+  forks: 10681
+  openIssues: 217
+  pushedAt: 2026-12-18T14:08:26Z
+  createdAt: 2013-07-06T21:57:21Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Jsonnet
+    - Makefile
+    - Procfile
+    - Dockerfile
+  latestRelease:
+    tag: v3.7.5
+    publishedAt: 2026-12-16T00:38:52Z
+  defaultBranch: main
+  headSha: 2288f7472b9cc2380ca54c5f57b0aa3635e4bdb1
+  isTemplate: false
+  topics:
+    - etcd
+    - raft
+    - distributed-systems
+    - kubernetes
+    - go
+    - database
+    - key-value
+    - consensus
+    - distributed-database
+    - cncf
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-12-20T01:47:23Z
+  scorecardVulns: 9
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 10.5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -1
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

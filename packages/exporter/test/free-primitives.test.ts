@@ -36,3 +36,14 @@ describe('primitivas del modo libre', () => {
     expect(spec.style.backgroundColor).toBeUndefined()
   })
 })
+
+describe('letras de los textos libres', () => {
+  it('solo pasan nombres de letras: nada de CSS ni URLs', async () => {
+    const { safeFont } = await import('../src/primitives')
+    expect(safeFont('"Lora Variable", "Lora", Georgia, serif')).toBe('"Lora Variable", "Lora", Georgia, serif')
+    expect(safeFont('x; background:url(javascript:alert(1))')).toBe('')
+    expect(safeFont('a</style>')).toBe('')
+    expect(safeFont(5)).toBe('5')
+    expect(safeFont(null)).toBe('')
+  })
+})

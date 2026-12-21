@@ -15,19 +15,21 @@ import { PropsForm } from '@/components/PropsForm'
 import { CodeBrowser, CodeView, CopyButton } from '@/components/CodeView'
 import { LicenseBadge } from '@/components/LicenseBadge'
 import { Button, EmptyState, Kbd, btn, toast } from '@/components/ui'
+import { Selector } from '@/components/Selector'
 import { ComponentCard } from '@/components/book/ComponentCard'
 import { openSaveDialog } from '@/components/book/overlays'
 import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { catLabel, libTitle, neighbors, pushRecent, readPref, relatedItems, writePref } from '@/components/book/catalog'
 import { InstallSteps } from './Install'
 import { askPuzel, inIde } from '@/lib/ide-host'
+import { useT } from '@/lib/idioma'
 
 const LiveEditor = lazy(() => import('@/components/playground/LiveEditor'))
 
 const VIEWPORTS = [
-  { key: 'desktop', label: 'Desktop', w: null, icon: Monitor },
-  { key: 'tablet', label: 'Tablet', w: 768, icon: Tablet },
-  { key: 'mobile', label: 'Móvil', w: 390, icon: Smartphone },
+  { key: 'desktop', label: 'piezas.item.vp_desktop', w: null, icon: Monitor },
+  { key: 'tablet', label: 'piezas.item.vp_tablet', w: 768, icon: Tablet },
+  { key: 'mobile', label: 'piezas.item.vp_movil', w: 390, icon: Smartphone },
 ] as const
 type VpKey = (typeof VIEWPORTS)[number]['key']
 const PHONE_WIDTHS = [375, 390, 430] as const
@@ -46,16 +48,18 @@ export function ItemPage() {
 }
 
 function ItemLoading({ entry }: { entry: ManifestIndexEntry }) {
+  const tr = useT()
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6" aria-busy="true">
       <h1 className="text-2xl font-semibold tracking-tight">{entry.title}</h1>
       <p className="mt-1 text-muted-foreground">{entry.description}</p>
-      <div className="mt-6 h-[420px] animate-pulse rounded-2xl border bg-muted/40" role="status" aria-label="Cargando pieza" />
+      <div className="mt-6 h-[420px] animate-pulse rounded-2xl border bg-muted/40" role="status" aria-label={tr('piezas.item.cargando_pieza')} />
     </div>
   )
 }
 
 function ItemView({ item }: { item: ManifestEntry }) {
+  const tr = useT()
   const navigate = useNavigate()
   const appTheme = useTheme((t) => t.theme)
   const fav = useIsFavorite(item.id)
@@ -118,11 +122,11 @@ function ItemView({ item }: { item: ManifestEntry }) {
       <div className="mx-auto max-w-[1400px] px-4 pt-4 pb-20 md:px-6">
         {/* migas + anterior/siguiente */}
         <div className="flex flex-wrap items-center gap-2">
-          <nav aria-label="Migas de pan" className="min-w-0 flex-1">
+          <nav aria-label={tr('piezas.item.migas')} className="min-w-0 flex-1">
             <ol className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
               <li>
                 <Link to="/book" className="hover:text-foreground">
-                  Libro
+                  {tr('piezas.item.libro')}
                 </Link>
               </li>
               <li aria-hidden>/</li>
@@ -163,12 +167,12 @@ function ItemView({ item }: { item: ManifestEntry }) {
                   {catLabel(c)}
                 </Link>
               ))}
-              {item.platforms.includes('mobile') && <span className="rounded-full border bg-card px-2.5 py-0.5">Mobile</span>}
+              {item.platforms.includes('mobile') && <span className="rounded-full border bg-card px-2.5 py-0.5">{tr('piezas.facetas.mobile')}</span>}
               {item.runtime !== 'react' && <span className="rounded-full border bg-card px-2.5 py-0.5 font-mono">{item.runtime}</span>}
               <LicenseBadge kind={item.source.licenseKind} />
               {item.status === 'untested' && (
-                <span title="Aún no pasa por el smoke test de render" className="rounded-full border border-dashed bg-card px-2.5 py-0.5 text-muted-foreground">
-                  Sin probar
+                <span title={tr('piezas.item.sin_probar_titulo')} className="rounded-full border border-dashed bg-card px-2.5 py-0.5 text-muted-foreground">
+                  {tr('piezas.comun.sin_probar')}
                 </span>
               )}
             </div>
@@ -180,21 +184,21 @@ function ItemView({ item }: { item: ManifestEntry }) {
               aria-pressed={fav}
               onClick={async () => {
                 const on = await toggleFavorite(item.id)
-                toast(on ? 'Agregado a favoritos' : 'Quitado de favoritos')
+                toast(on ? tr('piezas.item.agregado_favoritos') : tr('piezas.item.quitado_favoritos'))
               }}
             >
               <Heart className={cn(fav && 'fill-rose-500 text-rose-500')} />
-              <span className="sr-only sm:not-sr-only">{fav ? 'En favoritos' : 'Favorito'}</span>
+              <span className="sr-only sm:not-sr-only">{fav ? tr('piezas.item.en_favoritos') : tr('piezas.item.favorito')}</span>
             </Button>
             <Button size="md" onClick={() => openSaveDialog([item.id])}>
-              <BookmarkPlus /> <span className="sr-only sm:not-sr-only">Guardar</span>
+              <BookmarkPlus /> <span className="sr-only sm:not-sr-only">{tr('piezas.comun.guardar')}</span>
             </Button>
             <Link to="/canvas" search={{ add: item.id }} className={btn({ size: 'md' })}>
-              <LayoutTemplate /> Abrir en canvas
+              <LayoutTemplate /> {tr('piezas.item.abrir_canvas')}
             </Link>
             {inIde() && (
-              <Button size="md" variant="primary" onClick={() => (askPuzel(item.id), toast('Pedido a Puzel: encajando en tu proyecto…'))}>
-                <Puzzle /> Pedir a Puzel
+              <Button size="md" variant="primary" onClick={() => (askPuzel(item.id), toast(tr('piezas.item.pedido_puzel')))}>
+                <Puzzle /> {tr('piezas.item.pedir_puzel')}
               </Button>
             )}
           </div>
@@ -204,7 +208,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
           <div role="alert" className="mt-4 flex gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />
             <div>
-              <b>Esta pieza no se ve bien</b> y está oculta del libro.
+              <b>{tr('piezas.item.no_se_ve_bien')}</b>{tr('piezas.item.oculta_libro')}
               {item.smokeError && <pre className="mt-1 font-mono text-xs whitespace-pre-wrap opacity-80">{item.smokeError}</pre>}
             </div>
           </div>
@@ -215,9 +219,9 @@ function ItemView({ item }: { item: ManifestEntry }) {
           value={tab}
           onChange={setTab}
           tabs={[
-            { key: 'preview', label: 'Vista previa', icon: <Eye /> },
-            { key: 'code', label: 'Código', icon: <Code2 /> },
-            { key: 'playground', label: 'Playground', icon: <FlaskConical /> },
+            { key: 'preview', label: tr('piezas.item.vista_previa'), icon: <Eye /> },
+            { key: 'code', label: tr('piezas.item.codigo'), icon: <Code2 /> },
+            { key: 'playground', label: tr('piezas.item.playground'), icon: <FlaskConical /> },
           ]}
         />
 
@@ -227,53 +231,48 @@ function ItemView({ item }: { item: ManifestEntry }) {
               <div className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs">
                 <div className="flex flex-wrap items-center gap-1.5 border-b px-2.5 py-2">
                   <Segmented
-                    label="Viewport"
+                    label={tr('piezas.item.viewport')}
                     value={vp}
                     onChange={(v) => (setVp(v), writePref('tgh-item-vp', v))}
-                    options={VIEWPORTS.map((v) => ({ value: v.key, label: v.label, icon: <v.icon /> }))}
+                    options={VIEWPORTS.map((v) => ({ value: v.key, label: tr(v.label), icon: <v.icon /> }))}
                   />
                   {vp === 'mobile' && (
-                    <label>
-                      <span className="sr-only">Ancho del teléfono</span>
-                      <select
-                        value={phoneW}
-                        onChange={(e) => (setPhoneW(Number(e.target.value)), writePref('tgh-item-phone', Number(e.target.value)))}
-                        className="tgh-select h-8 rounded-lg border bg-background pr-7 pl-2 text-xs"
-                      >
-                        {PHONE_WIDTHS.map((w) => (
-                          <option key={w} value={w}>
-                            {w}px
-                          </option>
-                        ))}
-                      </select>
-                    </label>
+                    <Selector
+                      etiqueta={tr('piezas.item.ancho_telefono')}
+                      tamano="compacto"
+                      estilo="campo"
+                      className="h-8 rounded-lg"
+                      valor={String(phoneW)}
+                      onCambio={(v) => (setPhoneW(Number(v)), writePref('tgh-item-phone', Number(v)))}
+                      opciones={PHONE_WIDTHS.map((w) => ({ valor: String(w), texto: `${w}px` }))}
+                    />
                   )}
                   <Segmented
-                    label="Tema de la vista previa"
+                    label={tr('piezas.item.tema_vista_previa')}
                     value={pTheme}
                     onChange={setPTheme}
                     options={[
-                      { value: 'auto', label: 'Seguir app', icon: <SunMoon />, iconOnly: true },
-                      { value: 'light', label: 'Claro', icon: <Sun />, iconOnly: true },
-                      { value: 'dark', label: 'Oscuro', icon: <Moon />, iconOnly: true },
+                      { value: 'auto', label: tr('piezas.item.seguir_app'), icon: <SunMoon />, iconOnly: true },
+                      { value: 'light', label: tr('piezas.item.claro'), icon: <Sun />, iconOnly: true },
+                      { value: 'dark', label: tr('piezas.item.oscuro'), icon: <Moon />, iconOnly: true },
                     ]}
                   />
                   {item.demo && (
                     <Segmented
-                      label="Qué renderizar"
+                      label={tr('piezas.item.que_renderizar')}
                       value={mode}
                       onChange={(m) => (setMode(m), setError(null))}
                       options={[
-                        { value: 'demo', label: 'Demo' },
-                        { value: 'component', label: 'Props' },
+                        { value: 'demo', label: tr('piezas.item.demo') },
+                        { value: 'component', label: tr('piezas.item.props') },
                       ]}
                     />
                   )}
                   <div className="ml-auto flex items-center gap-1">
-                    <Button variant="ghost" size="icon-sm" onClick={() => (setReload((k) => k + 1), setError(null))} aria-label="Recargar vista previa" title="Recargar">
+                    <Button variant="ghost" size="icon-sm" onClick={() => (setReload((k) => k + 1), setError(null))} aria-label={tr('piezas.item.recargar_vista_previa')} title={tr('piezas.item.recargar')}>
                       <RotateCcw />
                     </Button>
-                    <Button variant="ghost" size="icon-sm" onClick={() => stage.current?.requestFullscreen?.()} aria-label="Pantalla completa" title="Pantalla completa">
+                    <Button variant="ghost" size="icon-sm" onClick={() => stage.current?.requestFullscreen?.()} aria-label={tr('piezas.item.pantalla_completa')} title={tr('piezas.item.pantalla_completa')}>
                       <Maximize2 />
                     </Button>
                     <a
@@ -281,8 +280,8 @@ function ItemView({ item }: { item: ManifestEntry }) {
                       target="_blank"
                       rel="noreferrer"
                       className={btn({ variant: 'ghost', size: 'icon-sm' })}
-                      aria-label="Abrir la vista previa en otra pestaña"
-                      title="Abrir en otra pestaña"
+                      aria-label={tr('piezas.item.abrir_otra_pestana')}
+                      title={tr('piezas.item.abrir_otra_pestana_titulo')}
                     >
                       <ExternalLink />
                     </a>
@@ -309,7 +308,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                       lazy={false}
                       showLoader
                       onError={onError}
-                      title={`Vista previa de ${item.title}`}
+                      title={tr('piezas.item.vista_previa_de', { titulo: item.title })}
                       className="bg-background"
                     />
                   </div>
@@ -322,29 +321,29 @@ function ItemView({ item }: { item: ManifestEntry }) {
                 )}
               </div>
 
-              <aside className="flex min-w-0 flex-col gap-4" aria-label="Propiedades">
+              <aside className="flex min-w-0 flex-col gap-4" aria-label={tr('piezas.item.propiedades')}>
                 <Card
-                  title="Props"
+                  title={tr('piezas.item.props')}
                   action={
                     hasProps && (
                       <Button size="xs" variant="ghost" onClick={() => setProps(initialProps(item))}>
-                        <RotateCcw /> Restablecer
+                        <RotateCcw /> {tr('piezas.item.restablecer')}
                       </Button>
                     )
                   }
                 >
                   {mode === 'demo' && item.demo && hasProps ? (
                     <div className="text-[13px] text-muted-foreground">
-                      <p>La demo usa contenido fijo.</p>
+                      <p>{tr('piezas.item.demo_contenido_fijo')}</p>
                       <Button size="sm" className="mt-3" onClick={() => setMode('component')}>
-                        Editar props en vivo
+                        {tr('piezas.item.editar_props')}
                       </Button>
                     </div>
                   ) : (
                     <PropsForm fields={item.props} value={props} onChange={setProps} />
                   )}
                 </Card>
-                <Card title="Uso" action={<CopyButton text={usage} className="h-7" />}>
+                <Card title={tr('piezas.item.uso')} action={<CopyButton text={usage} className="h-7" />}>
                   <CodeView code={usage} lang="tsx" maxHeight={220} bare className="-mx-4 -mb-4 border-t" />
                 </Card>
               </aside>
@@ -358,7 +357,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
               fallback={
                 <div className="grid h-[560px] place-items-center rounded-2xl border bg-card text-sm text-muted-foreground">
                   <span className="flex items-center gap-2">
-                    <Loader2 className="size-4 animate-spin" /> Cargando editor…
+                    <Loader2 className="size-4 animate-spin" /> {tr('piezas.item.cargando_editor')}
                   </span>
                 </div>
               }
@@ -371,19 +370,19 @@ function ItemView({ item }: { item: ManifestEntry }) {
         {/* instalación + licencia */}
         <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
           <InstallSteps item={item} />
-          <Card title="Licencia y fuente">
+          <Card title={tr('piezas.item.licencia_fuente')}>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[13px]">
-              <dt className="text-muted-foreground">Licencia</dt>
+              <dt className="text-muted-foreground">{tr('piezas.comun.licencia')}</dt>
               <dd className="flex flex-wrap items-center gap-2 font-medium">
                 {item.source.license} <LicenseBadge kind={item.source.licenseKind} />
               </dd>
               {item.source.author && (
                 <>
-                  <dt className="text-muted-foreground">Autor</dt>
+                  <dt className="text-muted-foreground">{tr('piezas.item.autor')}</dt>
                   <dd>{item.source.author}</dd>
                 </>
               )}
-              <dt className="text-muted-foreground">Librería</dt>
+              <dt className="text-muted-foreground">{tr('piezas.facetas.libreria')}</dt>
               <dd>
                 <Link to="/book" search={{ lib: item.library }} className="underline underline-offset-2 hover:text-enlace">
                   {libInfo?.title ?? item.library}
@@ -391,25 +390,24 @@ function ItemView({ item }: { item: ManifestEntry }) {
               </dd>
               {item.addedAt && (
                 <>
-                  <dt className="text-muted-foreground">Agregado</dt>
+                  <dt className="text-muted-foreground">{tr('piezas.item.agregado')}</dt>
                   <dd>{new Date(item.addedAt + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
                 </>
               )}
             </dl>
             {item.source.licenseKind === 'restricted' && (
               <p role="note" className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-900 dark:text-rose-200">
-                <b className="font-semibold">Uso privado.</b> Puedes usarlo dentro de tus propias apps, pero la licencia no permite redistribuir ni
-                revender la pieza (por ejemplo, en otra librería o plantilla). Revisa el texto completo antes de publicarlo.
+                <b className="font-semibold">{tr('piezas.item.uso_privado')}</b>{tr('piezas.item.uso_privado_texto')}
               </p>
             )}
             {item.source.attribution && <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">{item.source.attribution}</p>}
             {libInfo?.notes && <p className="mt-3 text-xs text-muted-foreground">{libInfo.notes}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={item.source.url} target="_blank" rel="noreferrer" className={btn({ size: 'sm' })}>
-                <ExternalLink /> Ver original
+                <ExternalLink /> {tr('piezas.item.ver_original')}
               </a>
               <Link to="/book" search={{ lib: item.library }} className={btn({ size: 'sm', variant: 'ghost' })}>
-                Licencia completa
+                {tr('piezas.item.licencia_completa')}
               </Link>
             </div>
           </Card>
@@ -420,10 +418,10 @@ function ItemView({ item }: { item: ManifestEntry }) {
           <section aria-labelledby="rel-title" className="mt-12">
             <div className="mb-4 flex items-end justify-between gap-2">
               <h2 id="rel-title" className="font-serif text-xl font-semibold tracking-tight">
-                Relacionados
+                {tr('piezas.item.relacionados')}
               </h2>
               <Link to="/book" search={{ cat: item.categories[0] }} className="text-[13px] font-medium text-muted-foreground hover:text-foreground">
-                Ver todos en {catLabel(item.categories[0] ?? 'misc')} →
+                {tr('piezas.item.ver_todos_en', { categoria: catLabel(item.categories[0] ?? 'misc') })}
               </Link>
             </div>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
@@ -438,13 +436,13 @@ function ItemView({ item }: { item: ManifestEntry }) {
 
         {/* anterior / siguiente */}
         {(prev || next) && (
-          <nav aria-label="Piezas vecinas" className="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2">
+          <nav aria-label={tr('piezas.item.piezas_vecinas')} className="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2">
             {prev ? <PagerCard item={prev} dir="prev" /> : <span />}
             {next && <PagerCard item={next} dir="next" />}
           </nav>
         )}
         <p className="mt-6 hidden text-center text-xs text-muted-foreground md:block">
-          Atajos: <Kbd>[</Kbd> anterior · <Kbd>]</Kbd> siguiente
+          {tr('piezas.item.atajos')} <Kbd>[</Kbd> {tr('piezas.item.anterior').toLowerCase()} · <Kbd>]</Kbd> {tr('piezas.item.siguiente').toLowerCase()}
         </p>
       </div>
     </div>
@@ -467,8 +465,9 @@ function Card({ title, action, children }: { title: string; action?: ReactNode; 
 
 function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { key: T; label: string; icon: ReactNode }[] }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const tr = useT()
   return (
-    <div role="tablist" aria-label="Secciones de la pieza" className="mt-6 flex gap-1 border-b">
+    <div role="tablist" aria-label={tr('piezas.item.secciones_pieza')} className="mt-6 flex gap-1 border-b">
       {tabs.map((t, k) => (
         <button
           key={t.key}
@@ -539,7 +538,8 @@ function Segmented<T extends string>({
 }
 
 function NavLink({ to, dir }: { to?: ManifestIndexEntry; dir: 'prev' | 'next' }) {
-  const label = dir === 'prev' ? 'Anterior' : 'Siguiente'
+  const tr = useT()
+  const label = dir === 'prev' ? tr('piezas.item.anterior') : tr('piezas.item.siguiente')
   if (!to)
     return (
       <span className={btn({ size: 'icon-sm', className: 'pointer-events-none opacity-40' })} aria-hidden>
@@ -547,13 +547,14 @@ function NavLink({ to, dir }: { to?: ManifestIndexEntry; dir: 'prev' | 'next' })
       </span>
     )
   return (
-    <Link to="/book/$lib/$name" params={{ lib: to.library, name: to.name }} className={btn({ size: 'icon-sm' })} aria-label={`${label}: ${to.title}`} title={`${label}: ${to.title} (${dir === 'prev' ? '[' : ']'})`}>
+    <Link to="/book/$lib/$name" params={{ lib: to.library, name: to.name }} className={btn({ size: 'icon-sm' })} aria-label={tr('piezas.item.nav_link', { label, titulo: to.title })} title={tr('piezas.item.nav_link_titulo', { label, titulo: to.title, tecla: dir === 'prev' ? '[' : ']' })}>
       {dir === 'prev' ? <ChevronLeft /> : <ChevronRight />}
     </Link>
   )
 }
 
 function PagerCard({ item, dir }: { item: ManifestIndexEntry; dir: 'prev' | 'next' }) {
+  const tr = useT()
   return (
     <Link
       to="/book/$lib/$name"
@@ -565,7 +566,7 @@ function PagerCard({ item, dir }: { item: ManifestIndexEntry; dir: 'prev' | 'nex
     >
       {dir === 'prev' ? <ChevronLeft className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-0.5" /> : <ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />}
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-muted-foreground">{dir === 'prev' ? 'Anterior' : 'Siguiente'}</span>
+        <span className="block text-xs text-muted-foreground">{dir === 'prev' ? tr('piezas.item.anterior') : tr('piezas.item.siguiente')}</span>
         <span className="block truncate font-medium">{item.title}</span>
         <span className="block truncate text-xs text-muted-foreground">{libTitle(item.library)}</span>
       </span>
@@ -574,24 +575,25 @@ function PagerCard({ item, dir }: { item: ManifestIndexEntry; dir: 'prev' | 'nex
 }
 
 function NotFound({ id }: { id: string }) {
+  const tr = useT()
   const name = id.split('/').pop() ?? ''
   return (
     <div className="h-full overflow-y-auto">
       <EmptyState
         icon={<AlertTriangle />}
-        title="No encontramos esa pieza"
+        title={tr('piezas.item.no_encontramos')}
         action={
           <>
             <Link to="/book" search={{ q: name.replace(/-/g, ' ') }} className={btn({ variant: 'primary' })}>
-              Buscar «{name}»
+              {tr('piezas.item.buscar_nombre', { nombre: name })}
             </Link>
             <Link to="/book" className={btn()}>
-              Volver al libro
+              {tr('piezas.item.volver_libro')}
             </Link>
           </>
         }
       >
-        <code className="font-mono">{id}</code> no existe en el registry. Puede que se haya renombrado o que la librería aún no esté importada.
+        <code className="font-mono">{id}</code>{tr('piezas.item.no_existe')}
       </EmptyState>
     </div>
   )
@@ -628,6 +630,7 @@ function usageSnippet(item: ManifestEntry, props: Record<string, unknown>): stri
 
 /** Deja el pedido escrito en la conversación de tu app; ahí ves el antes y el después. */
 function PonerEnMiApp({ id, titulo }: { id: string; titulo: string }) {
+  const tr = useT()
   const ir = useNavigate()
   const { app } = useMiApp()
   const pedirle = usePedirle()
@@ -642,7 +645,7 @@ function PonerEnMiApp({ id, titulo }: { id: string; titulo: string }) {
         else pedirle(`Pon la pieza «${titulo}» (${id}) en `)
       }}
     >
-      <Puzzle /> {window.puzelEscritorio ? 'Probarla' : 'Ponerla'} en {app.nombre}
+      <Puzzle /> {window.puzelEscritorio ? tr('piezas.item.probarla') : tr('piezas.item.ponerla')}{tr('piezas.item.en_app', { nombre: app.nombre })}
     </Button>
   )
 }

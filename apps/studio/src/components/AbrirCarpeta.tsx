@@ -17,8 +17,13 @@ export function useArrastrarCarpeta(): boolean {
     const pe = window.puzelEscritorio
     if (!pe?.rutaArrastrada) return
     let fuera: ReturnType<typeof setTimeout> | undefined
+    // lo que se arrastra desde dentro de la ventana (una foto, un texto) no es una carpeta, aunque el navegador lo marque «Files»
+    let deAdentro = false
+    const empieza = () => void (deAdentro = true)
+    const termina = () => void (deAdentro = false)
+    const esCarpeta = (e: DragEvent) => !deAdentro && [...(e.dataTransfer?.types ?? [])].includes('Files')
     const sobre = (e: DragEvent) => {
-      if (![...(e.dataTransfer?.types ?? [])].includes('Files')) return
+      if (!esCarpeta(e)) return
       e.preventDefault()
       if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
       setEncima(true)
@@ -26,7 +31,7 @@ export function useArrastrarCarpeta(): boolean {
       fuera = setTimeout(() => setEncima(false), 300)
     }
     const suelta = (e: DragEvent) => {
-      if (![...(e.dataTransfer?.types ?? [])].includes('Files')) return
+      if (!esCarpeta(e)) return void (deAdentro = false)
       e.preventDefault()
       setEncima(false)
       const f = e.dataTransfer?.files[0]
@@ -37,9 +42,11 @@ export function useArrastrarCarpeta(): boolean {
         (x) => toast(textoDe(x)),
       )
     }
+    addEventListener('dragstart', empieza, true)
+    addEventListener('dragend', termina, true)
     addEventListener('dragover', sobre)
     addEventListener('drop', suelta)
-    return () => (removeEventListener('dragover', sobre), removeEventListener('drop', suelta), clearTimeout(fuera))
+    return () => (removeEventListener('dragstart', empieza, true), removeEventListener('dragend', termina, true), removeEventListener('dragover', sobre), removeEventListener('drop', suelta), clearTimeout(fuera))
   }, [elegir, cargar, ir])
   return encima
 }

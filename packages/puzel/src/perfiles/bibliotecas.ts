@@ -19,34 +19,35 @@ import { constructor } from './estaticas/codigo'
 import { leerTar } from './estaticas/tar'
 import type { ReglaPerfil } from './tipos'
 import { compararVersiones } from './universales'
+import { t } from '../idioma'
 
 const BP = 'https://www.bestpractices.dev/es/criteria/0'
 export const META_BIB = {
-  'BIB-01': { regla: 'Está claro qué es público y qué es interno', porque: 'Si todo es público, cualquier cambio rompe a alguien.', enlace: 'https://semver.org/lang/es/' },
-  'BIB-02': { regla: 'Cada función o clase pública tiene documentación', porque: 'Una función sin explicar se usa mal.', enlace: `${BP}#0.documentation_interface` },
-  'BIB-04': { regla: 'El README dice cómo instalarla, con su nombre real, y un ejemplo', porque: 'Si el nombre del README no es el del registro, la gente instala otro paquete (o uno malicioso).', enlace: `${BP}#0.documentation_basics` },
-  'BIB-06': { regla: 'Trae tipos (TypeScript o py.typed)', porque: 'Sin tipos, el editor y la IA adivinan cómo se usa.', enlace: 'https://typing.python.org/en/latest/spec/distributing.html' },
-  'BIB-07': { regla: 'Los tipos corresponden al módulo de verdad (CJS y ESM)', porque: 'Tipos de ESM usados en CJS compilan pero fallan al correr.', enlace: 'https://github.com/arethetypeswrong/arethetypeswrong.github.io' },
-  'BIB-09': { regla: 'Hay pruebas de los tipos', porque: 'Un cambio en un tipo puede romper a todos sin que ninguna prueba normal falle.', enlace: 'https://vitest.dev/guide/testing-types' },
-  'BIB-10': { regla: 'Usa versiones semánticas', porque: 'Los instaladores deciden qué actualizar solos según ese número.', enlace: 'https://semver.org/lang/es/' },
-  'BIB-11': { regla: 'Ningún cambio que rompe en una versión menor o parche', porque: 'Es la regla de las bibliotecas: actualizar no puede romper un programa.', enlace: 'https://semver.org/lang/es/' },
-  'BIB-12': { regla: 'Antes de quitar algo, se avisa que está obsoleto', porque: 'Da tiempo a quien la usa para adaptarse.', enlace: 'https://semver.org/lang/es/#cómo-debo-manejar-la-obsolescencia-de-funcionalidades' },
-  'BIB-13': { regla: 'Las versiones mayores traen guía para actualizar', porque: 'Sin guía, la gente se queda en la versión vieja, con sus fallas.', enlace: 'https://github.com/axios/axios/blob/v1.x/MIGRATION_GUIDE.md' },
-  'BIB-14': { regla: 'Subir la versión mínima del lenguaje se trata como cambio importante', porque: 'Quien está en una versión vieja recibe de pronto un paquete que no funciona.', enlace: 'https://doc.rust-lang.org/cargo/reference/semver.html' },
-  'BIB-15': { regla: 'Dice qué versión mínima del lenguaje necesita', porque: 'Declarar 3.8 y usar algo de 3.12 rompe a los de 3.8.', enlace: 'https://packaging.python.org/en/latest/specifications/core-metadata/#requires-python' },
-  'BIB-17': { regla: 'El CHANGELOG nombra cada versión publicada', porque: 'Quien actualiza necesita saber qué cambió.', enlace: `${BP}#0.release_notes` },
-  'BIB-18': { regla: 'El CHANGELOG marca lo que rompe y lo de seguridad', porque: 'Los arreglos de seguridad tienen que ser fáciles de ver para actualizar rápido.', enlace: `${BP}#0.release_notes_vulns` },
-  'BIB-20': { regla: 'El paquete armado se instala y se importa en un proyecto limpio', porque: 'Es común publicar un paquete al que le faltan archivos: funciona en la carpeta, no en el registro.', enlace: 'https://github.com/date-fns/date-fns/tree/main/.github/workflows' },
-  'BIB-25': { regla: 'No se deja contaminar con «__proto__»', porque: 'La contaminación de prototipos fue de las fallas más repetidas en bibliotecas de JavaScript.', enlace: 'https://github.com/lodash/lodash/blob/main/threat-model.md' },
-  'BIB-26': { regla: 'El paquete trae solo lo necesario (con LICENSE y sin claves)', porque: 'Un paquete con claves dentro es una filtración pública; sin LICENSE nadie puede usarlo.', enlace: 'https://docs.npmjs.com/cli/v11/configuring-npm/package-json#files' },
-  'BIB-27': { regla: 'Los datos del paquete están completos', porque: 'Sin repositorio declarado no se puede verificar de dónde viene ni avisar fallas.', enlace: 'https://github.com/publint/publint' },
-  'BIB-28': { regla: '«exports», «main» y «bin» apuntan a archivos que existen y cargan', porque: 'Un «exports» mal escrito hace que el paquete «no exista» para algunos.', enlace: 'https://nodejs.org/api/packages.html#package-entry-points' },
-  'BIB-29': { regla: 'Dice si tiene efectos al importarse, y no toca lo global', porque: 'Una biblioteca que al importarse cambia cosas globales sorprende y es un riesgo.', enlace: 'https://webpack.js.org/guides/tree-shaking/#mark-the-file-as-side-effect-free' },
-  'BIB-30': { regla: 'Las dependencias van en rangos, ni fijas ni abiertas', porque: 'Fijar exacto duplica paquetes en quien la usa; sin límite, cualquier versión futura la rompe.', enlace: 'https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html' },
-  'BIB-32': { regla: 'El tamaño no crece de golpe', porque: 'Un tamaño que se duplica suele ser un archivo de más o una dependencia pesada nueva.', enlace: 'https://github.com/axios/axios/tree/v1.x/.github/workflows' },
-  'BIB-34': { regla: 'Se publica desde la revisión automática (CI), con procedencia', porque: 'Si se publica desde el computador del autor, robarle la cuenta basta para publicar malware.', enlace: 'https://docs.npmjs.com/generating-provenance-statements' },
-  'BIB-36': { regla: 'No ejecuta código al instalarse', porque: 'Los scripts de instalación son el camino preferido de los paquetes maliciosos.', enlace: 'https://docs.npmjs.com/cli/v11/using-npm/scripts#best-practices' },
-  'BIB-37': { regla: 'Dice qué versiones mantiene y cómo avisar fallas', porque: 'Quien usa la 2.x necesita saber si va a recibir arreglos.', enlace: 'https://github.com/ossf/scorecard/blob/main/docs/checks.md#security-policy' },
+  'BIB-01': { get regla() { return t('perfiles-bibliotecas.bib_01.regla') }, get porque() { return t('perfiles-bibliotecas.bib_01.porque') }, enlace: 'https://semver.org/lang/es/' },
+  'BIB-02': { get regla() { return t('perfiles-bibliotecas.bib_02.regla') }, get porque() { return t('perfiles-bibliotecas.bib_02.porque') }, enlace: `${BP}#0.documentation_interface` },
+  'BIB-04': { get regla() { return t('perfiles-bibliotecas.bib_04.regla') }, get porque() { return t('perfiles-bibliotecas.bib_04.porque') }, enlace: `${BP}#0.documentation_basics` },
+  'BIB-06': { get regla() { return t('perfiles-bibliotecas.bib_06.regla') }, get porque() { return t('perfiles-bibliotecas.bib_06.porque') }, enlace: 'https://typing.python.org/en/latest/spec/distributing.html' },
+  'BIB-07': { get regla() { return t('perfiles-bibliotecas.bib_07.regla') }, get porque() { return t('perfiles-bibliotecas.bib_07.porque') }, enlace: 'https://github.com/arethetypeswrong/arethetypeswrong.github.io' },
+  'BIB-09': { get regla() { return t('perfiles-bibliotecas.bib_09.regla') }, get porque() { return t('perfiles-bibliotecas.bib_09.porque') }, enlace: 'https://vitest.dev/guide/testing-types' },
+  'BIB-10': { get regla() { return t('perfiles-bibliotecas.bib_10.regla') }, get porque() { return t('perfiles-bibliotecas.bib_10.porque') }, enlace: 'https://semver.org/lang/es/' },
+  'BIB-11': { get regla() { return t('perfiles-bibliotecas.bib_11.regla') }, get porque() { return t('perfiles-bibliotecas.bib_11.porque') }, enlace: 'https://semver.org/lang/es/' },
+  'BIB-12': { get regla() { return t('perfiles-bibliotecas.bib_12.regla') }, get porque() { return t('perfiles-bibliotecas.bib_12.porque') }, enlace: 'https://semver.org/lang/es/#cómo-debo-manejar-la-obsolescencia-de-funcionalidades' },
+  'BIB-13': { get regla() { return t('perfiles-bibliotecas.bib_13.regla') }, get porque() { return t('perfiles-bibliotecas.bib_13.porque') }, enlace: 'https://github.com/axios/axios/blob/v1.x/MIGRATION_GUIDE.md' },
+  'BIB-14': { get regla() { return t('perfiles-bibliotecas.bib_14.regla') }, get porque() { return t('perfiles-bibliotecas.bib_14.porque') }, enlace: 'https://doc.rust-lang.org/cargo/reference/semver.html' },
+  'BIB-15': { get regla() { return t('perfiles-bibliotecas.bib_15.regla') }, get porque() { return t('perfiles-bibliotecas.bib_15.porque') }, enlace: 'https://packaging.python.org/en/latest/specifications/core-metadata/#requires-python' },
+  'BIB-17': { get regla() { return t('perfiles-bibliotecas.bib_17.regla') }, get porque() { return t('perfiles-bibliotecas.bib_17.porque') }, enlace: `${BP}#0.release_notes` },
+  'BIB-18': { get regla() { return t('perfiles-bibliotecas.bib_18.regla') }, get porque() { return t('perfiles-bibliotecas.bib_18.porque') }, enlace: `${BP}#0.release_notes_vulns` },
+  'BIB-20': { get regla() { return t('perfiles-bibliotecas.bib_20.regla') }, get porque() { return t('perfiles-bibliotecas.bib_20.porque') }, enlace: 'https://github.com/date-fns/date-fns/tree/main/.github/workflows' },
+  'BIB-25': { get regla() { return t('perfiles-bibliotecas.bib_25.regla') }, get porque() { return t('perfiles-bibliotecas.bib_25.porque') }, enlace: 'https://github.com/lodash/lodash/blob/main/threat-model.md' },
+  'BIB-26': { get regla() { return t('perfiles-bibliotecas.bib_26.regla') }, get porque() { return t('perfiles-bibliotecas.bib_26.porque') }, enlace: 'https://docs.npmjs.com/cli/v11/configuring-npm/package-json#files' },
+  'BIB-27': { get regla() { return t('perfiles-bibliotecas.bib_27.regla') }, get porque() { return t('perfiles-bibliotecas.bib_27.porque') }, enlace: 'https://github.com/publint/publint' },
+  'BIB-28': { get regla() { return t('perfiles-bibliotecas.bib_28.regla') }, get porque() { return t('perfiles-bibliotecas.bib_28.porque') }, enlace: 'https://nodejs.org/api/packages.html#package-entry-points' },
+  'BIB-29': { get regla() { return t('perfiles-bibliotecas.bib_29.regla') }, get porque() { return t('perfiles-bibliotecas.bib_29.porque') }, enlace: 'https://webpack.js.org/guides/tree-shaking/#mark-the-file-as-side-effect-free' },
+  'BIB-30': { get regla() { return t('perfiles-bibliotecas.bib_30.regla') }, get porque() { return t('perfiles-bibliotecas.bib_30.porque') }, enlace: 'https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html' },
+  'BIB-32': { get regla() { return t('perfiles-bibliotecas.bib_32.regla') }, get porque() { return t('perfiles-bibliotecas.bib_32.porque') }, enlace: 'https://github.com/axios/axios/tree/v1.x/.github/workflows' },
+  'BIB-34': { get regla() { return t('perfiles-bibliotecas.bib_34.regla') }, get porque() { return t('perfiles-bibliotecas.bib_34.porque') }, enlace: 'https://docs.npmjs.com/generating-provenance-statements' },
+  'BIB-36': { get regla() { return t('perfiles-bibliotecas.bib_36.regla') }, get porque() { return t('perfiles-bibliotecas.bib_36.porque') }, enlace: 'https://docs.npmjs.com/cli/v11/using-npm/scripts#best-practices' },
+  'BIB-37': { get regla() { return t('perfiles-bibliotecas.bib_37.regla') }, get porque() { return t('perfiles-bibliotecas.bib_37.porque') }, enlace: 'https://github.com/ossf/scorecard/blob/main/docs/checks.md#security-policy' },
 }
 const r = constructor(META_BIB)
 
@@ -152,29 +153,29 @@ async function deCache(cache: string, clave: string, traer: Traer, url: string):
 export async function registro(b: Biblioteca, traer: Traer, cache: string): Promise<Registro> {
   if (b.eco === 'npm') {
     const meta = await traer(`https://registry.npmjs.org/${b.nombre.replace('/', '%2f')}`)
-    if (!meta) return { versiones: [], anterior: null, ultimaAtestada: null, motivo: 'No está publicada en npm (o no hay internet).' }
+    if (!meta) return { versiones: [], anterior: null, ultimaAtestada: null, motivo: t('perfiles-bibliotecas.registro.no_npm') }
     const j = JSON.parse(meta.toString('utf8')) as { versions?: Record<string, { dist?: { tarball?: string; unpackedSize?: number; attestations?: unknown }; engines?: Record<string, string> }>; 'dist-tags'?: { latest?: string } }
     const versiones = Object.keys(j.versions ?? {}).sort(compararVersiones)
     const ultima = j['dist-tags']?.latest
     const ultimaAtestada = ultima ? Boolean(j.versions?.[ultima]?.dist?.attestations) : null
     const ant = versiones.filter((v) => esEstable(v) && (!b.version || compararVersiones(v, b.version) < 0)).pop()
-    if (!ant) return { versiones, anterior: null, ultimaAtestada, motivo: 'No hay una versión anterior publicada.' }
+    if (!ant) return { versiones, anterior: null, ultimaAtestada, motivo: t('perfiles-bibliotecas.sin_anterior') }
     const v = j.versions![ant]!
     const tgz = v.dist?.tarball ? await deCache(join(cache, 'npm'), `${b.nombre}@${ant}.tgz`, traer, v.dist.tarball) : null
-    if (!tgz) return { versiones, anterior: null, ultimaAtestada, motivo: 'No pude bajar la versión anterior.' }
+    if (!tgz) return { versiones, anterior: null, ultimaAtestada, motivo: t('perfiles-bibliotecas.registro.no_baje') }
     const archivos = new Map([...leerTar(tgz)].map(([k, x]) => [k.replace(/^[^/]+\//, ''), x]))
     return { versiones, ultimaAtestada, anterior: { version: ant, archivos, tamano: v.dist?.unpackedSize ?? [...archivos.values()].reduce((s, x) => s + x.length, 0), minimo: v.engines?.node ?? null, atestada: Boolean(v.dist?.attestations) } }
   }
   const meta = await traer(`https://pypi.org/pypi/${encodeURIComponent(b.nombre)}/json`)
-  if (!meta) return { versiones: [], anterior: null, ultimaAtestada: null, motivo: 'No está publicada en PyPI (o no hay internet).' }
+  if (!meta) return { versiones: [], anterior: null, ultimaAtestada: null, motivo: t('perfiles-bibliotecas.registro.no_pypi') }
   const j = JSON.parse(meta.toString('utf8')) as { releases?: Record<string, { packagetype?: string; url?: string; size?: number; requires_python?: string | null; filename?: string; yanked?: boolean }[]> }
   const versiones = Object.keys(j.releases ?? {}).filter((v) => j.releases![v]!.length).sort(compararVersiones)
   const ant = versiones.filter((v) => esEstable(v) && (!b.version || compararVersiones(v, b.version) < 0)).pop()
-  if (!ant) return { versiones, anterior: null, ultimaAtestada: null, motivo: 'No hay una versión anterior publicada.' }
+  if (!ant) return { versiones, anterior: null, ultimaAtestada: null, motivo: t('perfiles-bibliotecas.sin_anterior') }
   const sdist = j.releases![ant]!.find((x) => x.packagetype === 'sdist' && /\.tar\.gz$/.test(x.url ?? ''))
-  if (!sdist?.url) return { versiones, anterior: null, ultimaAtestada: null, motivo: 'La versión anterior no tiene el código publicado (sdist).' }
+  if (!sdist?.url) return { versiones, anterior: null, ultimaAtestada: null, motivo: t('perfiles-bibliotecas.registro.sin_sdist') }
   const tgz = await deCache(join(cache, 'pypi'), sdist.filename ?? `${b.nombre}-${ant}.tar.gz`, traer, sdist.url)
-  if (!tgz) return { versiones, anterior: null, ultimaAtestada: null, motivo: 'No pude bajar la versión anterior.' }
+  if (!tgz) return { versiones, anterior: null, ultimaAtestada: null, motivo: t('perfiles-bibliotecas.registro.no_baje') }
   const archivos = new Map([...leerTar(tgz)].map(([k, x]) => [k.replace(/^[^/]+\//, ''), x]))
   return { versiones, ultimaAtestada: null, anterior: { version: ant, archivos, tamano: sdist.size ?? null, minimo: sdist.requires_python ?? null, atestada: false } }
 }
@@ -415,7 +416,7 @@ async function consumidorNpm(copia: string, b: Biblioteca, correr: Correr): Prom
   try {
     info = (JSON.parse(pack.salida.slice(pack.salida.indexOf('['))) as (typeof info)[])[0] ?? {}
   } catch {}
-  if (pack.codigo !== 0 || !info.filename) return { archivos: null, tamano: null, carga: null, contamina: null, globales: null, motivo: `No pude armar el paquete con «npm pack»${pack.vencido ? ' (tardó demasiado)' : ''}.` }
+  if (pack.codigo !== 0 || !info.filename) return { archivos: null, tamano: null, carga: null, contamina: null, globales: null, motivo: `${t('perfiles-bibliotecas.consumidor.no_armo')}${pack.vencido ? t('perfiles-bibliotecas.consumidor.tardo') : ''}.` }
   const archivos = (info.files ?? []).map((f) => ({ ruta: f.path, tam: f.size }))
   writeFileSync(join(c, 'package.json'), JSON.stringify({ name: 'consumidor-puzel', version: '1.0.0', private: true }))
   writeFileSync(join(c, 'prueba.mjs'), SCRIPT_JS)
@@ -425,18 +426,18 @@ async function consumidorNpm(copia: string, b: Biblioteca, correr: Correr): Prom
   const subs = [...entradasJs(b.pkg).keys()]
   const x = await correr(c, ['node', 'prueba.mjs', JSON.stringify([b.nombre, ...subs])], { prestada: 'node', env, timeout: 90_000 })
   const linea = x.salida.split('\n').find((l) => l.startsWith('PUZEL'))
-  if (!linea) return { archivos, tamano: info.unpackedSize ?? null, carga: null, contamina: null, globales: null, motivo: x.vencido ? 'Usar el paquete tardó demasiado.' : 'No pude usar el paquete en el proyecto de prueba.' }
+  if (!linea) return { archivos, tamano: info.unpackedSize ?? null, carga: null, contamina: null, globales: null, motivo: x.vencido ? t('perfiles-bibliotecas.consumidor.tardo_usar') : t('perfiles-bibliotecas.consumidor.no_use_prueba') }
   const j = JSON.parse(linea.slice(5)) as { carga: Consumidor['carga']; contamina: string[]; globales: string[] }
   return { archivos, tamano: info.unpackedSize ?? null, carga: j.carga, contamina: j.contamina, globales: j.globales }
 }
 async function consumidorPy(copia: string, b: Biblioteca, correr: Correr): Promise<Consumidor> {
   const vacio = (motivo: string): Consumidor => ({ archivos: null, tamano: null, carga: null, contamina: null, globales: null, motivo })
-  if (!('uv' in DESCARGAS)) return vacio('Todavía no tengo uv para armar paquetes de Python.')
+  if (!('uv' in DESCARGAS)) return vacio(t('perfiles-bibliotecas.consumidor.sin_uv'))
   let uv: string
   try {
     uv = await herramienta('uv' as never)
   } catch (e) {
-    return vacio(e instanceof Error ? e.message : 'No pude preparar uv.')
+    return vacio(e instanceof Error ? e.message : t('perfiles-bibliotecas.consumidor.no_preparar_uv'))
   }
   const c = join(copia, CONS)
   rmSync(c, { recursive: true, force: true })
@@ -444,7 +445,7 @@ async function consumidorPy(copia: string, b: Biblioteca, correr: Correr): Promi
   const env = { UV_CACHE_DIR: join(copia, '.puzel-cache', 'uv'), UV_NO_CONFIG: '1', UV_PYTHON_DOWNLOADS: 'never', UV_LINK_MODE: 'copy' }
   const armado = await correr(copia, [uv, 'build', '--wheel', '--out-dir', `${CONS}/dist`, '--python', 'python3'], { env, red: true, timeout: 300_000 })
   const rueda = armado.codigo === 0 ? listar(join(c, 'dist')).find((f) => f.endsWith('.whl')) : null
-  if (!rueda) return vacio('No pude armar el paquete de Python (uv build).')
+  if (!rueda) return vacio(t('perfiles-bibliotecas.consumidor.no_armo_py'))
   const lista = await correr(c, ['python3', '-I', '-c', 'import zipfile,json,sys;print(json.dumps([[i.filename,i.file_size] for i in zipfile.ZipFile(sys.argv[1]).infolist()]))', `dist/${rueda}`], { env, timeout: 60_000 })
   let archivos: { ruta: string; tam: number }[] | null = null
   try {
@@ -475,48 +476,48 @@ interface Datos {
 const CHANGELOG = /^(CHANGELOG|CHANGES|HISTORY|NEWS|RELEASES?)(\.\w+)?$/i
 
 function bib01(d: Datos): ReglaPerfil {
-  if (d.b.eco === 'npm') return d.b.pkg.exports ? r('BIB-01', 'cumple', 'package.json dice qué se puede importar («exports»); lo demás queda interno.') : r('BIB-01', 'falta', 'Sin «exports» en package.json, cualquiera puede importar archivos internos y cualquier cambio interno los rompe. Agrega «exports» con lo público.')
-  if (!d.b.modulo) return r('BIB-01', 'sin-medir', 'No encontré la carpeta del paquete (__init__.py).')
+  if (d.b.eco === 'npm') return d.b.pkg.exports ? r('BIB-01', 'cumple', t('perfiles-bibliotecas.bib_01.npm_cumple')) : r('BIB-01', 'falta', t('perfiles-bibliotecas.bib_01.npm_falta'))
+  if (!d.b.modulo) return r('BIB-01', 'sin-medir', t('perfiles-bibliotecas.bib_01.sin_carpeta'))
   const init = d.leer(`${d.b.modulo}/__init__.py`) ?? ''
   const internos = d.b.lista.filter((f) => f.startsWith(`${d.b.modulo}/_`) && !/__init__|__main__|__version__|_version|__about__/.test(f))
-  return /^__all__\s*/m.test(init) || internos.length ? r('BIB-01', 'cumple', /^__all__/m.test(init) ? 'El paquete declara __all__.' : 'Los módulos internos empiezan con «_».') : r('BIB-01', 'falta', 'No se distingue lo público de lo interno. Declara __all__ en __init__.py o nombra los módulos internos con «_».')
+  return /^__all__\s*/m.test(init) || internos.length ? r('BIB-01', 'cumple', /^__all__/m.test(init) ? t('perfiles-bibliotecas.bib_01.py_all') : t('perfiles-bibliotecas.bib_01.py_internos')) : r('BIB-01', 'falta', t('perfiles-bibliotecas.bib_01.py_falta'))
 }
 function bib02(d: Datos): ReglaPerfil {
-  if (!d.ahora.total) return r('BIB-02', 'sin-medir', 'No encontré declaraciones públicas que revisar.')
+  if (!d.ahora.total) return r('BIB-02', 'sin-medir', t('perfiles-bibliotecas.bib_02.sin_declaraciones'))
   const p = d.ahora.documentadas / d.ahora.total
-  return p >= 0.9 ? r('BIB-02', 'cumple', `${d.ahora.documentadas} de ${d.ahora.total} elementos públicos tienen documentación.`) : r('BIB-02', 'falta', `Solo ${Math.round(p * 100)} % de lo público tiene documentación (${d.ahora.documentadas} de ${d.ahora.total}); se pide 90 %.`, d.ahora.sinDoc)
+  return p >= 0.9 ? r('BIB-02', 'cumple', t('perfiles-bibliotecas.bib_02.cumple', { documentadas: d.ahora.documentadas, total: d.ahora.total })) : r('BIB-02', 'falta', t('perfiles-bibliotecas.bib_02.falta', { porcentaje: Math.round(p * 100), documentadas: d.ahora.documentadas, total: d.ahora.total }), d.ahora.sinDoc)
 }
 function bib04(d: Datos): ReglaPerfil {
   const readme = d.leer(d.b.lista.find((f) => /^readme(\.\w+)?$/i.test(f)) ?? 'README.md') ?? ''
-  if (!readme) return r('BIB-04', 'falta', 'No hay README.')
+  if (!readme) return r('BIB-04', 'falta', t('perfiles-bibliotecas.bib_04.sin_readme'))
   const n = d.b.nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   if (d.b.eco === 'npm') {
     const inst = new RegExp(`(npm (i|install|add)|pnpm (add|i)|yarn add|bun add|deno add npm:)\\s+(-[-\\w]+\\s+)*${n}(@[\\w.^~-]+)?(\\s|$|\`)`).test(readme)
     const usa = new RegExp(`(from\\s+['"]${n}(/[\\w./-]+)?['"]|require\\(\\s*['"]${n}(/[\\w./-]+)?['"]\\s*\\)|import\\s+['"]${n})`).test(readme)
-    const faltan = [!inst && `el comando para instalar «${d.b.nombre}»`, !usa && 'un ejemplo que la importe'].filter(Boolean)
-    return faltan.length ? r('BIB-04', 'falta', `Al README le falta ${faltan.join(' y ')}.`) : r('BIB-04', 'cumple', 'El README dice cómo instalarla con su nombre real y trae un ejemplo.')
+    const faltan = [!inst && t('perfiles-bibliotecas.bib_04.instalar', { nombre: d.b.nombre }), !usa && t('perfiles-bibliotecas.bib_04.ejemplo')].filter(Boolean)
+    return faltan.length ? r('BIB-04', 'falta', t('perfiles-bibliotecas.bib_04.falta', { cosas: faltan.join(t('perfiles-bibliotecas.conector_y')) })) : r('BIB-04', 'cumple', t('perfiles-bibliotecas.bib_04.cumple'))
   }
   const nn = normalizarPy(d.b.nombre)
   const insts = [...readme.matchAll(/(?:pip|pip3|uv pip|uv add|poetry add|pipx install|python -m pip)\s+(?:install\s+)?(?:-[-\w]+\s+)*["']?([\w.-]+)(?:\[[^\]]*\])?/g)].map((m) => normalizarPy(m[1]!))
   const mod = (d.b.modulo ?? d.b.nombre).split('/').pop()!.replace(/-/g, '_')
   const usa = new RegExp(`(^|\\n)\\s*(>>>\\s*)?(import|from)\\s+${mod}\\b`).test(readme)
-  const faltan = [!insts.includes(nn) && `el comando para instalar «${d.b.nombre}»`, !usa && 'un ejemplo que la importe'].filter(Boolean)
-  return faltan.length ? r('BIB-04', 'falta', `Al README le falta ${faltan.join(' y ')}.`) : r('BIB-04', 'cumple', 'El README dice cómo instalarla con su nombre real y trae un ejemplo.')
+  const faltan = [!insts.includes(nn) && t('perfiles-bibliotecas.bib_04.instalar', { nombre: d.b.nombre }), !usa && t('perfiles-bibliotecas.bib_04.ejemplo')].filter(Boolean)
+  return faltan.length ? r('BIB-04', 'falta', t('perfiles-bibliotecas.bib_04.falta', { cosas: faltan.join(t('perfiles-bibliotecas.conector_y')) })) : r('BIB-04', 'cumple', t('perfiles-bibliotecas.bib_04.cumple'))
 }
 function bib06(d: Datos): ReglaPerfil {
   if (d.b.eco === 'npm') {
     const p = d.b.pkg
     const enExports = JSON.stringify(p.exports ?? '').includes('"types"') || /\.d\.(m|c)?ts"/.test(JSON.stringify(p.exports ?? ''))
-    if (p.types || p.typings || enExports || d.b.lista.includes('index.d.ts')) return r('BIB-06', 'cumple', 'Declara sus tipos de TypeScript.')
-    return r('BIB-06', 'falta', 'No trae tipos de TypeScript. Agrega «types» (o la condición «types» en «exports») con los .d.ts.')
+    if (p.types || p.typings || enExports || d.b.lista.includes('index.d.ts')) return r('BIB-06', 'cumple', t('perfiles-bibliotecas.bib_06.npm_cumple'))
+    return r('BIB-06', 'falta', t('perfiles-bibliotecas.bib_06.npm_falta'))
   }
-  if (!d.b.modulo) return r('BIB-06', 'sin-medir', 'No encontré la carpeta del paquete.')
+  if (!d.b.modulo) return r('BIB-06', 'sin-medir', t('perfiles-bibliotecas.bib_06.sin_carpeta'))
   const anotado = d.b.lista.filter((f) => f.startsWith(`${d.b.modulo}/`) && f.endsWith('.py')).slice(0, 50).some((f) => /def \w+\([^)]*:\s*\w[^)]*\)\s*->/.test(d.leer(f) ?? ''))
-  if (d.b.lista.includes(`${d.b.modulo}/py.typed`)) return r('BIB-06', 'cumple', 'Incluye py.typed: los editores usan sus tipos.')
-  return r('BIB-06', 'falta', anotado ? 'El código tiene tipos pero falta el archivo py.typed: sin él, los editores los ignoran.' : 'No trae tipos (ni anotaciones ni py.typed).')
+  if (d.b.lista.includes(`${d.b.modulo}/py.typed`)) return r('BIB-06', 'cumple', t('perfiles-bibliotecas.bib_06.pytyped'))
+  return r('BIB-06', 'falta', anotado ? t('perfiles-bibliotecas.bib_06.py_anotado') : t('perfiles-bibliotecas.bib_06.py_falta'))
 }
 function bib07(d: Datos): ReglaPerfil {
-  if (d.b.eco !== 'npm') return r('BIB-07', 'sin-medir', 'Solo aplica a paquetes de npm.')
+  if (d.b.eco !== 'npm') return r('BIB-07', 'sin-medir', t('perfiles-bibliotecas.solo_npm'))
   const ex = d.b.pkg.exports
   const conds: Record<string, unknown>[] = []
   const juntar = (x: unknown) => {
@@ -527,7 +528,7 @@ function bib07(d: Datos): ReglaPerfil {
     }
   }
   juntar(ex)
-  if (!conds.length) return d.b.pkg.types || d.b.pkg.typings ? r('BIB-07', 'cumple', 'Un solo formato de módulo, con sus tipos.') : r('BIB-07', 'sin-medir', 'No declara tipos para revisar.')
+  if (!conds.length) return d.b.pkg.types || d.b.pkg.typings ? r('BIB-07', 'cumple', t('perfiles-bibliotecas.bib_07.un_formato')) : r('BIB-07', 'sin-medir', t('perfiles-bibliotecas.bib_07.sin_tipos'))
   const malos: string[] = []
   for (const o of conds) {
     const imp = JSON.stringify(o.import ?? '')
@@ -535,125 +536,125 @@ function bib07(d: Datos): ReglaPerfil {
     if (!imp || !req || imp === req) continue
     const tiposArriba = typeof o.types === 'string'
     const tiposDentro = /"types"/.test(imp) && /"types"/.test(req)
-    if (tiposArriba && !tiposDentro && !/\.d\.cts"/.test(req) && !/\.d\.mts"/.test(imp)) malos.push(`un solo archivo de tipos (${o.types as string}) para «import» y «require»`)
-    if (o.types !== undefined && Object.keys(o).indexOf('types') > 0) malos.push('«types» no va primero entre las condiciones (Node y TypeScript leen en orden)')
+    if (tiposArriba && !tiposDentro && !/\.d\.cts"/.test(req) && !/\.d\.mts"/.test(imp)) malos.push(t('perfiles-bibliotecas.bib_07.un_archivo', { tipos: o.types as string }))
+    if (o.types !== undefined && Object.keys(o).indexOf('types') > 0) malos.push(t('perfiles-bibliotecas.bib_07.tipos_orden'))
   }
-  return malos.length ? r('BIB-07', 'falta', 'Los tipos de CommonJS y de ESM no están separados: compila pero puede fallar al correr. Da un .d.cts para «require» y un .d.mts (o .d.ts) para «import». (Revisión simple; «Are The Types Wrong?» queda para después.)', malos) : r('BIB-07', 'cumple', 'Cada formato (import y require) tiene sus propios tipos.')
+  return malos.length ? r('BIB-07', 'falta', t('perfiles-bibliotecas.bib_07.falta'), malos) : r('BIB-07', 'cumple', t('perfiles-bibliotecas.bib_07.cumple'))
 }
 function bib09(d: Datos): ReglaPerfil {
-  if (bib06(d).estado !== 'cumple') return r('BIB-09', 'sin-medir', 'No trae tipos, así que no hay tipos que probar.')
+  if (bib06(d).estado !== 'cumple') return r('BIB-09', 'sin-medir', t('perfiles-bibliotecas.bib_09.sin_tipos'))
   const pruebas = d.b.lista.filter((f) => /(^|\/)(tests?|__tests__|spec|typetests?|types?-tests?)\/|\.(test|spec|test-d)\.[cm]?[jt]sx?$|(^|\/)test_\w+\.py$/.test(f)).slice(0, 400)
   const si = d.b.lista.some((f) => /\.test-d\.ts$|(^|\/)(tsd|type-?tests?|dtslint)\//.test(f)) || pruebas.some((f) => /expectTypeOf|assertType|expectType<|@ts-expect-error|assert_type\(|reveal_type\(/.test(d.leer(f) ?? ''))
-  return si ? r('BIB-09', 'cumple', 'Tiene pruebas de los tipos.') : r('BIB-09', 'falta', 'No hay pruebas de los tipos (expectTypeOf, tsd, @ts-expect-error; en Python, assert_type).')
+  return si ? r('BIB-09', 'cumple', t('perfiles-bibliotecas.bib_09.cumple')) : r('BIB-09', 'falta', t('perfiles-bibliotecas.bib_09.falta'))
 }
 function bib10(d: Datos): ReglaPerfil {
   const v = d.b.version
-  if (!v) return d.b.eco === 'pypi' && /dynamic\s*=\s*\[[^\]]*version/.test(d.b.pyTexto) ? r('BIB-10', 'sin-medir', 'La versión se calcula al armar (por ejemplo desde git).') : r('BIB-10', 'falta', 'El paquete no declara su versión.')
-  const ok = d.b.eco === 'npm' ? /^\d+\.\d+\.\d+(-[\w.-]+)?(\+[\w.-]+)?$/.test(v) : /^(\d+!)?\d+(\.\d+)*([-_.]?(a|b|c|rc|alpha|beta|pre|preview)\d*)?([-_.]?(post|rev|r)\d*)?([-_.]?dev\d*)?(\+[\w.]+)?$/i.test(v)
-  return ok ? r('BIB-10', 'cumple', `Versión ${v}.`) : r('BIB-10', 'falta', `«${v}» no sigue ${d.b.eco === 'npm' ? 'MAYOR.MENOR.PARCHE' : 'el formato de versiones de Python (PEP 440)'}.`)
+  if (!v) return d.b.eco === 'pypi' && /dynamic\s*=\s*\[[^\]]*version/.test(d.b.pyTexto) ? r('BIB-10', 'sin-medir', t('perfiles-bibliotecas.bib_10.version_dinamica')) : r('BIB-10', 'falta', t('perfiles-bibliotecas.bib_10.sin_version'))
+  const ok = d.b.eco === 'npm' ? /^\d+\.\d+\.\d+(-[\w.-]+)?(\+[\w.-]+)?$/.test(v) : /^(\d!)?\d+(\.\d+)*([-_.]?(a|b|c|rc|alpha|beta|pre|preview)\d*)?([-_.]?(post|rev|r)\d*)?([-_.]?dev\d*)?(\+[\w.]+)?$/i.test(v)
+  return ok ? r('BIB-10', 'cumple', t('perfiles-bibliotecas.bib_10.cumple', { v })) : r('BIB-10', 'falta', d.b.eco === 'npm' ? t('perfiles-bibliotecas.bib_10.falta_npm', { v }) : t('perfiles-bibliotecas.bib_10.falta_pypi', { v }))
 }
 function bib11(d: Datos): ReglaPerfil {
-  if (!d.reg?.anterior || !d.antes) return r('BIB-11', 'sin-medir', d.reg?.motivo ?? 'No consulté el registro esta vez.')
-  if (!d.antes.nombres.size) return r('BIB-11', 'sin-medir', `No pude leer la API de la versión ${d.reg.anterior.version}.`)
-  if (!d.ahora.nombres.size) return r('BIB-11', 'sin-medir', 'No pude leer la API de la versión actual (¿falta construirla?).')
+  if (!d.reg?.anterior || !d.antes) return r('BIB-11', 'sin-medir', d.reg?.motivo ?? t('perfiles-bibliotecas.bib_11.no_consulte'))
+  if (!d.antes.nombres.size) return r('BIB-11', 'sin-medir', t('perfiles-bibliotecas.bib_11.no_api_anterior', { version: d.reg.anterior.version }))
+  if (!d.ahora.nombres.size) return r('BIB-11', 'sin-medir', t('perfiles-bibliotecas.bib_11.no_api_actual'))
   const rompe = cambiosQueRompen(d.antes, d.ahora)
   const ant = d.reg.anterior.version
-  if (!rompe.length) return r('BIB-11', 'cumple', `Comparé con la ${ant}: no se quitó nada de lo público (${d.antes.nombres.size} nombres).`)
-  if (subeMayor(ant, d.b.version)) return r('BIB-11', 'cumple', `Hay cambios que rompen respecto de la ${ant}, pero la versión ${d.b.version} sube la mayor, como corresponde.`, rompe)
-  return r('BIB-11', 'falta', `Respecto de la ${ant} hay cambios que rompen a quien la usa, y la versión ${d.b.version || '(sin versión)'} no sube la parte mayor. Vuelve a ponerlos o publica como ${(semver(ant)?.[0] ?? 0) + (semver(ant)?.[0] === 0 ? 0 : 1)}.${semver(ant)?.[0] === 0 ? `${(semver(ant)?.[1] ?? 0) + 1}` : '0'}.0.`, rompe)
+  if (!rompe.length) return r('BIB-11', 'cumple', t('perfiles-bibliotecas.bib_11.compare', { ant, n: d.antes.nombres.size }))
+  if (subeMayor(ant, d.b.version)) return r('BIB-11', 'cumple', t('perfiles-bibliotecas.bib_11.rompe_sube', { ant, version: d.b.version }), rompe)
+  return r('BIB-11', 'falta', t('perfiles-bibliotecas.bib_11.falta', { ant, version: d.b.version || t('perfiles-bibliotecas.bib_11.sin_version'), siguiente: `${(semver(ant)?.[0] ?? 0) + (semver(ant)?.[0] === 0 ? 0 : 1)}.${semver(ant)?.[0] === 0 ? `${(semver(ant)?.[1] ?? 0) + 1}` : '0'}.0` }), rompe)
 }
 function bib12(d: Datos): ReglaPerfil {
-  if (!d.reg?.anterior || !d.antes || !d.ahora.nombres.size) return r('BIB-12', 'sin-medir', d.reg?.motivo ?? 'No hay versión anterior con qué comparar.')
+  if (!d.reg?.anterior || !d.antes || !d.ahora.nombres.size) return r('BIB-12', 'sin-medir', d.reg?.motivo ?? t('perfiles-bibliotecas.sin_anterior'))
   const quitados = [...d.antes.nombres.keys()].filter((n) => !d.ahora.nombres.has(n))
-  if (!quitados.length) return r('BIB-12', 'cumple', 'No se quitó nada respecto de la versión anterior.')
+  if (!quitados.length) return r('BIB-12', 'cumple', t('perfiles-bibliotecas.bib_12.cumple'))
   const sinAviso = quitados.filter((n) => !d.antes!.obsoletos.has(n))
-  return sinAviso.length ? r('BIB-12', 'falta', `Se quitaron cosas que en la ${d.reg.anterior.version} no estaban marcadas como obsoletas (@deprecated / DeprecationWarning). Márcalas una versión antes de quitarlas.`, sinAviso) : r('BIB-12', 'cumple', 'Lo que se quitó estaba marcado como obsoleto antes.')
+  return sinAviso.length ? r('BIB-12', 'falta', t('perfiles-bibliotecas.bib_12.falta', { version: d.reg.anterior.version }), sinAviso) : r('BIB-12', 'cumple', t('perfiles-bibliotecas.bib_12.obsoleto'))
 }
 function bib13(d: Datos): ReglaPerfil {
   const ant = d.reg?.anterior?.version
-  if (!ant || !subeMayor(ant, d.b.version)) return r('BIB-13', 'sin-medir', 'Esta versión no sube la parte mayor.')
+  if (!ant || !subeMayor(ant, d.b.version)) return r('BIB-13', 'sin-medir', t('perfiles-bibliotecas.bib_13.no_sube'))
   const guia = d.b.lista.some((f) => /(^|\/)(MIGRAT\w*|UPGRAD\w*|migration[-_]guide\w*)(\.\w+)?$|(^|\/)codemods?\//i.test(f)) || new RegExp(`${d.b.version.replace(/\./g, '\\.')}[\\s\\S]{0,4000}?(breaking|incompatib|migra|upgrad)`, 'i').test(d.changelog?.texto ?? '')
-  return guia ? r('BIB-13', 'cumple', 'La versión mayor trae guía para actualizar.') : r('BIB-13', 'falta', `La ${d.b.version} sube la versión mayor sin guía para actualizar. Agrega MIGRATION.md o una sección «Breaking changes» en el CHANGELOG.`)
+  return guia ? r('BIB-13', 'cumple', t('perfiles-bibliotecas.bib_13.cumple')) : r('BIB-13', 'falta', t('perfiles-bibliotecas.bib_13.falta', { version: d.b.version }))
 }
 const minimoActual = (d: Datos) => (d.b.eco === 'npm' ? d.b.pkg.engines?.node : d.b.py['requires-python'] ?? /python_requires\s*=\s*["']([^"']+)/.exec(d.leer('setup.py') ?? '')?.[1]) ?? null
 function bib14(d: Datos): ReglaPerfil {
   const a = d.reg?.anterior
-  if (!a) return r('BIB-14', 'sin-medir', d.reg?.motivo ?? 'No hay versión anterior con qué comparar.')
+  if (!a) return r('BIB-14', 'sin-medir', d.reg?.motivo ?? t('perfiles-bibliotecas.sin_anterior'))
   const antes = minimo(a.minimo)
   const ahora = minimo(minimoActual(d))
-  if (!antes || !ahora) return r('BIB-14', 'sin-medir', 'Alguna de las dos versiones no declara la versión mínima del lenguaje.')
-  if (compararVersiones(ahora, antes) <= 0) return r('BIB-14', 'cumple', `La versión mínima del lenguaje no subió (${antes} → ${ahora}).`)
+  if (!antes || !ahora) return r('BIB-14', 'sin-medir', t('perfiles-bibliotecas.bib_14.sin_minimo'))
+  if (compararVersiones(ahora, antes) <= 0) return r('BIB-14', 'cumple', t('perfiles-bibliotecas.bib_14.no_subio', { antes, ahora }))
   const sv = semver(d.b.version)
   const sa = semver(a.version)
   const soloParche = sv && sa && sv[0] === sa[0] && sv[1] === sa[1]
   const lenguaje = d.b.eco === 'npm' ? 'Node' : 'Python'
-  return soloParche ? r('BIB-14', 'falta', `Sube la versión mínima de ${lenguaje} de ${antes} a ${ahora} en una versión de parche (${a.version} → ${d.b.version}). Sube al menos la menor y dilo en el CHANGELOG.`) : r('BIB-14', 'cumple', `Sube la versión mínima de ${lenguaje} (${antes} → ${ahora}) junto con la versión menor o mayor.`)
+  return soloParche ? r('BIB-14', 'falta', t('perfiles-bibliotecas.bib_14.parche', { lenguaje, antes, ahora, de: a.version, a: d.b.version })) : r('BIB-14', 'cumple', t('perfiles-bibliotecas.bib_14.cumple_sube', { lenguaje, antes, ahora }))
 }
 function bib15(d: Datos): ReglaPerfil {
   const m = minimoActual(d)
-  return m ? r('BIB-15', 'cumple', `Declara ${d.b.eco === 'npm' ? 'Node' : 'Python'} ${m}. (Correr las pruebas en esa versión llegará con las herramientas de versiones.)`) : r('BIB-15', 'falta', d.b.eco === 'npm' ? 'No dice qué versión de Node necesita. Agrega «engines»: { "node": ">=20" }.' : 'No dice qué versión de Python necesita. Agrega requires-python en pyproject.toml.')
+  return m ? r('BIB-15', 'cumple', t('perfiles-bibliotecas.bib_15.cumple', { lenguaje: d.b.eco === 'npm' ? 'Node' : 'Python', m })) : r('BIB-15', 'falta', d.b.eco === 'npm' ? t('perfiles-bibliotecas.bib_15.npm_falta') : t('perfiles-bibliotecas.bib_15.py_falta'))
 }
 function bib17(d: Datos): ReglaPerfil {
-  if (!d.changelog) return r('BIB-17', 'falta', 'No hay CHANGELOG (ni HISTORY ni NEWS).')
+  if (!d.changelog) return r('BIB-17', 'falta', t('perfiles-bibliotecas.bib_17.sin_changelog'))
   const publicadas = (d.reg?.versiones ?? []).filter(esEstable).slice(-10)
-  if (!publicadas.length) return r('BIB-17', 'cumple', `Tiene ${d.changelog.archivo}${d.reg ? '' : ' (no lo comparé con el registro esta vez)'}.`)
+  if (!publicadas.length) return r('BIB-17', 'cumple', d.reg ? t('perfiles-bibliotecas.bib_17.cumple', { archivo: d.changelog.archivo }) : t('perfiles-bibliotecas.bib_17.cumple_sin_registro', { archivo: d.changelog.archivo }))
   const faltan = publicadas.filter((v) => !new RegExp(`(^|[^\\d.])v?${v.replace(/\./g, '\\.')}(?![\\d])`, 'm').test(d.changelog!.texto))
-  return faltan.length ? r('BIB-17', 'falta', `${faltan.length} de las últimas ${publicadas.length} versiones publicadas no aparecen en ${d.changelog.archivo}.`, faltan) : r('BIB-17', 'cumple', `${d.changelog.archivo} nombra las últimas ${publicadas.length} versiones publicadas.`)
+  return faltan.length ? r('BIB-17', 'falta', t('perfiles-bibliotecas.bib_17.falta', { faltan: faltan.length, publicadas: publicadas.length, archivo: d.changelog.archivo }), faltan) : r('BIB-17', 'cumple', t('perfiles-bibliotecas.bib_17.nombra', { archivo: d.changelog.archivo, publicadas: publicadas.length }))
 }
 async function bib18(d: Datos, osvSi: boolean): Promise<ReglaPerfil> {
-  if (!d.changelog) return r('BIB-18', 'falta', 'No hay CHANGELOG.')
-  const t = d.changelog.texto
+  if (!d.changelog) return r('BIB-18', 'falta', t('perfiles-bibliotecas.bib_18.sin_changelog'))
+  const texto = d.changelog.texto
   const malos: string[] = []
-  const titulos = [...t.matchAll(/^(?:#+\s*|=+\s*)?\[?v?(\d+)\.0\.0\]?[^\n]*$/gm)].map((m) => ({ v: `${m[1]}.0.0`, i: m.index! })).filter((x) => x.v !== '0.0.0' && x.v !== '1.0.0')
+  const titulos = [...texto.matchAll(/^(?:#+\s*|=+\s*)?\[?v?(\d+)\.0\.0\]?[^\n]*$/gm)].map((m) => ({ v: `${m[1]}.0.0`, i: m.index! })).filter((x) => x.v !== '0.0.0' && x.v !== '1.0.0')
   for (const x of titulos.slice(0, 5)) {
-    const resto = t.slice(x.i + 1)
+    const resto = texto.slice(x.i + 1)
     const fin = resto.search(/^(#+\s*|=+\s*)?\[?v?\d+\.\d+\.\d+/m)
     const seccion = resto.slice(0, fin < 0 ? 5000 : fin)
-    if (!/break|removed|incompatib|rompe|quitad|eliminad|drop/i.test(seccion)) malos.push(`la ${x.v} no dice qué cambió de forma incompatible`)
+    if (!/break|removed|incompatib|rompe|quitad|eliminad|drop/i.test(seccion)) malos.push(t('perfiles-bibliotecas.bib_18.incompatible', { v: x.v }))
   }
   let osv = ''
   if (osvSi) {
     const q = await fetch('https://api.osv.dev/v1/query', { method: 'POST', body: JSON.stringify({ package: { name: d.b.nombre, ecosystem: d.b.eco === 'npm' ? 'npm' : 'PyPI' } }), signal: AbortSignal.timeout(20_000) }).catch(() => null)
     const j = q?.ok ? ((await q.json().catch(() => ({}))) as { vulns?: { id: string; aliases?: string[]; affected?: { ranges?: { events?: { fixed?: string }[] }[] }[] }[] }) : null
-    if (!j) osv = ' (no pude consultar OSV)'
+    if (!j) osv = t('perfiles-bibliotecas.bib_18.osv_no')
     for (const v of j?.vulns ?? []) {
       const ids = [v.id, ...(v.aliases ?? [])]
       const arreglos = (v.affected ?? []).flatMap((a) => (a.ranges ?? []).flatMap((rr) => (rr.events ?? []).map((e) => e.fixed).filter(Boolean))) as string[]
-      if (!arreglos.length || ids.some((id) => t.includes(id))) continue
+      if (!arreglos.length || ids.some((id) => texto.includes(id))) continue
       const nombrada = arreglos.some((f) => {
-        const i = t.search(new RegExp(`v?${f.replace(/\./g, '\\.')}(?![\\d])`))
-        return i >= 0 && /security|seguridad|vulnerab|CVE-|GHSA-/i.test(t.slice(i, i + 3000).split(/\n(?=#+\s*\[?v?\d+\.\d+)/)[0]!)
+        const i = texto.search(new RegExp(`v?${f.replace(/\./g, '\\.')}(?![\\d])`))
+        return i >= 0 && /security|seguridad|vulnerab|CVE-|GHSA-/i.test(texto.slice(i, i + 3000).split(/\n(?=#+\s*\[?v?\d+\.\d+)/)[0]!)
       })
-      if (!nombrada) malos.push(`${v.id} (arreglada en ${arreglos.join(', ')}) no aparece como arreglo de seguridad`)
+      if (!nombrada) malos.push(t('perfiles-bibliotecas.bib_18.arreglo_seguridad', { id: v.id, versiones: arreglos.join(', ') }))
     }
-  } else osv = ' (no consulté OSV esta vez)'
-  return malos.length ? r('BIB-18', 'falta', 'El CHANGELOG no marca bien lo que rompe o lo de seguridad.', malos) : r('BIB-18', 'cumple', `Las versiones mayores dicen qué rompen y los arreglos de seguridad están nombrados${osv}.`)
+  } else osv = t('perfiles-bibliotecas.bib_18.osv_sin_consultar')
+  return malos.length ? r('BIB-18', 'falta', t('perfiles-bibliotecas.bib_18.falta'), malos) : r('BIB-18', 'cumple', t('perfiles-bibliotecas.bib_18.cumple', { osv }))
 }
 function bib20(d: Datos): ReglaPerfil {
-  if (!d.cons) return r('BIB-20', 'sin-medir', 'No armé el paquete esta vez.')
-  if (!d.cons.carga) return r('BIB-20', d.cons.motivo?.startsWith('El paquete armado no se pudo instalar') ? 'falta' : 'sin-medir', d.cons.motivo ?? 'No pude usarlo.')
+  if (!d.cons) return r('BIB-20', 'sin-medir', t('perfiles-bibliotecas.consumidor.no_arme'))
+  if (!d.cons.carga) return r('BIB-20', d.cons.motivo?.startsWith('El paquete armado no se pudo instalar') ? 'falta' : 'sin-medir', d.cons.motivo ?? t('perfiles-bibliotecas.consumidor.no_use'))
   const raiz = d.cons.carga['.']
-  if (!raiz) return r('BIB-20', 'sin-medir', 'No hay entrada principal que importar.')
-  if (d.b.eco === 'pypi') return raiz.py === 'ok' ? r('BIB-20', 'cumple', 'El paquete armado se instala en un entorno limpio y se importa.') : r('BIB-20', 'falta', `El paquete armado se instala pero no se puede importar: ${raiz.py}.`)
-  return raiz.cjs === 'ok' || raiz.esm === 'ok' ? r('BIB-20', 'cumple', `El paquete armado se instala en un proyecto limpio y se importa (${[raiz.esm === 'ok' && 'import', raiz.cjs === 'ok' && 'require'].filter(Boolean).join(' y ')}).`) : r('BIB-20', 'falta', `El paquete armado se instala pero no se puede importar (import: ${raiz.esm}; require: ${raiz.cjs}). Seguramente le faltan archivos.`)
+  if (!raiz) return r('BIB-20', 'sin-medir', t('perfiles-bibliotecas.bib_20.sin_entrada'))
+  if (d.b.eco === 'pypi') return raiz.py === 'ok' ? r('BIB-20', 'cumple', t('perfiles-bibliotecas.bib_20.pypi_cumple')) : r('BIB-20', 'falta', t('perfiles-bibliotecas.bib_20.pypi_falta', { error: String(raiz.py) }))
+  return raiz.cjs === 'ok' || raiz.esm === 'ok' ? r('BIB-20', 'cumple', t('perfiles-bibliotecas.bib_20.npm_cumple', { formatos: [raiz.esm === 'ok' && 'import', raiz.cjs === 'ok' && 'require'].filter(Boolean).join(t('perfiles-bibliotecas.conector_y')) })) : r('BIB-20', 'falta', t('perfiles-bibliotecas.bib_20.npm_falta', { esm: String(raiz.esm), cjs: String(raiz.cjs) }))
 }
 function bib25(d: Datos): ReglaPerfil {
-  if (d.b.eco !== 'npm') return r('BIB-25', 'sin-medir', 'La prueba de «__proto__» es para JavaScript; en Python llegará con fuzzing.')
-  if (!d.cons?.contamina) return r('BIB-25', 'sin-medir', d.cons?.motivo ?? 'No usé el paquete esta vez.')
-  return d.cons.contamina.length ? r('BIB-25', 'falta', 'Al pasarle datos con «__proto__», cambia los objetos de todo el programa. Ignora las claves «__proto__», «constructor» y «prototype» al mezclar o asignar.', d.cons.contamina) : r('BIB-25', 'cumple', 'Probé sus funciones con «__proto__» y no contaminaron nada.')
+  if (d.b.eco !== 'npm') return r('BIB-25', 'sin-medir', t('perfiles-bibliotecas.bib_25.solo_js'))
+  if (!d.cons?.contamina) return r('BIB-25', 'sin-medir', d.cons?.motivo ?? t('perfiles-bibliotecas.consumidor.no_use_esta_vez'))
+  return d.cons.contamina.length ? r('BIB-25', 'falta', t('perfiles-bibliotecas.bib_25.falta'), d.cons.contamina) : r('BIB-25', 'cumple', t('perfiles-bibliotecas.bib_25.cumple'))
 }
 const SECRETO = /(^|\/)(\.env(\.(?!example|sample)\w+)?|\.npmrc|\.pypirc|id_rsa|id_ed25519|[\w-]*\.(pem|key|p12|pfx)|credentials\.json|secrets?\.(json|ya?ml))$/i
 function bib26(d: Datos): ReglaPerfil {
   const a = d.cons?.archivos
-  if (!a) return r('BIB-26', 'sin-medir', d.cons?.motivo ?? 'No armé el paquete esta vez.')
+  if (!a) return r('BIB-26', 'sin-medir', d.cons?.motivo ?? t('perfiles-bibliotecas.consumidor.no_arme'))
   const malos = [
-    ...a.filter((f) => SECRETO.test(f.ruta)).map((f) => `${f.ruta}: posible archivo de claves`),
-    ...a.filter((f) => /(^|\/)(node_modules|\.git|__pycache__|\.venv|\.puzel[\w-]*)\//.test(f.ruta)).slice(0, 5).map((f) => `${f.ruta}: no debería ir en el paquete`),
-    ...a.filter((f) => f.tam > 5 * 1024 * 1024).map((f) => `${f.ruta}: ${Math.round(f.tam / 1048576)} MB`),
+    ...a.filter((f) => SECRETO.test(f.ruta)).map((f) => t('perfiles-bibliotecas.bib_26.claves', { ruta: f.ruta })),
+    ...a.filter((f) => /(^|\/)(node_modules|\.git|__pycache__|\.venv|\.puzel[\w-]*)\//.test(f.ruta)).slice(0, 5).map((f) => t('perfiles-bibliotecas.bib_26.no_deberia', { ruta: f.ruta })),
+    ...a.filter((f) => f.tam > 5 * 1024 * 1024).map((f) => t('perfiles-bibliotecas.bib_26.mb', { ruta: f.ruta, mb: Math.round(f.tam / 1048576) })),
   ]
   const licencia = a.some((f) => /(^|\/)(LICEN[CS]E|COPYING)[\w.-]*$/i.test(f.ruta) || /\.dist-info\/licenses?\//i.test(f.ruta))
-  if (!licencia) malos.push('no trae el archivo LICENSE')
-  return malos.length ? r('BIB-26', 'falta', 'El paquete armado trae archivos de más o le falta la licencia.', malos) : r('BIB-26', 'cumple', `El paquete trae ${a.length} archivos, con LICENSE y sin claves.`)
+  if (!licencia) malos.push(t('perfiles-bibliotecas.bib_26.sin_licencia'))
+  return malos.length ? r('BIB-26', 'falta', t('perfiles-bibliotecas.bib_26.falta'), malos) : r('BIB-26', 'cumple', t('perfiles-bibliotecas.bib_26.cumple', { n: a.length }))
 }
 function bib27(d: Datos): ReglaPerfil {
   const p = d.b.pkg
@@ -662,13 +663,13 @@ function bib27(d: Datos): ReglaPerfil {
       ? [!p.name && 'name', !p.version && 'version', !p.license && 'license', !p.repository && 'repository', !p.description && 'description']
       : [!d.b.py.name && 'name', !d.b.version && !/dynamic\s*=\s*\[[^\]]*version/.test(d.b.pyTexto) && 'version', !(d.b.py.license || /license-files|License ::|^license\s*=/m.test(d.b.pyTexto)) && 'license', !/^\[project\.urls\]|^\[tool\.poetry\.urls\]|^repository\s*=|^homepage\s*=/m.test(d.b.pyTexto) && 'urls (repositorio)', !d.b.py.description && 'description']
   const f = faltan.filter(Boolean) as string[]
-  if (d.b.eco === 'npm' && p.license && !/^[\w.+-]+( (OR|AND) [\w.+-]+)*$|^\(.*\)$/.test(p.license)) f.push(`license «${p.license}» no es un identificador SPDX`)
-  return f.length ? r('BIB-27', 'falta', `Faltan datos del paquete: ${f.join(', ')}.`) : r('BIB-27', 'cumple', 'Nombre, versión, licencia, repositorio y descripción están declarados.')
+  if (d.b.eco === 'npm' && p.license && !/^[\w.+-]+( (OR|AND) [\w.+-]+)*$|^\(.*\)$/.test(p.license)) f.push(t('perfiles-bibliotecas.bib_27.spdx', { license: p.license }))
+  return f.length ? r('BIB-27', 'falta', t('perfiles-bibliotecas.bib_27.falta', { datos: f.join(', ') })) : r('BIB-27', 'cumple', t('perfiles-bibliotecas.bib_27.cumple'))
 }
 function bib28(d: Datos): ReglaPerfil {
-  if (d.b.eco !== 'npm') return r('BIB-28', 'sin-medir', 'Solo aplica a paquetes de npm.')
+  if (d.b.eco !== 'npm') return r('BIB-28', 'sin-medir', t('perfiles-bibliotecas.solo_npm'))
   const a = d.cons?.archivos
-  if (!a) return r('BIB-28', 'sin-medir', d.cons?.motivo ?? 'No armé el paquete esta vez.')
+  if (!a) return r('BIB-28', 'sin-medir', d.cons?.motivo ?? t('perfiles-bibliotecas.consumidor.no_arme'))
   const hayEn = new Set(a.map((f) => f.ruta.replace(/^\.\//, '')))
   const malos: string[] = []
   const rutas: string[] = []
@@ -676,73 +677,73 @@ function bib28(d: Datos): ReglaPerfil {
   const bin = d.b.pkg.bin
   if (typeof bin === 'string') rutas.push(bin)
   else if (bin && typeof bin === 'object') rutas.push(...Object.values(bin as Record<string, string>))
-  for (const x of new Set(rutas.map(limpiarRuta))) if (!x.includes('*') && !hayEn.has(x)) malos.push(`${x} no está en el paquete`)
-  for (const [s, c] of Object.entries(d.cons?.carga ?? {})) if (c.cjs !== 'ok' && c.esm !== 'ok') malos.push(`«${s}» no carga ni con import (${c.esm}) ni con require (${c.cjs})`)
-  return malos.length ? r('BIB-28', 'falta', 'Hay entradas de package.json que apuntan a archivos que no vienen en el paquete o que no cargan.', malos) : r('BIB-28', 'cumple', 'Todas las entradas declaradas existen y cargan.')
+  for (const x of new Set(rutas.map(limpiarRuta))) if (!x.includes('*') && !hayEn.has(x)) malos.push(t('perfiles-bibliotecas.bib_28.no_esta', { ruta: x }))
+  for (const [s, c] of Object.entries(d.cons?.carga ?? {})) if (c.cjs !== 'ok' && c.esm !== 'ok') malos.push(t('perfiles-bibliotecas.bib_28.no_carga', { s, esm: String(c.esm), cjs: String(c.cjs) }))
+  return malos.length ? r('BIB-28', 'falta', t('perfiles-bibliotecas.bib_28.falta'), malos) : r('BIB-28', 'cumple', t('perfiles-bibliotecas.bib_28.cumple'))
 }
 function bib29(d: Datos): ReglaPerfil {
-  if (d.b.eco !== 'npm') return r('BIB-29', 'sin-medir', 'Para Python se medirá importándola sin red y con la carpeta de solo lectura.')
+  if (d.b.eco !== 'npm') return r('BIB-29', 'sin-medir', t('perfiles-bibliotecas.bib_29.python'))
   const g = d.cons?.globales
-  if (g?.length) return r('BIB-29', 'falta', 'Al importarla agrega cosas globales.', g)
-  if (d.b.pkg.sideEffects === undefined) return r('BIB-29', 'falta', 'package.json no dice si importarla tiene efectos («sideEffects»). Si no los tiene, pon «"sideEffects": false».')
-  return r('BIB-29', 'cumple', `Declara «sideEffects»${g ? ' y al importarla no agrega nada global' : ''}.`)
+  if (g?.length) return r('BIB-29', 'falta', t('perfiles-bibliotecas.bib_29.globales'), g)
+  if (d.b.pkg.sideEffects === undefined) return r('BIB-29', 'falta', t('perfiles-bibliotecas.bib_29.side_effects'))
+  return r('BIB-29', 'cumple', g ? t('perfiles-bibliotecas.bib_29.cumple_globales') : t('perfiles-bibliotecas.bib_29.cumple'))
 }
 function bib30(d: Datos): ReglaPerfil {
   const malos: string[] = []
   if (d.b.eco === 'npm') {
     for (const [n, v] of Object.entries({ ...d.b.pkg.dependencies, ...d.b.pkg.peerDependencies })) {
-      if (/^(\*|latest|x|)$/.test(v.trim())) malos.push(`${n}: «${v || 'vacío'}» acepta cualquier versión`)
-      else if (/^=?\d+\.\d+\.\d+$/.test(v.trim())) malos.push(`${n}: «${v}» fija una versión exacta`)
-      else if (/^(git|github:|https?:|file:|link:)|\//.test(v) && !/^npm:/.test(v) && !/^workspace:/.test(v)) malos.push(`${n}: «${v}» no viene del registro`)
+      if (/^(\*|latest|x|)$/.test(v.trim())) malos.push(t('perfiles-bibliotecas.bib_30.cualquiera', { n, v: v || t('perfiles-bibliotecas.bib_30.vacio') }))
+      else if (/^=?\d+\.\d+\.\d+$/.test(v.trim())) malos.push(t('perfiles-bibliotecas.bib_30.exacta', { n, v }))
+      else if (/^(git|github:|https?:|file:|link:)|\//.test(v) && !/^npm:/.test(v) && !/^workspace:/.test(v)) malos.push(t('perfiles-bibliotecas.bib_30.fuera', { n, v }))
     }
-    if (!Object.keys({ ...d.b.pkg.dependencies, ...d.b.pkg.peerDependencies }).length) return r('BIB-30', 'cumple', 'No depende de otros paquetes.')
+    if (!Object.keys({ ...d.b.pkg.dependencies, ...d.b.pkg.peerDependencies }).length) return r('BIB-30', 'cumple', t('perfiles-bibliotecas.bib_30.sin_deps'))
   } else {
     const bloque = /^dependencies\s*=\s*\[([\s\S]*?)\]/m.exec(d.b.pyTexto)?.[1] ?? ''
     const deps = [...bloque.matchAll(/["']([^"']+)["']/g)].map((m) => m[1]!.split(';')[0]!.trim())
-    if (!deps.length) return r('BIB-30', /^dependencies\s*=/m.test(d.b.pyTexto) || d.b.pyTexto ? 'cumple' : 'sin-medir', d.b.pyTexto ? 'No depende de otros paquetes (o no los declara en [project]).' : 'No tiene pyproject.toml.')
+    if (!deps.length) return r('BIB-30', /^dependencies\s*=/m.test(d.b.pyTexto) || d.b.pyTexto ? 'cumple' : 'sin-medir', d.b.pyTexto ? t('perfiles-bibliotecas.bib_30.sin_deps_py') : t('perfiles-bibliotecas.bib_30.sin_pyproject'))
     for (const dep of deps) {
-      if (/==\s*[\d.]+\s*$/.test(dep) && !/,/.test(dep)) malos.push(`${dep}: versión exacta`)
-      else if (/^[\w.-]+(\[[^\]]*\])?$/.test(dep)) malos.push(`${dep}: sin ningún límite de versión`)
-      else if (/@\s*(git\+|https?:|file:)/.test(dep)) malos.push(`${dep}: no viene de PyPI`)
+      if (/==\s*[\d.]+\s*$/.test(dep) && !/,/.test(dep)) malos.push(t('perfiles-bibliotecas.bib_30.dep_exacta', { dep }))
+      else if (/^[\w.-]+(\[[^\]]*\])?$/.test(dep)) malos.push(t('perfiles-bibliotecas.bib_30.dep_sin_limite', { dep }))
+      else if (/@\s*(git\+|https?:|file:)/.test(dep)) malos.push(t('perfiles-bibliotecas.bib_30.dep_fuera', { dep }))
     }
   }
-  return malos.length ? r('BIB-30', 'falta', 'Hay dependencias fijas, abiertas a cualquier versión o de fuera del registro. Usa rangos compatibles (^1.2 o >=1.2,<2).', malos) : r('BIB-30', 'cumple', 'Las dependencias usan rangos compatibles.')
+  return malos.length ? r('BIB-30', 'falta', t('perfiles-bibliotecas.bib_30.falta'), malos) : r('BIB-30', 'cumple', t('perfiles-bibliotecas.bib_30.cumple'))
 }
 function bib32(d: Datos): ReglaPerfil {
   const antes = d.reg?.anterior?.tamano
   const ahora = d.cons?.tamano
-  if (!antes || !ahora) return r('BIB-32', 'sin-medir', !antes ? d.reg?.motivo ?? 'No hay versión anterior con qué comparar.' : d.cons?.motivo ?? 'No armé el paquete esta vez.')
+  if (!antes || !ahora) return r('BIB-32', 'sin-medir', !antes ? d.reg?.motivo ?? t('perfiles-bibliotecas.sin_anterior') : d.cons?.motivo ?? t('perfiles-bibliotecas.consumidor.no_arme'))
   const crece = ahora / antes - 1
   const kb = (n: number) => `${Math.round(n / 1024)} KB`
-  return crece > 0.2 ? r('BIB-32', 'falta', `El paquete creció ${Math.round(crece * 100)} % respecto de la ${d.reg!.anterior!.version} (${kb(antes)} → ${kb(ahora)}). Revisa si entró un archivo de más o una dependencia pesada.`) : r('BIB-32', 'cumple', `Tamaño ${kb(ahora)} (la ${d.reg!.anterior!.version} pesaba ${kb(antes)}).`)
+  return crece > 0.2 ? r('BIB-32', 'falta', t('perfiles-bibliotecas.bib_32.falta', { porcentaje: Math.round(crece * 100), version: d.reg!.anterior!.version, antes: kb(antes), ahora: kb(ahora) })) : r('BIB-32', 'cumple', t('perfiles-bibliotecas.bib_32.cumple', { ahora: kb(ahora), version: d.reg!.anterior!.version, antes: kb(antes) }))
 }
 function bib34(d: Datos): ReglaPerfil {
   const w = d.workflows
   const publica = /npm publish|pnpm publish|yarn npm publish|changesets\/action|pypa\/gh-action-pypi-publish|uv publish|twine upload|poetry publish|flit publish|hatch publish/.test(w)
   const proc = /id-token:\s*write/.test(w) && (/--provenance|NPM_CONFIG_PROVENANCE|provenance:\s*true|pypa\/gh-action-pypi-publish|trusted-publishing|uv publish/.test(w) || d.b.eco === 'pypi')
   const reg = d.reg?.ultimaAtestada
-  if (!publica) return r('BIB-34', 'falta', 'No se publica desde la revisión automática (CI). Publica con un workflow con «id-token: write» y procedencia (npm --provenance o Trusted Publishing de PyPI).')
-  if (!proc) return r('BIB-34', 'falta', 'Se publica desde CI pero sin procedencia firmada. Agrega «id-token: write» y --provenance (o Trusted Publishing).')
-  return reg === false ? r('BIB-34', 'falta', 'El workflow pide procedencia, pero la última versión publicada en npm no la tiene.') : r('BIB-34', 'cumple', `Se publica desde CI con procedencia${reg ? ' (y la última versión en npm la tiene)' : ''}.`)
+  if (!publica) return r('BIB-34', 'falta', t('perfiles-bibliotecas.bib_34.no_ci'))
+  if (!proc) return r('BIB-34', 'falta', t('perfiles-bibliotecas.bib_34.sin_procedencia'))
+  return reg === false ? r('BIB-34', 'falta', t('perfiles-bibliotecas.bib_34.sin_procedencia_publicada')) : r('BIB-34', 'cumple', reg ? t('perfiles-bibliotecas.bib_34.cumple_con_ultima') : t('perfiles-bibliotecas.bib_34.cumple'))
 }
 function bib36(d: Datos): ReglaPerfil {
   if (d.b.eco === 'npm') {
     const s = d.b.pkg.scripts ?? {}
     const malos = ['preinstall', 'install', 'postinstall'].filter((k) => s[k]).map((k) => `«${k}»: ${s[k]!.slice(0, 80)}`)
-    return malos.length ? r('BIB-36', 'falta', 'Corre código al instalarse. Si no es para compilar algo nativo, sácalo.', malos) : r('BIB-36', 'cumple', 'No corre nada al instalarse.')
+    return malos.length ? r('BIB-36', 'falta', t('perfiles-bibliotecas.bib_36.falta'), malos) : r('BIB-36', 'cumple', t('perfiles-bibliotecas.bib_36.cumple'))
   }
   const setup = d.leer('setup.py')
-  if (!setup) return r('BIB-36', 'cumple', 'Usa pyproject.toml, sin código al instalarse.')
+  if (!setup) return r('BIB-36', 'cumple', t('perfiles-bibliotecas.bib_36.py_sin_setup'))
   const peligro = /\b(urllib|requests|http\.client|socket|subprocess|os\.system|os\.popen|exec\s*\(|eval\s*\()/.exec(setup)
-  if (peligro) return r('BIB-36', 'falta', `setup.py hace cosas al instalarse (${peligro[1]}). Pásalo a pyproject.toml declarativo.`)
-  return /\[build-system\]/.test(d.b.pyTexto) ? r('BIB-36', 'cumple', 'Tiene setup.py, pero no hace nada raro al instalarse.') : r('BIB-36', 'falta', 'Solo tiene setup.py (código que corre al instalar). Pásalo a pyproject.toml declarativo.')
+  if (peligro) return r('BIB-36', 'falta', t('perfiles-bibliotecas.bib_36.setup_peligro', { funcion: String(peligro[1]) }))
+  return /\[build-system\]/.test(d.b.pyTexto) ? r('BIB-36', 'cumple', t('perfiles-bibliotecas.bib_36.setup_ok')) : r('BIB-36', 'falta', t('perfiles-bibliotecas.bib_36.solo_setup'))
 }
 function bib37(d: Datos): ReglaPerfil {
   const f = d.b.lista.find((x) => /^(\.github\/|docs\/)?SECURITY(\.\w+)?$/i.test(x))
-  if (!f) return r('BIB-37', 'falta', 'No hay SECURITY.md con las versiones que se mantienen y cómo avisar fallas en privado.')
-  const t = d.leer(f) ?? ''
-  const faltan = [!/supported versions|versiones (soportadas|mantenidas|con soporte)|\|\s*version|\|\s*versi[oó]n/i.test(t) && 'qué versiones reciben arreglos', !/@|security\/advisories|report a vulnerability|private vulnerability|huntr|tidelift|reportar/i.test(t) && 'cómo avisar en privado'].filter(Boolean)
-  return faltan.length ? r('BIB-37', 'falta', `A ${f} le falta: ${faltan.join(' y ')}.`) : r('BIB-37', 'cumple', `${f} dice qué versiones se mantienen y cómo avisar.`)
+  if (!f) return r('BIB-37', 'falta', t('perfiles-bibliotecas.bib_37.sin_security'))
+  const texto = d.leer(f) ?? ''
+  const faltan = [!/supported versions|versiones (soportadas|mantenidas|con soporte)|\|\s*version|\|\s*versi[oó]n/i.test(texto) && t('perfiles-bibliotecas.bib_37.versiones_arreglos'), !/@|security\/advisories|report a vulnerability|private vulnerability|huntr|tidelift|reportar/i.test(texto) && t('perfiles-bibliotecas.bib_37.aviso_privado')].filter(Boolean)
+  return faltan.length ? r('BIB-37', 'falta', t('perfiles-bibliotecas.bib_37.falta', { archivo: f, cosas: faltan.join(t('perfiles-bibliotecas.conector_y')) })) : r('BIB-37', 'cumple', t('perfiles-bibliotecas.bib_37.cumple', { archivo: f }))
 }
 
 // ---------------------------------------------------------------- todo junto
@@ -761,10 +762,10 @@ export interface OpcBibliotecas {
 export async function reglasBibliotecas(copia: string, o: OpcBibliotecas = {}): Promise<ReglaPerfil[]> {
   const lista = listar(copia)
   const b = biblioteca(copia, lista)
-  if (!b) return [r('BIB-27', 'falta', 'No encontré los datos del paquete (package.json con «name», o pyproject.toml con [project]).')]
+  if (!b) return [r('BIB-27', 'falta', t('perfiles-bibliotecas.inicio.sin_datos'))]
   const leerA: Leer = (rel) => leer(copia, rel)
   const traer = o.sinInternet ? null : (o.traer ?? traerDeInternet)
-  const reg = traer ? await registro(b, traer, o.cache ?? join(raizPerfiles(), 'registro')).catch(() => ({ versiones: [], anterior: null, ultimaAtestada: null, motivo: 'No pude leer lo que respondió el registro.' }) as Registro) : null
+  const reg = traer ? await registro(b, traer, o.cache ?? join(raizPerfiles(), 'registro')).catch(() => ({ versiones: [], anterior: null, ultimaAtestada: null, motivo: t('perfiles-bibliotecas.inicio.no_registro') }) as Registro) : null
   const leerDe = (m: Map<string, Buffer>): Leer => (rel) => m.get(rel)?.toString('utf8') ?? null
   const apiDe = (l: Leer, lst: string[]) => {
     if (b.eco === 'npm') {
@@ -786,7 +787,7 @@ export async function reglasBibliotecas(copia: string, o: OpcBibliotecas = {}): 
     try {
       cons = b.eco === 'npm' ? await consumidorNpm(copia, b, correr) : await consumidorPy(copia, b, correr)
     } catch (e) {
-      cons = { archivos: null, tamano: null, carga: null, contamina: null, globales: null, motivo: e instanceof Error ? e.message : 'No pude armar el paquete.' }
+      cons = { archivos: null, tamano: null, carga: null, contamina: null, globales: null, motivo: e instanceof Error ? e.message : t('perfiles-bibliotecas.consumidor.no_armo_general') }
     } finally {
       rmSync(join(copia, CONS), { recursive: true, force: true })
     }

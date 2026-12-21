@@ -3,6 +3,7 @@
  * aquí es puro: recibe el texto que escribió la herramienta y la lista de archivos que se revisan.
  */
 import { isAbsolute, relative, sep } from 'node:path'
+import { t } from '../idioma'
 import { esPantalla } from './cuales'
 import type { Hallazgo } from './tipos'
 
@@ -35,7 +36,7 @@ export function leerCsv(texto: string): string[][] {
   return filas.filter((f) => f.length > 1 || f[0])
 }
 
-const nombreDe = (f: string) => (!f || f === '(anonymous)' || f === '<lambda>' ? 'Una función sin nombre' : `«${f}»`)
+const nombreDe = (f: string) => (!f || f === '(anonymous)' || f === '<lambda>' ? t('partir-limpio.medir.funcion_sin_nombre') : `«${f}»`)
 
 export interface LimitesLizard { largo: number; largoPantallas: number; caminos: number; datos: number }
 /** Lizard --csv: NLOC, CCN, token, PARAM, length, location, file, function, long_name, start, end. */
@@ -49,9 +50,9 @@ export function leerLizard(csv: string, dir: string, revisar: Set<string>, lim: 
     const linea = Number(f[9]) || 1
     const quien = nombreDe(f[7]!)
     const tope = esPantalla(archivo) ? lim.largoPantallas : lim.largo
-    if (nloc > tope) out.push({ regla: 'funciones-cortas', archivo, linea, explicacion: `${quien} tiene ${nloc} renglones de código. Pasa de ${tope}: cuesta leerla de una vez.` })
-    if (ccn > lim.caminos) out.push({ regla: 'pocos-caminos', archivo, linea, explicacion: `${quien} tiene ${ccn} caminos posibles (cada «si», caso o repetición suma uno). Conviene no pasar de ${lim.caminos}.` })
-    if (param > lim.datos) out.push({ regla: 'pocos-datos-de-entrada', archivo, linea, explicacion: `${quien} pide ${param} datos de entrada. Con más de ${lim.datos} es fácil pasarlos cambiados.` })
+    if (nloc > tope) out.push({ regla: 'funciones-cortas', archivo, linea, explicacion: t('partir-limpio.medir.funciones_largas', { quien, n: nloc, tope }) })
+    if (ccn > lim.caminos) out.push({ regla: 'pocos-caminos', archivo, linea, explicacion: t('partir-limpio.medir.caminos', { quien, n: ccn, tope: lim.caminos }) })
+    if (param > lim.datos) out.push({ regla: 'pocos-datos-de-entrada', archivo, linea, explicacion: t('partir-limpio.medir.datos_entrada', { quien, n: param, tope: lim.datos }) })
   }
   return out
 }
@@ -69,8 +70,9 @@ export function leerCopias(json: string, dir: string, revisar: Set<string>): Hal
     const archivo = rutaDe(dir, aqui.name)!
     const desde = aqui.startLoc?.line ?? aqui.start
     const hasta = aqui.endLoc?.line ?? aqui.end
-    const donde = otro === archivo ? `los del renglón ${alla.startLoc?.line ?? alla.start} de este mismo archivo` : `los de ${otro ?? 'otro archivo'} (renglón ${alla.startLoc?.line ?? alla.start})`
-    out.push({ regla: 'sin-copiar-pegar', archivo, linea: desde, explicacion: `Estos ${c.lines} renglones (del ${desde} al ${hasta}) son iguales a ${donde}.` })
+    const linea = alla.startLoc?.line ?? alla.start
+    const donde = otro === archivo ? t('partir-limpio.medir.copias.mismo_archivo', { linea }) : t('partir-limpio.medir.copias.otro_archivo', { otro: otro ?? t('partir-limpio.medir.copias.otro'), linea })
+    out.push({ regla: 'sin-copiar-pegar', archivo, linea: desde, explicacion: t('partir-limpio.medir.copias', { n: c.lines, desde, hasta, donde }) })
   }
   return out
 }
@@ -83,12 +85,12 @@ export function leerSinUsar(json: string, dir: string, revisar: Set<string>, con
   for (const m of d.findings ?? []) {
     const archivo = rutaDe(dir, m.path)
     if (!archivo || !revisar.has(archivo) || (m.confidence ?? 0) < confianza) continue
-    const n = m.name ? `«${m.name}»` : 'Esto'
+    const n = m.name ? `«${m.name}»` : t('partir-limpio.medir.sin_usar.esto')
     const explicacion =
-      m.category === 'unused-file' ? 'Ningún otro archivo usa este archivo.'
-      : m.category === 'unused-export' ? `${n} se ofrece a otros archivos, pero ninguno lo usa.`
-      : m.category === 'unused-symbol' ? `${n} se crea pero no se usa.`
-      : m.category === 'unused-import' ? `Se trae ${n}, pero no se usa.`
+      m.category === 'unused-file' ? t('partir-limpio.medir.sin_usar.archivo')
+      : m.category === 'unused-export' ? t('partir-limpio.medir.sin_usar.exporta', { nombre: n })
+      : m.category === 'unused-symbol' ? t('partir-limpio.medir.sin_usar.simbolo', { nombre: n })
+      : m.category === 'unused-import' ? t('partir-limpio.medir.sin_usar.importa', { nombre: n })
       : null
     if (explicacion) out.push({ regla: 'sin-codigo-sin-usar', archivo, linea: m.start?.line || 1, explicacion })
   }
@@ -97,13 +99,13 @@ export function leerSinUsar(json: string, dir: string, revisar: Set<string>, con
 
 const comillado = (msg: string) => /['`"«]([^'`"»]+)['`"»]/.exec(msg)?.[1]
 const ESLINT: Record<string, { regla: string; dice: (msg: string) => string }> = {
-  '@typescript-eslint/no-unused-vars': { regla: 'sin-codigo-sin-usar', dice: (m) => `«${comillado(m) ?? '?'}» se crea pero no se usa.` },
-  'no-unused-vars': { regla: 'sin-codigo-sin-usar', dice: (m) => `«${comillado(m) ?? '?'}» se crea pero no se usa.` },
-  'no-unreachable': { regla: 'sin-codigo-sin-usar', dice: () => 'Este código nunca llega a correr: está después de un return, un throw o un break.' },
-  'max-depth': { regla: 'poca-sangria', dice: (m) => `Aquí hay ${/\((\d+)\)/.exec(m)?.[1] ?? 'demasiados'} niveles de «si» o repeticiones, uno dentro de otro.` },
-  eqeqeq: { regla: 'comparar-exacto', dice: () => 'Aquí se compara con == o !=. Con === o !== la comparación es exacta.' },
-  'no-empty': { regla: 'no-esconder-errores', dice: () => 'Aquí hay un bloque vacío. Si atrapa un error, el error se pierde sin que nadie se entere.' },
-  '@typescript-eslint/no-explicit-any': { regla: 'tipos-concretos', dice: () => 'Aquí un dato se marca como «any» (cualquier cosa), y se deja de revisar.' },
+  '@typescript-eslint/no-unused-vars': { regla: 'sin-codigo-sin-usar', dice: (m) => t('partir-limpio.medir.sin_usar.simbolo', { nombre: `«${comillado(m) ?? '?'}»` }) },
+  'no-unused-vars': { regla: 'sin-codigo-sin-usar', dice: (m) => t('partir-limpio.medir.sin_usar.simbolo', { nombre: `«${comillado(m) ?? '?'}»` }) },
+  'no-unreachable': { regla: 'sin-codigo-sin-usar', dice: () => t('partir-limpio.medir.eslint.no_reachable') },
+  'max-depth': { regla: 'poca-sangria', dice: (m) => t('partir-limpio.medir.eslint.poca_sangria', { niveles: /\((\d+)\)/.exec(m)?.[1] ?? 'demasiados' }) },
+  eqeqeq: { regla: 'comparar-exacto', dice: () => t('partir-limpio.medir.eslint.comparar_exacto') },
+  'no-empty': { regla: 'no-esconder-errores', dice: () => t('partir-limpio.medir.eslint.no_esconder') },
+  '@typescript-eslint/no-explicit-any': { regla: 'tipos-concretos', dice: () => t('partir-limpio.medir.eslint.tipos_concretos') },
 }
 export const REGLAS_ESLINT = Object.keys(ESLINT)
 /** eslint -f json */
@@ -122,15 +124,15 @@ export function leerEslint(json: string, dir: string, revisar: Set<string>): Hal
 }
 
 const RUFF: Record<string, { regla: string; dice: (msg: string) => string }> = {
-  F401: { regla: 'sin-codigo-sin-usar', dice: (m) => `Se trae «${comillado(m) ?? '?'}», pero no se usa.` },
-  F811: { regla: 'sin-codigo-sin-usar', dice: (m) => `«${comillado(m) ?? '?'}» se define otra vez y la primera nunca se usa.` },
-  F841: { regla: 'sin-codigo-sin-usar', dice: (m) => `«${comillado(m) ?? '?'}» se crea pero no se usa.` },
-  E711: { regla: 'comparar-exacto', dice: () => 'Aquí se compara con None usando == o !=. Con «is» o «is not» es exacto.' },
-  E712: { regla: 'comparar-exacto', dice: () => 'Aquí se compara con True o False usando ==. Basta con la condición, o «is».' },
-  E722: { regla: 'no-esconder-errores', dice: () => 'Este «except:» atrapa cualquier error, hasta los que no esperabas. Di cuál esperas.' },
-  S110: { regla: 'no-esconder-errores', dice: () => 'Este «except» no hace nada («pass»): el error se pierde sin que nadie se entere.' },
-  B006: { regla: 'sin-valores-compartidos', dice: () => 'Este valor por defecto es una lista o diccionario: se comparte entre todas las llamadas.' },
-  PLR1702: { regla: 'poca-sangria', dice: (m) => `Aquí hay ${/\((\d+)/.exec(m)?.[1] ?? 'demasiados'} niveles de «si» o repeticiones, uno dentro de otro.` },
+  F401: { regla: 'sin-codigo-sin-usar', dice: (m) => t('partir-limpio.medir.sin_usar.importa', { nombre: `«${comillado(m) ?? '?'}»` }) },
+  F811: { regla: 'sin-codigo-sin-usar', dice: (m) => t('partir-limpio.medir.ruff.no_redefinida', { nombre: `«${comillado(m) ?? '?'}»` }) },
+  F841: { regla: 'sin-codigo-sin-usar', dice: (m) => t('partir-limpio.medir.sin_usar.simbolo', { nombre: `«${comillado(m) ?? '?'}»` }) },
+  E711: { regla: 'comparar-exacto', dice: () => t('partir-limpio.medir.ruff.comparar_none') },
+  E712: { regla: 'comparar-exacto', dice: () => t('partir-limpio.medir.ruff.comparar_true') },
+  E722: { regla: 'no-esconder-errores', dice: () => t('partir-limpio.medir.ruff.except_amplio') },
+  S110: { regla: 'no-esconder-errores', dice: () => t('partir-limpio.medir.ruff.except_vacio') },
+  B006: { regla: 'sin-valores-compartidos', dice: () => t('partir-limpio.medir.ruff.valor_compartido') },
+  PLR1702: { regla: 'poca-sangria', dice: (m) => t('partir-limpio.medir.eslint.poca_sangria', { niveles: /\((\d+)/.exec(m)?.[1] ?? 'demasiados' }) },
 }
 export const REGLAS_RUFF = Object.keys(RUFF)
 /** ruff check --output-format json */
@@ -149,7 +151,7 @@ export function leerRuff(json: string, dir: string, revisar: Set<string>): Halla
 export function archivosGrandes(textos: { archivo: string; texto: string }[], limite: number): Hallazgo[] {
   return textos.flatMap(({ archivo, texto }) => {
     const n = texto.split('\n').filter((l) => l.trim()).length
-    return n > limite ? [{ regla: 'archivos-medianos', archivo, linea: 1, explicacion: `Este archivo tiene ${n} renglones con código. Pasa de ${limite}: seguramente mezcla varios temas.` }] : []
+    return n > limite ? [{ regla: 'archivos-medianos', archivo, linea: 1, explicacion: t('partir-limpio.medir.archivo_grande', { n, limite }) }] : []
   })
 }
 

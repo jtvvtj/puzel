@@ -13,6 +13,7 @@ platforms:
 categories:
   - programacion
   - devtools
+  - terminal
 stack:
   - react
   - tauri

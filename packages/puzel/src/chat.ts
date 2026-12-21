@@ -16,6 +16,7 @@ import { abiertaDe, carpetaDe } from './abiertas'
 import { safeTarget } from './add'
 import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
 import { cobroDe, QUE_ES_EL_COBRO } from './gasto'
+import { t as tr } from './idioma'
 import type { AgentName } from './open'
 import type { Taller } from './taller'
 import { Aviso, entornoAgente, limiteAgotado } from './taller'
@@ -78,7 +79,7 @@ const corto = (s: unknown, n: number) => {
 /** Lo que no cabe entero en la pregunta no se puede permitir: se rechaza aunque digan que sí. */
 const MOSTRABLE = 60_000
 const largos = new Set<string>()
-const muestra = (id: string, t: string) => (t.length > MOSTRABLE ? (largos.add(id), `${t.slice(0, 2000)}\n…\n(Es demasiado largo para mostrártelo entero, así que no lo voy a permitir.)`) : t)
+const muestra = (id: string, t: string) => (t.length > MOSTRABLE ? (largos.add(id), `${t.slice(0, 2000)}\n…\n${tr('chat.muestra.demasiado_largo')}`) : t)
 const recorte = (s: unknown, n: number) => {
   const t = String(s ?? '').trim()
   return t.length > n ? `${t.slice(0, n - 1)}…` : t
@@ -320,7 +321,7 @@ export class LectorOpencode {
       const f = que === 'edit' ? `¿Puedo cambiar ${relDe(this.dir, m.filepath) || donde}?` : que === 'bash' ? `¿Puedo correr ${corto(m.command ?? donde, 80)}?` : que === 'webfetch' ? '¿Puedo leer una página de internet?' : `¿Puedo usar ${que}?`
       r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, detalle: muestra(String(p.id), String(m.diff ?? m.command ?? donde)) } })
     }
-    if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? 'La IA tuvo un problema.', 300) })
+    if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? tr('chat.error.ia_problema'), 300) })
     if ((e.type === 'session.idle' || (e.type === 'session.status' && p.status?.type === 'idle')) && this.ocupado && !this.terminado) {
       this.terminado = true
       r.push({ fin: true })
@@ -496,8 +497,8 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   let listo: () => void = () => {}
   let fallo: (x: Error) => void = () => {}
   const ya = new Promise<void>((ok, no) => ((listo = ok), (fallo = no)))
-  const reloj = setTimeout(() => fallo(new Error('OpenCode no alcanzó a abrir. Intenta de nuevo.')), 90_000)
-  vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(c.trim().split('\n').pop() || 'OpenCode se cerró.')), o.alCerrar(c)) }, (l) => {
+  const reloj = setTimeout(() => fallo(new Error(tr('chat.opencode.no_abrio'))), 90_000)
+  vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(c.trim().split('\n').pop() || tr('chat.opencode.se_cerro'))), o.alCerrar(c)) }, (l) => {
     let x: any
     try {
       x = JSON.parse(l)
@@ -510,13 +511,13 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   const pedir = (m: string, p: string, b?: object) =>
     new Promise<any>((ok, no) => {
       const r = ++n
-      espera.set(r, (x) => (x.s >= 200 && x.s < 300 ? ok(x.b) : no(new Error(typeof x.b === 'string' ? x.b : (x.b?.data?.message ?? x.b?.message ?? `OpenCode respondió ${x.s}`)))))
+      espera.set(r, (x) => (x.s >= 200 && x.s < 300 ? ok(x.b) : no(new Error(typeof x.b === 'string' ? x.b : (x.b?.data?.message ?? x.b?.message ?? tr('chat.opencode.respondio', { status: x.s }))))))
       h.stdin!.write(`${JSON.stringify({ r, m, p, b })}\n`)
     })
   await ya
   const sesion = o.sesion ? await pedir('GET', `/session/${encodeURIComponent(o.sesion)}`).then((s) => String(s?.id ?? ''), () => '') : ''
   lector.sesion = sesion || String((await pedir('POST', '/session', {}))?.id ?? '')
-  if (!lector.sesion) throw new Error('OpenCode no abrió la conversación.')
+  if (!lector.sesion) throw new Error(tr('chat.opencode.sin_conversacion'))
   o.alSalir({ sesion: lector.sesion })
   const [providerID, ...resto] = o.modelo.split('/')
   return {
@@ -567,7 +568,7 @@ export class Chats {
   private carpeta(app: string) {
     this.t.ver(app) // existe y es una app
     const d = carpetaDe(this.t.raiz, app)
-    if (!existsSync(d) || lstatSync(d).isSymbolicLink()) throw new Aviso('Esa app no existe.')
+    if (!existsSync(d) || lstatSync(d).isSymbolicLink()) throw new Aviso(tr('chat.app.no_existe'))
     return realpathSync(d)
   }
   private dirChats(app: string) {
@@ -576,7 +577,7 @@ export class Chats {
     return d
   }
   private archivo(app: string, conv: string) {
-    if (!/^c[a-f0-9]{12}$/.test(conv)) throw new Aviso('Esa conversación no existe.')
+    if (!/^c[a-f0-9]{12}$/.test(conv)) throw new Aviso(tr('chat.conversacion.no_existe'))
     return join(this.dirChats(app), `${conv}.json`)
   }
   private leer(app: string, conv: string): Conversacion {
@@ -584,7 +585,7 @@ export class Chats {
     const m = this.memoria.get(k)
     if (m) return m
     const f = this.archivo(app, conv)
-    if (!existsSync(f)) throw new Aviso('Esa conversación no existe.')
+    if (!existsSync(f)) throw new Aviso(tr('chat.conversacion.no_existe'))
     const c = JSON.parse(readFileSync(f, 'utf8')) as Conversacion
     this.memoria.set(k, c)
     return c
@@ -635,7 +636,7 @@ export class Chats {
   }
   borrar(app: string, conv: string) {
     this.carpeta(app)
-    if (this.ocupado(app) === conv) throw new Aviso('Primero detén lo que está haciendo la IA.')
+    if (this.ocupado(app) === conv) throw new Aviso(tr('chat.borrar.primero_deten'))
     this.leer(app, conv)
     const v = this.vivos.get(app)
     if (v?.conv === conv) this.cerrarVivo(app)
@@ -650,7 +651,7 @@ export class Chats {
   private elegido(x: Record<string, unknown>): { agente: AgentName; modelo: string } {
     const ps = this.programas()
     const q = ps.find((p) => p.agente === x.agente && p.modelo === x.modelo) ?? (x.agente === undefined && x.modelo === undefined ? ps[0] : undefined)
-    if (!q) throw new Aviso(ps.length ? 'Elige qué IA usar.' : 'Falta instalar un asistente (por ejemplo OpenCode, que tiene opciones gratis).')
+    if (!q) throw new Aviso(ps.length ? tr('chat.elegido.sin_ia') : tr('chat.elegido.falta_instalar'))
     return { agente: q.agente as AgentName, modelo: q.modelo }
   }
 
@@ -678,11 +679,11 @@ export class Chats {
     const c = this.leer(app, conv)
     const texto = String(x.texto ?? '').trim().slice(0, 20_000)
     const adjuntos = this.adjuntos(dir, x.adjuntos)
-    if (!texto && !adjuntos.length) throw new Aviso('Escribe algo para la IA.')
+    if (!texto && !adjuntos.length) throw new Aviso(tr('chat.enviar.vacio'))
     const fase = this.t.ver(app).fase
-    if (fase === 'trabajando' || fase === 'probando') throw new Aviso('Puzel está trabajando en esta app. Cuando termine, puedes escribir aquí.')
+    if (fase === 'trabajando' || fase === 'probando') throw new Aviso(tr('chat.enviar.trabajando'))
     const otra = this.ocupado(app)
-    if (otra) throw new Aviso(otra === conv ? 'La IA todavía está respondiendo. Espera o apriétale «Detener».' : 'La IA está respondiendo en otra conversación de esta app.')
+    if (otra) throw new Aviso(otra === conv ? tr('chat.enviar.respondiendo_mismo') : tr('chat.enviar.respondiendo_otra'))
     // cambiar de IA en medio de una conversación: el programa nuevo no sabe lo anterior, así que se parte de nuevo
     if (x.agente !== undefined || x.modelo !== undefined) {
       const q = this.elegido(x)
@@ -690,7 +691,7 @@ export class Chats {
       Object.assign(c, q)
     }
     if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
-    if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app)) throw new Aviso('Llegaste al tope de gasto que elegiste. Súbelo en Ajustes o elige una IA gratis.')
+    if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app)) throw new Aviso(tr('chat.enviar.tope_gasto'))
     await this.g.antesDeMensaje?.(app)
     c.turno++
     if (c.titulo === 'Conversación nueva') c.titulo = corto(texto || 'Imagen', 60)
@@ -702,7 +703,7 @@ export class Chats {
     clearTimeout(v.reposo)
     v.latido = setInterval(() => {
       t.silencio += 5000
-      if (t.silencio >= (this.g.silencio ?? 10 * 60_000)) this.cortar(app, 'La IA dejó de responder y la detuve. Puedes escribirle de nuevo.')
+      if (t.silencio >= (this.g.silencio ?? 10 * 60_000)) this.cortar(app, tr('chat.error.silencio'))
     }, Math.min(5000, this.g.silencio ?? 5000))
     try {
       const prog = await this.programa(app, v, dir)
@@ -718,14 +719,14 @@ export class Chats {
   }
   private adjuntos(dir: string, x: unknown): Adjunto[] {
     if (!Array.isArray(x)) return []
-    if (x.length > 8) throw new Aviso('Son demasiados adjuntos.')
+    if (x.length > 8) throw new Aviso(tr('chat.adjuntos.demasiados'))
     return x.map((a: any): Adjunto => {
       if (a?.tipo === 'imagen') {
-        if (!/^image\/(png|jpeg|webp|gif)$/.test(String(a.mime)) || typeof a.datos !== 'string' || a.datos.length > 7_000_000 || !/^[A-Za-z0-9+/=]+$/.test(a.datos)) throw new Aviso('Esa imagen no sirve: usa PNG, JPG, WebP o GIF de menos de 5 MB.')
+        if (!/^image\/(png|jpeg|webp|gif)$/.test(String(a.mime)) || typeof a.datos !== 'string' || a.datos.length > 7_000_000 || !/^[A-Za-z0-9+/=]+$/.test(a.datos)) throw new Aviso(tr('chat.adjuntos.imagen_no_sirve'))
         return { tipo: 'imagen', nombre: corto(a.nombre, 80) || 'imagen', mime: a.mime, datos: a.datos }
       }
       const ruta = String(a?.ruta ?? '')
-      if (!ruta || ruta.length > 300) throw new Aviso('No entendí el archivo adjunto.')
+      if (!ruta || ruta.length > 300) throw new Aviso(tr('chat.adjuntos.no_entendi'))
       safeTarget(dir, ruta) // dentro de la app y sin enlaces
       if (a.tipo === 'renglones') return { tipo: 'renglones', ruta, desde: Math.max(1, Number(a.desde) || 1), hasta: Math.max(1, Number(a.hasta) || 1), texto: String(a.texto ?? '').slice(0, 20_000) }
       return { tipo: 'archivo', ruta }
@@ -764,7 +765,7 @@ export class Chats {
       const p = v.agente === 'claude' ? await abrirClaude(o) : await abrirOpencode(o)
       if (this.vivos.get(app) !== v) {
         p.cerrar()
-        throw new Error('La conversación se cerró.')
+        throw new Error(tr('chat.programa.conversacion_cerrada'))
       }
       v.prog = p
       return p
@@ -780,12 +781,12 @@ export class Chats {
     if (!t) return
     if (s.ev) this.emitir(app, c, s.ev)
     if (s.cambio) this.cambio(app, c, t, s.cambio)
-    if (s.error) this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(s.error) ? 'Se acabó el uso de esta IA por ahora. Espera unas horas o elige otra.' : s.error })
+    if (s.error) this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(s.error) ? tr('chat.error.uso_agotado') : s.error })
     if (s.costo) {
       t.costo += s.costo
       c.costo += s.costo
       this.g.anotarGasto?.(app, s.costo)
-      if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app) && !s.fin) return this.cortar(app, 'Llegaste al tope de gasto que elegiste, así que detuve a la IA. Lo que alcanzó a hacer quedó guardado.')
+      if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app) && !s.fin) return this.cortar(app, tr('chat.error.tope_gasto_detenido'))
     }
     if (s.fin) void this.terminar(app, v, false)
   }
@@ -817,7 +818,7 @@ export class Chats {
     if (!v.turno) return
     const c = this.leer(app, v.conv)
     const ultima = cola.trim().split('\n').filter(Boolean).pop() ?? ''
-    this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(cola) ? 'Se acabó el uso de esta IA por ahora. Espera unas horas o elige otra.' : `La IA se cerró sin terminar.${ultima ? ` Dijo: ${corto(ultima, 200)}` : ''}` })
+    this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(cola) ? tr('chat.error.uso_agotado') : `${tr('chat.error.ia_cerrada')}${ultima ? tr('chat.error.ia_cerrada_dijo', { detalle: corto(ultima, 200) }) : ''}` })
     void this.terminar(app, v, false)
   }
   private async terminar(app: string, v: Vivo, detenido: boolean) {
@@ -855,7 +856,7 @@ export class Chats {
     const c = this.leer(app, conv)
     const v = this.vivos.get(app)
     const p = c.eventos.findLast((e): e is Extract<Evento, { tipo: 'permiso' }> => e.tipo === 'permiso' && e.id === x.permiso)
-    if (!p || p.respuesta || !v?.turno || v.conv !== conv) throw new Aviso('Esa pregunta ya no está esperando respuesta.')
+    if (!p || p.respuesta || !v?.turno || v.conv !== conv) throw new Aviso(tr('chat.permiso.ya_no_espera'))
     const si = x.si === true
     v.prog?.permiso(p.id, si)
     this.emitir(app, c, { tipo: 'permiso', id: p.id, frase: p.frase, detalle: p.detalle, respuesta: si ? 'si' : 'no' }, p.turno)
@@ -865,16 +866,16 @@ export class Chats {
   deshacer(app: string, conv: string, x: Record<string, unknown>) {
     const dir = this.carpeta(app)
     const c = this.leer(app, conv)
-    if (this.ocupado(app) === conv) throw new Aviso('Espera a que la IA termine para deshacer.')
+    if (this.ocupado(app) === conv) throw new Aviso(tr('chat.deshacer.espera'))
     const id = String(x.cambio ?? '').replace(/[^\w-]/g, '')
     const ev = c.eventos.findLast((e): e is Extract<Evento, { tipo: 'cambio' }> => e.tipo === 'cambio' && e.id === id)
     const f = join(this.dirChats(app), `${conv}.deshacer`, `${id}.json`)
-    if (!ev || !id || !existsSync(f)) throw new Aviso('Este cambio no se puede deshacer desde aquí. Usa los puntos de regreso.')
-    if (ev.deshecho) throw new Aviso('Ese cambio ya está deshecho.')
+    if (!ev || !id || !existsSync(f)) throw new Aviso(tr('chat.deshacer.no_puede'))
+    if (ev.deshecho) throw new Aviso(tr('chat.deshacer.ya_deshecho'))
     const d = JSON.parse(readFileSync(f, 'utf8')) as { archivo: string; antes: string | null; despues: string }
     const destino = safeTarget(dir, d.archivo)
     const ahora = existsSync(destino) ? readFileSync(destino, 'utf8') : null
-    if (ahora !== d.despues) throw new Aviso(`${d.archivo} cambió después de esto. Para volver atrás usa los puntos de regreso.`)
+    if (ahora !== d.despues) throw new Aviso(tr('chat.deshacer.cambio_despues', { archivo: d.archivo }))
     if (d.antes === null) rmSync(destino, { force: true })
     else writeFileSync(destino, d.antes)
     this.emitir(app, c, { ...ev, deshecho: true, deshacible: false }, ev.turno)
@@ -928,11 +929,11 @@ async function leerCuerpo(req: IncomingMessage, tope: number): Promise<Record<st
   let n = 0
   for await (const c of req) {
     n += (c as Buffer).length
-    if (n > tope) throw new Aviso('Es demasiado grande.')
+    if (n > tope) throw new Aviso(tr('chat.cuerpo.demasiado_grande'))
     p.push(c as Buffer)
   }
   const j = p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}
-  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Aviso('No entendí el pedido.')
+  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Aviso(tr('chat.cuerpo.no_entendi'))
   return j
 }
 /**
@@ -960,7 +961,7 @@ export async function rutasChat(t: Taller, req: IncomingMessage, res: ServerResp
   try {
     if (GET && !conv) return (json(200, c.lista(app)), true)
     if (POST && conv === 'nueva' && !accion) return (json(201, c.nueva(app, await leerCuerpo(req, 10_000))), true)
-    if (!conv || conv === 'nueva') return (json(404, { error: 'No existe.' }), true)
+    if (!conv || conv === 'nueva') return (json(404, { error: tr('chat.rutas.no_existe') }), true)
     if (GET && !accion) return (json(200, c.ver(app, conv)), true)
     if (GET && accion === 'eventos') {
       c.ver(app, conv)
@@ -982,10 +983,10 @@ export async function rutasChat(t: Taller, req: IncomingMessage, res: ServerResp
       }
       if (accion && Object.hasOwn(hacer, accion)) return (json(200, await hacer[accion]!()), true)
     }
-    json(404, { error: 'No existe.' })
+    json(404, { error: tr('chat.rutas.no_existe') })
   } catch (e) {
     const aviso = e instanceof Aviso || e instanceof SyntaxError
-    if (!res.headersSent) json(aviso ? 400 : 500, { error: e instanceof Aviso ? e.message : aviso ? 'No entendí el pedido.' : 'Algo falló. Intenta de nuevo.', ...(aviso ? {} : { detalle: String(e).slice(0, 300) }) })
+    if (!res.headersSent) json(aviso ? 400 : 500, { error: e instanceof Aviso ? e.message : aviso ? tr('chat.cuerpo.no_entendi') : tr('chat.rutas.algo_fallo'), ...(aviso ? {} : { detalle: String(e).slice(0, 300) }) })
   }
   return true
 }

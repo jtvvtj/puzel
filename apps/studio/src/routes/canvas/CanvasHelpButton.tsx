@@ -5,6 +5,7 @@
 import { lazy, Suspense, useState } from 'react'
 import { HelpCircle } from '@/components/icons'
 import { Button } from '@/components/ui'
+import { useT } from '@/lib/idioma'
 
 const HelpCenter = lazy(() => import('./help/HelpCenter'))
 const Tour = lazy(() => import('./help/Tour'))
@@ -19,6 +20,7 @@ const wasSeen = () => {
 }
 
 export function CanvasHelpButton() {
+  const t = useT()
   const [mode, setMode] = useState<null | 'center' | 'tour'>(null)
   const [seen, setSeen] = useState(wasSeen)
   const open = () => {
@@ -33,8 +35,8 @@ export function CanvasHelpButton() {
   const close = () => setMode(null)
   return (
     <>
-      <Button size="sm" variant="ghost" onClick={open} title="Cómo usar el canvas" data-testid="canvas-help" className="relative">
-        <HelpCircle size={14} /> Ayuda
+      <Button size="sm" variant="ghost" onClick={open} title={t('pantalla-lienzo.ayuda.como_usar')} data-testid="canvas-help" className="relative">
+        <HelpCircle size={14} /> {t('pantalla-lienzo.comun.ayuda')}
         {!seen && (
           <span className="absolute top-1 right-1 flex size-2" aria-hidden>
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />

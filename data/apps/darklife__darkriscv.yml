@@ -1,0 +1,66 @@
+id: darklife__darkriscv
+name: darkriscv
+owner: darklife
+repo: darklife/darkriscv
+url: https://github.com/darklife/darkriscv
+homepage: null
+description: opensouce RISC-V cpu core implemented in Verilog from scratch in one night!
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+  - electronica
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 2652
+  forks: 334
+  openIssues: 4
+  pushedAt: 2026-12-10T02:14:42Z
+  createdAt: 2018-08-19T18:55:50Z
+  primaryLanguage: Verilog
+  languages:
+    - Verilog
+    - SystemVerilog
+    - VHDL
+    - Tcl
+    - TeX
+    - C++
+  latestRelease: null
+  defaultBranch: master
+  headSha: 09cd936333fddd2183ee006b6874e297033dc25d
+  isTemplate: false
+  topics:
+    - riscv
+    - verilog
+    - risc-v
+    - fpga
+    - core
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

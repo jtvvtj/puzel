@@ -7,11 +7,13 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, ty
 import * as L from '@/components/icons'
 import { CodeView } from '@/components/CodeView'
 import { ElegirModelo } from '@/components/ElegirModelo'
+import { Selector } from '@/components/Selector'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
+import { t as tr, useT } from '@/lib/idioma'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
 export interface ChatProps {
@@ -32,11 +34,11 @@ export interface ChatProps {
 }
 
 const PERMISOS: { id: Permisos; titulo: string }[] = [
-  { id: 'cambios', titulo: 'Pregunta antes de correr comandos' },
-  { id: 'preguntar', titulo: 'Pregunta antes de cada cambio' },
-  { id: 'todo', titulo: 'No preguntes nada' },
+  { id: 'cambios', get titulo() { return tr('pantalla-chat.chat.permisos.commandos') } },
+  { id: 'preguntar', get titulo() { return tr('pantalla-chat.chat.permisos.cambios') } },
+  { id: 'todo', get titulo() { return tr('pantalla-chat.chat.permisos.nada') } },
 ]
-const plata = (d: number) => (d <= 0 ? 'gratis' : d < 0.01 ? 'menos de 1 centavo de dólar' : d < 1 ? `${Math.round(d * 100)} centavos de dólar` : `${d.toFixed(2).replace('.', ',')} dólares`)
+const plata = (d: number) => (d <= 0 ? tr('pantalla-chat.chat.gratis') : d < 0.01 ? tr('pantalla-chat.chat.menos_centavo') : d < 1 ? tr('pantalla-chat.chat.centavos', { n: Math.round(d * 100) }) : tr('pantalla-chat.chat.dolares', { n: d.toFixed(2).replace('.', ',') }))
 const clave = (app: string) => `puzel-chat-${app}`
 const leerUltima = (app: string) => {
   try {
@@ -53,6 +55,7 @@ const guardarUltima = (app: string, id: string | null) => {
 }
 
 export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshacer, onAbrirEnTerminal, onCambios, onCerrar, className }: ChatProps) {
+  const t = useT()
   const { l, error: errorLista, cargar } = useListaChat(app)
   const [conv, setConv] = useState<string | null>(() => leerUltima(app))
   const { c, error: errorConv } = useConversacion(app, conv)
@@ -141,11 +144,11 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
     for (const f of Array.from(fs)) {
       if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) continue
       if (f.size > 5_000_000) {
-        setError('Esa imagen es muy grande: tiene que pesar menos de 5 MB.')
+        setError(t('pantalla-chat.chat.imagen_grande'))
         continue
       }
       const r = new FileReader()
-      r.onload = () => agregar({ tipo: 'imagen', nombre: f.name || 'imagen pegada', mime: f.type, datos: String(r.result).split(',')[1] ?? '' })
+      r.onload = () => agregar({ tipo: 'imagen', nombre: f.name || t('pantalla-chat.chat.imagen_pegada'), mime: f.type, datos: String(r.result).split(',')[1] ?? '' })
       r.readAsDataURL(f)
     }
   }
@@ -170,27 +173,27 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const otraTrabajando = !!l?.trabajando && l.trabajando !== conv
 
   return (
-    <section aria-label="Chat con la IA" className={cn('flex h-full min-h-0 flex-col bg-fondo text-sm', className)}>
+    <section aria-label={t('pantalla-chat.chat.aria')} className={cn('flex h-full min-h-0 flex-col bg-fondo text-sm', className)}>
       <header className="flex items-center gap-1 border-b px-2 py-1.5">
         <div className="relative min-w-0 flex-1">
           <button type="button" className="flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left hover:bg-accent" aria-expanded={verLista} onClick={() => setVerLista((v) => !v)}>
             <L.History className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-            <span className="truncate font-medium">{c?.titulo ?? 'Conversación nueva'}</span>
+            <span className="truncate font-medium">{c?.titulo ?? t('pantalla-chat.chat.conversacion_nueva')}</span>
             <L.ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           </button>
           {verLista && (
             <div className="absolute top-full left-0 z-20 mt-1 max-h-80 w-72 overflow-auto rounded-lg border bg-card p-1 shadow-lg" role="menu">
-              {!l?.conversaciones.length && <p className="px-3 py-2 text-muted-foreground">Todavía no hay conversaciones.</p>}
+              {!l?.conversaciones.length && <p className="px-3 py-2 text-muted-foreground">{t('pantalla-chat.chat.sin_conversaciones')}</p>}
               {l?.conversaciones.map((x) => (
                 <div key={x.id} className={cn('group flex items-center rounded-md', x.id === conv && 'bg-accent')}>
                   <button type="button" role="menuitem" className="min-w-0 flex-1 px-3 py-2 text-left" onClick={() => elegir(x.id)}>
                     <span className="block truncate">{x.titulo}</span>
-                    <span className="block text-xs text-muted-foreground">{new Date(x.cambiado).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' })}{l.trabajando === x.id ? ' · respondiendo' : ''}</span>
+                    <span className="block text-xs text-muted-foreground">{new Date(x.cambiado).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' })}{l.trabajando === x.id ? t('pantalla-chat.chat.respondiendo') : ''}</span>
                   </button>
                   <button
                     type="button"
                     className="mr-1 rounded p-1.5 text-muted-foreground opacity-0 group-hover:opacity-100 hover:bg-background focus-visible:opacity-100"
-                    aria-label={`Borrar «${x.titulo}»`}
+                    aria-label={t('pantalla-chat.chat.borrar', { titulo: x.titulo })}
                     onClick={() => void chat.borrar(app, x.id).then(() => (x.id === conv && elegir(null), cargar()), (e) => setError(textoDe(e)))}
                   >
                     <L.Trash2 className="size-3.5" />
@@ -200,16 +203,16 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             </div>
           )}
         </div>
-        <Button variant="ghost" size="icon-sm" title="Nueva conversación" aria-label="Nueva conversación" onClick={() => elegir(null)}>
+        <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.nueva_conversacion')} aria-label={t('pantalla-chat.chat.nueva_conversacion')} onClick={() => elegir(null)}>
           <L.Plus className="size-4" />
         </Button>
         {onAbrirEnTerminal && (
-          <Button variant="ghost" size="icon-sm" title="Abrir en la terminal" aria-label="Abrir en la terminal" disabled={!c?.sesion} onClick={() => c && onAbrirEnTerminal({ agente: c.agente, modelo: c.modelo, sesion: c.sesion, conversacion: c.id })}>
+          <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.abrir_terminal')} aria-label={t('pantalla-chat.chat.abrir_terminal')} disabled={!c?.sesion} onClick={() => c && onAbrirEnTerminal({ agente: c.agente, modelo: c.modelo, sesion: c.sesion, conversacion: c.id })}>
             <L.Terminal className="size-4" />
           </Button>
         )}
         {onCerrar && (
-          <Button variant="ghost" size="icon-sm" title="Esconder el chat (lo conversado no se pierde)" aria-label="Esconder el chat" onClick={onCerrar}>
+          <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.esconder_titulo')} aria-label={t('pantalla-chat.chat.esconder')} onClick={onCerrar}>
             <L.X className="size-4" />
           </Button>
         )}
@@ -226,8 +229,8 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         {!c?.eventos.length && (
           <div className="mt-10 px-4 text-center text-muted-foreground">
             <L.Sparkles className="mx-auto mb-3 size-6" aria-hidden />
-            <p className="font-medium text-foreground">Pídele a la IA lo que quieras cambiar</p>
-            <p className="mt-1">Por ejemplo: «Pon el precio en pesos chilenos» o «¿Qué hace este archivo?». Ve solo la carpeta de esta app.</p>
+            <p className="font-medium text-foreground">{t('pantalla-chat.chat.pide')}</p>
+            <p className="mt-1">{t('pantalla-chat.chat.ejemplo')}</p>
           </div>
         )}
         {c && <Mensajes eventos={c.eventos} trabajando={trabajando} onVer={onVerEnArchivos} onDeshacer={deshacer} onResponder={responder} />}
@@ -240,14 +243,14 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             {error || errorConv || errorLista}
           </p>
         )}
-        {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">La IA está respondiendo en otra conversación de esta app.</p>}
+        {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">{t('pantalla-chat.chat.otra_respondiendo')}</p>}
         {(adjuntos.length > 0 || archivoActual || renglones) && (
           <div className="mb-2 flex flex-wrap gap-1.5">
             {adjuntos.map((a, i) => (
               <span key={i} className="inline-flex max-w-full items-center gap-1 rounded-md border bg-card py-0.5 pr-1 pl-2 text-xs">
                 {a.tipo === 'imagen' ? <L.Image className="size-3.5 shrink-0" aria-hidden /> : <L.FileCode2 className="size-3.5 shrink-0" aria-hidden />}
-                <span className="truncate">{a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta} (renglones ${a.desde} a ${a.hasta})` : a.ruta}</span>
-                <button type="button" className="rounded p-0.5 hover:bg-accent" aria-label="Quitar adjunto" onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
+                <span className="truncate">{a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta} (${t('pantalla-chat.chat.renglones_adjunto', { desde: a.desde, hasta: a.hasta })})` : a.ruta}</span>
+                  <button type="button" className="rounded p-0.5 hover:bg-accent" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
                   <L.X className="size-3" />
                 </button>
               </span>
@@ -259,20 +262,20 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             )}
             {renglones && (
               <button type="button" className="inline-flex items-center gap-1 rounded-md border border-dashed px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground" onClick={() => agregar({ tipo: 'renglones', ...renglones })}>
-                <L.Plus className="size-3" aria-hidden /> Renglones marcados ({renglones.desde} a {renglones.hasta})
+                <L.Plus className="size-3" aria-hidden /> {t('pantalla-chat.chat.renglones', { desde: renglones.desde, hasta: renglones.hasta })}
               </button>
             )}
           </div>
         )}
         <div className="rounded-lg border bg-card focus-within:ring-2 focus-within:ring-ring">
           <label htmlFor={`chat-${app}`} className="sr-only">
-            Escríbele a la IA
+            {t('pantalla-chat.chat.escribele')}
           </label>
           <textarea
             id={`chat-${app}`}
             rows={3}
             className="block max-h-60 w-full resize-none bg-transparent px-3 py-2 outline-none placeholder:text-muted-foreground"
-            placeholder={trabajando ? 'Espera a que termine, o apriétale «Detener»' : 'Escríbele a la IA… (Enter envía, Mayús+Enter baja de renglón)'}
+            placeholder={trabajando ? t('pantalla-chat.chat.espera') : t('pantalla-chat.chat.placeholder')}
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             onPaste={alPegar}
@@ -281,32 +284,26 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             }}
           />
           <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1.5">
-            <label className="relative cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground" title="Adjuntar una imagen">
+            <label className="relative cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground" title={t('pantalla-chat.chat.adjuntar_imagen')}>
               <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only" onChange={(e) => (e.target.files && imagenes(e.target.files), (e.target.value = ''))} />
               <L.ImagePlus className="size-4" aria-hidden />
-              <span className="sr-only">Adjuntar una imagen</span>
+              <span className="sr-only">{t('pantalla-chat.chat.adjuntar_imagen')}</span>
             </label>
-            <ElegirModelo chico etiqueta="Qué IA responde" opciones={l?.programas ?? []} valor={programa?.modelo ?? ''} alElegir={(p) => setElegido(`${p.agente}|${p.modelo}`)} disabled={trabajando} />
-            <select aria-label="Cuándo pide permiso" className="h-7 max-w-44 min-w-0 rounded-md bg-transparent px-1 text-xs text-muted-foreground hover:bg-accent" value={permisos} onChange={(e) => setPermisos(e.target.value as Permisos)} disabled={trabajando}>
-              {PERMISOS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.titulo}
-                </option>
-              ))}
-            </select>
+            <ElegirModelo chico etiqueta={t('pantalla-chat.chat.que_ia')} opciones={l?.programas ?? []} valor={programa?.modelo ?? ''} alElegir={(p) => setElegido(`${p.agente}|${p.modelo}`)} disabled={trabajando} />
+            <Selector tamano="compacto" etiqueta={t('pantalla-chat.chat.cuando_permiso')} className="max-w-48" anchoMenu={220} valor={permisos} onCambio={(v) => setPermisos(v as Permisos)} opciones={PERMISOS.map((p) => ({ valor: p.id, texto: p.titulo }))} disabled={trabajando} />
             <span className="flex-1" />
             {trabajando ? (
               <Button size="sm" variant="secondary" onClick={() => conv && void chat.detener(app, conv).catch((e) => setError(textoDe(e)))}>
-                <L.Square className="size-3.5" aria-hidden /> Detener
+                <L.Square className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.detener')}
               </Button>
             ) : (
               <Button size="sm" variant="primary" disabled={enviando || otraTrabajando || !programa || (!texto.trim() && !adjuntos.length)} onClick={() => void enviar()}>
-                <L.Send className="size-3.5" aria-hidden /> Enviar
+                <L.Send className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.enviar')}
               </Button>
             )}
           </div>
         </div>
-        {programa && <p className="mt-1.5 px-1 text-xs text-muted-foreground">{programa.queEs}{c && c.costo > 0 ? ` En esta conversación: ${plata(c.costo)}.` : ''}</p>}
+        {programa && <p className="mt-1.5 px-1 text-xs text-muted-foreground">{programa.queEs}{c && c.costo > 0 ? ` ${t('pantalla-chat.chat.en_esta_conversacion', { costo: plata(c.costo) })}` : ''}</p>}
       </div>
     </section>
   )
@@ -314,6 +311,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
 
 /** Los mensajes, de a turnos: lo tuyo a la derecha y lo de la IA a la izquierda, con sus pasos plegados. */
 function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eventos: EventoChat[]; trabajando: boolean; onVer?: (a: string) => void; onDeshacer: (c: Ev<'cambio'>) => void; onResponder: (id: string, si: boolean) => void }) {
+  const t = useT()
   // los pasos seguidos van juntos, en una sola lista que se abre
   const grupos = useMemo(() => {
     const g: (EventoChat | Ev<'paso'>[])[] = []
@@ -353,7 +351,7 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eve
       })}
       {trabajando && eventos.at(-1)?.turno === ultimoTurno && eventos.at(-1)?.tipo !== 'permiso' && (
         <p className="flex items-center gap-2 text-muted-foreground" role="status">
-          <L.Loader2 className="size-4 animate-spin" aria-hidden /> Trabajando…
+          <L.Loader2 className="size-4 animate-spin" aria-hidden /> {t('pantalla-chat.chat.trabajando')}
         </p>
       )}
     </div>
@@ -361,6 +359,7 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eve
 }
 
 function Pasos({ pasos, enCurso }: { pasos: Ev<'paso'>[]; enCurso: boolean }) {
+  const t = useT()
   const [abierto, setAbierto] = useState(false)
   const ultimo = pasos.at(-1)!
   return (
@@ -368,7 +367,7 @@ function Pasos({ pasos, enCurso }: { pasos: Ev<'paso'>[]; enCurso: boolean }) {
       <button type="button" className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-muted-foreground hover:text-foreground" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
         <L.ChevronRight className={cn('size-3.5 shrink-0 transition-transform', abierto && 'rotate-90')} aria-hidden />
         {enCurso && ultimo.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden /> : null}
-        <span className="truncate">{abierto ? `${pasos.length} ${pasos.length === 1 ? 'paso' : 'pasos'}` : ultimo.frase}</span>
+        <span className="truncate">{abierto ? t('pantalla-chat.chat.pasos', { n: pasos.length }) : ultimo.frase}</span>
         {!abierto && pasos.length > 1 && <span className="ml-auto shrink-0 text-xs">+{pasos.length - 1}</span>}
       </button>
       {abierto && (
@@ -382,11 +381,12 @@ function Pasos({ pasos, enCurso }: { pasos: Ev<'paso'>[]; enCurso: boolean }) {
   )
 }
 function Paso({ p }: { p: Ev<'paso'> }) {
+  const t = useT()
   const [ver, setVer] = useState(false)
   return (
     <li>
       <button type="button" className="flex w-full items-center gap-2 text-left disabled:cursor-default" disabled={!p.detalle} onClick={() => setVer((v) => !v)}>
-        {p.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" aria-hidden /> : p.estado === 'fallo' ? <L.X className="size-3.5 shrink-0 text-red-400" aria-label="No resultó" /> : <L.Check className="size-3.5 shrink-0 text-green-400" aria-label="Listo" />}
+        {p.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" aria-hidden /> : p.estado === 'fallo' ? <L.X className="size-3.5 shrink-0 text-red-400" aria-label={t('pantalla-chat.chat.no_resulto')} /> : <L.Check className="size-3.5 shrink-0 text-green-400" aria-label={t('pantalla-chat.comun.listo')} />}
         <span className="min-w-0 truncate font-mono text-xs">{p.frase}</span>
       </button>
       {ver && p.detalle && <pre className="mt-1 ml-5 max-h-48 overflow-auto rounded bg-background p-2 text-xs whitespace-pre-wrap text-muted-foreground">{p.detalle}</pre>}
@@ -406,6 +406,7 @@ function Diff({ diff }: { diff: string }) {
   )
 }
 function TarjetaCambio({ c, onVer, onDeshacer }: { c: Ev<'cambio'>; onVer?: (a: string) => void; onDeshacer: (c: Ev<'cambio'>) => void }) {
+  const t = useT()
   const [abierto, setAbierto] = useState(true)
   return (
     <div className={cn('overflow-hidden rounded-lg border bg-card', c.deshecho && 'opacity-60')}>
@@ -413,23 +414,23 @@ function TarjetaCambio({ c, onVer, onDeshacer }: { c: Ev<'cambio'>; onVer?: (a: 
         <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
           <L.FileCode2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <span className="truncate font-mono text-xs">{c.archivo}</span>
-          {c.nuevo && <span className="shrink-0 rounded bg-green-500/15 px-1.5 text-xs text-green-300">nuevo</span>}
-          {c.deshecho && <span className="shrink-0 text-xs text-muted-foreground">deshecho</span>}
+          {c.nuevo && <span className="shrink-0 rounded bg-green-500/15 px-1.5 text-xs text-green-300">{t('pantalla-chat.chat.nuevo')}</span>}
+          {c.deshecho && <span className="shrink-0 text-xs text-muted-foreground">{t('pantalla-chat.chat.deshecho')}</span>}
           <span className="ml-auto shrink-0 font-mono text-xs">
             <span className="text-green-400">+{c.mas}</span> <span className="text-red-400">−{c.menos}</span>
           </span>
         </button>
       </div>
-      {abierto && (c.diff ? <Diff diff={c.diff} /> : <p className="border-t px-3 py-2 text-xs text-muted-foreground">Lo escribió entero de nuevo.</p>)}
+      {abierto && (c.diff ? <Diff diff={c.diff} /> : <p className="border-t px-3 py-2 text-xs text-muted-foreground">{t('pantalla-chat.chat.entero')}</p>)}
       <div className="flex gap-1 border-t px-2 py-1.5">
         {onVer && (
           <Button size="xs" variant="ghost" onClick={() => onVer(c.archivo)}>
-            <L.Eye className="size-3.5" aria-hidden /> Ver en Archivos
+            <L.Eye className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.ver_archivos')}
           </Button>
         )}
         {c.deshacible && !c.deshecho && (
           <Button size="xs" variant="ghost" onClick={() => onDeshacer(c)}>
-            <L.Undo2 className="size-3.5" aria-hidden /> Deshacer este cambio
+            <L.Undo2 className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.deshacer_cambio')}
           </Button>
         )}
       </div>
@@ -437,6 +438,7 @@ function TarjetaCambio({ c, onVer, onDeshacer }: { c: Ev<'cambio'>; onVer?: (a: 
   )
 }
 function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id: string, si: boolean) => void }) {
+  const t = useT()
   const esDiff = /^(@@|[-+] )/m.test(p.detalle)
   return (
     <div className={cn('overflow-hidden rounded-lg border', p.respuesta ? 'bg-card/50' : 'border-amber-400/50 bg-amber-400/5')}>
@@ -444,14 +446,14 @@ function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id
       {p.detalle && (esDiff ? <Diff diff={p.detalle} /> : <pre className="max-h-40 overflow-auto bg-background px-3 py-2 font-mono text-xs whitespace-pre-wrap">{p.detalle}</pre>)}
       <div className="flex items-center gap-2 border-t px-3 py-2">
         {p.respuesta ? (
-          <span className="text-muted-foreground">{p.respuesta === 'si' ? 'Le diste permiso.' : 'Le dijiste que no.'}</span>
+          <span className="text-muted-foreground">{p.respuesta === 'si' ? t('pantalla-chat.chat.dio_permiso') : t('pantalla-chat.chat.dijo_no')}</span>
         ) : (
           <>
             <Button size="sm" variant="primary" onClick={() => onResponder(p.id, true)}>
-              Permitir
+              {t('pantalla-chat.chat.permitir')}
             </Button>
             <Button size="sm" onClick={() => onResponder(p.id, false)}>
-              No
+              {t('pantalla-chat.comun.no')}
             </Button>
           </>
         )}
@@ -460,7 +462,8 @@ function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id
   )
 }
 function Resumen({ f }: { f: Ev<'fin'> }) {
-  const partes = [f.detenido ? 'Lo detuviste' : 'Listo', f.archivos.length ? `${f.archivos.length === 1 ? 'cambió 1 archivo' : `cambiaron ${f.archivos.length} archivos`}` : 'sin cambios en archivos', `${f.segundos < 60 ? `${f.segundos} s` : `${Math.round(f.segundos / 60)} min`}`, plata(f.costo)]
+  const t = useT()
+  const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), plata(f.costo)]
   return (
     <p className="flex items-center gap-2 border-t border-dashed pt-2 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
       <L.Check className="size-3.5" aria-hidden />

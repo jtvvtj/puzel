@@ -11,6 +11,7 @@ platforms:
 categories:
   - programacion
   - devtools
+  - terminal
 stack:
   - go
 license: Apache-2.0

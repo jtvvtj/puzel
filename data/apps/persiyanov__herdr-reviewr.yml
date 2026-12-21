@@ -11,6 +11,7 @@ platforms:
 categories:
   - programacion
   - devtools
+  - terminal
 stack:
   - rust
 license: MIT

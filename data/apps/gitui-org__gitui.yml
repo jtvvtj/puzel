@@ -10,6 +10,7 @@ platforms:
   - web
 categories:
   - devtools
+  - terminal
 stack:
   - rust
 license: MIT

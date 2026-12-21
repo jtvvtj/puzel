@@ -1,0 +1,62 @@
+id: dimforge__rapier
+name: rapier
+owner: dimforge
+repo: dimforge/rapier
+url: https://github.com/dimforge/rapier
+homepage: https://rapier.rs
+description: 2D and 3D physics engines focused on performance.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 6418
+  forks: 491
+  openIssues: 98
+  pushedAt: 2026-11-01T21:48:29Z
+  createdAt: 2020-08-25T20:05:14Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - C
+    - Python
+    - TypeScript
+    - Shell
+    - CMake
+  latestRelease: null
+  defaultBranch: master
+  headSha: 475caa3ff4646fd9a796b67d14116256f4962bc7
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 17.6
+  recency: 16
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

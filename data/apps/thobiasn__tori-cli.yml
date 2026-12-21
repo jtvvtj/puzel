@@ -12,6 +12,7 @@ platforms:
   - cli
 categories:
   - analytics
+  - terminal
 stack:
   - go
   - docker

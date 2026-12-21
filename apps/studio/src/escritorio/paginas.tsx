@@ -1,17 +1,19 @@
 /** Las páginas que solo tienen sentido en el programa, y las nuevas: la mesa de trabajo, bienvenida, tus apps, archivos, versiones y ajustes. */
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowUpRight, Download, FolderOpen, Sparkles, X, GraduationCap, Monitor, Package, Plus, RefreshCw, Smartphone, StickyNote } from '@/components/icons'
+import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { ArrowUpRight, Download, FolderOpen, Sparkles, X, Monitor, Package, Plus, RefreshCw, Smartphone, StickyNote } from '@/components/icons'
 import { AbrirCarpeta } from '@/components/AbrirCarpeta'
 import { Historial } from './Historial'
 import { BorrarApp } from '@/components/BorrarApp'
 import { Logo } from '@/components/Puzle'
 import { Cabeza, Caja, Dicho, Espera, Etiqueta, Foto, Hoja, Lista, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { btn, Button } from '@/components/ui'
+import { Selector } from '@/components/Selector'
+import { LogoIA } from '@/components/ElegirModelo'
 import { cn } from '@/lib/cn'
 import { andando, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resumen, type Version } from '@/lib/taller'
 import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
-import { SIMPLE } from '@/routes/puzel/paginas'
+import { SIMPLE } from '@/lib/computador'
 import { useAjustes, type AjustesT } from './ajustes'
 import { Archivos, type PanelLado } from './Archivos'
 import { dejarBorrador } from '@/lib/borrador-chat'
@@ -150,7 +152,7 @@ function TuCarpeta({ lado, url, ancho, clave, nombre, problema, alPedir }: { lad
       </div>
       {lado.imagen?.src && (
         <figure className="flex min-h-0 flex-1 flex-col gap-2">
-          <img src={lado.imagen.src} alt={`La última imagen que quedó en tu carpeta: ${lado.imagen.ruta}`} className="min-h-0 flex-1 rounded-xl border border-input bg-white object-contain [image-rendering:pixelated]" />
+          <img src={lado.imagen.src} draggable={false} alt={`La última imagen que quedó en tu carpeta: ${lado.imagen.ruta}`} className="min-h-0 flex-1 rounded-xl border border-input bg-white object-contain [image-rendering:pixelated]" />
           <figcaption className="truncate text-sm text-muted-foreground" title={lado.imagen.ruta}>{lado.imagen.ruta}</figcaption>
         </figure>
       )}
@@ -193,7 +195,6 @@ export function BienvenidaPage() {
   const O = [
     { i: <Plus />, t: 'Crear una app', d: 'Cuéntame qué necesitas y la hago', a: <Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}>Empezar</Link> },
     { i: <Download />, t: 'Empezar con una app ya hecha', d: 'Gratis, hechas por otras personas', a: <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir</Link> },
-    { i: <GraduationCap />, t: 'Aprende construyendo', d: 'Tu propia base de datos, Git, un juego… con una guía y la IA a tu lado', a: <Link to="/aprende" className={btn({ size: 'md' })}>Ver qué construir</Link> },
     { i: <FolderOpen />, t: 'Abrir una app tuya', d: 'Una carpeta de tu computador, tal como está. También puedes arrastrarla aquí', a: <AbrirCarpeta variant="ghost" /> },
     { i: <Package />, t: 'Buscar una pieza', d: 'Botones, menús, portadas y más', a: <Link to="/book" search={{}} className={btn({ size: 'md' })}>Mirar</Link> },
   ]
@@ -285,14 +286,24 @@ function Actualizar() {
   )
 }
 const limpiaError = (e: unknown) => textoDe(e).replace(/^Error invoking remote method '\w+': (Error: )?/, '')
-export function TuComputadorPage() {
+/** La pestaña «Tu computador» de Ajustes: qué tienes para crear y probar apps, y actualizar Puzel. */
+function TuComputador() {
   const { datos, error, otraVez } = useDatos<{ partes: Parte[] }>('/computador')
   const aj = useDatos<{ carpeta: string }>('/ajustes')
   const { apps } = useMiApp()
   const terminales = useEstados((s) => s.lista)
   const mal = datos?.partes.filter((p) => !p.bien).length ?? 0
+  // la barra de abajo dice lo mismo que esta pestaña
+  useEffect(() => void (datos && dispatchEvent(new CustomEvent('puzel:computador', { detail: datos.partes }))), [datos])
   return (
-    <Hoja titulo={!datos ? 'Mi computador' : mal ? `Falta ${mal === 1 ? 'una cosa' : `${mal} cosas`}` : 'Tu computador está listo'} bajada="Reviso que tengas todo para crear y probar apps." acciones={<><Button size="md" onClick={otraVez}><RefreshCw /> Revisar de nuevo</Button><Actualizar /></>}>
+    <>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+        <div className="min-w-0 flex-[1_1_260px]">
+          <h2 className="text-xl font-semibold">{!datos ? 'Revisando tu computador…' : mal ? `Falta ${mal === 1 ? 'una cosa' : `${mal} cosas`}` : 'Tu computador está listo'}</h2>
+          <p className="text-muted-foreground">Reviso que tengas todo para crear y probar apps.</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5"><Button size="md" onClick={otraVez}><RefreshCw /> Revisar de nuevo</Button><Actualizar /></div>
+      </div>
       {error && <Dicho>{error}</Dicho>}
       <div className="flex flex-wrap items-start gap-5">
         <Caja className="flex-[3_1_420px]">
@@ -316,7 +327,7 @@ export function TuComputadorPage() {
           </Caja>
         </div>
       </div>
-    </Hoja>
+    </>
   )
 }
 
@@ -362,6 +373,13 @@ function MisVersiones({ id }: { id: string }) {
 // ---------------------------------------------------------------- ajustes
 const Tecla = ({ children }: { children: ReactNode }) => <kbd className="inline-block min-w-[34px] rounded-[7px] border border-input bg-fondo px-2 py-1 text-center font-sans text-sm">{children}</kbd>
 export function AjustesPage() {
+  const { ver } = useSearch({ strict: false }) as { ver?: 'computador' }
+  const ir = useNavigate()
+  const pestanas = hayEscritorio() ? <Pestanas etiqueta="Qué ajustar" valor={ver ?? 'general'} alCambiar={(v) => void ir({ to: '/ajustes', search: v === 'computador' ? { ver: v } : {}, replace: true })} opciones={[['general', 'General'], ['computador', <><Monitor /> Tu computador</>]]} /> : null
+  if (ver === 'computador' && hayEscritorio()) return <Hoja titulo="Ajustes" bajada="Se guardan solos, en este computador." ancho="max-w-[920px]">{pestanas}<TuComputador /></Hoja>
+  return <AjustesGenerales pestanas={pestanas} />
+}
+function AjustesGenerales({ pestanas }: { pestanas: ReactNode }) {
   const a = useAjustes()
   const { datos, error, otraVez } = useDatos<{ tope: number; carpeta: string }>('/ajustes')
   const [captura, setCaptura] = useState(false)
@@ -382,9 +400,9 @@ export function AjustesPage() {
     addEventListener('keydown', f, true)
     return () => removeEventListener('keydown', f, true)
   }, [captura, a])
-  const sel = 'tgh-select h-10 rounded-lg border border-input bg-background pr-9 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring'
   return (
     <Hoja titulo="Ajustes" bajada="Se guardan solos, en este computador." ancho="max-w-[920px]">
+      {pestanas}
       <Caja>
         <Cabeza>Cómo se ve</Cabeza>
         <Lista>
@@ -395,8 +413,8 @@ export function AjustesPage() {
       <Caja>
         <Cabeza>La IA y el gasto</Cabeza>
         <Lista>
-          {hayEscritorio() && <Renglon titulo={<label htmlFor="quien">Quién escribe en la terminal</label>} detalle="La que se abre cuando pides algo desde una página"><select id="quien" className={sel} value={a.agente} onChange={(e) => a.poner({ agente: e.target.value as AjustesT['agente'] })}><option value="claude">Claude Code</option><option value="opencode">OpenCode</option><option value="codex">Codex</option></select></Renglon>}
-          <Renglon titulo={<label htmlFor="tope">Parar y preguntarme</label>} detalle="Si Puzel gasta más que esto haciendo una app, se detiene"><select id="tope" className={sel} disabled={!datos} value={datos?.tope ?? 0.5} onChange={(e) => void pedir('/ajustes', { tope: Number(e.target.value) }).then(otraVez, (x) => setMal(textoDe(x)))}>{[0.2, 0.5, 1, 2, 5].map((n) => <option key={n} value={n}>US${n.toFixed(2).replace('.', ',')}</option>)}</select></Renglon>
+          {hayEscritorio() && <Renglon titulo={<label htmlFor="quien">Quién escribe en la terminal</label>} detalle="La que se abre cuando pides algo desde una página"><Selector id="quien" etiqueta="Quién escribe en la terminal" estilo="campo" tamano="grande" className="h-10 min-w-48" valor={a.agente} onCambio={(v) => a.poner({ agente: v as AjustesT['agente'] })} opciones={[{ valor: 'claude', texto: 'Claude Code', icono: <LogoIA agente="claude" /> }, { valor: 'opencode', texto: 'OpenCode', icono: <LogoIA agente="opencode" /> }, { valor: 'codex', texto: 'Codex', icono: <LogoIA agente="codex" /> }]} /></Renglon>}
+          <Renglon titulo={<label htmlFor="tope">Parar y preguntarme</label>} detalle="Si Puzel gasta más que esto haciendo una app, se detiene"><Selector id="tope" etiqueta="Parar y preguntarme" estilo="campo" tamano="grande" className="h-10 min-w-32" disabled={!datos} valor={String(datos?.tope ?? 0.5)} onCambio={(v) => void pedir('/ajustes', { tope: Number(v) }).then(otraVez, (x) => setMal(textoDe(x)))} opciones={[0.2, 0.5, 1, 2, 5].map((n) => ({ valor: String(n), texto: 'US$' + n.toFixed(2).replace('.', ',') }))} /></Renglon>
         </Lista>
       </Caja>
       {hayEscritorio() && (

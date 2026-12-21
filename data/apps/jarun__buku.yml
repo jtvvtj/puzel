@@ -10,7 +10,8 @@ platforms:
   - web
   - server
   - cli
-categories: []
+categories:
+  - terminal
 stack:
   - docker
 license: GPL-3.0

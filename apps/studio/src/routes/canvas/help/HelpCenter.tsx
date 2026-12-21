@@ -8,18 +8,20 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowRight, ChevronDown, Compass, Film, Keyboard, Lightbulb, X } from '@/components/icons'
 import { Kbd, modKey } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { Player } from './Player'
 import { tourSteps } from './Tour'
 
 export type HelpTab = 'video' | 'tour' | 'faq'
 
 const TABS: { id: HelpTab; label: string; icon: ReactNode }[] = [
-  { id: 'video', label: 'Video guiado', icon: <Film className="size-4" /> },
-  { id: 'tour', label: 'Tour en tu pantalla', icon: <Compass className="size-4" /> },
-  { id: 'faq', label: 'Atajos y preguntas', icon: <Keyboard className="size-4" /> },
+  { id: 'video', get label() { return tr('pantalla-lienzo.ayuda.tab_video') }, icon: <Film className="size-4" /> },
+  { id: 'tour', get label() { return tr('pantalla-lienzo.ayuda.tab_tour') }, icon: <Compass className="size-4" /> },
+  { id: 'faq', get label() { return tr('pantalla-lienzo.ayuda.tab_atajos') }, icon: <Keyboard className="size-4" /> },
 ]
 
 export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { onClose: () => void; onTour: () => void; initialTab?: HelpTab }) {
+  const t = useT()
   const [tab, setTab] = useState<HelpTab>(initialTab)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -42,7 +44,7 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
       <motion.div
         role="dialog"
         aria-modal="true"
-        aria-label="Centro de ayuda del canvas"
+        aria-label={t('pantalla-lienzo.ayuda.centro_aria')}
         className="fixed inset-0 z-[90] flex flex-col overflow-hidden text-white"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -58,11 +60,11 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
                 <Lightbulb className="size-5 text-white" />
               </span>
               <div>
-                <h1 className="text-[18px] leading-tight font-semibold tracking-tight">Cómo usar el canvas</h1>
-                <p className="text-[13px] text-white/55">Del lienzo en blanco a un proyecto que corre, en un minuto y medio.</p>
+                <h1 className="text-[18px] leading-tight font-semibold tracking-tight">{t('pantalla-lienzo.ayuda.como_usar')}</h1>
+                <p className="text-[13px] text-white/55">{t('pantalla-lienzo.ayuda.bajada')}</p>
               </div>
             </div>
-            <div role="tablist" aria-label="Secciones de ayuda" className="flex rounded-xl bg-white/5 p-1 ring-1 ring-white/10">
+            <div role="tablist" aria-label={t('pantalla-lienzo.ayuda.secciones_aria')} className="flex rounded-xl bg-white/5 p-1 ring-1 ring-white/10">
               {TABS.map((x) => (
                 <button
                   key={x.id}
@@ -78,7 +80,7 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
                 </button>
               ))}
             </div>
-            <button ref={closeRef} type="button" onClick={onClose} className="ml-auto grid size-9 place-items-center rounded-lg text-white/70 ring-1 ring-white/10 hover:bg-white/10 hover:text-white" aria-label="Cerrar ayuda (Esc)">
+            <button ref={closeRef} type="button" onClick={onClose} className="ml-auto grid size-9 place-items-center rounded-lg text-white/70 ring-1 ring-white/10 hover:bg-white/10 hover:text-white" aria-label={t('pantalla-lienzo.ayuda.cerrar_aria')}>
               <X className="size-5" />
             </button>
           </header>
@@ -100,18 +102,19 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
 }
 
 function TourIntro({ onTour }: { onTour: () => void }) {
+  const t = useT()
   const [TOUR_STEPS] = useState(tourSteps)
   return (
     <div className="mx-auto grid max-w-5xl items-center gap-10 py-6 lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <p className="text-[12px] font-semibold tracking-wider text-enlace uppercase">Tour interactivo</p>
-        <h2 className="mt-2 font-serif text-[44px] leading-[1.05] font-semibold tracking-tight">Te muestro cada parte, sobre tu propia pantalla.</h2>
+        <p className="text-[12px] font-semibold tracking-wider text-enlace uppercase">{t('pantalla-lienzo.ayuda.tour_interactivo')}</p>
+        <h2 className="mt-2 font-serif text-[44px] leading-[1.05] font-semibold tracking-tight">{t('pantalla-lienzo.ayuda.te_muestro')}</h2>
         <p className="mt-4 text-[16px] text-white/65">
-          Un foco recorre el canvas real y explica qué hace cada zona. {TOUR_STEPS.length} paradas, menos de un minuto. Usa <Kbd className="bg-white/10 text-white">→</Kbd> para avanzar y{' '}
-          <Kbd className="bg-white/10 text-white">Esc</Kbd> para salir.
+          {t('pantalla-lienzo.ayuda.tour_intro1', { n: TOUR_STEPS.length })} <Kbd className="bg-white/10 text-white">→</Kbd> {t('pantalla-lienzo.ayuda.tour_intro2')}{' '}
+          <Kbd className="bg-white/10 text-white">Esc</Kbd> {t('pantalla-lienzo.ayuda.tour_intro3')}
         </p>
         <button type="button" onClick={onTour} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[16px] font-semibold text-zinc-900 shadow-xl transition hover:scale-[1.03]">
-          <Compass className="size-5" /> Empezar el tour <ArrowRight className="size-4" />
+          <Compass className="size-5" /> {t('pantalla-lienzo.ayuda.empezar_tour')} <ArrowRight className="size-4" />
         </button>
       </div>
       <ol className="relative space-y-1.5">
@@ -130,46 +133,47 @@ function TourIntro({ onTour }: { onTour: () => void }) {
   )
 }
 
-const SHORTCUTS: [ReactNode, string][] = [
-  [<><Kbd>{modKey}</Kbd><Kbd>Z</Kbd></>, 'Deshacer'],
-  [<><Kbd>{modKey}</Kbd><Kbd>Shift</Kbd><Kbd>Z</Kbd></>, 'Rehacer'],
-  [<><Kbd>{modKey}</Kbd><Kbd>K</Kbd></>, 'Buscar componentes en todo el Studio'],
-  [<Kbd>Esc</Kbd>, 'Cerrar menús, diálogos y esta ayuda'],
+const shortcuts = (): [ReactNode, string][] => [
+  [<><Kbd>{modKey}</Kbd><Kbd>Z</Kbd></>, tr('pantalla-lienzo.comun.deshacer')],
+  [<><Kbd>{modKey}</Kbd><Kbd>Shift</Kbd><Kbd>Z</Kbd></>, tr('pantalla-lienzo.comun.rehacer')],
+  [<><Kbd>{modKey}</Kbd><Kbd>K</Kbd></>, tr('pantalla-lienzo.ayuda.atajo_buscar')],
+  [<Kbd>Esc</Kbd>, tr('pantalla-lienzo.ayuda.atajo_cerrar')],
 ]
 
-const FAQ: [string, string][] = [
-  ['¿Dónde se guardan mis proyectos?', 'En este navegador (IndexedDB), cada cambio unos instantes después de hacerlo. No se suben a ningún servidor: si cambias de navegador o borras sus datos, usa «Archivo › Descargar JSON» para llevártelos e «Importar JSON» para abrirlos.'],
-  ['¿Qué trae el proyecto exportado?', 'Un proyecto Vite + React + Tailwind con tu page.tsx, el código de cada componente que usaste, sus estilos y dependencias, y los textos de licencia. Se corre con npm install y npm run dev.'],
-  ['¿Puedo usar cualquier componente en un proyecto comercial?', 'Depende de su licencia: la ficha y la tarjeta lo dicen («Libre», «Con atribución» o «Uso privado»). Al exportar puedes marcar «Excluir componentes con licencia restringida».'],
-  ['¿Y si quiero escribir mi propio código?', 'Usa el bloque «JSX personalizado» (sección Avanzado): escribes React con clases de Tailwind y se compila en el navegador, dentro del lienzo.'],
-  ['¿Qué hace «Exportar Expo»?', 'Arma un proyecto Expo (React Native) con los componentes móviles de tu página. Los bloques que solo existen para web quedan comentados en App.tsx para que los reemplaces.'],
-  ['¿Por qué algunas miniaturas solo muestran un ícono?', 'Son componentes que no pintan nada hasta que interactúas (un diálogo cerrado, un efecto que sigue al cursor). Deja el cursor encima de la tarjeta para verlos en vivo.'],
+const faq = (): [string, string][] => [
+  [tr('pantalla-lienzo.ayuda.faq_guardar_q'), tr('pantalla-lienzo.ayuda.faq_guardar_a')],
+  [tr('pantalla-lienzo.ayuda.faq_exportado_q'), tr('pantalla-lienzo.ayuda.faq_exportado_a')],
+  [tr('pantalla-lienzo.ayuda.faq_comercial_q'), tr('pantalla-lienzo.ayuda.faq_comercial_a')],
+  [tr('pantalla-lienzo.ayuda.faq_codigo_q'), tr('pantalla-lienzo.ayuda.faq_codigo_a')],
+  [tr('pantalla-lienzo.ayuda.faq_expo_q'), tr('pantalla-lienzo.ayuda.faq_expo_a')],
+  [tr('pantalla-lienzo.ayuda.faq_miniaturas_q'), tr('pantalla-lienzo.ayuda.faq_miniaturas_a')],
 ]
 
 function Faq() {
+  const t = useT()
   const [open, setOpen] = useState<number | null>(0)
   return (
     <div className="mx-auto grid max-w-5xl gap-8 py-4 lg:grid-cols-[0.8fr_1.2fr]">
       <section>
-        <h2 className="text-[13px] font-semibold tracking-wider text-white/50 uppercase">Atajos de teclado</h2>
+        <h2 className="text-[13px] font-semibold tracking-wider text-white/50 uppercase">{t('pantalla-lienzo.ayuda.atajos_teclado')}</h2>
         <ul className="mt-3 space-y-2">
-          {SHORTCUTS.map(([keys, label]) => (
+          {shortcuts().map(([keys, label]) => (
             <li key={label} className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/10">
               <span className="text-[14px]">{label}</span>
               <span className="flex gap-1 [&_kbd]:bg-white/10 [&_kbd]:text-white">{keys}</span>
             </li>
           ))}
         </ul>
-        <h2 className="mt-7 text-[13px] font-semibold tracking-wider text-white/50 uppercase">En el video</h2>
+        <h2 className="mt-7 text-[13px] font-semibold tracking-wider text-white/50 uppercase">{t('pantalla-lienzo.ayuda.en_video')}</h2>
         <ul className="mt-3 space-y-2 text-[14px] text-white/70">
           <li className="flex justify-between">
-            Reproducir / pausar
+            {t('pantalla-lienzo.ayuda.reproducir_pausar')}
             <span className="flex gap-1 [&_kbd]:bg-white/10 [&_kbd]:text-white">
-              <Kbd>Espacio</Kbd>
+              <Kbd>{t('pantalla-lienzo.ayuda.espacio')}</Kbd>
             </span>
           </li>
           <li className="flex justify-between">
-            Capítulo anterior / siguiente
+            {t('pantalla-lienzo.ayuda.capitulo_ant_sig')}
             <span className="flex gap-1 [&_kbd]:bg-white/10 [&_kbd]:text-white">
               <Kbd>←</Kbd>
               <Kbd>→</Kbd>
@@ -178,9 +182,9 @@ function Faq() {
         </ul>
       </section>
       <section>
-        <h2 className="text-[13px] font-semibold tracking-wider text-white/50 uppercase">Preguntas frecuentes</h2>
+        <h2 className="text-[13px] font-semibold tracking-wider text-white/50 uppercase">{t('pantalla-lienzo.ayuda.preguntas_frecuentes')}</h2>
         <div className="mt-3 space-y-2">
-          {FAQ.map(([q, a], k) => (
+          {faq().map(([q, a], k) => (
             <div key={q} className="overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10">
               <button type="button" onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k} className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-[15px] font-medium hover:bg-white/[0.03]">
                 {q}

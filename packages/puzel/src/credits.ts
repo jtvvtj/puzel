@@ -6,6 +6,7 @@
  * Los datos salen de `source` (item.json) y de library.json; no se le pide nada al modelo.
  */
 import type { ManifestEntry, ManifestLike } from '@tgh/exporter'
+import { t as tr } from './idioma'
 
 export const CREDITS_FILE = 'CREDITS.md'
 /** nombre anterior del archivo de avisos (se reemplaza por CREDITS.md) */
@@ -21,9 +22,9 @@ export interface CreditEntry {
 }
 
 const KIND: Record<string, string> = {
-  permissive: 'permisiva',
-  attribution: 'requiere atribución',
-  restricted: 'restringida: úsala en tu app, no redistribuyas su código',
+  get permissive() { return tr('cli-3.creditos.permisiva') },
+  get attribution() { return tr('cli-3.comun.atribucion') },
+  get restricted() { return tr('cli-3.creditos.restringida_larga') },
 }
 
 /** Comentario de origen para un archivo, según su extensión. `null` si el formato no admite comentarios (JSON). */
@@ -31,10 +32,10 @@ export function originHeader(path: string, item: ManifestEntry, lib: Lib | undef
   const s = item.source
   const lines = [
     `${MARK} ${lib?.title ?? item.library} — ${item.title}${s.author ? ` · ${s.author}` : ''}`,
-    `Licencia: ${s.license}${KIND[s.licenseKind] ? ` (${KIND[s.licenseKind]})` : ''}`,
-    `Fuente: ${s.url}`,
-    ...(s.repo && s.repo !== s.url ? [`Repositorio: ${s.repo}`] : []),
-    `Agregado con Puzel. Ver ${CREDITS_FILE}.`,
+    `${tr('cli-3.comun.licencia')} ${s.license}${KIND[s.licenseKind] ? ` (${KIND[s.licenseKind]})` : ''}`,
+    `${tr('cli-3.creditos.fuente')} ${s.url}`,
+    ...(s.repo && s.repo !== s.url ? [`${tr('cli-3.comun.repositorio')} ${s.repo}`] : []),
+    tr('cli-3.creditos.agregado', { file: CREDITS_FILE }),
   ]
   if (/\.(tsx?|jsx?|mjs|cjs|css)$/.test(path)) return `/*\n${lines.map((l) => ` * ${l}`).join('\n')}\n */\n`
   if (/\.(md|mdx|html)$/.test(path)) return `<!--\n${lines.join('\n')}\n-->\n`
@@ -70,19 +71,19 @@ export function creditsMd(entries: CreditEntry[], manifest: ManifestLike, licens
     groups.set(item.library, g)
   }
   const out = [
-    '# Créditos',
+    tr('cli-3.creditos.titulo'),
     '',
-    'Este proyecto usa piezas de código abierto agregadas con Puzel.',
-    'Gracias a cada autor. Cada librería conserva su licencia original, reproducida abajo; mantén este archivo',
-    'junto al código copiado. Las dependencias npm traen sus propias licencias dentro de node_modules.',
+    tr('cli-3.creditos.intro'),
+    tr('cli-3.creditos.gracias_1'),
+    tr('cli-3.creditos.gracias_2'),
     '',
   ]
   const restricted = [...groups.values()].flat().filter(({ item }) => item.source.licenseKind === 'restricted' || libs.get(item.library)?.licenseKind === 'restricted')
   if (restricted.length) {
     out.push(
-      '> **Licencia restringida:** estas piezas se pueden usar dentro de tu app, sitio o producto, pero su código no se',
-      '> puede redistribuir como colección de componentes ni revender por separado. Puzel las descargó desde la fuente',
-      '> de su autor; revisa la licencia antes de publicar el código fuente de tu proyecto.',
+      tr('cli-3.creditos.restringida_1'),
+      tr('cli-3.creditos.restringida_2'),
+      tr('cli-3.creditos.restringida_3'),
       ...restricted.map(({ item }) => `> - \`${item.id}\` (${item.source.license})`),
       '',
     )
@@ -90,10 +91,10 @@ export function creditsMd(entries: CreditEntry[], manifest: ManifestLike, licens
   for (const [library, list] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
     const lib = libs.get(library)
     out.push(`## ${lib?.title ?? library}`, '')
-    if (lib?.url) out.push(`- Sitio: ${lib.url}`)
-    if (lib?.repo) out.push(`- Repositorio: ${lib.repo}`)
-    out.push(`- Licencia: ${lib?.license ?? list[0]!.item.source.license}`, '')
-    out.push('| Pieza | Autor | Licencia | Fuente | Agregada |', '|---|---|---|---|---|')
+    if (lib?.url) out.push(`- ${tr('cli-3.creditos.sitio')} ${lib.url}`)
+    if (lib?.repo) out.push(`- ${tr('cli-3.comun.repositorio')} ${lib.repo}`)
+    out.push(`- ${tr('cli-3.comun.licencia')} ${lib?.license ?? list[0]!.item.source.license}`, '')
+    out.push(tr('cli-3.creditos.cabecera_tabla'), '|---|---|---|---|---|')
     for (const { item, addedAt } of list.sort((a, b) => a.item.id.localeCompare(b.item.id))) {
       const s = item.source
       out.push(`| ${item.title} (\`${item.id}\`) | ${s.author ?? '—'} | ${s.license} | ${s.url} | ${addedAt} |`)
@@ -103,7 +104,7 @@ export function creditsMd(entries: CreditEntry[], manifest: ManifestLike, licens
     const attributions = [...new Set(list.map(({ item }) => item.source.attribution).filter(Boolean))]
     if (attributions.length) out.push(...attributions.map((a) => `> ${a}`), '')
     const t = licenseText(library)
-    out.push(t ? '<details><summary>Texto de la licencia</summary>\n\n```text\n' + t.trim() + '\n```\n\n</details>' : '_No se encontró el texto de la licencia; consulta el repositorio original._', '')
+    out.push(t ? '<details><summary>' + tr('cli-3.creditos.texto_licencia') + '</summary>\n\n```text\n' + t.trim() + '\n```\n\n</details>' : tr('cli-3.creditos.sin_texto_licencia'), '')
   }
   return out.join('\n')
 }

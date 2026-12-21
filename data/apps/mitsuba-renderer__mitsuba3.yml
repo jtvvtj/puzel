@@ -1,0 +1,64 @@
+id: mitsuba-renderer__mitsuba3
+name: mitsuba3
+owner: mitsuba-renderer
+repo: mitsuba-renderer/mitsuba3
+url: https://github.com/mitsuba-renderer/mitsuba3
+homepage: https://www.mitsuba-renderer.org/
+description: "Mitsuba 3: A Retargetable Forward and Inverse Renderer"
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 3062
+  forks: 392
+  openIssues: 98
+  pushedAt: 2026-12-16T10:52:57Z
+  createdAt: 2021-04-28T13:50:41Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - CMake
+    - Objective-C++
+    - Max
+    - C
+  latestRelease:
+    tag: v3.9.0
+    publishedAt: 2026-08-07T08:08:14Z
+  defaultBranch: master
+  headSha: c174d23dd15e6761da0c4575788c1b90041301d0
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.2
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 3
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

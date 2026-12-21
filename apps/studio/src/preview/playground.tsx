@@ -12,6 +12,7 @@
  * Los módulos se precargan de forma asíncrona y luego el código corre sincrónicamente.
  */
 import { PUZEL } from '@/escritorio/origen'
+import { t as tr, useT } from '@/lib/idioma'
 import * as React from 'react'
 import { Component, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import * as ReactDOM from 'react-dom'
@@ -58,7 +59,7 @@ async function loadItemFile(entry: ManifestEntry, file: string): Promise<Mod> {
       return await loadModule(entry, strip(file) + ext)
     } catch {}
   }
-  throw new Error(`No se encontró ${entry.id}/${file}`)
+  throw new Error(tr('catalogo-inicio.playground.no_archivo', { item: entry.id, archivo: file }))
 }
 
 class PlaygroundError extends Error {}
@@ -95,25 +96,25 @@ async function evaluate(entryItem: ManifestEntry, files: Record<string, string>,
   }
   const resolveExternal = async (spec: string): Promise<unknown> => {
     if (spec.startsWith('./') || spec.startsWith('../')) {
-      if (spec.startsWith('../')) throw new PlaygroundError(`Import relativo fuera del componente no soportado: ${spec}`)
+      if (spec.startsWith('../')) throw new PlaygroundError(tr('catalogo-inicio.playground.import_fuera', { spec }))
       return loadItemFile(entryItem, spec)
     }
     if (spec.startsWith('@reg/lib/')) {
       const name = spec.slice('@reg/lib/'.length)
       const loader = libModules[`${REG}lib/${name}.ts`] ?? libModules[`${REG}lib/${name}.tsx`] ?? libModules[`${REG}lib/${name}`]
-      if (!loader) throw new PlaygroundError(`No existe ${spec}`)
+      if (!loader) throw new PlaygroundError(tr('catalogo-inicio.playground.no_existe_modulo', { spec }))
       return loader()
     }
     if (spec.startsWith('@reg/')) {
       const [lib, name, ...rest] = spec.slice(5).split('/')
       const other = await getItem(`${lib}/${name}`)
-      if (!other) throw new PlaygroundError(`No existe el item ${lib}/${name}`)
+      if (!other) throw new PlaygroundError(tr('catalogo-inicio.playground.no_existe_item', { lib, name }))
       return loadItemFile(other, rest.join('/') || other.files[0]!)
     }
     const loader = STATIC[spec] ?? deps[spec]
     if (!loader)
       throw new PlaygroundError(
-        `El paquete «${spec}» no está disponible en el playground. Edita la demo (que importa el componente original) o usa react, lucide-react, clsx o tailwind-merge.`,
+        tr('catalogo-inicio.playground.paquete_no_disponible', { spec }),
       )
     return loader()
   }
@@ -130,7 +131,7 @@ async function evaluate(entryItem: ManifestEntry, files: Record<string, string>,
       const local = spec.startsWith('.') ? findLocal(spec) : undefined
       if (local) return run(local)
       const ext = external.get(spec)
-      if (!ext) throw new PlaygroundError(`No se pudo resolver «${spec}»`)
+      if (!ext) throw new PlaygroundError(tr('catalogo-inicio.playground.no_resolver', { spec }))
       return ext
     }
     // eslint-disable-next-line @typescript-eslint/no-implied-eval
@@ -154,7 +155,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: number }, { er
     if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null })
   }
   render() {
-    if (this.state.error) return <ErrorBox title="Error al renderizar" message={this.state.error.message} />
+    if (this.state.error) return <ErrorBox title={tr('catalogo-inicio.playground.error_renderizar')} message={this.state.error.message} />
     return this.props.children
   }
 }
@@ -167,6 +168,7 @@ const ErrorBox = ({ title, message }: { title: string; message: string }) => (
 )
 
 export default function PlaygroundRoot() {
+  const t = useT()
   const [node, setNode] = useState<{ C: ComponentType<Record<string, unknown>>; withProps: boolean } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
@@ -199,7 +201,7 @@ export default function PlaygroundRoot() {
         const isDemo = m.entry === item.demo
         const C = (isDemo ? mod.default : (mod[item.exportName] ?? mod.default)) ?? Object.values(mod).find((v) => typeof v === 'function')
         if (typeof C !== 'function' && !(C && typeof C === 'object' && '$$typeof' in C))
-          throw new PlaygroundError(isDemo ? 'La demo debe tener un `export default` con un componente.' : `No se encontró el export «${item.exportName}».`)
+          throw new PlaygroundError(isDemo ? tr('catalogo-inicio.playground.demo_export') : tr('catalogo-inicio.playground.no_export', { exportName: item.exportName }))
         setError(null)
         setNode({ C: C as ComponentType<Record<string, unknown>>, withProps: !isDemo })
         setVersion((v) => v + 1)
@@ -217,9 +219,9 @@ export default function PlaygroundRoot() {
     return () => window.removeEventListener('message', handler)
   }, [])
 
-  if (!item) return <div className="p-4 font-mono text-sm">Componente no encontrado: {id}</div>
-  if (error) return <ErrorBox title="No se pudo ejecutar el código" message={error} />
-  if (!node) return <div className="grid h-full place-items-center text-xs text-muted-foreground">compilando…</div>
+  if (!item) return <div className="p-4 font-mono text-sm">{t('catalogo-inicio.preview.no_encontrado', { id })}</div>
+  if (error) return <ErrorBox title={t('catalogo-inicio.playground.no_ejecutar')} message={error} />
+  if (!node) return <div className="grid h-full place-items-center text-xs text-muted-foreground">{t('catalogo-inicio.playground.compilando')}</div>
   const { C, withProps } = node
   const { children, ...rest } = withProps ? initialProps(item) : {}
   const layout = item.preview.layout

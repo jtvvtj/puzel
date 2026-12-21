@@ -5,15 +5,37 @@ import { Cabeza, Caja, Dicho, Espera, Etiqueta, Hoja, Lista, Punto, Renglon } fr
 import { btn, Button, Dialog } from '@/components/ui'
 import { useEffect, useState } from 'react'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
+import { t as tr, useT } from '@/lib/idioma'
 import { ServiciosConectar } from './ServiciosConectar'
+import { SIMPLE } from '@/lib/computador'
 
 interface Servicios { asistentes: { id: string; nombre: string; instalado: boolean; sesion: boolean | null; enPuzel: boolean }[]; servicios: { id: string; nombre: string; url: string }[] }
-const PARA: Record<string, string> = { vercel: 'Páginas y apps', supabase: 'Datos y cuentas', render: 'Apps completas', cloudflare: 'Páginas y datos', neon: 'Datos', stripe: 'Pagos', netlify: 'Páginas', heroku: 'Apps completas', fly: 'Apps completas', aws: 'De todo', railway: 'Apps completas', mongodb: 'Datos', sentry: 'Avisos de errores', firebase: 'Datos y cuentas' }
+const PARA: Record<string, string> = {
+  get vercel() { return tr('pantalla-conectar-hechas.para.paginas_apps') },
+  get supabase() { return tr('pantalla-conectar-hechas.para.datos_cuentas') },
+  get render() { return tr('pantalla-conectar-hechas.para.apps_completas') },
+  get cloudflare() { return tr('pantalla-conectar-hechas.para.paginas_datos') },
+  get neon() { return tr('pantalla-conectar-hechas.para.datos') },
+  get stripe() { return tr('pantalla-conectar-hechas.para.pagos') },
+  get netlify() { return tr('pantalla-conectar-hechas.para.paginas') },
+  get heroku() { return tr('pantalla-conectar-hechas.para.apps_completas') },
+  get fly() { return tr('pantalla-conectar-hechas.para.apps_completas') },
+  get aws() { return tr('pantalla-conectar-hechas.para.de_todo') },
+  get railway() { return tr('pantalla-conectar-hechas.para.apps_completas') },
+  get mongodb() { return tr('pantalla-conectar-hechas.para.datos') },
+  get sentry() { return tr('pantalla-conectar-hechas.para.avisos_errores') },
+  get firebase() { return tr('pantalla-conectar-hechas.para.datos_cuentas') },
+}
 const BAJAR: Record<string, string> = { opencode: 'https://opencode.ai', claude: 'https://claude.com/product/claude-code', codex: 'https://developers.openai.com/codex' }
-const DICE: Record<string, string> = { opencode: 'Tiene opciones gratis', claude: 'Usa tu cuenta de Claude', codex: 'Usa tu cuenta de ChatGPT' }
+const DICE: Record<string, string> = {
+  get opencode() { return tr('pantalla-conectar-hechas.dice.opencode') },
+  get claude() { return tr('pantalla-conectar-hechas.dice.claude') },
+  get codex() { return tr('pantalla-conectar-hechas.dice.codex') },
+}
 
 const SALIR: Record<string, string> = { claude: 'claude auth logout', opencode: 'opencode auth logout', codex: 'codex logout' }
 export function ConectarPage() {
+  const tr = useT()
   const { datos, error, otraVez } = useDatos<Servicios>('/conectar')
   const [salir, setSalir] = useState<Servicios['asistentes'][number] | null>(null)
   const [mal, setMal] = useState('')
@@ -26,24 +48,24 @@ export function ConectarPage() {
   }, [falta, datos, otraVez])
   const cambia = (x: object) => void pedir('/ajustes', x).then(otraVez, (e) => setMal(textoDe(e)))
   return (
-    <Hoja titulo="Conectar" bajada="La IA que escribe por ti, y tus cuentas de servicios para poner tu app en internet.">
-      {(error || mal) && <Dicho der={<Button size="md" onClick={otraVez}>Intentar de nuevo</Button>}>{error || mal}</Dicho>}
-      {!datos && !error && <Espera>Reviso qué IA tienes…</Espera>}
+    <Hoja titulo={tr('pantalla-conectar-hechas.comun.conectar')} bajada={tr('pantalla-conectar-hechas.conectar.bajada')}>
+      {(error || mal) && <Dicho der={<Button size="md" onClick={otraVez}>{tr('pantalla-conectar-hechas.comun.reintentar')}</Button>}>{error || mal}</Dicho>}
+      {!datos && !error && <Espera>{tr('pantalla-conectar-hechas.conectar.revisando_ia')}</Espera>}
       {datos && (
         <>
           <Caja>
-            <Cabeza>La IA que escribe por ti</Cabeza>
+            <Cabeza>{tr('pantalla-conectar-hechas.conectar.ia_escribe')}</Cabeza>
             <Lista>
               {datos.asistentes.map((a) => {
-                const estado = !a.instalado ? 'No instalada' : a.sesion === false ? 'Falta entrar a tu cuenta' : !a.enPuzel ? 'Apagada en Puzel' : a.sesion === null ? 'Reviso si entraste a tu cuenta…' : 'Conectada'
+                const estado = !a.instalado ? tr('pantalla-conectar-hechas.conectar.no_instalada') : a.sesion === false ? tr('pantalla-conectar-hechas.conectar.falta_entrar_cuenta') : !a.enPuzel ? tr('pantalla-conectar-hechas.conectar.apagada_puzel') : a.sesion === null ? tr('pantalla-conectar-hechas.conectar.reviso_entraste') : tr('pantalla-conectar-hechas.conectar.conectada')
                 return (
-                  <Renglon key={a.id} antes={<LogoDe nombre={a.nombre} />} titulo={a.nombre} detalle={`${estado}. ${DICE[a.id]}`}>
+                  <Renglon key={a.id} antes={<LogoDe nombre={a.nombre} />} titulo={a.nombre} detalle={tr('pantalla-conectar-hechas.conectar.estado_consejo', { estado, consejo: DICE[a.id] })}>
                     {!a.instalado ? (
-                      <a href={BAJAR[a.id]} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>Instalar <ArrowUpRight /></a>
+                      <a href={BAJAR[a.id]} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>{tr('pantalla-conectar-hechas.conectar.instalar')} <ArrowUpRight /></a>
                     ) : (
                       <span className="flex flex-wrap gap-2">
-                        {a.enPuzel ? <Button size="md" onClick={() => cambia({ apagar: a.id })}>No usar en Puzel</Button> : <Button size="md" variant="primary" onClick={() => cambia({ prender: a.id })}>Usar en Puzel</Button>}
-                        {a.sesion && <Button size="md" variant="ghost" onClick={() => setSalir(a)}>Cerrar sesión</Button>}
+                        {a.enPuzel ? <Button size="md" onClick={() => cambia({ apagar: a.id })}>{tr('pantalla-conectar-hechas.conectar.no_usar_puzel')}</Button> : <Button size="md" variant="primary" onClick={() => cambia({ prender: a.id })}>{tr('pantalla-conectar-hechas.conectar.usar_puzel')}</Button>}
+                        {a.sesion && <Button size="md" variant="ghost" onClick={() => setSalir(a)}>{tr('pantalla-conectar-hechas.comun.cerrar_sesion')}</Button>}
                       </span>
                     )}
                   </Renglon>
@@ -52,16 +74,17 @@ export function ConectarPage() {
             </Lista>
           </Caja>
           <ServiciosConectar servicios={datos.servicios} para={PARA} />
-          <p className="text-sm text-muted-foreground">Entras a tu cuenta en el sitio de cada servicio. Puzel guarda tus sesiones en este computador; la IA nunca las ve. Las marcas son de sus dueños; Puzel no está asociado con ellos.</p>
+          <p className="text-sm text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.nota_marcas')}</p>
+          <p className="text-xs text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.aviso_legal')}</p>
         </>
       )}
-      <Dialog open={!!salir} onClose={() => setSalir(null)} title={`Cerrar sesión de ${salir?.nombre ?? ''}`} className="max-w-lg">
+      <Dialog open={!!salir} onClose={() => setSalir(null)} title={tr('pantalla-conectar-hechas.conectar.cerrar_sesion_titulo', { nombre: salir?.nombre ?? '' })} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
-          <p>Sales de tu cuenta en <strong>todo tu computador</strong>, no solo en Puzel. Para volver a usarla tendrás que entrar de nuevo.</p>
-          <p className="text-muted-foreground">{window.puzelEscritorio ? 'Dejo el comando escrito en una terminal. Tú aprietas Enter.' : <>Escribe esto en tu terminal: <code className="select-all">{salir && SALIR[salir.id]}</code></>}</p>
+          <p>{tr('pantalla-conectar-hechas.conectar.salir_inicio')}<strong>{tr('pantalla-conectar-hechas.conectar.salir_fuerte')}</strong>{tr('pantalla-conectar-hechas.conectar.salir_fin')}</p>
+          <p className="text-muted-foreground">{window.puzelEscritorio ? tr('pantalla-conectar-hechas.conectar.comando_escrito') : <>{tr('pantalla-conectar-hechas.conectar.escribe_terminal')}<code className="select-all">{salir && SALIR[salir.id]}</code></>}</p>
           <div className="flex justify-end gap-2">
-            <Button size="md" onClick={() => setSalir(null)}>Dejarla</Button>
-            {window.puzelEscritorio && <Button size="md" variant="danger" onClick={() => (salir && void import('@/escritorio/comando').then((m) => m.escribeComando(SALIR[salir.id]!)), setSalir(null))}>Escribirlo en la terminal</Button>}
+            <Button size="md" onClick={() => setSalir(null)}>{tr('pantalla-conectar-hechas.comun.dejarla')}</Button>
+            {window.puzelEscritorio && <Button size="md" variant="danger" onClick={() => (salir && void import('@/escritorio/comando').then((m) => m.escribeComando(SALIR[salir.id]!)), setSalir(null))}>{tr('pantalla-conectar-hechas.conectar.escribirlo_terminal')}</Button>}
           </div>
         </div>
       </Dialog>
@@ -70,23 +93,24 @@ export function ConectarPage() {
 }
 
 interface Revision { que: string; bien: boolean | null; detalle: string }
-export const SIMPLE: Record<string, string> = { Node: 'El motor de las apps (Node)', pnpm: 'Instalador de partes (pnpm)', git: 'Historial de versiones (git)', Biblioteca: 'Las piezas', Asistente: 'La IA que escribe', Aislamiento: 'Tus otros archivos, protegidos', 'Navegador de pruebas': 'Navegador para probar' }
+export { SIMPLE } from '@/lib/computador'
 const Mayus = (x: string) => x && x[0]!.toUpperCase() + x.slice(1)
 export function ComputadorPage() {
+  const tr = useT()
   const { datos, error, otraVez } = useDatos<{ partes: Revision[] }>('/computador')
   const mal = datos?.partes.filter((p) => p.bien === false).length ?? 0
   return (
     <Hoja
       ancho="max-w-[920px]"
-      titulo={!datos ? 'Mi computador' : mal ? `Falta ${mal === 1 ? 'una cosa' : `${mal} cosas`}` : 'Tu computador está listo'}
-      bajada="Reviso que esté todo lo que hace falta para crear y probar apps."
-      acciones={<Button size="md" onClick={otraVez}><RefreshCw /> Revisar de nuevo</Button>}
+      titulo={!datos ? tr('pantalla-conectar-hechas.computador.mi') : mal ? (mal === 1 ? tr('pantalla-conectar-hechas.computador.falta_una') : tr('pantalla-conectar-hechas.computador.faltan_n', { n: mal })) : tr('pantalla-conectar-hechas.computador.listo')}
+      bajada={tr('pantalla-conectar-hechas.computador.bajada')}
+      acciones={<Button size="md" onClick={otraVez}><RefreshCw /> {tr('pantalla-conectar-hechas.comun.revisar_de_nuevo')}</Button>}
     >
       {error && <Dicho>{error}</Dicho>}
-      {!datos && !error && <Espera>Estoy revisando…</Espera>}
+      {!datos && !error && <Espera>{tr('pantalla-conectar-hechas.computador.revisando')}</Espera>}
       {datos && (
         <Caja>
-          <Cabeza nota={`${datos.partes.filter((p) => p.bien).length} de ${datos.partes.length}`}>Tu computador</Cabeza>
+          <Cabeza nota={tr('pantalla-conectar-hechas.computador.de_n', { n: datos.partes.filter((p) => p.bien).length, m: datos.partes.length })}>{tr('pantalla-conectar-hechas.computador.tu_computador')}</Cabeza>
           <Lista>
             {datos.partes.map((p) => (
               <Renglon key={p.que} antes={<Punto estado={p.bien ? 'listo' : p.bien === null ? 'falta' : 'mal'} />} titulo={SIMPLE[p.que] ?? p.que} detalle={Mayus(p.detalle)} />

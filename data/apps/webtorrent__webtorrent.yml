@@ -1,0 +1,68 @@
+id: webtorrent__webtorrent
+name: webtorrent
+owner: webtorrent
+repo: webtorrent/webtorrent
+url: https://github.com/webtorrent/webtorrent
+homepage: https://webtorrent.io
+description: ⚡️ Streaming torrent client for the web
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 31498
+  forks: 2831
+  openIssues: 70
+  pushedAt: 2026-12-19T19:46:29Z
+  createdAt: 2013-10-15T08:16:40Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v3.0.21
+    publishedAt: 2026-07-27T21:32:34Z
+  defaultBranch: master
+  headSha: dd9f8ae030e392ee6dcd79b6f53b38d8622a647d
+  isTemplate: false
+  topics:
+    - webtorrent
+    - bittorrent
+    - webrtc
+    - javascript
+    - p2p
+    - nodejs
+    - streaming
+    - browser
+    - torrent
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 23.3
+  recency: 20
+  scorecard: 8.7
+  ci: 2
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

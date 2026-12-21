@@ -1,0 +1,62 @@
+id: google__re2
+name: re2
+owner: google
+repo: google/re2
+url: https://github.com/google/re2
+homepage: null
+description: RE2 is a fast, safe, thread-friendly alternative to backtracking regular expression engines like those used in PCRE, Perl, and Python. It is a C++ library.
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 9878
+  forks: 1275
+  openIssues: 37
+  pushedAt: 2026-12-08T06:12:48Z
+  createdAt: 2014-08-18T21:21:26Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Starlark
+    - Makefile
+    - CMake
+    - Perl
+  latestRelease:
+    tag: 2026-12-08
+    publishedAt: 2026-12-08T03:59:55Z
+  defaultBranch: main
+  headSha: f8d59480c652c6ced3de7de5a54f43769c6feb1a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.1
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

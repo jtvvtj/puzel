@@ -8,35 +8,36 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, ChevronLeft, X } from '@/components/icons'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 
 type Step = { sel: string; title: string; text: string }
 
 /** Paradas del modo libre (el que se abre por defecto). */
-export const FREE_TOUR_STEPS: Step[] = [
-  { sel: "[data-tour='free-add']", title: 'Agregar', text: 'Títulos, textos, imágenes (también puedes soltarlas o pegarlas con Ctrl+V), formas, botones y, más abajo, todos los componentes del libro.' },
-  { sel: "[data-free-board]", title: 'La mesa', text: 'Acomoda todo donde quieras: arrastra para mover, usa las esquinas para cambiar el tamaño y doble clic en un texto para escribir. Las guías rosadas te ayudan a alinear.' },
-  { sel: "[data-testid='free-tidy']", title: 'Ordenar', text: 'Empareja los espacios y alinea lo que está casi alineado, respetando cómo lo dejaste. Si no te gusta, «Deshacer orden».' },
-  { sel: "[data-testid='free-convert']", title: 'Convertir en página', text: 'Deduce filas, columnas y fondos desde tu diseño y lo abre como página adaptable (en el teléfono las filas se apilan), lista para exportar.' },
-  { sel: "aside[aria-label='Propiedades']", title: 'Propiedades', text: 'Con algo elegido: textos, colores, tamaños, capas y, con varios elegidos, alinear y repartir el espacio.' },
-  { sel: "[data-tour='export']", title: 'Código y exportación', text: '«Código» muestra el page.tsx; «Exportar» descarga un proyecto Vite listo para correr y «Exportar Expo», uno para el teléfono.' },
-  { sel: "[data-testid='canvas-help']", title: 'Ayuda, cuando quieras', text: 'El video y este tour siempre están aquí. ¡A construir!' },
+export const FREE_TOUR_STEPS = (): Step[] => [
+  { sel: "[data-tour='free-add']", title: tr('pantalla-lienzo.comun.agregar'), text: tr('pantalla-lienzo.tour.paso_agregar_d') },
+  { sel: "[data-free-board]", title: tr('pantalla-lienzo.tour.paso_mesa_t'), text: tr('pantalla-lienzo.tour.paso_mesa_d') },
+  { sel: "[data-testid='free-tidy']", title: tr('pantalla-lienzo.libre.ordenar'), text: tr('pantalla-lienzo.tour.paso_ordenar_d') },
+  { sel: "[data-testid='free-convert']", title: tr('pantalla-lienzo.comun.convertir_pagina'), text: tr('pantalla-lienzo.tour.paso_convertir_d') },
+  { sel: "aside[aria-label='Propiedades']", title: tr('pantalla-lienzo.tour.paso_propiedades_t'), text: tr('pantalla-lienzo.tour.paso_propiedades_d') },
+  { sel: "[data-tour='export']", title: tr('pantalla-lienzo.tour.paso_codigo_t'), text: tr('pantalla-lienzo.tour.paso_codigo_d') },
+  { sel: "[data-testid='canvas-help']", title: tr('pantalla-lienzo.tour.paso_ayuda_t'), text: tr('pantalla-lienzo.tour.paso_ayuda_d') },
 ]
 
 /** Paradas según el modo que está abierto. */
-export const tourSteps = (): Step[] => (document.querySelector('[data-mode="free"]') ? FREE_TOUR_STEPS : TOUR_STEPS)
+export const tourSteps = (): Step[] => (document.querySelector('[data-mode="free"]') ? FREE_TOUR_STEPS() : TOUR_STEPS())
 
-export const TOUR_STEPS: Step[] = [
-  { sel: "[class*='_PuckLayout-nav_']", title: 'Bloques y Estructura', text: '«Bloques» es el catálogo para arrastrar. «Estructura» muestra el árbol de la página para seleccionar y reordenar.' },
-  { sel: "[data-tour='search']", title: 'Busca entre todo el libro', text: 'Escribe un nombre, una categoría («pricing», «hero») o una librería. Busca en 9.000+ componentes.' },
-  { sel: "[data-tour='primitives']", title: 'Bloques base', text: 'Cajas para organizar (Sección, Pila, Grilla, Columnas) y piezas simples (texto, botón, imagen, ícono). Las cajas aceptan otros bloques adentro.' },
-  { sel: "[data-tour='book']", title: 'Componentes del libro', text: 'Cada uno con su miniatura. Deja el cursor encima para verlo en vivo y arrástralo al lienzo para usarlo.' },
-  { sel: "[class*='_PuckCanvas-root_']", title: 'El lienzo', text: 'Tu página. Suelta bloques aquí, haz clic para seleccionarlos y usa la barra negra para subir al contenedor, duplicar o borrar.' },
-  { sel: "[class*='_ViewportControls-actionsInner_']", title: 'Tamaños de pantalla', text: 'Cambia entre teléfonos, tablet y escritorio, o acerca y aleja con la lupa.' },
-  { sel: "[class*='_SidebarSection_']", title: 'Propiedades', text: 'Con un bloque seleccionado, aquí editas sus textos, colores y opciones. Los cambios se ven al instante.' },
-  { sel: "[data-tour='file']", title: 'Tus proyectos', text: 'Todo se guarda solo en este navegador. Desde aquí creas, abres, importas o descargas proyectos.' },
-  { sel: "[data-tour='templates']", title: 'Plantillas', text: 'Landing, dashboard, login o perfil móvil: se abren como proyecto nuevo, listos para editar.' },
-  { sel: "[data-tour='export']", title: 'Código y exportación', text: '«Código» muestra el page.tsx; «Exportar» descarga un proyecto Vite listo para correr y «Exportar Expo», uno para el teléfono.' },
-  { sel: "[data-testid='canvas-help']", title: 'Ayuda, cuando quieras', text: 'El video y este tour siempre están aquí. ¡A construir!' },
+export const TOUR_STEPS = (): Step[] => [
+  { sel: "[class*='_PuckLayout-nav_']", title: tr('pantalla-lienzo.tour.paso_bloques_t'), text: tr('pantalla-lienzo.tour.paso_bloques_d') },
+  { sel: "[data-tour='search']", title: tr('pantalla-lienzo.tour.paso_buscar_t'), text: tr('pantalla-lienzo.tour.paso_buscar_d') },
+  { sel: "[data-tour='primitives']", title: tr('pantalla-lienzo.tour.paso_base_t'), text: tr('pantalla-lienzo.tour.paso_base_d') },
+  { sel: "[data-tour='book']", title: tr('pantalla-lienzo.tour.paso_libro_t'), text: tr('pantalla-lienzo.tour.paso_libro_d') },
+  { sel: "[class*='_PuckCanvas-root_']", title: tr('pantalla-lienzo.tour.paso_lienzo_t'), text: tr('pantalla-lienzo.tour.paso_lienzo_d') },
+  { sel: "[class*='_ViewportControls-actionsInner_']", title: tr('pantalla-lienzo.tour.paso_tamanos_t'), text: tr('pantalla-lienzo.tour.paso_tamanos_d') },
+  { sel: "[class*='_SidebarSection_']", title: tr('pantalla-lienzo.tour.paso_propiedades_t'), text: tr('pantalla-lienzo.tour.paso_propiedades2_d') },
+  { sel: "[data-tour='file']", title: tr('pantalla-lienzo.tour.paso_proyectos_t'), text: tr('pantalla-lienzo.tour.paso_proyectos_d') },
+  { sel: "[data-tour='templates']", title: tr('pantalla-lienzo.header.plantillas'), text: tr('pantalla-lienzo.tour.paso_plantillas_d') },
+  { sel: "[data-tour='export']", title: tr('pantalla-lienzo.tour.paso_codigo_t'), text: tr('pantalla-lienzo.tour.paso_codigo_d') },
+  { sel: "[data-testid='canvas-help']", title: tr('pantalla-lienzo.tour.paso_ayuda_t'), text: tr('pantalla-lienzo.tour.paso_ayuda_d') },
 ]
 
 type Rect = { x: number; y: number; w: number; h: number }
@@ -65,6 +66,7 @@ function place(r: Rect | null, cardH: number) {
 }
 
 export default function Tour({ onClose, onVideo }: { onClose: () => void; onVideo: () => void }) {
+  const t = useT()
   const [STEPS] = useState(tourSteps)
   const [k, setK] = useState(0)
   const [rect, setRect] = useState<Rect | null>(null)
@@ -158,9 +160,9 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
       >
         <div className="flex items-center justify-between">
           <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-enlace tabular-nums">
-            Paso {k + 1} de {STEPS.length}
+            {t('pantalla-lienzo.tour.paso', { n: k + 1, total: STEPS.length })}
           </span>
-          <button type="button" onClick={onClose} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Salir del tour">
+          <button type="button" onClick={onClose} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground" aria-label={t('pantalla-lienzo.tour.salir_aria')}>
             <X className="size-4" />
           </button>
         </div>
@@ -170,22 +172,22 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
               {step.title}
             </h2>
             <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{step.text}</p>
-            {!rect && <p className="mt-2 text-[12px] text-muted-foreground italic">(Esta parte no está visible ahora: ábrela o agranda la ventana para verla.)</p>}
+            {!rect && <p className="mt-2 text-[12px] text-muted-foreground italic">{t('pantalla-lienzo.tour.no_visible')}</p>}
           </motion.div>
         </AnimatePresence>
         <div className="mt-4 flex gap-1">
           {STEPS.map((s, i) => (
-            <button key={s.title} type="button" onClick={() => setK(i)} aria-label={`Ir al paso ${i + 1}: ${s.title}`} className={cn('h-1.5 flex-1 rounded-full transition-colors', i <= k ? 'bg-primary' : 'bg-muted hover:bg-muted-foreground/30')} />
+            <button key={s.title} type="button" onClick={() => setK(i)} aria-label={t('pantalla-lienzo.tour.ir_paso_aria', { n: i + 1, titulo: s.title })} className={cn('h-1.5 flex-1 rounded-full transition-colors', i <= k ? 'bg-primary' : 'bg-muted hover:bg-muted-foreground/30')} />
           ))}
         </div>
         <div className="mt-4 flex items-center gap-2">
           {k === 0 ? (
             <button type="button" onClick={onVideo} className="text-[13px] font-medium text-enlace hover:underline">
-              Ver el video
+              {t('pantalla-lienzo.tour.ver_video')}
             </button>
           ) : (
             <button type="button" onClick={() => setK(k - 1)} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] font-medium hover:bg-accent">
-              <ChevronLeft className="size-4" /> Anterior
+              <ChevronLeft className="size-4" /> {t('pantalla-lienzo.tour.anterior')}
             </button>
           )}
           <button
@@ -194,7 +196,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
             onClick={() => (last ? onClose() : setK(k + 1))}
             className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-[13px] font-semibold text-primary-foreground shadow-sm hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
           >
-            {last ? '¡Listo!' : 'Siguiente'} {!last && <ArrowRight className="size-4" />}
+            {last ? t('pantalla-lienzo.comun.listo') : t('pantalla-lienzo.tour.siguiente')} {!last && <ArrowRight className="size-4" />}
           </button>
         </div>
       </motion.div>

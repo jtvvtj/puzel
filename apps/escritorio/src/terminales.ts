@@ -3,6 +3,7 @@
  * o esconder sin que se corte lo que corre. Guarda lo que hay en pantalla (xterm sin dibujar) para pintarla igual en otra.
  */
 import { randomBytes } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { release } from 'node:os'
 import { join } from 'node:path'
 import serializar from '@xterm/addon-serialize'
@@ -15,6 +16,8 @@ import { enWsl } from './rutas'
 const { Terminal } = headless
 const { SerializeAddon } = serializar
 const ES_WINDOWS = process.platform === 'win32'
+/** En Mac la terminal se abre dentro de la máquina Linux de Puzel, con las mismas marcas que en Windows y Linux. */
+const EN_MAQUINA = 'export TERM=xterm-256color COLORTERM=truecolor TERM_PROGRAM=Puzel PUZEL_RAIZ="$3" PUZEL_NODO="$4" PUZEL_BIN="$5"; cd "$2" 2> /dev/null || cd; exec bash --rcfile <(printf "%s" "$1") -i'
 const HISTORIAL = 10_000
 /** Sin leer por la ventana más que esto, se frena el programa: un texto gigante no llena la memoria. */
 const FRENO = 400_000
@@ -40,7 +43,7 @@ interface T {
 const todas = new Map<string, T>()
 const puertos = new Set<Puerto>()
 let guardada: T | null = null
-let config = { carpeta: '', distro: '', raiz: '', nodo: '', bin: '', rc: join(process.resourcesPath ?? '', 'puzel.bashrc') }
+let config = { carpeta: '', distro: '', raiz: '', nodo: '', bin: '', rc: join(process.resourcesPath ?? '', 'puzel.bashrc'), lima: '' }
 
 const di = (p: Puerto | null, m: DelProceso) => p?.postMessage(m)
 const estados = () => {
@@ -59,7 +62,9 @@ function nace(tipo: 'bash' | 'windows', carpeta: string, cols: number, filas: nu
       ? spawn('powershell.exe', ['-NoLogo'], { ...op, cwd: carpeta.startsWith('/') ? process.env.USERPROFILE : carpeta || process.env.USERPROFILE })
       : ES_WINDOWS
         ? spawn('wsl.exe', [...(config.distro ? ['-d', config.distro] : []), '--cd', carpeta || '~', '--exec', 'bash', '--rcfile', enWsl(config.rc), '-i'], op)
-        : spawn('bash', ['--rcfile', config.rc, '-i'], { ...op, cwd: carpeta || process.env.HOME })
+        : config.lima
+          ? spawn(config.lima, ['shell', '--workdir', '/', 'puzel', 'bash', '-c', EN_MAQUINA, 'puzel', readFileSync(config.rc, 'utf8'), carpeta, config.raiz, config.nodo, config.bin], op)
+          : spawn('bash', ['--rcfile', config.rc, '-i'], { ...op, cwd: carpeta || process.env.HOME })
   const term = new Terminal({ cols, rows: filas, scrollback: HISTORIAL, allowProposedApi: true, ...(ES_WINDOWS ? { windowsPty: { backend: 'conpty' as const, buildNumber: Number(release().split('.')[2]) } } : {}) })
   const foto = new SerializeAddon()
   term.loadAddon(foto as never)
@@ -185,7 +190,7 @@ function atiende(p: Puerto, m: AlProceso) {
   } else if (m.t === 'cerrar') x.pty.kill()
 }
 process.parentPort.on('message', (e) => {
-  const m = e.data as { t: 'config'; carpeta?: string; distro?: string; raiz?: string; nodo?: string; bin?: string; rc?: string } | { t: 'ventana' } | { t: 'cuantas' } | { t: 'fin' }
+  const m = e.data as { t: 'config'; carpeta?: string; distro?: string; raiz?: string; nodo?: string; bin?: string; rc?: string; lima?: string } | { t: 'ventana' } | { t: 'cuantas' } | { t: 'fin' }
   if (m.t === 'config') {
     const antes = config
     config = { ...config, ...m }

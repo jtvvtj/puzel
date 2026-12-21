@@ -7,15 +7,19 @@ homepage: https://typesense.org
 description: Open Source alternative to Algolia + Pinecone and an Easier-to-Use alternative to ElasticSearch ⚡ 🔍 ✨ Fast, typo tolerant, in-memory fuzzy Search Engine for building delightful search experiences
 kind: app
 platforms:
+  - cli
   - web
   - server
 categories:
   - por-revisar
+  - programas-base
+  - terminal
 stack:
   - typescript
 license: GPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 27131
   forks: 1030

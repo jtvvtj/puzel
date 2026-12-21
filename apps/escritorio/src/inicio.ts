@@ -1,8 +1,14 @@
-/** La primera vez: deja el motor de Puzel dentro de WSL, revisa el computador y pregunta qué IA escribe. */
+/** La primera vez: deja el motor de Puzel dentro de Linux (WSL, este Linux o la máquina del Mac), revisa el computador y pregunta qué IA escribe. */
 import { execFile, spawn } from 'node:child_process'
 import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { leerDonde, type Donde } from './motor'
+import { enLinux, sistema, type Lima } from './sistema'
+
+/** En Mac: con qué Lima se habla con la máquina. Lo pone el programa al partir. */
+let LIMA: Lima | undefined
+export const usarLima = (l: Lima) => void (LIMA = l)
+const lugar = (distro?: string) => ({ ...(distro ? { distro } : {}), ...(LIMA ? { lima: LIMA } : {}) })
 
 export interface Paquete { version: string; archivo: string }
 export const paqueteDe = (aqui: string): Paquete | null => {
@@ -14,14 +20,16 @@ export const paqueteDe = (aqui: string): Paquete | null => {
     return null
   }
 }
-const wsl = (args: string[], tope = 20_000) => new Promise<string>((ok, mal) => execFile('wsl.exe', args, { windowsHide: true, timeout: tope, encoding: 'buffer', maxBuffer: 4e6 }, (e, out, err) => {
+const ejecuta = (cmd: string, args: string[], tope = 20_000) => new Promise<string>((ok, mal) => execFile(cmd, args, { windowsHide: true, timeout: tope, encoding: 'buffer', maxBuffer: 4e6 }, (e, out, err) => {
   // wsl.exe contesta en UTF-16 cuando habla él, y en UTF-8 cuando habla el programa de adentro
   const t = (b: Buffer) => (b.includes(0) ? b.toString('utf16le') : b.toString('utf8')).replace(/^\uFEFF/, '').trim()
   if (e) mal(new Error(t(err) || t(out) || e.message))
   else ok(t(out))
 }))
+const wsl = (args: string[], tope = 20_000) => ejecuta('wsl.exe', args, tope)
 /** Las instalaciones de Linux que sirven: las de Docker no. La primera es la que Windows usa siempre. */
 export async function distros(): Promise<string[]> {
+  if (sistema() !== 'windows') return ['']
   const r = await wsl(['-l', '-q']).catch(() => '')
   return r.split(/\r?\n/).map((x) => x.replace(/\0/g, '').trim()).filter((x) => x && !/^docker-desktop/i.test(x))
 }
@@ -34,13 +42,15 @@ tar xz -C "$t"; test -x "$t/node/bin/node"; "$t/node/bin/node" -e 0
 rm -rf "$d/$v"; mv "$t" "$d/$v"; trap - EXIT
 for x in "$d"/*/; do if [ "$x" != "$d/$v/" ]; then rm -rf "$x"; fi; done
 echo "LISTO $d/$v"`
-/** Pone el motor en WSL. Lo nuevo se prepara aparte y recién entonces reemplaza a lo anterior; las apps no se tocan. */
+/** Pone el motor en Linux. Lo nuevo se prepara aparte y recién entonces reemplaza a lo anterior; las apps no se tocan. */
 export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: number) => void): Promise<Donde> {
-  const distro = leerDonde(join(datos, 'motor.json'))?.distro || (await distros())[0]
-  if (!distro) throw new Error('SIN_WSL')
+  const s = sistema()
+  const distro = s === 'windows' ? leerDonde(join(datos, 'motor.json'))?.distro || (await distros())[0] : ''
+  if (s === 'windows' && !distro) throw new Error('SIN_WSL')
   const total = statSync(p.archivo).size
   const raiz = await new Promise<string>((ok, mal) => {
-    const h = spawn('wsl.exe', ['-d', distro, '--cd', '~', '--exec', 'bash', '-c', DEJAR, 'puzel', p.version], { windowsHide: true })
+    const [cmd, args] = enLinux(s, ['bash', '-c', DEJAR, 'puzel', p.version], lugar(distro))
+    const h = spawn(cmd, args, { windowsHide: true })
     let van = 0
     let out = ''
     let err = ''
@@ -55,13 +65,13 @@ export async function instalarMotor(p: Paquete, datos: string, avisa: (parte: nu
       else mal(new Error(/No space/i.test(err) ? 'No queda espacio en el disco.' : err.trim() || 'No pude dejar Puzel en tu computador.'))
     })
   })
-  const donde: Donde = { distro, node: `${raiz}/node/bin/node`, puzel: `${raiz}/packages/puzel/bin/puzel.mjs`, studio: `${raiz}/studio`, version: p.version }
+  const donde: Donde = { ...(distro ? { distro } : {}), node: `${raiz}/node/bin/node`, puzel: `${raiz}/packages/puzel/bin/puzel.mjs`, studio: `${raiz}/studio`, version: p.version }
   writeFileSync(join(datos, 'motor.json'), JSON.stringify(donde, null, 2))
   // para quien desinstala: en qué Linux quedó
-  writeFileSync(join(datos, 'linux.txt'), distro)
+  if (distro) writeFileSync(join(datos, 'linux.txt'), distro)
   return donde
 }
-const dentro = (d: Donde, comando: string, args: string[], tope: number) => wsl([...(d.distro ? ['-d', d.distro] : []), '--cd', '~', '--exec', 'bash', '-lic', comando, 'puzel', ...args], tope)
+const dentro = (d: Donde, comando: string, args: string[], tope: number) => ejecuta(...enLinux(sistema(), ['bash', '-lic', comando, 'puzel', ...args], lugar(d.distro)), tope)
 /** El navegador con que se prueban las apps (unos 170 MB, una sola vez). */
 export const navegador = (d: Donde) => dentro(d, '"$1" "$2" install chromium --only-shell 2>&1 | tail -1', [d.node, `${d.puzel.replace(/\/packages\/puzel\/bin\/puzel\.mjs$/, '')}/node_modules/@playwright/test/cli.js`], 600_000)
 export const revisar = async (d: Donde) => {

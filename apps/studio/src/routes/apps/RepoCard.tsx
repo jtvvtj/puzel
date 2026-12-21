@@ -4,6 +4,7 @@
 import { GitFork, ShieldAlert, ShieldCheck, Sparkles, Star, Funnel, Clock } from '@/components/icons'
 import type { IndexRow, Tier } from '../../../../../packages/catalog/src/index-format'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc } from './catalog'
 
 export const CARD_H = 216
@@ -13,26 +14,27 @@ export const CARD_H = 216
  * Con `observations` > 0: «Verificado · con observaciones» (compila y todo se revisó, pero hay problemas reales).
  */
 export function TierBadge({ tier, observations = 0, className }: { tier: Tier; observations?: number; className?: string }) {
+  const t = useT()
   const info = TIER_INFO[tier]
   if (tier === 'T0')
     return (
       <span title={info.hint} className={cn('rounded-full border border-dashed px-2 py-0.5 text-[11px] text-muted-foreground', className)}>
-        Indexado
+        {t('catalogo-inicio.comun.indexado')}
       </span>
     )
   if (tier === 'T1')
     return (
       <span title={info.hint} className={cn('inline-flex items-center gap-1 rounded-full bg-sky-500/12 px-2 py-0.5 text-[11px] font-medium text-sky-800 dark:text-sky-300', className)}>
-        <Funnel className="size-3" aria-hidden /> Auto-filtrado
+        <Funnel className="size-3" aria-hidden /> {t('catalogo-inicio.comun.auto_filtrado')}
       </span>
     )
   if (observations > 0)
     return (
       <span
-        title={`Compila y pasó la revisión, pero tiene ${observations} problema(s) real(es) revisados a mano. Míralos en la ficha antes de usarla.`}
+        title={t('catalogo-inicio.tarjeta.observaciones_titulo', { n: observations })}
         className={cn('inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-300', className)}
       >
-        <ShieldAlert className="size-3" aria-hidden /> Verificado · con observaciones
+        <ShieldAlert className="size-3" aria-hidden /> {t('catalogo-inicio.tarjeta.con_observaciones')}
       </span>
     )
   return (
@@ -40,7 +42,7 @@ export function TierBadge({ tier, observations = 0, className }: { tier: Tier; o
       title={info.hint}
       className={cn('inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300', className)}
     >
-      <ShieldCheck className="size-3" aria-hidden /> {tier === 'T3' ? 'Verificado · revisado' : 'Verificado'}
+      <ShieldCheck className="size-3" aria-hidden /> {tier === 'T3' ? t('catalogo-inicio.tarjeta.verificado_revisado') : t('catalogo-inicio.comun.verificado')}
     </span>
   )
 }
@@ -49,13 +51,14 @@ export const scoreTone = (sc: number) =>
   sc >= 80 ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' : sc >= 60 ? 'bg-sky-500/15 text-sky-800 dark:text-sky-300' : 'bg-muted text-muted-foreground'
 
 export function ScoreBadge({ r, className }: { r: IndexRow; className?: string }) {
+  const t = useT()
   const tip = scoreBreakdown(r)
     .map((b) => `${b.label}: ${b.value}/${b.max}`)
     .join('\n')
   return (
-    <div title={`Score ${r.sc}/100\n${tip}`} className={cn('flex shrink-0 flex-col items-center rounded-lg px-2 py-1 leading-none', scoreTone(r.sc), className)}>
+    <div title={t('catalogo-inicio.tarjeta.score_titulo', { n: r.sc, tip })} className={cn('flex shrink-0 flex-col items-center rounded-lg px-2 py-1 leading-none', scoreTone(r.sc), className)}>
       <span className="font-mono text-base font-bold tabular-nums">{r.sc}</span>
-      <span className="mt-0.5 text-[9px] font-medium tracking-wide uppercase">score</span>
+      <span className="mt-0.5 text-[9px] font-medium tracking-wide uppercase">{t('catalogo-inicio.tarjeta.score')}</span>
     </div>
   )
 }
@@ -75,6 +78,7 @@ export function ScoreBar({ r }: { r: IndexRow }) {
 const ACT_DOT = { active: 'bg-emerald-500', recent: 'bg-sky-500', slow: 'bg-amber-500', stale: 'bg-neutral-400' } as const
 
 export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onOpen: (r: IndexRow) => void }) {
+  const t = useT()
   const act = activityOf(r.pu)
   const plats = platformGroupsOf(r.p)
   return (
@@ -95,32 +99,32 @@ export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onO
             </a>
           </h3>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1" title={`${r.st.toLocaleString('es')} estrellas`}>
+            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.estrellas_titulo', { n: r.st.toLocaleString('es') })}>
               <Star className="size-3" aria-hidden /> {fmtNum(r.st)}
             </span>
-            <span className="inline-flex items-center gap-1" title={`${r.fo.toLocaleString('es')} forks`}>
+            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.forks_titulo', { n: r.fo.toLocaleString('es') })}>
               <GitFork className="size-3" aria-hidden /> {fmtNum(r.fo)}
             </span>
-            <span className="inline-flex items-center gap-1" title={`${ACTIVITY_LABELS[act]} · último push ${r.pu}`}>
+            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.actividad_titulo', { label: ACTIVITY_LABELS[act], pu: r.pu })}>
               <span className={cn('size-1.5 rounded-full', ACT_DOT[act])} aria-hidden />
               <Clock className="size-3" aria-hidden /> {relativeDate(r.pu)}
             </span>
-            <span className="truncate" title="Licencia (SPDX)">
-              {r.l && r.l !== 'NOASSERTION' ? r.l : 'licencia ?'}
+            <span className="truncate" title={t('catalogo-inicio.comun.licencia_spdx')}>
+              {r.l && r.l !== 'NOASSERTION' ? r.l : t('catalogo-inicio.tarjeta.licencia_incognita')}
             </span>
           </p>
         </div>
         <ScoreBadge r={r} />
       </header>
 
-      <p className="line-clamp-2 min-h-[2.5rem] text-sm text-pretty">{cleanDesc(r.d) || <span className="text-muted-foreground italic">Sin descripción.</span>}</p>
+      <p className="line-clamp-2 min-h-[2.5rem] text-sm text-pretty">{cleanDesc(r.d) || <span className="text-muted-foreground italic">{t('catalogo-inicio.tarjeta.sin_descripcion')}</span>}</p>
       {r.n ? <p className="line-clamp-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-xs text-amber-800 dark:text-amber-200">{r.n}</p> : <ScoreBar r={r} />}
 
       <footer className="mt-auto flex flex-nowrap items-center gap-1.5 overflow-hidden">
         <TierBadge tier={r.t} observations={r.v?.ob?.length ?? 0} />
         {r.top === 1 && (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-200">
-            <Sparkles className="size-3" aria-hidden /> Top
+            <Sparkles className="size-3" aria-hidden /> {t('catalogo-inicio.comun.top')}
           </span>
         )}
         <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px]">{KIND_LABELS[r.k]}</span>

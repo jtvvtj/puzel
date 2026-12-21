@@ -14,6 +14,7 @@ import { installDeps } from './install'
 import { AppFinder, type AppRow } from './base'
 import { buildIndex, type Manifest } from './build'
 import { formatAdd, formatBase, formatFind, formatPiece, formatPlan, formatScan } from './format'
+import { t } from './idioma'
 import { APPS_INDEX_PATH, INDEX_PATH, MANIFEST_PATH, REGISTRY_DIR, assertLibrary } from './paths'
 import { plan, slotsFor, wantsRouter, type Plan } from './plan'
 import { comprobar, formatComprobacion, listaReglas, pideServidor, tablaReglas } from './reglas'
@@ -84,7 +85,7 @@ export class Puzel {
 
   showText(id: string) {
     const p = this.finder.byId.get(id)
-    return p ? formatPiece(p) : `No existe la pieza «${id}». Busca con puzel_find.`
+    return p ? formatPiece(p) : t('cli-3.index.sin_pieza', { id })
   }
 
   planText(request: string, dir?: string) {
@@ -121,7 +122,7 @@ export class Puzel {
     save()
     if (servidor && (o.write ?? true)) r.written.push(...ponerServidor(resolve(dir)))
     const listo = `${formatPlan(request, pl, [], { base: true })}\n\n${await this.finish(r, resolve(dir), o)}`
-    return servidor ? `${aparte ? 'Aparté la plantilla de Vite que había (quedó en .puzel/antes) y puse la base de Puzel: trabaja sobre estos archivos.\n\n' : ''}${listo}\n\n${GUIA_SERVIDOR()}\n${await listaReglas(request, true)}` : listo
+    return servidor ? `${aparte ? `${t('cli-3.index.aparte_plantilla')}\n\n` : ''}${listo}\n\n${GUIA_SERVIDOR()}\n${await listaReglas(request, true)}` : listo
   }
 
   /** Instala lo que falte y comprueba que compile (escalón 0 de fit: reglas, 0 tokens). */
@@ -160,9 +161,9 @@ export class Puzel {
   map(dir: string, o: { request?: string; typecheck?: (dir: string) => { length: number } | null } = {}): PuzzleMap {
     const d = resolve(dir)
     if (o.request) {
-      if (!existsSync(d)) throw new Error(`No existe la carpeta ${d}.`)
+      if (!existsSync(d)) throw new Error(t('cli-3.index.sin_carpeta', { dir: d }))
       const ranuras = ranurasOf(o.request)
-      if (!ranuras.length) throw new Error(`No reconocí piezas en «${o.request}». Nombra las partes (p. ej. «landing con precios, login y panel con tabla»).`)
+      if (!ranuras.length) throw new Error(t('cli-3.index.no_reconozco', { request: o.request }))
       this.savePedido(d, o.request, ranuras)
     }
     return buildMap(d, this.finder, this.libraries, { typecheck: o.typecheck })
@@ -175,7 +176,7 @@ export class Puzel {
   /** Qué piezas componen un proyecto existente, sus huecos, las que tienen problemas y qué le falta. Solo recomienda. */
   analyze(dir: string, o: AnalyzeOptions = {}): Analisis {
     const d = resolve(dir)
-    if (!existsSync(d)) throw new Error(`No existe la carpeta ${d}.`)
+    if (!existsSync(d)) throw new Error(t('cli-3.index.sin_carpeta', { dir: d }))
     return analyze(d, this.finder, this.libraries, o)
   }
 
@@ -189,7 +190,7 @@ export class Puzel {
     if (o.request && existsSync(d)) this.savePedido(d, o.request, ranurasOf(o.request))
     const est = readEstado(d)
     const pedido = o.request ?? est?.pedidos.join('\n') ?? ''
-    if (!pedido) return 'Dime qué hace la app (request) para saber qué reglas le tocan.'
+    if (!pedido) return t('cli-3.index.dime_app')
     if (o.comprobar) return formatComprobacion(await comprobar(d, pedido, o.solo), est?.reglas, o)
     return o.todas ? tablaReglas(pedido, est?.reglas) : listaReglas(pedido, existsSync(resolve(d, 'servidor', 'base')))
   }
@@ -201,19 +202,19 @@ export class Puzel {
     const res = recommend(d, data)
     let txt = formatInfra(d, data, res)
     const ids = res.picks[0]?.mcp ?? []
-    if (mcpFor && ids.length) txt += `\n\nConectar los MCP de la opción 1 a ${mcpFor}:\n${mcpSetup(ids, data, mcpFor).lines.join('\n')}`
+    if (mcpFor && ids.length) txt += `\n\n${t('cli-3.index.conectar_mcp', { agente: mcpFor })}\n${mcpSetup(ids, data, mcpFor).lines.join('\n')}`
     if (o.guia) {
       // tareas para un agente que maneja el computador, para lo que no tiene MCP (se escriben en .puzel/activar/)
       const g = writeGuias(d, data, res, o.opcion ?? 1)
-      txt += g.files.length ? `\n\nGuías escritas (opción ${o.opcion ?? 1}): ${g.files.join(', ')}` : '\n\nNo hace falta guía: lo de esta opción tiene MCP o viene en el hosting.'
-      if (g.saltadas.length) txt += `\nSin guía: ${g.saltadas.join('; ')}`
+      txt += g.files.length ? `\n\n${t('cli-3.index.guias_escritas', { n: o.opcion ?? 1, files: g.files.join(', ') })}` : `\n\n${t('cli-3.index.sin_guias')}`
+      if (g.saltadas.length) txt += `\n${t('cli-3.index.sin_guia', { items: g.saltadas.join('; ') })}`
     }
     return txt
   }
 
   baseText(request: string, dir?: string, limit = 3) {
     const af = this.appFinder()
-    if (!af) return 'El catálogo de apps no está disponible (falta data/apps/index.json).'
+    if (!af) return t('cli-3.index.sin_catalogo')
     return formatBase(request, af.find(request, this.fingerprint(dir), Math.min(limit, 8)))
   }
 
@@ -226,7 +227,7 @@ export class Puzel {
   /** Regenera CREDITS.md del proyecto (o solo lo muestra con write: false). */
   creditsText(dir: string, o: { write?: boolean } = {}) {
     const md = regenerateCredits(resolve(dir), o)
-    return o.write === false ? md : `CREDITS.md actualizado en ${resolve(dir)}.`
+    return o.write === false ? md : t('cli-3.index.creditos_actualizado', { dir: resolve(dir) })
   }
 }
 

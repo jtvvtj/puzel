@@ -8,6 +8,7 @@ import { existsSync, lstatSync, readFileSync, realpathSync, rmSync, writeFileSyn
 import { join, relative, sep } from 'node:path'
 import { CLAVES } from './copia'
 import { correr, GitError, gitDirDe, identidad, type Salida } from './git'
+import { t as tr } from './idioma'
 
 /** Las letras de VS Code: M cambiado, U nuevo sin seguir, A agregado, D borrado, R renombrado, C con choques. */
 export type Letra = 'M' | 'U' | 'A' | 'D' | 'R' | 'C'
@@ -50,7 +51,7 @@ const LEEN = new Set(['status', 'for-each-ref', 'remote', 'rev-parse', 'rev-list
 const g = (dir: string, args: string[], o: Parameters<typeof correr>[2] = {}): Salida => {
   const s = correr(dir, args, { persona: true, ...o, aunqueFalle: true })
   if (!LEEN.has(args[0]!) || !s.ok) anotar(dir, args, s)
-  if (!s.ok && !o.aunqueFalle) throw new GitError(`Git no pudo: ${s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? ''}`)
+  if (!s.ok && !o.aunqueFalle) throw new GitError(tr('git-cambios.cambios.git_no_pudo', { error: s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? '' }))
   return s
 }
 /** Datos y claves: el panel los muestra, pero nunca los guarda ni los sube. */
@@ -107,17 +108,17 @@ export function estado(dir: string): Estado {
 const sinClave = (u: string) => u.replace(/\/\/[^/@\s]+@/, '//')
 
 const rutaValida = (r: unknown): string => {
-  if (typeof r !== 'string' || !r || r.length > 1000 || r.includes('\0')) throw new GitError('Ese archivo no está en la lista de cambios.')
+  if (typeof r !== 'string' || !r || r.length > 1000 || r.includes('\0')) throw new GitError(tr('git-cambios.cambios.archivo_no_en_lista'))
   return r
 }
 /** Las rutas pedidas, solo si están en alguna lista de cambios. */
 function pedidas(e: Estado, rutas: unknown, de: ('preparados' | 'cambios' | 'choques')[]): Entrada[] {
   const xs = Array.isArray(rutas) ? rutas : [rutas]
-  if (!xs.length || xs.length > 5000) throw new GitError('Elige al menos un archivo.')
+  if (!xs.length || xs.length > 5000) throw new GitError(tr('git-cambios.cambios.elige_archivo'))
   return xs.map((r) => {
     const ruta = rutaValida(r)
     const a = de.flatMap((k) => e[k]).find((x) => x.ruta === ruta)
-    if (!a) throw new GitError('Ese archivo no está en la lista de cambios.')
+    if (!a) throw new GitError(tr('git-cambios.cambios.archivo_no_en_lista'))
     return a
   })
 }
@@ -130,7 +131,7 @@ function leerDeLaCarpeta(dir: string, ruta: string, tope: number): string | null
   const st = lstatSync(f)
   const real = realpathSync(dir)
   const rel = relative(real, realpathSync(f))
-  if (st.isSymbolicLink() || !st.isFile() || rel.startsWith('..') || rel.split(sep).includes('..')) throw new GitError('Ese archivo no se puede mostrar.')
+  if (st.isSymbolicLink() || !st.isFile() || rel.startsWith('..') || rel.split(sep).includes('..')) throw new GitError(tr('git-cambios.cambios.archivo_no_mostrable'))
   if (st.size > tope) throw new GitError('Este archivo es muy grande para mostrarlo aquí.')
   return readFileSync(f, 'utf8')
 }
@@ -163,7 +164,7 @@ export function diferencia(dir: string, ruta: unknown, preparado = false): { rut
 /** Cómo estaba el archivo en el último commit, para las marcas del margen del editor. null si no estaba. */
 export function delUltimoCommit(dir: string, ruta: unknown): { texto: string | null } {
   const r = rutaValida(ruta)
-  if (r.split('/').includes('..') || r.startsWith('/')) throw new GitError('Ese archivo no existe.')
+  if (r.split('/').includes('..') || r.startsWith('/')) throw new GitError(tr('git-cambios.cambios.archivo_no_existe'))
   if (!gitDirDe(dir) || !g(dir, ['rev-parse', '--verify', '-q', 'HEAD'], { aunqueFalle: true }).ok) return { texto: null }
   try {
     const t = blob(dir, `HEAD:${r}`, 2_000_000)
@@ -178,7 +179,7 @@ export function preparar(dir: string, x: { rutas?: unknown }): Estado {
   const e = estado(dir)
   const xs = x.rutas === undefined ? [...e.cambios, ...e.choques].filter((a) => !a.secreto) : pedidas(e, x.rutas, ['cambios', 'choques'])
   const s = xs.find((a) => a.secreto)
-  if (s) throw new GitError(`${s.ruta} tiene datos o claves: no se guarda en Git.`)
+  if (s) throw new GitError(tr('git-cambios.cambios.tiene_datos_claves', { ruta: s.ruta }))
   if (xs.length) g(dir, ['add', '-A', '--pathspec-from-file=-', '--pathspec-file-nul'], { entrada: lista(xs) })
   return estado(dir)
 }
@@ -216,10 +217,10 @@ export function resolver(dir: string, x: { ruta?: unknown; cual?: unknown }): Es
   const e = estado(dir)
   const a = pedidas(e, x.ruta, ['choques'])[0]!
   const cual = x.cual
-  if (cual !== 'actual' && cual !== 'entrante' && cual !== 'ambos') throw new GitError('Elige qué cambio aceptar.')
+  if (cual !== 'actual' && cual !== 'entrante' && cual !== 'ambos') throw new GitError(tr('git-cambios.cambios.elige_cambio'))
   const t = leerDeLaCarpeta(dir, a.ruta, 5_000_000) ?? ''
   const re = /^<{7}[^\n]*\n([\s\S]*?)(?:^\|{7}[^\n]*\n[\s\S]*?)?^={7}\n([\s\S]*?)^>{7}[^\n]*(?:\n|$)/gm
-  if (!re.test(t)) throw new GitError('No encuentro los choques en ese archivo. Revísalo a mano.')
+  if (!re.test(t)) throw new GitError(tr('git-cambios.cambios.sin_choques_archivo'))
   writeFileSync(join(dir, a.ruta), t.replace(re, (_, mio: string, suyo: string) => (cual === 'actual' ? mio : cual === 'entrante' ? suyo : mio + suyo)))
   g(dir, ['add', '--', `:(literal)${a.ruta}`])
   return estado(dir)
@@ -236,23 +237,23 @@ const quien = (dir: string): Record<string, string> => {
  */
 export function guardarCambios(dir: string, x: { mensaje?: unknown; archivos?: unknown }): Estado {
   const mensaje = typeof x.mensaje === 'string' ? x.mensaje.replace(/\r/g, '').trim().slice(0, 5000) : ''
-  if (!mensaje) throw new GitError('Escribe en pocas palabras qué cambiaste.')
+  if (!mensaje) throw new GitError(tr('git-cambios.cambios.escribe_mensaje'))
   const e = estado(dir)
-  if (!e.repo) throw new GitError('Esta carpeta todavía no tiene Git.')
-  if (e.choques.length) throw new GitError('Hay archivos con choques. Resuélvelos primero.')
+  if (!e.repo) throw new GitError(tr('git-cambios.cambios.sin_git'))
+  if (e.choques.length) throw new GitError(tr('git-cambios.cambios.hay_choques'))
   if (Array.isArray(x.archivos)) {
     const xs = pedidas(e, x.archivos, ['cambios', 'preparados'])
     const s = xs.find((a) => a.secreto)
-    if (s) throw new GitError(`${s.ruta} tiene datos o claves: no se guarda en Git.`)
+    if (s) throw new GitError(tr('git-cambios.cambios.tiene_datos_claves', { ruta: s.ruta }))
     g(dir, ['add', '-A', '--pathspec-from-file=-', '--pathspec-file-nul'], { entrada: lista(xs) })
     g(dir, ['commit', '-q', '--no-verify', '-m', mensaje, '--pathspec-from-file=-', '--pathspec-file-nul'], { entrada: lista(xs), env: quien(dir) })
     return estado(dir)
   }
   const s = e.preparados.find((a) => a.secreto)
-  if (s) throw new GitError(`${s.ruta} tiene datos o claves: quítalo de los preparados (−).`)
+  if (s) throw new GitError(tr('git-cambios.cambios.tiene_claves_preparados', { ruta: s.ruta }))
   if (!e.preparados.length) {
     const todos = e.cambios.filter((a) => !a.secreto)
-    if (!todos.length) throw new GitError('No hay cambios para guardar.')
+    if (!todos.length) throw new GitError(tr('git-cambios.cambios.sin_cambios_guardar'))
     g(dir, ['add', '-A', '--pathspec-from-file=-', '--pathspec-file-nul'], { entrada: lista(todos) })
   }
   g(dir, ['commit', '-q', '--no-verify', '-m', mensaje], { env: quien(dir) })
@@ -261,9 +262,9 @@ export function guardarCambios(dir: string, x: { mensaje?: unknown; archivos?: u
 /** «Deshacer el último commit»: sus cambios vuelven a «Cambios preparados». Solo si todavía no se subió. */
 export function deshacerCommit(dir: string): Estado {
   const e = estado(dir)
-  if (!e.repo || !g(dir, ['rev-parse', '--verify', '-q', 'HEAD~1'], { aunqueFalle: true }).ok) throw new GitError('No hay un commit anterior al que volver.')
-  if (e.aMedias) throw new GitError('Hay una fusión o un rebase a medias.')
-  if (e.sinSubir < 1) throw new GitError('Ese commit ya está en GitHub: deshacerlo ahí confundiría a los demás. Haz un commit nuevo que lo arregle.')
+  if (!e.repo || !g(dir, ['rev-parse', '--verify', '-q', 'HEAD~1'], { aunqueFalle: true }).ok) throw new GitError(tr('git-cambios.cambios.sin_commit_anterior'))
+  if (e.aMedias) throw new GitError(tr('git-cambios.cambios.a_medias'))
+  if (e.sinSubir < 1) throw new GitError(tr('git-cambios.cambios.commit_ya_en_github'))
   g(dir, ['reset', '--soft', '-q', 'HEAD~1'])
   return estado(dir)
 }
@@ -271,53 +272,53 @@ export function deshacerCommit(dir: string): Estado {
 const RAMA = /^(?!-)(?!.*\.\.)(?!.*\/\/)(?!.*@\{)(?!.*\.lock(\/|$))(?!.*\/$)(?!.*\.$)(?!\/)[\p{L}\p{N}._\/-]{1,100}$/u
 export function nombreDeRama(dir: string, n: unknown): string {
   const nombre = typeof n === 'string' ? n.trim() : ''
-  if (!RAMA.test(nombre) || nombre === 'HEAD' || !g(dir, ['check-ref-format', '--branch', nombre], { aunqueFalle: true }).ok) throw new GitError('Ese nombre de rama no sirve. Usa letras, números, guiones y barras, sin espacios.')
+  if (!RAMA.test(nombre) || nombre === 'HEAD' || !g(dir, ['check-ref-format', '--branch', nombre], { aunqueFalle: true }).ok) throw new GitError(tr('git-cambios.cambios.nombre_rama_no_sirve'))
   return nombre
 }
 /** Cambia de rama (o crea una y se pasa a ella). Si hay cambios que la otra rama pisaría, Git no deja y se explica. */
 export function cambiarRama(dir: string, x: { nombre?: unknown; crear?: unknown }): Estado {
   const nombre = nombreDeRama(dir, x.nombre)
   const e = estado(dir)
-  if (!e.repo) throw new GitError('Esta carpeta todavía no tiene Git.')
-  if (e.aMedias) throw new GitError('Hay una fusión o un rebase a medias. Termínalo antes de cambiar de rama.')
+  if (!e.repo) throw new GitError(tr('git-cambios.cambios.sin_git'))
+  if (e.aMedias) throw new GitError(tr('git-cambios.cambios.a_medias_cambiar'))
   const crear = x.crear === true
-  if (crear && e.ramas.includes(nombre)) throw new GitError('Ya hay una rama con ese nombre.')
-  if (!crear && !e.ramas.includes(nombre)) throw new GitError('Esa rama no existe.')
+  if (crear && e.ramas.includes(nombre)) throw new GitError(tr('git-cambios.cambios.rama_ya_existe'))
+  if (!crear && !e.ramas.includes(nombre)) throw new GitError(tr('git-cambios.cambios.rama_no_existe'))
   const r = g(dir, ['switch', '--no-guess', ...(crear ? ['-c', nombre] : [nombre])], { aunqueFalle: true })
-  if (!r.ok) throw new GitError(/would be overwritten|untracked working tree/.test(r.err) ? 'Tienes cambios que esa rama pisaría. Haz commit o guárdalos aparte (Stash) primero.' : `No pude cambiar de rama: ${r.err.split('\n').pop()?.slice(0, 160)}`)
+  if (!r.ok) throw new GitError(/would be overwritten|untracked working tree/.test(r.err) ? tr('git-cambios.cambios.rama_pisaria') : tr('git-cambios.cambios.no_pude_cambiar_rama', { error: r.err.split('\n').pop()?.slice(0, 160) }))
   return estado(dir)
 }
 /** Borra una rama, solo si ya está juntada en otra (nada se pierde). */
 export function borrarRama(dir: string, x: { nombre?: unknown }): Estado {
   const nombre = nombreDeRama(dir, x.nombre)
   const e = estado(dir)
-  if (nombre === e.rama) throw new GitError('No puedes borrar la rama en la que estás.')
-  if (!e.ramas.includes(nombre)) throw new GitError('Esa rama no existe.')
+  if (nombre === e.rama) throw new GitError(tr('git-cambios.cambios.no_borrar_rama_actual'))
+  if (!e.ramas.includes(nombre)) throw new GitError(tr('git-cambios.cambios.rama_no_existe'))
   const r = g(dir, ['branch', '-d', '--', nombre], { aunqueFalle: true })
-  if (!r.ok) throw new GitError(/not fully merged/.test(r.err) ? 'Esa rama tiene commits que no están en ninguna otra: no la borro para que no se pierdan.' : 'No pude borrar la rama.')
+  if (!r.ok) throw new GitError(/not fully merged/.test(r.err) ? tr('git-cambios.cambios.rama_sin_juntar') : tr('git-cambios.cambios.no_pude_borrar_rama'))
   return estado(dir)
 }
 /** Stash: guardar aparte los cambios (también los nuevos), aplicar el último, o sacarlo (aplicar y quitar). */
 export function stash(dir: string, x: { que?: unknown; mensaje?: unknown }): Estado {
   const e = estado(dir)
   if (x.que === 'guardar') {
-    if (!e.archivos.length) throw new GitError('No hay cambios que guardar aparte.')
+    if (!e.archivos.length) throw new GitError(tr('git-cambios.cambios.sin_cambios_stash'))
     const m = typeof x.mensaje === 'string' ? x.mensaje.trim().slice(0, 200) : ''
     g(dir, ['stash', 'push', '-q', '--include-untracked', ...(m ? ['-m', m] : []), '--', '.', ':(exclude,glob).puzel/**'])
   } else if (x.que === 'aplicar' || x.que === 'sacar') {
-    if (!e.stashes) throw new GitError('No hay nada guardado aparte (Stash).')
+    if (!e.stashes) throw new GitError(tr('git-cambios.cambios.sin_stash'))
     const r = g(dir, ['stash', x.que === 'aplicar' ? 'apply' : 'pop', '-q'], { aunqueFalle: true })
-    if (!r.ok) throw new GitError(/conflict/i.test(r.err) ? 'Lo guardado aparte choca con tus cambios: quedaron marcados como choques.' : `No pude aplicarlo: ${r.err.split('\n').pop()?.slice(0, 160)}`)
-  } else throw new GitError('¿Qué hago con el Stash?')
+    if (!r.ok) throw new GitError(/conflict/i.test(r.err) ? tr('git-cambios.cambios.stash_choca') : tr('git-cambios.cambios.no_pude_aplicar', { error: r.err.split('\n').pop()?.slice(0, 160) }))
+  } else throw new GitError(tr('git-cambios.cambios.que_stash'))
   return estado(dir)
 }
 /** Agrega un remoto (por ejemplo «origin» con la dirección de GitHub). */
 export function agregarRemoto(dir: string, x: { nombre?: unknown; url?: unknown }): Estado {
   const nombre = typeof x.nombre === 'string' ? x.nombre.trim() : ''
   const url = typeof x.url === 'string' ? x.url.trim() : ''
-  if (!/^[A-Za-z0-9][\w.-]{0,40}$/.test(nombre)) throw new GitError('Ese nombre no sirve: usa letras y números, por ejemplo «origin».')
-  if (!/^(https:\/\/[\w.-]+(:\d+)?\/[\w./~-]+|git@[\w.-]+:[\w./~-]+|ssh:\/\/[\w.@-]+(:\d+)?\/[\w./~-]+)$/.test(url)) throw new GitError('Esa dirección no sirve. Copia la de GitHub: empieza con https:// o git@.')
-  if (estado(dir).remotos.includes(nombre)) throw new GitError('Ya hay un remoto con ese nombre.')
+  if (!/^[A-Za-z0-9][\w.-]{0,40}$/.test(nombre)) throw new GitError(tr('git-cambios.cambios.nombre_no_sirve'))
+  if (!/^(https:\/\/[\w.-]+(:\d+)?\/[\w./~-]+|git@[\w.-]+:[\w./~-]+|ssh:\/\/[\w.@-]+(:\d+)?\/[\w./~-]+)$/.test(url)) throw new GitError(tr('git-cambios.cambios.direccion_no_sirve'))
+  if (estado(dir).remotos.includes(nombre)) throw new GitError(tr('git-cambios.cambios.remoto_ya_existe'))
   g(dir, ['remote', 'add', '--', nombre, url])
   return estado(dir)
 }
@@ -327,41 +328,41 @@ export function revisarSubida(dir: string, e: Estado) {
   const rango = e.upstream ? ['@{u}..HEAD'] : ['HEAD', ...(e.remotos.length ? ['--not', '--remotes'] : [])]
   const nombres = g(dir, ['log', '--no-ext-diff', '--format=', '--name-only', '--diff-filter=AMR', '-z', ...rango]).out.split('\0').filter(Boolean)
   const malo = nombres.find(esSecreto)
-  if (malo) throw new GitError(`No subí nada: en tus commits va ${malo}, que tiene datos o claves. Pídele a la IA que lo saque de la historia.`)
+  if (malo) throw new GitError(tr('git-cambios.cambios.no_subi_clave_commit', { ruta: malo }))
   const parche = g(dir, ['log', '-p', '--no-ext-diff', '--no-textconv', '--format=', '--no-color', ...rango]).out
   for (const linea of parche.split('\n')) {
     if (!linea.startsWith('+') || linea.startsWith('+++')) continue
-    for (const [re, que] of CLAVES) if (re.test(linea)) throw new GitError(`No subí nada: en tus cambios hay ${que} escrita. Pídele a la IA que la saque de ahí.`)
+    for (const [re, que] of CLAVES) if (re.test(linea)) throw new GitError(tr('git-cambios.cambios.no_subi_clave_cambio', { que }))
   }
 }
 const explicar = (err: string, que: string) => {
-  if (/Authentication failed|could not read Username|Permission denied|403|terminal prompts disabled|invalid credentials/i.test(err)) return 'GitHub no te dejó entrar. Abre la terminal y escribe «gh auth login» (y después «gh auth setup-git»); luego vuelve a intentar.'
-  if (/rejected|non-fast-forward|fetch first/i.test(err)) return 'En GitHub hay cambios que no tienes. Primero trae lo nuevo (Pull) y después sube.'
-  if (/Could not resolve host|unable to access|timed out|Network/i.test(err)) return 'No hay conexión con GitHub. Revisa tu internet y vuelve a intentar.'
-  if (/would be overwritten/i.test(err)) return 'Lo que bajaría pisa cambios tuyos sin guardar. Haz commit (o Stash) y vuelve a intentar.'
-  if (/Not possible to fast-forward|diverging|not possible to fast-forward/i.test(err)) return 'Tu copia y la de GitHub cambiaron las dos por separado, así que no puedo juntarlas solo. Pídele a la IA en la terminal: «junta mis cambios con los de GitHub».'
-  return `No pude ${que}: ${err.split('\n').filter(Boolean).pop()?.slice(0, 160) ?? ''}`
+  if (/Authentication failed|could not read Username|Permission denied|403|terminal prompts disabled|invalid credentials/i.test(err)) return tr('git-cambios.explicar.github_acceso')
+  if (/rejected|non-fast-forward|fetch first/i.test(err)) return tr('git-cambios.explicar.github_cambios')
+  if (/Could not resolve host|unable to access|timed out|Network/i.test(err)) return tr('git-cambios.explicar.sin_conexion')
+  if (/would be overwritten/i.test(err)) return tr('git-cambios.explicar.bajaria_pisa')
+  if (/Not possible to fast-forward|diverging|not possible to fast-forward/i.test(err)) return tr('git-cambios.explicar.divergieron')
+  return tr('git-cambios.explicar.no_pude', { que, error: err.split('\n').filter(Boolean).pop()?.slice(0, 160) ?? '' })
 }
 /** Push: sube la rama de ahora. Si no tenía rama de arriba, la publica en origin. */
 export function subir(dir: string): Estado {
   const e = estado(dir)
-  if (!e.repo || !e.rama) throw new GitError('No estás en ninguna rama: elige una primero.')
-  if (!e.remoto) throw new GitError('Todavía no hay dónde subir. Toca «Publicar en GitHub».')
+  if (!e.repo || !e.rama) throw new GitError(tr('git-cambios.cambios.no_rama_para_subir'))
+  if (!e.remoto) throw new GitError(tr('git-cambios.cambios.sin_donde_subir'))
   revisarSubida(dir, e)
   const r = g(dir, ['push', '--porcelain', ...(e.upstream ? [] : ['-u', 'origin', `refs/heads/${e.rama}:refs/heads/${e.rama}`])], { aunqueFalle: true, timeout: 180_000 })
-  if (!r.ok) throw new GitError(explicar(r.err, 'subir'))
+  if (!r.ok) throw new GitError(explicar(r.err, tr('git-cambios.explicar.accion_subir')))
   return estado(dir)
 }
 /** Pull: trae lo nuevo solo si se puede adelantar sin juntar (fast-forward). */
 export function bajar(dir: string): Estado {
   const e = estado(dir)
-  if (!e.repo || !e.upstream) throw new GitError('Esta rama no está conectada con GitHub todavía: publícala primero.')
-  if (e.aMedias) throw new GitError('Hay una fusión o un rebase a medias. Termínalo antes de bajar.')
+  if (!e.repo || !e.upstream) throw new GitError(tr('git-cambios.cambios.rama_sin_github'))
+  if (e.aMedias) throw new GitError(tr('git-cambios.cambios.a_medias_bajar'))
   const f = g(dir, ['fetch', '--quiet', '--no-tags'], { aunqueFalle: true, timeout: 180_000 })
-  if (!f.ok) throw new GitError(explicar(f.err, 'bajar'))
+  if (!f.ok) throw new GitError(explicar(f.err, tr('git-cambios.explicar.accion_bajar')))
   if (!estado(dir).atras) return estado(dir)
   const m = g(dir, ['merge', '--ff-only', '--no-edit', '@{u}'], { aunqueFalle: true })
-  if (!m.ok) throw new GitError(explicar(m.err, 'bajar'))
+  if (!m.ok) throw new GitError(explicar(m.err, tr('git-cambios.explicar.accion_bajar')))
   return estado(dir)
 }
 /** Sync: Pull y después Push, como el botón de VS Code. */
@@ -376,7 +377,7 @@ export function traer(dir: string, avisar = false): Estado {
   const e = estado(dir)
   if (e.remotos.length) {
     const r = g(dir, ['fetch', '--quiet', '--no-tags', ...(e.upstream ? [] : ['--all'])], { aunqueFalle: true, timeout: 30_000, env: { GIT_SSH_COMMAND: 'ssh -o BatchMode=yes' } })
-    if (!r.ok && avisar) throw new GitError(explicar(r.err, 'traer las novedades'))
+    if (!r.ok && avisar) throw new GitError(explicar(r.err, tr('git-cambios.explicar.accion_traer')))
   }
   return estado(dir)
 }
@@ -393,9 +394,9 @@ export function historial(dir: string): Commit[] {
 }
 /** Los archivos de un commit, con su letra. */
 export function archivosDe(dir: string, hash: unknown): { ruta: string; letra: Letra }[] {
-  if (typeof hash !== 'string' || !/^[a-f0-9]{7,40}$/.test(hash)) throw new GitError('Ese commit no existe.')
+  if (typeof hash !== 'string' || !/^[a-f0-9]{7,40}$/.test(hash)) throw new GitError(tr('git-cambios.cambios.commit_no_existe'))
   const r = g(dir, ['show', '--no-ext-diff', '--format=', '--name-status', '-z', '--first-parent', '-m', hash], { aunqueFalle: true })
-  if (!r.ok) throw new GitError('Ese commit no existe.')
+  if (!r.ok) throw new GitError(tr('git-cambios.cambios.commit_no_existe'))
   const xs = r.out.split('\0').filter(Boolean)
   const out: { ruta: string; letra: Letra }[] = []
   for (let i = 0; i < xs.length; i++) {

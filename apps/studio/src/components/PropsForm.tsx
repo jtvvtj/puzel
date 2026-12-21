@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { PropField } from '@tgh/registry/schema'
 import { cn } from '@/lib/cn'
+import { Selector } from '@/components/Selector'
 
 const input =
   'h-8 w-full min-w-0 rounded-lg border bg-background px-2.5 text-[13px] shadow-xs outline-none transition-[border-color,box-shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25'
@@ -100,17 +101,18 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                 <input id={id} className={cn(input, 'font-mono')} value={String(v ?? '')} placeholder="#ffffff, rgb(…), var(--…)" onChange={(e) => set(k, e.target.value)} />
               </div>
             ) : f.type === 'select' ? (
-              <select id={id} className={cn(input, 'tgh-select pr-8')} value={String(v ?? '')} onChange={(e) => set(k, e.target.value)}>
-                <option value="">—</option>
-                {f.options.map((o) => {
-                  const ov = typeof o === 'string' ? o : String(o.value)
-                  return (
-                    <option key={ov} value={ov}>
-                      {typeof o === 'string' ? o : o.label}
-                    </option>
-                  )
-                })}
-              </select>
+              <Selector
+                id={id}
+                etiqueta={label}
+                estilo="campo"
+                className="w-full"
+                valor={String(v ?? '')}
+                onCambio={(x) => set(k, x)}
+                opciones={[
+                  { valor: '', texto: '—' },
+                  ...f.options.map((o) => (typeof o === 'string' ? { valor: o, texto: o } : { valor: String(o.value), texto: o.label })),
+                ]}
+              />
             ) : null}
           </div>
         )

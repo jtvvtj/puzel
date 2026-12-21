@@ -1,6 +1,6 @@
 /**
  * «Notas»: el bloc de notas de cada app. Una página con todas, el botón «Anotar» que se pone donde se ve la cosa
- * (el mapa, el mapa de tu app, Archivos y tu app funcionando) y el puntito con las pendientes.
+ * (el mapa de piezas, la arquitectura, Archivos y tu app funcionando) y el puntito con las pendientes.
  */
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, Circle, Pencil, Plus, Sparkles, StickyNote, Trash2
 import { Dicho, ElegirApp, Espera, Hoja, Pestanas, SinApp, useMiApp } from '@/components/piezas-ui'
 import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { t as tr, useT } from '@/lib/idioma'
 import { dondeEnPalabras, irA, ligadaEnPalabras, pedirALaIa, useNotas, type Ligada, type NotaT } from '@/lib/notas'
 import { textoDe } from '@/lib/taller'
 
@@ -27,14 +28,14 @@ export function useNotasDe(app: string | null | undefined) {
 
 /** El puntito con el número de notas pendientes. */
 export const Puntito = ({ n, className }: { n: number; className?: string }) =>
-  n > 0 ? <span title={n === 1 ? '1 nota pendiente' : `${n} notas pendientes`} aria-label={n === 1 ? '1 nota pendiente' : `${n} notas pendientes`} className={cn('inline-grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#f5b544] px-1 text-[11px] leading-none font-bold text-[#17191d] tabular-nums', className)}>{n}</span> : null
+  n > 0 ? <span title={tr('pantalla-archivos.notas.notas_pendientes', { n })} aria-label={tr('pantalla-archivos.notas.notas_pendientes', { n })} className={cn('inline-grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#f5b544] px-1 text-[11px] leading-none font-bold text-[#17191d] tabular-nums', className)}>{n}</span> : null
 
 /** «Anotar»: abre un cuadro para escribir la nota, ya ligada a lo que se está mirando. */
-export function Anotar({ app, ligada, className, etiqueta = 'Anotar', conPagina, children }: { app: string; ligada: Ligada | (() => Ligada); className?: string; etiqueta?: string; conPagina?: boolean; children?: React.ReactNode }) {
+export function Anotar({ app, ligada, className, etiqueta = tr('pantalla-archivos.comun.anotar'), conPagina, children }: { app: string; ligada: Ligada | (() => Ligada); className?: string; etiqueta?: string; conPagina?: boolean; children?: React.ReactNode }) {
   const [abierto, setAbierto] = useState<Ligada | null>(null)
   return (
     <>
-      <button type="button" className={className} onClick={() => setAbierto(typeof ligada === 'function' ? ligada() : ligada)} title="Dejar una nota sobre esto">
+      <button type="button" className={className} onClick={() => setAbierto(typeof ligada === 'function' ? ligada() : ligada)} title={tr('pantalla-archivos.notas.dejar_nota')}>
         {children ?? <><StickyNote className="size-4" aria-hidden /> {etiqueta}</>}
       </button>
       {abierto && <CuadroNota app={app} ligada={abierto} conPagina={conPagina} alCerrar={() => setAbierto(null)} />}
@@ -43,6 +44,7 @@ export function Anotar({ app, ligada, className, etiqueta = 'Anotar', conPagina,
 }
 
 function CuadroNota({ app, ligada, nota, conPagina, alCerrar }: { app: string; ligada: Ligada; nota?: NotaT; conPagina?: boolean; alCerrar: () => void }) {
+  const t = useT()
   const { crear, cambiar } = useNotas()
   const ir = useNavigate()
   const [texto, setTexto] = useState(nota?.texto ?? '')
@@ -57,7 +59,7 @@ function CuadroNota({ app, ligada, nota, conPagina, alCerrar }: { app: string; l
       if (nota) await cambiar(app, nota.id, { texto })
       else await crear(app, texto, l)
       alCerrar()
-      if (!nota) toast('Nota guardada.', { label: 'Ver las notas', onClick: () => void ir({ to: '/notas' }) })
+      if (!nota) toast(t('pantalla-archivos.notas.nota_guardada'), { label: t('pantalla-archivos.notas.ver_notas'), onClick: () => void ir({ to: '/notas' }) })
     } catch (e) {
       setError(textoDe(e))
     } finally {
@@ -65,24 +67,24 @@ function CuadroNota({ app, ligada, nota, conPagina, alCerrar }: { app: string; l
     }
   }
   return (
-    <Dialog open onClose={alCerrar} title={nota ? 'Cambiar la nota' : 'Nueva nota'} className="max-w-lg" initialFocus="textarea">
+    <Dialog open onClose={alCerrar} title={nota ? t('pantalla-archivos.notas.cambiar_nota') : t('pantalla-archivos.notas.nueva_nota')} className="max-w-lg" initialFocus="textarea">
       <form className="space-y-4 px-6 pb-6" onSubmit={(e) => (e.preventDefault(), void listo())}>
         {conPagina ? (
           <label className="block">
-            <span className="mb-1 block text-sm font-medium">¿En qué página? (su dirección)</span>
+            <span className="mb-1 block text-sm font-medium">{t('pantalla-archivos.notas.en_que_pagina')}</span>
             <input value={pagina} onChange={(e) => setPagina(e.target.value)} maxLength={300} placeholder="/carrito" className="h-10 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm outline-none focus-visible:border-ring" />
           </label>
         ) : (
-          <p className="text-sm text-muted-foreground">Va ligada a: <span className="font-medium text-foreground">{ligadaEnPalabras(l)}</span></p>
+          <p className="text-sm text-muted-foreground">{t('pantalla-archivos.notas.va_ligada')} <span className="font-medium text-foreground">{ligadaEnPalabras(l)}</span></p>
         )}
         <label className="block">
-          <span className="sr-only">Qué quieres anotar</span>
-          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={5} placeholder="Por ejemplo: falta revisar justamente este error" onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && void listo()} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-[15px] outline-none focus-visible:border-ring" />
+          <span className="sr-only">{t('pantalla-archivos.notas.que_anotar')}</span>
+          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={5} placeholder={t('pantalla-archivos.notas.ejemplo_nota')} onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && void listo()} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-[15px] outline-none focus-visible:border-ring" />
         </label>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <div className="flex justify-end gap-2">
-          <Button type="button" size="md" variant="ghost" onClick={alCerrar}>Cancelar</Button>
-          <Button type="submit" size="md" variant="primary" disabled={!texto.trim() || guardando}>{guardando ? 'Guardando…' : 'Guardar la nota'}</Button>
+          <Button type="button" size="md" variant="ghost" onClick={alCerrar}>{t('pantalla-archivos.comun.cancelar')}</Button>
+          <Button type="submit" size="md" variant="primary" disabled={!texto.trim() || guardando}>{guardando ? t('pantalla-archivos.comun.guardando') : t('pantalla-archivos.notas.guardar_nota')}</Button>
         </div>
       </form>
     </Dialog>
@@ -92,15 +94,24 @@ function CuadroNota({ app, ligada, nota, conPagina, alCerrar }: { app: string; l
 // ---------------------------------------------------------------- la página
 type Cual = 'pendientes' | 'hechas' | 'todas'
 type Donde = 'todo' | Ligada['tipo']
-const DONDE: [Donde, string][] = [['todo', 'En todo'], ['pieza', 'Mapa'], ['infra', 'Mapa de tu app'], ['archivo', 'Archivos'], ['pagina', 'Páginas'], ['app', 'Sin ligar']]
+const DONDE = (): [Donde, string][] => [
+  ['todo', tr('pantalla-archivos.notas.en_todo')],
+  ['pieza', tr('pantalla-archivos.comun.mapa_piezas')],
+  ['infra', tr('pantalla-archivos.comun.arquitectura')],
+  ['archivo', tr('pantalla-archivos.comun.archivos')],
+  ['pagina', tr('pantalla-archivos.notas.paginas')],
+  ['app', tr('pantalla-archivos.notas.sin_ligar')],
+]
 
 export function NotasPage() {
+  const t = useT()
   const { app, apps, error } = useMiApp()
   if (!apps) return <Espera />
-  if (!app) return error ? <Hoja titulo="Notas"><Dicho>{error}</Dicho></Hoja> : <SinApp para="Cuando tengas una, aquí podrás dejar notas sobre ella." />
+  if (!app) return error ? <Hoja titulo={t('pantalla-archivos.notas.titulo')}><Dicho>{error}</Dicho></Hoja> : <SinApp para={t('pantalla-archivos.notas.sin_app')} />
   return <Notas key={app.id} app={app.id} nombre={app.nombre} abierta={!!app.abierta} />
 }
 function Notas({ app, nombre, abierta }: { app: string; nombre: string; abierta: boolean }) {
+  const t = useT()
   const notas = useNotasDe(app)
   const { error, cambiar, borrar, cargar } = useNotas()
   const ir = useNavigate()
@@ -111,30 +122,30 @@ function Notas({ app, nombre, abierta }: { app: string; nombre: string; abierta:
   const ver = useMemo(() => (notas ?? []).filter((n) => (cual === 'todas' || (cual === 'hechas') === (n.estado === 'hecha')) && (donde === 'todo' || n.ligada.tipo === donde)), [notas, cual, donde])
   const cuenta = (c: Cual) => (notas ?? []).filter((n) => c === 'todas' || (c === 'hechas') === (n.estado === 'hecha')).length
   const hacer = (p: Promise<unknown>) => void p.catch((e) => toast(textoDe(e)))
-  const opcionesDonde = DONDE.filter(([d]) => !(abierta && d === 'pieza'))
+  const opcionesDonde = DONDE().filter(([d]) => !(abierta && d === 'pieza'))
   return (
-    <Hoja titulo={`Notas de ${nombre}`} bajada="Lo que no quieres olvidar de tu app. Cada nota puede ir ligada a una pieza, un archivo o una página: tócala para ir ahí." acciones={<><ElegirApp /><Button size="md" variant="primary" onClick={() => setNueva(true)}><Plus /> Nueva nota</Button></>}>
+    <Hoja titulo={t('pantalla-archivos.notas.notas_de', { nombre })} bajada={t('pantalla-archivos.notas.bajada')} acciones={<><ElegirApp /><Button size="md" variant="primary" onClick={() => setNueva(true)}><Plus /> {t('pantalla-archivos.notas.nueva_nota')}</Button></>}>
       <div className="flex flex-wrap items-center gap-3">
-        <Pestanas etiqueta="Cuáles notas" valor={cual} alCambiar={setCual} opciones={[['pendientes', `Pendientes (${cuenta('pendientes')})`], ['hechas', `Hechas (${cuenta('hechas')})`], ['todas', 'Todas']]} />
-        <Pestanas etiqueta="Dónde están ligadas" valor={donde} alCambiar={setDonde} opciones={opcionesDonde} />
+        <Pestanas etiqueta={t('pantalla-archivos.notas.cuales_notas')} valor={cual} alCambiar={setCual} opciones={[['pendientes', t('pantalla-archivos.notas.pendientes', { n: cuenta('pendientes') })], ['hechas', t('pantalla-archivos.notas.hechas', { n: cuenta('hechas') })], ['todas', t('pantalla-archivos.notas.todas')]]} />
+        <Pestanas etiqueta={t('pantalla-archivos.notas.donde_ligadas')} valor={donde} alCambiar={setDonde} opciones={opcionesDonde} />
       </div>
       {error && !notas ? (
-        <Dicho der={<Button size="md" onClick={() => void cargar(app)}>Intentar de nuevo</Button>}>{error}</Dicho>
+        <Dicho der={<Button size="md" onClick={() => void cargar(app)}>{t('pantalla-archivos.notas.intentar_de_nuevo')}</Button>}>{error}</Dicho>
       ) : !notas ? (
-        <Espera>Leyendo las notas…</Espera>
+        <Espera>{t('pantalla-archivos.notas.leyendo')}</Espera>
       ) : !ver.length ? (
         <div className="rounded-xl border border-dashed px-6 py-10 text-center text-muted-foreground">
-          {notas.length ? 'No hay notas así.' : <>Todavía no hay notas. Usa «Anotar» en el mapa, en Archivos (marca unos renglones) o en tu app, o crea una aquí.</>}
+          {notas.length ? t('pantalla-archivos.notas.no_hay_asi') : t('pantalla-archivos.notas.vacio', { anotar: t('pantalla-archivos.comun.anotar') })}
         </div>
       ) : (
-        <ul className="divide-y rounded-xl border bg-card" aria-label="Notas">
+        <ul className="divide-y rounded-xl border bg-card" aria-label={t('pantalla-archivos.notas.titulo')}>
           {ver.map((n) => {
             const aviso = dondeEnPalabras(n)
             const hecha = n.estado === 'hecha'
             const destino = n.ligada.tipo !== 'app' && !(abierta && n.ligada.tipo === 'pieza')
             return (
               <li key={n.id} className="flex items-start gap-3 px-4 py-3.5">
-                <button type="button" aria-pressed={hecha} aria-label={hecha ? 'Hecha. Marcarla pendiente' : 'Pendiente. Marcarla hecha'} title={hecha ? 'Marcarla pendiente' : 'Marcarla hecha'} onClick={() => hacer(cambiar(app, n.id, { estado: hecha ? 'pendiente' : 'hecha' }))} className={cn('mt-0.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full border', hecha ? 'border-enlace bg-enlace/15 text-enlace' : 'border-input text-muted-foreground hover:text-foreground')}>
+                <button type="button" aria-pressed={hecha} aria-label={hecha ? t('pantalla-archivos.notas.hecha_marcar_pendiente') : t('pantalla-archivos.notas.pendiente_marcar_hecha')} title={hecha ? t('pantalla-archivos.notas.marcar_pendiente') : t('pantalla-archivos.notas.marcar_hecha')} onClick={() => hacer(cambiar(app, n.id, { estado: hecha ? 'pendiente' : 'hecha' }))} className={cn('mt-0.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full border', hecha ? 'border-enlace bg-enlace/15 text-enlace' : 'border-input text-muted-foreground hover:text-foreground')}>
                   {hecha ? <Check className="size-4" aria-hidden /> : <Circle className="size-3 opacity-0" aria-hidden />}
                 </button>
                 <div className="min-w-0 flex-1">
@@ -150,9 +161,9 @@ function Notas({ app, nombre, abierta }: { app: string; nombre: string; abierta:
                   {aviso && <p className={cn('mt-1 text-sm', n.donde && !n.donde.esta ? 'text-aviso' : 'text-muted-foreground')}>{aviso}</p>}
                 </div>
                 <div className="flex shrink-0 flex-wrap justify-end gap-1">
-                  <Button size="sm" variant="ghost" onClick={() => void ir({ to: pedirALaIa(app, n) })} title="Deja la nota escrita en el chat, sin enviarla"><Sparkles /> Pedírselo a la IA</Button>
-                  <Button size="icon-sm" variant="ghost" aria-label="Cambiar la nota" title="Cambiar la nota" onClick={() => setEditando(n)}><Pencil /></Button>
-                  <Button size="icon-sm" variant="ghost" aria-label="Borrar la nota" title="Borrar la nota" onClick={() => window.confirm('¿Borrar esta nota?') && hacer(borrar(app, n.id))}><Trash2 /></Button>
+                  <Button size="sm" variant="ghost" onClick={() => void ir({ to: pedirALaIa(app, n) })} title={t('pantalla-archivos.notas.dejar_en_chat')}><Sparkles /> {t('pantalla-archivos.notas.pedir_ia')}</Button>
+                  <Button size="icon-sm" variant="ghost" aria-label={t('pantalla-archivos.notas.cambiar_nota')} title={t('pantalla-archivos.notas.cambiar_nota')} onClick={() => setEditando(n)}><Pencil /></Button>
+                  <Button size="icon-sm" variant="ghost" aria-label={t('pantalla-archivos.notas.borrar_nota')} title={t('pantalla-archivos.notas.borrar_nota')} onClick={() => window.confirm(t('pantalla-archivos.notas.confirmar_borrar')) && hacer(borrar(app, n.id))}><Trash2 /></Button>
                 </div>
               </li>
             )

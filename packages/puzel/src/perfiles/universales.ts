@@ -6,42 +6,43 @@
  * Nunca se leen ni se muestran valores de .env ni las claves encontradas: solo nombres de variables y dónde están.
  */
 import YAML from 'yaml'
+import { t } from '../idioma'
 import { leer, seccion, toml } from './detectar'
 import type { EstadoPerfil, FichaArranque, Perfil, ReglaPerfil } from './tipos'
 
 const BP = 'https://www.bestpractices.dev/es/criteria/0'
 const SC = (c: string) => `https://github.com/ossf/scorecard/blob/main/docs/checks.md#${c}`
 export const META: Record<string, { regla: string; porque: string; enlace: string }> = {
-  'UNI-01': { regla: 'No hay claves escritas en el código', porque: 'Una clave subida a internet se roba en minutos y el dueño paga la cuenta.', enlace: `${BP}#0.no_leaked_credentials` },
-  'UNI-02': { regla: 'Tampoco hay claves en el historial', porque: 'Borrar la clave del archivo no basta: sigue en las versiones viejas.', enlace: 'https://github.com/gitleaks/gitleaks#scanning-modes' },
-  'UNI-03': { regla: 'El archivo de claves real no está en el repo, y hay uno de ejemplo', porque: 'Sin un ejemplo nadie sabe qué configurar; con el real subido, se filtran claves.', enlace: 'https://12factor.net/es/config' },
-  'UNI-06': { regla: 'Tiene la lista exacta de versiones de sus paquetes', porque: 'Sin ella, cada instalación baja versiones distintas: «en mi computador funcionaba».', enlace: SC('pinned-dependencies') },
-  'UNI-08': { regla: 'Ningún paquete tiene fallas conocidas graves', porque: 'La mayoría de los ataques usan fallas ya publicadas en paquetes viejos.', enlace: SC('vulnerabilities') },
-  'UNI-09': { regla: 'Para cada falla grave se sabe a qué versión subir', porque: '«Sube X de 1.2 a 1.4» se arregla; «tienes 14 fallas» solo asusta.', enlace: `${BP}#0.vulnerabilities_fixed_60_days` },
-  'UNI-11': { regla: 'Los paquetes vienen de registros oficiales y con versión fija', porque: 'Un paquete bajado de una rama o de una dirección cualquiera puede cambiar sin aviso.', enlace: SC('pinned-dependencies') },
-  'UNI-12': { regla: 'Hay un robot que propone actualizaciones', porque: 'Sin él, las fallas nuevas no se arreglan hasta que alguien se acuerda.', enlace: SC('dependency-update-tool') },
-  'UNI-13': { regla: 'Tiene licencia conocida, en un archivo en la raíz', porque: 'Sin licencia, legalmente nadie puede usar ni copiar el código, aunque esté público.', enlace: `${BP}#0.floss_license` },
-  'UNI-14': { regla: 'La licencia del archivo de paquetes coincide con la del archivo LICENSE', porque: 'Si uno dice MIT y el otro GPL, no se sabe cuál vale.', enlace: 'https://spdx.org/licenses/' },
-  'UNI-15': { regla: 'Se conocen las licencias de todos los paquetes', porque: 'Un paquete con licencia que obliga (como AGPL) puede obligarte a publicar todo tu código.', enlace: 'https://github.com/google/osv-scanner' },
-  'UNI-16': { regla: 'El código copiado de otros conserva su aviso de licencia', porque: 'Copiar sin el aviso viola casi todas las licencias, hasta la MIT.', enlace: 'https://reuse.software/' },
-  'UNI-17': { regla: 'Se instala desde cero', porque: 'Si instalar requiere pasos secretos, nadie más puede usarlo.', enlace: `${BP}#0.build` },
-  'UNI-18': { regla: 'Compila sin errores', porque: 'Si no compila, nada más importa.', enlace: `${BP}#0.build` },
-  'UNI-19': { regla: 'Arranca y responde', porque: 'Compilar no es funcionar.', enlace: 'https://clig.dev/#the-basics' },
-  'UNI-22': { regla: 'Tiene pruebas propias', porque: 'Sin pruebas, cada cambio (tuyo o de la IA) puede romper algo sin que nadie lo note.', enlace: `${BP}#0.test` },
-  'UNI-23': { regla: 'Sus pruebas pasan, encerradas y sin internet', porque: 'Pruebas que fallan son peores que no tenerlas: la gente aprende a ignorarlas.', enlace: `${BP}#0.test_invocation` },
-  'UNI-27': { regla: 'El README dice qué es, cómo instalarlo, cómo usarlo y cómo probarlo', porque: 'Es lo primero que lee cualquiera; si no está, se abandona.', enlace: `${BP}#0.documentation_basics` },
-  'UNI-29': { regla: 'Los enlaces internos de la documentación no están rotos', porque: 'Un enlace roto a la guía deja a la persona sin salida.', enlace: 'https://github.com/lycheeverse/lychee' },
-  'UNI-30': { regla: 'Dice cómo avisar de una falla de seguridad', porque: 'Sin un canal privado, las fallas se publican antes de arreglarse.', enlace: SC('security-policy') },
-  'UNI-31': { regla: 'Hay revisión automática (CI) que corre las pruebas en cada cambio', porque: 'Si las pruebas solo corren a mano, no corren.', enlace: SC('ci-tests') },
-  'UNI-32': { regla: 'Los workflows no tienen patrones peligrosos', porque: 'Un workflow mal hecho deja que un desconocido robe los secretos del repo con un pull request.', enlace: SC('dangerous-workflow') },
-  'UNI-33': { regla: 'Los workflows piden solo los permisos que necesitan', porque: 'Si un paso es engañado, un permiso de escritura total puede reescribir el repo.', enlace: SC('token-permissions') },
-  'UNI-34': { regla: 'Acciones fijadas por su huella e imágenes con versión', porque: 'Una etiqueta se puede mover a código malicioso; una huella no.', enlace: SC('pinned-dependencies') },
-  'UNI-35': { regla: 'No hay programas ya compilados guardados en el repo', porque: 'Un programa compilado no se puede revisar: puede traer cualquier cosa.', enlace: SC('binary-artifacts') },
-  'UNI-36': { regla: 'El Dockerfile sigue buenas prácticas', porque: 'Un contenedor que corre como administrador multiplica el daño de cualquier falla.', enlace: 'https://docs.docker.com/build/building/best-practices/' },
-  'UNI-39': { regla: 'Tiene una versión, y es la misma en todas partes', porque: 'Si no se sabe qué versión tienes, no se sabe si tiene una falla publicada.', enlace: `${BP}#0.version_unique` },
-  'UNI-40': { regla: 'Cada versión explica qué cambió', porque: 'Quien actualiza necesita saber si algo se rompe o si es urgente.', enlace: `${BP}#0.release_notes` },
-  'UNI-43': { regla: 'Está mantenido (cambios en los últimos 90 días)', porque: 'Un proyecto abandonado no arregla sus fallas.', enlace: SC('maintained') },
-  'UNI-44': { regla: 'Su puntaje OpenSSF Scorecard es razonable (5 o más)', porque: 'Resume en un número 20 señales de seguridad que una persona no revisaría.', enlace: 'https://scorecard.dev/' },
+  'UNI-01': { get regla() { return t('perfiles-universales.meta.uni01.regla') }, get porque() { return t('perfiles-universales.meta.uni01.porque') }, enlace: `${BP}#0.no_leaked_credentials` },
+  'UNI-02': { get regla() { return t('perfiles-universales.meta.uni02.regla') }, get porque() { return t('perfiles-universales.meta.uni02.porque') }, enlace: 'https://github.com/gitleaks/gitleaks#scanning-modes' },
+  'UNI-03': { get regla() { return t('perfiles-universales.meta.uni03.regla') }, get porque() { return t('perfiles-universales.meta.uni03.porque') }, enlace: 'https://12factor.net/es/config' },
+  'UNI-06': { get regla() { return t('perfiles-universales.meta.uni06.regla') }, get porque() { return t('perfiles-universales.meta.uni06.porque') }, enlace: SC('pinned-dependencies') },
+  'UNI-08': { get regla() { return t('perfiles-universales.meta.uni08.regla') }, get porque() { return t('perfiles-universales.meta.uni08.porque') }, enlace: SC('vulnerabilities') },
+  'UNI-09': { get regla() { return t('perfiles-universales.meta.uni09.regla') }, get porque() { return t('perfiles-universales.meta.uni09.porque') }, enlace: `${BP}#0.vulnerabilities_fixed_60_days` },
+  'UNI-11': { get regla() { return t('perfiles-universales.meta.uni11.regla') }, get porque() { return t('perfiles-universales.meta.uni11.porque') }, enlace: SC('pinned-dependencies') },
+  'UNI-12': { get regla() { return t('perfiles-universales.meta.uni12.regla') }, get porque() { return t('perfiles-universales.meta.uni12.porque') }, enlace: SC('dependency-update-tool') },
+  'UNI-13': { get regla() { return t('perfiles-universales.meta.uni13.regla') }, get porque() { return t('perfiles-universales.meta.uni13.porque') }, enlace: `${BP}#0.floss_license` },
+  'UNI-14': { get regla() { return t('perfiles-universales.meta.uni14.regla') }, get porque() { return t('perfiles-universales.meta.uni14.porque') }, enlace: 'https://spdx.org/licenses/' },
+  'UNI-15': { get regla() { return t('perfiles-universales.meta.uni15.regla') }, get porque() { return t('perfiles-universales.meta.uni15.porque') }, enlace: 'https://github.com/google/osv-scanner' },
+  'UNI-16': { get regla() { return t('perfiles-universales.meta.uni16.regla') }, get porque() { return t('perfiles-universales.meta.uni16.porque') }, enlace: 'https://reuse.software/' },
+  'UNI-17': { get regla() { return t('perfiles-universales.meta.uni17.regla') }, get porque() { return t('perfiles-universales.meta.uni17.porque') }, enlace: `${BP}#0.build` },
+  'UNI-18': { get regla() { return t('perfiles-universales.meta.uni18.regla') }, get porque() { return t('perfiles-universales.meta.uni18.porque') }, enlace: `${BP}#0.build` },
+  'UNI-19': { get regla() { return t('perfiles-universales.meta.uni19.regla') }, get porque() { return t('perfiles-universales.meta.uni19.porque') }, enlace: 'https://clig.dev/#the-basics' },
+  'UNI-22': { get regla() { return t('perfiles-universales.meta.uni22.regla') }, get porque() { return t('perfiles-universales.meta.uni22.porque') }, enlace: `${BP}#0.test` },
+  'UNI-23': { get regla() { return t('perfiles-universales.meta.uni23.regla') }, get porque() { return t('perfiles-universales.meta.uni23.porque') }, enlace: `${BP}#0.test_invocation` },
+  'UNI-27': { get regla() { return t('perfiles-universales.meta.uni27.regla') }, get porque() { return t('perfiles-universales.meta.uni27.porque') }, enlace: `${BP}#0.documentation_basics` },
+  'UNI-29': { get regla() { return t('perfiles-universales.meta.uni29.regla') }, get porque() { return t('perfiles-universales.meta.uni29.porque') }, enlace: 'https://github.com/lycheeverse/lychee' },
+  'UNI-30': { get regla() { return t('perfiles-universales.meta.uni30.regla') }, get porque() { return t('perfiles-universales.meta.uni30.porque') }, enlace: SC('security-policy') },
+  'UNI-31': { get regla() { return t('perfiles-universales.meta.uni31.regla') }, get porque() { return t('perfiles-universales.meta.uni31.porque') }, enlace: SC('ci-tests') },
+  'UNI-32': { get regla() { return t('perfiles-universales.meta.uni32.regla') }, get porque() { return t('perfiles-universales.meta.uni32.porque') }, enlace: SC('dangerous-workflow') },
+  'UNI-33': { get regla() { return t('perfiles-universales.meta.uni33.regla') }, get porque() { return t('perfiles-universales.meta.uni33.porque') }, enlace: SC('token-permissions') },
+  'UNI-34': { get regla() { return t('perfiles-universales.meta.uni34.regla') }, get porque() { return t('perfiles-universales.meta.uni34.porque') }, enlace: SC('pinned-dependencies') },
+  'UNI-35': { get regla() { return t('perfiles-universales.meta.uni35.regla') }, get porque() { return t('perfiles-universales.meta.uni35.porque') }, enlace: SC('binary-artifacts') },
+  'UNI-36': { get regla() { return t('perfiles-universales.meta.uni36.regla') }, get porque() { return t('perfiles-universales.meta.uni36.porque') }, enlace: 'https://docs.docker.com/build/building/best-practices/' },
+  'UNI-39': { get regla() { return t('perfiles-universales.meta.uni39.regla') }, get porque() { return t('perfiles-universales.meta.uni39.porque') }, enlace: `${BP}#0.version_unique` },
+  'UNI-40': { get regla() { return t('perfiles-universales.meta.uni40.regla') }, get porque() { return t('perfiles-universales.meta.uni40.porque') }, enlace: `${BP}#0.release_notes` },
+  'UNI-43': { get regla() { return t('perfiles-universales.meta.uni43.regla') }, get porque() { return t('perfiles-universales.meta.uni43.porque') }, enlace: SC('maintained') },
+  'UNI-44': { get regla() { return t('perfiles-universales.meta.uni44.regla') }, get porque() { return t('perfiles-universales.meta.uni44.porque') }, enlace: 'https://scorecard.dev/' },
 }
 export const regla = (id: string, estado: EstadoPerfil, detalle: string, donde?: string[]): ReglaPerfil => ({ id, ...META[id]!, estado, detalle, ...(donde?.length ? { donde: donde.slice(0, 30) } : {}) })
 
@@ -78,7 +79,7 @@ const sinPrueba = (h: Hallazgo[]) => h.filter((x) => !PRUEBA.test(x.archivo))
 /** Lee el JSON de gitleaks (con --redact). Solo se guardan archivo, renglón y tipo: nunca la clave. */
 export function leerGitleaks(texto: string): Hallazgo[] {
   const j = JSON.parse(texto.trim()) as { File?: string; StartLine?: number; RuleID?: string; Commit?: string }[]
-  return (Array.isArray(j) ? j : []).map((x) => ({ archivo: String(x.File ?? '').replace(/^\.?\//, ''), linea: Number(x.StartLine) || 0, tipo: String(x.RuleID ?? 'clave'), ...(x.Commit ? { commit: String(x.Commit).slice(0, 8) } : {}) }))
+  return (Array.isArray(j) ? j : []).map((x) => ({ archivo: String(x.File ?? '').replace(/^\.?\//, ''), linea: Number(x.StartLine) || 0, tipo: String(x.RuleID ?? t('perfiles-universales.hallazgo.tipo_clave')), ...(x.Commit ? { commit: String(x.Commit).slice(0, 8) } : {}) }))
 }
 
 interface OsvVuln { id: string; summary?: string; aliases?: string[]; affected?: { package?: { name?: string }; ranges?: { events?: { fixed?: string }[] }[] }[]; database_specific?: { severity?: string } }
@@ -125,18 +126,18 @@ const mayor = (vs: string[]) => (vs.length ? vs.reduce((a, b) => (compararVersio
 // ---------------------------------------------------------------- A. secretos
 
 export function uni01(m: Medidas): ReglaPerfil {
-  if (!m.claves) return regla('UNI-01', 'sin-medir', m.porQue.claves ?? 'No pude buscar claves esta vez.')
+  if (!m.claves) return regla('UNI-01', 'sin-medir', m.porQue.claves ?? t('perfiles-universales.porque.claves'))
   const malas = sinPrueba(m.claves)
   return malas.length
-    ? regla('UNI-01', 'falta', `Encontré ${malas.length} ${malas.length === 1 ? 'clave escrita' : 'claves escritas'} en el código. Sácalas a variables de entorno y cámbialas en el servicio: si ya se subieron a internet, hay que darlas por robadas.`, malas.map((h) => `${h.archivo}, renglón ${h.linea} (${h.tipo})`))
-    : regla('UNI-01', 'cumple', m.claves.length ? `No hay claves en el código. Hay ${m.claves.length} en carpetas de pruebas o ejemplos: revisa que sean de mentira.` : 'No encontré claves escritas en el código.')
+    ? regla('UNI-01', 'falta', t('perfiles-universales.uni01.falta', { n: malas.length }), malas.map((h) => t('perfiles-universales.hallazgo.donde', { archivo: h.archivo, linea: h.linea, version: '', tipo: h.tipo })))
+    : regla('UNI-01', 'cumple', m.claves.length ? t('perfiles-universales.uni01.cumple.con_ejemplos', { n: m.claves.length }) : t('perfiles-universales.uni01.cumple.sin_claves'))
 }
 export function uni02(m: Medidas): ReglaPerfil {
-  if (!m.historial) return regla('UNI-02', 'sin-medir', m.porQue.historial ?? 'No pude mirar el historial esta vez.')
+  if (!m.historial) return regla('UNI-02', 'sin-medir', m.porQue.historial ?? t('perfiles-universales.porque.historial'))
   const malas = sinPrueba(m.historial)
   return malas.length
-    ? regla('UNI-02', 'falta', `En versiones viejas hay ${malas.length} ${malas.length === 1 ? 'clave' : 'claves'}. Cámbialas ya en el servicio: borrarlas del historial no sirve, alguien pudo copiarlas.`, malas.map((h) => `${h.archivo}, renglón ${h.linea}${h.commit ? `, versión ${h.commit}` : ''} (${h.tipo})`))
-    : regla('UNI-02', 'cumple', 'Revisé todas las versiones guardadas y no hay claves.')
+    ? regla('UNI-02', 'falta', t('perfiles-universales.uni02.falta', { n: malas.length }), malas.map((h) => t('perfiles-universales.hallazgo.donde', { archivo: h.archivo, linea: h.linea, version: h.commit ? t('perfiles-universales.hallazgo.version', { commit: h.commit }) : '', tipo: h.tipo })))
+    : regla('UNI-02', 'cumple', t('perfiles-universales.uni02.cumple'))
 }
 
 const VAR_COMUNES = new Set(['PATH', 'HOME', 'NODE_ENV', 'CI', 'DEBUG', 'TERM', 'NO_COLOR', 'FORCE_COLOR', 'CLICOLOR', 'CLICOLOR_FORCE', 'LANG', 'LC_ALL', 'USER', 'USERNAME', 'SHELL', 'PWD', 'TMPDIR', 'TEMP', 'TMP', 'EDITOR', 'VISUAL', 'PAGER', 'COLUMNS', 'LINES', 'TZ', 'RUST_LOG', 'RUST_BACKTRACE', 'GOPATH', 'GOROOT', 'GOOS', 'GOARCH', 'PORT', 'HOST', 'HOSTNAME', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE', 'PYTHONPATH', 'VIRTUAL_ENV', 'GITHUB_ACTIONS', 'COLORTERM', 'NODE_DEBUG', 'BROWSER', 'DISPLAY', 'WAYLAND_DISPLAY', 'SSH_AUTH_SOCK', 'OUT_DIR', 'PROFILE', 'TARGET', 'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY', 'ALL_PROXY', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME', 'XDG_STATE_HOME', 'XDG_RUNTIME_DIR'])
@@ -157,71 +158,72 @@ export function variablesQueLee(dir: string, lista: string[]): Map<string, strin
 export function uni03(dir: string, lista: string[], m: Medidas): ReglaPerfil {
   const guardados = m.enGit ?? []
   const subidos = guardados.filter((f) => SECRETO_ARCHIVO.test(f) && !ES_EJEMPLO.test(f) && !PRUEBA.test(f))
-  if (subidos.length) return regla('UNI-03', 'falta', 'Hay archivos de claves guardados en el repo. Sácalos del repo, agrégalos a .gitignore y cambia las claves que tenían.', subidos)
+  if (subidos.length) return regla('UNI-03', 'falta', t('perfiles-universales.uni03.falta.subidos'), subidos)
   const vars = variablesQueLee(dir, lista)
   const ejemplos = lista.filter((f) => ES_EJEMPLO.test(f) || /(^|\/)config\.example\.\w+$/i.test(f))
   // solo los nombres: del ejemplo, del README y de la documentación (nunca se lee el .env de verdad)
   const docs = [...ejemplos, ...lista.filter((f) => /^(readme[^/]*|docs\/[^/]+\.(md|mkd)|[^/]*\.(md|mkd))$/i.test(f)).slice(0, 50)].map((f) => leer(dir, f, 512 * 1024) ?? '').join('\n')
   const sinNombrar = [...vars].filter(([v]) => !docs.includes(v))
-  if (sinNombrar.length) return regla('UNI-03', 'falta', `El código lee ${sinNombrar.length === 1 ? 'una variable de entorno que' : `${sinNombrar.length} variables de entorno que`} no aparece${sinNombrar.length === 1 ? '' : 'n'} en ningún archivo de ejemplo (como .env.example) ni en el README. Crea un .env.example con sus nombres, sin valores reales.`, sinNombrar.map(([v, f]) => `${v} (se lee en ${f})`))
-  const nota = m.enGit ? '' : ' No tiene historial de git, así que no pude ver qué archivos se suben.'
-  return regla('UNI-03', 'cumple', `${vars.size ? `Las ${vars.size} variables que lee el código están explicadas en el ejemplo o en el README.` : 'El código no lee claves de variables de entorno.'} No hay archivos de claves en el repo.${nota}`)
+  if (sinNombrar.length) return regla('UNI-03', 'falta', sinNombrar.length === 1 ? t('perfiles-universales.uni03.falta.una_variable') : t('perfiles-universales.uni03.falta.varias_variables', { n: sinNombrar.length }), sinNombrar.map(([v, f]) => t('perfiles-universales.uni03.donde', { variable: v, archivo: f })))
+  const nota = m.enGit ? '' : t('perfiles-universales.uni03.nota.sin_git')
+  return regla('UNI-03', 'cumple', `${vars.size ? t('perfiles-universales.uni03.cumple.con_variables', { n: vars.size }) : t('perfiles-universales.uni03.cumple.sin_variables')}${nota}`)
 }
 
 // ---------------------------------------------------------------- B. dependencias
 
 const BLOQUEOS: [RegExp, string[], string][] = [
-  [/^package\.json$/, ['package-lock.json', 'npm-shrinkwrap.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb'], 'package-lock.json (o el de pnpm/yarn/bun)'],
-  [/^Cargo\.toml$/, ['Cargo.lock'], 'Cargo.lock'],
-  [/^go\.mod$/, ['go.sum'], 'go.sum'],
-  [/^composer\.json$/, ['composer.lock'], 'composer.lock'],
-  [/^Gemfile$/, ['Gemfile.lock'], 'Gemfile.lock'],
-  [/^Pipfile$/, ['Pipfile.lock'], 'Pipfile.lock'],
+  [/^package\.json$/, ['package-lock.json', 'npm-shrinkwrap.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb'], 'perfiles-universales.uni06.bloqueo.package_lock'],
+  [/^Cargo\.toml$/, ['Cargo.lock'], 'perfiles-universales.uni06.bloqueo.cargo_lock'],
+  [/^go\.mod$/, ['go.sum'], 'perfiles-universales.uni06.bloqueo.go_sum'],
+  [/^composer\.json$/, ['composer.lock'], 'perfiles-universales.uni06.bloqueo.composer_lock'],
+  [/^Gemfile$/, ['Gemfile.lock'], 'perfiles-universales.uni06.bloqueo.gemfile_lock'],
+  [/^Pipfile$/, ['Pipfile.lock'], 'perfiles-universales.uni06.bloqueo.pipfile_lock'],
 ]
 export function uni06(dir: string, lista: string[], perfil: Perfil, m: Medidas): ReglaPerfil {
   const guardados = new Set(m.enGit ?? lista)
   const faltan: string[] = []
   const vistos: string[] = []
-  for (const [re, locks, nombre] of BLOQUEOS) {
+  for (const [re, locks, nombreClave] of BLOQUEOS) {
     if (!lista.some((f) => re.test(f))) continue
     if (re.source.includes('package') && !/"(dependencies|devDependencies)"\s*:\s*\{\s*"/.test(leer(dir, 'package.json') ?? '')) continue
     if (re.source.includes('go\\.mod') && !/^require\b/m.test(leer(dir, 'go.mod') ?? '')) continue
     if (re.source.includes('Cargo') && !perfil.terminal && !lista.includes('src/main.rs')) {
-      vistos.push('Cargo.toml (biblioteca: no se exige)')
+      vistos.push(t('perfiles-universales.uni06.visto.cargo_biblioteca'))
       continue
     }
+    const nombre = t(nombreClave)
     const hay = locks.find((l) => guardados.has(l))
     if (hay) vistos.push(hay)
-    else faltan.push(locks.some((l) => lista.includes(l)) ? `${nombre} existe pero no está guardado en git` : `falta ${nombre}`)
+    else faltan.push(locks.some((l) => lista.includes(l)) ? t('perfiles-universales.uni06.falta.existe', { nombre }) : t('perfiles-universales.uni06.falta.falta', { nombre }))
   }
   const py = lista.includes('pyproject.toml') || lista.includes('setup.py') || lista.includes('requirements.txt')
   if (py && !lista.includes('Pipfile')) {
     const locks = ['uv.lock', 'poetry.lock', 'pdm.lock', 'pylock.toml'].filter((l) => guardados.has(l))
     const fijos = lista.filter((f) => /^requirements[\w.-]*\.txt$/.test(f)).some((f) => /^[\w.[\]-]+==/m.test(leer(dir, f) ?? ''))
     const esApp = perfil.terminal || perfil.web
-    if (locks.length || fijos) vistos.push(locks[0] ?? 'requirements con versiones exactas (==)')
-    else if (esApp) faltan.push('falta uv.lock, poetry.lock o un requirements.txt con versiones exactas (==)')
-    else vistos.push('paquete de Python (biblioteca: no se exige)')
+    if (locks.length || fijos) vistos.push(locks[0] ?? t('perfiles-universales.uni06.visto.requirements'))
+    else if (esApp) faltan.push(t('perfiles-universales.uni06.falta.python_app'))
+    else vistos.push(t('perfiles-universales.uni06.visto.python_biblioteca'))
   }
-  if (faltan.length) return regla('UNI-06', 'falta', 'Falta la lista exacta de versiones. Genérala con el instalador de tu lenguaje (por ejemplo «npm install», «cargo generate-lockfile» o «uv lock») y guárdala en el repo.', faltan)
-  return vistos.length ? regla('UNI-06', 'cumple', `Tiene su lista exacta: ${vistos.join(', ')}.`) : regla('UNI-06', 'cumple', 'No usa paquetes de afuera.')
+  if (faltan.length) return regla('UNI-06', 'falta', t('perfiles-universales.uni06.falta.general'), faltan)
+  return vistos.length ? regla('UNI-06', 'cumple', t('perfiles-universales.uni06.cumple.con_lista', { lista: vistos.join(', ') })) : regla('UNI-06', 'cumple', t('perfiles-universales.uni06.cumple.sin_paquetes'))
 }
 
 export function uni08(m: Medidas): ReglaPerfil {
-  if (!m.paquetes) return regla('UNI-08', 'sin-medir', m.porQue.paquetes ?? 'No pude revisar los paquetes esta vez.')
+  if (!m.paquetes) return regla('UNI-08', 'sin-medir', m.porQue.paquetes ?? t('perfiles-universales.porque.paquetes'))
   const graves = m.paquetes.flatMap((p) => p.fallas.filter((f) => f.grave).map((f) => ({ p, f })))
   const leves = m.paquetes.reduce((n, p) => n + p.fallas.filter((f) => !f.grave).length, 0)
-  if (graves.length) return regla('UNI-08', 'falta', `${graves.length} ${graves.length === 1 ? 'falla grave conocida' : 'fallas graves conocidas'} en los paquetes${leves ? ` (y ${leves} menores)` : ''}.`, graves.map(({ p, f }) => `${p.nombre} ${p.version}: ${f.ids[0]}${f.resumen ? ` — ${f.resumen}` : ''}`))
-  if (!m.paquetes.length) return regla('UNI-08', 'cumple', 'No encontré paquetes de afuera con versión exacta que revisar.')
-  return regla('UNI-08', 'cumple', `Revisé ${m.paquetes.length} paquetes: ninguno tiene fallas graves conocidas${leves ? ` (hay ${leves} menores)` : ''}.`)
+  if (graves.length) return regla('UNI-08', 'falta', t('perfiles-universales.uni08.falta', { n: graves.length, menores: leves ? t('perfiles-universales.uni08.menores', { n: leves }) : '' }), graves.map(({ p, f }) => t('perfiles-universales.uni08.donde', { nombre: p.nombre, version: p.version, id: f.ids[0], resumen: f.resumen ? t('perfiles-universales.uni08.resumen', { resumen: f.resumen }) : '' })))
+  if (!m.paquetes.length) return regla('UNI-08', 'cumple', t('perfiles-universales.uni08.cumple.sin_paquetes'))
+  return regla('UNI-08', 'cumple', t('perfiles-universales.uni08.cumple.con_paquetes', { n: m.paquetes.length, menores: leves ? t('perfiles-universales.uni08.cumple.menores', { n: leves }) : '' }))
 }
 export function uni09(m: Medidas): ReglaPerfil {
-  if (!m.paquetes) return regla('UNI-09', 'sin-medir', m.porQue.paquetes ?? 'No pude revisar los paquetes esta vez.')
+  if (!m.paquetes) return regla('UNI-09', 'sin-medir', m.porQue.paquetes ?? t('perfiles-universales.porque.paquetes'))
   const graves = m.paquetes.flatMap((p) => p.fallas.filter((f) => f.grave).map((f) => ({ p, f })))
   const conArreglo = graves.filter((x) => x.f.arreglo)
-  if (!graves.length) return regla('UNI-09', 'cumple', 'No hay fallas graves que arreglar.')
-  if (!conArreglo.length) return regla('UNI-09', 'cumple', 'Las fallas graves todavía no tienen arreglo publicado. Hay que estar atento.', graves.map(({ p, f }) => `${p.nombre} ${p.version}: ${f.ids[0]} (sin arreglo todavía)`))
-  return regla('UNI-09', 'falta', 'Hay fallas graves que ya tienen arreglo: sube estos paquetes.', conArreglo.map(({ p, f }) => `sube ${p.nombre} de ${p.version} a ${f.arreglo} (${f.ids[0]})`))
+  if (!graves.length) return regla('UNI-09', 'cumple', t('perfiles-universales.uni09.cumple.sin_fallas'))
+  if (!conArreglo.length) return regla('UNI-09', 'cumple', t('perfiles-universales.uni09.cumple.sin_arreglo'), graves.map(({ p, f }) => t('perfiles-universales.uni09.donde.sin_arreglo', { nombre: p.nombre, version: p.version, id: f.ids[0] ?? '' })))
+  return regla('UNI-09', 'falta', t('perfiles-universales.uni09.falta'), conArreglo.map(({ p, f }) => t('perfiles-universales.uni09.donde.subir', { nombre: p.nombre, desde: p.version, hasta: f.arreglo ?? '', id: f.ids[0] ?? '' })))
 }
 
 export function uni11(dir: string, lista: string[]): ReglaPerfil {
@@ -233,30 +235,30 @@ export function uni11(dir: string, lista: string[]): ReglaPerfil {
       for (const k of ['dependencies', 'devDependencies', 'optionalDependencies'])
         for (const [n, v] of Object.entries(j[k] ?? {})) {
           const s = String(v)
-          if (/^(git\+|git:|https?:|github:|gitlab:|bitbucket:)/.test(s) || /^[\w.-]+\/[\w.-]+(#.*)?$/.test(s) || /^(file|link):\.\.\//.test(s)) malos.push(`${f}: ${n} viene de «${s.slice(0, 80)}»`)
+          if (/^(git\+|git:|https?:|github:|gitlab:|bitbucket:)/.test(s) || /^[\w.-]+\/[\w.-]+(#.*)?$/.test(s) || /^(file|link):\.\.\//.test(s)) malos.push(t('perfiles-universales.uni11.donde.registro', { archivo: f, paquete: n, origen: s.slice(0, 80) }))
         }
     } catch {}
   }
   const cargo = leer(dir, 'Cargo.toml') ?? ''
   for (const m of cargo.matchAll(/^\s*([\w-]+)\s*=\s*\{([^}\n]*)\}/gm)) {
     const d = m[2]!
-    if (/\bgit\s*=/.test(d) && !/\brev\s*=/.test(d)) malos.push(`Cargo.toml: ${m[1]} viene de git sin versión fija${/\bbranch\s*=/.test(d) ? ' (de una rama)' : ''}`)
-    if (/\bpath\s*=\s*"\.\.\//.test(d)) malos.push(`Cargo.toml: ${m[1]} viene de una carpeta fuera del repo`)
+    if (/\bgit\s*=/.test(d) && !/\brev\s*=/.test(d)) malos.push(t('perfiles-universales.uni11.donde.git_sin_version', { paquete: m[1]!, rama: /\bbranch\s*=/.test(d) ? t('perfiles-universales.uni11.donde.de_una_rama') : '' }))
+    if (/\bpath\s*=\s*"\.\.\//.test(d)) malos.push(t('perfiles-universales.uni11.donde.carpeta_fuera', { paquete: m[1]! }))
   }
-  for (const m of (leer(dir, 'go.mod') ?? '').matchAll(/^\s*(?:replace\s+)?(\S+)(?:\s+\S+)?\s*=>\s*(\.\.\/\S*)/gm)) malos.push(`go.mod: ${m[1]} se reemplaza por una carpeta fuera del repo (${m[2]})`)
+  for (const m of (leer(dir, 'go.mod') ?? '').matchAll(/^\s*(?:replace\s+)?(\S+)(?:\s+\S+)?\s*=>\s*(\.\.\/\S*)/gm)) malos.push(t('perfiles-universales.uni11.donde.go_reemplazo', { paquete: m[1]!, carpeta: m[2]! }))
   try {
     const c = JSON.parse(leer(dir, 'composer.json') ?? '{}') as Record<string, Record<string, string> | undefined>
-    for (const k of ['require', 'require-dev']) for (const [n, v] of Object.entries(c[k] ?? {})) if (/^dev-|@dev$/.test(String(v))) malos.push(`composer.json: ${n} usa una versión en desarrollo («${v}»)`)
+    for (const k of ['require', 'require-dev']) for (const [n, v] of Object.entries(c[k] ?? {})) if (/^dev-|@dev$/.test(String(v))) malos.push(t('perfiles-universales.uni11.donde.composer_dev', { paquete: n, version: v }))
   } catch {}
   for (const f of lista.filter((x) => /^requirements[\w.-]*\.txt$/.test(x) || x === 'pyproject.toml'))
-    for (const l of (leer(dir, f) ?? '').split('\n')) if (/(git\+|https?:\/\/)[^\s"']+/.test(l) && !/@[0-9a-f]{40}\b/.test(l) && !/^\s*#/.test(l) && !/^\s*(homepage|repository|documentation|url|source|changelog|issues|tracker)\s*=/i.test(l) && !/^\s*"?[\w ]+"?\s*=\s*"https?:/i.test(l)) malos.push(`${f}: «${l.trim().slice(0, 90)}»`)
-  for (const m of (leer(dir, 'Gemfile') ?? '').matchAll(/^\s*gem\s+['"]([\w-]+)['"][^\n]*\b(git|github):[^\n]*$/gm)) if (!/\bref:/.test(m[0])) malos.push(`Gemfile: ${m[1]} viene de git sin versión fija`)
-  return malos.length ? regla('UNI-11', 'falta', 'Algunos paquetes no vienen de un registro oficial con versión fija. Cámbialos por la versión publicada.', malos) : regla('UNI-11', 'cumple', 'Todos los paquetes vienen de registros oficiales.')
+    for (const l of (leer(dir, f) ?? '').split('\n')) if (/(git\+|https?:\/\/)[^\s"']+/.test(l) && !/@[0-9a-f]{40}\b/.test(l) && !/^\s*#/.test(l) && !/^\s*(homepage|repository|documentation|url|source|changelog|issues|tracker)\s*=/i.test(l) && !/^\s*"?[\w ]+"?\s*=\s*"https?:/i.test(l)) malos.push(t('perfiles-universales.uni11.donde.requirements_url', { archivo: f, linea: l.trim().slice(0, 90) }))
+  for (const m of (leer(dir, 'Gemfile') ?? '').matchAll(/^\s*gem\s+['"]([\w-]+)['"][^\n]*\b(git|github):[^\n]*$/gm)) if (!/\bref:/.test(m[0])) malos.push(t('perfiles-universales.uni11.donde.gemfile_git', { paquete: m[1]! }))
+  return malos.length ? regla('UNI-11', 'falta', t('perfiles-universales.uni11.falta'), malos) : regla('UNI-11', 'cumple', t('perfiles-universales.uni11.cumple'))
 }
 
 export function uni12(lista: string[]): ReglaPerfil {
   const robot = lista.find((f) => /^(\.github\/dependabot\.ya?ml|renovate\.json5?|\.renovaterc(\.json5?)?|\.github\/renovate\.json5?|\.gitlab\/renovate\.json5?)$/.test(f))
-  return robot ? regla('UNI-12', 'cumple', `Tiene un robot de actualizaciones (${robot}).`) : regla('UNI-12', 'falta', 'Nadie avisa cuando sale una versión nueva y segura de un paquete. Si está en GitHub, agrega .github/dependabot.yml (es gratis).')
+  return robot ? regla('UNI-12', 'cumple', t('perfiles-universales.uni12.cumple', { robot })) : regla('UNI-12', 'falta', t('perfiles-universales.uni12.falta'))
 }
 
 // ---------------------------------------------------------------- C. licencias
@@ -289,12 +291,12 @@ export function licenciasDe(dir: string, lista: string[]): { archivo: string; id
 }
 export function uni13(dir: string, lista: string[]): ReglaPerfil {
   const ls = licenciasDe(dir, lista)
-  if (!ls.length) return regla('UNI-13', 'falta', 'No tiene archivo de licencia en la raíz. Sin licencia, nadie puede usar este código legalmente. Si es tuyo, agrega un LICENSE (por ejemplo MIT).')
+  if (!ls.length) return regla('UNI-13', 'falta', t('perfiles-universales.uni13.falta.sin_archivo'))
   const raras = ls.filter((l) => !l.id)
-  if (raras.length === ls.length) return regla('UNI-13', 'falta', 'Tiene archivo de licencia, pero no la reconozco como una licencia conocida. Queda marcada para decidir después.', raras.map((l) => l.archivo))
+  if (raras.length === ls.length) return regla('UNI-13', 'falta', t('perfiles-universales.uni13.falta.no_reconocida'), raras.map((l) => l.archivo))
   const ids = [...new Set(ls.map((l) => l.id).filter(Boolean))]
   const copyleft = ids.filter((x) => /GPL|MPL|EUPL/.test(x!))
-  return regla('UNI-13', 'cumple', `Licencia ${ids.join(' y ')}.${copyleft.length ? ' Ojo: obliga a compartir los cambios (copyleft). Queda marcada, no se quita.' : ''}`, ls.map((l) => `${l.archivo}: ${l.id ?? 'no reconocida'}`))
+  return regla('UNI-13', 'cumple', t('perfiles-universales.uni13.cumple', { licencias: ids.join(' y '), aviso: copyleft.length ? t('perfiles-universales.uni13.aviso_copyleft') : '' }), ls.map((l) => t('perfiles-universales.uni13.donde', { archivo: l.archivo, licencia: l.id ?? t('perfiles-universales.uni13.licencia_no_reconocida') })))
 }
 const normalLic = (x: string) => x.replace(/-(only|or-later)$/i, '').replace(/\+$/, '').replace(/^Apache 2(\.0)?$/i, 'Apache-2.0').replace(/^Apache Software License$/i, 'Apache-2.0').replace(/^MIT License$/i, 'MIT').replace(/^BSD License$/i, 'BSD').replace(/^GPLv3$/i, 'GPL-3.0').replace(/^GPLv2$/i, 'GPL-2.0').toUpperCase()
 /** La licencia que dice el archivo de paquetes (package.json, Cargo.toml, pyproject.toml, composer.json). */
@@ -320,54 +322,55 @@ export function licenciaDelManifiesto(dir: string, lista: string[]): { archivo: 
 export function uni14(dir: string, lista: string[]): ReglaPerfil {
   const ls = licenciasDe(dir, lista).filter((l) => l.id)
   const man = licenciaDelManifiesto(dir, lista)
-  if (!man?.texto) return regla('UNI-14', 'sin-medir', 'El archivo de paquetes no dice su licencia (o no tiene archivo de paquetes).')
-  if (!ls.length) return regla('UNI-14', 'sin-medir', `${man.archivo} dice «${man.texto}», pero no hay un archivo de licencia reconocible para comparar.`)
+  if (!man?.texto) return regla('UNI-14', 'sin-medir', t('perfiles-universales.uni14.sin_medir.sin_licencia'))
+  if (!ls.length) return regla('UNI-14', 'sin-medir', t('perfiles-universales.uni14.sin_medir.sin_archivo', { archivo: man.archivo, licencia: man.texto }))
   const enMan = man.texto.split(/\s+(?:OR|AND|WITH)\s+|[()/,]|\s+or\s+/).map((x) => normalLic(x.trim())).filter(Boolean)
   const enArchivo = ls.map((l) => normalLic(l.id!))
   const coincide = enArchivo.every((a) => enMan.some((m) => m === a || (m === 'BSD' && a.startsWith('BSD')) || m.startsWith(a)))
-  return coincide ? regla('UNI-14', 'cumple', `${man.archivo} y el archivo de licencia dicen lo mismo (${man.texto}).`) : regla('UNI-14', 'falta', `${man.archivo} dice «${man.texto}», pero el archivo de licencia es ${ls.map((l) => l.id).join(' y ')}. Deja las dos iguales.`)
+  return coincide ? regla('UNI-14', 'cumple', t('perfiles-universales.uni14.cumple', { archivo: man.archivo, licencia: man.texto })) : regla('UNI-14', 'falta', t('perfiles-universales.uni14.falta', { archivo: man.archivo, licencia: man.texto, otras: ls.map((l) => l.id).join(' y ') }))
 }
 const COPYLEFT = /\b(A?GPL|LGPL|MPL|EPL|CDDL|EUPL|OSL|SSPL|CPAL)\b/i
 export function uni15(m: Medidas): ReglaPerfil {
-  if (!m.paquetes) return regla('UNI-15', 'sin-medir', m.porQue.paquetes ?? 'No pude revisar los paquetes esta vez.')
-  if (!m.paquetes.length) return regla('UNI-15', 'cumple', 'No usa paquetes de afuera.')
+  if (!m.paquetes) return regla('UNI-15', 'sin-medir', m.porQue.paquetes ?? t('perfiles-universales.porque.paquetes'))
+  if (!m.paquetes.length) return regla('UNI-15', 'cumple', t('perfiles-universales.uni06.cumple.sin_paquetes'))
   const sin = m.paquetes.filter((p) => !p.licencias.length || p.licencias.every((l) => /^(UNKNOWN|NOASSERTION|NONE|)$/i.test(l)))
   const obligan = m.paquetes.filter((p) => p.licencias.some((l) => COPYLEFT.test(l)))
-  const marca = obligan.map((p) => `${p.nombre}: ${p.licencias.join(', ')} (obliga a compartir cambios; queda marcada)`)
-  if (sin.length) return regla('UNI-15', 'falta', `No sé la licencia de ${sin.length} ${sin.length === 1 ? 'paquete' : 'paquetes'}: revísalos antes de vender o regalar la app.${obligan.length ? ` Además hay ${obligan.length} con licencia que obliga.` : ''}`, [...sin.map((p) => `${p.nombre} ${p.version}: licencia desconocida`), ...marca])
-  return regla('UNI-15', 'cumple', `Conozco la licencia de los ${m.paquetes.length} paquetes.${obligan.length ? ` ${obligan.length} obligan a compartir los cambios: quedan marcadas para decidir al final.` : ''}`, marca)
+  const marca = obligan.map((p) => t('perfiles-universales.uni15.marca', { paquete: p.nombre, licencias: p.licencias.join(', ') }))
+  if (sin.length) return regla('UNI-15', 'falta', t('perfiles-universales.uni15.falta', { n: sin.length, ademas: obligan.length ? t('perfiles-universales.uni15.ademas', { n: obligan.length }) : '' }), [...sin.map((p) => t('perfiles-universales.uni15.donde.desconocida', { paquete: p.nombre, version: p.version })), ...marca])
+  return regla('UNI-15', 'cumple', t('perfiles-universales.uni15.cumple', { n: m.paquetes.length, aviso: obligan.length ? t('perfiles-universales.uni15.aviso_obligan', { n: obligan.length }) : '' }), marca)
 }
 export function uni16(dir: string, carpetas: string[], lista: string[]): ReglaPerfil {
-  if (!carpetas.length) return regla('UNI-16', 'cumple', 'No trae código de otros copiado en carpetas aparte.')
+  if (!carpetas.length) return regla('UNI-16', 'cumple', t('perfiles-universales.uni16.cumple.sin_codigo'))
   const aviso = lista.some((f) => /^(NOTICE|COPYRIGHT|ATTRIBUTIONS?|THIRD[-_]PARTY[\w.-]*|CREDITS)(\.\w+)?$/i.test(f))
   const sin = carpetas.filter((c) => !lista.some((f) => f.startsWith(`${c}/`) && /(^|\/)(LICEN[CS]E|COPYING|NOTICE)[^/]*$/i.test(f)))
-  if (!sin.length || aviso) return regla('UNI-16', 'cumple', `El código copiado trae su aviso de licencia${aviso ? ' (hay un archivo de avisos en la raíz)' : ''}.`)
-  return regla('UNI-16', 'falta', 'Hay código copiado de otros sin su aviso de licencia. Copia el LICENSE original a cada carpeta o nómbralos en un archivo NOTICE.', sin)
+  if (!sin.length || aviso) return regla('UNI-16', 'cumple', t('perfiles-universales.uni16.cumple.con_aviso', { aviso: aviso ? t('perfiles-universales.uni16.aviso_raiz') : '' }))
+  return regla('UNI-16', 'falta', t('perfiles-universales.uni16.falta'), sin)
 }
 
 // ---------------------------------------------------------------- D/E. instala, compila, arranca, pruebas
 
-const cola = (p: PasoCorrido) => (p.vencido ? 'tardó demasiado y lo detuve' : p.cola || `terminó con código ${p.codigo}`)
+const cola = (p: PasoCorrido) => (p.vencido ? t('perfiles-universales.pasos.tardo') : p.cola || t('perfiles-universales.pasos.codigo', { codigo: p.codigo ?? '' }))
 const enSimple = (p: PasoCorrido) => p.cmd.map((x) => (/\s/.test(x) ? `"${x}"` : x)).join(' ')
 const NO_ESTA = /ENOENT|command not found|not found|No such file or directory|exec: .*: not found|executable file not found/i
-function pasos(id: string, corridos: PasoCorrido[] | null | undefined, porQue: string | undefined, que: string, bien: string): ReglaPerfil {
-  if (!corridos) return regla(id, 'sin-medir', porQue ?? `No sé cómo ${que} esta app. Puedes escribirlo en la ficha de arranque.`)
-  if (!corridos.length) return regla(id, 'sin-medir', `No sé cómo ${que} esta app. Puedes escribirlo en la ficha de arranque.`)
+function pasos(id: string, corridos: PasoCorrido[] | null | undefined, porQue: string | undefined, queClave: string, cumpleClave: string): ReglaPerfil {
+  const que = t(queClave)
+  if (!corridos) return regla(id, 'sin-medir', porQue ?? t('perfiles-universales.pasos.sin_saber', { que }))
+  if (!corridos.length) return regla(id, 'sin-medir', t('perfiles-universales.pasos.sin_saber', { que }))
   const malo = corridos.find((p) => p.codigo !== 0)
-  if (!malo) return regla(id, 'cumple', `${bien} (${corridos.map(enSimple).join(' · ')}, ${Math.round(corridos.reduce((s, p) => s + p.ms, 0) / 1000)} s).`)
-  if (malo.codigo === 127 || (malo.codigo == null && NO_ESTA.test(malo.cola))) return regla(id, 'sin-medir', `Para ${que} necesito «${malo.cmd[0]}» y todavía no lo tengo en la carpeta de herramientas de Puzel.`)
-  return regla(id, 'falta', `Falló «${enSimple(malo)}»: ${cola(malo)}`)
+  if (!malo) return regla(id, 'cumple', t(cumpleClave, { comandos: corridos.map(enSimple).join(' · '), segundos: Math.round(corridos.reduce((s, p) => s + p.ms, 0) / 1000) }))
+  if (malo.codigo === 127 || (malo.codigo == null && NO_ESTA.test(malo.cola))) return regla(id, 'sin-medir', t('perfiles-universales.pasos.sin_programa', { que, programa: malo.cmd[0] ?? '' }))
+  return regla(id, 'falta', t('perfiles-universales.pasos.falla', { comando: enSimple(malo), cola: cola(malo) }))
 }
-export const uni17 = (m: Medidas) => pasos('UNI-17', m.instalar, m.porQue.instalar, 'instalar', 'Se instala desde cero')
+export const uni17 = (m: Medidas) => pasos('UNI-17', m.instalar, m.porQue.instalar, 'perfiles-universales.paso.instalar', 'perfiles-universales.pasos.cumple.instalar')
 export function uni18(m: Medidas): ReglaPerfil {
-  if (m.instalar?.some((p) => p.codigo !== 0)) return regla('UNI-18', 'sin-medir', 'No se pudo instalar, así que no la compilé.')
-  return pasos('UNI-18', m.compilar, m.porQue.compilar, 'compilar', 'Compila sin errores')
+  if (m.instalar?.some((p) => p.codigo !== 0)) return regla('UNI-18', 'sin-medir', t('perfiles-universales.uni18.sin_instalar'))
+  return pasos('UNI-18', m.compilar, m.porQue.compilar, 'perfiles-universales.paso.compilar', 'perfiles-universales.pasos.cumple.compilar')
 }
 export function uni19(perfil: Perfil, m: Medidas): ReglaPerfil {
-  if (!perfil.terminal) return regla('UNI-19', 'sin-medir', perfil.web ? 'Por ahora solo enciendo programas de terminal. Encender apps web de cualquier lenguaje viene en el próximo paso.' : 'No sé cómo encenderla todavía.')
-  if (m.compilar?.some((p) => p.codigo !== 0)) return regla('UNI-19', 'sin-medir', 'No compiló, así que no la pude encender.')
-  if (!m.ayuda) return regla('UNI-19', 'sin-medir', m.porQue.ayuda ?? 'No sé cómo se llama al programa. Escríbelo en la ficha de arranque.')
-  return m.ayuda.codigo === 0 ? regla('UNI-19', 'cumple', `Arranca: «${enSimple(m.ayuda)}» respondió en ${Math.round(m.ayuda.ms)} ms.`) : regla('UNI-19', 'falta', `No arranca: «${enSimple(m.ayuda)}» ${cola(m.ayuda)}`)
+  if (!perfil.terminal) return regla('UNI-19', 'sin-medir', perfil.web ? t('perfiles-universales.uni19.sin_medir.web') : t('perfiles-universales.uni19.sin_medir.sin_saber'))
+  if (m.compilar?.some((p) => p.codigo !== 0)) return regla('UNI-19', 'sin-medir', t('perfiles-universales.uni19.sin_medir.no_compilo'))
+  if (!m.ayuda) return regla('UNI-19', 'sin-medir', m.porQue.ayuda ?? t('perfiles-universales.porque.ayuda'))
+  return m.ayuda.codigo === 0 ? regla('UNI-19', 'cumple', t('perfiles-universales.uni19.cumple', { comando: enSimple(m.ayuda), ms: Math.round(m.ayuda.ms) })) : regla('UNI-19', 'falta', t('perfiles-universales.uni19.falta', { comando: enSimple(m.ayuda), cola: cola(m.ayuda) }))
 }
 const PATRON_PRUEBA = /(^|\/)(test_[^/]+\.py|[^/]+_test\.py|[^/]+_test\.go|[^/]+\.(test|spec)\.[cm]?[jt]sx?|[^/]+Test\.(php|java|kt)|[^/]+_spec\.rb|test_[^/]+\.rb)$|(^|\/)tests\/[^/]+\.rs$|(^|\/)src\/test\/|(^|\/)(__tests__|tests?)\/[^/]+\.[cm]?[jt]sx?$/
 export function archivosDePrueba(dir: string, lista: string[]): { archivos: string[]; casos: number } {
@@ -383,7 +386,7 @@ export function archivosDePrueba(dir: string, lista: string[]): { archivos: stri
 }
 export function uni22(dir: string, lista: string[]): ReglaPerfil {
   const { archivos, casos } = archivosDePrueba(dir, lista)
-  return archivos.length ? regla('UNI-22', 'cumple', `Tiene ${archivos.length} ${archivos.length === 1 ? 'archivo' : 'archivos'} de pruebas${casos ? ` con unas ${casos} pruebas` : ''}.`) : regla('UNI-22', 'falta', 'No encontré pruebas. Pídele a la IA que escriba pruebas para lo más importante.')
+  return archivos.length ? regla('UNI-22', 'cumple', t('perfiles-universales.uni22.cumple', { n: archivos.length, casos: casos ? t('perfiles-universales.uni22.casos', { n: casos }) : '' })) : regla('UNI-22', 'falta', t('perfiles-universales.uni22.falta'))
 }
 /** Cuántas pasaron y fallaron, según lo que imprime cada herramienta. */
 export function contarPruebas(texto: string): { pasan: number; fallan: number } | null {
@@ -397,46 +400,46 @@ export function contarPruebas(texto: string): { pasan: number; fallan: number } 
   return null
 }
 export function uni23(m: Medidas): ReglaPerfil {
-  if (m.instalar?.some((p) => p.codigo !== 0)) return regla('UNI-23', 'sin-medir', 'No se pudo instalar, así que no corrí las pruebas.')
-  if (m.compilar?.some((p) => p.codigo !== 0)) return regla('UNI-23', 'sin-medir', 'No compiló, así que no corrí las pruebas.')
-  if (!m.probar?.length) return regla('UNI-23', 'sin-medir', m.porQue.probar ?? 'No sé cómo se corren sus pruebas. Puedes escribirlo en la ficha de arranque.')
+  if (m.instalar?.some((p) => p.codigo !== 0)) return regla('UNI-23', 'sin-medir', t('perfiles-universales.uni23.sin_instalar'))
+  if (m.compilar?.some((p) => p.codigo !== 0)) return regla('UNI-23', 'sin-medir', t('perfiles-universales.uni23.no_compilo'))
+  if (!m.probar?.length) return regla('UNI-23', 'sin-medir', m.porQue.probar ?? t('perfiles-universales.porque.probar'))
   const r = m.probar[m.probar.length - 1]!
-  if (r.codigo === 127 || (r.codigo == null && NO_ESTA.test(r.cola))) return regla('UNI-23', 'sin-medir', `Para correr las pruebas necesito «${r.cmd[0]}» y todavía no lo tengo.`)
+  if (r.codigo === 127 || (r.codigo == null && NO_ESTA.test(r.cola))) return regla('UNI-23', 'sin-medir', t('perfiles-universales.uni23.sin_programa', { programa: r.cmd[0] ?? '' }))
   const c = contarPruebas(r.cola)
-  const n = c ? ` (${c.pasan} pasan${c.fallan ? `, ${c.fallan} fallan` : ''})` : ''
-  if (r.vencido) return regla('UNI-23', 'falta', 'Las pruebas tardaron más de 10 minutos y las detuve. Puede que alguna se quede esperando internet o una respuesta.')
-  return r.codigo === 0 ? regla('UNI-23', 'cumple', `Las pruebas pasan sin internet${n}, en ${Math.round(r.ms / 1000)} s.`) : regla('UNI-23', 'falta', `Las pruebas fallan${n}. Si pasan en tu computador, puede que necesiten internet o una clave real.`, r.cola.split('\n').filter((l) => /FAIL|Error|error|failed|panicked/.test(l)).slice(0, 8))
+  const n = c ? t('perfiles-universales.uni23.resultado', { pasan: c.pasan, fallan: c.fallan ? t('perfiles-universales.uni23.fallan', { n: c.fallan }) : '' }) : ''
+  if (r.vencido) return regla('UNI-23', 'falta', t('perfiles-universales.uni23.tardaron'))
+  return r.codigo === 0 ? regla('UNI-23', 'cumple', t('perfiles-universales.uni23.cumple', { resultado: n, segundos: Math.round(r.ms / 1000) })) : regla('UNI-23', 'falta', t('perfiles-universales.uni23.falta', { resultado: n }), r.cola.split('\n').filter((l) => /FAIL|Error|error|failed|panicked/.test(l)).slice(0, 8))
 }
 
 // ---------------------------------------------------------------- F. documentación
 
 export function uni27(dir: string, lista: string[]): ReglaPerfil {
   const f = lista.find((x) => /^readme(\.(md|markdown|mkd|mdown|rst|txt|adoc|org))?$/i.test(x))
-  if (!f) return regla('UNI-27', 'falta', 'No tiene README. Escribe uno que diga qué hace, cómo instalarlo, cómo usarlo y cómo probarlo.')
-  const t = leer(dir, f, 1024 * 1024) ?? ''
-  const titulos = t.split('\n').filter((l) => /^(#{1,6}\s|[=-]{3,}\s*$|\.\.\s)/.test(l) || /^\*\*[^*]+\*\*\s*$/.test(l)).join('\n')
-  const prev = t.split('\n').map((l, i, a) => (/^[=-]{3,}\s*$/.test(l) ? a[i - 1] : '')).join('\n')
+  if (!f) return regla('UNI-27', 'falta', t('perfiles-universales.uni27.falta.sin_readme'))
+  const contenido = leer(dir, f, 1024 * 1024) ?? ''
+  const titulos = contenido.split('\n').filter((l) => /^(#{1,6}\s|[=-]{3,}\s*$|\.\.\s)/.test(l) || /^\*\*[^*]+\*\*\s*$/.test(l)).join('\n')
+  const prev = contenido.split('\n').map((l, i, a) => (/^[=-]{3,}\s*$/.test(l) ? a[i - 1] : '')).join('\n')
   const encabezados = `${titulos}\n${prev}`
-  const bloques = (t.match(/```[\s\S]*?```|^ {4}\S.*$|^\$ .*$/gm) ?? []).join('\n')
-  const parrafo = t.split(/\n\s*\n/).some((p) => !/^\s*(#|!\[|\[!\[|<|```|\||[-=]{3})/.test(p) && p.replace(/\s+/g, ' ').trim().length >= 40)
+  const bloques = (contenido.match(/```[\s\S]*?```|^ {4}\S.*$|^\$ .*$/gm) ?? []).join('\n')
+  const parrafo = contenido.split(/\n\s*\n/).some((p) => !/^\s*(#|!\[|\[!\[|<|```|\||[-=]{3})/.test(p) && p.replace(/\s+/g, ' ').trim().length >= 40)
   const que: [string, boolean][] = [
-    ['qué es', parrafo],
-    ['cómo instalarlo', /instal|setup|getting started|empezar|primeros pasos|build|compil|download|descarga/i.test(encabezados) || /\b(npm (i|install)|pnpm (add|install)|yarn add|pip install|pipx install|uv (tool )?install|cargo install|go install|brew install|apt(-get)? install|composer (require|install)|gem install|docker (run|compose))\b/.test(bloques)],
-    ['cómo usarlo', /usage|\buso\b|\buse\b|how to|ejemplo|example|quick ?start|running|\brun\b|tutorial|getting started|cómo usar|como usar/i.test(encabezados)],
-    ['cómo probarlo', /test|prueba/i.test(encabezados) || /\b(pytest|cargo test|go test|npm (run )?test|pnpm (run )?test|yarn test|phpunit|rspec|make test|tox|nox)\b/.test(t)],
+    ['perfiles-universales.uni27.que.es', parrafo],
+    ['perfiles-universales.uni27.que.instalar', /instal|setup|getting started|empezar|primeros pasos|build|compil|download|descarga/i.test(encabezados) || /\b(npm (i|install)|pnpm (add|install)|yarn add|pip install|pipx install|uv (tool )?install|cargo install|go install|brew install|apt(-get)? install|composer (require|install)|gem install|docker (run|compose))\b/.test(bloques)],
+    ['perfiles-universales.uni27.que.usar', /usage|\buso\b|\buse\b|how to|ejemplo|example|quick ?start|running|\brun\b|tutorial|getting started|cómo usar|como usar/i.test(encabezados)],
+    ['perfiles-universales.uni27.que.probar', /test|prueba/i.test(encabezados) || /\b(pytest|cargo test|go test|npm (run )?test|pnpm (run )?test|yarn test|phpunit|rspec|make test|tox|nox)\b/.test(contenido)],
   ]
-  const faltan = que.filter(([, ok]) => !ok).map(([n]) => n)
-  return faltan.length ? regla('UNI-27', 'falta', `El README (${f}) no dice ${faltan.join(', ')}.`) : regla('UNI-27', 'cumple', `El README (${f}) dice qué es, cómo instalarlo, cómo usarlo y cómo probarlo.`)
+  const faltan = que.filter(([, ok]) => !ok).map(([n]) => t(n))
+  return faltan.length ? regla('UNI-27', 'falta', t('perfiles-universales.uni27.falta.sin_secciones', { archivo: f, faltan: faltan.join(', ') })) : regla('UNI-27', 'cumple', t('perfiles-universales.uni27.cumple', { archivo: f }))
 }
 export function uni29(dir: string, lista: string[], existe: (rel: string) => boolean): ReglaPerfil {
   const docs = lista.filter((f) => /\.(md|markdown|mkd)$/i.test(f) && (f.split('/').length === 1 || /^(docs?|documentation|\.github)\//i.test(f))).slice(0, 300)
-  if (!docs.length) return regla('UNI-29', 'sin-medir', 'No tiene documentación en Markdown.')
+  if (!docs.length) return regla('UNI-29', 'sin-medir', t('perfiles-universales.uni29.sin_documentacion'))
   const rotos: string[] = []
   let vistos = 0
   for (const f of docs) {
-    const t = (leer(dir, f, 1024 * 1024) ?? '').replace(/```[\s\S]*?```/g, '')
+    const contenido = (leer(dir, f, 1024 * 1024) ?? '').replace(/```[\s\S]*?```/g, '')
     const base = f.split('/').slice(0, -1)
-    for (const m of t.matchAll(/!?\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
+    for (const m of contenido.matchAll(/!?\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
       const destino = m[1]!
       if (/^([a-z][\w+.-]*:|#|\/\/|\{\{|\$)/i.test(destino)) continue
       const limpio = decodeURIComponent(destino.split(/[#?]/)[0]!.replace(/\\/g, '/'))
@@ -447,18 +450,18 @@ export function uni29(dir: string, lista: string[], existe: (rel: string) => boo
       for (const p of partes) p === '..' ? pila.pop() : p && p !== '.' && pila.push(p)
       const rel = pila.join('/')
       if (!rel || existe(rel)) continue
-      const linea = t.slice(0, m.index).split('\n').length
-      rotos.push(`${f}, renglón ${linea}: «${destino.slice(0, 80)}» no existe`)
+      const linea = contenido.slice(0, m.index).split('\n').length
+      rotos.push(t('perfiles-universales.uni29.donde.roto', { archivo: f, linea, destino: destino.slice(0, 80) }))
     }
   }
-  if (!vistos) return regla('UNI-29', 'cumple', 'La documentación no tiene enlaces internos que revisar.')
-  return rotos.length ? regla('UNI-29', 'falta', `${rotos.length} ${rotos.length === 1 ? 'enlace lleva' : 'enlaces llevan'} a archivos que no existen.`, rotos) : regla('UNI-29', 'cumple', `Revisé ${vistos} enlaces internos: todos llevan a algo que existe.`)
+  if (!vistos) return regla('UNI-29', 'cumple', t('perfiles-universales.uni29.cumple.sin_enlaces'))
+  return rotos.length ? regla('UNI-29', 'falta', t('perfiles-universales.uni29.falta', { n: rotos.length }), rotos) : regla('UNI-29', 'cumple', t('perfiles-universales.uni29.cumple.con_enlaces', { n: vistos }))
 }
 export function uni30(dir: string, lista: string[]): ReglaPerfil {
   const f = lista.find((x) => /^(\.github\/|docs\/)?security(\.(md|txt|rst|adoc))?$/i.test(x) || /^\.well-known\/security\.txt$/i.test(x))
-  if (!f) return regla('UNI-30', 'falta', 'No dice cómo avisar de una falla de seguridad en privado. Agrega un SECURITY.md con un correo o el enlace «Report a vulnerability» de GitHub.')
-  const t = leer(dir, f, 256 * 1024) ?? ''
-  return /@[\w-]+\.[\w.]+|https?:\/\/|security advisor|report a vulnerability|private vulnerability|contact:/i.test(t) ? regla('UNI-30', 'cumple', `Tiene ${f} con un canal para avisar.`) : regla('UNI-30', 'falta', `Tiene ${f}, pero no dice a dónde escribir (falta un correo o un enlace).`)
+  if (!f) return regla('UNI-30', 'falta', t('perfiles-universales.uni30.falta.sin_canal'))
+  const contenido = leer(dir, f, 256 * 1024) ?? ''
+  return /@[\w-]+\.[\w.]+|https?:\/\/|security advisor|report a vulnerability|private vulnerability|contact:/i.test(contenido) ? regla('UNI-30', 'cumple', t('perfiles-universales.uni30.cumple', { archivo: f })) : regla('UNI-30', 'falta', t('perfiles-universales.uni30.falta.sin_destino', { archivo: f }))
 }
 
 // ---------------------------------------------------------------- G. CI y cadena de suministro
@@ -482,21 +485,21 @@ const eventos = (on: unknown): string[] => (typeof on === 'string' ? [on] : Arra
 export function uni31(dir: string, lista: string[]): ReglaPerfil {
   const wfs = workflows(dir, lista)
   const otros = lista.filter((f) => OTROS_CI.test(f))
-  if (!wfs.length && !otros.length) return regla('UNI-31', 'falta', 'No tiene revisión automática (CI). Si está en GitHub, un workflow que corra las pruebas en cada cambio es gratis.')
+  if (!wfs.length && !otros.length) return regla('UNI-31', 'falta', t('perfiles-universales.uni31.falta.sin_ci'))
   const buenos = [...wfs.filter((w) => eventos(w.datos?.on).some((e) => /^(push|pull_request|pull_request_target|merge_group)$/.test(e)) && CORRE_PRUEBAS.test(w.texto.replace(/^\s*name:.*$/gm, ''))).map((w) => w.archivo), ...otros.filter((f) => CORRE_PRUEBAS.test(leer(dir, f) ?? ''))]
-  return buenos.length ? regla('UNI-31', 'cumple', `Corre las pruebas en cada cambio (${buenos.slice(0, 3).join(', ')}).`) : regla('UNI-31', 'falta', 'Tiene CI, pero ningún workflow corre las pruebas cuando llega un cambio.', [...wfs.map((w) => w.archivo), ...otros])
+  return buenos.length ? regla('UNI-31', 'cumple', t('perfiles-universales.uni31.cumple', { workflows: buenos.slice(0, 3).join(', ') })) : regla('UNI-31', 'falta', t('perfiles-universales.uni31.falta.sin_pruebas'), [...wfs.map((w) => w.archivo), ...otros])
 }
 const lineaDe = (texto: string, i: number) => texto.slice(0, i).split('\n').length
 const INYECCION = /\$\{\{\s*(github\.event\.(issue|pull_request|comment|review|review_comment|discussion|discussion_comment|head_commit|commits|pages|workflow_run)[\w.[\]*-]*\.(title|body|message|name|label|ref|email|head_ref|default_branch|page_name)|github\.head_ref)\s*\}\}/
 export function uni32(dir: string, lista: string[]): ReglaPerfil {
   const wfs = workflows(dir, lista)
-  if (!wfs.length) return regla('UNI-32', 'sin-medir', 'No aplica: no tiene workflows de GitHub.')
+  if (!wfs.length) return regla('UNI-32', 'sin-medir', t('perfiles-universales.uni32.no_aplica'))
   const malos: string[] = []
   for (const w of wfs) {
     const ev = eventos(w.datos?.on)
     if (ev.some((e) => e === 'pull_request_target' || e === 'workflow_run')) {
       const m = /ref:\s*\$\{\{\s*github\.(event\.pull_request\.head\.(sha|ref)|head_ref|event\.workflow_run\.head_(sha|branch))\s*\}\}/.exec(w.texto)
-      if (m) malos.push(`${w.archivo}, renglón ${lineaDe(w.texto, m.index)}: con «${ev.includes('workflow_run') ? 'workflow_run' : 'pull_request_target'}» baja el código de un desconocido teniendo acceso a los secretos`)
+      if (m) malos.push(t('perfiles-universales.uni32.donde.codigo_desconocido', { archivo: w.archivo, linea: lineaDe(w.texto, m.index), evento: ev.includes('workflow_run') ? 'workflow_run' : 'pull_request_target' }))
     }
     const lineas = w.texto.split('\n')
     let enRun = false
@@ -507,23 +510,23 @@ export function uni32(dir: string, lista: string[]): ReglaPerfil {
         enRun = true
         sangria = run[1]!.length + (run[2]?.length ?? 0)
       } else if (enRun && l.trim() && l.search(/\S/) <= sangria) enRun = false
-      if ((run || enRun) && INYECCION.test(l)) malos.push(`${w.archivo}, renglón ${i + 1}: un texto que escribe cualquiera (título, comentario o rama) se usa dentro de un comando`)
+      if ((run || enRun) && INYECCION.test(l)) malos.push(t('perfiles-universales.uni32.donde.inyeccion', { archivo: w.archivo, linea: i + 1 }))
     })
   }
-  return malos.length ? regla('UNI-32', 'falta', 'Hay workflows que un desconocido podría usar para robar los secretos del repo.', malos) : regla('UNI-32', 'cumple', `Revisé ${wfs.length} workflows: no tienen los patrones peligrosos conocidos.`)
+  return malos.length ? regla('UNI-32', 'falta', t('perfiles-universales.uni32.falta'), malos) : regla('UNI-32', 'cumple', t('perfiles-universales.uni32.cumple', { n: wfs.length }))
 }
 const esEscritura = (p: unknown) => p === 'write-all' || (p && typeof p === 'object' && Object.values(p as Record<string, unknown>).some((v) => v === 'write'))
 export function uni33(dir: string, lista: string[]): ReglaPerfil {
   const wfs = workflows(dir, lista)
-  if (!wfs.length) return regla('UNI-33', 'sin-medir', 'No aplica: no tiene workflows de GitHub.')
+  if (!wfs.length) return regla('UNI-33', 'sin-medir', t('perfiles-universales.uni32.no_aplica'))
   const malos: string[] = []
   for (const w of wfs) {
     const raiz = w.datos?.permissions
     const jobs = Object.values((w.datos?.jobs ?? {}) as Record<string, { permissions?: unknown }>)
-    if (raiz === undefined && !(jobs.length && jobs.every((j) => j && j.permissions !== undefined))) malos.push(`${w.archivo}: no dice qué permisos necesita (GitHub le da muchos por defecto)`)
-    else if (esEscritura(raiz)) malos.push(`${w.archivo}: pide permiso de escritura para todos sus trabajos`)
+    if (raiz === undefined && !(jobs.length && jobs.every((j) => j && j.permissions !== undefined))) malos.push(t('perfiles-universales.uni33.donde.sin_permisos', { archivo: w.archivo }))
+    else if (esEscritura(raiz)) malos.push(t('perfiles-universales.uni33.donde.escritura', { archivo: w.archivo }))
   }
-  return malos.length ? regla('UNI-33', 'falta', 'Agrega «permissions: contents: read» al comienzo de cada workflow y da escritura solo al trabajo que la necesita.', malos) : regla('UNI-33', 'cumple', 'Cada workflow pide solo lectura de entrada.')
+  return malos.length ? regla('UNI-33', 'falta', t('perfiles-universales.uni33.falta'), malos) : regla('UNI-33', 'cumple', t('perfiles-universales.uni33.cumple'))
 }
 export function dockerfiles(lista: string[]) {
   return lista.filter((f) => /(^|\/)(Dockerfile|Containerfile)(\.[\w.-]+)?$|\.dockerfile$/i.test(f))
@@ -531,14 +534,14 @@ export function dockerfiles(lista: string[]) {
 export function uni34(dir: string, lista: string[]): ReglaPerfil {
   const wfs = workflows(dir, lista)
   const dfs = dockerfiles(lista)
-  if (!wfs.length && !dfs.length) return regla('UNI-34', 'sin-medir', 'No aplica: no usa acciones de GitHub ni imágenes de Docker.')
+  if (!wfs.length && !dfs.length) return regla('UNI-34', 'sin-medir', t('perfiles-universales.uni34.no_aplica'))
   const malos: string[] = []
   for (const w of wfs)
     w.texto.split('\n').forEach((l, i) => {
       const u = /^\s*(?:-\s+)?uses:\s*['"]?([^\s'"#]+)/.exec(l)
       if (!u || u[1]!.startsWith('./') || u[1]!.startsWith('docker://')) return
       const ref = u[1]!.split('@')[1] ?? ''
-      if (!/^[0-9a-f]{40}$/.test(ref)) malos.push(`${w.archivo}, renglón ${i + 1}: ${u[1]} (fíjala con la huella de 40 letras)`)
+      if (!/^[0-9a-f]{40}$/.test(ref)) malos.push(t('perfiles-universales.uni34.donde.sin_huella', { archivo: w.archivo, linea: i + 1, accion: u[1]! }))
     })
   for (const f of dfs) {
     const etapas = new Set<string>()
@@ -549,10 +552,10 @@ export function uni34(dir: string, lista: string[]): ReglaPerfil {
       const img = m[1]!
       if (img === 'scratch' || etapas.has(img.toLowerCase()) || img.includes('$') || img.includes('@sha256:')) return
       const tag = img.split('/').pop()!.split(':')[1]
-      if (!tag || tag === 'latest') malos.push(`${f}, renglón ${i + 1}: la imagen «${img}» no dice su versión`)
+      if (!tag || tag === 'latest') malos.push(t('perfiles-universales.uni34.donde.imagen_sin_version', { archivo: f, linea: i + 1, imagen: img }))
     })
   }
-  return malos.length ? regla('UNI-34', 'falta', `${malos.length} ${malos.length === 1 ? 'acción o imagen se puede' : 'acciones o imágenes se pueden'} cambiar sin aviso.`, malos) : regla('UNI-34', 'cumple', 'Las acciones están fijadas por huella y las imágenes dicen su versión.')
+  return malos.length ? regla('UNI-34', 'falta', t('perfiles-universales.uni34.falta', { n: malos.length }), malos) : regla('UNI-34', 'cumple', t('perfiles-universales.uni34.cumple'))
 }
 const EXT_BIN = /\.(exe|dll|so(\.\d+)*|dylib|jar|war|ear|class|pyc|pyo|o|a|lib|obj|apk|aab|ipa|msi|dmg|deb|rpm|bin|elf)$/i
 const DATOS_PRUEBA = /(^|\/)(tests?|testdata|test_data|fixtures?|__fixtures__|samples?|examples?|benches|assets\/test)\//i
@@ -573,25 +576,25 @@ export function uni35(dir: string, lista: string[], m: Medidas, primeros: (rel: 
       const o = b.readUInt32LE(60)
       return o + 4 <= b.length && b.toString('latin1', o, o + 4) === 'PE\0\0'
     })()
-    if (elf || macho || pe) malos.push(`${f} (programa compilado)`)
+    if (elf || macho || pe) malos.push(t('perfiles-universales.uni35.donde.compilado', { archivo: f }))
   }
-  return malos.length ? regla('UNI-35', 'falta', 'Hay programas ya compilados guardados en el repo. No se pueden revisar: bórralos y que se armen desde el código.', malos) : regla('UNI-35', 'cumple', 'No hay programas compilados guardados en el repo.')
+  return malos.length ? regla('UNI-35', 'falta', t('perfiles-universales.uni35.falta'), malos) : regla('UNI-35', 'cumple', t('perfiles-universales.uni35.cumple'))
 }
 export function uni36(dir: string, lista: string[]): ReglaPerfil {
   const dfs = dockerfiles(lista)
-  if (!dfs.length) return regla('UNI-36', 'sin-medir', 'No aplica: no tiene Dockerfile.')
+  if (!dfs.length) return regla('UNI-36', 'sin-medir', t('perfiles-universales.uni36.no_aplica'))
   const malos: string[] = []
   for (const f of dfs) {
-    const t = leer(dir, f) ?? ''
-    const usuarios = [...t.matchAll(/^\s*USER\s+(\S+)/gim)].map((x) => x[1]!)
+    const contenido = leer(dir, f) ?? ''
+    const usuarios = [...contenido.matchAll(/^\s*USER\s+(\S+)/gim)].map((x) => x[1]!)
     const ultimo = usuarios[usuarios.length - 1]
-    if (!ultimo || /^(0|root)(:|$)/.test(ultimo)) malos.push(`${f}: corre como administrador (falta «USER» con un usuario normal)`)
-    t.split('\n').forEach((l, i) => {
-      if (/^\s*ADD\s+(--\S+\s+)*https?:\/\//i.test(l)) malos.push(`${f}, renglón ${i + 1}: baja archivos con ADD desde internet (usa COPY o verifica la suma)`)
-      if (/^\s*(ENV|ARG)\s+[\w]*(PASSWORD|PASSWD|SECRET|TOKEN|API_?KEY|PRIVATE_KEY|ACCESS_KEY)[\w]*(\s*=\s*|\s+)\S+/i.test(l)) malos.push(`${f}, renglón ${i + 1}: deja una clave dentro de la imagen`)
+    if (!ultimo || /^(0|root)(:|$)/.test(ultimo)) malos.push(t('perfiles-universales.uni36.donde.administrador', { archivo: f }))
+    contenido.split('\n').forEach((l, i) => {
+      if (/^\s*ADD\s+(--\S+\s+)*https?:\/\//i.test(l)) malos.push(t('perfiles-universales.uni36.donde.add_internet', { archivo: f, linea: i + 1 }))
+      if (/^\s*(ENV|ARG)\s+[\w]*(PASSWORD|PASSWD|SECRET|TOKEN|API_?KEY|PRIVATE_KEY|ACCESS_KEY)[\w]*(\s*=\s*|\s+)\S+/i.test(l)) malos.push(t('perfiles-universales.uni36.donde.clave_imagen', { archivo: f, linea: i + 1 }))
     })
   }
-  return malos.length ? regla('UNI-36', 'falta', 'El Dockerfile tiene costumbres peligrosas.', malos) : regla('UNI-36', 'cumple', 'El Dockerfile no corre como administrador ni guarda claves.')
+  return malos.length ? regla('UNI-36', 'falta', t('perfiles-universales.uni36.falta'), malos) : regla('UNI-36', 'cumple', t('perfiles-universales.uni36.cumple'))
 }
 
 // ---------------------------------------------------------------- H/I. versiones y salud
@@ -619,33 +622,33 @@ export function uni39(dir: string, m: Medidas): ReglaPerfil {
   const man = versionDelManifiesto(dir)
   const tag = m.etiqueta ? VERSION.exec(m.etiqueta)?.[1] ?? null : null
   const imp = m.version ? VERSION.exec(m.version)?.[1] ?? null : null
-  const vistas = [man && `${man.archivo}: ${man.version}`, tag && `última etiqueta de git: ${m.etiqueta}`, imp && `el programa dice: ${imp}`].filter((x): x is string => Boolean(x))
-  if (!vistas.length && /^\s*dynamic\s*=.*["']version["']/m.test(leer(dir, 'pyproject.toml') ?? '')) return regla('UNI-39', 'sin-medir', 'La versión sale de las etiquetas de git, y esta copia no las tiene.')
-  if (!vistas.length) return regla('UNI-39', 'falta', 'No encontré un número de versión (ni en el archivo de paquetes, ni en etiquetas de git, ni en el programa). Ponle uno, como 1.0.0.')
+  const vistas = [man && t('perfiles-universales.uni39.vista.manifiesto', { archivo: man.archivo, version: man.version }), tag && t('perfiles-universales.uni39.vista.etiqueta', { etiqueta: m.etiqueta ?? '' }), imp && t('perfiles-universales.uni39.vista.programa', { version: imp })].filter((x): x is string => Boolean(x))
+  if (!vistas.length && /^\s*dynamic\s*=.*["']version["']/m.test(leer(dir, 'pyproject.toml') ?? '')) return regla('UNI-39', 'sin-medir', t('perfiles-universales.uni39.sin_medir.dinamica'))
+  if (!vistas.length) return regla('UNI-39', 'falta', t('perfiles-universales.uni39.falta.sin_version'))
   const malas: string[] = []
-  if (man && tag && compararVersiones(man.version, tag) < 0) malas.push(`${man.archivo} (${man.version}) es más vieja que la última etiqueta (${tag})`)
-  if (man && imp && compararVersiones(man.version, imp) !== 0) malas.push(`el programa dice ${imp}, pero ${man.archivo} dice ${man.version}`)
-  if (!man && tag && imp && compararVersiones(tag, imp) > 0) malas.push(`el programa dice ${imp}, pero la última etiqueta es ${tag}`)
-  return malas.length ? regla('UNI-39', 'falta', 'La versión no es la misma en todas partes.', [...malas, ...vistas]) : regla('UNI-39', 'cumple', `La versión es ${man?.version ?? tag ?? imp}.`, vistas)
+  if (man && tag && compararVersiones(man.version, tag) < 0) malas.push(t('perfiles-universales.uni39.mala.vieja', { archivo: man.archivo, version: man.version, etiqueta: tag }))
+  if (man && imp && compararVersiones(man.version, imp) !== 0) malas.push(t('perfiles-universales.uni39.mala.programa_manifiesto', { version_programa: imp, archivo: man.archivo, version_archivo: man.version }))
+  if (!man && tag && imp && compararVersiones(tag, imp) > 0) malas.push(t('perfiles-universales.uni39.mala.programa_etiqueta', { version_programa: imp, etiqueta: tag }))
+  return malas.length ? regla('UNI-39', 'falta', t('perfiles-universales.uni39.falta.distinta'), [...malas, ...vistas]) : regla('UNI-39', 'cumple', t('perfiles-universales.uni39.cumple', { version: man?.version ?? tag ?? imp ?? '' }), vistas)
 }
 export function uni40(dir: string, lista: string[]): ReglaPerfil {
   const f = lista.find((x) => /^(docs\/)?(CHANGELOG|CHANGES|HISTORY|NEWS|RELEASES?|ChangeLog)(\.(md|rst|txt|adoc))?$/i.test(x))
-  if (!f) return regla('UNI-40', 'falta', 'No tiene un archivo que cuente qué cambió en cada versión (CHANGELOG.md). Si lo publicas en GitHub Releases, todavía no lo miro.')
+  if (!f) return regla('UNI-40', 'falta', t('perfiles-universales.uni40.falta.sin_archivo'))
   const v = versionDelManifiesto(dir)?.version
-  if (!v) return regla('UNI-40', 'cumple', `Cuenta los cambios en ${f}.`)
-  const t = leer(dir, f, 2 * 1024 * 1024) ?? ''
-  return t.includes(v) ? regla('UNI-40', 'cumple', `${f} cuenta los cambios, incluida la versión ${v}.`) : regla('UNI-40', 'falta', `${f} no menciona la versión actual (${v}).`)
+  if (!v) return regla('UNI-40', 'cumple', t('perfiles-universales.uni40.cumple', { archivo: f }))
+  const contenido = leer(dir, f, 2 * 1024 * 1024) ?? ''
+  return contenido.includes(v) ? regla('UNI-40', 'cumple', t('perfiles-universales.uni40.cumple.con_version', { archivo: f, version: v })) : regla('UNI-40', 'falta', t('perfiles-universales.uni40.falta.sin_version', { archivo: f, version: v }))
 }
 export function uni43(m: Medidas, ahora = Date.now()): ReglaPerfil {
-  if (m.archivado) return regla('UNI-43', 'falta', 'El repositorio está archivado: su dueño ya no lo mantiene.')
-  if (m.ultimoCambio == null) return regla('UNI-43', 'sin-medir', m.porQue.ultimoCambio ?? 'No tiene historial de git para saber cuándo cambió.')
+  if (m.archivado) return regla('UNI-43', 'falta', t('perfiles-universales.uni43.archivado'))
+  if (m.ultimoCambio == null) return regla('UNI-43', 'sin-medir', m.porQue.ultimoCambio ?? t('perfiles-universales.porque.ultimo_cambio'))
   const dias = Math.floor((ahora - m.ultimoCambio * 1000) / 86_400_000)
-  return dias <= 90 ? regla('UNI-43', 'cumple', dias <= 1 ? 'Tuvo cambios hoy o ayer.' : `El último cambio fue hace ${dias} días.`) : regla('UNI-43', 'falta', `El último cambio fue hace ${dias} días. Puede estar abandonado.`)
+  return dias <= 90 ? regla('UNI-43', 'cumple', dias <= 1 ? t('perfiles-universales.uni43.hoy_ayer') : t('perfiles-universales.uni43.hace_dias', { n: dias })) : regla('UNI-43', 'falta', t('perfiles-universales.uni43.abandonado', { n: dias }))
 }
 export function uni44(m: Medidas): ReglaPerfil {
-  if (!m.scorecard) return regla('UNI-44', 'sin-medir', m.porQue.scorecard ?? 'No está en GitHub, o OpenSSF todavía no lo revisó.')
+  if (!m.scorecard) return regla('UNI-44', 'sin-medir', m.porQue.scorecard ?? t('perfiles-universales.porque.scorecard'))
   const s = m.scorecard
-  return s.puntaje >= 5 ? regla('UNI-44', 'cumple', `Puntaje ${s.puntaje} de 10.`, s.ceros.map((c) => `en 0: ${c}`)) : regla('UNI-44', 'falta', `Puntaje ${s.puntaje} de 10.`, s.ceros.map((c) => `en 0: ${c}`))
+  return s.puntaje >= 5 ? regla('UNI-44', 'cumple', t('perfiles-universales.uni44.puntaje', { n: s.puntaje }), s.ceros.map((c) => t('perfiles-universales.uni44.donde.cero', { control: c }))) : regla('UNI-44', 'falta', t('perfiles-universales.uni44.puntaje', { n: s.puntaje }), s.ceros.map((c) => t('perfiles-universales.uni44.donde.cero', { control: c })))
 }
 
 /** Las reglas universales, en el orden de la guía. */

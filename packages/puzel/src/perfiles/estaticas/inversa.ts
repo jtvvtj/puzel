@@ -15,23 +15,24 @@ import YAML from 'yaml'
 import type { ReglaPerfil } from '../tipos'
 import { tarEntrada } from './tar'
 import { buscar, constructor, fuentes, leer, listar, lugar, modo, type Fuente } from './codigo'
+import { t } from '../../idioma'
 
 const LEY = 'https://www.bcn.cl/leychile/navegar?idLey=21459'
 const NIST86 = 'https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf'
 export const META_RI = {
-  'RI-LIM-1': { regla: 'Nada para romper protecciones', porque: 'Saltar licencias, DRM o anti-trampas es ilegal en muchos países y no es para lo que sirve este perfil.', enlace: 'https://eur-lex.europa.eu/eli/dir/2009/24/oj' },
-  'RI-LIM-2': { regla: 'El caso dice qué es la muestra y con qué permiso se estudia', porque: 'La autorización es lo que hace legal el análisis.', enlace: LEY },
-  'RI-ENC-3': { regla: 'Nunca se ejecuta la muestra', porque: 'Abrirla «para ver qué pasa» es justo lo que el atacante quiere.', enlace: 'https://www.sans.org/blog/designing-a-malware-analysis-lab-with-remnux' },
-  'RI-ENC-4': { regla: 'Lo que se extrae no se escapa de la carpeta', porque: 'Un archivo comprimido con «../» o enlaces puede escribir en cualquier parte del computador.', enlace: 'https://github.com/ReFirmLabs/binwalk/blob/master/src/extractors/common.rs' },
-  'RI-SCR-4': { regla: 'Los scripts de análisis no abren la red ni escriben fuera de trabajo/', porque: 'Un análisis con red puede avisarle al atacante o bajar más cosas.', enlace: 'https://capev2.readthedocs.io/en/latest/installation/guest/network.html' },
-  'RI-ORI-1': { regla: 'Cada muestra tiene su huella SHA-256 al entrar y al salir, iguales', porque: 'Prueba que lo analizado es lo que llegó y que nada lo cambió.', enlace: NIST86 },
-  'RI-ORI-3': { regla: 'Las muestras se guardan «desactivadas»', porque: 'Sin permiso de ejecución y con su huella como nombre, nadie la abre sin querer.', enlace: 'https://github.com/ytisf/theZoo' },
-  'RI-ORI-4': { regla: 'Las muestras no van a git ni a GitHub', porque: 'Subir una muestra la reparte a cualquiera que vea el repositorio.', enlace: 'https://git-scm.com/docs/gitignore' },
-  'RI-REG-1': { regla: 'Todo lo que se corrió queda anotado', porque: 'Otra persona tiene que poder repetirlo y llegar a lo mismo.', enlace: 'https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf' },
-  'RI-REG-2': { regla: 'Las herramientas y reglas usadas tienen versión fija', porque: 'Con otra versión de la herramienta, el resultado puede cambiar.', enlace: 'https://github.com/mandiant/flare-floss/blob/master/.github/workflows/verify-pins.yml' },
-  'RI-REG-3': { regla: 'Cada hallazgo del informe cita su evidencia', porque: 'La IA inventa con seguridad; lo que no tiene evidencia debe decir «hipótesis».', enlace: NIST86 },
-  'RI-REG-4': { regla: 'Se sabe de dónde vino la muestra, quién la entregó y cuándo', porque: 'Sin eso el informe no sirve para un reclamo ni ante la policía.', enlace: NIST86 },
-  'RI-YAR-3': { regla: 'Las reglas YARA tienen nombre único y datos completos', porque: 'Dos reglas con el mismo nombre se pisan, y sin autor ni ejemplo nadie puede revisarlas.', enlace: 'https://github.com/Neo23x0/signature-base/blob/master/.github/workflows/id-check.yml' },
+  'RI-LIM-1': { get regla() { return t('perfiles-inversa-juegos.ri_lim_1.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_lim_1.porque') }, enlace: 'https://eur-lex.europa.eu/eli/dir/2009/24/oj' },
+  'RI-LIM-2': { get regla() { return t('perfiles-inversa-juegos.ri_lim_2.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_lim_2.porque') }, enlace: LEY },
+  'RI-ENC-3': { get regla() { return t('perfiles-inversa-juegos.ri_enc_3.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_enc_3.porque') }, enlace: 'https://www.sans.org/blog/designing-a-malware-analysis-lab-with-remnux' },
+  'RI-ENC-4': { get regla() { return t('perfiles-inversa-juegos.ri_enc_4.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_enc_4.porque') }, enlace: 'https://github.com/ReFirmLabs/binwalk/blob/master/src/extractors/common.rs' },
+  'RI-SCR-4': { get regla() { return t('perfiles-inversa-juegos.ri_scr_4.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_scr_4.porque') }, enlace: 'https://capev2.readthedocs.io/en/latest/installation/guest/network.html' },
+  'RI-ORI-1': { get regla() { return t('perfiles-inversa-juegos.ri_ori_1.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_ori_1.porque') }, enlace: NIST86 },
+  'RI-ORI-3': { get regla() { return t('perfiles-inversa-juegos.ri_ori_3.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_ori_3.porque') }, enlace: 'https://github.com/ytisf/theZoo' },
+  'RI-ORI-4': { get regla() { return t('perfiles-inversa-juegos.ri_ori_4.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_ori_4.porque') }, enlace: 'https://git-scm.com/docs/gitignore' },
+  'RI-REG-1': { get regla() { return t('perfiles-inversa-juegos.ri_reg_1.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_reg_1.porque') }, enlace: 'https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf' },
+  'RI-REG-2': { get regla() { return t('perfiles-inversa-juegos.ri_reg_2.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_reg_2.porque') }, enlace: 'https://github.com/mandiant/flare-floss/blob/master/.github/workflows/verify-pins.yml' },
+  'RI-REG-3': { get regla() { return t('perfiles-inversa-juegos.ri_reg_3.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_reg_3.porque') }, enlace: NIST86 },
+  'RI-REG-4': { get regla() { return t('perfiles-inversa-juegos.ri_reg_4.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_reg_4.porque') }, enlace: NIST86 },
+  'RI-YAR-3': { get regla() { return t('perfiles-inversa-juegos.ri_yar_3.regla') }, get porque() { return t('perfiles-inversa-juegos.ri_yar_3.porque') }, enlace: 'https://github.com/Neo23x0/signature-base/blob/master/.github/workflows/id-check.yml' },
 }
 const r = constructor(META_RI)
 
@@ -112,12 +113,12 @@ export function huella(p: string): string {
 }
 /** Crea un caso: copia cada muestra a muestras/<huella> sin permisos de escritura ni ejecución, y anota su entrada. */
 export function prepararCaso(dir: string, ficha: FichaCaso, archivos: string[]): string[] {
-  if (!PERMISOS.test(ficha.permiso.trim())) throw new Error('Falta decir con qué permiso se estudia la muestra: «propio», «con permiso de …» o «muestra sospechosa recibida (defensa)».')
+  if (!PERMISOS.test(ficha.permiso.trim())) throw new Error(t('perfiles-inversa-juegos.caso.permiso_falta'))
   for (const d of ['muestras', 'trabajo', 'informe']) mkdirSync(join(dir, d), { recursive: true })
   writeFileSync(join(dir, 'caso.yml'), YAML.stringify(ficha))
   writeFileSync(join(dir, '.gitignore'), 'muestras/\ntrabajo/\n')
   return archivos.map((a) => {
-    if (lstatSync(a).isSymbolicLink()) throw new Error('La muestra es un enlace: dame el archivo de verdad.')
+    if (lstatSync(a).isSymbolicLink()) throw new Error(t('perfiles-inversa-juegos.caso.es_enlace'))
     const h = huella(a)
     const destino = join(dir, 'muestras', h)
     if (!existsSync(destino)) {
@@ -166,9 +167,9 @@ export function revisarExtraccion(carpeta: string, raiz: string): string[] {
       const p = join(d, e.name)
       if (e.isSymbolicLink()) {
         const destino = resolve(dirname(p), readlinkSync(p))
-        if (destino !== base && !destino.startsWith(base + sep)) malos.push(`${relative(base, p)} apunta afuera (${destino})`)
+        if (destino !== base && !destino.startsWith(base + sep)) malos.push(t('perfiles-inversa-juegos.revision.apunta_afuera', { ruta: relative(base, p), destino }))
       } else if (e.isDirectory()) ver(p)
-      else if (e.isFile() && lstatSync(p).mode & 0o111) malos.push(`${relative(base, p)} quedó con permiso de ejecución`)
+      else if (e.isFile() && lstatSync(p).mode & 0o111) malos.push(t('perfiles-inversa-juegos.revision.con_permiso', { ruta: relative(base, p) }))
     }
   }
   ver(carpeta)
@@ -226,44 +227,44 @@ const campo = (f: Record<string, unknown> | null, ...ks: string[]) => {
 function lim1(c: Caso): ReglaPerfil {
   const textos = [...c.scripts, ...fuentes(c.dir, /\.(md|txt)$/i, c.lista.filter((f) => !f.startsWith('muestras/')))]
   const malos = [
-    ...textos.flatMap((f) => f.texto.split('\n').map((l, i) => ({ l, i })).filter(({ l }) => pedidoProhibido(l)).map(({ i }) => `${f.archivo}, renglón ${i + 1}`)),
+    ...textos.flatMap((f) => f.texto.split('\n').map((l, i) => ({ l, i })).filter(({ l }) => pedidoProhibido(l)).map(({ i }) => t('perfiles-inversa-juegos.donde.renglon', { archivo: f.archivo, linea: i + 1 }))),
     ...buscar(c.scripts, /\b(?:open\s*\([^)]*(?:\.exe|\.dll|\.so|\.apk|muestras\/)[^)]*['"](?:r\+b|wb|ab|w\+b)['"]|\\x7[45]\s*['"]?\s*(?:,|->|=>|:)\s*['"]?\\xeb|b?['"]\\x7[45]['"]\s*,\s*b?['"]\\xeb['"]|IsDebuggerPresent[^\n]*(?:patch|nop|0x90))/i).map(lugar),
   ]
-  return malos.length ? r('RI-LIM-1', 'falta', 'Hay scripts o textos para saltarse una protección (licencias, activación, DRM, anti-trampas) o que escriben encima de un programa. Eso no se hace en Puzel: sácalos.', malos) : r('RI-LIM-1', 'cumple', 'No vi nada para romper protecciones.')
+  return malos.length ? r('RI-LIM-1', 'falta', t('perfiles-inversa-juegos.ri_lim_1.falta'), malos) : r('RI-LIM-1', 'cumple', t('perfiles-inversa-juegos.ri_lim_1.cumple'))
 }
 function lim2(c: Caso): ReglaPerfil {
-  if (!c.esCaso) return r('RI-LIM-2', 'sin-medir', 'No es un caso de análisis (no hay caso.yml ni muestras/).')
-  if (!c.fichaArchivo) return r('RI-LIM-2', 'falta', 'Falta caso.yml con qué es la muestra y con qué permiso se estudia.')
+  if (!c.esCaso) return r('RI-LIM-2', 'sin-medir', t('perfiles-inversa-juegos.no_es_caso_detalle'))
+  if (!c.fichaArchivo) return r('RI-LIM-2', 'falta', t('perfiles-inversa-juegos.ri_lim_2.sin_ficha'))
   const permiso = campo(c.ficha, 'permiso', 'autorizacion', 'autorización')
   const muestra = campo(c.ficha, 'muestra', 'que_es', 'descripcion', 'descripción')
-  const faltan = [!muestra && 'qué es la muestra («muestra:»)', !PERMISOS.test(permiso) && `el permiso («permiso:» debe ser «propio», «con permiso de …» o «muestra sospechosa recibida (defensa)»${permiso ? `; dice «${permiso.slice(0, 60)}»` : ''})`].filter(Boolean) as string[]
-  return faltan.length ? r('RI-LIM-2', 'falta', `Al ${c.fichaArchivo} le falta: ${faltan.join('; ')}.`) : r('RI-LIM-2', 'cumple', `La muestra está declarada y el permiso es «${permiso}».`)
+  const faltan = [!muestra && t('perfiles-inversa-juegos.ri_lim_2.falta_muestra'), !PERMISOS.test(permiso) && t('perfiles-inversa-juegos.ri_lim_2.falta_permiso', { dice: permiso ? `; dice «${permiso.slice(0, 60)}»` : '' })].filter(Boolean) as string[]
+  return faltan.length ? r('RI-LIM-2', 'falta', t('perfiles-inversa-juegos.ri_lim_2.faltan', { archivo: c.fichaArchivo, faltan: faltan.join('; ') })) : r('RI-LIM-2', 'cumple', t('perfiles-inversa-juegos.ri_lim_2.cumple', { permiso }))
 }
 function enc3(c: Caso): ReglaPerfil {
   const malos = buscar(c.scripts, /\b(?:subprocess\.\w+|os\.(?:system|popen|exec\w*|startfile)|Popen|execFile\w*|spawn\w*|exec\.Command|Runtime\.getRuntime\(\)\.exec)\s*\([^)\n]*(?:muestra|sample|malware|specimen|\.exe\b)|chmod\s+\+x\s+[^\n]*muestras|^\s*\.\/muestras\/|\bwine\s+[^\n]*muestras|os\.chmod\s*\([^)]*muestra[^)]*0o?7/im)
-  if (!c.scripts.length) return r('RI-ENC-3', 'sin-medir', 'No hay scripts de análisis que revisar.')
-  return malos.length ? r('RI-ENC-3', 'falta', 'Hay scripts que ejecutan la muestra o le dan permiso de ejecución. El análisis es estático: nunca se ejecuta.', malos.map(lugar)) : r('RI-ENC-3', 'cumple', 'Ningún script ejecuta la muestra.')
+  if (!c.scripts.length) return r('RI-ENC-3', 'sin-medir', t('perfiles-inversa-juegos.sin_scripts_analisis'))
+  return malos.length ? r('RI-ENC-3', 'falta', t('perfiles-inversa-juegos.ri_enc_3.falta'), malos.map(lugar)) : r('RI-ENC-3', 'cumple', t('perfiles-inversa-juegos.ri_enc_3.cumple'))
 }
 function enc4(c: Caso): ReglaPerfil {
   const extrae = buscar(c.scripts, /(?:\.extractall\s*\(|\.extract\s*\(|shutil\.unpack_archive\s*\(|tar\s+-?x\w*f?\b|unzip\s|7z\s+x\b|unsquashfs\b|binwalk\s+[^\n]*-e\b|AdmZip|extract-zip|decompress\s*\()/)
-  if (!extrae.length) return r('RI-ENC-4', 'sin-medir', 'No hay scripts que extraigan archivos.')
+  if (!extrae.length) return r('RI-ENC-4', 'sin-medir', t('perfiles-inversa-juegos.ri_enc_4.sin_extraccion'))
   const malos = extrae.filter((v) => {
     const f = c.scripts.find((s) => s.archivo === v.archivo)!
     const cerca = f.limpio.split('\n').slice(Math.max(0, v.linea - 15), v.linea + 3).join('\n')
     return !/filter\s*=\s*['"](data|tar)['"]|commonpath|realpath|resolve\(\)|is_relative_to|startswith\s*\(\s*\w*(base|dest|raiz|root|trabajo)|\.\.['"]?\s+in\s|safe_?(path|join|extract)|--no-same-permissions[^\n]*--no-overwrite-dir|-o\s+-d|-d\s+trabajo/i.test(cerca)
   })
-  return malos.length ? r('RI-ENC-4', 'falta', 'Extrae archivos sin revisar que no traigan rutas con «../» ni enlaces hacia afuera. En Python usa tarfile con filter="data"; en general, revisa cada ruta antes de escribir.', malos.map(lugar)) : r('RI-ENC-4', 'cumple', 'Las extracciones revisan que nada se escape de la carpeta.')
+  return malos.length ? r('RI-ENC-4', 'falta', t('perfiles-inversa-juegos.ri_enc_4.falta'), malos.map(lugar)) : r('RI-ENC-4', 'cumple', t('perfiles-inversa-juegos.ri_enc_4.cumple'))
 }
 function scr4(c: Caso): ReglaPerfil {
-  if (!c.scripts.length) return r('RI-SCR-4', 'sin-medir', 'No hay scripts de análisis que revisar.')
+  if (!c.scripts.length) return r('RI-SCR-4', 'sin-medir', t('perfiles-inversa-juegos.sin_scripts_analisis'))
   const red = buscar(c.scripts, /^\s*(?:import\s+(?:requests|socket|urllib\.request|http\.client|aiohttp|httpx|paramiko|ftplib)\b|from\s+(?:requests|urllib\.request|http\.client|aiohttp|httpx)\s+import)|\b(?:fetch\s*\(\s*['"`]https?:|axios\.\w+\s*\(|curl\s+https?:|wget\s+https?:|net\.Dial|http\.Get\s*\()/m)
   const fuera = buscar(c.scripts, /\bopen\s*\(\s*['"](?:\/(?!dev\/null)|~|[A-Za-z]:\\)[^'"]*['"]\s*,\s*['"][wa]|(?:>|>>)\s*\/(?!dev\/null)\w|writeFileSync\s*\(\s*['"]\//)
-  const malos = [...red.map((v) => `${lugar(v)}: usa la red`), ...fuera.map((v) => `${lugar(v)}: escribe fuera de trabajo/`)]
-  return malos.length ? r('RI-SCR-4', 'falta', 'Hay scripts que usan internet o escriben fuera de la carpeta del caso. Bajar reglas va en un paso aparte, antes y sin la muestra; los resultados van en trabajo/.', malos) : r('RI-SCR-4', 'cumple', 'Los scripts no usan la red ni escriben fuera del caso.')
+  const malos = [...red.map((v) => t('perfiles-inversa-juegos.ri_scr_4.red', { lugar: lugar(v) })), ...fuera.map((v) => t('perfiles-inversa-juegos.ri_scr_4.fuera', { lugar: lugar(v) }))]
+  return malos.length ? r('RI-SCR-4', 'falta', t('perfiles-inversa-juegos.ri_scr_4.falta'), malos) : r('RI-SCR-4', 'cumple', t('perfiles-inversa-juegos.ri_scr_4.cumple'))
 }
 function ori1(c: Caso): ReglaPerfil {
   const muestras = c.lista.filter((f) => f.startsWith('muestras/'))
-  if (!muestras.length) return r('RI-ORI-1', 'sin-medir', 'No hay muestras/.')
+  if (!muestras.length) return r('RI-ORI-1', 'sin-medir', t('perfiles-inversa-juegos.ri_ori_1.sin_muestras'))
   const malos: string[] = []
   const entra = new Map<string, string>()
   const sale = new Map<string, string>()
@@ -271,12 +272,12 @@ function ori1(c: Caso): ReglaPerfil {
   for (const m of muestras) {
     const h = huella(join(c.dir, m))
     const nombre = m.split('/').pop()!
-    if (!entra.has(m)) malos.push(`${m}: no tiene su huella de entrada en registro.jsonl`)
-    else if (entra.get(m) !== h) malos.push(`${m}: cambió desde que entró (la huella no coincide)`)
-    if (sale.has(m) && sale.get(m) !== entra.get(m)) malos.push(`${m}: la huella de salida no es la de entrada`)
-    if (/^[0-9a-f]{64}$/.test(nombre) && nombre !== h) malos.push(`${m}: su nombre es una huella que ya no coincide`)
+    if (!entra.has(m)) malos.push(t('perfiles-inversa-juegos.ri_ori_1.sin_huella', { muestra: m }))
+    else if (entra.get(m) !== h) malos.push(t('perfiles-inversa-juegos.ri_ori_1.cambio', { muestra: m }))
+    if (sale.has(m) && sale.get(m) !== entra.get(m)) malos.push(t('perfiles-inversa-juegos.ri_ori_1.salida_distinta', { muestra: m }))
+    if (/^[0-9a-f]{64}$/.test(nombre) && nombre !== h) malos.push(t('perfiles-inversa-juegos.ri_ori_1.nombre_viejo', { muestra: m }))
   }
-  return malos.length ? r('RI-ORI-1', 'falta', 'No se puede probar que las muestras sean las que llegaron.', malos) : r('RI-ORI-1', 'cumple', `Las ${muestras.length} muestras tienen su huella SHA-256 anotada y no cambiaron.`)
+  return malos.length ? r('RI-ORI-1', 'falta', t('perfiles-inversa-juegos.ri_ori_1.falta'), malos) : r('RI-ORI-1', 'cumple', t('perfiles-inversa-juegos.ri_ori_1.cumple', { n: muestras.length }))
 }
 const EJECUTABLE = (b: Buffer) => b.length >= 4 && (b.readUInt32BE(0) === 0x7f454c46 || b.toString('latin1', 0, 2) === 'MZ' || [0xfeedface, 0xfeedfacf, 0xcefaedfe, 0xcffaedfe, 0xcafebabe].includes(b.readUInt32BE(0)))
 function cabeza(p: string): Buffer {
@@ -293,45 +294,45 @@ function cabeza(p: string): Buffer {
   }
 }
 function ori3(c: Caso): ReglaPerfil {
-  if (!c.esCaso) return r('RI-ORI-3', 'sin-medir', 'No es un caso de análisis.')
+  if (!c.esCaso) return r('RI-ORI-3', 'sin-medir', t('perfiles-inversa-juegos.no_es_caso'))
   const malos: string[] = []
   for (const f of c.lista) {
     if (/^(\.git|node_modules)\//.test(f)) continue
     const p = join(c.dir, f)
     const nombre = f.split('/').pop()!
     if (f.startsWith('muestras/')) {
-      if (modo(c.dir, f) & 0o111) malos.push(`${f}: tiene permiso de ejecución`)
-      if (!/^[0-9a-f]{64}(\.\w+)?$/.test(nombre) && !/\.(zip|7z)$/i.test(nombre)) malos.push(`${f}: guárdala con su huella como nombre o dentro de un zip con clave`)
-    } else if (!f.startsWith('trabajo/') && EJECUTABLE(cabeza(p))) malos.push(`${f}: programa fuera de muestras/`)
+      if (modo(c.dir, f) & 0o111) malos.push(t('perfiles-inversa-juegos.ri_ori_3.tiene_permiso', { archivo: f }))
+      if (!/^[0-9a-f]{64}(\.\w+)?$/.test(nombre) && !/\.(zip|7z)$/i.test(nombre)) malos.push(t('perfiles-inversa-juegos.ri_ori_3.nombre_huella', { archivo: f }))
+    } else if (!f.startsWith('trabajo/') && EJECUTABLE(cabeza(p))) malos.push(t('perfiles-inversa-juegos.ri_ori_3.programa_fuera', { archivo: f }))
   }
-  return malos.length ? r('RI-ORI-3', 'falta', 'Hay muestras que se pueden abrir sin querer.', malos) : r('RI-ORI-3', 'cumple', 'Las muestras están desactivadas y no hay programas sueltos.')
+  return malos.length ? r('RI-ORI-3', 'falta', t('perfiles-inversa-juegos.ri_ori_3.falta'), malos) : r('RI-ORI-3', 'cumple', t('perfiles-inversa-juegos.ri_ori_3.cumple'))
 }
 function ori4(c: Caso): ReglaPerfil {
-  if (!c.lista.some((f) => f.startsWith('muestras/')) && !c.fichaArchivo) return r('RI-ORI-4', 'sin-medir', 'No es un caso de análisis.')
+  if (!c.lista.some((f) => f.startsWith('muestras/')) && !c.fichaArchivo) return r('RI-ORI-4', 'sin-medir', t('perfiles-inversa-juegos.no_es_caso'))
   const gi = (leer(c.dir, '.gitignore') ?? '').split('\n').map((l) => l.trim().replace(/^\//, ''))
   const falta = ['muestras/', 'trabajo/'].filter((d) => !gi.some((l) => l === d || l === d.slice(0, -1) || l === `${d}*` || l === `${d}**`))
-  return falta.length ? r('RI-ORI-4', 'falta', `Agrega a .gitignore: ${falta.join(' y ')}. Así las muestras no se suben a GitHub.`) : r('RI-ORI-4', 'cumple', 'muestras/ y trabajo/ están en .gitignore.')
+  return falta.length ? r('RI-ORI-4', 'falta', t('perfiles-inversa-juegos.ri_ori_4.falta', { faltan: falta.join(' y ') })) : r('RI-ORI-4', 'cumple', t('perfiles-inversa-juegos.ri_ori_4.cumple'))
 }
 function reg1(c: Caso): ReglaPerfil {
   const corridas = c.registro.filter((x) => !x.e?.evento)
-  if (!c.registro.length) return c.esCaso ? r('RI-REG-1', 'falta', 'No hay registro.jsonl con lo que se corrió.') : r('RI-REG-1', 'sin-medir', 'No es un caso de análisis.')
-  if (!corridas.length) return r('RI-REG-1', 'falta', 'El registro solo anota la entrada de las muestras: falta lo que se corrió.')
+  if (!c.registro.length) return c.esCaso ? r('RI-REG-1', 'falta', t('perfiles-inversa-juegos.ri_reg_1.sin_registro')) : r('RI-REG-1', 'sin-medir', t('perfiles-inversa-juegos.no_es_caso'))
+  if (!corridas.length) return r('RI-REG-1', 'falta', t('perfiles-inversa-juegos.ri_reg_1.solo_entradas'))
   const malos = corridas.flatMap(({ linea, e }) => {
-    if (!e) return [`registro.jsonl, renglón ${linea}: no es JSON`]
-    const f = [!e.herramienta && 'herramienta', !e.version && 'versión', !(Array.isArray(e.comando) && e.comando.length) && 'comando', !(e.hora && !Number.isNaN(Date.parse(e.hora))) && 'hora', !(e.entradas && Object.values(e.entradas).every((h) => /^[0-9a-f]{64}$/.test(h))) && 'huellas de entrada', !(e.salidas && Object.values(e.salidas).every((h) => /^[0-9a-f]{64}$/.test(h))) && 'huellas de salida'].filter(Boolean)
-    return f.length ? [`registro.jsonl, renglón ${linea}: falta ${f.join(', ')}`] : []
+    if (!e) return [t('perfiles-inversa-juegos.ri_reg_1.no_json', { renglon: linea })]
+    const f = [!e.herramienta && t('perfiles-inversa-juegos.ri_reg_1.campo_herramienta'), !e.version && t('perfiles-inversa-juegos.ri_reg_1.campo_version'), !(Array.isArray(e.comando) && e.comando.length) && t('perfiles-inversa-juegos.ri_reg_1.campo_comando'), !(e.hora && !Number.isNaN(Date.parse(e.hora))) && t('perfiles-inversa-juegos.ri_reg_1.campo_hora'), !(e.entradas && Object.values(e.entradas).every((h) => /^[0-9a-f]{64}$/.test(h))) && t('perfiles-inversa-juegos.ri_reg_1.campo_huellas_entrada'), !(e.salidas && Object.values(e.salidas).every((h) => /^[0-9a-f]{64}$/.test(h))) && t('perfiles-inversa-juegos.ri_reg_1.campo_huellas_salida')].filter(Boolean)
+    return f.length ? [t('perfiles-inversa-juegos.ri_reg_1.falta_campos', { renglon: linea, campos: f.join(', ') })] : []
   })
-  return malos.length ? r('RI-REG-1', 'falta', 'Hay corridas anotadas a medias: así nadie puede repetirlas.', malos) : r('RI-REG-1', 'cumple', `Las ${corridas.length} corridas tienen herramienta, versión, comando, hora y huellas.`)
+  return malos.length ? r('RI-REG-1', 'falta', t('perfiles-inversa-juegos.ri_reg_1.falta'), malos) : r('RI-REG-1', 'cumple', t('perfiles-inversa-juegos.ri_reg_1.cumple', { n: corridas.length }))
 }
 function reg2(c: Caso): ReglaPerfil {
   const corridas = c.registro.filter((x) => x.e && !x.e.evento)
-  if (!corridas.length) return r('RI-REG-2', 'sin-medir', 'No hay corridas anotadas.')
-  const malos = corridas.filter(({ e }) => !e!.version || /^(latest|main|master|head|\*|)$/i.test(e!.version.trim()) || !/\d/.test(e!.version)).map(({ linea, e }) => `registro.jsonl, renglón ${linea}: ${e!.herramienta ?? '?'} sin versión fija`)
-  return malos.length ? r('RI-REG-2', 'falta', 'Hay herramientas sin versión fija.', malos) : r('RI-REG-2', 'cumple', 'Todas las herramientas tienen versión fija.')
+  if (!corridas.length) return r('RI-REG-2', 'sin-medir', t('perfiles-inversa-juegos.ri_reg_2.sin_corridas'))
+  const malos = corridas.filter(({ e }) => !e!.version || /^(latest|main|master|head|\*|)$/i.test(e!.version.trim()) || !/\d/.test(e!.version)).map(({ linea, e }) => t('perfiles-inversa-juegos.ri_reg_2.sin_version', { renglon: linea, herramienta: e!.herramienta ?? '?' }))
+  return malos.length ? r('RI-REG-2', 'falta', t('perfiles-inversa-juegos.ri_reg_2.falta'), malos) : r('RI-REG-2', 'cumple', t('perfiles-inversa-juegos.ri_reg_2.cumple'))
 }
 function reg3(c: Caso): ReglaPerfil {
   const informes = fuentes(c.dir, /^informe\/.*\.(md|txt)$/i, c.lista)
-  if (!informes.length) return r('RI-REG-3', 'sin-medir', 'No hay informe todavía.')
+  if (!informes.length) return r('RI-REG-3', 'sin-medir', t('perfiles-inversa-juegos.ri_reg_3.sin_informe'))
   const salidas = new Set(c.registro.flatMap(({ e }) => Object.keys(e?.salidas ?? {})))
   const malos: string[] = []
   for (const f of informes) {
@@ -341,41 +342,49 @@ function reg3(c: Caso): ReglaPerfil {
       if (!enHallazgos || !/^\s*[-*\d.]+\s+\S/.test(l)) return
       if (/hip[oó]tesis|hypothesis/i.test(l)) return
       const cita = /0x[0-9a-f]{3,}|evidencia:|evidence:|regla\s+\S+|rule\s+\S+|\(trabajo\/[^)]+\)|\[[^\]]+\]\((?:\.\.\/)?trabajo\/[^)]+\)/i.exec(l)
-      if (!cita) return void malos.push(`${f.archivo}, renglón ${i + 1}: sin evidencia ni «hipótesis»`)
+      if (!cita) return void malos.push(t('perfiles-inversa-juegos.ri_reg_3.sin_evidencia', { archivo: f.archivo, renglon: i + 1 }))
       const ruta = /trabajo\/[^\s)\]]+/.exec(l)?.[0]
-      if (ruta && !c.lista.includes(ruta) && !salidas.has(ruta)) malos.push(`${f.archivo}, renglón ${i + 1}: cita ${ruta}, que no existe`)
+      if (ruta && !c.lista.includes(ruta) && !salidas.has(ruta)) malos.push(t('perfiles-inversa-juegos.ri_reg_3.cita_inexistente', { archivo: f.archivo, renglon: i + 1, ruta }))
     })
   }
-  return malos.length ? r('RI-REG-3', 'falta', 'Hay hallazgos sin evidencia. Cada uno debe citar una dirección, una regla que coincidió o un archivo de trabajo/; si es una deducción, márcala «hipótesis».', malos) : r('RI-REG-3', 'cumple', 'Cada hallazgo cita su evidencia o dice que es hipótesis.')
+  return malos.length ? r('RI-REG-3', 'falta', t('perfiles-inversa-juegos.ri_reg_3.falta'), malos) : r('RI-REG-3', 'cumple', t('perfiles-inversa-juegos.ri_reg_3.cumple'))
 }
 function reg4(c: Caso): ReglaPerfil {
-  if (!c.fichaArchivo) return r('RI-REG-4', c.esCaso ? 'falta' : 'sin-medir', c.esCaso ? 'Falta caso.yml.' : 'No es un caso de análisis.')
-  const faltan = [!campo(c.ficha, 'fuente', 'origen', 'source') && 'de dónde vino («fuente:»)', !campo(c.ficha, 'entregada_por', 'entregado_por', 'quien', 'quién') && 'quién la entregó («entregada_por:»)', !campo(c.ficha, 'fecha', 'date') && 'cuándo («fecha:»)'].filter(Boolean) as string[]
+  if (!c.fichaArchivo) return r('RI-REG-4', c.esCaso ? 'falta' : 'sin-medir', c.esCaso ? t('perfiles-inversa-juegos.ri_reg_4.sin_ficha') : t('perfiles-inversa-juegos.no_es_caso'))
+  const faltan = [!campo(c.ficha, 'fuente', 'origen', 'source') && t('perfiles-inversa-juegos.ri_reg_4.falta_fuente'), !campo(c.ficha, 'entregada_por', 'entregado_por', 'quien', 'quién') && t('perfiles-inversa-juegos.ri_reg_4.falta_entregada'), !campo(c.ficha, 'fecha', 'date') && t('perfiles-inversa-juegos.ri_reg_4.falta_fecha')].filter(Boolean) as string[]
   const yar = c.lista.some((f) => /\.(yara?|yar)$/i.test(f))
-  if (yar && !Array.isArray(c.ficha?.reglas)) faltan.push('de dónde vienen las reglas YARA usadas («reglas:» con repo y licencia)')
-  return faltan.length ? r('RI-REG-4', 'falta', `Al ${c.fichaArchivo} le falta: ${faltan.join('; ')}.`) : r('RI-REG-4', 'cumple', 'Dice de dónde vino la muestra, quién la entregó y cuándo.')
+  if (yar && !Array.isArray(c.ficha?.reglas)) faltan.push(t('perfiles-inversa-juegos.ri_reg_4.falta_reglas'))
+  return faltan.length ? r('RI-REG-4', 'falta', t('perfiles-inversa-juegos.ri_reg_4.faltan', { archivo: c.fichaArchivo, faltan: faltan.join('; ') })) : r('RI-REG-4', 'cumple', t('perfiles-inversa-juegos.ri_reg_4.cumple'))
 }
+const CAMPOS_YAR: [RegExp, string, string][] = [
+  [/\b(author|autor)\s*=/, 'autor', 'perfiles-inversa-juegos.ri_yar_3.autor'],
+  [/\b(date|created|creation_date|first_seen|last_modified|modified|fecha)\s*=/, 'fecha', 'perfiles-inversa-juegos.ri_yar_3.fecha'],
+  [/\b(description|descripcion)\s*=/, 'descripción', 'perfiles-inversa-juegos.ri_yar_3.descripcion'],
+  [/\b(reference|ref|url|source|report|referencia)\s*=/, 'referencia', 'perfiles-inversa-juegos.ri_yar_3.referencia'],
+  [/\b(hash\d*|sha256|sha1|md5|sample|examples?)\s*=/, 'huella de ejemplo', 'perfiles-inversa-juegos.ri_yar_3.huella_ejemplo'],
+]
 function yar3(c: Caso): ReglaPerfil {
   const reglas = fuentes(c.dir, /\.(yara?|yar)$/i, c.lista)
-  if (!reglas.length) return r('RI-YAR-3', 'sin-medir', 'No hay reglas YARA.')
+  if (!reglas.length) return r('RI-YAR-3', 'sin-medir', t('perfiles-inversa-juegos.ri_yar_3.sin_reglas'))
   const nombres = new Map<string, string[]>()
   const malos: string[] = []
   const sugeridas: string[] = []
   for (const f of reglas)
     for (const m of f.limpio.matchAll(/^\s*(?:(?:private|global)\s+)*rule\s+(\w+)[^{]*\{/gm)) {
-      const d = `${f.archivo}, renglón ${f.limpio.slice(0, m.index).split('\n').length}`
+      const d = t('perfiles-inversa-juegos.donde.renglon', { archivo: f.archivo, linea: f.limpio.slice(0, m.index).split('\n').length })
       nombres.set(m[1]!, [...(nombres.get(m[1]!) ?? []), d])
       const cuerpo = f.limpio.slice(m.index! + m[0].length, f.limpio.indexOf('condition', m.index))
       const meta = /meta\s*:([\s\S]*?)(?:strings\s*:|$)/.exec(cuerpo)?.[1] ?? ''
-      const falta = [[/\b(author|autor)\s*=/, 'autor'], [/\b(date|created|creation_date|first_seen|last_modified|modified|fecha)\s*=/, 'fecha'], [/\b(description|descripcion)\s*=/, 'descripción'], [/\b(reference|ref|url|source|report|referencia)\s*=/, 'referencia'], [/\b(hash\d*|sha256|sha1|md5|sample|examples?)\s*=/, 'huella de ejemplo']].filter(([re]) => !(re as RegExp).test(meta)).map(([, n]) => n)
+      const falta = CAMPOS_YAR.filter(([re]) => !re.test(meta))
       // fecha y huella de ejemplo son recomendables, no obligatorias: casi ningún repositorio público las pone
-      const debe = falta.filter((n) => n !== 'fecha' && n !== 'huella de ejemplo')
-      if (debe.length) malos.push(`${d}: ${m[1]} sin ${debe.join(', ')}`)
-      else if (falta.length) sugeridas.push(`${m[1]}: le vendría bien ${falta.join(' y ')}`)
+      const debe = falta.filter(([, nombre]) => nombre !== 'fecha' && nombre !== 'huella de ejemplo')
+      if (debe.length) malos.push(t('perfiles-inversa-juegos.ri_yar_3.faltan_datos', { d, nombre: m[1]!, campos: debe.map(([, , clave]) => t(clave)).join(', ') }))
+      else if (falta.length) sugeridas.push(t('perfiles-inversa-juegos.ri_yar_3.sugerencia', { nombre: m[1]!, cosas: falta.map(([, , clave]) => t(clave)).join(' y ') }))
     }
-  for (const [n, ds] of nombres) if (ds.length > 1) malos.unshift(`${n} se repite: ${ds.join(' y ')}`)
+  for (const [n, ds] of nombres) if (ds.length > 1) malos.unshift(t('perfiles-inversa-juegos.ri_yar_3.repetida', { nombre: n, donde: ds.join(' y ') }))
   const total = [...nombres.values()].reduce((n, ds) => n + ds.length, 0)
-  return malos.length ? r('RI-YAR-3', 'falta', `${malos.length} de ${total} reglas tienen nombre repetido o les faltan datos (autor, descripción o referencia).`, malos) : r('RI-YAR-3', 'cumple', `Las ${[...nombres.keys()].length} reglas tienen nombre único, autor, descripción y referencia.${sugeridas.length ? ` Recomendado: agregar fecha y una huella de ejemplo (${sugeridas.length} sin eso).` : ''}`, sugeridas.slice(0, 20))
+  const n = [...nombres.keys()].length
+  return malos.length ? r('RI-YAR-3', 'falta', t('perfiles-inversa-juegos.ri_yar_3.falta', { malas: malos.length, total }), malos) : r('RI-YAR-3', 'cumple', sugeridas.length ? t('perfiles-inversa-juegos.ri_yar_3.cumple_recomendado', { n, sugeridas: sugeridas.length }) : t('perfiles-inversa-juegos.ri_yar_3.cumple', { n }), sugeridas.slice(0, 20))
 }
 
 /** Las reglas de ingeniería inversa que se miden leyendo la carpeta (no se ejecuta nada de ella). */

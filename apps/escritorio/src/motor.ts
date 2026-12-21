@@ -1,7 +1,8 @@
-/** El motor de Puzel corre en WSL (en Linux, directo). Se enciende con el programa y se apaga cuando se cierra su entrada. */
+/** El motor de Puzel corre en WSL (en Linux, directo; en Mac, en su máquina Linux). Se enciende con el programa y se apaga cuando se cierra su entrada. */
 import { spawn, type ChildProcess } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
+import { enLinux, sistema, type Lima, type Sistema } from './sistema'
 
 export interface Puerta { url: string; llave: string }
 export interface Motor { taller: Puerta; studio: Puerta; carpeta: string; distro: string; nodo: string; bin: string }
@@ -15,10 +16,15 @@ export const leerDonde = (f: string): Donde | null => {
     return null
   }
 }
-export function comandoMotor(d: Donde, windows = process.platform === 'win32'): [string, string[]] {
+export function comandoMotor(d: Donde, s: Sistema = sistema(), lima?: Lima): [string, string[]] {
   // con la configuración de la persona: ahí están OpenCode, Claude Code y sus rutas
   const dentro = ['bash', '-lic', 'exec "$0" "$@"', 'env', ...(d.taller ? [`PUZEL_TALLER=${d.taller}`] : []), d.node, d.puzel, 'escritorio', ...(d.studio ? ['--studio', d.studio] : [])]
-  return windows ? ['wsl.exe', [...(d.distro ? ['-d', d.distro] : []), '--cd', '~', '--exec', ...dentro]] : [dentro[0]!, dentro.slice(1)]
+  return enLinux(s, dentro, { ...(d.distro ? { distro: d.distro } : {}), ...(lima ? { lima } : {}) })
+}
+const NO_ALCANZA: Record<Sistema, string> = {
+  windows: 'Windows no alcanza el motor de Puzel. Reinicia tu computador y vuelve a abrirlo.',
+  linux: 'No alcanzo el motor de Puzel. Cierra Puzel y vuelve a abrirlo.',
+  mac: 'No alcanzo el motor de Puzel dentro de Linux. Cierra Puzel y vuelve a abrirlo.',
 }
 /** Windows demora un instante en ver un servidor recién encendido en WSL: se espera a que los dos contesten. */
 async function responde(m: Motor) {
@@ -27,15 +33,16 @@ async function responde(m: Motor) {
     if (r.every(Boolean)) return
     await new Promise((x) => setTimeout(x, 100))
   }
-  throw new Error('Windows no alcanza el motor de Puzel. Reinicia tu computador y vuelve a abrirlo.')
+  throw new Error(NO_ALCANZA[sistema()])
 }
 export class Encendido {
   private h: ChildProcess | null = null
   motor: Promise<Motor> | null = null
-  constructor(private donde: Donde, private alCaerse: () => void) {}
+  /** antes: lo que hay que hacer primero (en Mac, encender la máquina Linux) */
+  constructor(private donde: Donde, private alCaerse: () => void, private lima?: Lima, private antes: () => Promise<void> = async () => {}) {}
   enciende(): Promise<Motor> {
-    return (this.motor ??= new Promise((ok, mal) => {
-      const [cmd, args] = comandoMotor(this.donde)
+    return (this.motor ??= this.antes().then(() => new Promise((ok, mal) => {
+      const [cmd, args] = comandoMotor(this.donde, sistema(), this.lima)
       const h = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
       this.h = h
       let dicho = ''
@@ -58,7 +65,7 @@ export class Encendido {
         if (listo) this.alCaerse()
         else mal(new Error(dicho.trim().split('\n').slice(-3).join(' ') || 'El motor de Puzel no partió.'))
       })
-    }))
+    })))
   }
   apaga() {
     this.alCaerse = () => {}

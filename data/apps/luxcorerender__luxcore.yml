@@ -1,0 +1,79 @@
+id: luxcorerender__luxcore
+name: LuxCore
+owner: LuxCoreRender
+repo: LuxCoreRender/LuxCore
+url: https://github.com/LuxCoreRender/LuxCore
+homepage: null
+description: LuxCore source repository
+kind: app
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 1362
+  forks: 182
+  openIssues: 100
+  pushedAt: 2026-12-19T18:44:36Z
+  createdAt: 2017-11-22T14:36:32Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Python
+    - CMake
+    - Yacc
+    - Lex
+  latestRelease:
+    tag: wheels-v2.11.2
+    publishedAt: 2026-09-06T07:38:15Z
+  defaultBranch: main
+  headSha: 569f2a56a56118a9331800d2e3267b8df524fe4a
+  isTemplate: false
+  topics:
+    - 3d-graphics
+    - raytracer
+    - ray-tracing
+    - opencl
+    - gpu-computing
+    - luxrender
+    - luxcorerender
+    - visualization
+    - raytracing
+    - ray-tracer
+    - pathtracer
+    - path-tracing
+    - bidirectional-path-tracing
+    - ray
+    - cuda
+    - optix
+    - rtx
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 6.3
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:10.099Z

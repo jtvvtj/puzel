@@ -1,4 +1,5 @@
 /** Una entrada del catálogo → su fila compacta en data/apps/index.json (la usan `build` y `categorias`). */
+import { programaBase } from './programas-base'
 import { type AppEntry, type IndexRow, SCORE_KEYS } from './schema'
 
 export function toRow(e: AppEntry): IndexRow {
@@ -38,6 +39,7 @@ export function toRow(e: AppEntry): IndexRow {
     src: e.sources,
     sb: SCORE_KEYS.map((k) => e.scoreBreakdown[k] ?? 0),
     ...(e.necesita?.length ? { nx: e.necesita } : {}),
+    ...(programaBase(e.repo) ? { es: programaBase(e.repo)!.que } : {}),
   }
 }
 

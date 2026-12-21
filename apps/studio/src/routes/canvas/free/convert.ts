@@ -5,7 +5,7 @@
  */
 import { infer, type Box, type LNode } from '@tgh/layout-infer'
 import type { PuckData, PuckNode } from '@tgh/exporter'
-import { DEVICES, type FreeDoc, type FreeEl } from './model'
+import { DEVICES, fuenteCss, type FreeDoc, type FreeEl } from './model'
 
 const FRAME = '__mesa__'
 let seq = 0
@@ -16,14 +16,14 @@ function leaf(el: FreeEl): PuckNode {
   switch (el.type) {
     case 'text': {
       const size = Number(p.size) || 16
-      return { type: 'FreeText', props: { id: nid('t'), text: p.text, tag: size >= 34 ? 'h1' : size >= 22 ? 'h2' : 'p', size, weight: p.weight, color: p.color, align: p.align, width: el.w } }
+      return { type: 'FreeText', props: { id: nid('t'), text: p.text, tag: size >= 34 ? 'h1' : size >= 22 ? 'h2' : 'p', size, weight: p.weight, color: p.color, align: p.align, width: el.w, ...(fuenteCss(p.font) && { font: fuenteCss(p.font) }) } }
     }
     case 'image':
       return { type: 'FreeImage', props: { id: nid('img'), src: p.src, alt: p.alt, width: el.w, height: el.h, radius: p.radius, fit: p.fit } }
     case 'shape':
       return { type: 'FreeShape', props: { id: nid('shape'), width: el.w, height: el.h, fill: p.fill, radius: p.radius } }
     case 'button':
-      return { type: 'FreeButton', props: { id: nid('btn'), label: p.label, href: p.href, background: p.background, color: p.color, size: p.size, radius: p.radius, width: el.w, height: el.h } }
+      return { type: 'FreeButton', props: { id: nid('btn'), label: p.label, href: p.href, background: p.background, color: p.color, size: p.size, radius: p.radius, width: el.w, height: el.h, ...(fuenteCss(p.font) && { font: fuenteCss(p.font) }) } }
     case 'component':
       // el componente del libro dentro de una capa con su tamaño
       return {

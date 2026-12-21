@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, posix, relative } from 'node:path'
 import { ts } from './ast'
+import { t as tr } from './idioma'
 import { BLUEPRINTS, FIELD_WORDS, LOOSE_SLOTS, PROP_FIELDS, fold, type Field, type Slot } from './lexicon'
 import { pieceFields } from './plan'
 import { RULE_LABEL, checkRules } from './rules'
@@ -72,31 +73,31 @@ export interface AnalyzeOptions {
 
 /** Primitivas (no son ranuras de un plano, pero el proyecto las tiene y la biblioteca también). */
 const PRIMITIVES: { id: string; label: string; names: string[]; query: string; categories?: string[] }[] = [
-  { id: 'button', label: 'Botón', names: ['button', 'boton', 'btn'], query: 'button', categories: ['button'] },
-  { id: 'badge', label: 'Insignia', names: ['badge', 'chip', 'pill'], query: 'badge', categories: ['badge'] },
-  { id: 'avatar', label: 'Avatar', names: ['avatar'], query: 'avatar', categories: ['avatar'] },
-  { id: 'card', label: 'Tarjeta', names: ['card', 'tarjeta'], query: 'card', categories: ['card'] },
-  { id: 'dialog', label: 'Diálogo', names: ['dialog', 'modal', 'dialogo'], query: 'dialog modal', categories: ['dialog'] },
-  { id: 'input', label: 'Campo de texto', names: ['input', 'textfield'], query: 'input', categories: ['input'] },
-  { id: 'textarea', label: 'Área de texto', names: ['textarea'], query: 'textarea', categories: ['input'] },
-  { id: 'select', label: 'Selector', names: ['select', 'combobox', 'dropdown'], query: 'select', categories: ['input', 'menu'] },
-  { id: 'label', label: 'Etiqueta de campo', names: ['label'], query: 'label', categories: ['input'] },
-  { id: 'separator', label: 'Separador', names: ['separator', 'divider'], query: 'separator divider' },
-  { id: 'skeleton', label: 'Esqueleto de carga', names: ['skeleton'], query: 'skeleton', categories: ['feedback'] },
-  { id: 'progress', label: 'Barra de progreso', names: ['progress'], query: 'progress bar', categories: ['feedback'] },
-  { id: 'tabs', label: 'Pestañas', names: ['tabs', 'pestanas'], query: 'tabs', categories: ['tabs'] },
-  { id: 'tooltip', label: 'Tooltip', names: ['tooltip'], query: 'tooltip', categories: ['tooltip'] },
-  { id: 'switch', label: 'Interruptor', names: ['switch', 'toggle'], query: 'switch toggle', categories: ['toggle'] },
-  { id: 'breadcrumbs', label: 'Migas de pan', names: ['breadcrumb', 'breadcrumbs', 'migas'], query: 'breadcrumb', categories: ['navigation'] },
-  { id: 'pagination', label: 'Paginación', names: ['pagination', 'paginacion', 'pager'], query: 'pagination', categories: ['navigation'] },
-  { id: 'countdown', label: 'Cuenta regresiva', names: ['countdown', 'cuenta regresiva'], query: 'countdown timer' },
-  { id: 'timer', label: 'Temporizador', names: ['timer', 'temporizador', 'cronometro', 'stopwatch'], query: 'timer clock' },
-  { id: 'accordion', label: 'Acordeón', names: ['accordion', 'acordeon', 'collapsible'], query: 'accordion', categories: ['accordion', 'faq'] },
-  { id: 'alert', label: 'Aviso', names: ['alert', 'aviso', 'banner'], query: 'alert', categories: ['feedback'] },
-  { id: 'spinner', label: 'Indicador de carga', names: ['spinner', 'loader', 'loading'], query: 'spinner loader', categories: ['feedback'] },
-  { id: 'counter', label: 'Contador animado', names: ['counter', 'contador'], query: 'animated counter number ticker' },
-  { id: 'like', label: 'Botón de me gusta', names: ['like', 'favorite'], query: 'like button heart' },
-  { id: 'scroll-top', label: 'Volver arriba', names: ['scroll to top', 'back to top'], query: 'scroll to top button' },
+  { id: 'button', get label() { return tr('cli-2.analizar.kind.button') }, names: ['button', 'boton', 'btn'], query: 'button', categories: ['button'] },
+  { id: 'badge', get label() { return tr('cli-2.analizar.kind.badge') }, names: ['badge', 'chip', 'pill'], query: 'badge', categories: ['badge'] },
+  { id: 'avatar', get label() { return tr('cli-2.analizar.kind.avatar') }, names: ['avatar'], query: 'avatar', categories: ['avatar'] },
+  { id: 'card', get label() { return tr('cli-2.analizar.kind.card') }, names: ['card', 'tarjeta'], query: 'card', categories: ['card'] },
+  { id: 'dialog', get label() { return tr('cli-2.analizar.kind.dialog') }, names: ['dialog', 'modal', 'dialogo'], query: 'dialog modal', categories: ['dialog'] },
+  { id: 'input', get label() { return tr('cli-2.analizar.kind.input') }, names: ['input', 'textfield'], query: 'input', categories: ['input'] },
+  { id: 'textarea', get label() { return tr('cli-2.analizar.kind.textarea') }, names: ['textarea'], query: 'textarea', categories: ['input'] },
+  { id: 'select', get label() { return tr('cli-2.analizar.kind.select') }, names: ['select', 'combobox', 'dropdown'], query: 'select', categories: ['input', 'menu'] },
+  { id: 'label', get label() { return tr('cli-2.analizar.kind.label') }, names: ['label'], query: 'label', categories: ['input'] },
+  { id: 'separator', get label() { return tr('cli-2.analizar.kind.separator') }, names: ['separator', 'divider'], query: 'separator divider' },
+  { id: 'skeleton', get label() { return tr('cli-2.analizar.kind.skeleton') }, names: ['skeleton'], query: 'skeleton', categories: ['feedback'] },
+  { id: 'progress', get label() { return tr('cli-2.analizar.kind.progress') }, names: ['progress'], query: 'progress bar', categories: ['feedback'] },
+  { id: 'tabs', get label() { return tr('cli-2.analizar.kind.tabs') }, names: ['tabs', 'pestanas'], query: 'tabs', categories: ['tabs'] },
+  { id: 'tooltip', get label() { return tr('cli-2.analizar.kind.tooltip') }, names: ['tooltip'], query: 'tooltip', categories: ['tooltip'] },
+  { id: 'switch', get label() { return tr('cli-2.analizar.kind.switch') }, names: ['switch', 'toggle'], query: 'switch toggle', categories: ['toggle'] },
+  { id: 'breadcrumbs', get label() { return tr('cli-2.analizar.kind.breadcrumbs') }, names: ['breadcrumb', 'breadcrumbs', 'migas'], query: 'breadcrumb', categories: ['navigation'] },
+  { id: 'pagination', get label() { return tr('cli-2.analizar.kind.pagination') }, names: ['pagination', 'paginacion', 'pager'], query: 'pagination', categories: ['navigation'] },
+  { id: 'countdown', get label() { return tr('cli-2.analizar.kind.countdown') }, names: ['countdown', 'cuenta regresiva'], query: 'countdown timer' },
+  { id: 'timer', get label() { return tr('cli-2.analizar.kind.timer') }, names: ['timer', 'temporizador', 'cronometro', 'stopwatch'], query: 'timer clock' },
+  { id: 'accordion', get label() { return tr('cli-2.analizar.kind.accordion') }, names: ['accordion', 'acordeon', 'collapsible'], query: 'accordion', categories: ['accordion', 'faq'] },
+  { id: 'alert', get label() { return tr('cli-2.analizar.kind.alert') }, names: ['alert', 'aviso', 'banner'], query: 'alert', categories: ['feedback'] },
+  { id: 'spinner', get label() { return tr('cli-2.analizar.kind.spinner') }, names: ['spinner', 'loader', 'loading'], query: 'spinner loader', categories: ['feedback'] },
+  { id: 'counter', get label() { return tr('cli-2.analizar.kind.counter') }, names: ['counter', 'contador'], query: 'animated counter number ticker' },
+  { id: 'like', get label() { return tr('cli-2.analizar.kind.like') }, names: ['like', 'favorite'], query: 'like button heart' },
+  { id: 'scroll-top', get label() { return tr('cli-2.analizar.kind.scroll-top') }, names: ['scroll to top', 'back to top'], query: 'scroll to top button' },
 ]
 
 const PRIMITIVE_IDS = new Set(PRIMITIVES.map((p) => p.id))
@@ -156,7 +157,7 @@ const KINDS: { kind: Kind; names: string[] }[] = [
     // solo nombres elegidos a mano: palabras del pedido como «catálogo» o «registro» son de dominio en muchos proyectos
     names: SLOT_NAMES[s.id] ?? [],
   })),
-  ...PRIMITIVES.map((p) => ({ kind: { id: p.id, label: p.label, query: p.query, ...(p.categories ? { categories: p.categories } : {}), plano: null }, names: p.names })),
+  ...PRIMITIVES.map((p) => ({ kind: { id: p.id, get label() { return tr(`cli-2.analizar.kind.${p.id}`) }, query: p.query, ...(p.categories ? { categories: p.categories } : {}), plano: null }, names: p.names })),
 ]
 
 /** «PreuCarousel», «paes-countdown», «header_dumur» → palabras sueltas en minúsculas. */
@@ -320,7 +321,7 @@ export function readFile(rel: string, code: string): FileInfo {
     T.forEachChild(n, visit)
   }
   visit(sf)
-  for (const [what, lines] of count) info.problemas.push(`${lines.length > 1 ? `${lines.length}× ` : ''}${what} (línea ${lines.slice(0, 3).join(', ')}${lines.length > 3 ? '…' : ''})`)
+  for (const [what, lines] of count) info.problemas.push(`${lines.length > 1 ? `${lines.length}× ` : ''}${what} ${tr('cli-2.analizar.linea', { lineas: `${lines.slice(0, 3).join(', ')}${lines.length > 3 ? '…' : ''}` })}`)
   return info
 }
 
@@ -386,7 +387,7 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
     if (errs) {
       compila = { ok: errs.length === 0, errores: errs.length }
       for (const e of errs) errorsBy.set(e.file, (errorsBy.get(e.file) ?? 0) + 1)
-    } else avisos.push('No compilé: faltan las dependencias (npm install).')
+    } else avisos.push(tr('cli-2.analizar.no_compile'))
   }
 
   // componentes: archivos con JSX y al menos un export con forma de componente, fuera de páginas/rutas
@@ -399,7 +400,7 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
     const serious = problemas.length > 0 // accesibilidad
     // reglas de calidad de código (las de accesibilidad ya están arriba, una por línea)
     const failed = checkRules([{ path: i.rel, code: codeOf.get(i.rel)! }]).filter((r) => !r.ok && r.id !== 'accesible')
-    for (const r of failed) problemas.push(`${RULE_LABEL[r.id]}: ${r.detalle[0]!.replace(`${i.rel}:`, 'línea ')}`)
+    for (const r of failed) problemas.push(`${RULE_LABEL[r.id]}: ${r.detalle[0]!.replace(`${i.rel}:`, `${tr('cli-2.analizar.linea_corta')} `)}`)
     const errs = errorsBy.get(i.rel)
     if (errs) problemas.unshift(`${errs} error${errs > 1 ? 'es' : ''} de compilación`)
     // reemplazo solo para secciones (barra, tabla, carrusel…): una tarjeta o un botón propios se arreglan, no se cambian
@@ -452,23 +453,23 @@ export function analyze(dir: string, finder: Finder, libraries: Set<string>, o: 
   } catch {
     /* sin package.json */
   }
-  if (!own.length) avisos.push(`No encontré código en ${fp.srcDir}/.`)
+  if (!own.length) avisos.push(tr('cli-2.analizar.sin_codigo', { dir: fp.srcDir }))
   return { dir, nombre, framework: fp.framework, componentes, huecos, mejoras, piezasPuzel, compila, avisos }
 }
 
 /** Cómo se arregla cada problema (para que el agente lo corrija sin buscar). */
 function arreglo(p: string): string | null {
-  if (/imagen sin alt/.test(p)) return 'alt descriptivo en cada <img> (alt="" si es decorativa)'
-  if (/botón sin texto|enlace sin texto/.test(p)) return 'aria-label en el botón o enlace que solo tiene ícono'
-  if (/onClick sin rol/.test(p)) return 'usa <button> (o role="button" + tabIndex={0} + onKeyDown)'
-  if (/enlace sin href/.test(p)) return 'usa <button> para acciones'
-  if (/^idempotencia/.test(p)) return 'el useEffect devuelve la limpieza (removeEventListener, clearInterval, disconnect)'
-  if (/^render puro/.test(p)) return 'mueve azar, fecha o window a un useEffect (o un useState con función)'
-  if (/^tema/.test(p)) return 'colores del tema (bg-primary, text-foreground, border-border) en vez de fijos'
-  if (/^latencia/.test(p)) return 'listeners con { passive: true } o requestAnimationFrame; anima transform/opacity'
-  if (/^keys/.test(p)) return 'key estable en cada elemento del .map'
-  if (/^tipos/.test(p)) return 'tipo concreto en vez de any; sin @ts-ignore'
-  if (/error(es)? de compilación/.test(p)) return 'corre puzel_fit o el typecheck y corrige esos errores'
+  if (/imagen sin alt/.test(p)) return tr('cli-2.analizar.arreglo.alt')
+  if (/botón sin texto|enlace sin texto/.test(p)) return tr('cli-2.analizar.arreglo.aria_label')
+  if (/onClick sin rol/.test(p)) return tr('cli-2.analizar.arreglo.onclick')
+  if (/enlace sin href/.test(p)) return tr('cli-2.analizar.arreglo.enlace_href')
+  if (/^idempotencia/.test(p)) return tr('cli-2.analizar.arreglo.idempotencia')
+  if (/^render puro/.test(p)) return tr('cli-2.analizar.arreglo.render_puro')
+  if (/^tema/.test(p)) return tr('cli-2.analizar.arreglo.tema')
+  if (/^latencia/.test(p)) return tr('cli-2.analizar.arreglo.latencia')
+  if (/^keys/.test(p)) return tr('cli-2.analizar.arreglo.keys')
+  if (/^tipos/.test(p)) return tr('cli-2.analizar.arreglo.tipos')
+  if (/error(es)? de compilación/.test(p)) return tr('cli-2.analizar.arreglo.compilacion')
   return null
 }
 
@@ -476,39 +477,39 @@ function arreglo(p: string): string | null {
 export function formatAnalisis(a: Analisis, o: { all?: boolean } = {}): string {
   const known = a.componentes.filter((c) => c.kind)
   const domain = a.componentes.length - known.length
-  const lines = [`Análisis de ${a.nombre} (${a.framework}): ${a.componentes.length} componentes, ${known.length} son piezas comunes y ${domain} propios del dominio${a.piezasPuzel ? ` · ${a.piezasPuzel} piezas de Puzel` : ''}.`]
-  if (a.compila) lines.push(a.compila.ok ? 'Compila sin errores.' : `No compila: ${a.compila.errores} error${a.compila.errores === 1 ? '' : 'es'}.`)
+  const lines = [tr('cli-2.analizar.cabecera', { nombre: a.nombre, framework: a.framework, total: a.componentes.length, comunes: known.length, dominio: domain, piezas: a.piezasPuzel ? tr('cli-2.analizar.piezas_puzel', { n: a.piezasPuzel }) : '' })]
+  if (a.compila) lines.push(a.compila.ok ? tr('cli-2.analizar.compila_ok') : tr('cli-2.analizar.compila_error', { n: a.compila.errores }))
   if (known.length) {
-    lines.push('', 'Piezas comunes que ya tiene:')
+    lines.push('', tr('cli-2.analizar.piezas_comunes'))
     const by = new Map<string, string[]>()
     for (const c of known) by.set(c.kind!.label, [...(by.get(c.kind!.label) ?? []), c.archivo])
     const rows = [...by.entries()].sort((x, y) => y[1].length - x[1].length)
     for (const [label, files] of o.all ? rows : rows.slice(0, 14)) lines.push(`- ${label}: ${files.slice(0, 2).join(', ')}${files.length > 2 ? ` (+${files.length - 2})` : ''}`)
-    if (!o.all && rows.length > 14) lines.push(`  … y ${rows.length - 14} tipos más (--all)`)
+    if (!o.all && rows.length > 14) lines.push(tr('cli-2.analizar.tipos_mas', { n: rows.length - 14 }))
   }
   if (a.huecos.length) {
-    lines.push('', 'Huecos (se importan pero no existen):')
+    lines.push('', tr('cli-2.analizar.huecos'))
     for (const h of a.huecos.slice(0, 8)) {
       const props = [...h.props, ...(h.hijos ? ['children'] : [])]
-      lines.push(`- ${h.componente}${h.kind ? ` (${h.kind.label})` : ''} en ${h.usadoEn.slice(0, 2).join(', ')} · recibe ${props.length ? props.join(', ') : 'sin props'}`)
+      lines.push(`- ${h.componente}${h.kind ? ` (${h.kind.label})` : ''} ${tr('cli-2.analizar.hueco.en', { archivos: h.usadoEn.slice(0, 2).join(', ') })} · ${tr('cli-2.analizar.hueco.recibe', { props: props.length ? props.join(', ') : tr('cli-2.analizar.sin_props') })}`)
       for (const s of h.sugerencias)
-        lines.push(`    ${s.id} · ${s.loc} líneas · ${props.length ? (s.falta.length ? `recibe ${s.recibe.length}/${props.length}, falta ${s.falta.join(', ')}` : 'recibe todo') : 'sin props que exigir'}`)
-      if (!h.sugerencias.length) lines.push('    sin piezas parecidas en la biblioteca: escríbelo tú')
+        lines.push(`    ${s.id} · ${tr('cli-2.analizar.lineas', { n: s.loc })} · ${props.length ? (s.falta.length ? tr('cli-2.analizar.recibe_parcial', { recibe: s.recibe.length, total: props.length, faltan: s.falta.join(', ') }) : tr('cli-2.analizar.recibe_todo')) : tr('cli-2.analizar.sin_props_exigir')}`)
+      if (!h.sugerencias.length) lines.push(`    ${tr('cli-2.analizar.sin_parecidas')}`)
       else if (props.length && h.sugerencias.every((s) => !s.recibe.length))
-        lines.push(`    ninguna recibe lo que le pasa el proyecto (${props.join(', ')}): sirven de punto de partida, pero hay que adaptarlas`)
+        lines.push(`    ${tr('cli-2.analizar.ninguna_recibe', { props: props.join(', ') })}`)
     }
   }
   const bad = a.componentes.filter((c) => c.problemas.length)
   if (bad.length) {
-    lines.push('', `Con problemas (${bad.length}):`)
+    lines.push('', tr('cli-2.analizar.con_problemas', { n: bad.length }))
     for (const c of o.all ? bad : bad.slice(0, 10)) {
       const como = [...new Set(c.problemas.map(arreglo).filter((x): x is string => !!x))]
-      lines.push(`- ${c.archivo}: ${c.problemas.join('; ')}${como.length ? `\n    cómo: ${como.join('; ')}` : ''}${c.reemplazo.length ? `\n    o reemplázalo por ${c.reemplazo.join(', ')}` : ''}`)
+      lines.push(`- ${c.archivo}: ${c.problemas.join('; ')}${como.length ? `\n    ${tr('cli-2.analizar.como', { texto: como.join('; ') })}` : ''}${c.reemplazo.length ? `\n    ${tr('cli-2.analizar.reemplazar', { piezas: c.reemplazo.join(', ') })}` : ''}`)
     }
-    if (!o.all && bad.length > 10) lines.push(`  … y ${bad.length - 10} más (--all)`)
+    if (!o.all && bad.length > 10) lines.push(tr('cli-2.analizar.mas', { n: bad.length - 10 }))
   }
   if (a.mejoras.length) {
-    lines.push('', 'No encontré un componente de (puede estar escrito dentro de una página):')
+    lines.push('', tr('cli-2.analizar.no_encontre_componente'))
     for (const m of a.mejoras) lines.push(`- ${m.plano}: ${m.falta.label}${m.pieza ? ` → ${m.pieza}` : ''}`)
   }
   if (a.avisos.length) lines.push('', ...a.avisos)

@@ -10,12 +10,14 @@ platforms:
   - web
 categories:
   - por-revisar
+  - programas-base
 stack:
   - typescript
   - docker
 license: MIT
 sources:
   - awesome-ai-agents
+  - curated
 metrics:
   stars: 15031
   forks: 2289

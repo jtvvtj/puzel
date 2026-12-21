@@ -1,0 +1,72 @@
+id: podman-container-tools__podman
+name: podman
+owner: podman-container-tools
+repo: podman-container-tools/podman
+url: https://github.com/podman-container-tools/podman
+homepage: https://podman.io
+description: "Podman: A tool for managing OCI containers and pods."
+kind: app
+platforms:
+  - cli
+  - web
+categories:
+  - programas-base
+  - terminal
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 33555
+  forks: 3517
+  openIssues: 892
+  pushedAt: 2026-12-21T11:28:14Z
+  createdAt: 2017-11-01T15:01:27Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Perl
+    - Python
+    - PowerShell
+    - C
+  latestRelease:
+    tag: v6.2.1
+    publishedAt: 2026-11-24T17:00:07Z
+  defaultBranch: main
+  headSha: 66b0e407b2b56607ba592dd7c779415383849e57
+  isTemplate: false
+  topics:
+    - containers
+    - docker
+    - kubernetes
+    - linux
+    - oci
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:09.970Z

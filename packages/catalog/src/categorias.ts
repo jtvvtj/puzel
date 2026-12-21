@@ -7,6 +7,7 @@
 import type { SourceName } from './index-format'
 import { tieneTema, TEMAS } from './categorias-temas'
 import type { Regla } from './categorias-ia'
+import { PROGRAMAS_BASE } from './programas-base'
 
 export interface ListaFuente {
   /** owner/repo de la lista awesome */
@@ -157,6 +158,21 @@ export const CATEGORIAS_NUEVAS: CategoriaNueva[] = [
     nombre: 'Finanzas personales',
     listas: [],
     semillas: ['actualbudget/actual', 'firefly-iii/firefly-iii', 'maybe-finance/maybe', 'ellite/Wallos', 'ghostfolio/ghostfolio', 'beancount/beancount', 'beancount/fava', 'simonmichael/hledger', 'ledger/ledger', 'Gnucash/gnucash', 'kmymoney/kmymoney', 'budgetzero/budgetzero', 'TheAxelander/OpenBudgeteer', 'afaneca/myfin', 'econumo/econumo', 'RIP-Comm/sossoldi', 'kantorge/yaffa', 'tombadilo-bombadilo/budgero', 'letehaha/moneymatter', 'piggyvault/piggyvault'],
+  },
+  {
+    id: 'programas-base',
+    nombre: 'Programas de base (bases de datos, Git, emuladores…)',
+    listas: [],
+    // versiones terminadas de los temas de build-your-own-x: para usarlas y cambiarlas, no para seguir una guía
+    semillas: PROGRAMAS_BASE.map((p) => p.repo),
+  },
+  {
+    id: 'terminal',
+    nombre: 'Programas de terminal',
+    listas: [],
+    semillas: PROGRAMAS_BASE.filter((p) => p.terminal).map((p) => p.repo),
+    // solo temas que dicen sin duda que se usa en la terminal («cli» y «terminal» solos también los usan apps con ventana)
+    temas: ['tui', 'command-line-tool', 'cli-app', 'terminal-app', 'command-line-interface', 'command-line', 'cli-tool', 'terminal-ui'],
   },
 ]
 

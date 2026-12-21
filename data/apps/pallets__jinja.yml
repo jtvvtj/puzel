@@ -1,0 +1,65 @@
+id: pallets__jinja
+name: jinja
+owner: pallets
+repo: pallets/jinja
+url: https://github.com/pallets/jinja
+homepage: https://jinja.palletsprojects.com
+description: A very fast and expressive template engine.
+kind: template
+platforms:
+  - web
+categories:
+  - programas-base
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 11853
+  forks: 2026
+  openIssues: 81
+  pushedAt: 2026-12-20T15:20:16Z
+  createdAt: 2010-10-17T13:41:17Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - HTML
+  latestRelease:
+    tag: 3.1.6
+    publishedAt: 2025-03-05T20:05:10Z
+  defaultBranch: main
+  headSha: b09c8735acaa4c2672efd24a254c417c161c0ded
+  isTemplate: false
+  topics:
+    - python
+    - template-engine
+    - jinja
+    - jinja2
+    - templates
+    - pallets
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 8.9
+  ci: 2
+  license: 10
+  forks: 4.3
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T17:01:19.370Z

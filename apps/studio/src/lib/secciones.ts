@@ -1,20 +1,22 @@
 /** Las secciones de Puzel, con sus nombres: las usan el menú y el buscador. */
-import { Archive, BookOpen, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Plug, Plus, Puzzle, StickyNote, Type } from '@/components/icons'
+import { Archive, BookOpen, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Network, Plug, Plus, Puzzle, StickyNote } from '@/components/icons'
+import { t } from '@/lib/idioma'
 
 export type Ir = { to: string; label: string; icon: typeof House }
 export const GRUPOS: { titulo: string; items: Ir[] }[] = [
-  { titulo: '', items: [{ to: '/', label: 'Inicio', icon: House }, { to: '/crear', label: 'Crear', icon: Plus }] },
+  { titulo: '', items: [{ to: '/', get label() { return t('pantalla-textos-lib.secciones.inicio') }, icon: House }, { to: '/crear', get label() { return t('pantalla-textos-lib.secciones.crear') }, icon: Plus }] },
   {
-    titulo: 'Mi app',
+    get titulo() { return t('pantalla-textos-lib.secciones.mi_app') },
     items: [
-      { to: '/mi', label: 'Conversar', icon: MessageCircle },
-      { to: '/mi/terminar', label: 'Terminar', icon: ListChecks },
-      { to: '/mi/revisar', label: 'Revisar', icon: FlaskConical },
-      { to: '/mi/mapa', label: 'Mapa', icon: Puzzle },
-      { to: '/notas', label: 'Notas', icon: StickyNote },
-      { to: '/archivos', label: 'Cambios (Git)', icon: Archive },
+      { to: '/mi', get label() { return t('pantalla-textos-lib.secciones.conversar') }, icon: MessageCircle },
+      { to: '/mi/terminar', get label() { return t('pantalla-textos-lib.secciones.terminar') }, icon: ListChecks },
+      { to: '/mi/revisar', get label() { return t('pantalla-textos-lib.secciones.revisar') }, icon: FlaskConical },
+      { to: '/mi/mapa', get label() { return t('pantalla-textos-lib.secciones.mapa_de_piezas') }, icon: Puzzle },
+      { to: '/mi/mapa-app', get label() { return t('pantalla-textos-lib.secciones.arquitectura') }, icon: Network },
+      { to: '/notas', get label() { return t('pantalla-textos-lib.secciones.notas') }, icon: StickyNote },
+      { to: '/archivos', get label() { return t('pantalla-textos-lib.secciones.cambios_git') }, icon: Archive },
     ],
   },
-  { titulo: 'Para tu app', items: [{ to: '/book', label: 'Piezas', icon: BookOpen }, { to: '/canvas', label: 'Diseñar a mano', icon: LayoutTemplate }, { to: '/hechas', label: 'Apps ya hechas', icon: LayoutGrid }, { to: '/letras', label: 'Íconos y letras', icon: Type }] },
-  { titulo: 'Puzel', items: [{ to: '/conectar', label: 'Conectar', icon: Plug }, { to: '/computador', label: 'Mi computador', icon: Monitor }] },
+  { get titulo() { return t('pantalla-textos-lib.secciones.para_tu_app') }, items: [{ to: '/book', get label() { return t('pantalla-textos-lib.secciones.piezas') }, icon: BookOpen }, { to: '/canvas', get label() { return t('pantalla-textos-lib.secciones.disenar_a_mano') }, icon: LayoutTemplate }, { to: '/hechas', get label() { return t('pantalla-textos-lib.secciones.apps_ya_hechas') }, icon: LayoutGrid }] },
+  { titulo: 'Puzel', items: [{ to: '/conectar', get label() { return t('pantalla-textos-lib.secciones.conectar') }, icon: Plug }, { to: '/computador', get label() { return t('pantalla-textos-lib.secciones.tu_computador') }, icon: Monitor }] },
 ]

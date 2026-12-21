@@ -261,16 +261,16 @@ export function EmptyState({ icon, title, children, action, className }: { icon?
 type Toast = { id: number; message: ReactNode; action?: { label: string; onClick: () => void } }
 const useToasts = create<{ list: Toast[] }>(() => ({ list: [] }))
 let tid = 0
-export function toast(message: ReactNode, action?: Toast['action']) {
+export function toast(message: ReactNode, action?: Toast['action'], ms = 3200) {
   const id = ++tid
   useToasts.setState((s) => ({ list: [...s.list.slice(-2), { id, message, action }] }))
-  setTimeout(() => useToasts.setState((s) => ({ list: s.list.filter((t) => t.id !== id) })), 3200)
+  setTimeout(() => useToasts.setState((s) => ({ list: s.list.filter((t) => t.id !== id) })), ms)
 }
 
 export function Toaster() {
   const list = useToasts((s) => s.list)
   return (
-    <div aria-live="polite" role="status" aria-label="Notificaciones" className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4">
+    <div aria-live="polite" role="status" aria-label="Notificaciones" className="pointer-events-none fixed inset-x-0 bottom-12 z-[100] flex flex-col items-center gap-2 px-4">
       {list.map((t) => (
         <div key={t.id} className="tgh-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
           <span className="min-w-0 flex-1">{t.message}</span>
