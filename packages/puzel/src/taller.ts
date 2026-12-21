@@ -1695,7 +1695,9 @@ function sesionDe(a: AgentName): Promise<boolean | null> {
   return new Promise((ok) => {
     const [c, args] = a === 'claude' ? ['claude', ['auth', 'status', '--json']] : a === 'opencode' ? ['opencode', ['auth', 'list']] : ['codex', ['login', 'status']]
     // desde una carpeta vacía: el programa no tiene por qué escribir en la de Puzel ni en otra
-    execFile(c, args, { timeout: 15_000, env: entornoAgente(), cwd: (mkdirSync(join(tmpdir(), 'puzel-sesion'), { recursive: true }), join(tmpdir(), 'puzel-sesion')) }, (e, t) => {
+    const vacia = mkdtempSync(join(tmpdir(), 'puzel-sesion-'))
+    execFile(c, args, { timeout: 15_000, env: entornoAgente(), cwd: vacia }, (e, t) => {
+      rmSync(vacia, { recursive: true, force: true })
       if (a === 'claude') {
         try {
           return ok((JSON.parse(t) as { loggedIn?: boolean }).loggedIn === true)
