@@ -33,17 +33,33 @@ const BORRA = /(delete|remove|destroy|drop|purge|erase|revoke|reset|rollback|wip
 const PAGA = /(buy|purchase|pay(ment)?s?\b|charge|refund|invoice|subscri|billing|credits|create_(project|branch|database|db|store|organization|team)|domain)/i
 const PUBLICA = /(deploy|publish|promote|production|release|go_live)/i
 const SQL_CAMBIA = /\b(drop|delete|truncate|alter|update|insert|grant|revoke)\b/i
-/** Por qué una herramienta espera permiso de la persona, o null si puede ir sola. */
+/** Solo leen: se reconocen por cómo empieza su nombre (si el servicio no lo marca él mismo). */
+const LEE = /^(list|get|search|read|describe|show|find|fetch|retrieve|view|lookup|check|count|status|whoami|docs?|help)(_|$)/i
+/** Una consulta SQL que solo lee: un único SELECT (o WITH … SELECT), sin «;» de más ni órdenes que cambian datos. */
+const soloSelect = (q: string) => {
+  const t = q.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, ' ').trim().replace(/;\s*$/, '')
+  return !t.includes(';') && /^(select|with)\b/i.test(t) && !SQL_CAMBIA.test(t) && !/\b(into|copy|call|execute|do)\b/i.test(t)
+}
+/**
+ * Por qué una herramienta espera permiso de la persona, o null si puede ir sola. Falla cerrado: lo que no se sabe que
+ * solo lee, espera permiso.
+ */
 export function frena(t: Pick<Tool, 'name' | 'annotations'>, args: Record<string, unknown> = {}): string | null {
   const a = t.annotations ?? {}
   if (a.destructiveHint === true) return 'puede borrar o cambiar algo para siempre'
-  if (a.readOnlyHint === true) return null
   const n = `${t.name} ${a.title ?? ''}`
+  const base = t.name.replace(/^[a-z0-9-]+_[a-z0-9-]+__/i, '')
+  // las consultas SQL se miran siempre por lo que traen, aunque digan que solo leen
+  if (/(sql|query|migration)/i.test(n)) {
+    const consultas = Object.values(args).filter((v): v is string => typeof v === 'string')
+    if (/migration/i.test(n) || !consultas.length || !consultas.every(soloSelect)) return 'cambia o borra datos'
+    return null
+  }
   if (BORRA.test(n)) return 'borra o deshace algo'
   if (PAGA.test(n)) return 'puede costar plata'
   if (PUBLICA.test(n)) return 'publica en internet'
-  if (/(sql|query|migration)/i.test(n) && SQL_CAMBIA.test(JSON.stringify(args))) return 'cambia o borra datos'
-  return null
+  if (a.readOnlyHint === true || LEE.test(base)) return null
+  return 'cambia algo en el servicio'
 }
 
 export interface Pendiente {

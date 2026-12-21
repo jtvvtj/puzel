@@ -238,7 +238,7 @@ it('una configuración de Git con órdenes adentro no se usa, y nada se ejecuta'
   git(d, 'add', '-A')
   git(d, 'commit', '-qm', 'x')
   const marca = join(casa, 'corrio')
-  for (const [k, val] of <[string, string][]>[['core.fsmonitor', `touch ${marca}`], ['filter.x.clean', `touch ${marca}`], ['core.sshCommand', `touch ${marca}`], ['include.path', '/tmp/otra']]) {
+  for (const [k, val] of <[string, string][]>[['core.fsmonitor', `touch ${marca}`], ['filter.x.clean', `touch ${marca}`], ['core.sshCommand', `touch ${marca}`], ['include.path', '/tmp/otra'], ['lfs.extension.x.clean', `touch ${marca}`], ['lfs.customtransfer.x.path', `touch ${marca}`], ['lfs.standalonetransferagent', 'x']]) {
     git(d, 'config', k, val)
     pon(d, '.gitattributes', '* filter=x\n')
     expect(() => estado(d)).toThrow('ejecuten programas')

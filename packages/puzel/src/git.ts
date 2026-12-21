@@ -47,7 +47,9 @@ const PERMITIDAS = [
   /^fetch\.(prune|prunetags|writecommitgraph|recursesubmodules)$/,
   /^gc\.(auto|autodetach|reflogexpire|reflogexpireunreachable)$/,
   /^extensions\.(objectformat|worktreeconfig|preciousobjects|partialclone|refstorage)$/,
-  /^lfs\.[^\s]+$/,
+  // de git-lfs solo lo que no corre programas (lfs.extension.*, lfs.customtransfer.* y standalonetransferagent quedan fuera)
+  /^lfs\.(url|pushurl|locksverify|fetchinclude|fetchexclude|setlockablereadonly|concurrenttransfers|activitytimeout|dialtimeout|tlstimeout)$/,
+  /^lfs\.[^\s]+\.(locksverify|access)$/,
   /^submodule\.[^\s]+\.(url|active|branch|ignore)$/,
   /^(color|advice|column|status|gui|rerere|index|pack|feature|checkout|help|log|format)\.[\w.-]+$/,
   /^diff\.(renames|algorithm|indentheuristic|mnemonicprefix|colormoved|submodule|statgraphwidth|context)$/,
