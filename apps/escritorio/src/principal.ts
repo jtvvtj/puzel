@@ -9,7 +9,7 @@ import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMai
 import { buscar, poner } from './actualizar'
 import { rutaParaLinux } from './rutas'
 import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
-import { distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar, usarLima } from './inicio'
+import { detenerCopia, distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar, usarLima } from './inicio'
 import { apagar, compartible, compartidas, compartir, encender, estado } from './maquina'
 import { Encendido, leerDonde, type Motor } from './motor'
 import { limaDe, sistema } from './sistema'
@@ -400,3 +400,5 @@ void app.whenReady().then(async () => {
 })
 app.on('second-instance', muestra)
 app.on('window-all-closed', () => {})
+// si se cierra mientras copia el motor (la primera vez), la copia no sigue sola
+app.on('will-quit', detenerCopia)

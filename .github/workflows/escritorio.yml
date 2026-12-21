@@ -86,7 +86,10 @@ jobs:
         run: |
           sudo apt-get install -yq ./instaladores/Puzel-amd64.deb
           test "$(stat -c %a:%U /opt/Puzel/chrome-sandbox)" = 4755:root
-          xvfb-run -a -s '-screen 0 1440x900x24' node apps/escritorio/prueba/sistemas.mjs /opt/Puzel/puzel "$RUNNER_TEMP/datos-deb" fotos/linux-deb partida
+          # como en un computador nuevo: nada abierto de la prueba del AppImage y una carpeta personal propia
+          pkill -f 'Puzel-x86_64|/opt/Puzel|\.local/share/puzel' || true
+          mkdir -p "$RUNNER_TEMP/casa-deb"
+          HOME="$RUNNER_TEMP/casa-deb" timeout 600 xvfb-run -a -s '-screen 0 1440x900x24' node apps/escritorio/prueba/sistemas.mjs /opt/Puzel/puzel "$RUNNER_TEMP/datos-deb" fotos/linux-deb partida
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: fotos-linux, path: fotos, retention-days: 7, if-no-files-found: ignore }
