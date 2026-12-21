@@ -11,6 +11,7 @@
  *   Mac      Puzel-Mac-AppleSilicon.dmg o Puzel-Mac-Intel.dmg   solo en un Mac (codesign, hdiutil)
  * El motor se arma en Linux (instalador/motor.mts); en un Mac o en Windows hay que traerlo ya armado y usar --mismo-motor.
  */
+import { bajar } from './bajar.mts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -46,7 +47,7 @@ mkdirSync(guardado, { recursive: true })
 async function fija(n: keyof typeof FIJAS): Promise<string> {
   const [url, h] = FIJAS[n]
   const f = join(guardado, `${n}-${h.slice(0, 12)}`)
-  if (!existsSync(f)) writeFileSync(f, Buffer.from(await (await fetch(url)).arrayBuffer()))
+  if (!existsSync(f)) writeFileSync(f, Buffer.from(await (await bajar(url)).arrayBuffer()))
   if (huella(f) !== h) {
     rmSync(f)
     throw new Error(`${n} no llegó bien: vuelve a intentar.`)
@@ -58,8 +59,8 @@ async function electron(plat: string, en: string) {
   const nombre = `electron-v${ELECTRON}-${plat}.zip`
   const zip = join(guardado, nombre)
   const base = `https://github.com/electron/electron/releases/download/v${ELECTRON}`
-  if (!existsSync(zip)) writeFileSync(zip, Buffer.from(await (await fetch(`${base}/${nombre}`)).arrayBuffer()))
-  const huellas = await (await fetch(`${base}/SHASUMS256.txt`)).text()
+  if (!existsSync(zip)) writeFileSync(zip, Buffer.from(await (await bajar(`${base}/${nombre}`)).arrayBuffer()))
+  const huellas = await (await bajar(`${base}/SHASUMS256.txt`)).text()
   if (!huellas.includes(`${huella(zip)} *${nombre}`)) throw new Error('Electron no llegó bien: borra el zip y vuelve a intentar.')
   rmSync(en, { recursive: true, force: true })
   mkdirSync(en, { recursive: true })

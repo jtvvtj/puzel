@@ -5,6 +5,7 @@
  * Con --arch arm64 arma el de Linux arm64 (la máquina de los Mac con Apple Silicon) desde un Linux x64: Node oficial de
  * arm64 con su huella y los paquetes de esa plataforma. Ese no se puede probar aquí: se prueba al abrirlo en el Mac.
  */
+import { bajar } from './bajar.mts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
@@ -75,8 +76,8 @@ async function nodeDe(a: string): Promise<string> {
   const listo = join(homedir(), '.cache', 'puzel-escritorio', nombre)
   if (existsSync(join(listo, 'bin', 'node'))) return listo
   const base = `https://nodejs.org/dist/${v}`
-  const archivo = await (await fetch(`${base}/${nombre}.tar.xz`)).arrayBuffer()
-  const huellas = await (await fetch(`${base}/SHASUMS256.txt`)).text()
+  const archivo = await (await bajar(`${base}/${nombre}.tar.xz`)).arrayBuffer()
+  const huellas = await (await bajar(`${base}/SHASUMS256.txt`)).text()
   if (!huellas.includes(`${createHash('sha256').update(Buffer.from(archivo)).digest('hex')}  ${nombre}.tar.xz`)) throw new Error(`Node ${v} para ${a} no llegó bien.`)
   const tar = `${listo}.tar.xz`
   mkdirSync(dirname(listo), { recursive: true })
