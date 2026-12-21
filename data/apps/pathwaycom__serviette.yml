@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - devtools
+  - herramientas-ia
   - ai
 stack:
   - mongodb

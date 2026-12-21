@@ -1,0 +1,60 @@
+id: sypstraw__rpi4-osdev
+name: rpi4-osdev
+owner: sypstraw
+repo: sypstraw/rpi4-osdev
+url: https://github.com/sypstraw/rpi4-osdev
+homepage: https://www.rpi4os.com
+description: 'Tutorial: Writing a "bare metal" operating system for Raspberry Pi 4'
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: CC0-1.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 3776
+  forks: 282
+  openIssues: 0
+  pushedAt: 2026-09-03T14:21:23Z
+  createdAt: 2020-07-12T09:05:38Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - Makefile
+    - Linker Script
+    - JavaScript
+    - Swift
+  latestRelease: null
+  defaultBranch: master
+  headSha: 0f57926536446ca4cf7dcf4b2d5a9d679686ebf1
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 15.7
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:04.764Z

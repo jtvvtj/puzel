@@ -1,0 +1,65 @@
+id: fetchai__uagents
+name: uAgents
+owner: fetchai
+repo: fetchai/uAgents
+url: https://github.com/fetchai/uAgents
+homepage: null
+description: A fast and lightweight framework for creating decentralized agents with ease.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1644
+  forks: 362
+  openIssues: 32
+  pushedAt: 2026-12-17T14:53:02Z
+  createdAt: 2022-09-28T17:31:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go Template
+    - Dockerfile
+  latestRelease:
+    tag: v0.27.0
+    publishedAt: 2026-12-17T11:49:45Z
+  defaultBranch: main
+  headSha: cd47aa7166f371007b2fa9b0d97d716f7a2a2c68
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - ai-agents
+    - llm
+    - multi-agent-systems
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

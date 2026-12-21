@@ -1,0 +1,82 @@
+id: ultralytics__ultralytics
+name: ultralytics
+owner: ultralytics
+repo: ultralytics/ultralytics
+url: https://github.com/ultralytics/ultralytics
+homepage: https://platform.ultralytics.com
+description: Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 64402
+  forks: 12114
+  openIssues: 24
+  pushedAt: 2026-12-21T00:17:08Z
+  createdAt: 2022-09-11T16:39:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v8.4.251
+    publishedAt: 2026-12-20T20:55:30Z
+  defaultBranch: main
+  headSha: e64ea9ee22460eca3a8b88a8b49f44da03004eac
+  isTemplate: false
+  topics:
+    - ultralytics
+    - yolov8
+    - yolo
+    - deep-learning
+    - image-classification
+    - machine-learning
+    - object-detection
+    - pytorch
+    - tracking
+    - instance-segmentation
+    - yolo11
+    - computer-vision
+    - python
+    - pose-estimation
+    - rotated-object-detection
+    - segment-anything
+    - yolo26
+    - object-tracking
+    - semantic-segmentation
+    - yolo27
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:01.960Z

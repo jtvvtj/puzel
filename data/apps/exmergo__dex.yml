@@ -1,0 +1,80 @@
+id: exmergo__dex
+name: dex
+owner: exmergo
+repo: exmergo/dex
+url: https://github.com/exmergo/dex
+homepage: https://trydex.ai
+description: Dex lets your agent build your analytics.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 169
+  forks: 106
+  openIssues: 290
+  pushedAt: 2026-12-21T00:23:27Z
+  createdAt: 2026-06-23T16:37:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - PLpgSQL
+    - JavaScript
+  latestRelease:
+    tag: v1.20.2
+    publishedAt: 2026-12-21T00:18:09Z
+  defaultBranch: main
+  headSha: 45299724fb8b6f73041f2ba9d88fd856a32336ba
+  isTemplate: false
+  topics:
+    - agent
+    - agent-skills
+    - analytics-engineering
+    - bigquery
+    - claude-code
+    - claude-code-plugin
+    - claude-code-skill
+    - data-engineering
+    - databricks
+    - dbt
+    - duckdb
+    - redshift
+    - schema-drift
+    - semantic-layer
+    - snowflake
+    - skills
+    - clickhouse
+    - analytics
+    - python
+    - sql
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

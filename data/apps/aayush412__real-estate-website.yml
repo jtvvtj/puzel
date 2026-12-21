@@ -9,9 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - por-revisar
   - dashboard
-  - ai
-  - education
 stack:
   - react
   - express

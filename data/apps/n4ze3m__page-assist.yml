@@ -1,0 +1,70 @@
+id: n4ze3m__page-assist
+name: page-assist
+owner: n4ze3m
+repo: n4ze3m/page-assist
+url: https://github.com/n4ze3m/page-assist
+homepage: https://chromewebstore.google.com/detail/page-assist-a-web-ui-for/jfgfiigpkhlkbnfnbobbkinehhfdhndo
+description: Use your locally running AI models to assist you in your web browsing
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - chat
+  - ai
+stack:
+  - react
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 8386
+  forks: 839
+  openIssues: 343
+  pushedAt: 2026-12-20T15:22:51Z
+  createdAt: 2023-04-09T09:00:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v1.5.97
+    publishedAt: 2026-12-20T15:22:51Z
+  defaultBranch: main
+  headSha: c42c0df95b75d2f586675928de46eef638b9b1a8
+  isTemplate: false
+  topics:
+    - chat-application
+    - chrome-extension
+    - open-source
+    - localllm
+    - ollama
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

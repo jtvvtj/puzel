@@ -1,0 +1,66 @@
+id: guardrails-ai__guardrails
+name: guardrails
+owner: guardrails-ai
+repo: guardrails-ai/guardrails
+url: https://github.com/guardrails-ai/guardrails
+homepage: https://www.guardrailsai.com/docs
+description: Adding guardrails to large language models.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 7703
+  forks: 767
+  openIssues: 17
+  pushedAt: 2026-12-15T17:22:52Z
+  createdAt: 2023-01-29T04:11:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.11.0
+    publishedAt: 2026-08-14T14:22:32Z
+  defaultBranch: main
+  headSha: 06d0ff2c5f9bcb493d976b76f885e37e41ce845d
+  isTemplate: false
+  topics:
+    - ai
+    - foundation-model
+    - gpt-3
+    - llm
+    - openai
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

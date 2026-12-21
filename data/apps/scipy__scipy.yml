@@ -1,0 +1,67 @@
+id: scipy__scipy
+name: scipy
+owner: scipy
+repo: scipy/scipy
+url: https://github.com/scipy/scipy
+homepage: https://scipy.org
+description: SciPy library main repository
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: BSD-3-Clause
+sources:
+  - curated
+metrics:
+  stars: 15326
+  forks: 6253
+  openIssues: 1458
+  pushedAt: 2026-12-20T21:25:25Z
+  createdAt: 2011-03-09T18:52:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - C
+    - Cython
+    - Meson
+    - Cuda
+  latestRelease:
+    tag: v1.18.1
+    publishedAt: 2026-08-21T23:52:53Z
+  defaultBranch: main
+  headSha: 8b0a1213922fa52d64d0cab93d7645484780cfe2
+  isTemplate: false
+  topics:
+    - python
+    - scipy
+    - algorithms
+    - closember
+    - scientific-computing
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 20.7
+  recency: 20
+  scorecard: 10.5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.774Z

@@ -11,8 +11,6 @@ platforms:
   - desktop
   - server
 categories:
-  - saas
-  - productivity
   - finance
   - crm-erp
 stack:
@@ -25,6 +23,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 8813
   forks: 1340

@@ -1,0 +1,86 @@
+id: screenpipe__screenpipe
+name: screenpipe
+owner: screenpipe
+repo: screenpipe/screenpipe
+url: https://github.com/screenpipe/screenpipe
+homepage: https://screenpipe.com
+description: YC (S26) | Screenpipe finds the work worth automating | Continuously record computer work locally, discover recurring workflows, and hand the result to any agent you already use.
+kind: app
+platforms:
+  - web
+categories:
+  - media
+  - por-revisar
+stack:
+  - react
+  - rust
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 22824
+  forks: 2350
+  openIssues: 9
+  pushedAt: 2026-12-19T12:05:37Z
+  createdAt: 2024-06-19T13:23:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - JavaScript
+    - Swift
+    - Shell
+    - Python
+  latestRelease:
+    tag: app-v2.7.221
+    publishedAt: 2026-12-18T23:50:54Z
+  defaultBranch: main
+  headSha: 9ad4685c662048a5416415c0951c90f77832b79e
+  isTemplate: false
+  topics:
+    - ai
+    - computer-vision
+    - llm
+    - machine-learning
+    - multimodal
+    - agents
+    - agi
+    - audio-recording
+    - local-ai
+    - local-first
+    - privacy
+    - screen-recording
+    - speech-to-text
+    - ycombinator
+    - hermes
+    - hermes-agent
+    - openclaw
+    - ai-memory
+    - mcp
+    - rewind
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 22.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.999Z

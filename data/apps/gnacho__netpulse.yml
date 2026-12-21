@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - analytics
-  - health
 stack:
   - react
   - go

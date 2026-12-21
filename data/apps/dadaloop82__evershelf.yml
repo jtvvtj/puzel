@@ -11,9 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - ecommerce
-  - ai
-  - iot
+  - por-revisar
 stack:
   - docker
 license: MIT

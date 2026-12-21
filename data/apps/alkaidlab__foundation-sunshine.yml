@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - media
-  - games
+  - por-revisar
 stack:
   - vue
   - firebase

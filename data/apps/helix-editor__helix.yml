@@ -1,0 +1,69 @@
+id: helix-editor__helix
+name: helix
+owner: helix-editor
+repo: helix-editor/helix
+url: https://github.com/helix-editor/helix
+homepage: https://helix-editor.com
+description: A post-modern modal text editor.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+license: MPL-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 47344
+  forks: 4029
+  openIssues: 1142
+  pushedAt: 2026-11-30T06:30:31Z
+  createdAt: 2020-06-01T04:26:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Tree-sitter Query
+    - Handlebars
+    - Nix
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 25.07.1
+    publishedAt: 2025-07-18T15:13:19Z
+  defaultBranch: master
+  headSha: ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4
+  isTemplate: false
+  topics:
+    - text-editor
+    - vim
+    - rust
+    - kakoune
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

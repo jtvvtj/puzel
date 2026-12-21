@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
   - docs
 stack:
   - react

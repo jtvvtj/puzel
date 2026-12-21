@@ -13,7 +13,6 @@ categories:
   - blog-cms
   - chat
   - social
-  - analytics
   - mobile-ui
 stack:
   - react

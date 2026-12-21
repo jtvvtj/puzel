@@ -1,0 +1,72 @@
+id: huggingface__peft
+name: peft
+owner: huggingface
+repo: huggingface/peft
+url: https://github.com/huggingface/peft
+homepage: https://huggingface.co/docs/peft
+description: "🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 22039
+  forks: 2753
+  openIssues: 99
+  pushedAt: 2026-12-18T13:22:39Z
+  createdAt: 2022-11-25T03:51:09Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+    - Cuda
+    - C++
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2026-11-19T15:30:52Z
+  defaultBranch: main
+  headSha: 30d89ba9b2925fa0c4aa45b3afa0c66651141c9d
+  isTemplate: false
+  topics:
+    - adapter
+    - diffusion
+    - llm
+    - parameter-efficient-learning
+    - python
+    - pytorch
+    - transformers
+    - lora
+    - fine-tuning
+    - peft
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 22
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:24.265Z

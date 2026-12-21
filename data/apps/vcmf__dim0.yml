@@ -11,9 +11,6 @@ platforms:
   - server
 categories:
   - docs
-  - productivity
-  - ai
-  - design
 stack:
   - react
   - fastapi

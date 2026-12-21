@@ -11,7 +11,7 @@ platforms:
   - ios
   - android
 categories:
-  - blog-cms
+  - por-revisar
 stack:
   - react-native
   - expo

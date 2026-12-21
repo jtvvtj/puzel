@@ -1,0 +1,89 @@
+id: desplega-ai__agent-swarm
+name: agent-swarm
+owner: desplega-ai
+repo: desplega-ai/agent-swarm
+url: https://github.com/desplega-ai/agent-swarm
+homepage: https://agent-swarm.dev
+description: Your Company Agentic Operating System
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - por-revisar
+  - ai
+stack:
+  - react
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1239
+  forks: 215
+  openIssues: 38
+  pushedAt: 2026-12-21T00:34:31Z
+  createdAt: 2025-12-19T18:59:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - HTML
+    - TLA
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v2.21.1
+    publishedAt: 2026-12-20T03:11:51Z
+  defaultBranch: main
+  headSha: 1ce8ac8ca451ee6f4629c20f30ca40c4fa1abb18
+  isTemplate: false
+  topics:
+    - agentic-os
+    - agent-teams
+    - agent-runtime
+    - agent-coordination
+    - agent-infrastructure
+    - agent-swarm
+    - agentic-workflows
+    - ai-orchestration
+    - claude-agent-sdk
+    - llm-orchestration
+    - multi-agent-orchestration
+    - openai-codex
+    - parallel-agents
+    - slack-bot
+    - subagents
+    - agent-os
+    - agent-platform
+    - ai-coding-agent
+    - ai-operating-system
+    - persistent-memory
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

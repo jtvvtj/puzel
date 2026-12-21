@@ -1,0 +1,81 @@
+id: serial-studio__serial-studio
+name: Serial-Studio
+owner: Serial-Studio
+repo: Serial-Studio/Serial-Studio
+url: https://github.com/Serial-Studio/Serial-Studio
+homepage: https://serial-studio.com/
+description: Open-source telemetry dashboard. Supports UART, BLE, MQTT, Modbus, CAN Bus and more.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - dashboard
+  - iot
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-embedded
+metrics:
+  stars: 7377
+  forks: 1112
+  openIssues: 20
+  pushedAt: 2026-12-19T18:05:09Z
+  createdAt: 2020-10-18T11:49:02Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - HTML
+    - Python
+    - QML
+    - Lua
+  latestRelease:
+    tag: v4.2.4
+    publishedAt: 2026-12-16T15:17:27Z
+  defaultBranch: master
+  headSha: be510d517e0b537a5d3b164295205bd7222a582b
+  isTemplate: false
+  topics:
+    - qt
+    - serial
+    - arduino
+    - embedded
+    - microcontroller
+    - ground-station
+    - serial-studio
+    - network
+    - iot
+    - canbus
+    - modbus
+    - dashboard
+    - industrial-automation
+    - mqtt
+    - opc-ua
+    - plc
+    - scada
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:21.955Z

@@ -10,7 +10,6 @@ platforms:
   - android
 categories:
   - social
-  - productivity
 stack:
   - kotlin-android
 license: GPL-3.0

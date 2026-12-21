@@ -1,0 +1,61 @@
+id: pgvector__pgvector
+name: pgvector
+owner: pgvector
+repo: pgvector/pgvector
+url: https://github.com/pgvector/pgvector
+homepage: null
+description: Open-source vector similarity search for Postgres
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 24073
+  forks: 1444
+  openIssues: 8
+  pushedAt: 2026-12-20T01:18:18Z
+  createdAt: 2021-04-20T21:13:52Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Perl
+    - Makefile
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: b41c7f8fb9498f80f468526dbc0d5f102d62fba7
+  isTemplate: false
+  topics:
+    - nearest-neighbor-search
+    - approximate-nearest-neighbor-search
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 22.4
+  recency: 20
+  scorecard: 6.6
+  ci: 0
+  license: 3
+  forks: 4.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
+  - por-revisar
 stack:
   - typescript
 license: MIT

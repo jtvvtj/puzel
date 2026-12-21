@@ -1,0 +1,85 @@
+id: xyproto__orbiton
+name: orbiton
+owner: xyproto
+repo: xyproto/orbiton
+url: https://github.com/xyproto/orbiton
+homepage: https://roboticoverlords.org/orbiton
+description: Snappy and configuration-free text editor/IDE for the terminal. Suitable for writing git commit messages, editing Markdown, config files, source code, man pages and for quick edit-format-compile cycles when programming. Has syntax highlighting, jump-to-error, rainbow parentheses, macros, copy/paste portals, gdb, dlv and LSP support.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+  - media
+stack:
+  - go
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 737
+  forks: 19
+  openIssues: 0
+  pushedAt: 2026-12-19T20:05:38Z
+  createdAt: 2019-09-30T16:30:57Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Starlark
+    - C++
+    - Python
+    - Tape
+    - Roff
+  latestRelease:
+    tag: v2.75.1
+    publishedAt: 2026-12-09T10:20:11Z
+  defaultBranch: main
+  headSha: 2d8a83af5ce75471bb28a46659b73bc2612083df
+  isTemplate: false
+  topics:
+    - go
+    - ide
+    - text-editor
+    - tui
+    - editor
+    - freebsd
+    - linux
+    - command-line
+    - terminal
+    - unix
+    - gdb
+    - rainbow-parentheses
+    - image-viewer
+    - golang
+    - vt100
+    - zig
+    - rust
+    - openbsd
+    - gleam
+    - odin
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 9.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

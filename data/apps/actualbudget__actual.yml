@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - finanzas-personales
   - finance
 stack:
   - typescript
@@ -18,6 +19,7 @@ license: MIT
 sources:
   - top
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 30239
   forks: 3306

@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - aprendizaje-automatico
+  - por-revisar
   - ai
 stack:
   - vue

@@ -8,7 +8,9 @@ description: Cross-platform, sophisticated frontend for the libretro API. Licens
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - juegos
+  - games
 stack: []
 license: GPL-3.0
 sources:

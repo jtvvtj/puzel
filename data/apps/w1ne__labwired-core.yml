@@ -1,0 +1,85 @@
+id: w1ne__labwired-core
+name: labwired-core
+owner: w1ne
+repo: w1ne/labwired-core
+url: https://github.com/w1ne/labwired-core
+homepage: https://labwired.com
+description: Open-source circuit and MCU firmware simulator for mixed-signal co-simulation, deterministic CI, and MCP workflows. STM32, ESP32, RP2040.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - ciencia
+stack:
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 217
+  forks: 57
+  openIssues: 11
+  pushedAt: 2026-12-20T22:26:18Z
+  createdAt: 2026-02-10T12:30:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - JavaScript
+    - C
+    - C++
+  latestRelease:
+    tag: v0.27.0
+    publishedAt: 2026-12-15T22:37:13Z
+  defaultBranch: main
+  headSha: a28b2aa4e80d661fe997b5df90c7a5ebd7d711a6
+  isTemplate: false
+  topics:
+    - embedded-systems
+    - mcp-server
+    - virtual-hardware
+    - zephyr-rtos
+    - firmware-simulation
+    - mcu-digital-twin
+    - ai-agents
+    - arm
+    - cortex-m
+    - deterministic
+    - esp32
+    - firmware
+    - microcontroller
+    - nrf52
+    - risc-v
+    - rp2040
+    - rust
+    - simulation
+    - stm32
+    - circuit-simulation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:21.955Z

@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - ecommerce
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - react

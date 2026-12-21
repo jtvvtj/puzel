@@ -11,7 +11,7 @@ platforms:
   - android
   - desktop
 categories:
-  - media
+  - por-revisar
 stack:
   - react
   - tauri

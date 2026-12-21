@@ -10,7 +10,7 @@ platforms:
   - web
   - cli
 categories:
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - react

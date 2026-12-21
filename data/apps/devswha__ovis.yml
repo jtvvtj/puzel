@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - ai
+  - programacion
+  - devtools
 stack:
   - react
   - typescript

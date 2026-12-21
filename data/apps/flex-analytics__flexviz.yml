@@ -1,0 +1,74 @@
+id: flex-analytics__flexviz
+name: flexviz
+owner: flex-analytics
+repo: flex-analytics/flexviz
+url: https://github.com/flex-analytics/flexviz
+homepage: https://flexviz.tech
+description: Interactive data exploration that is extremely fast and agent-native
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - por-revisar
+  - dashboard
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 86
+  forks: 2
+  openIssues: 36
+  pushedAt: 2026-12-14T16:34:48Z
+  createdAt: 2026-08-21T10:55:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - CSS
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: b8fe166eba7fbd39de8bb298ee924a29d5baedcf
+  isTemplate: false
+  topics:
+    - agent
+    - dashboard
+    - polars
+    - python
+    - visualization
+    - exploratory-data-analysis
+    - exploratory-data-visualizations
+    - ai-agents
+    - big-data
+    - data-exploration
+    - data-visualization
+    - interactive-dashboard
+    - interactive-visualization
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:04.784Z

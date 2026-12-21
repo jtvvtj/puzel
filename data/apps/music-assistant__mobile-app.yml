@@ -13,7 +13,6 @@ platforms:
   - server
 categories:
   - media
-  - iot
 stack:
   - swiftui
   - kotlin-android

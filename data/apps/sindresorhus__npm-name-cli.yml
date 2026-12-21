@@ -1,0 +1,57 @@
+id: sindresorhus__npm-name-cli
+name: npm-name-cli
+owner: sindresorhus
+repo: sindresorhus/npm-name-cli
+url: https://github.com/sindresorhus/npm-name-cli
+homepage: null
+description: Check whether a package or organization name is available on npm
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 290
+  forks: 18
+  openIssues: 0
+  pushedAt: 2025-09-15T11:45:17Z
+  createdAt: 2015-10-19T11:28:51Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease:
+    tag: v5.1.0
+    publishedAt: 2025-09-15T11:36:17Z
+  defaultBranch: main
+  headSha: ee64493cd1d4c8c3065fc0016dfbe772307c3c0a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 27
+scoreBreakdown:
+  stars: 6.4
+  recency: 3
+  scorecard: 4.5
+  ci: 0
+  license: 10
+  forks: 0.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:34.054Z

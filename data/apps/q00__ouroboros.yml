@@ -1,0 +1,83 @@
+id: q00__ouroboros
+name: ouroboros
+owner: Q00
+repo: Q00/ouroboros
+url: https://github.com/Q00/ouroboros
+homepage: https://ouroboros.page/
+description: "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more."
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 6453
+  forks: 630
+  openIssues: 104
+  pushedAt: 2026-12-20T19:53:10Z
+  createdAt: 2026-01-14T01:14:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Rust
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.65.9
+    publishedAt: 2026-12-18T08:15:22Z
+  defaultBranch: main
+  headSha: 8bc53cc6bb75f17e545a09f41b979038586c7874
+  isTemplate: false
+  topics:
+    - ai-agent
+    - agent-os
+    - llm-orchestration
+    - agentic-ai
+    - claude-code
+    - cli
+    - developer-tools
+    - mcp
+    - ai-coding-agent
+    - codex
+    - opencode
+    - llm-evaluation
+    - coding-agent
+    - loop-engineering
+    - deepseek
+    - dsh
+    - dsh-plugin
+    - skill
+    - skills
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

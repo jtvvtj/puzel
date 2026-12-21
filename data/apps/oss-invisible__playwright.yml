@@ -1,0 +1,80 @@
+id: oss-invisible__playwright
+name: playwright
+owner: oss-invisible
+repo: oss-invisible/playwright
+url: https://github.com/oss-invisible/playwright
+homepage: null
+description: "invisible playwright: Playwright that anti-bots cannot see, so no captchas: same API, anti-detect stealth headless Firefox, undetected fingerprint, bypass bot detection, Python web scraping and browser automation."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2636
+  forks: 279
+  openIssues: 5
+  pushedAt: 2026-12-21T00:39:30Z
+  createdAt: 2026-05-13T05:04:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: v0.64.1
+    publishedAt: 2026-12-16T20:17:38Z
+  defaultBranch: main
+  headSha: 6be58eb853489a840280a5df8054d5db42e8da60
+  isTemplate: false
+  topics:
+    - datadome
+    - perimeterx
+    - akamai
+    - antidetect-browser
+    - headless-browser
+    - playwright
+    - recaptcha
+    - webscraping
+    - anti-detect-browser
+    - bot-detection
+    - browser-automation
+    - browser-fingerprinting
+    - cloudflare
+    - firefox
+    - python
+    - scraping
+    - stealth
+    - stealth-browser
+    - web-automation
+    - web-scraping
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 14.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

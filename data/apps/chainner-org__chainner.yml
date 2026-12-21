@@ -1,0 +1,68 @@
+id: chainner-org__chainner
+name: chaiNNer
+owner: chaiNNer-org
+repo: chaiNNer-org/chaiNNer
+url: https://github.com/chaiNNer-org/chaiNNer
+homepage: https://chaiNNer.app
+description: A node-based image processing GUI aimed at making chaining image processing tasks easy and customizable. Born as an AI upscaling application, chaiNNer has grown into an extremely flexible and powerful programmatic image processing application.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - react
+  - electron
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 6252
+  forks: 390
+  openIssues: 283
+  pushedAt: 2026-11-13T00:06:22Z
+  createdAt: 2021-09-07T22:58:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.26.1
+    publishedAt: 2026-10-27T19:17:24Z
+  defaultBranch: main
+  headSha: f223edb6abaef9ba0343e025270c92bca7a5ffdf
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 17.5
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:32.442Z

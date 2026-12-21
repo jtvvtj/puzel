@@ -10,9 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - productivity
+  - agentes
   - ai
-  - media
 stack:
   - react
   - electron

@@ -11,7 +11,7 @@ platforms:
   - ios
   - server
 categories:
-  - productivity
+  - por-revisar
 stack: []
 license: GPL-2.0
 sources:

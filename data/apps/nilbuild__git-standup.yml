@@ -1,0 +1,65 @@
+id: nilbuild__git-standup
+name: git-standup
+owner: nilbuild
+repo: nilbuild/git-standup
+url: https://github.com/nilbuild/git-standup
+homepage: null
+description: Recall what you or your team did on the last working day
+kind: app
+platforms:
+  - web
+categories:
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7849
+  forks: 320
+  openIssues: 18
+  pushedAt: 2025-07-07T22:48:42Z
+  createdAt: 2016-04-09T17:59:00Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 2.3.2
+    publishedAt: 2020-02-20T09:31:23Z
+  defaultBranch: master
+  headSha: a8031b89636791936fa00c3e64799748572a9e11
+  isTemplate: false
+  topics:
+    - standup
+    - git-standup
+    - agile
+    - meeting
+    - git
+    - git-addons
+    - git-
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 41
+scoreBreakdown:
+  stars: 18.3
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - ecommerce
-  - ai
+  - devtools
 stack:
   - react
   - express

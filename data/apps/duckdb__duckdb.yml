@@ -1,0 +1,68 @@
+id: duckdb__duckdb
+name: duckdb
+owner: duckdb
+repo: duckdb/duckdb
+url: https://github.com/duckdb/duckdb
+homepage: http://www.duckdb.org
+description: DuckDB is a high-performance analytical database system
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 44184
+  forks: 4375
+  openIssues: 723
+  pushedAt: 2026-12-18T14:14:46Z
+  createdAt: 2018-06-26T15:04:45Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - C
+    - Swift
+    - CMake
+    - HTML
+  latestRelease:
+    tag: v2.0.1
+    publishedAt: 2026-11-20T13:34:16Z
+  defaultBranch: main
+  headSha: 7a68f047540d2ffe0d48695daedbecb4da108a69
+  isTemplate: false
+  topics:
+    - sql
+    - database
+    - olap
+    - analytics
+    - embedded-database
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 24.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:15.072Z

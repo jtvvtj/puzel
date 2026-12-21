@@ -20,6 +20,7 @@ stack:
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 1996
   forks: 413

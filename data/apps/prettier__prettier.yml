@@ -1,0 +1,85 @@
+id: prettier__prettier
+name: prettier
+owner: prettier
+repo: prettier/prettier
+url: https://github.com/prettier/prettier
+homepage: https://prettier.io
+description: Prettier is an opinionated code formatter.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - vue
+  - angular
+  - graphql
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 52825
+  forks: 5061
+  openIssues: 1147
+  pushedAt: 2026-12-20T23:21:55Z
+  createdAt: 2016-11-29T17:13:37Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - CSS
+    - Vue
+    - HTML
+    - MDX
+    - Shell
+  latestRelease:
+    tag: 3.10.3
+    publishedAt: 2026-12-14T03:01:21Z
+  defaultBranch: main
+  headSha: a2661b5089a17051e13b95bc5f1d9136ecfc4a82
+  isTemplate: false
+  topics:
+    - formatter
+    - printer
+    - prettier
+    - ast
+    - javascript
+    - flow
+    - typescript
+    - css
+    - scss
+    - less
+    - jsx
+    - vue
+    - graphql
+    - json
+    - markdown
+    - yaml
+    - html
+    - angular
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

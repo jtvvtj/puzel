@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
   - media
-  - education
 stack:
   - docker
   - kubernetes

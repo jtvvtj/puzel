@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - chat
-  - media
+  - por-revisar
 stack:
   - mongodb
   - docker

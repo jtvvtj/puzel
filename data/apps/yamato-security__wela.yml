@@ -1,0 +1,59 @@
+id: yamato-security__wela
+name: WELA
+owner: Yamato-Security
+repo: Yamato-Security/WELA
+url: https://github.com/Yamato-Security/WELA
+homepage: null
+description: WELA (Windows Event Log Analyzer, ゑ羅) is a tool for auditing and configuring Windows event log settings. Windows event logs are a vital source of information for Digital Forensics and Incident Response (DFIR), providing visibility into system activity and security events.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 132
+  forks: 13
+  openIssues: 39
+  pushedAt: 2026-12-17T07:48:38Z
+  createdAt: 2025-03-08T12:47:54Z
+  primaryLanguage: PowerShell
+  languages:
+    - PowerShell
+    - Python
+    - CSS
+  latestRelease:
+    tag: v3.1.1
+    publishedAt: 2026-12-17T07:48:38Z
+  defaultBranch: main
+  headSha: 23d2e89904b160957022ce44ac9f822d2af79469
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 3.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

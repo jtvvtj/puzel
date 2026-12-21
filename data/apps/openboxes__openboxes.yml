@@ -1,0 +1,73 @@
+id: openboxes__openboxes
+name: openboxes
+owner: openboxes
+repo: openboxes/openboxes
+url: https://github.com/openboxes/openboxes
+homepage: https://openboxes.com
+description: OpenBoxes is a warehouse management system designed to manage inventory and track stock movements for healthcare facilities.
+kind: app
+platforms:
+  - web
+  - android
+categories:
+  - crm-erp
+  - health
+stack:
+  - react
+  - kotlin-android
+license: EPL-1.0
+sources:
+  - curated
+metrics:
+  stars: 948
+  forks: 527
+  openIssues: 191
+  pushedAt: 2026-12-18T21:06:29Z
+  createdAt: 2012-09-28T19:08:51Z
+  primaryLanguage: Groovy
+  languages:
+    - Groovy
+    - JavaScript
+    - CSS
+    - SCSS
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.9.9-hotfix1
+    publishedAt: 2026-11-21T01:39:50Z
+  defaultBranch: develop
+  headSha: 5ba2143333f601d3cd4d4ad6edf16265ac469d33
+  isTemplate: false
+  topics:
+    - inventory-management
+    - warehouse-management
+    - shipment-tracking
+    - healthcare
+    - disaster-response
+    - hacktoberfest
+    - grails
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 10.6
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

@@ -1,0 +1,75 @@
+id: spiral-project__ihatemoney
+name: ihatemoney
+owner: spiral-project
+repo: spiral-project/ihatemoney
+url: https://github.com/spiral-project/ihatemoney
+homepage: https://ihatemoney.org
+description: A  shared budget web application
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - flask
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1395
+  forks: 301
+  openIssues: 64
+  pushedAt: 2026-08-07T14:10:37Z
+  createdAt: 2011-03-10T02:38:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - CSS
+    - JavaScript
+    - Jinja
+    - Makefile
+  latestRelease:
+    tag: 7.2.1
+    publishedAt: 2026-08-07T14:15:39Z
+  defaultBranch: main
+  headSha: e66a7672e8e5c41549bf53c4a824c72c43ab9079
+  isTemplate: false
+  topics:
+    - python
+    - flask
+    - budget-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-11-02
+  scorecardVulns: null
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 16
+    total: 59
+    deps: 99
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 12
+  recency: 12
+  scorecard: 5.9
+  ci: 2
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:53.630Z

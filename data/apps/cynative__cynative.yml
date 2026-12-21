@@ -1,0 +1,72 @@
+id: cynative__cynative
+name: cynative
+owner: cynative
+repo: cynative/cynative
+url: https://github.com/cynative/cynative
+homepage: https://cynative.com
+description: "Open-source AI agent framework for security engineering across AWS, GCP, Azure, Kubernetes, GitHub & GitLab: AI-powered security review, findings triage, detection and response."
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 236
+  forks: 32
+  openIssues: 40
+  pushedAt: 2026-12-20T09:19:14Z
+  createdAt: 2026-06-24T18:06:26Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Python
+    - PowerShell
+    - Makefile
+    - Go Template
+  latestRelease:
+    tag: v1.15.2
+    publishedAt: 2026-12-20T09:36:05Z
+  defaultBranch: main
+  headSha: 554ab3b088cc560cef6e5eeb765ca5a10b508c63
+  isTemplate: false
+  topics:
+    - agentic-security
+    - aws-security
+    - azure-security
+    - cloud-security
+    - devsecops
+    - gcp-security
+    - security-automation
+    - container-security
+    - multi-cloud
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

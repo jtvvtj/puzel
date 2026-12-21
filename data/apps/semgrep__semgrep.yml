@@ -1,0 +1,76 @@
+id: semgrep__semgrep
+name: semgrep
+owner: semgrep
+repo: semgrep/semgrep
+url: https://github.com/semgrep/semgrep
+homepage: https://semgrep.dev
+description: Lightweight static analysis for many languages. Find bug variants with patterns that look like source code.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - docker
+license: LGPL-2.1
+sources:
+  - curated
+metrics:
+  stars: 18400
+  forks: 1254
+  openIssues: 923
+  pushedAt: 2026-12-21T00:02:37Z
+  createdAt: 2019-12-13T09:29:54Z
+  primaryLanguage: C
+  languages:
+    - C
+    - OCaml
+    - Python
+    - JavaScript
+    - C++
+    - Standard ML
+  latestRelease:
+    tag: v1.190.0
+    publishedAt: 2026-12-17T19:23:53Z
+  defaultBranch: develop
+  headSha: 1ddf67633d7d8330ca701918e1904a750772017c
+  isTemplate: false
+  topics:
+    - static-analysis
+    - static-code-analysis
+    - java
+    - go
+    - sast
+    - semgrep
+    - r2c
+    - c
+    - python
+    - ruby
+    - javascript
+    - typescript
+    - production
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 21.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

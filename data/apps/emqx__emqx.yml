@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - ai
+  - electronica
+  - por-revisar
   - iot
 stack:
   - phoenix

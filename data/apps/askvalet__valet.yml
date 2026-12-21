@@ -11,9 +11,7 @@ platforms:
   - server
 categories:
   - dashboard
-  - landing
-  - ai
-  - iot
+  - media
 stack:
   - react
   - hono

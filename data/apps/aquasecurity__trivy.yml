@@ -1,0 +1,80 @@
+id: aquasecurity__trivy
+name: trivy
+owner: aquasecurity
+repo: aquasecurity/trivy
+url: https://github.com/aquasecurity/trivy
+homepage: https://trivy.dev
+description: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 41243
+  forks: 1105
+  openIssues: 197
+  pushedAt: 2026-12-18T12:14:29Z
+  createdAt: 2019-04-11T01:01:07Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Go Template
+    - Shell
+    - Mustache
+    - Yacc
+    - Dockerfile
+  latestRelease:
+    tag: v0.77.0
+    publishedAt: 2026-12-01T10:54:41Z
+  defaultBranch: main
+  headSha: d44b6ba48c7fcb34d97fb7e79295697a1aab8678
+  isTemplate: false
+  topics:
+    - security
+    - security-tools
+    - docker
+    - containers
+    - vulnerability-scanners
+    - vulnerability-detection
+    - vulnerability
+    - golang
+    - go
+    - kubernetes
+    - hacktoberfest
+    - devsecops
+    - misconfiguration
+    - infrastructure-as-code
+    - iac
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2026-03-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 93
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 9.6
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:35.465Z

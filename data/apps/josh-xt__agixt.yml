@@ -1,0 +1,77 @@
+id: josh-xt__agixt
+name: AGiXT
+owner: Josh-XT
+repo: Josh-XT/AGiXT
+url: https://github.com/Josh-XT/AGiXT
+homepage: https://AGiXT.com
+description: AGiXT is a dynamic AI Agent Automation Platform that seamlessly orchestrates instruction management and complex task execution across diverse AI providers. Combining adaptive memory, smart features, and a versatile plugin system, AGiXT delivers efficient and comprehensive AI solutions.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3213
+  forks: 445
+  openIssues: 0
+  pushedAt: 2026-07-28T05:57:41Z
+  createdAt: 2023-04-17T19:35:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Rust
+    - CSS
+    - Jupyter Notebook
+    - HTML
+  latestRelease:
+    tag: v1.9.4
+    publishedAt: 2026-04-08T13:33:07Z
+  defaultBranch: main
+  headSha: 3a3202419a962aa815d139849d6f218d3f81c998
+  isTemplate: false
+  topics:
+    - ai
+    - automation
+    - artificial
+    - chromadb
+    - intelligence
+    - llama
+    - llamacpp
+    - openai
+    - python
+    - agi
+    - llm
+    - llmops
+    - agent-llm
+    - agixt
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 15.1
+  recency: 12
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

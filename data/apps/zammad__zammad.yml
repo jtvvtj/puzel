@@ -1,0 +1,89 @@
+id: zammad__zammad
+name: zammad
+owner: zammad
+repo: zammad/zammad
+url: https://github.com/zammad/zammad
+homepage: https://zammad.org
+description: Zammad is a web based open source helpdesk/customer support system.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm
+  - crm-erp
+stack:
+  - vue
+  - rails
+  - graphql
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 6113
+  forks: 1098
+  openIssues: 450
+  pushedAt: 2026-11-13T16:29:09Z
+  createdAt: 2012-04-02T08:50:33Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - TypeScript
+    - Vue
+    - CoffeeScript
+    - JavaScript
+    - HTML
+  latestRelease: null
+  defaultBranch: develop
+  headSha: 7b29b230c5dd245a42893008b8912a5c94cbb9f6
+  isTemplate: false
+  topics:
+    - ruby
+    - javascript
+    - coffeescript
+    - zammad
+    - ticketing
+    - helpdesk
+    - customer-support
+    - rails
+    - customer-care
+    - support
+    - graphql
+    - typescript
+    - vite
+    - vuejs
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.8
+  scorecardDate: 2026-10-19
+  scorecardVulns: null
+  osv:
+    critical: 2
+    criticalUnfixed: 0
+    high: 43
+    total: 68
+    deps: 2177
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 17.4
+  recency: 16
+  scorecard: 7.2
+  ci: 0
+  license: 8
+  forks: 3.9
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:33:29.374Z

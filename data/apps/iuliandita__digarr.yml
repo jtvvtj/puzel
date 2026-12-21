@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - ai
   - media
 stack:
   - react

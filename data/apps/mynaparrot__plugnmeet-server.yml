@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - chat
-  - ai
-  - media
 stack:
   - go
 license: MIT

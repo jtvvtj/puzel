@@ -1,0 +1,78 @@
+id: trafficguard__typedai
+name: typedai
+owner: TrafficGuard
+repo: TrafficGuard/typedai
+url: https://github.com/TrafficGuard/typedai
+homepage: https://typedai.dev
+description: TypeScript AI platform with AI chat, Autonomous agents, Software developer agents, chatbots and more
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - fastify
+  - firebase
+  - drizzle
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1198
+  forks: 92
+  openIssues: 8
+  pushedAt: 2025-12-22T08:48:06Z
+  createdAt: 2024-04-10T06:27:09Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - JavaScript
+    - Shell
+    - Python
+  latestRelease:
+    tag: V0.9.0
+    publishedAt: 2025-06-09T04:11:13Z
+  defaultBranch: main
+  headSha: 34139aec65bb70f7062cf7f92667c11ffde4fcb1
+  isTemplate: false
+  topics:
+    - agentic-framework
+    - agents
+    - ai-agents
+    - ai-agents-framework
+    - llm
+    - typescript
+    - ai-code-review
+    - ai-software-engineer
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 38
+scoreBreakdown:
+  stars: 11.5
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

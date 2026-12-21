@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - ecommerce
-  - crm-erp
 stack: []
 license: AGPL-3.0
 sources:

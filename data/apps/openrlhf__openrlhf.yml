@@ -1,0 +1,69 @@
+id: openrlhf__openrlhf
+name: OpenRLHF
+owner: OpenRLHF
+repo: OpenRLHF/OpenRLHF
+url: https://github.com/OpenRLHF/OpenRLHF
+homepage: https://openrlhf.readthedocs.io/
+description: An Easy-to-use, Scalable and High-performance Agentic RL Framework based on Ray (PPO & DAPO & REINFORCE++ &  VLM & TIS & vLLM & Ray & Async  RL)
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 10232
+  forks: 1092
+  openIssues: 330
+  pushedAt: 2026-12-17T05:22:03Z
+  createdAt: 2023-07-30T02:20:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.12.0
+    publishedAt: 2026-11-27T01:39:16Z
+  defaultBranch: main
+  headSha: 69686e5d108af8dfa7f8bcdbd9b5f741b1591a71
+  isTemplate: false
+  topics:
+    - transformers
+    - vllm
+    - large-language-models
+    - raylib
+    - reinforcement-learning-from-human-feedback
+    - reinforcement-learning
+    - proximal-policy-optimization
+    - visual-language-models
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

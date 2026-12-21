@@ -1,0 +1,96 @@
+id: pezzolabs__pezzo
+name: pezzo
+owner: pezzolabs
+repo: pezzolabs/pezzo
+url: https://github.com/pezzolabs/pezzo
+homepage: https://pezzo.ai
+description: 🕹️ Open-source, developer-first LLMOps platform designed to streamline prompt design, version management, instant delivery, collaboration, troubleshooting, observability and more.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - herramientas-ia
+  - analytics
+  - por-revisar
+  - ai
+stack:
+  - nextjs
+  - react
+  - express
+  - nestjs
+  - prisma
+  - graphql
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3287
+  forks: 281
+  openIssues: 43
+  pushedAt: 2026-11-08T16:53:59Z
+  createdAt: 2023-04-22T20:54:10Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - PLpgSQL
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.9.2
+    publishedAt: 2024-05-15T12:59:43Z
+  defaultBranch: main
+  headSha: 5bd81aa054800f876d0924f867382565dbc7ca1e
+  isTemplate: false
+  topics:
+    - ai
+    - gpt-3
+    - openai
+    - devtools
+    - gpt-4
+    - prompt-engineering
+    - nodejs
+    - platform
+    - langchain
+    - monitoring
+    - observability
+    - prompt
+    - prompt-management
+    - javascript
+    - nestjs
+    - python
+    - typescript
+    - llm
+    - llmops
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 15.1
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:11.803Z

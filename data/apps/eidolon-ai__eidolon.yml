@@ -1,0 +1,71 @@
+id: eidolon-ai__eidolon
+name: eidolon
+owner: eidolon-ai
+repo: eidolon-ai/eidolon
+url: https://github.com/eidolon-ai/eidolon
+homepage: https://www.eidolonai.com/
+description: The first AI Agent Server, Eidolon is a pluggable Agent SDK and enterprise ready, deployment server for Agentic applications
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 491
+  forks: 52
+  openIssues: 119
+  pushedAt: 2026-05-20T02:52:18Z
+  createdAt: 2023-11-10T20:42:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Astro
+    - MDX
+    - Go
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9c32262ddddeb5e21cd3b48ec2004109fc0fac94
+  isTemplate: false
+  topics:
+    - agents
+    - generative-ai
+    - langchain
+    - llama
+    - llm
+    - openai
+    - python
+    - services
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 37
+scoreBreakdown:
+  stars: 8.3
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:05.371Z

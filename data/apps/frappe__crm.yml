@@ -1,0 +1,85 @@
+id: frappe__crm
+name: crm
+owner: frappe
+repo: frappe/crm
+url: https://github.com/frappe/crm
+homepage: https://frappe.io/crm
+description: Fully featured, open source CRM
+kind: app
+platforms:
+  - web
+categories:
+  - crm
+  - crm-erp
+stack:
+  - vue
+  - typescript
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 4165
+  forks: 1695
+  openIssues: 263
+  pushedAt: 2026-12-20T15:24:34Z
+  createdAt: 2023-07-19T08:53:35Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - Vue
+    - TypeScript
+    - HTML
+    - CSS
+  latestRelease:
+    tag: v15.1.3
+    publishedAt: 2026-12-18T20:01:10Z
+  defaultBranch: develop
+  headSha: cd1557cff0c7e106eda3ee9a0cfd6a972fc0c9dd
+  isTemplate: false
+  topics:
+    - crm
+    - crm-connections
+    - crm-platform
+    - crm-system
+    - customer
+    - frappe
+    - frappe-app
+    - marketing
+    - open-source
+    - python
+    - sales
+    - vue
+    - vuejs3
+    - crm-solution
+    - crm-software
+    - low-code
+    - mcp
+    - agent-first
+    - agentic-crm
+    - crm-skill
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 16
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

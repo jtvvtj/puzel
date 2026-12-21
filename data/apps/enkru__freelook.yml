@@ -8,7 +8,8 @@ description: Freelook, an Electron-based client for Microsoft Outlook.
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - por-revisar
 stack:
   - electron
   - tauri

@@ -1,0 +1,88 @@
+id: azimuttapp__azimutt
+name: azimutt
+owner: azimuttapp
+repo: azimuttapp/azimutt
+url: https://github.com/azimuttapp/azimutt
+homepage: https://azimutt.app
+description: Explore, document and optimize any database
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+  - design
+stack:
+  - postgres
+  - mongodb
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 2199
+  forks: 146
+  openIssues: 66
+  pushedAt: 2026-08-25T21:29:52Z
+  createdAt: 2021-08-23T09:29:28Z
+  primaryLanguage: Elm
+  languages:
+    - Elm
+    - TypeScript
+    - HTML
+    - Elixir
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3f79c2971a8a3be62ccf6003eb17a7ded7640897
+  isTemplate: false
+  topics:
+    - sql
+    - erd
+    - database
+    - couchbase
+    - database-design
+    - database-diagrams
+    - database-documentation
+    - database-schema
+    - mariadb
+    - mongodb
+    - mysql
+    - oracle
+    - postgresql
+    - sqlserver
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 13
+    criticalUnfixed: 0
+    high: 139
+    total: 334
+    deps: 2233
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 13.7
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:23:35.615Z

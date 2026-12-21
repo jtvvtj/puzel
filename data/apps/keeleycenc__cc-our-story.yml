@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - landing
-  - blog-cms
-  - analytics
 stack:
   - dotnet
   - docker

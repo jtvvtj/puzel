@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - rust

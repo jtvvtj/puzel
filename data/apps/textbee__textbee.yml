@@ -11,7 +11,8 @@ platforms:
   - android
   - server
 categories:
-  - chat
+  - herramientas-ia
+  - ai
 stack:
   - kotlin-android
   - typescript

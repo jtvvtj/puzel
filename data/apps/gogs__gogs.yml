@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - productivity
   - devtools
 stack:
   - go

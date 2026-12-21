@@ -1,0 +1,66 @@
+id: parisneo__lollms
+name: lollms
+owner: ParisNeo
+repo: ParisNeo/lollms
+url: https://github.com/ParisNeo/lollms
+homepage: https://lollms.com
+description: An all in one AI solution compatible with any known AI service on the planet
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - vue
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 110
+  forks: 37
+  openIssues: 11
+  pushedAt: 2026-12-19T06:35:47Z
+  createdAt: 2025-05-07T08:35:17Z
+  primaryLanguage: Vue
+  languages:
+    - Vue
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v2.3.1
+    publishedAt: 2026-11-23T11:55:38Z
+  defaultBranch: main
+  headSha: 73253c7d45adb772b8a60f8d3781c0e76ab24f7c
+  isTemplate: false
+  topics:
+    - ai
+    - llm
+    - multimodal
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 2.9
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:16.901Z

@@ -8,7 +8,8 @@ description: 🐳 Build once, run anywhere ☸️
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - finanzas-personales
 stack:
   - docker
   - kubernetes

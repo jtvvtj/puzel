@@ -1,0 +1,68 @@
+id: sachinhosmani__torchvista
+name: torchvista
+owner: sachinhosmani
+repo: sachinhosmani/torchvista
+url: https://github.com/sachinhosmani/torchvista
+homepage: https://sachinhosmani.github.io/torchvista/
+description: Interactive Pytorch forward pass visualization in notebooks
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 773
+  forks: 34
+  openIssues: 11
+  pushedAt: 2026-09-05T13:42:00Z
+  createdAt: 2025-03-31T18:42:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+  latestRelease:
+    tag: v0.2.13
+    publishedAt: 2026-09-05T13:42:01Z
+  defaultBranch: main
+  headSha: 47fff21ae9a1c1a584533881d7ee055a62045c48
+  isTemplate: false
+  topics:
+    - colab-notebook
+    - deep-learning
+    - machine-learning
+    - notebook-jupyter
+    - pytorch
+    - pytorch-utils
+    - visualization
+    - vscode-nodebook
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 9.9
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:04.784Z

@@ -1,0 +1,80 @@
+id: navig-me__telert
+name: telert
+owner: navig-me
+repo: navig-me/telert
+url: https://github.com/navig-me/telert
+homepage: null
+description: Command‑line and Python utility that alerts on command completion, code execution and system monitoring events
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - email
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 287
+  forks: 21
+  openIssues: 0
+  pushedAt: 2026-12-18T03:09:35Z
+  createdAt: 2025-04-23T03:50:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v0.3.2
+    publishedAt: 2026-12-18T03:09:37Z
+  defaultBranch: main
+  headSha: 605298689a97e11aa6fe6a95a93bb44021611027
+  isTemplate: false
+  topics:
+    - alert
+    - cli
+    - command-line
+    - notification
+    - slack
+    - teams
+    - telegram
+    - microsoft-teams
+    - replit
+    - discord
+    - fly-io
+    - pushover
+    - railway
+    - render
+    - rest-api
+    - slack-bot
+    - email
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.021Z

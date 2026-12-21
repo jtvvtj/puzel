@@ -1,0 +1,76 @@
+id: iterative__cml
+name: cml
+owner: iterative
+repo: iterative/cml
+url: https://github.com/iterative/cml
+homepage: http://cml.dev
+description: ♾️ CML - Continuous Machine Learning | CI/CD for ML
+kind: app
+platforms:
+  - cli
+categories:
+  - ciencia
+  - programacion
+  - por-revisar
+  - devtools
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4190
+  forks: 344
+  openIssues: 83
+  pushedAt: 2026-10-21T22:53:36Z
+  createdAt: 2020-02-26T07:33:41Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Dockerfile
+    - HCL
+  latestRelease:
+    tag: v0.20.6
+    publishedAt: 2024-10-24T14:38:37Z
+  defaultBranch: main
+  headSha: a3a66c74b218b08710f42bf599b066e37cb4cba7
+  isTemplate: false
+  topics:
+    - machine-learning
+    - data-science
+    - cicd
+    - ci-cd
+    - github-actions
+    - gitlab-ci
+    - developer-tools
+    - continuous-integration
+    - continuous-delivery
+    - ci
+    - bitbucket-pipelines
+    - hacktoberfest
+    - cli
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.9
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 16
+  recency: 16
+  scorecard: 4.4
+  ci: 0
+  license: 10
+  forks: 3.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:15.071Z

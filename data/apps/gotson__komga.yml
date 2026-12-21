@@ -12,6 +12,7 @@ platforms:
   - server
 categories:
   - media
+  - por-revisar
 stack:
   - vue
   - kotlin-android

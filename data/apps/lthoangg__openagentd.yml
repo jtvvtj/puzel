@@ -11,6 +11,9 @@ platforms:
   - desktop
   - server
 categories:
+  - programacion
+  - agentes
+  - devtools
   - ai
 stack:
   - tauri
@@ -18,6 +21,7 @@ stack:
 license: Apache-2.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 216
   forks: 37

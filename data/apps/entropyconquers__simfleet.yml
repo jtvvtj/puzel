@@ -10,8 +10,10 @@ platforms:
   - ios
   - android
 categories:
-  - dashboard
+  - programacion
+  - herramientas-ia
   - devtools
+  - ai
 stack:
   - react-native
   - expo

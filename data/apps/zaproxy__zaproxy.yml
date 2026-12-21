@@ -1,0 +1,72 @@
+id: zaproxy__zaproxy
+name: zaproxy
+owner: zaproxy
+repo: zaproxy/zaproxy
+url: https://github.com/zaproxy/zaproxy
+homepage: https://www.zaproxy.org
+description: The ZAP by Checkmarx Core project
+kind: app
+platforms:
+  - android
+categories:
+  - seguridad
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 16524
+  forks: 2776
+  openIssues: 823
+  pushedAt: 2026-12-17T07:33:05Z
+  createdAt: 2015-06-03T16:55:01Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - HTML
+    - Python
+    - Shell
+    - Lex
+    - Perl
+  latestRelease:
+    tag: v2.17.1
+    publishedAt: 2026-11-29T16:02:47Z
+  defaultBranch: main
+  headSha: ea2109e4aa064eaa201d8682f671721ae2a1b23a
+  isTemplate: false
+  topics:
+    - zap
+    - zap-development
+    - dast
+    - appsec
+    - zaproxy
+    - security
+    - security-scanner
+    - hacktoberfest
+    - opensource
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 91
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 10.2
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

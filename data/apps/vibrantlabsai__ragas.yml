@@ -1,0 +1,65 @@
+id: vibrantlabsai__ragas
+name: ragas
+owner: vibrantlabsai
+repo: vibrantlabsai/ragas
+url: https://github.com/vibrantlabsai/ragas
+homepage: https://docs.ragas.io
+description: Supercharge Your LLM Application Evaluations 🚀
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 16650
+  forks: 1944
+  openIssues: 312
+  pushedAt: 2026-11-14T03:06:20Z
+  createdAt: 2023-05-08T17:48:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Makefile
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.4.4
+    publishedAt: 2026-11-14T03:06:20Z
+  defaultBranch: main
+  headSha: 8c63f10d500c44efbf24fdb9e2920de2104c321c
+  isTemplate: false
+  topics:
+    - llm
+    - llmops
+    - evaluation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 21
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

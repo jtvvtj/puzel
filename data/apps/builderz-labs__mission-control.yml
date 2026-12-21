@@ -10,10 +10,10 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - productivity
-  - analytics
   - devtools
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - react

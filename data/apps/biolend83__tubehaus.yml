@@ -11,7 +11,8 @@ platforms:
   - ios
   - android
   - server
-categories: []
+categories:
+  - por-revisar
 stack:
   - kotlin-android
   - docker

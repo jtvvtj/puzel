@@ -1,0 +1,66 @@
+id: odriverobotics__odrive
+name: ODrive
+owner: odriverobotics
+repo: odriverobotics/ODrive
+url: https://github.com/odriverobotics/ODrive
+homepage: https://odriverobotics.com
+description: High performance motor control
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - vue
+  - docker
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 3889
+  forks: 1785
+  openIssues: 8
+  pushedAt: 2026-01-20T10:54:42Z
+  createdAt: 2016-04-25T17:26:04Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - C
+    - JavaScript
+    - Vue
+    - Lua
+  latestRelease:
+    tag: fw-v0.5.6
+    publishedAt: 2023-05-09T10:18:15Z
+  defaultBranch: master
+  headSha: 3a2e4dd1bfbda9e4c534d5c7d8428a99c361e783
+  isTemplate: false
+  topics:
+    - motor
+    - motor-controller
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.4
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 15.8
+  recency: 7
+  scorecard: 3.6
+  ci: 0
+  license: 10
+  forks: 4.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:08.709Z

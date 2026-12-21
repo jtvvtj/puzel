@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - blog-cms
+  - por-revisar
 stack:
   - electron
   - express

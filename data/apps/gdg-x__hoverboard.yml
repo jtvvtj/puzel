@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - ecommerce
+  - por-revisar
 stack:
   - firebase
   - typescript

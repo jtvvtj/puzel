@@ -1,0 +1,85 @@
+id: sleepybq__memosync
+name: MemoSync
+owner: SLEEPYBQ
+repo: SLEEPYBQ/MemoSync
+url: https://github.com/SLEEPYBQ/MemoSync
+homepage: https://memosync.cc/
+description: Co-manage memory with your coding agent across sessions. A local workbench for Claude Code, Codex, Pi and OpenCode.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - react
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 489
+  forks: 33
+  openIssues: 15
+  pushedAt: 2026-12-19T08:40:50Z
+  createdAt: 2026-09-05T06:43:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Python
+    - Shell
+  latestRelease:
+    tag: v0.49.0
+    publishedAt: 2026-12-18T11:44:23Z
+  defaultBranch: main
+  headSha: 7beaf92e0dd02c0a95855a6c1edab9ba33fb5ff2
+  isTemplate: false
+  topics:
+    - agent-memory
+    - claude-code
+    - coding-agents
+    - developer-tools
+    - hci
+    - human-ai-collaboration
+    - llm-agents
+    - memory-management
+    - agentic-coding
+    - ai-agents
+    - ai-coding
+    - claude
+    - codex
+    - context-engineering
+    - llm-memory
+    - local-first
+    - metacognition
+    - openai-codex
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

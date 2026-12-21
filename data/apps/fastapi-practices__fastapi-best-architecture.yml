@@ -8,7 +8,8 @@ description: Enterprise-level backend architecture solution with fastapi、sqlal
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - fastapi
   - docker

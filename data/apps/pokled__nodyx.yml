@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - landing
   - chat
-  - design
+  - social
 stack:
   - sveltekit
   - svelte

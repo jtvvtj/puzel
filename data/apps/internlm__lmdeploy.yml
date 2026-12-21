@@ -1,0 +1,79 @@
+id: internlm__lmdeploy
+name: lmdeploy
+owner: InternLM
+repo: InternLM/lmdeploy
+url: https://github.com/InternLM/lmdeploy
+homepage: https://lmdeploy.readthedocs.io/en/latest
+description: LMDeploy is a toolkit for compressing, deploying, and serving LLMs.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack:
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 8179
+  forks: 828
+  openIssues: 590
+  pushedAt: 2026-12-20T10:35:44Z
+  createdAt: 2023-06-15T12:38:06Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - CMake
+    - Jinja
+    - Shell
+  latestRelease:
+    tag: v0.18.0
+    publishedAt: 2026-09-28T07:04:58Z
+  defaultBranch: main
+  headSha: 8dd3d22595918c6c4457f35eef27c787a9745491
+  isTemplate: false
+  topics:
+    - cuda-kernels
+    - deepspeed
+    - fastertransformer
+    - llm-inference
+    - turbomind
+    - internlm
+    - llama
+    - llm
+    - codellama
+    - llama2
+    - llama3
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:16.901Z

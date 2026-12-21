@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - social
   - media
 stack: []
 license: BSD-3-Clause

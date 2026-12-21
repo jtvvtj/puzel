@@ -1,0 +1,73 @@
+id: librepcb__librepcb
+name: LibrePCB
+owner: LibrePCB
+repo: LibrePCB/LibrePCB
+url: https://github.com/LibrePCB/LibrePCB
+homepage: https://librepcb.org
+description: A powerful, innovative and intuitive EDA suite for everyone!
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 3088
+  forks: 354
+  openIssues: 214
+  pushedAt: 2026-12-18T08:55:11Z
+  createdAt: 2015-06-19T17:21:08Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Slint
+    - Python
+    - CMake
+    - Rust
+    - Shell
+  latestRelease:
+    tag: 2.1.1
+    publishedAt: 2026-06-12T15:04:31Z
+  defaultBranch: master
+  headSha: bf5dcac1042a1eb189b79db251c04a3f9fb27fbd
+  isTemplate: false
+  topics:
+    - eda
+    - electronics
+    - pcb
+    - schematic
+    - qt
+    - linux
+    - unix
+    - macos
+    - windows
+    - cad
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 14.9
+  recency: 20
+  scorecard: 8
+  ci: 10
+  license: 8
+  forks: 3.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

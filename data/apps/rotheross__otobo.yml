@@ -1,0 +1,62 @@
+id: rotheross__otobo
+name: otobo
+owner: RotherOSS
+repo: RotherOSS/otobo
+url: https://github.com/RotherOSS/otobo
+homepage: null
+description: OTOBO is one of the most flexible web-based ticketing systems used for Customer Service, Help Desk, IT Service Management. https://otobo.io/
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm
+  - crm-erp
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 341
+  forks: 89
+  openIssues: 205
+  pushedAt: 2026-11-13T16:01:03Z
+  createdAt: 2020-01-30T20:45:59Z
+  primaryLanguage: Perl
+  languages:
+    - Perl
+    - JavaScript
+    - CSS
+    - HTML
+    - Dockerfile
+    - Go Template
+  latestRelease: null
+  defaultBranch: rel-11_1
+  headSha: 4c45831d0f0067f9962257d8556257f4bf735882
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 6.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 2.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:28:19.459Z

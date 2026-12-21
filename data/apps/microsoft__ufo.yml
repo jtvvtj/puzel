@@ -1,0 +1,68 @@
+id: microsoft__ufo
+name: UFO
+owner: microsoft
+repo: microsoft/UFO
+url: https://github.com/microsoft/UFO
+homepage: https://microsoft.github.io/UFO/
+description: "UFO³: Weaving the Digital Agent Galaxy"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 10239
+  forks: 1108
+  openIssues: 49
+  pushedAt: 2026-10-30T21:40:57Z
+  createdAt: 2024-01-08T05:07:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: v3.0.10
+    publishedAt: 2026-09-22T11:10:06Z
+  defaultBranch: main
+  headSha: eae3c0a8d168c47cb10df0652e293e092eda1078
+  isTemplate: false
+  topics:
+    - agent
+    - automation
+    - copilot
+    - gui
+    - llm
+    - windows
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:11.804Z

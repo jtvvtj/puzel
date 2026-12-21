@@ -1,0 +1,90 @@
+id: idurar__idurar-erp-crm
+name: idurar-erp-crm
+owner: idurar
+repo: idurar/idurar-erp-crm
+url: https://github.com/idurar/idurar-erp-crm
+homepage: https://cloud.idurarapp.com
+description: Free Open Source ERP CRM Software Accounting Invoicing | Node.Js React
+kind: app
+platforms:
+  - web
+categories:
+  - crm
+  - erp
+  - finance
+  - crm-erp
+stack:
+  - mongodb
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 8956
+  forks: 3168
+  openIssues: 236
+  pushedAt: 2026-08-14T23:02:15Z
+  createdAt: 2020-10-17T22:38:36Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Pug
+    - CSS
+    - HTML
+  latestRelease:
+    tag: 4.1.1
+    publishedAt: 2026-03-16T19:17:57Z
+  defaultBranch: master
+  headSha: e935dec13cf8b6082a7e7fc4736669e5151a80a3
+  isTemplate: false
+  topics:
+    - accounting
+    - erp
+    - erp-application
+    - invoice
+    - crm
+    - crm-system
+    - invoicing
+    - invoicing-application
+    - invoicing-software
+    - crm-platform
+    - open-source-crm
+    - erp-software
+    - open-source-erp
+    - invoice-software
+    - accounting-software
+    - e-commerce
+    - mern-project
+    - mern-stack
+    - mongoose
+    - ecommerce
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 5
+    criticalUnfixed: 0
+    high: 72
+    total: 165
+    deps: 834
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 18.8
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T08:43:42.809Z

@@ -1,0 +1,67 @@
+id: instead-hub__instead
+name: instead
+owner: instead-hub
+repo: instead-hub/instead
+url: https://github.com/instead-hub/instead
+homepage: http://instead-hub.github.io
+description: INSTEAD - Simple Text Adventure Interpreter
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 258
+  forks: 48
+  openIssues: 2
+  pushedAt: 2026-12-19T11:00:43Z
+  createdAt: 2014-01-15T15:35:53Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Lua
+    - Shell
+    - CMake
+    - Go
+    - Objective-C
+  latestRelease:
+    tag: 3.6.1
+    publishedAt: 2026-12-19T11:08:41Z
+  defaultBranch: master
+  headSha: 592e4dcc94dac681516c2acfa7e48ef12a6ebfce
+  isTemplate: false
+  topics:
+    - interactive-fiction
+    - lua
+    - game-engine
+    - quests
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:14.250Z

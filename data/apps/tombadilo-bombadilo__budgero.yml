@@ -1,0 +1,72 @@
+id: tombadilo-bombadilo__budgero
+name: budgero
+owner: tombadilo-bombadilo
+repo: tombadilo-bombadilo/budgero
+url: https://github.com/tombadilo-bombadilo/budgero
+homepage: https://budgero.app/
+description: Local-first, self-hostable, end-to-end encrypted ZBB app
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - typescript
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 57
+  forks: 8
+  openIssues: 1
+  pushedAt: 2026-11-13T17:49:44Z
+  createdAt: 2026-07-08T13:01:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - JavaScript
+    - MDX
+    - Python
+    - CSS
+  latestRelease:
+    tag: v1.21.1
+    publishedAt: 2026-11-13T17:56:15Z
+  defaultBranch: master
+  headSha: faa2ce4b1cf96f14b17d7a9d0dbdac2c2a4141e5
+  isTemplate: false
+  topics:
+    - budgeting
+    - end-to-end-encryption
+    - self-hosted
+    - zero-based-budgeting
+    - local-first
+    - personal-finance
+    - ynab-alternative
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 0.5
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:55:44.661Z

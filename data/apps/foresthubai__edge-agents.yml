@@ -1,0 +1,82 @@
+id: foresthubai__edge-agents
+name: edge-agents
+owner: ForestHubAI
+repo: ForestHubAI/edge-agents
+url: https://github.com/ForestHubAI/edge-agents
+homepage: https://app.foresthub.ai
+description: The 30 MB open-source edge AI agent runtime. Run AI agents offline on Linux (Raspberry Pi, Jetson). GPIO, UART, MQTT as first-class nodes. Industrial protocols (OPC-UA, Modbus) on the roadmap.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - agentes
+  - iot
+  - ai
+stack:
+  - react
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 110
+  forks: 29
+  openIssues: 1
+  pushedAt: 2026-08-24T14:30:27Z
+  createdAt: 2026-05-19T07:02:11Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Python
+    - CSS
+    - JavaScript
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: dad48b7ae08bfc3469c2c26e118c115aefcc8599
+  isTemplate: false
+  topics:
+    - ai-agents
+    - edge-agents
+    - edge-ai
+    - edge-computing
+    - edge-devices
+    - embedded
+    - golang
+    - iot
+    - llm
+    - mqtt
+    - raspberry-pi
+    - react
+    - slm
+    - embedded-agents
+    - foresthub
+    - agent-runtime
+    - linux
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 2.9
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

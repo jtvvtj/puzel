@@ -1,0 +1,64 @@
+id: tencent-hunyuan__hunyuanvideo
+name: HunyuanVideo
+owner: Tencent-Hunyuan
+repo: Tencent-Hunyuan/HunyuanVideo
+url: https://github.com/Tencent-Hunyuan/HunyuanVideo
+homepage: https://aivideo.hunyuan.tencent.com
+description: "HunyuanVideo: A Systematic Framework For Large Video Generation Model"
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 12951
+  forks: 1443
+  openIssues: 175
+  pushedAt: 2026-10-08T08:57:37Z
+  createdAt: 2024-11-28T08:38:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 4eda9cb44c3be82a6b9c4261897cb6bd3cfb084e
+  isTemplate: false
+  topics:
+    - video-generation
+    - diffusion-models
+    - diffusion-transformer
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 20.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:32.442Z

@@ -11,7 +11,6 @@ platforms:
   - desktop
 categories:
   - docs
-  - ai
 stack:
   - nextjs
   - react

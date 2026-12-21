@@ -1,0 +1,67 @@
+id: ibotpeaches__apktool
+name: Apktool
+owner: iBotPeaches
+repo: iBotPeaches/Apktool
+url: https://github.com/iBotPeaches/Apktool
+homepage: https://apktool.org
+description: A tool for reverse engineering Android apk files
+kind: app
+platforms:
+  - android
+categories:
+  - ingenieria-inversa
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 27668
+  forks: 4312
+  openIssues: 72
+  pushedAt: 2026-12-14T13:38:54Z
+  createdAt: 2012-03-19T17:46:53Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Shell
+    - Smali
+    - Batchfile
+  latestRelease:
+    tag: v3.0.3
+    publishedAt: 2026-07-20T10:37:54Z
+  defaultBranch: main
+  headSha: b27469cf68eb53aded5086193a16a105a2347766
+  isTemplate: false
+  topics:
+    - apktool
+    - apk
+    - android
+    - reverse-engineering
+    - arsc
+    - 9patch
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 9.5
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

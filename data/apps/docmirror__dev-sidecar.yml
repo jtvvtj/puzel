@@ -10,7 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - devtools
+  - por-revisar
 stack:
   - vue
   - electron

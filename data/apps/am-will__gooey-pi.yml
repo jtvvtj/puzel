@@ -10,8 +10,8 @@ platforms:
   - web
   - desktop
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - react
   - electron

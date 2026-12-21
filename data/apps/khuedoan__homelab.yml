@@ -8,7 +8,8 @@ description: Fully automated self-hosting platform, from empty disks to running 
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - docker
   - kubernetes

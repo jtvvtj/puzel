@@ -9,8 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - ai
-  - games
+  - por-revisar
 stack:
   - tauri
 license: MIT

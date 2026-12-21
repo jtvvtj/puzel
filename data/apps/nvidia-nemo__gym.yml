@@ -1,0 +1,77 @@
+id: nvidia-nemo__gym
+name: Gym
+owner: NVIDIA-NeMo
+repo: NVIDIA-NeMo/Gym
+url: https://github.com/NVIDIA-NeMo/Gym
+homepage: https://docs.nvidia.com/nemo/gym/main/about/
+description: "Evaluate and improve AI agents: run agents on tasks, score every attempt, and use the results to optimize the agent or train the model"
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - herramientas-ia
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1435
+  forks: 519
+  openIssues: 792
+  pushedAt: 2026-12-20T22:36:57Z
+  createdAt: 2025-08-25T21:37:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - MDX
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - Jupyter Notebook
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-10-12T16:06:38Z
+  defaultBranch: main
+  headSha: 227e1177403bb675933d2d9252a5713b7bd02d69
+  isTemplate: false
+  topics:
+    - agents
+    - agent-evaluation
+    - ai-agents
+    - benchmark
+    - coding-agents
+    - evaluations
+    - gym-environment
+    - llm-evaluation
+    - llms
+    - reinforcement-learning-environment
+    - reinforcementlearning
+    - rl-environments
+    - sandbox
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

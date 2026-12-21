@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - files
+  - por-revisar
 stack: []
 license: Unlicense
 sources:

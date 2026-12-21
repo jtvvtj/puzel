@@ -1,0 +1,85 @@
+id: giselles-ai__giselle
+name: giselle
+owner: giselles-ai
+repo: giselles-ai/giselle
+url: https://github.com/giselles-ai/giselle
+homepage: https://giselles.ai
+description: "Giselle: AI App Builder. Open Source."
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - nextjs
+  - typescript
+  - react
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 565
+  forks: 121
+  openIssues: 1
+  pushedAt: 2026-12-10T08:16:48Z
+  createdAt: 2024-08-21T02:40:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - PLpgSQL
+    - JavaScript
+    - CSS
+    - Handlebars
+  latestRelease:
+    tag: v0.75.6
+    publishedAt: 2026-04-27T00:15:56Z
+  defaultBranch: main
+  headSha: 39c8c851a178da6f01abea8ecf80c40ef82958c1
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - ai-agent
+    - genai
+    - generative-ai
+    - nextjs
+    - no-code
+    - openai
+    - typescript
+    - vercel
+    - workflow
+    - pnpm
+    - agent-builder
+    - gemini
+    - agentic-ai
+    - anthropic
+    - multiagent
+    - rag
+    - ai-agents
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

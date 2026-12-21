@@ -10,8 +10,7 @@ platforms:
   - desktop
   - cli
 categories:
-  - ai
-  - media
+  - por-revisar
 stack:
   - tauri
   - rust

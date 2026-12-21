@@ -1,0 +1,63 @@
+id: simsong__bulk_extractor
+name: bulk_extractor
+owner: simsong
+repo: simsong/bulk_extractor
+url: https://github.com/simsong/bulk_extractor
+homepage: https://github.com/simsong/bulk_extractor/releases
+description: "This is the development tree. Production downloads are at:"
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1461
+  forks: 230
+  openIssues: 70
+  pushedAt: 2026-12-20T01:20:53Z
+  createdAt: 2012-04-03T04:36:41Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Shell
+    - Python
+    - HTML
+    - C
+    - M4
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-08-18T10:20:24Z
+  defaultBranch: main
+  headSha: a8aaeb47d7772c4200f3a789a68816f2b41de679
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.2
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 3
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

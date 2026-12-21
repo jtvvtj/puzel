@@ -1,0 +1,76 @@
+id: fishaudio__fish-speech
+name: fish-speech
+owner: fishaudio
+repo: fishaudio/fish-speech
+url: https://github.com/fishaudio/fish-speech
+homepage: https://speech.fish.audio
+description: SOTA Open Source TTS
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 34251
+  forks: 2996
+  openIssues: 3
+  pushedAt: 2026-12-07T20:06:15Z
+  createdAt: 2023-10-10T03:16:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Dockerfile
+    - Jupyter Notebook
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v1.5.1
+    publishedAt: 2025-05-31T12:15:00Z
+  defaultBranch: main
+  headSha: 0f8a12e8a651062fdee9c33a894bdccd3a8513f1
+  isTemplate: false
+  topics:
+    - llama
+    - transformer
+    - tts
+    - valle
+    - vits
+    - vqgan
+    - vqvae
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 23.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

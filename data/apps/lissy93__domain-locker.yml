@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - saas
   - dashboard
-  - landing
-  - analytics
+  - por-revisar
 stack:
   - angular
   - supabase

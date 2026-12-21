@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - analytics
+  - electronica
   - iot
 stack:
   - typescript

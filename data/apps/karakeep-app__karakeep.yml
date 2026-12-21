@@ -12,9 +12,7 @@ platforms:
   - android
   - server
 categories:
-  - docs
-  - ai
-  - media
+  - por-revisar
 stack:
   - nextjs
   - react-native

@@ -1,0 +1,67 @@
+id: sigmahq__sigma
+name: sigma
+owner: SigmaHQ
+repo: SigmaHQ/sigma
+url: https://github.com/SigmaHQ/sigma
+homepage: https://sigmahq.io/
+description: Main Sigma Rule Repository
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 11764
+  forks: 3047
+  openIssues: 19
+  pushedAt: 2026-12-19T13:27:58Z
+  createdAt: 2016-12-24T09:48:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: r2026-07-01
+    publishedAt: 2026-07-09T14:51:34Z
+  defaultBranch: master
+  headSha: 5ba74f214919cf937f1f1c37ea0044940913eca0
+  isTemplate: false
+  topics:
+    - security
+    - monitoring
+    - siem
+    - logging
+    - signatures
+    - elasticsearch
+    - splunk
+    - ids
+    - sysmon
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

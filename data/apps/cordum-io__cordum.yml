@@ -1,0 +1,85 @@
+id: cordum-io__cordum
+name: cordum
+owner: cordum-io
+repo: cordum-io/cordum
+url: https://github.com/cordum-io/cordum
+homepage: null
+description: The action firewall for AI agents. Enforce policy and human approval before risky tool calls, shell commands, workflows, and production changes, with auditable evidence.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - go
+  - typescript
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 504
+  forks: 34
+  openIssues: 13
+  pushedAt: 2026-12-19T13:44:45Z
+  createdAt: 2026-01-11T16:56:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - Shell
+    - JavaScript
+    - PowerShell
+  latestRelease:
+    tag: v1.3.2
+    publishedAt: 2026-11-26T07:57:30Z
+  defaultBranch: main
+  headSha: 962c8eb90304796bcfe70e1fceb57b8fa55933d7
+  isTemplate: false
+  topics:
+    - ai-orchestration
+    - ai-safety
+    - autonomous-agents
+    - governance
+    - llm-agents
+    - workflow-engine
+    - agent-framework
+    - agentic-ai
+    - ai-agent
+    - ai-governance
+    - audit-trail
+    - control-plane
+    - devops
+    - human-in-the-loop
+    - llm
+    - mcp
+    - model-context-protocol
+    - nats
+    - policy-engine
+    - safety-kernel
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 8.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

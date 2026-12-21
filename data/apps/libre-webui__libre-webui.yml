@@ -11,7 +11,7 @@ platforms:
   - desktop
   - server
 categories:
-  - chat
+  - aprendizaje-automatico
   - ai
 stack:
   - electron

@@ -9,7 +9,9 @@ kind: app
 platforms:
   - desktop
   - cli
-categories: []
+categories:
+  - herramientas-ia
+  - ai
 stack:
   - electron
 license: MIT

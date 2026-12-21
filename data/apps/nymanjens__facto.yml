@@ -1,0 +1,70 @@
+id: nymanjens__facto
+name: facto
+owner: nymanjens
+repo: nymanjens/facto
+url: https://github.com/nymanjens/facto
+homepage: null
+description: Family Accounting Tool
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+  - finance
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 380
+  forks: 8
+  openIssues: 5
+  pushedAt: 2026-11-08T14:57:42Z
+  createdAt: 2015-03-16T20:03:19Z
+  primaryLanguage: Scala
+  languages:
+    - Scala
+    - HTML
+    - Less
+    - NewLisp
+    - Python
+    - Shell
+  latestRelease:
+    tag: v4.32
+    publishedAt: 2026-10-26T14:07:08Z
+  defaultBranch: master
+  headSha: db8d0c7dd72d7d4054020d6e0c33d2d84ed101f1
+  isTemplate: false
+  topics:
+    - accounting
+    - personal
+    - tool
+    - family
+    - website
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 7.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 0.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:00.491Z

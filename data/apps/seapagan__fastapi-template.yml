@@ -10,8 +10,7 @@ platforms:
   - web
   - cli
 categories:
-  - dashboard
-  - auth
+  - por-revisar
 stack:
   - fastapi
   - postgres

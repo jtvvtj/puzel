@@ -1,0 +1,88 @@
+id: smart-mcp-proxy__mcpproxy-go
+name: mcpproxy-go
+owner: smart-mcp-proxy
+repo: smart-mcp-proxy/mcpproxy-go
+url: https://github.com/smart-mcp-proxy/mcpproxy-go
+homepage: https://mcpproxy.app
+description: Supercharge AI Agents, Safely
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - programacion
+  - por-revisar
+stack:
+  - vue
+  - go
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 464
+  forks: 87
+  openIssues: 42
+  pushedAt: 2026-12-20T20:03:04Z
+  createdAt: 2025-06-18T03:59:17Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Swift
+    - Vue
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.77.0
+    publishedAt: 2026-12-07T19:54:50Z
+  defaultBranch: main
+  headSha: 5105b23fd19527338241b82f5eb8ab44b4f76e65
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - mcp
+    - mcp-server
+    - security
+    - audit-logging
+    - bm25
+    - cli
+    - context-window
+    - developer-tools
+    - docker
+    - golang
+    - llm
+    - llm-tools
+    - local-first
+    - mcp-proxy
+    - model-context-protocol
+    - proxy-server
+    - tool-routing
+    - web-ui
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.5
+  scorecardDate: 2026-12-20T20:03:29Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 8.1
+  recency: 20
+  scorecard: 9.8
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

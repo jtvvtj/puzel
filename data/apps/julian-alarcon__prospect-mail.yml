@@ -8,7 +8,8 @@ description: Prospect is an Outlook mail desktop client powered by Electron
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - por-revisar
 stack:
   - electron
 license: MIT

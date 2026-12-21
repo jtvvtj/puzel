@@ -1,0 +1,80 @@
+id: ultralytics__yolov3
+name: yolov3
+owner: ultralytics
+repo: ultralytics/yolov3
+url: https://github.com/ultralytics/yolov3
+homepage: https://docs.ultralytics.com/models/yolov3/
+description: PyTorch implementation of YOLOv3, YOLOv3-SPP, and YOLOv3-tiny for real-time object detection with training, validation, inference, and multi-format export.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ia-entrenar
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 10658
+  forks: 3398
+  openIssues: 1
+  pushedAt: 2026-12-17T17:11:04Z
+  createdAt: 2018-08-26T08:57:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v9.6.0
+    publishedAt: 2021-11-14T21:26:56Z
+  defaultBranch: master
+  headSha: 16131bd53baed02eadd52a485401c50850399965
+  isTemplate: false
+  topics:
+    - yolov3
+    - object-detection
+    - yolo
+    - deep-learning
+    - ultralytics
+    - computer-vision
+    - coreml
+    - edge-ai
+    - inference
+    - model-export
+    - model-training
+    - onnx
+    - pytorch
+    - tensorrt
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 8.3
+  ci: 10
+  license: 8
+  forks: 4.7
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T00:41:59.261Z

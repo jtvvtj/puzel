@@ -1,0 +1,84 @@
+id: strands-agents__harness-sdk
+name: harness-sdk
+owner: strands-agents
+repo: strands-agents/harness-sdk
+url: https://github.com/strands-agents/harness-sdk
+homepage: http://strandsagents.com/
+description: Build an agent harness and control it end-to-end. Open-source SDK for production AI agents in Python & TypeScript - any model, any cloud.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 9547
+  forks: 1685
+  openIssues: 758
+  pushedAt: 2026-12-19T00:33:59Z
+  createdAt: 2025-05-14T19:59:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Rust
+    - MDX
+    - Astro
+    - HTML
+  latestRelease:
+    tag: harness-cli/v0.7.1
+    publishedAt: 2026-12-16T18:53:45Z
+  defaultBranch: main
+  headSha: e47744c3b59a18850095eeea58241285921f2282
+  isTemplate: false
+  topics:
+    - agentic
+    - agentic-ai
+    - agents
+    - ai
+    - autonomous-agents
+    - llm
+    - multi-agent-systems
+    - python
+    - anthropic
+    - mcp
+    - bedrock
+    - openai
+    - strands-agents
+    - agent-framework
+    - ai-agents
+    - generative-ai
+    - llm-agent
+    - sdk
+    - typescript
+    - harness
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 19
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

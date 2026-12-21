@@ -1,0 +1,67 @@
+id: ag2ai__fastagency
+name: fastagency
+owner: ag2ai
+repo: ag2ai/fastagency
+url: https://github.com/ag2ai/fastagency
+homepage: https://fastagency.ai/latest
+description: The fastest way to bring multi-agent workflows to production.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 548
+  forks: 67
+  openIssues: 73
+  pushedAt: 2026-11-17T03:11:34Z
+  createdAt: 2024-07-17T04:34:02Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Jinja
+  latestRelease:
+    tag: v0.10.2
+    publishedAt: 2025-12-09T22:17:07Z
+  defaultBranch: main
+  headSha: f353682dffc61962e6450eb9be3eaf69579d39bd
+  isTemplate: false
+  topics:
+    - autogen
+    - llm
+    - mesop
+    - multiagent
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 8.7
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:12.019Z

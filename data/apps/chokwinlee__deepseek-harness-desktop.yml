@@ -12,7 +12,8 @@ platforms:
   - android
   - desktop
 categories:
-  - ai
+  - programacion
+  - devtools
 stack:
   - react
   - electron

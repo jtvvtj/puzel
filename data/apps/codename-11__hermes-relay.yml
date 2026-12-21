@@ -11,9 +11,9 @@ platforms:
   - android
   - server
 categories:
-  - chat
+  - programacion
+  - por-revisar
   - devtools
-  - ai
 stack:
   - vue
   - kotlin-android

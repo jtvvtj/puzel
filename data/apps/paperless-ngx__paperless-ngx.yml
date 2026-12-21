@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - education
+  - por-revisar
+  - docs
+  - files
 stack:
   - angular
   - django

@@ -9,7 +9,9 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - media
+  - por-revisar
 stack:
   - docker
 license: GPL-3.0

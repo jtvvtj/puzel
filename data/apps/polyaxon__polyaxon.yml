@@ -1,0 +1,78 @@
+id: polyaxon__polyaxon
+name: polyaxon
+owner: polyaxon
+repo: polyaxon/polyaxon
+url: https://github.com/polyaxon/polyaxon
+homepage: https://polyaxon.com
+description: AI Infra / AI Orchestration / AI Control Plane
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack:
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3759
+  forks: 328
+  openIssues: 120
+  pushedAt: 2026-12-20T11:14:37Z
+  createdAt: 2016-12-26T12:48:47Z
+  primaryLanguage: MDX
+  languages:
+    - MDX
+  latestRelease: null
+  defaultBranch: master
+  headSha: 50f896492582ea928b32981e79f9ca894491dd45
+  isTemplate: false
+  topics:
+    - deep-learning
+    - machine-learning
+    - artificial-intelligence
+    - data-science
+    - reinforcement-learning
+    - kubernetes
+    - tensorflow
+    - pytorch
+    - keras
+    - k8s
+    - jupyter
+    - notebook
+    - jupyterlab
+    - pipelines
+    - workflow
+    - mlops
+    - hyperparameter-optimization
+    - agents
+    - harness
+    - sandbox
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5.7
+  ci: 2
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:01.960Z

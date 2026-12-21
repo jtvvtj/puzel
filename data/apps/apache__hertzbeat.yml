@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - por-revisar
   - analytics
-  - ai
 stack:
   - typescript
 license: Apache-2.0

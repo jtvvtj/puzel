@@ -1,0 +1,62 @@
+id: epistasislab__scikit-rebate
+name: scikit-rebate
+owner: EpistasisLab
+repo: EpistasisLab/scikit-rebate
+url: https://github.com/EpistasisLab/scikit-rebate
+homepage: https://urbslab.github.io/scikit-rebate/
+description: A scikit-learn-compatible Python implementation of ReBATE, a suite of Relief-based feature selection algorithms for Machine Learning.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 422
+  forks: 73
+  openIssues: 15
+  pushedAt: 2026-09-12T01:37:55Z
+  createdAt: 2016-09-19T13:36:17Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+    - CSS
+  latestRelease: null
+  defaultBranch: master
+  headSha: fc5ea5c85410c4df2d2de5741f06e45095fd8d1e
+  isTemplate: false
+  topics:
+    - feature-selection
+    - data-science
+    - python
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.1
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 7.7
+  recency: 12
+  scorecard: 4.7
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

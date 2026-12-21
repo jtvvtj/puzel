@@ -1,0 +1,66 @@
+id: arduino__arduino-cli
+name: arduino-cli
+owner: arduino
+repo: arduino/arduino-cli
+url: https://github.com/arduino/arduino-cli
+homepage: https://arduino.github.io/arduino-cli/latest/
+description: Arduino command line tool
+kind: app
+platforms:
+  - cli
+categories:
+  - electronica
+stack:
+  - go
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 5122
+  forks: 514
+  openIssues: 224
+  pushedAt: 2026-12-20T17:06:35Z
+  createdAt: 2018-08-08T15:57:32Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Go Template
+    - C++
+  latestRelease:
+    tag: v1.6.1
+    publishedAt: 2026-12-17T17:18:33Z
+  defaultBranch: master
+  headSha: 348cbf6878fa958e9060af8baf832a0e7222b55e
+  isTemplate: false
+  topics:
+    - arduino
+    - cli
+    - command-line
+    - golang
+    - tooling-team
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 8
+  forks: 3.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

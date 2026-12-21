@@ -1,0 +1,90 @@
+id: agenta-ai__agenta
+name: agenta
+owner: Agenta-AI
+repo: Agenta-AI/agenta
+url: https://github.com/Agenta-AI/agenta
+homepage: http://www.agenta.ai
+description: Agenta is a workspace where you and your team build agents and automations.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 4906
+  forks: 731
+  openIssues: 190
+  pushedAt: 2026-11-13T22:42:37Z
+  createdAt: 2023-04-26T09:54:28Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - MDX
+    - Shell
+    - Astro
+  latestRelease:
+    tag: v0.128.13
+    publishedAt: 2026-11-13T00:08:38Z
+  defaultBranch: main
+  headSha: 8d6f0dff68eab619a4b5ae32970c342f005df74e
+  isTemplate: false
+  topics:
+    - agent-builder
+    - agent-observability
+    - agent-orchestration
+    - agent-workspace
+    - agentic-ai
+    - ai-agents
+    - ai-automation
+    - ai-workflow-builder
+    - harness
+    - open-source
+    - self-hosted
+    - ai-agent
+    - ai-skills-manager
+    - workflow-automation
+    - ai-coworker
+    - ai-workflow-automation
+    - ai-workflow-automation-agent
+    - ai-company-os
+    - company-brain
+    - company-os
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 8
+    criticalUnfixed: 0
+    high: 69
+    total: 223
+    deps: 3596
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 16.6
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:23:25.489Z

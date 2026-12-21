@@ -1,0 +1,68 @@
+id: chrilleweb__dotenv-diff
+name: dotenv-diff
+owner: Chrilleweb
+repo: Chrilleweb/dotenv-diff
+url: https://github.com/Chrilleweb/dotenv-diff
+homepage: https://www.npmjs.com/package/dotenv-diff
+description: Validate environment variable usage in codebase
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 86
+  forks: 7
+  openIssues: 2
+  pushedAt: 2026-12-19T17:19:24Z
+  createdAt: 2025-07-10T19:41:13Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: dotenv-diff@3.6.2
+    publishedAt: 2026-12-17T15:43:08Z
+  defaultBranch: main
+  headSha: f6ca615ef480015053bd6d69458e82d3fef22396
+  isTemplate: false
+  topics:
+    - cli
+    - dotenv-cli
+    - open-source
+    - typescript
+    - developer-tools
+    - environment-variables
+    - security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-12-19T17:17:13Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 2
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

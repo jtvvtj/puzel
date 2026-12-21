@@ -1,0 +1,74 @@
+id: unitech__pm2
+name: pm2
+owner: Unitech
+repo: Unitech/pm2
+url: https://github.com/Unitech/pm2
+homepage: https://pm2.keymetrics.io/docs/usage/quick-start/
+description: Node.js/Typescript/Bun Production Process Manager with a built-in Load Balancer.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - por-revisar
+stack:
+  - express
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 43343
+  forks: 2736
+  openIssues: 988
+  pushedAt: 2026-12-04T08:16:47Z
+  createdAt: 2013-05-21T03:25:25Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Smarty
+    - Go Template
+    - Dockerfile
+    - Python
+  latestRelease:
+    tag: v7.1.4
+    publishedAt: 2026-12-04T08:43:03Z
+  defaultBranch: master
+  headSha: 0ee4aa2955066f704cf76eba284affe35e61f508
+  isTemplate: false
+  topics:
+    - pm2
+    - nodejs
+    - node
+    - process-manager
+    - monitoring
+    - load-balancer
+    - production
+    - deploy
+    - command-line
+    - command-line-tool
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 24.5
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.020Z

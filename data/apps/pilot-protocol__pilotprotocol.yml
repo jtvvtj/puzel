@@ -1,0 +1,80 @@
+id: pilot-protocol__pilotprotocol
+name: pilotprotocol
+owner: pilot-protocol
+repo: pilot-protocol/pilotprotocol
+url: https://github.com/pilot-protocol/pilotprotocol
+homepage: https://pilotprotocol.network
+description: "Pilot Protocol: The Internet of Agents"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - go
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 158
+  forks: 21
+  openIssues: 3
+  pushedAt: 2026-12-20T19:58:34Z
+  createdAt: 2026-02-07T01:22:29Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Python
+    - Makefile
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v1.19.0
+    publishedAt: 2026-11-09T02:01:39Z
+  defaultBranch: main
+  headSha: 942c70250fa6afe6cc07d5ce5112d3ce306d9c10
+  isTemplate: false
+  topics:
+    - infrastructure
+    - networking
+    - a2a
+    - agent-communication
+    - agent-protocol
+    - ai-agents
+    - decentralized
+    - encryption
+    - go
+    - mcp-alternative
+    - nat-traversal
+    - overlay-network
+    - peer-to-peer
+    - protocol
+    - trust
+    - udp
+    - virtual-addresses
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

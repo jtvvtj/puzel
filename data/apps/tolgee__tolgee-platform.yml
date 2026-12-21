@@ -10,7 +10,8 @@ platforms:
   - web
   - android
   - server
-categories: []
+categories:
+  - devtools
 stack:
   - svelte
   - react

@@ -1,0 +1,82 @@
+id: langchain-ai__langchain
+name: langchain
+owner: langchain-ai
+repo: langchain-ai/langchain
+url: https://github.com/langchain-ai/langchain
+homepage: https://docs.langchain.com/langchain/
+description: The agent engineering platform.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 150997
+  forks: 25347
+  openIssues: 707
+  pushedAt: 2026-12-20T23:43:48Z
+  createdAt: 2022-10-17T02:58:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Shell
+    - XSLT
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: langchain-core==1.9.5
+    publishedAt: 2026-12-14T21:09:50Z
+  defaultBranch: master
+  headSha: bb9a49069fb65ec02701e3b1daae607ffea67172
+  isTemplate: false
+  topics:
+    - ai
+    - anthropic
+    - gemini
+    - langchain
+    - llm
+    - openai
+    - python
+    - agents
+    - ai-agents
+    - chatgpt
+    - enterprise
+    - framework
+    - generative-ai
+    - multiagent
+    - open-source
+    - pydantic
+    - rag
+    - deepagents
+    - langgraph
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.9
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

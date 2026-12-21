@@ -9,11 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - saas
   - dashboard
-  - ai
-  - auth
-  - forms
 stack:
   - nextjs
   - react

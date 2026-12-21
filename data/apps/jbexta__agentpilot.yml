@@ -1,0 +1,76 @@
+id: jbexta__agentpilot
+name: AgentPilot
+owner: jbexta
+repo: jbexta/AgentPilot
+url: https://github.com/jbexta/AgentPilot
+homepage: https://agentpilot.ai
+description: A versatile workflow automation platform to create, organize, and execute AI workflows, from a single LLM to complex AI-driven workflows.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 575
+  forks: 80
+  openIssues: 3
+  pushedAt: 2026-12-16T20:00:40Z
+  createdAt: 2023-09-11T10:57:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v0.5.1
+    publishedAt: 2025-05-15T19:27:31Z
+  defaultBranch: master
+  headSha: 333eb6ce4f193852f4d9fe5412e8636929b6bb4e
+  isTemplate: false
+  topics:
+    - agent
+    - agi
+    - ai
+    - artificial-intelligence
+    - copilot
+    - copilot-chat
+    - desktop-assistant
+    - gui
+    - python
+    - windows-copilot
+    - claude
+    - gemini
+    - openai
+    - realtime-api
+    - structured-output
+    - tool-calling
+    - workflow-automation
+    - workflow-engine
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 8.8
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:04.390Z

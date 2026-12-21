@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - ai
+  - por-revisar
 stack:
   - docker
 license: MIT

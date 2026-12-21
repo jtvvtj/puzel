@@ -1,0 +1,65 @@
+id: microsoft__playwright-mcp
+name: playwright-mcp
+owner: microsoft
+repo: microsoft/playwright-mcp
+url: https://github.com/microsoft/playwright-mcp
+homepage: https://www.npmjs.com/package/@playwright/mcp
+description: Playwright MCP server
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 41278
+  forks: 3649
+  openIssues: 2
+  pushedAt: 2026-12-17T23:28:40Z
+  createdAt: 2025-03-21T17:48:36Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v0.0.88
+    publishedAt: 2026-12-17T23:28:40Z
+  defaultBranch: main
+  headSha: 8725bb0ab6791d126c60561ba9c78b2782fe7779
+  isTemplate: false
+  topics:
+    - mcp
+    - playwright
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 24.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

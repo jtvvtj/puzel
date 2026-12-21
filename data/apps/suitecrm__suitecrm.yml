@@ -10,11 +10,13 @@ platforms:
   - web
   - server
 categories:
+  - crm
   - crm-erp
 stack: []
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 5864
   forks: 2444

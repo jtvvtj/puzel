@@ -1,0 +1,66 @@
+id: humblepenguinn__envio
+name: envio
+owner: humblepenguinn
+repo: humblepenguinn/envio
+url: https://github.com/humblepenguinn/envio
+homepage: null
+description: A secure command-line tool for managing environment variables
+kind: app
+platforms:
+  - cli
+categories:
+  - por-revisar
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 990
+  forks: 22
+  openIssues: 8
+  pushedAt: 2026-06-23T11:22:07Z
+  createdAt: 2023-03-20T13:32:54Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - PowerShell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-06-23T11:25:45Z
+  defaultBranch: main
+  headSha: c5e3463644cb1b5020b106cb91a2890e23aeeb6d
+  isTemplate: false
+  topics:
+    - cli
+    - rust
+    - enviorment-variables
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 10.8
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

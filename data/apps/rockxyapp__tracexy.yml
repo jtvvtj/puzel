@@ -9,7 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - analytics
+  - por-revisar
 stack:
   - swiftui
 license: AGPL-3.0

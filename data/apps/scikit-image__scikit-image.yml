@@ -1,0 +1,65 @@
+id: scikit-image__scikit-image
+name: scikit-image
+owner: scikit-image
+repo: scikit-image/scikit-image
+url: https://github.com/scikit-image/scikit-image
+homepage: https://scikit-image.org
+description: Image processing in Python
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6661
+  forks: 2485
+  openIssues: 654
+  pushedAt: 2026-12-20T23:24:39Z
+  createdAt: 2011-07-07T22:07:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cython
+    - C
+    - C++
+    - Meson
+    - Shell
+  latestRelease:
+    tag: v0.26.0
+    publishedAt: 2025-12-20T17:13:44Z
+  defaultBranch: main
+  headSha: 3a08aa0567aa5a67e661886d110d2909058500c1
+  isTemplate: false
+  topics:
+    - image-processing
+    - python
+    - computer-vision
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 17.7
+  recency: 20
+  scorecard: 9.3
+  ci: 2
+  license: 3
+  forks: 4.5
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

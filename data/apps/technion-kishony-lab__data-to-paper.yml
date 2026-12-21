@@ -1,0 +1,65 @@
+id: technion-kishony-lab__data-to-paper
+name: data-to-paper
+owner: Technion-Kishony-lab
+repo: Technion-Kishony-lab/data-to-paper
+url: https://github.com/Technion-Kishony-lab/data-to-paper
+homepage: null
+description: "data-to-paper: Backward-traceable AI-driven scientific research"
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 836
+  forks: 95
+  openIssues: 9
+  pushedAt: 2025-07-19T15:01:19Z
+  createdAt: 2023-06-17T09:31:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TeX
+    - HTML
+    - Lua
+  latestRelease: null
+  defaultBranch: main
+  headSha: 81df14c4b9600466e645c3b2b336cc54daa3df3a
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - autonomous-agents
+    - interactive-machine-learning
+    - llm
+    - scientific-research
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 30
+scoreBreakdown:
+  stars: 10.2
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:05.371Z

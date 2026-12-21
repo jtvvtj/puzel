@@ -1,0 +1,66 @@
+id: pytorch-tabular__pytorch_tabular
+name: pytorch_tabular
+owner: pytorch-tabular
+repo: pytorch-tabular/pytorch_tabular
+url: https://github.com/pytorch-tabular/pytorch_tabular
+homepage: https://pytorch-tabular.readthedocs.io/
+description: A unified framework for Deep Learning Models on tabular data
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1699
+  forks: 183
+  openIssues: 19
+  pushedAt: 2026-10-20T11:32:40Z
+  createdAt: 2020-12-15T07:17:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v1.2.0
+    publishedAt: 2026-01-26T21:47:34Z
+  defaultBranch: main
+  headSha: 826a4c002b43a34a295a6ac58a170e96f396dcbe
+  isTemplate: false
+  topics:
+    - tabular-data
+    - deep-learning
+    - pytorch
+    - pytorch-lightning
+    - hacktoberfest
+    - machine-learning
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 12.8
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

@@ -1,0 +1,60 @@
+id: hedgewars__hw
+name: hw
+owner: hedgewars
+repo: hedgewars/hw
+url: https://github.com/hedgewars/hw
+homepage: https://hedgewars.org
+description: Official Hedgewars mirror for GitHub!
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 580
+  forks: 140
+  openIssues: 6
+  pushedAt: 2026-12-04T06:25:16Z
+  createdAt: 2013-07-22T20:08:26Z
+  primaryLanguage: Lua
+  languages:
+    - Lua
+    - Pascal
+    - C++
+    - C
+    - Rust
+    - Java
+  latestRelease: null
+  defaultBranch: master
+  headSha: 078e15ae38d3c05438205c19cd56102ede5a0856
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 8.9
+  recency: 20
+  scorecard: 5.3
+  ci: 2
+  license: 8
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

@@ -1,0 +1,71 @@
+id: derailed__k9s
+name: k9s
+owner: derailed
+repo: derailed/k9s
+url: https://github.com/derailed/k9s
+homepage: https://k9scli.io
+description: 🐶 Kubernetes CLI To Manage Your Clusters In Style!
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 35296
+  forks: 2427
+  openIssues: 55
+  pushedAt: 2026-12-20T09:08:42Z
+  createdAt: 2019-01-25T18:46:02Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v0.60.0
+    publishedAt: 2026-12-06T17:24:13Z
+  defaultBranch: master
+  headSha: 8aff312aefd5a75011fb6c0f08af6cf01bc42953
+  isTemplate: false
+  topics:
+    - k9s
+    - kubernetes
+    - kubernetes-cli
+    - kubernetes-clusters
+    - k8s
+    - k8s-cluster
+    - go
+    - golang
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 85
+scoreBreakdown:
+  stars: 23.7
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:35.020Z

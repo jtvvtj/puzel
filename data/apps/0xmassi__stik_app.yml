@@ -10,9 +10,8 @@ platforms:
   - web
   - desktop
 categories:
+  - por-revisar
   - docs
-  - productivity
-  - ai
 stack:
   - react
   - tauri

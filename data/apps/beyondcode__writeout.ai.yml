@@ -1,0 +1,62 @@
+id: beyondcode__writeout.ai
+name: writeout.ai
+owner: beyondcode
+repo: beyondcode/writeout.ai
+url: https://github.com/beyondcode/writeout.ai
+homepage: https://writeout.ai
+description: Transcribe and translate your audio files - for free
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - laravel
+  - tailwind
+  - vite
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1527
+  forks: 158
+  openIssues: 7
+  pushedAt: 2026-06-30T13:36:08Z
+  createdAt: 2023-03-07T12:44:26Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - JavaScript
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: 97d5f0ec9c87dde64c929717749b4ad4633ebc55
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 12.4
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:26.235Z

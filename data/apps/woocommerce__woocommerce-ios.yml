@@ -8,7 +8,8 @@ description: WooCommerce iOS app
 kind: app
 platforms:
   - ios
-categories: []
+categories:
+  - ecommerce
 stack:
   - swiftui
 license: GPL-2.0

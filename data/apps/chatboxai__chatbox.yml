@@ -1,0 +1,80 @@
+id: chatboxai__chatbox
+name: chatbox
+owner: chatboxai
+repo: chatboxai/chatbox
+url: https://github.com/chatboxai/chatbox
+homepage: https://chatboxai.app?utm_medium=github
+description: Powerful AI Client
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - por-revisar
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 42829
+  forks: 4436
+  openIssues: 1274
+  pushedAt: 2026-12-18T04:02:47Z
+  createdAt: 2023-03-06T12:22:15Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - EJS
+    - HTML
+    - Gherkin
+  latestRelease:
+    tag: v1.25.1
+    publishedAt: 2026-12-18T04:02:53Z
+  defaultBranch: main
+  headSha: 4d524f2636a9ee6698013b4c821d9e6a23aa9b6e
+  isTemplate: false
+  topics:
+    - chatgpt
+    - openai
+    - copilot
+    - gpt
+    - chatbot
+    - ollama
+    - assistant
+    - claude
+    - deepseek
+    - gemini
+    - gpt-5
+    - claude-code
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 24.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:10.000Z

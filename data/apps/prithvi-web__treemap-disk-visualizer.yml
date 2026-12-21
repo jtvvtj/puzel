@@ -9,7 +9,9 @@ kind: app
 platforms:
   - desktop
 categories:
+  - ciencia
   - dashboard
+  - files
 stack:
   - electron
   - express

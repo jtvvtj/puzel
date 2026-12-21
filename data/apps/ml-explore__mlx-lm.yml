@@ -1,0 +1,60 @@
+id: ml-explore__mlx-lm
+name: mlx-lm
+owner: ml-explore
+repo: ml-explore/mlx-lm
+url: https://github.com/ml-explore/mlx-lm
+homepage: null
+description: Run LLMs with MLX
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 8032
+  forks: 1320
+  openIssues: 201
+  pushedAt: 2026-12-17T04:38:29Z
+  createdAt: 2025-03-11T16:38:30Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v0.32.2
+    publishedAt: 2026-10-16T02:49:02Z
+  defaultBranch: main
+  headSha: bd0c171d51c5791b9640688ae23b915cf3fdf4b5
+  isTemplate: false
+  topics:
+    - llms
+    - mlx
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

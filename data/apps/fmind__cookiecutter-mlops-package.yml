@@ -9,10 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - productivity
-  - ai
-  - media
-  - education
+  - por-revisar
 stack: []
 license: MIT
 sources:

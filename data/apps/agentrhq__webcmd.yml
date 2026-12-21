@@ -1,0 +1,70 @@
+id: agentrhq__webcmd
+name: webcmd
+owner: agentrhq
+repo: agentrhq/webcmd
+url: https://github.com/agentrhq/webcmd
+homepage: https://webcmd.dev
+description: Self-learning agent browser
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2815
+  forks: 1531
+  openIssues: 20
+  pushedAt: 2026-10-20T14:17:58Z
+  createdAt: 2026-07-02T11:49:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - HTML
+    - PowerShell
+    - Makefile
+  latestRelease:
+    tag: webcmd-v0.8.4
+    publishedAt: 2026-09-09T04:36:29Z
+  defaultBranch: main
+  headSha: 0493346cf3ca98d850479de92de0a90d6dc9bb25
+  isTemplate: false
+  topics:
+    - browser-automation
+    - cli
+    - ai-agents
+    - browser-use
+    - playwright
+    - self-learning-ai
+    - developer-tools
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 14.6
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

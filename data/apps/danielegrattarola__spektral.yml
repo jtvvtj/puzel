@@ -1,0 +1,66 @@
+id: danielegrattarola__spektral
+name: spektral
+owner: danielegrattarola
+repo: danielegrattarola/spektral
+url: https://github.com/danielegrattarola/spektral
+homepage: https://graphneural.network
+description: Graph Neural Networks with Keras and Tensorflow 2.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2402
+  forks: 350
+  openIssues: 73
+  pushedAt: 2026-11-28T08:25:20Z
+  createdAt: 2019-01-17T11:19:10Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v1.3
+    publishedAt: 2023-06-01T22:20:25Z
+  defaultBranch: master
+  headSha: 81d6cfa685c10b4401ddde5bf8551c8289944503
+  isTemplate: false
+  topics:
+    - graph-neural-networks
+    - keras
+    - python
+    - tensorflow
+    - tensorflow2
+    - graph-deep-learning
+    - deep-learning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:04.784Z

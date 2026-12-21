@@ -138,9 +138,37 @@ function Una({ id }: { id: string }) {
             <Foto ruta={a.versiones[0]?.foto ? `/apps/${a.id}/foto/${a.versiones[0].id}/computador` : null} alt="Así quedó la copia" sin="La copia todavía no se puede mostrar" className="aspect-[16/10] max-w-[560px] flex-[3_1_320px] rounded-lg border border-input" />
             <div className="min-w-0 flex-[2_1_260px] space-y-3">
               <h2 className="text-xl font-semibold">¿Es esta la que querías?</h2>
-              <p className="text-muted-foreground">Así quedó la copia de {a.origen?.repo ?? 'la original'}, sin gastar en IA. {a.error || 'Las partes que usan datos todavía no funcionan: eso es lo que conecta la IA.'}</p>
+              <p className="text-muted-foreground">Así quedó la copia de {a.origen?.repo ?? 'la original'}, sin gastar en IA. {a.enSimple ? '' : a.error || 'Las partes que usan datos todavía no funcionan: eso es lo que conecta la IA.'}</p>
+              {a.enSimple && (
+                <div className="space-y-1">
+                  <h3 className="font-medium">Cómo quedó</h3>
+                  <ul className="list-disc space-y-0.5 pl-5 text-sm">
+                    {a.enSimple.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {a.presupuestos && (
+                <div className="space-y-1.5 rounded-lg border border-input p-3 text-sm">
+                  <h3 className="font-medium">Cuánto costaría arreglarla</h3>
+                  {(op?.constructores.length ?? 0) > 1 && (
+                    <label className="flex flex-wrap items-center gap-2">
+                      <span className="text-muted-foreground">Con</span>
+                      <select value={elegido?.modelo ?? a.modelo} onChange={(e) => setQuien(e.target.value)} className="tgh-select h-9 min-w-0 rounded-lg border border-input bg-background pr-8 pl-2.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        {op!.constructores.map((q) => (
+                          <option key={q.modelo} value={q.modelo}>
+                            {q.titulo}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <p>{a.presupuestos[elegido?.modelo ?? a.modelo]?.dice ?? 'No tengo con qué calcularlo para esta IA.'}</p>
+                </div>
+              )}
               <div className="flex flex-wrap gap-2">
-                <Button variant="primary" size="md" disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>Sí, conéctala</Button>
+                <Button variant="primary" size="md" disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>{a.presupuestos ? 'Arreglarla' : 'Sí, conéctala'}</Button>
                 <Link to="/hechas" search={{}} className={btn({ size: 'md' })}>Elegir otra</Link>
                 <BorrarApp a={a} />
               </div>

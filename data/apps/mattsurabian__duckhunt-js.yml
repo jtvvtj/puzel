@@ -1,0 +1,68 @@
+id: mattsurabian__duckhunt-js
+name: DuckHunt-JS
+owner: MattSurabian
+repo: MattSurabian/DuckHunt-JS
+url: https://github.com/MattSurabian/DuckHunt-JS
+homepage: https://duckhuntjs.com
+description: DuckHunt ported to JS and HTML5
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 642
+  forks: 292
+  openIssues: 0
+  pushedAt: 2026-06-30T01:31:15Z
+  createdAt: 2011-10-17T20:56:04Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HCL
+  latestRelease:
+    tag: 4.0.0
+    publishedAt: 2026-03-22T00:56:54Z
+  defaultBranch: master
+  headSha: 5a28db7442ebc7dc8060342413df24c0319f4190
+  isTemplate: false
+  topics:
+    - pixijs
+    - game
+    - audio
+    - tweening
+    - gsap
+    - javascript
+    - duck-hunt
+    - canvas
+    - webgl
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 9.2
+  recency: 12
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:43.271Z

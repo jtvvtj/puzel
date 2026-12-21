@@ -9,13 +9,15 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - crm-erp
 stack:
   - django
   - typescript
 license: MIT
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 7854
   forks: 1618

@@ -11,7 +11,7 @@ platforms:
   - desktop
   - server
 categories:
-  - dashboard
+  - herramientas-ia
   - ai
 stack:
   - electron

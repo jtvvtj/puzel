@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - finance
+  - por-revisar
 stack:
   - electron
   - typescript

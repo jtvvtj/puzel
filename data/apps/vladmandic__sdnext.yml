@@ -1,0 +1,76 @@
+id: vladmandic__sdnext
+name: sdnext
+owner: vladmandic
+repo: vladmandic/sdnext
+url: https://github.com/vladmandic/sdnext
+homepage: https://vladmandic.github.io/sdnext/
+description: "SD.Next: All-in-one WebUI for AI generative image and video creation, captioning and processing"
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 7404
+  forks: 589
+  openIssues: 50
+  pushedAt: 2026-12-20T15:36:04Z
+  createdAt: 2022-12-24T20:59:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - TypeScript
+    - JavaScript
+    - Shell
+    - PowerShell
+  latestRelease: null
+  defaultBranch: master
+  headSha: f376a05d50f62552855787a6bbc398641a8ecd0d
+  isTemplate: false
+  topics:
+    - sdnext
+    - ai-art
+    - caption
+    - diffusers
+    - generative-art
+    - python
+    - pytorch
+    - stable-diffusion
+    - transformers
+    - webui
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.5
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:32.442Z

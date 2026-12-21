@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - productivity
+  - agentes
   - ai
-  - media
 stack:
   - react
   - typescript

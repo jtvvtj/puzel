@@ -1,0 +1,59 @@
+id: huggingface__sentence-transformers
+name: sentence-transformers
+owner: huggingface
+repo: huggingface/sentence-transformers
+url: https://github.com/huggingface/sentence-transformers
+homepage: https://www.sbert.net
+description: State-of-the-Art Embeddings, Retrieval, and Reranking
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 19413
+  forks: 3137
+  openIssues: 1274
+  pushedAt: 2026-12-18T17:00:07Z
+  createdAt: 2019-07-24T10:53:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+  latestRelease:
+    tag: v6.3.0
+    publishedAt: 2026-11-11T14:45:45Z
+  defaultBranch: main
+  headSha: 4144e499e9225d5b81a8c9033ce7301bba554f95
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 21.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

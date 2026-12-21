@@ -1,0 +1,84 @@
+id: iwe-org__iwe
+name: iwe
+owner: iwe-org
+repo: iwe-org/iwe
+url: https://github.com/iwe-org/iwe
+homepage: https://iwe.md
+description: Markdown knowledge graph — persistent memory for you and your AI agents
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - herramientas-ia
+  - docs
+  - devtools
+  - ai
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1900
+  forks: 99
+  openIssues: 0
+  pushedAt: 2026-12-20T19:20:59Z
+  createdAt: 2024-09-20T01:38:23Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Jinja
+    - JavaScript
+    - Shell
+  latestRelease:
+    tag: iwe-v0.40.0
+    publishedAt: 2026-12-20T19:20:07Z
+  defaultBranch: master
+  headSha: 27c01570bef6b13c1d15b830c73166cbc502cdcb
+  isTemplate: false
+  topics:
+    - lsp
+    - markdown
+    - notes
+    - neovim
+    - zed
+    - cli
+    - knowledge-management
+    - productivity
+    - rust
+    - ai-agents
+    - mcp
+    - knowledge-graph
+    - language-server
+    - note-taking
+    - okf
+    - ai-memory
+    - webmcp
+    - antygravity
+    - codex
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 13.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

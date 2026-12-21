@@ -1,0 +1,64 @@
+id: xproger__openlara
+name: OpenLara
+owner: XProger
+repo: XProger/OpenLara
+url: https://github.com/XProger/OpenLara
+homepage: http://xproger.info/projects/OpenLara/
+description: Classic Tomb Raider open-source engine
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5182
+  forks: 448
+  openIssues: 162
+  pushedAt: 2026-07-26T16:56:52Z
+  createdAt: 2016-08-13T22:06:58Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Assembly
+    - HLSL
+    - Makefile
+    - GLSL
+  latestRelease:
+    tag: latest
+    publishedAt: 2019-01-11T07:42:30Z
+  defaultBranch: master
+  headSha: 3b268ca4bf986c380f44a26ffd9218bf6d376249
+  isTemplate: false
+  topics:
+    - tombraider
+    - openlara
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 1.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 16.8
+  recency: 12
+  scorecard: 2.6
+  ci: 0
+  license: 10
+  forks: 3.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:07.144Z

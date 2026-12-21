@@ -1,0 +1,85 @@
+id: modelscope__ms-swift
+name: ms-swift
+owner: modelscope
+repo: modelscope/ms-swift
+url: https://github.com/modelscope/ms-swift
+homepage: https://swift.readthedocs.io/zh-cn/latest/
+description: Use PEFT or Full-parameter to CPT/SFT/DPO/GRPO 600+ LLMs (Qwen3.8, DeepSeek-V4, GLM-5.1, InternLM3, Llama4, ...) and 300+ MLLMs (Qwen3-VL, Qwen3-Omni, InternVL3.5, Ovis2.5, GLM5.3, Gemma4, Llava, Phi4, ...) (AAAI 2025).
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-entrenar
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 16344
+  forks: 1893
+  openIssues: 436
+  pushedAt: 2026-12-20T14:46:21Z
+  createdAt: 2023-08-01T15:06:39Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - Shell
+    - Makefile
+    - HTML
+  latestRelease:
+    tag: v4.6.2
+    publishedAt: 2026-12-07T06:15:24Z
+  defaultBranch: main
+  headSha: d45d9253d03ee60e61de5ecaf7a2b330999d9dda
+  isTemplate: false
+  topics:
+    - llm
+    - lora
+    - sft
+    - multimodal
+    - peft
+    - liger
+    - embedding
+    - grpo
+    - megatron
+    - qwen3
+    - reranker
+    - moe
+    - qwen3-vl
+    - qwen3-omni
+    - deepseek
+    - glm
+    - kimi
+    - qwen
+    - jev
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:38.819Z

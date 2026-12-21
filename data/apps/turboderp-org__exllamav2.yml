@@ -1,0 +1,61 @@
+id: turboderp-org__exllamav2
+name: exllamav2
+owner: turboderp-org
+repo: turboderp-org/exllamav2
+url: https://github.com/turboderp-org/exllamav2
+homepage: null
+description: A fast inference library for running LLMs locally on modern consumer-class GPUs
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4665
+  forks: 354
+  openIssues: 141
+  pushedAt: 2026-03-04T13:12:20Z
+  createdAt: 2023-08-30T08:54:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cuda
+    - C++
+    - C
+  latestRelease:
+    tag: v0.3.2
+    publishedAt: 2025-07-13T22:14:34Z
+  defaultBranch: master
+  headSha: 7dc12af3a81f34ac3f27cd7602ed539b638933ca
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 16.4
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.1
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

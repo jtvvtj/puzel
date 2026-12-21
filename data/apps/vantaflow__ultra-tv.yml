@@ -10,7 +10,8 @@ platforms:
   - web
   - android
   - desktop
-categories: []
+categories:
+  - media
 stack:
   - react
   - electron

@@ -11,7 +11,6 @@ platforms:
   - android
   - desktop
 categories:
-  - productivity
   - files
 stack:
   - electron

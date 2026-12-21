@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - mobile-ui
+  - por-revisar
 stack:
   - nextjs
   - react

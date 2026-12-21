@@ -1,0 +1,90 @@
+id: earayu__mingle
+name: Mingle
+owner: earayu
+repo: earayu/Mingle
+url: https://github.com/earayu/Mingle
+homepage: https://mingle.build/
+description: Bring your agent companion into the chat apps you already use. Runs on your machine, no server.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - agentes
+  - ai
+stack:
+  - react
+  - hono
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 234
+  forks: 22
+  openIssues: 4
+  pushedAt: 2026-12-20T08:55:24Z
+  createdAt: 2026-11-11T07:47:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Go
+    - CSS
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v0.4.24
+    publishedAt: 2026-12-18T22:29:48Z
+  defaultBranch: main
+  headSha: 2257ae1dd21f75815346493329a21b04ed30f01d
+  isTemplate: false
+  topics:
+    - agent
+    - ai-agent
+    - chatbot
+    - claude-code
+    - codex
+    - dingtalk
+    - discord
+    - feishu
+    - imessage
+    - lark
+    - local-first
+    - slack
+    - telegram
+    - typescript
+    - wechat
+    - wecom
+    - coding-agent
+    - open-source
+    - opencode
+    - self-hosted
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 57
+scoreBreakdown:
+  stars: 5.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

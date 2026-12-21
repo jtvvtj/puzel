@@ -1,0 +1,74 @@
+id: pytorch__pytorch
+name: pytorch
+owner: pytorch
+repo: pytorch/pytorch
+url: https://github.com/pytorch/pytorch
+homepage: https://pytorch.org
+description: Tensors and Dynamic neural networks in Python with strong GPU acceleration
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 106205
+  forks: 30329
+  openIssues: 15132
+  pushedAt: 2026-12-21T00:24:08Z
+  createdAt: 2016-08-13T05:26:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Cuda
+    - C
+    - Objective-C++
+    - Metal
+  latestRelease:
+    tag: v2.16.0
+    publishedAt: 2026-12-17T17:10:21Z
+  defaultBranch: main
+  headSha: 2a659a6cec501cdbac221e14a8d551f2cd7b31b3
+  isTemplate: false
+  topics:
+    - neural-network
+    - autograd
+    - gpu
+    - numpy
+    - deep-learning
+    - tensor
+    - python
+    - machine-learning
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.4
+  scorecardDate: 2022-10-26
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.6
+  ci: 2
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

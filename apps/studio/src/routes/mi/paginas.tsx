@@ -10,6 +10,7 @@ import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
+import { Perfil } from '@/escritorio/Perfil'
 
 type Pagina = { titulo: (a: Resumen) => ReactNode; bajada: ReactNode; ancho?: string; acciones?: (a: Resumen) => ReactNode; sinHacer?: boolean }
 /** Lo que se repite: cuál app, si ya está hecha, y la carga de sus datos. */
@@ -294,7 +295,7 @@ function Mapa({ a }: { a: Resumen }) {
 interface Prueba { n: number; regla: string; estado: string; detalle: string; ejemplo?: { repo: string; url: string } }
 const GRUPO: Record<string, string> = { api: 'Datos que entran y salen', aprendizaje: 'Cursos', archivos: 'Archivos', ataques: 'Ataques', celular: 'Celular', chat: 'Conversaciones', contabilidad: 'Cuentas y plata', contenido: 'Publicaciones', cuentas: 'Cuentas', datos: 'Datos', delivery: 'Repartos', experiencia: 'Fácil de usar', externos: 'Otros servicios', ia: 'Inteligencia artificial', juego: 'Juego', operacion: 'Que siga andando', pagos: 'Pagos', permisos: 'Permisos', privacidad: 'Privacidad', reservas: 'Reservas', salud: 'Salud', secretos: 'Claves secretas', suscripciones: 'Cobros cada mes', tareas: 'Tareas que corren solas', tienda: 'Tienda', velocidad: 'Velocidad', video: 'Video' }
 type Cual = 'todas' | 'mal' | 'aparte'
-export const PruebasPage = () => <Marco p={{ titulo: () => 'Las pruebas de tu app', bajada: 'La uso como mucha gente a la vez, para encontrar lo que falla antes que tu gente.', acciones: (a) => a.hecha && a.tipo !== 'pagina' && <Repetir a={a} /> }} ver={(a) => <Pruebas key={`${a.id}${a.fase}`} a={a} />} />
+export const PruebasPage = () => <Marco p={{ titulo: () => 'Las pruebas de tu app', bajada: 'La uso como mucha gente a la vez, para encontrar lo que falla antes que tu gente. Y reviso las reglas que sirven para cualquier programa.', acciones: (a) => a.hecha && !a.abierta && a.tipo !== 'pagina' && <Repetir a={a} /> }} ver={(a) => (a.abierta ? <Perfil key={a.id} a={a} /> : <><Pruebas key={`${a.id}${a.fase}`} a={a} /><Perfil key={a.id} a={a} /></>)} />
 function Repetir({ a }: { a: Resumen }) {
   const ir = useNavigate()
   const [error, setError] = useState('')

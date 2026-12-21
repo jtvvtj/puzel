@@ -1,0 +1,65 @@
+id: humansignal__adala
+name: Adala
+owner: HumanSignal
+repo: HumanSignal/Adala
+url: https://github.com/HumanSignal/Adala
+homepage: https://humansignal.github.io/Adala/
+description: "Adala: Autonomous DAta (Labeling) Agent framework"
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1652
+  forks: 159
+  openIssues: 11
+  pushedAt: 2026-12-07T10:02:32Z
+  createdAt: 2023-08-30T12:06:57Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 0.0.4
+    publishedAt: 2023-11-30T17:41:21Z
+  defaultBranch: master
+  headSha: f11b69dab236210cfb556029383e6e54b071a65d
+  isTemplate: false
+  topics:
+    - agent
+    - agent-based-framework
+    - agent-oriented-programming
+    - autonomous-agents
+    - gpt-4
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:04.390Z

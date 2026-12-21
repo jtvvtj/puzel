@@ -10,7 +10,6 @@ platforms:
   - web
   - desktop
 categories:
-  - saas
   - media
 stack:
   - react

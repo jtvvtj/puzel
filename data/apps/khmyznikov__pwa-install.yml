@@ -10,7 +10,7 @@ platforms:
   - web
   - ios
 categories:
-  - analytics
+  - por-revisar
 stack:
   - react
   - express

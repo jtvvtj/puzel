@@ -10,10 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - saas
-  - analytics
+  - programacion
   - devtools
-  - ai
 stack:
   - sveltekit
   - svelte

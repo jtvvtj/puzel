@@ -11,8 +11,7 @@ platforms:
   - desktop
   - cli
 categories:
-  - dashboard
-  - ai
+  - por-revisar
 stack:
   - react
   - electron

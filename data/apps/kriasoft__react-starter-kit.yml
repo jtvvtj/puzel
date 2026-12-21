@@ -9,8 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - saas
-  - auth
+  - por-revisar
 stack:
   - astro
   - react

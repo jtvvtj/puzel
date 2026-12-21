@@ -9,9 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - ecommerce
   - media
-  - finance
 stack:
   - electron
 license: GPL-2.0

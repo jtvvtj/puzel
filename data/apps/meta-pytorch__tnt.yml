@@ -1,0 +1,63 @@
+id: meta-pytorch__tnt
+name: tnt
+owner: meta-pytorch
+repo: meta-pytorch/tnt
+url: https://github.com/meta-pytorch/tnt
+homepage: https://pytorch.org/tnt/
+description: A lightweight library for PyTorch training tools and utilities
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1724
+  forks: 313
+  openIssues: 7
+  pushedAt: 2026-12-15T07:36:36Z
+  createdAt: 2016-12-10T11:49:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: d3d81f2a5da9ac39d3bb207c2adf279479ae507a
+  isTemplate: false
+  topics:
+    - pytorch
+    - neural-network
+    - python
+    - machine-learning
+    - deep-learning
+    - reinforcement-learning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 12.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

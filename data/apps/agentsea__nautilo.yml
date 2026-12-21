@@ -12,7 +12,7 @@ platforms:
   - desktop
   - server
 categories:
-  - ai
+  - por-revisar
 stack:
   - react-native
   - electron

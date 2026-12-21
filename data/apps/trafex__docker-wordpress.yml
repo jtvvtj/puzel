@@ -8,7 +8,8 @@ description: WordPress container with Nginx 1.30 & PHP-FPM 8.5 based on Alpine L
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - docker
 license: MIT

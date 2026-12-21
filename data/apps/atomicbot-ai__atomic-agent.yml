@@ -1,0 +1,90 @@
+id: atomicbot-ai__atomic-agent
+name: atomic-agent
+owner: AtomicBot-ai
+repo: AtomicBot-ai/atomic-agent
+url: https://github.com/AtomicBot-ai/atomic-agent
+homepage: https://atomicagent.io
+description: Atomic Agent is a local-first AI agent. Runs open-weight models on your own machine via llama.cpp.
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack:
+  - react
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3652
+  forks: 314
+  openIssues: 15
+  pushedAt: 2026-12-18T12:29:16Z
+  createdAt: 2026-04-21T21:34:51Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - Python
+    - PowerShell
+    - HTML
+  latestRelease:
+    tag: v0.12.0
+    publishedAt: 2026-12-08T21:13:56Z
+  defaultBranch: main
+  headSha: 50b410e4e654cb86ba0a5973cd259f63fc7dd4db
+  isTemplate: false
+  topics:
+    - agents
+    - ai-agent
+    - browser-automation
+    - cli
+    - gguf
+    - llama-cpp
+    - llm
+    - local-first
+    - nodejs
+    - playwright
+    - tui
+    - typescript
+    - hermes-agent
+    - local-llm
+    - openai
+    - openclaw
+    - gbnf
+    - local-ai-agent
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T00:39:35.477Z

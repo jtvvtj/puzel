@@ -1,0 +1,71 @@
+id: microsoft__semantic-kernel
+name: semantic-kernel
+owner: microsoft
+repo: microsoft/semantic-kernel
+url: https://github.com/microsoft/semantic-kernel
+homepage: https://aka.ms/semantic-kernel
+description: Integrate cutting-edge LLM technology quickly and easily into your apps
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - dotnet
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 28897
+  forks: 4932
+  openIssues: 130
+  pushedAt: 2026-12-18T19:39:13Z
+  createdAt: 2023-02-27T17:39:42Z
+  primaryLanguage: C#
+  languages:
+    - C#
+    - Python
+    - Jupyter Notebook
+    - TypeScript
+    - Bicep
+    - CSS
+  latestRelease:
+    tag: python-1.48.0
+    publishedAt: 2026-12-08T15:20:01Z
+  defaultBranch: main
+  headSha: f63e0ed87184485933684c2178660f161731f73e
+  isTemplate: false
+  topics:
+    - ai
+    - artificial-intelligence
+    - llm
+    - openai
+    - sdk
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

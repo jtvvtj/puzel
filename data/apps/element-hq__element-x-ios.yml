@@ -8,7 +8,8 @@ description: Next generation Matrix client for iOS built with SwiftUI on top of 
 kind: app
 platforms:
   - ios
-categories: []
+categories:
+  - chat
 stack:
   - swiftui
 license: AGPL-3.0

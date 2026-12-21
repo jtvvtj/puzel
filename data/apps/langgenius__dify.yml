@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - agentes
+  - devtools
   - ai
 stack:
   - nextjs

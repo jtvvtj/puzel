@@ -1,0 +1,92 @@
+id: frontman-ai__frontman
+name: frontman
+owner: frontman-ai
+repo: frontman-ai/frontman
+url: https://github.com/frontman-ai/frontman
+homepage: https://frontman.sh
+description: The AI agent that lives in your framework/browser
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - nextjs
+  - astro
+  - svelte
+  - react
+  - vue
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 749
+  forks: 52
+  openIssues: 200
+  pushedAt: 2026-12-20T12:08:18Z
+  createdAt: 2025-09-29T08:38:03Z
+  primaryLanguage: ReScript
+  languages:
+    - ReScript
+    - Elixir
+    - PHP
+    - Astro
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v6.0.0
+    publishedAt: 2026-12-09T12:30:27Z
+  defaultBranch: main
+  headSha: 3b3d1aeb32eb53d39cb6f2a3743deccad1997999
+  isTemplate: false
+  topics:
+    - agent
+    - llm
+    - ai
+    - ai-agent
+    - ai-coding
+    - artificial-intelligence
+    - astro
+    - browser
+    - copilot
+    - developer-tools
+    - frontend
+    - hot-reload
+    - nextjs
+    - open-source
+    - react
+    - svelte
+    - typescript
+    - visual-editing
+    - vite
+    - vue
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

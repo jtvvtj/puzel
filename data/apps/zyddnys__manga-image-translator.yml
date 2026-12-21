@@ -1,0 +1,79 @@
+id: zyddnys__manga-image-translator
+name: manga-image-translator
+owner: zyddnys
+repo: zyddnys/manga-image-translator
+url: https://github.com/zyddnys/manga-image-translator
+homepage: https://cotrans.touhou.ai/
+description: Translate manga/image 一键翻译各类图片内文字 https://cotrans.touhou.ai/ https://greasyfork.org/en/scripts/437569-cotrans-manga-image-translator-regular-edition
+kind: app
+platforms:
+  - web
+categories:
+  - media
+stack:
+  - typescript
+  - docker
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 10801
+  forks: 1107
+  openIssues: 122
+  pushedAt: 2026-12-14T05:16:39Z
+  createdAt: 2021-02-18T03:03:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Cuda
+    - TypeScript
+    - C++
+    - Jupyter Notebook
+  latestRelease:
+    tag: beta-0.3
+    publishedAt: 2022-04-23T17:55:18Z
+  defaultBranch: main
+  headSha: d7ede06e605a52a8918929c13ae8b24a719ec3ba
+  isTemplate: false
+  topics:
+    - manga
+    - anime
+    - ocr
+    - deep-learning
+    - image-processing
+    - auto-translation
+    - machine-translation
+    - pytorch-implementation
+    - text-detection
+    - text-detection-recognition
+    - chinese-translation
+    - japanese-translations
+    - neural-network
+    - inpainting
+    - transformer
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 19.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 3.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:10.000Z

@@ -1,0 +1,66 @@
+id: sharkdp__cube-composer
+name: cube-composer
+owner: sharkdp
+repo: sharkdp/cube-composer
+url: https://github.com/sharkdp/cube-composer
+homepage: https://david-peter.de/cube-composer
+description: A puzzle game inspired by functional programming
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2060
+  forks: 86
+  openIssues: 8
+  pushedAt: 2026-10-11T20:10:40Z
+  createdAt: 2015-03-09T20:30:17Z
+  primaryLanguage: PureScript
+  languages:
+    - PureScript
+    - JavaScript
+    - Less
+    - HTML
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: 83e5b66b05bd66b6ece56fd1b484f8cc73e136b1
+  isTemplate: false
+  topics:
+    - game
+    - puzzle
+    - purescript
+    - functional-programming
+    - programming-exercise
+    - browser-game
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 13.5
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:55.803Z

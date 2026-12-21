@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - analytics
+  - por-revisar
 stack:
   - docker
 license: MIT

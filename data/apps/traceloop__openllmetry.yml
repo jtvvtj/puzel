@@ -1,0 +1,78 @@
+id: traceloop__openllmetry
+name: openllmetry
+owner: traceloop
+repo: traceloop/openllmetry
+url: https://github.com/traceloop/openllmetry
+homepage: https://www.traceloop.com/openllmetry
+description: Open-source observability for your GenAI or LLM application, based on OpenTelemetry
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - analytics
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 7588
+  forks: 1251
+  openIssues: 168
+  pushedAt: 2026-12-20T15:04:54Z
+  createdAt: 2023-09-02T14:42:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: 0.64.1
+    publishedAt: 2026-12-14T14:29:14Z
+  defaultBranch: main
+  headSha: 522c247b7e2d089ff686c7b52ac303b7f3bdbc02
+  isTemplate: false
+  topics:
+    - llmops
+    - observability
+    - open-telemetry
+    - metrics
+    - monitoring
+    - opentelemetry
+    - datascience
+    - ml
+    - model-monitoring
+    - opentelemetry-python
+    - python
+    - good-first-issue
+    - help-wanted
+    - artifical-intelligence
+    - generative-ai
+    - good-first-issues
+    - llm
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

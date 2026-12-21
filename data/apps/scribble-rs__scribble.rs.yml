@@ -1,0 +1,86 @@
+id: scribble-rs__scribble.rs
+name: scribble.rs
+owner: scribble-rs
+repo: scribble-rs/scribble.rs
+url: https://github.com/scribble-rs/scribble.rs
+homepage: null
+description: The free and privacy respecting pictionary game - Play at https://scribblers.bios-marcel.link
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack:
+  - go
+license: BSD-3-Clause
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 671
+  forks: 220
+  openIssues: 28
+  pushedAt: 2026-09-06T17:34:42Z
+  createdAt: 2019-06-12T13:17:48Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - HTML
+    - CSS
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.9.14
+    publishedAt: 2026-05-31T19:15:02Z
+  defaultBranch: master
+  headSha: 1bda7ed8b880bb598dede5096c0e2f3f58abe0b8
+  isTemplate: false
+  topics:
+    - montagsmaler
+    - drawing
+    - guessing-game
+    - multiplayer
+    - self-hosted
+    - scribble
+    - drawing-game
+    - pictionary
+    - sketchful
+    - skribbl
+    - selfhosted
+    - hacktoberfest-accepted
+    - skribbl-io
+    - browser-game
+    - game
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 1
+    deps: 20
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 9.4
+  recency: 12
+  scorecard: 4.4
+  ci: 10
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:30:18.017Z

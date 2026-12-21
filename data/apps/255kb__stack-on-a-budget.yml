@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - finance
+  - por-revisar
 stack: []
 license: MIT
 sources:

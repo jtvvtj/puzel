@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - agentes
   - ai
 stack:
   - rust

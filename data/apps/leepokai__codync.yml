@@ -12,9 +12,8 @@ platforms:
   - server
   - cli
 categories:
-  - saas
-  - chat
-  - ai
+  - programacion
+  - devtools
 stack:
   - rust
   - typescript

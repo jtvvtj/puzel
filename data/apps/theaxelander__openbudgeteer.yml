@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - finanzas-personales
   - finance
 stack:
   - dotnet
@@ -18,6 +19,7 @@ license: AGPL-3.0
 sources:
   - awesome-selfhosted
   - github-search
+  - curated
 metrics:
   stars: 974
   forks: 64

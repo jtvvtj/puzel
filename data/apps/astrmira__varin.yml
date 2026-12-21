@@ -1,0 +1,86 @@
+id: astrmira__varin
+name: Varin
+owner: Astrmira
+repo: Astrmira/Varin
+url: https://github.com/Astrmira/Varin
+homepage: https://varin.dev
+description: The open-source agent harness, ready out of the box and customizable in depth. Tools, context, durable execution, permissions and recovery for code, research and office work, with a long-running super-agent Bot that leads a team of agents.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - agentes
+  - ai
+stack:
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 245
+  forks: 17
+  openIssues: 1
+  pushedAt: 2026-12-20T00:03:17Z
+  createdAt: 2026-08-01T16:16:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - MDX
+    - CSS
+    - Python
+  latestRelease:
+    tag: v0.9.65
+    publishedAt: 2026-12-11T18:09:22Z
+  defaultBranch: main
+  headSha: d3bfa130da9d5d70d53e1c5291139a1e2defc3b0
+  isTemplate: false
+  topics:
+    - ai4s
+    - agent-skills
+    - ai-agents
+    - coding
+    - multi-agent
+    - research
+    - rust
+    - agent-harness
+    - computer-use
+    - office-automation
+    - super-agent
+    - acp
+    - agent-client-protocol
+    - claude-code
+    - codex
+    - mcp-client
+    - personal-ai
+    - self-hosted-agent
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

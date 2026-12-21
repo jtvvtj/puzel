@@ -1,0 +1,59 @@
+id: sinogate-hq__sinogate-mcp
+name: sinogate-mcp
+owner: sinogate-hq
+repo: sinogate-hq/sinogate-mcp
+url: https://github.com/sinogate-hq/sinogate-mcp
+homepage: null
+description: OpenAI-compatible MCP server for SinoGate Chinese LLM APIs
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 56
+  forks: 2
+  openIssues: 0
+  pushedAt: 2026-12-17T12:45:25Z
+  createdAt: 2026-10-28T03:06:04Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 87ea9674f263b3bd2c371b6487bf2eac5684c8d6
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 35
+scoreBreakdown:
+  stars: 0.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

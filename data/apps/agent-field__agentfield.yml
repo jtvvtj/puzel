@@ -1,0 +1,86 @@
+id: agent-field__agentfield
+name: agentfield
+owner: Agent-Field
+repo: Agent-Field/agentfield
+url: https://github.com/Agent-Field/agentfield
+homepage: http://www.agentfield.ai
+description: Build, run and scale AI agents like API and microservices
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - go
+  - typescript
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2721
+  forks: 462
+  openIssues: 38
+  pushedAt: 2026-12-18T03:12:00Z
+  createdAt: 2025-11-05T02:04:44Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - Shell
+    - CSS
+    - JavaScript
+  latestRelease:
+    tag: v0.1.147
+    publishedAt: 2026-11-27T19:00:52Z
+  defaultBranch: main
+  headSha: b71a1d6ec86abe575253fe66f775ce4e10177181
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-ai
+    - ai
+    - genai
+    - llm
+    - agent-scaling
+    - aiagent
+    - agent-auth
+    - agent-authentication
+    - anthropic
+    - python
+    - rag
+    - go
+    - multiagent
+    - multiagent-systems
+    - typescript
+    - ai-backend
+    - cloud-native
+    - kubernetes
+    - agent-identity
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 14.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.648Z

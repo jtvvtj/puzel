@@ -1,0 +1,67 @@
+id: crewaiinc__crewai
+name: crewAI
+owner: crewAIInc
+repo: crewAIInc/crewAI
+url: https://github.com/crewAIInc/crewAI
+homepage: https://crewai.com
+description: Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 62088
+  forks: 9587
+  openIssues: 519
+  pushedAt: 2026-12-20T23:45:10Z
+  createdAt: 2023-10-27T03:26:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - Jinja
+    - Shell
+  latestRelease:
+    tag: 1.15.54
+    publishedAt: 2026-12-19T01:12:48Z
+  defaultBranch: main
+  headSha: 2bb1c263cc929d83139bf4935ed4142f838515e2
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - ai-agents
+    - llms
+    - aiagentframework
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

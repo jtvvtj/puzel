@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - crm-erp
   - health
 stack: []
 license: GPL-3.0

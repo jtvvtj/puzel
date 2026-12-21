@@ -1,0 +1,67 @@
+id: rasbt__mlxtend
+name: mlxtend
+owner: rasbt
+repo: rasbt/mlxtend
+url: https://github.com/rasbt/mlxtend
+homepage: https://rasbt.github.io/mlxtend/
+description: A library of extension and helper modules for Python's data analysis and machine learning libraries.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5203
+  forks: 959
+  openIssues: 153
+  pushedAt: 2026-11-13T21:41:47Z
+  createdAt: 2014-08-14T01:56:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TeX
+  latestRelease:
+    tag: v0.25.0
+    publishedAt: 2026-06-06T12:32:38Z
+  defaultBranch: master
+  headSha: 1aee767ef57b84a8191511a08955c583b65de382
+  isTemplate: false
+  topics:
+    - python
+    - machine-learning
+    - data-science
+    - data-mining
+    - association-rules
+    - supervised-learning
+    - unsupervised-learning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.8
+  scorecardDate: 2026-10-26
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 16.8
+  recency: 16
+  scorecard: 8.7
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

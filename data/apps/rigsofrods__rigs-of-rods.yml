@@ -1,0 +1,72 @@
+id: rigsofrods__rigs-of-rods
+name: rigs-of-rods
+owner: RigsOfRods
+repo: RigsOfRods/rigs-of-rods
+url: https://github.com/RigsOfRods/rigs-of-rods
+homepage: https://www.rigsofrods.org
+description: Main development repository for Rigs of Rods soft-body physics simulator
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1321
+  forks: 241
+  openIssues: 216
+  pushedAt: 2026-12-21T00:15:04Z
+  createdAt: 2014-12-17T06:09:33Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - AngelScript
+    - C
+    - CMake
+    - HLSL
+    - GLSL
+  latestRelease:
+    tag: "2026.01"
+    publishedAt: 2026-01-04T10:28:35Z
+  defaultBranch: master
+  headSha: 75884ce2619a75d89326db03ae3e066a656a3f38
+  isTemplate: false
+  topics:
+    - physics-simulation
+    - sandbox-game
+    - soft-bodies
+    - trucks
+    - trailers
+    - trains
+    - boats
+    - airplanes
+    - cars
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 4.6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 11.8
+  recency: 20
+  scorecard: 6.9
+  ci: 10
+  license: 8
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:18.054Z

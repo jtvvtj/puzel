@@ -10,8 +10,8 @@ platforms:
   - desktop
   - cli
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - electron
   - typescript

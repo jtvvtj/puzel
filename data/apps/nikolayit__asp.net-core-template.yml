@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - auth
+  - por-revisar
 stack:
   - dotnet
 license: MIT

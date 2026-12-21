@@ -10,7 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - files
+  - juegos
+  - games
 stack:
   - typescript
 license: MIT

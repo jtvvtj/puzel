@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - seguridad
   - auth
   - email
 stack:

@@ -1,0 +1,75 @@
+id: cxong__cdogs-sdl
+name: cdogs-sdl
+owner: cxong
+repo: cxong/cdogs-sdl
+url: https://github.com/cxong/cdogs-sdl
+homepage: https://cxong.github.io/cdogs-sdl/
+description: Classic overhead run-and-gun game
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1119
+  forks: 166
+  openIssues: 108
+  pushedAt: 2026-12-05T05:07:39Z
+  createdAt: 2013-01-12T05:08:52Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Python
+    - CMake
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: 2.5.0
+    publishedAt: 2026-10-16T09:33:21Z
+  defaultBranch: master
+  headSha: 3b0d8f52bbd8d5942a8a48d21349c36174399d4b
+  isTemplate: false
+  topics:
+    - game
+    - c
+    - sdl2
+    - retro
+    - retrogaming
+    - pixel-art
+    - 2d-game
+    - games
+    - open-source
+    - 2d
+    - shoot-em-up
+    - hacktoberfest
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.6
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 11.2
+  recency: 20
+  scorecard: 5.4
+  ci: 10
+  license: 8
+  forks: 2.5
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:02.288Z

@@ -8,7 +8,8 @@ description: Docker-based WordPress stack
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - por-revisar
 stack:
   - docker
 license: MIT

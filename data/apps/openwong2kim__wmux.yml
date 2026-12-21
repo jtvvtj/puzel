@@ -1,0 +1,88 @@
+id: openwong2kim__wmux
+name: wmux
+owner: openwong2kim
+repo: openwong2kim/wmux
+url: https://github.com/openwong2kim/wmux
+homepage: https://wmux.app
+description: The ADE for AI agents. Automate everything else. Do your true work.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - programacion
+  - devtools
+stack:
+  - react
+  - electron
+  - tailwind
+  - typescript
+  - vite
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 482
+  forks: 83
+  openIssues: 4
+  pushedAt: 2026-12-20T20:16:36Z
+  createdAt: 2026-03-20T02:54:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Rust
+    - JavaScript
+    - C#
+    - CSS
+    - Swift
+  latestRelease:
+    tag: v4.20.0
+    publishedAt: 2026-12-17T13:08:15Z
+  defaultBranch: main
+  headSha: 2b0d989c018800b5f8b73b07205103f7d054fc93
+  isTemplate: false
+  topics:
+    - ai-agents
+    - browser-automation
+    - claude-code
+    - developer-tools
+    - mcp-server
+    - multi-agent
+    - terminal-multiplexer
+    - tmux
+    - windows
+    - agentic-ai
+    - coding-agent
+    - workspace-multiplexer
+    - ade
+    - agent-development-environment
+    - automation
+    - codex
+    - gemini-cli
+    - git-worktree
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

@@ -1,0 +1,83 @@
+id: cygnux-labs__tracekit
+name: Tracekit
+owner: Cygnux-Labs
+repo: Cygnux-Labs/Tracekit
+url: https://github.com/Cygnux-Labs/Tracekit
+homepage: https://cygnuxlabs.com/tracekit
+description: "Tracekit records what your AI agents do, decides each tool call before it runs, and gives you a signed record anyone can verify offline: tamper-evident tracing, policy gates and cross-checks for AI agents."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1011
+  forks: 180
+  openIssues: 86
+  pushedAt: 2026-12-11T19:45:05Z
+  createdAt: 2026-09-26T11:33:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - TypeScript
+    - Go
+    - Shell
+  latestRelease:
+    tag: v1.8.2
+    publishedAt: 2026-12-03T15:22:22Z
+  defaultBranch: main
+  headSha: 6aee805b50ac01ecbfbf7ee959ad44cde5c55856
+  isTemplate: false
+  topics:
+    - agent-security
+    - ai-agents
+    - audit-log
+    - claude-code
+    - mcp
+    - observability
+    - provenance
+    - tamper-evident
+    - transparency-log
+    - audit-trail
+    - ai-safety
+    - guardrails
+    - langchain
+    - langgraph
+    - llm-security
+    - openai-agents
+    - certificate-transparency
+    - agent-observability
+    - claude-code-hooks
+    - model-context-protocol
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 10.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

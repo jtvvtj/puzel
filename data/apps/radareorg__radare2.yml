@@ -1,0 +1,72 @@
+id: radareorg__radare2
+name: radare2
+owner: radareorg
+repo: radareorg/radare2
+url: https://github.com/radareorg/radare2
+homepage: https://www.radare.org
+description: UNIX-like reverse engineering framework and command-line toolset
+kind: app
+platforms:
+  - cli
+categories:
+  - ingenieria-inversa
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 25690
+  forks: 3500
+  openIssues: 716
+  pushedAt: 2026-12-20T23:56:16Z
+  createdAt: 2012-07-03T07:42:26Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Python
+    - Makefile
+    - Shell
+    - Meson
+  latestRelease:
+    tag: 6.2.6
+    publishedAt: 2026-11-05T18:32:14Z
+  defaultBranch: master
+  headSha: e81c1d6373a40d0ba6ffbc3e4173c6007902ca39
+  isTemplate: false
+  topics:
+    - radare2
+    - c
+    - commandline
+    - reverse-engineering
+    - forensics
+    - security
+    - binary-analysis
+    - malware-analysis
+    - disassembler
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 8.3
+  ci: 2
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - dashboard
-  - devtools
 stack:
   - nextjs
   - react

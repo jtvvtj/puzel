@@ -1,0 +1,79 @@
+id: echovic__risso
+name: risso
+owner: echoVic
+repo: echoVic/risso
+url: https://github.com/echoVic/risso
+homepage: https://rissoagent.dev/
+description: Risso Agent — a DeepSeek-native terminal coding agent
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 492
+  forks: 9
+  openIssues: 3
+  pushedAt: 2026-12-20T00:02:18Z
+  createdAt: 2026-06-05T07:19:56Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - JavaScript
+    - TypeScript
+    - MDX
+    - HTML
+  latestRelease:
+    tag: v0.6.4
+    publishedAt: 2026-12-20T00:19:24Z
+  defaultBranch: main
+  headSha: f6f15102afe483f8593c8be8aa8cd67304e8512e
+  isTemplate: false
+  topics:
+    - ai-agents
+    - cli
+    - coding-agent
+    - computer-use
+    - deepseek
+    - llm
+    - rust
+    - mcp
+    - terminal
+    - tui
+    - risso
+    - risso-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

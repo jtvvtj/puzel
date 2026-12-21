@@ -1,0 +1,63 @@
+id: abetlen__llama-cpp-python
+name: llama-cpp-python
+owner: abetlen
+repo: abetlen/llama-cpp-python
+url: https://github.com/abetlen/llama-cpp-python
+homepage: https://llama-cpp-python.readthedocs.io
+description: Python bindings for llama.cpp
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 10726
+  forks: 1514
+  openIssues: 607
+  pushedAt: 2026-12-06T23:14:49Z
+  createdAt: 2023-03-23T09:30:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CMake
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v0.3.38-hip-radeon
+    publishedAt: 2026-11-23T12:28:31Z
+  defaultBranch: main
+  headSha: c4efd1b38fdf97a6c6c132ae5fa8c80f6bfbd400
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 19.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:16.901Z

@@ -1,0 +1,56 @@
+id: magnetforensics__dumpit-linux
+name: dumpit-linux
+owner: MagnetForensics
+repo: MagnetForensics/dumpit-linux
+url: https://github.com/MagnetForensics/dumpit-linux
+homepage: null
+description: Memory acquisition for Linux that makes sense.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - rust
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 264
+  forks: 34
+  openIssues: 3
+  pushedAt: 2026-11-18T14:43:17Z
+  createdAt: 2022-10-09T19:49:04Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+  latestRelease: null
+  defaultBranch: main
+  headSha: 21ae7e6c2475237e91a18d09e186dfaec55161a6
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 38
+scoreBreakdown:
+  stars: 6
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

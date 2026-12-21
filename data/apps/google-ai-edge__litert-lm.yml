@@ -1,0 +1,68 @@
+id: google-ai-edge__litert-lm
+name: LiteRT-LM
+owner: google-ai-edge
+repo: google-ai-edge/LiteRT-LM
+url: https://github.com/google-ai-edge/LiteRT-LM
+homepage: https://ai.google.dev/edge/litert-lm
+description: LiteRT-LM is Google's production-ready, high-performance, open-source inference framework for deploying Large Language Models on edge devices.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7197
+  forks: 847
+  openIssues: 166
+  pushedAt: 2026-12-20T22:52:10Z
+  createdAt: 2025-04-14T21:00:20Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - TypeScript
+    - Python
+    - Starlark
+    - Jupyter Notebook
+    - CMake
+  latestRelease:
+    tag: v0.21.0
+    publishedAt: 2026-12-17T21:13:26Z
+  defaultBranch: main
+  headSha: 41010c8051d421d592374686da0c959aced11b51
+  isTemplate: false
+  topics:
+    - edge-ai
+    - on-device-ai
+    - on-device-llm
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 18
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

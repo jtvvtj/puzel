@@ -9,7 +9,7 @@ kind: app
 platforms:
   - ios
 categories:
-  - email
+  - por-revisar
 stack:
   - swiftui
 license: MPL-2.0

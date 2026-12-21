@@ -9,9 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - chat
-  - ai
-  - auth
+  - por-revisar
 stack:
   - electron
 license: GPL-2.0

@@ -1,0 +1,84 @@
+id: sipyourdrink-ltd__bernstein
+name: bernstein
+owner: sipyourdrink-ltd
+repo: sipyourdrink-ltd/bernstein
+url: https://github.com/sipyourdrink-ltd/bernstein
+homepage: https://bernstein.run
+description: "Open-source AI agent governance. Write the rules declaratively, Bernstein enforces them and produces the verifiable, replayable record. Free, Apache-2.0. See live: https://demo.bernstein.run"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1224
+  forks: 185
+  openIssues: 73
+  pushedAt: 2026-12-20T13:40:57Z
+  createdAt: 2026-03-22T14:52:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v4.1.2
+    publishedAt: 2026-12-19T14:09:07Z
+  defaultBranch: main
+  headSha: 762d6ebb1cd191b22491ca78319a6e0d7c8bf6b2
+  isTemplate: false
+  topics:
+    - deterministic-replay
+    - air-gap
+    - audit-trail
+    - provenance
+    - git-worktree
+    - parallel-agents
+    - agent-infrastructure
+    - attestation
+    - audit-log
+    - tamper-evident
+    - agent-governance
+    - ai-agents
+    - ai-governance
+    - policy-as-code
+    - workflow-orchestration
+    - agent-orchestration
+    - ai-coding-agents
+    - ai-orchestration
+    - llm-orchestration
+    - multi-agent-orchestration
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.5
+  scorecardDate: 2026-12-14T22:23:52Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 12.8
+  ci: 10
+  license: 10
+  forks: 2.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

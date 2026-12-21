@@ -1,0 +1,82 @@
+id: qwenaudio__cosyvoice
+name: CosyVoice
+owner: QwenAudio
+repo: QwenAudio/CosyVoice
+url: https://github.com/QwenAudio/CosyVoice
+homepage: https://funaudiollm.github.io/cosyvoice3
+description: Multi-lingual large voice generation model, providing inference, training and deployment full-stack ability.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ia-voz
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 24812
+  forks: 2859
+  openIssues: 545
+  pushedAt: 2026-12-11T07:28:19Z
+  createdAt: 2024-07-03T02:59:22Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 06becc8476ae40d1cb9afe8143e7311e650a301c
+  isTemplate: false
+  topics:
+    - audio-generation
+    - gpt-4o
+    - text-to-speech
+    - tts
+    - cantonese
+    - chatbot
+    - chatgpt
+    - chinese
+    - english
+    - fine-grained
+    - fine-tuning
+    - japanese
+    - korean
+    - multi-lingual
+    - natural-language-generation
+    - python
+    - cosyvoice
+    - cross-lingual
+    - voice-cloning
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 22.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

@@ -10,11 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - docs
-  - analytics
-  - ai
-  - forms
+  - crm-erp
 stack:
   - nuxt
   - vue

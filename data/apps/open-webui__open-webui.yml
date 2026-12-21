@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - apps-con-ia
+  - chat
   - ai
 stack:
   - sveltekit

@@ -10,9 +10,8 @@ platforms:
   - desktop
   - cli
 categories:
-  - analytics
+  - programacion
   - devtools
-  - ai
 stack:
   - electron
 license: MIT

@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - ciencia
   - analytics
 stack:
   - nextjs

@@ -9,9 +9,9 @@ kind: app
 platforms:
   - web
 categories:
+  - programacion
+  - por-revisar
   - devtools
-  - ai
-  - email
 stack:
   - typescript
 license: AGPL-3.0

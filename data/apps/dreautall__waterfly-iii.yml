@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - finance
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

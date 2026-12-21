@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - media
+  - chat
 stack:
   - typescript
 license: LGPL-3.0

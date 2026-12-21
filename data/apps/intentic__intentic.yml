@@ -11,9 +11,8 @@ platforms:
   - desktop
   - server
 categories:
-  - saas
+  - programacion
   - devtools
-  - ai
 stack:
   - vue
   - tauri

@@ -1,0 +1,79 @@
+id: microsoft__tensorwatch
+name: tensorwatch
+owner: microsoft
+repo: microsoft/tensorwatch
+url: https://github.com/microsoft/tensorwatch
+homepage: null
+description: Debugging, monitoring and visualization for Python Machine Learning and Data Science
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - analytics
+  - devtools
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3480
+  forks: 363
+  openIssues: 53
+  pushedAt: 2026-03-30T21:27:28Z
+  createdAt: 2019-05-15T08:29:34Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+    - Batchfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: da2df3332768720011fc4e9008ec4f4b6aedded4
+  isTemplate: false
+  topics:
+    - ai
+    - deep-learning
+    - deeplearning
+    - machine-learning
+    - machinelearning
+    - reinforcement-learning
+    - debugging
+    - debugging-tool
+    - debug
+    - monitoring
+    - explainable-ai
+    - explainable-ml
+    - saliency
+    - model-visualization
+    - data-science
+    - python
+    - jupyter-notebook
+    - jupyter
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 3.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 15.4
+  recency: 7
+  scorecard: 4.9
+  ci: 10
+  license: 10
+  forks: 3.1
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:04.784Z

@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
+  - aprendizaje-automatico
   - ai
 stack:
   - vue

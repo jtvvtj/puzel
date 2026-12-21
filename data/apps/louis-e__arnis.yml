@@ -8,7 +8,9 @@ description: Generate any location from the real world in Minecraft with a high 
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - juegos
+  - games
 stack:
   - tauri
   - rust

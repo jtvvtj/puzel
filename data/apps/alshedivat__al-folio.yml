@@ -10,8 +10,6 @@ platforms:
   - web
 categories:
   - landing
-  - blog-cms
-  - analytics
 stack:
   - docker
 license: MIT

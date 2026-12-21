@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - landing
-  - blog-cms
-  - analytics
+  - por-revisar
 stack: []
 license: MIT
 sources:

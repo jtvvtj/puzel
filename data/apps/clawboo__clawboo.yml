@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - programacion
+  - agentes
   - devtools
   - ai
 stack:

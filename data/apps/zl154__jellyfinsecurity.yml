@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - media
   - auth
-  - email
 stack:
   - dotnet
 license: MIT

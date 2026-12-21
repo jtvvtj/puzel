@@ -1,0 +1,62 @@
+id: openlierox__openlierox
+name: openlierox
+owner: openlierox
+repo: openlierox/openlierox
+url: https://github.com/openlierox/openlierox
+homepage: http://openlierox.net
+description: OpenLieroX - Liero clone / Worms realtime / 2D shooter
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 310
+  forks: 72
+  openIssues: 196
+  pushedAt: 2026-10-28T07:40:19Z
+  createdAt: 2011-05-12T10:27:08Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - C
+    - Makefile
+    - Lua
+    - Shell
+  latestRelease:
+    tag: "20260717.2"
+    publishedAt: 2026-07-17T13:08:27Z
+  defaultBranch: master
+  headSha: ba4eed1888501c8c5aa3df79f502c46cd7e63737
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 6.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:02.288Z

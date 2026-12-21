@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - chat
-  - analytics
-  - email
 stack: []
 license: MIT
 sources:

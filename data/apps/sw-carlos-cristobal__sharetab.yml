@@ -10,8 +10,10 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - apps-con-ia
+  - finanzas-personales
   - finance
+  - ai
 stack:
   - nextjs
   - react

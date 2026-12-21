@@ -1,0 +1,73 @@
+id: zerok-rts__zero-k
+name: Zero-K
+owner: ZeroK-RTS
+repo: ZeroK-RTS/Zero-K
+url: https://github.com/ZeroK-RTS/Zero-K
+homepage: https://zero-k.info
+description: Open source RTS game running on the Spring/Recoil engine
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 884
+  forks: 273
+  openIssues: 1229
+  pushedAt: 2026-11-13T00:17:53Z
+  createdAt: 2013-08-02T06:57:00Z
+  primaryLanguage: Lua
+  languages:
+    - Lua
+    - GLSL
+    - Python
+    - C
+  latestRelease: null
+  defaultBranch: master
+  headSha: 5621de07c12a1cfd7d9f6145e9ce60b900082629
+  isTemplate: false
+  topics:
+    - cross-platform
+    - game
+    - open-source
+    - opensource
+    - real-time-strategy
+    - rts
+    - rts-game
+    - scifi
+    - springrts
+    - lua
+    - gamedev
+    - multi-platform
+    - modding
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 10.4
+  recency: 16
+  scorecard: 6.8
+  ci: 0
+  license: 8
+  forks: 2.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:33:20.827Z

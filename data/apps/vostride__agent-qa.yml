@@ -1,0 +1,83 @@
+id: vostride__agent-qa
+name: agent-qa
+owner: vostride
+repo: vostride/agent-qa
+url: https://github.com/vostride/agent-qa
+homepage: https://vostride.com
+description: Open-source self-improving QA agent for software teams. A test harness with memory. Write tests in natural language for web and mobile. agent-qa learns from every run, adapts to UI changes, and catches regressions before you ship.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 843
+  forks: 28
+  openIssues: 6
+  pushedAt: 2026-12-16T18:26:00Z
+  createdAt: 2026-05-07T20:17:57Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease:
+    tag: v0.3.15
+    publishedAt: 2026-12-07T10:44:04Z
+  defaultBranch: main
+  headSha: 3b0776b0c7416864795a928780129db13a1c0b77
+  isTemplate: false
+  topics:
+    - playwright
+    - end-to-end-testing
+    - ai-testing
+    - ai-agents
+    - mcp
+    - developer-tools
+    - chatgpt
+    - claude-code
+    - clawdbot
+    - codex
+    - frontend
+    - autonomous-agents
+    - browser-automation
+    - model-context-protocol
+    - anthropic
+    - mcp-server
+    - mcp-tools
+    - openai
+    - dsh-plugin
+    - fair-source
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 10.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

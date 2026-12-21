@@ -11,7 +11,7 @@ platforms:
   - android
   - desktop
 categories:
-  - ai
+  - por-revisar
 stack:
   - react-native
   - react

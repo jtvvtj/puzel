@@ -10,9 +10,9 @@ platforms:
   - ios
   - android
 categories:
-  - productivity
-  - ai
+  - chat
   - health
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

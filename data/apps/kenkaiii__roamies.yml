@@ -10,7 +10,7 @@ platforms:
   - ios
   - desktop
 categories:
-  - ai
+  - por-revisar
 stack:
   - tauri
   - swiftui

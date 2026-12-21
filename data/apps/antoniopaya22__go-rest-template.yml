@@ -9,8 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - analytics
-  - auth
+  - por-revisar
 stack:
   - go
   - postgres

@@ -1,0 +1,57 @@
+id: erocarrera__pefile
+name: pefile
+owner: erocarrera
+repo: erocarrera/pefile
+url: https://github.com/erocarrera/pefile
+homepage: null
+description: pefile is a Python module to read and work with PE (Portable Executable) files
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack: []
+license: MIT
+sources:
+  - awesome-reversing
+metrics:
+  stars: 2095
+  forks: 561
+  openIssues: 29
+  pushedAt: 2026-12-20T10:46:38Z
+  createdAt: 2015-04-13T13:45:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v2024.8.26
+    publishedAt: 2024-08-26T21:04:07Z
+  defaultBranch: master
+  headSha: a69af8e7e7474232b70416909fd6bc6a40207df7
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-12-20T10:47:04Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 79
+scoreBreakdown:
+  stars: 13.5
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

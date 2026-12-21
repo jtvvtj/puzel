@@ -1,0 +1,69 @@
+id: cli__cli
+name: cli
+owner: cli
+repo: cli/cli
+url: https://github.com/cli/cli
+homepage: https://cli.github.com
+description: GitHub’s official command line tool
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 47660
+  forks: 9537
+  openIssues: 1104
+  pushedAt: 2026-12-18T16:53:42Z
+  createdAt: 2019-10-03T15:24:53Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - Makefile
+    - PowerShell
+    - Batchfile
+  latestRelease:
+    tag: v2.108.0
+    publishedAt: 2026-12-16T21:45:37Z
+  defaultBranch: trunk
+  headSha: c74e78b8edd6d50cc41e4db2be4865513e43ee9b
+  isTemplate: false
+  topics:
+    - github-api-v4
+    - cli
+    - git
+    - golang
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 96
+scoreBreakdown:
+  stars: 24.8
+  recency: 20
+  scorecard: 11.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:50.201Z

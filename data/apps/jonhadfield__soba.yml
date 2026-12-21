@@ -12,7 +12,6 @@ platforms:
   - cli
 categories:
   - devtools
-  - files
 stack:
   - go
   - docker

@@ -1,0 +1,55 @@
+id: localtunnel__localtunnel
+name: localtunnel
+owner: localtunnel
+repo: localtunnel/localtunnel
+url: https://github.com/localtunnel/localtunnel
+homepage: https://localtunnel.me
+description: expose yourself
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 22509
+  forks: 1568
+  openIssues: 151
+  pushedAt: 2025-08-29T16:17:30Z
+  createdAt: 2012-06-18T02:33:30Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+  latestRelease: null
+  defaultBranch: master
+  headSha: decafd5c0fce195e7901b159d22e3e4a447958c7
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 22.1
+  recency: 3
+  scorecard: 3.8
+  ci: 0
+  license: 10
+  forks: 4.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

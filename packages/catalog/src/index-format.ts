@@ -24,6 +24,11 @@ export const SOURCES = [
   'official-examples',
   'curated',
   'top',
+  // bases de todo tipo (plan, sección 7)
+  'awesome-ai-agents',
+  'awesome-embedded',
+  'awesome-reversing',
+  'awesome-categorias',
 ] as const
 
 /** Solo estos tiers se pueden mostrar como "verificado" (T2 = compila en sandbox + escáneres limpios; T3 = además revisión manual). */
@@ -101,6 +106,8 @@ export interface IndexRow {
   src: SourceName[]
   /** desglose del score en el orden de SCORE_KEYS */
   sb: number[]
+  /** lo que pide para usarla: tarjeta gráfica y modelos grandes que baja al usarla (solo IA en tu computador) */
+  nx?: ('tarjeta-grafica' | 'modelos-grandes')[]
 }
 
 export interface CatalogStats {

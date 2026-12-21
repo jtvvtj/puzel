@@ -10,12 +10,14 @@ platforms:
   - web
   - server
 categories:
+  - juegos
   - games
 stack:
   - docker
 license: NOASSERTION
 sources:
   - awesome-selfhosted
+  - awesome-categorias
 metrics:
   stars: 13858
   forks: 2526

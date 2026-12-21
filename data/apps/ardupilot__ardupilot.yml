@@ -1,0 +1,83 @@
+id: ardupilot__ardupilot
+name: ardupilot
+owner: ArduPilot
+repo: ArduPilot/ardupilot
+url: https://github.com/ArduPilot/ardupilot
+homepage: http://ardupilot.org/
+description: ArduPlane, ArduCopter, ArduRover, ArduSub source
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 16613
+  forks: 22026
+  openIssues: 1770
+  pushedAt: 2026-12-19T14:19:50Z
+  createdAt: 2013-01-09T00:58:52Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - C
+    - Objective-C
+    - Lua
+    - C#
+  latestRelease:
+    tag: Plane-4.7.3
+    publishedAt: 2026-11-19T22:28:37Z
+  defaultBranch: master
+  headSha: 56da91897e5bf7a36ccd15a92dcad0e275113623
+  isTemplate: false
+  topics:
+    - arducopter
+    - ardupilot
+    - arduplane
+    - ardurover
+    - ardusub
+    - uav
+    - drone
+    - plane
+    - copter
+    - rover
+    - sub
+    - autopilot
+    - mavlink
+    - dronekit
+    - uas
+    - ros
+    - ugv
+    - rov
+    - robotics
+    - auv
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.1
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 7.7
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

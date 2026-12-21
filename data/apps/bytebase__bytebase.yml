@@ -10,7 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - ai
+  - programacion
+  - devtools
 stack:
   - go
   - postgres

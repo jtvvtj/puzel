@@ -1,0 +1,82 @@
+id: ddnet__ddnet
+name: ddnet
+owner: ddnet
+repo: ddnet/ddnet
+url: https://github.com/ddnet/ddnet
+homepage: https://ddnet.org
+description: DDraceNetwork, a free cooperative platformer game
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack:
+  - rust
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 860
+  forks: 719
+  openIssues: 911
+  pushedAt: 2026-11-13T11:39:09Z
+  createdAt: 2014-08-11T00:03:57Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - CMake
+    - C
+    - Rust
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: f7d36b195a062287a8d54c0bb5cf17b04c80a480
+  isTemplate: false
+  topics:
+    - ddnet
+    - teeworlds
+    - hacktoberfest
+    - open-source-game
+    - linux
+    - windows
+    - macos
+    - game
+    - vulkan
+    - platformer
+    - 2d-game
+    - opengl
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 36
+    deps: 236
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 10.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -2
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:24:40.521Z

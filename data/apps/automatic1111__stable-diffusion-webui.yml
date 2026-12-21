@@ -1,0 +1,84 @@
+id: automatic1111__stable-diffusion-webui
+name: stable-diffusion-webui
+owner: AUTOMATIC1111
+repo: AUTOMATIC1111/stable-diffusion-webui
+url: https://github.com/AUTOMATIC1111/stable-diffusion-webui
+homepage: null
+description: Stable Diffusion web UI
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 165428
+  forks: 30371
+  openIssues: 2427
+  pushedAt: 2026-03-02T07:00:53Z
+  createdAt: 2022-08-22T14:05:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v1.10.1
+    publishedAt: 2025-02-09T08:00:10Z
+  defaultBranch: master
+  headSha: 82a973c04367123ae98bd9abdf80d9eda9b910e2
+  isTemplate: false
+  topics:
+    - deep-learning
+    - diffusion
+    - image-generation
+    - image2image
+    - img2img
+    - text2image
+    - txt2img
+    - ai
+    - ai-art
+    - gradio
+    - pytorch
+    - stable-diffusion
+    - torch
+    - upscaling
+    - web
+    - unstable
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 25
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:16.901Z

@@ -8,7 +8,8 @@ description: Pgtune - tuning PostgreSQL config by your hardware
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - electronica
 stack:
   - postgres
   - vite

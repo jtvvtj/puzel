@@ -1,0 +1,76 @@
+id: feast-dev__feast
+name: feast
+owner: feast-dev
+repo: feast-dev/feast
+url: https://github.com/feast-dev/feast
+homepage: https://feast.dev
+description: The Open Source Feature Store for AI/ML
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack:
+  - go
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7405
+  forks: 1537
+  openIssues: 233
+  pushedAt: 2026-12-19T11:02:57Z
+  createdAt: 2018-12-10T07:20:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Go
+    - TypeScript
+    - Java
+    - JavaScript
+    - Makefile
+  latestRelease:
+    tag: v0.69.0
+    publishedAt: 2026-12-04T13:49:16Z
+  defaultBranch: master
+  headSha: 5d650d5523d59da4c921ce05cbf24fd93414bdba
+  isTemplate: false
+  topics:
+    - machine-learning
+    - features
+    - ml
+    - big-data
+    - feature-store
+    - python
+    - mlops
+    - data-engineering
+    - data-science
+    - data-quality
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 8.6
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:15.071Z

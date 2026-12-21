@@ -1,0 +1,72 @@
+id: chidiwilliams__buzz
+name: buzz
+owner: chidiwilliams
+repo: chidiwilliams/buzz
+url: https://github.com/chidiwilliams/buzz
+homepage: https://chidiwilliams.github.io/buzz
+description: Buzz transcribes and translates audio offline on your personal computer. Powered by OpenAI's Whisper.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 22760
+  forks: 1681
+  openIssues: 17
+  pushedAt: 2026-11-09T07:32:55Z
+  createdAt: 2022-09-24T13:43:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Shell
+    - Inno Setup
+  latestRelease:
+    tag: v1.4.5
+    publishedAt: 2026-08-23T08:28:36Z
+  defaultBranch: main
+  headSha: 0556d179a048f2fc1c139f53ee8cc663b218c944
+  isTemplate: false
+  topics:
+    - whisper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 11
+    criticalUnfixed: 0
+    high: 181
+    total: 545
+    deps: 1310
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 22.2
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-11-14T08:42:20.050Z

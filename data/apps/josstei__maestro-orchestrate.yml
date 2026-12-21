@@ -1,0 +1,81 @@
+id: josstei__maestro-orchestrate
+name: maestro-orchestrate
+owner: josstei
+repo: josstei/maestro-orchestrate
+url: https://github.com/josstei/maestro-orchestrate
+homepage: https://josstei.github.io/maestro-orchestrate/
+description: Multi-agent orchestration platform for Gemini CLI, Claude Code, Codex, and Qwen Code — 39 specialists, parallel subagents, persistent sessions, and built-in code review, debugging, security, SEO, accessibility, and compliance tools
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 495
+  forks: 41
+  openIssues: 5
+  pushedAt: 2026-11-02T04:41:58Z
+  createdAt: 2026-02-09T06:49:37Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - Go Template
+    - Just
+  latestRelease:
+    tag: v1.6.4
+    publishedAt: 2026-04-30T06:25:20Z
+  defaultBranch: main
+  headSha: 285aede9ab76d5e237d7ea7ac04629ca8a1099fe
+  isTemplate: false
+  topics:
+    - agentic
+    - ai-agents
+    - code-review
+    - developer-tools
+    - gemini
+    - gemini-cli
+    - gemini-extension
+    - multi-agent
+    - orchestration
+    - subagents
+    - anthropic
+    - claude
+    - claude-code
+    - claude-code-plugin
+    - gemini-cli-extension
+    - codex-cli
+    - codex-plugin
+    - openai-codex
+    - qwen
+    - qwen-code
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 8.3
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

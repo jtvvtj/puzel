@@ -1,0 +1,71 @@
+id: exogee-technology__graphweaver
+name: graphweaver
+owner: exogee-technology
+repo: exogee-technology/graphweaver
+url: https://github.com/exogee-technology/graphweaver
+homepage: https://graphweaver.com
+description: Turn multiple data sources into a single GraphQL API
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 557
+  forks: 31
+  openIssues: 7
+  pushedAt: 2026-11-08T16:02:40Z
+  createdAt: 2022-08-22T05:09:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - CSS
+    - JavaScript
+    - Shell
+    - HTML
+  latestRelease:
+    tag: v2.24.1
+    publishedAt: 2026-09-22T01:48:57Z
+  defaultBranch: main
+  headSha: cfbcfb251362101ca0b80d7b6f03cab51bfd1dfe
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 10
+    criticalUnfixed: 0
+    high: 101
+    total: 214
+    deps: 2389
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 41
+scoreBreakdown:
+  stars: 8.7
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:40.196Z

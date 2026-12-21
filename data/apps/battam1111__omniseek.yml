@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - herramientas-ia
   - ai
-  - media
 stack:
   - docker
 license: Apache-2.0

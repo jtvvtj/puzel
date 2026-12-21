@@ -12,10 +12,6 @@ platforms:
   - android
   - server
 categories:
-  - ecommerce
-  - docs
-  - analytics
-  - auth
   - health
 stack:
   - react

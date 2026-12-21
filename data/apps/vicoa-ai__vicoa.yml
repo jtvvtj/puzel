@@ -12,6 +12,8 @@ platforms:
   - android
   - server
 categories:
+  - programacion
+  - agentes
   - devtools
   - ai
 stack:

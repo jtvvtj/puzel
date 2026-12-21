@@ -10,9 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - blog-cms
-  - ai
-  - finance
+  - por-revisar
 stack:
   - react
   - tauri

@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - ecommerce
+  - por-revisar
 stack:
   - react-native
   - expo

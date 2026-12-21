@@ -1,0 +1,75 @@
+id: piqueserver__piqueserver
+name: piqueserver
+owner: piqueserver
+repo: piqueserver/piqueserver
+url: https://github.com/piqueserver/piqueserver
+homepage: https://www.piqueserver.org/
+description: An Ace of Spades 0.75 server based on PySnip.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 238
+  forks: 75
+  openIssues: 71
+  pushedAt: 2026-10-23T17:24:53Z
+  createdAt: 2016-12-28T01:48:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Cython
+    - C++
+    - HTML
+    - Dockerfile
+    - C
+  latestRelease:
+    tag: v1.4.2
+    publishedAt: 2026-07-08T18:44:45Z
+  defaultBranch: master
+  headSha: 3dfc0a6774fc5cf3a80eec13b7764b751a0d949b
+  isTemplate: false
+  topics:
+    - pysnip
+    - ace-of-spades
+    - server
+    - enet
+    - udp
+    - pyspades
+    - python
+    - python-3
+    - game
+    - game-server
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 5.6
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:28:51.978Z

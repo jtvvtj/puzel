@@ -1,0 +1,76 @@
+id: almanaccode__codealmanac
+name: codealmanac
+owner: AlmanacCode
+repo: AlmanacCode/codealmanac
+url: https://github.com/AlmanacCode/codealmanac
+homepage: https://codealmanac.com
+description: "A codebase wiki for AI coding agents. Captures what the code can't say: decisions, flows, invariants, gotchas."
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - docs
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 954
+  forks: 74
+  openIssues: 19
+  pushedAt: 2026-11-16T00:06:21Z
+  createdAt: 2026-04-16T05:31:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Makefile
+  latestRelease:
+    tag: v0.4.4
+    publishedAt: 2026-07-11T19:44:00Z
+  defaultBranch: main
+  headSha: 0f153501f40a6596fe7c47dc6198eda149363135
+  isTemplate: false
+  topics:
+    - ai
+    - claude
+    - cli
+    - codebase
+    - codex
+    - coding-agents
+    - developer-tools
+    - documentation
+    - knowledge-base
+    - typescript
+    - wiki
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 10.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

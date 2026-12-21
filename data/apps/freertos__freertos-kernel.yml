@@ -1,0 +1,61 @@
+id: freertos__freertos-kernel
+name: FreeRTOS-Kernel
+owner: FreeRTOS
+repo: FreeRTOS/FreeRTOS-Kernel
+url: https://github.com/FreeRTOS/FreeRTOS-Kernel
+homepage: https://www.FreeRTOS.org
+description: FreeRTOS kernel files only, submoduled into https://github.com/FreeRTOS/FreeRTOS and various other repos.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 4736
+  forks: 1671
+  openIssues: 60
+  pushedAt: 2026-12-01T01:14:13Z
+  createdAt: 2019-09-09T16:28:01Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - CMake
+    - Python
+    - Batchfile
+  latestRelease:
+    tag: V11.3.3
+    publishedAt: 2026-10-30T16:52:07Z
+  defaultBranch: main
+  headSha: c47de1b5fa835d94dca33d393ff0cd9a24fa4945
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 7.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 11
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

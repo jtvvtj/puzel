@@ -11,9 +11,8 @@ platforms:
   - server
   - cli
 categories:
-  - chat
-  - ai
-  - files
+  - programacion
+  - devtools
 stack:
   - express
   - tailwind

@@ -11,6 +11,8 @@ platforms:
   - server
   - cli
 categories:
+  - programacion
+  - herramientas-ia
   - devtools
   - ai
 stack:

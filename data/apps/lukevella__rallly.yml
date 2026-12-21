@@ -11,8 +11,7 @@ platforms:
   - server
 categories:
   - productivity
-  - auth
-  - email
+  - forms
 stack:
   - nextjs
   - react

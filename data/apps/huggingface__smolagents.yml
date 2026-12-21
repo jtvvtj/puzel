@@ -1,0 +1,61 @@
+id: huggingface__smolagents
+name: smolagents
+owner: huggingface
+repo: huggingface/smolagents
+url: https://github.com/huggingface/smolagents
+homepage: https://huggingface.co/docs/smolagents
+description: "🤗 smolagents: a barebones library for agents that think in code."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 30918
+  forks: 3382
+  openIssues: 550
+  pushedAt: 2026-12-20T07:40:37Z
+  createdAt: 2024-12-05T11:28:04Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.26.1
+    publishedAt: 2026-12-16T19:34:24Z
+  defaultBranch: main
+  headSha: 50b4bec3b1aaf3bb01a2f524ee5a2d98b85e803b
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 23.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

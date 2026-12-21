@@ -1,0 +1,59 @@
+id: tjmlabs__agentrun
+name: AgentRun
+owner: tjmlabs
+repo: tjmlabs/AgentRun
+url: https://github.com/tjmlabs/AgentRun
+homepage: null
+description: The easiest, and fastest way to run AI-generated Python code safely
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 386
+  forks: 39
+  openIssues: 5
+  pushedAt: 2026-10-23T19:18:51Z
+  createdAt: 2024-04-11T17:45:46Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Shell
+  latestRelease:
+    tag: v0.2.5
+    publishedAt: 2024-10-21T16:05:04Z
+  defaultBranch: main
+  headSha: 1997dd71d5350dd1e0c993cdd7060b3b9b765a8d
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 7.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

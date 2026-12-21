@@ -9,9 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - programacion
   - devtools
-  - ai
-  - education
 stack:
   - typescript
   - docker

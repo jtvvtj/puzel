@@ -1,0 +1,64 @@
+id: vrsen__agency-swarm
+name: agency-swarm
+owner: VRSEN
+repo: VRSEN/agency-swarm
+url: https://github.com/VRSEN/agency-swarm
+homepage: https://agency-swarm.ai/
+description: Reliable Multi-Agent Orchestration Framework
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 4662
+  forks: 1062
+  openIssues: 1
+  pushedAt: 2026-12-20T19:20:15Z
+  createdAt: 2023-11-16T02:29:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - TypeScript
+    - HTML
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v1.11.0
+    publishedAt: 2026-08-03T18:44:55Z
+  defaultBranch: main
+  headSha: a22f094b3b7a35af72f7dfb64da228df210cafa3
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

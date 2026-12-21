@@ -1,0 +1,87 @@
+id: promptfoo__promptfoo
+name: promptfoo
+owner: promptfoo
+repo: promptfoo/promptfoo
+url: https://github.com/promptfoo/promptfoo
+homepage: https://promptfoo.dev
+description: Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.
+kind: app
+platforms:
+  - cli
+categories:
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - express
+  - drizzle
+  - typescript
+  - docker
+  - kubernetes
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 28669
+  forks: 3087
+  openIssues: 190
+  pushedAt: 2026-12-21T00:29:59Z
+  createdAt: 2023-04-28T15:48:49Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Python
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 0.128.0
+    publishedAt: 2026-12-13T07:33:50Z
+  defaultBranch: main
+  headSha: 974ae7774a2c245226003a6322ba4eef5cb2bd73
+  isTemplate: false
+  topics:
+    - llm
+    - prompt-engineering
+    - prompts
+    - llmops
+    - prompt-testing
+    - testing
+    - rag
+    - evaluation
+    - evaluation-framework
+    - llm-eval
+    - llm-evaluation
+    - llm-evaluation-framework
+    - ci
+    - ci-cd
+    - cicd
+    - pentesting
+    - red-teaming
+    - vulnerability-scanners
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 88
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.661Z

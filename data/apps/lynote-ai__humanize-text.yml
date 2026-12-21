@@ -1,0 +1,83 @@
+id: lynote-ai__humanize-text
+name: humanize-text
+owner: lynote-ai
+repo: lynote-ai/humanize-text
+url: https://github.com/lynote-ai/humanize-text
+homepage: https://lynote.ai/ai-humanizer
+description: "Open-source AI humanizer: rewrite AI-generated text into natural, human-sounding prose. LLM rewriting + multi-engine translation, with step-by-step traces. Python CLI, n8n & Docker."
+kind: app
+platforms:
+  - cli
+categories:
+  - apps-con-ia
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3419
+  forks: 411
+  openIssues: 32
+  pushedAt: 2026-12-18T04:51:36Z
+  createdAt: 2026-05-18T10:12:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+    - Shell
+    - Batchfile
+  latestRelease:
+    tag: v1.5.2
+    publishedAt: 2026-08-05T08:56:36Z
+  defaultBranch: main
+  headSha: 3c137dd6d3e46621a6ce0fc22fb52875417034bc
+  isTemplate: false
+  topics:
+    - ai-humanizer
+    - humanize-text
+    - ai-tools
+    - text-humanizer
+    - humanize-ai-text
+    - ai-writing
+    - paraphrasing
+    - text-processing
+    - text-rewriting
+    - n8n
+    - ai-rewriter
+    - ai-writing-assistant
+    - llm
+    - nlp
+    - ai-text-humanizer
+    - undetectable-ai-alternative
+    - ai-humanizer-api
+    - humanizer-api
+    - deepseek
+    - python
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 66
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.999Z

@@ -1,0 +1,59 @@
+id: hexgrad__kokoro
+name: kokoro
+owner: hexgrad
+repo: hexgrad/kokoro
+url: https://github.com/hexgrad/kokoro
+homepage: null
+description: https://hf.co/hexgrad/Kokoro-82M
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 10937
+  forks: 1265
+  openIssues: 192
+  pushedAt: 2025-08-06T22:28:53Z
+  createdAt: 2025-01-10T21:37:05Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Python
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: dfb907a02bba8152ca444717ca5d78747ccb4bec
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.9
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 41
+scoreBreakdown:
+  stars: 19.5
+  recency: 3
+  scorecard: 4.4
+  ci: 0
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

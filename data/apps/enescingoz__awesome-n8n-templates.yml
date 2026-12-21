@@ -10,10 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - ai
-  - files
-  - email
+  - por-revisar
 stack: []
 license: NOASSERTION
 sources:

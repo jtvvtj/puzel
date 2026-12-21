@@ -1,0 +1,80 @@
+id: kav-k__gptdiscord
+name: GPTDiscord
+owner: Kav-K
+repo: Kav-K/GPTDiscord
+url: https://github.com/Kav-K/GPTDiscord
+homepage: null
+description: A robust, all-in-one GPT interface for Discord. ChatGPT-style conversations, image generation, AI-moderation, custom indexes/knowledgebase, youtube summarizer, and more!
+kind: app
+platforms:
+  - web
+categories:
+  - apps-con-ia
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1848
+  forks: 295
+  openIssues: 28
+  pushedAt: 2026-12-15T20:08:38Z
+  createdAt: 2022-12-08T08:06:26Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v13.2.6
+    publishedAt: 2026-10-18T18:00:20Z
+  defaultBranch: main
+  headSha: 80a1eefc77f9779643f3b21a7c06c5231e5cedaa
+  isTemplate: false
+  topics:
+    - artificial-intelligence
+    - asyncio
+    - gpt3
+    - help-wanted
+    - openai
+    - openai-api
+    - python
+    - dalle2
+    - embeddings
+    - extractive-question-answering
+    - pinecone
+    - moderator-bot
+    - hacktoberfest
+    - github
+    - digitalocean
+    - multi-modal
+    - collaborate
+    - chatbot
+    - code-interpreter
+    - discord
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 13.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:12.020Z

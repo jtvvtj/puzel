@@ -1,0 +1,86 @@
+id: sgl-project__sglang
+name: sglang
+owner: sgl-project
+repo: sgl-project/sglang
+url: https://github.com/sgl-project/sglang
+homepage: https://sglang.io
+description: SGLang is a high-performance serving framework for large language models and multimodal models.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 40050
+  forks: 11790
+  openIssues: 1223
+  pushedAt: 2026-12-21T01:17:31Z
+  createdAt: 2024-01-08T04:15:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - Cuda
+    - C++
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.0.0
+    publishedAt: 2026-12-04T22:25:32Z
+  defaultBranch: main
+  headSha: f9398b2f7699ce8d27d24fda8458a40b79cac2b7
+  isTemplate: false
+  topics:
+    - cuda
+    - inference
+    - llama
+    - llm
+    - moe
+    - transformer
+    - vlm
+    - deepseek
+    - blackwell
+    - gpt-oss
+    - diffusion
+    - attention
+    - glm
+    - minimax
+    - qwen
+    - qwen-image
+    - reinforcement-learning
+    - wan
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 24.2
+  recency: 20
+  scorecard: 5
+  ci: 6
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:10.000Z

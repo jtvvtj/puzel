@@ -10,7 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - devtools
+  - programacion
+  - por-revisar
 stack:
   - rust
   - docker

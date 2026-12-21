@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - analytics
-  - ai
+  - por-revisar
 stack: []
 license: MIT
 sources:

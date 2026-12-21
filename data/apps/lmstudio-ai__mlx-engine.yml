@@ -1,0 +1,62 @@
+id: lmstudio-ai__mlx-engine
+name: mlx-engine
+owner: lmstudio-ai
+repo: lmstudio-ai/mlx-engine
+url: https://github.com/lmstudio-ai/mlx-engine
+homepage: null
+description: LM Studio Apple MLX engine
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 1215
+  forks: 147
+  openIssues: 92
+  pushedAt: 2026-12-18T22:36:03Z
+  createdAt: 2024-10-07T19:32:25Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 704599d21616fbc66db52cd15d3a16dbd5955098
+  isTemplate: false
+  topics:
+    - mlx
+    - python
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

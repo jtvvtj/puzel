@@ -10,7 +10,7 @@ platforms:
   - ios
 categories:
   - media
-  - design
+  - por-revisar
 stack:
   - swiftui
 license: MIT

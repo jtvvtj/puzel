@@ -1,0 +1,77 @@
+id: torchdr__torchdr
+name: TorchDR
+owner: TorchDR
+repo: TorchDR/TorchDR
+url: https://github.com/TorchDR/TorchDR
+homepage: https://torchdr.github.io
+description: TorchDR - PyTorch Dimensionality Reduction
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 223
+  forks: 20
+  openIssues: 13
+  pushedAt: 2026-11-24T19:27:56Z
+  createdAt: 2024-02-07T08:19:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: "0.5"
+    publishedAt: 2026-09-14T19:23:22Z
+  defaultBranch: main
+  headSha: 4c7e831da464434cc9c4042e5b2460e6e64306d6
+  isTemplate: false
+  topics:
+    - dimensionality-reduction
+    - python
+    - manifold-learning
+    - optimal-transport
+    - affinity-matrix
+    - data-science
+    - data-vizualisation
+    - embedding-evaluation
+    - embeddings
+    - large-scale
+    - multi-gpu
+    - neighbor-embedding
+    - pytorch
+    - spectral-embedding
+    - tsne
+    - umap
+    - cuda
+    - similarity-search
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 56
+scoreBreakdown:
+  stars: 5.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

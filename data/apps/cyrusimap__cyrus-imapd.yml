@@ -10,8 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - productivity
-  - ai
   - email
 stack: []
 license: NOASSERTION

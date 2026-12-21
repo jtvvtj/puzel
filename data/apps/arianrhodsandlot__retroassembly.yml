@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - chat
-  - files
+  - juegos
   - games
 stack:
   - remix

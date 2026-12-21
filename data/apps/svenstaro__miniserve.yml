@@ -10,7 +10,8 @@ platforms:
   - web
   - server
   - cli
-categories: []
+categories:
+  - files
 stack:
   - rust
 license: MIT

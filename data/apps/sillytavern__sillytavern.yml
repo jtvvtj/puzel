@@ -1,0 +1,68 @@
+id: sillytavern__sillytavern
+name: SillyTavern
+owner: SillyTavern
+repo: SillyTavern/SillyTavern
+url: https://github.com/SillyTavern/SillyTavern
+homepage: https://sillytavern.app
+description: LLM Frontend for Power Users.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - express
+  - typescript
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 36977
+  forks: 6884
+  openIssues: 304
+  pushedAt: 2026-12-20T19:20:38Z
+  createdAt: 2023-02-09T10:19:24Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - HTML
+    - CSS
+    - Less
+    - Jupyter Notebook
+    - Batchfile
+  latestRelease:
+    tag: 1.20.1
+    publishedAt: 2026-12-20T18:25:15Z
+  defaultBranch: release
+  headSha: 591f1ebe607ef8939317be695b4c6235b98ae4fc
+  isTemplate: false
+  topics:
+    - ai
+    - chat
+    - llm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

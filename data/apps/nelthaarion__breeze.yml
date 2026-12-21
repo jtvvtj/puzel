@@ -10,8 +10,6 @@ platforms:
   - web
 categories:
   - dashboard
-  - media
-  - auth
 stack:
   - go
   - docker

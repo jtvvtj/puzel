@@ -1,0 +1,85 @@
+id: significant-gravitas__autogpt
+name: AutoGPT
+owner: Significant-Gravitas
+repo: Significant-Gravitas/AutoGPT
+url: https://github.com/Significant-Gravitas/AutoGPT
+homepage: https://agpt.co
+description: AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 188650
+  forks: 45768
+  openIssues: 347
+  pushedAt: 2026-12-20T23:53:01Z
+  createdAt: 2023-03-16T09:21:07Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - HTML
+    - JavaScript
+    - Shell
+    - PLpgSQL
+  latestRelease:
+    tag: autogpt-platform-beta-v0.12.4
+    publishedAt: 2026-12-16T16:11:57Z
+  defaultBranch: master
+  headSha: 4fe1e32e4814e7f5f0984c1188d273627c16398c
+  isTemplate: false
+  topics:
+    - ai
+    - openai
+    - python
+    - artificial-intelligence
+    - autonomous-agents
+    - agentic-ai
+    - agents
+    - llm
+    - claude
+    - gpt
+    - ai-agents
+    - automation
+    - mcp
+    - no-code
+    - self-hosted
+    - workflow-automation
+    - agentic-workflow
+    - ai-agent-builder
+    - mcp-client
+    - n8n-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 83
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:04.390Z

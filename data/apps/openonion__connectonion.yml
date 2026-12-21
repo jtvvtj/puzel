@@ -1,0 +1,67 @@
+id: openonion__connectonion
+name: connectonion
+owner: openonion
+repo: openonion/connectonion
+url: https://github.com/openonion/connectonion
+homepage: https://docs.connectonion.com
+description: CLI is all you need. The agent CLI harness.
+kind: app
+platforms:
+  - cli
+categories:
+  - agentes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1574
+  forks: 245
+  openIssues: 605
+  pushedAt: 2026-12-20T19:49:59Z
+  createdAt: 2025-07-28T04:21:41Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: v1.9.8
+    publishedAt: 2026-12-18T02:05:40Z
+  defaultBranch: main
+  headSha: 2dc44fd6ccca3644cbfa2cf012cc25dd86356a59
+  isTemplate: false
+  topics:
+    - agent
+    - agentic-ai
+    - llm
+    - openonion
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 12.5
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

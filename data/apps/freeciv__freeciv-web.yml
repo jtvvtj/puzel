@@ -1,0 +1,69 @@
+id: freeciv__freeciv-web
+name: freeciv-web
+owner: freeciv
+repo: freeciv/freeciv-web
+url: https://github.com/freeciv/freeciv-web
+homepage: null
+description: Freeciv-web is an Open Source strategy game implemented in HTML5 and WebGL, which can be played online against other players, or in single player mode against AI opponents.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2230
+  forks: 390
+  openIssues: 93
+  pushedAt: 2026-03-27T00:10:21Z
+  createdAt: 2013-06-01T17:54:29Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Java
+    - Python
+    - CSS
+    - Shell
+    - GLSL
+  latestRelease:
+    tag: "3.0"
+    publishedAt: 2015-07-23T20:40:01Z
+  defaultBranch: develop
+  headSha: c19ce060fadc99663f8aba3652ca94b07174467c
+  isTemplate: false
+  topics:
+    - webgl
+    - javascript
+    - freeciv
+    - html5
+    - canvas
+    - blender
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 35
+scoreBreakdown:
+  stars: 13.7
+  recency: 7
+  scorecard: 5.6
+  ci: 0
+  license: 3
+  forks: 3.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:52.248Z

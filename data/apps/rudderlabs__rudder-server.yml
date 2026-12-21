@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - media
+  - crm-erp
 stack:
   - go
   - docker

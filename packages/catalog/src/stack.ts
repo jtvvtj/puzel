@@ -1,3 +1,6 @@
+import { categoriasDe } from './categorias'
+import { CATS_IA, IDS_DECIDIDOS, categoriasDecididas } from './categorias-ia'
+import { categoriasPorTemas } from './categorias-temas'
 import type { Kind, Platform, SourceName } from './schema'
 
 /** Señales disponibles para inferir stack, tipo, plataforma y categorías. */
@@ -171,40 +174,19 @@ export function detectKind(sig: Signals): Kind {
   return 'app'
 }
 
-/** Categorías funcionales (en español) inferidas de topics/descr./tags. */
-export const CATEGORY_RULES: { id: string; re: RegExp }[] = [
-  { id: 'saas', re: /\bsaas\b|subscription|billing|multi-?tenant/ },
-  { id: 'dashboard', re: /dashboard|admin[- ]?(panel|template|dashboard)?\b|back-?office/ },
-  { id: 'landing', re: /landing[- ]?page|marketing site|portfolio|personal website|homepage/ },
-  { id: 'ecommerce', re: /e-?commerce|shop(ping)?\b|store\b|storefront|marketplace|checkout/ },
-  { id: 'blog-cms', re: /\bblog|\bcms\b|headless|content management|publishing|wiki|static site/ },
-  { id: 'docs', re: /documentation|docs site|knowledge base|note[- ]?taking|notes?\b/ },
-  { id: 'chat', re: /\bchat\b|messag(ing|e)|messenger|slack alternative|discord/ },
-  { id: 'social', re: /social network|fediverse|activitypub|mastodon|twitter|microblog/ },
-  { id: 'productivity', re: /productivity|todo|task|kanban|project management|calendar|scheduling|time tracking/ },
-  { id: 'analytics', re: /analytics|metrics|monitoring|observability|uptime|status page|logs?\b/ },
-  { id: 'devtools', re: /developer tool|devtools|api client|api testing|ci\/cd|git\b|code review|low-?code|no-?code|internal tool/ },
-  { id: 'ai', re: /\bai\b|\bllm|gpt|openai|machine learning|chatbot|rag\b|agent/ },
-  { id: 'media', re: /photo|video|music|audio|media server|streaming|podcast|gallery|image/ },
-  { id: 'files', re: /file (sharing|sync|storage)|cloud storage|backup|drive\b|nextcloud/ },
-  { id: 'finance', re: /financ|budget|invoice|accounting|expense|crypto|wallet|payment/ },
-  { id: 'auth', re: /\bauth(entication)?\b|identity|sso\b|oauth|password manager|passkey/ },
-  { id: 'design', re: /design tool|whiteboard|diagram|drawing|figma alternative|canvas/ },
-  { id: 'forms', re: /\bforms?\b|survey|feedback/ },
-  { id: 'email', re: /e-?mail|newsletter|mailing list|smtp/ },
-  { id: 'crm-erp', re: /\bcrm\b|\berp\b|helpdesk|customer support|ticketing|hr\b/ },
-  { id: 'education', re: /\blms\b|learning|education|course|quiz/ },
-  { id: 'health', re: /health|fitness|medical|workout/ },
-  { id: 'iot', re: /home automation|iot\b|smart home|home assistant/ },
-  { id: 'games', re: /\bgame\b|gaming/ },
-  { id: 'mobile-ui', re: /\bui kit\b|ui components|clone app|app clone/ },
-]
-
+/**
+ * Categorías funcionales: por los temas (topics) de GitHub y las etiquetas de awesome-selfhosted (categorias-temas.ts),
+ * nunca por palabras sueltas de la descripción. Las de IA y de dinero las termina de decidir scripts/reclasificar.ts con
+ * los paquetes que declara cada repo (categorias-ia.ts).
+ */
 export function detectCategories(sig: Signals): string[] {
-  const hay = lc(`${sig.name.replace(/[-_]/g, ' ')} ${sig.description ?? ''} ${(sig.topics ?? []).join(' ').replace(/-/g, ' ')} ${(sig.tags ?? []).join(' ')}`)
-  const out: string[] = []
-  for (const r of CATEGORY_RULES) if (r.re.test(hay)) out.push(r.id)
-  return out.slice(0, 5)
+  const ia = categoriasDecididas({ repo: `x/${sig.name}`, deps: sig.deps ?? null, topics: (sig.topics ?? []).map(lc), tags: sig.tags })
+  // las de todo tipo (agentes, electrónica, ERP…) van primero: marcadas por su lista o reconocidas por sus temas
+  const nuevas = categoriasDe(sig).filter((c) => !IDS_DECIDIDOS.includes(c))
+  const temas = categoriasPorTemas(sig.topics ?? [], sig.tags ?? [], [...nuevas, ...ia.cats.filter((c) => c !== 'por-revisar')])
+  const out = [...new Set([...nuevas, ...ia.cats, ...temas])]
+  if (CATS_IA.some((c) => out.includes(c))) out.push('ai')
+  return out
 }
 
 export function depsFromPackageJson(text: string | null | undefined): string[] | null {

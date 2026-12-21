@@ -1,0 +1,76 @@
+id: upsonic__upsonic
+name: Upsonic
+owner: Upsonic
+repo: Upsonic/Upsonic
+url: https://github.com/Upsonic/Upsonic
+homepage: https://docs.upsonic.ai
+description: Build autonomous AI agents in Python.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 7977
+  forks: 747
+  openIssues: 18
+  pushedAt: 2026-06-18T14:55:50Z
+  createdAt: 2024-05-26T16:23:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.77.3
+    publishedAt: 2026-05-19T18:05:33Z
+  defaultBranch: master
+  headSha: 101f0313b0ddb96cd4078354879b2ff57005db29
+  isTemplate: false
+  topics:
+    - openai
+    - computer-use
+    - claude
+    - mcp
+    - agent-framework
+    - agent
+    - llms
+    - reliability
+    - model-context-protocol
+    - rag
+    - ucp
+    - universal-commerce-protocol
+    - autonomous-agent
+    - autonomous-agents
+    - openclaw
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 18.4
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

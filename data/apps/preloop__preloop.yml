@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - ai
+  - por-revisar
 stack:
   - typescript
   - docker
@@ -19,6 +18,7 @@ stack:
 license: Apache-2.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 96
   forks: 24

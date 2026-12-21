@@ -10,7 +10,10 @@ platforms:
   - web
   - server
 categories:
+  - programacion
+  - herramientas-ia
   - analytics
+  - por-revisar
   - ai
 stack:
   - typescript
@@ -19,6 +22,7 @@ license: NOASSERTION
 sources:
   - awesome-selfhosted
   - github-search
+  - curated
 metrics:
   stars: 37399
   forks: 4229

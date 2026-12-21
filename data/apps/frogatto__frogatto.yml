@@ -1,0 +1,62 @@
+id: frogatto__frogatto
+name: frogatto
+owner: frogatto
+repo: frogatto/frogatto
+url: https://github.com/frogatto/frogatto
+homepage: http://www.frogatto.com/
+description: Frogatto & Friends is an action-adventure game, starring a certain quixotic frog.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 711
+  forks: 127
+  openIssues: 160
+  pushedAt: 2026-10-29T08:32:20Z
+  createdAt: 2011-06-20T20:00:41Z
+  primaryLanguage: Ruby
+  languages:
+    - Ruby
+    - Python
+    - Perl
+    - Inno Setup
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 4.0.0
+    publishedAt: 2023-04-17T06:13:33Z
+  defaultBranch: master
+  headSha: 5ae22a16048795b4c1f049022c158b51c5d83a2c
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 9.6
+  recency: 16
+  scorecard: 6.3
+  ci: 0
+  license: 3
+  forks: 2.3
+  releases: 2
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:39:04.008Z

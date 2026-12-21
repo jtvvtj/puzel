@@ -9,7 +9,8 @@ kind: app
 platforms:
   - web
 categories:
-  - ecommerce
+  - programacion
+  - herramientas-ia
   - devtools
   - ai
 stack:

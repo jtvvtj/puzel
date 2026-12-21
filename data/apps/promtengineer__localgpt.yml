@@ -1,0 +1,65 @@
+id: promtengineer__localgpt
+name: localGPT
+owner: PromtEngineer
+repo: PromtEngineer/localGPT
+url: https://github.com/PromtEngineer/localGPT
+homepage: null
+description: Chat with your documents on your local device using GPT models. No data leaves your device and 100% private.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 22179
+  forks: 2442
+  openIssues: 18
+  pushedAt: 2026-08-26T04:52:30Z
+  createdAt: 2023-05-24T05:32:40Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 34f3107f56a88203859092312231b945a711c619
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 22.1
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:12.020Z

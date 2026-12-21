@@ -1,0 +1,67 @@
+id: skorch-dev__skorch
+name: skorch
+owner: skorch-dev
+repo: skorch-dev/skorch
+url: https://github.com/skorch-dev/skorch
+homepage: null
+description: A scikit-learn compatible neural network library that wraps PyTorch
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6187
+  forks: 427
+  openIssues: 0
+  pushedAt: 2026-11-10T00:54:28Z
+  createdAt: 2017-07-18T00:13:54Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.4.0
+    publishedAt: 2026-05-14T13:09:59Z
+  defaultBranch: master
+  headSha: 71d639f2d7393c90eea60ced1b55e14559a8f5e9
+  isTemplate: false
+  topics:
+    - scikit-learn
+    - pytorch
+    - machine-learning
+    - huggingface
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.4
+  recency: 16
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

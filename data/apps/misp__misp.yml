@@ -1,0 +1,82 @@
+id: misp__misp
+name: MISP
+owner: MISP
+repo: MISP/MISP
+url: https://github.com/MISP/MISP
+homepage: https://www.misp-project.org/
+description: MISP (core software) - Open Source Threat Intelligence and Sharing Platform
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: AGPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 6811
+  forks: 1715
+  openIssues: 2739
+  pushedAt: 2026-12-20T21:29:39Z
+  createdAt: 2013-02-07T17:10:34Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - JavaScript
+    - CSS
+    - Python
+    - SCSS
+    - PLpgSQL
+  latestRelease:
+    tag: v3.0.1
+    publishedAt: 2026-12-18T16:27:01Z
+  defaultBranch: "3.0"
+  headSha: b7c9f7cbfc44b54a24f87d6e7d9e4524e667cf80
+  isTemplate: false
+  topics:
+    - misp
+    - threat-sharing
+    - threat-hunting
+    - threatintel
+    - malware-analysis
+    - stix
+    - information-exchange
+    - fraud-management
+    - security
+    - cti
+    - cybersecurity
+    - fraud-detection
+    - fraud-prevention
+    - threat-analysis
+    - information-security
+    - information-sharing
+    - threat-intelligence
+    - threat-intelligence-platform
+    - intelligence
+    - threat-intel
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 8.7
+  ci: 10
+  license: 8
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

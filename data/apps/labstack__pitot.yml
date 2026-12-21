@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
+  - por-revisar
   - analytics
-  - ai
 stack:
   - go
   - typescript

@@ -1,0 +1,68 @@
+id: aeonfun__miroshark
+name: MiroShark
+owner: aeonfun
+repo: aeonfun/MiroShark
+url: https://github.com/aeonfun/MiroShark
+homepage: https://www.aeon.fun/products#miroshark
+description: Simulate anything, for $1 & less than 10 min - Universal Swarm Intelligence Engine
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - vue
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1506
+  forks: 308
+  openIssues: 0
+  pushedAt: 2026-12-15T17:07:20Z
+  createdAt: 2026-03-20T18:45:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - JavaScript
+    - Shell
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 2749d2a6dcfdea720a88ab27dba7b8e6c5be1c56
+  isTemplate: false
+  topics:
+    - mirofish
+    - swarm
+    - swarm-intelligence
+    - financial-forecasting
+    - future-prediction
+    - ai-simulation
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

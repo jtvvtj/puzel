@@ -10,9 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - ai
+  - por-revisar
   - media
-  - forms
 stack:
   - react
   - tauri

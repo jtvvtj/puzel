@@ -11,8 +11,6 @@ platforms:
   - android
 categories:
   - docs
-  - productivity
-  - design
 stack:
   - flutter
   - kotlin-android

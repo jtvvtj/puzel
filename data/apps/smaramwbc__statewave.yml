@@ -1,0 +1,75 @@
+id: smaramwbc__statewave
+name: statewave
+owner: smaramwbc
+repo: smaramwbc/statewave
+url: https://github.com/smaramwbc/statewave
+homepage: https://statewave.ai
+description: Open-source memory runtime for AI agents — reproducible, provenance-tagged context bundles instead of query-time retrieval. Apache-2.0, self-hosted on Postgres + pgvector, Python + TypeScript SDKs.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - postgres
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 252
+  forks: 45
+  openIssues: 36
+  pushedAt: 2026-12-17T12:20:32Z
+  createdAt: 2026-04-24T11:08:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Go Template
+    - Dockerfile
+    - Mako
+    - Makefile
+  latestRelease:
+    tag: v1.5.0
+    publishedAt: 2026-08-30T13:45:19Z
+  defaultBranch: main
+  headSha: 0f26bc7f1e6990c425bed89ec724e55609d02388
+  isTemplate: false
+  topics:
+    - ai-agents
+    - pgvector
+    - postgres
+    - python
+    - llm
+    - rag
+    - agent-memory
+    - memory
+    - provenance
+    - statewave
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 68
+scoreBreakdown:
+  stars: 5.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

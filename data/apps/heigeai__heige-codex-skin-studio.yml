@@ -9,8 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - devtools
-  - ai
+  - por-revisar
 stack:
   - electron
 license: MIT

@@ -1,0 +1,68 @@
+id: stevehuang0115__crewly
+name: crewly
+owner: stevehuang0115
+repo: stevehuang0115/crewly
+url: https://github.com/stevehuang0115/crewly
+homepage: null
+description: Build a team of Claude Code / Codex-CLI / Gemini-CLI for your work
+kind: app
+platforms:
+  - cli
+categories:
+  - por-revisar
+stack:
+  - express
+  - supabase
+  - mongodb
+  - stripe
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 96
+  forks: 25
+  openIssues: 51
+  pushedAt: 2026-12-20T22:43:51Z
+  createdAt: 2025-09-07T03:19:48Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - HTML
+    - JavaScript
+    - Python
+    - CSS
+  latestRelease:
+    tag: v1.48.40
+    publishedAt: 2026-12-20T21:52:37Z
+  defaultBranch: main
+  headSha: 6d3d0e17539d84d24a75911c6cd3152dc7566603
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 2.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

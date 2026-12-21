@@ -1,0 +1,73 @@
+id: jundot__omlx
+name: omlx
+owner: jundot
+repo: jundot/omlx
+url: https://github.com/jundot/omlx
+homepage: https://omlx.ai
+description: LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 26044
+  forks: 2503
+  openIssues: 351
+  pushedAt: 2026-12-18T17:21:13Z
+  createdAt: 2026-02-13T14:13:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Swift
+    - HTML
+    - JavaScript
+    - C++
+    - Objective-C++
+  latestRelease:
+    tag: v0.8.7
+    publishedAt: 2026-12-18T17:20:52Z
+  defaultBranch: main
+  headSha: ac72c2f80a8d4d4888c8d7765382e117b39c8361
+  isTemplate: false
+  topics:
+    - apple-silicon
+    - inference-server
+    - llm
+    - macos
+    - mlx
+    - openai-api
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:09.963Z

@@ -1,0 +1,89 @@
+id: hasangergames__suroi
+name: suroi
+owner: HasangerGames
+repo: HasangerGames/suroi
+url: https://github.com/HasangerGames/suroi
+homepage: https://suroi.io
+description: An open-source 2D battle royale game inspired by surviv.io. Work in progress.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - juegos
+  - games
+stack:
+  - svelte
+  - typescript
+  - vite
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 518
+  forks: 244
+  openIssues: 6
+  pushedAt: 2026-11-01T18:25:37Z
+  createdAt: 2023-04-30T16:50:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - SCSS
+    - Svelte
+    - JavaScript
+  latestRelease: null
+  defaultBranch: master
+  headSha: 0d755f36c5b34c1fbcd434ec326638c641b011eb
+  isTemplate: false
+  topics:
+    - css
+    - html
+    - nodejs
+    - typescript
+    - scss
+    - uwebsocketsjs
+    - game
+    - io-game
+    - surviv-io
+    - survivio
+    - battle-royale
+    - surviv
+    - pixijs
+    - pixi
+    - iogame
+    - iogames
+    - suroi
+    - vite
+    - uwebsockets
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 1
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 8.5
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 2.8
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:32:24.801Z

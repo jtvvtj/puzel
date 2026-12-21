@@ -12,9 +12,8 @@ platforms:
   - android
   - server
 categories:
-  - ai
+  - por-revisar
   - media
-  - education
 stack:
   - expo
   - react

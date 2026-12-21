@@ -1,0 +1,64 @@
+id: laixintao__iredis
+name: iredis
+owner: laixintao
+repo: laixintao/iredis
+url: https://github.com/laixintao/iredis
+homepage: https://iredis.xbin.io
+description: "Interactive Redis: A Terminal Client for Redis with AutoCompletion and Syntax Highlighting."
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack:
+  - docker
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2764
+  forks: 121
+  openIssues: 49
+  pushedAt: 2026-11-02T11:46:27Z
+  createdAt: 2019-01-18T08:31:15Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.16.0
+    publishedAt: 2026-02-20T10:15:25Z
+  defaultBranch: master
+  headSha: aa6e0ef4d032676ef467daa43623c786c7efaa2a
+  isTemplate: false
+  topics:
+    - redis
+    - redis-cli
+    - command-line-tool
+    - redis-client
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.1
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 14.5
+  recency: 16
+  scorecard: 6.1
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

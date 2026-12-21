@@ -1,0 +1,64 @@
+id: vercel__serve
+name: serve
+owner: vercel
+repo: vercel/serve
+url: https://github.com/vercel/serve
+homepage: https://npmjs.com/package/serve
+description: Static file serving and directory listing
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 9922
+  forks: 713
+  openIssues: 134
+  pushedAt: 2026-11-13T16:08:47Z
+  createdAt: 2016-04-27T03:58:25Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v14.2.8
+    publishedAt: 2026-11-13T16:08:48Z
+  defaultBranch: main
+  headSha: fdb65e3ab49518711d5f6019e30c0e2f0bb7aebe
+  isTemplate: false
+  topics:
+    - cli
+    - command
+    - http
+    - node
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.3
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 19.1
+  recency: 16
+  scorecard: 8
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

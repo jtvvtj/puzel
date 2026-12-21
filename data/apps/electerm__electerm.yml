@@ -11,7 +11,8 @@ platforms:
   - android
   - desktop
 categories:
-  - ai
+  - por-revisar
+  - files
 stack:
   - react
   - electron

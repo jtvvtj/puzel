@@ -1,0 +1,71 @@
+id: charlie85270__dorothy
+name: Dorothy
+owner: Charlie85270
+repo: Charlie85270/Dorothy
+url: https://github.com/Charlie85270/Dorothy
+homepage: https://dorothyai.app
+description: Dorothy, the wife your AI agents needs.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - por-revisar
+stack:
+  - nextjs
+  - react
+  - electron
+  - tailwind
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 360
+  forks: 60
+  openIssues: 7
+  pushedAt: 2026-10-23T18:29:03Z
+  createdAt: 2026-01-24T05:08:03Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - JavaScript
+    - CSS
+    - Python
+  latestRelease:
+    tag: 1.2.10
+    publishedAt: 2026-10-23T18:29:03Z
+  defaultBranch: main
+  headSha: 787568d5bba83b8ef35baa9ac29912d8eecc44cf
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - ai-tools
+    - orchestration
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 7.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

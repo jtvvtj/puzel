@@ -8,7 +8,9 @@ description: Open-source UI & Charts library
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - ciencia
+  - mobile-ui
 stack:
   - nextjs
   - react

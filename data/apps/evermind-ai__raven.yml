@@ -1,0 +1,84 @@
+id: evermind-ai__raven
+name: Raven
+owner: EverMind-AI
+repo: EverMind-AI/Raven
+url: https://github.com/EverMind-AI/Raven
+homepage: https://raven.evermind.ai
+description: "The Harness of Harnesses • Super Agent: a trusted, persistent, self-evolving multi-agent ecosystem for all-domain collaboration."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 6468
+  forks: 307
+  openIssues: 20
+  pushedAt: 2026-12-21T00:31:06Z
+  createdAt: 2026-05-21T08:45:07Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v0.2.10
+    publishedAt: 2026-12-15T15:04:33Z
+  defaultBranch: main
+  headSha: b7661a8dc3c9706a8221b747ea22e0899164a997
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - anthropic
+    - chatgpt
+    - claude
+    - codex
+    - evermind
+    - hermes
+    - hermes-agent
+    - llm
+    - openai
+    - openclaw
+    - openhuman
+    - self-evolving
+    - self-improving
+    - recursive-self-improvement
+    - rsi
+    - multi-agent
+    - multi-agent-systems
+    - super-agent
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

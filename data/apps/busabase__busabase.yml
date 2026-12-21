@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - herramientas-ia
   - docs
   - ai
 stack:
@@ -18,6 +19,7 @@ stack:
 license: MIT
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 865
   forks: 95

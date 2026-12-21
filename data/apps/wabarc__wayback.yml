@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - social
-  - productivity
+  - chat
+  - files
 stack:
   - go
   - docker

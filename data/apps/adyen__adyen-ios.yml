@@ -10,7 +10,6 @@ platforms:
   - ios
 categories:
   - ecommerce
-  - finance
 stack:
   - swiftui
 license: MIT

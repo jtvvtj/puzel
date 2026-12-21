@@ -1,0 +1,79 @@
+id: kubestellar__console
+name: console
+owner: kubestellar
+repo: kubestellar/console
+url: https://github.com/kubestellar/console
+homepage: https://console.kubestellar.io
+description: World's first fully integrated and fully Automated Kubernetes management and orchestration solution
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - por-revisar
+  - dashboard
+  - devtools
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 160
+  forks: 157
+  openIssues: 16
+  pushedAt: 2026-12-20T23:53:22Z
+  createdAt: 2026-01-16T06:32:19Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Go
+    - Shell
+    - JavaScript
+    - HTML
+    - Python
+  latestRelease:
+    tag: v0.4.3
+    publishedAt: 2026-12-20T08:17:09Z
+  defaultBranch: main
+  headSha: 05f77c712ea9b86e3dc37c79cd6ebbb79b6c6641
+  isTemplate: false
+  topics:
+    - ai
+    - cloud-native
+    - cncf
+    - dashboard
+    - developer-tools
+    - kubernetes
+    - kubestellar
+    - llm
+    - multi-cluster
+    - observability
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.5
+  scorecardDate: 2026-04-19T02:08:40Z
+  scorecardVulns: 7
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 4.2
+  recency: 20
+  scorecard: 11.3
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:30.062Z

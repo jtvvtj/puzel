@@ -1,0 +1,65 @@
+id: eigenwise__atomic-agents
+name: atomic-agents
+owner: Eigenwise
+repo: Eigenwise/atomic-agents
+url: https://github.com/Eigenwise/atomic-agents
+homepage: https://eigenwise.github.io/atomic-agents/
+description: Building AI agents, atomically
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 6372
+  forks: 575
+  openIssues: 5
+  pushedAt: 2026-12-20T11:36:19Z
+  createdAt: 2024-06-03T08:24:07Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - PowerShell
+  latestRelease:
+    tag: v2.16.3
+    publishedAt: 2026-12-20T10:49:27Z
+  defaultBranch: main
+  headSha: 5aaa1f0c0efb9938cec580674fc21f90ce57a09d
+  isTemplate: false
+  topics:
+    - ai
+    - artificial-intelligence
+    - large-language-model
+    - large-language-models
+    - llms
+    - openai
+    - openai-api
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 17.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

@@ -12,9 +12,7 @@ platforms:
   - android
   - server
 categories:
-  - chat
-  - ai
-  - auth
+  - devtools
 stack:
   - nextjs
   - react-native

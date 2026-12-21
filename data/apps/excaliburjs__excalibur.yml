@@ -1,0 +1,75 @@
+id: excaliburjs__excalibur
+name: Excalibur
+owner: excaliburjs
+repo: excaliburjs/Excalibur
+url: https://github.com/excaliburjs/Excalibur
+homepage: https://excaliburjs.com
+description: 🎮 Your friendly TypeScript 2D game engine for the web 🗡️
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack:
+  - react
+  - typescript
+  - vite
+license: BSD-2-Clause
+sources:
+  - curated
+metrics:
+  stars: 2401
+  forks: 246
+  openIssues: 36
+  pushedAt: 2026-12-17T20:13:21Z
+  createdAt: 2013-01-05T17:05:56Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - MDX
+    - JavaScript
+    - HTML
+    - CSS
+    - GLSL
+  latestRelease:
+    tag: v1.0.1
+    publishedAt: 2026-11-13T05:52:37Z
+  defaultBranch: main
+  headSha: 24ecb2fd840a8d0fb388b674ca4ee2f63c9083b9
+  isTemplate: false
+  topics:
+    - excalibur
+    - game-development
+    - game-engine
+    - gamedev
+    - typescript
+    - html5-canvas
+    - game-framework
+    - games
+    - excaliburjs
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 5.7
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

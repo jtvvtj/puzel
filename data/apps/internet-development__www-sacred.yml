@@ -8,7 +8,8 @@ description: SRCL is an open-source React component and style repository that he
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - mobile-ui
 stack:
   - nextjs
   - react

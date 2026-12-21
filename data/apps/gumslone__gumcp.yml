@@ -12,7 +12,6 @@ platforms:
 categories:
   - dashboard
   - analytics
-  - iot
 stack: []
 license: MIT
 sources:

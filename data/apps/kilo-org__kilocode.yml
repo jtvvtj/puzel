@@ -9,8 +9,9 @@ kind: app
 platforms:
   - cli
 categories:
+  - programacion
   - devtools
-  - ai
+  - por-revisar
 stack:
   - typescript
 license: MIT

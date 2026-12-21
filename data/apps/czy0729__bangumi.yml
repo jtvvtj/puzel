@@ -10,7 +10,8 @@ platforms:
   - ios
   - android
   - desktop
-categories: []
+categories:
+  - por-revisar
 stack:
   - react-native
   - expo

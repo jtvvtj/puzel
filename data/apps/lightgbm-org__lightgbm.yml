@@ -1,0 +1,76 @@
+id: lightgbm-org__lightgbm
+name: LightGBM
+owner: lightgbm-org
+repo: lightgbm-org/LightGBM
+url: https://github.com/lightgbm-org/LightGBM
+homepage: https://lightgbm.readthedocs.io/en/latest/
+description: A fast, distributed, high performance gradient boosting (GBT, GBDT, GBRT, GBM or MART) framework based on decision tree algorithms, used for ranking, classification and many other machine learning tasks.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 19099
+  forks: 4142
+  openIssues: 459
+  pushedAt: 2026-12-20T14:55:12Z
+  createdAt: 2016-08-05T05:45:50Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - R
+    - Cuda
+    - C
+    - Shell
+  latestRelease:
+    tag: v4.7.0
+    publishedAt: 2026-07-18T20:20:12Z
+  defaultBranch: main
+  headSha: 06ed94479827680bcbf3de502548699bff2c5c8e
+  isTemplate: false
+  topics:
+    - gbdt
+    - gbm
+    - machine-learning
+    - data-mining
+    - distributed
+    - lightgbm
+    - gbrt
+    - decision-trees
+    - gradient-boosting
+    - python
+    - r
+    - parallel
+    - kaggle
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 21.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:54.317Z

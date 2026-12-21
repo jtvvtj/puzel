@@ -11,8 +11,8 @@ platforms:
   - desktop
   - cli
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - remix
   - react
@@ -24,6 +24,7 @@ stack:
 license: MIT
 sources:
   - awesome-flutter
+  - awesome-ai-agents
 metrics:
   stars: 93449
   forks: 12506

@@ -1,0 +1,56 @@
+id: genlayerlabs__yeagerai-agent
+name: yeagerai-agent
+owner: genlayerlabs
+repo: genlayerlabs/yeagerai-agent
+url: https://github.com/genlayerlabs/yeagerai-agent
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 591
+  forks: 62
+  openIssues: 6
+  pushedAt: 2026-06-05T20:25:58Z
+  createdAt: 2023-04-05T23:28:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease: null
+  defaultBranch: main
+  headSha: 3c891b15c2eba7ff0852432defe56530b3be7079
+  isTemplate: false
+  topics:
+    - yeager-squad-dev
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 33
+scoreBreakdown:
+  stars: 8.9
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

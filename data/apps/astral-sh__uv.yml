@@ -1,0 +1,68 @@
+id: astral-sh__uv
+name: uv
+owner: astral-sh
+repo: astral-sh/uv
+url: https://github.com/astral-sh/uv
+homepage: https://docs.astral.sh/uv
+description: An extremely fast Python package and project manager, written in Rust.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 93552
+  forks: 4009
+  openIssues: 2377
+  pushedAt: 2026-12-20T21:20:42Z
+  createdAt: 2023-10-02T20:24:11Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - Shell
+    - Dockerfile
+    - Batchfile
+    - PowerShell
+  latestRelease:
+    tag: 0.14.0
+    publishedAt: 2026-12-17T22:59:47Z
+  defaultBranch: main
+  headSha: d702093e2b3df49a9edb1fdfb708d6fc562e47ff
+  isTemplate: false
+  topics:
+    - packaging
+    - python
+    - resolver
+    - uv
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

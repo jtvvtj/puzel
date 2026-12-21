@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - ciencia
+  - chat
   - analytics
-  - ai
 stack:
   - go
   - typescript

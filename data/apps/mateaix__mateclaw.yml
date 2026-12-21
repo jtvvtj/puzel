@@ -1,0 +1,85 @@
+id: mateaix__mateclaw
+name: mateclaw
+owner: mateaix
+repo: mateaix/mateclaw
+url: https://github.com/mateaix/mateclaw
+homepage: https://claw.mate.vip
+description: 🤖 MateClaw — Your second brain with Multi-Agent Orchestration, MCP Protocol, Skills & Memory, Dream, and Multi-Channel Support. Built on Spring AI Alibaba.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - vue
+  - spring
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1228
+  forks: 375
+  openIssues: 183
+  pushedAt: 2026-12-18T08:54:11Z
+  createdAt: 2026-04-04T10:53:35Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Vue
+    - TypeScript
+    - TeX
+    - Python
+    - BibTeX Style
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-11-20T03:20:26Z
+  defaultBranch: dev
+  headSha: 90a51374e416a67fcef00f796bb44cb11c1cd9de
+  isTemplate: false
+  topics:
+    - ai-agent
+    - dingtalk-robot
+    - feishu-bot
+    - mcp-protocol
+    - multi-agent
+    - openclaw
+    - plan-and-execute
+    - spring-ai
+    - spring-boot
+    - telegrambot
+    - tool-calling
+    - skills
+    - agent
+    - llm-wiki
+    - multiagent
+    - agent-harness
+    - loop-engineering
+    - agentscope-java
+    - spring-ai-openai
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 55
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

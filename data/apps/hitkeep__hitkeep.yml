@@ -11,10 +11,7 @@ platforms:
   - server
 categories:
   - dashboard
-  - ecommerce
   - analytics
-  - ai
-  - auth
 stack:
   - go
   - typescript

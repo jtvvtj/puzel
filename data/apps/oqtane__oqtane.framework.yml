@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
   - blog-cms
-  - productivity
 stack:
   - dotnet
 license: MIT

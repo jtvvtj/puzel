@@ -1,0 +1,66 @@
+id: google-deepmind__sonnet
+name: sonnet
+owner: google-deepmind
+repo: google-deepmind/sonnet
+url: https://github.com/google-deepmind/sonnet
+homepage: https://sonnet.dev/
+description: TensorFlow-based neural network library
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 9982
+  forks: 1311
+  openIssues: 33
+  pushedAt: 2026-12-10T05:07:33Z
+  createdAt: 2017-04-03T11:34:35Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Starlark
+    - Shell
+  latestRelease:
+    tag: v2.0.2
+    publishedAt: 2024-01-02T11:08:14Z
+  defaultBranch: v2
+  headSha: 1c3b3e4dad22de663e992107531d2966fd7904aa
+  isTemplate: false
+  topics:
+    - machine-learning
+    - artificial-intelligence
+    - neural-networks
+    - deep-learning
+    - tensorflow
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 19.2
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:01.960Z

@@ -9,13 +9,16 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - programacion
+  - por-revisar
 stack:
   - express
   - typescript
 license: MIT
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 79853
   forks: 6943

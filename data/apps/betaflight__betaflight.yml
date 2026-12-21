@@ -1,0 +1,66 @@
+id: betaflight__betaflight
+name: betaflight
+owner: betaflight
+repo: betaflight/betaflight
+url: https://github.com/betaflight/betaflight
+homepage: null
+description: Open Source Flight Controller Firmware
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 11927
+  forks: 4224
+  openIssues: 109
+  pushedAt: 2026-12-20T03:58:18Z
+  createdAt: 2015-06-08T10:37:44Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+    - C++
+    - Linker Script
+    - HTML
+    - Python
+  latestRelease:
+    tag: 2026.12.2
+    publishedAt: 2026-12-10T19:56:39Z
+  defaultBranch: master
+  headSha: 533e61ed5158efd07e0350ddb04c54c050978cd4
+  isTemplate: false
+  topics:
+    - betaflight
+    - cleanflight
+    - flight-controller
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 8.1
+  ci: 10
+  license: 8
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - productivity
-  - analytics
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - react

@@ -1,0 +1,82 @@
+id: zentralopensource__zentral
+name: zentral
+owner: zentralopensource
+repo: zentralopensource/zentral
+url: https://github.com/zentralopensource/zentral
+homepage: https://www.zentral.com
+description: Zentral is a control plane for secure, observable Apple endpoints in enterprises. Configure, observe, and enforce the desired state of every Apple endpoint. Manage that desired state as code through GitOps and Terraform.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+  - por-revisar
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 899
+  forks: 95
+  openIssues: 20
+  pushedAt: 2026-12-19T21:14:32Z
+  createdAt: 2015-10-20T14:03:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - SCSS
+    - Shell
+    - Dockerfile
+    - JavaScript
+  latestRelease:
+    tag: v2026.5
+    publishedAt: 2026-08-21T13:38:51Z
+  defaultBranch: main
+  headSha: 587f8e8322c16f0b148cd1103b02922963c05965
+  isTemplate: false
+  topics:
+    - macos
+    - inventory
+    - elasticsearch
+    - endpoint-management
+    - endpoint-security
+    - events
+    - gitops
+    - jamf
+    - mdm
+    - munki
+    - osquery
+    - santa
+    - splunk
+    - sumologic
+    - terraform
+    - unified-view
+    - apple-mdm
+    - config-as-code
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 10.5
+  recency: 20
+  scorecard: 12.3
+  ci: 10
+  license: 3
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

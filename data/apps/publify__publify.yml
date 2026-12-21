@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - blog-cms
-  - analytics
 stack:
   - rails
 license: MIT

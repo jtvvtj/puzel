@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
-  - blog-cms
-  - ai
+  - por-revisar
 stack:
   - laravel
   - postgres

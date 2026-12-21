@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - ecommerce
+  - programacion
   - devtools
 stack:
   - electron

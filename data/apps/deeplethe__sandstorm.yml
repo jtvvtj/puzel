@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
-  - ai
+  - por-revisar
 stack:
   - rust
   - typescript

@@ -1,0 +1,74 @@
+id: cesanta__mongoose
+name: mongoose
+owner: cesanta
+repo: cesanta/mongoose
+url: https://github.com/cesanta/mongoose
+homepage: https://mongoose.ws
+description: Embedded web server, with TCP/IP network stack, MQTT and Websocket
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - iot
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-embedded
+metrics:
+  stars: 13189
+  forks: 2957
+  openIssues: 0
+  pushedAt: 2026-12-18T13:17:38Z
+  createdAt: 2012-08-14T15:09:51Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Makefile
+    - JavaScript
+    - HTML
+    - Assembly
+  latestRelease:
+    tag: "7.24"
+    publishedAt: 2026-11-18T12:56:57Z
+  defaultBranch: master
+  headSha: 7167b160e71c708f9c4539f64319ca43366b0257
+  isTemplate: false
+  topics:
+    - websocket
+    - mqtt
+    - embedded
+    - webserver
+    - web-server
+    - iot
+    - http
+    - tcp
+    - udp
+    - tcpip
+    - tls13
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 20.2
+  recency: 20
+  scorecard: 8.6
+  ci: 10
+  license: 3
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:57.545Z

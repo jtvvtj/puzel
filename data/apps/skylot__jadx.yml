@@ -1,0 +1,67 @@
+id: skylot__jadx
+name: jadx
+owner: skylot
+repo: skylot/jadx
+url: https://github.com/skylot/jadx
+homepage: null
+description: Dex to Java decompiler
+kind: app
+platforms:
+  - android
+categories:
+  - ingenieria-inversa
+stack:
+  - kotlin-android
+license: Apache-2.0
+sources:
+  - awesome-reversing
+  - curated
+metrics:
+  stars: 52406
+  forks: 6019
+  openIssues: 423
+  pushedAt: 2026-12-14T23:50:35Z
+  createdAt: 2013-03-18T17:08:21Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Smali
+    - Kotlin
+    - Lex
+    - Go Template
+  latestRelease:
+    tag: v1.5.7
+    publishedAt: 2026-11-18T20:44:35Z
+  defaultBranch: master
+  headSha: 63356dd4742b4703e991d12e261ce2eb35bd5a77
+  isTemplate: false
+  topics:
+    - android
+    - dex
+    - java
+    - decompiler
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 92
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 7.2
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:32.814Z

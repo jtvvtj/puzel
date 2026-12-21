@@ -1,0 +1,68 @@
+id: keras-team__keras
+name: keras
+owner: keras-team
+repo: keras-team/keras
+url: https://github.com/keras-team/keras
+homepage: http://keras.io/
+description: Deep Learning for humans
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 64500
+  forks: 19807
+  openIssues: 236
+  pushedAt: 2026-12-19T02:52:24Z
+  createdAt: 2015-03-28T00:35:42Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v3.16.0
+    publishedAt: 2026-12-03T21:42:56Z
+  defaultBranch: master
+  headSha: de7508ed6fe112450cf9139088ee1c0795976ffc
+  isTemplate: false
+  topics:
+    - deep-learning
+    - tensorflow
+    - neural-networks
+    - machine-learning
+    - data-science
+    - python
+    - jax
+    - pytorch
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.4
+  scorecardDate: 2026-12-19T02:52:46Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 96
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 11.1
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

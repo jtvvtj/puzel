@@ -1,0 +1,84 @@
+id: muvon__octomind
+name: octomind
+owner: Muvon
+repo: Muvon/octomind
+url: https://github.com/Muvon/octomind
+homepage: https://octomind.run
+description: "Open-source AI coding agent and agent runtime: one binary, any model, MCP-native. Runs in terminal, CI, or as a daemon."
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - rust
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 673
+  forks: 105
+  openIssues: 9
+  pushedAt: 2026-12-20T15:28:02Z
+  createdAt: 2025-06-01T11:09:23Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Shell
+    - Python
+    - Makefile
+    - PowerShell
+    - JavaScript
+  latestRelease:
+    tag: 0.82.0
+    publishedAt: 2026-12-19T11:26:51Z
+  defaultBranch: master
+  headSha: f15e5704fdc3131a10687d2e0d84de9617a52d64
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai
+    - cli
+    - developer-tools
+    - mcp
+    - vibe-coding
+    - ai-assistant
+    - autonomous-agents
+    - claude-code
+    - code-assistant
+    - ai-agents
+    - rust
+    - agent-client-protocol
+    - ai-coding-agent
+    - claude-code-alternative
+    - coding-agent
+    - deepseek
+    - llm
+    - ollama
+    - openrouter
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

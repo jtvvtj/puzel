@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - crm-erp
+  - por-revisar
 stack:
   - docker
 license: MPL-2.0

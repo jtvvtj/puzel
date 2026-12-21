@@ -1,0 +1,85 @@
+id: the-open-agent__openagent
+name: openagent
+owner: the-open-agent
+repo: the-open-agent/openagent
+url: https://github.com/the-open-agent/openagent
+homepage: https://openagentai.org
+description: "⚡️next-generation personal AI assistant powered by LLM, RAG and agent loops, supporting computer-use, browser-use and coding agent, demo: https://demo.openagentai.org"
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 5792
+  forks: 678
+  openIssues: 49
+  pushedAt: 2026-12-19T18:03:18Z
+  createdAt: 2020-05-29T02:45:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - JavaScript
+    - Dockerfile
+    - PowerShell
+  latestRelease:
+    tag: v2.89.2
+    publishedAt: 2026-09-01T14:04:35Z
+  defaultBranch: master
+  headSha: 4537a5a791fb25cb33197786bb0ab71d8dda275d
+  isTemplate: false
+  topics:
+    - chatgpt
+    - gpt
+    - knowledge-base
+    - langchain
+    - openai
+    - chatbot
+    - llm
+    - rag
+    - multi-agent
+    - agi
+    - agent
+    - mcp
+    - model-context-protocol
+    - openclaw
+    - agentic
+    - agentic-ai
+    - harness
+    - openagent
+    - hermes-agent
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 17.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:44.664Z

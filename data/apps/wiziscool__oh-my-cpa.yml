@@ -10,10 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - herramientas-ia
   - dashboard
-  - analytics
   - ai
-  - auth
 stack:
   - react
   - go

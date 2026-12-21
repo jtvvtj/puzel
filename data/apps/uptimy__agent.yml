@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - analytics
-  - ai
-  - health
 stack:
   - go
   - typescript

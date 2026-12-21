@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - media
+  - por-revisar
 stack:
   - express
   - typescript

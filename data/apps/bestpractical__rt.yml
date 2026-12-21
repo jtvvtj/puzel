@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - productivity
-  - crm-erp
 stack:
   - docker
 license: GPL-2.0

@@ -1,0 +1,76 @@
+id: pgalko__bambooai
+name: BambooAI
+owner: pgalko
+repo: pgalko/BambooAI
+url: https://github.com/pgalko/BambooAI
+homepage: bambooai.org
+description: AI-powered data analysis workbench built for transparency, reproducibility and user control. Inspect the code and evidence behind results, verify calculations through replay, and choose from a wide range of models, including local open-weight models.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 861
+  forks: 97
+  openIssues: 16
+  pushedAt: 2026-12-19T06:37:15Z
+  createdAt: 2023-05-07T01:25:51Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - HCL
+  latestRelease:
+    tag: v2.11.0
+    publishedAt: 2026-12-09T11:52:32Z
+  defaultBranch: main
+  headSha: af4c397a8de195805cf7fc30800b48942a838ed4
+  isTemplate: false
+  topics:
+    - llm
+    - pandas
+    - python
+    - ai
+    - data-analysis
+    - data-science
+    - ai-agents
+    - ollama
+    - vllm
+    - docker
+    - openrouter
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 10.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:04.390Z

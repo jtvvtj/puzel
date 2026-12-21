@@ -10,7 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - design
+  - por-revisar
 stack:
   - sveltekit
   - svelte

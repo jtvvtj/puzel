@@ -1,0 +1,88 @@
+id: fleetdm__fleet
+name: fleet
+owner: fleetdm
+repo: fleetdm/fleet
+url: https://github.com/fleetdm/fleet
+homepage: https://fleetdm.com
+description: AI-native device management for every OS
+kind: app
+platforms:
+  - web
+  - ios
+categories:
+  - seguridad
+stack:
+  - react
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7401
+  forks: 1243
+  openIssues: 3947
+  pushedAt: 2026-12-20T23:10:17Z
+  createdAt: 2020-11-03T22:17:18Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - JavaScript
+    - PowerShell
+    - Shell
+    - Augeas
+  latestRelease:
+    tag: fleet-v5.0.1
+    publishedAt: 2026-12-19T04:48:51Z
+  defaultBranch: main
+  headSha: 2ad39af21c8649cb2da1754fac2abf755df852e2
+  isTemplate: false
+  topics:
+    - osquery
+    - gitops
+    - device-management
+    - vulnerability-management
+    - mdm
+    - orchestration
+    - security
+    - software-management
+    - telemetry
+    - ios
+    - patching
+    - scripting
+    - linux
+    - open-source
+    - macos
+    - powershell
+    - ai-native
+    - endpoint
+    - ipados
+    - rugged
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-12-20T00:52:48Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 18.1
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

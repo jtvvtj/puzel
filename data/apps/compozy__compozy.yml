@@ -1,0 +1,84 @@
+id: compozy__compozy
+name: compozy
+owner: compozy
+repo: compozy/compozy
+url: https://github.com/compozy/compozy
+homepage: https://compozy.com
+description: "An operating system for AI agents. The autonomous control plane for your agents: see and steer every Claude Code, Codex, and Cursor session. Always-on agents check in on their own, and you step in only when one needs you."
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - go
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2956
+  forks: 206
+  openIssues: 43
+  pushedAt: 2026-12-21T00:36:39Z
+  createdAt: 2026-03-28T05:24:12Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Python
+    - MDX
+    - JavaScript
+    - CSS
+  latestRelease:
+    tag: v0.8.13
+    publishedAt: 2026-12-20T07:14:12Z
+  defaultBranch: main
+  headSha: 6cb9cbfec600f6ba9e3fb0691fb15c13b9207f36
+  isTemplate: false
+  topics:
+    - acp
+    - agent-client-protocol
+    - agent-orchestration
+    - ai-agents
+    - automation
+    - claude-code
+    - cli
+    - codex
+    - coding-agents
+    - cursor
+    - developer-tools
+    - golang
+    - local-first
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 14.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

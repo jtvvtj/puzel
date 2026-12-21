@@ -1,0 +1,70 @@
+id: skardyy__mcat
+name: mcat
+owner: Skardyy
+repo: Skardyy/mcat
+url: https://github.com/Skardyy/mcat
+homepage: null
+description: Terminal image, video, PDF, and Markdown viewer
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - media
+stack:
+  - rust
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1516
+  forks: 71
+  openIssues: 6
+  pushedAt: 2026-12-12T13:13:35Z
+  createdAt: 2025-04-14T12:27:49Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2026-12-12T13:27:50Z
+  defaultBranch: main
+  headSha: db532c7220153f9204565544c6b77b342752daee
+  isTemplate: false
+  topics:
+    - markdown
+    - iterm
+    - kitty
+    - sixel
+    - terminal-graphics
+    - ascii
+    - ls
+    - cli
+    - image-viewer
+    - pdf
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 12.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

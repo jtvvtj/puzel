@@ -1,0 +1,60 @@
+id: meridian59__meridian59
+name: Meridian59
+owner: Meridian59
+repo: Meridian59/Meridian59
+url: https://github.com/Meridian59/Meridian59
+homepage: meridian59.com
+description: The MMORPG Meridian 59
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 528
+  forks: 273
+  openIssues: 35
+  pushedAt: 2026-12-20T19:51:28Z
+  createdAt: 2012-09-02T22:33:24Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Makefile
+    - TeX
+    - M4
+    - Python
+  latestRelease: null
+  defaultBranch: master
+  headSha: cd625bf277ce400bef40725e6fc74e8a39b2865a
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 8.5
+  recency: 20
+  scorecard: 5.6
+  ci: 10
+  license: 3
+  forks: 2.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:07.144Z

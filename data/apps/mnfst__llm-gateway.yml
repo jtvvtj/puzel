@@ -10,14 +10,15 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - analytics
+  - herramientas-ia
+  - devtools
   - ai
 stack:
   - typescript
 license: MIT
 sources:
   - awesome-selfhosted
+  - awesome-ai-agents
 metrics:
   stars: 7634
   forks: 528

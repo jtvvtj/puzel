@@ -10,6 +10,7 @@ platforms:
   - desktop
   - cli
 categories:
+  - programacion
   - devtools
 stack:
   - tauri

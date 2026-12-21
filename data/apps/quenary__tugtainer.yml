@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - analytics
-  - media
 stack:
   - angular
   - typescript

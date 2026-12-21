@@ -10,7 +10,8 @@ platforms:
   - web
   - server
   - cli
-categories: []
+categories:
+  - por-revisar
 stack:
   - go
   - docker

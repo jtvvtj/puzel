@@ -10,8 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - programacion
+  - por-revisar
   - devtools
-  - ai
 stack:
   - typescript
 license: MIT

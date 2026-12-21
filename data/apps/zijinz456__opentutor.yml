@@ -10,9 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - docs
-  - ai
+  - apps-con-ia
   - education
+  - ai
 stack:
   - nextjs
   - react

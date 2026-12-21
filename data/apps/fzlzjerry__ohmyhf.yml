@@ -8,7 +8,9 @@ description: Unofficial cross-platform desktop client for the Hugging Face Hub
 kind: app
 platforms:
   - desktop
-categories: []
+categories:
+  - aprendizaje-automatico
+  - ai
 stack:
   - electron
   - typescript

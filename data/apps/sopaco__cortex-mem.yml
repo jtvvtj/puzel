@@ -1,0 +1,71 @@
+id: sopaco__cortex-mem
+name: cortex-mem
+owner: sopaco
+repo: sopaco/cortex-mem
+url: https://github.com/sopaco/cortex-mem
+homepage: https://sopaco.github.io/cortex.github.com/
+description: 🧠 The production-ready cognitive foundation for autonomous systems such as Embodied-AI and OpenClaw. For memory management, from extraction and search to automated optimization, with SKILL, CLI, API, MCP, and insights dashboard out-of-the-box.
+kind: app
+platforms:
+  - web
+  - cli
+categories:
+  - por-revisar
+stack:
+  - svelte
+  - rust
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 321
+  forks: 26
+  openIssues: 1
+  pushedAt: 2026-07-22T03:33:42Z
+  createdAt: 2025-11-30T13:36:55Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Svelte
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: 2.7.1
+    publishedAt: 2026-04-25T15:25:16Z
+  defaultBranch: main
+  headSha: 82a1c83c4b1c2d03d69d825309040f370dc16635
+  isTemplate: false
+  topics:
+    - clawhub
+    - embodied-agent
+    - embodied-cognition
+    - openclaw
+    - skills
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 50
+scoreBreakdown:
+  stars: 6.7
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:18.648Z

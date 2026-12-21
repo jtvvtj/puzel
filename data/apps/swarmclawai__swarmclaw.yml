@@ -1,0 +1,92 @@
+id: swarmclawai__swarmclaw
+name: swarmclaw
+owner: swarmclawai
+repo: swarmclawai/swarmclaw
+url: https://github.com/swarmclawai/swarmclaw
+homepage: https://www.swarmclaw.ai
+description: Open-source self-hosted AI agent runtime and multi-agent framework for autonomous agent swarms. Agent memory, MCP tools, schedules, delegation, and 23+ LLM providers (Claude, GPT, Gemini, OpenRouter, Ollama). A practical Claude Code and LangChain alternative.
+kind: app
+platforms:
+  - web
+  - desktop
+  - server
+categories:
+  - agentes
+  - ai
+stack:
+  - nextjs
+  - react
+  - electron
+  - tailwind
+  - shadcn
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 711
+  forks: 145
+  openIssues: 15
+  pushedAt: 2026-06-30T20:58:13Z
+  createdAt: 2026-02-18T22:21:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.9.40
+    publishedAt: 2026-06-30T20:31:04Z
+  defaultBranch: main
+  headSha: ed38ba5329c20e48c03b4a4028f4a76a1a75e2d1
+  isTemplate: false
+  topics:
+    - openclaw
+    - ai
+    - orchestration
+    - agent-framework
+    - agents
+    - ai-agents
+    - autonomous-agents
+    - claude
+    - llm
+    - mcp
+    - mcp-server
+    - multi-agent
+    - self-hosted
+    - ollama
+    - agent-memory
+    - agent-runtime
+    - agent-swarm
+    - ai-agent-framework
+    - claude-code-alternative
+    - langchain-alternative
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 46
+scoreBreakdown:
+  stars: 9.6
+  recency: 12
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T01:03:24.384Z

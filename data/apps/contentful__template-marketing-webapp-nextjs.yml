@@ -8,7 +8,8 @@ description: Next.js marketing website starter template
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - landing
 stack:
   - nextjs
   - react

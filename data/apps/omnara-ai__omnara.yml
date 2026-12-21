@@ -1,0 +1,77 @@
+id: omnara-ai__omnara
+name: omnara
+owner: omnara-ai
+repo: omnara-ai/omnara
+url: https://github.com/omnara-ai/omnara
+homepage: https://www.omnara.com
+description: The open-source managed agent platform. A self-hostable alternative to Claude Managed Agents and OpenAI's Agents API.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - go
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3504
+  forks: 287
+  openIssues: 9
+  pushedAt: 2026-12-19T00:33:12Z
+  createdAt: 2025-07-09T01:30:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - PLpgSQL
+    - Makefile
+    - Shell
+    - JavaScript
+  latestRelease:
+    tag: cluster-v0.2.42
+    publishedAt: 2026-12-17T19:40:03Z
+  defaultBranch: main
+  headSha: 469ccf5b8d652d2a1fba59f3b100a5f96391d48a
+  isTemplate: false
+  topics:
+    - agent-infrastructure
+    - managed-agents
+    - durable-agents
+    - agent-platform
+    - agents-api
+    - ai-infrastructure
+    - cloud-agents
+    - durable-execution
+    - agent-runtime
+    - claude-managed-agents
+    - self-hosted-agents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 15.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

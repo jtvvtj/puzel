@@ -1,0 +1,74 @@
+id: naivesystems__analyze
+name: analyze
+owner: naivesystems
+repo: naivesystems/analyze
+url: https://github.com/naivesystems/analyze
+homepage: null
+description: NaiveSystems Analyze is a static analysis tool for code security and compliance.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack:
+  - go
+license: GPL-3.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 209
+  forks: 30
+  openIssues: 3
+  pushedAt: 2025-12-29T02:22:20Z
+  createdAt: 2022-03-24T13:19:09Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Go
+    - Starlark
+    - Shell
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: 2023.4.1.0
+    publishedAt: 2023-12-20T21:11:49Z
+  defaultBranch: master
+  headSha: 5d3b3e086b43041853dc141be53569020cba9bea
+  isTemplate: false
+  topics:
+    - autosar
+    - misra-c
+    - static-analysis
+    - misra
+    - cert
+    - code-scanning
+    - coding-standards
+    - cpp14
+    - cppcheck
+    - functional-safety
+    - iso26262
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 29
+scoreBreakdown:
+  stars: 5.2
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:21.955Z

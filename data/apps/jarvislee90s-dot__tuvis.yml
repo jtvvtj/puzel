@@ -10,9 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - analytics
+  - programacion
   - devtools
-  - ai
 stack:
   - react
   - tauri

@@ -1,0 +1,69 @@
+id: continuedev__continue
+name: continue
+owner: continuedev
+repo: continuedev/continue
+url: https://github.com/continuedev/continue
+homepage: https://continue.dev
+description: open-source coding agent
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 36703
+  forks: 5649
+  openIssues: 250
+  pushedAt: 2026-12-20T11:00:14Z
+  createdAt: 2023-05-24T03:39:39Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Kotlin
+    - Python
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v2.0.0-vscode
+    publishedAt: 2026-06-19T00:24:01Z
+  defaultBranch: main
+  headSha: 5522c6f44ca0ac3528b37244818fbfa39b5af470
+  isTemplate: false
+  topics:
+    - open-source
+    - developer-tools
+    - ai
+    - agent
+    - cli
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 23.9
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:05.371Z

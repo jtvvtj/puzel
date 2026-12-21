@@ -1,0 +1,82 @@
+id: dreamfactorysoftware__dreamfactory
+name: dreamfactory
+owner: dreamfactorysoftware
+repo: dreamfactorysoftware/dreamfactory
+url: https://github.com/dreamfactorysoftware/dreamfactory
+homepage: https://www.dreamfactory.com
+description: DreamFactory is a secure, self-hosted enterprise data access platform that provides governed API access to any data source, connecting enterprise applications and on-prem LLMs with role-based access and identity passthrough.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - vue
+  - laravel
+license: Apache-2.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 1790
+  forks: 354
+  openIssues: 2
+  pushedAt: 2026-11-05T03:35:32Z
+  createdAt: 2015-04-30T13:26:04Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - PHP
+    - Blade
+    - PowerShell
+    - HTML
+    - JavaScript
+  latestRelease:
+    tag: 7.7.1
+    publishedAt: 2026-09-24T21:29:51Z
+  defaultBranch: master
+  headSha: a5eea89c403717f24c28ea64efcb2b478d7ac1f2
+  isTemplate: false
+  topics:
+    - dreamfactory
+    - laravel
+    - framework
+    - php
+    - api
+    - rest
+    - openapi
+    - automatic-api
+    - api-generation
+    - api-generator
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.4
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv:
+    critical: 18
+    criticalUnfixed: 0
+    high: 88
+    total: 203
+    deps: 1408
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 47
+scoreBreakdown:
+  stars: 12.9
+  recency: 16
+  scorecard: 5.1
+  ci: 0
+  license: 10
+  forks: 3.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:24:50.810Z

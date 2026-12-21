@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - blog-cms
+  - programacion
   - devtools
-  - ai
 stack:
   - docker
 license: MIT

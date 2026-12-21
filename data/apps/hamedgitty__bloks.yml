@@ -11,7 +11,9 @@ platforms:
   - desktop
   - server
 categories:
-  - ai
+  - programacion
+  - devtools
+  - por-revisar
 stack:
   - react
   - electron

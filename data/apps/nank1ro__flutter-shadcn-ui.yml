@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - mobile-ui
+  - por-revisar
 stack:
   - flutter
   - shadcn

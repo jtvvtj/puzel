@@ -10,6 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - crm
+  - erp
   - finance
   - crm-erp
 stack:
@@ -17,6 +19,7 @@ stack:
 license: GPL-3.0
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 7866
   forks: 3621

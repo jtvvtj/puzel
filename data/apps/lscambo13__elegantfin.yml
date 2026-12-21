@@ -10,7 +10,8 @@ platforms:
   - web
   - android
   - server
-categories: []
+categories:
+  - media
 stack:
   - kotlin-android
 license: GPL-2.0

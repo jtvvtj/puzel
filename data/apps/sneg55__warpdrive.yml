@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - files
-  - crm-erp
+  - crm
 stack:
   - nextjs
   - react

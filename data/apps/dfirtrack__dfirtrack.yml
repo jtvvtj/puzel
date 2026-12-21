@@ -1,0 +1,66 @@
+id: dfirtrack__dfirtrack
+name: dfirtrack
+owner: dfirtrack
+repo: dfirtrack/dfirtrack
+url: https://github.com/dfirtrack/dfirtrack
+homepage: null
+description: DFIRTrack - The Incident Response Tracking Application
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - django
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 542
+  forks: 86
+  openIssues: 1
+  pushedAt: 2026-01-13T14:54:31Z
+  createdAt: 2018-11-11T22:14:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Jinja
+    - Shell
+  latestRelease: null
+  defaultBranch: master
+  headSha: e2b134f1ebbb5e03c101f4c835a568619fccd4af
+  isTemplate: false
+  topics:
+    - incident-response
+    - digital-forensics
+    - dfir
+    - incident-response-tooling
+    - incident-management
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 31
+scoreBreakdown:
+  stars: 8.6
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 2.1
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

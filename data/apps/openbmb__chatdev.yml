@@ -1,0 +1,64 @@
+id: openbmb__chatdev
+name: ChatDev
+owner: OpenBMB
+repo: OpenBMB/ChatDev
+url: https://github.com/OpenBMB/ChatDev
+homepage: https://arxiv.org/abs/2307.07924
+description: "ChatDev 2.0: Dev All through LLM-powered Multi-Agent Collaboration"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - vue
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 34988
+  forks: 4373
+  openIssues: 62
+  pushedAt: 2026-11-06T07:37:13Z
+  createdAt: 2023-08-28T02:18:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Vue
+    - JavaScript
+    - CSS
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-03-23T02:10:51Z
+  defaultBranch: main
+  headSha: 464a681ba7bda869db97a50c5fa707c9a0fb57a0
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 65
+scoreBreakdown:
+  stars: 23.7
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:05.369Z

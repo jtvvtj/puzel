@@ -1,0 +1,76 @@
+id: hledgerorg__hledger
+name: hledger
+owner: hledgerorg
+repo: hledgerorg/hledger
+url: https://github.com/hledgerorg/hledger
+homepage: https://hledger.org
+description: Robust, fast, intuitive plain text accounting tool with CLI, TUI and web interfaces.
+kind: app
+platforms:
+  - cli
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 4868
+  forks: 437
+  openIssues: 275
+  pushedAt: 2026-12-20T19:43:15Z
+  createdAt: 2013-04-08T16:41:47Z
+  primaryLanguage: Haskell
+  languages:
+    - Haskell
+    - Roff
+    - JavaScript
+    - Shell
+    - Python
+    - Just
+  latestRelease:
+    tag: "2.0"
+    publishedAt: 2026-12-02T01:23:03Z
+  defaultBranch: main
+  headSha: 923c00eff14c32d76a43a1591c09cb27b350a3b0
+  isTemplate: false
+  topics:
+    - hledger
+    - haskell
+    - ledger
+    - web-application
+    - console-application
+    - command-line-tool
+    - tui
+    - accounting
+    - plaintext
+    - finance
+    - haskell-applications
+    - plaintextaccounting
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 16.6
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:07.096Z

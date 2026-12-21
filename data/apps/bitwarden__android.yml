@@ -9,7 +9,7 @@ kind: app
 platforms:
   - android
 categories:
-  - auth
+  - por-revisar
 stack:
   - kotlin-android
   - typescript

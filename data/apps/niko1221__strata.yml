@@ -1,0 +1,63 @@
+id: niko1221__strata
+name: Strata
+owner: Niko1221
+repo: Niko1221/Strata
+url: https://github.com/Niko1221/Strata
+homepage: null
+description: "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 66896
+  forks: 7475
+  openIssues: 1761
+  pushedAt: 2026-12-20T23:42:34Z
+  createdAt: 2026-09-24T16:40:20Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Cuda
+    - JavaScript
+    - Metal
+    - TypeScript
+  latestRelease:
+    tag: v0.2.36
+    publishedAt: 2026-12-20T20:52:12Z
+  defaultBranch: main
+  headSha: 69332f62ec804194c8c32070e49c8bf4610a96a8
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:10.000Z

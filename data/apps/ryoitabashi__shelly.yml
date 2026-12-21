@@ -1,0 +1,90 @@
+id: ryoitabashi__shelly
+name: Shelly
+owner: RYOITABASHI
+repo: RYOITABASHI/Shelly
+url: https://github.com/RYOITABASHI/Shelly
+homepage: https://ryoitabashi.github.io/
+description: AI terminal and agent runtime for Android — Codex and Claude Code on the phone, with an approval gate.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - react-native
+  - expo
+  - react
+  - kotlin-android
+  - trpc
+  - tailwind
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 73
+  forks: 12
+  openIssues: 2
+  pushedAt: 2026-11-14T05:45:48Z
+  createdAt: 2026-03-04T22:41:59Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Kotlin
+    - Java
+    - C
+    - Shell
+  latestRelease:
+    tag: v8.2.0
+    publishedAt: 2026-11-03T07:41:57Z
+  defaultBranch: main
+  headSha: dfa0e2127195a48845c92d6c1b8109fdda7f8b32
+  isTemplate: false
+  topics:
+    - ai
+    - android
+    - claude
+    - expo
+    - ide
+    - llm
+    - mobile-development
+    - react-native
+    - terminal
+    - typescript
+    - vibe-coding
+    - claude-code
+    - kotlin
+    - open-source
+    - ai-agents
+    - codex
+    - on-device-ai
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 1.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T08:45:03.046Z

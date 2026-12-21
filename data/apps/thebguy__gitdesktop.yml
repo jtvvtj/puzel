@@ -11,6 +11,7 @@ platforms:
   - desktop
   - cli
 categories:
+  - apps-con-ia
   - devtools
   - ai
 stack:

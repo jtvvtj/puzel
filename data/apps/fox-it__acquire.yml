@@ -1,0 +1,58 @@
+id: fox-it__acquire
+name: acquire
+owner: fox-it
+repo: fox-it/acquire
+url: https://github.com/fox-it/acquire
+homepage: null
+description: acquire is a tool to quickly gather forensic artifacts from disk images or a live system into a lightweight container.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 122
+  forks: 43
+  openIssues: 42
+  pushedAt: 2026-08-12T10:24:34Z
+  createdAt: 2022-07-20T13:09:48Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+  latestRelease:
+    tag: "3.22"
+    publishedAt: 2026-02-26T12:30:23Z
+  defaultBranch: main
+  headSha: 9d5705c98e0167fb8b63e89e445ec663288d7ffd
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 37
+scoreBreakdown:
+  stars: 3.2
+  recency: 12
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:22.653Z

@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
-  - blog-cms
-  - finance
+  - por-revisar
 stack:
   - django
   - graphql

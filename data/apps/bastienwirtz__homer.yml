@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - landing
 stack:
   - vue
   - vite

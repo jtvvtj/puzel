@@ -9,7 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
   - auth
 stack:
   - nextjs

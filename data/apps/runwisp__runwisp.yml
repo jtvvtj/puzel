@@ -1,0 +1,93 @@
+id: runwisp__runwisp
+name: runwisp
+owner: runwisp
+repo: runwisp/runwisp
+url: https://github.com/runwisp/runwisp
+homepage: https://runwisp.com/
+description: Cron job manager + process supervisor in a single binary. Web dashboard, TUI, retries, failure notifications. crond/supervisord replacement
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - devtools
+stack:
+  - svelte
+  - go
+  - typescript
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 93
+  forks: 8
+  openIssues: 3
+  pushedAt: 2026-11-13T23:28:08Z
+  createdAt: 2026-03-29T09:08:37Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Svelte
+    - MDX
+    - PHP
+    - Shell
+  latestRelease:
+    tag: v1.9.3
+    publishedAt: 2026-11-12T10:30:08Z
+  defaultBranch: main
+  headSha: 5b49a2a867f8e0a396e8932404af6971a848793e
+  isTemplate: false
+  topics:
+    - cron
+    - devops
+    - job-scheduler
+    - process-manager
+    - scheduler
+    - self-hosted
+    - supervisord
+    - tui
+    - automation-tool
+    - devops-tools
+    - linux
+    - selfhosted
+    - single-binary
+    - web-ui
+    - cron-alternative
+    - cron-monitoring
+    - process-supervisor
+    - cron-job
+    - job-runner
+    - pm2-alternative
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7
+  scorecardDate: 2026-11-12T10:24:53Z
+  scorecardVulns: 0
+  osv:
+    critical: 1
+    criticalUnfixed: 0
+    high: 5
+    total: 20
+    deps: 1232
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 2.2
+  recency: 16
+  scorecard: 10.5
+  ci: 2
+  license: 8
+  forks: 0.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:59:33.809Z

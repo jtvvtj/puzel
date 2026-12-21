@@ -9,7 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - dashboard
+  - por-revisar
 stack:
   - vue
   - docker

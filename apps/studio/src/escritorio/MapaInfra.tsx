@@ -9,7 +9,7 @@ import { logoDe } from '@/components/LogoDe'
 import { Dicho, ElegirApp, Espera, SinApp, useMiApp } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { useDatos, type Resumen } from '@/lib/taller'
+import { pedir, useDatos, type Resumen } from '@/lib/taller'
 import { CaraPieza, CSS_PIEZA, LaminaIconos, type TipoIcono } from './iconos-mapa'
 
 // ---------------------------------------------------------------- lo que manda el motor (packages/puzel/src/mapa-infra.ts)
@@ -216,6 +216,18 @@ export function MapaInfraPage() {
 }
 function MapaDe({ a }: { a: Resumen }) {
   const d0 = useDatos<Mapa>(`/apps/${a.id}/mapa-infra`)
+  // se vuelve a leer solo cuando la app cambia: cada cambio queda como una versión en el historial (la vigía)
+  const recargar = d0.otraVez
+  useEffect(() => {
+    let antes = -1
+    const mira = () => void pedir<{ versiones: number }>(`/apps/${a.id}/resumen`).then((r) => {
+      if (antes >= 0 && r.versiones !== antes) recargar()
+      antes = r.versiones
+    }, () => {})
+    mira()
+    const t = setInterval(mira, 5000)
+    return () => clearInterval(t)
+  }, [a.id, recargar])
   /** La lámina con todos los íconos, para revisarlos en foto (`#lamina` o `puzel-mapa-lamina` = 1). */
   const lamina = typeof location !== 'undefined' && (location.hash === '#lamina' || localStorage.getItem('puzel-mapa-lamina') === '1')
   return (

@@ -1,0 +1,68 @@
+id: bats-core__bats-core
+name: bats-core
+owner: bats-core
+repo: bats-core/bats-core
+url: https://github.com/bats-core/bats-core
+homepage: https://bats-core.readthedocs.io/
+description: Bash Automated Testing System
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6402
+  forks: 509
+  openIssues: 99
+  pushedAt: 2026-12-17T19:02:17Z
+  createdAt: 2017-09-19T21:28:20Z
+  primaryLanguage: Shell
+  languages:
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v1.14.0
+    publishedAt: 2026-07-21T19:55:47Z
+  defaultBranch: master
+  headSha: 5b252c171df0478e620ee30035c4bd1c347fbfad
+  isTemplate: false
+  topics:
+    - shell
+    - bash
+    - testing
+    - bats
+    - tap
+    - testing-tools
+    - junit
+    - xunit
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 8.4
+  scorecardDate: 2026-12-19T10:45:54Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 17.6
+  recency: 20
+  scorecard: 12.6
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

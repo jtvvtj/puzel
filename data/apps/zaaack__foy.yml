@@ -1,0 +1,76 @@
+id: zaaack__foy
+name: foy
+owner: zaaack
+repo: zaaack/foy
+url: https://github.com/zaaack/foy
+homepage: http://zaaack.github.io/foy
+description: A simple, light-weight, type-friendly and modern task runner for general purpose.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 291
+  forks: 15
+  openIssues: 0
+  pushedAt: 2026-07-12T13:52:03Z
+  createdAt: 2018-12-05T03:37:20Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 70d392df98dcbfd030147d8957243685db65c367
+  isTemplate: false
+  topics:
+    - nodejs
+    - build-tool
+    - cli
+    - make
+    - task-runner
+    - promise
+    - async-await
+    - tasks
+    - runner
+    - jake
+    - build-scripts
+    - build-system
+    - grunt
+    - gulp
+    - npm
+    - npm-scripts
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.8
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 6.4
+  recency: 12
+  scorecard: 4.2
+  ci: 10
+  license: 10
+  forks: 0.8
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

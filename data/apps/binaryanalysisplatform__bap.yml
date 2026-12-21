@@ -1,0 +1,83 @@
+id: binaryanalysisplatform__bap
+name: bap
+owner: BinaryAnalysisPlatform
+repo: BinaryAnalysisPlatform/bap
+url: https://github.com/BinaryAnalysisPlatform/bap
+homepage: null
+description: Binary Analysis Platform
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+  - juegos
+  - games
+stack: []
+license: MIT
+sources:
+  - awesome-reversing
+metrics:
+  stars: 2263
+  forks: 286
+  openIssues: 32
+  pushedAt: 2026-05-07T15:28:41Z
+  createdAt: 2014-10-30T11:59:43Z
+  primaryLanguage: OCaml
+  languages:
+    - OCaml
+    - Common Lisp
+    - C++
+    - Raku
+    - C
+    - Dune
+  latestRelease:
+    tag: v2.5.0
+    publishedAt: 2022-07-11T20:58:13Z
+  defaultBranch: master
+  headSha: 034bbd09646a589d5eb1f10b740177d628da80fd
+  isTemplate: false
+  topics:
+    - binary-analysis
+    - reverse-engineering
+    - program-analysis
+    - static-analysis
+    - dynamic-analysis
+    - program-verification
+    - instruction-semantics
+    - taint-analysis
+    - disassembler
+    - lifter
+    - ocaml
+    - arm
+    - x86
+    - security
+    - emulator
+    - bap
+    - powerpc
+    - mips
+    - symbolic-execution
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.8
+  scorecardDate: 2026-11-09
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 13.8
+  recency: 7
+  scorecard: 5.7
+  ci: 2
+  license: 10
+  forks: 2.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

@@ -1,0 +1,70 @@
+id: axolotl-ai-cloud__axolotl
+name: axolotl
+owner: axolotl-ai-cloud
+repo: axolotl-ai-cloud/axolotl
+url: https://github.com/axolotl-ai-cloud/axolotl
+homepage: https://docs.axolotl.ai
+description: Go ahead and axolotl questions
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-entrenar
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 12808
+  forks: 1509
+  openIssues: 109
+  pushedAt: 2026-12-18T18:23:22Z
+  createdAt: 2023-04-14T04:25:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - C++
+    - Shell
+    - Cuda
+    - NASL
+  latestRelease:
+    tag: v0.22.0
+    publishedAt: 2026-12-14T10:43:31Z
+  defaultBranch: main
+  headSha: 223ddf4e5d86bb6887e9a7e976e2bdd39dce5caf
+  isTemplate: false
+  topics:
+    - fine-tuning
+    - llm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 20.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

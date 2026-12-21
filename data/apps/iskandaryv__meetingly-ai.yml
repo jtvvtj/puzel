@@ -9,8 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - docs
-  - ai
+  - por-revisar
 stack:
   - electron
   - typescript

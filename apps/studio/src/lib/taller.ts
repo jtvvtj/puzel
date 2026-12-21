@@ -33,12 +33,18 @@ export interface Resumen {
   origen?: { repo: string }
   detalles: Detalle[]
 }
+export type Presupuesto =
+  | { que: 'lista' | 'sin-datos'; dice: string }
+  | { que: 'estimado'; costo: [number, number]; minutos: [number, number]; parecidas: number; mismaIA: boolean; dice: string }
 export interface Version { id: string; cuando: string; texto: string; foto: boolean; quien?: string; archivos?: string[] }
 export interface AppT extends Resumen {
   carpeta: string
   pasos: string[]
   pausa?: string
   distinta?: { parecido: number; copia: string } | null
+  /** la copia sin IA: lo que tiene en frases simples, y cuánto costaría arreglarla con cada modelo */
+  enSimple?: string[]
+  presupuestos?: Record<string, Presupuesto>
   alEmpezar?: string
   avisoGasto: string
   charla: { de: 'tu' | 'puzel'; texto: string; cuando: string; version?: string }[]

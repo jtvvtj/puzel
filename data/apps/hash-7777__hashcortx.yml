@@ -9,7 +9,9 @@ kind: app
 platforms:
   - desktop
 categories:
-  - chat
+  - programacion
+  - agentes
+  - devtools
   - ai
 stack:
   - tauri

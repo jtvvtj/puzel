@@ -9,8 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - blog-cms
   - email
 stack:
   - vue

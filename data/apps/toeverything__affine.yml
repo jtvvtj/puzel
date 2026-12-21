@@ -9,7 +9,6 @@ kind: app
 platforms:
   - desktop
 categories:
-  - blog-cms
   - docs
   - design
 stack:

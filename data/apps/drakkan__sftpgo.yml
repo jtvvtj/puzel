@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - files
-  - auth
 stack:
   - go
   - docker

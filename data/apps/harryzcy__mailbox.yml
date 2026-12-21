@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - email
+  - por-revisar
 stack:
   - go
 license: MIT

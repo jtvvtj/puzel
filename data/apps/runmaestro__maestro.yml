@@ -1,0 +1,74 @@
+id: runmaestro__maestro
+name: Maestro
+owner: RunMaestro
+repo: RunMaestro/Maestro
+url: https://github.com/RunMaestro/Maestro
+homepage: https://RunMaestro.ai
+description: Agent Orchestration Command Center
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - por-revisar
+stack:
+  - react
+  - electron
+  - fastify
+  - tailwind
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 3690
+  forks: 398
+  openIssues: 53
+  pushedAt: 2026-12-20T19:50:04Z
+  createdAt: 2025-11-23T01:59:55Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - PowerShell
+  latestRelease:
+    tag: v1.0.6
+    publishedAt: 2026-12-17T08:33:19Z
+  defaultBranch: main
+  headSha: 0d5d4ab6df60cc1506465912a1a74069c1c66b5c
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - generative-ai
+    - codex
+    - opencode
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.476Z

@@ -1,0 +1,64 @@
+id: myshell-ai__ailice
+name: AIlice
+owner: myshell-ai
+repo: myshell-ai/AIlice
+url: https://github.com/myshell-ai/AIlice
+homepage: null
+description: AIlice is a fully autonomous, general-purpose AI agent.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1424
+  forks: 209
+  openIssues: 8
+  pushedAt: 2025-08-18T03:24:03Z
+  createdAt: 2023-10-16T01:51:14Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: master
+  headSha: 63a22105cdf8c0d297af332010f46e4153bbc1ec
+  isTemplate: false
+  topics:
+    - agent
+    - ai
+    - llm
+    - llm-agent
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 33
+scoreBreakdown:
+  stars: 12.1
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.7
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:04.390Z

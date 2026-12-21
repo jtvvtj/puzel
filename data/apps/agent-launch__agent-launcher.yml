@@ -11,8 +11,9 @@ platforms:
   - desktop
   - cli
 categories:
+  - programacion
   - devtools
-  - ai
+  - por-revisar
 stack:
   - react
   - electron

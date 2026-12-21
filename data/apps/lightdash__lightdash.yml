@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - analytics
-  - ai
+  - ciencia
 stack:
   - typescript
   - docker

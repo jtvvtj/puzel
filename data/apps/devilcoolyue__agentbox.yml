@@ -12,7 +12,6 @@ platforms:
   - cli
 categories:
   - devtools
-  - ai
 stack:
   - go
   - typescript

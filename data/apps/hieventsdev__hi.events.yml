@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - ecommerce
   - productivity
-  - crm-erp
+  - por-revisar
 stack:
   - react
   - laravel

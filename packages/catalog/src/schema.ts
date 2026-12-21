@@ -106,6 +106,11 @@ export const AppEntry = z.object({
   scoreBreakdown: z.record(z.string(), z.number()),
   tier: z.enum(TIERS),
   top: z.boolean(),
+  /**
+   * Lo que pide para usarla (IA que corre en tu computador): tarjeta gráfica y modelos de varios GB que el programa baja
+   * al usarlo. El repo en sí pesa poco. Solo una nota tranquila en su tarjeta, sin frenar la descarga.
+   */
+  necesita: z.array(z.enum(['tarjeta-grafica', 'modelos-grandes'])).optional(),
   updatedAt: z.string(),
 })
 export type AppEntry = z.infer<typeof AppEntry>

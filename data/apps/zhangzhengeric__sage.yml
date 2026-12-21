@@ -1,0 +1,78 @@
+id: zhangzhengeric__sage
+name: Sage
+owner: ZHangZHengEric
+repo: ZHangZHengEric/Sage
+url: https://github.com/ZHangZHengEric/Sage
+homepage: https://zhangzhengeric.github.io/Sage/
+description: An RSI Agent Harness for running, evaluating, and evolving agents—with tools, skills, MCP, stateful execution, and multi-agent workflows.
+kind: app
+platforms:
+  - web
+  - ios
+  - android
+categories:
+  - agentes
+  - ai
+stack:
+  - vue
+  - flutter
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1216
+  forks: 133
+  openIssues: 14
+  pushedAt: 2026-12-20T12:34:42Z
+  createdAt: 2025-05-25T05:33:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dart
+    - Vue
+    - JavaScript
+    - Rust
+    - CSS
+  latestRelease:
+    tag: v2.2.0
+    publishedAt: 2026-11-13T07:30:42Z
+  defaultBranch: main
+  headSha: 4f72d0a74ffa231f6184cdf7d989b3aae3e9c8e6
+  isTemplate: false
+  topics:
+    - agents
+    - llm
+    - manus
+    - ai
+    - workflow
+    - flutter
+    - mcp
+    - multi-agent
+    - python
+    - rsi
+    - self-evolving-agents
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 11.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.317Z

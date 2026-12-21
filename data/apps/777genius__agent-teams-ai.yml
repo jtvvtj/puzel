@@ -10,11 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - chat
-  - productivity
+  - programacion
   - devtools
-  - ai
-  - auth
 stack:
   - react
   - vue
@@ -27,6 +24,7 @@ stack:
 license: AGPL-3.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 2483
   forks: 406

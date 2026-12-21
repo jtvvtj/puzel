@@ -1,0 +1,60 @@
+id: ml-explore__mlx-examples
+name: mlx-examples
+owner: ml-explore
+repo: ml-explore/mlx-examples
+url: https://github.com/ml-explore/mlx-examples
+homepage: null
+description: Examples in the MLX framework
+kind: example
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 9115
+  forks: 1236
+  openIssues: 148
+  pushedAt: 2026-04-06T18:56:05Z
+  createdAt: 2023-11-28T23:37:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Swift
+    - Shell
+  latestRelease: null
+  defaultBranch: main
+  headSha: 796f5b53cab69a3d48a44233ce21aae889e94a08
+  isTemplate: false
+  topics:
+    - mlx
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 18.8
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

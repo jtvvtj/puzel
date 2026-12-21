@@ -11,8 +11,6 @@ platforms:
   - android
   - server
 categories:
-  - dashboard
-  - analytics
   - media
 stack:
   - react-native

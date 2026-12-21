@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - docs
   - files
 stack:
   - react

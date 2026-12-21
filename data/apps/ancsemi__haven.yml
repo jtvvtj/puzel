@@ -12,7 +12,6 @@ platforms:
   - server
 categories:
   - chat
-  - media
 stack:
   - electron
   - docker

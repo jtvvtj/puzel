@@ -1,0 +1,76 @@
+id: guinmoon__llmfarm
+name: LLMFarm
+owner: guinmoon
+repo: guinmoon/LLMFarm
+url: https://github.com/guinmoon/LLMFarm
+homepage: https://llmfarm.space
+description: llama and other  large language models on iOS and MacOS offline using GGML library.
+kind: app
+platforms:
+  - ios
+categories:
+  - aprendizaje-automatico
+  - ia-llm-local
+  - ai
+stack:
+  - swiftui
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2086
+  forks: 189
+  openIssues: 45
+  pushedAt: 2026-01-30T20:52:36Z
+  createdAt: 2023-06-14T16:07:14Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Swift
+    - C++
+    - Shell
+  latestRelease:
+    tag: 1.4.3
+    publishedAt: 2025-01-27T13:32:22Z
+  defaultBranch: main
+  headSha: ee6d251ab6fee083482fe1ee22f2291f4f7dfbaf
+  isTemplate: false
+  topics:
+    - ai
+    - ggml
+    - gpt-2
+    - gptneox
+    - ios
+    - llama
+    - macos
+    - swift
+    - starcoder
+    - rwkv
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 40
+scoreBreakdown:
+  stars: 13.5
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:16.901Z

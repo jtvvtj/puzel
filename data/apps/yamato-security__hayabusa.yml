@@ -1,0 +1,80 @@
+id: yamato-security__hayabusa
+name: hayabusa
+owner: Yamato-Security
+repo: Yamato-Security/hayabusa
+url: https://github.com/Yamato-Security/hayabusa
+homepage: null
+description: Hayabusa (隼) is a sigma-based threat hunting and fast forensics timeline generator for Windows event logs.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - rust
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3580
+  forks: 321
+  openIssues: 16
+  pushedAt: 2026-12-18T06:49:27Z
+  createdAt: 2020-09-18T05:04:33Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - CSS
+  latestRelease:
+    tag: v4.5.2
+    publishedAt: 2026-12-08T12:09:10Z
+  defaultBranch: main
+  headSha: 6eb544bb2c1417e75a1a0d50e4bdd1671c87e28e
+  isTemplate: false
+  topics:
+    - dfir
+    - threat
+    - hunting
+    - windows
+    - event
+    - logs
+    - rust
+    - sigma
+    - detection
+    - attack
+    - forensics
+    - incident
+    - response
+    - hayabusa
+    - yamato
+    - security
+    - cybersecurity
+    - incident-response
+    - security-automation
+    - threat-hunting
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

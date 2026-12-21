@@ -10,7 +10,6 @@ platforms:
   - ios
 categories:
   - social
-  - productivity
 stack:
   - swiftui
 license: GPL-3.0

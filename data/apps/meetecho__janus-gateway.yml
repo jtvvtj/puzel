@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - media
+  - chat
 stack: []
 license: GPL-3.0
 sources:

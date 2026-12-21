@@ -1,0 +1,74 @@
+id: zubax__ramen
+name: ramen
+owner: Zubax
+repo: Zubax/ramen
+url: https://github.com/Zubax/ramen
+homepage: https://zubax.com
+description: Real-time Actor-based Message Exchange Network 🍜
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 82
+  forks: 4
+  openIssues: 2
+  pushedAt: 2026-05-02T23:16:26Z
+  createdAt: 2025-03-23T11:06:00Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+  latestRelease:
+    tag: v0.1.0
+    publishedAt: 2025-03-25T18:19:54Z
+  defaultBranch: main
+  headSha: 94886680bd48901121350c4542116abeda1eb746
+  isTemplate: false
+  topics:
+    - hardcore-engineering
+    - actor-model
+    - cpp20
+    - embedded
+    - flow-based-programming
+    - header-only
+    - message-passing
+    - real-time
+    - single-header
+    - dataflow
+    - dataflow-programming
+    - hard-real-time
+    - mcu
+    - microcontroller
+    - pubsub
+    - real-time-systems
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 36
+scoreBreakdown:
+  stars: 1.8
+  recency: 7
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

@@ -1,0 +1,67 @@
+id: cisco-talos__clamav
+name: clamav
+owner: Cisco-Talos
+repo: Cisco-Talos/clamav
+url: https://github.com/Cisco-Talos/clamav
+homepage: https://www.clamav.net/
+description: "ClamAV - Documentation is here: https://docs.clamav.net"
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - rust
+license: GPL-2.0
+sources:
+  - curated
+metrics:
+  stars: 7896
+  forks: 1013
+  openIssues: 422
+  pushedAt: 2026-12-20T22:47:59Z
+  createdAt: 2012-07-20T20:37:54Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Python
+    - Rust
+    - CMake
+    - HTML
+  latestRelease:
+    tag: clamav-1.5.5
+    publishedAt: 2026-11-18T16:09:58Z
+  defaultBranch: main
+  headSha: 206f853cdf80c99733fdf8ba46894461f97ac3d1
+  isTemplate: false
+  topics:
+    - clamav
+    - gplv2
+    - antivirus
+    - open-source
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 6.6
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 9.9
+  ci: 10
+  license: 8
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

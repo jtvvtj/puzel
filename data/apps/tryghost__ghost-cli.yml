@@ -9,7 +9,7 @@ kind: app
 platforms:
   - cli
 categories:
-  - blog-cms
+  - por-revisar
 stack:
   - typescript
 license: MIT

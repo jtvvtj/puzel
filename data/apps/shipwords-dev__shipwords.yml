@@ -9,10 +9,7 @@ kind: boilerplate
 platforms:
   - web
 categories:
-  - saas
-  - ai
-  - finance
-  - auth
+  - por-revisar
 stack:
   - react
   - stripe

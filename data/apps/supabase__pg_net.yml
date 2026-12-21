@@ -8,7 +8,9 @@ description: A PostgreSQL extension that enables asynchronous (non-blocking) HTT
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - programacion
+  - devtools
 stack:
   - supabase
   - postgres

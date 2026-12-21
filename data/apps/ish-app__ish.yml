@@ -8,7 +8,9 @@ description: Linux shell for iOS
 kind: app
 platforms:
   - ios
-categories: []
+categories:
+  - juegos
+  - games
 stack: []
 license: NOASSERTION
 sources:

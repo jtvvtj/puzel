@@ -11,8 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - media
-  - files
+  - por-revisar
 stack:
   - rust
   - docker

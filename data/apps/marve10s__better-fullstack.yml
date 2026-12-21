@@ -12,9 +12,7 @@ platforms:
   - android
   - cli
 categories:
-  - ai
-  - finance
-  - auth
+  - por-revisar
 stack:
   - nextjs
   - react-native

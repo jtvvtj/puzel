@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - devtools
-  - auth
 stack:
   - go
   - docker

@@ -1,0 +1,73 @@
+id: cezaraugusto__mklicense
+name: mklicense
+owner: cezaraugusto
+repo: cezaraugusto/mklicense
+url: https://github.com/cezaraugusto/mklicense
+homepage: https://www.npmjs.com/package/mklicense
+description: CLI tool for generating Licenses. Easily.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 208
+  forks: 7
+  openIssues: 3
+  pushedAt: 2026-09-10T14:46:08Z
+  createdAt: 2016-04-29T02:57:01Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+  latestRelease:
+    tag: v0.3.3
+    publishedAt: 2026-06-22T19:54:46Z
+  defaultBranch: main
+  headSha: 14b9d71102b9c235474cdbad40b59d3908429adf
+  isTemplate: false
+  topics:
+    - license
+    - license-generator
+    - cli-app
+    - unlicense
+    - mit
+    - apache2
+    - mpl2
+    - lgplv3
+    - gpl3
+    - agplv3
+    - cli
+    - generator
+    - nodejs
+    - spdx
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 3.9
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 5.2
+  recency: 12
+  scorecard: 5.9
+  ci: 10
+  license: 10
+  forks: 0.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

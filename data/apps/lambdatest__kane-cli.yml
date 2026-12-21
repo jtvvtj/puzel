@@ -1,0 +1,76 @@
+id: lambdatest__kane-cli
+name: kane-cli
+owner: LambdaTest
+repo: LambdaTest/kane-cli
+url: https://github.com/LambdaTest/kane-cli
+homepage: https://www.testmuai.com/kane-cli
+description: Kane CLI by TestMu AI (Formerly LambdaTest)
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 272
+  forks: 37
+  openIssues: 117
+  pushedAt: 2026-12-19T17:29:02Z
+  createdAt: 2026-04-14T11:10:09Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - PowerShell
+    - Shell
+  latestRelease:
+    tag: 0.10.20
+    publishedAt: 2026-12-17T14:49:01Z
+  defaultBranch: main
+  headSha: 2af0446f058b6a2a9611818edeb7ac57d077f640
+  isTemplate: false
+  topics:
+    - agentic-ai
+    - ai-agents
+    - browser-automation
+    - claude-code
+    - cli
+    - copilot
+    - cursor
+    - e2e-testing
+    - kaneai
+    - natural-language
+    - qa
+    - test-automation
+    - ai-testing
+    - coding-agent
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 63
+scoreBreakdown:
+  stars: 6.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:27.318Z

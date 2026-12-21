@@ -8,7 +8,9 @@ description: ⚡ A simple Once UI setup for a new project. Just what's necessary
 kind: template
 platforms:
   - web
-categories: []
+categories:
+  - design
+  - mobile-ui
 stack:
   - nextjs
   - react

@@ -1,0 +1,62 @@
+id: resemble-ai__chatterbox
+name: chatterbox
+owner: resemble-ai
+repo: resemble-ai/chatterbox
+url: https://github.com/resemble-ai/chatterbox
+homepage: https://resemble-ai.github.io/chatterbox_demopage/
+description: SoTA open-source TTS
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 29043
+  forks: 3923
+  openIssues: 298
+  pushedAt: 2026-11-04T18:48:12Z
+  createdAt: 2025-04-23T08:16:38Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v0.1.2
+    publishedAt: 2025-06-13T14:42:01Z
+  defaultBranch: master
+  headSha: ab55923c27757c90cfcc407baa57dc25a7d25217
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 23
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

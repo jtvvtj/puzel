@@ -9,7 +9,7 @@ kind: example
 platforms:
   - web
 categories:
-  - ai
+  - por-revisar
   - auth
 stack:
   - nextjs

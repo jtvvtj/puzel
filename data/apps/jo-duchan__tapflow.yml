@@ -11,8 +11,10 @@ platforms:
   - android
   - server
 categories:
-  - devtools
-  - media
+  - juegos
+  - programacion
+  - games
+  - por-revisar
 stack:
   - react-native
   - flutter

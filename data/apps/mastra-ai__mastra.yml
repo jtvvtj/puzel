@@ -1,0 +1,81 @@
+id: mastra-ai__mastra
+name: mastra
+owner: mastra-ai
+repo: mastra-ai/mastra
+url: https://github.com/mastra-ai/mastra
+homepage: https://mastra.ai
+description: Mastra is the modern TypeScript framework for AI-powered applications and agents.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - nextjs
+  - react
+  - typescript
+  - vite
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 30306
+  forks: 3249
+  openIssues: 552
+  pushedAt: 2026-12-21T00:37:42Z
+  createdAt: 2024-08-06T20:44:31Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - MDX
+    - Shell
+  latestRelease:
+    tag: "@mastra/core@1.91.0"
+    publishedAt: 2026-12-18T11:00:05Z
+  defaultBranch: main
+  headSha: cb941f93e3a9a5017c34dc8912253c1c447600cc
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - chatbots
+    - javascript
+    - llm
+    - nextjs
+    - nodejs
+    - reactjs
+    - typescript
+    - workflows
+    - evals
+    - mcp
+    - tts
+security:
+  securityPolicy: false
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 23.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 4.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:18.647Z

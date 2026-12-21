@@ -10,8 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - docs
-  - design
+  - devtools
 stack:
   - react
   - electron

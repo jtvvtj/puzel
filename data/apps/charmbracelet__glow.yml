@@ -1,0 +1,64 @@
+id: charmbracelet__glow
+name: glow
+owner: charmbracelet
+repo: charmbracelet/glow
+url: https://github.com/charmbracelet/glow
+homepage: null
+description: Render markdown on the CLI, with pizzazz! 💅🏻
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 28479
+  forks: 867
+  openIssues: 189
+  pushedAt: 2026-12-06T00:01:15Z
+  createdAt: 2019-11-04T23:34:55Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Dockerfile
+  latestRelease:
+    tag: v3.1.0
+    publishedAt: 2026-12-01T08:21:37Z
+  defaultBranch: main
+  headSha: 6ede681f674bf55802295860dd53cd43cdbfb50e
+  isTemplate: false
+  topics:
+    - markdown
+    - cli
+    - excitement
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 5.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 23
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

@@ -1,0 +1,64 @@
+id: codeintegrity-ai__mutahunter
+name: mutahunter
+owner: codeintegrity-ai
+repo: codeintegrity-ai/mutahunter
+url: https://github.com/codeintegrity-ai/mutahunter
+homepage: null
+description: Open Source, Language Agnostic Mutation Testing
+kind: app
+platforms:
+  - web
+categories:
+  - apps-con-ia
+  - ai
+stack: []
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 306
+  forks: 27
+  openIssues: 1
+  pushedAt: 2026-10-20T19:05:02Z
+  createdAt: 2024-06-21T20:49:59Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Tree-sitter Query
+  latestRelease: null
+  defaultBranch: main
+  headSha: 97221a1aedca8a8e92bf67843903af26cacab5b7
+  isTemplate: false
+  topics:
+    - artificial-intelligence
+    - mutation-testing
+    - software-testing
+    - static-code-analysis
+    - automated-testing
+    - test-automation
+    - unit-testing
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 52
+scoreBreakdown:
+  stars: 6.6
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:11.803Z

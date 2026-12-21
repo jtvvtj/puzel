@@ -11,10 +11,8 @@ platforms:
   - desktop
   - server
 categories:
-  - saas
-  - chat
+  - apps-con-ia
   - ai
-  - auth
 stack:
   - nextjs
   - react

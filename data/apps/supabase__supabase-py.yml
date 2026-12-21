@@ -9,11 +9,8 @@ kind: app
 platforms:
   - web
 categories:
-  - ai
-  - media
-  - files
-  - auth
-  - education
+  - ciencia
+  - por-revisar
 stack:
   - django
   - fastapi

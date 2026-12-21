@@ -1,0 +1,74 @@
+id: run-llama__llama_index
+name: llama_index
+owner: run-llama
+repo: run-llama/llama_index
+url: https://github.com/run-llama/llama_index
+homepage: https://developers.llamaindex.ai
+description: LlamaIndex is the document processing platform for AI
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+  - curated
+metrics:
+  stars: 53315
+  forks: 8864
+  openIssues: 530
+  pushedAt: 2026-12-17T19:18:34Z
+  createdAt: 2022-11-02T04:24:54Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jupyter Notebook
+    - Makefile
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.14.26
+    publishedAt: 2026-11-13T22:38:15Z
+  defaultBranch: main
+  headSha: 7735c135639c38700e7382420c993ac47a341cd2
+  isTemplate: false
+  topics:
+    - agents
+    - application
+    - data
+    - fine-tuning
+    - framework
+    - llamaindex
+    - llm
+    - rag
+    - vector-database
+    - multi-agents
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

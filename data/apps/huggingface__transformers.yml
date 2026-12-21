@@ -1,0 +1,80 @@
+id: huggingface__transformers
+name: transformers
+owner: huggingface
+repo: huggingface/transformers
+url: https://github.com/huggingface/transformers
+homepage: https://huggingface.co/transformers
+description: "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 170061
+  forks: 35547
+  openIssues: 344
+  pushedAt: 2026-12-21T01:06:30Z
+  createdAt: 2018-10-29T13:56:00Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+    - Makefile
+    - Shell
+    - HCL
+  latestRelease:
+    tag: v5.27.1
+    publishedAt: 2026-12-11T15:38:15Z
+  defaultBranch: main
+  headSha: 810061e9e7a4f93ba6278e33b05e996a84d1a4e8
+  isTemplate: false
+  topics:
+    - nlp
+    - natural-language-processing
+    - pytorch
+    - pytorch-transformers
+    - transformer
+    - model-hub
+    - pretrained-models
+    - speech-recognition
+    - hacktoberfest
+    - python
+    - machine-learning
+    - deep-learning
+    - audio
+    - deepseek
+    - gemma
+    - glm
+    - llm
+    - qwen
+    - vlm
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.2
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 94
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:40.153Z

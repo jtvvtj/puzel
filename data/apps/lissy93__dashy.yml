@@ -11,8 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - landing
-  - productivity
 stack:
   - vue
   - express

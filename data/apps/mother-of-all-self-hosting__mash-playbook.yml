@@ -10,7 +10,10 @@ platforms:
   - web
   - server
 categories:
+  - juegos
+  - media
   - files
+  - games
 stack:
   - docker
 license: AGPL-3.0

@@ -1,0 +1,84 @@
+id: freescout-help-desk__freescout
+name: freescout
+owner: freescout-help-desk
+repo: freescout-help-desk/freescout
+url: https://github.com/freescout-help-desk/freescout
+homepage: https://freescout.net
+description: FreeScout — Free self-hosted omnichannel AI-powered helpdesk & shared mailbox
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - crm
+  - crm-erp
+stack:
+  - vue
+  - laravel
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 4664
+  forks: 747
+  openIssues: 20
+  pushedAt: 2026-11-12T04:16:17Z
+  createdAt: 2018-06-22T17:08:50Z
+  primaryLanguage: PHP
+  languages:
+    - PHP
+    - Blade
+    - Shell
+    - Vue
+  latestRelease:
+    tag: 1.8.250
+    publishedAt: 2026-11-07T06:39:24Z
+  defaultBranch: dist
+  headSha: fee8544bde58a859cfbfddba392ed034af26f6dd
+  isTemplate: false
+  topics:
+    - helpscout
+    - helpdesk
+    - customer-support
+    - ticketing
+    - support
+    - php
+    - laravel
+    - shared-mailboxes
+    - help-desk
+    - zendesk
+    - osticket-alternative
+    - zendesk-alternative
+    - helpdesk-ticketing
+    - ticketing-system
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 4
+    criticalUnfixed: 0
+    high: 12
+    total: 35
+    deps: 111
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 16.4
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:25:15.399Z

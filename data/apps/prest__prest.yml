@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - devtools
-  - auth
+  - por-revisar
 stack:
   - go
   - postgres

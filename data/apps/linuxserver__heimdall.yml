@@ -12,6 +12,7 @@ platforms:
 categories:
   - dashboard
   - landing
+  - media
 stack:
   - laravel
   - vite

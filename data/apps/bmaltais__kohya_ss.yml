@@ -1,0 +1,68 @@
+id: bmaltais__kohya_ss
+name: kohya_ss
+owner: bmaltais
+repo: bmaltais/kohya_ss
+url: https://github.com/bmaltais/kohya_ss
+homepage: null
+description: null
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 12687
+  forks: 1607
+  openIssues: 4
+  pushedAt: 2026-12-20T19:39:30Z
+  createdAt: 2022-10-30T15:15:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - Jupyter Notebook
+    - Shell
+  latestRelease:
+    tag: v28.1.0
+    publishedAt: 2026-12-14T11:20:15Z
+  defaultBranch: master
+  headSha: 1199fd4f33166ed62e7525cedcff71725548269f
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 76
+scoreBreakdown:
+  stars: 20
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

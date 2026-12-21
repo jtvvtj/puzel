@@ -1,0 +1,86 @@
+id: the-open-engine__zeroshot
+name: zeroshot
+owner: the-open-engine
+repo: the-open-engine/zeroshot
+url: https://github.com/the-open-engine/zeroshot
+homepage: https://zeroshot.sh
+description: The meta factory. Build your own software factory as a fully customisable directed cyclic graph of agents and deterministic scripts the engine enforces. Like CI, but starts at the issue (and naturally supports loops unlike a DAG). Runs parallel jobs locally on top of your model subscription.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+  - typescript
+  - kubernetes
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2417
+  forks: 230
+  openIssues: 59
+  pushedAt: 2026-12-20T20:35:33Z
+  createdAt: 2025-12-25T17:12:45Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - TypeScript
+    - Python
+    - JavaScript
+    - CSS
+    - Shell
+  latestRelease:
+    tag: v18.3.3
+    publishedAt: 2026-12-18T08:07:40Z
+  defaultBranch: main
+  headSha: 78c561aeda20b84158a96ed1c19e5d7e31041955
+  isTemplate: false
+  topics:
+    - ai-agents
+    - developer-tools
+    - agent-orchestration
+    - agentic-workflow
+    - codex
+    - multi-agent
+    - agent-loops
+    - claude-code
+    - code-review
+    - github-copilot
+    - ai-code-review
+    - code-quality
+    - qa
+    - agent-harness
+    - coding-agents
+    - harness-engineering
+    - software-factory
+    - dark-factory
+    - software-factories
+    - workflow-engine
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 77
+scoreBreakdown:
+  stars: 14
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.476Z

@@ -1,0 +1,71 @@
+id: ldo-cert__orochi
+name: orochi
+owner: LDO-CERT
+repo: LDO-CERT/orochi
+url: https://github.com/LDO-CERT/orochi
+homepage: null
+description: The Volatility Collaborative GUI
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - django
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 282
+  forks: 28
+  openIssues: 6
+  pushedAt: 2026-12-18T14:30:59Z
+  createdAt: 2020-05-18T14:01:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v.2.8.5
+    publishedAt: 2026-12-16T17:04:41Z
+  defaultBranch: master
+  headSha: 0099f62febf5502c9c9d392beb185cff756979b5
+  isTemplate: false
+  topics:
+    - volatility-gui
+    - volatility-framework
+    - volatility
+    - memory-dump
+    - orochi
+    - dask
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 6.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:27.903Z

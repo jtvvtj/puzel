@@ -1,0 +1,92 @@
+id: rikyz90__shibaclaw
+name: ShibaClaw
+owner: RikyZ90
+repo: RikyZ90/ShibaClaw
+url: https://github.com/RikyZ90/ShibaClaw
+homepage: https://rikyz90.github.io/ShibaClaw/
+description: Self-hosted personal AI agent with a WebUI, memory, tools, MCP, sub-agents and automations. Connect local or cloud LLMs.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 85
+  forks: 12
+  openIssues: 5
+  pushedAt: 2026-11-13T21:31:30Z
+  createdAt: 2026-03-20T00:26:05Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - HTML
+    - CSS
+    - PowerShell
+    - TypeScript
+  latestRelease:
+    tag: v1.1.7
+    publishedAt: 2026-11-13T21:40:25Z
+  defaultBranch: main
+  headSha: 1107ecb2b8639136926e5e2687110df5d89a2de1
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-agents
+    - docker
+    - mcp
+    - self-hosted
+    - agent-framework
+    - multi-agent
+    - ollama
+    - security
+    - rag
+    - ai-assistant
+    - ai-automation
+    - llm-agents
+    - local-llm
+    - personal-ai-assistant
+    - webui
+    - workflow-automation
+    - model-context-protocol
+    - openai-compatible
+    - prompt-injection
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 0
+    total: 0
+    deps: 370
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 1.9
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:53:58.720Z

@@ -1,0 +1,65 @@
+id: armink__cmbacktrace
+name: CmBacktrace
+owner: armink
+repo: armink/CmBacktrace
+url: https://github.com/armink/CmBacktrace
+homepage: null
+description: Advanced fault backtrace library for ARM Cortex-M series MCU | ARM Cortex-M 系列 MCU 错误追踪库
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 2210
+  forks: 739
+  openIssues: 42
+  pushedAt: 2026-05-21T14:11:06Z
+  createdAt: 2016-12-27T00:55:18Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Assembly
+  latestRelease:
+    tag: 1.5.0
+    publishedAt: 2026-05-21T14:11:06Z
+  defaultBranch: master
+  headSha: 3be35d99673805f258de5c2f156fac94eb896da4
+  isTemplate: false
+  topics:
+    - backtrace
+    - arm
+    - cortex-m
+    - dump
+    - callstack
+    - fault
+    - hardfault
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 13.7
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

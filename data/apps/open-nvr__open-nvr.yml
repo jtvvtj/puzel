@@ -10,10 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - analytics
-  - ai
-  - media
+  - aprendizaje-automatico
   - iot
+  - ai
 stack:
   - typescript
   - docker

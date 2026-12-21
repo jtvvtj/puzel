@@ -1,0 +1,71 @@
+id: pytorch__executorch
+name: executorch
+owner: pytorch
+repo: pytorch/executorch
+url: https://github.com/pytorch/executorch
+homepage: https://executorch.ai
+description: On-device AI across mobile, embedded and edge for PyTorch
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 5247
+  forks: 1330
+  openIssues: 949
+  pushedAt: 2026-12-20T21:46:07Z
+  createdAt: 2022-02-25T17:58:31Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C++
+    - Starlark
+    - Objective-C++
+    - C
+    - Shell
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-11-12T17:01:41Z
+  defaultBranch: main
+  headSha: e2e28742ee83e3c371efd095d263227ce5b98910
+  isTemplate: false
+  topics:
+    - deep-learning
+    - embedded
+    - machine-learning
+    - mobile
+    - neural-network
+    - tensor
+    - gpu
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 3
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.964Z

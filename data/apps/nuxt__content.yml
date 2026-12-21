@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - blog-cms
-  - devtools
+  - por-revisar
 stack:
   - nuxt
   - vue

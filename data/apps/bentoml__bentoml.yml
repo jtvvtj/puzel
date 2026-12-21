@@ -1,0 +1,78 @@
+id: bentoml__bentoml
+name: BentoML
+owner: bentoml
+repo: bentoml/BentoML
+url: https://github.com/bentoml/BentoML
+homepage: https://bentoml.com
+description: The easiest way to serve AI apps and models - Build Model Inference APIs, Job queues, LLM apps, Multi-model pipelines, and more!
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 8989
+  forks: 1092
+  openIssues: 163
+  pushedAt: 2026-12-10T01:31:09Z
+  createdAt: 2019-04-02T01:39:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Jinja
+    - Starlark
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v1.4.40
+    publishedAt: 2026-10-23T19:51:33Z
+  defaultBranch: main
+  headSha: adb91c7c8169b00ee04c1f0a804afebe0c845cfd
+  isTemplate: false
+  topics:
+    - model-serving
+    - mlops
+    - llmops
+    - generative-ai
+    - llm-inference
+    - model-inference-service
+    - inference-platform
+    - deep-learning
+    - llm-serving
+    - machine-learning
+    - python
+    - multimodal
+    - ml-engineering
+    - llm
+    - ai-inference
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 87
+scoreBreakdown:
+  stars: 18.8
+  recency: 20
+  scorecard: 9
+  ci: 10
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:24.265Z

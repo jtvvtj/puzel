@@ -9,12 +9,16 @@ kind: app
 platforms:
   - web
   - server
-categories: []
+categories:
+  - programacion
+  - ciencia
+  - devtools
 stack:
   - typescript
 license: BSD-3-Clause
 sources:
   - awesome-selfhosted
+  - curated
 metrics:
   stars: 15401
   forks: 4171

@@ -10,7 +10,6 @@ platforms:
   - web
 categories:
   - blog-cms
-  - analytics
 stack:
   - astro
   - sveltekit

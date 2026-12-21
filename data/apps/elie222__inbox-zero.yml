@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - productivity
-  - ai
+  - por-revisar
   - email
 stack:
   - nextjs

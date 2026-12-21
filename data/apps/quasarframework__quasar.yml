@@ -11,7 +11,8 @@ platforms:
   - ios
   - android
   - desktop
-categories: []
+categories:
+  - mobile-ui
 stack:
   - vue
   - electron

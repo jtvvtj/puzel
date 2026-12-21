@@ -11,8 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - dashboard
-  - analytics
+  - por-revisar
 stack:
   - go
   - docker

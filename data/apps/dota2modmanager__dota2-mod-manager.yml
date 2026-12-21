@@ -10,8 +10,7 @@ platforms:
   - web
   - desktop
 categories:
-  - ecommerce
-  - analytics
+  - juegos
   - games
 stack:
   - react

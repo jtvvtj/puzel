@@ -11,8 +11,7 @@ platforms:
   - desktop
   - server
 categories:
-  - ai
-  - media
+  - por-revisar
 stack:
   - react
   - electron

@@ -10,10 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - analytics
+  - herramientas-ia
+  - finanzas-personales
   - ai
-  - finance
-  - auth
 stack:
   - typescript
   - docker

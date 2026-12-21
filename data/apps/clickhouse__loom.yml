@@ -1,0 +1,88 @@
+id: clickhouse__loom
+name: loom
+owner: ClickHouse
+repo: ClickHouse/loom
+url: https://github.com/ClickHouse/loom
+homepage: https://loom.clickhouse.com/docs
+description: "The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - programacion
+  - herramientas-ia
+  - devtools
+  - ai
+stack:
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 343
+  forks: 85
+  openIssues: 156
+  pushedAt: 2026-12-21T00:38:11Z
+  createdAt: 2026-10-08T12:50:03Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Ruby
+    - Go
+  latestRelease:
+    tag: v1.4.2
+    publishedAt: 2026-12-03T19:22:25Z
+  defaultBranch: main
+  headSha: 1eaa288d9a55b226da0482241358725622979403
+  isTemplate: false
+  topics:
+    - agent-memory
+    - code-search
+    - knowledge-base
+    - code-intelligence
+    - claude-code
+    - codex
+    - long-term-memory
+    - document-search
+    - multi-agent
+    - self-hosted
+    - claude-code-plugin
+    - codex-plugin
+    - clickhouse
+    - gemini-cli-extension
+    - mcp-server
+    - agentic-memory
+    - ai-memory
+    - coding-agents
+    - context-engineering
+    - mcp
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.6
+  scorecardDate: 2026-12-20T08:01:19Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: pending
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 7
+  recency: 20
+  scorecard: 11.4
+  ci: 6
+  license: 10
+  forks: 2.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

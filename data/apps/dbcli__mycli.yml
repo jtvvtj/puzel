@@ -1,0 +1,72 @@
+id: dbcli__mycli
+name: mycli
+owner: dbcli
+repo: dbcli/mycli
+url: https://github.com/dbcli/mycli
+homepage: http://mycli.net
+description: Rich MySQL Terminal Client with AutoCompletion, Syntax Highlighting, and Dataframes
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - ciencia
+  - devtools
+stack: []
+license: BSD-3-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 12013
+  forks: 711
+  openIssues: 1
+  pushedAt: 2026-12-19T20:45:40Z
+  createdAt: 2015-04-05T22:39:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Gherkin
+    - Shell
+    - Dockerfile
+  latestRelease:
+    tag: v2.33.3
+    publishedAt: 2026-12-19T17:12:35Z
+  defaultBranch: main
+  headSha: 8106c67f555d7ca64918c7734d84e9eab7cab557
+  isTemplate: false
+  topics:
+    - database
+    - python
+    - syntax-highlighting
+    - mysql
+    - mycli
+    - auto-completion
+    - data-science
+    - sql
+    - polars
+    - repl
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 5.8
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 19.8
+  recency: 20
+  scorecard: 8.7
+  ci: 0
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

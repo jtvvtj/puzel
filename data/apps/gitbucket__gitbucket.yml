@@ -10,7 +10,6 @@ platforms:
   - web
   - server
 categories:
-  - productivity
   - devtools
 stack: []
 license: Apache-2.0

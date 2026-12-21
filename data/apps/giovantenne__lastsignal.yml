@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - finance
+  - por-revisar
 stack:
   - rails
   - docker

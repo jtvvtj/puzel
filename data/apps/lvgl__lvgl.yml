@@ -1,0 +1,82 @@
+id: lvgl__lvgl
+name: lvgl
+owner: lvgl
+repo: lvgl/lvgl
+url: https://github.com/lvgl/lvgl
+homepage: https://lvgl.io
+description: A free and full-featured embedded UI library for small MCUs and 3D-capable MPUs. Use it directly in C, or go declarative with LVGL XML for AI integration, Figma import, live preview, and UI updates without reflashing.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 25429
+  forks: 4506
+  openIssues: 95
+  pushedAt: 2026-12-20T21:29:23Z
+  createdAt: 2016-06-08T04:14:34Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Python
+    - HTML
+    - CMake
+    - Shell
+  latestRelease:
+    tag: v9.6.1
+    publishedAt: 2026-12-16T12:00:31Z
+  defaultBranch: master
+  headSha: 3c76a6f086a88e3e3afcb4dc032b2f8837d6383d
+  isTemplate: false
+  topics:
+    - c
+    - cpp
+    - display
+    - e-ink-display
+    - embedded-ui
+    - esp32
+    - graphics-library
+    - hmi
+    - linux
+    - lvgl
+    - nxp
+    - oled-display
+    - renesas
+    - stm32
+    - tft-display
+    - ui
+    - zephyr
+    - lvgl-pro
+    - declarative
+    - xml
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 4.9
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 82
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 7.4
+  ci: 2
+  license: 10
+  forks: 4.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:29.953Z

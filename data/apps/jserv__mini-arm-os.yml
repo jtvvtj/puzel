@@ -1,0 +1,58 @@
+id: jserv__mini-arm-os
+name: mini-arm-os
+owner: jserv
+repo: jserv/mini-arm-os
+url: https://github.com/jserv/mini-arm-os
+homepage: null
+description: Build a minimal multi-tasking OS kernel for ARM from scratch
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-embedded
+metrics:
+  stars: 1266
+  forks: 257
+  openIssues: 2
+  pushedAt: 2025-12-14T15:44:05Z
+  createdAt: 2014-12-24T05:08:15Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Makefile
+    - Linker Script
+    - Assembly
+  latestRelease: null
+  defaultBranch: master
+  headSha: 9f406349585407d95c44a5a2ed3f4489416913c3
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 26
+scoreBreakdown:
+  stars: 11.7
+  recency: 3
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 2.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:08.709Z

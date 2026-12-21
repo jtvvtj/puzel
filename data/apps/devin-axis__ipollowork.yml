@@ -9,9 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - productivity
-  - ai
-  - media
+  - por-revisar
 stack:
   - typescript
 license: NOASSERTION

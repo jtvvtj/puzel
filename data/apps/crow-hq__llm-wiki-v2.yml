@@ -10,7 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
+  - aprendizaje-automatico
+  - ia-llm-local
   - docs
   - ai
 stack:
@@ -18,6 +19,7 @@ stack:
 license: AGPL-3.0
 sources:
   - github-search
+  - awesome-ai-agents
 metrics:
   stars: 255
   forks: 41
@@ -79,4 +81,7 @@ scoreBreakdown:
   vulns: 0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T01:00:51.601Z

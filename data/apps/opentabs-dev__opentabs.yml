@@ -1,0 +1,75 @@
+id: opentabs-dev__opentabs
+name: opentabs
+owner: opentabs-dev
+repo: opentabs-dev/opentabs
+url: https://github.com/opentabs-dev/opentabs
+homepage: https://opentabs.dev
+description: Browser automation clicks buttons. OpenTabs calls APIs.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - tailwind
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1052
+  forks: 113
+  openIssues: 7
+  pushedAt: 2026-12-05T04:45:07Z
+  createdAt: 2026-02-09T06:17:27Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Shell
+    - PowerShell
+    - JavaScript
+    - CSS
+    - Batchfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: de9200b1231cae419d1a437e410114a9e2fe8eca
+  isTemplate: false
+  topics:
+    - ai-agents
+    - browser-automation
+    - chrome
+    - chrome-extension
+    - claude-code
+    - mcp
+    - mcp-server
+    - open-source
+    - opencode
+    - plugins
+    - typescript
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 11
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 2.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

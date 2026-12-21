@@ -10,7 +10,8 @@ platforms:
   - web
   - desktop
 categories:
-  - docs
+  - ciencia
+  - apps-con-ia
   - ai
 stack:
   - react

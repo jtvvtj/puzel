@@ -1,0 +1,77 @@
+id: astral-sh__ruff
+name: ruff
+owner: astral-sh
+repo: astral-sh/ruff
+url: https://github.com/astral-sh/ruff
+homepage: https://docs.astral.sh/ruff
+description: An extremely fast Python linter and code formatter, written in Rust.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - devtools
+stack:
+  - rust
+  - typescript
+  - docker
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 52083
+  forks: 2883
+  openIssues: 1740
+  pushedAt: 2026-12-20T22:42:20Z
+  createdAt: 2022-08-09T17:17:44Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: 0.17.8
+    publishedAt: 2026-12-17T17:08:56Z
+  defaultBranch: main
+  headSha: 0193141f26c60d22f1621fa813547fbb90f71f2c
+  isTemplate: false
+  topics:
+    - linter
+    - pep8
+    - python
+    - python3
+    - rust
+    - rustpython
+    - static-analysis
+    - static-code-analysis
+    - style-guide
+    - styleguide
+    - ruff
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:47.010Z

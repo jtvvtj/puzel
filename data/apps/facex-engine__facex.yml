@@ -1,0 +1,82 @@
+id: facex-engine__facex
+name: facex
+owner: facex-engine
+repo: facex-engine/facex
+url: https://github.com/facex-engine/facex
+homepage: https://facex-engine.github.io/facex/demo/
+description: Full face stack that runs entirely in the browser. Detection, 576-point 3D mesh, recognition, anti-spoof, smile — all WebAssembly, zero server. Apache 2.0.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+  - aprendizaje-automatico
+  - ai
+stack:
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 356
+  forks: 55
+  openIssues: 7
+  pushedAt: 2026-12-19T04:34:31Z
+  createdAt: 2026-04-25T12:49:25Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Python
+    - C++
+    - HTML
+    - Go
+    - JavaScript
+  latestRelease:
+    tag: facex-nano-1.0
+    publishedAt: 2026-05-14T23:56:20Z
+  defaultBranch: main
+  headSha: 293526a74c78d47bb795deddb410a4ea41ffc07d
+  isTemplate: false
+  topics:
+    - avx-512
+    - avx2
+    - biometrics
+    - c99
+    - computer-vision
+    - cpu-inference
+    - deep-learning
+    - edge-ai
+    - embedded-ai
+    - face-embedding
+    - face-recognition
+    - face-verification
+    - low-latency
+    - onnx-runtime
+    - production-ready
+    - simd
+    - zero-dependencies
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 7.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:16.440Z

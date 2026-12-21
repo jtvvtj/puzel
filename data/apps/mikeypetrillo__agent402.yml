@@ -1,0 +1,94 @@
+id: mikeypetrillo__agent402
+name: Agent402
+owner: MikeyPetrillo
+repo: MikeyPetrillo/Agent402
+url: https://github.com/MikeyPetrillo/Agent402
+homepage: https://agent402.tools
+description: "agent402.tools: 500+ pay-per-call tools, metered models and finished reports for AI agents, paid per call in USDC over x402 and MPP or by card. Open source, self-hostable, MCP-native. The applied layer of agentic finance."
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - express
+  - postgres
+  - stripe
+  - docker
+license: AGPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 51
+  forks: 37
+  openIssues: 0
+  pushedAt: 2026-11-13T19:27:56Z
+  createdAt: 2026-06-11T01:46:01Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Shell
+    - PHP
+    - Python
+    - HTML
+    - Dockerfile
+  latestRelease:
+    tag: v2.8.2
+    publishedAt: 2026-11-06T21:43:50Z
+  defaultBranch: main
+  headSha: d2afc76e04f0d9fac7730c1be528c8b92ad646ed
+  isTemplate: false
+  topics:
+    - ai-agents
+    - base
+    - mcp
+    - model-context-protocol
+    - usdc
+    - x402
+    - micropayments
+    - pay-per-crawl
+    - self-hosted
+    - tollbooth
+    - solana
+    - llm-gateway
+    - marketplace
+    - agent-payments
+    - agentic-finance
+    - agentic-payments
+    - aifi
+    - machine-payments-protocol
+    - mpp
+    - tempo
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 3
+    total: 5
+    deps: 1117
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 0.1
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -3
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:56:14.304Z

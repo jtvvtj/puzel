@@ -1,0 +1,62 @@
+id: huggingface__trl
+name: trl
+owner: huggingface
+repo: huggingface/trl
+url: https://github.com/huggingface/trl
+homepage: http://hf.co/docs/trl
+description: Train transformer language models with reinforcement learning.
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 20055
+  forks: 3224
+  openIssues: 155
+  pushedAt: 2026-12-20T20:23:01Z
+  createdAt: 2020-03-27T10:54:55Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Jinja
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v1.20.0
+    publishedAt: 2026-12-09T12:41:21Z
+  defaultBranch: main
+  headSha: f7f69ad915067dacfea602d3ae0772b3919d85c2
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 21.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

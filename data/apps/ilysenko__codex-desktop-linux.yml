@@ -9,9 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - chat
-  - ai
-  - media
+  - devtools
 stack:
   - electron
   - rust

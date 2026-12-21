@@ -11,10 +11,7 @@ platforms:
   - ios
   - android
 categories:
-  - landing
-  - blog-cms
-  - devtools
-  - ai
+  - por-revisar
 stack:
   - nextjs
   - svelte

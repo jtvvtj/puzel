@@ -9,7 +9,7 @@ kind: template
 platforms:
   - desktop
 categories:
-  - ai
+  - por-revisar
 stack:
   - typescript
 license: MIT

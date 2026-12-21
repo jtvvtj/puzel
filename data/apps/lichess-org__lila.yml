@@ -10,12 +10,14 @@ platforms:
   - web
   - server
 categories:
+  - juegos
   - games
 stack:
   - typescript
 license: AGPL-3.0
 sources:
   - awesome-selfhosted
+  - awesome-categorias
 metrics:
   stars: 18981
   forks: 2811

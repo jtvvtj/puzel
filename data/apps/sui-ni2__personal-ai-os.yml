@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - chat
-  - devtools
-  - ai
+  - programacion
+  - por-revisar
 stack:
   - nextjs
   - react

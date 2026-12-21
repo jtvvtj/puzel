@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - blog-cms
-  - devtools
+  - design
 stack:
   - vue
   - express

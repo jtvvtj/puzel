@@ -1,0 +1,78 @@
+id: goodnight000__api-anything
+name: api-anything
+owner: goodnight000
+repo: goodnight000/api-anything
+url: https://github.com/goodnight000/api-anything
+homepage: https://apianything.sh
+description: Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site changes.
+kind: app
+platforms:
+  - cli
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 4587
+  forks: 601
+  openIssues: 6
+  pushedAt: 2026-12-20T06:24:57Z
+  createdAt: 2026-09-27T11:44:26Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - HTML
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-12-18T02:26:04Z
+  defaultBranch: main
+  headSha: 29eb65ed6e0a97f5a5a88b771d92a12ba67487be
+  isTemplate: false
+  topics:
+    - agent-tools
+    - ai-agents
+    - api
+    - browser-automation
+    - claude-code
+    - cli
+    - codex
+    - cursor
+    - mcp
+    - mcp-server
+    - model-context-protocol
+    - reverse-engineering
+    - self-healing
+    - typescript
+    - web-scraping
+    - gemini-cli-extension
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 16.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:52.572Z

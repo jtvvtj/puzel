@@ -1,0 +1,80 @@
+id: langchain-ai__langgraph
+name: langgraph
+owner: langchain-ai
+repo: langchain-ai/langgraph
+url: https://github.com/langchain-ai/langgraph
+homepage: https://docs.langchain.com/oss/python/langgraph/
+description: Build resilient agents.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 46564
+  forks: 8120
+  openIssues: 423
+  pushedAt: 2026-12-20T00:27:00Z
+  createdAt: 2023-08-09T18:33:12Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - TypeScript
+    - JavaScript
+    - Dockerfile
+  latestRelease:
+    tag: 1.3.5
+    publishedAt: 2026-12-18T16:12:26Z
+  defaultBranch: main
+  headSha: 88bcebd3ffcc98d1ddc0ec80ce65283b8f43e99e
+  isTemplate: false
+  topics:
+    - agents
+    - ai
+    - ai-agents
+    - chatgpt
+    - deepagents
+    - enterprise
+    - framework
+    - gemini
+    - generative-ai
+    - langchain
+    - langgraph
+    - llm
+    - multiagent
+    - open-source
+    - openai
+    - pydantic
+    - python
+    - rag
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 24.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:52.572Z

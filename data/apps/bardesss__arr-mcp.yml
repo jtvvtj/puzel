@@ -10,7 +10,9 @@ platforms:
   - web
   - server
 categories:
+  - herramientas-ia
   - media
+  - ai
 stack:
   - hono
   - typescript

@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - dashboard
-  - ai
-  - design
+  - por-revisar
 stack:
   - sveltekit
   - svelte

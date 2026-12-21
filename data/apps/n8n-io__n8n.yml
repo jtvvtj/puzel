@@ -11,6 +11,7 @@ platforms:
   - server
   - cli
 categories:
+  - agentes
   - ai
 stack:
   - vue
@@ -20,6 +21,7 @@ sources:
   - top
   - awesome-selfhosted
   - github-search
+  - curated
 metrics:
   stars: 210414
   forks: 61495

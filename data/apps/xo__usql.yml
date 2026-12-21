@@ -1,0 +1,76 @@
+id: xo__usql
+name: usql
+owner: xo
+repo: xo/usql
+url: https://github.com/xo/usql
+homepage: https://usql.app
+description: Universal command-line interface for SQL databases
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - postgres
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 10211
+  forks: 407
+  openIssues: 0
+  pushedAt: 2026-12-18T18:36:53Z
+  createdAt: 2017-03-02T13:03:21Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+    - PLpgSQL
+    - TSQL
+  latestRelease:
+    tag: v0.21.6
+    publishedAt: 2026-09-22T23:58:17Z
+  defaultBranch: main
+  headSha: 7cbdfcabfd3307b28cb93d9e2b40a645742246bb
+  isTemplate: false
+  topics:
+    - sql
+    - postgresql
+    - mysql
+    - sqlite3
+    - command-line
+    - microsoft-sql-server
+    - oracle-database
+    - database
+    - golang
+    - mariadb
+    - go
+    - postgres
+    - sqlite
+    - oracle
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.7
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 80
+scoreBreakdown:
+  stars: 19.3
+  recency: 20
+  scorecard: 7.1
+  ci: 10
+  license: 10
+  forks: 3.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:27.216Z

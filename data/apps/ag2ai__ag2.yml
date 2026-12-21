@@ -1,0 +1,78 @@
+id: ag2ai__ag2
+name: ag2
+owner: ag2ai
+repo: ag2ai/ag2
+url: https://github.com/ag2ai/ag2
+homepage: https://ag2.ai
+description: "AG2 (formerly AutoGen): The Open-Source AgentOS.Join us at: https://discord.gg/sNGSwQME3x"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 5139
+  forks: 846
+  openIssues: 38
+  pushedAt: 2026-12-21T00:16:56Z
+  createdAt: 2024-11-11T20:43:34Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - MDX
+    - HTML
+    - JavaScript
+    - CSS
+    - Jinja
+  latestRelease:
+    tag: v1.4.4
+    publishedAt: 2026-12-18T18:56:44Z
+  defaultBranch: main
+  headSha: 09a9d32a5978c7e7af74804b3618378dbb780dbe
+  isTemplate: false
+  topics:
+    - a2a
+    - agent-framework
+    - llm
+    - python
+    - agentic
+    - ai
+    - llms
+    - mcp
+    - multi-agent
+    - multi-agent-system
+    - genai
+    - agentic-ai
+    - ai-agents-framework
+    - aiagents
+    - open-source
+    - ag2
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 16.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:16.868Z

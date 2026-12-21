@@ -1,0 +1,92 @@
+id: theguysudo__enzo
+name: ENZO
+owner: theguysudo
+repo: theguysudo/ENZO
+url: https://github.com/theguysudo/ENZO
+homepage: https://enzo-hub.duckdns.org
+description: Self-hosted AI workspace with agents, skills, and tools (Gmail, Calendar) that runs entirely on your own provider API keys (BYOK). Bring your own keys — Groq, OpenRouter, NVIDIA, Hugging Face, Google AI.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - express
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 121
+  forks: 30
+  openIssues: 5
+  pushedAt: 2026-11-13T12:46:25Z
+  createdAt: 2026-09-03T11:02:34Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Python
+    - Shell
+    - Jupyter Notebook
+    - JavaScript
+  latestRelease:
+    tag: v1.6.0
+    publishedAt: 2026-10-14T15:53:19Z
+  defaultBranch: main
+  headSha: 71ad37661a3e9501afb8301f626983eb1af7835e
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - byok
+    - docker
+    - llm
+    - llm-agents
+    - self-hosted
+    - ai-workspace
+    - chatbot
+    - chatgpt-alternative
+    - groq
+    - homelab
+    - llm-chatbot
+    - mcp
+    - open-source
+    - openrouter
+    - self-hosted-ai
+    - productivity
+    - selfhosted
+    - vibe-coding
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 11
+    deps: 535
+    date: 2026-11-14
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 3.2
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: -2
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:57:26.782Z

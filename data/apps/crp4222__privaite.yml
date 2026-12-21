@@ -10,8 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - ai
-  - email
+  - por-revisar
 stack:
   - docker
 license: BSD-3-Clause

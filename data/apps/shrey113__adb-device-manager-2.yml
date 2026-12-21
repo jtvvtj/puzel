@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - media
+  - files
 stack:
   - flutter
 license: Apache-2.0

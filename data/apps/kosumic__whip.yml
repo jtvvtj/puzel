@@ -10,8 +10,9 @@ platforms:
   - ios
   - android
 categories:
+  - programacion
+  - por-revisar
   - devtools
-  - ai
 stack:
   - react-native
   - expo

@@ -1,0 +1,74 @@
+id: nvidia-nemo__guardrails
+name: Guardrails
+owner: NVIDIA-NeMo
+repo: NVIDIA-NeMo/Guardrails
+url: https://github.com/NVIDIA-NeMo/Guardrails
+homepage: https://docs.nvidia.com/nemo/guardrails/latest/index.html
+description: NeMo Guardrails is an open-source library for applying programmable safety and security controls to LLM and agentic applications.
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - rust
+  - docker
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 7735
+  forks: 964
+  openIssues: 184
+  pushedAt: 2026-12-18T22:51:16Z
+  createdAt: 2023-04-18T12:32:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Rust
+    - JavaScript
+    - Makefile
+    - Shell
+    - YARA
+  latestRelease:
+    tag: v0.25.0
+    publishedAt: 2026-11-19T09:28:07Z
+  defaultBranch: develop
+  headSha: 7b101d48becbc26fcd3c43a886200bc418e8a09c
+  isTemplate: false
+  topics:
+    - agents
+    - guardrails
+    - python
+    - safety
+    - generative-ai
+    - llms
+    - nvidia
+    - llm-safety
+    - llm-security
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 18.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 3.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:21.662Z

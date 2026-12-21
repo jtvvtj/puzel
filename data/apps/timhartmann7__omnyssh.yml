@@ -10,7 +10,6 @@ platforms:
   - web
   - desktop
 categories:
-  - dashboard
   - analytics
 stack:
   - svelte

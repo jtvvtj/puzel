@@ -9,9 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - dashboard
-  - files
   - finance
 stack: []
 license: GPL-3.0

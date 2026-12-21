@@ -1,0 +1,77 @@
+id: ddddddo__gtree
+name: gtree
+owner: ddddddO
+repo: ddddddO/gtree
+url: https://github.com/ddddddO/gtree
+homepage: https://ddddddo.github.io/gtree/
+description: Easily output ASCII tree from Go program or Markdown unordered list . There's also CLI tool that can output tree from JSON, YAML, or TOML! It's called *xtree*.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - docker
+license: BSD-2-Clause
+sources:
+  - awesome-categorias
+metrics:
+  stars: 365
+  forks: 12
+  openIssues: 36
+  pushedAt: 2026-11-13T10:03:02Z
+  createdAt: 2021-05-30T01:51:22Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - JavaScript
+    - CSS
+    - HTML
+    - Makefile
+    - Tape
+  latestRelease:
+    tag: v1.14.9
+    publishedAt: 2026-07-01T16:22:14Z
+  defaultBranch: master
+  headSha: 16560a4947995123a8348bc8b6bda58037f5cc8e
+  isTemplate: false
+  topics:
+    - tree
+    - markdown
+    - tree-structure
+    - directory
+    - wasm
+    - cli
+    - golang
+    - trees
+    - go-package
+    - go
+    - json
+    - toml
+    - yaml
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 7.2
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:42.783Z

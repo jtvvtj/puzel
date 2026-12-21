@@ -10,7 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - saas
+  - programacion
+  - devtools
 stack:
   - docker
   - kubernetes

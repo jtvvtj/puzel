@@ -1,0 +1,85 @@
+id: alookai__alook
+name: alook
+owner: alookai
+repo: alookai/alook
+url: https://github.com/alookai/alook
+homepage: https://alook.ai
+description: Multi-Agent Collaboration for Team and Friends
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1685
+  forks: 238
+  openIssues: 63
+  pushedAt: 2026-12-20T23:58:41Z
+  createdAt: 2026-04-03T15:53:08Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - MDX
+    - Rust
+    - CSS
+    - Kotlin
+  latestRelease:
+    tag: v0.1.109
+    publishedAt: 2026-12-20T22:31:31Z
+  defaultBranch: main
+  headSha: 8e7edd78fa93c210415e23d991abeb4cea8b9211
+  isTemplate: false
+  topics:
+    - agent-orchestration
+    - ai-collaboration
+    - claude-code
+    - codex
+    - coding-agent
+    - multiple-agent
+    - one-person-business
+    - one-person-company
+    - one-person-team
+    - opencode
+    - agent-automation
+    - agent-workflow
+    - ai-agents
+    - ai-memory
+    - ai-workforce
+    - autonomous-agents
+    - solopreneur
+    - claude-code-skills
+    - multi-agent
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 71
+scoreBreakdown:
+  stars: 12.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.102Z

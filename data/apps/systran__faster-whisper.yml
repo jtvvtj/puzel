@@ -1,0 +1,71 @@
+id: systran__faster-whisper
+name: faster-whisper
+owner: SYSTRAN
+repo: SYSTRAN/faster-whisper
+url: https://github.com/SYSTRAN/faster-whisper
+homepage: null
+description: Faster Whisper transcription with CTranslate2
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 27661
+  forks: 2428
+  openIssues: 8
+  pushedAt: 2026-12-19T18:49:45Z
+  createdAt: 2023-02-11T09:17:27Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v1.2.1
+    publishedAt: 2025-10-31T11:34:00Z
+  defaultBranch: master
+  headSha: a2c9cae2717c23cc62daf01c0975b9b8e4ce4445
+  isTemplate: false
+  topics:
+    - deep-learning
+    - inference
+    - quantization
+    - speech-recognition
+    - speech-to-text
+    - transformer
+    - whisper
+    - openai
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.9
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:32.442Z

@@ -12,6 +12,7 @@ platforms:
   - android
   - server
 categories:
+  - por-revisar
   - finance
 stack:
   - flutter

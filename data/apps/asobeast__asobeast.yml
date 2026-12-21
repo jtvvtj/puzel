@@ -12,7 +12,8 @@ platforms:
   - android
   - server
 categories:
-  - ecommerce
+  - herramientas-ia
+  - ai
 stack:
   - nextjs
   - react

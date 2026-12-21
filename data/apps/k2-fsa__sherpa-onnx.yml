@@ -1,0 +1,91 @@
+id: k2-fsa__sherpa-onnx
+name: sherpa-onnx
+owner: k2-fsa
+repo: k2-fsa/sherpa-onnx
+url: https://github.com/k2-fsa/sherpa-onnx
+homepage: https://k2-fsa.github.io/sherpa/onnx/index.html
+description: Speech-to-text, text-to-speech, speaker diarization, speech enhancement, source separation, and VAD using next-gen Kaldi with onnxruntime without Internet connection. Support embedded systems, Android, iOS, HarmonyOS, Raspberry Pi, RISC-V, RK NPU, Axera NPU, Ascend NPU, x86_64 servers, websocket server/client, support 12 programming languages
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - flutter
+  - kotlin-android
+  - dotnet
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 16737
+  forks: 2041
+  openIssues: 593
+  pushedAt: 2026-12-20T08:30:52Z
+  createdAt: 2022-09-01T05:47:33Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Python
+    - Dart
+    - Shell
+    - JavaScript
+    - Rust
+  latestRelease:
+    tag: v2.0.4
+    publishedAt: 2026-12-09T09:38:11Z
+  defaultBranch: master
+  headSha: bf08db5e635a17e2b16fb44fddc115a0c7b87dff
+  isTemplate: false
+  topics:
+    - asr
+    - onnx
+    - windows
+    - linux
+    - macos
+    - cpp
+    - android
+    - ios
+    - raspberry-pi
+    - aarch64
+    - arm32
+    - csharp
+    - dotnet
+    - mfc
+    - speech-to-text
+    - text-to-speech
+    - vits
+    - risc-v
+    - lazarus
+    - object-pascal
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 21
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:40.153Z

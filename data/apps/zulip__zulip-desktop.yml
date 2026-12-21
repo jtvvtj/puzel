@@ -9,7 +9,7 @@ kind: app
 platforms:
   - desktop
 categories:
-  - chat
+  - por-revisar
 stack:
   - electron
   - typescript

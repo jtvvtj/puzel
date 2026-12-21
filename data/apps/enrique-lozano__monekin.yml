@@ -10,6 +10,7 @@ platforms:
   - ios
   - android
 categories:
+  - finanzas-personales
   - finance
 stack:
   - flutter

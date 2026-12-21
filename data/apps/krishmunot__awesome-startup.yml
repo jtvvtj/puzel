@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - saas
-  - ai
+  - por-revisar
 stack: []
 license: MIT
 sources:

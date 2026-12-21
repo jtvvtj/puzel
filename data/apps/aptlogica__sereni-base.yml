@@ -10,10 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - devtools
-  - files
-  - auth
-  - email
 stack:
   - go
   - postgres

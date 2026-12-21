@@ -1,0 +1,71 @@
+id: neo23x0__loki
+name: Loki
+owner: Neo23x0
+repo: Neo23x0/Loki
+url: https://github.com/Neo23x0/Loki
+homepage: https://www.nextron-systems.com/compare-our-scanners/
+description: Loki - Simple IOC and YARA Scanner
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3820
+  forks: 613
+  openIssues: 15
+  pushedAt: 2026-01-12T08:00:47Z
+  createdAt: 2015-01-18T08:39:49Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Java
+    - Batchfile
+    - Shell
+    - Classic ASP
+  latestRelease:
+    tag: v0.51.0
+    publishedAt: 2023-05-18T18:16:57Z
+  defaultBranch: master
+  headSha: 7688421a7094e95453802d97484f2a0b8694a664
+  isTemplate: false
+  topics:
+    - python
+    - yara
+    - signature
+    - scanner
+    - ioc
+    - otx
+    - antivirus
+    - hash
+    - yara-rules
+    - dfir
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 2.8
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 45
+scoreBreakdown:
+  stars: 15.7
+  recency: 7
+  scorecard: 4.2
+  ci: 0
+  license: 8
+  forks: 3.5
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:27.903Z

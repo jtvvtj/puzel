@@ -1,0 +1,65 @@
+id: akien-mga__dynadungeons
+name: dynadungeons
+owner: akien-mga
+repo: akien-mga/dynadungeons
+url: https://github.com/akien-mga/dynadungeons
+homepage: null
+description: Bomberman clone using Godot Engine - Not actively developed since 2015.
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 247
+  forks: 45
+  openIssues: 15
+  pushedAt: 2026-09-23T21:34:56Z
+  createdAt: 2015-05-12T19:48:59Z
+  primaryLanguage: GDScript
+  languages:
+    - GDScript
+  latestRelease: null
+  defaultBranch: master
+  headSha: 4cb71424d0c4aacf08471bb35fc0d5fbeb1c37c5
+  isTemplate: false
+  topics:
+    - godot-engine
+    - godot
+    - gamedev
+    - bomberman
+    - game-clone
+    - open-source
+    - free-software
+    - foss
+    - gdscript
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 36
+scoreBreakdown:
+  stars: 5.8
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:02.288Z

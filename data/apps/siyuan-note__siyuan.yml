@@ -10,8 +10,8 @@ platforms:
   - desktop
   - web
 categories:
+  - por-revisar
   - docs
-  - ai
 stack:
   - typescript
   - docker

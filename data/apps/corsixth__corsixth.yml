@@ -1,0 +1,69 @@
+id: corsixth__corsixth
+name: CorsixTH
+owner: CorsixTH
+repo: CorsixTH/CorsixTH
+url: https://github.com/CorsixTH/CorsixTH
+homepage: https://corsixth.com
+description: Open source clone of Theme Hospital
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4784
+  forks: 476
+  openIssues: 209
+  pushedAt: 2026-12-20T18:40:21Z
+  createdAt: 2013-08-25T18:16:56Z
+  primaryLanguage: Lua
+  languages:
+    - Lua
+    - C++
+    - Java
+    - C
+    - NSIS
+    - CMake
+  latestRelease:
+    tag: v0.70.3
+    publishedAt: 2026-11-22T12:33:02Z
+  defaultBranch: master
+  headSha: 49bc451db6772e536e4ec2e2c87855f5a30ca03b
+  isTemplate: false
+  topics:
+    - remake
+    - opensource
+    - game
+    - strategy-game
+    - theme-hospital
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 6.2
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 16.5
+  recency: 20
+  scorecard: 9.3
+  ci: 10
+  license: 3
+  forks: 3.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z

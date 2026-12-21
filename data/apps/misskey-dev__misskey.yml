@@ -11,7 +11,6 @@ platforms:
   - server
 categories:
   - social
-  - analytics
 stack:
   - vue
   - typescript

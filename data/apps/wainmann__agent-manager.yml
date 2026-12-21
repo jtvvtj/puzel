@@ -1,0 +1,83 @@
+id: wainmann__agent-manager
+name: agent-manager
+owner: wainmann
+repo: wainmann/agent-manager
+url: https://github.com/wainmann/agent-manager
+homepage: https://agent-manager.dev
+description: Terminal session manager and multiplexer for AI coding agents. Run Claude Code, Codex, OpenCode, Gemini CLI and more side by side on your existing subscriptions. Agents can hand work to each other, with live status, git worktrees and diff review in one tmux TUI.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - go
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 743
+  forks: 100
+  openIssues: 142
+  pushedAt: 2026-12-20T17:49:21Z
+  createdAt: 2026-07-15T16:27:33Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Python
+    - Shell
+    - PowerShell
+    - Makefile
+  latestRelease:
+    tag: v0.50.0
+    publishedAt: 2026-11-24T13:23:35Z
+  defaultBranch: main
+  headSha: 501c040bf854021527cc3f073790f3caf3ed5840
+  isTemplate: false
+  topics:
+    - ai-agents
+    - claude-code
+    - developer-tools
+    - opencode
+    - terminal
+    - tmux
+    - tui
+    - code-review
+    - codex
+    - grok
+    - gemini-cli
+    - mcp-server
+    - command-code
+    - hermes-agent
+    - pi
+    - ai-coding-agents
+    - terminal-multiplexer
+    - agent-orchestration
+    - multi-agent
+    - session-manager
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 9.1
+  scorecardDate: 2026-12-20T17:49:38Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: success
+verify: null
+score: 81
+scoreBreakdown:
+  stars: 9.8
+  recency: 20
+  scorecard: 13.7
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.477Z

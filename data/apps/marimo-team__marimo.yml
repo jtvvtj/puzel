@@ -1,0 +1,78 @@
+id: marimo-team__marimo
+name: marimo
+owner: marimo-team
+repo: marimo-team/marimo
+url: https://github.com/marimo-team/marimo
+homepage: https://marimo.io
+description: A reactive notebook for Python — run reproducible experiments, query with SQL, execute as a script, deploy as an app, and version with git. Stored as pure Python. All in a modern, AI-native editor.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 24021
+  forks: 1486
+  openIssues: 494
+  pushedAt: 2026-12-19T05:42:08Z
+  createdAt: 2023-08-14T18:56:20Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - CSS
+    - JavaScript
+    - HTML
+    - Shell
+  latestRelease:
+    tag: 0.26.1
+    publishedAt: 2026-12-03T22:18:46Z
+  defaultBranch: main
+  headSha: 7c0ad942249696bddff2bac1542a98c92432f963
+  isTemplate: false
+  topics:
+    - notebooks
+    - python
+    - data-science
+    - machine-learning
+    - artificial-intelligence
+    - data-visualization
+    - developer-tools
+    - reactive
+    - pipeline
+    - web-app
+    - dag
+    - dataflow
+    - sql
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 86
+scoreBreakdown:
+  stars: 22.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 4.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

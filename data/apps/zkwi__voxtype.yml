@@ -10,6 +10,8 @@ platforms:
   - web
   - desktop
 categories:
+  - aprendizaje-automatico
+  - ia-voz
   - ai
 stack:
   - sveltekit
@@ -85,4 +87,7 @@ scoreBreakdown:
   vulns: -0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T08:49:04.917Z

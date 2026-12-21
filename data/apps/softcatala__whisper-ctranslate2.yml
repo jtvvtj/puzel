@@ -1,0 +1,68 @@
+id: softcatala__whisper-ctranslate2
+name: whisper-ctranslate2
+owner: Softcatala
+repo: Softcatala/whisper-ctranslate2
+url: https://github.com/Softcatala/whisper-ctranslate2
+homepage: null
+description: Whisper command line client compatible with original OpenAI client based on CTranslate2.
+kind: app
+platforms:
+  - cli
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 1385
+  forks: 129
+  openIssues: 12
+  pushedAt: 2026-11-22T02:52:52Z
+  createdAt: 2023-03-17T10:19:45Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Makefile
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 60e8f6d4b58b3cc14c851717e9c835bab99d5eb0
+  isTemplate: false
+  topics:
+    - speech-recognition
+    - speech-to-text
+    - whisper
+    - openai-
+    - openai-whisper
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 12
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:26.235Z

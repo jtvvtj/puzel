@@ -11,9 +11,6 @@ platforms:
   - server
 categories:
   - dashboard
-  - devtools
-  - ai
-  - crm-erp
 stack:
   - hono
   - typescript

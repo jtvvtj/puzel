@@ -1,0 +1,83 @@
+id: prismorsec__prismor
+name: prismor
+owner: PrismorSec
+repo: PrismorSec/prismor
+url: https://github.com/PrismorSec/prismor
+homepage: https://prismor.dev
+description: "Control plane for AI agents. Make agents take secure decisions. Observe or HITL approve or Block rogue tool calls before it executes: secret leaks, prompt injection, supply chain etc in a local dashboard. Agent agnostic (Claude, codex, langchain etc.)"
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1225
+  forks: 141
+  openIssues: 28
+  pushedAt: 2026-12-20T04:26:05Z
+  createdAt: 2026-02-20T16:43:19Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - HTML
+    - Shell
+    - JavaScript
+    - TypeScript
+    - PowerShell
+  latestRelease:
+    tag: v1.91.5
+    publishedAt: 2026-12-18T07:36:24Z
+  defaultBranch: main
+  headSha: 18564f3796aae107e6fb1d1342884dffe076c142
+  isTemplate: false
+  topics:
+    - cybersecurity
+    - security
+    - agent-security
+    - agents
+    - ai-security
+    - skill-scanner
+    - prompt-injection
+    - ai-agents
+    - claude-code
+    - devsecops
+    - mcp
+    - secrets-management
+    - supply-chain-security
+    - agent-control-plane
+    - control-plane
+    - owasp
+    - ai-governance
+    - ai-safety
+    - llm-proxy
+    - sandbox
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 11.6
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

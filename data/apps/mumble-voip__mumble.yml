@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - juegos
   - chat
-  - media
   - games
 stack: []
 license: NOASSERTION

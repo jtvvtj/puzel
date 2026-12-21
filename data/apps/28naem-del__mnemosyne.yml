@@ -1,0 +1,85 @@
+id: 28naem-del__mnemosyne
+name: mnemosyne
+owner: 28naem-del
+repo: 28naem-del/mnemosyne
+url: https://github.com/28naem-del/mnemosyne
+homepage: https://mnemosy.ai
+description: "Auditable, local-first memory for AI agents in one SQLite file. MCP server for Claude Code, Cursor and Codex. npm: mnemosy-ai"
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 168
+  forks: 18
+  openIssues: 7
+  pushedAt: 2026-12-16T23:58:10Z
+  createdAt: 2026-02-24T20:33:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - CSS
+    - Python
+    - Shell
+  latestRelease:
+    tag: v2.0.0
+    publishedAt: 2026-10-27T20:53:04Z
+  defaultBranch: main
+  headSha: c7fb78ce24418dcb31b97c759ead6e6e477f321e
+  isTemplate: false
+  topics:
+    - ai-agents
+    - llm
+    - memory
+    - typescript
+    - model-context-protocol
+    - sqlite
+    - agent-memory
+    - claude-code
+    - cursor
+    - llm-memory
+    - local-first
+    - long-term-memory
+    - mcp
+    - mcp-server
+    - ai-memory
+    - memory-poisoning
+    - persistent-memory
+    - provenance
+    - codex
+    - context-engineering
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 7.2
+  scorecardDate: 2026-12-19T06:44:25Z
+  scorecardVulns: 8
+  osv: null
+ci:
+  state: success
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 4.4
+  recency: 20
+  scorecard: 10.8
+  ci: 10
+  license: 10
+  forks: 0.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

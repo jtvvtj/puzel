@@ -1,0 +1,79 @@
+id: tribgames__mixdog
+name: mixdog
+owner: tribgames
+repo: tribgames/mixdog
+url: https://github.com/tribgames/mixdog
+homepage: https://mixdog.ai/
+description: Open-source desktop coding agent where a lead model plans and cheaper models handle search, edits and review.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - programacion
+  - agentes
+  - devtools
+  - ai
+stack:
+  - react
+  - electron
+  - postgres
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 251
+  forks: 28
+  openIssues: 46
+  pushedAt: 2026-11-12T01:39:51Z
+  createdAt: 2026-06-25T04:59:03Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - TypeScript
+    - Rust
+    - HTML
+    - CSS
+    - PowerShell
+  latestRelease:
+    tag: v1.4.5
+    publishedAt: 2026-11-03T10:13:19Z
+  defaultBranch: main
+  headSha: 3a6a462feb880372b12dba0fedc3620bb903f500
+  isTemplate: false
+  topics:
+    - ai-agent
+    - claude
+    - codex
+    - coding-agent
+    - desktop-app
+    - electron
+    - llm
+    - mcp
+    - terminal-bench
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 5.8
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T08:51:36.402Z

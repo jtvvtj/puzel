@@ -8,7 +8,8 @@ description: "From local development to the cloud: web apps development with con
 kind: app
 platforms:
   - web
-categories: []
+categories:
+  - programacion
 stack:
   - go
   - docker
@@ -16,6 +17,7 @@ stack:
 license: MIT
 sources:
   - github-search
+  - awesome-categorias
 metrics:
   stars: 727
   forks: 52

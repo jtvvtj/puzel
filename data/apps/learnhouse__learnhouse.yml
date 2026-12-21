@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - blog-cms
-  - ai
+  - por-revisar
   - education
 stack:
   - nextjs

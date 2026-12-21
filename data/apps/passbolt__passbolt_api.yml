@@ -10,7 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - productivity
+  - seguridad
   - auth
 stack: []
 license: AGPL-3.0

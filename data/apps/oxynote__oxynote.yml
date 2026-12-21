@@ -11,9 +11,7 @@ platforms:
   - server
 categories:
   - dashboard
-  - blog-cms
   - docs
-  - analytics
 stack:
   - vue
   - go

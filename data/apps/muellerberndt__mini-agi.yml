@@ -1,0 +1,63 @@
+id: muellerberndt__mini-agi
+name: mini-agi
+owner: muellerberndt
+repo: muellerberndt/mini-agi
+url: https://github.com/muellerberndt/mini-agi
+homepage: null
+description: MiniAGI is a simple general-purpose AI agent based on the OpenAI API.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - docker
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2926
+  forks: 322
+  openIssues: 10
+  pushedAt: 2026-11-03T06:28:32Z
+  createdAt: 2023-04-14T05:33:58Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+  latestRelease: null
+  defaultBranch: main
+  headSha: f012aa41e46a7b7dea99d1358305f2fb605a6599
+  isTemplate: false
+  topics:
+    - agent
+    - agi
+    - artificial-intelligence
+    - gpt-3
+    - gpt-4
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 14.7
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:11.803Z

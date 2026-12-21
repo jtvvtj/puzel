@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - ai
   - media
+  - files
   - auth
 stack:
   - svelte

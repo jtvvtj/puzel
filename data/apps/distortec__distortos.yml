@@ -1,0 +1,75 @@
+id: distortec__distortos
+name: distortos
+owner: DISTORTEC
+repo: DISTORTEC/distortos
+url: https://github.com/DISTORTEC/distortos
+homepage: https://distortos.org/
+description: object-oriented C++ RTOS for microcontrollers
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MPL-2.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 471
+  forks: 71
+  openIssues: 4
+  pushedAt: 2026-07-16T21:13:51Z
+  createdAt: 2014-08-29T17:51:56Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - Linker Script
+    - Jinja
+    - C
+    - Python
+  latestRelease:
+    tag: v0.7.0
+    publishedAt: 2019-05-05T11:01:24Z
+  defaultBranch: master
+  headSha: 43dfb1f3281d63429dfba0de825f290a446fe0f5
+  isTemplate: false
+  topics:
+    - real-time
+    - embedded
+    - operating-system
+    - arm
+    - cortex-m
+    - arm-microcontrollers
+    - microcontrollers
+    - rtos
+    - microcontroller
+    - cpp
+    - cpp11
+    - framework
+    - library
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 2.5
+  scorecardDate: 2026-12-14
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 8.1
+  recency: 12
+  scorecard: 3.8
+  ci: 10
+  license: 10
+  forks: 1.9
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:08.709Z

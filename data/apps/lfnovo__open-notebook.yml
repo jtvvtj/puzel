@@ -1,0 +1,72 @@
+id: lfnovo__open-notebook
+name: open-notebook
+owner: lfnovo
+repo: lfnovo/open-notebook
+url: https://github.com/lfnovo/open-notebook
+homepage: https://www.open-notebook.ai
+description: An Open Source implementation of Notebook LM with more flexibility and features
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - docs
+  - por-revisar
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 43040
+  forks: 4963
+  openIssues: 113
+  pushedAt: 2026-12-20T21:42:41Z
+  createdAt: 2024-10-21T17:58:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Python
+    - Jinja
+    - Shell
+    - CSS
+    - Makefile
+  latestRelease:
+    tag: v1.16.0
+    publishedAt: 2026-11-29T21:15:08Z
+  defaultBranch: main
+  headSha: cc6f340a9e66bfba20d9481b82730351afb254dd
+  isTemplate: false
+  topics:
+    - assistant
+    - learning
+    - note-taking
+    - notebook
+    - notes-app
+    - self-learning
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 90
+scoreBreakdown:
+  stars: 24.5
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.999Z

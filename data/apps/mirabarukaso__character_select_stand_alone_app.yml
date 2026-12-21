@@ -9,8 +9,9 @@ kind: app
 platforms:
   - desktop
 categories:
+  - aprendizaje-automatico
+  - ia-imagenes
   - ai
-  - media
 stack:
   - electron
   - express
@@ -72,4 +73,7 @@ scoreBreakdown:
   vulns: -0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T08:55:32.745Z

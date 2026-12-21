@@ -1,0 +1,62 @@
+id: nvidia-nemo__rl
+name: RL
+owner: NVIDIA-NeMo
+repo: NVIDIA-NeMo/RL
+url: https://github.com/NVIDIA-NeMo/RL
+homepage: https://docs.nvidia.com/nemo/rl/latest/index.html
+description: Scalable toolkit for efficient model reinforcement
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2208
+  forks: 698
+  openIssues: 641
+  pushedAt: 2026-12-21T00:09:37Z
+  createdAt: 2025-03-16T17:43:21Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - Standard ML
+    - JavaScript
+  latestRelease:
+    tag: v0.8.0
+    publishedAt: 2026-11-06T22:22:08Z
+  defaultBranch: main
+  headSha: 679ca5424c4cb96723e29bbd8d3623e28337a5df
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 64
+scoreBreakdown:
+  stars: 13.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:19.069Z

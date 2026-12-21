@@ -9,8 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - chat
-  - ai
+  - por-revisar
 stack:
   - sveltekit
   - svelte
@@ -22,6 +21,7 @@ stack:
 license: Apache-2.0
 sources:
   - awesome-sveltekit
+  - awesome-categorias
 metrics:
   stars: 11033
   forks: 1716

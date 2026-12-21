@@ -9,6 +9,8 @@ kind: template
 platforms:
   - web
 categories:
+  - herramientas-ia
+  - docs
   - ai
 stack:
   - typescript

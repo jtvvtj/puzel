@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - ecommerce
+  - por-revisar
 stack:
   - rails
 license: BSD-3-Clause

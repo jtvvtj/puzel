@@ -10,8 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - crm
   - productivity
-  - analytics
   - email
   - crm-erp
 stack:

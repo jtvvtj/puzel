@@ -1,0 +1,72 @@
+id: kresusapp__kresus
+name: kresus
+owner: kresusapp
+repo: kresusapp/kresus
+url: https://github.com/kresusapp/kresus
+homepage: https://kresus.org
+description: Get rich, or die codin'
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - react
+  - express
+  - postgres
+  - typescript
+  - vite
+license: AGPL-3.0
+sources:
+  - awesome-selfhosted
+metrics:
+  stars: 344
+  forks: 39
+  openIssues: 0
+  pushedAt: 2026-11-11T21:39:50Z
+  createdAt: 2014-08-01T22:54:37Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - CSS
+    - Python
+    - Shell
+    - HTML
+  latestRelease: null
+  defaultBranch: main
+  headSha: 574d4de662aeed180abc56a6eee03c36721192d0
+  isTemplate: false
+  topics:
+    - pfm
+    - personal-finance
+    - personal-finances
+    - money-manager
+    - moneytracker
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 38
+scoreBreakdown:
+  stars: 7
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.5
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:26:25.464Z

@@ -1,0 +1,80 @@
+id: afaneca__myfin
+name: myfin
+owner: afaneca
+repo: afaneca/myfin
+url: https://github.com/afaneca/myfin
+homepage: https://myfinbudget.com
+description: MyFin Budget - Web frontend for the personal finances platform that'll help you budget, keep track of your income/spending and forecast your financial future.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - react
+  - typescript
+  - vite
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-selfhosted
+  - curated
+metrics:
+  stars: 321
+  forks: 45
+  openIssues: 3
+  pushedAt: 2026-10-24T09:17:28Z
+  createdAt: 2019-12-21T22:07:18Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: 10.7.1
+    publishedAt: 2026-10-24T09:17:29Z
+  defaultBranch: master
+  headSha: d6ed7022868ad69a09ae4cf95415585deb72acc5
+  isTemplate: false
+  topics:
+    - pfm
+    - personal-finance-manager
+    - personal-finances
+    - budgeting
+    - budget-manager
+    - budget-app
+    - finance-management
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 1
+    total: 4
+    deps: 303
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 6.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: -1
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:28:03.180Z

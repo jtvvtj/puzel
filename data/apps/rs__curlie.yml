@@ -1,0 +1,68 @@
+id: rs__curlie
+name: curlie
+owner: rs
+repo: rs/curlie
+url: https://github.com/rs/curlie
+homepage: https://rs.github.io/curlie
+description: The power of curl, the ease of use of httpie.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3742
+  forks: 124
+  openIssues: 26
+  pushedAt: 2026-12-17T14:27:09Z
+  createdAt: 2018-05-26T01:18:58Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Shell
+  latestRelease:
+    tag: v1.8.2
+    publishedAt: 2025-03-07T08:54:06Z
+  defaultBranch: master
+  headSha: 46b6c4b3f09d3fbf9f42668870c50013a98cb1cb
+  isTemplate: false
+  topics:
+    - curl
+    - httpie
+    - webdevelopment
+    - api-client
+    - cli
+    - go
+    - developer-tools
+    - http-client
+    - terminal
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 4.4
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 15.6
+  recency: 20
+  scorecard: 6.6
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:42.100Z

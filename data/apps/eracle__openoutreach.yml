@@ -11,8 +11,8 @@ platforms:
   - server
   - cli
 categories:
+  - agentes
   - ai
-  - email
 stack:
   - django
 license: GPL-3.0

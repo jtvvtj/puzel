@@ -1,0 +1,85 @@
+id: mattabate__life-distributable
+name: life-distributable
+owner: mattabate
+repo: mattabate/life-distributable
+url: https://github.com/mattabate/life-distributable
+homepage: https://mattabate.com
+description: A personal agent that works on your life around the clock, on a Mac you own. One sentence to Claude Code installs it.
+kind: template
+platforms:
+  - web
+  - ios
+  - server
+categories:
+  - por-revisar
+stack:
+  - swiftui
+  - go
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 396
+  forks: 14
+  openIssues: 3
+  pushedAt: 2026-11-13T10:47:40Z
+  createdAt: 2026-09-28T02:57:39Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Swift
+    - JavaScript
+    - CSS
+    - Shell
+    - Python
+  latestRelease:
+    tag: v1.1.61
+    publishedAt: 2026-11-13T10:47:40Z
+  defaultBranch: main
+  headSha: e9b305e8ef00725cf02a9e46473c718a2244fec3
+  isTemplate: true
+  topics:
+    - claude-code
+    - golang
+    - life-os
+    - personal-agent
+    - self-hosted
+    - swiftui
+    - agent-swarm
+    - agentic-ai
+    - ai-agents
+    - ai-assistants
+    - ai-enablement
+    - ai-swarm
+    - ios
+    - llm
+    - macos
+    - multi-agent
+    - personal-assistant
+    - productivity
+    - workflow-automation
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 44
+scoreBreakdown:
+  stars: 7.5
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.7
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-11-14T01:00:05.193Z

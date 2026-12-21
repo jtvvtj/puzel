@@ -1,0 +1,70 @@
+id: kenrick95__c4
+name: c4
+owner: kenrick95
+repo: kenrick95/c4
+url: https://github.com/kenrick95/c4
+homepage: https://kenrick95.github.io/c4/
+description: 🔴🔵 Connect Four game in JS + Canvas
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+  - games
+stack:
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 281
+  forks: 110
+  openIssues: 0
+  pushedAt: 2026-12-10T09:30:45Z
+  createdAt: 2013-12-27T04:53:23Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HTML
+    - JavaScript
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v5.1.1
+    publishedAt: 2025-05-23T11:39:53Z
+  defaultBranch: master
+  headSha: a572b2af70bd8e0ef4568a6fc688dde2a2d8d131
+  isTemplate: false
+  topics:
+    - connect-four
+    - game-2d
+    - html5-game
+    - html5-canvas
+    - web-game
+    - typescript-game
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 5.9
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 59
+scoreBreakdown:
+  stars: 6.2
+  recency: 20
+  scorecard: 8.9
+  ci: 10
+  license: 10
+  forks: 2.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

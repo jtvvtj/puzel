@@ -1,0 +1,82 @@
+id: catalyst-team__catalyst
+name: catalyst
+owner: catalyst-team
+repo: catalyst-team/catalyst
+url: https://github.com/catalyst-team/catalyst
+homepage: https://catalyst-team.com
+description: Accelerated deep learning R&D
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 3390
+  forks: 393
+  openIssues: 3
+  pushedAt: 2026-07-08T21:40:01Z
+  createdAt: 2018-08-20T07:56:13Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Dockerfile
+    - Makefile
+  latestRelease:
+    tag: v22.04
+    publishedAt: 2022-04-29T04:45:11Z
+  defaultBranch: master
+  headSha: e99f90655d0efcf22559a46e928f0f98c9807ebf
+  isTemplate: false
+  topics:
+    - deep-learning
+    - reinforcement-learning
+    - machine-learning
+    - computer-vision
+    - pytorch
+    - python
+    - distributed-computing
+    - infrastructure
+    - research
+    - reproducibility
+    - image-processing
+    - image-classification
+    - image-segmentation
+    - object-detection
+    - natural-language-processing
+    - text-classification
+    - text-segmentation
+    - information-retrieval
+    - recommender-system
+    - metric-learning
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: 3.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 15.3
+  recency: 12
+  scorecard: 5.3
+  ci: 0
+  license: 10
+  forks: 3.2
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:59.261Z

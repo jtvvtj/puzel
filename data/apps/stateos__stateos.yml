@@ -1,0 +1,80 @@
+id: stateos__stateos
+name: StateOS
+owner: stateos
+repo: stateos/StateOS
+url: https://github.com/stateos/StateOS
+homepage: null
+description: Free real-time operating system (RTOS) for microcontrollers with advanced c++ wrapper and support for std::thread
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 208
+  forks: 57
+  openIssues: 0
+  pushedAt: 2026-12-09T19:36:25Z
+  createdAt: 2015-11-29T19:43:48Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v7.0
+    publishedAt: 2025-11-08T19:55:45Z
+  defaultBranch: main
+  headSha: 3e261c584a856ae65813ff61b5af4c58615814d2
+  isTemplate: false
+  topics:
+    - operating-system
+    - rtos
+    - kernel
+    - real-time
+    - preemptive
+    - cooperative
+    - embedded
+    - cortex-m
+    - cmsis-os
+    - cmsis-os2
+    - cmsis-rtos
+    - iot
+    - stm8
+    - microcontroller
+    - arm
+    - stateos
+    - thread-local-storage
+    - std-thread
+    - stdc
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 5.2
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.8
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:08.709Z

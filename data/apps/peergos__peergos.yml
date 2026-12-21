@@ -11,9 +11,7 @@ platforms:
   - server
 categories:
   - social
-  - media
   - files
-  - finance
 stack: []
 license: AGPL-3.0
 sources:

@@ -10,11 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - saas
-  - blog-cms
   - docs
-  - productivity
-  - files
+  - auth
 stack:
   - nuxt
   - vue

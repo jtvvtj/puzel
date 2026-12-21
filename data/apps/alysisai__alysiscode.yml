@@ -1,0 +1,85 @@
+id: alysisai__alysiscode
+name: AlysisCode
+owner: AlysisAi
+repo: AlysisAi/AlysisCode
+url: https://github.com/AlysisAi/AlysisCode
+homepage: https://alysisai.com
+description: Meet Alysis Owls, AI agents that run scheduled tasks on their own computers. Build software with Alysis Code and create reports, slides and spreadsheets with Alysis Work.
+kind: app
+platforms:
+  - desktop
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 249
+  forks: 30
+  openIssues: 2
+  pushedAt: 2026-12-20T12:37:30Z
+  createdAt: 2026-05-08T20:02:23Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.18.8
+    publishedAt: 2026-12-19T22:51:12Z
+  defaultBranch: main
+  headSha: 1c0e8ec7111295e07c71786bbc7e65a406602b67
+  isTemplate: false
+  topics:
+    - ai-agent
+    - ai-assistant
+    - ai-coding-agent
+    - local-llm
+    - mcp
+    - alysis-code
+    - computer-use
+    - desktop-app
+    - document-generation
+    - multi-model
+    - persistent-memory
+    - presentations
+    - research-assistant
+    - spreadsheets
+    - workflow-automation
+    - alysis-ai
+    - alysis-owls
+    - alysis-work
+    - cli
+    - scheduled-tasks
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 62
+scoreBreakdown:
+  stars: 5.8
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

@@ -10,11 +10,9 @@ platforms:
   - web
   - desktop
 categories:
-  - dashboard
-  - ai
-  - media
+  - herramientas-ia
   - design
-  - forms
+  - ai
 stack:
   - nextjs
   - react

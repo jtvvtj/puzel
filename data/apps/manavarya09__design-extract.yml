@@ -11,8 +11,8 @@ platforms:
   - android
   - cli
 categories:
-  - ai
-  - health
+  - design
+  - por-revisar
 stack:
   - flutter
   - tailwind

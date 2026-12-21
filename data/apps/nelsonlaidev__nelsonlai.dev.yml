@@ -9,9 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - landing
   - blog-cms
-  - analytics
 stack:
   - nextjs
   - react

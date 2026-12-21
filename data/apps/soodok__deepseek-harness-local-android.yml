@@ -11,7 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - ai
+  - programacion
 stack:
   - kotlin-android
 license: MIT

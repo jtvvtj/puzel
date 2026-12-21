@@ -1,0 +1,76 @@
+id: steel-dev__steel-browser
+name: steel-browser
+owner: steel-dev
+repo: steel-dev/steel-browser
+url: https://github.com/steel-dev/steel-browser
+homepage: https://steel.dev
+description: 🔥 Open Source Browser API for AI Agents & Apps. Steel Browser is a batteries-included browser sandbox that lets you automate the web without worrying about infrastructure.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - fastify
+  - typescript
+  - docker
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 8130
+  forks: 1038
+  openIssues: 48
+  pushedAt: 2026-12-19T18:08:51Z
+  createdAt: 2024-11-01T18:15:29Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - EJS
+    - CSS
+    - Dockerfile
+    - HTML
+    - Shell
+  latestRelease:
+    tag: v0.5.7-beta
+    publishedAt: 2026-12-04T23:06:47Z
+  defaultBranch: main
+  headSha: f1876c89f947ed044d2e71b71b5b8a75a0c2e958
+  isTemplate: false
+  topics:
+    - ai
+    - ai-agents
+    - ai-tools
+    - browser-automation
+    - llm
+    - browser-use
+    - computer-use
+    - headless-browser
+    - mcp
+    - playwright
+    - puppeteer
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 18.4
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.9
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:53.313Z

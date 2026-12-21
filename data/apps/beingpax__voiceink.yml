@@ -9,12 +9,14 @@ kind: app
 platforms:
   - ios
 categories:
-  - saas
+  - aprendizaje-automatico
+  - ai
 stack:
   - swiftui
 license: NOASSERTION
 sources:
   - awesome-flutter
+  - awesome-categorias
 metrics:
   stars: 7121
   forks: 1012

@@ -10,9 +10,7 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
-  - blog-cms
-  - productivity
+  - social
 stack:
   - django
   - tailwind

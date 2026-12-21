@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - saas
-  - devtools
+  - por-revisar
 stack:
   - nextjs
   - django

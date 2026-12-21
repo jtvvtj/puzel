@@ -11,8 +11,7 @@ platforms:
   - android
   - server
 categories:
-  - analytics
-  - games
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

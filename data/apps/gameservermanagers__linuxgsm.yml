@@ -11,6 +11,7 @@ platforms:
   - server
   - cli
 categories:
+  - juegos
   - games
 stack: []
 license: NOASSERTION

@@ -9,7 +9,6 @@ kind: app
 platforms:
   - web
 categories:
-  - productivity
   - design
 stack:
   - typescript

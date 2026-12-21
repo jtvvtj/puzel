@@ -1,0 +1,91 @@
+id: juspay__neurolink
+name: neurolink
+owner: juspay
+repo: juspay/neurolink
+url: https://github.com/juspay/neurolink
+homepage: https://neurolink.ink
+description: "The pipe layer of an AI nervous system — one interface connecting provider neurons to your application, across three inference types: generate, stream, and a calibrated decide (via TypeSafe Jev). MCP-native, voice (TTS/STT/realtime), RAG, memory, file processors. Powers Tara, Yama and Clairvoyance at Juspay."
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - apps-con-ia
+  - ai
+stack:
+  - sveltekit
+  - svelte
+  - react
+  - hono
+  - typescript
+  - vite
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 185
+  forks: 145
+  openIssues: 3
+  pushedAt: 2026-12-18T09:24:12Z
+  createdAt: 2025-05-31T15:05:42Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - HTML
+    - Shell
+    - Svelte
+    - CSS
+  latestRelease:
+    tag: v13.30.1
+    publishedAt: 2026-12-18T04:08:59Z
+  defaultBranch: release
+  headSha: 0b31ec2b8f6007e08c35561c4d898715177f2810
+  isTemplate: false
+  topics:
+    - ai
+    - developer-tools
+    - llm
+    - mcp
+    - model-context-protocol
+    - agents
+    - local-first
+    - neurolink
+    - ai-sdk
+    - anthropic
+    - openai
+    - rag
+    - stt
+    - tts
+    - typescript
+    - voice-ai
+    - decision-model
+    - jev
+    - typesafe-ai
+    - automation
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 67
+scoreBreakdown:
+  stars: 4.7
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:55.057Z

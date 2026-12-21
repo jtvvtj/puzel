@@ -1,0 +1,71 @@
+id: shap__shap
+name: shap
+owner: shap
+repo: shap/shap
+url: https://github.com/shap/shap
+homepage: https://shap.readthedocs.io
+description: A game theoretic approach to explain the output of any machine learning model.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+  - aprendizaje-automatico
+  - ai
+stack: []
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 25938
+  forks: 3838
+  openIssues: 529
+  pushedAt: 2026-12-20T15:13:31Z
+  createdAt: 2016-11-22T19:17:08Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+    - C++
+    - JavaScript
+    - Cuda
+    - CMake
+  latestRelease:
+    tag: v0.54.1
+    publishedAt: 2026-10-16T08:36:04Z
+  defaultBranch: main
+  headSha: f2ce12ae88a83ce8d90ee20082f0ec0e6ba3d603
+  isTemplate: false
+  topics:
+    - interpretability
+    - machine-learning
+    - deep-learning
+    - gradient-boosting
+    - shap
+    - shapley
+    - explainability
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 22.6
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 4.8
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.774Z

@@ -9,8 +9,8 @@ kind: app
 platforms:
   - desktop
 categories:
+  - programacion
   - devtools
-  - ai
 stack:
   - electron
   - typescript

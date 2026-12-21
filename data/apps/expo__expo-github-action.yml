@@ -10,7 +10,8 @@ platforms:
   - ios
   - android
   - cli
-categories: []
+categories:
+  - devtools
 stack:
   - expo
   - typescript

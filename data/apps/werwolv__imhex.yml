@@ -1,0 +1,82 @@
+id: werwolv__imhex
+name: ImHex
+owner: WerWolv
+repo: WerWolv/ImHex
+url: https://github.com/WerWolv/ImHex
+homepage: https://imhex.werwolv.net/
+description: 🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM.
+kind: app
+platforms:
+  - web
+categories:
+  - ingenieria-inversa
+stack: []
+license: GPL-2.0
+sources:
+  - curated
+metrics:
+  stars: 56396
+  forks: 2674
+  openIssues: 361
+  pushedAt: 2026-12-21T00:32:50Z
+  createdAt: 2020-11-10T14:27:00Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - CMake
+    - Objective-C
+    - C#
+    - GLSL
+    - Python
+  latestRelease:
+    tag: v1.38.1
+    publishedAt: 2025-12-21T18:57:18Z
+  defaultBranch: master
+  headSha: d07e366506766f095d0313b354ee2645e8c9dd53
+  isTemplate: false
+  topics:
+    - hex-editor
+    - reverse-engineering
+    - ips
+    - dear-imgui
+    - disassembler
+    - analyzer
+    - pattern-language
+    - dark-mode
+    - hacktoberfest
+    - forensics
+    - multi-platform
+    - binary-analysis
+    - c-plus-plus
+    - static-analysis
+    - windows
+    - cybersecurity
+    - hacking
+    - cpp
+    - linux
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.3
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 6.5
+  ci: 10
+  license: 8
+  forks: 4.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:39.551Z

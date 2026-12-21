@@ -11,8 +11,8 @@ platforms:
   - android
   - server
 categories:
+  - por-revisar
   - devtools
-  - ai
 stack:
   - vue
   - kotlin-android

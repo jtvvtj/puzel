@@ -9,6 +9,8 @@ kind: app
 platforms:
   - cli
 categories:
+  - programacion
+  - agentes
   - devtools
   - ai
 stack:

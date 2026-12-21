@@ -1,0 +1,73 @@
+id: sandialabs__scot
+name: scot
+owner: sandialabs
+repo: sandialabs/scot
+url: https://github.com/sandialabs/scot
+homepage: http://getscot.sandia.gov
+description: Sandia Cyber Omni Tracker (SCOT)
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack:
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-categorias
+metrics:
+  stars: 253
+  forks: 43
+  openIssues: 7
+  pushedAt: 2026-11-02T22:51:09Z
+  createdAt: 2014-08-27T20:24:10Z
+  primaryLanguage: JavaScript
+  languages:
+    - JavaScript
+    - Perl
+    - HTML
+    - CSS
+    - Raku
+    - Shell
+  latestRelease:
+    tag: v3.20.0
+    publishedAt: 2022-08-15T22:30:41Z
+  defaultBranch: master
+  headSha: 3462b14892d6f10aa2d757bc77e40d2c5b2503b4
+  isTemplate: false
+  topics:
+    - perl
+    - javascript
+    - cyber-security
+    - incident-response
+    - threat-intelligence
+    - applications
+    - snl-cyber-sec
+    - cybersecurity
+    - snl-applications
+    - scr-1627
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 34
+scoreBreakdown:
+  stars: 5.9
+  recency: 16
+  scorecard: 5
+  ci: 0
+  license: 3
+  forks: 1.6
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:42:30.431Z

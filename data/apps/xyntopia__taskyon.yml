@@ -1,0 +1,75 @@
+id: xyntopia__taskyon
+name: taskyon
+owner: Xyntopia
+repo: Xyntopia/taskyon
+url: https://github.com/Xyntopia/taskyon
+homepage: https://taskyon.space
+description: Browser based Interface for Generative AI. Chat/Agent/Taskmanager Hybrid.
+kind: app
+platforms:
+  - web
+  - desktop
+categories:
+  - por-revisar
+stack:
+  - vue
+  - tauri
+  - express
+  - supabase
+  - typescript
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 56
+  forks: 9
+  openIssues: 4
+  pushedAt: 2026-10-25T15:42:24Z
+  createdAt: 2023-10-27T18:41:02Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - Vue
+    - JavaScript
+    - Jinja
+    - Rust
+    - HTML
+  latestRelease: null
+  defaultBranch: taskyon
+  headSha: 2a16f62fa76127be739a7a3a142145991e038ee9
+  isTemplate: false
+  topics:
+    - ai
+    - gpt
+    - gpt-4
+    - gui
+    - llm
+    - llm-agent
+    - llm-inference
+    - chatbot
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 42
+scoreBreakdown:
+  stars: 0.4
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.4
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:24.264Z

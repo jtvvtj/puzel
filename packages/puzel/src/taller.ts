@@ -21,7 +21,8 @@ import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } 
 import { readEstado, updateEstado } from './estado'
 import { fold } from './lexicon'
 import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
-import { anotarMedida, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, preguntaTope, resumen, TOPE, type Gasto } from './gasto'
+import { diagnosticar, enSimple, presupuestar, soloRasgos, type Diagnostico } from './diagnostico'
+import { anotarMedida, arreglos, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, preguntaTope, resumen, TOPE, type Gasto } from './gasto'
 import type { Preparada, TipoBase } from './partir'
 import { aceptarCambio, esqueleto, guardarInventario, leerInventario, loPerdido, type Falta } from './partir/inventario'
 import { ARCHIVO_TEXTOS, ARCHIVO_TRADUCIDOS, pedidoTextos, ponerTextos, sacarTextos } from './partir/textos'
@@ -123,6 +124,10 @@ export interface Proyecto {
   pausa?: 'gasto' | 'copia' | ''
   /** lo que se dice del uso antes de empezar */
   alEmpezar?: string
+  /** cómo quedó la copia sin IA: lo que se ve, lo que falta y los errores; con eso se calcula el presupuesto */
+  diagnostico?: Diagnostico | null
+  /** cuándo dijo «Arreglarla» (ms): al terminar se anota lo que tardó y costó de verdad */
+  arregloDesde?: number
   /** lo que faltó o se ve mal en la última revisión */
   detalles: Falta[]
   /** cuántas veces seguidas se mandó a arreglar sola */
@@ -389,6 +394,7 @@ export class Taller {
       cobro: cobroDe(p.agente, p.modelo),
       avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
       conserva: p.base ? this.queConserva(id) : null,
+      ...(p.pausa === 'copia' && p.diagnostico ? this.presupuesto(p.diagnostico) : {}),
       charla: this.charla(id),
       versiones: versiones(this.raiz, id).slice(0, 30),
       pendientes: Object.entries(est?.reglas ?? {}).filter(([, r]) => r.estado !== 'cumple').map(([n, r]) => ({ n: Number(n), regla: porN.get(Number(n)) ?? '', falta: r.estado === 'falta' })),
@@ -398,6 +404,13 @@ export class Taller {
         correos: (v.serv?.correos ?? []).slice(-20).reverse(),
       },
     }
+  }
+
+  /** El diagnóstico de la copia en simple, y su presupuesto con cada modelo que se puede elegir. */
+  private presupuesto(d: Diagnostico) {
+    const hechos = arreglos(this.raiz)
+    const modelos = Object.values(MODELOS).flatMap((xs) => xs!.map((m) => m.id))
+    return { enSimple: enSimple(d), presupuestos: Object.fromEntries(modelos.map((m) => [m, presupuestar(d, m, hechos, cobroDe(m.includes('/') ? 'opencode' : 'claude', m) === 'gratis')])) }
   }
 
   // ---- lo que muestran las pantallas de «Mi app» y de «Puzel»
@@ -903,14 +916,26 @@ export class Taller {
     let arma = false
     try {
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
-      arma = (await correr(c, a, d)).codigo === 0
+      const b = await correr(c, a, d)
+      arma = b.codigo === 0
+      const compila = arma
+      let salida = b.salida
       // para mirarla basta con que la arme Vite: los errores de tipos los arregla después la IA
       if (!arma) {
         const [c2, a2] = comando(d, ['node', 'node_modules/vite/bin/vite.js', 'build', '--logLevel', 'error'], { red: false })
-        arma = (await correr(c2, a2, d)).codigo === 0
+        const v = await correr(c2, a2, d)
+        arma = v.codigo === 0
+        if (!arma) salida += `\n${v.salida}`
       }
-      if (arma) await (await import('./partir/fotos')).fotosDe(d, fotos).catch(() => null)
+      const f = arma ? await (await import('./partir/fotos')).fotosDe(d, fotos).catch(() => null) : null
       this.version(id, 'La copia de la original, sin IA', fotos)
+      // el diagnóstico sale de la copia, del armado y de las fotos; nada de esto usa IA
+      const base = this.leer(id).base
+      if (base) {
+        try {
+          this.guardar(id, { diagnostico: diagnosticar({ inv: leerInventario(this.aparte(id)), base, salida, compila, arma, fotos: f }) })
+        } catch {}
+      }
     } finally {
       rmSync(fotos, { recursive: true, force: true })
       this.ocupados.delete(id)
@@ -1031,7 +1056,7 @@ export class Taller {
     const inv = leerInventario(this.aparte(id))
     // dijo que sí a la copia: recién ahora se usa la IA
     if (pausa === 'copia' && base) {
-      this.guardar(id, { error: '' })
+      this.guardar(id, { error: '', arregloDesde: Date.now() })
       if (base.traducir) void this.lanzar(id, pedidoTextos(this.leer(id).nombre), 'textos')
       else this.conectar(id)
       return this.leer(id)
@@ -1078,6 +1103,28 @@ export class Taller {
       }, 0)
     }
     return this.ver(a.id)
+  }
+  /** «Bajarla y abrirla»: una base del catálogo, tal como viene, en ~/Puzel-abiertas/<nombre>. */
+  async bajarYAbrir(x: Record<string, unknown>) {
+    const a = hecha(String(x.repo ?? ''))
+    if (!a) throw new Aviso('Elige una app de la lista.')
+    const { bajarParaAbrir, NoSePudo } = await import('./bajar-abierta')
+    const dir = await bajarParaAbrir(a.repo).catch((e: unknown) => {
+      throw new Aviso(e instanceof NoSePudo ? e.message : 'No pude bajar la app. Intenta de nuevo.')
+    })
+    return this.abrirCarpeta({ ruta: dir, nombre: a.nombre })
+  }
+  /** «Aprende construyendo»: carpeta vacía para el tema, abierta como carpeta tuya, con el enlace y un primer mensaje. */
+  async aprender(x: Record<string, unknown>) {
+    const ap = await import('./aprende')
+    const lista = ap.cargarAprende().tutoriales
+    const n = Number(x.n)
+    const tut = Number.isInteger(n) && n >= 0 ? lista[n] : undefined
+    if (!tut) throw new Aviso('Elige un tutorial de la lista.')
+    const lenguaje = typeof x.lenguaje === 'string' && tut.lenguajes.includes(x.lenguaje) ? x.lenguaje : (tut.lenguajes[0] ?? '')
+    const dir = ap.carpetaParaAprender(tut, lenguaje)
+    const v = this.abrirCarpeta({ ruta: dir, nombre: ap.NOMBRES[tut.tema] ?? tut.tema })
+    return { ...v, enlace: tut.enlace, mensaje: ap.primerMensaje(tut, lenguaje) }
   }
   esAbierta = (id: string) => !!abiertaDe(this.raiz, id)
   /** El chat: un punto de regreso antes de cada mensaje, la vigía sabe que el chat trabaja, y el mismo tope de gasto. */
@@ -1368,6 +1415,8 @@ export class Taller {
     this.ocupados.add(id)
     const d = this.dir(id)
     // si el cambio no terminó, la app puede seguir funcionando, pero se dice que el cambio quedó a medias
+    // vuelve a mandar a arreglar: el arreglo sigue, todavía no se mide
+    let sigue = false
     const cierre = { ahora: '', lento: false, ...(fallo === undefined ? {} : { error: fallo, ...(fallo ? {} : { aMedias: '' }) }) }
     try {
       // lo que escribió el asistente se prueba sin red: solo ve los servicios de mentira
@@ -1375,7 +1424,19 @@ export class Taller {
       this.guardar(id, { fase: 'probando', lento: false, paso: 4, ahora: 'Compruebo el resultado por mi cuenta' })
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
-      if (b.codigo !== 0) return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
+      if (b.codigo !== 0) {
+        // la persona dijo «Arreglarla» a una copia que no arma: lo que no deja armarla también es parte del arreglo
+        const q0 = this.leer(id)
+        if (!fallo && q0.arregloDesde && q0.vueltas < 3 && q0.pausa !== 'gasto') {
+          const errores = b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 25).map((l) => ({ donde: 'al armarla (npm run build)', que: limpio(l, 300) }))
+          this.guardar(id, { vueltas: q0.vueltas + 1, fase: 'trabajando', ahora: 'Arreglo lo que no deja armarla', detalles: errores })
+          this.ocupados.delete(id)
+          sigue = true
+          void this.lanzar(id, `Esta copia todavía no compila. ${pedidoArreglar(errores, 0, true, '')}`, 'arreglar')
+          return this.leer(id)
+        }
+        return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || `No compila: ${limpio(b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' · '), 400)}` })
+      }
       this.guardar(id, { hecha: true })
       const p = this.leer(id)
       const inv = leerInventario(this.aparte(id))
@@ -1401,6 +1462,7 @@ export class Taller {
       if (!fallo && (detalles.length || faltanReglas) && q.vueltas < (q.base ? 3 : 1) && q.pausa !== 'gasto') {
         this.guardar(id, { vueltas: q.vueltas + 1, fase: 'trabajando', ahora: 'Arreglo lo que encontré al revisar' })
         this.ocupados.delete(id)
+        sigue = true
         rmSync(fotos, { recursive: true, force: true })
         void this.lanzar(id, pedidoArreglar(detalles, faltanReglas, !!q.base, q.aMedias), 'arreglar')
         return this.leer(id)
@@ -1413,13 +1475,25 @@ export class Taller {
       if (q.base && v) await this.compararConCopia(id, v).catch(() => {})
       // la persona mira el antes y el después y decide
       if (!fallo && p.aMedias && q.antesDe && v && v !== q.antesDe) this.guardar(id, { porAceptar: { antes: q.antesDe, ahora: v } })
-      if (!fallo && !p.cambios.length && q.costo) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
+      if (!fallo && !p.cambios.length && q.costo && !q.arregloDesde) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
       return this.guardar(id, { ...cierre, error: fallo || (sinPruebas ? 'Compila y abre, pero no tengo pruebas para lo que hace, así que no puedo decir que esté lista.' : ''), reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
     } catch (e) {
       return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || limpio(e instanceof Error ? e.message : e, 400) })
     } finally {
       this.ocupados.delete(id)
+      if (!sigue) this.medirArreglo(id, fallo)
     }
+  }
+  /** Terminó el arreglo que siguió a la copia: se anota lo que costó y tardó, con el diagnóstico de antes. */
+  private medirArreglo(id: string, fallo?: string) {
+    try {
+      const q = this.leer(id)
+      if (!q.arregloDesde) return
+      this.guardar(id, { arregloDesde: 0 })
+      if (fallo || !q.diagnostico) return
+      const minutos = Math.max(0.01, Math.round(((Date.now() - q.arregloDesde) / 60_000) * 100) / 100)
+      anotarMedida(this.raiz, { tipo: q.tipo, base: true, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo, rasgos: soloRasgos(q.diagnostico), minutos })
+    } catch {}
   }
 
   private async compararConCopia(id: string, v: string) {
@@ -1740,7 +1814,11 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (req.method === 'POST' && ruta === '/apps') return json(201, t.crear(await cuerpo(req)))
       if (GET && m && !m[2]) return json(200, t.ver(m[1]!))
       const q = new URL(req.url ?? '/', 'http://x').searchParams
-      if (GET && ruta === '/hechas') return json(200, hechas((q.get('q') ?? '').slice(0, 200), q.get('tipo') ?? '', Math.max(0, Number(q.get('desde')) || 0)))
+      if (GET && ruta === '/hechas') return json(200, hechas((q.get('q') ?? '').slice(0, 200), q.get('tipo') ?? '', Math.max(0, Number(q.get('desde')) || 0), q.get('camino') === 'conecta' || q.get('camino') === 'abre' ? q.get('camino') as 'conecta' | 'abre' : ''))
+      if (req.method === 'POST' && ruta === '/hechas/bajar') return json(200, await t.bajarYAbrir(await cuerpo(req)))
+      if (GET && ruta === '/aprende') return json(200, await import('./aprende').then((x) => ({ temas: x.temas(), fuente: x.FUENTE })))
+      if (GET && ruta === '/aprende/tema') return json(200, await import('./aprende').then((x) => ({ tutoriales: x.tutorialesDe(q.get('id') ?? '', q.get('lenguaje') ?? '') })))
+      if (req.method === 'POST' && ruta === '/aprende/empezar') return json(200, await t.aprender(await cuerpo(req)))
       if (GET && ruta === '/hecha') {
         const a = hecha(q.get('repo') ?? '')
         return a ? json(200, a) : json(404, { error: 'No conozco esa app.' })
@@ -1757,7 +1835,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (GET && ruta === '/computador') return json(200, { partes: await t.computador() })
       if (ruta === '/ajustes') return json(200, t.ajustes(GET ? undefined : await cuerpo(req)))
       if (GET && ruta === '/conectar') return json(200, await t.servicios())
-      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }) }
+      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }), perfil: (id) => import('./perfiles').then((P) => P.leerPerfil(t.raiz, id, t.ver(id).carpeta)) }
       if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
       const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)
       if (GET && foto) {
@@ -1782,6 +1860,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           volver: async () => t.volver(id, (await cuerpo(req)).version),
           deshacer: async () => t.deshacer(id, (await cuerpo(req)).version),
           limpio: async () => t.limpioPedir(id, await cuerpo(req)),
+          perfil: async () => { const x = await cuerpo(req); return (await import('./perfiles')).pedirPerfil(t.raiz, id, t.ver(id).carpeta, x).catch((e: Error) => { throw new Aviso(e.message) }) },
           revisar: () => t.revisar(id),
           escribir: async () => t.escribirArchivo(id, await cuerpo(req, 900_000)),
           recoger: async () => t.recoger(id, await cuerpo(req)),

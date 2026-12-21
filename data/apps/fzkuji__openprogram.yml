@@ -1,0 +1,75 @@
+id: fzkuji__openprogram
+name: OpenProgram
+owner: Fzkuji
+repo: Fzkuji/OpenProgram
+url: https://github.com/Fzkuji/OpenProgram
+homepage: https://openprogram.io/
+description: "OpenProgram Harness: Everything is Simply Code."
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - nextjs
+  - react
+  - tailwind
+  - typescript
+license: AGPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 481
+  forks: 54
+  openIssues: 0
+  pushedAt: 2026-12-20T19:41:17Z
+  createdAt: 2026-03-31T15:23:11Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Swift
+    - CSS
+    - Objective-C++
+  latestRelease:
+    tag: v1.15.15
+    publishedAt: 2026-12-20T20:30:31Z
+  defaultBranch: main
+  headSha: 8a5c50fedb22c448bafc725933343950cb177c68
+  isTemplate: false
+  topics:
+    - agentic
+    - ai-agent
+    - llm
+    - python
+    - self-programming
+    - agent-orchestration
+    - openprogram
+    - oph
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 8.2
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:25.671Z

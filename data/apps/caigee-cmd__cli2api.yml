@@ -11,8 +11,7 @@ platforms:
   - server
   - cli
 categories:
-  - ai
-  - auth
+  - por-revisar
 stack:
   - react
   - go

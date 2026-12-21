@@ -10,7 +10,7 @@ platforms:
   - ios
   - android
 categories:
-  - media
+  - por-revisar
 stack:
   - flutter
   - kotlin-android

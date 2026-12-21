@@ -1,0 +1,91 @@
+id: automatosai__automatos-ai
+name: automatos-ai
+owner: AutomatosAI
+repo: AutomatosAI/automatos-ai
+url: https://github.com/AutomatosAI/automatos-ai
+homepage: https://automatos.app
+description: The open-source AI Operating System — run a workforce of AI agents on your own machine. Any model, 1,000+ tools, a Knowledge Graph, and your own Claude Code as agents. Self-host with docker compose.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - nextjs
+  - fastapi
+  - typescript
+  - docker
+  - kubernetes
+  - react
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 79
+  forks: 31
+  openIssues: 74
+  pushedAt: 2026-11-13T19:35:49Z
+  createdAt: 2025-07-31T15:34:47Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - Shell
+    - HTML
+    - CSS
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 7d70667fc036ddc53aba9fe8774fb40a37651d29
+  isTemplate: false
+  topics:
+    - ai-agents
+    - context-engineering
+    - multi-agent-orchestration
+    - rag
+    - vector-embeddings
+    - agent-orchestration
+    - ai-operating-system
+    - claude-code
+    - fastapi
+    - knowledge-graph
+    - llm
+    - llm-tools
+    - multi-agent
+    - nextjs
+    - open-source
+    - self-hosted
+    - ai-assistant
+    - small-business
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 38
+    total: 88
+    deps: 1219
+    date: 2026-11-14
+ci:
+  state: failure
+verify: null
+score: 36
+scoreBreakdown:
+  stars: 1.7
+  recency: 16
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 1.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T00:54:14.239Z

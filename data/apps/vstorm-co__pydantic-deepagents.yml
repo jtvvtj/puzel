@@ -1,0 +1,80 @@
+id: vstorm-co__pydantic-deepagents
+name: pydantic-deepagents
+owner: vstorm-co
+repo: vstorm-co/pydantic-deepagents
+url: https://github.com/vstorm-co/pydantic-deepagents
+homepage: https://vstorm-co.github.io/pydantic-deepagents/
+description: Open-source, self-hosted Claude Code - a terminal AI assistant and the Python framework behind it. Tool-calling, sandboxed execution, multi-agent teams, skills, checkpoints, unlimited context - on Pydantic AI, any model.
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack: []
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1143
+  forks: 156
+  openIssues: 1
+  pushedAt: 2026-12-19T17:21:58Z
+  createdAt: 2025-11-29T14:36:36Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - JavaScript
+    - CSS
+    - HTML
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 0.5.1
+    publishedAt: 2026-12-19T13:09:41Z
+  defaultBranch: main
+  headSha: dd89873bd4f6151bb2b560d835dc8f2fb2cfe5b1
+  isTemplate: false
+  topics:
+    - pydantic-ai
+    - agent-framework
+    - pydantic
+    - python
+    - anthropic
+    - llms
+    - mcp
+    - ai-agents
+    - subagents
+    - claude-code
+    - cli
+    - coding-agent
+    - deep-research
+    - docker-sandbox
+    - playwright
+    - tui
+    - vstorm
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 11.3
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

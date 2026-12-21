@@ -1,0 +1,65 @@
+id: espressif__arduino-esp32
+name: arduino-esp32
+owner: espressif
+repo: espressif/arduino-esp32
+url: https://github.com/espressif/arduino-esp32
+homepage: null
+description: Arduino core for the ESP32 family of SoCs
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: LGPL-2.1
+sources:
+  - curated
+metrics:
+  stars: 18023
+  forks: 7988
+  openIssues: 63
+  pushedAt: 2026-12-20T04:11:31Z
+  createdAt: 2016-10-06T06:04:20Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Python
+    - HTML
+    - Shell
+    - CMake
+  latestRelease:
+    tag: 4.0.0
+    publishedAt: 2026-11-19T01:45:00Z
+  defaultBranch: master
+  headSha: 77306fc929daf6b2af3a97d7067833d360b2005b
+  isTemplate: false
+  topics:
+    - arduino
+    - esp-idf
+    - esp32
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.5
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 21.3
+  recency: 20
+  scorecard: 8.3
+  ci: 2
+  license: 8
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

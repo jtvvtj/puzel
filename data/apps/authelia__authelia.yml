@@ -1,0 +1,87 @@
+id: authelia__authelia
+name: authelia
+owner: authelia
+repo: authelia/authelia
+url: https://github.com/authelia/authelia
+homepage: https://www.authelia.com
+description: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+  - auth
+stack:
+  - go
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 29977
+  forks: 1574
+  openIssues: 40
+  pushedAt: 2026-12-21T00:38:07Z
+  createdAt: 2016-12-07T00:56:57Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - TypeScript
+    - Shell
+    - HTML
+    - Lua
+    - Go Template
+  latestRelease:
+    tag: v4.39.28
+    publishedAt: 2026-09-17T12:13:30Z
+  defaultBranch: master
+  headSha: 15d00fc6f0a06ed4a35a8359b0b20fd45013be7d
+  isTemplate: false
+  topics:
+    - totp
+    - ldap
+    - sso-authentication
+    - two-factor-authentication
+    - docker
+    - kubernetes
+    - sso
+    - multifactor
+    - push-notifications
+    - mfa
+    - two-factor
+    - authentication
+    - security
+    - golang
+    - 2fa
+    - oauth2
+    - openid-connect
+    - webauthn
+    - passkeys
+    - pqc
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 9.9
+  scorecardDate: 2026-12-21T00:18:41Z
+  scorecardVulns: 10
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 89
+scoreBreakdown:
+  stars: 23.1
+  recency: 20
+  scorecard: 14.9
+  ci: 2
+  license: 10
+  forks: 4.2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

@@ -1,0 +1,71 @@
+id: flepied__second-brain-agent
+name: second-brain-agent
+owner: flepied
+repo: flepied/second-brain-agent
+url: https://github.com/flepied/second-brain-agent
+homepage: null
+description: 🧠 Second Brain AI agent
+kind: app
+platforms:
+  - web
+categories:
+  - apps-con-ia
+  - docs
+  - ai
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 313
+  forks: 32
+  openIssues: 10
+  pushedAt: 2026-04-05T10:04:37Z
+  createdAt: 2023-06-18T10:58:37Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Makefile
+  latestRelease:
+    tag: 0.6.0
+    publishedAt: 2024-03-07T21:19:42Z
+  defaultBranch: main
+  headSha: 8b8735d11c1dd94610c3244df37cb6fcc8dc368b
+  isTemplate: false
+  topics:
+    - artificial-intelligence
+    - chatgpt
+    - chatgpt-api
+    - chatgpt-bot
+    - langchain
+    - langchain-python
+    - second-brain
+    - personal-knowledge-management
+    - pkm
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 30
+scoreBreakdown:
+  stars: 6.6
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:48.026Z

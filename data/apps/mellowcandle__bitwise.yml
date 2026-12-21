@@ -1,0 +1,68 @@
+id: mellowcandle__bitwise
+name: bitwise
+owner: mellowcandle
+repo: mellowcandle/bitwise
+url: https://github.com/mellowcandle/bitwise
+homepage: null
+description: Terminal based bit manipulator in ncurses
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 725
+  forks: 30
+  openIssues: 8
+  pushedAt: 2026-09-10T21:14:55Z
+  createdAt: 2019-04-07T17:40:15Z
+  primaryLanguage: C
+  languages:
+    - C
+    - M4
+    - Roff
+    - Python
+    - Makefile
+    - Shell
+  latestRelease:
+    tag: v0.70
+    publishedAt: 2026-09-05T06:26:38Z
+  defaultBranch: master
+  headSha: 62ec778edc00e91127fbad7023a8f34154db1070
+  isTemplate: false
+  topics:
+    - curses
+    - c
+    - bitwise
+    - bitwise-operation
+    - linux
+    - terminal-app
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 9.7
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 8
+  forks: 1.3
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:26.496Z

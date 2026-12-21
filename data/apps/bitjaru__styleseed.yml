@@ -9,6 +9,8 @@ kind: app
 platforms:
   - web
 categories:
+  - herramientas-ia
+  - devtools
   - ai
 stack:
   - nextjs

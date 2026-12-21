@@ -10,10 +10,9 @@ platforms:
   - web
   - server
 categories:
-  - blog-cms
-  - productivity
+  - por-revisar
+  - docs
   - devtools
-  - ai
 stack: []
 license: MIT
 sources:

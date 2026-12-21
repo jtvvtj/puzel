@@ -1,0 +1,71 @@
+id: reid41__qa-pilot
+name: QA-Pilot
+owner: reid41
+repo: reid41/QA-Pilot
+url: https://github.com/reid41/QA-Pilot
+homepage: null
+description: QA-Pilot is an interactive chat project that leverages online/local LLM for rapid understanding and navigation of GitHub code repository.
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack:
+  - svelte
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 327
+  forks: 44
+  openIssues: 7
+  pushedAt: 2026-12-20T14:09:37Z
+  createdAt: 2024-04-03T03:11:52Z
+  primaryLanguage: Svelte
+  languages:
+    - Svelte
+    - Python
+    - HTML
+    - JavaScript
+    - Go
+    - CSS
+  latestRelease: null
+  defaultBranch: main
+  headSha: ec291cd6e78e995bbc50500b83294afe0403a74a
+  isTemplate: false
+  topics:
+    - openai
+    - langchain
+    - huggingface
+    - svelte
+    - localai
+    - glm
+    - zhipuai
+    - nvidia
+    - tongyi
+    - deepseek
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 43
+scoreBreakdown:
+  stars: 6.8
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.6
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T01:19:24.265Z

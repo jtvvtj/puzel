@@ -1,0 +1,70 @@
+id: dmae97__omk
+name: omk
+owner: dmae97
+repo: dmae97/omk
+url: https://github.com/dmae97/omk
+homepage: null
+description: "Fail-closed CLI harness for coding agents: OS sandboxing, locked test verification gates, and git worktree isolation."
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - typescript
+license: MIT
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 157
+  forks: 42
+  openIssues: 2
+  pushedAt: 2026-12-19T04:22:33Z
+  createdAt: 2026-04-30T01:41:12Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Rust
+    - Python
+    - Shell
+    - Go
+  latestRelease:
+    tag: v3.1.4
+    publishedAt: 2026-12-17T06:00:23Z
+  defaultBranch: main
+  headSha: fda0d4c5cca048187ff9caeb8f66b1e1296ddd25
+  isTemplate: false
+  topics:
+    - cli
+    - coding-agent
+    - developer-tools
+    - agent-harness
+    - bubblewrap
+    - sandbox
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 61
+scoreBreakdown:
+  stars: 4.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:39.101Z

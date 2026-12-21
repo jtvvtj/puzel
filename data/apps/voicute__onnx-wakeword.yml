@@ -1,0 +1,89 @@
+id: voicute__onnx-wakeword
+name: onnx-wakeword
+owner: voicute
+repo: voicute/onnx-wakeword
+url: https://github.com/voicute/onnx-wakeword
+homepage: https://www.voicute.com
+description: Open-source, fully offline wake word / keyword spotting (KWS) inference engine — ONNX/TFLite <250KB, multi-keyword, multilingual. Train a custom wake word online with auto hard-negative mining; deploy on ESP32 / Raspberry Pi / Android / Web / Windows / macOS / Linux / Home Assistant — runs on any ONNX/TFLite-capable device.
+kind: app
+platforms:
+  - android
+categories:
+  - electronica
+  - aprendizaje-automatico
+  - ia-voz
+  - iot
+  - ai
+stack:
+  - kotlin-android
+  - docker
+license: MIT
+sources:
+  - awesome-embedded
+metrics:
+  stars: 105
+  forks: 18
+  openIssues: 1
+  pushedAt: 2026-12-20T11:44:17Z
+  createdAt: 2026-05-30T07:30:55Z
+  primaryLanguage: C
+  languages:
+    - C
+    - C++
+    - Assembly
+    - Python
+    - Java
+    - JavaScript
+  latestRelease: null
+  defaultBranch: main
+  headSha: 636b4ce0aab25f517590e074f8d5d616075593c3
+  isTemplate: false
+  topics:
+    - esp32
+    - keyword-spotting
+    - onnx
+    - tflite
+    - wake-word
+    - custom-wake-word
+    - voice-assistant
+    - home-assistant
+    - wyoming
+    - wyoming-protocol
+    - keyword-spotter
+    - on-device
+    - speech-recognition
+    - trigger-word-detection
+    - wake-word-detection
+    - wake-word-engine
+    - android
+    - kws
+    - raspberry-pi
+    - tinyml
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 39
+scoreBreakdown:
+  stars: 2.7
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 0.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T00:40:16.440Z

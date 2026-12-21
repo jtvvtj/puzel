@@ -1,0 +1,57 @@
+id: geckocircuits__geckocircuits
+name: GeckoCIRCUITS
+owner: geckocircuits
+repo: geckocircuits/GeckoCIRCUITS
+url: https://github.com/geckocircuits/GeckoCIRCUITS
+homepage: null
+description: GeckoCIRCUITS is a fast and easy-to-use circuit simulator optimized for power electronics.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-embedded
+metrics:
+  stars: 97
+  forks: 25
+  openIssues: 9
+  pushedAt: 2026-02-23T18:24:48Z
+  createdAt: 2021-06-28T20:14:21Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - C
+    - MATLAB
+  latestRelease: null
+  defaultBranch: main
+  headSha: bb07d4160432836f55be0a99f21926795aa1efb9
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 24
+scoreBreakdown:
+  stars: 2.4
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 8
+  forks: 1.2
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:40:21.955Z

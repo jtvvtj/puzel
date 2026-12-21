@@ -1,0 +1,98 @@
+id: oneirocom__magick
+name: Magick
+owner: Oneirocom
+repo: Oneirocom/Magick
+url: https://github.com/Oneirocom/Magick
+homepage: https://magickml.com
+description: Magick is a cutting-edge toolkit for a new kind of AI builder. Make Magick with us!
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - nextjs
+  - nuxt
+  - react
+  - vue
+  - fastify
+  - trpc
+  - prisma
+  - drizzle
+  - postgres
+  - tailwind
+  - shadcn
+  - stripe
+  - typescript
+  - vite
+  - docker
+license: NOASSERTION
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 851
+  forks: 138
+  openIssues: 15
+  pushedAt: 2025-06-24T18:36:14Z
+  createdAt: 2022-11-24T00:52:46Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - HCL
+    - JavaScript
+    - CSS
+    - SCSS
+    - Dockerfile
+  latestRelease:
+    tag: v0.0.13-7
+    publishedAt: 2024-11-28T00:03:18Z
+  defaultBranch: development
+  headSha: e405937b3e28a6ff034297295e556865b9c28c27
+  isTemplate: false
+  topics:
+    - ai
+    - blueprints-visual-scripting
+    - fine-tuning
+    - gpt-3
+    - gpt-3-prompts
+    - large-language-models
+    - no-code
+    - node-editor
+    - prompt-engineering
+    - text-generation
+    - typescript
+    - virtual-assistant
+    - visual-scripting
+    - agi
+    - langchain
+    - embeddings
+    - pgvector
+    - agent
+    - gemini
+    - gpt-4o
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 6.1
+  scorecardDate: 2024-03-19
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 30
+scoreBreakdown:
+  stars: 10.3
+  recency: 3
+  scorecard: 9.2
+  ci: 0
+  license: 3
+  forks: 2.4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:11.802Z

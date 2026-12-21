@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - erp
   - crm-erp
 stack:
   - vue
@@ -17,6 +18,7 @@ license: GPL-3.0
 sources:
   - awesome-selfhosted
   - github-search
+  - curated
 metrics:
   stars: 9058
   forks: 2874

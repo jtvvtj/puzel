@@ -1,0 +1,63 @@
+id: coreruleset__coreruleset
+name: coreruleset
+owner: coreruleset
+repo: coreruleset/coreruleset
+url: https://github.com/coreruleset/coreruleset
+homepage: https://coreruleset.org
+description: OWASP CRS (Official Repository)
+kind: app
+platforms:
+  - web
+categories:
+  - seguridad
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 3416
+  forks: 485
+  openIssues: 84
+  pushedAt: 2026-12-21T00:10:01Z
+  createdAt: 2020-05-13T11:28:52Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+  latestRelease:
+    tag: v4.31.0
+    publishedAt: 2026-11-23T21:21:23Z
+  defaultBranch: main
+  headSha: 173bc0d69ca95572d3056ab73f794d845eacf63d
+  isTemplate: false
+  topics:
+    - security
+    - ruleset
+    - owasp
+    - crs
+    - waf
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: 6.7
+  scorecardDate: 2026-12-07
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 84
+scoreBreakdown:
+  stars: 15.3
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:36.489Z

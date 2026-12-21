@@ -15,6 +15,7 @@ const nuevas = [
   createRoute({ getParentRoute: () => rootRoute, path: '/archivos', component: lazyRouteComponent(del, 'ArchivosPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/versiones', component: lazyRouteComponent(del, 'VersionesPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', component: lazyRouteComponent(del, 'AjustesPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/aprende', component: lazyRouteComponent(() => import('./escritorio/Aprende'), 'AprendePage') }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/probar',
@@ -39,7 +40,7 @@ const texto = (x: unknown) => (typeof x === 'string' && x ? x : undefined)
 const hechasRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/hechas',
-  validateSearch: (s: Record<string, unknown>): { q?: string; tipo?: string; app?: string } => ({ q: texto(s.q), tipo: texto(s.tipo), app: texto(s.app) }),
+  validateSearch: (s: Record<string, unknown>): { q?: string; tipo?: string; camino?: string; app?: string } => ({ q: texto(s.q), tipo: texto(s.tipo), camino: s.camino === 'conecta' || s.camino === 'abre' ? s.camino : undefined, app: texto(s.app) }),
   component: lazyRouteComponent(() => import('./routes/hechas/HechasPage'), 'HechasPage'),
 })
 const puzelRoutes = [

@@ -11,6 +11,7 @@ platforms:
   - desktop
   - server
 categories:
+  - apps-con-ia
   - ai
 stack:
   - tauri
@@ -20,6 +21,8 @@ license: NOASSERTION
 sources:
   - github-search
   - awesome-flutter
+  - curated
+  - awesome-categorias
 metrics:
   stars: 45713
   forks: 3171

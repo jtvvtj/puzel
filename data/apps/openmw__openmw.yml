@@ -1,0 +1,69 @@
+id: openmw__openmw
+name: openmw
+owner: OpenMW
+repo: OpenMW/openmw
+url: https://github.com/OpenMW/openmw
+homepage: https://gitlab.com/OpenMW/openmw
+description: "OpenMW is an open-source open-world RPG game engine that supports playing Morrowind. Main repo and issue tracker can be found here: https://gitlab.com/OpenMW/openmw/"
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 6852
+  forks: 1209
+  openIssues: 0
+  pushedAt: 2026-12-20T02:18:23Z
+  createdAt: 2009-08-23T14:46:21Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - Lua
+    - CMake
+    - GLSL
+    - C
+    - Shell
+  latestRelease:
+    tag: openmw-0.51.0
+    publishedAt: 2026-06-19T19:58:46Z
+  defaultBranch: master
+  headSha: bbd200cd83667aa208e12612124e13646194e907
+  isTemplate: false
+  topics:
+    - openmw
+    - c-plus-plus
+    - rpg-engine
+    - tes
+    - morrowind
+    - foss
+    - open-source
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 70
+scoreBreakdown:
+  stars: 17.8
+  recency: 20
+  scorecard: 5.1
+  ci: 10
+  license: 8
+  forks: 4
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:10.625Z

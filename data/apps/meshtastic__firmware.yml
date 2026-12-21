@@ -1,0 +1,78 @@
+id: meshtastic__firmware
+name: firmware
+owner: meshtastic
+repo: meshtastic/firmware
+url: https://github.com/meshtastic/firmware
+homepage: https://meshtastic.org
+description: The official firmware for Meshtastic, an open-source, off-grid mesh communication system.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack:
+  - docker
+license: GPL-3.0
+sources:
+  - curated
+metrics:
+  stars: 8765
+  forks: 3038
+  openIssues: 196
+  pushedAt: 2026-12-20T22:59:31Z
+  createdAt: 2020-02-01T17:00:35Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - Python
+    - Shell
+    - Batchfile
+    - JavaScript
+  latestRelease:
+    tag: v2.7.26.54e0d8d
+    publishedAt: 2026-06-24T11:19:27Z
+  defaultBranch: develop
+  headSha: 0144c00a4dd832645cbf8a3845a4e799e4d5b803
+  isTemplate: false
+  topics:
+    - gps
+    - lora
+    - hiking
+    - ttgo-tbeam
+    - heltec
+    - meshtastic
+    - ttgo
+    - esp32
+    - nrf52
+    - mesh-networks
+    - off-grid
+    - mesh
+    - pico
+    - rp2040
+    - stm32
+security:
+  securityPolicy: true
+  dependencyBot: renovate
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 18.7
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 8
+  forks: 4.6
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:40:25.634Z

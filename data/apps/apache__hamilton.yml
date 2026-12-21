@@ -1,0 +1,82 @@
+id: apache__hamilton
+name: hamilton
+owner: apache
+repo: apache/hamilton
+url: https://github.com/apache/hamilton
+homepage: https://hamilton.apache.org/
+description: Apache Hamilton helps data scientists and engineers define testable, modular, self-documenting dataflows, that encode lineage/tracing and metadata. Runs and scales everywhere python does.
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack:
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 2658
+  forks: 256
+  openIssues: 109
+  pushedAt: 2026-12-20T19:50:02Z
+  createdAt: 2023-02-23T17:16:48Z
+  primaryLanguage: Jupyter Notebook
+  languages:
+    - Jupyter Notebook
+    - Python
+    - TypeScript
+    - Shell
+    - JavaScript
+    - HTML
+  latestRelease:
+    tag: apache-hamilton-v1.90.0-incubating-RC0
+    publishedAt: 2026-04-25T19:46:34Z
+  defaultBranch: main
+  headSha: bf29cb4a074bd2d9897b12129d2c57cee052b8d6
+  isTemplate: false
+  topics:
+    - data-science
+    - python
+    - dag
+    - data-engineering
+    - dataframe
+    - etl
+    - etl-framework
+    - etl-pipeline
+    - feature-engineering
+    - machine-learning
+    - pandas
+    - software-engineering
+    - data-analysis
+    - lineage
+    - llmops
+    - mlops
+    - orchestration
+    - hacktoberfest
+    - rag
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 72
+scoreBreakdown:
+  stars: 14.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.8
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:16.774Z

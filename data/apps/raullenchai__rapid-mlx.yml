@@ -1,0 +1,85 @@
+id: raullenchai__rapid-mlx
+name: Rapid-MLX
+owner: raullenchai
+repo: raullenchai/Rapid-MLX
+url: https://github.com/raullenchai/Rapid-MLX
+homepage: https://rapidmlx.com
+description: Rapid-MLX is an open-source (Apache 2.0) OpenAI- and Anthropic-compatible LLM inference server for Apple Silicon, built on MLX, focused on reliable tool calling for coding agents. Up to 4× faster than Apple's MLX (mlx-lm) on the same weights.
+kind: app
+platforms:
+  - web
+categories:
+  - programacion
+  - aprendizaje-automatico
+  - devtools
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - awesome-categorias
+metrics:
+  stars: 4276
+  forks: 447
+  openIssues: 13
+  pushedAt: 2026-12-20T16:56:14Z
+  createdAt: 2026-02-25T00:41:44Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Swift
+    - Shell
+    - HTML
+    - Jinja
+    - Metal
+  latestRelease:
+    tag: v1.2.2
+    publishedAt: 2026-12-20T05:47:06Z
+  defaultBranch: main
+  headSha: d5880a4343205d368886db6be877505ee6a3ec4c
+  isTemplate: false
+  topics:
+    - apple-silicon
+    - local-llm
+    - macos
+    - mlx
+    - tool-calling
+    - ollama-alternative
+    - claude-code
+    - anthropic-api
+    - coding-agents
+    - continuous-batching
+    - inference-server
+    - llm-inference
+    - llm-server
+    - local-ai
+    - omlx-alternative
+    - openai-compatible
+    - lm-studio-alternative
+    - mcp
+    - mlx-lm
+    - speculative-decoding
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.1
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:32.580Z

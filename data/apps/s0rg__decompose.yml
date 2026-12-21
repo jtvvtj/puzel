@@ -1,0 +1,78 @@
+id: s0rg__decompose
+name: decompose
+owner: s0rg
+repo: s0rg/decompose
+url: https://github.com/s0rg/decompose
+homepage: null
+description: Reverse-engineering tool for docker environments
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+  - devtools
+stack:
+  - go
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 144
+  forks: 6
+  openIssues: 1
+  pushedAt: 2026-09-04T20:43:02Z
+  createdAt: 2023-08-16T18:34:23Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Makefile
+    - Dockerfile
+  latestRelease:
+    tag: v1.11.8
+    publishedAt: 2026-06-13T09:48:09Z
+  defaultBranch: master
+  headSha: de6c01882f245fb7ecbaab0bc5bf7fcc463d0d0d
+  isTemplate: false
+  topics:
+    - docker
+    - docker-compose
+    - reverse-engineering
+    - cli
+    - golang-application
+    - dotviz
+    - structurizr-dsl
+    - developer-tools
+    - diagrams
+    - software-architecture
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 0
+    criticalUnfixed: 0
+    high: 2
+    total: 37
+    deps: 35
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 3.8
+  recency: 12
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 0.1
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -2
+tier: T0
+top: false
+updatedAt: 2026-11-14T09:03:08.032Z

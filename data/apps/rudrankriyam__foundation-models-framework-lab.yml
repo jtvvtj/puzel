@@ -9,8 +9,10 @@ kind: app
 platforms:
   - ios
 categories:
-  - ai
+  - aprendizaje-automatico
+  - ia-voz
   - health
+  - ai
 stack:
   - swiftui
 license: MIT
@@ -78,4 +80,7 @@ scoreBreakdown:
   vulns: 0
 tier: T1
 top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
 updatedAt: 2026-11-14T00:37:40.644Z

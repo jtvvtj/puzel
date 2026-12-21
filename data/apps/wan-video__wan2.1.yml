@@ -1,0 +1,64 @@
+id: wan-video__wan2.1
+name: Wan2.1
+owner: Wan-Video
+repo: Wan-Video/Wan2.1
+url: https://github.com/Wan-Video/Wan2.1
+homepage: https://wan.video
+description: "Wan: Open and Advanced Large-Scale Video Generative Models"
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ia-imagenes
+  - ai
+stack: []
+license: Apache-2.0
+sources:
+  - curated
+metrics:
+  stars: 17764
+  forks: 4316
+  openIssues: 360
+  pushedAt: 2026-03-05T09:38:07Z
+  createdAt: 2025-02-25T11:49:33Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - Shell
+    - Makefile
+  latestRelease: null
+  defaultBranch: main
+  headSha: 9737cba9c1c3c4d04b33fcad41c111989865d315
+  isTemplate: false
+  topics:
+    - aigc
+    - videogeneration
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 48
+scoreBreakdown:
+  stars: 21.3
+  recency: 7
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 4.9
+  releases: 0
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:32.442Z

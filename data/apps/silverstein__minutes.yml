@@ -9,7 +9,7 @@ kind: app
 platforms:
   - web
 categories:
-  - docs
+  - herramientas-ia
   - ai
 stack:
   - rust

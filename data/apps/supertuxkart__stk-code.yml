@@ -1,0 +1,63 @@
+id: supertuxkart__stk-code
+name: stk-code
+owner: supertuxkart
+repo: supertuxkart/stk-code
+url: https://github.com/supertuxkart/stk-code
+homepage: null
+description: The code base of SuperTuxKart
+kind: app
+platforms:
+  - web
+categories:
+  - juegos
+stack: []
+license: NOASSERTION
+sources:
+  - awesome-categorias
+  - curated
+metrics:
+  stars: 5540
+  forks: 1303
+  openIssues: 522
+  pushedAt: 2026-12-20T22:18:28Z
+  createdAt: 2014-01-15T00:28:54Z
+  primaryLanguage: C++
+  languages:
+    - C++
+    - C
+    - CMake
+    - GLSL
+    - HTML
+    - ISPC
+  latestRelease:
+    tag: "1.5"
+    publishedAt: 2025-10-20T16:48:01Z
+  defaultBranch: master
+  headSha: edc2278e2a02d5de7706a350239f95182783fce0
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: 3.4
+  scorecardDate: 2026-11-16
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 53
+scoreBreakdown:
+  stars: 17
+  recency: 20
+  scorecard: 5.1
+  ci: 2
+  license: 3
+  forks: 4
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:18.054Z

@@ -10,6 +10,7 @@ platforms:
   - web
   - server
 categories:
+  - herramientas-ia
   - ai
 stack: []
 license: CC0-1.0

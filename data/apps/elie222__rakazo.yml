@@ -12,7 +12,7 @@ platforms:
   - desktop
   - server
 categories:
-  - ai
+  - por-revisar
 stack:
   - expo
   - react
@@ -26,6 +26,7 @@ license: Apache-2.0
 sources:
   - github-search
   - awesome-flutter
+  - awesome-ai-agents
 metrics:
   stars: 8273
   forks: 1495

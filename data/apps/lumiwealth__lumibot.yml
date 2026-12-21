@@ -1,0 +1,77 @@
+id: lumiwealth__lumibot
+name: lumibot
+owner: Lumiwealth
+repo: Lumiwealth/lumibot
+url: https://github.com/Lumiwealth/lumibot
+homepage: https://lumibot.lumiwealth.com
+description: "Python trading framework with AI agents that actually place the trade. Backtest, paper and live trade on 12 brokers: stocks, options, futures, forex, crypto and prediction markets."
+kind: app
+platforms:
+  - web
+categories:
+  - por-revisar
+stack: []
+license: GPL-3.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 2326
+  forks: 454
+  openIssues: 71
+  pushedAt: 2026-12-20T14:11:57Z
+  createdAt: 2020-09-10T10:00:16Z
+  primaryLanguage: Python
+  languages:
+    - Python
+  latestRelease:
+    tag: v4.6.135
+    publishedAt: 2026-12-20T00:54:38Z
+  defaultBranch: dev
+  headSha: 3dd7cc4ecd703e72854b45a2956819fc4c0594c8
+  isTemplate: false
+  topics:
+    - alpaca
+    - trading-bot
+    - algorithmic-trading
+    - backtesting
+    - quantitative-finance
+    - forex
+    - ai-agents
+    - crypto-trading
+    - futures-trading
+    - interactive-brokers
+    - llm-agents
+    - multi-agent
+    - options-trading
+    - python
+    - stocks
+    - agentic-trading
+    - ai-trading
+    - ccxt
+    - polymarket
+    - trading
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 5.2
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 73
+scoreBreakdown:
+  stars: 13.9
+  recency: 20
+  scorecard: 7.8
+  ci: 10
+  license: 8
+  forks: 3.3
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:25.672Z

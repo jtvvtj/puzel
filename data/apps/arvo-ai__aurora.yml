@@ -1,0 +1,86 @@
+id: arvo-ai__aurora
+name: aurora
+owner: Arvo-AI
+repo: Arvo-AI/aurora
+url: https://github.com/Arvo-AI/aurora
+homepage: https://www.aurorasre.ai
+description: Aurora — Open source AI-powered agentic incident management & root cause analysis for SREs. LangGraph agents investigate across AWS, Azure, GCP, Kubernetes. Integrates with PagerDuty, Datadog, Grafana, Slack and More. Apache 2.0.
+kind: app
+platforms:
+  - web
+categories:
+  - agentes
+  - ai
+stack:
+  - typescript
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 490
+  forks: 135
+  openIssues: 29
+  pushedAt: 2026-12-19T15:39:44Z
+  createdAt: 2026-01-22T14:12:32Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+    - Dockerfile
+  latestRelease:
+    tag: v1.5.38
+    publishedAt: 2026-12-15T16:23:20Z
+  defaultBranch: main
+  headSha: 4d038a3f79d3908cd86ac8f35565dd13ac5acd23
+  isTemplate: false
+  topics:
+    - aiops
+    - aws
+    - azure
+    - datadog
+    - devops
+    - gcp
+    - grafana
+    - incident-management
+    - kubernetes
+    - langgraph
+    - llm-agents
+    - open-source
+    - pagerduty
+    - python
+    - root-cause-analysis
+    - sre
+    - ai-agents
+    - automation
+    - observability
+    - hacktoberfest
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 8.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2.4
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:39:39.102Z

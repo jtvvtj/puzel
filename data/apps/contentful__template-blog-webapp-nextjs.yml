@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - blog-cms
-  - analytics
+  - por-revisar
 stack:
   - nextjs
   - react

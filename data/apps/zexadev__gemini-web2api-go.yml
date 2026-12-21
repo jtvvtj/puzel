@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
-  - dashboard
+  - herramientas-ia
   - ai
-  - media
 stack:
   - go
   - docker

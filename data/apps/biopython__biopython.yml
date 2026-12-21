@@ -1,0 +1,69 @@
+id: biopython__biopython
+name: biopython
+owner: biopython
+repo: biopython/biopython
+url: https://github.com/biopython/biopython
+homepage: http://biopython.org/
+description: Official git repository for Biopython (originally converted from CVS)
+kind: app
+platforms:
+  - web
+categories:
+  - ciencia
+stack: []
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 5305
+  forks: 2020
+  openIssues: 469
+  pushedAt: 2026-12-19T22:25:24Z
+  createdAt: 2009-03-15T21:09:53Z
+  primaryLanguage: Python
+  languages:
+    - Python
+    - C
+    - Parrot
+    - Roff
+    - HTML
+    - Visual Basic 6.0
+  latestRelease: null
+  defaultBranch: master
+  headSha: b038c32321c045aeefaada169a257ecc4b8a55de
+  isTemplate: false
+  topics:
+    - python
+    - bioinformatics
+    - genomics
+    - biopython
+    - protein
+    - protein-structure
+    - sequence-alignment
+    - phylogenetics
+    - dna
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.7
+  scorecardDate: 2026-11-30
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 74
+scoreBreakdown:
+  stars: 16.9
+  recency: 20
+  scorecard: 10.1
+  ci: 10
+  license: 3
+  forks: 4.3
+  releases: 0
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:42:22.790Z

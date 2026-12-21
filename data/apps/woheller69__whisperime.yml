@@ -1,0 +1,71 @@
+id: woheller69__whisperime
+name: whisperIME
+owner: woheller69
+repo: woheller69/whisperIME
+url: https://github.com/woheller69/whisperIME
+homepage: null
+description: Android Input Method Editor (IME) based on Whisper
+kind: app
+platforms:
+  - android
+categories:
+  - aprendizaje-automatico
+  - ia-voz
+  - ai
+stack:
+  - kotlin-android
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 672
+  forks: 47
+  openIssues: 20
+  pushedAt: 2026-12-07T08:23:35Z
+  createdAt: 2024-12-30T09:55:23Z
+  primaryLanguage: Java
+  languages:
+    - Java
+    - Kotlin
+  latestRelease:
+    tag: V3.9
+    publishedAt: 2026-11-26T13:23:07Z
+  defaultBranch: master
+  headSha: e12b224ce774d4aea80048ecfd962cd9c71f86b5
+  isTemplate: false
+  topics:
+    - android
+    - on-device-ai
+    - speech-recognition
+    - transcription
+    - translation
+    - whisper
+    - privacy-protection
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 51
+scoreBreakdown:
+  stars: 9.4
+  recency: 20
+  scorecard: 5
+  ci: 0
+  license: 10
+  forks: 1.6
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+necesita:
+  - tarjeta-grafica
+  - modelos-grandes
+updatedAt: 2026-12-21T01:19:26.235Z

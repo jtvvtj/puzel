@@ -1,0 +1,69 @@
+id: eduardofuncao__squix
+name: squix
+owner: eduardofuncao
+repo: eduardofuncao/squix
+url: https://github.com/eduardofuncao/squix
+homepage: https://squix.eduardofuncao.com/
+description: A CLI tool for managing and executing SQL queries across multiple databases. Written in Go, made beautiful with BubbleTea
+kind: app
+platforms:
+  - cli
+categories:
+  - programacion
+stack:
+  - go
+  - typescript
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 292
+  forks: 23
+  openIssues: 10
+  pushedAt: 2026-12-18T03:45:05Z
+  createdAt: 2025-10-07T20:02:15Z
+  primaryLanguage: Go
+  languages:
+    - Go
+    - Astro
+    - TypeScript
+    - JavaScript
+    - Shell
+    - CSS
+  latestRelease:
+    tag: v0.6.0-beta
+    publishedAt: 2026-12-09T20:47:27Z
+  defaultBranch: main
+  headSha: 88c7782e2b11f848376d24a5f32803aa058262fa
+  isTemplate: false
+  topics:
+    - cli
+    - database
+    - go
+    - golang
+    - sql
+security:
+  securityPolicy: false
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 58
+scoreBreakdown:
+  stars: 6.4
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 1.1
+  releases: 5
+  securityPolicy: 0
+  dependencyBot: 0
+  vulns: 0
+tier: T0
+top: false
+updatedAt: 2026-12-21T00:41:35.020Z

@@ -1,0 +1,83 @@
+id: piggyvault__piggyvault
+name: piggyvault
+owner: piggyvault
+repo: piggyvault/piggyvault
+url: https://github.com/piggyvault/piggyvault
+homepage: https://piggyvault.abhith.net
+description: Family finance management app.
+kind: app
+platforms:
+  - ios
+  - android
+categories:
+  - finanzas-personales
+  - finance
+stack:
+  - flutter
+  - dotnet
+  - typescript
+license: MIT
+sources:
+  - curated
+metrics:
+  stars: 548
+  forks: 121
+  openIssues: 29
+  pushedAt: 2026-10-26T18:44:19Z
+  createdAt: 2018-07-19T07:38:48Z
+  primaryLanguage: Dart
+  languages:
+    - Dart
+    - C#
+    - TypeScript
+    - HTML
+    - JavaScript
+    - PowerShell
+  latestRelease:
+    tag: 0.35.1
+    publishedAt: 2024-09-22T07:59:53Z
+  defaultBranch: main
+  headSha: 9eca6102e3b83d48d2c1c02ddc37a0164a848440
+  isTemplate: false
+  topics:
+    - flutter
+    - mobile-app
+    - dart2
+    - dotnet-core
+    - finance
+    - flutter-apps
+    - csharp
+    - abp
+    - money-manager
+    - moneytracker
+security:
+  securityPolicy: false
+  dependencyBot: dependabot
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv:
+    critical: 18
+    criticalUnfixed: 0
+    high: 127
+    total: 267
+    deps: 1376
+    date: 2026-11-14
+ci:
+  state: success
+verify: null
+score: 49
+scoreBreakdown:
+  stars: 8.7
+  recency: 16
+  scorecard: 5
+  ci: 10
+  license: 10
+  forks: 2.3
+  releases: 2
+  securityPolicy: 0
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T08:45:30.093Z

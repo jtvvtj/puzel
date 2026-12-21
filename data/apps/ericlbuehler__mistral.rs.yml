@@ -1,0 +1,69 @@
+id: ericlbuehler__mistral.rs
+name: mistral.rs
+owner: EricLBuehler
+repo: EricLBuehler/mistral.rs
+url: https://github.com/EricLBuehler/mistral.rs
+homepage: null
+description: Fast, flexible LLM inference
+kind: app
+platforms:
+  - web
+categories:
+  - aprendizaje-automatico
+  - ai
+stack:
+  - svelte
+  - rust
+  - docker
+license: MIT
+sources:
+  - awesome-categorias
+metrics:
+  stars: 7957
+  forks: 802
+  openIssues: 265
+  pushedAt: 2026-12-04T02:31:42Z
+  createdAt: 2024-02-26T22:30:06Z
+  primaryLanguage: Rust
+  languages:
+    - Rust
+    - Cuda
+    - Python
+    - Metal
+    - C++
+    - Svelte
+  latestRelease:
+    tag: v0.9.5
+    publishedAt: 2026-10-19T13:36:30Z
+  defaultBranch: master
+  headSha: 3de766de0d2742f8362eef532d76f2be354bf9aa
+  isTemplate: false
+  topics:
+    - llm
+    - rust
+    - uqff
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 69
+scoreBreakdown:
+  stars: 18.3
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 3.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:19:09.963Z

@@ -10,9 +10,8 @@ platforms:
   - web
   - server
 categories:
+  - programacion
   - devtools
-  - ai
-  - education
 stack:
   - docker
 license: AGPL-3.0

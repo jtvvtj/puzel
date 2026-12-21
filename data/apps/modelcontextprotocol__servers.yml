@@ -1,0 +1,62 @@
+id: modelcontextprotocol__servers
+name: servers
+owner: modelcontextprotocol
+repo: modelcontextprotocol/servers
+url: https://github.com/modelcontextprotocol/servers
+homepage: https://modelcontextprotocol.io
+description: Model Context Protocol Reference Servers
+kind: app
+platforms:
+  - web
+categories:
+  - herramientas-ia
+  - ai
+stack:
+  - typescript
+license: NOASSERTION
+sources:
+  - curated
+metrics:
+  stars: 93044
+  forks: 12087
+  openIssues: 13
+  pushedAt: 2026-12-20T07:23:40Z
+  createdAt: 2024-11-19T01:10:17Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - JavaScript
+    - Python
+    - Dockerfile
+  latestRelease:
+    tag: v2.9.0
+    publishedAt: 2026-12-18T07:16:33Z
+  defaultBranch: main
+  headSha: 27190e142ff46b7795382ebdb54bff916d751726
+  isTemplate: false
+  topics: []
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: success
+verify: null
+score: 78
+scoreBreakdown:
+  stars: 25
+  recency: 20
+  scorecard: 5
+  ci: 10
+  license: 3
+  forks: 5
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T01:20:04.812Z

@@ -1,0 +1,84 @@
+id: nocompiler-dev__h5i
+name: h5i
+owner: nocompiler-dev
+repo: nocompiler-dev/h5i
+url: https://github.com/nocompiler-dev/h5i
+homepage: https://h5i.dev
+description: A Rust framework for building and formally verifying applications with Lean 4. Compatible with Axum for web applications and Embassy for embedded firmware.
+kind: app
+platforms:
+  - web
+categories:
+  - electronica
+stack:
+  - rust
+  - typescript
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 1069
+  forks: 84
+  openIssues: 4
+  pushedAt: 2026-12-15T16:49:48Z
+  createdAt: 2026-03-11T04:30:52Z
+  primaryLanguage: Lean
+  languages:
+    - Lean
+    - Rust
+    - TypeScript
+    - CSS
+    - Shell
+    - Python
+  latestRelease:
+    tag: v0.5.8
+    publishedAt: 2026-12-11T18:12:30Z
+  defaultBranch: main
+  headSha: 2b2e80cb14f5464f45bd417587c446a156b3e5d7
+  isTemplate: false
+  topics:
+    - ai-security
+    - web-security
+    - hacking
+    - red-team
+    - ethical-hacking
+    - formal-verification
+    - lean4
+    - theorem-proving
+    - penetration-testing
+    - gpu-acceleration
+    - cuda-kernels
+    - cybersecurity
+    - web-framework
+    - embedded-systems
+    - embedded
+    - verification
+    - firmware
+    - model-checking
+    - webapps
+    - firmware-security
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: null
+  scorecardDate: null
+  scorecardVulns: null
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 60
+scoreBreakdown:
+  stars: 11.1
+  recency: 20
+  scorecard: 5
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:39:35.476Z

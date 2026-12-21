@@ -12,7 +12,6 @@ platforms:
   - cli
 categories:
   - analytics
-  - ai
 stack:
   - react
   - tailwind

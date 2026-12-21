@@ -1,0 +1,89 @@
+id: sandbaseai__sandbase-harness
+name: sandbase-harness
+owner: sandbaseai
+repo: sandbaseai/sandbase-harness
+url: https://github.com/sandbaseai/sandbase-harness
+homepage: https://github.com/sandbaseai/sandbase-harness/blob/main/docs/installation.md
+description: Local-first, self-hosted AI agent runtime and MCP bridge with sandboxed sessions, memory, credentials, audit/replay, and a local Console.
+kind: app
+platforms:
+  - web
+  - server
+categories:
+  - por-revisar
+stack:
+  - react
+  - hono
+  - tailwind
+  - typescript
+  - vite
+  - docker
+  - kubernetes
+license: Apache-2.0
+sources:
+  - awesome-ai-agents
+metrics:
+  stars: 644
+  forks: 78
+  openIssues: 1
+  pushedAt: 2026-11-11T15:21:00Z
+  createdAt: 2026-07-11T08:48:07Z
+  primaryLanguage: TypeScript
+  languages:
+    - TypeScript
+    - CSS
+    - JavaScript
+    - Dockerfile
+    - HTML
+  latestRelease:
+    tag: v0.3.8
+    publishedAt: 2026-08-30T04:35:28Z
+  defaultBranch: main
+  headSha: 1792d5b902498b630fae90ad13082af573e63523
+  isTemplate: false
+  topics:
+    - agent-observability
+    - agent-runtime
+    - ai-agents
+    - deepseek-harness
+    - mcp-server
+    - model-context-protocol
+    - agent-sandbox
+    - ai-infrastructure
+    - local-first
+    - self-hosted
+    - audit-logging
+    - mcp-gateway
+    - agent-harness
+    - harness-engineering
+    - sandboxed-execution
+    - dsh-plugin
+    - devops
+    - docker
+    - kubernetes
+    - agent-plugin
+security:
+  securityPolicy: true
+  dependencyBot: dependabot
+  scorecard: 6.3
+  scorecardDate: 2026-11-11T15:21:12Z
+  scorecardVulns: 0
+  osv: null
+ci:
+  state: failure
+verify: null
+score: 54
+scoreBreakdown:
+  stars: 9.2
+  recency: 16
+  scorecard: 9.5
+  ci: 2
+  license: 10
+  forks: 2
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 5
+  vulns: -10
+tier: T0
+top: false
+updatedAt: 2026-11-14T01:03:30.798Z

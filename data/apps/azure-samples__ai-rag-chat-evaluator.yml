@@ -9,8 +9,7 @@ kind: template
 platforms:
   - web
 categories:
-  - chat
-  - ai
+  - por-revisar
 stack: []
 license: MIT
 sources:

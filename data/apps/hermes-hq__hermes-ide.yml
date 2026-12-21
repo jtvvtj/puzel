@@ -11,9 +11,8 @@ platforms:
   - desktop
   - cli
 categories:
-  - productivity
+  - programacion
   - devtools
-  - ai
 stack:
   - react
   - tauri

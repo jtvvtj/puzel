@@ -10,7 +10,7 @@ platforms:
   - web
   - cli
 categories:
-  - auth
+  - por-revisar
 stack:
   - nextjs
   - trpc

@@ -1,0 +1,84 @@
+id: raysan5__raylib
+name: raylib
+owner: raysan5
+repo: raysan5/raylib
+url: https://github.com/raysan5/raylib
+homepage: http://www.raylib.com
+description: A simple and easy-to-use library to enjoy videogames programming
+kind: app
+platforms:
+  - android
+categories:
+  - juegos
+  - electronica
+  - games
+stack:
+  - kotlin-android
+license: Zlib
+sources:
+  - curated
+metrics:
+  stars: 36052
+  forks: 3452
+  openIssues: 5
+  pushedAt: 2026-12-19T08:03:28Z
+  createdAt: 2013-10-24T15:46:04Z
+  primaryLanguage: C
+  languages:
+    - C
+    - Lua
+    - Makefile
+    - Zig
+    - CMake
+    - HTML
+  latestRelease:
+    tag: "6.2"
+    publishedAt: 2026-10-15T16:17:47Z
+  defaultBranch: master
+  headSha: 0a770487ac6e84dd9c15f1fef7965b283c5e37e2
+  isTemplate: false
+  topics:
+    - raylib
+    - c
+    - programming
+    - opengl
+    - android
+    - embedded
+    - iot
+    - graphics
+    - wasm
+    - raspberry-pi
+    - linux
+    - game-engine
+    - webassembly
+    - gamedev
+    - game-development
+    - win32
+    - riscv
+    - esp32
+    - macos
+security:
+  securityPolicy: true
+  dependencyBot: none
+  scorecard: 4.6
+  scorecardDate: 2026-11-23
+  scorecardVulns: null
+  osv: null
+ci:
+  state: none
+verify: null
+score: 75
+scoreBreakdown:
+  stars: 23.8
+  recency: 20
+  scorecard: 6.9
+  ci: 0
+  license: 10
+  forks: 4.7
+  releases: 5
+  securityPolicy: 5
+  dependencyBot: 0
+  vulns: 0
+tier: T1
+top: false
+updatedAt: 2026-12-21T00:41:19.664Z
