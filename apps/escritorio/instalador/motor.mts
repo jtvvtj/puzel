@@ -20,6 +20,8 @@ rmSync(t, { recursive: true, force: true })
 mkdirSync(t, { recursive: true })
 const lleva = (f: string, sin?: RegExp) => cpSync(join(raiz, f), join(t, f), { recursive: true, filter: (x) => !/(^|\/)(node_modules|test|\.turbo|bench)(\/|$)/.test(relative(raiz, x)) && !sin?.test(x) })
 for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'packages/puzel', 'packages/exporter', 'packages/registry', 'packages/catalog/src', 'packages/catalog/package.json', 'data', 'tsconfig.base.json', 'pnpm-workspace.yaml', 'apps/studio/src/styles/theme.css']) if (existsSync(join(raiz, f))) lleva(f)
+// la pantalla se compila siempre aquí: un apps/studio/dist viejo dejó una 0.2.0 con la pantalla de la 0.1.x
+corre('pnpm', ['--filter', '@tgh/studio', 'build'])
 cpSync(join(raiz, 'apps/studio/dist'), join(t, 'studio'), { recursive: true })
 // solo los paquetes que el motor usa, con las versiones y huellas fijadas en instalador/motor/package-lock.json
 const fijos = JSON.parse(readFileSync(join(import.meta.dirname, 'motor/package.json'), 'utf8')) as { dependencies: Record<string, string> }

@@ -277,7 +277,9 @@ async function parte(ia = '') {
     terminales().postMessage({ t: 'config', distro: donde.distro ?? '', raiz: m.carpeta, nodo: m.nodo, bin: m.bin })
     if (!w.isDestroyed()) await w.loadURL(`${ORIGEN}/${ia ? `?ia=${ia}` : ''}`)
   } catch (e) {
-    if (!w.isDestroyed()) partida({ error: e instanceof Error ? e.message.slice(0, 400) : 'No pude partir.' })
+    // si el motor anotado ya no está (se borró a mano o quedó a medias), se instala de nuevo en vez de mostrar el error
+    const falta = e instanceof Error && /No such file or directory|ENOENT/.test(e.message)
+    if (!w.isDestroyed()) partida(falta ? { actualiza: '1' } : { error: e instanceof Error ? e.message.slice(0, 400) : 'No pude partir.' })
   }
 }
 /** Solo la página de partida, que viene con el programa, puede pedir estas cosas. */
