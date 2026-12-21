@@ -6,6 +6,7 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import * as L from '@/components/icons'
 import { Dicho, entrada, Espera, Hoja, Pestanas, SinApp, useMiApp } from '@/components/piezas-ui'
 import { PreviewFrame } from '@/components/PreviewFrame'
+import { ElegirModelo } from '@/components/ElegirModelo'
 import { btn, Button, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { andando, pedir, textoDe, useMia, type AppT, type Opciones, type Resumen } from '@/lib/taller'
@@ -206,7 +207,7 @@ function ProbarEn({ app }: { app: Resumen }) {
           <form className="space-y-4" onSubmit={(e) => (e.preventDefault(), texto.trim() && void hacer('probar', { texto, agente: con?.agente, modelo: con?.modelo }))}>
             <div><label htmlFor="que-probar" className="mb-2 block font-semibold">Qué quieres probar</label><textarea id="que-probar" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} className={entrada} placeholder="Por ejemplo: pon la foto más grande en la portada" /></div>
             <div className="flex flex-wrap items-end gap-3">
-              <div className="flex-[1_1_260px]"><label htmlFor="quien-prueba" className="mb-2 block font-semibold">Quién lo hace</label><select id="quien-prueba" value={con?.modelo ?? ''} onChange={(e) => setQuien(e.target.value)} className="tgh-select h-11 w-full rounded-lg border border-input bg-background pr-9 pl-3 outline-none focus-visible:ring-2 focus-visible:ring-ring">{op?.constructores.map((c) => <option key={c.modelo} value={c.modelo}>{c.titulo}</option>)}</select></div>
+              <div className="flex-[1_1_260px]"><label htmlFor="quien-prueba" className="mb-2 block font-semibold">Quién lo hace</label><ElegirModelo id="quien-prueba" opciones={op?.constructores ?? []} valor={con?.modelo ?? ''} alElegir={(c) => setQuien(c.modelo)} /></div>
               <Button type="submit" size="lg" variant="primary" disabled={haciendo || !texto.trim() || !con}>{haciendo ? 'Haciendo la copia…' : 'Probarlo en una copia'}</Button>
             </div>
           </form>

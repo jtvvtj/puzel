@@ -14,6 +14,7 @@ const nuevas = [
   createRoute({ getParentRoute: () => rootRoute, path: '/tus-apps', component: lazyRouteComponent(del, 'TusAppsPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/archivos', component: lazyRouteComponent(del, 'ArchivosPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/versiones', component: lazyRouteComponent(del, 'VersionesPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/notas', component: lazyRouteComponent(() => import('./escritorio/Notas'), 'NotasPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', component: lazyRouteComponent(del, 'AjustesPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/aprende', component: lazyRouteComponent(() => import('./escritorio/Aprende'), 'AprendePage') }),
   createRoute({

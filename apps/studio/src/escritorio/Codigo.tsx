@@ -11,6 +11,7 @@ import { Espera } from '@/components/piezas-ui'
 import { cn } from '@/lib/cn'
 import { useTheme } from '@/lib/theme'
 import { pedir, textoDe, useMia } from '@/lib/taller'
+import { IR } from '@/lib/notas'
 import { diferencias, resumir } from './diferencias'
 
 interface Abierto { texto: string; huella: string; nuevos: [number, number][]; soloLectura: boolean; binario?: boolean; imagen?: string }
@@ -251,6 +252,15 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
           onCreateEditor={(v) => {
             vista.current = v
             v.dispatch({ effects: ponerNuevos.of(ya.current.a?.nuevos ?? []) })
+            // desde «Notas»: el archivo se abre en los renglones de la nota, marcados
+            const n = renglonDeNota(id, ruta)
+            if (n) requestAnimationFrame(() => {
+              const d = v.state.doc
+              if (n.desde > d.lines) return
+              const desde = d.line(n.desde).from
+              v.dispatch({ selection: { anchor: desde, head: d.line(Math.min(n.hasta, d.lines)).to }, effects: EditorView.scrollIntoView(desde, { y: 'center' }) })
+              v.focus()
+            })
           }}
           extensions={ext}
           basicSetup={{ foldGutter: true, highlightActiveLine: true, autocompletion: !a.soloLectura, lineNumbers: true, searchKeymap: true }}
@@ -260,6 +270,18 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
   )
 }
 
+/** Si «Notas» pidió abrir este archivo en unos renglones, se toman (una sola vez). */
+function renglonDeNota(app: string, ruta: string): { desde: number; hasta: number } | null {
+  try {
+    const k = IR.renglon(app)
+    const x = JSON.parse(localStorage.getItem(k) ?? 'null') as { ruta?: string; desde?: number; hasta?: number } | null
+    if (!x || x.ruta !== ruta || !Number.isInteger(x.desde) || x.desde! < 1) return null
+    localStorage.removeItem(k)
+    return { desde: x.desde!, hasta: Number.isInteger(x.hasta) && x.hasta! >= x.desde! ? x.hasta! : x.desde! }
+  } catch {
+    return null
+  }
+}
 const Mensaje = ({ children }: { children: ReactNode }) => <div className="flex min-h-0 flex-1 items-center justify-center p-8 text-center text-muted-foreground">{children}</div>
 
 function Estado({ g, sucio, soloLectura, porQue, setPorQue }: { g: Guardado; sucio: boolean; soloLectura: boolean; porQue: boolean; setPorQue: (x: boolean) => void }) {

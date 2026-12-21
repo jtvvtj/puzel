@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, History, Monitor, Puzzle, Send, Smartphone, Square
 import { Muro, Tablero, type PiezaT } from '@/components/Puzle'
 import { Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Etiqueta, Foto, Hoja, Lista, Numero, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { BorrarApp } from '@/components/BorrarApp'
+import { ElegirModelo } from '@/components/ElegirModelo'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { andando, pedir, textoDe, useBorrador, useDatos, useMia, type AppT, type Opciones } from '@/lib/taller'
@@ -153,16 +154,10 @@ function Una({ id }: { id: string }) {
                 <div className="space-y-1.5 rounded-lg border border-input p-3 text-sm">
                   <h3 className="font-medium">Cuánto costaría arreglarla</h3>
                   {(op?.constructores.length ?? 0) > 1 && (
-                    <label className="flex flex-wrap items-center gap-2">
-                      <span className="text-muted-foreground">Con</span>
-                      <select value={elegido?.modelo ?? a.modelo} onChange={(e) => setQuien(e.target.value)} className="tgh-select h-9 min-w-0 rounded-lg border border-input bg-background pr-8 pl-2.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                        {op!.constructores.map((q) => (
-                          <option key={q.modelo} value={q.modelo}>
-                            {q.titulo}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label htmlFor="ia-presupuesto" className="text-muted-foreground">Con</label>
+                      <ElegirModelo id="ia-presupuesto" className="h-9 w-auto max-w-sm" opciones={op!.constructores} valor={elegido?.modelo ?? a.modelo} alElegir={(q) => setQuien(q.modelo)} />
+                    </div>
                   )}
                   <p>{a.presupuestos[elegido?.modelo ?? a.modelo]?.dice ?? 'No tengo con qué calcularlo para esta IA.'}</p>
                 </div>
@@ -396,16 +391,10 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
         />
         <div className="flex flex-wrap items-center gap-3">
           {quienes.length > 1 && (
-            <label className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
-              Lo hace
-              <select value={modelo} onChange={(e) => alElegir(e.target.value)} className="tgh-select h-9 min-w-0 rounded-lg border border-input bg-background pr-8 pl-2.5 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                {quienes.map((q) => (
-                  <option key={q.modelo} value={q.modelo}>
-                    {q.titulo}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+              <label htmlFor="ia-pedido">Lo hace</label>
+              <ElegirModelo id="ia-pedido" className="h-9 w-auto max-w-sm" opciones={quienes} valor={modelo} alElegir={(q) => alElegir(q.modelo)} />
+            </div>
           )}
           <Button type="submit" variant="primary" size="md" className="ml-auto" disabled={!texto.trim() || ocupada || enviando}>
             <Send /> {enviando ? 'Enviando…' : 'Enviar'}

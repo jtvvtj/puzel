@@ -1,5 +1,5 @@
 /** Las páginas de «Mi app»: qué falta, revisar, qué agregar, mapa, pruebas, guardar copia y publicar. */
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowUpRight, Check, Eye, Lock, Pencil, RefreshCw, Search, Sparkles } from '@/components/icons'
 import { sinFoto } from '@/components/book/catalog'
@@ -11,6 +11,8 @@ import { cn } from '@/lib/cn'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
 import { Perfil } from '@/escritorio/Perfil'
+import { Anotar, Puntito, useNotasDe } from '@/escritorio/Notas'
+import { IR, pendientes, tomarIr } from '@/lib/notas'
 
 type Pagina = { titulo: (a: Resumen) => ReactNode; bajada: ReactNode; ancho?: string; acciones?: (a: Resumen) => ReactNode; sinHacer?: boolean }
 /** Lo que se repite: cuál app, si ya está hecha, y la carga de sus datos. */
@@ -253,6 +255,13 @@ function Mapa({ a }: { a: Resumen }) {
   const d = useDatos<{ piezas: Pieza[] }>(`/apps/${a.id}/mapa`)
   const [i, setI] = useState(0)
   const pedirle = usePedirle()
+  const notas = useNotasDe(a.id)
+  // desde «Notas»: queda elegida la pieza de la nota
+  useEffect(() => {
+    const n = d.datos && tomarIr(IR.mapa)
+    const j = n ? d.datos!.piezas.findIndex((x) => x.nombre === n) : -1
+    if (j >= 0) setI(j)
+  }, [d.datos])
   return (
     <Cargada d={d}>
       {({ piezas }) => {
@@ -263,7 +272,7 @@ function Mapa({ a }: { a: Resumen }) {
             <section className="min-w-0 flex-[3_1_460px] rounded-xl border bg-fondo">
               <Cabeza nota={tienes < piezas.length ? `y ${piezas.length - tienes} ideas` : undefined}>{tienes} piezas puestas</Cabeza>
               <div className="p-5 sm:p-7">
-                <Tablero etiqueta="Partes de tu app" cols={5} alto={0.68} semilla={9} piezas={piezas.map((x, j) => ({ nombre: x.nombre, tono: TIPO[x.tipo][1], activa: j === i, alElegir: () => setI(j) }))} />
+                <Tablero etiqueta="Partes de tu app" cols={5} alto={0.68} semilla={9} piezas={piezas.map((x, j) => ({ nombre: <>{x.nombre}<Puntito n={pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === x.nombre)} /></>, titulo: x.nombre, tono: TIPO[x.tipo][1], activa: j === i, alElegir: () => setI(j) }))} />
               </div>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t px-5 py-3.5 text-sm text-muted-foreground" aria-label="Qué significa cada color">
                 {Object.values(TIPO).map(([t, c]) => (
@@ -282,6 +291,8 @@ function Mapa({ a }: { a: Resumen }) {
                 ) : (
                   <Button size="md" onClick={() => pedirle(`En la parte de ${p.nombre.toLowerCase()}, quiero `)}><Pencil /> Cambiarla</Button>
                 )}
+                <Anotar app={a.id} ligada={{ tipo: 'pieza', nombre: p.nombre }} className={btn({ size: 'md', variant: 'ghost' })} />
+                {pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === p.nombre) > 0 && <Link to="/notas" className="block text-sm text-enlace hover:underline">Ver sus notas pendientes ({pendientes(notas, (l) => l.tipo === 'pieza' && l.nombre === p.nombre)})</Link>}
               </div>
             </Caja>
           </div>

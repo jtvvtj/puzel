@@ -11,6 +11,8 @@ import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { pedir, useDatos, type Resumen } from '@/lib/taller'
 import { CaraPieza, CSS_PIEZA, LaminaIconos, type TipoIcono } from './iconos-mapa'
+import { Anotar, Puntito, useNotasDe } from './Notas'
+import { IR, pendientes, tomarIr, type NotaT } from '@/lib/notas'
 
 // ---------------------------------------------------------------- lo que manda el motor (packages/puzel/src/mapa-infra.ts)
 type Estado = 'funciona' | 'prueba' | 'falta'
@@ -250,7 +252,9 @@ function MapaDe({ a }: { a: Resumen }) {
 
 function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }) {
   const [vista, setVista] = useState<Vista>('funciona')
-  const [elegida, setElegida] = useState<string | null>(null)
+  // desde «Notas»: queda elegida la pieza de la nota
+  const [elegida, setElegida] = useState<string | null>(() => { const x = tomarIr(IR.infra); return x && m.piezas.some((p) => p.id === x) ? x : null })
+  const notas = useNotasDe(a.id)
   const planos = useMemo(() => ({ funciona: planoFunciona(m), vive: planoVive(m) }), [m])
   const [t, setT] = useState(0) // 0 = «Cómo funciona», 1 = «Dónde vive»
   const animando = t > 0 && t < 1
@@ -394,7 +398,7 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
       <div className="relative flex min-h-0 flex-1">
         <div ref={ver} className={cn('relative min-w-0 flex-1 overflow-hidden', angosto ? 'overflow-y-auto' : 'cursor-grab active:cursor-grabbing')} onPointerDown={angosto ? undefined : bajar} onPointerMove={mover} onPointerUp={() => (arrastre.current = null)}>
           {angosto ? (
-            <Lista m={m} elegida={elegida} elegir={setElegida} cara={cara} />
+            <Lista m={m} elegida={elegida} elegir={setElegida} cara={cara} notas={notas} />
           ) : (
             <>
               <div className="pz-tablero absolute top-0 left-0 origin-top-left" style={{ width: planos.funciona.w + (planos.vive.w - planos.funciona.w) * t, height: planos.funciona.h + (planos.vive.h - planos.funciona.h) * t, transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.k})` }}>
@@ -427,6 +431,7 @@ function Tablero({ a, m, otraVez }: { a: Resumen; m: Mapa; otraVez: () => void }
                   const q = pos[p.id]!
                   return (
                     <div key={p.id} className="absolute flex w-[140px] flex-col items-center text-center" style={{ left: q.x - 70, top: q.y - MEDIO }}>
+                      <Puntito n={pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id)} className="absolute -top-2 right-8 z-[1]" />
                       <button type="button" className="pz-pieza rounded-[14px]" aria-pressed={elegida === p.id} aria-label={`${p.nombre}: ${p.nota}. ${ESTADO[p.estado]}${p.aws ? `. Servicio de AWS: ${p.aws.servicio}` : ''}`} onClick={() => setElegida(p.id === elegida ? null : p.id)}>
                         <CaraPieza cara={cara(p)} />
                       </button>
@@ -500,6 +505,7 @@ function Leyenda() {
 
 function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa; p: Pieza; lugar?: Lugar; cara: Parameters<typeof CaraPieza>[0]['cara']; cerrar: () => void; angosto: boolean }) {
   const ir = useNavigate()
+  const notas = useNotasDe(a.id)
   const ref = useRef<HTMLElement>(null)
   useEffect(() => ref.current?.focus(), [p.id])
   const abrir = (f: string) => {
@@ -519,6 +525,10 @@ function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa;
       </div>
       <p className={cn('w-fit rounded-full px-3 py-1 text-sm font-semibold', p.estado === 'funciona' ? 'bg-[#22a06b]/20 text-[#7ee2b0]' : p.estado === 'prueba' ? 'bg-[#f5b544]/18 text-[#f5c86e]' : 'bg-[#ff9a7a]/18 text-[#ffb39e]')}>{ESTADO[p.estado]}</p>
       <p className="text-[15px] leading-relaxed text-[#e9edf1]">{p.que}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Anotar app={a.id} ligada={{ tipo: 'infra', id: p.id, nombre: p.nombre }} className="pz-boton inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#2a2f36] bg-[#1b1e23] px-4 text-[15px] font-semibold hover:bg-[#262a30]" />
+        {pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id) > 0 && <Link to="/notas" className="pz-boton text-sm text-[#9cc8ff] hover:underline">{pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id)} {pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id) === 1 ? 'nota pendiente' : 'notas pendientes'}</Link>}
+      </div>
       {p.falta && (
         <div className="rounded-xl border border-[#f5b544]/50 bg-[#f5b544]/8 p-3.5 text-[15px]">
           <p>{p.falta}</p>
@@ -563,7 +573,7 @@ const Seccion = ({ titulo, children }: { titulo: string; children: ReactNode }) 
 )
 
 /** En pantallas angostas: la misma información, en lista. */
-function Lista({ m, elegida, elegir, cara }: { m: Mapa; elegida: string | null; elegir: (id: string) => void; cara: (p: Pieza) => Parameters<typeof CaraPieza>[0]['cara'] }) {
+function Lista({ m, elegida, elegir, cara, notas }: { m: Mapa; elegida: string | null; elegir: (id: string) => void; cara: (p: Pieza) => Parameters<typeof CaraPieza>[0]['cara']; notas: NotaT[] | null }) {
   return (
     <div className="space-y-5 p-4 pb-24">
       {m.lugares.map((l) => {
@@ -578,7 +588,7 @@ function Lista({ m, elegida, elegir, cara }: { m: Mapa; elegida: string | null; 
                 <li key={p.id}>
                   <button type="button" aria-pressed={elegida === p.id} onClick={() => elegir(p.id)} className="pz-pieza flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-[#1b1e23]">
                     <CaraPieza cara={cara(p)} size={40} />
-                    <span className="min-w-0 flex-1"><b className="block text-[15px]">{p.nombre}</b><span className="text-sm text-[#9aa3ad]">{p.nota}</span></span>
+                    <span className="min-w-0 flex-1"><b className="block text-[15px]">{p.nombre} <Puntito n={pendientes(notas, (l) => l.tipo === 'infra' && l.id === p.id)} /></b><span className="text-sm text-[#9aa3ad]">{p.nota}</span></span>
                     <span className={cn('text-sm', p.estado === 'prueba' ? 'text-[#f5b544]' : p.estado === 'falta' ? 'text-[#ffb39e]' : 'text-[#7ee2b0]')}>{ESTADO[p.estado]}</span>
                   </button>
                 </li>

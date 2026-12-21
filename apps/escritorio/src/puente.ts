@@ -1,5 +1,6 @@
 /** Lo único que la ventana de Puzel puede pedirle al programa. Corre aislado: la página nunca ve Node ni Electron. */
-import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
+import { contextBridge, ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
+import { deWsl, enWsl } from './rutas'
 import type { AlProceso, DelProceso, Escritorio } from '../../studio/src/escritorio/protocolo'
 
 let puerto: MessagePort | null = null
@@ -37,6 +38,15 @@ const puente: Escritorio = {
   pegar: () => ipcRenderer.invoke('pegar') as Promise<string>,
   abrirEnlace: (u) => ipcRenderer.send('enlace', u),
   elegirCarpeta: () => ipcRenderer.invoke('elegir-carpeta') as Promise<string | null>,
+  // una carpeta arrastrada a la ventana: su ruta, como la ve Linux (C:\x → /mnt/c/x; \\wsl.localhost\Ubuntu\home → /home)
+  rutaArrastrada: (f) => {
+    try {
+      const p = webUtils.getPathForFile(f)
+      return p ? (deWsl(p) ?? (/^[A-Za-z]:[\\/]/.test(p) ? enWsl(p) : null)) : null
+    } catch {
+      return null
+    }
+  },
 }
 contextBridge.exposeInMainWorld('puzelEscritorio', puente)
 // la primera vez (partida.html) solo puede pedir esto; el programa revisa quién lo pide

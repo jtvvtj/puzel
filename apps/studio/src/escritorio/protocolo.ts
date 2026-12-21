@@ -59,6 +59,8 @@ export interface Escritorio {
   abrirEnlace: (u: string) => void
   /** el selector de carpetas de Windows; null si no eligió */
   elegirCarpeta: () => Promise<string | null>
+  /** la ruta de una carpeta arrastrada a la ventana, como la ve Linux; null si no se puede */
+  rutaArrastrada: (f: File) => string | null
 }
 declare global {
   interface Window {
