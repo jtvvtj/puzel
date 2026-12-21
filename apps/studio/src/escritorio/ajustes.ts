@@ -12,9 +12,11 @@ export interface AjustesT {
   avisar: boolean
   /** Claude Code y OpenCode abren viendo solo la carpeta de la app */
   soloApp: boolean
+  /** el aviso de abajo cuando hay muchos cambios que no están en GitHub */
+  avisoGitHub: boolean
 }
 const CLAVE = 'puzel-ajustes'
-const DE_FABRICA: AjustesT = { colores: 'oscuro', letra: 1, agente: 'claude', tecla: { ctrl: true, alt: false, shift: false, code: 'Semicolon', dice: 'ñ' }, avisar: true, soloApp: true }
+const DE_FABRICA: AjustesT = { colores: 'oscuro', letra: 1, agente: 'claude', tecla: { ctrl: true, alt: false, shift: false, code: 'Semicolon', dice: 'ñ' }, avisar: true, soloApp: true, avisoGitHub: true }
 /** La IA que eligió al instalar llega una vez, en la dirección. */
 const elegida = (): Partial<AjustesT> => {
   const ia = new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('ia')

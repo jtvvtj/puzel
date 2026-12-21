@@ -5,6 +5,7 @@ import { Cabeza, Caja, Dicho, Espera, Etiqueta, Hoja, Lista, Punto, Renglon } fr
 import { btn, Button, Dialog } from '@/components/ui'
 import { useEffect, useState } from 'react'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
+import { ServiciosConectar } from './ServiciosConectar'
 
 interface Servicios { asistentes: { id: string; nombre: string; instalado: boolean; sesion: boolean | null; enPuzel: boolean }[]; servicios: { id: string; nombre: string; url: string }[] }
 const PARA: Record<string, string> = { vercel: 'Páginas y apps', supabase: 'Datos y cuentas', render: 'Apps completas', cloudflare: 'Páginas y datos', neon: 'Datos', stripe: 'Pagos', netlify: 'Páginas', heroku: 'Apps completas', fly: 'Apps completas', aws: 'De todo', railway: 'Apps completas', mongodb: 'Datos', sentry: 'Avisos de errores', firebase: 'Datos y cuentas' }
@@ -25,7 +26,7 @@ export function ConectarPage() {
   }, [falta, datos, otraVez])
   const cambia = (x: object) => void pedir('/ajustes', x).then(otraVez, (e) => setMal(textoDe(e)))
   return (
-    <Hoja titulo="Conectar" bajada="La IA que escribe por ti, y guías para cuando quieras poner tu app en internet.">
+    <Hoja titulo="Conectar" bajada="La IA que escribe por ti, y tus cuentas de servicios para poner tu app en internet.">
       {(error || mal) && <Dicho der={<Button size="md" onClick={otraVez}>Intentar de nuevo</Button>}>{error || mal}</Dicho>}
       {!datos && !error && <Espera>Reviso qué IA tienes…</Espera>}
       {datos && (
@@ -50,23 +51,8 @@ export function ConectarPage() {
               })}
             </Lista>
           </Caja>
-          <div>
-            <h2 className="text-lg font-semibold">Guías para publicar</h2>
-            <p className="text-muted-foreground">No conectan nada: explican cómo poner tu app en internet con cada servicio. Para probarla no los necesitas.</p>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {datos.servicios.map((s) => (
-              <li key={s.id} className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3.5">
-                <LogoDe nombre={s.nombre} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{s.nombre}</span>
-                  <span className="block truncate text-sm text-muted-foreground">{PARA[s.id] ?? ''}</span>
-                </span>
-                <a href={s.url} target="_blank" rel="noreferrer" className={btn()} aria-label={`Ver la guía de ${s.nombre}`}>Ver la guía</a>
-              </li>
-            ))}
-          </ul>
-          <p className="text-sm text-muted-foreground">Entras a tu cuenta en el sitio de cada servicio: Puzel no guarda tus claves. Las marcas son de sus dueños; Puzel no está asociado con ellos.</p>
+          <ServiciosConectar servicios={datos.servicios} para={PARA} />
+          <p className="text-sm text-muted-foreground">Entras a tu cuenta en el sitio de cada servicio. Puzel guarda tus sesiones en este computador; la IA nunca las ve. Las marcas son de sus dueños; Puzel no está asociado con ellos.</p>
         </>
       )}
       <Dialog open={!!salir} onClose={() => setSalir(null)} title={`Cerrar sesión de ${salir?.nombre ?? ''}`} className="max-w-lg">

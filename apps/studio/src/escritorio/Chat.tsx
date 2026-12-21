@@ -11,7 +11,7 @@ import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
-import { tomarBorrador } from '@/lib/borrador-chat'
+import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
 export interface ChatProps {
@@ -72,8 +72,14 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   useEffect(() => setConv(leerUltima(app)), [app])
   // un primer mensaje que dejó otra página: se escribe en la caja y no se envía solo
   useEffect(() => {
-    const b = tomarBorrador(app)
-    if (b) setTexto(b)
+    const tomar = () => {
+      const b = tomarBorrador(app)
+      if (b) setTexto(b)
+    }
+    tomar()
+    const f = (e: Event) => (e as CustomEvent<string>).detail === app && tomar()
+    window.addEventListener(EVENTO_BORRADOR, f)
+    return () => window.removeEventListener(EVENTO_BORRADOR, f)
   }, [app])
   // la conversación guardada ya no existe: se parte con una nueva
   useEffect(() => {
@@ -275,7 +281,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             }}
           />
           <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1.5">
-            <label className="cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground" title="Adjuntar una imagen">
+            <label className="relative cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground" title="Adjuntar una imagen">
               <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only" onChange={(e) => (e.target.files && imagenes(e.target.files), (e.target.value = ''))} />
               <L.ImagePlus className="size-4" aria-hidden />
               <span className="sr-only">Adjuntar una imagen</span>

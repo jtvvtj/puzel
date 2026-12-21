@@ -17,8 +17,11 @@ import { sinEnlaces } from '../comprobar/codigo'
 import { arranqueDe, deducirArranque, guardarArranque, leerArranque, validarArranque } from './arranque'
 import { detectar, leer, listar } from './detectar'
 import { borrarTrabajo, carpetaDeTrabajo, encerrado, herramienta, puedeUsarEncierro, raizPerfiles, SIN_ENCIERRO, SinHerramienta, type OpcEncierro, type Salida } from './herramientas'
+import { reglasAgentes } from './agentes'
+import { correrAgente } from './falsos/correr'
+import { buscar } from './herramientas'
 import { reglasTerminal, type Correr, type CorrerBash, type Muestras } from './terminal'
-import type { FichaArranque, Paso, ResultadoPerfil, ReglaPerfil, SeccionPerfil } from './tipos'
+import { TITULOS, type FichaArranque, type Paso, type ResultadoPerfil, type ReglaPerfil, type SeccionPerfil, type TipoSoftware } from './tipos'
 import { ES_EJEMPLO, SECRETO_ARCHIVO, leerGitleaks, leerOsv, reglasUniversales, type Medidas, type PasoCorrido } from './universales'
 
 export type { FichaArranque, ResultadoPerfil, ReglaPerfil, SeccionPerfil } from './tipos'
@@ -89,7 +92,7 @@ export interface OpcPerfil {
   /** Para pruebas: no consulta servicios de internet (Scorecard) ni baja herramientas. */
   sinInternet?: boolean
   /** Para pruebas: saltar partes. */
-  saltar?: ('herramientas' | 'ficha' | 'terminal')[]
+  saltar?: ('herramientas' | 'ficha' | 'terminal' | 'agentes' | 'bibliotecas')[]
 }
 
 /** Revisa una carpeta con las reglas universales y, si es programa de terminal, con las de terminal. */
@@ -122,6 +125,9 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
   const git = existsSync(join(dir, '.git')) && !lstatSync(join(dir, '.git')).isSymbolicLink()
   const trabajo = encierro ? carpetaDeTrabajo() : ''
   let terminal: ReglaPerfil[] | null = null
+  /** Reglas de cada tipo de software que se pudieron revisar. */
+  const porTipo: Partial<Record<TipoSoftware, ReglaPerfil[]>> = {}
+  let compilado = false
   try {
     const raiz = raizPerfiles()
     const enc = (d: string, cmd: string[], x: OpcEncierro = {}) => encerrado(d, cmd, x)
@@ -227,6 +233,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
       if (!instalo) m.porQue.compilar = 'No se pudo instalar.'
       marca('compilar', t)
       const compilo = instalo && (m.compilar ?? []).every((p) => p.codigo === 0)
+      compilado = compilo
       t = Date.now()
       m.probar = compilo ? await correrPasos(ficha.probar, 10 * MIN) : null
       marca('probar', t)
@@ -252,6 +259,29 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
         m.porQue.ayuda = !ficha.programa ? 'No sé cómo se llama al programa. Escríbelo en la ficha de arranque.' : 'No compiló, así que no lo pude encender.'
       }
     } else if (saltar.has('ficha')) sinPoder(['instalar', 'compilar', 'probar', 'ayuda'], 'No lo corrí esta vez.')
+
+    // ---- agentes de IA: se corren en la copia ya instalada, con la IA y los servicios de mentira
+    if (perfil.tipos.includes('agentes') && !saltar.has('agentes')) {
+      const t = Date.now()
+      const prestada = ficha.lenguaje === 'javascript' || ficha.lenguaje === 'typescript' ? 'node' : 'herramientas'
+      const puede = encierro && !!ficha.agente && compilado
+      const sinCorrer = !encierro ? SIN_ENCIERRO : !ficha.agente ? 'No sé cómo darle una tarea al agente. Escríbelo en «Cómo se instala y se prueba».' : saltar.has('ficha') ? 'No lo corrí esta vez.' : 'No se pudo instalar o compilar, así que no lo pude correr.'
+      porTipo.agentes = await reglasAgentes({
+        dir, lista, probar: m.probar ?? null, sinCorrer,
+        correr: puede ? (g, x) => correrAgente(copia, ficha.agente!, g, { ...x, env: entornoDe(copia), prestada }) : undefined,
+        buscar: encierro ? (p, l) => buscar(dir, p, l) : undefined,
+      }).catch((e: Error) => (avisos.push(e instanceof SinHerramienta ? e.message : `No pude terminar de revisar el agente: ${e.message}`), null)) ?? undefined
+      marca('agentes', t)
+    }
+
+    // ---- bibliotecas: se arman e instalan en un proyecto limpio, en la copia (encerrado)
+    if (perfil.tipos.includes('bibliotecas') && !saltar.has('bibliotecas')) {
+      const t = Date.now()
+      const { reglasBibliotecas } = await import('./bibliotecas')
+      porTipo.bibliotecas = await reglasBibliotecas(copia, { sinInternet: o.sinInternet, ...(encierro ? {} : { correr: false as const }) })
+        .catch((e: Error) => (avisos.push(`No pude terminar de revisar la biblioteca: ${e.message}`), null)) ?? undefined
+      marca('bibliotecas', t)
+    }
 
     // ---- Scorecard (solo repos públicos de GitHub)
     if (!o.sinInternet) {
@@ -285,10 +315,27 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
     primeros: (rel) => primerosBytes(join(dir, rel)),
   })
   const secciones = [seccion('universal', 'Reglas para todo software', universales)]
-  if (terminal) secciones.push(seccion('terminal', 'Programa de terminal', terminal))
-  else if (perfil.terminal) secciones.push(seccion('terminal', 'Programa de terminal', []))
+  if (terminal) secciones.push(seccion('terminal', TITULOS.terminal, terminal))
+  else if (perfil.terminal) secciones.push(seccion('terminal', TITULOS.terminal, []))
+  // una sección por tipo detectado (los que todavía no tienen reglas, sin sección)
+  for (const tipo of perfil.tipos) {
+    const rs = porTipo[tipo] ?? (await reglasEstaticas(tipo, dir, lista))
+    if (rs) secciones.push(seccion(tipo, TITULOS[tipo], rs))
+  }
   marca('total', t0)
   return { cuando: new Date().toISOString(), perfil, arranque: ficha, secciones, avisos: [...new Set(avisos)], tiempos }
+}
+
+/**
+ * Las reglas que solo leen el código, de los tipos que escriben otros (bibliotecas.ts y estaticas/*.ts). null si ese
+ * tipo todavía no tiene reglas.
+ */
+async function reglasEstaticas(tipo: TipoSoftware, dir: string, _lista: string[]): Promise<ReglaPerfil[] | null> {
+  if (tipo === 'electronica') return (await import('./estaticas/electronica')).reglasElectronica(dir)
+  if (tipo === 'juegos') return (await import('./estaticas/juegos')).reglasJuegos(dir)
+  if (tipo === 'inversa') return (await import('./estaticas/inversa')).reglasInversa(dir)
+  if (tipo === 'empresa') return (await import('./estaticas/empresa')).reglasEmpresa(dir)
+  return null
 }
 
 function primerosBytes(p: string): Buffer | null {

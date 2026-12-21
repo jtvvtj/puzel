@@ -1,0 +1,342 @@
+/**
+ * Las cuentas de servicios (Vercel, Supabase…) que la persona conecta en «Conectar». Puede haber varias por servicio,
+ * cada una con su apodo («trabajo», «personal»). La sesión de cada cuenta se guarda en este computador, en
+ * <raíz>/.puzel/servicios/cuentas.json (solo tu usuario la lee: 0600), nunca dentro de una app. La IA no la ve: usa los
+ * servicios por el puente de Puzel (puente-servicios.ts), que pone la sesión por detrás.
+ *
+ * Entrar es el inicio de sesión oficial de cada servicio (OAuth del MCP remoto, con el cliente de
+ * @modelcontextprotocol/sdk): descubrimiento, registro del cliente, PKCE y vuelta a un puerto de 127.0.0.1 que se abre
+ * para una sola entrada. Cada app elige qué cuenta de cada servicio usa, o ninguna (<raíz>/.puzel/servicios/apps/<id>.json).
+ */
+import { randomBytes } from 'node:crypto'
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer, type Server } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { dirname, join } from 'node:path'
+import { auth, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
+import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
+
+export interface Servidor { nombre: string; url: string }
+/** Lo que se guarda de cada cuenta. Los pases (tokens) nunca salen de este archivo ni se anotan en registros. */
+export interface Cuenta {
+  id: string
+  servicio: string
+  apodo: string
+  /** el apodo en minúsculas y sin espacios: va en el nombre de las herramientas (vercel_trabajo__…) */
+  clave: string
+  url: string
+  creada: string
+  redirect: string
+  cliente?: OAuthClientInformationMixed
+  tokens?: OAuthTokens
+  /** cuándo vence el pase, en milisegundos */
+  vence?: number
+  descubrimiento?: OAuthDiscoveryState
+  /** el servicio ya no acepta la sesión: hay que entrar de nuevo */
+  falta?: boolean
+}
+/** Lo que ve la pantalla: sin pases. */
+export interface CuentaVisible { id: string; servicio: string; apodo: string; clave: string; creada: string; falta: boolean }
+export type Eleccion = string | 'ninguna'
+
+const NINGUNA = 'ninguna'
+const ESPERA_ENTRADA = 10 * 60_000
+const EXTRA_RENOVAR = 60_000
+
+/** Los servicios que se conectan con un botón: MCP remoto con inicio de sesión OAuth (data/infra/mcp.yml). */
+export async function servidoresConOAuth(): Promise<Record<string, Servidor>> {
+  const { loadInfraData } = await import('./infra')
+  return Object.fromEntries(
+    Object.entries(loadInfraData().mcp)
+      .filter(([, m]) => m.tipo === 'remote' && m.auth === 'OAuth' && !!m.url)
+      .map(([id, m]) => [id, { nombre: m.nombre.replace(/\s*\(.*\)$/, ''), url: m.url! }]),
+  )
+}
+
+export const claveDe = (apodo: string) =>
+  apodo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 20) || 'cuenta'
+
+/** Una carpeta de Puzel que no sea un enlace (nadie la puede desviar a otro lado). */
+export function carpetaSegura(d: string) {
+  mkdirSync(d, { recursive: true, mode: 0o700 })
+  if (lstatSync(d).isSymbolicLink()) throw new Error('La carpeta de servicios de Puzel no es de fiar (es un enlace).')
+}
+/** Escribe sin seguir enlaces: un archivo nuevo (0600) que después toma el lugar del anterior. */
+export function escribirSeguro(f: string, texto: string) {
+  for (let d = dirname(f), i = 0; i < 3; d = dirname(d), i++) if (existsSync(d) && lstatSync(d).isSymbolicLink()) throw new Error('La carpeta de servicios de Puzel no es de fiar (es un enlace).')
+  carpetaSegura(dirname(f))
+  const tmp = `${f}.${randomBytes(6).toString('hex')}.tmp`
+  writeFileSync(tmp, texto, { mode: 0o600, flag: 'wx' })
+  renameSync(tmp, f)
+}
+
+interface Entrada {
+  servicio: string
+  apodo: string
+  /** si es para volver a entrar con una cuenta que ya existe */
+  de?: string
+  estado: string
+  verificador: string
+  borrador: Cuenta
+  url: string
+  srv: Server
+  fin: 'esperando' | 'listo' | 'fallo'
+  problema: string
+  cuenta?: string
+  reloj: NodeJS.Timeout
+}
+
+export class CuentasServicios {
+  readonly carpeta: string
+  private entradas = new Map<string, Entrada>()
+  constructor(
+    readonly raiz: string,
+    private readonly o: { servidores?: Record<string, Servidor>; fetchFn?: typeof fetch } = {},
+  ) {
+    this.carpeta = join(raiz, '.puzel', 'servicios')
+  }
+  async servidores(): Promise<Record<string, Servidor>> {
+    return this.o.servidores ?? servidoresConOAuth()
+  }
+  private get archivo() {
+    return join(this.carpeta, 'cuentas.json')
+  }
+  private leer(): Cuenta[] {
+    try {
+      if (lstatSync(this.archivo).isSymbolicLink()) return []
+      const x = JSON.parse(readFileSync(this.archivo, 'utf8'))
+      return Array.isArray(x?.cuentas) ? x.cuentas : []
+    } catch {
+      return []
+    }
+  }
+  private escribir(c: Cuenta[]) {
+    escribirSeguro(this.archivo, JSON.stringify({ cuentas: c }))
+  }
+  private cambiar(id: string, f: (c: Cuenta) => void) {
+    const todas = this.leer()
+    const c = todas.find((x) => x.id === id)
+    if (!c) return
+    f(c)
+    this.escribir(todas)
+  }
+  /** Solo para el puente, de este lado: con pases. */
+  cuenta(id: string): Cuenta | undefined {
+    return this.leer().find((c) => c.id === id)
+  }
+  lista(): CuentaVisible[] {
+    return this.leer().map((c) => ({ id: c.id, servicio: c.servicio, apodo: c.apodo, clave: c.clave, creada: c.creada, falta: !!c.falta || !c.tokens }))
+  }
+
+  // ---------- entrar ----------
+
+  /** Abre el puerto de vuelta y devuelve la dirección del inicio de sesión oficial, para abrirla en el navegador. */
+  async conectar(servicio: string, apodoPedido: string, de?: string): Promise<{ espera: string; url: string }> {
+    const s = (await this.servidores())[servicio]
+    if (!s) throw new Error('Ese servicio todavía no se puede conectar desde Puzel: usa su guía.')
+    const vieja = de ? this.cuenta(de) : undefined
+    if (de && (!vieja || vieja.servicio !== servicio)) throw new Error('No encuentro esa cuenta.')
+    const apodo = (vieja?.apodo ?? apodoPedido).trim().replace(/\s+/g, ' ').slice(0, 30)
+    if (!apodo) throw new Error('Ponle un apodo a la cuenta, por ejemplo «trabajo» o «personal».')
+    const clave = vieja?.clave ?? claveDe(apodo)
+    if (!vieja && this.leer().some((c) => c.servicio === servicio && c.clave === clave)) throw new Error(`Ya tienes una cuenta de ${s.nombre} con ese apodo. Elige otro.`)
+    const estado = randomBytes(24).toString('base64url')
+    const srv = createServer()
+    await new Promise<void>((ok, no) => srv.once('error', no).listen(0, '127.0.0.1', ok))
+    const redirect = `http://127.0.0.1:${(srv.address() as AddressInfo).port}/listo`
+    // cada entrada registra un cliente nuevo: el puerto de vuelta cambia cada vez
+    const borrador: Cuenta = { id: vieja?.id ?? `c${randomBytes(6).toString('hex')}`, servicio, apodo, clave, url: s.url, creada: vieja?.creada ?? new Date().toISOString(), redirect }
+    const e: Entrada = { servicio, apodo, ...(de ? { de } : {}), estado, verificador: '', borrador, url: '', srv, fin: 'esperando', problema: '', reloj: setTimeout(() => this.cerrarEntrada(estado, 'fallo', 'Pasó mucho rato sin que entraras. Intenta de nuevo.'), ESPERA_ENTRADA) }
+    this.entradas.set(estado, e)
+    srv.on('request', (req, res) => void this.vuelta(e, req.url ?? '/', res))
+    try {
+      const r = await auth(this.proveedor(borrador, { entrada: e }), { serverUrl: s.url, ...(this.o.fetchFn ? { fetchFn: this.o.fetchFn } : {}) })
+      if (r !== 'REDIRECT' || !e.url) throw new Error('El servicio no ofreció cómo entrar.')
+    } catch (x) {
+      this.cerrarEntrada(estado, 'fallo', '')
+      this.entradas.delete(estado)
+      throw new Error(`No pude empezar la entrada a ${s.nombre}: ${limpiarError(x)}`)
+    }
+    return { espera: estado, url: e.url }
+  }
+  /** Cómo va una entrada: esperando, listo (con la cuenta) o fallo (con qué pasó). */
+  espera(id: string): { fin: Entrada['fin']; problema: string; cuenta?: string } {
+    const e = this.entradas.get(id)
+    if (!e) return { fin: 'fallo', problema: 'Esa entrada ya no está. Intenta de nuevo.' }
+    return { fin: e.fin, problema: e.problema, ...(e.cuenta ? { cuenta: e.cuenta } : {}) }
+  }
+  private cerrarEntrada(estado: string, fin: Entrada['fin'], problema: string) {
+    const e = this.entradas.get(estado)
+    if (!e) return
+    clearTimeout(e.reloj)
+    if (e.fin === 'esperando') Object.assign(e, { fin, problema })
+    // ya no recibe otra entrada; la página de respuesta alcanza a llegar antes de cortar lo que quede abierto
+    e.srv.close()
+    setTimeout(() => e.srv.closeAllConnections(), 2000).unref()
+    // se recuerda un rato cómo terminó, para que la pantalla lo pueda preguntar
+    setTimeout(() => this.entradas.delete(estado), 5 * 60_000).unref()
+  }
+  private async vuelta(e: Entrada, ruta: string, res: import('node:http').ServerResponse) {
+    const pagina = (s: number, titulo: string, texto: string) =>
+      void res.writeHead(s, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(`<!doctype html><meta charset="utf-8"><title>Puzel</title><body style="font-family:system-ui;max-width:32rem;margin:4rem auto;line-height:1.5"><h1>${titulo}</h1><p>${texto}</p></body>`)
+    const u = new URL(ruta, 'http://127.0.0.1')
+    if (u.pathname !== '/listo') return pagina(404, 'No existe', '')
+    if (u.searchParams.get('state') !== e.estado || e.fin !== 'esperando') return pagina(400, 'No resultó', 'Esta entrada no es la que Puzel esperaba. Vuelve a Puzel e intenta de nuevo.')
+    const code = u.searchParams.get('code')
+    if (!code) {
+      this.cerrarEntrada(e.estado, 'fallo', 'No diste permiso en el sitio del servicio.')
+      return pagina(400, 'No se conectó', 'No diste permiso. Puedes cerrar esta pestaña y volver a Puzel.')
+    }
+    try {
+      const r = await auth(this.proveedor(e.borrador, { entrada: e }), { serverUrl: e.borrador.url, authorizationCode: code, ...(this.o.fetchFn ? { fetchFn: this.o.fetchFn } : {}) })
+      if (r !== 'AUTHORIZED' || !e.borrador.tokens) throw new Error('el servicio no entregó la sesión')
+      const todas = this.leer().filter((c) => c.id !== e.borrador.id)
+      todas.push({ ...e.borrador, falta: false })
+      this.escribir(todas)
+      e.cuenta = e.borrador.id
+      this.cerrarEntrada(e.estado, 'listo', '')
+      pagina(200, 'Listo, quedó conectado', 'Ya puedes cerrar esta pestaña y volver a Puzel.')
+    } catch (x) {
+      this.cerrarEntrada(e.estado, 'fallo', `El servicio no aceptó la entrada: ${limpiarError(x)}`)
+      pagina(400, 'No se conectó', 'El servicio no aceptó la entrada. Vuelve a Puzel e intenta de nuevo.')
+    }
+  }
+
+  /**
+   * El cliente de OAuth de una cuenta. Con `entrada`, para entrar (guarda en el borrador). Sin ella, para usarla: guarda
+   * en el archivo, y si el servicio pide entrar de nuevo, marca la cuenta y no abre nada.
+   */
+  proveedor(c: Cuenta, o: { entrada?: Entrada } = {}): OAuthClientProvider {
+    const e = o.entrada
+    const guardar = (f: (x: Cuenta) => void) => (f(c), e ? undefined : this.cambiar(c.id, f))
+    // al usarla se lee del archivo cada vez: otro cliente pudo renovar el pase entretanto
+    const hoy = () => (e ? c : (this.cuenta(c.id) ?? c))
+    return {
+      get redirectUrl() {
+        return c.redirect
+      },
+      get clientMetadata() {
+        return { client_name: 'Puzel', redirect_uris: [c.redirect], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none' }
+      },
+      state: () => e?.estado ?? '',
+      clientInformation: () => hoy().cliente,
+      saveClientInformation: (x) => guardar((y) => (y.cliente = x)),
+      tokens: () => hoy().tokens,
+      saveTokens: (t) => guardar((y) => ((y.tokens = t), (y.vence = t.expires_in ? Date.now() + t.expires_in * 1000 : undefined), (y.falta = false))),
+      redirectToAuthorization: (u) => {
+        if (e) return void (e.url = u.toString())
+        guardar((y) => (y.falta = true))
+        throw new UnauthorizedError('Hay que entrar de nuevo a esta cuenta.')
+      },
+      saveCodeVerifier: (v) => void (e ? (e.verificador = v) : undefined),
+      codeVerifier: () => e?.verificador ?? '',
+      saveDiscoveryState: (d) => guardar((y) => (y.descubrimiento = d)),
+      discoveryState: () => hoy().descubrimiento,
+      invalidateCredentials: (que) => {
+        if (e) return
+        guardar((y) => {
+          if (que === 'all' || que === 'tokens') y.falta = true
+          if (que === 'all' || que === 'discovery') delete y.descubrimiento
+        })
+      },
+    }
+  }
+  /** Renueva el pase si vence pronto (con el pase de renovar). Si no se puede, la cuenta queda «falta entrar». */
+  async vigente(id: string): Promise<Cuenta> {
+    const c = this.cuenta(id)
+    if (!c?.tokens) throw new UnauthorizedError('Hay que entrar de nuevo a esta cuenta.')
+    if (c.vence && c.vence < Date.now() + EXTRA_RENOVAR) {
+      if (!c.tokens.refresh_token) {
+        this.cambiar(id, (y) => (y.falta = true))
+        throw new UnauthorizedError('Hay que entrar de nuevo a esta cuenta.')
+      }
+      await auth(this.proveedor(c), { serverUrl: c.url, ...(this.o.fetchFn ? { fetchFn: this.o.fetchFn } : {}) })
+    }
+    return this.cuenta(id)!
+  }
+
+  /** Borra la cuenta de este computador y, si el servicio lo permite, le avisa que la sesión ya no sirve. */
+  async desconectar(id: string): Promise<void> {
+    const todas = this.leer()
+    const c = todas.find((x) => x.id === id)
+    if (!c) return
+    this.escribir(todas.filter((x) => x.id !== id))
+    // y deja de usarse en cada app que la tenía elegida
+    for (const app of this.appsConEleccion()) {
+      const el = this.elegidas(app)
+      if (el[c.servicio] === id) this.elegir(app, c.servicio, null)
+    }
+    const fin = (c.descubrimiento?.authorizationServerMetadata as { revocation_endpoint?: string } | undefined)?.revocation_endpoint
+    if (!fin || !c.tokens) return
+    const pedir = this.o.fetchFn ?? fetch
+    const cliente = c.cliente?.client_id ?? ''
+    for (const [token, tipo] of [[c.tokens.refresh_token, 'refresh_token'], [c.tokens.access_token, 'access_token']] as const) {
+      if (!token) continue
+      await pedir(fin, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token, token_type_hint: tipo, client_id: cliente }), signal: AbortSignal.timeout(5000) }).catch(() => {})
+    }
+  }
+
+  // ---------- qué cuenta usa cada app ----------
+
+  private archivoApp(app: string) {
+    if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) throw new Error('Esa app no existe.')
+    return join(this.carpeta, 'apps', `${app}.json`)
+  }
+  private appsConEleccion(): string[] {
+    try {
+      return readdirSync(join(this.carpeta, 'apps')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+    } catch {
+      return []
+    }
+  }
+  /** Lo que la persona eligió para la app (solo lo elegido a mano). */
+  elegidas(app: string): Record<string, Eleccion> {
+    try {
+      const f = this.archivoApp(app)
+      if (lstatSync(f).isSymbolicLink()) return {}
+      const x = JSON.parse(readFileSync(f, 'utf8'))
+      return x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).filter((e): e is [string, string] => typeof e[1] === 'string')) : {}
+    } catch {
+      return {}
+    }
+  }
+  /** `null` vuelve a lo de siempre (la primera cuenta conectada de ese servicio). */
+  elegir(app: string, servicio: string, eleccion: Eleccion | null) {
+    if (!/^[a-z0-9-]{1,40}$/.test(servicio)) throw new Error('No conozco ese servicio.')
+    if (eleccion && eleccion !== NINGUNA) {
+      const c = this.cuenta(eleccion)
+      if (!c || c.servicio !== servicio) throw new Error('Esa cuenta no es de ese servicio.')
+    }
+    const el = this.elegidas(app)
+    if (eleccion === null) delete el[servicio]
+    else el[servicio] = eleccion
+    const f = this.archivoApp(app)
+    if (Object.keys(el).length) escribirSeguro(f, JSON.stringify(el))
+    else rmSync(f, { force: true })
+  }
+  /**
+   * La cuenta que usa la app en cada servicio. Se conecta una vez y queda para todas tus apps: si no eligió nada, va la
+   * primera cuenta conectada de ese servicio; «ninguna» la apaga solo para esa app.
+   */
+  usadas(app: string): Record<string, CuentaVisible | null> {
+    const el = this.elegidas(app)
+    const todas = this.lista()
+    const por: Record<string, CuentaVisible | null> = {}
+    for (const c of todas) if (!(c.servicio in por)) por[c.servicio] = c
+    for (const [s, v] of Object.entries(el)) por[s] = v === NINGUNA ? null : (todas.find((c) => c.id === v && c.servicio === s) ?? por[s] ?? null)
+    return por
+  }
+}
+
+/** Un error del servicio, en corto y sin nada que parezca un pase. */
+export function limpiarError(x: unknown): string {
+  return String(x instanceof Error ? x.message : x).replace(/\b(Bearer\s+)?[A-Za-z0-9._~+/=-]{24,}\b/g, '[oculto]').slice(0, 200)
+}
+
+const almacenes = new Map<string, CuentasServicios>()
+/** Las cuentas de un taller (una por raíz). */
+export function cuentasDe(raiz: string): CuentasServicios {
+  let c = almacenes.get(raiz)
+  if (!c) almacenes.set(raiz, (c = new CuentasServicios(raiz)))
+  return c
+}

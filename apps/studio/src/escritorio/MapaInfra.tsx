@@ -512,7 +512,7 @@ function Panel({ a, m, p, lugar, cara, cerrar, angosto }: { a: Resumen; m: Mapa;
     abrirEnArchivos(a.id, f)
     void ir({ to: '/archivos' })
   }
-  const conectarA = p.conectar === 'correos' || p.conectar === 'pagos' ? (m.abierta ? '/conectar' : '/mi/falta') : '/conectar'
+  const conectarA = p.conectar === 'correos' || p.conectar === 'pagos' ? (m.abierta ? '/conectar' : '/mi/terminar') : '/conectar'
   return (
     <aside ref={ref} tabIndex={-1} aria-label={`Sobre ${p.nombre}`} className={cn('flex flex-col gap-4 overflow-y-auto border-[#2a2f36] bg-[#15171b] p-5 outline-none', angosto ? 'absolute inset-0 z-10' : 'w-[360px] shrink-0 border-l')}>
       <div className="flex items-start gap-3">

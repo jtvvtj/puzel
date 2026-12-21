@@ -1,4 +1,4 @@
-import { createRootRoute, createRoute, createRouter, lazyRouteComponent } from '@tanstack/react-router'
+import { createRootRoute, createRoute, createRouter, lazyRouteComponent, redirect } from '@tanstack/react-router'
 import { AppShell } from './components/AppShell'
 import { hayEscritorio } from './escritorio/conexion'
 
@@ -12,8 +12,9 @@ const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', com
 const nuevas = [
   createRoute({ getParentRoute: () => rootRoute, path: '/bienvenida', component: lazyRouteComponent(del, 'BienvenidaPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/tus-apps', component: lazyRouteComponent(del, 'TusAppsPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/archivos', component: lazyRouteComponent(del, 'ArchivosPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/versiones', component: lazyRouteComponent(del, 'VersionesPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/archivos', validateSearch: (s: Record<string, unknown>): { ver?: 'cambios' } => (s.ver === 'cambios' ? { ver: 'cambios' } : {}), component: lazyRouteComponent(del, 'ArchivosPage') }),
+  // Historial y Guardar copia viven ahora en el panel Cambios de Archivos
+  createRoute({ getParentRoute: () => rootRoute, path: '/versiones', beforeLoad: () => { throw redirect({ to: '/archivos', search: { ver: 'cambios' }, replace: true }) } }),
   createRoute({ getParentRoute: () => rootRoute, path: '/notas', component: lazyRouteComponent(() => import('./escritorio/Notas'), 'NotasPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', component: lazyRouteComponent(del, 'AjustesPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/aprende', component: lazyRouteComponent(() => import('./escritorio/Aprende'), 'AprendePage') }),
@@ -25,17 +26,18 @@ const nuevas = [
   }),
 ]
 const paginas = () => import('./routes/mi/paginas')
+const vistas = () => import('./routes/mi/vistas')
 const miRoutes = [
   createRoute({ getParentRoute: () => rootRoute, path: '/mi', component: lazyRouteComponent(() => import('./routes/mi/MiAppPage'), 'MiAppPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/falta', component: lazyRouteComponent(paginas, 'FaltaPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/revisar', component: lazyRouteComponent(paginas, 'RevisarPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/agregar', component: lazyRouteComponent(paginas, 'AgregarPage') }),
+  // «Revisar» y «Terminar» juntan seis páginas; las direcciones viejas llevan a su pestaña
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/revisar', validateSearch: (s: Record<string, unknown>): { pestana?: string } => ({ pestana: texto(s.pestana) }), component: lazyRouteComponent(vistas, 'RevisarTuAppPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/terminar', validateSearch: (s: Record<string, unknown>): { pestana?: string } => ({ pestana: texto(s.pestana) }), component: lazyRouteComponent(vistas, 'TerminarTuAppPage') }),
+  ...([['/mi/falta', '/mi/terminar', 'obligatorio'], ['/mi/agregar', '/mi/terminar', 'opcional'], ['/mi/publicar', '/mi/terminar', 'internet'], ['/mi/pruebas', '/mi/revisar', 'pruebas'], ['/mi/limpio', '/mi/revisar', 'limpio']] as const).map(([path, to, pestana]) =>
+    createRoute({ getParentRoute: () => rootRoute, path, beforeLoad: () => { throw redirect({ to, search: { pestana }, replace: true }) } }),
+  ),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa', component: lazyRouteComponent(paginas, 'MapaPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa-app', component: lazyRouteComponent(() => import('./escritorio/MapaInfra'), 'MapaInfraPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/limpio', component: lazyRouteComponent(() => import('./escritorio/Limpio'), 'LimpioPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/pruebas', component: lazyRouteComponent(paginas, 'PruebasPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/copia', component: lazyRouteComponent(paginas, 'CopiaPage') }),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/publicar', component: lazyRouteComponent(paginas, 'PublicarPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/copia', beforeLoad: () => { throw redirect({ to: '/archivos', search: { ver: 'cambios' }, replace: true }) } }),
 ]
 const texto = (x: unknown) => (typeof x === 'string' && x ? x : undefined)
 const hechasRoute = createRoute({

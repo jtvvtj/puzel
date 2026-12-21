@@ -19,6 +19,15 @@ function Quien({ q }: { q?: string }) {
 }
 
 export function Historial({ id }: { id: string }) {
+  return (
+    <Hoja titulo="Historial" bajada="Quién cambió qué en tu app: tú, el chat, una IA en la terminal o un programa de afuera. Puedes deshacer un solo cambio o volver a cualquier momento. Volver atrás no borra pedidos ni cuentas.">
+      <Puntos id={id} />
+    </Hoja>
+  )
+}
+
+/** La lista de puntos de regreso. `compacto`: dentro del panel Cambios, más angosta. */
+export function Puntos({ id, compacto = false }: { id: string; compacto?: boolean }) {
   const d = useDatos<AppT>(`/apps/${id}`)
   const [haciendo, setHaciendo] = useState('')
   const [error, setError] = useState('')
@@ -53,10 +62,10 @@ export function Historial({ id }: { id: string }) {
       setHaciendo('')
     }
   }
-  if (!d.datos) return d.error ? <Hoja titulo="Historial"><Dicho>{d.error}</Dicho></Hoja> : <Espera />
+  if (!d.datos) return d.error ? <Dicho>{d.error}</Dicho> : <Espera />
   const vs = d.datos.versiones
   return (
-    <Hoja titulo="Historial" bajada="Quién cambió qué en tu app: tú, el chat, una IA en la terminal o un programa de afuera. Puedes deshacer un solo cambio o volver a cualquier momento. Volver atrás no borra pedidos ni cuentas.">
+    <div className={compacto ? 'space-y-2 text-[13px] [&_button]:text-[13px]' : 'space-y-4'}>
       {error && <Dicho>{error}</Dicho>}
       {choque && (
         <Dicho tono="aviso" titulo="No pude deshacer solo ese cambio" der={<Button size="md" onClick={() => void volver(choque.v)}>Volver a ese momento</Button>}>
@@ -66,13 +75,13 @@ export function Historial({ id }: { id: string }) {
       {!vs.length ? (
         <p className="text-muted-foreground">Todavía no hay nada guardado. Cada vez que alguien cambie la app, aparece aquí.</p>
       ) : (
-        <ol className="relative space-y-3 border-l border-input pl-5">
+        <ol className={compacto ? 'space-y-2' : 'relative space-y-3 border-l border-input pl-5'}>
           {vs.map((v, i) => (
-            <li key={v.id} className="relative rounded-xl border bg-card p-4">
-              <span aria-hidden className={`absolute top-6 -left-[27px] size-3 rounded-full border-2 border-background ${i === 0 ? 'bg-[#62b4d8]' : 'bg-input'}`} />
+            <li key={v.id} className={compacto ? 'relative rounded-lg border bg-card p-2.5' : 'relative rounded-xl border bg-card p-4'}>
+              {!compacto && <span aria-hidden className={`absolute top-6 -left-[27px] size-3 rounded-full border-2 border-background ${i === 0 ? 'bg-[#62b4d8]' : 'bg-input'}`} />}
               <div className="flex flex-wrap items-center gap-2">
                 <Quien q={v.quien} />
-                <span className="min-w-0 flex-1 font-semibold">{v.texto}</span>
+                <span className={compacto ? 'order-first w-full font-semibold' : 'min-w-0 flex-1 font-semibold'}>{v.texto}</span>
                 {i === 0 && <Etiqueta azul>Así está ahora</Etiqueta>}
                 <span className="text-sm text-muted-foreground">{hace(v.cuando)}</span>
               </div>
@@ -84,14 +93,14 @@ export function Historial({ id }: { id: string }) {
               {abierta === v.id && v.archivos && v.archivos.length > 1 && <ul className="mt-1 ml-4 list-disc font-mono text-sm text-muted-foreground">{v.archivos.slice(0, 40).map((f) => <li key={f}>{f}</li>)}</ul>}
               {i > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {i < vs.length - 1 && !!v.archivos?.length && <Button size="md" disabled={!!haciendo} onClick={() => void deshacer(v)}>{haciendo === v.id ? 'Deshaciendo…' : 'Deshacer solo este cambio'}</Button>}
-                  <Button size="md" variant="ghost" disabled={!!haciendo} onClick={() => void volver(v)}>Volver a este momento</Button>
+                  {i < vs.length - 1 && !!v.archivos?.length && <Button size={compacto ? 'xs' : 'md'} disabled={!!haciendo} onClick={() => void deshacer(v)}>{haciendo === v.id ? 'Deshaciendo…' : 'Deshacer solo este cambio'}</Button>}
+                  <Button size={compacto ? 'xs' : 'md'} variant="ghost" disabled={!!haciendo} onClick={() => void volver(v)}>Volver a este momento</Button>
                 </div>
               )}
             </li>
           ))}
         </ol>
       )}
-    </Hoja>
+    </div>
   )
 }

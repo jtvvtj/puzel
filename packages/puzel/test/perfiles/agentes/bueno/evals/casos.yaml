@@ -1,0 +1,3 @@
+# Casos de evaluación (promptfoo): entrada, herramientas esperadas y resultado.
+- entrada: "¿En qué estado está el pedido 77?"
+  herramientas: [consultar_pedido]

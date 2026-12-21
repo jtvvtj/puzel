@@ -1,4 +1,4 @@
-/** Las páginas de «Mi app»: qué falta, revisar, qué agregar, mapa, pruebas, guardar copia y publicar. */
+/** Las páginas de «Mi app» (mapa, guardar copia) y las partes que juntan «Revisar» y «Terminar» (routes/mi/vistas.tsx). */
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowUpRight, Check, Eye, Lock, Pencil, RefreshCw, Search, Sparkles } from '@/components/icons'
@@ -10,7 +10,6 @@ import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
-import { Perfil } from '@/escritorio/Perfil'
 import { Anotar, Puntito, useNotasDe } from '@/escritorio/Notas'
 import { IR, pendientes, tomarIr } from '@/lib/notas'
 
@@ -32,15 +31,18 @@ function Marco({ p, ver }: { p: Pagina; ver: (a: Resumen) => ReactNode }) {
     </Hoja>
   )
 }
-const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: string; otraVez: () => void }; children: (x: T) => ReactNode }) =>
+export const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: string; otraVez: () => void }; children: (x: T) => ReactNode }) =>
   d.datos ? children(d.datos) : d.error ? <Dicho der={<Button size="md" onClick={d.otraVez}>Intentar de nuevo</Button>}>{d.error}</Dicho> : <Espera>Estoy mirando tu app…</Espera>
 
 // ---------------------------------------------------------------- qué falta
-interface Paso { id: string; titulo: string; porque: string; listo: boolean; hacer?: string }
+export interface Paso { id: string; titulo: string; porque: string; listo: boolean; hacer?: string }
 const CORTO: Record<string, string> = { hecha: 'Hecha', probada: 'Probada', detalles: 'Detalles', fotos: 'Fotos', textos: 'Textos', copia: 'Copia', correos: 'Correos', pagos: 'Pagos', publicar: 'Internet' }
-export const FaltaPage = () => <Marco p={{ titulo: (a) => `Terminemos ${a.nombre}`, bajada: 'Esto falta para que la use otra gente. Vamos de a uno.' }} ver={(a) => <Falta a={a} />} />
-function Falta({ a }: { a: Resumen }) {
-  const d = useDatos<{ pasos: Paso[]; detalles: Detalle[] }>(`/apps/${a.id}/falta`)
+export type DatosFalta = { pasos: Paso[]; detalles: Detalle[] }
+type Cargable<T> = { datos: T | null; error: string; otraVez: () => void }
+/** `d`: los datos ya pedidos (la vista «Terminar» los usa también para contar). */
+export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) {
+  const propio = useDatos<DatosFalta>(dado ? null : `/apps/${a.id}/falta`)
+  const d = dado ?? propio
   const pedirle = usePedirle()
   return (
     <Cargada d={d}>
@@ -49,11 +51,11 @@ function Falta({ a }: { a: Resumen }) {
         const sigue = pasos.find((p) => !p.listo)
         const boton = (p: Paso) => {
           const v = p === sigue ? ('primary' as const) : ('outline' as const)
-          if (p.id === 'hecha' || p.hacer === 'seguir') return <Link to={p.id === 'probada' && p.listo ? '/mi/pruebas' : '/mi'} className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? (p.id === 'hecha' ? 'Abrirla' : 'Ver pruebas') : 'Seguir'}</Link>
+          if (p.id === 'hecha' || p.hacer === 'seguir') return <Link to={p.id === 'probada' && p.listo ? '/mi/revisar' : '/mi'} search={p.id === 'probada' && p.listo ? { pestana: 'pruebas' } : undefined} className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? (p.id === 'hecha' ? 'Abrirla' : 'Ver pruebas') : 'Seguir'}</Link>
           if (p.hacer === 'copia') return <Link to="/mi/copia" className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? 'Ver' : 'Guardar copia'}</Link>
           if (p.hacer === 'fotos') return <Link to="/mi" className={btn({ variant: v, size: 'md' })}>Ponerlas</Link>
           if (p.hacer === 'textos') return <Button variant={v} size="md" onClick={() => pedirle(`Completa los textos que quedaron en blanco (${p.porque.split(': ')[1] ?? ''}). Estos son los míos:\n`)}>Ayúdame</Button>
-          return p.listo ? null : <Link to="/mi/publicar" className={btn({ variant: v, size: 'md' })}>Ayúdame</Link>
+          return p.listo ? null : <Link to="/mi/terminar" search={{ pestana: 'internet' }} className={btn({ variant: v, size: 'md' })}>Ayúdame</Link>
         }
         return (
           <>
@@ -91,10 +93,10 @@ function Falta({ a }: { a: Resumen }) {
                   <Cabeza>Si quieres, además</Cabeza>
                   <Lista>
                     <Renglon titulo="Agregarle algo" detalle="Lo que tienen las apps grandes">
-                      <Link to="/mi/agregar" className={btn({ variant: 'ghost', size: 'md' })}>Ver</Link>
+                      <Link to="/mi/terminar" search={{ pestana: 'opcional' }} className={btn({ variant: 'ghost', size: 'md' })}>Ver</Link>
                     </Renglon>
                     <Renglon titulo="Ordenarla por dentro" detalle="Para cambiarla más fácil después">
-                      <Link to="/mi/revisar" className={btn({ variant: 'ghost', size: 'md' })}>Ver</Link>
+                      <Link to="/mi/revisar" search={{ pestana: 'como' }} className={btn({ variant: 'ghost', size: 'md' })}>Ver</Link>
                     </Renglon>
                   </Lista>
                 </Caja>
@@ -108,10 +110,10 @@ function Falta({ a }: { a: Resumen }) {
 }
 
 // ---------------------------------------------------------------- revisar
-interface Revision { partes: number; colores: { archivo: string; nombre: string; colores: number }[]; huecos: { nombre: string; usadoEn: string[] }[]; problemas: { nombre: string; archivo: string; que: string[] }[]; conServidor: boolean; reglas: Resumen['reglas']; pagina: boolean }
-export const RevisarPage = () => <Marco p={{ titulo: () => 'Revisar tu app', bajada: 'Miro cómo está hecha por dentro y qué conviene ordenar. Mirar no cambia nada.' }} ver={(a) => <Revisar a={a} />} />
-function Revisar({ a }: { a: Resumen }) {
-  const d = useDatos<Revision>(`/apps/${a.id}/revision`)
+export interface Revision { partes: number; colores: { archivo: string; nombre: string; colores: number }[]; huecos: { nombre: string; usadoEn: string[] }[]; problemas: { nombre: string; archivo: string; que: string[] }[]; conServidor: boolean; reglas: Resumen['reglas']; pagina: boolean }
+export function Revisar({ a, d: dado }: { a: Resumen; d?: Cargable<Revision> }) {
+  const propio = useDatos<Revision>(dado ? null : `/apps/${a.id}/revision`)
+  const d = dado ?? propio
   const pedirle = usePedirle()
   return (
     <Cargada d={d}>
@@ -171,10 +173,10 @@ function Revisar({ a }: { a: Resumen }) {
 }
 
 // ---------------------------------------------------------------- qué agregar
-interface Agregar { faltan: { nombre: string; pieza: { id: string; titulo: string; libreria: string } | null }[]; tienes: string[]; grandes: [string, string][]; aMano: unknown[] }
-export const AgregarPage = () => <Marco p={{ titulo: (a) => `Qué le agregaría a ${a.nombre}`, bajada: 'Lo que tienen las apps grandes de este tipo y la tuya todavía no.' }} ver={(a) => <AgregarLe a={a} />} />
-function AgregarLe({ a }: { a: Resumen }) {
-  const d = useDatos<Agregar>(`/apps/${a.id}/agregar`)
+export interface Agregar { faltan: { nombre: string; pieza: { id: string; titulo: string; libreria: string } | null }[]; tienes: string[]; grandes: [string, string][]; aMano: unknown[] }
+export function AgregarLe({ a, d: dado }: { a: Resumen; d?: Cargable<Agregar> }) {
+  const propio = useDatos<Agregar>(dado ? null : `/apps/${a.id}/agregar`)
+  const d = dado ?? propio
   const [q, setQ] = useState('')
   const pedirle = usePedirle()
   const ir = useNavigate()
@@ -287,7 +289,7 @@ function Mapa({ a }: { a: Resumen }) {
                 {p.tipo === 'falta' ? (
                   <Button size="md" variant="primary" onClick={() => pedirle(`Agrega esto a mi app: ${p.nombre}. Que se vea como el resto y no quites nada.`)}>Pedirla</Button>
                 ) : p.tipo === 'prueba' ? (
-                  <Link to="/mi/pruebas" className={btn({ size: 'md' })}>Ver las pruebas</Link>
+                  <Link to="/mi/revisar" search={{ pestana: 'pruebas' }} className={btn({ size: 'md' })}>Ver las pruebas</Link>
                 ) : (
                   <Button size="md" onClick={() => pedirle(`En la parte de ${p.nombre.toLowerCase()}, quiero `)}><Pencil /> Cambiarla</Button>
                 )}
@@ -303,11 +305,10 @@ function Mapa({ a }: { a: Resumen }) {
 }
 
 // ---------------------------------------------------------------- pruebas
-interface Prueba { n: number; regla: string; estado: string; detalle: string; ejemplo?: { repo: string; url: string } }
-const GRUPO: Record<string, string> = { api: 'Datos que entran y salen', aprendizaje: 'Cursos', archivos: 'Archivos', ataques: 'Ataques', celular: 'Celular', chat: 'Conversaciones', contabilidad: 'Cuentas y plata', contenido: 'Publicaciones', cuentas: 'Cuentas', datos: 'Datos', delivery: 'Repartos', experiencia: 'Fácil de usar', externos: 'Otros servicios', ia: 'Inteligencia artificial', juego: 'Juego', operacion: 'Que siga andando', pagos: 'Pagos', permisos: 'Permisos', privacidad: 'Privacidad', reservas: 'Reservas', salud: 'Salud', secretos: 'Claves secretas', suscripciones: 'Cobros cada mes', tareas: 'Tareas que corren solas', tienda: 'Tienda', velocidad: 'Velocidad', video: 'Video' }
+export interface Prueba { n: number; regla: string; estado: string; detalle: string; ejemplo?: { repo: string; url: string } }
+export const GRUPO: Record<string, string> = { api: 'Datos que entran y salen', aprendizaje: 'Cursos', archivos: 'Archivos', ataques: 'Ataques', celular: 'Celular', chat: 'Conversaciones', contabilidad: 'Cuentas y plata', contenido: 'Publicaciones', cuentas: 'Cuentas', datos: 'Datos', delivery: 'Repartos', experiencia: 'Fácil de usar', externos: 'Otros servicios', ia: 'Inteligencia artificial', juego: 'Juego', operacion: 'Que siga andando', pagos: 'Pagos', permisos: 'Permisos', privacidad: 'Privacidad', reservas: 'Reservas', salud: 'Salud', secretos: 'Claves secretas', suscripciones: 'Cobros cada mes', tareas: 'Tareas que corren solas', tienda: 'Tienda', velocidad: 'Velocidad', video: 'Video' }
 type Cual = 'todas' | 'mal' | 'aparte'
-export const PruebasPage = () => <Marco p={{ titulo: () => 'Las pruebas de tu app', bajada: 'La uso como mucha gente a la vez, para encontrar lo que falla antes que tu gente. Y reviso las reglas que sirven para cualquier programa.', acciones: (a) => a.hecha && !a.abierta && a.tipo !== 'pagina' && <Repetir a={a} /> }} ver={(a) => (a.abierta ? <Perfil key={a.id} a={a} /> : <><Pruebas key={`${a.id}${a.fase}`} a={a} /><Perfil key={a.id} a={a} /></>)} />
-function Repetir({ a }: { a: Resumen }) {
+export function Repetir({ a }: { a: Resumen }) {
   const ir = useNavigate()
   const [error, setError] = useState('')
   const probar = () => pedir(`/apps/${a.id}/revisar`, {}).then(() => ir({ to: '/mi' }), (e) => setError(textoDe(e)))
@@ -318,8 +319,10 @@ function Repetir({ a }: { a: Resumen }) {
     </>
   )
 }
-function Pruebas({ a }: { a: Resumen }) {
-  const d = useDatos<{ reglas: Resumen['reglas']; grupos: { grupo: string; lista: Prueba[] }[] }>(`/apps/${a.id}/pruebas`)
+export type DatosPruebas = { reglas: Resumen['reglas']; grupos: { grupo: string; lista: Prueba[] }[] }
+export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas> }) {
+  const propio = useDatos<DatosPruebas>(dado ? null : `/apps/${a.id}/pruebas`)
+  const d = dado ?? propio
   const [g, setG] = useState('')
   const [cual, setCual] = useState<Cual>('todas')
   return (
@@ -457,7 +460,7 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
               <legend className="font-semibold">¿En qué cuenta la guardo?</legend>
               <div className="mt-2 flex flex-wrap gap-2">
                 {c.cuentas.map((x) => (
-                  <label key={x.usuario} className={cn('flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 font-medium has-focus-visible:ring-2 has-focus-visible:ring-ring', usuario === x.usuario ? 'border-ring bg-accent' : 'border-input')}>
+                  <label key={x.usuario} className={cn('relative flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 font-medium has-focus-visible:ring-2 has-focus-visible:ring-ring', usuario === x.usuario ? 'border-ring bg-accent' : 'border-input')}>
                     <input type="radio" name="cuenta" className="sr-only" checked={usuario === x.usuario} onChange={() => (setUsuario(x.usuario), setSeguro(false))} />
                     <span className="grid size-7 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground" aria-hidden>{x.usuario[0]!.toUpperCase()}</span>
                     {x.usuario}
@@ -473,7 +476,7 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
               <legend className="font-semibold">¿Quién la puede ver?</legend>
               <div className="mt-2 grid gap-3 sm:grid-cols-2">
                 {([[false, Lock, 'Solo yo', 'Nadie más la ve. Es lo recomendado.'], [true, Eye, 'Cualquier persona', 'Todo el mundo puede ver cómo está hecha.']] as const).map(([v, I, t, s]) => (
-                  <label key={t} className={cn('flex cursor-pointer gap-3 rounded-lg border px-4 py-3 has-focus-visible:ring-2 has-focus-visible:ring-ring', publica === v ? 'border-ring bg-accent' : 'border-input')}>
+                  <label key={t} className={cn('relative flex cursor-pointer gap-3 rounded-lg border px-4 py-3 has-focus-visible:ring-2 has-focus-visible:ring-ring', publica === v ? 'border-ring bg-accent' : 'border-input')}>
                     <input type="radio" name="quien-ve" className="sr-only" checked={publica === v} onChange={() => (setPublica(v), setSeguro(false))} />
                     <I className="mt-0.5 size-5 shrink-0 text-enlace" aria-hidden />
                     <span><span className="block font-semibold">{t}</span><span className="block text-sm text-muted-foreground">{s}</span></span>
@@ -497,18 +500,22 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
 // ---------------------------------------------------------------- publicar
 interface Publicar { lista: boolean; avisos: string[]; opciones: { nombre: string; precios: number[]; nota: string; url: string }[]; revisado: string; pasos: { titulo: string; detalle: string }[] }
 const US = (n: number) => `US$${n % 1 ? n.toFixed(2) : n}`
-export const PublicarPage = () => <Marco p={{ titulo: (a) => `Publicar ${a.nombre}`, bajada: 'Te digo dónde puede vivir y cuánto cuesta. Nada se publica sin ti.' }} ver={(a) => <Publica a={a} />} />
-function Publica({ a }: { a: Resumen }) {
+/** En «Terminar»: `pendientes` (lo que queda del tramo 1) va en el mismo aviso, y su botón lleva a ese tramo. */
+export function Publica({ a, pendientes = 0, alVerFalta }: { a: Resumen; pendientes?: number; alVerFalta?: () => void }) {
   const d = useDatos<Publicar>(`/apps/${a.id}/publicar`)
   const [elegida, setElegida] = useState(0)
   return (
     <Cargada d={d}>
       {(x) => (
         <>
-          {!!x.avisos.length && <Dicho tono="aviso" titulo="Antes de publicarla" der={<Link to="/mi/falta" className={btn({ size: 'md' })}>Ver qué falta</Link>}>{x.avisos.join(' ')}</Dicho>}
+          {(!!x.avisos.length || pendientes > 0) && (
+            <Dicho tono="aviso" titulo="Antes de publicarla" der={alVerFalta ? <Button size="md" onClick={alVerFalta}>Ver lo obligatorio</Button> : <Link to="/mi/terminar" search={{ pestana: 'obligatorio' }} className={btn({ size: 'md' })}>Ver qué falta</Link>}>
+              {pendientes > 0 && `Todavía ${pendientes === 1 ? 'falta una cosa' : `faltan ${pendientes} cosas`} de lo obligatorio. `}{x.avisos.join(' ')}
+            </Dicho>
+          )}
           <div role="radiogroup" aria-label="Dónde puede vivir" className="grid gap-4 md:grid-cols-3">
             {x.opciones.slice(0, 3).map((o, i) => (
-              <label key={o.nombre} className={cn('cursor-pointer rounded-xl border bg-card px-5 py-4 has-focus-visible:ring-2 has-focus-visible:ring-ring', i === elegida && 'border-ring ring-1 ring-ring')}>
+              <label key={o.nombre} className={cn('relative cursor-pointer rounded-xl border bg-card px-5 py-4 has-focus-visible:ring-2 has-focus-visible:ring-ring', i === elegida && 'border-ring ring-1 ring-ring')}>
                 <input type="radio" name="lugar" className="sr-only" checked={i === elegida} onChange={() => setElegida(i)} />
                 <span className="flex items-start gap-3 font-semibold">
                   <LogoDe nombre={o.nombre} />

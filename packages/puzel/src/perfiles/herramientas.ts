@@ -24,9 +24,11 @@ const PLATAFORMA = `${process.platform}-${process.arch}`
 interface Descarga {
   version: string
   licencia: string
-  tipo: 'tgz' | 'bin'
+  tipo: 'tgz' | 'bin' | 'zip'
   /** El programa, dentro de su carpeta. */
   bin: string
+  /** El archivo trae todo dentro de una sola carpeta (con el nombre de la plataforma): se saca de ahí. */
+  aplanar?: boolean
   url: Partial<Record<string, [string, string]>>
 }
 const GH = 'https://github.com'
@@ -50,6 +52,22 @@ export const DESCARGAS = {
     url: {
       'linux-x64': ['https://go.dev/dl/go1.27.5.linux-amd64.tar.gz', '174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91'],
       'linux-arm64': ['https://go.dev/dl/go1.27.5.linux-arm64.tar.gz', '6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb'],
+    },
+  },
+  /** Lee código de cualquier lenguaje por su forma (no por texto suelto). Un solo programa, sin nada más. */
+  'ast-grep': {
+    version: '0.51.4', licencia: 'MIT', tipo: 'zip', bin: 'ast-grep',
+    url: {
+      'linux-x64': [`${GH}/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-gnu.zip`, 'd45e3e09868fe7feda84a8d3ea507529c651b5a251e4a39b628a4030180b02e1'],
+      'linux-arm64': [`${GH}/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-unknown-linux-gnu.zip`, 'f69f77886e2facaf1ef953566f2dc50cbdc8a6ee0f491d77bbb213443fc7113b'],
+    },
+  },
+  /** Instala paquetes de Python y, si el computador no tiene Python, baja uno propio (ver pythonPropio). */
+  uv: {
+    version: '0.14.0', licencia: 'MIT/Apache-2.0', tipo: 'tgz', bin: 'uv', aplanar: true,
+    url: {
+      'linux-x64': [`${GH}/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz`, '5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9'],
+      'linux-arm64': [`${GH}/astral-sh/uv/releases/download/0.14.0/uv-aarch64-unknown-linux-gnu.tar.gz`, '8c02faed8eca1fba99194a9ee56c4795ff78d894bb28559cc2898257d7a88fef'],
     },
   },
 } satisfies Record<string, Descarga>
@@ -114,12 +132,22 @@ async function armarDescarga(nombre: keyof typeof DESCARGAS): Promise<string> {
   if (!u) throw new SinHerramienta(`Todavía no tengo ${nombre} para este computador.`)
   const final = join(raizPerfiles(), nombre)
   await armar(final, `${d.version} ${u[1]}`, async (tmp) => {
-    const archivo = join(tmp, d.tipo === 'tgz' ? 'bajado.tgz' : d.bin)
+    const archivo = join(tmp, d.tipo === 'tgz' ? 'bajado.tgz' : d.tipo === 'zip' ? 'bajado.zip' : d.bin)
     await bajarArchivo(u[0], u[1], archivo, nombre)
-    if (d.tipo === 'tgz') {
-      const r = await correrSimple('tar', ['-xzf', archivo, '-C', tmp, '--no-same-owner', '--no-same-permissions'], { PATH: '/usr/bin:/bin' }, 300_000)
+    if (d.tipo !== 'bin') {
+      const r =
+        d.tipo === 'tgz'
+          ? await correrSimple('tar', ['-xzf', archivo, '-C', tmp, '--no-same-owner', '--no-same-permissions'], { PATH: '/usr/bin:/bin' }, 300_000)
+          : await correrSimple('unzip', ['-q', '-o', archivo, '-d', tmp], { PATH: '/usr/bin:/bin' }, 300_000)
       rmSync(archivo, { force: true })
       if (r.codigo !== 0) throw new SinHerramienta(`No pude abrir lo que bajé de ${nombre}.`)
+      if ('aplanar' in d && d.aplanar) {
+        const dentro = readdirSync(tmp, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.isSymbolicLink())
+        if (dentro.length !== 1) throw new SinHerramienta(`Lo que bajé de ${nombre} no trae lo que esperaba.`)
+        const c = join(tmp, dentro[0]!.name)
+        for (const x of readdirSync(c)) renameSync(join(c, x), join(tmp, x))
+        rmSync(c, { recursive: true, force: true })
+      }
     }
     chmodSync(join(tmp, d.bin), 0o755)
   })
@@ -146,6 +174,65 @@ async function armarRust(): Promise<string> {
     rmSync(join(tmp, 'tc'), { recursive: true, force: true })
   })
   return join(final, 'bin', 'cargo')
+}
+
+/**
+ * Un Python propio (con uv), para cuando el computador no tiene uno o la app pide otra versión. Queda en la carpeta de
+ * las herramientas. Devuelve la ruta del programa python.
+ */
+export async function pythonPropio(version = '3.12'): Promise<string> {
+  if (!/^3\.\d{1,2}$/.test(version)) throw new SinHerramienta('Esa versión de Python no la conozco.')
+  const uv = await herramienta('uv')
+  const final = join(raizPerfiles(), `python-${version}`)
+  await armar(final, `uv ${DESCARGAS.uv.version} python ${version}`, async (tmp) => {
+    const env = { PATH: '/usr/bin:/bin', HOME: tmp, UV_PYTHON_INSTALL_DIR: join(tmp, 'p'), UV_CACHE_DIR: join(tmp, 'cache'), UV_NO_CONFIG: '1' }
+    const r = await correrSimple(uv, ['python', 'install', version, '--no-bin', '--quiet'], env, 900_000)
+    if (r.codigo !== 0) throw new SinHerramienta(SIN_RED('Python'))
+    rmSync(join(tmp, 'cache'), { recursive: true, force: true })
+  })
+  const dentro = readdirSync(join(final, 'p')).find((x) => x.startsWith(`cpython-${version}`))
+  if (!dentro) throw new SinHerramienta(SIN_RED('Python'))
+  return join(final, 'p', dentro, 'bin', 'python3')
+}
+
+// ---------------------------------------------------------------- leer código por su forma (ast-grep)
+
+export interface Hallazgo {
+  /** «archivo:renglón», relativo a la carpeta de la app. */
+  donde: string
+  /** El código encontrado (recortado). */
+  texto: string
+}
+/** Los lenguajes que entiende ast-grep con los nombres que usa Puzel. */
+const LENGUAJE_SG: Record<string, string> = { javascript: 'javascript', typescript: 'typescript', tsx: 'tsx', python: 'python', go: 'go', rust: 'rust', php: 'php', ruby: 'ruby', java: 'java', kotlin: 'kotlin', c: 'c', 'c++': 'cpp', cpp: 'cpp', csharp: 'csharp', lua: 'lua', shell: 'bash', bash: 'bash', swift: 'swift' }
+/**
+ * Busca un patrón de código (con la forma de ast-grep, como `eval($X)`) en la carpeta. Lee sin correr nada de la app y,
+ * si se puede, encerrado. Devuelve archivo:renglón de cada lugar. Falla con SinHerramienta si no pudo bajar ast-grep.
+ */
+export async function buscar(dir: string, patron: string, lenguaje: string, o: { tope?: number } = {}): Promise<Hallazgo[]> {
+  const lang = LENGUAJE_SG[lenguaje]
+  if (!lang) return []
+  const sg = await herramienta('ast-grep')
+  const args = ['run', '--pattern', patron, '--lang', lang, '--json=stream', '--globs', '!node_modules', '--globs', '!.venv', '--globs', '!.puzel-*', '.']
+  const x = puedeEncerrar()
+    ? await encerrado(dir, [sg, ...args], { timeout: 120_000, tope: 16 * 1024 * 1024 })
+    : await new Promise<Salida>((ok) => {
+        const t0 = performance.now()
+        execFile(sg, args, { cwd: dir, env: { PATH: '/usr/bin:/bin' }, timeout: 120_000, maxBuffer: 16 * 1024 * 1024 }, (e, salida, error) =>
+          ok({ codigo: e ? 1 : 0, senal: null, salida: String(salida), error: String(error), ms: performance.now() - t0, vencido: false, cortada: false }),
+        )
+      })
+  const fuera: Hallazgo[] = []
+  for (const l of x.salida.split('\n')) {
+    if (!l.trim()) continue
+    try {
+      const j = JSON.parse(l) as { file?: string; text?: string; range?: { start?: { line?: number } } }
+      if (!j.file || /(^|\/)\.\.(\/|$)/.test(j.file)) continue
+      fuera.push({ donde: `${j.file.replace(/^\.\//, '')}:${(j.range?.start?.line ?? 0) + 1}`, texto: String(j.text ?? '').slice(0, 300) })
+      if (fuera.length >= (o.tope ?? 200)) break
+    } catch {}
+  }
+  return fuera
 }
 
 // ---------------------------------------------------------------- encierro

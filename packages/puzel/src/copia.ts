@@ -6,6 +6,9 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { carpetaDe } from './abiertas'
+import { estado, revisarSubida, subir } from './cambios'
+import { correr, gitDirDe } from './git'
 import { guardarVersion } from './versiones'
 
 export class NoCopia extends Error {}
@@ -26,7 +29,7 @@ function tokenDe(usuario: string): string {
   return r.stdout.trim()
 }
 
-const CLAVES: [RegExp, string][] = [
+export const CLAVES: [RegExp, string][] = [
   [/gh[opsu]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/, 'una clave de GitHub'], [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'una llave privada'], [/sk_live_[A-Za-z0-9]{16,}|rk_live_[A-Za-z0-9]{16,}/, 'una clave de Stripe'],
   [/APP_USR-\d{10,}-/, 'una clave de Mercado Pago'], [/\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{16,}/, 'una clave de Resend'], [/sk-(ant|proj|or)-[A-Za-z0-9_-]{20,}/, 'una clave de una IA'], [/(AKIA|ASIA)[0-9A-Z]{16}/, 'una clave de Amazon'], [/AIza[0-9A-Za-z_-]{35}/, 'una clave de Google'], [/xox[abprs]-\d{6,}/, 'una clave de Slack'],
 ]
@@ -43,11 +46,11 @@ export function copiarAGitHub(raiz: string, id: string, o: { usuario: string; no
   const token = tokenDe(o.usuario)
   const v = guardarVersion(raiz, id, 'Copia en GitHub')
   const tmp = mkdtempSync(join(tmpdir(), 'puzel-copia-'))
-  const dirGit = join(raiz, '.puzel', 'versiones', id, 'git')
+  const dirGit = gitDirDe(carpetaDe(raiz, id))!.gitDir
   // la clave va por el entorno: en los argumentos la vería cualquier programa del computador
   const env = { PATH: process.env.PATH, HOME: '/nonexistent', GIT_CONFIG_NOSYSTEM: '1', GIT_DIR: dirGit, GIT_INDEX_FILE: join(tmp, 'index'), GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0: `Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString('base64')}` } as NodeJS.ProcessEnv
   const git = (args: string[], entrada?: string) => {
-    const r = spawnSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'user.name=Puzel', '-c', 'user.email=puzel@localhost', '-c', 'commit.gpgsign=false', ...args], { env, cwd: tmp, encoding: 'utf8', input: entrada, maxBuffer: 256 * 1024 * 1024 })
+    const r = spawnSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'user.name=Puzel', '-c', 'user.email=puzel@localhost', '-c', 'commit.gpgsign=false', ...args], { env, cwd: tmp, encoding: 'utf8', input: entrada, maxBuffer: 256 * 1024 * 1024 })
     if (r.status !== 0) throw new NoCopia(`No pude subir la copia: ${r.stderr.replaceAll(token, '***').trim().split('\n').pop()?.slice(0, 160) ?? ''}`)
     return r.stdout.trim()
   }
@@ -95,3 +98,37 @@ export function leerCopia(raiz: string, id: string): Copia | null {
   return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Copia) : null
 }
 export const anotarCopia = (raiz: string, id: string, c: Copia) => writeFileSync(join(raiz, '.puzel', 'versiones', id, 'copia.json'), JSON.stringify(c))
+
+/**
+ * «Guardar en GitHub» desde el panel Cambios, cuando la carpeta no tiene a dónde subir: crea el repositorio privado con
+ * `gh`, deja que `gh` se encargue de las credenciales de Git (gh auth setup-git), lo conecta como origin y sube la rama.
+ */
+export function crearRepositorio(dir: string, o: { usuario: string; nombre: string; remoto?: string }): { repo: string; url: string } {
+  if (!cuentas()?.some((c) => c.usuario === o.usuario)) throw new NoCopia('Esa cuenta de GitHub no está conectada en este computador.')
+  const e = estado(dir)
+  if (!e.repo || !e.rama) throw new NoCopia('No estás en ninguna rama.')
+  if (e.remoto) throw new NoCopia('Esta app ya está conectada con un repositorio.')
+  const nombre = nombreLibre(o.nombre)
+  const repo = `${o.usuario}/${nombre}`
+  const token = tokenDe(o.usuario)
+  try {
+    revisarSubida(dir, e)
+  } catch (x) {
+    throw new NoCopia(x instanceof Error ? x.message : 'No pude revisar si había claves.')
+  }
+  if (gh(['repo', 'view', repo, '--json', 'name'], token).status === 0) throw new NoCopia(`Ya tienes algo con el nombre «${nombre}» en GitHub. Elige otro nombre.`)
+  if (gh(['repo', 'create', repo, '--private', '--description', 'Hecha con Puzel'], token).status !== 0) throw new NoCopia('GitHub no dejó crear el repositorio. Intenta de nuevo en un momento.')
+  const ver = JSON.parse(gh(['repo', 'view', repo, '--json', 'visibility'], token).stdout || '{}') as { visibility?: string }
+  if (ver.visibility !== 'PRIVATE') throw new NoCopia('No pude comprobar que el repositorio sea privado, así que no subí nada.')
+  // las credenciales las guarda gh, en la configuración de Git de la persona; Puzel no las ve después
+  gh(['auth', 'setup-git', '--hostname', 'github.com'])
+  const url = o.remoto ?? `https://github.com/${repo}.git`
+  const r = correr(dir, ['remote', 'add', 'origin', url], { persona: true, aunqueFalle: true })
+  if (!r.ok) throw new NoCopia('No pude conectar el repositorio.')
+  try {
+    subir(dir)
+  } catch (x) {
+    throw new NoCopia(`El repositorio quedó creado, pero no pude subir: ${x instanceof Error ? x.message : ''}`)
+  }
+  return { repo, url: `https://github.com/${repo}` }
+}

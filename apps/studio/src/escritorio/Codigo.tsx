@@ -13,6 +13,7 @@ import { useTheme } from '@/lib/theme'
 import { pedir, textoDe, useMia } from '@/lib/taller'
 import { IR } from '@/lib/notas'
 import { diferencias, resumir } from './diferencias'
+import { margenGit, ponerBase } from './margen-git'
 
 interface Abierto { texto: string; huella: string; nuevos: [number, number][]; soloLectura: boolean; binario?: boolean; imagen?: string }
 type Guardado = { estado: 'guardando' } | { estado: 'bien' } | { estado: 'mal' | 'error'; texto: string } | null
@@ -96,6 +97,14 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
   useEffect(() => {
     if (a && vista.current) vista.current.dispatch({ effects: ponerNuevos.of(a.nuevos) })
   }, [a])
+  // las marcas del margen (como VS Code): contra el último commit; se vuelve a mirar cuando el archivo cambia o se guarda
+  const huella = a?.huella
+  useEffect(() => {
+    if (!huella) return
+    let vivo = true
+    void pedir<{ texto: string | null }>(`/apps/${id}/ultimo-commit?ruta=${encodeURIComponent(ruta)}`).then((b) => vivo && vista.current?.dispatch({ effects: ponerBase.of(b.texto) }), () => {})
+    return () => void (vivo = false)
+  }, [id, ruta, huella])
 
   const sucio = !!a && texto !== a.texto
   useEffect(() => onSucio?.(sucio), [sucio, onSucio])
@@ -169,6 +178,7 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
       tema,
       colores(oscuro),
       nuevosCampo,
+      margenGit,
       EditorView.contentAttributes.of({ 'aria-label': `Código de ${ruta}` }),
       EditorView.updateListener.of((u) => {
         if (!u.selectionSet) return

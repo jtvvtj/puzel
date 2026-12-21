@@ -1,10 +1,12 @@
 /** «Archivos»: las carpetas reales de la app, como en un editor de código. Se abren de a una, varias pestañas, se escribe directo. */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ChevronRight, FileCode2, FileJson, FileText, FolderArchive, FolderGit2, FolderOpen, Image, Lock, RefreshCw, StickyNote, X } from '@/components/icons'
+import { ChevronRight, Eye, FileCode2, FileJson, FileText, FolderArchive, FolderGit2, FolderOpen, Image, Lock, RefreshCw, StickyNote, X } from '@/components/icons'
 import { Dicho, Espera } from '@/components/piezas-ui'
 import { cn } from '@/lib/cn'
 import { pedir, textoDe, type Resumen } from '@/lib/taller'
+import { Cambios, Diferencias, diffDe, pestanaDiff, useGit } from './Cambios'
 import { Codigo } from './Codigo'
+import { Divisor, useAncho } from './Divisor'
 import { LadoIa, usePanelIa } from './LadoIa'
 import { Anotar, Puntito, useNotasDe } from './Notas'
 import { pendientes } from '@/lib/notas'
@@ -15,9 +17,19 @@ type Hijos = Record<string, { entradas: Entrada[]; mas: number } | { error: stri
 const padre = (r: string) => r.split('/').slice(0, -1).join('/')
 const ancestros = (r: string) => r.split('/').slice(0, -1).map((_, i, xs) => xs.slice(0, i + 1).join('/'))
 const nombreDe = (r: string) => r.split('/').pop()!
+/** Lo que dice la pestaña: el nombre, o «nombre (cambios)» en las de diferencias, como VS Code. */
+const etiquetaDe = (r: string) => {
+  const d = diffDe(r)
+  return d ? `${nombreDe(d.ruta)} (${d.preparado ? 'preparado' : 'cambios'})` : nombreDe(r)
+}
 
-/** `compacto`: la mesa de trabajo, con las carpetas escondidas hasta que se pidan. `lado`: algo más a la derecha (la app funcionando). */
-export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?: boolean; lado?: ReactNode }) {
+/** Lo que recibe el panel de al lado: cómo cerrarse y cómo abrir el chat (para dejarle un pedido a la IA). */
+export interface PanelLado { cerrar: () => void; abrirIa: () => void }
+/**
+ * `compacto`: la mesa de trabajo, con las carpetas escondidas hasta que se pidan. `lado`: algo más a la derecha (la app
+ * funcionando), que se cierra con su ✕ y se vuelve a abrir con el botón `ladoNombre` de la barra del editor.
+ */
+export function Archivos({ a, compacto = false, lado, ladoNombre = 'Así va quedando' }: { a: Resumen; compacto?: boolean; lado?: (p: PanelLado) => ReactNode; ladoNombre?: string }) {
   const id = a.id
   const guardadas = `puzel-pestanas:${id}`
   const [hijos, setHijos] = useState<Hijos>({})
@@ -32,7 +44,19 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
   const claveCarpetas = `puzel-carpetas-${compacto ? 'mesa' : 'archivos'}`
   const [conCarpetas, setConCarpetas] = useState(() => (localStorage.getItem(claveCarpetas) ?? String(!compacto)) === 'true')
   useEffect(() => localStorage.setItem(claveCarpetas, String(conCarpetas)), [claveCarpetas, conCarpetas])
+  // el lado izquierdo es el explorador o «Control de código», según el ícono de la barra de la izquierda (como VS Code)
+  const vista = useGit((s) => s.vista)
+  useEffect(() => void (vista === 'cambios' && setConCarpetas(true)), [vista])
+  // ?ver=cambios (las direcciones viejas de Historial y Guardar copia) abre Control de código
+  useEffect(() => void (new URLSearchParams(location.search).get('ver') === 'cambios' && useGit.getState().ponerVista('cambios')), [])
   const ia = usePanelIa(compacto ? 'mesa' : 'archivos', !compacto)
+  const pantalla = compacto ? 'mesa' : 'archivos'
+  // el ancho de cada panel, y si el de al lado está abierto, se recuerdan por pantalla
+  const anchoCarpetas = useAncho(`carpetas-${pantalla}`, 264, 180, 520)
+  const anchoLado = useAncho(`lado-${pantalla}`, 440, 300, 1000)
+  const claveLado = `puzel-lado-${pantalla}`
+  const [conLado, setConLado] = useState(() => localStorage.getItem(claveLado) !== 'false')
+  useEffect(() => localStorage.setItem(claveLado, String(conLado)), [claveLado, conLado])
   const [sel, setSel] = useState<{ ruta: string; desde: number; hasta: number; texto: string } | null>(null)
   const [hallados, setHallados] = useState<Entrada[] | null>(null)
   const notas = useNotasDe(id)
@@ -80,7 +104,7 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
     })
   }, [cargar, guardadas, abrir, abrirCarpetas])
   useEffect(() => {
-    if (pestanas.length) localStorage.setItem(guardadas, JSON.stringify({ pestanas, activa }))
+    if (pestanas.length) localStorage.setItem(guardadas, JSON.stringify({ pestanas: pestanas.filter((p) => !diffDe(p)), activa: activa && !diffDe(activa) ? activa : null }))
   }, [pestanas, activa, guardadas])
   // si la IA crea o borra archivos, el árbol se pone al día solo
   useEffect(() => {
@@ -128,7 +152,7 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
   // dos pestañas con el mismo nombre: se agrega de qué carpeta es
   const repetidos = useMemo(() => {
     const c = new Map<string, number>()
-    for (const p of pestanas) c.set(nombreDe(p), (c.get(nombreDe(p)) ?? 0) + 1)
+    for (const p of pestanas) c.set(etiquetaDe(p), (c.get(etiquetaDe(p)) ?? 0) + 1)
     return c
   }, [pestanas])
   const cambioDentro = (r: string) => [...cambiados].some((c) => c.startsWith(`${r}/`))
@@ -174,11 +198,14 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
   if (error && !raiz) return <div className="p-6"><Dicho>{error}</Dicho></div>
   return (
     <div className="flex h-full min-h-0">
-      <aside aria-label="Archivos de la app" className={cn('flex w-[264px] shrink-0 flex-col border-r bg-fondo', !conCarpetas && 'hidden')}>
+      <aside aria-label="Archivos de la app" style={{ width: anchoCarpetas.ancho }} className={cn('relative flex min-w-[180px] shrink flex-col border-r bg-fondo', !conCarpetas && 'hidden')}>
+        <Divisor {...anchoCarpetas} etiqueta="Achicar o agrandar las carpetas" lado="izquierda" />
+        {vista === 'cambios' ? <Cambios id={id} nombreApp={a.nombre} viendo={activa} alVer={(r, p) => abrir(pestanaDiff(r, p))} alAbrir={(r) => (abrir(r), abrirCarpetas(ancestros(r)))} /> : <>
         <div className="flex h-9 shrink-0 items-center gap-1 pr-1 pl-4">
           <span className="min-w-0 flex-1 truncate text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{a.nombre}</span>
           <button type="button" title="Volver a mirar las carpetas" aria-label="Volver a mirar las carpetas" onClick={() => abiertas.forEach((c) => void cargar(c))} className="grid size-7 cursor-pointer place-items-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"><RefreshCw className="size-3.5" aria-hidden /></button>
           <button type="button" title="Cerrar todas las carpetas" aria-label="Cerrar todas las carpetas" onClick={() => setAbiertas(new Set(['']))} className="grid size-7 cursor-pointer place-items-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"><Plegar /></button>
+          <button type="button" title="Cerrar el panel de carpetas" aria-label="Cerrar el panel de carpetas" onClick={() => setConCarpetas(false)} className="grid size-7 cursor-pointer place-items-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"><X className="size-3.5" aria-hidden /></button>
         </div>
         <div className="px-2 pb-2">
           <input type="search" aria-label="Buscar un archivo por nombre" placeholder="Buscar por nombre" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setQ('')} className="h-7 w-full rounded border border-input bg-background px-2 text-[13px] outline-none focus-visible:border-ring" />
@@ -205,8 +232,9 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
             </ul>
           )}
         </div>
+        </>}
       </aside>
-      <section aria-label="Editor" className="flex min-w-0 flex-1 flex-col">
+      <section aria-label="Editor" className="flex min-w-[260px] flex-1 flex-col">
         {(
 
           <div role="tablist" aria-label="Archivos abiertos" onWheel={(e) => e.deltaY && (e.currentTarget.scrollLeft += e.deltaY)} className="flex h-9 shrink-0 items-stretch overflow-x-auto border-b bg-fondo [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -231,9 +259,9 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
                   className={cn('group/p relative flex shrink-0 cursor-pointer items-center gap-1.5 border-r pr-1.5 pl-3 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset', es ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground')}
                 >
                   {es && <span className="absolute inset-x-0 top-0 h-px bg-ring" aria-hidden />}
-                  <IconoArchivo nombre={nombreDe(r)} />
-                  <span className="whitespace-nowrap">{nombreDe(r)}</span>
-                  {(repetidos.get(nombreDe(r)) ?? 0) > 1 && <span className="text-xs whitespace-nowrap text-muted-foreground">{nombreDe(padre(r) || '.')}</span>}
+                  <IconoArchivo nombre={nombreDe(diffDe(r)?.ruta ?? r)} />
+                  <span className="whitespace-nowrap">{etiquetaDe(r)}</span>
+                  {(repetidos.get(etiquetaDe(r)) ?? 0) > 1 && <span className="text-xs whitespace-nowrap text-muted-foreground">{nombreDe(padre(diffDe(r)?.ruta ?? r) || '.')}</span>}
                   <button
                     type="button"
                     aria-label={sucia ? `Cerrar ${nombreDe(r)} (tiene cambios sin guardar)` : `Cerrar ${nombreDe(r)}`}
@@ -247,12 +275,18 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
               )
             })}
             <div className="sticky right-0 ml-auto flex shrink-0 bg-fondo">
-              {activa && (
+              {activa && !diffDe(activa) && (
                 <Anotar app={id} ligada={() => (sel && sel.ruta === activa ? { tipo: 'archivo', ruta: activa, desde: sel.desde, hasta: sel.hasta } : { tipo: 'archivo', ruta: activa })} className="flex shrink-0 cursor-pointer items-center gap-1.5 border-l px-3 text-[13px] font-medium text-muted-foreground hover:text-foreground">
                   <StickyNote className="size-3.5" aria-hidden />
                   {sel && sel.ruta === activa ? 'Anotar renglones' : 'Anotar'}
                   <Puntito n={pendientes(notas, (l) => l.tipo === 'archivo' && l.ruta === activa)} />
                 </Anotar>
+              )}
+              {lado && (
+                <button type="button" aria-pressed={conLado} title={conLado ? `Cerrar «${ladoNombre}»` : `Ver «${ladoNombre}»`} onClick={() => setConLado((v) => !v)} className={cn('flex shrink-0 cursor-pointer items-center gap-1.5 border-l bg-fondo px-3 text-[13px] font-medium whitespace-nowrap hover:text-foreground', conLado ? 'text-enlace' : 'text-muted-foreground')}>
+                  <Eye className="size-3.5" aria-hidden />
+                  {ladoNombre}
+                </button>
               )}
               <button type="button" aria-pressed={ia.abierto} title={ia.abierto ? 'Esconder el chat con la IA' : 'Conversar con la IA'} onClick={ia.alternar} className={cn('flex shrink-0 cursor-pointer items-center gap-1.5 border-l bg-fondo px-3 text-[13px] font-medium hover:text-foreground', ia.abierto ? 'text-enlace' : 'text-muted-foreground')}>
                 <Chispa />
@@ -263,19 +297,24 @@ export function Archivos({ a, compacto = false, lado }: { a: Resumen; compacto?:
         )}
         {pestanas.map((r) => (
           <div key={r} className={cn('flex min-h-0 flex-1 flex-col', r !== activa && 'hidden')}>
-            <Codigo ruta={r} activo={r === activa} onSucio={marcarSucia(r)} onSeleccion={marcarSeleccion(r)} />
+            {diffDe(r) ? <Diferencias id={id} ruta={diffDe(r)!.ruta} preparado={diffDe(r)!.preparado} alAbrir={() => (abrir(diffDe(r)!.ruta), abrirCarpetas(ancestros(diffDe(r)!.ruta)))} /> : <Codigo ruta={r} activo={r === activa} onSucio={marcarSucia(r)} onSeleccion={marcarSeleccion(r)} />}
           </div>
         ))}
         {!pestanas.length && <div className="flex flex-1 items-center justify-center p-8 text-center text-muted-foreground">{raiz ? 'Elige un archivo a la izquierda para verlo.' : ''}</div>}
       </section>
       {/* aquí va la IA, a la derecha: si está vacío no ocupa lugar */}
-      {lado}
+      {lado && conLado && (
+        <div className="relative flex min-h-0 min-w-[300px] shrink" style={{ width: anchoLado.ancho }}>
+          <Divisor {...anchoLado} etiqueta={`Achicar o agrandar «${ladoNombre}»`} lado="derecha" />
+          {lado({ cerrar: () => setConLado(false), abrirIa: ia.abrir })}
+        </div>
+      )}
       <div id="lado-ia" className="flex min-h-0 shrink-0 flex-col border-l empty:hidden">
         {ia.abierto && (
           <LadoIa
             onCerrar={ia.alternar}
             app={id}
-            archivoActual={activa}
+            archivoActual={activa && !diffDe(activa) ? activa : null}
             renglones={sel && sel.ruta === activa ? sel : null}
             onVerEnArchivos={(r) => (abrir(r), abrirCarpetas(ancestros(r)))}
             onCambios={() => abiertas.forEach((c) => void cargar(c))}

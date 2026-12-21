@@ -5,7 +5,7 @@
  */
 import { useState } from 'react'
 import { ArrowUpRight, Check, RefreshCw } from '@/components/icons'
-import { Cabeza, Caja, Dicho, Espera, Hoja, Lista, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
+import { Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/components/piezas-ui'
 import { Muro } from '@/components/Puzle'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
@@ -36,20 +36,8 @@ const MODOS: [ModoLimpio, string, string][] = [
 const LENGUAJE: Record<string, string> = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', php: 'PHP', go: 'Go' }
 const cuando = (iso: string) => new Date(iso).toLocaleString('es', { dateStyle: 'long', timeStyle: 'short' })
 
-/** La página completa, con la app elegida. */
-export function LimpioPage() {
-  const { app, apps, error } = useMiApp()
-  if (!apps) return <Espera />
-  if (!app) return error ? <Hoja titulo="Código limpio"><Dicho>{error}</Dicho></Hoja> : <SinApp para="Cuando tengas una, aquí verás si su código está ordenado." />
-  return (
-    <Hoja titulo="Código limpio" bajada="Reviso que el código de tu app esté ordenado y sea fácil de cambiar. No mira lo que hace la app: eso lo ven las pruebas.">
-      {app.hecha ? <Limpio key={app.id} a={app} /> : <Dicho tono="azul" titulo="Todavía no está hecha">Cuando termine, aquí verás cómo quedó escrito su código.</Dicho>}
-    </Hoja>
-  )
-}
-
 /** El contenido. `datos` sirve para mostrarla sin pedir al motor (pruebas, vistas previas). */
-export function Limpio({ a, datos: dados }: { a: Pick<Resumen, 'id'>; datos?: DatosLimpio }) {
+export function Limpio({ a, datos: dados, alCambiar }: { a: Pick<Resumen, 'id'>; datos?: DatosLimpio; alCambiar?: () => void }) {
   const d = useDatos<DatosLimpio>(dados ? null : `/apps/${a.id}/limpio`)
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
@@ -58,7 +46,7 @@ export function Limpio({ a, datos: dados }: { a: Pick<Resumen, 'id'>; datos?: Da
   const mandar = (cuerpo: object) => {
     setOcupado(true)
     setError('')
-    pedir<DatosLimpio>(`/apps/${a.id}/limpio`, cuerpo).then((x) => setLocal(x), (e) => setError(textoDe(e))).finally(() => setOcupado(false))
+    pedir<DatosLimpio>(`/apps/${a.id}/limpio`, cuerpo).then((x) => (setLocal(x), alCambiar?.()), (e) => setError(textoDe(e))).finally(() => setOcupado(false))
   }
   if (!datos) return d.error ? <Dicho der={<Button size="md" onClick={d.otraVez}>Intentar de nuevo</Button>}>{d.error}</Dicho> : <Espera>Estoy mirando tu app…</Espera>
   const { resultado: r, modo } = datos

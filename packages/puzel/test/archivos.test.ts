@@ -18,7 +18,7 @@ it('muestra y cambia el código de la app, y nada más', () => {
   pon('node_modules/x/index.js', 'n')
   writeFileSync(join(raiz, 'afuera.ts'), 'no')
   guardarVersion(raiz, 'tienda', 'Primera')
-  expect(listar(d, '').entradas.map((a) => a.nombre)).toEqual(['node_modules', 'servidor', 'src'])
+  expect(listar(d, '').entradas.map((a) => a.nombre)).toEqual(['.git', 'node_modules', 'servidor', 'src'])
   for (const f of ['.env', 'datos/app.db', '../afuera.ts', '/etc/passwd', 'src/../../afuera.ts', '']) expect(() => leer(d, f)).toThrow()
   const { huella } = leer(d, 'src/page.tsx')
   escribir(d, 'src/page.tsx', 'a\nnuevo\nb\n', huella)

@@ -4,7 +4,7 @@
  */
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Perfil } from './tipos'
+import type { Perfil, TipoSoftware } from './tipos'
 
 /** Carpetas que no son código propio (paquetes bajados, compilados, cachés). */
 export const SALTAR = new Set(['node_modules', '.git', 'target', 'vendor', 'dist', 'build', '.venv', 'venv', '__pycache__', '.puzel', '.next', '.tox', '.mypy_cache', '.pytest_cache', '.ruff_cache', '.puzel-venv', '.puzel-cache', '.puzel-bin', '.gradle', '.idea', 'coverage'])
@@ -129,5 +129,88 @@ export function detectar(dir: string, lista = listar(dir)): Perfil {
   else if (gomod && !WEB_GO.test(gomod) && (CLI_GO.test(gomod) || mainsDeGo(dir, lista).length > 0)) [terminal, motivo] = [true, 'es un programa de Go (package main) sin partes web']
   else if (!web && lenguajes[0] === 'python' && lista.some((f) => /(^|\/)__main__\.py$/.test(f))) [terminal, motivo] = [true, 'es un programa de Python que se corre con «python -m»']
   if (!motivo) motivo = web ? 'parece una app web o un servidor' : 'no encontré un programa para la terminal'
-  return { lenguajes, manifiestos, terminal, motivo, web: web && !terminal }
+  const motivos = tiposDe(dir, lista, { pkg, py: `${py}\n${reqs}`, cargo, web: web && !terminal, terminal, lenguajes })
+  return { lenguajes, manifiestos, terminal, motivo, web: web && !terminal, tipos: Object.keys(motivos) as TipoSoftware[], motivos }
+}
+
+// ---------------------------------------------------------------- tipos de software
+
+/** Paquetes de marcos de agentes (Python y JavaScript). */
+const AGENTES_PY = /(?:^|["'\s,\[])(langgraph|crewai|openai-agents|pydantic-ai(?:-slim)?|pyautogen|autogen-agentchat|ag2|llama-index-agent[\w-]*|smolagents|claude-agent-sdk|google-adk|agno|letta|haystack-ai|semantic-kernel|camel-ai|langchain-agents?)\b/im
+const AGENTES_JS = /"(@langchain\/langgraph|@openai\/agents|@mastra\/core|@anthropic-ai\/claude-agent-sdk|@voltagent\/core|llamaindex|@llamaindex\/workflow|@inngest\/agent-kit|@ai-sdk\/agent|beeai-framework)"\s*:/
+/** Lo mismo, visto en el código (por si las dependencias no lo dicen). */
+const AGENTES_COD = /^\s*(?:from\s+(?:langgraph|crewai|pydantic_ai|smolagents|autogen_agentchat|autogen|llama_index\.core\.agent|claude_agent_sdk|google\.adk|agno\.agent|haystack\.components\.agents)\b|from\s+agents\s+import\s+[^\n]*\b(?:Agent|Runner)\b)|from\s+["'](?:@openai\/agents|@langchain\/langgraph[\w/-]*|@mastra\/core[\w/-]*)["']/m
+/** Un bucle propio con el SDK de la IA y herramientas (sin marco). */
+const SDK_IA = /^\s*(?:from\s+(?:openai|anthropic|ollama|litellm)\s+import|import\s+(?:openai|anthropic|ollama|litellm)\b)|from\s+["'](?:openai|@anthropic-ai\/sdk|ollama)["']/m
+const BUCLE_HERRAMIENTAS = /["']tool_use["']|\.tool_calls\b|["']tool_result["']|function_call_output/
+const N8N_AGENTE = /"type"\s*:\s*"@n8n\/n8n-nodes-langchain\.(agent|agentTool|toolWorkflow)"/
+const JUEGOS_PY = /(?:^|["'\s,\[])(pygame(?:-ce)?|arcade|pyglet|ursina|panda3d)\b/im
+const JUEGOS_JS = /"(phaser|pixi\.js|three|babylonjs|@babylonjs\/core|kaboom|kaplay|excalibur|melonjs|playcanvas)"\s*:/
+const FACTURACION = /factur|invoice|billing|contab|accounting|inventar|inventory|nomina|payroll|erp/i
+
+interface Leido { pkg: string; py: string; cargo: string; web: boolean; terminal: boolean; lenguajes: string[] }
+/**
+ * Qué tipos de software parece la carpeta, con el motivo (en simple). Se mira solo lo que dicen sus archivos; puede ser
+ * de más de un tipo (un juego en Python que además es biblioteca, por ejemplo).
+ */
+export function tiposDe(dir: string, lista: string[], x: Leido): Partial<Record<TipoSoftware, string>> {
+  const fuera: Partial<Record<TipoSoftware, string>> = {}
+  const hay = (f: string) => lista.includes(f)
+  const nombre = (f: string) => f.slice(f.lastIndexOf('/') + 1)
+  const poco = (f: string) => f.split('/').length <= 3
+
+  // ---- agentes de IA
+  const dep = AGENTES_PY.exec(x.py)?.[1] ?? AGENTES_JS.exec(x.pkg)?.[1]
+  if (dep) fuera.agentes = `usa ${dep}, un marco para hacer agentes de IA`
+  else {
+    const codigo = lista.filter((f) => /\.(py|[cm]?[jt]sx?)$/.test(f) && poco(f)).slice(0, 400)
+    const visto = codigo.find((f) => AGENTES_COD.test(leer(dir, f, 128 * 1024) ?? ''))
+    const bucle = visto ? undefined : codigo.find((f) => { const t = leer(dir, f, 128 * 1024) ?? ''; return SDK_IA.test(t) && BUCLE_HERRAMIENTAS.test(t) })
+    if (visto) fuera.agentes = `${visto} usa un marco para hacer agentes de IA`
+    else if (bucle) fuera.agentes = `${bucle} le da herramientas a la IA y las corre`
+    else {
+      const flujo = lista.filter((f) => f.endsWith('.json') && poco(f)).slice(0, 200).find((f) => N8N_AGENTE.test(leer(dir, f, 2 * 1024 * 1024) ?? ''))
+      if (flujo) fuera.agentes = `${flujo} es un flujo de n8n con un agente de IA`
+    }
+  }
+
+  // ---- sistemas de empresa (ERP, facturación)
+  const manifiestoOdoo = lista.find((f) => nombre(f) === '__manifest__.py' && poco(f))
+  if (manifiestoOdoo) fuera.empresa = `${manifiestoOdoo} es un módulo de Odoo`
+  else if (lista.some((f) => nombre(f) === 'hooks.py' && poco(f) && /app_name|app_title/.test(leer(dir, f, 64 * 1024) ?? '')) && lista.some((f) => nombre(f) === 'modules.txt')) fuera.empresa = 'es una app de Frappe o ERPNext'
+  else if (lista.some((f) => /(^|\/)core\/modules\/mod\w+\.class\.php$/.test(f)) || /dolibarr/i.test(leer(dir, 'composer.json') ?? '')) fuera.empresa = 'es un módulo de Dolibarr'
+  else if (hay('artisan') && /laravel\/framework/.test(leer(dir, 'composer.json') ?? '') && lista.some((f) => /^(app|modules?|Modules)\//.test(f) && FACTURACION.test(f))) fuera.empresa = 'es una app de Laravel con módulos de facturación o inventario'
+
+  // ---- electrónica
+  const ino = lista.find((f) => /\.(ino|kicad_pcb|kicad_sch)$/.test(f))
+  if (hay('platformio.ini')) fuera.electronica = 'tiene platformio.ini (un programa para placas)'
+  else if (ino) fuera.electronica = `${ino} es ${ino.endsWith('.ino') ? 'un programa de Arduino' : 'un circuito de KiCad'}`
+
+  // ---- juegos
+  const bevy = /^\s*(bevy|macroquad|ggez|fyrox)\s*=/m.exec(x.cargo)?.[1]
+  const juegoPy = JUEGOS_PY.exec(x.py)?.[1]
+  const juegoJs = JUEGOS_JS.exec(x.pkg)?.[1]
+  if (hay('project.godot')) fuera.juegos = 'es un proyecto de Godot (project.godot)'
+  else if (bevy) fuera.juegos = `usa ${bevy}, un motor de juegos de Rust`
+  else if (juegoPy) fuera.juegos = `usa ${juegoPy}, para hacer juegos en Python`
+  else if (hay('main.lua') && (hay('conf.lua') || /\blove\.(load|draw|update)\b/.test(leer(dir, 'main.lua', 256 * 1024) ?? ''))) fuera.juegos = 'es un juego de LÖVE (main.lua)'
+  else if (juegoJs) fuera.juegos = `usa ${juegoJs}, para hacer juegos en la web`
+
+  // ---- ingeniería inversa: una carpeta de muestras y la ficha del caso
+  const caso = lista.find((f) => /^(caso|CASO)\.(ya?ml|md|json)$/.test(f))
+  if (caso && lista.some((f) => f.startsWith('muestras/'))) fuera.inversa = `tiene muestras/ y la ficha del caso (${caso})`
+
+  // ---- bibliotecas (código para que lo usen otros programas, no una app)
+  if (!x.web && !x.terminal && !fuera.juegos && !fuera.empresa) {
+    let pkg: { exports?: unknown; main?: unknown; module?: unknown; private?: unknown } = {}
+    try {
+      pkg = JSON.parse(x.pkg || '{}')
+    } catch {}
+    const libRs = x.cargo && (/^\[lib\]/m.test(x.cargo) || hay('src/lib.rs')) && !hay('src/main.rs')
+    const libPy = (hay('pyproject.toml') || hay('setup.py')) && /^\s*name\s*=|name\s*=\s*['"]/m.test(x.py) && !hay('manage.py')
+    if (pkg.exports || ((pkg.main || pkg.module) && pkg.private !== true && x.pkg)) fuera.bibliotecas = 'package.json dice qué ofrece a otros programas («exports» o «main») y no es una app'
+    else if (libRs) fuera.bibliotecas = 'es una biblioteca de Rust (src/lib.rs)'
+    else if (libPy && !fuera.agentes) fuera.bibliotecas = 'es un paquete de Python para instalar, sin app ni programa de terminal'
+  }
+  return fuera
 }
