@@ -2,6 +2,7 @@
  * Qué tipo de software es una carpeta, mirando solo sus archivos (sin correr nada): en qué lenguajes está, qué
  * archivos de paquetes tiene y si es un programa de terminal o una app web.
  */
+import { sistemaDe } from './empresa/sistema'
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Perfil, TipoSoftware } from './tipos'
@@ -180,6 +181,11 @@ export function tiposDe(dir: string, lista: string[], x: Leido): Partial<Record<
   else if (lista.some((f) => nombre(f) === 'hooks.py' && poco(f) && /app_name|app_title/.test(leer(dir, f, 64 * 1024) ?? '')) && lista.some((f) => nombre(f) === 'modules.txt')) fuera.empresa = 'es una app de Frappe o ERPNext'
   else if (lista.some((f) => /(^|\/)core\/modules\/mod\w+\.class\.php$/.test(f)) || /dolibarr/i.test(leer(dir, 'composer.json') ?? '')) fuera.empresa = 'es un módulo de Dolibarr'
   else if (hay('artisan') && /laravel\/framework/.test(leer(dir, 'composer.json') ?? '') && lista.some((f) => /^(app|modules?|Modules)\//.test(f) && FACTURACION.test(f))) fuera.empresa = 'es una app de Laravel con módulos de facturación o inventario'
+  else {
+    // los sistemas de empresa conocidos (Dolibarr, Odoo, InvenTree, Twenty, ERPNext), enteros
+    const s = sistemaDe(dir, lista)
+    if (s) fuera.empresa = s.motivo
+  }
 
   // ---- electrónica
   const ino = lista.find((f) => /\.(ino|kicad_pcb|kicad_sch)$/.test(f))

@@ -19,7 +19,7 @@ import { TGH_ROOT } from './paths'
 
 export type TipoPieza =
   | 'usuarios' | 'tu' | 'direccion' | 'pagina' | 'entrada' | 'camino' | 'base' | 'fotos' | 'pagos' | 'correos' | 'ia' | 'sms'
-  | 'cuentas' | 'cola' | 'cache' | 'busqueda' | 'nube' | 'contenedor' | 'funcion'
+  | 'cuentas' | 'cola' | 'cache' | 'busqueda' | 'nube' | 'contenedor' | 'funcion' | 'errores'
 export type Estado = 'funciona' | 'prueba' | 'falta'
 export interface Camino { metodo: string; ruta: string; archivo: string }
 export interface PiezaMapa {
@@ -282,7 +282,7 @@ export async function iconoAws(archivo: string, carpeta = HOME_ICONOS()): Promis
 }
 
 // ---------------------------------------------------------------- servicios de afuera
-interface Servicio { tipo: TipoPieza; marca: string; claves: string[] }
+interface Servicio { tipo: TipoPieza; marca: string; claves: string[]; id?: string; nombre?: string }
 /** Paquete de npm → servicio. */
 const PAQUETES: [RegExp, Servicio][] = [
   [/^stripe$|^@stripe\//, { tipo: 'pagos', marca: 'Stripe', claves: ['STRIPE_SECRET_KEY'] }],
@@ -300,6 +300,8 @@ const PAQUETES: [RegExp, Servicio][] = [
   [/^twilio$/, { tipo: 'sms', marca: 'Twilio', claves: ['TWILIO_AUTH_TOKEN'] }],
   [/^next-auth$|^@auth\//, { tipo: 'cuentas', marca: 'Auth.js', claves: ['AUTH_SECRET', 'NEXTAUTH_SECRET'] }],
   [/^@clerk\//, { tipo: 'cuentas', marca: 'Clerk', claves: ['CLERK_SECRET_KEY'] }],
+  [/^@boxyhq\/saml-jackson$/, { id: 'cuentas:saml', tipo: 'cuentas', marca: 'SAML (Jackson)', nombre: 'Entrar con la empresa', claves: [] }],
+  [/^@sentry\//, { tipo: 'errores', marca: 'Sentry', claves: ['SENTRY_DSN', 'NEXT_PUBLIC_SENTRY_DSN'] }],
   [/^better-auth$/, { tipo: 'cuentas', marca: 'Better Auth', claves: ['BETTER_AUTH_SECRET'] }],
   [/^@supabase\/supabase-js$/, { tipo: 'base', marca: 'Supabase', claves: ['SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_URL'] }],
   [/^firebase$|^firebase-admin$/, { tipo: 'base', marca: 'Firebase', claves: ['FIREBASE_API_KEY', 'NEXT_PUBLIC_FIREBASE_API_KEY'] }],
@@ -336,6 +338,7 @@ const QUE: Record<TipoPieza, string> = {
   correos: 'El servicio que manda los correos: confirmaciones, avisos y recuperar la clave.',
   ia: 'Una inteligencia artificial de afuera a la que tu app le pide cosas.',
   sms: 'Mensajes y avisos al celular.',
+  errores: 'Te avisa cuando algo falla en tu app, con lo que estaba pasando en ese momento.',
   cuentas: 'Crear cuenta, entrar y salir. Cada persona ve solo lo suyo.',
   cola: 'Una fila de tareas que se hacen por detrás, sin que la persona espere.',
   cache: 'Una memoria rápida: guarda respuestas a mano para contestar más rápido.',
@@ -344,7 +347,7 @@ const QUE: Record<TipoPieza, string> = {
   contenedor: 'Una parte que corre en una caja aparte (Docker), con todo lo que necesita adentro.',
   funcion: 'Un pedazo de código que corre solo cuando lo llaman, en la nube.',
 }
-const NOMBRE: Partial<Record<TipoPieza, string>> = { base: 'Base de datos', fotos: 'Fotos y archivos', pagos: 'Pagos', correos: 'Correos', ia: 'IA', sms: 'Avisos', cuentas: 'Cuentas', cola: 'Tareas de fondo', cache: 'Memoria rápida', busqueda: 'Buscador' }
+const NOMBRE: Partial<Record<TipoPieza, string>> = { base: 'Base de datos', fotos: 'Fotos y archivos', pagos: 'Pagos', correos: 'Correos', ia: 'IA', sms: 'Avisos', cuentas: 'Cuentas', cola: 'Tareas de fondo', cache: 'Memoria rápida', busqueda: 'Buscador', errores: 'Aviso de errores' }
 
 /** Hosting → nombre e id en precios.yml. */
 const HOSTS: [string, string, string][] = [['render.yaml', 'render', 'Render'], ['render.yml', 'render', 'Render'], ['vercel.json', 'vercel', 'Vercel'], ['netlify.toml', 'netlify', 'Netlify'], ['fly.toml', 'fly', 'Fly.io'], ['railway.json', 'railway', 'Railway'], ['railway.toml', 'railway', 'Railway'], ['wrangler.toml', 'cloudflare', 'Cloudflare'], ['wrangler.jsonc', 'cloudflare', 'Cloudflare'], ['app.yaml', 'gcp', 'Google Cloud'], ['Procfile', 'heroku', 'Heroku']]
@@ -439,7 +442,10 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   }
 
   // ---- fotos y archivos
-  const subeFotos = [...grupos.keys()].filter((g) => /^(archivos|fotos|imagenes|images|uploads?|subir|media|files)$/.test(g))
+  // «assets» puede ser cualquier cosa: cuenta solo si su código guarda o entrega archivos (como /api/assets de wishlist)
+  const tocaArchivos = /\b(readFile|createReadStream|writeFile|createWriteStream|sendFile|formData\(|multer|busboy|formidable|putObject|uploads?\/)/
+  const subeFotos = [...grupos.keys()].filter((g) => /^(archivos|fotos|imagenes|images|uploads?|subir|media|files)$/.test(g)
+    || (g === 'assets' && grupos.get(g)!.some((c) => tocaArchivos.test(porRuta.get(c.archivo)?.texto ?? ''))))
   if (subeFotos.length) pieza({ id: 'fotos', tipo: 'fotos', nombre: 'Fotos y archivos', nota: 'las que sube la gente', archivos: subeFotos.flatMap((g) => grupos.get(g)!.map((c) => c.archivo)).filter((x, i, xs) => xs.indexOf(x) === i) })
 
   // ---- lo de Puzel: cuentas, correos, pagos, tareas de fondo (servidor/base)
@@ -463,7 +469,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
   for (const [n, desde] of deps) {
     const s = PAQUETES.find(([re]) => re.test(n))?.[1]
     if (!s) continue
-    const id: string = s.tipo
+    const id: string = s.id ?? s.tipo
     const ya = piezas.find((x) => x.id === id)
     const donde = codigo.filter((a) => a.texto.includes(`'${n}'`) || a.texto.includes(`"${n}"`) || a.texto.includes(`'${n}/`)).map((a) => a.ruta)
     if (ya) {
@@ -472,7 +478,7 @@ export async function mapaInfra(dir: string, o: Opciones = {}): Promise<MapaInfr
       continue
     }
     const conClave = s.claves.length === 0 || s.claves.some(puesta)
-    const nombre = NOMBRE[s.tipo] ?? s.marca
+    const nombre = s.nombre ?? NOMBRE[s.tipo] ?? s.marca
     // si ni el .env.example ni el código nombran su clave, se configura de otra forma (por ejemplo, en los ajustes de la app)
     if (!conClave && !s.claves.some((k) => claves.has(k) || codigo.some((a) => leeDelEnv(k).test(a.texto)))) {
       pieza({ id, tipo: s.tipo, nombre, nota: s.marca === nombre ? 'se configura en la app' : s.marca, marca: s.marca, archivos: ordenar(donde.length ? donde : [desde]), estado: 'falta', falta: 'No usa el archivo .env para esto: se configura dentro de la app misma, en sus ajustes, cuando ya está funcionando.' })

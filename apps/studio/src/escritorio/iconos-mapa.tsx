@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
 
 export type TipoIcono =
   | 'usuarios' | 'tu' | 'direccion' | 'pagina' | 'entrada' | 'camino' | 'base' | 'fotos' | 'pagos' | 'correos' | 'ia' | 'sms'
-  | 'cuentas' | 'cola' | 'cache' | 'busqueda' | 'nube' | 'contenedor' | 'funcion'
+  | 'cuentas' | 'cola' | 'cache' | 'busqueda' | 'nube' | 'contenedor' | 'funcion' | 'errores'
 
 /** Categorías con los colores de AWS (los mismos de su paquete de íconos de arquitectura). */
 export const CATEGORIA = {
@@ -24,18 +24,19 @@ export const CATEGORIA = {
   seguridad: { nombre: 'Seguridad', color: '#DD344C' },
   integrar: { nombre: 'Mensajes y pagos', color: '#E7157B' },
   ia: { nombre: 'Inteligencia artificial', color: '#01A88D' },
+  vigilar: { nombre: 'Vigilar', color: '#E7157B' },
 } as const
 export type Categoria = keyof typeof CATEGORIA
 export const CATEGORIA_DE: Record<TipoIcono, Categoria> = {
   usuarios: 'personas', tu: 'personas', direccion: 'red', pagina: 'web', entrada: 'red', camino: 'calcular', base: 'datos', fotos: 'guardar',
   pagos: 'integrar', correos: 'integrar', ia: 'ia', sms: 'integrar', cuentas: 'seguridad', cola: 'integrar', cache: 'datos', busqueda: 'red',
-  nube: 'calcular', contenedor: 'calcular', funcion: 'calcular',
+  nube: 'calcular', contenedor: 'calcular', funcion: 'calcular', errores: 'vigilar',
 }
 export const colorDe = (t: TipoIcono) => CATEGORIA[CATEGORIA_DE[t]].color
 export const NOMBRE_ICONO: Record<TipoIcono, string> = {
   usuarios: 'Celular y computador', tu: 'Tú, administración', direccion: 'Dirección web', pagina: 'Página web', entrada: 'Entrada del servidor', camino: 'Camino',
   base: 'Base de datos', fotos: 'Fotos y archivos', pagos: 'Pagos', correos: 'Correos', ia: 'IA', sms: 'Avisos y SMS', cuentas: 'Cuentas y entrar',
-  cola: 'Cola de trabajos', cache: 'Memoria rápida', busqueda: 'Búsqueda', nube: 'Publicar en la nube', contenedor: 'Contenedor', funcion: 'Función',
+  cola: 'Cola de trabajos', cache: 'Memoria rápida', busqueda: 'Búsqueda', nube: 'Publicar en la nube', contenedor: 'Contenedor', funcion: 'Función', errores: 'Aviso de errores',
 }
 
 const W = '#fff'
@@ -206,6 +207,16 @@ const DIBUJO: Record<TipoIcono, (c: string) => ReactNode> = {
       <path d="M16 25.5 40 37.5l24-12M40 37.5v29" />
       <path d="M22 32v21M28 35v21M34 38v21" />
       <path d="M45 46.5l14-7M45 54.5l14-7" />
+    </>
+  ),
+  errores: (c) => (
+    <>
+      <rect x="11" y="15" width="50" height="36" rx="3" />
+      <path d="M28 62h16M36 51v11" />
+      <path d="M16 36h9l4-9 6 17 4-8h6" />
+      <path d="M57 31 71 55H43z" fill={c} />
+      <path d="M57 39v8" />
+      <circle cx="57" cy="51" r="1.5" fill={W} stroke="none" />
     </>
   ),
   funcion: () => (

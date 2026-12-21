@@ -237,3 +237,41 @@ it('react-email arma los correos pero no los manda: el que manda es nodemailer',
   expect(c.falta).toMatch(/SMTP_HOST/)
   expect(c.archivos).toContain('lib/email.ts')
 })
+
+it('Sentry y el inicio de sesión de empresas (SAML con Jackson) salen en el mapa, aparte de las cuentas normales', async () => {
+  const d = join(casa, 'saas-saml')
+  escribir(d, {
+    'package.json': JSON.stringify({ dependencies: { next: '15', 'next-auth': '4', '@sentry/nextjs': '8', '@boxyhq/saml-jackson': '1' } }),
+    'sentry.client.config.ts': "import * as Sentry from '@sentry/nextjs'\nSentry.init({ dsn: process.env.NEXT_PUBLIC_SENTRY_DSN })",
+    'lib/jackson.ts': "import jackson from '@boxyhq/saml-jackson'",
+    '.env.example': 'NEXTAUTH_SECRET=\nNEXT_PUBLIC_SENTRY_DSN=\n',
+  })
+  const m = await mapaInfra(d, { abierta: true, iconoAws: sinAws })
+  const s = m.piezas.find((p) => p.id === 'errores')!
+  expect(s).toMatchObject({ tipo: 'errores', marca: 'Sentry', estado: 'falta' })
+  expect(s.falta).toMatch(/NEXT_PUBLIC_SENTRY_DSN/)
+  expect(s.archivos).toContain('sentry.client.config.ts')
+  const saml = m.piezas.find((p) => p.id === 'cuentas:saml')!
+  expect(saml).toMatchObject({ tipo: 'cuentas', estado: 'funciona' })
+  expect(saml.nombre).toMatch(/empresa/i)
+  expect(saml.archivos).toContain('lib/jackson.ts')
+  // las cuentas normales siguen siendo Auth.js
+  expect(m.piezas.find((p) => p.id === 'cuentas')!.marca).toBe('Auth.js')
+})
+
+it('«assets» cuenta como fotos y archivos solo si el código guarda o entrega archivos subidos', async () => {
+  const d = join(casa, 'assets-si')
+  escribir(d, {
+    'package.json': JSON.stringify({ dependencies: { '@sveltejs/kit': '2' } }),
+    'src/routes/api/assets/[...path]/+server.ts': "import { readFile } from 'fs/promises'\nexport const GET = async ({ params }) => new Response(await readFile(`uploads/${params.path}`))",
+  })
+  const si = await mapaInfra(d, { abierta: true, iconoAws: sinAws })
+  expect(si.piezas.find((p) => p.id === 'fotos')?.archivos).toEqual(['src/routes/api/assets/[...path]/+server.ts'])
+  const e = join(casa, 'assets-no')
+  escribir(e, {
+    'package.json': JSON.stringify({ dependencies: { '@sveltejs/kit': '2' } }),
+    'src/routes/api/assets/+server.ts': "export const GET = async () => Response.json({ version: '1.0' })",
+  })
+  const no = await mapaInfra(e, { abierta: true, iconoAws: sinAws })
+  expect(no.piezas.find((p) => p.id === 'fotos')).toBeUndefined()
+})

@@ -77,10 +77,59 @@ Código: `src/perfiles/estaticas/empresa.ts` → `reglasEmpresa(copia)`. 14 regl
 | simonluijk/django-invoice | Casi todo sin medir: es una app reutilizable sin rutas ni ajustes. | Falsos positivos corregidos: una migración con el texto `status` contaba como ruta de salud, y «no encontré dónde se borra» daba «cumple» (ahora «sin medir»). |
 | LaravelDaily/laravel-invoices | Es un paquete de PDF, no una app: casi todo sin medir. | Falso positivo corregido: «numera con secuencia» sin haber visto numeración (ahora «sin medir»). |
 
+## Web empresarial con la app encendida
+
+Código: `packages/puzel/src/perfiles/empresa/`: `adaptador.ts` (el formato: acciones como «entrar como admin», «crear
+factura», «emitirla», «borrarla», «sacar stock», «respaldar»), `reglas.ts` (las reglas, sin IA), un adaptador por
+sistema (`dolibarr.ts`, `inventree.ts`, `odoo.ts`, `twenty.ts`, `erpnext.ts`), `recetas.ts` (cómo se enciende cada uno
+desde cero con su imagen oficial y cómo se respalda y restaura), `docker.ts` (Docker encerrado) y `index.ts`
+(`empresaEnVivo`). En «Revisar tu app» se suma a la parte que lee el código (`perfiles/index.ts`): una sola regla por
+número; gana «falta» si cualquiera de las dos falta. Se salta con `saltar: ['empresa']` y sin internet queda «sin
+medir».
+
+Mide 14 reglas: WEB-01, 02, 05, 06, 07, 08, 10, 11, 13, 15, 20, 21, 29 y 43 (las 10 de §6 y cuatro más). Una acción que
+el adaptador no sabe hacer deja la regla «sin medir» con el motivo; una regla que no corresponde (un CRM no tiene
+facturas) dice «no aplica». Cada prueba que se apoya en un rechazo tiene antes un **control** que debe funcionar
+(el administrador sí puede crear el usuario, el borrador sí se cambia y se borra, una salida de 1 unidad sí sale): si el
+control falla, la regla queda «sin medir» y no «cumple».
+
+**Pruebas** (`test/perfiles-empresa-vivo.test.ts`, 19, sin Docker): un servidor de mentira por sistema que habla su API
+(`test/perfiles/empresa/servidores.ts`) sobre un mismo negocio en memoria (`nucleo.ts`), en versión buena y con fallas
+plantadas: borrar lo emitido, cambiar el monto de lo emitido, números repetidos al emitir a la vez, números gastados por
+las que fallan, ver lo ajeno, empresas mezcladas, la sesión que sigue tras desactivar, un usuario limitado que crea
+llaves de administrador, escalar a administrador, sin historial, stock negativo, stock en carrera, «recortar» el stock
+sin avisar, un respaldo que pierde clientes y una ruta de salud que muestra claves. Además: un adaptador vacío no da
+ningún «cumple», un adaptador que se rompe tampoco, y la sección de un módulo de Dolibarr en «Revisar tu app».
+
+**Docker**: solo imágenes oficiales con versión fija, todo con nombre `puzel-erp-<sistema>-…` y etiqueta `puzel=erp`, red
+`--internal` (verificado: desde el contenedor de Dolibarr `curl https://example.com` no sale) y sin puertos publicados:
+Puzel les habla por su IP desde este computador. Contraseñas nuevas en cada corrida, solo en memoria. Al terminar se
+borran sus contenedores, volúmenes y red y las imágenes que bajó; antes de bajar una imagen se mira el disco (C: en WSL)
+y no se baja si quedarían menos de 2,5 GB.
+
+**Sistemas reales** (2026-12-21, uno a la vez y borrado al terminar):
+
+| Sistema | Resultado | Revisión a mano |
+|---|---|---|
+| Dolibarr 22.0.5 + MariaDB 11.8 (encendió en 43–49 s; corrida completa 79–123 s) | 10 cumple, 3 falta, 1 sin medir. Faltan: ruta de salud pública (05), historial con antes y después (15) y **se pudo borrar la última factura emitida** (20). | Aciertos: `/api/index.php/status` pide llave; Dolibarr guarda en el cliente solo quién y cuándo lo cambió por última vez; borra una validada si es la última y no tiene pagos (la anterior no se pudo). WEB-21 cumple, pero 17 y 18 de 30 emisiones a la vez (en dos corridas) dieron error 500 («Duplicate entry … uk_facture_ref»): la llave única de la base es la que evita el número repetido. WEB-10 sin medir: multiempresa necesita el módulo Multicompany. Falsos positivos corregidos: la sesión del usuario limitado se probaba con `/users/info` (que no puede leer) y quedaba sin medir; crear 30 borradores a la vez daba 500 en Dolibarr (ahora se crean de a uno: lo que se prueba es la numeración al emitir); el respaldo se cargaba mientras MariaDB todavía se preparaba. |
+| InvenTree 1.7.7 + PostgreSQL 16 (70–79 s; 102–128 s) | 8 cumple, 1 falta, 1 sin medir, 4 no aplica. Falta WEB-29. | Acierto: nunca queda negativo, pero **acepta sacar 6 teniendo 5 y responde bien a salidas sin stock**: descuenta solo lo que hay sin avisar (`take_stock`: `quantity = min(quantity, self.quantity)`). No aplica: facturas (20, 21), multiempresa (10) y «solo lo mío» (08). Falsos positivos corregidos: WEB-29 contaba el recorte como si fuera stock negativo (ahora lo dice tal cual); WEB-13 daba «cumple» con un usuario que en realidad no podía gestionar usuarios (InvenTree exige «staff»): se agregó el control y ahora el rechazo es «Only a superuser can adjust this field». |
+| Odoo 19.0 (20261215) + PostgreSQL 16, módulos account y stock (43 s; 87 s) | 11 cumple, 2 falta, 1 no aplica. Faltan WEB-13 y WEB-29. | Aciertos: un usuario con «Derechos de acceso» (`base.group_erp_manager`) **se agregó a sí mismo al grupo de Ajustes** (administrador) por la API; con 5 unidades **dejó despachar 6 y el stock quedó en −1** (Odoo permite stock negativo de fábrica). Multiempresa cumple: la empresa B no ve ni puede facturarle al cliente de A. Falsos positivos corregidos: WEB-29 daba «cumple» porque el adaptador mandaba un campo que Odoo 19 ya no tiene (`name` en `stock.move`) y todo «se rechazaba»: de ahí salió el control de la salida de 1 unidad; la empresa B no podía facturar ni a su propio cliente (le faltaba plan de cuentas). |
+| Twenty 2.74.0 + PostgreSQL 16 + Redis 7 (66 s; 135 s) | 9 cumple, 1 sin medir, 4 no aplica. | Cumple todo lo que se puede medir en un CRM: cada espacio de trabajo es una «empresa» y no se mezclan; la línea de tiempo guarda antes y después. WEB-13 sin medir (haría falta un rol propio que gestione usuarios). Falsos positivos corregidos: WEB-07 daba «cumple» porque el rechazo era un error de formato («roleId» faltaba), no de permiso: de ahí salió el control del administrador; WEB-15 daba «falta» porque en la 2.x la línea de tiempo cambió de forma (`recordUpdated`); crear un segundo espacio pedía `IS_WORKSPACE_CREATION_LIMITED_TO_SERVER_ADMINS=false`. |
+| ERPNext 15.129.3 + MariaDB 11.8 + Redis 7, como frappe_docker sin nginx (2,3 min; 300 s) | 11 cumple, 2 sin medir, 1 no aplica. | Cumple: lo emitido no se borra ni se cambia y se anula sin desaparecer; numeración seguida (el número se pone al crear el borrador); stock negativo rechazado (`NegativeStockError`); el respaldo con `bench backup` se restaura en un sitio nuevo con `bench restore`. Sin medir: multiempresa y «gestiona usuarios» (en ERPNext eso es «System Manager», que ya es administrador). Falso positivo corregido: sin la cabecera `X-Frappe-Site-Name` Frappe responde 404 a todo, y WEB-06 habría dado «cumple» sin probar nada. |
+
+C: tenía 5,4 GB libres al empezar y 4,4 GB al terminar (el disco de WSL creció ~1 GB al bajar ERPNext; lo demás reusó
+espacio de adentro). No quedó nada de Puzel en Docker: ni contenedores, ni volúmenes, ni redes, ni imágenes nuevas.
+
+Lo que falta: WEB-08/10/12 por el navegador (hoy solo por la API), adjuntos en WEB-14 y WEB-43, editar precio y factura
+en borrador en WEB-15, «solo lo mío» en Odoo (CRM o ventas) y ERPNext (permisos de usuario), multiempresa en Dolibarr
+(Multicompany) y ERPNext, y que la IA barata proponga adaptadores para apps que no son estos cinco (hoy, una app de
+empresa desconocida queda «sin medir»). Los módulos de Dolibarr y Odoo se montan en solo lectura sobre la imagen
+oficial; una copia modificada del núcleo de estos sistemas se prueba con la versión oficial (se avisa).
+
 ## Lo que queda
 
 - API Extractor, griffe y Are The Types Wrong? como herramientas bajadas (hoy: comparación propia).
-- Las reglas que necesitan encender la app, compilar o un simulador (etapa E2).
+- Las reglas que necesitan encender la app, compilar o un simulador (etapa E2): web empresarial ya está (arriba); faltan electrónica, juegos e ingeniería inversa.
 - Leer el código con ast-grep en vez de expresiones regulares (los ayudantes de `estaticas/codigo.ts` están aislados
   para cambiarlos).
 

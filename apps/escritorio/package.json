@@ -1,6 +1,6 @@
 {
   "name": "@tgh/escritorio",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "description": "Puzel de escritorio: la ventana y las terminales. Las páginas son las del Studio.",
