@@ -1,6 +1,6 @@
 import { homedir } from 'node:os'
 import { expect, it } from 'vitest'
-import { esGenerico, explicarFalla, LARGO_DETALLE, sinSecretos, sumarRegistro } from '../src/falla-asistente'
+import { elFinal, esGenerico, explicarFalla, LARGO_DETALLE, sinSecretos, sumarRegistro } from '../src/falla-asistente'
 import { t } from '../src/idioma'
 
 const error = 'Unexpected server error. Check server logs for details.'
@@ -45,4 +45,17 @@ it('lo que se guarda tiene un largo máximo', () => {
   for (let i = 0; i < 200; i++) r = sumarRegistro(r, renglon(`falla ${i} ${'palabra '.repeat(900)}`))
   expect(r.length).toBeLessThanOrEqual(12_000)
   expect(explicarFalla({ error, registro: r }).detalle.length).toBeLessThanOrEqual(LARGO_DETALLE)
+})
+it('no se vuelve lento con lo que escriba el asistente', () => {
+  const t0 = Date.now()
+  for (const x of ['token', 'a', 'https://', 'a@', 'sk-', '"', 'x="', 'a.', ' :', '\\n ']) {
+    const largo = x.repeat(Math.ceil(60_000 / x.length))
+    sinSecretos(largo)
+    explicarFalla({ error, registro: `level=ERROR error="${largo.slice(0, 11_000)}` })
+  }
+  expect(Date.now() - t0).toBeLessThan(2000)
+})
+it('una clave cortada por el tope no queda a medias', () => {
+  expect(elFinal(`clave-secreta-larga\n${'x'.repeat(90)}\n`, 100)).toBe(`${'x'.repeat(90)}\n`)
+  expect(elFinal('corto', 100)).toBe('corto')
 })
