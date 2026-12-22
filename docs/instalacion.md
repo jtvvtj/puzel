@@ -2,6 +2,13 @@
 
 La forma más simple es el programa de escritorio: bájalo de [puzelagent.com](https://puzelagent.com) y sigue los pasos de [escritorio.md](escritorio.md#instalarlo). En Mac, la primera vez hay que permitirlo en **Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente**.
 
+| Sistema | Archivo | Qué necesitas |
+|---|---|---|
+| **Windows** 10 u 11 | `Puzel-Instalador.exe` | Nada más. Si no tienes WSL (el Linux de Microsoft), Puzel ofrece prepararlo la primera vez |
+| **Linux** x86-64 | `Puzel-x86_64.AppImage` o `Puzel-amd64.deb` | Ubuntu 22.04 o más nuevo, Debian 12 o más nuevo, o uno basado en ellos (Mint, Pop!_OS…) |
+| **Mac** con chip M1 o más nuevo | `Puzel-Mac-AppleSilicon.dmg` | macOS 13 o más nuevo |
+| **Mac** con Intel | `Puzel-Mac-Intel.dmg` | macOS 13 o más nuevo |
+
 Lo que sigue es para instalarlo desde la terminal.
 
 En un Mac usa el programa de escritorio. La línea de abajo también instala ahí, pero sin él Puzel no puede encerrar a la IA y «Crear» no la deja trabajar.
@@ -12,7 +19,12 @@ En un Mac usa el programa de escritorio. La línea de abajo también instala ah�
 curl -fsSL https://raw.githubusercontent.com/jtvvtj/puzel/main/install.sh | bash
 ```
 
-Necesita `git`, `curl`, `tar` y unos 3 GB. Deja todo en `~/.puzel` y el comando en `~/.local/bin/puzel`. Si no tienes Node 24, baja la versión oficial a `~/.puzel/node` y comprueba su huella; no cambia el Node de tu sistema.
+```bash
+puzel doctor     # revisa que esté todo
+puzel crear      # abre la página para crear tu primera app
+```
+
+Necesita `git`, `curl`, `tar` y unos 3 GB, y no usa `sudo`. Deja todo en `~/.puzel` y el comando en `~/.local/bin/puzel`. Si no tienes Node 24, baja la versión oficial a `~/.puzel/node` y comprueba su huella; no cambia el Node de tu sistema.
 
 | Opción | Qué hace |
 |---|---|

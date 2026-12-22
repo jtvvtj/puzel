@@ -1,4 +1,37 @@
-# Tienda de conexiones: investigación (2026-12-21)
+# Tienda de conexiones
+
+Lo que le puedes agregar a tu app: cobrar, mandar correos y mensajes, enviar paquetes, emitir boletas y facturas, usar IA y más. Cada ficha dice qué hace, **cómo se prueba sin pagar**, qué necesitas para usarla de verdad y en qué países sirve.
+
+| | |
+|---:|---|
+| **390** | servicios revisados en su página oficial. Lo que no se pudo confirmar ahí lo dice la ficha |
+| **79** | países, más los que sirven en todo el mundo |
+| **48** | listos para «Agregar a tu app» con un clic |
+| **189** | se pueden probar gratis |
+
+Por tipo: 153 de pagos, 72 de boletas y facturas, 64 de envíos, 45 de ventas y tiendas, 24 de mensajes, 17 de datos y calendarios, 7 de IA, 4 de automatización, 2 de redes y 2 de nube.
+
+## «Agregar a tu app»
+
+Copia a tu app un archivo pequeño y probado, y anota qué claves hacen falta, **sin su valor**. Las claves de verdad las pones tú en el archivo `.env` de tu app: Puzel no las escribe, no las muestra y no se las pasa a la IA. Ojo: ese archivo está dentro de la carpeta que la IA sí ve.
+
+Cada uno de los 48 viene con un servicio de mentira para probarlo sin cuenta. Entre otros: Mercado Pago, Transbank Webpay, Flow, Khipu, Stripe, PayPal, Wompi, Conekta, Redsys, Mercado Libre, Shopify, Bsale, OpenFactura, WhatsApp Business, Telegram, Discord, Slack, Twilio, Gmail, Resend, Google Sheets, Google Calendar, Google Maps, Notion, Airtable, n8n, OpenRouter, Groq, Mistral y Google AI Studio. Para sumar uno: [adaptadores.md](adaptadores.md).
+
+## Los que existen pero no tienen una conexión abierta
+
+Muchos servicios importantes (varias empresas de envíos, bancos, servicios del Estado) **sí se pueden conectar a una app, pero no lo dejan hacer a cualquiera**: la conexión se pide como empresa, con contrato, ejecutivo comercial, volumen mínimo o certificación. Puzel no los esconde: los muestra con la marca **«API con contrato de empresa»**, te dice **qué pedir y a quién**, y te ofrece **alternativas que sí puedes usar mientras tanto** (por ejemplo, un agregador de envíos). 173 de los 390 piden algún trámite así, y para 88 es la única forma.
+
+<p align="center">
+  <img src="../assets/capturas/api-con-contrato.webp" alt="Ficha de Chilexpress: existe, pero su conexión no es pública; qué pedir y a quién, y alternativas como Shipit, Enviame y Bsale" width="75%">
+</p>
+
+## Marcas y fechas
+
+Los nombres y logos son de sus dueños; Puzel no está asociado con ellos. Un logo solo se muestra cuando la marca lo permite; si no, va un ícono neutro. Los límites gratis cambian seguido, por eso cada ficha lleva su fecha de revisión.
+
+---
+
+# La investigación detrás de la Tienda (2026-12-21)
 
 Catálogo: `data/conexiones/conexiones.yml` más las regiones de `data/conexiones/regiones/` (390 conexiones activas, tras unir las repetidas). Lo revisa `packages/puzel/src/conexiones.ts`
 (prueba: `packages/puzel/test/conexiones.test.ts`). La pantalla es la **Tienda de conexiones** (`/conexiones`, en el menú
