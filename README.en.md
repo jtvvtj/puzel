@@ -226,7 +226,7 @@ flowchart LR
 | **The AI works in isolation** | Claude Code and OpenCode only see your app's folder. They cannot see your other files, your drives, your terminals or your local network, and they reach the internet only over https. If the system cannot isolate them, Puzel does not let them run code. Isolation can be turned off, and Codex or a plain terminal are not isolated: the screen says so |
 | **Puzel does not give your keys to the AI** | The store notes which keys are needed, never their values, and Puzel does not write or show them. You put them in your app's `.env`. Note: that file sits inside the folder the AI can see |
 | **Your app is tested separately** | It is built, tested and shown in another isolated space, without internet. Payments, emails and AI are fake while you test |
-| **Verifiable downloads** | Every release publishes the SHA-256 fingerprint of each installer, and «Update» installs nothing whose fingerprint does not match. Signing downloads with cosign is ready in the code and **will be switched on in an upcoming release** |
+| **Verifiable downloads** | Every release publishes the SHA-256 fingerprint of each installer, and «Update» installs nothing whose fingerprint does not match. From the release after 0.7.0 on, they are also signed with [cosign](docs/escritorio.md), and Puzel does not update to one without its signature |
 | **Pieces with a known origin** | Each piece is copied with its author and licence. Puzel never writes outside your project |
 
 What this covers and what it does not (for example, the AI can read the key of the AI service you chose, because it needs it): [SECURITY.md](SECURITY.md) (Spanish). Found a security flaw? Do not open an issue: follow the steps in that file.

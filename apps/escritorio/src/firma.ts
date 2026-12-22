@@ -12,7 +12,10 @@ import { createPublicKey, verify } from 'node:crypto'
  * Vacía = todavía no se firma: la actualización se comprueba solo con la huella de GitHub (y se avisa en el registro).
  * Ver docs/escritorio.md, «Firma de las descargas».
  */
-export const LLAVE_PUBLICA = ``
+export const LLAVE_PUBLICA = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHZt2eMz5KBE/r5Zm3SSOWW3wAEFb
+yu+OJS+uJxddEaNx8ldcSNV82ibyUH26AeHl+0IHldfLjsFs8Ub0tE5xig==
+-----END PUBLIC KEY-----`
 
 /** Nombres de los archivos que acompañan a cada versión. */
 export const LISTA = 'SHA256SUMS.txt'
