@@ -1,0 +1,8 @@
+{
+  "adaptador.shopify.clave.access_token": "Only if you already have an old app created in your store's admin: its token (it starts with shpat_). If it's set, it's used instead of asking for a new one. It's secret: it goes only in .env.",
+  "adaptador.shopify.clave.client_id": "Your app's Client ID. You get it in the Shopify Dev Dashboard, in your app → Settings. To test for free, create a development store right there (Stores → Create store → Dev): it doesn't take real payments.",
+  "adaptador.shopify.clave.client_secret": "Your app's Client secret, in the Shopify Dev Dashboard → your app → Settings. It's used to get the token and to check the signature of notifications. It's secret: it goes only in .env.",
+  "adaptador.shopify.clave.tienda": "Your store's name: what comes before .myshopify.com in its address (for example, my-store). The app has to be installed on that store and belong to the same organization.",
+  "adaptador.shopify.clave.version": "Shopify API version, like 2026-10. Empty = 2026-10.",
+  "adaptador.shopify.uso": "listarProductos({ cantidad, buscar }), crearProducto({ titulo, estado }) and listarPedidos({ cantidad }); in your notifications route, verificarAviso(rawBody, headers) and process it only if primeraVez(aviso.id)."
+}

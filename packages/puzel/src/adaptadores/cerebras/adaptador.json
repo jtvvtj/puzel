@@ -1,0 +1,10 @@
+{
+  "id": "cerebras",
+  "modulo": "modulo.ts",
+  "archivo": "cerebras.ts",
+  "claves": [
+    { "nombre": "CEREBRAS_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.cerebras.clave.api_key" },
+    { "nombre": "CEREBRAS_MODELO", "obligatoria": false, "secreta": false, "explica": "adaptador.cerebras.clave.modelo" }
+  ],
+  "uso": "adaptador.cerebras.uso"
+}

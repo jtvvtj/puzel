@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn'
 import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
 export interface ChatProps {
@@ -188,7 +188,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
                 <div key={x.id} className={cn('group flex items-center rounded-md', x.id === conv && 'bg-accent')}>
                   <button type="button" role="menuitem" className="min-w-0 flex-1 px-3 py-2 text-left" onClick={() => elegir(x.id)}>
                     <span className="block truncate">{x.titulo}</span>
-                    <span className="block text-xs text-muted-foreground">{new Date(x.cambiado).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' })}{l.trabajando === x.id ? t('pantalla-chat.chat.respondiendo') : ''}</span>
+                    <span className="block text-xs text-muted-foreground">{new Date(x.cambiado).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' })}{l.trabajando === x.id ? t('pantalla-chat.chat.respondiendo') : ''}</span>
                   </button>
                   <button
                     type="button"

@@ -1,0 +1,5 @@
+{
+  "adaptador.airtable.clave.base_id": "El id de tu base: empieza con «app» y está en la dirección de la base cuando la abres (airtable.com/appXXXXXXXXXXXXXX/…). No es secreto.",
+  "adaptador.airtable.clave.token": "Token personal de Airtable. Se crea en airtable.com/create/tokens con «Create new token»: dale los permisos data.records:read y data.records:write y, en «Access», agrega tu base. Airtable lo muestra una sola vez: cópialo al tiro. Es secreto: va solo en .env.",
+  "adaptador.airtable.uso": "Desde tu servidor: crearRegistros('Pedidos', [{ Cliente: 'Ana', Cantidad: 3 }]) agrega registros (de a 10 por pedido, solo) y listarRegistros('Pedidos', { vista, formula, max }) los lee. Límite: 5 pedidos por segundo por base (el módulo espera solo entre uno y otro); si te pasas, hay que esperar 30 segundos. El plan gratis trae 1.000 llamadas al mes por espacio de trabajo."
+}

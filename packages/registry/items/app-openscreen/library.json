@@ -1,0 +1,9 @@
+{
+  "library": "app-openscreen",
+  "title": "openscreen",
+  "url": "https://github.com/getopenscreen/openscreen",
+  "repo": "https://github.com/getopenscreen/openscreen",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app getopenscreen/openscreen (SHA fe92cceee6) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

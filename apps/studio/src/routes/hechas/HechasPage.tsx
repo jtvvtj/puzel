@@ -2,16 +2,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { ArrowUpRight, ChevronLeft, Download, FolderOpen, Plus, Search, Terminal } from '@/components/icons'
-import { Barra, Caja, Dicho, entrada, Espera, Foto, Hoja, Lista, Pestanas } from '@/components/piezas-ui'
+import { Barra, Caja, Dicho, entrada, Espera, Hoja, Lista, Pestanas } from '@/components/piezas-ui'
 import { QuienConstruye, SinAsistente } from '@/components/QuienConstruye'
 import { btn, Button } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
 import { pedir, textoDe, useDatos, useMia, type Opciones, type Resumen } from '@/lib/taller'
 import { t as tr, useT } from '@/lib/idioma'
+import { useVista, VistaApp, type Fuente } from './VistaApp'
 
 type Camino = 'conecta' | 'abre'
-interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: string; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas?: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal?: boolean; queEs?: boolean }
+interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: string; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas?: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal?: boolean; queEs?: boolean; imagen?: boolean; ejemplo?: string | null; cat?: string | null }
 /** Los dos caminos, dichos en simple en cada base. */
 export const CAMINO: Record<Camino, { titulo: string; detalle: string }> = {
   conecta: {
@@ -40,7 +41,6 @@ export function HechasPage() {
 }
 /** Pide la foto recién cuando la tarjeta se ve: cada una abre el sitio en un navegador de este computador. */
 function FotoAlVerla({ a, className }: { a: Hecha; className: string }) {
-  const tr = useT()
   const ref = useRef<HTMLDivElement>(null)
   const [seVe, setSeVe] = useState(false)
   useEffect(() => {
@@ -50,7 +50,7 @@ function FotoAlVerla({ a, className }: { a: Hecha; className: string }) {
   }, [])
   return (
     <div ref={ref} className={className}>
-      {(seVe || !a.sitio) && <Foto ruta={a.sitio ? `/hechas/foto?repo=${encodeURIComponent(a.repo)}` : null} alt={tr('pantalla-conectar-hechas.hechas.asi_se_ve', { nombre: a.nombre })} sin={tr('pantalla-conectar-hechas.comun.sin_foto')} className="size-full" />}
+      <VistaApp a={a} pedir={seVe} className="size-full" />
     </div>
   )
 }
@@ -108,7 +108,7 @@ function Todas() {
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {apps.map((a) => (
           <li key={a.repo} className="flex flex-col overflow-hidden rounded-xl border bg-card">
-            <FotoAlVerla a={a} className="aspect-[16/10] border-b bg-fondo" />
+            <FotoAlVerla a={a} className="aspect-[16/10] overflow-hidden border-b bg-fondo" />
             <div className="flex flex-1 flex-col gap-3 p-4">
               <div>
                 <h2 className="font-semibold break-words">{a.nombre}</h2>
@@ -163,8 +163,8 @@ function Una({ repo }: { repo: string }) {
     >
       <div className="flex flex-wrap items-start gap-6">
         <div className="min-w-0 flex-[3_1_460px] space-y-3">
-          <Foto ruta={a.sitio ? `/hechas/foto?repo=${encodeURIComponent(a.repo)}` : null} alt={tr('pantalla-conectar-hechas.hecha.portada', { nombre: a.nombre })} sin={tr('pantalla-conectar-hechas.comun.sin_foto')} className="aspect-[16/10] rounded-xl border border-input" />
-          <p className="text-sm text-muted-foreground">{a.camino === 'conecta' ? tr('pantalla-conectar-hechas.hecha.foto_web_distinta') : tr('pantalla-conectar-hechas.hecha.foto_web_simple')}</p>
+          <VistaApp a={a} grande className="aspect-[16/10] overflow-hidden rounded-xl border border-input" />
+          <QueSeVe a={a} />
         </div>
         <div className="min-w-0 flex-[2_1_300px] space-y-4">
           <Dicho tono="azul" titulo={CAMINO[a.camino].titulo}>{CAMINO[a.camino].detalle}</Dicho>
@@ -217,6 +217,19 @@ function Una({ repo }: { repo: string }) {
       </div>
     </Hoja>
   )
+}
+/** Bajo la vista en grande: qué es lo que se está mirando. */
+function QueSeVe({ a }: { a: Hecha }) {
+  const tr = useT()
+  const { fuente } = useVista(a)
+  const dice: Record<Fuente, string> = {
+    cargando: '',
+    sitio: a.camino === 'conecta' ? tr('pantalla-conectar-hechas.hecha.foto_web_distinta') : tr('pantalla-conectar-hechas.hecha.foto_web_simple'),
+    readme: tr('pantalla-conectar-hechas.hecha.foto_readme'),
+    ejemplo: tr('pantalla-conectar-hechas.hecha.foto_ejemplo'),
+    tarjeta: tr('pantalla-conectar-hechas.hecha.foto_tarjeta'),
+  }
+  return dice[fuente] ? <p className="text-sm text-muted-foreground">{dice[fuente]}</p> : null
 }
 /** Baja la base tal como viene a ~/Puzel-abiertas/<nombre> y la abre como una carpeta tuya. */
 function BajarYAbrir({ a }: { a: Hecha }) {

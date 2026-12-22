@@ -1,0 +1,5 @@
+{
+  "adaptador.bsale.clave.access_token": "Your Bsale access token. To test, create a free test account on account.bsale.dev (it takes a minute) and copy its token. The one for your real store is requested from Bsale. It's secret: it goes only in .env.",
+  "adaptador.bsale.clave.sucursal": "Number (id) of the branch used when you don't name another, for stock and documents. You can see it in Bsale, under your branches.",
+  "adaptador.bsale.uso": "listarProductos({ nombre }), verStock({ sku }) to know how much is left, and crearDocumento({ tipoDocumento, declararSii, detalles, idExterno }) to make the receipt or invoice (net price, without VAT). With declararSii: true it's reported to the SII."
+}

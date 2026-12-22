@@ -1,0 +1,10 @@
+{
+  "id": "airtable",
+  "modulo": "modulo.ts",
+  "archivo": "airtable.ts",
+  "claves": [
+    { "nombre": "AIRTABLE_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.airtable.clave.token" },
+    { "nombre": "AIRTABLE_BASE_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.airtable.clave.base_id" }
+  ],
+  "uso": "adaptador.airtable.uso"
+}

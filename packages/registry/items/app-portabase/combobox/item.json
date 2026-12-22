@@ -1,0 +1,47 @@
+{
+  "name": "combobox",
+  "title": "Combo Box (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/components/common/combobox.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ComboBox",
+  "files": [
+    "combobox.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/command",
+    "shadcn/popover",
+    "shadcn/separator",
+    "shadcn/sidebar"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/components/common/combobox.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

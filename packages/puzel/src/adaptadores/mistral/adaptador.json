@@ -1,0 +1,10 @@
+{
+  "id": "mistral",
+  "modulo": "modulo.ts",
+  "archivo": "mistral.ts",
+  "claves": [
+    { "nombre": "MISTRAL_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.mistral.clave.api_key" },
+    { "nombre": "MISTRAL_MODELO", "obligatoria": false, "secreta": false, "explica": "adaptador.mistral.clave.modelo" }
+  ],
+  "uso": "adaptador.mistral.uso"
+}

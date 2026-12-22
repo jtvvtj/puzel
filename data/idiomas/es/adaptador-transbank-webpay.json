@@ -1,0 +1,6 @@
+{
+  "adaptador.transbank_webpay.clave.ambiente": "Pon «produccion» solo cuando Transbank te haya dado tus claves. Vacío = ambiente de integración: pruebas sin cobrar, con el código y la llave públicos de prueba de Transbank.",
+  "adaptador.transbank_webpay.clave.codigo": "Tu código de comercio de Webpay Plus. Te lo da Transbank cuando contratas y validas tu integración.",
+  "adaptador.transbank_webpay.clave.llave": "Tu llave secreta de Webpay Plus (Api Key Secret). Te la da Transbank después de validar. Es secreta: va solo en .env.",
+  "adaptador.transbank_webpay.uso": "crearPago({ ordenCompra, sesion, monto, volverA }) y manda a la persona a irA; al volver, leerVuelta(...) y confirmarPago(token) una sola vez. devolver(token, monto) para reembolsar."
+}

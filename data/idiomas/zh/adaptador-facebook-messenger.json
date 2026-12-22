@@ -1,0 +1,8 @@
+{
+  "adaptador.facebook_messenger.clave.pagina_id": "你的 Facebook 主页 ID（只有数字）。在 Meta for Developers 中和令牌显示在一起，或在你的主页「关于」>「主页透明度」中。它不是机密。",
+  "adaptador.facebook_messenger.clave.secreto_app": "你的 Meta 应用密钥，用来确认收到的消息确实来自 Messenger。在 Meta for Developers > 你的应用 > App settings > Basic > App secret 中。只有要接收消息时才需要。它是机密：只能放在 .env 里。",
+  "adaptador.facebook_messenger.clave.token_pagina": "你的 Facebook 主页的访问令牌（不是你个人的）。在 developers.facebook.com 创建一个「Business」类型的应用，添加「Messenger」，在它的 API 设置中连接你的主页并生成令牌。想要长期有效的，在你的 Meta 商务资产组合中创建「系统用户」令牌。它是机密：只能放在 .env 里。",
+  "adaptador.facebook_messenger.clave.token_verificacion": "一个你自己想出来的秘密词，在 Meta 的 Messenger webhook 设置里填一样的。用来让 Meta 确认这个地址是你的。只有要接收消息时才需要。",
+  "adaptador.facebook_messenger.clave.version": "Meta API 的版本，例如「v27.0」。留空 = 使用模块自带的版本。",
+  "adaptador.facebook_messenger.uso": "在你的服务器中：enviarMensaje(id, 文字) 回复最近 24 小时内给你的主页发消息的人（最多 2,000 个字符）；加上 { tipo: 'agente' } 可以由真人在 7 天内回复（需要「Human Agent」权限）。接收：responderVerificacion 和 leerAviso。权限：pages_messaging 和 pages_manage_metadata。没有 Meta 审核时，只能收到在你的应用或主页上有角色的人的消息（适合测试）；要面向真实客户，Meta 需要审核你的应用（App Review）并验证你的企业。API 免费。"
+}

@@ -1,0 +1,5 @@
+{
+  "adaptador.openfactura.clave.ambiente": "留空 = 开发环境：用 OpenFactura 的公开密钥开测试收据和发票，对 SII 无效，也不收费。只有当你的公司已经可以正式开票时，才填「produccion」。",
+  "adaptador.openfactura.clave.api_key": "你的 OpenFactura（Haulmer）API key，来自你在 openfactura.cl 已开通服务的账户。要正式开票，你的公司需要获得 SII（智利税务局）的授权，并在 OpenFactura 里上传数字证书（你的电子签名）和 folios（SII 分配给你的收据和发票编号）。它是机密：只能放在 .env 里。",
+  "adaptador.openfactura.uso": "用 emitirBoleta({ items, llave }) 开收据（价格含增值税），或用 emitirFactura({ receptor, items, llave }) 开发票（净价）。llave = 你的订单号，避免重复开票。estadoDocumento(token) 告诉你 SII 是否接受；pdfDocumento(token) 给你 PDF。"
+}

@@ -1,0 +1,808 @@
+# Región México, Centroamérica y Caribe (MX, GT, CR, PA, SV, HN, NI, DO, PR). Revisado 2026-12-21.
+# Mismo formato que data/conexiones/conexiones.yml (lo junta cargarConexiones). No repite ids del archivo principal:
+# Stripe, Mercado Pago, PayPal, Mercado Libre, Rappi, Shopify, Conekta y Estafeta ya están allá y sirven en México.
+# Cada dato salió de la página oficial cuando se pudo leer; lo que vino de terceros o no se pudo abrir dice «sin confirmar».
+# Logos: ninguna de estas empresas publica reglas de marca para terceros que se hayan podido leer → «pedir» o «sin_confirmar».
+
+conexiones:
+  # ───────────── PAGOS · MÉXICO ─────────────
+  - id: stp-spei
+    nombre: STP (SPEI, CoDi y Dimo)
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Recibir y enviar transferencias SPEI: cada cliente paga a su propia cuenta CLABE y el cobro se reconoce solo; también pagos masivos."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su página no muestra un ambiente de pruebas público; se coordina con STP al contratar (sin confirmar)." }
+    requisitos: "Contrato con STP como empresa (ver «Requisitos de contratación de productos» en su sitio). STP está autorizada por CNBV y Banxico."
+    docs: https://stp.mx/es/desarrolladores
+    condiciones: "Precio según contrato; no publicado."
+    verificado: parcial
+    fuentes:
+      - https://stp.mx/
+      - https://stp.mx/requisitos-de-contratacion-de-productos
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "STP (contacto comercial, stp.mx/es/contacto)"
+
+  - id: openpay-mx
+    nombre: Openpay (BBVA)
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Cobrar con tarjeta, en efectivo en tiendas de conveniencia y por transferencia SPEI desde tu app."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente sandbox separado (sandbox-api.openpay.mx) con tarjetas de prueba que simulan aprobado, rechazo y fondos insuficientes; todo es simulado." }
+    requisitos: "Cuenta Openpay; llaves en su panel. Para cobrar de verdad hay que pasar la revisión del negocio (requisitos exactos sin confirmar)."
+    docs: https://site.openpay.mx/en/docs/api
+    condiciones: "Comisión por transacción según su página de precios (no revisada)."
+    verificado: parcial
+    fuentes:
+      - https://site.openpay.mx/en/docs/api
+      - https://documents.openpay.mx/en/docs/testing.html
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Openpay (soporte comercial)"
+
+  - id: clip-mx
+    nombre: Clip
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Cobrar en línea con una página de pago de Clip o un pago dentro de tu sitio, y recibir el aviso del pago."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su portal de desarrolladores no se pudo abrir (bloquea lectores automáticos); ambiente de pruebas sin confirmar." }
+    requisitos: "Cuenta de comercio Clip (sin confirmar el resto)."
+    docs: https://developer.clip.mx/
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://developer.clip.mx/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Clip (soporte comercial)"
+
+  - id: oxxo-pay
+    nombre: Pago en OXXO (vía pasarela)
+    categoria: pagos
+    paises: [MX]
+    que_hace: "El cliente recibe una referencia y paga en efectivo en una tienda OXXO; tu app recibe el aviso cuando se pagó."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Se prueba con el modo de pruebas de la pasarela que lo ofrece (Stripe, Conekta u Openpay); OXXO no tiene API propia para comercios chicos." }
+    requisitos: "Cuenta en una pasarela que ofrezca OXXO como medio de pago."
+    docs: null
+    condiciones: "Comisión de la pasarela elegida; el pago tarda en confirmarse hasta que el cliente va a la tienda."
+    verificado: parcial
+    fuentes:
+      - https://developers.conekta.com/
+      - https://site.openpay.mx/en/docs/api
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública de OXXO para terceros."
+      fuente: null
+      archivo: null
+      correo: "FEMSA/OXXO (contacto corporativo)"
+
+  - id: kueski-pay
+    nombre: Kueski Pay
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Comprar ahora y pagar después en quincenas: el cliente paga en plazos y tú recibes el total."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Llaves pública y secreta que entrega Kueski al registrar el comercio; ambiente de pruebas sin confirmar en fuente oficial." }
+    requisitos: "Alta como comercio en Kueski Pay. En Tiendanube se usa con montos entre 500 y 5.000 pesos (sin confirmar para API directa)."
+    docs: null
+    condiciones: "En Tiendanube, 5,5 % + IVA por venta sin costo fijo (dato de la ayuda de Tiendanube)."
+    verificado: no
+    fuentes:
+      - https://ayuda.tiendanube.com/es_MX/kueski-pay/como-integrar-kueski-pay-con-mi-tienda
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Kueski Pay (comercios)"
+
+  - id: aplazo
+    nombre: Aplazo
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Comprar ahora y pagar después en cuotas, en línea o en tienda física."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Ambiente de pruebas (sandbox) para la API en línea y para la de tienda física; colección de Postman para probar." }
+    requisitos: "Las llaves (API Token y Merchant ID) se piden por correo a soporte-integraciones@aplazo.mx tras el alta como comercio."
+    docs: https://aplazo.gitbook.io/aplazo-integrations/online-api
+    condiciones: "Comisión negociada con un asesor; no publica tarifas."
+    verificado: parcial
+    fuentes:
+      - https://aplazo.gitbook.io/aplazo-integrations/online-api/getting-started
+      - https://aplazo.gitbook.io/aplazo-integrations/in-store-api/overview
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "soporte-integraciones@aplazo.mx"
+
+  - id: bbva-api-market-mx
+    nombre: BBVA API Market (México)
+    categoria: pagos
+    paises: [MX]
+    que_hace: "APIs del banco BBVA México para empresas, como pagos interbancarios y consultas, con datos de prueba."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Registro gratis en la zona privada de México y sandbox con datos de prueba, sin límite de llamadas." }
+    requisitos: "No hace falta ser cliente para el sandbox. Producción: elegir la API y contactar a BBVA; se analiza caso por caso."
+    docs: https://bbvaapimarket.com/en/api-developers/quickstart
+    condiciones: "Costo en producción según servicio y uso."
+    verificado: si
+    fuentes:
+      - https://www.bbvaapimarket.com/en/faq/
+      - https://www.bbva.mx/content/dam/public-web/mexico/documents/Manual-de-usuario-BBVA_API_Market.pdf
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública para terceros."
+      fuente: null
+      archivo: null
+      correo: "mx.bbvaapimarket@bbva.com"
+
+  - id: banorte-api
+    nombre: Banorte (portal de desarrolladores)
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Portal de APIs del banco Banorte para conectar servicios bancarios a tu sistema."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Tiene registro de desarrolladores; ambiente de pruebas sin confirmar." }
+    requisitos: "Registro en developers.banorte.com; acceso a producción sin confirmar."
+    docs: https://developers.banorte.com/en/user/register
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://developers.banorte.com/en/user/register
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Banorte (portal de desarrolladores)"
+
+  - id: belvo
+    nombre: Belvo
+    categoria: datos
+    paises: [MX]
+    que_hace: "Conectar cuentas bancarias y fiscales (SAT) del cliente, con su permiso, para leer movimientos, facturas o empleo, y cobrar por domiciliación."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox con datos de mentira (sandbox.belvo.com): bancos y SAT ficticios, se borra el día 1 de cada mes." }
+    requisitos: "Cuenta en el panel de Belvo; claves de producción se piden aparte."
+    docs: https://developers.belvo.com/docs/test-in-sandbox
+    condiciones: "Precio de producción no revisado. Maneja datos personales y financieros: pedir consentimiento claro."
+    verificado: parcial
+    fuentes:
+      - https://developers.belvo.com/docs/test-in-sandbox
+      - https://developers.belvo.com/apis/belvopaymentsmexico
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró su página de marca."
+      fuente: null
+      archivo: null
+      correo: "Belvo (soporte)"
+
+  # ───────────── PAGOS · CENTROAMÉRICA Y CARIBE ─────────────
+  - id: bac-credomatic
+    nombre: BAC Credomatic (comercio electrónico)
+    categoria: pagos
+    paises: [GT, SV, HN, NI, CR, PA]
+    que_hace: "Cobrar con tarjeta en tu sitio o app con la pasarela del banco más grande de Centroamérica (por API, página de pago o plugin)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No hay portal público para desarrolladores; la documentación técnica se pide al afiliarse." }
+    requisitos: "Ser comercio afiliado de BAC en el país y firmar el contrato de comercio electrónico. Sitio con TLS 1.2 o más. En Costa Rica ofrece pasarelas Cardinal, PowerTranz (FAC), Cybersource y Lyra."
+    docs: null
+    condiciones: "En Costa Rica, matrícula única de 175 dólares + IVA por pasarela (dato de su página; puede haber cambiado)."
+    verificado: parcial
+    fuentes:
+      - https://www.baccredomatic.com/es-cr/pymes/pymes-ventas-digitales
+      - https://www.baccredomatic.com/es-gt/pymes/comercio-afiliado
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "BAC Credomatic (comercio afiliado de cada país)"
+
+  - id: tilopay
+    nombre: Tilopay
+    categoria: pagos
+    paises: [CR]
+    que_hace: "Cobrar con tarjeta y SINPE Móvil en Costa Rica; también tiene API bancaria para enviar y recibir transferencias SINPE."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "En su panel se activa el modo de pruebas y aparecen tarjetas de prueba Visa, Mastercard y Amex. El sandbox de la API bancaria se pide a Tilopay." }
+    requisitos: "Cuenta de comercio Tilopay; usuario y clave de API en «Integraciones» del panel."
+    docs: https://tilopay.com/en/developers/entornos
+    condiciones: "Comisión según contrato (no revisada). Tiene un MCP para soporte (no revisado en detalle)."
+    verificado: parcial
+    fuentes:
+      - https://tilopay.com/en/developers/entornos
+      - https://tilopay.com/en/developers/api-bancario
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "contacto@tilopay.com"
+
+  - id: sinpe-movil
+    nombre: SINPE Móvil
+    categoria: pagos
+    paises: [CR]
+    que_hace: "Recibir pagos instantáneos con el número de teléfono, el medio más usado en Costa Rica."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "El Banco Central no da API a comercios; se integra a través de un banco o de un procesador como Tilopay." }
+    requisitos: "Cuenta afiliada a SINPE Móvil en tu banco; para integrarlo en una app, contrato con un procesador o con el banco."
+    docs: null
+    condiciones: "Desde la versión 4.4 de la factura electrónica, el pago por SINPE debe quedar indicado en la factura."
+    verificado: parcial
+    fuentes:
+      - https://www.bccr.fi.cr/sistema-de-pagos/servicios-brindados-a-clientes/sinpe-m%C3%B3vil
+      - https://tilopay.com/developers/api-bancario/pagos
+    logo:
+      estado: sin_confirmar
+      regla: "Marca del Banco Central de Costa Rica; no se encontró regla para terceros. Usar solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: pagadito
+    nombre: Pagadito
+    categoria: pagos
+    paises: [SV]
+    que_hace: "Pasarela de pago salvadoreña para cobrar con tarjeta en tu tienda en línea."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Tiene un sandbox aparte (sandbox.pagadito.com) que funciona igual que el real, con cuenta de comercio de prueba." }
+    requisitos: "Cuenta de comercio Pagadito (o de sandbox); claves UID y WSK. TLS 1.2 o más. Otros países donde opera: sin confirmar."
+    docs: https://sandbox.pagadito.com/en/guyana
+    condiciones: "Sus políticas piden mostrar las marcas de Pagadito solo como lo permiten."
+    verificado: parcial
+    fuentes:
+      - https://sandbox.pagadito.com/contenido/POLITICAS_COMERCIOS
+      - https://dev.pagadito.com/descargas/manuales/plg_woocommerce_3.0.9_01.00-EN.pdf
+    logo:
+      estado: pedir
+      regla: "Sus políticas para comercios hablan de mostrar las marcas «según lo permitido»; no hay guía pública para integraciones."
+      fuente: https://sandbox.pagadito.com/contenido/POLITICAS_COMERCIOS
+      archivo: null
+      correo: "Pagadito (soporte comercial)"
+
+  - id: yappy
+    nombre: Yappy (Banco General)
+    categoria: pagos
+    paises: [PA]
+    que_hace: "Botón de pago con Yappy, la billetera más usada de Panamá: el cliente aprueba en su celular."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación oficial pública; un cliente no oficial menciona modo de pruebas." }
+    requisitos: "Cuenta Yappy Comercial en Banco General; el ID de comercio y la clave secreta salen de su panel. Sitio con SSL."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://soporte.paguelofacil.com/portal/en/kb/articles/frequently-asked-questions-yappy
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Banco General (Yappy Comercial)"
+
+  - id: cybersource
+    nombre: Cybersource (Visa Acceptance Solutions)
+    categoria: pagos
+    paises: [global]
+    que_hace: "Pasarela de tarjetas de Visa que usan muchos bancos de Centroamérica y el Caribe (por ejemplo BAC) para cobrar en línea."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Cuenta sandbox desde su sitio de desarrolladores (apitest.cybersource.com); todo simulado, sin pruebas de carga." }
+    requisitos: "Para cobrar de verdad, la cuenta la da el banco adquirente del país y se pide la salida a producción a soporte."
+    docs: https://developer.cybersource.com/docs/cybs/en-us/platform/developer/all/rest/rest-getting-started.html
+    condiciones: "Precio según el banco adquirente."
+    verificado: parcial
+    fuentes:
+      - https://developer.cybersource.com/hello-world/sandbox.html
+      - https://developer.cybersource.com/support/faqs.md
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca."
+      fuente: null
+      archivo: null
+
+  - id: placetopay
+    nombre: Placetopay (Evertec)
+    categoria: pagos
+    paises: [PR, CR, PA]
+    que_hace: "Página de pago y API de Evertec para cobrar con tarjeta en varios países de la región."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Credenciales de sandbox se piden por correo al equipo de Placetopay (dato de un integrador; sin confirmar)." }
+    requisitos: "Contrato con Evertec; en Costa Rica se tramita por el Banco de Costa Rica (dato de un módulo de terceros)."
+    docs: https://evertec.github.io/checkout-docs
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://evertecinc.com/en/solution/placetopay/
+      - https://evertec.github.io/checkout-docs
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Evertec (Placetopay)"
+
+  - id: ath-movil
+    nombre: ATH Móvil Business
+    categoria: pagos
+    paises: [PR]
+    que_hace: "Botón «Pagar con ATH Móvil», el pago por celular más usado en Puerto Rico."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Evertec publica SDK para Android, iOS y web; ambiente de pruebas sin confirmar." }
+    requisitos: "Cuenta ATH Móvil Business (Evertec). Uso regido por sus términos (athmovilbusiness.com/terminos)."
+    docs: null
+    condiciones: "Términos y condiciones de ATH Móvil Business."
+    verificado: no
+    fuentes:
+      - https://jitpack.io/p/evertec/athmovil-android-sdk
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Evertec (ATH Móvil Business)"
+
+  - id: azul-rd
+    nombre: AZUL (Banco Popular Dominicano)
+    categoria: pagos
+    paises: [DO]
+    que_hace: "Cobrar con tarjeta en línea en República Dominicana, con página de pago o servicios web y 3D Secure."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Ambiente de pruebas en pruebas.azul.com.do con MerchantID y AuthKey de prueba que entrega el banco." }
+    requisitos: "Ser comercio afiliado a AZUL; credenciales de prueba y producción las da el banco."
+    docs: https://www.azul.com.do/Pages/developer/documentos/plugins/Documento%20E-commerce%20WebServices%20-%20(Espa%C3%B1ol)%202023%20v3.2.pdf
+    condiciones: "Según contrato de afiliación."
+    verificado: parcial
+    fuentes:
+      - https://www.azul.com.do/Pages/developer/documentos/plugins/Implementacion-3DSecure-2.0-AZUL.pdf
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "solucionesintegradas@bpd.com.do"
+
+  - id: cardnet-rd
+    nombre: CardNet
+    categoria: pagos
+    paises: [DO]
+    que_hace: "Botón de pago y API de la mayor red de pagos con tarjeta de República Dominicana."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Ambiente de pruebas con llaves de prueba (dato de un integrador; sin confirmar en fuente oficial)." }
+    requisitos: "Ser comercio afiliado a CardNet (sin confirmar el resto)."
+    docs: https://developers.cardnet.com.do/guias/boton-de-pago/web-sin-pantalla-rest.html
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://developers.cardnet.com.do/guias/boton-de-pago/web-sin-pantalla-rest.html
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "CardNet (comercios)"
+
+  # ───────────── FACTURACIÓN ─────────────
+  - id: facturapi
+    nombre: Facturapi
+    categoria: facturacion
+    paises: [MX]
+    que_hace: "Emitir facturas CFDI 4.0 del SAT desde tu app con una API simple, también recibos con portal de autofactura."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Clave de prueba desde que creas la cuenta; las facturas de prueba no tienen validez ni se timbran." }
+    requisitos: "Para timbrar: cargar los certificados y datos fiscales de tu empresa (CSD del SAT) y contratar un plan."
+    docs: https://www.facturapi.io/docs
+    condiciones: "Prueba de 14 días; plan API desde 299 pesos al mes más los timbres usados."
+    verificado: si
+    fuentes:
+      - https://www.facturapi.io/docs
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Facturapi (soporte)"
+
+  - id: facturama
+    nombre: Facturama
+    categoria: facturacion
+    paises: [MX]
+    que_hace: "Emitir y cancelar facturas CFDI 4.0 por API, para una empresa o para muchas (multiemisor)."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox incluido (apisandbox.facturama.mx) con CSD y RFC de prueba del SAT." }
+    requisitos: "Cuenta de desarrollador en dev.facturama.mx; para producción contratar el servicio y cargar tu CSD."
+    docs: https://apisandbox.facturama.mx/guias
+    condiciones: "Plan anual de 1.650 pesos con 100 folios (precio visto en su página)."
+    verificado: si
+    fuentes:
+      - https://apisandbox.facturama.mx/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Facturama (soporte)"
+
+  - id: finkok
+    nombre: Finkok
+    categoria: facturacion
+    paises: [MX]
+    que_hace: "Proveedor autorizado (PAC) que timbra y cancela CFDI por servicio web; para sistemas que arman su propio XML."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Tiene ambiente de pruebas según bibliotecas de terceros; no se pudo leer su documentación oficial." }
+    requisitos: "Cuenta de timbrado Finkok y CSD del SAT (sin confirmar detalles)."
+    docs: null
+    condiciones: "Cobro por timbre (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://www.finkok.com/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Finkok (soporte)"
+
+  - id: sw-sapien
+    nombre: SW Sapien
+    categoria: facturacion
+    paises: [MX]
+    que_hace: "PAC para timbrar y cancelar CFDI y retenciones, con herramientas para sellar XML y validar CFDI 4.0."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente de pruebas con credenciales y CSD vigentes de prueba que da su centro de desarrolladores." }
+    requisitos: "Cuenta SW; para producción, contratar timbres y usar tu CSD (pasos exactos sin confirmar)."
+    docs: https://developers.sw.com.mx/
+    condiciones: "Cobro por timbre (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.sw.com.mx/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "SW Sapien (soporte)"
+
+  - id: hacienda-cr-comprobantes
+    nombre: Comprobantes electrónicos de Hacienda (Costa Rica)
+    categoria: facturacion
+    paises: [CR]
+    que_hace: "Enviar facturas electrónicas versión 4.4 a Hacienda y recibir su aceptación, desde tu propio sistema."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Hacienda abrió un ambiente de pruebas para la versión 4.4 (con llave criptográfica y código de acceso). El facturador gratuito de Hacienda no tiene pruebas." }
+    requisitos: "Ser contribuyente inscrito y obtener la llave criptográfica en ATV. Reglas en la resolución MH-DGT-RES-0027-2024. URLs de la API: sin confirmar (no se pudo abrir el sitio de Hacienda)."
+    docs: null
+    condiciones: "Servicio gratis de Hacienda; muchos usan un proveedor privado."
+    verificado: parcial
+    fuentes:
+      - https://www.nacion.com/economia/contribuyentes-ya-pueden-hacer-pruebas-de/GCG4WB5W7RGCTB2WEMUPBYCNE4/story/
+      - https://www.hacienda.go.cr/
+    logo:
+      estado: sin_confirmar
+      regla: "Logo de gobierno; no se encontró regla para terceros. Usar solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: fel-guatemala
+    nombre: FEL (Factura Electrónica en Línea, SAT Guatemala)
+    categoria: facturacion
+    paises: [GT]
+    que_hace: "Emitir facturas electrónicas en Guatemala a través de un certificador autorizado por la SAT."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Cada certificador da su ambiente de pruebas (sin confirmar); el portal de la SAT bloquea la lectura automática." }
+    requisitos: "Inscribirse en el régimen FEL en la Agencia Virtual de la SAT y contratar un certificador autorizado (lista en el portal de la SAT)."
+    docs: null
+    condiciones: "Precio del certificador elegido. FEL es obligatorio para todos desde julio de 2023 (dato de un proveedor)."
+    verificado: parcial
+    fuentes:
+      - https://portal.sat.gob.gt/portal/factura-electronica-en-linea-fel/
+      - https://edicomgroup.com/es/factura-electronica/guatemala
+    logo:
+      estado: sin_confirmar
+      regla: "Logo de gobierno; no se encontró regla para terceros. Usar solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: dgi-panama-fe
+    nombre: Factura electrónica DGI (Panamá)
+    categoria: facturacion
+    paises: [PA]
+    que_hace: "Emitir facturas electrónicas en Panamá, autorizadas por un Proveedor Autorizado Calificado (PAC) de la DGI."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "La DGI tiene ambiente de prueba y cada PAC debe dar a sus clientes al menos un ambiente de pruebas." }
+    requisitos: "Contribuyente inscrito, certificado de firma electrónica, excepción de equipo fiscal, contratar al menos un PAC y emitir según la Ficha Técnica (firma SHA-256)."
+    docs: https://dgi.mef.gob.pa/_7FacturaElectronica/fpreguntas
+    condiciones: "También existe un facturador gratuito de la DGI para volúmenes chicos."
+    verificado: parcial
+    fuentes:
+      - https://dgi.mef.gob.pa/_7FacturaElectronica/fpreguntas
+      - https://dgi.mef.gob.pa/_7facturaelectronica/source/Requisitos-PAC-Ene-2021.pdf
+    logo:
+      estado: sin_confirmar
+      regla: "Logo de gobierno; no se encontró regla para terceros. Usar solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: dgii-ecf-rd
+    nombre: e-CF de la DGII (República Dominicana)
+    categoria: facturacion
+    paises: [DO]
+    que_hace: "Enviar comprobantes fiscales electrónicos (e-CF) a la DGII y consultar su estado desde tu sistema."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de pre-certificación («TesteCF») para pruebas de integración, después ambiente de certificación." }
+    requisitos: "Solicitud aprobada para ser emisor electrónico y pasar el proceso de certificación de la DGII (o usar un proveedor de servicios certificado)."
+    docs: https://ecf.dgii.gov.do/Testecf/EmisorReceptor/help/index.html
+    condiciones: "La DGII también ofrece un facturador gratuito."
+    verificado: parcial
+    fuentes:
+      - https://dgii.gov.do/cicloContribuyente/facturacion/comprobantesFiscalesElectronicosE-CF/Preguntas%20frecuentes/T%C3%A9cnicas/Preguntas%20T%C3%A9cnicas%20e-CF.pdf
+      - https://ecf.dgii.gov.do/Testecf/EmisorReceptor/help/index.html
+    logo:
+      estado: sin_confirmar
+      regla: "Logo de gobierno; no se encontró regla para terceros. Usar solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: dte-el-salvador
+    nombre: DTE del Ministerio de Hacienda (El Salvador)
+    categoria: facturacion
+    paises: [SV]
+    que_hace: "Transmitir documentos tributarios electrónicos (facturas) a Hacienda desde tu propio sistema y recibir el sello."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de pruebas sin efecto fiscal; Hacienda autoriza el sistema después de una serie de pruebas por tipo de documento (cantidad exacta sin confirmar)." }
+    requisitos: "Solicitar el ingreso en factura.gob.sv y usar el certificado de firma que entrega Hacienda. Normativa DTE versión 2.0."
+    docs: https://factura.gob.sv/informacion-tecnica-y-funcional/
+    condiciones: "La transmisión es gratis. Hay sistema gratuito de Hacienda para quien emite hasta 500 documentos al mes."
+    verificado: parcial
+    fuentes:
+      - https://factura.gob.sv/
+      - https://factura.gob.sv/wp-content/uploads/2021/11/FESVDGIIMH_GuiaIntegracionFacturaElectronicasSV.pdf
+    logo:
+      estado: sin_confirmar
+      regla: "Logo de gobierno; no se encontró regla para terceros. Usar solo el nombre."
+      fuente: null
+      archivo: null
+
+  # ───────────── ENVÍOS ─────────────
+  - id: envia-com-mx
+    nombre: Envia.com (México)
+    categoria: envios
+    paises: [MX]
+    que_hace: "Cotizar con muchas paqueterías a la vez, comprar la guía y seguir el envío desde tu app."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuenta sandbox aparte (accounts-sandbox.envia.com) con su propia clave; no genera guías ni cobros reales." }
+    requisitos: "Cuenta de producción aparte para guías reales; claves de prueba y reales no se mezclan."
+    docs: https://docs.envia.com/docs/integration-guide
+    condiciones: "Se paga cada guía comprada."
+    verificado: si
+    fuentes:
+      - https://docs.envia.com/docs/authentication
+      - https://docs.envia.com/docs/production-checklist
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Envia.com (soporte)"
+
+  - id: skydropx
+    nombre: Skydropx
+    categoria: envios
+    paises: [MX]
+    que_hace: "Cotizar y comprar guías de varias paqueterías mexicanas (Estafeta, Paquetexpress y otras), pedir recolección y rastrear."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su especificación menciona un servidor sandbox (sb-pro.skydropx.com); la página oficial no se pudo leer." }
+    requisitos: "Cuenta Skydropx PRO; client_id y client_secret (sin confirmar)."
+    docs: https://pro.skydropx.com/api-docs
+    condiciones: "Se paga cada guía comprada."
+    verificado: parcial
+    fuentes:
+      - https://pro.skydropx.com/api-docs
+      - https://apps.shopify.com/skydropx-pro
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Skydropx (soporte)"
+
+  - id: 99minutos
+    nombre: 99minutos
+    categoria: envios
+    paises: [MX]
+    que_hace: "Entregas el mismo día o al día siguiente en ciudades de México: crear pedidos, cotizar y rastrear."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Tiene portal de desarrolladores con primeros pasos; ambiente de pruebas sin confirmar (la página no cargó)." }
+    requisitos: "Registrarse como cliente en 99minutos (sin confirmar el resto)."
+    docs: https://developers.99minutos.com/reference/first-steps
+    condiciones: "Precio por envío."
+    verificado: parcial
+    fuentes:
+      - https://developers.99minutos.com/reference/first-steps
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "99minutos (soporte)"
+
+  - id: dhl-express
+    nombre: DHL Express (MyDHL API)
+    categoria: envios
+    paises: [global]
+    que_hace: "Cotizar, crear guías internacionales y nacionales, pedir recolección y rastrear envíos de DHL Express."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de pruebas (express.api.dhl.com/mydhlapi/test) con hasta 500 llamadas al día." }
+    requisitos: "Ser cliente de DHL Express con número de cuenta y pedir acceso en su portal de desarrolladores; quien no es cliente pide acceso de prueba por correo."
+    alternativas: [envia-com]
+    docs: https://developer.dhl.com/api-reference/dhl-express-mydhl-api
+    condiciones: "Tarifas de tu cuenta DHL."
+    verificado: parcial
+    fuentes:
+      - https://developer.dhl.com/express
+      - https://www.dhl.com/mx-es/home/dhl-para-su-empresa/por-que-asociarse-con-nosotros/integraciones-y-herramientas.html
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca."
+      fuente: null
+      archivo: null
+
+  - id: paquetexpress
+    nombre: Paquetexpress
+    categoria: envios
+    paises: [MX]
+    que_hace: "Paquetería mexicana para envíos nacionales."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública; se usa vía agregadores como Skydropx o Envia.com." }
+    requisitos: "Acuerdo empresarial con Paquetexpress (sin confirmar)."
+    alternativas: [envia-com]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.paquetexpress.com.mx/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Paquetexpress (contacto comercial)"
+
+  - id: redpack
+    nombre: Redpack
+    categoria: envios
+    paises: [MX]
+    que_hace: "Paquetería mexicana para envíos nacionales."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública oficial; el rastreo se ofrece por terceros como TrackingMore." }
+    requisitos: "Acuerdo empresarial con Redpack (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.redpack.com.mx/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Redpack (contacto comercial)"
+
+  - id: cargo-expreso-gt
+    nombre: Cargo Expreso
+    categoria: envios
+    paises: [GT]
+    que_hace: "Paquetería de Guatemala para envíos a todo el país."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública; se conecta por plataformas de comercio con código de cliente." }
+    requisitos: "Ser cliente de crédito de Cargo Expreso (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://faq.ebi.com.gt/wp-content/uploads/2025/07/manual-logistica-cargo-expreso-julio-2025-v2.pdf
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Cargo Expreso (contacto comercial)"
+
+  # ───────────── VENTAS Y DELIVERY ─────────────
+  - id: amazon-sp-api-mx
+    nombre: Amazon (Selling Partner API, México)
+    categoria: ventas
+    paises: [MX]
+    que_hace: "Publicar productos, leer pedidos y manejar inventario de tu tienda en Amazon México."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Sandbox de Norteamérica (sirve a México) con respuestas de ejemplo fijas; no hace falta cuenta de vendedor profesional para desarrollar." }
+    requisitos: "Registrarse como desarrollador SP-API desde Seller Central; las apps públicas pasan revisión y se listan en su Appstore; datos personales requieren permisos extra."
+    docs: https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
+    condiciones: "Acuerdo de desarrollador de Amazon Services API."
+    verificado: si
+    fuentes:
+      - https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
+      - https://developer-docs.amazon.com/sp-api/docs/onboarding-overview
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca."
+      fuente: null
+      archivo: null
+
+  - id: walmart-marketplace-mx
+    nombre: Walmart Marketplace México
+    categoria: ventas
+    paises: [MX]
+    que_hace: "Subir catálogo, precios e inventario y leer pedidos de tu tienda en Walmart.com.mx."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Credenciales de sandbox separadas de las de producción en su portal de desarrolladores." }
+    requisitos: "Ser vendedor aprobado en Marketplace Learn; los nuevos deben usar las Global Marketplace APIs."
+    docs: https://developer.walmart.com/mx-marketplace/docs
+    condiciones: "Comisiones del marketplace."
+    verificado: parcial
+    fuentes:
+      - https://developer.walmart.com/mx-marketplace/docs
+      - https://marketplacelearn.walmart.com/mx
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca."
+      fuente: null
+      archivo: null
+
+  - id: tiendanube-mx
+    nombre: Tiendanube
+    categoria: ventas
+    paises: [MX]
+    que_hace: "Leer y crear productos, pedidos y clientes de una tienda Tiendanube, o publicar una app en su tienda de aplicaciones."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Los socios tecnológicos tienen tiendas de prueba gratis de por vida." }
+    requisitos: "Registrarse como socio (partner) de Tiendanube; publicar una app requiere acuerdo y revisión técnica."
+    docs: https://tiendanube.github.io/api-documentation/intro
+    condiciones: "Recomiendan cobrar las apps con su API de facturación."
+    verificado: si
+    fuentes:
+      - https://tiendanube.github.io/api-documentation/intro
+      - https://www.tiendanube.com/socios/tecnologicos
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "api@tiendanube.com (sin confirmar)"
+
+  - id: didi-food
+    nombre: DiDi Food
+    categoria: ventas
+    paises: [MX]
+    que_hace: "Recibir pedidos de comida a domicilio de DiDi Food en tu sistema de restaurante."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No hay plataforma pública para desarrolladores; se conecta por integradores como Deliverect." }
+    requisitos: "Ser restaurante afiliado a DiDi Food y usar un integrador autorizado (sin confirmar)."
+    docs: null
+    condiciones: "Comisiones de DiDi Food y del integrador."
+    verificado: no
+    fuentes:
+      - https://web.didiglobal.com/mx/food/restaurantes/preguntas-frecuentes
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "DiDi Food (restaurantes)"

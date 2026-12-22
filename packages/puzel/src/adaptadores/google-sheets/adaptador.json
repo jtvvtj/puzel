@@ -1,0 +1,11 @@
+{
+  "id": "google-sheets",
+  "modulo": "modulo.ts",
+  "archivo": "sheets.ts",
+  "claves": [
+    { "nombre": "GOOGLE_CUENTA_SERVICIO_CORREO", "obligatoria": true, "secreta": false, "explica": "adaptador.google_sheets.clave.correo" },
+    { "nombre": "GOOGLE_CUENTA_SERVICIO_LLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.google_sheets.clave.llave" },
+    { "nombre": "GOOGLE_SHEETS_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.google_sheets.clave.hoja" }
+  ],
+  "uso": "adaptador.google_sheets.uso"
+}

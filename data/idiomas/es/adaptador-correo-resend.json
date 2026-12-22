@@ -1,0 +1,5 @@
+{
+  "adaptador.correo_resend.clave.api_key": "Clave de API de Resend. Se crea en resend.com, en «API Keys». Es secreta: va solo en .env.",
+  "adaptador.correo_resend.clave.desde": "Quién manda los correos, por ejemplo «Tu tienda <hola@tudominio.cl>». El dominio tiene que estar verificado en Resend.",
+  "adaptador.correo_resend.uso": "Llama a enviarCorreo({ para, asunto, texto }) desde tu servidor. Usa «llave» para que un reintento no mande el mismo correo dos veces."
+}

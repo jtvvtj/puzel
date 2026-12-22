@@ -1,0 +1,9 @@
+{
+  "adaptador.mercado_libre.clave.ambiente": "Mercado Libre 没有测试环境：一切都是真实发生的。留空 = 只发布测试商品（使用 Mercado Libre 要求的标题），并使用测试用户。只有在你想真正发布时才填写「produccion」。",
+  "adaptador.mercado_libre.clave.app_id": "你在 Mercado Libre 的应用的 APP ID。创建应用后，在 developers.mercadolibre → Mis aplicaciones → 你的应用 里可以看到。",
+  "adaptador.mercado_libre.clave.client_secret": "你在 Mercado Libre 的应用的 Secret Key（和 APP ID 在同一个地方）。它是机密：只能放在 .env 里。",
+  "adaptador.mercado_libre.clave.pais": "这个账户销售的国家：AR、BR、CL、CO、MX、PE 或 UY。留空 = CL。",
+  "adaptador.mercado_libre.clave.pkce": "只有在你的 Mercado Libre 应用设置里开启了 PKCE 时才填写「si」（连接账户时多一层保护）。",
+  "adaptador.mercado_libre.clave.redirect_uri": "卖家授权后，Mercado Libre 把他送回你的应用的 https 地址。必须和你在应用里登记的地址完全一样，不能有变化的部分。",
+  "adaptador.mercado_libre.uso": "调用 urlAutorizacion()，把卖家送到 irA；返回时调用 estadoCalza(...) 和 canjearCodigo(code)。把 refresco 保存在你的数据库里，每 6 小时用 renovarToken(refresco) 更新一次。之后：listarArticulos、publicarArticulo 和 leerPedidos。"
+}

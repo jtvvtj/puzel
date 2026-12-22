@@ -1,0 +1,10 @@
+{
+  "id": "slack",
+  "modulo": "modulo.ts",
+  "archivo": "slack.ts",
+  "claves": [
+    { "nombre": "SLACK_WEBHOOK_URL", "obligatoria": true, "secreta": true, "explica": "adaptador.slack.clave.webhook" },
+    { "nombre": "SLACK_SIGNING_SECRET", "obligatoria": false, "secreta": true, "explica": "adaptador.slack.clave.secreto_firma" }
+  ],
+  "uso": "adaptador.slack.uso"
+}

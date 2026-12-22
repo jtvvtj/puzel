@@ -1,0 +1,10 @@
+{
+  "id": "google-ai-studio",
+  "modulo": "modulo.ts",
+  "archivo": "gemini.ts",
+  "claves": [
+    { "nombre": "GEMINI_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.google_ai_studio.clave.api_key" },
+    { "nombre": "GEMINI_MODELO", "obligatoria": false, "secreta": false, "explica": "adaptador.google_ai_studio.clave.modelo" }
+  ],
+  "uso": "adaptador.google_ai_studio.uso"
+}

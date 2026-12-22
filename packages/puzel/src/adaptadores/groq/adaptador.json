@@ -1,0 +1,10 @@
+{
+  "id": "groq",
+  "modulo": "modulo.ts",
+  "archivo": "groq.ts",
+  "claves": [
+    { "nombre": "GROQ_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.groq.clave.api_key" },
+    { "nombre": "GROQ_MODELO", "obligatoria": false, "secreta": false, "explica": "adaptador.groq.clave.modelo" }
+  ],
+  "uso": "adaptador.groq.uso"
+}

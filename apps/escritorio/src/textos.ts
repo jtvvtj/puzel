@@ -4,6 +4,7 @@ export type Idioma = 'es' | 'en' | 'zh'
 export const TEXTOS: Record<Idioma, Record<string, string>> = {
   es: {
     'actualizar.archivo_mal': 'El archivo no llegó bien, así que no lo abrí. Intenta de nuevo.',
+    'actualizar.firma_mal': 'No pude comprobar que esta versión venga de Puzel, así que no la abrí. Avísanos en GitHub.',
     'actualizar.descarga_cortada': 'La descarga se cortó. Intenta de nuevo.',
     'actualizar.sin_conexion': 'No pude conectarme. Revisa tu internet.',
     'actualizar.sin_versiones': 'Todavía no hay versiones para bajar.',
@@ -49,6 +50,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
   },
   en: {
     'actualizar.archivo_mal': "The file didn't arrive correctly, so I didn't open it. Try again.",
+    'actualizar.firma_mal': "I couldn't confirm this version comes from Puzel, so I didn't open it. Please let us know on GitHub.",
     'actualizar.descarga_cortada': 'The download was interrupted. Try again.',
     'actualizar.sin_conexion': "I couldn't connect. Check your internet.",
     'actualizar.sin_versiones': 'There are no versions to download yet.',
@@ -94,6 +96,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
   },
   zh: {
     'actualizar.archivo_mal': '文件未正确下载，所以我没有打开它。请再试一次。',
+    'actualizar.firma_mal': '我无法确认这个版本来自 Puzel，所以没有打开它。请在 GitHub 上告诉我们。',
     'actualizar.descarga_cortada': '下载中断了。请再试一次。',
     'actualizar.sin_conexion': '我无法连接。请检查你的网络。',
     'actualizar.sin_versiones': '目前还没有可下载的版本。',

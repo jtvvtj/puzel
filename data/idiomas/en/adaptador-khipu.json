@@ -1,0 +1,5 @@
+{
+  "adaptador.khipu.clave.api_key": "Your Khipu API key. You create it on khipu.com, under account options, «API Keys», «Nueva API Key» button (it's shown only once). To test without real money, use the one from a development-mode collection account: payments are made in DemoBank, a pretend bank.",
+  "adaptador.khipu.clave.secreto": "The secret of your Khipu collection account, in the same account options. It lets you check that payment notices really come from Khipu. It's secret: it goes only in .env.",
+  "adaptador.khipu.uso": "crearCobro({ asunto, monto, orden, volverA, avisarA }) and send the person to irA. When Khipu notifies avisarA: leerAviso(cuerpoCrudo, x-khipu-signature header) checks the signature and tells you what was paid. estadoCobro(id) to check."
+}

@@ -1,0 +1,44 @@
+{
+  "name": "ancestry-context",
+  "title": "Wiki Embed Ancestry Provider (Agentero)",
+  "description": "Componente de la app poco-ai/Agentero, extraído tal cual (src/components/editor/embeds/ancestry-context.tsx).",
+  "library": "app-agentero",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "app-agentero",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "WikiEmbedAncestryProvider",
+  "files": [
+    "ancestry-context.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/poco-ai/Agentero/blob/c73996148ef0ba625a64ddf511d9aab5d1682dbc/src/components/editor/embeds/ancestry-context.tsx",
+    "repo": "https://github.com/poco-ai/Agentero",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "poco-ai"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

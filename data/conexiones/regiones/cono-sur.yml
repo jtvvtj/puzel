@@ -1,0 +1,646 @@
+# Conexiones del Cono Sur: Chile, Argentina, Uruguay, Paraguay y Bolivia (revisado 2026-12-21).
+# Mismo esquema que data/conexiones/conexiones.yml (lo revisa packages/puzel/src/conexiones.ts).
+# Ya están en el archivo principal y NO se repiten aquí: Transbank Webpay, Flow, Khipu, Getnet, Compraquí, Cardda, Correos de
+# Chile, Blue Express, Chilexpress, Starken, OpenFactura (Haulmer), LibreDTE, Bsale, Andreani, OCA, Mercado Pago, Mercado Libre,
+# Rappi y PedidosYa. Kushki está en andinos.yml y 99minutos en mexico-centroamerica.yml.
+# Logos: ninguna de estas empresas publica una página de marca con reglas para terceros (o no se pudo leer): se usa ícono
+# neutro. Los servicios del Estado (SII, ARCA, DGI, DNIT, SIN, ClaveÚnica, BCB) quedan en «pedir»: su logo es institucional.
+
+conexiones:
+  # ───────────── CHILE ─────────────
+  - id: fintoc
+    nombre: Fintoc
+    categoria: pagos
+    paises: [CL, MX]
+    que_hace: "Cobrar por transferencia bancaria directa desde la cuenta del cliente (sin tarjeta), cobros recurrentes y leer movimientos de cuentas del negocio."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: si, como: "Modo test (sandbox) con claves sk_test_/pk_test_ del panel; crea objetos simulados sin mover plata. Las credenciales de prueba de cada producto están en su documentación." }
+    requisitos: "Cuenta de Fintoc (empresa). Las claves del panel deciden el modo (test o live). Requisitos para pasar a live: sin confirmar."
+    docs: https://docs.fintoc.com/docs/welcome
+    condiciones: "Comisión por transacción según contrato (sin confirmar)."
+    mcp: { tipo: remoto, donde: "https://mcp.fintoc.com con OAuth (sus tokens funcionan solo en modo live); el MCP de documentación es https://docs.fintoc.com/mcp", fuente: https://docs.fintoc.com/docs/resources/building-with-ai/model-context-protocol-mcp.md }
+    verificado: parcial
+    fuentes:
+      - https://docs.fintoc.com/docs/welcome
+      - https://docs.fintoc.com/docs/test-mode
+      - https://docs.fintoc.com/docs/resources/building-with-ai/model-context-protocol-mcp.md
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+      correo: "Fintoc (soporte)"
+
+  - id: bci-api-market
+    nombre: Bci API Market
+    categoria: pagos
+    paises: [CL]
+    que_hace: "APIs del banco Bci para empresas: avisos de transferencias recibidas, saldos y movimientos, para confirmar pagos sin revisar la cartola."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Registro en su portal de desarrolladores para usar el sandbox y simulaciones (por ejemplo, de notificaciones a empresas)." }
+    requisitos: "Para usar datos reales hay que ser cliente empresa de Bci y aceptar su contrato de servicio de APIs. Qué APIs pide cada producto: sin confirmar."
+    docs: https://apimarket.bci.cl/en
+    condiciones: "Términos y contrato de servicio de APIs de Bci."
+    verificado: parcial
+    fuentes:
+      - https://apimarket.bci.cl/en
+      - https://apimarket.bci.cl/en/terms
+      - https://www.bci.cl/empresas/soluciones/cash-management/api-notificaciones
+    logo:
+      estado: pedir
+      regla: "Marca bancaria; no se encontró página de marca para terceros."
+      fuente: null
+      archivo: null
+      correo: "Bci (API Market)"
+
+  - id: jumpseller
+    nombre: Jumpseller
+    categoria: ventas
+    paises: [CL]
+    que_hace: "Plataforma chilena de tiendas en línea: leer y crear productos, pedidos, clientes y stock de una tienda Jumpseller."
+    acceso: [api_clave, oauth, mcp_remoto]
+    pruebas: { gratis: sin_confirmar, como: "La API es parte de la tienda; período de prueba gratis de la tienda: sin confirmar." }
+    requisitos: "Tienda Jumpseller. La dueña usa su login y auth token (Admin > Cuenta) con autenticación básica en https://api.jumpseller.com/v1; las apps de terceros usan OAuth 2.0 (token de 1 hora con refresh)."
+    docs: https://github.com/Jumpseller/api-docs
+    condiciones: "Términos de Jumpseller; países donde opera además de Chile: sin confirmar."
+    mcp: { tipo: remoto, donde: "https://mcp.jumpseller.com (Streamable HTTP; encabezados X-LOGIN-KEY y X-AUTH-TOKEN, u OAuth para apps)", fuente: https://github.com/Jumpseller/api-docs }
+    verificado: parcial
+    fuentes:
+      - https://github.com/Jumpseller/api-docs
+      - https://jumpseller.cl/_support/en/oauth-2
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: shipit
+    nombre: Shipit
+    categoria: envios
+    paises: [CL]
+    que_hace: "Agregador de envíos: cotizar entre varios couriers chilenos, crear envíos, imprimir etiquetas y seguir paquetes con una sola API."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La documentación no menciona ambiente de pruebas; preguntar a Shipit." }
+    requisitos: "Cuenta Shipit. Encabezados X-Shipit-Email y X-Shipit-Access-Token (del módulo API de la cuenta) y Accept: application/vnd.shipit.v4."
+    docs: https://developers.shipit.cl/docs
+    condiciones: "Tarifas de envío según contrato con Shipit (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.shipit.cl/reference/consumo-de-endpoints.md
+      - https://developers.shipit.cl/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: enviame
+    nombre: Enviame
+    categoria: envios
+    paises: [CL]
+    que_hace: "Plataforma de logística que conecta tiendas con varios couriers: crear envíos, etiquetas y seguimiento."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Ambiente de pruebas: sin confirmar (no se pudo leer su documentación)." }
+    requisitos: "Cuenta de empresa en Enviame (sin confirmar)."
+    docs: https://docs.enviame.io/docs/v3
+    condiciones: "Sin confirmar. Otros países donde opera: sin confirmar."
+    verificado: no
+    fuentes:
+      - https://docs.enviame.io/docs/v3
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: nubox
+    nombre: Nubox
+    categoria: facturacion
+    paises: [CL]
+    que_hace: "Emitir facturas, boletas, notas de crédito y guías electrónicas ante el SII desde tu app, y bajar sus PDF y XML."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de certificación (UAT): se piden credenciales escribiendo a soporte@nubox.com con el nombre de la empresa y un contacto. Funciona de lunes a viernes de 11:00 a 00:00 GMT." }
+    requisitos: "Cuenta de Factura y Administración de Nubox habilitada por soporte. Cada pedido lleva Authorization: Bearer (token de partner) y X-Api-Key (de la empresa); al emitir, un X-Idempotence-id. Hasta 50 documentos por llamada."
+    docs: https://developers.nubox.com/api-docs
+    condiciones: "Requiere plan pagado de Nubox (precio: sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.nubox.com/api-docs
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: defontana
+    nombre: Defontana
+    categoria: facturacion
+    paises: [CL]
+    que_hace: "ERP chileno en la nube (contabilidad, ventas, inventario y factura electrónica) que muchas pymes usan como sistema central."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de su API ni ambiente de pruebas." }
+    requisitos: "Ser cliente de Defontana y pedir acceso a la API (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.defontana.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: sii-chile-dte
+    nombre: SII Chile (factura electrónica, servicios web)
+    categoria: facturacion
+    paises: [CL]
+    que_hace: "Enviar facturas y boletas electrónicas (DTE) directo al Servicio de Impuestos Internos y consultar su estado, sin intermediario."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de certificación Maullin (maullin.sii.cl), igual al de producción; el SII entrega un set de pruebas que hay que aprobar." }
+    requisitos: "Empresa con certificado digital del representante y del usuario administrador; postular y aprobar la certificación del SII (set de pruebas, simulación, intercambio y muestras impresas). Firmar los XML con el certificado."
+    docs: https://www.sii.cl/factura_electronica/factura_mercado/proceso_certificacion.htm
+    condiciones: "Gratis (servicio público). Si no se quiere certificar, usar un proveedor ya certificado como OpenFactura o Nubox."
+    verificado: parcial
+    fuentes:
+      - https://www.sii.cl/factura_electronica/factura_mercado/proceso_certificacion.htm
+      - https://www.sii.cl/factura_electronica/inst_set_pruebas.pdf
+    logo:
+      estado: pedir
+      regla: "Logo institucional del Estado de Chile; no usar sin autorización."
+      fuente: null
+      archivo: null
+
+  - id: claveunica
+    nombre: ClaveÚnica
+    categoria: datos
+    paises: [CL]
+    que_hace: "Inicio de sesión con la identidad digital del Estado de Chile (RUN verificado), con OpenID Connect."
+    acceso: [oauth, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Credenciales de integración que entrega la Secretaría de Gobierno Digital tras el trámite «Solicitud de Credenciales de Integración a ClaveÚnica»; ambiente de pruebas: sin confirmar." }
+    requisitos: "Pensado para organismos del Estado (sin costo). Uso por privados: sin confirmar (los términos de la Res. Ex. 733 de 2025 hablan de instituciones públicas y privadas)."
+    docs: https://wikiguias.digital.gob.cl/Manuales/Integraci%C3%B3n_Clave%C3%9Anica
+    condiciones: "Términos y condiciones de ClaveÚnica (Res. Ex. N° 733 de 2025, Subsecretaría de Hacienda)."
+    verificado: parcial
+    fuentes:
+      - https://wikiguias.digital.gob.cl/Manuales/Integraci%C3%B3n_Clave%C3%9Anica
+      - https://wikiguias.digital.gob.cl/terminos-y-condiciones/terminos-condiciones-claveunica
+    logo:
+      estado: pedir
+      regla: "Marca del Estado de Chile; su uso lo rige la guía de integración (no se revisó la parte gráfica)."
+      fuente: null
+      archivo: null
+
+  # ───────────── ARGENTINA ─────────────
+  - id: modo
+    nombre: MODO
+    categoria: pagos
+    paises: [AR]
+    que_hace: "Cobrar con la billetera de los bancos argentinos (pago con QR o botón desde la app MODO o la del banco)."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su portal de desarrolladores carga solo con JavaScript y no se pudo leer; ambiente de pruebas sin confirmar." }
+    requisitos: "Alta como comercio en MODO (sin confirmar). También llega ya integrado en Tiendanube, VTEX y Shopify (app MODO Checkout)."
+    docs: https://developers.modo.com.ar/
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://developers.modo.com.ar/
+      - https://apps.shopify.com/modo-checkout
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: uala-bis
+    nombre: Ualá Bis (API Cobros Online)
+    categoria: pagos
+    paises: [AR]
+    que_hace: "Cobrar con tarjeta de crédito o débito en tu web con un formulario de pago de Ualá Bis (con cuotas), devoluciones y avisos por webhook."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Existe un ambiente «stage» según sus SDK oficiales (checkout.stage.developers.ar.ua.la): sin confirmar en la documentación." }
+    requisitos: "Cuenta Ualá Bis. Credenciales de prueba y producción: sin confirmar cómo se entregan. Contacto técnico: developers.ualabis@uala.com.ar. La v1 queda obsoleta el 31-12-2026: usar v2."
+    docs: https://developers.ualabis.com.ar/
+    condiciones: "Comisión por venta según Ualá Bis (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.ualabis.com.ar/
+      - https://github.com/Uala-Developers/ualabis-nodejs
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: naranja-x
+    nombre: Naranja X (cobros)
+    categoria: pagos
+    paises: [AR]
+    que_hace: "Cobrar con Naranja X: link de pago, QR y como medio de pago en tiendas en línea."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No tiene API pública documentada; los links y QR se generan desde su app de comercios." }
+    requisitos: "Ser comercio adherido a Naranja X. Integración técnica: pedirla a su equipo comercial (requiere convenio)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://www.naranjax.com/comercios
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: payway
+    nombre: Payway (ex Decidir, Prisma)
+    categoria: pagos
+    paises: [AR]
+    que_hace: "Pasarela de pagos con tarjeta de Prisma, la más usada por comercios grandes en Argentina (antes «Decidir»)."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Sandbox con clave pública (tokenizar) y privada (pagos) según SDKs y guías de terceros (developers.decidir.com): sin confirmar en su portal, que no se pudo leer." }
+    requisitos: "Contrato de comercio con Payway; claves por encabezado «apikey» (sin confirmar)."
+    docs: https://developers.payway.com.ar/
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://developers.payway.com.ar/
+      - https://packagist.org/packages/payway-ar/php-sdk-venta-online
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: pago-facil-rapipago
+    nombre: Pago Fácil y Rapipago (efectivo)
+    categoria: pagos
+    paises: [AR]
+    que_hace: "Que el cliente pague en efectivo en una sucursal con un cupón con código de barras."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Lo más simple es por Mercado Pago (medio «ticket» rapipago o pagofacil), que se prueba con sus credenciales de prueba." }
+    requisitos: "Directo con Pago Fácil o Rapipago requiere convenio de empresa; sin API pública propia documentada."
+    docs: https://www.mercadopago.com.ar/developers/es/docs/checkout-api-orders/payment-integration/rapipago-pagofacil
+    condiciones: "El cupón vence; el pago se acredita cuando la red lo informa."
+    verificado: parcial
+    fuentes:
+      - https://www.mercadopago.com.ar/developers/es/docs/checkout-api-orders/payment-integration/rapipago-pagofacil
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: correo-argentino
+    nombre: Correo Argentino (MiCorreo / PAQ.AR)
+    categoria: envios
+    paises: [AR]
+    que_hace: "Cotizar envíos, listar sucursales y crear órdenes de envío del correo nacional argentino."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No hay portal público de API; las credenciales (código de acuerdo y apikey) las da un ejecutivo de cuentas." }
+    requisitos: "Cuenta MiCorreo o contrato corporativo; pedir acceso a la API (requiere convenio)."
+    docs: null
+    condiciones: "Tarifas según contrato; ya no publica su lista de precios."
+    verificado: no
+    fuentes:
+      - https://www.correoargentino.com.ar/MiCorreo/public/
+    logo:
+      estado: pedir
+      regla: "Empresa estatal; no se encontró página de marca para terceros."
+      fuente: null
+      archivo: null
+
+  - id: tiendanube
+    nombre: Tiendanube / Nuvemshop
+    categoria: ventas
+    paises: [AR, BR, CL, CO]
+    que_hace: "La plataforma de tiendas en línea más usada en Argentina y Brasil: leer y crear productos, pedidos, clientes y envíos de una tienda."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Se crea una app desde la cuenta de Partner; tienda de prueba para desarrolladores: sin confirmar. Las «Aplicaciones a medida» dan un token sin ser partner (solo planes Escala y Evolución)." }
+    requisitos: "Cuenta de Partner Tecnológico y app en su panel; OAuth 2 con código de autorización. Límite: 2 pedidos por segundo por tienda (ráfaga de 40)."
+    docs: https://tiendanube.github.io/api-documentation/intro
+    condiciones: "Términos de partners de Tiendanube. México está en mexico-centroamerica.yml (tiendanube-mx); Chile y Colombia: sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://tiendanube.github.io/api-documentation/intro
+      - https://tiendanube.github.io/api-documentation/authentication
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: arca-factura-electronica
+    nombre: ARCA (ex AFIP) factura electrónica
+    categoria: facturacion
+    paises: [AR]
+    que_hace: "Pedir el CAE para facturas A, B, C y M directo al fisco argentino (servicio wsfev1), además de exportación y otros comprobantes."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente de homologación de ARCA (pruebas) con certificado de homologación; consultas a webservices-desa@arca.gob.ar." }
+    requisitos: "CUIT con clave fiscal, certificado digital asociado al servicio y autenticación con WSAA (servicios SOAP). Los detalles están en los manuales de cada servicio."
+    docs: https://www.afip.gob.ar/ws/documentacion/ws-factura-electronica.asp
+    condiciones: "Gratis (servicio público). Alternativa sin certificado propio: un proveedor como Facturante o Xubio."
+    verificado: parcial
+    fuentes:
+      - https://www.afip.gob.ar/ws/
+      - https://www.afip.gob.ar/ws/documentacion/ws-factura-electronica.asp
+    logo:
+      estado: pedir
+      regla: "Logo institucional del Estado argentino; no usar sin autorización."
+      fuente: null
+      archivo: null
+
+  - id: xubio
+    nombre: Xubio
+    categoria: facturacion
+    paises: [AR]
+    que_hace: "Sistema contable argentino en la nube: emitir comprobantes electrónicos, clientes y productos desde tu app."
+    acceso: [api_clave]
+    pruebas: { gratis: no, como: "No tiene sandbox: lo que se hace con la API afecta a la empresa real asociada al token. Conviene una empresa de prueba propia." }
+    requisitos: "Cuenta Xubio; crear una app cliente para obtener client-id y secret-id y pedir token con OAuth2 client_credentials (dura 3.600 segundos)."
+    docs: https://xubio.com/API/documentation/index.html
+    condiciones: "Requiere plan de Xubio (precio: sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://xubio.com/API/documentation/index.html
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: colppy
+    nombre: Colppy
+    categoria: facturacion
+    paises: [AR]
+    que_hace: "Sistema contable argentino en la nube: facturas, cobros y pagos desde tu app."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La API se usa con un «usuario de desarrollo»; ambiente de pruebas: sin confirmar." }
+    requisitos: "Cuenta Colppy y usuario de desarrollo; llamadas JSON a su servidor de API. Dudas: soporte@colppy.com."
+    docs: https://intercom.help/Colppy/es/articles/1263194-api-provision-pago
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://intercom.help/Colppy/es/articles/1263194-api-provision-pago
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: facturante
+    nombre: Facturante
+    categoria: facturacion
+    paises: [AR]
+    que_hace: "Factura electrónica argentina como servicio: emitir comprobantes ante ARCA desde tu sistema sin manejar certificados."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su web ofrece «API de facturación electrónica» con ayuda de su equipo; ambiente de pruebas sin confirmar." }
+    requisitos: "Cuenta Facturante (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://web.facturante.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: tango-gestion
+    nombre: Tango Gestión (Axoft)
+    categoria: facturacion
+    paises: [AR]
+    que_hace: "El ERP más usado por pymes argentinas: bajar comprobantes en JSON y sincronizar con tiendas (Tango Tiendas)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "Hay que tener Tango Gestión (18.01 o más) con Tango Sync y Nexo Clientes; sin ambiente de pruebas público." }
+    requisitos: "Ser usuario de Tango Gestión; servicios en clientes.axoft.com (requiere convenio/licencia con Axoft)."
+    docs: https://github.com/TangoSoftware/ApiClientes
+    condiciones: "Tango Tiendas puede tener costo adicional (consultar a Axoft)."
+    verificado: parcial
+    fuentes:
+      - https://github.com/TangoSoftware/ApiClientes
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  # ───────────── URUGUAY ─────────────
+  - id: dlocal
+    nombre: dLocal
+    categoria: pagos
+    paises: [UY, AR, CL, PY, BO, BR, MX, CO, PE]
+    que_hace: "Pasarela uruguaya para cobrar en muchos países emergentes con medios locales: tarjetas (incluidas OCA y Lider), Abitab, Red Pagos y transferencias."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Sandbox (https://sandbox.dlocal.com) igual a producción, con herramientas para forzar estados; credenciales sandbox en el panel. Hay que registrar las IP de salida." }
+    requisitos: "Cuenta de dLocal abierta por su equipo de ventas (no hay alta propia). Credenciales x-login, x-trans-key y secret key para firmar."
+    docs: https://docs.dlocal.com/docs/make-a-test-payment.md
+    condiciones: "Comisiones por contrato. La lista completa de países no se revisó: los de aquí son los del Cono Sur y vecinos."
+    verificado: parcial
+    fuentes:
+      - https://docs.dlocal.com/docs/make-a-test-payment.md
+      - https://docs.dlocal.com/docs/get-api-credentials-new.md
+      - https://docs.dlocal.com/docs/uruguay.md
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: plexo
+    nombre: Plexo
+    categoria: pagos
+    paises: [UY]
+    que_hace: "Pasarela de pagos uruguaya: cobrar con tarjetas, guardar tarjetas (tokens), 3D Secure, devoluciones y billeteras."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: si, como: "Ambiente testing (https://api.testing.plexo.com.uy) con tarjetas de prueba y sin plata real; credenciales separadas por ambiente." }
+    requisitos: "Pedir credenciales de testing y producción al soporte de Plexo (clientId, apiKey y merchantId). Autenticación básica con clientId:apiKey, solo desde el servidor."
+    docs: https://plexo.gitbook.io/rest-api
+    condiciones: "La API REST reemplaza a la antigua de webservices. Comisiones por contrato."
+    mcp: { tipo: remoto, donde: "MCP en la misma API de Plexo con OAuth (metadatos en https://api.testing.plexo.com.uy/.well-known/oauth-protected-resource/mcp)", fuente: https://plexo.gitbook.io/rest-api/getting-started/mcp-server.md }
+    verificado: si
+    fuentes:
+      - https://plexo.gitbook.io/rest-api/getting-started/authentication.md
+      - https://plexo.gitbook.io/rest-api/getting-started/environments
+      - https://plexo.gitbook.io/rest-api/getting-started/mcp-server.md
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: handy
+    nombre: Handy
+    categoria: pagos
+    paises: [UY]
+    que_hace: "Facilitador de pagos uruguayo: cobros en línea y suscripciones, con plugins para WooCommerce y Magento."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de pruebas con certificado propio que se pide a integraciones@handy.uy (también hay API de suscripciones de prueba)." }
+    requisitos: "Alta como comercio; Handy entrega certificado (PFX), su clave y el número de comercio (PaymentFacilitatorCommerceId)."
+    docs: https://handy.uy/integraciones/plexo/PlexoAPI-ManualDeIntegracionv4.2.pdf
+    condiciones: "Comisiones por contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://handy.uy/integraciones/woocommerce/WooCommerce-ManualDeIntegraci%C3%B3nv1_1.pdf
+      - https://handy.uy/integraciones/suscripciones/Suscripciones-ManualDeIntegracion2_2.pdf
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: dgi-uruguay-cfe
+    nombre: DGI Uruguay (e-Factura, CFE)
+    categoria: facturacion
+    paises: [UY]
+    que_hace: "Enviar comprobantes fiscales electrónicos (e-Ticket, e-Factura) a la DGI y consultar su estado."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Sección «Testing» del portal de e-Factura de la DGI; al aprobarla se pasa a «Homologación»." }
+    requisitos: "Empresa que se postula como emisor electrónico, con certificado digital y homologación de la DGI. Si no, usar un proveedor habilitado."
+    docs: https://www.efactura.dgi.gub.uy/files/DocumentoServiciosWebExternos?es
+    condiciones: "Gratis (servicio público). Régimen de la Resolución DGI 798/2012."
+    verificado: parcial
+    fuentes:
+      - https://www.efactura.dgi.gub.uy/files/DocumentoServiciosWebExternos?es
+      - https://www.efactura.dgi.gub.uy/files/web-services-externos-consultas-pdf?es
+    logo:
+      estado: pedir
+      regla: "Logo institucional del Estado uruguayo; no usar sin autorización."
+      fuente: null
+      archivo: null
+
+  # ───────────── PARAGUAY ─────────────
+  - id: bancard-vpos
+    nombre: Bancard vPOS
+    categoria: pagos
+    paises: [PY]
+    que_hace: "La red de tarjetas de Paraguay: cobrar con tarjeta en tu web o app con el vPOS de Bancard."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Ambiente de pruebas: sin confirmar (no publica documentación; se pide al comercial)." }
+    requisitos: "Contrato de comercio con Bancard; entrega claves pública y privada (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://www.bancard.com.py/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: pagopar
+    nombre: Pagopar (Upay)
+    categoria: pagos
+    paises: [PY]
+    que_hace: "Cobros en línea en Paraguay: checkout con tarjetas, billeteras y bocas de cobranza, link de pago, QR y suscripciones."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Ambiente de pruebas: sin confirmar (su portal de soporte para desarrolladores no respondió)." }
+    requisitos: "Cuenta de comercio; token público y privado (el pedido se firma con SHA-1 del token privado, id y monto). Plugins para WooCommerce, PrestaShop, Shopify y Wix."
+    docs: https://soporte.pagopar.com/portal/es/kb
+    condiciones: "pagopar.com ahora redirige a Upay, su plataforma de cobros. Comisiones: sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://upay.com.py/pagopar
+      - https://soporte.pagopar.com/portal/es/kb/articles/version-ingles-api-integraci%C3%B3n-de-medios-de-pagos
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: sifen-e-kuatia
+    nombre: SIFEN e-Kuatia (DNIT Paraguay)
+    categoria: facturacion
+    paises: [PY]
+    que_hace: "Enviar documentos electrónicos (factura electrónica) al sistema SIFEN del fisco paraguayo."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Hay una «Guía de Pruebas para e-kuatia» y ambiente de test (detalles en la guía)." }
+    requisitos: "Habilitación como facturador electrónico ante la DNIT y certificado digital (sin confirmar en la página; ver Manual Técnico V150)."
+    docs: https://www.dnit.gov.py/web/e-kuatia/documentacion-tecnica
+    condiciones: "Gratis (servicio público). Consultas: facturacionelectronica@dnit.gov.py."
+    verificado: parcial
+    fuentes:
+      - https://www.dnit.gov.py/web/e-kuatia/documentacion-tecnica
+    logo:
+      estado: pedir
+      regla: "Logo institucional del Estado paraguayo; no usar sin autorización."
+      fuente: null
+      archivo: null
+
+  # ───────────── BOLIVIA ─────────────
+  - id: libelula
+    nombre: Libélula
+    categoria: pagos
+    paises: [BO]
+    que_hace: "Pasarela de pagos boliviana: tarjetas, QR y pagos bancarios en bolivianos y dólares."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Sin documentación pública; su sitio no respondió en esta revisión." }
+    requisitos: "Cuenta en Libélula y clave de API (según un módulo de terceros; sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://marketplace.whmcs.com/product/7911-libelulabo
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: openbcb-qr
+    nombre: OpenBCB (QR del Banco Central de Bolivia)
+    categoria: pagos
+    paises: [BO]
+    que_hace: "Herramienta gratis del Banco Central de Bolivia para cobrar con QR interoperable: generar QR, consultar estado y recibir avisos de pago."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de la API." }
+    requisitos: "Pensada para instituciones públicas y privadas que aún no automatizan sus cobros (requiere convenio con el BCB; requisitos sin confirmar)."
+    docs: null
+    condiciones: "Gratis según el BCB."
+    verificado: no
+    fuentes:
+      - https://www.bcb.gob.bo/webdocs/files_noticias/CP-44%20LANZAMIENTO%20OPENBCB%20_OK.pdf
+    logo:
+      estado: pedir
+      regla: "Logo institucional del Banco Central de Bolivia; no usar sin autorización."
+      fuente: null
+      archivo: null
+
+  - id: tigo-money-bolivia
+    nombre: Tigo Money Bolivia
+    categoria: pagos
+    paises: [BO]
+    que_hace: "Billetera móvil muy usada en Bolivia para pagar desde el celular."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "Sin API pública documentada; aparece en pasarelas de terceros." }
+    requisitos: "Convenio de comercio con Tigo Money (requiere convenio)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.gsma.com/mobilefordevelopment/programme/mobile-money/mobile-money-interoperability-in-bolivia-a-case-study-for-latin-america
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública; ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: siat-impuestos-bolivia
+    nombre: SIAT (Impuestos Nacionales de Bolivia)
+    categoria: facturacion
+    paises: [BO]
+    que_hace: "Facturación en línea ante el Servicio de Impuestos Nacionales: enviar facturas electrónicas desde un sistema propio autorizado."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Autorización del sistema propio desde la opción SIAT del portal; etapa de pruebas: sin confirmar." }
+    requisitos: "NIT y sistema de facturación autorizado (propio, de proveedor o el del SIN). En «Electrónica en Línea» se firma con certificado digital (sin confirmar en la fuente oficial)."
+    docs: https://www.impuestos.gob.bo/wp-content/uploads/2025/10/electronica-en-linea.pdf
+    condiciones: "Gratis (servicio público). Modalidades según la RND 102100000011."
+    verificado: parcial
+    fuentes:
+      - https://www.impuestos.gob.bo/wp-content/uploads/2025/10/electronica-en-linea.pdf
+    logo:
+      estado: pedir
+      regla: "Logo institucional del Estado boliviano; no usar sin autorización."
+      fuente: null
+      archivo: null

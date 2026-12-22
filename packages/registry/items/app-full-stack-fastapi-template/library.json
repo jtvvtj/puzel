@@ -1,0 +1,9 @@
+{
+  "library": "app-full-stack-fastapi-template",
+  "title": "full-stack-fastapi-template",
+  "url": "https://github.com/fastapi/full-stack-fastapi-template",
+  "repo": "https://github.com/fastapi/full-stack-fastapi-template",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app fastapi/full-stack-fastapi-template (SHA aabb901269) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

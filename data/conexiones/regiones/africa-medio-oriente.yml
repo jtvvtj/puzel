@@ -1,0 +1,819 @@
+# Conexiones de África y Medio Oriente: Nigeria, Kenia, Sudáfrica, Egipto, Marruecos, Ghana, Emiratos Árabes, Arabia Saudita, Turquía e Israel.
+# Mismo formato que data/conexiones/conexiones.yml (lo revisa packages/puzel/src/conexiones.ts). Revisado 2026-12-21.
+# Muchas páginas oficiales de esta región bloquean la lectura automática (403) o se arman con JavaScript: lo que no se pudo leer
+# en la fuente oficial dice «sin confirmar». Ningún logo tenía regla pública leída para nombrar integraciones: todos quedan con ícono neutro.
+
+conexiones:
+  # ───────────── PAGOS ─────────────
+  - id: mpesa-daraja
+    nombre: M-Pesa (Safaricom Daraja)
+    categoria: pagos
+    paises: [KE]
+    que_hace: "Cobrar con M-Pesa en Kenia: al cliente le llega a su teléfono el aviso para pagar (M-Pesa Express) y tu app recibe la confirmación."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Se crea una app de prueba (sandbox) en el portal Daraja y se simulan los pagos desde cualquier cliente de API." }
+    requisitos: "Cuenta en Daraja como empresa o persona. Para cobrar de verdad hace falta un número de comercio de M-Pesa (Paybill o Till) a nombre del negocio (requisito exacto de papeles: sin confirmar en la página oficial)."
+    docs: https://developer.safaricom.co.ke/
+    condiciones: "Comisiones de M-Pesa según tarifa de Safaricom para Paybill/Till (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.safaricom.co.ke/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página pública de marca de M-Pesa con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: paystack
+    nombre: Paystack
+    categoria: pagos
+    paises: [NG, GH, ZA, KE, CI]
+    que_hace: "Cobrar con tarjeta, transferencia bancaria y dinero móvil en Nigeria, Ghana, Sudáfrica, Kenia y Costa de Marfil, con una sola integración."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cada cuenta tiene modo de prueba con claves de prueba y tarjetas de prueba documentadas." }
+    requisitos: "Cuenta de Paystack; para cobrar de verdad hay que activar el negocio con sus documentos (lista exacta por país: sin confirmar, la página oficial bloqueó la lectura)."
+    docs: https://paystack.com/docs/payments/test-payments/
+    condiciones: "Comisión por cobro según país (sin confirmar en esta revisión)."
+    verificado: parcial
+    fuentes:
+      - https://paystack.com/docs/payments/test-payments/
+      - https://paystack.com/docs/api/
+    logo:
+      estado: sin_confirmar
+      regla: "No se pudo leer una página de marca (el sitio bloqueó la lectura automática)."
+      fuente: null
+      archivo: null
+
+  - id: flutterwave
+    nombre: Flutterwave
+    categoria: pagos
+    paises: [NG, GH, KE, ZA, EG]
+    que_hace: "Cobrar y hacer transferencias en muchos países africanos: tarjetas, cuentas bancarias, dinero móvil y cuentas virtuales."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Modo de prueba con tarjetas, cuentas bancarias, números de dinero móvil y referencias de transferencia de prueba; cualquier OTP pasa." }
+    requisitos: "Cuenta de Flutterwave; para pasar a cobros reales hay que completar la verificación del negocio (documentos por país: sin confirmar). Las transferencias exigen registrar las IP de tus servidores."
+    docs: https://developer.flutterwave.com/docs/testing
+    condiciones: "Comisiones por método y país; cobertura exacta de cada método en su página de cobertura."
+    verificado: parcial
+    fuentes:
+      - https://developer.flutterwave.com/docs/testing
+      - https://developer.flutterwave.com/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: interswitch
+    nombre: Interswitch (Quickteller Business / Webpay)
+    categoria: pagos
+    paises: [NG]
+    que_hace: "Cobrar con tarjetas nigerianas (Verve, Visa, Mastercard) y otros medios a través de la red de pagos más grande de Nigeria."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "La documentación publica credenciales de prueba por defecto (Client ID, secreto, código de comercio) y tarjetas de prueba para probar sin cuenta propia." }
+    requisitos: "Para cobrar de verdad: registro del negocio y requisitos KYC según el producto, y su proceso de salida a producción."
+    docs: https://docs.interswitchgroup.com/
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: si
+    fuentes:
+      - https://docs.interswitchgroup.com/docs/default-test-credentials.md
+      - https://docs.interswitchgroup.com/docs/road-to-go-live-with-interswitch-apis.md
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: yoco
+    nombre: Yoco
+    categoria: pagos
+    paises: [ZA]
+    que_hace: "Cobrar en línea con tarjeta en Sudáfrica con una página de pago (Checkout API), además de sus lectores de tarjeta para tiendas."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Claves de prueba (sk_test_/pk_test_) y tarjeta de prueba; Yoco publica un par de claves de prueba compartidas para probar sin cuenta." }
+    requisitos: "Cuenta de Yoco (negocio en Sudáfrica); las claves salen del Yoco Business Portal."
+    docs: https://developer.yoco.com/docs/checkout-api
+    condiciones: "Comisión por transacción según su tarifa (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.yoco.com/online/resources/testing-info
+      - https://developer.yoco.com/online/resources/integration-keys
+      - https://developer.yoco.com/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: payfast
+    nombre: Payfast (Network International)
+    categoria: pagos
+    paises: [ZA]
+    que_hace: "Cobrar en línea en Sudáfrica con tarjeta, EFT instantánea y billeteras, mandando al cliente a la página de pago de Payfast."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox en sandbox.payfast.co.za con su propio ID y clave de comercio (distintos de los reales). Lo confirman guías de terceros; la documentación oficial no se pudo leer (sin confirmar)." }
+    requisitos: "Cuenta de comercio de Payfast verificada para cobrar de verdad (sin confirmar)."
+    docs: https://developers.payfast.co.za/docs
+    condiciones: "Comisiones según su tarifa (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.payfast.co.za/docs
+      - https://woocommerce.com/document/payfast-payment-gateway/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: peach-payments
+    nombre: Peach Payments
+    categoria: pagos
+    paises: [ZA, KE, MU]
+    que_hace: "Cobrar en línea y en tienda en Sudáfrica, Kenia y Mauricio con tarjetas, EFT, billeteras y otros medios locales."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Al registrarse se tiene acceso al panel sandbox con plata ficticia y credenciales de prueba; nunca se mueve dinero real." }
+    requisitos: "El panel real se abre cuando Peach aprueba la cuenta, incluida la revisión de riesgo."
+    docs: https://developer.peachpayments.com/docs/dashboard-sandbox
+    condiciones: "Comisiones según contrato."
+    verificado: si
+    fuentes:
+      - https://developer.peachpayments.com/docs/dashboard-sandbox.md
+      - https://developer.peachpayments.com/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: ozow
+    nombre: Ozow
+    categoria: pagos
+    paises: [ZA]
+    que_hace: "Cobrar con pago instantáneo desde el banco del cliente (EFT instantánea) en Sudáfrica, sin tarjeta."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Claves de prueba (staging) y la marca IsTest: se avisa el resultado sin pasar por el banco. Datos de su documentación antigua; la nueva no se pudo leer (sin confirmar)." }
+    requisitos: "Cuenta de comercio de Ozow; el código de sitio (SiteCode) sale del panel o lo da soporte. Solo rand sudafricano."
+    docs: https://hub.ozow.com/docs
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://oldhub.ozow.com/docs/getting-started-2
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: fawry
+    nombre: FawryPay
+    categoria: pagos
+    paises: [EG]
+    que_hace: "Cobrar en Egipto con tarjeta o con código de pago que el cliente paga en efectivo en los miles de puntos Fawry."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Tiene entorno de pruebas (atfawry.fawrystaging.com), pero el código de comercio y el secreto de prueba los entrega Fawry al dar de alta la cuenta; no hay registro libre (sin confirmar)." }
+    requisitos: "Alta como comercio con FawryPay; firma de cada pedido con SHA-256 usando el código de comercio y la clave secreta."
+    docs: https://developer.fawrystaging.com/
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.fawrystaging.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se pudo leer el sitio oficial (cortó la conexión)."
+      fuente: null
+      archivo: null
+
+  - id: paymob
+    nombre: Paymob
+    categoria: pagos
+    paises: [EG, AE, SA, OM]
+    que_hace: "Cobrar con tarjeta, billeteras móviles y cuotas en Egipto, Emiratos, Arabia Saudita y Omán."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "El panel tiene modo de prueba con sus propias claves (en Egipto empiezan con egy_pk_test_); prueba y real usan la misma dirección de su región." }
+    requisitos: "Cuenta de comercio de Paymob en el país; cada región tiene su panel (accept, uae, ksa, oman). Pakistán: sin confirmar (Odoo dice que ya no lo soporta)."
+    docs: https://developers.paymob.com/paymob-docs
+    condiciones: "Comisiones según país y contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.paymob.com/paymob-docs/developers
+      - https://www.odoo.com/documentation/19.0/applications/finance/payment_providers/paymob.html
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: cmi-maroc
+    nombre: CMI (Centre Monétique Interbancaire)
+    categoria: pagos
+    paises: [MA]
+    que_hace: "La pasarela principal para cobrar con tarjeta en tiendas en línea de Marruecos."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Hay entorno de pruebas según guías de terceros, pero se pide al firmar con el banco; no hay portal público de desarrolladores (sin confirmar)." }
+    requisitos: "Contrato de comercio electrónico con un banco marroquí y homologación del sitio por el CMI antes de cobrar (sin confirmar)."
+    docs: null
+    condiciones: "Comisiones según el banco (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://www.cmi.co.ma/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: mtn-momo
+    nombre: MTN MoMo (MoMo Open API)
+    categoria: pagos
+    paises: [GH, ZA, UG, CI, CM, RW, ZM, BJ, CG, GN, SZ, LR]
+    que_hace: "Cobrar y pagar con la billetera MTN Mobile Money desde tu app (cobros, pagos masivos y remesas)."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Te registras en el portal de MoMo, te suscribes a Collections o Disbursements y pruebas en el sandbox con usuario de API generado." }
+    requisitos: "Para pasar a real: alta como socio con MTN en cada país; las credenciales reales salen del panel de socios (lista de países según un caso de estudio de 2023: sin confirmar)."
+    docs: https://momodeveloper.mtn.com/
+    condiciones: "Comisiones según MTN en cada país (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://momodeveloper.mtn.com/
+      - https://www.mtn.co.ug/helppersonal/mtn-open-api/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: tap-payments
+    nombre: Tap Payments
+    categoria: pagos
+    paises: [AE, SA, KW, BH, QA, OM, EG]
+    que_hace: "Cobrar en el Golfo con tarjetas, mada, KNET, BenefitPay, Apple Pay y otros medios locales."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Al registrarte el panel entrega claves de prueba (secreta y pública) para el sandbox y tarjetas de prueba." }
+    requisitos: "Cuenta de comercio en Tap; las claves reales se activan al aprobar el negocio (países exactos: sin confirmar en la página oficial)."
+    docs: https://developers.tap.company/docs/get-started
+    condiciones: "Comisiones según país y medio (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.tap.company/docs/get-started.md
+      - https://developers.tap.company/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: hyperpay
+    nombre: HyperPay
+    categoria: pagos
+    paises: [SA, AE, JO]
+    que_hace: "Cobrar en Arabia Saudita y la región con mada, Visa, Mastercard, Apple Pay y STC Pay."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "HyperPay entrega un token y IDs de prueba al crear la cuenta sandbox; mada necesita su propio ID. Datos de guías de terceros: sin confirmar." }
+    requisitos: "Cuenta de comercio con HyperPay (negocio registrado); su API se basa en la plataforma OPPWA (sin confirmar)."
+    docs: https://www.hyperpay.com/
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://www.hyperpay.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: telr
+    nombre: Telr
+    categoria: pagos
+    paises: [AE, SA]
+    que_hace: "Pasarela de pago de Emiratos y Arabia Saudita: página de pago, Apple Pay, mada y enlaces de pago."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Tarjetas de prueba publicadas (incluye mada) que solo funcionan en modo de prueba, con 3-D Secure simulado." }
+    requisitos: "Cuenta de comercio en Telr (alta del negocio: sin confirmar)."
+    docs: https://docs.telr.com/
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://telr-api.readme.io/reference/test-cards.md
+      - https://docs.telr.com/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: checkout-com
+    nombre: Checkout.com
+    categoria: pagos
+    paises: [global]
+    que_hace: "Pasarela internacional muy usada en Emiratos y Arabia Saudita: tarjetas, mada, Apple Pay, enlaces de pago y página de pago."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Entorno sandbox separado del real con tarjetas de prueba (cuenta sandbox: se pide en su sitio)." }
+    requisitos: "Contrato comercial para cobrar de verdad; apunta a empresas medianas y grandes (volumen mínimo: sin confirmar)."
+    docs: https://www.checkout.com/docs/get-started
+    condiciones: "Precio a medida según volumen (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://www.checkout.com/docs/llms.txt
+      - https://www.checkout.com/docs/developer-resources/testing
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó una página de marca."
+      fuente: null
+      archivo: null
+
+  - id: moyasar
+    nombre: Moyasar
+    categoria: pagos
+    paises: [SA]
+    que_hace: "Pasarela saudí para cobrar con mada, Visa, Mastercard, Apple Pay y STC Pay con un formulario listo para pegar."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Claves de prueba (pk_test_/sk_test_) y tarjetas de prueba documentadas; sandbox para Apple Pay por montos." }
+    requisitos: "Cuenta en Moyasar; para pasar a real se cambian las claves y se sigue su lista de salida (HTTPS, verificar el pago en el servidor, webhooks)."
+    docs: https://docs.moyasar.com/
+    condiciones: "Comisiones según su tarifa (no revisadas)."
+    verificado: si
+    fuentes:
+      - https://docs.moyasar.com/docs/getting-started/test-vs-live-environments.md
+      - https://docs.moyasar.com/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: iyzico
+    nombre: iyzico
+    categoria: pagos
+    paises: [TR]
+    que_hace: "La pasarela de pago más usada en Turquía: tarjetas en cuotas, página de pago, suscripciones y mercado con varios vendedores."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuenta sandbox gratis con merchantId, API KEY y SECRET KEY de prueba; código SMS 123456 y código 3D 283126." }
+    requisitos: "Para cobrar de verdad: cuenta de comercio en iyzico con empresa o persona registrada en Turquía."
+    docs: https://docs.iyzico.com/en/getting-started/preliminaries/sandbox
+    condiciones: "Exige mostrar el logo «iyzico ile Öde» junto a Visa y Mastercard en el sitio que cobra."
+    verificado: si
+    fuentes:
+      - https://docs.iyzico.com/en/getting-started/preliminaries/sandbox.md
+      - https://docs.iyzico.com/en/add-ons/iyzico-logo-pack.md
+    logo:
+      estado: sin_confirmar
+      regla: "Entrega un paquete de logos y pide mostrar «iyzico ile Öde» en la tienda que cobra; no dice nada sobre nombrar integraciones en otra app."
+      fuente: https://docs.iyzico.com/en/add-ons/iyzico-logo-pack
+      archivo: null
+
+  - id: paytr
+    nombre: PayTR
+    categoria: pagos
+    paises: [TR]
+    que_hace: "Pasarela turca para cobrar con tarjeta (en cuotas), transferencia/EFT y BKM Express dentro de un iFrame en tu sitio."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Se manda test_mode=1 para hacer cobros de prueba, incluso con la tienda en modo real; necesitas tu número de tienda." }
+    requisitos: "Ser comercio aprobado: el número de tienda (merchant_id) llega por correo a la empresa; la clave y la sal están en el panel de la tienda."
+    docs: https://dev.paytr.com/en/iframe-api
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://dev.paytr.com/en/iframe-api/iframe-api-1-adim
+      - https://dev.paytr.com/en/havale-eft-iframe-api/havale-eft-iframe-api-1-adim
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: tranzila
+    nombre: Tranzila
+    categoria: pagos
+    paises: [IL]
+    que_hace: "Pasarela israelí para cobrar con tarjeta (incluye cuotas, «tashlumim») y emitir factura electrónica desde la misma API."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su documentación ofrece un inicio rápido de 5 minutos en sandbox con cURL; cómo se obtiene la terminal de prueba: sin confirmar." }
+    requisitos: "Terminal de Tranzila contratada y acuerdo con una adquirente israelí para cobrar (sin confirmar)."
+    docs: https://docs.tranzila.com/
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.tranzila.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: cardcom
+    nombre: Cardcom
+    categoria: pagos
+    paises: [IL]
+    que_hace: "Pasarela israelí con página de pago (Low Profile), cobros recurrentes y documentos contables (facturas y recibos)."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Guías de terceros dicen que la terminal 1000 es la de prueba, pero su usuario y clave se piden a soporte de Cardcom (sin confirmar)." }
+    requisitos: "Terminal de Cardcom contratada (sin confirmar)."
+    docs: https://secure.cardcom.solutions/Api/v11/Docs
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://secure.cardcom.solutions/Api/v11/Docs
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  # ───────────── FACTURACIÓN OBLIGATORIA ─────────────
+  - id: zatca-fatoora
+    nombre: ZATCA Fatoora (factura electrónica de Arabia Saudita)
+    categoria: facturacion
+    paises: [SA]
+    que_hace: "Conectar el sistema de facturas con la autoridad tributaria saudí: cada factura se firma, lleva QR y se envía a ZATCA (aprobación previa o reporte)."
+    acceso: [programa_oficial, api_clave]
+    pruebas: { gratis: si, como: "Portal de desarrolladores con SDK, API de prueba (alta, renovación, reporte y aprobación) y validador; aparte, el portal Fatoora de simulación." }
+    requisitos: "Contribuyente de IVA en Arabia Saudita. Cada sistema se registra con un código de un solo uso del portal Fatoora, una solicitud de certificado (CSR) y un certificado de cumplimiento que luego pasa a producción."
+    docs: https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/Pages/default.aspx
+    condiciones: "Obligatorio por etapas según tamaño de empresa; las fechas de cada grupo las publica ZATCA."
+    verificado: parcial
+    fuentes:
+      - https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/DEVELOPER-PORTAL-MANUAL.pdf
+      - https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/E-invoicing-Detailed-Technical-Guideline.pdf
+      - https://sandbox.zatca.gov.sa/
+    logo:
+      estado: no_usar
+      regla: "Es el logo de un organismo de gobierno: no se usa para adornar integraciones; se muestra solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: eta-einvoice-egipto
+    nombre: ETA e-Invoice y e-Receipt (Egipto)
+    categoria: facturacion
+    paises: [EG]
+    que_hace: "Enviar las facturas y boletas electrónicas firmadas a la Autoridad Tributaria de Egipto desde tu sistema."
+    acceso: [programa_oficial, api_clave]
+    pruebas: { gratis: si, como: "Entorno de preproducción (preprod.invoicing.eta.gov.eg) con colección de Postman; el acceso a preproducción se pide a la ETA." }
+    requisitos: "Empresa registrada en la ETA. Se registra el sistema en el portal (Register ERP) y se obtiene un Client ID y dos secretos. Las facturas se firman con certificado."
+    docs: https://sdk.invoicing.eta.gov.eg/
+    condiciones: "Obligatorio para empresas en Egipto según el calendario de la ETA."
+    verificado: parcial
+    fuentes:
+      - https://sdk.invoicing.eta.gov.eg/start/
+      - https://sdk.invoicing.eta.gov.eg/faq/
+      - https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/egypt.html
+    logo:
+      estado: no_usar
+      regla: "Es el logo de un organismo de gobierno: no se usa para adornar integraciones; se muestra solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: gib-efatura-turquia
+    nombre: e-Fatura y e-Arşiv de Turquía (GİB, vía integrador)
+    categoria: facturacion
+    paises: [TR]
+    que_hace: "Emitir facturas electrónicas turcas (e-Fatura entre empresas, e-Arşiv a consumidores) a través de un integrador privado aprobado por la autoridad tributaria."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "La GİB tiene entorno de pruebas, pero se usa casi siempre el sandbox del integrador elegido (cada uno tiene el suyo; sin confirmar)." }
+    requisitos: "Empresa contribuyente en Turquía. Tres caminos: portal de la GİB, integración directa (con permiso y pruebas de la GİB) o un integrador privado de la lista oficial (lo más común para apps)."
+    docs: https://ebelge.gib.gov.tr/efaturaozelentegratorlerlistesi.html
+    condiciones: "Cada integrador cobra por documento o paquete."
+    verificado: parcial
+    fuentes:
+      - https://ebelge.gib.gov.tr/efaturaozelentegratorlerlistesi.html
+    logo:
+      estado: no_usar
+      regla: "Es el logo de un organismo de gobierno: no se usa para adornar integraciones; se muestra solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: kra-etims
+    nombre: KRA eTIMS (Kenia)
+    categoria: facturacion
+    paises: [KE]
+    que_hace: "Enviar cada factura a la autoridad tributaria de Kenia (KRA) desde tu sistema, conectándolo directo (OSCU en línea o VSCU local)."
+    acceso: [programa_oficial, api_clave]
+    pruebas: { gratis: si, como: "Sandbox oficial de eTIMS para desarrollar y probar la integración OSCU/VSCU antes de certificar." }
+    requisitos: "PIN de la KRA. Quien integra por su cuenta o como proveedor debe pasar la certificación de la KRA; luego se registra el equipo (OSCU/VSCU) y se obtiene la clave de comunicación."
+    docs: https://www.kra.go.ke/business/etims-electronic-tax-invoice-management-system/learn-about-etims/etims-system-to-system-integration
+    condiciones: "Obligatorio para todos los negocios en Kenia. La KRA publica la lista de integradores aprobados."
+    verificado: parcial
+    fuentes:
+      - https://www.kra.go.ke/business/etims-electronic-tax-invoice-management-system/learn-about-etims/etims-system-to-system-integration
+      - https://www.kra.go.ke/images/publications/VSCU_Specification_Document_v2.0.pdf
+      - https://www.kra.go.ke/images/publications/OSCU_VSCU_Step-by-Step_Guide-on-how-to-sign-up.pdf
+    logo:
+      estado: no_usar
+      regla: "Es el logo de un organismo de gobierno: no se usa para adornar integraciones; se muestra solo el nombre."
+      fuente: null
+      archivo: null
+
+  - id: israel-numero-asignacion
+    nombre: Facturas de Israel (número de asignación de la Autoridad Tributaria)
+    categoria: facturacion
+    paises: [IL]
+    que_hace: "Pedir a la Autoridad Tributaria de Israel el número de asignación que deben llevar las facturas grandes entre empresas para que el comprador pueda descontar el IVA."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Existe una API oficial para sistemas de facturación; el entorno de pruebas y cómo se pide: sin confirmar." }
+    requisitos: "Empresa registrada en el IVA israelí y sistema de facturación registrado ante la Autoridad Tributaria (sin confirmar). El monto mínimo baja por etapas (sin confirmar)."
+    docs: null
+    condiciones: "Lo más simple es usar un proveedor de facturas israelí que ya lo tenga resuelto."
+    verificado: no
+    fuentes:
+      - https://www.gov.il/en/departments/israel_tax_authority/govil-landing-page
+    logo:
+      estado: no_usar
+      regla: "Es el logo de un organismo de gobierno: no se usa para adornar integraciones; se muestra solo el nombre."
+      fuente: null
+      archivo: null
+
+  # ───────────── ENVÍOS ─────────────
+  - id: aramex
+    nombre: Aramex
+    categoria: envios
+    paises: [AE, SA, EG, MA, KE, ZA, TR, NG]
+    que_hace: "Crear envíos, calcular tarifas, imprimir etiquetas y seguir paquetes de Aramex, la empresa de envíos más grande de Medio Oriente."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Aramex entrega credenciales separadas de prueba y de producción al abrir la cuenta (según guías de terceros; sin confirmar)." }
+    requisitos: "Cuenta de cliente de Aramex (se abre con un representante): número de cuenta, usuario, clave, PIN y entidad. Su API es SOAP sobre HTTPS."
+    docs: https://www.aramex.com/developers/aramex-apis
+    condiciones: "Tarifas según contrato (países exactos con API: sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://www.aramex.com/docs/default-source/resourses/resourcesdata/shipping-services-api-manual.pdf
+      - https://www.aramex.com/developers/aramex-apis
+    logo:
+      estado: sin_confirmar
+      regla: "No se pudo leer el sitio (bloqueó la lectura automática)."
+      fuente: null
+      archivo: null
+
+  - id: smsa-express
+    nombre: SMSA Express
+    categoria: envios
+    paises: [SA]
+    que_hace: "Crear y seguir envíos con SMSA, la empresa de despacho más usada por las tiendas de Arabia Saudita."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de pruebas (sin confirmar)." }
+    requisitos: "Cuenta de cliente de SMSA; la clave de API sale de su portal (así lo describe la ayuda de Salla). Portal de desarrolladores público: sin confirmar."
+    docs: null
+    condiciones: "Tarifas según contrato (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://help.salla.sa/en/article/direct-integration-with-smsa-express/a5sl5s3v2mfwhomnoof3b7lo
+    logo:
+      estado: sin_confirmar
+      regla: "No se pudo leer el sitio oficial."
+      fuente: null
+      archivo: null
+
+  - id: bosta
+    nombre: Bosta
+    categoria: envios
+    paises: [EG]
+    que_hace: "Crear envíos con cobro contra entrega, seguirlos y recibir avisos de estado con Bosta, muy usada por tiendas en Egipto."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Existe un entorno de staging (stg-app.bosta.co) según sus SDK oficiales; si usa cuenta y clave aparte: sin confirmar." }
+    requisitos: "Cuenta de negocio en Bosta; la clave se crea en Ajustes > API Integration con código por SMS, y se elige permiso de lectura, lectura/escritura o total."
+    docs: https://docs.bosta.co/docs/how-to/get-your-api-key/
+    condiciones: "Tarifas según su panel (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.bosta.co/docs/how-to/get-your-api-key/
+      - https://github.com/bostaapp/bosta-php
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: the-courier-guy
+    nombre: The Courier Guy (vía Ship Logic)
+    categoria: envios
+    paises: [ZA]
+    que_hace: "Cotizar, crear y seguir envíos dentro de Sudáfrica, incluso a casilleros (lockers), con la API de Ship Logic que usa The Courier Guy."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Las integraciones de terceros traen un interruptor de sandbox; cómo se obtiene acceso de prueba: sin confirmar." }
+    requisitos: "Ser cliente registrado de The Courier Guy para generar la clave (token Bearer). Solo envíos nacionales."
+    docs: https://www.shiplogic.com/api-docs
+    condiciones: "Tarifas según su cuenta (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://thecourierguy.co.za/integrations
+      - https://thecourierguy.co.za/wp-content/uploads/2025/08/The-Courier-Guy-Locker-API-docs.pdf
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: yurtici-kargo
+    nombre: Yurtiçi Kargo
+    categoria: envios
+    paises: [TR]
+    que_hace: "Crear envíos y seguirlos con Yurtiçi Kargo, una de las empresas de despacho más grandes de Turquía."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Hay un servicio web de prueba según bibliotecas de terceros; el usuario y clave de prueba los da el representante (sin confirmar)." }
+    requisitos: "Cliente empresa de Yurtiçi: el usuario y la clave del servicio web los entrega el representante de la sucursal, y hay que autorizar las IP (sin confirmar). Servicio SOAP."
+    docs: null
+    condiciones: "Tarifas según contrato (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://www.yurticikargo.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  # ───────────── VENTAS: MARKETPLACES Y DELIVERY ─────────────
+  - id: jumia
+    nombre: Jumia (Vendor Center API)
+    categoria: ventas
+    paises: [NG, KE, GH, EG, MA, CI, SN, UG]
+    que_hace: "Publicar productos, actualizar stock y precios y manejar pedidos de tu tienda en Jumia, el marketplace más grande de África."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró entorno de pruebas documentado (sin confirmar)." }
+    requisitos: "Ser vendedor en Jumia; se crea una aplicación en los ajustes del Vendor Center (acceso de tienda principal). La API antigua por país ya no recibe soporte (sin confirmar)."
+    docs: https://vendor.jumia.com/en/api-setting-on-vendor-center/
+    condiciones: "Comisiones por venta según categoría y país (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://vendor.jumia.com/en/api-setting-on-vendor-center/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: noon
+    nombre: noon (API para vendedores)
+    categoria: ventas
+    paises: [AE, SA, EG]
+    que_hace: "Manejar catálogo, pedidos y despachos de tu tienda en noon, el gran marketplace de Emiratos, Arabia Saudita y Egipto."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No hay portal público; la documentación se ve dentro de noon.partners (sin confirmar)." }
+    requisitos: "Ser vendedor aprobado en noon; las credenciales de las «Commercial APIs» se crean en el panel de socios (el usuario necesita rol de dueño del proyecto, según integradores)."
+    docs: https://helpcenter.noon.partners/en/category/global-selling/noon-api-platform
+    condiciones: "Comisiones por venta (sin confirmar). API para Egipto: sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://helpcenter.noon.partners/en/category/global-selling/noon-api-platform
+      - https://support.noon.partners/portal/en/kb/articles/fulfilled-by-partner-integration-fbpi-faqs
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: talabat
+    nombre: talabat (Delivery Hero)
+    categoria: ventas
+    paises: [AE, EG, KW, QA, BH, OM, JO, IQ]
+    que_hace: "Recibir los pedidos de talabat en la caja o sistema del restaurante y mantener el menú al día, mediante la API de Delivery Hero."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Las credenciales llegan cifradas al aprobar la integración; entorno de prueba: sin confirmar." }
+    requisitos: "Ser restaurante socio de talabat o un proveedor de cajas (POS) aprobado por Delivery Hero (países exactos: sin confirmar)."
+    docs: https://developers.deliveryhero.com/documentation/pos.html
+    condiciones: "Comisión por pedido según contrato con talabat."
+    verificado: parcial
+    fuentes:
+      - https://developers.deliveryhero.com/documentation/pos.html
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: careem
+    nombre: Careem
+    categoria: ventas
+    paises: [AE, SA, EG, MA, JO, PK]
+    que_hace: "Superapp de Medio Oriente (viajes, comida, Careem Pay). No tiene API pública: solo acuerdos con socios."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "Sin programa público de desarrolladores." }
+    requisitos: "Acuerdo de socio con Careem (comida, pagos o envíos); detalles sin confirmar."
+    docs: null
+    condiciones: "Según acuerdo (sin confirmar). Países exactos: sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.careem.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se pudo leer el sitio (bloqueó la lectura automática)."
+      fuente: null
+      archivo: null
+
+  - id: trendyol
+    nombre: Trendyol (API de marketplace)
+    categoria: ventas
+    paises: [TR]
+    que_hace: "Publicar productos, cambiar precios y stock, y manejar pedidos y preguntas de clientes en Trendyol, el marketplace más grande de Turquía."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Entorno de prueba (stage) con cuenta y claves distintas a las reales y servicios para crear pedidos de prueba; hay que pedir que autoricen la IP de salida de tu servidor." }
+    requisitos: "Ser vendedor en Trendyol: ID de vendedor y API Key salen del Panel de Vendedor > Mi información de cuenta."
+    docs: https://developers.trendyol.com/
+    condiciones: "Comisión por venta según categoría (no revisada)."
+    verificado: si
+    fuentes:
+      - https://developers.trendyol.com/docs/3-canlı-test-ortam-bilgileri.md
+      - https://developers.trendyol.com/llms.txt
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: hepsiburada
+    nombre: Hepsiburada (Merchant API)
+    categoria: ventas
+    paises: [TR]
+    que_hace: "Manejar productos, pedidos, despachos y facturas de tu tienda en Hepsiburada, otro gran marketplace de Turquía."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Hay servidores de prueba («sit») con credenciales aparte según integradores; cómo pedirlas: sin confirmar." }
+    requisitos: "Ser vendedor; las credenciales (usuario, clave y Merchant ID) se piden desde el panel con un ticket de «API Entegrasyon» (sin confirmar: el portal oficial bloqueó la lectura)."
+    docs: https://developers.hepsiburada.com/
+    condiciones: "Comisión por venta según categoría (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.hepsiburada.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: takealot
+    nombre: Takealot (Seller API)
+    categoria: ventas
+    paises: [ZA]
+    que_hace: "Crear ofertas, cambiar precio y stock y ver ventas de tu tienda en Takealot, el marketplace más grande de Sudáfrica."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró entorno de pruebas documentado (sin confirmar)." }
+    requisitos: "Ser vendedor en Takealot; la clave de API sale del portal de vendedores (sin confirmar en la página oficial)."
+    docs: https://seller-api.takealot.com/
+    condiciones: "Comisiones y tarifas de Takealot (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://seller-api.takealot.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  # ───────────── MENSAJES ─────────────
+  - id: africas-talking
+    nombre: Africa's Talking
+    categoria: mensajes
+    paises: [KE, NG, UG, TZ, RW, MW, ZM]
+    que_hace: "Enviar SMS, armar menús USSD (los de *123#), llamadas de voz y recargas de saldo en varios países africanos con una API."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Entorno sandbox gratis con simulador de teléfono (usuario «sandbox») para probar SMS y USSD sin costo." }
+    requisitos: "Cuenta en Africa's Talking; para producción, remitente (sender ID) y códigos USSD se piden por país y tienen costo (países por producto: sin confirmar)."
+    docs: https://developers.africastalking.com/
+    condiciones: "Precio por mensaje y por país."
+    verificado: parcial
+    fuentes:
+      - https://developers.africastalking.com/
+      - https://help.africastalking.com/en/articles/2727792-which-countries-are-africa-s-talking-products-in
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: unifonic
+    nombre: Unifonic
+    categoria: mensajes
+    paises: [SA, AE]
+    que_hace: "Enviar SMS y mensajes de WhatsApp a clientes en Arabia Saudita y el Golfo (avisos, códigos de verificación)."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La prueba de SMS no es automática: la asigna un ejecutivo de cuenta, con remitente limitado." }
+    requisitos: "Cuenta de Unifonic, AppSid y remitente registrado. En Arabia Saudita el remitente debe tener relación con el nombre o rubro de la empresa (o probarla con marca u otro documento); regula la CST."
+    docs: https://docs.unifonic.com/docs/sending-your-first-sms-via-unifonic-api
+    condiciones: "Precios por mensaje según contrato; el registro del remitente en Arabia Saudita tiene costo."
+    verificado: parcial
+    fuentes:
+      - https://docs.unifonic.com/docs/sms-service-trials
+      - https://docs.unifonic.com/docs/ksa-sender-id-registration-requirmnets
+      - https://docs.unifonic.com/docs/sending-your-first-sms-via-unifonic-api
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: termii
+    nombre: Termii
+    categoria: mensajes
+    paises: [NG, GH, KE]
+    que_hace: "Enviar SMS, códigos de verificación (por SMS, voz, correo y WhatsApp) y mensajes a clientes, pensado para Nigeria y África."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Saldo o crédito de prueba al crear la cuenta: sin confirmar." }
+    requisitos: "Cuenta en Termii y remitente (3 a 11 caracteres) aprobado por su equipo con el nombre de la empresa y el uso; los tiempos de aprobación de las operadoras: sin confirmar. Países distintos de Nigeria: sin confirmar."
+    docs: https://developers.termii.com/
+    condiciones: "Precio por mensaje según país."
+    verificado: parcial
+    fuentes:
+      - https://developers.termii.com/sender-id
+      - https://developer.termii.com/send-whatsapp-token
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca con reglas para integraciones."
+      fuente: null
+      archivo: null

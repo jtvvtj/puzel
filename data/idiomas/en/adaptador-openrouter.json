@@ -1,0 +1,6 @@
+{
+  "adaptador.openrouter.clave.api_key": "Your OpenRouter key. Create it at openrouter.ai, under «Keys». One account per person: opening several to add up free limits is forbidden. It's secret: it goes only in .env.",
+  "adaptador.openrouter.clave.modelo": "The model you want to use, for example one ending in «:free». Empty = the first free model available.",
+  "adaptador.openrouter.clave.permitir_pago": "Set «si» only if you accept using models that charge. Empty = free models only.",
+  "adaptador.openrouter.uso": "preguntarIA('your question') from your server. Free models have a limit (50 a day) and some keep what you send them: don't send personal data."
+}

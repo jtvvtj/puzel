@@ -113,6 +113,30 @@ mcp:
     auth: "Sesión de firebase-tools"
     verificado: false
     fuente: https://firebase.google.com/docs/cli/mcp-server
+  # «con guía» en Conectar: no entran por el puente de un botón (no usan OAuth con dirección fija)
+  google-cloud:
+    nombre: Google Cloud
+    tipo: local
+    comando: [npx, -y, "@google-cloud/gcloud-mcp"]
+    auth: "Tu sesión de gcloud (gcloud auth login)"
+    verificado: false
+    extra: "Google también tiene servidores MCP remotos administrados por producto (el de gcloud, en vista previa); se activan al activar cada producto"
+    fuente: https://docs.cloud.google.com/mcp/overview
+  azure:
+    nombre: Microsoft Azure
+    tipo: local
+    comando: [npx, -y, "@azure/mcp@latest", server, start]
+    auth: "Tu sesión de la CLI de Azure (az login)"
+    verificado: true
+    extra: "En modo «all» expone más de 200 herramientas; conviene el modo agrupado"
+    fuente: https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started
+  n8n:
+    nombre: n8n
+    tipo: remote
+    auth: "Clave de acceso o OAuth de TU instancia de n8n (Ajustes > Instance-level MCP, y activar cada flujo)"
+    verificado: true
+    extra: "La dirección es la de tu propio n8n y termina en /mcp-server/http (beta); por eso no tiene una dirección fija aquí"
+    fuente: https://docs.n8n.io/connect/connect-to-n8n-mcp-server
 
 # Qué MCP corresponde a cada pieza de un arquetipo (hosting y servicios administrados de data/infra/precios.yml)
 por_pieza:

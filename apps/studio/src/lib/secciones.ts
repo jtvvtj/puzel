@@ -1,5 +1,5 @@
 /** Las secciones de Puzel, con sus nombres: las usan el menú y el buscador. */
-import { Archive, BookOpen, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Network, Plug, Plus, Puzzle, StickyNote } from '@/components/icons'
+import { Archive, BookOpen, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Network, Plug, Plus, Puzzle, StickyNote, Store } from '@/components/icons'
 import { t } from '@/lib/idioma'
 
 export type Ir = { to: string; label: string; icon: typeof House }
@@ -17,6 +17,6 @@ export const GRUPOS: { titulo: string; items: Ir[] }[] = [
       { to: '/archivos', get label() { return t('pantalla-textos-lib.secciones.cambios_git') }, icon: Archive },
     ],
   },
-  { get titulo() { return t('pantalla-textos-lib.secciones.para_tu_app') }, items: [{ to: '/book', get label() { return t('pantalla-textos-lib.secciones.piezas') }, icon: BookOpen }, { to: '/canvas', get label() { return t('pantalla-textos-lib.secciones.disenar_a_mano') }, icon: LayoutTemplate }, { to: '/hechas', get label() { return t('pantalla-textos-lib.secciones.apps_ya_hechas') }, icon: LayoutGrid }] },
+  { get titulo() { return t('pantalla-textos-lib.secciones.para_tu_app') }, items: [{ to: '/book', get label() { return t('pantalla-textos-lib.secciones.piezas') }, icon: BookOpen }, { to: '/canvas', get label() { return t('pantalla-textos-lib.secciones.disenar_a_mano') }, icon: LayoutTemplate }, { to: '/hechas', get label() { return t('pantalla-textos-lib.secciones.apps_ya_hechas') }, icon: LayoutGrid }, { to: '/conexiones', get label() { return t('tienda.menu') }, icon: Store }] },
   { titulo: 'Puzel', items: [{ to: '/conectar', get label() { return t('pantalla-textos-lib.secciones.conectar') }, icon: Plug }, { to: '/computador', get label() { return t('pantalla-textos-lib.secciones.tu_computador') }, icon: Monitor }] },
 ]

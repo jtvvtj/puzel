@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react'
 import { Check, Copy, FolderOpen, Pencil, Plus, Trash2, X } from '@/components/icons'
 import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 import { deleteProject, duplicateProject, listProjects, MAX_NAME, updateProject, type ProjectSummary } from './projects'
 
-const fmt = new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium', timeStyle: 'short' })
+const fmt = () => new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'short' })
 
 export function ProjectsDialog({
   open,
@@ -141,7 +141,7 @@ export function ProjectsDialog({
                           {isCurrent && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-enlace">{t('pantalla-lienzo.proyectos.abierto')}</span>}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {t('pantalla-lienzo.proyectos.bloques_actualizado', { n: p.blocks, fecha: fmt.format(p.updatedAt) })}
+                          {t('pantalla-lienzo.proyectos.bloques_actualizado', { n: p.blocks, fecha: fmt().format(p.updatedAt) })}
                         </p>
                       </>
                     )}

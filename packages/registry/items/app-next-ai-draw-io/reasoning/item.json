@@ -1,0 +1,60 @@
+{
+  "name": "reasoning",
+  "title": "Reasoning (next-ai-draw-io)",
+  "description": "Componente de la app DayuanJiang/next-ai-draw-io, extraído tal cual (components/ai-elements/reasoning.tsx).",
+  "library": "app-next-ai-draw-io",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-next-ai-draw-io",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Reasoning",
+  "files": [
+    "reasoning.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/collapsible"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "isStreaming": {
+      "type": "boolean"
+    },
+    "defaultOpen": {
+      "type": "boolean"
+    },
+    "initialDuration": {
+      "type": "number"
+    },
+    "startedAt": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/DayuanJiang/next-ai-draw-io/blob/9534a668e3bd53f9c08aa5b8d2d77f409ccd09d4/components/ai-elements/reasoning.tsx",
+    "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "DayuanJiang"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

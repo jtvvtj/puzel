@@ -1,0 +1,9 @@
+{
+  "library": "app-pic-go",
+  "title": "PicGo",
+  "url": "https://github.com/Molunerfinn/PicGo",
+  "repo": "https://github.com/Molunerfinn/PicGo",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app Molunerfinn/PicGo (SHA dfdb991188) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

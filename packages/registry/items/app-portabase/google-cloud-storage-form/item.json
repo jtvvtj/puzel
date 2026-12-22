@@ -1,0 +1,46 @@
+{
+  "name": "google-cloud-storage-form",
+  "title": "Storage Google Cloud Storage Form (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/features/channel/components/storages/google-cloud-storage/google-cloud-storage.form.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "StorageGoogleCloudStorageForm",
+  "files": [
+    "google-cloud-storage-form.tsx"
+  ],
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "shadcn/form",
+    "shadcn/input",
+    "shadcn/separator",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/features/channel/components/storages/google-cloud-storage/google-cloud-storage.form.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

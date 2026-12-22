@@ -1,0 +1,5 @@
+{
+  "adaptador.slack.clave.secreto_firma": "只在你的应用接收 Slack 的命令、按钮或事件时需要：「Signing Secret」，在 api.slack.com/apps、你的应用、Basic Information 里。它是机密：只能放在 .env 里。",
+  "adaptador.slack.clave.webhook": "Incoming Webhook 的地址。在 api.slack.com/apps：你的应用、Incoming Webhooks，打开后点 Add New Webhook，选择频道。它是机密：拿到它的人都能在那个频道发消息。",
+  "adaptador.slack.uso": "enviarAviso({ texto }) 在 webhook 的频道发消息（每秒最多 1 条）。收到 Slack 发来的内容时：先用 verificarPeticion(req.headers, cuerpoCrudo) 检查再使用。"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "whatsapp-business",
+  "modulo": "modulo.ts",
+  "archivo": "whatsapp.ts",
+  "claves": [
+    { "nombre": "WHATSAPP_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.whatsapp_business.clave.token" },
+    { "nombre": "WHATSAPP_NUMERO_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.whatsapp_business.clave.numero_id" },
+    { "nombre": "WHATSAPP_SECRETO_APP", "obligatoria": false, "secreta": true, "explica": "adaptador.whatsapp_business.clave.secreto_app" },
+    { "nombre": "WHATSAPP_TOKEN_VERIFICACION", "obligatoria": false, "secreta": true, "explica": "adaptador.whatsapp_business.clave.token_verificacion" },
+    { "nombre": "WHATSAPP_VERSION", "obligatoria": false, "secreta": false, "explica": "adaptador.whatsapp_business.clave.version" }
+  ],
+  "uso": "adaptador.whatsapp_business.uso"
+}

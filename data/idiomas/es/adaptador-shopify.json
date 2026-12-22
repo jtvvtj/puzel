@@ -1,0 +1,8 @@
+{
+  "adaptador.shopify.clave.access_token": "Solo si ya tienes una app antigua creada en el panel de tu tienda: su token (empieza con shpat_). Si está, se usa en vez de pedir uno nuevo. Es secreto: va solo en .env.",
+  "adaptador.shopify.clave.client_id": "El Client ID de tu app. Se saca en el Dev Dashboard de Shopify, en tu app → Settings. Para probar gratis, crea ahí mismo una tienda de desarrollo (Stores → Create store → Dev): no hace cobros reales.",
+  "adaptador.shopify.clave.client_secret": "El Client secret de tu app, en el Dev Dashboard de Shopify → tu app → Settings. Sirve para pedir el token y para revisar la firma de los avisos. Es secreto: va solo en .env.",
+  "adaptador.shopify.clave.tienda": "El nombre de tu tienda: lo que va antes de .myshopify.com en su dirección (por ejemplo, mi-tienda). La app tiene que estar instalada en esa tienda y ser de la misma organización.",
+  "adaptador.shopify.clave.version": "Versión de la API de Shopify, como 2026-10. Vacío = 2026-10.",
+  "adaptador.shopify.uso": "listarProductos({ cantidad, buscar }), crearProducto({ titulo, estado }) y listarPedidos({ cantidad }); en la ruta de avisos, verificarAviso(cuerpoCrudo, cabeceras) y procesa solo si primeraVez(aviso.id)."
+}

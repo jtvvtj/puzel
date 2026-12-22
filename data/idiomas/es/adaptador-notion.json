@@ -1,0 +1,6 @@
+{
+  "adaptador.notion.clave.base": "El enlace de tu base de datos de Notion (en la base: «…», Copiar enlace) o solo su id de 32 letras y números.",
+  "adaptador.notion.clave.fuente": "Solo si tu base tiene varias fuentes de datos: el id de la que quieres usar. Vacío = la única que tiene.",
+  "adaptador.notion.clave.token": "La clave de tu conexión de Notion. Se crea en notion.so/profile/integrations (conexión interna). Después, en tu base: «…», Conexiones, y agrégala. Es secreta: va solo en .env.",
+  "adaptador.notion.uso": "crearPagina({ Nombre: titulo('Pedido #12'), Monto: numero(15990) }) agrega una fila; consultar({ filtro }) las lee. Los nombres de las columnas tienen que ser los de tu base."
+}

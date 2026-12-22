@@ -26,7 +26,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { agentFiles } from './agent'
-import { t as tr } from './idioma'
+import { localeDe, t as tr } from './idioma'
 import { Puzel } from './index'
 
 // lo que Puzel lance (npm, node) es del mismo Node con que corre, aunque el sistema no tenga ninguno
@@ -101,7 +101,7 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
     } catch (e) {
       body = `✖ ${e instanceof Error ? e.message : String(e)}`
     }
-    process.stdout.write(`\x1b[2J\x1b[H${body}\n\n${new Date().toLocaleTimeString()} · ${tr('cli-1.mapa.mirando', { dir })}\n`)
+    process.stdout.write(`\x1b[2J\x1b[H${body}\n\n${new Date().toLocaleTimeString(localeDe())} · ${tr('cli-1.mapa.mirando', { dir })}\n`)
   }
   if (request) pz.map(dir, { request })
   draw()

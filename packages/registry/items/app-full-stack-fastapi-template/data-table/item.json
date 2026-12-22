@@ -1,0 +1,46 @@
+{
+  "name": "data-table",
+  "title": "Data Table (full-stack-fastapi-template)",
+  "description": "Componente de la app fastapi/full-stack-fastapi-template, extraído tal cual (frontend/src/components/Common/DataTable.tsx).",
+  "library": "app-full-stack-fastapi-template",
+  "categories": [
+    "table"
+  ],
+  "tags": [
+    "app-full-stack-fastapi-template",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DataTable",
+  "files": [
+    "data-table.tsx"
+  ],
+  "dependencies": [
+    "@tanstack/react-table",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/select",
+    "shadcn/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/aabb90126964a164e02aff39e7c385bb0598236d/frontend/src/components/Common/DataTable.tsx",
+    "repo": "https://github.com/fastapi/full-stack-fastapi-template",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "fastapi"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

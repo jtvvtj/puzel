@@ -1,0 +1,750 @@
+# Región: Brasil. Mismo esquema que data/conexiones/conexiones.yml (lo junta cargarConexiones).
+# Revisado 2026-12-21 en las páginas oficiales de cada servicio; lo que no se pudo leer dice «sin confirmar».
+# Ya existen en otros archivos y cubren Brasil (no se repiten aquí): mercado-pago, mercado-libre, tiendanube (Nuvemshop), dlocal, stripe, paypal.
+# Fuera a propósito: Kangu (cerró su servicio de envíos el 23-01-2025, según el blog de Melhor Envio; sin fuente oficial de Kangu)
+# y Juno (de EBANX; no se pudo confirmar si su API sigue abierta).
+# Logos: ninguna de estas empresas tiene una página de marca con reglas para integraciones que se haya podido leer; van con ícono neutro.
+
+conexiones:
+  # ───────────── PAGOS: Pix, boleto y tarjetas ─────────────
+  - id: pix-brasil
+    nombre: Pix (Banco Central do Brasil)
+    categoria: pagos
+    paises: [BR]
+    que_hace: "El pago instantáneo de Brasil: el cliente paga leyendo un código QR o con una clave Pix y el dinero llega en segundos. Tu app no se conecta al Banco Central: lo cobra a través de un banco o empresa de pagos (Efí, Asaas, PagBank, Inter, Stark Bank, Mercado Pago…)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Se prueba en el ambiente de pruebas del banco o empresa de pagos elegida (ver sus fichas). El Banco Central no da ambiente para apps." }
+    requisitos: "Solo bancos e instituciones autorizadas («participantes») se conectan directo al Pix. Una app necesita cuenta en un participante que ofrezca API Pix."
+    docs: https://www.bcb.gov.br/estabilidadefinanceira/pix
+    condiciones: "Reglamento del Pix del Banco Central; el participante cobra su propia tarifa por cada Pix recibido."
+    verificado: parcial
+    fuentes:
+      - https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf
+    logo:
+      estado: pedir
+      regla: "Manual de uso de la marca Pix (v1.6, IN BCB 632/2025): el Banco Central da a los participantes «uma licença temporária, não exclusiva e intransferível»; prohíbe crear marcas nuevas con el nombre Pix o agregarle elementos. Una app que no es participante debe usarlo a través de su proveedor o pedir permiso."
+      fuente: https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf
+      archivo: null
+      correo: "Banco Central do Brasil (por el participante que te da el Pix)"
+
+  - id: efi-pix
+    nombre: Efí Bank (antes Gerencianet) — API Pix
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con Pix (QR con monto y vencimiento), recibir avisos cuando te pagan y devolver pagos. También tiene API de boletos y tarjetas."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente de homologación (https://pix-h.api.efipay.com.br) con su propio Client_Id/Client_Secret y certificado de homologación." }
+    requisitos: "Cuenta Digital Efí; crear una aplicación con permisos Pix; certificado .p12 que da Efí, obligatorio en todas las llamadas (también en homologación). Si pide CPF o CNPJ para abrir la cuenta: sin confirmar."
+    docs: https://dev.efipay.com.br/docs/api-pix/credenciais
+    condiciones: "Tarifa por Pix recibido según el plan de la cuenta (valores sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://dev.efipay.com.br/docs/api-pix/credenciais
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: asaas
+    nombre: Asaas
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con Pix, boleto y tarjeta, hacer cobros recurrentes y emitir notas fiscales de servicio desde una sola cuenta; avisa por webhook cuando te pagan."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox separado (cuenta nueva en sandbox.asaas.com, API https://api-sandbox.asaas.com/v3): pagos simulados, tarjetas ficticias y simulación de pago de QR Pix. Avisa que no todo se comporta igual que en producción." }
+    requisitos: "Cuenta Asaas y clave de API (la de sandbox no sirve en producción y viceversa). Documentos para aprobar la cuenta real: sin confirmar."
+    docs: https://docs.asaas.com/docs/sandbox
+    condiciones: "Tarifa por cobro según medio de pago (valores sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.asaas.com/docs/sandbox
+      - https://docs.asaas.com/docs/como-testar-funcionalidades
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: pagbank
+    nombre: PagBank (PagSeguro)
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con tarjeta de crédito o débito, boleto y Pix con su API de Pedidos, o mandar al cliente a la página de pago de PagBank; también cobros recurrentes."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Ambiente sandbox; PagBank revisa («homologa») las pruebas hechas en sandbox antes de dar acceso a producción. Cómo sacar el token de sandbox: sin confirmar (está en «Primeiros passos»)." }
+    requisitos: "Cuenta PagBank y homologación de la integración. Connect (OAuth) para operar en cuentas de otros vendedores."
+    docs: https://developer.pagbank.com.br/docs/apis-pagbank
+    condiciones: "Tarifas por medio de pago según la cuenta (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.pagbank.com.br/docs/apis-pagbank
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: pagar-me
+    nombre: Pagar.me (Stone)
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con tarjeta de crédito y débito, vouchers, boleto y Pix, con links de pago y repartición de cobros entre vendedores."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente de pruebas con simuladores y claves de prueba (sk_test_…); su documentación usa https://sdx-api.pagar.me/core/v5 para cuentas de prueba." }
+    requisitos: "Cuenta Pagar.me; la clave secreta va en autenticación HTTP Basic. Documentos para abrir la cuenta (CNPJ o CPF): sin confirmar."
+    docs: https://docs.pagar.me/docs/overview-principal
+    condiciones: "Tarifas negociadas por medio de pago (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.pagar.me/docs/overview-principal
+      - https://docs.pagar.me/reference/obter-links
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: cielo-ecommerce
+    nombre: Cielo E-commerce
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con tarjeta en tu tienda en línea usando la red Cielo; también genera QR Pix y boletos."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox con registro propio (cadastrosandbox.cieloecommerce.cielo.com.br) que entrega MerchantId y MerchantKey sin ser cliente; el boleto se prueba con el proveedor «Simulado». Pix en sandbox se pide por correo a cieloecommerce@cielo.com.br." }
+    requisitos: "Para producción, afiliación con Cielo y Pix habilitado en el registro del comercio. Documentos exactos: sin confirmar."
+    docs: https://docs.cielo.com.br/ecommerce-cielo
+    condiciones: "Tarifas del contrato con Cielo (sin confirmar). El manual antiguo quedó congelado el 14-08-2024; el nuevo está en docs.cielo.com.br."
+    verificado: parcial
+    fuentes:
+      - https://developercielo.github.io/manual/cielo-ecommerce
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: stone-openbank
+    nombre: Stone (API bancaria)
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Manejar la cuenta de empresa Stone desde tu app: saldo, extracto, Pix (QR y transferencias), boletos y links de pago."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Fuentes no oficiales mencionan un sandbox (sandbox.openbank.stone.com.br); la página de documentación no respondió en esta revisión: sin confirmar." }
+    requisitos: "Cuenta de empresa Stone (sin confirmar si exige CNPJ y contrato aparte)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://conteudo.stone.com.br/integracao-de-api-bancaria-pj/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: iugu
+    nombre: iugu
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobros y suscripciones para empresas: facturas, cobro recurrente, cuentas para vendedores y transferencias, todo por API."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "El ambiente lo decide el api_token: un token de prueba usa la misma dirección (https://api.iugu.com) con límite de 50 pedidos por minuto; hay tarjetas de prueba." }
+    requisitos: "Cuenta iugu y token creado en el panel (Configurações › Integração via API), que un administrador debe aprobar. Medios de pago exactos (Pix, boleto, tarjeta): sin confirmar en la documentación."
+    docs: https://dev.iugu.com/reference/introduction-to-the-api
+    condiciones: "Planes y tarifas comerciales (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://dev.iugu.com/reference/introduction-to-the-api
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: banco-inter-api
+    nombre: Banco Inter (API para empresas)
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con Pix (inmediato o con vencimiento) y con boleto que trae QR Pix, pagar cuentas, enviar Pix y ver saldo y extracto de la cuenta de empresa."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Tiene sandbox para probar antes de producción; cómo se activa: sin confirmar." }
+    requisitos: "Cuenta de empresa Inter (cuenta PJ digital gratis); la integración se crea en el Internet Banking («Nova Integração») y se bajan claves y certificado."
+    docs: https://developers.inter.co/references/token
+    condiciones: "Tarifas de la cuenta PJ (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.inter.co/references/token
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: stark-bank
+    nombre: Stark Bank
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Banco por API para empresas: cobros Pix con vencimiento, multa y descuento, QR Pix, suscripciones Pix, boletos con conciliación automática y transferencias Pix y TED."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox gratis e ilimitado (sandbox.api.starkbank.com) que imita producción; se activa al crear la cuenta en web.starkbank.com." }
+    requisitos: "CNPJ, incluso para el sandbox. Las llamadas se firman con claves ECDSA: generas el par y registras la clave pública en el Web Banking."
+    docs: https://docs.starkbank.com/
+    condiciones: "Tarifas por operación según contrato."
+    verificado: si
+    fuentes:
+      - https://docs.starkbank.com/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: picpay-empresas
+    nombre: PicPay Empresas (API Pix y link de pago)
+    categoria: pagos
+    paises: [BR]
+    que_hace: "Cobrar con Pix y links de pago de PicPay, una de las billeteras más usadas de Brasil."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox aislado que imita producción; las credenciales de sandbox se piden aparte (proceso sin confirmar). Token OAuth 2.0 client_credentials." }
+    requisitos: "Credenciales de PicPay Empresas; si pide CNPJ: sin confirmar."
+    docs: https://developers-business.picpay.com/pix/en/docs/sandbox/
+    condiciones: "Tarifas comerciales (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers-business.picpay.com/pix/en/docs/sandbox/
+      - https://developers-business.picpay.com/pix/en/docs/sandbox/setting_up
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  # ───────────── ENVÍOS ─────────────
+  - id: correios-brasil
+    nombre: Correios (Brasil)
+    categoria: envios
+    paises: [BR]
+    que_hace: "Calcular precio y plazo de envío, seguir paquetes, buscar CEP y sucursales, y pedir retiros con el correo nacional de Brasil."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Ambiente de homologación (cwshom.correios.com.br; APIs en apihom.correios.com.br), pero solo con credenciales de contrato." }
+    requisitos: "Contrato con Correios. La clave se genera en CWS > Chaves de Acesso y se cambia por un token. La API de Precios exige el servicio 38202 y la de Plazos el 38210 en el contrato (modalidad «a faturar»). El seguimiento solo muestra objetos del propio contrato."
+    docs: https://www.correios.com.br/atendimento/developers
+    condiciones: "Límite de 150 pedidos por segundo por usuario e IP en la API de Plazos."
+    verificado: parcial
+    fuentes:
+      - https://www.correios.com.br/atendimento/developers/manuais/manual-api-preco-1
+      - https://www.correios.com.br/atendimento/developers/manuais/manual-api-prazo
+      - https://www.correios.com.br/atendimento/developers/manuais/manual-uso-da-api-token
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: melhor-envio
+    nombre: Melhor Envio
+    categoria: envios
+    paises: [BR]
+    que_hace: "Cotizar envíos con varias transportadoras a la vez (Correios, Jadlog y otras), comprar y imprimir etiquetas, logística inversa y seguimiento. Sin contrato con cada transportadora."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Sandbox (https://sandbox.melhorenvio.com.br/) con cuenta simplificada aparte y saldo ficticio de R$ 10.000; simula solo Correios y Jadlog; los envíos se marcan entregados 15 minutos después." }
+    requisitos: "Cuenta en Melhor Envio y aplicación creada en su panel (flujo de autorización). Para aparecer en su panel de integraciones, la integración pasa una verificación con checklist."
+    docs: https://docs.melhorenvio.com.br/
+    condiciones: "Pagas cada etiqueta con el saldo de la cuenta."
+    verificado: si
+    fuentes:
+      - https://docs.melhorenvio.com.br/
+      - https://docs.melhorenvio.com.br/docs/sandbox
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: jadlog
+    nombre: Jadlog
+    categoria: envios
+    paises: [BR]
+    que_hace: "Crear y cancelar pedidos de envío y seguir paquetes con la transportadora Jadlog."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su documento de integración no describe ambiente de pruebas: sin confirmar." }
+    requisitos: "Ser cliente: se pide el acceso a la franquicia Jadlog que te atiende, que solicita el token al área comercial. El token va en el encabezado Authorization."
+    docs: https://www.jadlog.com.br/jadlog/arquivos/api_integracao.pdf
+    condiciones: "Tarifas del contrato de envíos."
+    verificado: parcial
+    fuentes:
+      - https://www.jadlog.com.br/jadlog/arquivos/api_integracao.pdf
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: loggi
+    nombre: Loggi
+    categoria: envios
+    paises: [BR]
+    que_hace: "Crear envíos de paquetes y consultar en qué va cada uno con Loggi, muy usada por tiendas en línea."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La documentación no menciona sandbox: sin confirmar. Según su guía de 2022, las primeras llamadas de prueba se hacen acompañadas por Loggi." }
+    requisitos: "Alta como cliente (formulario al equipo de operaciones). Token idToken en el encabezado Authorization (autenticación V1 y V2)."
+    docs: https://docs.api.loggi.com/
+    condiciones: "Tarifas del contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.api.loggi.com/
+      - https://www.loggi.com/conteudos/inovacao/integracoes-loggi/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: frenet
+    nombre: Frenet
+    categoria: envios
+    paises: [BR]
+    que_hace: "Cotizar fletes con varias transportadoras, generar etiquetas y seguir envíos desde una sola plataforma."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación oficial pública de la API ni ambiente de pruebas: sin confirmar." }
+    requisitos: "Cuenta Frenet; el token se copia del panel (painel.frenet.com.br). Todo según integradores, sin confirmar en fuente oficial."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.nuvemshop.com.br/blog/frenet
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  # ───────────── FACTURACIÓN: NF-e, NFC-e, NFS-e y ERPs ─────────────
+  - id: nfse-nacional
+    nombre: NFS-e Nacional (Receita Federal / gov.br)
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "El sistema nacional del gobierno para emitir la nota fiscal de servicios (NFS-e) por API, cada vez más usado en lugar del sistema de cada municipio. Obligatorio para el MEI."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente de «produção restrita» y portal homologador del gobierno para probar sin valor fiscal." }
+    requisitos: "Certificado digital A1 o A3 emitido por una autoridad de ICP-Brasil (e-CNPJ). El MEI necesita e-CNPJ solo si emite por API."
+    docs: https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica
+    condiciones: "Servicio público, sin costo de uso; depende de que el municipio esté adherido (sin confirmar por municipio)."
+    verificado: parcial
+    fuentes:
+      - https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica
+      - https://www.gov.br/nfse/pt-br/nt-2023-001-obrigatoriedade-da-nfs-e-nacional-para-o-mei.pdf
+    logo:
+      estado: sin_confirmar
+      regla: "Marca del gobierno federal; no se encontraron reglas para integraciones. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: focus-nfe
+    nombre: Focus NFe
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "Emitir por API todas las notas fiscales de Brasil: NF-e (productos), NFC-e (consumidor), NFS-e (servicios, también la nacional), CT-e y MDF-e, sin hablar con cada Sefaz o municipio."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Ambiente de homologación (https://homologacao.focusnfe.com.br/v2) con la misma autenticación que producción. Si es gratis: sin confirmar." }
+    requisitos: "Cuenta Focus NFe y empresa registrada. Certificado digital A1 y requisitos de acreditación por tipo de nota: sin confirmar (están en «Requisitos de credenciamento»)."
+    docs: https://doc.focusnfe.com.br/
+    condiciones: "Planes pagados por volumen (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://doc.focusnfe.com.br/
+      - https://doc.focusnfe.com.br/docs/ambiente
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: nfe-io
+    nombre: NFE.io
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "Emitir notas fiscales de servicio (NFS-e en muchos municipios), de producto (NF-e) y de consumidor (NFC-e) por API, y consultar datos de CNPJ, CPF y direcciones."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente «Development»: NFE.io simula la municipalidad, las notas no tienen valor fiscal y no hace falta certificado digital." }
+    requisitos: "Cuenta en app.nfe.io y clave de API. Para producción: CNPJ con CNAE de servicios, certificado A1 (.pfx), inscripción municipal con código IBGE y serie RPS, estar acreditado en la municipalidad y que la ciudad esté atendida por NFE.io."
+    docs: https://nfe.io/docs/
+    condiciones: "Plan pagado; para pasar a producción se paga la factura con el equipo de ventas."
+    verificado: si
+    fuentes:
+      - https://nfe.io/docs/
+      - https://nfe.io/docs/documentacao/nota-fiscal-servico-eletronica/primeiros-passos
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: nota-gateway
+    nombre: Nota Gateway (antes eNotas Gateway)
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "Emitir notas fiscales de servicio con una API REST JSON; en algunas ciudades (São Paulo, Santos, São Bernardo do Campo) sin certificado digital."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de su ambiente de pruebas: sin confirmar." }
+    requisitos: "Cuenta Nota Gateway; requisitos de certificado por ciudad: sin confirmar."
+    docs: null
+    condiciones: "Términos de uso de Nota Gateway; precios sin confirmar."
+    verificado: no
+    fuentes:
+      - https://notagateway.com.br/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: bling
+    nombre: Bling (ERP)
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "Sistema de gestión muy usado por tiendas chicas en Brasil: productos, stock, pedidos de marketplaces y emisión de NF-e. Tu app lee y escribe en la cuenta Bling del negocio."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "La documentación no menciona sandbox; se prueba con una cuenta Bling propia (prueba gratis de la cuenta: sin confirmar)." }
+    requisitos: "Usuario con permiso «Cadastro de aplicativos»; la app se crea en Central de Extensões > Área do Integrador con link de retorno y permisos (escopos); da Client ID y Client Secret. Cambiar los permisos después desconecta a todos los usuarios."
+    docs: https://developer.bling.com.br/aplicativos
+    condiciones: "El negocio necesita un plan Bling pagado (sin confirmar cuál)."
+    verificado: parcial
+    fuentes:
+      - https://developer.bling.com.br/aplicativos
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: olist-erp-tiny
+    nombre: Olist ERP (antes Tiny)
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "Sistema de gestión para vendedores en línea: productos, pedidos, compras, stock y notas fiscales, conectado a muchos marketplaces."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró sandbox: sin confirmar." }
+    requisitos: "API v3 (https://api.tiny.com.br/public-api/v3) con token Bearer de una aplicación creada en la cuenta; existe también un token antiguo de API. Plan necesario: sin confirmar."
+    docs: https://api-docs.erp.olist.com/
+    condiciones: "Plan pagado de Olist ERP (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://api-docs.erp.olist.com/api-reference/usuarios/listar-usuários
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: omie
+    nombre: Omie (ERP)
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "ERP en la nube para pymes brasileñas: clientes, ventas, finanzas y notas fiscales. Tu app consulta y registra datos y recibe avisos por webhook."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La página para desarrolladores no menciona cuenta de pruebas: sin confirmar." }
+    requisitos: "Cuenta Omie; la clave del aplicativo se saca en la sección Aplicativos. APIs en SOAP o JSON."
+    docs: https://developer.omie.com.br/
+    condiciones: "Plan pagado de Omie (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.omie.com.br/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: conta-azul
+    nombre: Conta Azul
+    categoria: facturacion
+    paises: [BR]
+    que_hace: "Sistema de gestión y contabilidad para pymes: ventas, cobros, finanzas y notas fiscales; tu app se conecta a la cuenta del negocio."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Según un blog de Conta Azul no hay base de pruebas, solo producción con una cuenta de prueba gratis: sin confirmar en la documentación." }
+    requisitos: "App registrada en su portal de desarrolladores; OAuth 2.0 con código de autorización (sin confirmar detalles en la fuente oficial)."
+    docs: https://developers.contaazul.com/
+    condiciones: "Plan pagado de Conta Azul (sin confirmar). La API antigua fue apagada en 2025 (fecha exacta sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://contaazul.com/desenvolvedores/
+      - https://contaazul.com/blog/api-conta-azul-integracoes-para-o-seu-negocio/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  # ───────────── VENTAS: marketplaces, delivery y tiendas ─────────────
+  - id: magalu-marketplace
+    nombre: Magalu (Magazine Luiza) Marketplace
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Vender en Magalu, uno de los marketplaces más grandes de Brasil: productos, pedidos y avisos por webhook; también APIs para transportadoras."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Su documentación tiene una sección «Ambientes»; si hay sandbox: sin confirmar." }
+    requisitos: "Todas las APIs usan OAuth2 con ID Magalu. Ser vendedor aprobado (con CNPJ): sin confirmar."
+    docs: https://developers.magalu.com/docs/
+    condiciones: "Comisión por venta del marketplace (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.magalu.com/docs/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: shopee-brasil
+    nombre: Shopee Brasil (Open Platform)
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Publicar productos, recibir pedidos y manejar envíos de una tienda Shopee en Brasil."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Sandbox con partner_id de prueba y tienda de prueba autorizada desde su herramienta de pruebas (según integradores; la página oficial no se pudo leer: sin confirmar)." }
+    requisitos: "Cuenta en Shopee Open Platform, validación y app publicada para tener credenciales reales; llamadas firmadas con HMAC-SHA256. Requisitos para vendedores de Brasil: sin confirmar."
+    docs: https://open.shopee.com/
+    condiciones: "Comisiones de Shopee por venta (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://api2cart.com/how-to-connect-shopee-to-api2cart
+    logo:
+      estado: sin_confirmar
+      regla: "No se pudo leer su página de marca. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: americanas-marketplace
+    nombre: Americanas Marketplace (Skyhub)
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Vender en Americanas, Submarino y Shoptime: productos y pedidos a través de Skyhub, su capa de integración."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación oficial pública: sin confirmar." }
+    requisitos: "Ser vendedor aprobado y tener cuenta Skyhub (según integradores; sin confirmar)."
+    docs: null
+    condiciones: "Comisión por venta (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://upseller.com/pt/help-doc-article-444
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: ifood
+    nombre: iFood (API para restaurantes y comercios)
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Recibir pedidos de iFood, la app de delivery más usada de Brasil, manejar el menú y el estado de la tienda desde tu sistema."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Tienda de pruebas y homologación antes de producción (según integradores; la página oficial no se pudo leer: sin confirmar)." }
+    requisitos: "Cuenta en el portal de desarrolladores de iFood con CNPJ y homologación de la app; cada restaurante autoriza el acceso (sin confirmar en fuente oficial)."
+    docs: https://developer.ifood.com.br/
+    condiciones: "Términos del portal de iFood (sin confirmar)."
+    verificado: no
+    fuentes:
+      - https://base.com/pt-BR/blog/integracao-base-ifood/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: vtex
+    nombre: VTEX
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Plataforma de comercio electrónico brasileña para tiendas grandes: catálogo, pedidos, precios, stock y marketplace por API."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "VTEX ofrece cuentas «Sandbox» aparte; cómo se piden y si son gratis: sin confirmar." }
+    requisitos: "Tienda VTEX y par appKey/appToken creado en Administración de cuenta > Claves de aplicación, con roles; van en los encabezados X-VTEX-API-AppKey y X-VTEX-API-AppToken. El appToken no se puede recuperar después."
+    docs: https://developers.vtex.com/docs/guides/api-authentication-using-application-keys
+    condiciones: "Contrato VTEX de la tienda (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.vtex.com/docs/guides/api-authentication-using-application-keys
+    logo:
+      estado: sin_confirmar
+      regla: "No se buscó su página de marca en esta revisión. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: loja-integrada
+    nombre: Loja Integrada
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Plataforma de tiendas en línea popular entre pymes de Brasil: productos, pedidos y clientes de la tienda por API."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró ambiente de pruebas: sin confirmar." }
+    requisitos: "Dos claves: la «chave de API» de la tienda (planes pagados; según integradores, solo plan PRO) y la «chave de aplicação» que se pide a Loja Integrada como integrador. Sin confirmar en fuente oficial."
+    docs: https://api-docs.lojaintegrada.com.br/
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://partners-li.gitbook.io/internal-wiki/informacoes-sobre-a-li/documentacao-api
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: tray
+    nombre: Tray (tiendas en línea)
+    categoria: ventas
+    paises: [BR]
+    que_hace: "Plataforma de tiendas en línea brasileña: productos, pedidos y clientes por API para apps de su tienda de aplicaciones."
+    acceso: [oauth, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
+    requisitos: "Entrar al programa de partners: el equipo de Parcerias manda por correo el consumer_key y consumer_secret de cada app; con eso se pide un code y se cambia por access_token. La URL de retorno debe ser HTTPS."
+    docs: https://partners.tray.com.br/loja-de-aplicativos/autorizacao-e-autenticacao/chaves-de-acesso
+    condiciones: "Términos del programa de partners Tray (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://partners.tray.com.br/loja-de-aplicativos/autorizacao-e-autenticacao/chaves-de-acesso
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  # ───────────── MENSAJES ─────────────
+  - id: zenvia
+    nombre: Zenvia
+    categoria: mensajes
+    paises: [BR]
+    que_hace: "Enviar y recibir mensajes por SMS, WhatsApp, RCS, correo, Instagram y Facebook desde una sola API brasileña, con avisos de entrega por webhook."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su página no menciona sandbox ni prueba gratis; hay que pedir credenciales: sin confirmar." }
+    requisitos: "Pedir credenciales a Zenvia; el token va en el encabezado X-API-TOKEN (según su especificación OpenAPI). Para WhatsApp aplican además las reglas de Meta."
+    docs: https://zenvia.github.io/zenvia-openapi-spec/v2/
+    condiciones: "Pago por mensaje o plan (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://zenvia.com/devs/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: blip
+    nombre: Blip (antes Take Blip)
+    categoria: mensajes
+    paises: [BR]
+    que_hace: "Armar bots y atención por WhatsApp y otros canales; tu app manda mensajes, mueve al cliente entre bots y recibe datos por webhook."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
+    requisitos: "Cuenta Blip y clave de acceso del bot (el «router» autoriza las operaciones entre sub-bots). Para WhatsApp aplican las reglas de Meta."
+    docs: https://docs.blip.ai/
+    condiciones: "Planes comerciales (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.blip.ai/
+      - https://help.blip.ai/hc/en-us/articles/37613972353687-How-to-direct-users-to-a-specific-subbot-and-block-via-API
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  # ───────────── DATOS E IDENTIDAD ─────────────
+  - id: brasilapi
+    nombre: BrasilAPI
+    categoria: datos
+    paises: [BR]
+    que_hace: "Datos públicos de Brasil en una API moderna y gratis: CEP (dirección), CNPJ, bancos, feriados y más. Ideal para autocompletar direcciones en un formulario."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Gratis y sin clave; se llama directo (por ejemplo https://brasilapi.com.br/api/cep/v1/01001000 respondió en esta revisión)." }
+    requisitos: "Ninguno. Proyecto comunitario (no es del gobierno): pide no automatizar consultas masivas; el volumen debe parecerse al de una persona real."
+    docs: https://brasilapi.com.br/docs
+    condiciones: "En beta y sin términos de uso definitivos; no garantiza disponibilidad."
+    verificado: si
+    fuentes:
+      - https://github.com/BrasilAPI/BrasilAPI
+    logo:
+      estado: sin_confirmar
+      regla: "El logo está en su repositorio, pero el README no dice si se puede usar. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: viacep
+    nombre: ViaCEP
+    categoria: datos
+    paises: [BR]
+    que_hace: "Buscar la dirección a partir del CEP (código postal brasileño), gratis y sin cuenta."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Gratis y sin clave: https://viacep.com.br/ws/01001000/json/ respondió en esta revisión." }
+    requisitos: "Ninguno. Límites de uso: sin confirmar."
+    docs: https://viacep.com.br/
+    condiciones: "Servicio gratuito sin garantía (sin confirmar en sus términos)."
+    verificado: parcial
+    fuentes:
+      - https://viacep.com.br/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: serpro-consulta-cnpj
+    nombre: Serpro Consulta CNPJ
+    categoria: datos
+    paises: [BR]
+    que_hace: "Consultar los datos oficiales de una empresa en la Receita Federal a partir de su CNPJ (razón social, situación, dirección), directo de la empresa de datos del gobierno."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Hay una demostración descrita en el «Manual de Informações Técnicas», menú Demonstração (detalles sin confirmar)." }
+    requisitos: "Contratar en la Loja Serpro; para órganos públicos la contratación es consultiva. Si exige CNPJ o certificado para contratar: sin confirmar."
+    docs: https://www.gov.br/conecta/catalogo/apis/consulta-cnpj
+    condiciones: "Cobro mensual según tipo de consulta y tramo de volumen de la tabla de la Loja Serpro (más consultas, menor precio por consulta)."
+    verificado: parcial
+    fuentes:
+      - https://www.gov.br/pt-br/servicos/obter-solucao-de-consulta-de-dados-do-cadastro-nacional-de-pessoas-juridicas-cnpj
+      - https://www.gov.br/conecta/catalogo/apis/consulta-cnpj
+    logo:
+      estado: sin_confirmar
+      regla: "Marca de empresa pública; no se encontraron reglas para integraciones. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: gov-br-login
+    nombre: Conta gov.br (Login Único)
+    categoria: datos
+    paises: [BR]
+    que_hace: "Entrar con la cuenta gov.br del ciudadano y firmar documentos con su firma electrónica avanzada. Ojo: solo lo pueden integrar órganos públicos, no apps privadas."
+    acceso: [oauth, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Homologación según el «roteiro de integração» que reciben los órganos (detalles sin confirmar)." }
+    requisitos: "Ser órgano de la administración pública federal (o integrado vía su programa); el órgano pide la integración e informa volumen estimado de uso (Portaria SGD/MGI nº 7.076/2024)."
+    docs: https://www.gov.br/governodigital/pt-br/identidade/identidade-digital-para-gestores-publicos
+    condiciones: "Servicio público para órganos de gobierno."
+    verificado: parcial
+    fuentes:
+      - https://www.gov.br/conecta/catalogo/apis/brasil-cidadao-login-unico
+      - https://www.gov.br/governodigital/pt-br/identidade/identidade-digital-para-gestores-publicos
+    logo:
+      estado: sin_confirmar
+      regla: "Marca del gobierno federal; sus reglas para el botón «Entrar com gov.br» no se leyeron en esta revisión. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null
+
+  - id: pluggy
+    nombre: Pluggy (Open Finance)
+    categoria: datos
+    paises: [BR]
+    que_hace: "Con permiso del cliente, leer sus cuentas, saldos y movimientos de bancos brasileños (incluido Open Finance Brasil) e iniciar pagos Pix y de boletos. Sirve para conciliar pagos o finanzas personales."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox con un banco de mentira («Pluggy Bank»), usuarios de prueba (user-ok / password-ok, MFA 123456), CPF de prueba para Open Finance y pagos Pix y boleto simulados. Si el sandbox es gratis: sin confirmar en la página." }
+    requisitos: "Cuenta Pluggy y credenciales de API. Pluggy es la empresa regulada que conecta con Open Finance; tu app no necesita licencia propia (sin confirmar en sus términos)."
+    docs: https://docs.pluggy.ai/docs/sandbox
+    condiciones: "Planes comerciales (sin confirmar). Los ítems de sandbox sin uso por 30 días se borran."
+    verificado: parcial
+    fuentes:
+      - https://docs.pluggy.ai/docs/sandbox
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
+      fuente: null
+      archivo: null

@@ -1,0 +1,7 @@
+{
+  "adaptador.stripe.clave.ambiente": "Pon «produccion» solo cuando quieras cobrar de verdad con una clave en vivo. Vacío = modo de prueba: solo acepta claves sk_test_ y no se mueve dinero.",
+  "adaptador.stripe.clave.moneda": "Moneda de los cobros, con su código de 3 letras en minúsculas (usd, eur, mxn…). Vacío = usd.",
+  "adaptador.stripe.clave.secret_key": "Tu clave secreta de Stripe. Para probar usa la de tu sandbox (empieza con sk_test_); se saca en dashboard.stripe.com/apikeys. Es secreta: va solo en .env.",
+  "adaptador.stripe.clave.webhook_secret": "El secreto que firma los avisos de Stripe (empieza con whsec_). Se saca en Workbench → Webhooks, en tu destino, con «Revelar»; o lo muestra «stripe listen» al probar en tu computador. Es secreto: va solo en .env.",
+  "adaptador.stripe.uso": "crearPago({ productos, exitoA, referencia, llave }) y manda a la persona a url; en la ruta de avisos, verificarAviso(cuerpoCrudo, cabecera Stripe-Signature) y, si primeraVez(aviso.clave), consultarPago(aviso.objetoId) y entrega solo si pagado."
+}

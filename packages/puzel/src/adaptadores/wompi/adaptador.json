@@ -1,0 +1,13 @@
+{
+  "id": "wompi",
+  "modulo": "modulo.ts",
+  "archivo": "wompi.ts",
+  "claves": [
+    { "nombre": "WOMPI_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.wompi.clave.ambiente" },
+    { "nombre": "WOMPI_LLAVE_PUBLICA", "obligatoria": true, "secreta": false, "explica": "adaptador.wompi.clave.llave_publica" },
+    { "nombre": "WOMPI_LLAVE_PRIVADA", "obligatoria": true, "secreta": true, "explica": "adaptador.wompi.clave.llave_privada" },
+    { "nombre": "WOMPI_SECRETO_INTEGRIDAD", "obligatoria": true, "secreta": true, "explica": "adaptador.wompi.clave.secreto_integridad" },
+    { "nombre": "WOMPI_SECRETO_EVENTOS", "obligatoria": true, "secreta": true, "explica": "adaptador.wompi.clave.secreto_eventos" }
+  ],
+  "uso": "adaptador.wompi.uso"
+}

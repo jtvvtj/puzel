@@ -1,0 +1,39 @@
+{
+  "name": "settings-section",
+  "title": "settings section (eigent)",
+  "description": "Componente de la app eigent-ai/eigent, extraído tal cual (src/components/Settings/SettingsSection.tsx).",
+  "library": "app-eigent",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "app-eigent",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "settings-section.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/eigent-ai/eigent/blob/07c602aabf74f4e302d22fd141e2f778cba78fe0/src/components/Settings/SettingsSection.tsx",
+    "repo": "https://github.com/eigent-ai/eigent",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "eigent-ai"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

@@ -1,0 +1,8 @@
+{
+  "adaptador.whatsapp_business.clave.numero_id": "The ID of the number that sends the messages («Phone number ID»), digits only. It's in Meta for Developers > your app > WhatsApp > API Setup. Meta gives you a free test number that can only message the numbers you add to its list.",
+  "adaptador.whatsapp_business.clave.secreto_app": "Your Meta app secret, to check that incoming messages really come from WhatsApp. It's in Meta for Developers > your app > App settings > Basic > App secret. Only if you'll receive messages. It's secret: it goes only in .env.",
+  "adaptador.whatsapp_business.clave.token": "Your WhatsApp access token. The test one is in Meta for Developers > your app > WhatsApp > API Setup, but it expires soon; for your app, create a «system user» token in your Meta business portfolio. It's secret: it goes only in .env.",
+  "adaptador.whatsapp_business.clave.token_verificacion": "A secret word you make up and enter exactly the same in the webhook settings at Meta. It lets Meta check that the address is yours. Only if you'll receive messages.",
+  "adaptador.whatsapp_business.clave.version": "Meta API version, for example «v27.0». Empty = the one the module comes with.",
+  "adaptador.whatsapp_business.uso": "From your server: enviarTexto(number, text) to someone who wrote to you in the last 24 hours, or enviarPlantilla(number, name) at any time (templates approved by Meta; each delivered message is charged by type and country). To receive: responderVerificacion and leerAviso."
+}

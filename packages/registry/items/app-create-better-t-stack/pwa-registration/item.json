@@ -1,0 +1,39 @@
+{
+  "name": "pwa-registration",
+  "title": "pwa registration (create-better-t-stack)",
+  "description": "Componente de la app AmanVarshney01/create-better-t-stack, extraído tal cual (packages/template-generator/templates/addons/pwa/apps/web/next/src/components/pwa-registration.tsx).",
+  "library": "app-create-better-t-stack",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-create-better-t-stack",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pwa-registration.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AmanVarshney01/create-better-t-stack/blob/a9bd456ccc9d80b8b90e65075aac99b08d7af43f/packages/template-generator/templates/addons/pwa/apps/web/next/src/components/pwa-registration.tsx",
+    "repo": "https://github.com/AmanVarshney01/create-better-t-stack",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmanVarshney01"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

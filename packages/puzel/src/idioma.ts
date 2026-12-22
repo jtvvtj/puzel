@@ -22,6 +22,9 @@ export function ponerIdioma(x: unknown) {
   if (esIdioma(x)) actual = x
 }
 
+/** El código de idioma para fechas y números: es → 'es', en → 'en', zh → 'zh-Hans'. Sin argumento, el idioma actual. */
+export const localeDe = (i: Idioma = actual) => ({ es: 'es', en: 'en', zh: 'zh-Hans' })[i] ?? 'es'
+
 /** Los textos van con Puzel: en la raíz de datos (PUZEL_TGH_ROOT) o, si ahí no están (pruebas con otra raíz), junto a este código. */
 const CARPETA = [join(TGH_ROOT, 'data', 'idiomas'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'idiomas')].find((d) => existsSync(join(d, 'es'))) ?? join(TGH_ROOT, 'data', 'idiomas')
 const cache = new Map<Idioma, Record<string, string>>()

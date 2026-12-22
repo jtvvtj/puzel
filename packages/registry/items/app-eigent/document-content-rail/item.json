@@ -1,0 +1,39 @@
+{
+  "name": "document-content-rail",
+  "title": "document content rail (eigent)",
+  "description": "Componente de la app eigent-ai/eigent, extraído tal cual (src/components/Layout/DocumentContentRail.tsx).",
+  "library": "app-eigent",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "app-eigent",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "document-content-rail.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/eigent-ai/eigent/blob/07c602aabf74f4e302d22fd141e2f778cba78fe0/src/components/Layout/DocumentContentRail.tsx",
+    "repo": "https://github.com/eigent-ai/eigent",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "eigent-ai"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

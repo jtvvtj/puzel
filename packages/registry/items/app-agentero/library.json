@@ -1,0 +1,9 @@
+{
+  "library": "app-agentero",
+  "title": "Agentero",
+  "url": "https://github.com/poco-ai/Agentero",
+  "repo": "https://github.com/poco-ai/Agentero",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app poco-ai/Agentero (SHA c73996148e) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

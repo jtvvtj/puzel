@@ -81,6 +81,12 @@ export const useIdioma = create<{ idioma: Idioma; poner: (i: Idioma) => void }>(
 /** Fuera de componentes (no se actualiza solo al cambiar de idioma). */
 export const t = (clave: string, v?: Variables) => traducir(useIdioma.getState().idioma, clave, v)
 
+/** El código de idioma para fechas y números (Intl, toLocaleString, localeCompare): es → 'es', en → 'en', zh → 'zh-Hans'. */
+export const LOCALES: Record<Idioma, string> = { es: 'es', en: 'en', zh: 'zh-Hans' }
+export const localeDe = (i: Idioma) => LOCALES[i] ?? 'es'
+/** El código del idioma elegido ahora (para fechas y números). En componentes que usan useT se vuelve a dibujar solo. */
+export const locale = () => localeDe(useIdioma.getState().idioma)
+
 /** En componentes: se vuelve a dibujar al cambiar de idioma. */
 export function useT() {
   const idioma = useIdioma((s) => s.idioma)

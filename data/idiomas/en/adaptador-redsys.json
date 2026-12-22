@@ -1,0 +1,8 @@
+{
+  "adaptador.redsys.clave.ambiente": "«produccion» to charge for real, or «pruebas» to test with Redsys's public test data (nothing is charged). Required: without it the module won't start.",
+  "adaptador.redsys.clave.clave": "Your terminal's SHA-256 signing key. It's in the TPV Virtual Administration Portal (Consulta datos del Comercio → key icon). It's secret: it goes only in .env.",
+  "adaptador.redsys.clave.codigo_comercio": "Your merchant code (FUC), 9 digits. Your bank gives it to you when you sign up for the TPV Virtual.",
+  "adaptador.redsys.clave.firma": "Signature version: empty or «HMAC_SHA256_V1» (the classic one) or «HMAC_SHA512_V2» (the newer one Redsys documents). (Optional.)",
+  "adaptador.redsys.clave.terminal": "The terminal number, up to 3 digits (for example 001). Your bank gives it to you along with the merchant code.",
+  "adaptador.redsys.uso": "crearPago({ pedido, monto, avisarA, exitoA, falloA }) and respond with p.html (the form that takes the person to Redsys); in your avisarA route, verificarNotificacion(formBody, { pedido, monto }) and deliver only if aprobado and primeraVez(notificacion.clave)."
+}

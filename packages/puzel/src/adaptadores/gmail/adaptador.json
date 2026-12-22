@@ -1,0 +1,14 @@
+{
+  "id": "gmail",
+  "modulo": "modulo.ts",
+  "archivo": "gmail.ts",
+  "claves": [
+    { "nombre": "GMAIL_REMITENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.gmail.clave.remitente" },
+    { "nombre": "GMAIL_CLIENTE_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.gmail.clave.cliente_id" },
+    { "nombre": "GMAIL_CLIENTE_SECRETO", "obligatoria": true, "secreta": true, "explica": "adaptador.gmail.clave.cliente_secreto" },
+    { "nombre": "GMAIL_TOKEN_REFRESCO", "obligatoria": true, "secreta": true, "explica": "adaptador.gmail.clave.token_refresco" },
+    { "nombre": "GMAIL_CUENTA_SERVICIO_CORREO", "obligatoria": false, "secreta": false, "explica": "adaptador.gmail.clave.cuenta_servicio_correo" },
+    { "nombre": "GMAIL_CUENTA_SERVICIO_LLAVE", "obligatoria": false, "secreta": true, "explica": "adaptador.gmail.clave.cuenta_servicio_llave" }
+  ],
+  "uso": "adaptador.gmail.uso"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "listing-pagination",
+  "title": "Listing Pagination (yournextstore)",
+  "description": "Componente de la app yournextstore/yournextstore, extraído tal cual (components/listing-pagination.tsx).",
+  "library": "app-yournextstore",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-yournextstore",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ListingPagination",
+  "files": [
+    "listing-pagination.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/pagination"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/yournextstore/yournextstore/blob/699a77ef7fbf59e9e8545007eac7ed4c99b4405d/components/listing-pagination.tsx",
+    "repo": "https://github.com/yournextstore/yournextstore",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "yournextstore"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

@@ -1,0 +1,57 @@
+{
+  "name": "inline-keyframe-nav",
+  "title": "Inline Keyframe Nav (Clypra)",
+  "description": "Componente de la app AIEraDev/Clypra, extraído tal cual (src/components/editor/properties/primitives/InlineKeyframeNav.tsx).",
+  "library": "app-clypra",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "app-clypra",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InlineKeyframeNav",
+  "files": [
+    "inline-keyframe-nav.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "hasKeyframes": {
+      "type": "boolean"
+    },
+    "isAtKeyframe": {
+      "type": "boolean"
+    },
+    "hasPrev": {
+      "type": "boolean"
+    },
+    "hasNext": {
+      "type": "boolean"
+    },
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AIEraDev/Clypra/blob/4e674c877d132137a37e4e44dd35938e76fa25fe/src/components/editor/properties/primitives/InlineKeyframeNav.tsx",
+    "repo": "https://github.com/AIEraDev/Clypra",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AIEraDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

@@ -8,7 +8,7 @@ import { ArrowUpRight, Check, Circle, Pencil, Plus, Sparkles, StickyNote, Trash2
 import { Dicho, ElegirApp, Espera, Hoja, Pestanas, SinApp, useMiApp } from '@/components/piezas-ui'
 import { Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import { dondeEnPalabras, irA, ligadaEnPalabras, pedirALaIa, useNotas, type Ligada, type NotaT } from '@/lib/notas'
 import { textoDe } from '@/lib/taller'
 
@@ -156,7 +156,7 @@ function Notas({ app, nombre, abierta }: { app: string; nombre: string; abierta:
                     ) : (
                       ligadaEnPalabras(n.ligada)
                     )}
-                    <span> · {new Date(n.creada).toLocaleDateString('es', { day: 'numeric', month: 'short' })}</span>
+                    <span> · {new Date(n.creada).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}</span>
                   </p>
                   {aviso && <p className={cn('mt-1 text-sm', n.donde && !n.donde.esta ? 'text-aviso' : 'text-muted-foreground')}>{aviso}</p>}
                 </div>

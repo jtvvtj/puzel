@@ -1,0 +1,39 @@
+{
+  "name": "github",
+  "title": "Git Hub Icon (next-ai-draw-io)",
+  "description": "Componente de la app DayuanJiang/next-ai-draw-io, extraído tal cual (components/icons/github.tsx).",
+  "library": "app-next-ai-draw-io",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-next-ai-draw-io",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GitHubIcon",
+  "files": [
+    "github.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/DayuanJiang/next-ai-draw-io/blob/9534a668e3bd53f9c08aa5b8d2d77f409ccd09d4/components/icons/github.tsx",
+    "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "DayuanJiang"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

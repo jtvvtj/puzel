@@ -1,0 +1,51 @@
+{
+  "name": "info-modal",
+  "title": "Info Modal (workout-cool)",
+  "description": "Componente de la app Snouzy/workout-cool, extraído tal cual (app/[locale]/(app)/tools/calorie-calculator/shared/components/InfoModal.tsx).",
+  "library": "app-workout-cool",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "app-workout-cool",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "InfoModal",
+  "files": [
+    "info-modal.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "isOpen": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    },
+    "content": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Snouzy/workout-cool/blob/d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e/app/[locale]/(app)/tools/calorie-calculator/shared/components/InfoModal.tsx",
+    "repo": "https://github.com/Snouzy/workout-cool",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Snouzy"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

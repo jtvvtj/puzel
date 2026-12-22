@@ -1,0 +1,44 @@
+{
+  "name": "usage-primitives",
+  "title": "CAPTION (atlas)",
+  "description": "Componente de la app tryatlas/atlas, extraído tal cual (src/components/usage-primitives.tsx).",
+  "library": "app-atlas",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-atlas",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CAPTION",
+  "files": [
+    "usage-primitives.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/tryatlas/atlas/blob/13633db751183f2278aac81a557658e19696a3e6/src/components/usage-primitives.tsx",
+    "repo": "https://github.com/tryatlas/atlas",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "tryatlas"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

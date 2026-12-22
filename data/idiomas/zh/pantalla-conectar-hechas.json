@@ -58,6 +58,9 @@
   "pantalla-conectar-hechas.hecha.en_lenguaje": "使用 {lenguaje}。Puzel 不会更改它的语言：会原样打开。",
   "pantalla-conectar-hechas.hecha.en_que_esta_hecha": "它用什么构建？",
   "pantalla-conectar-hechas.hecha.es_confiar": "可信吗？{confianza}",
+  "pantalla-conectar-hechas.hecha.foto_ejemplo": "没有照片：这是在终端里输入命令使用的程序。这个示例来自它的 README，Puzel 不会运行它。",
+  "pantalla-conectar-hechas.hecha.foto_readme": "这是作者放在项目介绍（README）里的图片，可能不是最新版本的样子。",
+  "pantalla-conectar-hechas.hecha.foto_tarjeta": "没找到这个应用的照片或图片，这里简单介绍它是做什么的。",
   "pantalla-conectar-hechas.hecha.foto_web_distinta": "这是它网站的截图：应用可能看起来不一样。如果它没有包含图片，你会看到占位图，直到你添加自己的图片。",
   "pantalla-conectar-hechas.hecha.foto_web_simple": "这是它网站的截图（如果它有网站）。",
   "pantalla-conectar-hechas.hecha.la_puedo_usar": "我可以使用它吗？",
@@ -157,5 +160,10 @@
   "pantalla-conectar-hechas.servicios.titulo": "用于上线你的应用的服务",
   "pantalla-conectar-hechas.servicios.ver_guia": "查看指南",
   "pantalla-conectar-hechas.servicios.ver_guia_aria": "查看 {nombre} 的指南",
-  "pantalla-conectar-hechas.servicios.ya_no": "不用了"
+  "pantalla-conectar-hechas.servicios.ya_no": "不用了",
+  "pantalla-conectar-hechas.vista.ejemplo_alt": "在终端中使用 {nombre} 的示例",
+  "pantalla-conectar-hechas.vista.ejemplo_uso": "使用示例",
+  "pantalla-conectar-hechas.vista.imagen_readme": "来自 README 的图片",
+  "pantalla-conectar-hechas.vista.readme_alt": "{nombre} 的 README 图片",
+  "pantalla-conectar-hechas.vista.tarjeta_alt": "{nombre} 的简介"
 }

@@ -1,0 +1,8 @@
+{
+  "adaptador.redsys.clave.ambiente": "填「produccion」表示真实收款，填「pruebas」表示用 Redsys 的公开测试数据试用（不会扣款）。必填：不填模块不会启动。",
+  "adaptador.redsys.clave.clave": "你终端的 SHA-256 签名密钥。在 TPV Virtual 管理门户中（Consulta datos del Comercio → 钥匙图标）。它是机密：只能放在 .env 里。",
+  "adaptador.redsys.clave.codigo_comercio": "你的商户代码（FUC），9 位数字。开通 TPV Virtual 时由你的银行提供。",
+  "adaptador.redsys.clave.firma": "签名版本：留空或填「HMAC_SHA256_V1」（传统版本），或填「HMAC_SHA512_V2」（Redsys 文档中的新版本）。（可选。）",
+  "adaptador.redsys.clave.terminal": "终端号，最多 3 位数字（例如 001）。由银行和商户代码一起提供。",
+  "adaptador.redsys.uso": "调用 crearPago({ pedido, monto, avisarA, exitoA, falloA })，用 p.html（跳转到 Redsys 的表单）作为响应；在 avisarA 路由里调用 verificarNotificacion(表单请求体, { pedido, monto })，只有 aprobado 为真且 primeraVez(notificacion.clave) 为真时才发货。"
+}

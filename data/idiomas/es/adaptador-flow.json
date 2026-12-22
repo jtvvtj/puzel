@@ -1,0 +1,6 @@
+{
+  "adaptador.flow.clave.ambiente": "Vacío o «sandbox» = pruebas en sandbox.flow.cl, sin cobrar. Pon «produccion» solo cuando quieras cobrar de verdad con tu cuenta de Flow.",
+  "adaptador.flow.clave.api_key": "Tu apiKey de Flow. Se saca en flow.cl, en «Mis datos». Para probar, crea una cuenta gratis en sandbox.flow.cl y sácala de «Mis datos» allí.",
+  "adaptador.flow.clave.secret_key": "Tu secretKey de Flow: firma cada llamada para que nadie pueda hacerse pasar por ti. Está en «Mis datos», junto a la apiKey. Es secreta: va solo en .env.",
+  "adaptador.flow.uso": "crearPago({ orden, asunto, monto, correo, confirmarEn, volverA }) y manda a la persona a irA. Cuando Flow avise en confirmarEn: confirmarPago(leerToken(cuerpo), { orden, monto }); pagado dice si se pagó."
+}

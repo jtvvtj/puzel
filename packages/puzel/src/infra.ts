@@ -423,7 +423,8 @@ export function mcpSetup(ids: string[], data: InfraData, agent: Agent): { lines:
   const opencode: Record<string, unknown> = {}
   for (const id of ids) {
     const m = data.mcp[id]
-    if (!m) continue
+    // sin dirección fija (n8n: la de la instancia de cada persona) no se puede escribir solo
+    if (!m || (m.tipo === 'remote' && !m.url)) continue
     const note = tr('mapa.mcp.nota', { nombre: m.nombre, auth: m.auth, extra: m.verificado ? '' : tr('mapa.mcp.sin_verificar', { fuente: m.fuente }) })
     if (m.tipo === 'remote') {
       const hdr = Object.entries(m.header ?? {})

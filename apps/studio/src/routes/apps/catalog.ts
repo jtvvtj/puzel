@@ -4,6 +4,7 @@
  */
 import type { IndexRow, Kind, Platform, ScoreKey, Tier } from '../../../../../packages/catalog/src/index-format'
 import { SCORE_KEYS, SCORE_MAX } from '../../../../../packages/catalog/src/index-format'
+import { locale } from '@/lib/idioma'
 
 export const KIND_LABELS: Record<Kind, string> = { app: 'App', template: 'Template', boilerplate: 'Boilerplate', example: 'Ejemplo' }
 
@@ -130,7 +131,7 @@ const SORTERS: Record<Sort, (a: IndexRow, b: IndexRow) => number> = {
   recent: (a, b) => b.pu.localeCompare(a.pu) || b.sc - a.sc,
   forks: (a, b) => b.fo - a.fo,
   newest: (a, b) => (b.cr ?? '').localeCompare(a.cr ?? ''),
-  name: (a, b) => a.r.localeCompare(b.r, 'es', { sensitivity: 'base' }),
+  name: (a, b) => a.r.localeCompare(b.r, locale(), { sensitivity: 'base' }),
 }
 
 export interface Filters {

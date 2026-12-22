@@ -1,0 +1,9 @@
+{
+  "library": "app-eigent",
+  "title": "eigent",
+  "url": "https://github.com/eigent-ai/eigent",
+  "repo": "https://github.com/eigent-ai/eigent",
+  "license": "Apache-2.0",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app eigent-ai/eigent (SHA 07c602aabf) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

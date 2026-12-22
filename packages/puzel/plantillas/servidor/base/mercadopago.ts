@@ -60,7 +60,11 @@ async function crear(cuerpo: unknown, llave: string | undefined) {
       expiration_date_to: new Date(c.vence).toISOString().replace('Z', '+00:00'),
     },
   })
-  const url = TOKEN.startsWith('TEST-') && p.sandbox_init_point ? p.sandbox_init_point : p.init_point
+  // Mercado Pago ya no marca las claves de prueba con «TEST-» (también empiezan con APP_USR): el ambiente se dice en
+  // MP_AMBIENTE («prueba» o «produccion»). Sin decirlo, se sigue como antes, para no mandar a la página de prueba una
+  // tienda que ya cobra de verdad.
+  const prueba = process.env.MP_AMBIENTE ? process.env.MP_AMBIENTE !== 'produccion' : TOKEN.startsWith('TEST-')
+  const url = prueba && p.sandbox_init_point ? p.sandbox_init_point : p.init_point
   correr('UPDATE base_cobros SET url = ? WHERE id = ?', url, c.id)
   return { id: c.id, url, estado: 'pendiente' }
 }

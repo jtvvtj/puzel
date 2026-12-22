@@ -1,0 +1,44 @@
+{
+  "name": "chart-config-context",
+  "title": "DEFAULT_CHART_CONFIG (create-better-t-stack)",
+  "description": "Componente de la app AmanVarshney01/create-better-t-stack, extraído tal cual (apps/web/src/components/charts/chart-config-context.tsx).",
+  "library": "app-create-better-t-stack",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "app-create-better-t-stack",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DEFAULT_CHART_CONFIG",
+  "files": [
+    "chart-config-context.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AmanVarshney01/create-better-t-stack/blob/a9bd456ccc9d80b8b90e65075aac99b08d7af43f/apps/web/src/components/charts/chart-config-context.tsx",
+    "repo": "https://github.com/AmanVarshney01/create-better-t-stack",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmanVarshney01"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

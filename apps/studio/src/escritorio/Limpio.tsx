@@ -9,7 +9,7 @@ import { Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/
 import { Muro } from '@/components/Puzle'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import { pedir, textoDe, useDatos, type Resumen } from '@/lib/taller'
 
 export type ModoLimpio = 'apagado' | 'avisar' | 'arreglar'
@@ -35,7 +35,7 @@ const MODOS = (): [ModoLimpio, string, string][] => [
   ['arreglar', tr('pantalla-revisar.limpio.avisar_y_arreglar'), tr('pantalla-revisar.limpio.avisar_y_arreglar_detalle')],
 ]
 const LENGUAJE: Record<string, string> = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', php: 'PHP', go: 'Go' }
-const cuando = (iso: string) => new Date(iso).toLocaleString('es', { dateStyle: 'long', timeStyle: 'short' })
+const cuando = (iso: string) => new Date(iso).toLocaleString(locale(), { dateStyle: 'long', timeStyle: 'short' })
 
 /** El contenido. `datos` sirve para mostrarla sin pedir al motor (pruebas, vistas previas). */
 export function Limpio({ a, datos: dados, alCambiar }: { a: Pick<Resumen, 'id'>; datos?: DatosLimpio; alCambiar?: () => void }) {

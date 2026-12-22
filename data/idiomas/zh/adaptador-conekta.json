@@ -1,0 +1,6 @@
+{
+  "adaptador.conekta.clave.ambiente": "填「pruebas」（测试）或「produccion」（真实收款）。这一项必填：测试密钥和正式密钥看起来一样。",
+  "adaptador.conekta.clave.llave_privada": "你的 Conekta 私钥（以 key_ 开头）。在 panel.conekta.com → Desarrolladores → API Keys 获取；打开「Modo Pruebas」后显示的是测试密钥。它是机密：只能放在 .env 里。",
+  "adaptador.conekta.clave.llave_webhook": "创建 webhook 密钥时 Conekta 给你的公钥（「-----BEGIN PUBLIC KEY-----…」；可以用 \\n 写成一行）。用来确认通知确实来自 Conekta。它不是机密。",
+  "adaptador.conekta.uso": "调用 crearPago({ metodo: 'checkout' | 'oxxo' | 'spei' | 'tarjeta', productos, cliente, referencia, exitoA, falloA, llave })，显示 irA、efectivo.referencia 或 spei.clabe；在通知路由里调用 verificarAviso(原始请求体, digest 请求头)，如果 primeraVez(aviso.clave) 为真，再调用 consultarPago(aviso.ordenId, { referencia, monto })，只有 aprobado 为真时才发货。"
+}

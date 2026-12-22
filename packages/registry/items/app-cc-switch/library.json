@@ -1,0 +1,9 @@
+{
+  "library": "app-cc-switch",
+  "title": "cc-switch",
+  "url": "https://github.com/farion1231/cc-switch",
+  "repo": "https://github.com/farion1231/cc-switch",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app farion1231/cc-switch (SHA 8c76bfe1e2) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

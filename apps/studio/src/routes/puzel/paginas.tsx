@@ -4,6 +4,7 @@ import { LogoDe } from '@/components/LogoDe'
 import { Cabeza, Caja, Dicho, Espera, Etiqueta, Hoja, Lista, Punto, Renglon } from '@/components/piezas-ui'
 import { btn, Button, Dialog } from '@/components/ui'
 import { useEffect, useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 import { t as tr, useT } from '@/lib/idioma'
 import { ServiciosConectar } from './ServiciosConectar'
@@ -25,6 +26,9 @@ const PARA: Record<string, string> = {
   get mongodb() { return tr('pantalla-conectar-hechas.para.datos') },
   get sentry() { return tr('pantalla-conectar-hechas.para.avisos_errores') },
   get firebase() { return tr('pantalla-conectar-hechas.para.datos_cuentas') },
+  get 'google-cloud'() { return tr('tienda.conectar.google_cloud') },
+  get azure() { return tr('tienda.conectar.azure') },
+  get n8n() { return tr('tienda.conectar.n8n') },
 }
 const BAJAR: Record<string, string> = { opencode: 'https://opencode.ai', claude: 'https://claude.com/product/claude-code', codex: 'https://developers.openai.com/codex' }
 const DICE: Record<string, string> = {
@@ -74,6 +78,7 @@ export function ConectarPage() {
             </Lista>
           </Caja>
           <ServiciosConectar servicios={datos.servicios} para={PARA} />
+          <p className="text-muted-foreground">{tr('tienda.conectar.ir_tienda')} <Link to="/conexiones" className="text-enlace underline-offset-2 hover:underline">{tr('tienda.menu')}</Link></p>
           <p className="text-sm text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.nota_marcas')}</p>
           <p className="text-xs text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.aviso_legal')}</p>
         </>

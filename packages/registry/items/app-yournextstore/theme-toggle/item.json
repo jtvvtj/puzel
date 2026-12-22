@@ -1,0 +1,45 @@
+{
+  "name": "theme-toggle",
+  "title": "Theme Toggle (yournextstore)",
+  "description": "Componente de la app yournextstore/yournextstore, extraído tal cual (components/theme-toggle.tsx).",
+  "library": "app-yournextstore",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "app-yournextstore",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ThemeToggle",
+  "files": [
+    "theme-toggle.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/dropdown-menu"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/yournextstore/yournextstore/blob/699a77ef7fbf59e9e8545007eac7ed4c99b4405d/components/theme-toggle.tsx",
+    "repo": "https://github.com/yournextstore/yournextstore",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "yournextstore"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

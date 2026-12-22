@@ -1,0 +1,39 @@
+{
+  "name": "diff-panel-skeleton",
+  "title": "Diff Panel Skeleton (atlas)",
+  "description": "Componente de la app tryatlas/atlas, extraído tal cual (src/features/git/components/diff-viewer/diff-panel-skeleton.tsx).",
+  "library": "app-atlas",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "app-atlas",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "DiffPanelSkeleton",
+  "files": [
+    "diff-panel-skeleton.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/tryatlas/atlas/blob/13633db751183f2278aac81a557658e19696a3e6/src/features/git/components/diff-viewer/diff-panel-skeleton.tsx",
+    "repo": "https://github.com/tryatlas/atlas",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "tryatlas"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

@@ -55,7 +55,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 
 <!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
 
-48 librerías · 9.644 componentes.
+68 librerías · 9.844 componentes.
 
 | Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
 | --- | --- | ---: | --- | --- | --- | --- |
@@ -63,6 +63,26 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Aceternity UI | `aceternity` | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://ui.aceternity.com> |
 | Animata | `animata` | 202 | MIT | Permisiva | Sí | <https://github.com/codse/animata> |
 | Animate UI | `animate-ui` | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/imskyleen/animate-ui> |
+| Agentero | `app-agentero` | 11 | MIT | Permisiva | Sí | <https://github.com/poco-ai/Agentero> |
+| atlas | `app-atlas` | 26 | Apache-2.0 | Permisiva | Sí | <https://github.com/tryatlas/atlas> |
+| cc-switch | `app-cc-switch` | 1 | MIT | Permisiva | Sí | <https://github.com/farion1231/cc-switch> |
+| Clypra | `app-clypra` | 15 | MIT | Permisiva | Sí | <https://github.com/AIEraDev/Clypra> |
+| create-better-t-stack | `app-create-better-t-stack` | 9 | MIT | Permisiva | Sí | <https://github.com/AmanVarshney01/create-better-t-stack> |
+| DeskcommCRM | `app-deskcomm-crm` | 1 | MIT | Permisiva | Sí | <https://github.com/melgarafael/DeskcommCRM> |
+| eigent | `app-eigent` | 19 | Apache-2.0 | Permisiva | Sí | <https://github.com/eigent-ai/eigent> |
+| full-stack-fastapi-template | `app-full-stack-fastapi-template` | 4 | MIT | Permisiva | Sí | <https://github.com/fastapi/full-stack-fastapi-template> |
+| invoify | `app-invoify` | 3 | MIT | Permisiva | Sí | <https://github.com/al1abb/invoify> |
+| langchain-nextjs-template | `app-langchain-nextjs-template` | 1 | MIT | Permisiva | Sí | <https://github.com/langchain-ai/langchain-nextjs-template> |
+| Mirrai | `app-mirrai` | 2 | MIT | Permisiva | Sí | <https://github.com/Ch1rpys/Mirrai> |
+| next-ai-draw-io | `app-next-ai-draw-io` | 9 | Apache-2.0 | Permisiva | Sí | <https://github.com/DayuanJiang/next-ai-draw-io> |
+| openclaw-nerve | `app-openclaw-nerve` | 9 | MIT | Permisiva | Sí | <https://github.com/daggerhashimoto/openclaw-nerve> |
+| openscreen | `app-openscreen` | 2 | MIT | Permisiva | Sí | <https://github.com/getopenscreen/openscreen> |
+| PicGo | `app-pic-go` | 9 | MIT | Permisiva | Sí | <https://github.com/Molunerfinn/PicGo> |
+| portabase | `app-portabase` | 34 | Apache-2.0 | Permisiva | Sí | <https://github.com/Portabase/portabase> |
+| Termix | `app-termix` | 17 | Apache-2.0 | Permisiva | Sí | <https://github.com/Termix-SSH/Termix> |
+| wacrm | `app-wacrm` | 5 | MIT | Permisiva | Sí | <https://github.com/ArnasDon/wacrm> |
+| workout-cool | `app-workout-cool` | 17 | MIT | Permisiva | Sí | <https://github.com/Snouzy/workout-cool> |
+| yournextstore | `app-yournextstore` | 6 | MIT | Permisiva | Sí | <https://github.com/yournextstore/yournextstore> |
 | Blocks.so | `blocks-so` | 79 | MIT | Permisiva | Sí | <https://github.com/ephraimduncan/blocks> |
 | BoldKit | `boldkit` | 90 | MIT | Permisiva | Sí | <https://github.com/ANIBIT14/boldkit> |
 | Cnippet UI | `cnippet` | 163 | MIT | Permisiva | Sí | <https://github.com/cnippet-dev/ui-cnippet> |

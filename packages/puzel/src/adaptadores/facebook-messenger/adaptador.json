@@ -1,0 +1,13 @@
+{
+  "id": "facebook-messenger",
+  "modulo": "modulo.ts",
+  "archivo": "messenger.ts",
+  "claves": [
+    { "nombre": "MESSENGER_TOKEN_PAGINA", "obligatoria": true, "secreta": true, "explica": "adaptador.facebook_messenger.clave.token_pagina" },
+    { "nombre": "MESSENGER_PAGINA_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.facebook_messenger.clave.pagina_id" },
+    { "nombre": "MESSENGER_SECRETO_APP", "obligatoria": false, "secreta": true, "explica": "adaptador.facebook_messenger.clave.secreto_app" },
+    { "nombre": "MESSENGER_TOKEN_VERIFICACION", "obligatoria": false, "secreta": true, "explica": "adaptador.facebook_messenger.clave.token_verificacion" },
+    { "nombre": "MESSENGER_VERSION", "obligatoria": false, "secreta": false, "explica": "adaptador.facebook_messenger.clave.version" }
+  ],
+  "uso": "adaptador.facebook_messenger.uso"
+}

@@ -1,0 +1,5 @@
+{
+  "adaptador.slack.clave.secreto_firma": "Only if your app receives commands, buttons or events from Slack: the «Signing Secret», at api.slack.com/apps, your app, Basic Information. It's secret: it goes only in .env.",
+  "adaptador.slack.clave.webhook": "The Incoming Webhook address. At api.slack.com/apps: your app, Incoming Webhooks, turn them on and tap Add New Webhook; pick the channel. It's secret: anyone who has it can post in that channel.",
+  "adaptador.slack.uso": "enviarAviso({ texto }) posts in the webhook's channel (1 per second at most). When you receive something from Slack: verificarPeticion(req.headers, cuerpoCrudo) before using it."
+}

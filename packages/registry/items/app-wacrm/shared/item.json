@@ -1,0 +1,41 @@
+{
+  "name": "shared",
+  "title": "NODE_CATEGORIES (wacrm)",
+  "description": "Componente de la app ArnasDon/wacrm, extraído tal cual (src/components/flows/shared.tsx).",
+  "library": "app-wacrm",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-wacrm",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NODE_CATEGORIES",
+  "files": [
+    "shared.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/ArnasDon/wacrm/blob/c81299d1488aac02fa584f68d97c2524c1e7a661/src/components/flows/shared.tsx",
+    "repo": "https://github.com/ArnasDon/wacrm",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ArnasDon"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

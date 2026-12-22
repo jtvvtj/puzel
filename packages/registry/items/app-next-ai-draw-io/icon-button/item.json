@@ -1,0 +1,61 @@
+{
+  "name": "icon-button",
+  "title": "Icon Button (next-ai-draw-io)",
+  "description": "Componente de la app DayuanJiang/next-ai-draw-io, extraído tal cual (components/workspace/icon-button.tsx).",
+  "library": "app-next-ai-draw-io",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "app-next-ai-draw-io",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "IconButton",
+  "files": [
+    "icon-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "label": {
+      "type": "text"
+    },
+    "shortcut": {
+      "type": "text"
+    },
+    "tooltipSide": {
+      "type": "select",
+      "options": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/DayuanJiang/next-ai-draw-io/blob/9534a668e3bd53f9c08aa5b8d2d77f409ccd09d4/components/workspace/icon-button.tsx",
+    "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "DayuanJiang"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

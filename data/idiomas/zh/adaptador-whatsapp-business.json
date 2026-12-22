@@ -1,0 +1,8 @@
+{
+  "adaptador.whatsapp_business.clave.numero_id": "发送消息的号码标识（「Phone number ID」），只有数字。在 Meta for Developers > 你的应用 > WhatsApp > API Setup 中。Meta 会给你一个免费测试号码，它只能给你加入名单的号码发消息。",
+  "adaptador.whatsapp_business.clave.secreto_app": "你的 Meta 应用密钥，用来确认收到的消息真的来自 WhatsApp。在 Meta for Developers > 你的应用 > App settings > Basic > App secret 中。只有接收消息时才需要。它是机密：只能放在 .env 里。",
+  "adaptador.whatsapp_business.clave.token": "你的 WhatsApp 访问令牌。测试令牌在 Meta for Developers > 你的应用 > WhatsApp > API Setup 中，但很快会过期；为你的应用请在 Meta 商务资产组合中创建「系统用户」令牌。它是机密：只能放在 .env 里。",
+  "adaptador.whatsapp_business.clave.token_verificacion": "一个由你自己编的秘密词，在 Meta 的 webhook 设置里填写完全相同的内容。Meta 用它确认这个地址是你的。只有接收消息时才需要。",
+  "adaptador.whatsapp_business.clave.version": "Meta API 版本，例如「v27.0」。留空 = 使用模块自带的版本。",
+  "adaptador.whatsapp_business.uso": "在你的服务器中：对过去 24 小时内给你发过消息的人用 enviarTexto(号码, 文字)，或随时用 enviarPlantilla(号码, 名称)（需 Meta 批准的模板；每条送达的消息按类型和国家收费）。接收消息：responderVerificacion 和 leerAviso。"
+}

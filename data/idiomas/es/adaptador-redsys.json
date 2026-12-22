@@ -1,0 +1,8 @@
+{
+  "adaptador.redsys.clave.ambiente": "«produccion» para cobrar de verdad o «pruebas» para probar con los datos públicos de Redsys (no se cobra nada), sin tildes. Es obligatoria: sin ella el módulo no arranca.",
+  "adaptador.redsys.clave.clave": "La clave de firma SHA-256 de tu terminal. Está en el Portal de Administración del TPV Virtual (Consulta datos del Comercio → ícono de la llave). Es secreta: va solo en .env.",
+  "adaptador.redsys.clave.codigo_comercio": "Tu código de comercio (FUC), 9 números. Lo da tu banco al contratar el TPV Virtual.",
+  "adaptador.redsys.clave.firma": "Versión de la firma: vacío o «HMAC_SHA256_V1» (la clásica) o «HMAC_SHA512_V2» (la nueva que documenta Redsys). (Opcional.)",
+  "adaptador.redsys.clave.terminal": "El número de terminal, hasta 3 números (por ejemplo 001). Lo da tu banco junto con el código de comercio.",
+  "adaptador.redsys.uso": "crearPago({ pedido, monto, avisarA, exitoA, falloA }) y responde con p.html (el formulario que lleva a Redsys); en la ruta avisarA, verificarNotificacion(cuerpoDelFormulario, { pedido, monto }) y entrega solo si aprobado y primeraVez(notificacion.clave)."
+}

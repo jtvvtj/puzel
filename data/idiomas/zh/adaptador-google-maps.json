@@ -1,0 +1,5 @@
+{
+  "adaptador.google_maps.clave.clave": "Google Maps Platform 的 API 密钥。获取方法：在 console.cloud.google.com 创建项目并开启结算；在「API 和服务」>「库」中启用「Geocoding API」和「Routes API」；在「凭据」>「创建凭据」>「API 密钥」。然后限制它：在「API 限制」中只保留这两个；如果你的服务器有固定 IP，在「应用限制」中填上。想限制花费，就调低每个 API 的每日配额（预算提醒只会通知，不会停止使用）。它是机密：只能放在 .env 里。",
+  "adaptador.google_maps.clave.region": "搜索地址时优先的国家，用两个字母表示（例如智利是「cl」，墨西哥是「mx」）。留空 = 不限定。",
+  "adaptador.google_maps.uso": "在你的服务器中：geocodificar(地址) 返回坐标和完整地址；calcularRuta(起点, 终点) 返回按道路计算的米数和秒数（起点和终点可以是地址或 { lat, lng }；方式为 auto、bicicleta 或 a_pie）。每月有 10,000 次地址查询和 10,000 次路线计算免费；之后每 1,000 次 5 美元。加上 { conTrafico: true } 会考虑当前路况，但更贵：免费 5,000 次，之后每 1,000 次 10 美元。"
+}

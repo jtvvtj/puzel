@@ -1,0 +1,47 @@
+{
+  "name": "copy-button",
+  "title": "Copy Button (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/components/common/copy-button.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CopyButton",
+  "files": [
+    "copy-button.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "value": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/components/common/copy-button.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

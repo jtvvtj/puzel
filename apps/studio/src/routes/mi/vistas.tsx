@@ -9,7 +9,7 @@ import { ArrowUpRight, RefreshCw, Search } from '@/components/icons'
 import { Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Hoja, Lista, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, useDatos, type Resumen } from '@/lib/taller'
 import { Limpio, type DatosLimpio } from '@/escritorio/Limpio'
@@ -220,7 +220,7 @@ function Fuentes() {
           </Caja>
         )
       })}
-      <p className="text-sm text-muted-foreground">{t('pantalla-revisar.fuentes.enlaces_juntados', { n: f.enlaces, fecha: new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(f.generado)) })}</p>
+      <p className="text-sm text-muted-foreground">{t('pantalla-revisar.fuentes.enlaces_juntados', { n: f.enlaces, fecha: new Intl.DateTimeFormat(locale(), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(f.generado)) })}</p>
     </>
   )
 }

@@ -14,7 +14,7 @@ import type { IndexFile, IndexRow, Kind, Tier } from '../../../../../packages/ca
 import { Button, Dialog, EmptyState } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import { VirtualGrid } from '../book/VirtualGrid'
 import { AppsFilters, type Facet, type FacetSet } from './AppsFilters'
 import {
@@ -289,10 +289,10 @@ function Catalog({ index }: { index: IndexFile }) {
         onClose={() => setDrawer(false)}
         side="left"
         title={t('catalogo-inicio.comun.filtros')}
-        description={t('catalogo-inicio.pagina.resultados', { n: filtered.length.toLocaleString('es') })}
+        description={t('catalogo-inicio.pagina.resultados', { n: filtered.length.toLocaleString(locale()) })}
         footer={
           <Button variant="primary" onClick={() => setDrawer(false)} className="w-full">
-            {t('catalogo-inicio.pagina.ver_resultados', { n: filtered.length.toLocaleString('es') })}
+            {t('catalogo-inicio.pagina.ver_resultados', { n: filtered.length.toLocaleString(locale()) })}
           </Button>
         }
       >
@@ -304,7 +304,7 @@ function Catalog({ index }: { index: IndexFile }) {
           <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">{t('catalogo-inicio.pagina.catalogo_apps')}</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">{t('catalogo-inicio.pagina.titulo')}</h1>
           <p className="mt-2 max-w-3xl text-sm text-pretty text-muted-foreground">
-            {t('catalogo-inicio.pagina.intro', { n: rows.length.toLocaleString('es') })} <b className="text-foreground">{t('catalogo-inicio.comun.auto_filtrado')}</b>{t('catalogo-inicio.pagina.t1_significa')}{' '}
+            {t('catalogo-inicio.pagina.intro', { n: rows.length.toLocaleString(locale()) })} <b className="text-foreground">{t('catalogo-inicio.comun.auto_filtrado')}</b>{t('catalogo-inicio.pagina.t1_significa')}{' '}
             <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-800 dark:text-emerald-300">
               <ShieldCheck className="size-3.5" aria-hidden /> {t('catalogo-inicio.comun.verificado')}
             </span>{' '}
@@ -313,15 +313,15 @@ function Catalog({ index }: { index: IndexFile }) {
           <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
             <div>
               <dt className="inline">{t('catalogo-inicio.pagina.verificados')}</dt>
-              <dd className="inline font-semibold text-foreground tabular-nums">{stats.verified.toLocaleString('es')}</dd>
+              <dd className="inline font-semibold text-foreground tabular-nums">{stats.verified.toLocaleString(locale())}</dd>
             </div>
             <div>
               <dt className="inline">{t('catalogo-inicio.pagina.autofiltrados')}</dt>
-              <dd className="inline font-semibold text-foreground tabular-nums">{stats.t1.toLocaleString('es')}</dd>
+              <dd className="inline font-semibold text-foreground tabular-nums">{stats.t1.toLocaleString(locale())}</dd>
             </div>
             <div>
               <dt className="inline">{t('catalogo-inicio.pagina.top_curado')}</dt>
-              <dd className="inline font-semibold text-foreground tabular-nums">{stats.top.toLocaleString('es')}</dd>
+              <dd className="inline font-semibold text-foreground tabular-nums">{stats.top.toLocaleString(locale())}</dd>
             </div>
             <div>
               <dt className="inline">{t('catalogo-inicio.pagina.indice_del')}</dt>
@@ -371,7 +371,7 @@ function Catalog({ index }: { index: IndexFile }) {
             <Selector etiqueta={t('catalogo-inicio.pagina.ordenar_por')} estilo="campo" className="font-normal" anchoMenu={200} valor={sort} onCambio={(v) => setSort(v as Sort)} opciones={(Object.keys(SORT_LABELS) as Sort[]).map((k) => ({ valor: k, texto: SORT_LABELS[k] }))} />
           </div>
           <p className="mt-2 text-xs text-muted-foreground" aria-live="polite">
-            <b className={cn('text-foreground tabular-nums', pending && 'opacity-60')}>{filtered.length.toLocaleString('es')}</b>{t('catalogo-inicio.pagina.de_repos', { m: rows.length.toLocaleString('es') })}
+            <b className={cn('text-foreground tabular-nums', pending && 'opacity-60')}>{filtered.length.toLocaleString(locale())}</b>{t('catalogo-inicio.pagina.de_repos', { m: rows.length.toLocaleString(locale()) })}
             {count > 0 && (
               <button type="button" onClick={clear} className="ml-3 underline-offset-2 hover:text-foreground hover:underline">
                 {t('catalogo-inicio.pagina.limpiar_filtros', { n: count })}
@@ -404,7 +404,7 @@ function Catalog({ index }: { index: IndexFile }) {
 
 const fmtDate = (iso: string) => {
   const t = Date.parse(iso)
-  return Number.isNaN(t) ? iso : new Date(t).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })
+  return Number.isNaN(t) ? iso : new Date(t).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 function NoResults({ q, hasFilters, onClear, onQuery }: { q: string; hasFilters: boolean; onClear: () => void; onQuery: (q: string) => void }) {

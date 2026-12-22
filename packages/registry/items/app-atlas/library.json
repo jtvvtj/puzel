@@ -1,0 +1,9 @@
+{
+  "library": "app-atlas",
+  "title": "atlas",
+  "url": "https://github.com/tryatlas/atlas",
+  "repo": "https://github.com/tryatlas/atlas",
+  "license": "Apache-2.0",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app tryatlas/atlas (SHA 13633db751) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

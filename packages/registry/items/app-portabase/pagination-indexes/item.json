@@ -1,0 +1,41 @@
+{
+  "name": "pagination-indexes",
+  "title": "Pagination Indexes (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/components/common/pagination-indexes.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PaginationIndexes",
+  "files": [
+    "pagination-indexes.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/pagination"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/components/common/pagination-indexes.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

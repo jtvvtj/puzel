@@ -1,0 +1,5 @@
+{
+  "adaptador.correo_resend.clave.api_key": "Resend 的 API 密钥。在 resend.com 的「API Keys」中创建。它是机密：只能放在 .env 里。",
+  "adaptador.correo_resend.clave.desde": "发件人，例如「你的商店 <hello@yourdomain.com>」。域名必须已在 Resend 中验证。",
+  "adaptador.correo_resend.uso": "在你的服务器中调用 enviarCorreo({ para, asunto, texto })。使用「llave」，重试时就不会重复发送同一封邮件。"
+}

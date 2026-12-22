@@ -1,0 +1,6 @@
+{
+  "adaptador.flow.clave.ambiente": "Empty or «sandbox» = tests on sandbox.flow.cl, without charging. Set «produccion» only when you want to charge for real with your Flow account.",
+  "adaptador.flow.clave.api_key": "Your Flow apiKey. You get it on flow.cl, under «Mis datos». To test, create a free account on sandbox.flow.cl and get it from «Mis datos» there.",
+  "adaptador.flow.clave.secret_key": "Your Flow secretKey: it signs every call so nobody can pretend to be you. It's in «Mis datos», next to the apiKey. It's secret: it goes only in .env.",
+  "adaptador.flow.uso": "crearPago({ orden, asunto, monto, correo, confirmarEn, volverA }) and send the person to irA. When Flow notifies confirmarEn: confirmarPago(leerToken(cuerpo), { orden, monto }); pagado tells you if it was paid."
+}

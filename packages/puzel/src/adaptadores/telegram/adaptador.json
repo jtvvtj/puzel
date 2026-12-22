@@ -1,0 +1,11 @@
+{
+  "id": "telegram",
+  "modulo": "modulo.ts",
+  "archivo": "telegram.ts",
+  "claves": [
+    { "nombre": "TELEGRAM_BOT_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.telegram.clave.token" },
+    { "nombre": "TELEGRAM_CHAT_ID", "obligatoria": false, "secreta": false, "explica": "adaptador.telegram.clave.chat" },
+    { "nombre": "TELEGRAM_WEBHOOK_SECRET", "obligatoria": false, "secreta": true, "explica": "adaptador.telegram.clave.secreto_webhook" }
+  ],
+  "uso": "adaptador.telegram.uso"
+}

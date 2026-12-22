@@ -1,0 +1,10 @@
+{
+  "id": "correo-resend",
+  "modulo": "modulo.ts",
+  "archivo": "resend.ts",
+  "claves": [
+    { "nombre": "RESEND_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.correo_resend.clave.api_key" },
+    { "nombre": "CORREO_DESDE", "obligatoria": true, "secreta": false, "explica": "adaptador.correo_resend.clave.desde" }
+  ],
+  "uso": "adaptador.correo_resend.uso"
+}

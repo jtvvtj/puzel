@@ -1,0 +1,59 @@
+{
+  "name": "media-thumbnail",
+  "title": "Media Thumbnail (PicGo)",
+  "description": "Componente de la app Molunerfinn/PicGo, extraído tal cual (src/renderer/components/common/media-thumbnail.tsx).",
+  "library": "app-pic-go",
+  "categories": [
+    "media"
+  ],
+  "tags": [
+    "app-pic-go",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MediaThumbnail",
+  "files": [
+    "media-thumbnail.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "src": {
+      "type": "text"
+    },
+    "alt": {
+      "type": "text"
+    },
+    "isVideo": {
+      "type": "boolean"
+    },
+    "loading": {
+      "type": "select",
+      "options": [
+        "lazy",
+        "eager"
+      ]
+    },
+    "draggable": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Molunerfinn/PicGo/blob/dfdb991188fae25abe9d35fd97885086d0b5e173/src/renderer/components/common/media-thumbnail.tsx",
+    "repo": "https://github.com/Molunerfinn/PicGo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Molunerfinn"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

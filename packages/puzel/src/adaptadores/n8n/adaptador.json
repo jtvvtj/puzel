@@ -1,0 +1,12 @@
+{
+  "id": "n8n",
+  "modulo": "modulo.ts",
+  "archivo": "n8n.ts",
+  "claves": [
+    { "nombre": "N8N_URL", "obligatoria": true, "secreta": false, "explica": "adaptador.n8n.clave.url" },
+    { "nombre": "N8N_WEBHOOK_CABECERA", "obligatoria": false, "secreta": false, "explica": "adaptador.n8n.clave.webhook_cabecera" },
+    { "nombre": "N8N_WEBHOOK_CLAVE", "obligatoria": false, "secreta": true, "explica": "adaptador.n8n.clave.webhook_clave" },
+    { "nombre": "N8N_API_KEY", "obligatoria": false, "secreta": true, "explica": "adaptador.n8n.clave.api_key" }
+  ],
+  "uso": "adaptador.n8n.uso"
+}

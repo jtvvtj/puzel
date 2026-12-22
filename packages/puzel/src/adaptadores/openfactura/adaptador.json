@@ -1,0 +1,10 @@
+{
+  "id": "openfactura",
+  "modulo": "modulo.ts",
+  "archivo": "openfactura.ts",
+  "claves": [
+    { "nombre": "OPENFACTURA_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.openfactura.clave.ambiente" },
+    { "nombre": "OPENFACTURA_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.openfactura.clave.api_key" }
+  ],
+  "uso": "adaptador.openfactura.uso"
+}

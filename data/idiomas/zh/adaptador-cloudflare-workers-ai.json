@@ -1,0 +1,6 @@
+{
+  "adaptador.cloudflare_workers_ai.clave.cuenta": "你的 Cloudflare 账户编号。在 Cloudflare 控制面板中：Workers AI，「Use REST API」，「Account ID」。",
+  "adaptador.cloudflare_workers_ai.clave.modelo": "你想用的模型；以 @cf/ 开头。留空 = @cf/meta/llama-3.1-8b-instruct。",
+  "adaptador.cloudflare_workers_ai.clave.token": "带有 Workers AI 权限的 Cloudflare 令牌。在同一个地方创建（「Use REST API」，创建 Workers AI 令牌）。它是机密：只能放在 .env 里。",
+  "adaptador.cloudflare_workers_ai.uso": "在你的服务器中调用 preguntarIA('你的问题')。免费：每天 10,000 个神经元（neurons），在 UTC 00:00 恢复。只用一个账户：不要为了更多额度开其他账户。不要发送个人数据。"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ad-placeholder",
+  "title": "Ad Placeholder (workout-cool)",
+  "description": "Componente de la app Snouzy/workout-cool, extraído tal cual (src/components/ads/AdPlaceholder.tsx).",
+  "library": "app-workout-cool",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-workout-cool",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "AdPlaceholder",
+  "files": [
+    "ad-placeholder.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "width": {
+      "type": "text"
+    },
+    "height": {
+      "type": "text"
+    },
+    "type": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Snouzy/workout-cool/blob/d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e/src/components/ads/AdPlaceholder.tsx",
+    "repo": "https://github.com/Snouzy/workout-cool",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Snouzy"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

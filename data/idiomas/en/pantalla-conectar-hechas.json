@@ -58,6 +58,9 @@
   "pantalla-conectar-hechas.hecha.en_lenguaje": "In {lenguaje}. Puzel doesn't change its language: it opens it as is.",
   "pantalla-conectar-hechas.hecha.en_que_esta_hecha": "What's it built with?",
   "pantalla-conectar-hechas.hecha.es_confiar": "Can you trust it? {confianza}",
+  "pantalla-conectar-hechas.hecha.foto_ejemplo": "There's no photo: it's a program you use by typing in the terminal. This example comes from its README; Puzel doesn't run it.",
+  "pantalla-conectar-hechas.hecha.foto_readme": "It's an image the authors put in their project's introduction (the README). It may not show the newest version.",
+  "pantalla-conectar-hechas.hecha.foto_tarjeta": "We couldn't find a photo or image of this app, so here's what it's about.",
   "pantalla-conectar-hechas.hecha.foto_web_distinta": "It's a photo of its website: the app may look different. If its images aren't included, you'll see placeholders until you add your own.",
   "pantalla-conectar-hechas.hecha.foto_web_simple": "It's a photo of its website, if it has one.",
   "pantalla-conectar-hechas.hecha.la_puedo_usar": "Can I use it?",
@@ -157,5 +160,10 @@
   "pantalla-conectar-hechas.servicios.titulo": "Services to put your app online",
   "pantalla-conectar-hechas.servicios.ver_guia": "View the guide",
   "pantalla-conectar-hechas.servicios.ver_guia_aria": "View the guide for {nombre}",
-  "pantalla-conectar-hechas.servicios.ya_no": "Never mind"
+  "pantalla-conectar-hechas.servicios.ya_no": "Never mind",
+  "pantalla-conectar-hechas.vista.ejemplo_alt": "Example of using {nombre} in the terminal",
+  "pantalla-conectar-hechas.vista.ejemplo_uso": "Usage example",
+  "pantalla-conectar-hechas.vista.imagen_readme": "Image from the README",
+  "pantalla-conectar-hechas.vista.readme_alt": "Image from the README of {nombre}",
+  "pantalla-conectar-hechas.vista.tarjeta_alt": "Summary of {nombre}"
 }

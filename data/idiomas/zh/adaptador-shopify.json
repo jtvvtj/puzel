@@ -1,0 +1,8 @@
+{
+  "adaptador.shopify.clave.access_token": "只有当你已经有一个在店铺后台创建的旧应用时才需要：它的令牌（以 shpat_ 开头）。填写后会直接使用它，而不是申请新的。它是机密：只能放在 .env 里。",
+  "adaptador.shopify.clave.client_id": "你应用的 Client ID。在 Shopify Dev Dashboard 的你的应用 → Settings 中获取。想免费测试，就在那里创建一个开发店铺（Stores → Create store → Dev）：它不会产生真实收款。",
+  "adaptador.shopify.clave.client_secret": "你应用的 Client secret，在 Shopify Dev Dashboard → 你的应用 → Settings 中。用来申请令牌，并检查通知的签名。它是机密：只能放在 .env 里。",
+  "adaptador.shopify.clave.tienda": "你店铺的名字：地址中 .myshopify.com 前面的部分（例如 my-store）。应用必须安装在这个店铺上，并且属于同一个组织。",
+  "adaptador.shopify.clave.version": "Shopify API 版本，例如 2026-10。留空 = 2026-10。",
+  "adaptador.shopify.uso": "调用 listarProductos({ cantidad, buscar })、crearProducto({ titulo, estado }) 和 listarPedidos({ cantidad })；在通知路由里调用 verificarAviso(原始请求体, 请求头)，只有 primeraVez(aviso.id) 为真时才处理。"
+}

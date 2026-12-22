@@ -8,7 +8,7 @@ import { BorrarApp } from '@/components/BorrarApp'
 import { ElegirModelo } from '@/components/ElegirModelo'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import { andando, pedir, textoDe, useBorrador, useDatos, useMia, type AppT, type Opciones } from '@/lib/taller'
 
 export function MiAppPage() {
@@ -416,7 +416,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
 export const cuando = (x: string) => {
   const d = new Date(x)
   const hoy = new Date().toDateString() === d.toDateString()
-  return `${hoy ? tr('pantalla-tu-app.versiones.hoy') : new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' }).format(d)}, ${new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit', hour12: false }).format(d)}`
+  return `${hoy ? tr('pantalla-tu-app.versiones.hoy') : new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(d)}, ${new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(d)}`
 }
 export function Versiones({ a, ocupado, alVolver, todas }: { a: Pick<AppT, 'id' | 'versiones'>; ocupado: boolean; alVolver: (v: string) => void; todas?: boolean }) {
   const tr = useT()

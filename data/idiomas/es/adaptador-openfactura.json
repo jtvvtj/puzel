@@ -1,0 +1,5 @@
+{
+  "adaptador.openfactura.clave.ambiente": "Vacío = ambiente de desarrollo: emite boletas y facturas de prueba con la clave pública de OpenFactura, sin valor ante el SII y sin costo. Pon «produccion» solo cuando tu empresa ya pueda emitir de verdad.",
+  "adaptador.openfactura.clave.api_key": "Tu API key de OpenFactura (Haulmer), la de tu cuenta en openfactura.cl con el servicio contratado. Para emitir de verdad, tu empresa necesita estar autorizada en el SII (el Servicio de Impuestos Internos), un certificado digital (tu firma electrónica) y folios (los números de boleta y factura que da el SII), cargados en OpenFactura. Es secreta: va solo en .env.",
+  "adaptador.openfactura.uso": "emitirBoleta({ items, llave }) con precios con IVA, o emitirFactura({ receptor, items, llave }) con precios netos. llave = tu número de pedido, para no emitir dos veces. estadoDocumento(token) dice si el SII lo aceptó; pdfDocumento(token) da el PDF."
+}

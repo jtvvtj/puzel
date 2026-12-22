@@ -1,0 +1,5 @@
+{
+  "adaptador.mistral.clave.api_key": "你的 Mistral 密钥。在 console.mistral.ai 的「API Keys」中创建。注意：免费模式不包含 API；要让它回答，你需要开通按量付费或 Pro 计划。它是机密：只能放在 .env 里。",
+  "adaptador.mistral.clave.modelo": "你想用的模型，例如 mistral-large-latest。留空 = mistral-large-latest。",
+  "adaptador.mistral.uso": "在你的服务器中调用 preguntarIA('你的问题')。Mistral 的 API 收费。它可能用你发送的内容改进服务：在它的面板 Privacy 中关闭「Anonymous improvement data」。不要发送个人数据。"
+}

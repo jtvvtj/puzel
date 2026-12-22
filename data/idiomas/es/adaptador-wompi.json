@@ -1,0 +1,8 @@
+{
+  "adaptador.wompi.clave.ambiente": "«sandbox» para probar o «produccion» para cobrar de verdad, sin tildes. Con llaves de producción es obligatoria.",
+  "adaptador.wompi.clave.llave_privada": "Tu llave privada de Wompi (prv_test_… o prv_prod_…), para consultar transacciones y crear links. Se saca en comercios.wompi.co → Desarrolladores. Es secreta: va solo en .env.",
+  "adaptador.wompi.clave.llave_publica": "Tu llave pública de Wompi (pub_test_… en sandbox, pub_prod_… en producción). Se saca en comercios.wompi.co → Desarrolladores.",
+  "adaptador.wompi.clave.secreto_eventos": "El secreto de eventos (test_events_… o prod_events_…), para revisar que los avisos vengan de Wompi. Está en comercios.wompi.co → Desarrolladores → Secretos para integración técnica. Es secreto: va solo en .env.",
+  "adaptador.wompi.clave.secreto_integridad": "El secreto de integridad (test_integrity_… o prod_integrity_…), para firmar la página de pago y que nadie le cambie el monto. Está en el mismo lugar que el secreto de eventos. Es secreto: va solo en .env.",
+  "adaptador.wompi.uso": "crearPago({ referencia, monto, volverA }) y manda a la persona a irA (o crearLinkDePago para compartir); en la ruta de eventos, verificarEvento(cuerpoCrudo, cabecera X-Event-Checksum) y, si primeraVez(evento.clave), consultarTransaccion(id, { referencia, monto }) y entrega solo si aprobado."
+}

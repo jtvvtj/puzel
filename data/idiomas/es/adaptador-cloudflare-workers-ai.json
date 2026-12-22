@@ -1,0 +1,6 @@
+{
+  "adaptador.cloudflare_workers_ai.clave.cuenta": "El número de tu cuenta de Cloudflare. En el panel de Cloudflare: Workers AI, «Use REST API», «Account ID».",
+  "adaptador.cloudflare_workers_ai.clave.modelo": "El modelo que quieres usar; empieza con @cf/. Vacío = @cf/meta/llama-3.1-8b-instruct.",
+  "adaptador.cloudflare_workers_ai.clave.token": "Token de Cloudflare con permiso de Workers AI. Se crea en el mismo lugar («Use REST API», crear token de Workers AI). Es secreto: va solo en .env.",
+  "adaptador.cloudflare_workers_ai.uso": "preguntarIA('tu pregunta') desde tu servidor. Gratis: 10.000 neuronas al día, que vuelven a las 00:00 UTC. Una sola cuenta: no abras otras para juntar más. No envíes datos personales."
+}

@@ -1,0 +1,44 @@
+{
+  "name": "form-textarea",
+  "title": "form textarea (invoify)",
+  "description": "Componente de la app al1abb/invoify, extraído tal cual (app/components/reusables/form-fields/FormTextarea.tsx).",
+  "library": "app-invoify",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "app-invoify",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "form-textarea.tsx"
+  ],
+  "dependencies": [
+    "react-hook-form"
+  ],
+  "registryDependencies": [
+    "shadcn/form",
+    "shadcn/textarea"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/al1abb/invoify/blob/3859b3cbae28ca4ec559db5ef87e41b798740340/app/components/reusables/form-fields/FormTextarea.tsx",
+    "repo": "https://github.com/al1abb/invoify",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "al1abb"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

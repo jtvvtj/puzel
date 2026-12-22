@@ -1,0 +1,9 @@
+{
+  "library": "app-invoify",
+  "title": "invoify",
+  "url": "https://github.com/al1abb/invoify",
+  "repo": "https://github.com/al1abb/invoify",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app al1abb/invoify (SHA 3859b3cbae) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

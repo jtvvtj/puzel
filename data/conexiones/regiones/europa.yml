@@ -1,0 +1,1039 @@
+# Conexiones de Europa: España, Portugal, principales de la UE y Reino Unido. Revisado 2026-12-21.
+# Mismo formato que data/conexiones/conexiones.yml (lo junta cargarConexiones en packages/puzel/src/conexiones.ts).
+# Redsys, Bizum y Correos (España) ya están en el archivo principal: no se repiten aquí.
+# Lo que no se pudo leer en una página oficial dice «sin confirmar». Los logos: ninguno queda «permitido» porque
+# no se leyó una página de marca que deje usarlo para nombrar una integración y entregue el archivo; se muestran con
+# su nombre e ícono neutro hasta pedir permiso.
+
+conexiones:
+  # ───────────── PAGOS · ESPAÑA ─────────────
+  - id: paycomet
+    nombre: PAYCOMET
+    categoria: pagos
+    paises: [ES]
+    que_hace: "Pasarela de pago española para cobrar con tarjeta, Bizum y otros medios en tu tienda, con pagos guardados y suscripciones."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Se pide una cuenta sandbox a PAYCOMET. En sandbox las suscripciones se crean pero no se cobran." }
+    requisitos: "Contrato comercial con PAYCOMET para cobrar de verdad. API REST con clave (rest.paycomet.com)."
+    docs: https://docs.paycomet.com/es/integracion/rest-docs
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.paycomet.com/en/
+      - https://docs.paycomet.com/en/tarjetas/integracion
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública con reglas para terceros."
+      fuente: null
+      archivo: null
+      correo: "PAYCOMET (soporte comercial)"
+
+  - id: addon-payments
+    nombre: Addon Payments (Comercia Global Payments)
+    categoria: pagos
+    paises: [ES]
+    que_hace: "Pasarela de Comercia Global Payments (CaixaBank) para cobrar con tarjeta en tu web, con página de pago alojada o integrada."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Entorno «staging» en el BackOffice de Addon Payments y tarjetas de prueba publicadas en su documentación." }
+    requisitos: "Contratar el TPV con Comercia Global Payments; las credenciales de staging y producción se ven en su BackOffice."
+    docs: https://docs.globalpayments.es/en/docs/addon-payments/
+    condiciones: "Contrato con Comercia/CaixaBank (comisiones sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.globalpayments.es/en/docs/addon-payments/integrations/resources/test-cards/
+      - https://docs.globalpayments.es/en/docs/addon-payments/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública con reglas para terceros."
+      fuente: null
+      archivo: null
+      correo: "Comercia Global Payments"
+
+  - id: sipay
+    nombre: Sipay
+    categoria: pagos
+    paises: [ES]
+    que_hace: "Pasarela de pago española para cobrar con tarjeta y métodos alternativos en tiendas en línea."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de su entorno de pruebas. Sin confirmar." }
+    requisitos: "Contrato comercial con Sipay (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.sipay.es/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: ceca-tpv
+    nombre: CECA (TPV virtual de Cecabank)
+    categoria: pagos
+    paises: [ES]
+    que_hace: "TPV virtual que ofrecen algunas cajas y bancos españoles a través de Cecabank para cobrar con tarjeta."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "La documentación y el entorno de pruebas los entrega la entidad financiera al contratar. Sin confirmar." }
+    requisitos: "Contratar el TPV con una entidad que use la pasarela de Cecabank (sin confirmar cuáles)."
+    docs: null
+    condiciones: "Contrato con la entidad financiera."
+    verificado: "no"
+    fuentes:
+      - https://www.cecabank.es/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Cecabank (a través de la entidad)"
+
+  # ───────────── PAGOS · PORTUGAL ─────────────
+  - id: mb-way
+    nombre: MB WAY
+    categoria: pagos
+    paises: [PT]
+    que_hace: "El pago con el móvil más usado en Portugal: el cliente pone su teléfono y confirma el pago en la app MB WAY."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "No se conecta directo: se cobra a través de una pasarela (SIBS Gateway, ifthenpay, easypay, Stripe, Adyen…). Stripe, por ejemplo, lo prueba en sandbox con teléfonos de prueba." }
+    requisitos: "Contrato con una pasarela que ofrezca MB WAY (ver sibs-gateway, ifthenpay, eupago, easypay)."
+    alternativas: [paycomet, ifthenpay]
+    docs: https://www.docs.pay.sibs.com/payment-methods/mb-way
+    condiciones: "Comisión según la pasarela elegida."
+    verificado: parcial
+    fuentes:
+      - https://www.docs.pay.sibs.com/payment-methods/mb-way
+      - https://docs.stripe.com/payments/mb-way/accept-a-payment
+      - https://www.paycomet.com/
+      - https://ifthenpay.com/
+    logo:
+      estado: sin_confirmar
+      regla: "Marca de SIBS. No se leyó página de marca; algunas pasarelas entregan el ícono para el checkout."
+      fuente: null
+      archivo: null
+      correo: "SIBS"
+
+  - id: multibanco
+    nombre: Referencias Multibanco
+    categoria: pagos
+    paises: [PT]
+    que_hace: "Genera una referencia de pago que el cliente paga en un cajero Multibanco o en su banco en línea."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Se cobra a través de una pasarela (SIBS Gateway, ifthenpay, easypay, PayPal…); cada una tiene su entorno de pruebas." }
+    requisitos: "Contrato con una pasarela que emita referencias Multibanco."
+    alternativas: [paycomet, ifthenpay]
+    docs: https://ifthenpay.com/docs/en/
+    condiciones: "Comisión por referencia pagada según la pasarela."
+    verificado: parcial
+    fuentes:
+      - https://ifthenpay.com/docs/en/
+      - https://developer.paypal.com/docs/checkout/apm/multibanco/orders-api/
+      - https://www.paycomet.com/
+      - https://ifthenpay.com/
+    logo:
+      estado: sin_confirmar
+      regla: "Marca de SIBS. No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "SIBS"
+
+  - id: sibs-gateway
+    nombre: SIBS Gateway
+    categoria: pagos
+    paises: [PT]
+    que_hace: "La pasarela de SIBS (la red de pagos de Portugal) para cobrar con tarjeta, MB WAY y referencias Multibanco."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Sandbox en el portal SIBS API Market (developer.sibsapimarket.com) con APIs de MB WAY, Multibanco, devoluciones y checkout." }
+    requisitos: "Contrato con SIBS o con un banco que la ofrezca. Registro en el portal de desarrolladores."
+    docs: https://www.docs.pay.sibs.com/integrations/api/integration-guide
+    condiciones: "Según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://www.pay.sibs.com/en/solutions/api-market/api-sibs-gateway
+      - https://developer.sibsapimarket.com/sandbox/node/3515
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública para terceros."
+      fuente: null
+      archivo: null
+      correo: "SIBS"
+
+  - id: ifthenpay
+    nombre: ifthenpay
+    categoria: pagos
+    paises: [PT]
+    que_hace: "Pasarela portuguesa para cobrar con Multibanco, MB WAY, Payshop, tarjeta, Cofidis y Pay By Link."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Cada medio usa una clave que asigna ifthenpay (por ejemplo «MBWAY KEY»). Entorno de pruebas: sin confirmar." }
+    requisitos: "Contrato con ifthenpay, que entrega las claves por medio de pago. Tiene SDK oficial en PHP."
+    docs: https://ifthenpay.com/docs/en/
+    condiciones: "Comisiones según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://ifthenpay.com/docs/en/
+      - https://packagist.org/packages/ifthenpay/payment-gateway-sdk
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+      correo: "ifthenpay"
+
+  - id: eupago
+    nombre: Eupago
+    categoria: pagos
+    paises: [PT]
+    que_hace: "Pasarela portuguesa para cobrar con Multibanco, MB WAY y otros medios locales."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró su documentación oficial ni su sandbox (solo un SDK de la comunidad). Sin confirmar." }
+    requisitos: "Contrato con Eupago (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://pypi.org/project/eupago/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: easypay
+    nombre: easypay
+    categoria: pagos
+    paises: [PT]
+    que_hace: "Pasarela portuguesa para cobrar con MB WAY, Multibanco, tarjeta y débito directo."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Publica su API en OpenAPI; el entorno de pruebas: sin confirmar." }
+    requisitos: "Contrato con easypay (sin confirmar)."
+    docs: https://docs.easypay.pt/
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://docs.easypay.pt/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── PAGOS · UNIÓN EUROPEA Y REINO UNIDO ─────────────
+  - id: adyen
+    nombre: Adyen
+    categoria: pagos
+    paises: [global]
+    que_hace: "Plataforma de pagos neerlandesa que cobra con tarjeta y con casi todos los medios locales de Europa (iDEAL/Wero, Bancontact, MB WAY, Bizum…)."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Cuenta de prueba gratis en adyen.com/signup con su «Customer Area» de pruebas y tarjetas de prueba." }
+    requisitos: "Para cobrar de verdad hay que pedir una cuenta live y pasar su revisión; la cuenta de prueba no garantiza que la aprueben. Apunta a empresas medianas y grandes."
+    docs: https://docs.adyen.com/get-started-with-adyen
+    condiciones: "La configuración de la cuenta de prueba no pasa a la live. Comisiones según contrato."
+    verificado: si
+    fuentes:
+      - https://docs.adyen.com/get-started-with-adyen
+      - https://docs.adyen.com/development-resources/test-cards-and-credentials
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó una página de marca de Adyen para integraciones."
+      fuente: null
+      archivo: null
+
+  - id: mollie
+    nombre: Mollie
+    categoria: pagos
+    paises: [global]
+    que_hace: "Pasarela europea muy usada por tiendas chicas: tarjeta, iDEAL/Wero, Bancontact, Klarna, SEPA y más con una sola integración."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Cada perfil trae una clave de prueba (empieza con test_) que lleva a un checkout simulado donde eliges si el pago sale pagado, fallido, cancelado o vencido." }
+    requisitos: "Cuenta Mollie (empresa en un país del EEE, Suiza o Reino Unido). Para cobrar de verdad, verificar la empresa."
+    docs: https://docs.mollie.com/overview/testing
+    condiciones: "Comisión por transacción según medio. Las APIs de operación del negocio no tienen modo de prueba."
+    verificado: si
+    fuentes:
+      - https://docs.mollie.com/overview/testing
+      - https://docs.mollie.com/overview/authentication
+      - https://mollie.com/resources
+    logo:
+      estado: sin_confirmar
+      regla: "Su página de recursos ofrece un paquete de logos y los íconos de medios de pago, pero no se leyeron las reglas de uso."
+      fuente: https://mollie.com/resources
+      archivo: null
+
+  - id: klarna
+    nombre: Klarna (incluye el antiguo Sofort)
+    categoria: pagos
+    paises: [global]
+    que_hace: "Pagar después o en cuotas, y transferencia inmediata (lo que antes era Sofort), muy usado en Alemania, Austria, Países Bajos, nórdicos y Reino Unido."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuenta de prueba gratis en el Merchant Portal eligiendo «Playground»: entrega usuario y clave de prueba y datos de clientes de ejemplo." }
+    requisitos: "Contrato con Klarna (o a través de una pasarela como Stripe, Adyen o Mollie) para cobrar de verdad."
+    docs: https://docs.klarna.com/resources/test-environment/before-you-test
+    condiciones: "La clave de prueba solo funciona con las direcciones de Playground y se muestra una sola vez."
+    verificado: si
+    fuentes:
+      - https://docs.klarna.com/resources/test-environment/before-you-test
+      - https://docs.klarna.com/resources/marketing-tools/global-marketing-assets/brand-guidelines.md
+    logo:
+      estado: sin_confirmar
+      regla: "Tiene guía de marca para comercios y socios integrados (portal brand.klarna.com con insignias y logos combinados), pero no se confirmó si cubre a una herramienta que arma apps de terceros."
+      fuente: https://docs.klarna.com/resources/marketing-tools/global-marketing-assets/brand-guidelines.md
+      archivo: null
+      correo: "Klarna (contacto de socios)"
+
+  - id: wero-ideal
+    nombre: Wero (reemplaza a iDEAL)
+    categoria: pagos
+    paises: [NL, BE, DE, FR]
+    que_hace: "El pago europeo de los bancos (EPI). En Países Bajos reemplaza a iDEAL, el pago más usado allí; ya funciona en Bélgica, Alemania y Francia."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "No se conecta directo: se activa a través de la pasarela (Mollie, Adyen, Stripe…), que da su propio modo de prueba." }
+    requisitos: "Pasarela que ofrezca iDEAL | Wero. Desde el 26 de octubre de 2026 las pasarelas pasan a los comercios a Wero; la meta es terminar el 31 de diciembre de 2027 (Stripe habla de 2027 a 2028)."
+    docs: https://ideal.nl/en/naar-wero
+    condiciones: "Durante la etapa de doble marca rigen las reglas de iDEAL, sin protección de compra."
+    verificado: parcial
+    fuentes:
+      - https://ideal.nl/en/ideal-vanaf-2026-stapsgewijs-over-naar-wero
+      - https://epicompany.eu/media-insights/successful-first-phase-marks-major-next-steps-in-ideal-to-wero-migration/
+      - https://support.stripe.com/questions/ideal-to-wero-migration
+    logo:
+      estado: sin_confirmar
+      regla: "Hay un logo combinado «iDEAL | Wero» para el checkout que entregan las pasarelas; no se leyó la página de marca de EPI."
+      fuente: null
+      archivo: null
+
+  - id: bancontact-payconiq
+    nombre: Bancontact Payconiq
+    categoria: pagos
+    paises: [BE]
+    que_hace: "El pago con tarjeta y con QR del móvil más usado en Bélgica."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Entorno preprod (merchant.api.preprod.bancontact.net) con su portal de comercio de pruebas; desde fuera de Bélgica puede pedir VPN." }
+    requisitos: "Alta como comercio; las claves (una por producto) se piden en el Merchant Portal. También se puede cobrar vía Mollie, Adyen o Stripe."
+    docs: https://docs.payconiq.be/
+    condiciones: "La marca Payconiq se retiraba el 16 de marzo de 2026: revisar el nombre y las direcciones actuales."
+    verificado: parcial
+    fuentes:
+      - https://docs.payconiq.be/guides/general/preprod072025v4
+      - https://docs.payconiq.be/apis/merchant-payment.openapi.md
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "devsupport@payconiq.be"
+
+  - id: satispay
+    nombre: Satispay
+    categoria: pagos
+    paises: [IT, FR, DE, LU, BE]
+    que_hace: "Pago con el móvil muy usado en Italia, sin tarjeta, conectado a la cuenta del banco."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuenta sandbox de negocio y de usuario que se pide con un formulario (teléfono y correo); tiene una ruta para probar la autenticación." }
+    requisitos: "Cuenta Satispay Business. La autenticación usa firma con llaves RSA."
+    docs: https://developers.satispay.com/docs/getting-started
+    condiciones: "Comisión por pago según plan (sin confirmar). Países donde opera: sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers.satispay.com/docs/getting-started
+      - https://developers.satispay.com/docs/credentials
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: gocardless
+    nombre: GoCardless (débito directo SEPA y Bacs)
+    categoria: pagos
+    paises: [global]
+    que_hace: "Cobros recurrentes por débito directo de la cuenta bancaria: SEPA en la zona euro y Bacs en Reino Unido. Ideal para cuotas y suscripciones."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Sandbox gratis y separado de la cuenta real; no se puede borrar lo creado, para empezar de cero se abre otro sandbox." }
+    requisitos: "Cuenta GoCardless. Bacs viene activo en cuentas de Reino Unido y SEPA en cuentas de la zona euro; otros esquemas se piden a soporte."
+    docs: https://developer.gocardless.com/api-reference
+    condiciones: "Comisión por cobro. Las páginas de pago propias para Bacs deben mostrar la garantía de Direct Debit y GoCardless debe aprobarlas."
+    verificado: si
+    fuentes:
+      - https://support.gocardless.com/hc/en-us/articles/212553869-Sandbox-accounts
+      - https://developer.gocardless.com/getting-started/set-up/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca de GoCardless para terceros."
+      fuente: null
+      archivo: null
+
+  - id: sumup
+    nombre: SumUp
+    categoria: pagos
+    paises: [global]
+    que_hace: "Cobrar con lector de tarjetas y pagos en línea; muy usado por comercios chicos en Europa."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Cuenta de comercio sandbox que se crea desde los ajustes de desarrollador del panel; no mueve plata real." }
+    requisitos: "Cuenta SumUp. API en api.sumup.com con clave de API."
+    docs: https://developer.sumup.com/online-payments/
+    condiciones: "Comisión por transacción (sin confirmar por país)."
+    verificado: si
+    fuentes:
+      - https://developer.sumup.com/online-payments/
+      - https://developer.sumup.com/docs/getting-started
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: revolut-business
+    nombre: Revolut Business (Merchant API y Revolut Pay)
+    categoria: pagos
+    paises: [global]
+    que_hace: "Cobrar con tarjeta y Revolut Pay desde tu web usando la cuenta Revolut Business."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox separado de producción: se registra una cuenta sandbox, se generan claves de sandbox y solo sirven tarjetas de prueba." }
+    requisitos: "Cuenta Revolut Business con cobros activados (disponibilidad por país sin confirmar)."
+    docs: https://developer.revolut.com/docs/guides/merchant/test-and-go-live/set-up-sandbox
+    condiciones: "Comisión por transacción según plan."
+    verificado: parcial
+    fuentes:
+      - https://developer.revolut.com/docs/guides/merchant/test-and-go-live/set-up-sandbox
+      - https://cdn.revolut.com/terms_and_conditions/pdf/api_agreement_90a012a3_1.0.0_1773251776_en.pdf
+    logo:
+      estado: pedir
+      regla: "Su acuerdo de API dice que no se puede usar la marca de Revolut sin permiso previo por escrito. Hay guías de botón Revolut Pay y Open Banking para socios."
+      fuente: https://developer.revolut.com/docs/resources/revolut-pay-button-guidelines
+      archivo: null
+      correo: "Revolut (contacto de socios)"
+
+  # ───────────── FACTURACIÓN OBLIGATORIA ─────────────
+  - id: verifactu-aeat
+    nombre: VERI*FACTU (Agencia Tributaria)
+    categoria: facturacion
+    paises: [ES]
+    que_hace: "El sistema de la Agencia Tributaria para que el programa de facturación registre cada factura y, si quieres, la envíe al momento a Hacienda, con su código QR."
+    acceso: [programa_oficial]
+    pruebas: { gratis: si, como: "La AEAT tiene entorno de pruebas para desarrolladores con certificado electrónico (detalle en sus FAQ para desarrolladores; dirección exacta sin confirmar)." }
+    requisitos: "Certificado electrónico y declaración responsable del fabricante del programa. Según el BOE, obligatorio en 2027 (sociedades primero, luego autónomos); hay noticias de un nuevo aplazamiento a 2028: sin confirmar."
+    docs: https://sede.agenciatributaria.gob.es/static_files/AEAT_Desarrolladores/EEDD/IVA/VERI-FACTU/FAQs-Desarrolladores.pdf
+    condiciones: "Gratis (servicio público). No aplica en País Vasco y Navarra, que tienen TicketBAI y sus propios sistemas."
+    verificado: parcial
+    fuentes:
+      - https://sede.agenciatributaria.gob.es/static_files/AEAT_Desarrolladores/EEDD/IVA/VERI-FACTU/FAQs-Desarrolladores.pdf
+    logo:
+      estado: no_usar
+      regla: "Logo de una administración pública: no usarlo para presentar una integración privada; solo el nombre en texto."
+      fuente: null
+      archivo: null
+
+  - id: sii-aeat
+    nombre: SII (Suministro Inmediato de Información)
+    categoria: facturacion
+    paises: [ES]
+    que_hace: "Enviar a la Agencia Tributaria el detalle de las facturas emitidas y recibidas en pocos días. Obligatorio para empresas grandes."
+    acceso: [programa_oficial]
+    pruebas: { gratis: si, como: "Servicios web con entorno de pruebas de la AEAT (dirección sin confirmar en esta revisión)." }
+    requisitos: "Certificado electrónico. Obligatorio para empresas con más de 6 millones de euros de facturación, grupos de IVA e inscritos en REDEME (sin confirmar en la fuente oficial esta vez); quien está en el SII no usa VERI*FACTU."
+    docs: null
+    condiciones: "Gratis (servicio público)."
+    verificado: "no"
+    fuentes:
+      - https://sede.agenciatributaria.gob.es/static_files/AEAT_Desarrolladores/EEDD/IVA/VERI-FACTU/FAQs-Desarrolladores.pdf
+    logo:
+      estado: no_usar
+      regla: "Logo de una administración pública: solo el nombre en texto."
+      fuente: null
+      archivo: null
+
+  - id: ticketbai
+    nombre: TicketBAI (País Vasco)
+    categoria: facturacion
+    paises: [ES]
+    que_hace: "Sistema obligatorio en Álava, Bizkaia y Gipuzkoa: cada factura se firma, lleva QR y se envía a la Hacienda foral."
+    acceso: [programa_oficial]
+    pruebas: { gratis: si, como: "Álava publica una guía de su entorno de pruebas (servicio REST para enviar y anular facturas) que pide certificado homologado. Bizkaia (BATUZ) y Gipuzkoa: sin confirmar." }
+    requisitos: "Programa de facturación inscrito ante la Hacienda foral y certificado. Cada diputación tiene su propio servicio."
+    docs: https://web.araba.eus/documents/d/araba/guia-pruebas-euskera
+    condiciones: "Gratis (servicio público). Hay intermediarios con API (B2Brouter, fiskaly) si no se quiere integrar directo."
+    verificado: parcial
+    fuentes:
+      - https://web.araba.eus/documents/d/araba/guia-pruebas-euskera
+    logo:
+      estado: no_usar
+      regla: "Logo de administración pública: solo el nombre en texto."
+      fuente: null
+      archivo: null
+
+  - id: facturae-face
+    nombre: FacturaE y FACe
+    categoria: facturacion
+    paises: [ES]
+    que_hace: "Enviar facturas electrónicas en formato FacturaE a la Administración del Estado (FACe), obligatorio para quien le factura al sector público."
+    acceso: [programa_oficial]
+    pruebas: { gratis: si, como: "FACe tiene entorno de pruebas para proveedores: se envía la parte pública del certificado y luego llegan las direcciones de prueba." }
+    requisitos: "Certificado electrónico para firmar los mensajes de los servicios web. La factura B2B obligatoria entre empresas (Ley Crea y Crece) está pendiente de reglamento: fechas sin confirmar."
+    docs: https://administracionelectronica.gob.es/ctt/face/abstract
+    condiciones: "Gratis (servicio público)."
+    verificado: parcial
+    fuentes:
+      - https://administracionelectronica.gob.es/ctt/face/abstract
+      - https://interoperable-europe.ec.europa.eu/collection/spain-center-technology-transfer/solution/general-entry-point-general-administration-e-invoices-face
+    logo:
+      estado: no_usar
+      regla: "Logo de administración pública: solo el nombre en texto."
+      fuente: null
+      archivo: null
+
+  - id: at-efatura-portugal
+    nombre: e-Fatura y SAF-T (PT) de la AT
+    categoria: facturacion
+    paises: [PT]
+    que_hace: "Comunicar las facturas a la Autoridade Tributária de Portugal, al momento por servicio web o cada mes con el archivo SAF-T (PT)."
+    acceso: [programa_oficial]
+    pruebas: { gratis: si, como: "Manual de integración con servicio web de pruebas para productores de software (direcciones exactas sin confirmar en esta revisión)." }
+    requisitos: "Programa de facturación certificado por la AT (Portaria 363/2010), certificado del productor firmado por la AT y subusuario con perfil de comunicación de facturas."
+    docs: https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Faturacao/Fatcorews/Documents/Comunicacao_dos_elementos_dos_documentos_de_faturacao.pdf
+    condiciones: "Gratis, pero certificar un programa propio es un trámite largo; casi todos usan uno ya certificado (Moloni, InvoiceXpress)."
+    verificado: parcial
+    fuentes:
+      - https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Faturacao/Fatcorews/Documents/Comunicacao_dos_elementos_dos_documentos_de_faturacao.pdf
+      - https://info.portaldasfinancas.gov.pt/pt/apoio_ao_contribuinte/Negocios/Faturacao/Regras_mecanismos_comunicacao/Certificacao_programas/Certificacao_software_faturacao
+    logo:
+      estado: no_usar
+      regla: "Logo de administración pública: solo el nombre en texto."
+      fuente: null
+      archivo: null
+
+  - id: moloni
+    nombre: Moloni
+    categoria: facturacion
+    paises: [PT]
+    que_hace: "Programa portugués de facturación certificado por la AT: emite facturas legales y las comunica a Hacienda."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su API usa client_id y client_secret; no se encontró la documentación oficial en esta revisión. Sin confirmar." }
+    requisitos: "Cuenta Moloni (plan con API sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.moloni.pt/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: invoicexpress
+    nombre: InvoiceXpress
+    categoria: facturacion
+    paises: [PT]
+    que_hace: "Facturación en línea certificada en Portugal: facturas, recibos, notas de crédito, guías de transporte y archivo SAF-T."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "API con clave por cuenta (https://CUENTA.app.invoicexpress.com). Cuenta de prueba gratis: sin confirmar." }
+    requisitos: "Cuenta InvoiceXpress; la clave y el nombre de cuenta están en sus ajustes de API."
+    docs: https://docs.invoicexpress.com/
+    condiciones: "Planes de pago (precios sin confirmar). Las facturas simplificadas solo existen en Portugal."
+    verificado: parcial
+    fuentes:
+      - https://docs.invoicexpress.com/invoices
+      - https://docs.invoicexpress.com/saf-t
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: peppol
+    nombre: Peppol (factura electrónica europea)
+    categoria: facturacion
+    paises: [global]
+    que_hace: "Red europea para mandar facturas electrónicas entre empresas. Obligatoria entre empresas en Bélgica desde el 1 de enero de 2026 y usada por el sector público en muchos países."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No hay entrada directa: se conecta a través de un «punto de acceso» certificado, cada uno con su propio entorno de pruebas." }
+    requisitos: "Contratar un punto de acceso Peppol certificado (muchos programas contables ya lo traen) que registra tu ID Peppol. Formato Peppol BIS 3.0 (EN 16931)."
+    docs: https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing%2Bin%2BBelgium
+    condiciones: "El costo depende del punto de acceso."
+    verificado: parcial
+    fuentes:
+      - https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing%2Bin%2BBelgium
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó la política de marca de OpenPeppol."
+      fuente: null
+      archivo: null
+
+  # ───────────── ENVÍOS ─────────────
+  - id: seur
+    nombre: SEUR
+    categoria: envios
+    paises: [ES]
+    que_hace: "Paquetería urgente líder en España (grupo DPD): etiquetas, recogidas y seguimiento."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de desarrolladores. Se integra con contrato SEUR (credenciales ATLAS) o vía agregadores como Sendcloud." }
+    requisitos: "Contrato de empresa con SEUR y pedir la integración a tu comercial de SEUR (te dan credenciales propias). Qué piden exactamente: sin confirmar."
+    alternativas: [sendcloud, packlink-pro, envia-com]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.sendcloud.com/carrier-apis/seur-api/
+      - https://www.sendcloud.com/es/transportistas/
+      - https://www.packlink.es/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "SEUR (área de empresas)"
+
+  - id: mrw
+    nombre: MRW
+    categoria: envios
+    paises: [ES, PT]
+    que_hace: "Mensajería urgente en España y Portugal con entrega a hora fija y envíos de varios bultos."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de API; se integra con contrato o vía agregadores (Sendcloud)." }
+    requisitos: "Contrato de empresa con MRW y pedir el acceso a su integración a tu franquicia o comercial de MRW (sin confirmar si piden acuerdo aparte para la API)."
+    alternativas: [sendcloud]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.sendcloud.com/es/transportista-apis/mrw-api/
+      - https://www.sendcloud.com/es/transportistas/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "MRW"
+
+  - id: gls
+    nombre: GLS
+    categoria: envios
+    paises: [global]
+    que_hace: "Paquetería europea con red en casi toda la UE: etiquetas, seguimiento, entrega flexible y devoluciones en tienda."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "GLS Europa está unificando sus APIs con credenciales nuevas (clave, secreto, Contact-ID, país); portal oficial y sandbox sin confirmar." }
+    requisitos: "Contrato con GLS del país (GLS Spain, GLS Portugal, etc.) y pedir el acceso a la API a tu contacto comercial de GLS."
+    alternativas: [sendcloud, packlink-pro]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.sendcloud.com/es/transportista-apis/gls-api/
+      - https://www.sendcloud.com/es/transportistas/
+      - https://www.packlink.es/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "GLS"
+
+  - id: ctt-portugal
+    nombre: CTT (Correios de Portugal)
+    categoria: envios
+    paises: [PT]
+    que_hace: "El correo de Portugal: envíos de paquetes, etiquetas y seguimiento para tiendas."
+    acceso: [acuerdo_comercial, programa_oficial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de API. Tiene app oficial para Shopify; las APIs que aparecen en buscadores son de terceros (TrackingMore, ClickPost)." }
+    requisitos: "Contrato de empresa con CTT y pedir la integración a tu gestor comercial (sin confirmar si dan API directa). Sendcloud y Envia.com ofrecen CTT Express, la marca exprés de CTT."
+    alternativas: [sendcloud, envia-com]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://apps.shopify.com/envios-ecommerce
+      - https://www.sendcloud.com/es/transportistas/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "CTT (área de empresas)"
+
+  - id: dhl-ecommerce-europe
+    nombre: DHL eCommerce Europe (DHL Parcel, eConnect)
+    categoria: envios
+    paises: [global]
+    que_hace: "Paquetería de DHL para tiendas en Europa (incluye DHL Parcel España): etiquetas, seguimiento y devoluciones."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Las credenciales se piden en developer.dhl.com; la API eConnect está en beta. Sandbox: sin confirmar." }
+    requisitos: "Cuenta de empresa con DHL eCommerce en tu país y activar el acceso a la API con tu contacto comercial. DHL España tiene varias APIs distintas."
+    docs: https://developer.dhl.com/parcel-connect
+    condiciones: "Según contrato."
+    verificado: parcial
+    fuentes:
+      - https://developer.dhl.com/parcel-connect
+      - https://developer.dhl.com/api-reference/dhl-ecommerce-europe-econnect-beta
+    logo:
+      estado: pedir
+      regla: "No se leyó la página de marca de DHL para integraciones."
+      fuente: null
+      archivo: null
+      correo: "DHL (contacto comercial)"
+
+  - id: packlink-pro
+    nombre: Packlink PRO
+    categoria: envios
+    paises: [ES, PT, FR, IT, DE, GB, NL, BE, AT]
+    que_hace: "Comparador y agregador español de paquetería: compara precios de SEUR, Correos Express, GLS, UPS y otros y crea la etiqueta sin contrato con cada uno."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La clave de API se genera en la cuenta PRO. Entorno de pruebas: sin confirmar." }
+    requisitos: "Cuenta Packlink PRO (gratis, se paga por envío; sin confirmar). Países exactos: sin confirmar."
+    docs: https://support-pro.packlink.com/hc/en-gb/articles/213431749-how-to-generate-an-api-key-on-pro
+    condiciones: "Se paga cada envío al precio de Packlink."
+    verificado: parcial
+    fuentes:
+      - https://support-pro.packlink.com/hc/en-gb/articles/213431749-how-to-generate-an-api-key-on-pro
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: sendcloud
+    nombre: Sendcloud
+    categoria: envios
+    paises: [global]
+    que_hace: "Plataforma europea de envíos: conecta con más de 100 transportistas (SEUR, MRW, GLS, PostNL, DPD…), imprime etiquetas, avisa al cliente y gestiona devoluciones."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Plan gratis y prueba de 14 días sin tarjeta; para probar sin cobro se usa el envío «Unstamped Letter» (sendcloud:letter). Si la API viene en lo gratis: sin confirmar." }
+    requisitos: "Cuenta Sendcloud; claves pública y privada en Ajustes > Integraciones > Sendcloud API. Algunos transportistas (como SEUR) piden contrato propio."
+    docs: https://sendcloud.dev/
+    condiciones: "Planes de pago para quitar su marca del seguimiento y más funciones."
+    verificado: parcial
+    fuentes:
+      - https://www.sendcloud.com/integrations/sendcloud-api/
+      - https://support.sendcloud.com/hc/en-us/articles/360024967012
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+
+  - id: postnl
+    nombre: PostNL
+    categoria: envios
+    paises: [NL, BE]
+    que_hace: "El correo de Países Bajos: etiquetas, puntos de retiro, direcciones y seguimiento para tiendas del Benelux."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Primero entregan una clave de sandbox; la de producción llega tras probar y la aprobación de su equipo de integraciones." }
+    requisitos: "Contrato de empresa y la clave se pide en MijnPostNL > Mi cuenta > Gestionar API. Ya no dan claves de desarrollador sueltas."
+    docs: https://developer.postnl.nl/get-started
+    condiciones: "Según contrato."
+    verificado: si
+    fuentes:
+      - https://developer.postnl.nl/support/api-key/how-do-i-get-an-api-key/
+      - https://developer.postnl.nl/get-started
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: dpd
+    nombre: DPD
+    categoria: envios
+    paises: [global]
+    que_hace: "Paquetería europea del grupo La Poste (dueña también de SEUR): etiquetas, seguimiento y entrega con aviso de hora."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Cada país de DPD tiene su propia API; no se encontró portal oficial en esta revisión. Sin confirmar." }
+    requisitos: "Contrato con DPD del país."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.shippypro.com/es/dpd-api
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "DPD"
+
+  - id: royal-mail
+    nombre: Royal Mail (Click & Drop)
+    categoria: envios
+    paises: [GB]
+    que_hace: "El correo del Reino Unido: crear pedidos y etiquetas de envío desde tu app con Click & Drop."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La clave de autorización está en los ajustes de integración de la cuenta Click & Drop. Sandbox: sin confirmar." }
+    requisitos: "Cuenta Click & Drop; se manda la clave en cada pedido a api.parcel.royalmail.com."
+    docs: https://help.parcel.royalmail.com/hc/en-gb/articles/360011462338
+    condiciones: "Se paga el franqueo de cada envío."
+    verificado: parcial
+    fuentes:
+      - https://help.parcel.royalmail.com/hc/en-gb/articles/360011462338
+      - https://api-developer.clickanddrop.royalmail.com/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Royal Mail"
+
+  # ───────────── CONTABILIDAD Y ERP ─────────────
+  - id: holded
+    nombre: Holded
+    categoria: facturacion
+    paises: [ES]
+    que_hace: "Programa español de facturación, contabilidad, inventario y CRM para pymes y autónomos."
+    acceso: [api_clave]
+    pruebas: { gratis: "no", como: "El plan gratis no trae API; hay que tener un plan de pago (tienen prueba gratis del programa)." }
+    requisitos: "Plan de pago. La clave se crea en Desarrolladores > Credenciales. Límite de llamadas al mes según plan (500 a 100.000)."
+    docs: https://developers.holded.com/reference/api-key-1
+    condiciones: "Límites de llamadas por plan."
+    verificado: si
+    fuentes:
+      - https://help.holded.com/en/articles/6896051-how-to-build-and-use-the-holded-api
+      - https://www.holded.com/developers/erp-api
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: quipu
+    nombre: Quipu
+    categoria: facturacion
+    paises: [ES]
+    que_hace: "Facturación y contabilidad simple para autónomos y pymes españolas, con impuestos trimestrales."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Hay que crear cuenta en Quipu; da 15 días de prueba gratis." }
+    requisitos: "Cuenta Quipu. API en formato JSON API con cabecera de versión."
+    docs: https://quipuapp.github.io/api-v1-docs
+    condiciones: "Planes de pago tras la prueba."
+    verificado: parcial
+    fuentes:
+      - https://quipuapp.github.io/api-v1-docs
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: sage-accounting
+    nombre: Sage Accounting
+    categoria: facturacion
+    paises: [GB, IE]
+    que_hace: "Contabilidad en la nube de Sage para pymes del Reino Unido e Irlanda: facturas, gastos, bancos e impuestos."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Se crean negocios de prueba en las regiones soportadas (Reino Unido, Irlanda, Canadá)." }
+    requisitos: "Cuenta de desarrollador Sage y app con OAuth. En España el producto ya no se vende (Sage tiene otros programas allí, como Sage Active y Sage 200)."
+    docs: https://developer.sage.com/accounting/
+    condiciones: "Términos de Sage para desarrolladores."
+    verificado: parcial
+    fuentes:
+      - https://developer.sage.com/accounting/guides/regional-considerations
+      - https://developer.sage.com/accounting/quick-start/upgrade-your-account
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: odoo
+    nombre: Odoo
+    categoria: facturacion
+    paises: [global]
+    que_hace: "ERP de código abierto muy usado en España y Europa: ventas, facturación, inventario, contabilidad y tienda."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Se instala gratis la versión Community en tu computador. En Odoo Online la API nueva (JSON-2) solo viene en el plan Custom." }
+    requisitos: "Clave de API del usuario. La API vieja XML-RPC/JSON-RPC quedó obsoleta y se retira en Odoo 22 (2028) y Online 21.1."
+    docs: https://www.odoo.com/documentation/latest/developer/reference/external_api.html
+    condiciones: "Community es LGPL-3; Enterprise y Online son de pago."
+    verificado: si
+    fuentes:
+      - https://www.odoo.com/documentation/latest/developer/reference/external_api.html
+      - https://www.odoo.com/documentation/master/developer/reference/external_rpc_api.html
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: xero
+    nombre: Xero
+    categoria: facturacion
+    paises: [global]
+    que_hace: "Contabilidad en la nube muy usada en Reino Unido e Irlanda: facturas, bancos, IVA (Making Tax Digital) y nómina."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Cuenta demo gratis de Xero para desarrolladores." }
+    requisitos: "App registrada en developer.xero.com con OAuth 2.0. Para aparecer en su tienda y usar su marca hay que ser socio."
+    docs: https://developer.xero.com/partner/developer-partner
+    condiciones: "No se puede poner «Xero» en el nombre de la app, dominio ni producto."
+    verificado: parcial
+    fuentes:
+      - https://developer.xero.com/partner/developer-partner
+      - https://developer.xero.com/static/otherfiles/xero-app-partner-brand-guidelines.pdf
+    logo:
+      estado: pedir
+      regla: "La guía para socios dice que las guías de logo se entregan al aprobar como socio y que las dudas se aprueban escribiendo a api@xero.com."
+      fuente: https://developer.xero.com/static/otherfiles/xero-app-partner-brand-guidelines.pdf
+      archivo: null
+      correo: "api@xero.com"
+
+  # ───────────── MARKETPLACES Y DELIVERY ─────────────
+  - id: amazon-sp-api
+    nombre: Amazon (Selling Partner API, Europa)
+    categoria: ventas
+    paises: [global]
+    que_hace: "Conectar tu app con tu cuenta de vendedor de Amazon: productos, stock, pedidos, envíos y reportes en Amazon.es, .de, .fr, .it, .co.uk y más."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Sandbox con respuestas simuladas (sandbox.sellingpartnerapi-eu.amazon.com) que no exige cuenta de vendedor Profesional." }
+    requisitos: "Perfil de desarrollador en el Solution Provider Portal (lo completa el usuario principal). Las apps públicas deben publicarse en el Selling Partner Appstore."
+    docs: https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
+    condiciones: "Acuerdo de proveedor de soluciones de Amazon."
+    verificado: si
+    fuentes:
+      - https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
+      - https://developer-docs.amazon.com/sp-api/lang-US/docs/sp-api-registration-overview
+    logo:
+      estado: pedir
+      regla: "No se leyó la guía de marca de Amazon para socios."
+      fuente: null
+      archivo: null
+      correo: "Amazon (Solution Provider Portal)"
+
+  - id: zalando
+    nombre: Zalando (zDirect)
+    categoria: ventas
+    paises: [global]
+    que_hace: "Vender tus productos de moda en Zalando y manejar pedidos, stock y precios desde tu app."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Las apps nuevas creadas en el portal zDirect empiezan en modo sandbox." }
+    requisitos: "Ser socio del Partner Program de Zalando (alta en partner.zalando.com), crear la app en zDirect y pedir permisos (scopes)."
+    docs: https://developers.merchants.zalando.com/docs/dev-guide-intro.html
+    condiciones: "Comisión según acuerdo de socio. Zalando no da soporte a complementos de terceros."
+    verificado: parcial
+    fuentes:
+      - https://developers.merchants.zalando.com/docs/dev-guide-intro.html
+      - https://developers.merchants.zalando.com/docs/quick-start-guide.html
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "zdirect-tech-support@zalando.de"
+
+  - id: wallapop
+    nombre: Wallapop (Connect API)
+    categoria: ventas
+    paises: [ES, IT, PT]
+    que_hace: "Para vendedores profesionales: publicar artículos en Wallapop, gestionar ventas, envíos y disputas desde tu app."
+    acceso: [oauth, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Documentación pública en developers.wallapop.com; el acceso y el sandbox: sin confirmar." }
+    requisitos: "Ser vendedor profesional (Wallapop Pro) con credenciales de la API. Países: sin confirmar."
+    docs: https://developers.wallapop.com/
+    condiciones: "Planes Pro de pago (desde 65 euros al mes en coches; otros sectores sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.wallapop.com/
+      - https://es.wallapop.com/wallapop-pro-cars
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: allegro
+    nombre: Allegro
+    categoria: ventas
+    paises: [PL, CZ, SK, HU]
+    que_hace: "El marketplace más grande de Polonia (también en Chequia, Eslovaquia y Hungría): ofertas, pedidos y envíos."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Allegro Sandbox (allegrosandbox.pl): entorno de pruebas con app y cuenta de prueba propias." }
+    requisitos: "Registrar la app en apps.developer.allegro.pl (cuenta activa con verificación en dos pasos)."
+    docs: https://developer.allegro.pl/documentation
+    condiciones: "Reglamento de la API de Allegro."
+    verificado: parcial
+    fuentes:
+      - https://developer.allegro.pl/about
+      - https://developer.allegro.pl/tutorials/x8ixmw-VL6Yel7BnSz
+    logo:
+      estado: sin_confirmar
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: glovo
+    nombre: Glovo (Partner API)
+    categoria: ventas
+    paises: [ES, PT, IT, PL]
+    que_hace: "Recibir los pedidos de Glovo en tu sistema y actualizar precios y stock de tu local o tienda."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Las claves se piden al gestor de cuenta o en el Partner Portal; entorno de pruebas sin confirmar." }
+    requisitos: "Ser socio de Glovo. Países: Glovo opera en más de 20 países (lista exacta sin confirmar)."
+    docs: https://qcommerce.developer.glovoapp.com/api-specifications
+    condiciones: "Comisión según contrato con Glovo."
+    verificado: parcial
+    fuentes:
+      - https://qcommerce.developer.glovoapp.com/api-specifications
+      - https://qcommerce-integrations.glovoapp.com
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Glovo (gestor de cuenta)"
+
+  - id: just-eat-takeaway
+    nombre: Just Eat Takeaway (Just Eat, Lieferando, Thuisbezorgd)
+    categoria: ventas
+    paises: [GB, IE, ES, IT, NL, DE, AT, BE, PL]
+    que_hace: "Recibir los pedidos de comida a domicilio de Just Eat y sus marcas en el sistema de tu local."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública oficial; se activa con su soporte o vía integradores (Deliverect, Toast)." }
+    requisitos: "Ser restaurante socio y pedir la interfaz POS a su soporte (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://deliverect.com/en-ca/integrations/just-eat
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Just Eat Takeaway (soporte a socios)"
+
+  # ───────────── FIRMA E IDENTIDAD ─────────────
+  - id: signaturit
+    nombre: Signaturit
+    categoria: datos
+    paises: [global]
+    que_hace: "Firma electrónica con validez legal en la UE (eIDAS): enviar contratos para firmar, certificar correos y SMS desde tu app."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Registro gratis en el sandbox (api.sandbox.signaturit.com) con todos los métodos; el token sale del panel." }
+    requisitos: "Cuenta Signaturit. Para producción se cambia el token y la dirección; las plantillas no pasan del sandbox a producción."
+    docs: https://docs.signaturit.com/getting-started
+    condiciones: "Planes de pago para producción. Hoy es parte del grupo Namirial."
+    verificado: si
+    fuentes:
+      - https://docs.signaturit.com/getting-started
+      - https://docs.signaturit.com/api/latest
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró página de marca."
+      fuente: null
+      archivo: null
+
+  - id: clave-espana
+    nombre: Cl@ve (identidad del Estado español)
+    categoria: datos
+    paises: [ES]
+    que_hace: "Sistema para identificarse ante la Administración española. No sirve para que una app privada identifique a sus clientes."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: "no", como: "Solo las administraciones públicas se conectan como servicio. Para empresas: usar firma o verificación eIDAS privada (por ejemplo Signaturit)." }
+    requisitos: "Ser administración pública (las empresas privadas solo figuran como posibles proveedores de identidad)."
+    docs: null
+    condiciones: "No ofrecer en la tienda como conexión para apps privadas."
+    verificado: parcial
+    fuentes:
+      - https://www.boe.es/buscar/pdf/2015/BOE-A-2015-14215-consolidado.pdf
+    logo:
+      estado: no_usar
+      regla: "Logo de administración pública: solo el nombre en texto."
+      fuente: null
+      archivo: null

@@ -1,0 +1,13 @@
+{
+  "id": "paypal",
+  "modulo": "modulo.ts",
+  "archivo": "paypal.ts",
+  "claves": [
+    { "nombre": "PAYPAL_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.paypal.clave.ambiente" },
+    { "nombre": "PAYPAL_CLIENT_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.paypal.clave.client_id" },
+    { "nombre": "PAYPAL_CLIENT_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.paypal.clave.client_secret" },
+    { "nombre": "PAYPAL_WEBHOOK_ID", "obligatoria": false, "secreta": false, "explica": "adaptador.paypal.clave.webhook_id" },
+    { "nombre": "PAYPAL_MONEDA", "obligatoria": false, "secreta": false, "explica": "adaptador.paypal.clave.moneda" }
+  ],
+  "uso": "adaptador.paypal.uso"
+}

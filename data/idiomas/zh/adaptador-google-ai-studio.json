@@ -1,0 +1,5 @@
+{
+  "adaptador.google_ai_studio.clave.api_key": "你的 Gemini 密钥。在 aistudio.google.com 的「Get API key」中创建。限制按项目计算：不要为了叠加额度开更多项目。它是机密：只能放在 .env 里。",
+  "adaptador.google_ai_studio.clave.modelo": "你想用的模型，例如 gemini-3.5-flash-lite。留空 = gemini-helium。",
+  "adaptador.google_ai_studio.uso": "在你的服务器中调用 preguntarIA('你的问题')。在免费层，Google 会用你发送的内容改进产品，并且可能有人阅读：不要发送个人或私密数据。如果欧盟、瑞士或英国的人使用你的应用，只能用付费版本。"
+}

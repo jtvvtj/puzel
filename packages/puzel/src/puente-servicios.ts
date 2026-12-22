@@ -36,9 +36,23 @@ const SQL_CAMBIA = /\b(drop|delete|truncate|alter|update|insert|grant|revoke)\b/
 /** Solo leen: se reconocen por cómo empieza su nombre (si el servicio no lo marca él mismo). */
 const LEE = /^(list|get|search|read|describe|show|find|fetch|retrieve|view|lookup|check|count|status|whoami|docs?|help)(_|$)/i
 /** Una consulta SQL que solo lee: un único SELECT (o WITH … SELECT), sin «;» de más ni órdenes que cambian datos. */
+/**
+ * Funciones que se pueden llamar dentro de un SELECT sin cambiar nada. Cualquier otra (setval, pg_terminate_backend,
+ * dblink_exec, query_to_xml, una función propia de la base que borra…) cambia o puede cambiar datos: espera permiso.
+ */
+const FUNCIONES_QUE_LEEN = new Set(
+  ('in exists any all some values over filter within as and or not on using from join where select case when then else cast coalesce nullif greatest least ' +
+    'count sum avg min max array_agg string_agg json_agg jsonb_agg json_object_agg jsonb_object_agg bool_and bool_or every row_number rank dense_rank lag lead first_value last_value ntile percentile_cont percentile_disc ' +
+    'lower upper length char_length trim ltrim rtrim btrim substring substr replace concat concat_ws left right position strpos split_part initcap lpad rpad format regexp_replace regexp_match starts_with md5 ' +
+    'abs round ceil ceiling floor trunc mod power sqrt random ' +
+    'now current_date current_timestamp date_trunc date_part extract to_char to_date to_timestamp age make_date make_interval interval ' +
+    'json_build_object jsonb_build_object json_build_array jsonb_build_array to_json to_jsonb jsonb_array_length json_array_length jsonb_typeof jsonb_extract_path_text array_length unnest cardinality row').split(' '),
+)
 const soloSelect = (q: string) => {
   const t = q.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, ' ').trim().replace(/;\s*$/, '')
-  return !t.includes(';') && /^(select|with)\b/i.test(t) && !SQL_CAMBIA.test(t) && !/\b(into|copy|call|execute|do)\b/i.test(t)
+  if (t.includes(';') || !/^(select|with)\b/i.test(t) || SQL_CAMBIA.test(t) || /\b(into|copy|call|execute|do|for\s+(update|share|no\s+key|key))\b/i.test(t)) return false
+  // cada «nombre(» tiene que ser una función que solo lee (con o sin esquema: pg_catalog.setval también cuenta)
+  return [...t.matchAll(/([A-Za-z_][\w$]*)\s*\(/g)].every((m) => FUNCIONES_QUE_LEEN.has(m[1]!.toLowerCase()) && !/\.\s*$/.test(t.slice(0, m.index)))
 }
 /**
  * Por qué una herramienta espera permiso de la persona, o null si puede ir sola. Falla cerrado: lo que no se sabe que
@@ -51,8 +65,10 @@ export function frena(t: Pick<Tool, 'name' | 'annotations'>, args: Record<string
   const base = t.name.replace(/^[a-z0-9-]+_[a-z0-9-]+__/i, '')
   // las consultas SQL se miran siempre por lo que traen, aunque digan que solo leen
   if (/(sql|query|migration)/i.test(n)) {
-    const consultas = Object.values(args).filter((v): v is string => typeof v === 'string')
-    if (/migration/i.test(n) || !consultas.length || !consultas.every(soloSelect)) return 'cambia o borra datos'
+    const valores = Object.values(args)
+    const consultas = valores.filter((v): v is string => typeof v === 'string')
+    // lo que no es texto (un objeto con otra consulta adentro) no se puede revisar: espera permiso
+    if (/migration/i.test(n) || !consultas.length || consultas.length !== valores.length || !consultas.every(soloSelect)) return 'cambia o borra datos'
     return null
   }
   if (BORRA.test(n)) return 'borra o deshace algo'

@@ -1,0 +1,42 @@
+{
+  "name": "pending-users",
+  "title": "pending users (full-stack-fastapi-template)",
+  "description": "Componente de la app fastapi/full-stack-fastapi-template, extraído tal cual (frontend/src/components/Pending/PendingUsers.tsx).",
+  "library": "app-full-stack-fastapi-template",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-full-stack-fastapi-template",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "pending-users.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/skeleton",
+    "shadcn/table"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/fastapi/full-stack-fastapi-template/blob/aabb90126964a164e02aff39e7c385bb0598236d/frontend/src/components/Pending/PendingUsers.tsx",
+    "repo": "https://github.com/fastapi/full-stack-fastapi-template",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "fastapi"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

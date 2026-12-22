@@ -1,0 +1,62 @@
+{
+  "name": "search-input",
+  "title": "Search Input (PicGo)",
+  "description": "Componente de la app Molunerfinn/PicGo, extraído tal cual (src/renderer/components/common/search-input.tsx).",
+  "library": "app-pic-go",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "app-pic-go",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SearchInput",
+  "files": [
+    "search-input.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/input-group"
+  ],
+  "props": {
+    "value": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "ariaLabel": {
+      "type": "text"
+    },
+    "clearLabel": {
+      "type": "text"
+    },
+    "inputClassName": {
+      "type": "text"
+    },
+    "clearButtonClassName": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Molunerfinn/PicGo/blob/dfdb991188fae25abe9d35fd97885086d0b5e173/src/renderer/components/common/search-input.tsx",
+    "repo": "https://github.com/Molunerfinn/PicGo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Molunerfinn"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

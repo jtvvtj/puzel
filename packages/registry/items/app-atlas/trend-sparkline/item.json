@@ -1,0 +1,39 @@
+{
+  "name": "trend-sparkline",
+  "title": "Trend Sparkline (atlas)",
+  "description": "Componente de la app tryatlas/atlas, extraído tal cual (src/components/trend-sparkline.tsx).",
+  "library": "app-atlas",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "app-atlas",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "TrendSparkline",
+  "files": [
+    "trend-sparkline.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/tryatlas/atlas/blob/13633db751183f2278aac81a557658e19696a3e6/src/components/trend-sparkline.tsx",
+    "repo": "https://github.com/tryatlas/atlas",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "tryatlas"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

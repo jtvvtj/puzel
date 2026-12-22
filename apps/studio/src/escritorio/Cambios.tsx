@@ -12,7 +12,7 @@ import { Dicho, Espera, useMiApp } from '@/components/piezas-ui'
 import { Button, Dialog, toast } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import { pedir, textoDe } from '@/lib/taller'
 import { useAjustes } from './ajustes'
 import { escribeComando } from './comando'
@@ -84,7 +84,7 @@ const nombre = (r: string) => r.split('/').pop()!
 const carpeta = (r: string) => r.split('/').slice(0, -1).join('/')
 const cuando = (x: string) => {
   const m = Math.round((Date.now() - new Date(x).getTime()) / 60_000)
-  return m < 1 ? tr('pantalla-archivos.comun.reciente') : m < 60 ? tr('pantalla-archivos.comun.hace_minutos', { n: m }) : m < 1440 ? tr('pantalla-archivos.comun.hace_horas', { n: Math.round(m / 60) }) : new Date(x).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' })
+  return m < 1 ? tr('pantalla-archivos.comun.reciente') : m < 60 ? tr('pantalla-archivos.comun.hace_minutos', { n: m }) : m < 1440 ? tr('pantalla-archivos.comun.hace_horas', { n: Math.round(m / 60) }) : new Date(x).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 function Icono({ etiqueta, onClick, children, disabled }: { etiqueta: string; onClick: () => void; children: ReactNode; disabled?: boolean }) {
@@ -304,7 +304,7 @@ function Grafico({ id, sello }: { id: string; sello: string }) {
     <ol aria-label={t('pantalla-archivos.comun.commits')} className="pb-2">
       {cs.map((c, i) => (
         <li key={c.hash}>
-          <button type="button" aria-expanded={abierto === c.hash} onClick={() => setAbierto(abierto === c.hash ? null : c.hash)} title={`${c.mensaje}\n${c.autor} · ${new Date(c.cuando).toLocaleString('es')} · ${c.corto}`} className="flex w-full cursor-pointer items-center gap-2 py-0.5 pr-2 pl-3 text-left hover:bg-accent/60">
+          <button type="button" aria-expanded={abierto === c.hash} onClick={() => setAbierto(abierto === c.hash ? null : c.hash)} title={`${c.mensaje}\n${c.autor} · ${new Date(c.cuando).toLocaleString(locale())} · ${c.corto}`} className="flex w-full cursor-pointer items-center gap-2 py-0.5 pr-2 pl-3 text-left hover:bg-accent/60">
             <span aria-hidden className="relative flex w-3 shrink-0 justify-center self-stretch">
               <span className={cn('absolute inset-y-0 w-0.5 bg-[#62b4d8]/50', i === 0 && 'top-1/2', i === cs.length - 1 && 'bottom-1/2')} />
               <span className={cn('relative mt-[7px] size-2.5 rounded-full border-2 border-[#62b4d8]', c.refs.some((r) => r.startsWith('HEAD')) ? 'bg-[#62b4d8]' : 'bg-background')} />

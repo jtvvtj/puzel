@@ -1,0 +1,9 @@
+{
+  "adaptador.mercado_libre.clave.ambiente": "Mercado Libre no tiene ambiente de pruebas: todo pasa de verdad. Vacío = solo se publican artículos de prueba (con el título que pide Mercado Libre), usando usuarios de prueba. Pon «produccion» solo cuando quieras publicar de verdad.",
+  "adaptador.mercado_libre.clave.app_id": "El APP ID de tu app en Mercado Libre. Se ve en developers.mercadolibre → Mis aplicaciones → tu app, después de crearla.",
+  "adaptador.mercado_libre.clave.client_secret": "La Secret Key de tu app en Mercado Libre (en el mismo lugar que el APP ID). Es secreta: va solo en .env.",
+  "adaptador.mercado_libre.clave.pais": "El país donde vende la cuenta: AR, BR, CL, CO, MX, PE o UY. Vacío = CL.",
+  "adaptador.mercado_libre.clave.pkce": "Pon «si» solo si activaste PKCE en la configuración de tu app de Mercado Libre (agrega una protección extra al conectar la cuenta).",
+  "adaptador.mercado_libre.clave.redirect_uri": "La dirección https de tu app a la que Mercado Libre devuelve al vendedor después de dar permiso. Tiene que ser exactamente la misma que registraste en tu app, sin partes que cambien.",
+  "adaptador.mercado_libre.uso": "urlAutorizacion() y manda al vendedor a irA; al volver, estadoCalza(...) y canjearCodigo(code). Guarda el refresco en tu base de datos y usa renovarToken(refresco) cada 6 horas. Después: listarArticulos, publicarArticulo y leerPedidos."
+}

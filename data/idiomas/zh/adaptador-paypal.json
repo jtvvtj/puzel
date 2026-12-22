@@ -1,0 +1,8 @@
+{
+  "adaptador.paypal.clave.ambiente": "填「sandbox」用于不涉及真实资金的测试，填「produccion」用于真实收款。这一项必填：PayPal 的凭据本身看不出属于哪个环境。",
+  "adaptador.paypal.clave.client_id": "你的 PayPal 应用的 Client ID。在 developer.paypal.com → Apps & Credentials 的 Sandbox（测试）或 Live（正式）标签页获取。",
+  "adaptador.paypal.clave.client_secret": "你的 PayPal 应用的 Secret，与 Client ID 在同一位置、同一环境获取。它是机密：只能放在 .env 里。",
+  "adaptador.paypal.clave.moneda": "收款使用的货币，填写 3 个字母的代码（USD、EUR、MXN…）。留空 = USD。（可选。）",
+  "adaptador.paypal.clave.webhook_id": "你在 PayPal 应用中创建的 webhook 的 id（Apps & Credentials → 你的应用 → Webhooks）。用来确认通知确实来自 PayPal。（如果只在用户返回时收款，可不填。）",
+  "adaptador.paypal.uso": "调用 crearPedido({ monto, moneda, referencia, volverA, cancelarA, llave })，把用户送到 irA；用户返回后调用 capturarPago(token, { referencia, monto, moneda })，只有 aprobado 为真时才发货。通知：verificarAviso(原始请求体, 请求头) 和 primeraVez(aviso.clave)。"
+}

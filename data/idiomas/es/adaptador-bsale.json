@@ -1,0 +1,5 @@
+{
+  "adaptador.bsale.clave.access_token": "Tu token de acceso de Bsale. Para probar, crea gratis una cuenta de pruebas en account.bsale.dev (toma un minuto) y copia su token. El de tu tienda real se pide a Bsale. Es secreto: va solo en .env.",
+  "adaptador.bsale.clave.sucursal": "Número (id) de la sucursal que se usa si no indicas otra, para el stock y los documentos. Lo ves en Bsale, en tus sucursales.",
+  "adaptador.bsale.uso": "listarProductos({ nombre }), verStock({ sku }) para saber cuánto queda, y crearDocumento({ tipoDocumento, declararSii, detalles, idExterno }) para hacer la boleta o factura (precio neto, sin IVA). Con declararSii: true se informa al SII."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "redsys",
+  "modulo": "modulo.ts",
+  "archivo": "redsys.ts",
+  "claves": [
+    { "nombre": "REDSYS_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.redsys.clave.ambiente" },
+    { "nombre": "REDSYS_CODIGO_COMERCIO", "obligatoria": true, "secreta": false, "explica": "adaptador.redsys.clave.codigo_comercio" },
+    { "nombre": "REDSYS_TERMINAL", "obligatoria": true, "secreta": false, "explica": "adaptador.redsys.clave.terminal" },
+    { "nombre": "REDSYS_CLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.redsys.clave.clave" },
+    { "nombre": "REDSYS_FIRMA", "obligatoria": false, "secreta": false, "explica": "adaptador.redsys.clave.firma" }
+  ],
+  "uso": "adaptador.redsys.uso"
+}

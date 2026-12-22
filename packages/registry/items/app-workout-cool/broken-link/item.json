@@ -1,0 +1,39 @@
+{
+  "name": "broken-link",
+  "title": "Broken Link Icon (workout-cool)",
+  "description": "Componente de la app Snouzy/workout-cool, extraído tal cual (src/components/svg/BrokenLink.tsx).",
+  "library": "app-workout-cool",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-workout-cool",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "BrokenLinkIcon",
+  "files": [
+    "broken-link.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Snouzy/workout-cool/blob/d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e/src/components/svg/BrokenLink.tsx",
+    "repo": "https://github.com/Snouzy/workout-cool",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Snouzy"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

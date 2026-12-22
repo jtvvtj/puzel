@@ -1,0 +1,9 @@
+{
+  "library": "app-wacrm",
+  "title": "wacrm",
+  "url": "https://github.com/ArnasDon/wacrm",
+  "repo": "https://github.com/ArnasDon/wacrm",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app ArnasDon/wacrm (SHA c81299d148) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

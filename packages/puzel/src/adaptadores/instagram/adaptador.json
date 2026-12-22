@@ -1,0 +1,13 @@
+{
+  "id": "instagram",
+  "modulo": "modulo.ts",
+  "archivo": "instagram.ts",
+  "claves": [
+    { "nombre": "INSTAGRAM_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.instagram.clave.token" },
+    { "nombre": "INSTAGRAM_CUENTA_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.instagram.clave.cuenta_id" },
+    { "nombre": "INSTAGRAM_SECRETO_APP", "obligatoria": false, "secreta": true, "explica": "adaptador.instagram.clave.secreto_app" },
+    { "nombre": "INSTAGRAM_TOKEN_VERIFICACION", "obligatoria": false, "secreta": true, "explica": "adaptador.instagram.clave.token_verificacion" },
+    { "nombre": "INSTAGRAM_VERSION", "obligatoria": false, "secreta": false, "explica": "adaptador.instagram.clave.version" }
+  ],
+  "uso": "adaptador.instagram.uso"
+}

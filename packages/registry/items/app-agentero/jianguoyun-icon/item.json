@@ -1,0 +1,39 @@
+{
+  "name": "jianguoyun-icon",
+  "title": "Jianguoyun Icon (Agentero)",
+  "description": "Componente de la app poco-ai/Agentero, extraído tal cual (src/components/icons/jianguoyun-icon.tsx).",
+  "library": "app-agentero",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-agentero",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "JianguoyunIcon",
+  "files": [
+    "jianguoyun-icon.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/poco-ai/Agentero/blob/c73996148ef0ba625a64ddf511d9aab5d1682dbc/src/components/icons/jianguoyun-icon.tsx",
+    "repo": "https://github.com/poco-ai/Agentero",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "poco-ai"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

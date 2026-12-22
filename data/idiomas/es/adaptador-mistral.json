@@ -1,0 +1,5 @@
+{
+  "adaptador.mistral.clave.api_key": "Clave de Mistral. Se crea en console.mistral.ai, en «API Keys». Ojo: el modo gratis no incluye la API; para que responda hay que activar el pago por uso o el plan Pro. Es secreta: va solo en .env.",
+  "adaptador.mistral.clave.modelo": "El modelo que quieres usar, por ejemplo mistral-large-latest. Vacío = mistral-large-latest.",
+  "adaptador.mistral.uso": "preguntarIA('tu pregunta') desde tu servidor. Mistral cobra por la API. Puede usar lo que mandas para mejorar su servicio: apágalo en su panel, Privacy, «Anonymous improvement data». No envíes datos personales."
+}
