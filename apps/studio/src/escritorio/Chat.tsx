@@ -174,7 +174,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
 
   return (
     <section aria-label={t('pantalla-chat.chat.aria')} className={cn('flex h-full min-h-0 flex-col bg-fondo text-sm', className)}>
-      <header className="flex items-center gap-1 border-b px-2 py-1.5">
+      <header className="flex items-center gap-1 bg-card px-2 py-1.5">
         <div className="relative min-w-0 flex-1">
           <button type="button" className="flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left hover:bg-accent" aria-expanded={verLista} onClick={() => setVerLista((v) => !v)}>
             <L.History className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -182,7 +182,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             <L.ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           </button>
           {verLista && (
-            <div className="absolute top-full left-0 z-20 mt-1 max-h-80 w-72 overflow-auto rounded-lg border bg-card p-1 shadow-lg" role="menu">
+            <div className="absolute top-full left-0 z-20 mt-1 max-h-80 w-72 overflow-auto rounded-lg bg-popover p-1 shadow-[0_8px_28px_rgb(0_0_0/0.3)]" role="menu">
               {!l?.conversaciones.length && <p className="px-3 py-2 text-muted-foreground">{t('pantalla-chat.chat.sin_conversaciones')}</p>}
               {l?.conversaciones.map((x) => (
                 <div key={x.id} className={cn('group flex items-center rounded-md', x.id === conv && 'bg-accent')}>
@@ -237,9 +237,9 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         <div ref={abajo} />
       </div>
 
-      <div className="border-t p-2">
+      <div className="bg-card p-2">
         {(error || errorConv || errorLista) && (
-          <p role="alert" className="mb-2 rounded-md bg-red-500/10 px-3 py-2 text-red-300">
+          <p role="alert" className="mb-2 rounded-md bg-red-500/10 px-3 py-2 text-red-700 dark:text-red-300">
             {error || errorConv || errorLista}
           </p>
         )}
@@ -247,27 +247,27 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         {(adjuntos.length > 0 || archivoActual || renglones) && (
           <div className="mb-2 flex flex-wrap gap-1.5">
             {adjuntos.map((a, i) => (
-              <span key={i} className="inline-flex max-w-full items-center gap-1 rounded-md border bg-card py-0.5 pr-1 pl-2 text-xs">
+              <span key={i} className="inline-flex max-w-full items-center gap-1 rounded-md bg-[var(--boton-gris)] py-0.5 pr-1 pl-2 text-xs">
                 {a.tipo === 'imagen' ? <L.Image className="size-3.5 shrink-0" aria-hidden /> : <L.FileCode2 className="size-3.5 shrink-0" aria-hidden />}
                 <span className="truncate">{a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta} (${t('pantalla-chat.chat.renglones_adjunto', { desde: a.desde, hasta: a.hasta })})` : a.ruta}</span>
-                  <button type="button" className="rounded p-0.5 hover:bg-accent" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
+                  <button type="button" className="rounded p-0.5 hover:bg-[var(--boton-gris-encima)]" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
                   <L.X className="size-3" />
                 </button>
               </span>
             ))}
             {archivoActual && !adjuntos.some((a) => a.tipo === 'archivo' && a.ruta === archivoActual) && (
-              <button type="button" className="inline-flex items-center gap-1 rounded-md border border-dashed px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground" onClick={() => agregar({ tipo: 'archivo', ruta: archivoActual })}>
+              <button type="button" className="inline-flex items-center gap-1 rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-xs text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground" onClick={() => agregar({ tipo: 'archivo', ruta: archivoActual })}>
                 <L.Plus className="size-3" aria-hidden /> {archivoActual.split('/').pop()}
               </button>
             )}
             {renglones && (
-              <button type="button" className="inline-flex items-center gap-1 rounded-md border border-dashed px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground" onClick={() => agregar({ tipo: 'renglones', ...renglones })}>
+              <button type="button" className="inline-flex items-center gap-1 rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-xs text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground" onClick={() => agregar({ tipo: 'renglones', ...renglones })}>
                 <L.Plus className="size-3" aria-hidden /> {t('pantalla-chat.chat.renglones', { desde: renglones.desde, hasta: renglones.hasta })}
               </button>
             )}
           </div>
         )}
-        <div className="rounded-lg border bg-card focus-within:ring-2 focus-within:ring-ring">
+        <div className="rounded-lg bg-[var(--campo)] focus-within:ring-2 focus-within:ring-ring">
           <label htmlFor={`chat-${app}`} className="sr-only">
             {t('pantalla-chat.chat.escribele')}
           </label>
@@ -284,7 +284,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             }}
           />
           <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1.5">
-            <label className="relative cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground" title={t('pantalla-chat.chat.adjuntar_imagen')}>
+            <label className="relative cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-[var(--boton-gris)] hover:text-foreground" title={t('pantalla-chat.chat.adjuntar_imagen')}>
               <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only" onChange={(e) => (e.target.files && imagenes(e.target.files), (e.target.value = ''))} />
               <L.ImagePlus className="size-4" aria-hidden />
               <span className="sr-only">{t('pantalla-chat.chat.adjuntar_imagen')}</span>
@@ -331,7 +331,7 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eve
         if (e.tipo === 'usuario')
           return (
             <div key={e.n} className="flex justify-end">
-              <div className="max-w-[85%] rounded-2xl rounded-br-md bg-accent px-3.5 py-2">
+              <div className="max-w-[85%] rounded-lg bg-card px-3.5 py-2">
                 <p className="break-words whitespace-pre-wrap">{e.texto}</p>
                 {e.adjuntos.length > 0 && <p className="mt-1 text-xs text-muted-foreground">{e.adjuntos.map((a) => a.nombre).join(' · ')}</p>}
               </div>
@@ -342,7 +342,7 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eve
         if (e.tipo === 'permiso') return <TarjetaPermiso key={`${e.turno}-${e.id}`} p={e} onResponder={onResponder} />
         if (e.tipo === 'error')
           return (
-            <p key={e.n} role="alert" className="flex gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-red-300">
+            <p key={e.n} role="alert" className="flex gap-2 rounded-lg bg-red-500/10 px-3 py-2 text-red-700 dark:text-red-300">
               <L.AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
               {e.texto}
             </p>
@@ -363,7 +363,7 @@ function Pasos({ pasos, enCurso }: { pasos: Ev<'paso'>[]; enCurso: boolean }) {
   const [abierto, setAbierto] = useState(false)
   const ultimo = pasos.at(-1)!
   return (
-    <div className="rounded-lg border bg-card/50">
+    <div className="rounded-lg bg-card">
       <button type="button" className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-muted-foreground hover:text-foreground" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
         <L.ChevronRight className={cn('size-3.5 shrink-0 transition-transform', abierto && 'rotate-90')} aria-hidden />
         {enCurso && ultimo.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden /> : null}
@@ -371,7 +371,7 @@ function Pasos({ pasos, enCurso }: { pasos: Ev<'paso'>[]; enCurso: boolean }) {
         {!abierto && pasos.length > 1 && <span className="ml-auto shrink-0 text-xs">+{pasos.length - 1}</span>}
       </button>
       {abierto && (
-        <ol className="space-y-1 border-t px-3 py-2">
+        <ol className="space-y-1 px-3 pt-1 pb-2">
           {pasos.map((p) => (
             <Paso key={p.id} p={p} />
           ))}
@@ -386,7 +386,7 @@ function Paso({ p }: { p: Ev<'paso'> }) {
   return (
     <li>
       <button type="button" className="flex w-full items-center gap-2 text-left disabled:cursor-default" disabled={!p.detalle} onClick={() => setVer((v) => !v)}>
-        {p.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" aria-hidden /> : p.estado === 'fallo' ? <L.X className="size-3.5 shrink-0 text-red-400" aria-label={t('pantalla-chat.chat.no_resulto')} /> : <L.Check className="size-3.5 shrink-0 text-green-400" aria-label={t('pantalla-chat.comun.listo')} />}
+        {p.estado === 'andando' ? <L.Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" aria-hidden /> : p.estado === 'fallo' ? <L.X className="size-3.5 shrink-0 text-red-600 dark:text-red-400" aria-label={t('pantalla-chat.chat.no_resulto')} /> : <L.Check className="size-3.5 shrink-0 text-green-700 dark:text-green-400" aria-label={t('pantalla-chat.comun.listo')} />}
         <span className="min-w-0 truncate font-mono text-xs">{p.frase}</span>
       </button>
       {ver && p.detalle && <pre className="mt-1 ml-5 max-h-48 overflow-auto rounded bg-background p-2 text-xs whitespace-pre-wrap text-muted-foreground">{p.detalle}</pre>}
@@ -398,7 +398,7 @@ function Diff({ diff }: { diff: string }) {
   return (
     <pre className="max-h-72 overflow-auto bg-background py-1 font-mono text-xs leading-relaxed">
       {diff.split('\n').map((l, i) => (
-        <div key={i} className={cn('px-3 whitespace-pre', l.startsWith('+') ? 'bg-green-500/15 text-green-300' : l.startsWith('-') ? 'bg-red-500/15 text-red-300' : l.startsWith('@@') ? 'text-sky-400/80' : 'text-muted-foreground')}>
+        <div key={i} className={cn('px-3 whitespace-pre', l.startsWith('+') ? 'bg-green-500/15 text-green-800 dark:text-green-300' : l.startsWith('-') ? 'bg-red-500/15 text-red-800 dark:text-red-300' : l.startsWith('@@') ? 'text-sky-700 dark:text-sky-400/80' : 'text-muted-foreground')}>
           {l || ' '}
         </div>
       ))}
@@ -409,20 +409,20 @@ function TarjetaCambio({ c, onVer, onDeshacer }: { c: Ev<'cambio'>; onVer?: (a: 
   const t = useT()
   const [abierto, setAbierto] = useState(true)
   return (
-    <div className={cn('overflow-hidden rounded-lg border bg-card', c.deshecho && 'opacity-60')}>
+    <div className={cn('overflow-hidden rounded-lg bg-card', c.deshecho && 'opacity-60')}>
       <div className="flex items-center gap-2 px-3 py-1.5">
         <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
           <L.FileCode2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <span className="truncate font-mono text-xs">{c.archivo}</span>
-          {c.nuevo && <span className="shrink-0 rounded bg-green-500/15 px-1.5 text-xs text-green-300">{t('pantalla-chat.chat.nuevo')}</span>}
+          {c.nuevo && <span className="shrink-0 rounded bg-green-500/15 px-1.5 text-xs text-green-800 dark:text-green-300">{t('pantalla-chat.chat.nuevo')}</span>}
           {c.deshecho && <span className="shrink-0 text-xs text-muted-foreground">{t('pantalla-chat.chat.deshecho')}</span>}
           <span className="ml-auto shrink-0 font-mono text-xs">
-            <span className="text-green-400">+{c.mas}</span> <span className="text-red-400">−{c.menos}</span>
+            <span className="text-green-700 dark:text-green-400">+{c.mas}</span> <span className="text-red-600 dark:text-red-400">−{c.menos}</span>
           </span>
         </button>
       </div>
-      {abierto && (c.diff ? <Diff diff={c.diff} /> : <p className="border-t px-3 py-2 text-xs text-muted-foreground">{t('pantalla-chat.chat.entero')}</p>)}
-      <div className="flex gap-1 border-t px-2 py-1.5">
+      {abierto && (c.diff ? <Diff diff={c.diff} /> : <p className="px-3 py-2 text-xs text-muted-foreground">{t('pantalla-chat.chat.entero')}</p>)}
+      <div className="flex gap-1 px-2 py-1.5">
         {onVer && (
           <Button size="xs" variant="ghost" onClick={() => onVer(c.archivo)}>
             <L.Eye className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.ver_archivos')}
@@ -441,10 +441,10 @@ function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id
   const t = useT()
   const esDiff = /^(@@|[-+] )/m.test(p.detalle)
   return (
-    <div className={cn('overflow-hidden rounded-lg border', p.respuesta ? 'bg-card/50' : 'border-amber-400/50 bg-amber-400/5')}>
+    <div className={cn('overflow-hidden rounded-lg', p.respuesta ? 'bg-card' : 'bg-amber-400/10')}>
       <p className="px-3 py-2 font-medium">{p.frase}</p>
       {p.detalle && (esDiff ? <Diff diff={p.detalle} /> : <pre className="max-h-40 overflow-auto bg-background px-3 py-2 font-mono text-xs whitespace-pre-wrap">{p.detalle}</pre>)}
-      <div className="flex items-center gap-2 border-t px-3 py-2">
+      <div className="flex items-center gap-2 px-3 py-2">
         {p.respuesta ? (
           <span className="text-muted-foreground">{p.respuesta === 'si' ? t('pantalla-chat.chat.dio_permiso') : t('pantalla-chat.chat.dijo_no')}</span>
         ) : (
@@ -465,7 +465,7 @@ function Resumen({ f }: { f: Ev<'fin'> }) {
   const t = useT()
   const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), plata(f.costo)]
   return (
-    <p className="flex items-center gap-2 border-t border-dashed pt-2 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
+    <p className="flex items-center gap-2 pt-1 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
       <L.Check className="size-3.5" aria-hidden />
       {partes.join(' · ')}
     </p>

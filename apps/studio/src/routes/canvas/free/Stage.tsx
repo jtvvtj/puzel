@@ -192,7 +192,7 @@ export function FreeStage({ doc, sel, setSel, scale, set, commit, onDropItem, on
 
   return (
     <div
-      className="relative mx-auto shadow-[0_20px_60px_-20px_rgb(0_0_0/0.35)] ring-1 ring-black/5"
+      className="relative mx-auto"
       style={{ width: W * scale, height: doc.height * scale }}
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes(ITEM_MIME) || e.dataTransfer.types.includes('Files')) {
@@ -333,7 +333,7 @@ const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDo
           type="button"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={onPickImage}
-          className="puzel-dots grid size-full place-items-center rounded-[inherit] border-2 border-dashed border-zinc-300 text-zinc-500 hover:border-primary hover:text-enlace"
+          className="puzel-dots grid size-full place-items-center rounded-[inherit] bg-black/[0.04] text-zinc-500 hover:bg-primary/10 hover:text-enlace"
           style={{ borderRadius: Number(p.radius) }}
         >
           <span className="flex flex-col items-center gap-2 text-sm font-medium">

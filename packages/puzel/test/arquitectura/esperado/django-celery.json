@@ -1,0 +1,292 @@
+{
+ "id": "django-celery",
+ "repo": "nickjj/docker-django-example",
+ "url": "https://github.com/nickjj/docker-django-example",
+ "commit": "77bac24c106a2c6729c967ba176f5beff0345527",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Django + Celery worker + Redis + Postgres (Docker Compose)",
+ "resumen": "Django servido por gunicorn; Celery worker separado (compose «worker») con broker/resultados en Redis; Redis también como caché de Django; Postgres. Sesiones en cookies firmadas. No define tareas propias todavía: el worker existe pero está vacío. /up/databases hace ping a Postgres y Redis (health).",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/pages/views.py",
+     "linea": 15,
+     "extracto": "return render(request, \"pages/home.html\", context)"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Django (gunicorn)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "Dockerfile",
+     "linea": 114,
+     "extracto": "CMD [\"gunicorn\", \"-c\", \"python:config.gunicorn\", \"config.wsgi\"]"
+    },
+    {
+     "archivo": "compose.yaml",
+     "linea": 73,
+     "extracto": "web:"
+    }
+   ],
+   "tecnologia": "Django"
+  },
+  {
+   "id": "servidor:worker",
+   "nombre": "Celery worker",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "compose.yaml",
+     "linea": 92,
+     "extracto": "command: celery -A config worker"
+    },
+    {
+     "archivo": "src/config/celery.py",
+     "linea": 3,
+     "extracto": "from celery import Celery"
+    }
+   ]
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/config/settings.py",
+     "linea": 97,
+     "extracto": "\"ENGINE\": \"django.db.backends.postgresql\","
+    },
+    {
+     "archivo": "compose.yaml",
+     "linea": 53,
+     "extracto": "image: \"postgres:19.0-trixie\""
+    }
+   ]
+  },
+  {
+   "id": "datos:redis",
+   "nombre": "Redis (broker Celery + caché)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache",
+     "cola"
+    ],
+    "proveedor": [
+     "redis"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/config/settings.py",
+     "linea": 141,
+     "extracto": "CELERY_BROKER_URL = REDIS_URL"
+    },
+    {
+     "archivo": "src/config/settings.py",
+     "linea": 134,
+     "extracto": "\"BACKEND\": \"django.core.cache.backends.redis.RedisCache\","
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "datos",
+     "tipo": [
+      "cola"
+     ]
+    },
+    {
+     "capa": "datos",
+     "tipo": [
+      "cache"
+     ]
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/pages/views.py",
+     "linea": 15,
+     "extracto": "return render(request, \"pages/home.html\", context)"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/up/views.py",
+     "linea": 15,
+     "extracto": "connection.ensure_connection()"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/up/views.py",
+     "linea": 14,
+     "extracto": "redis.ping()"
+    }
+   ]
+  },
+  {
+   "de": "servidor:worker",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/config/settings.py",
+     "linea": 141,
+     "extracto": "CELERY_BROKER_URL = REDIS_URL"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "pagina",
+   "nombre": "Abrir la portada",
+   "disparador": "PAGE /",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "GET /",
+     "evidencia": {
+      "archivo": "src/pages/views.py",
+      "linea": 8,
+      "extracto": "def home(request):"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "cliente:navegador",
+     "accion": "render plantilla",
+     "evidencia": {
+      "archivo": "src/pages/views.py",
+      "linea": 15,
+      "extracto": "return render(request, \"pages/home.html\", context)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no inventar tareas Celery concretas: no hay @shared_task",
+   "coincide": {
+    "flujo": {
+     "tipo": [
+      "tarea"
+     ]
+    }
+   }
+  },
+  {
+   "motivo": "no hay terceros con claves",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos",
+     "correo",
+     "ia"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "compose",
+   "github-actions"
+  ]
+ },
+ "notasSenior": [
+  "Worker sin tareas: costo sin uso.",
+  "Redis comparte broker y caché (mismo REDIS_URL): una caída tumba ambos.",
+  "Postgres y Redis en el mismo host compose: sin réplicas."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

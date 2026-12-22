@@ -308,7 +308,7 @@ export function LaminaIconos({ oficiales = [] }: { oficiales?: { nombre: string;
   const tr = useT()
   const tipos = Object.keys(DIBUJO) as TipoIcono[]
   return (
-    <section aria-label={tr('pantalla-mapas.lamina.aria')} className="rounded-2xl border border-[#2a2f36] bg-[#1b1e23] p-6 text-[#e9edf1]">
+    <section aria-label={tr('pantalla-mapas.lamina.aria')} className="rounded-2xl bg-[#1b1e23] p-6 text-[#e9edf1]">
       <style>{CSS_PIEZA}</style>
       <h2 className="text-lg font-semibold">{tr('pantalla-mapas.lamina.titulo')}</h2>
       <p className="mt-1 text-sm text-[#9aa3ad]">{tr('pantalla-mapas.lamina.explica')} {oficiales.length ? tr('pantalla-mapas.lamina.comparar') : ''}</p>

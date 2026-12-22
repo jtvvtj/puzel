@@ -1,0 +1,341 @@
+{
+ "id": "fastapi-fullstack",
+ "repo": "fastapi/full-stack-fastapi-template",
+ "url": "https://github.com/fastapi/full-stack-fastapi-template",
+ "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "FastAPI + SQLModel/Postgres + React (Vite) servido por el backend + SMTP + Sentry; compose con Traefik o FastAPI Cloud",
+ "resumen": "Backend FastAPI (SQLModel → Postgres, Alembic, JWT propio) que además sirve el frontend React/Vite compilado (app.frontend(\"/\") desde backend/app/frontend). Correo SMTP con la librería emails; Sentry opcional. Dos despliegues declarados: FastAPI Cloud (workflow deploy.yml: `fastapi deploy`) y Docker Compose en servidor propio con Traefik (deploy-docker-compose.yml, runner self-hosted) + Postgres + Adminer.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "SPA React (Vite)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "frontend/src/main.tsx",
+     "linea": 18,
+     "extracto": "baseURL: import.meta.env.VITE_API_URL ?? \"\","
+    }
+   ]
+  },
+  {
+   "id": "borde:proxy",
+   "nombre": "Traefik",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "proxy"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "compose.yml",
+     "linea": 86,
+     "extracto": "- traefik.http.routers.backend-http.rule=Host(`${DOMAIN:-localhost}`)"
+    }
+   ]
+  },
+  {
+   "id": "servidor:api",
+   "nombre": "FastAPI",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/app/main.py",
+     "linea": 35,
+     "extracto": "app.include_router(api_router, prefix=settings.API_V1_STR)"
+    },
+    {
+     "archivo": "backend/app/main.py",
+     "linea": 36,
+     "extracto": "app.frontend(\"/\", directory=FRONTEND_DIR)"
+    }
+   ],
+   "tecnologia": "FastAPI + SQLModel"
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres (SQLModel/Alembic)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/app/core/db.py",
+     "linea": 7,
+     "extracto": "engine = create_engine(str(settings.DATABASE_URL), pool_pre_ping=True)"
+    }
+   ]
+  },
+  {
+   "id": "terceros:smtp",
+   "nombre": "Correo SMTP",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "smtp"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/app/utils.py",
+     "linea": 56,
+     "extracto": "response = message.send(to=email_to, smtp=smtp_options)"
+    }
+   ]
+  },
+  {
+   "id": "obs:sentry",
+   "nombre": "Sentry",
+   "coincide": {
+    "capa": "observabilidad",
+    "tipo": [
+     "errores"
+    ],
+    "proveedor": [
+     "sentry"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "backend/app/main.py",
+     "linea": 19,
+     "extracto": "sentry_sdk.init(dsn=str(settings.SENTRY_DSN), enable_tracing=True)"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:api",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "frontend/src/main.tsx",
+     "linea": 18,
+     "extracto": "baseURL: import.meta.env.VITE_API_URL ?? \"\","
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/app/api/routes/items.py",
+     "linea": 70,
+     "extracto": "session.commit()"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "terceros:smtp",
+   "protocolo": [
+    "smtp"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/app/utils.py",
+     "linea": 56,
+     "extracto": "response = message.send(to=email_to, smtp=smtp_options)"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Crear usuario (admin) y avisar por correo",
+   "disparador": "POST /api/v1/users/",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST /users/",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/users.py",
+      "linea": 54,
+      "extracto": "@router.post("
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:postgres",
+     "accion": "crea usuario",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/users.py",
+      "linea": 68,
+      "extracto": "user = crud.create_user(session=session, user_create=user_in)"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "terceros:smtp",
+     "accion": "correo de cuenta nueva",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/users.py",
+      "linea": 73,
+      "extracto": "send_email("
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cuenta",
+   "nombre": "Entrar",
+   "disparador": "POST /api/v1/login/access-token",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST login",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/login.py",
+      "linea": 23,
+      "extracto": "@router.post(\"/login/access-token\")"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:postgres",
+     "accion": "valida usuario",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/login.py",
+      "linea": 23,
+      "extracto": "@router.post(\"/login/access-token\")"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Crear item",
+   "disparador": "POST /api/v1/items/",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST /items/",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/items.py",
+      "linea": 61,
+      "extracto": "@router.post(\"/\", response_model=ItemPublic)"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:postgres",
+     "accion": "INSERT item",
+     "evidencia": {
+      "archivo": "backend/app/api/routes/items.py",
+      "linea": 70,
+      "extracto": "session.commit()"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay worker/cola (sin Celery)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay Redis",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache",
+     "cola"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "compose",
+   "docker",
+   "github-actions"
+  ],
+  "nota": "Además FastAPI Cloud vía `fastapi deploy` (.github/workflows/deploy.yml:51); dos caminos alternativos."
+ },
+ "notasSenior": [
+  "Correo enviado dentro de la petición (bloqueante).",
+  "Un solo contenedor backend + Postgres en el mismo host en el camino compose: punto único de falla.",
+  "Frontend servido por el backend: no hay CDN separado."
+ ],
+ "consola": {
+  "esperaNota": false,
+  "noSeSabe": [
+   "proveedor SMTP real",
+   "base en FastAPI Cloud"
+  ]
+ }
+}

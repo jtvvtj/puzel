@@ -1,0 +1,2 @@
+Plantilla de Puzel (packages/puzel/plantillas, repo jtvvtj/puzel): misma licencia que el repositorio de Puzel.
+Copiada como fixture de prueba con el mismo armado que hace packages/puzel/src/servidor.ts (servidor/ + paginas + raiz).

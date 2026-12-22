@@ -34,8 +34,8 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
         ? `<img src="${esc(`${base}thumbs/${i.library}/${i.name}.webp`)}" alt="" decoding="async"${k < 4 ? ' fetchpriority="high"' : ''} draggable="false" class="absolute inset-0 h-full w-full object-cover object-center dark:opacity-90">`
         : ''
     return (
-      `<article class="relative flex flex-col rounded-2xl border bg-card text-card-foreground shadow-xs" style="height:${thumbH + metaH}px">` +
-      `<div class="relative overflow-hidden rounded-t-2xl border-b bg-muted/40" style="height:${thumbH}px">${img}</div>` +
+      `<article class="relative flex flex-col rounded-2xl bg-card text-card-foreground" style="height:${thumbH + metaH}px">` +
+      `<div class="relative overflow-hidden rounded-t-2xl bg-muted/40" style="height:${thumbH}px">${img}</div>` +
       `<div class="flex min-w-0 flex-1 items-start gap-2 px-3.5 pt-3"><div class="min-w-0 flex-1">` +
       `<p class="truncate text-sm leading-5 font-medium">${esc(i.title)}</p>` +
       `<p class="mt-0.5 truncate text-xs text-muted-foreground">${esc(meta)}</p>` +
@@ -47,16 +47,16 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
     // la cabecera). Cubre toda la página con la misma cabecera del esqueleto; lo quitan BookPage al montar la grilla
     // o AppShell al salir del libro.
     `<div id="${BOOK_HEAD_ID}" class="fixed inset-0 z-50 flex flex-col overflow-hidden bg-background" aria-hidden="true" hidden>` +
-    `<div class="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-4"><img src="${esc(base)}favicon.svg" alt="" class="size-6"><span class="font-serif text-[17px] font-semibold tracking-tight">Puzel</span></div>` +
+    `<div class="flex h-14 shrink-0 items-center gap-2 bg-background px-3 sm:px-4"><img src="${esc(base)}favicon.svg" alt="" class="size-6"><span class="font-serif text-[17px] font-semibold tracking-tight">Puzel</span></div>` +
     `<div class="flex min-h-0 flex-1">` +
     // barra lateral de filtros (desktop): el script la quita si el usuario la tiene oculta
-    `<div data-head-sidebar class="hidden w-64 shrink-0 border-r bg-sidebar/60 lg:block"></div>` +
+    `<div data-head-sidebar class="hidden w-64 shrink-0 bg-sidebar/60 lg:block"></div>` +
     `<div class="min-w-0 flex-1">` +
     // barra de búsqueda: botón de filtros (móvil/tablet), buscador y orden (sm+); la segunda fila mide lo que el select
     // de orden en móvil (h-7) y min-h-6 desde sm
-    `<div class="border-b px-4 py-3 md:px-6"><div class="flex items-center gap-2">` +
-    `<div class="size-9 shrink-0 rounded-lg border bg-card lg:hidden"></div><div class="hidden size-9 shrink-0 lg:block"></div>` +
-    `<div class="h-10 min-w-0 flex-1 rounded-xl border bg-card"></div><div class="hidden h-10 w-36 shrink-0 rounded-lg border bg-card sm:block"></div>` +
+    `<div class="px-4 py-3 md:px-6"><div class="flex items-center gap-2">` +
+    `<div class="size-9 shrink-0 rounded-lg bg-card lg:hidden"></div><div class="hidden size-9 shrink-0 lg:block"></div>` +
+    `<div class="h-10 min-w-0 flex-1 rounded-xl bg-card"></div><div class="hidden h-10 w-36 shrink-0 rounded-lg bg-card sm:block"></div>` +
     `</div><div class="mt-2 h-7 sm:h-6"></div></div>` +
     `<div class="px-4 pt-4 md:px-6" style="display:grid;gap:${gap}px;grid-template-columns:repeat(auto-fill,minmax(${minColumn}px,1fr))">${cards.join('')}</div>` +
     `</div></div></div>`

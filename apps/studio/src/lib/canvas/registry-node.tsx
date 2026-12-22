@@ -54,7 +54,7 @@ class NodeBoundary extends Component<{ item: ManifestEntry; children: ReactNode;
     if (!this.state.error) return this.props.children
     const { item } = this.props
     return (
-      <div role="alert" className="m-2 rounded-lg border border-red-500/40 bg-red-500/10 p-3 font-sans text-xs text-red-700 dark:text-red-300">
+      <div role="alert" className="m-2 rounded-lg bg-red-500/10 p-3 font-sans text-xs text-red-700 dark:text-red-300">
         <p className="font-semibold">{t('pantalla-lienzo-2.registry.no_renderizar', { titulo: item.title })}</p>
         <p className="mt-1 font-mono break-words opacity-80">{this.state.error.message}</p>
         <p className="mt-1 opacity-70">{t('pantalla-lienzo-2.registry.prueba')}</p>
@@ -65,7 +65,7 @@ class NodeBoundary extends Component<{ item: ManifestEntry; children: ReactNode;
 
 function Skeleton({ item }: { item: ManifestEntry }) {
   return (
-    <div className="flex min-h-16 items-center justify-center gap-2 rounded-lg border border-dashed border-current/15 p-4 font-sans text-xs opacity-60">
+    <div className="flex min-h-16 items-center justify-center gap-2 rounded-lg bg-current/5 p-4 font-sans text-xs opacity-60">
       <span className="size-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
       {t('pantalla-lienzo-2.registry.cargando', { titulo: item.title })}
     </div>

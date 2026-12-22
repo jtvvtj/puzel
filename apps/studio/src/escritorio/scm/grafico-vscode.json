@@ -1,0 +1,61 @@
+{
+ "nota": "Lo que dibuja renderSCMHistoryItemGraph de VS Code (scmHistory.ts, MIT) en cada fila, sacado corriendo su código",
+ "casos": {
+  "lineal": [
+   "path M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 0 V 11 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px"
+  ],
+  "merge1": [
+   "path M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 11 A 11 11 0 0 1 22 22 M 11 11 H 11  scmGraph.foreground2 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 6 2px scmGraph.foreground1\ncircle 11 11 3 2px scmGraph.foreground1\nancho 33px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 0 V 11 scmGraph.foreground2 1px\npath M 22 11 V 22 scmGraph.foreground2 1px\ncircle 22 11 5 2px scmGraph.foreground2\nancho 33px",
+   "path M 22 0 A 11 11 0 0 1 11 11 H 11 scmGraph.foreground2 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 33px",
+   "path M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px"
+  ],
+  "mergeN": [
+   "path M 11 11 A 11 11 0 0 1 22 22 M 11 11 H 11  scmGraph.foreground2 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 6 2px scmGraph.foreground1\ncircle 11 11 3 2px scmGraph.foreground1\nancho 33px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 0 V 11 scmGraph.foreground2 1px\npath M 22 11 V 22 scmGraph.foreground2 1px\ncircle 22 11 5 2px scmGraph.foreground2\nancho 33px",
+   "path M 22 0 V 22 scmGraph.foreground2 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 33px",
+   "path M 22 0 V 22 scmGraph.foreground2 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 33px",
+   "path M 22 0 V 22 scmGraph.foreground2 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 33px",
+   "path M 22 0 A 11 11 0 0 1 11 11 H 11 scmGraph.foreground2 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 33px"
+  ],
+  "octopus": [
+   "path M 11 11 A 11 11 0 0 1 22 22 M 11 11 H 11  scmGraph.foreground2 1px\npath M 22 11 A 11 11 0 0 1 33 22 M 22 11 H 11  scmGraph.foreground3 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 6 2px scmGraph.foreground1\ncircle 11 11 3 2px scmGraph.foreground1\nancho 44px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 0 V 22 scmGraph.foreground2 1px\npath M 33 0 V 11 scmGraph.foreground3 1px\npath M 33 11 V 22 scmGraph.foreground3 1px\ncircle 33 11 5 2px scmGraph.foreground3\nancho 44px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 33 0 V 22 scmGraph.foreground3 1px\npath M 22 0 V 11 scmGraph.foreground2 1px\npath M 22 11 V 22 scmGraph.foreground2 1px\ncircle 22 11 5 2px scmGraph.foreground2\nancho 44px",
+   "path M 22 0 V 22 scmGraph.foreground2 1px\npath M 33 0 V 22 scmGraph.foreground3 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 44px",
+   "path M 22 0 A 11 11 0 0 1 11 11 H 11 scmGraph.foreground2 1px\npath M 33 0 A 11 11 0 0 1 22 11 H 11 scmGraph.foreground3 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 44px"
+  ],
+  "corre": [
+   "path M 11 11 A 11 11 0 0 1 22 22 M 11 11 H 11  scmGraph.foreground2 1px\npath M 22 11 A 11 11 0 0 1 33 22 M 22 11 H 11  scmGraph.foreground3 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 6 2px scmGraph.foreground1\ncircle 11 11 3 2px scmGraph.foreground1\nancho 44px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 33 0 V 22 scmGraph.foreground3 1px\npath M 22 0 V 11 scmGraph.foreground2 1px\npath M 22 11 V 22 scmGraph.foreground2 1px\ncircle 22 11 5 2px scmGraph.foreground2\nancho 44px",
+   "path M 22 0 V 22 scmGraph.foreground2 1px\npath M 33 0 V 22 scmGraph.foreground3 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 44px",
+   "path M 22 0 A 11 11 0 0 1 11 11 H 11 scmGraph.foreground2 1px\npath M 33 0 V 6 A 5 5 0 0 1 28 11 H 27 A 5 5 0 0 0 22 16 V 22 scmGraph.foreground3 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 44px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 0 V 11 scmGraph.foreground3 1px\npath M 22 11 V 22 scmGraph.foreground3 1px\ncircle 22 11 5 2px scmGraph.foreground3\nancho 33px",
+   "path M 22 0 A 11 11 0 0 1 11 11 H 11 scmGraph.foreground3 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 33px"
+  ],
+  "ramas": [
+   "path M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 22px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 11 V 22 scmGraph.foreground2 1px\ncircle 22 11 5 2px scmGraph.foreground2\nancho 33px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 0 V 22 scmGraph.foreground2 1px\npath M 33 11 V 22 scmGraph.foreground3 1px\ncircle 33 11 5 2px scmGraph.foreground3\nancho 44px",
+   "path M 22 0 V 22 scmGraph.foreground2 1px\npath M 33 0 A 11 11 0 0 1 22 11 H 11 scmGraph.foreground3 1px\npath M 22 11 A 11 11 0 0 1 33 22 M 22 11 H 11  scmGraph.foreground4 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\npath M 11 11 V 22 scmGraph.foreground1 1px\ncircle 11 11 6 2px scmGraph.foreground1\ncircle 11 11 3 2px scmGraph.foreground1\nancho 44px",
+   "path M 11 0 V 22 scmGraph.foreground1 1px\npath M 22 0 V 22 scmGraph.foreground2 1px\npath M 33 0 V 11 scmGraph.foreground4 1px\npath M 33 11 V 22 scmGraph.foreground4 1px\ncircle 33 11 5 2px scmGraph.foreground4\nancho 44px",
+   "path M 33 0 A 11 11 0 0 1 22 11 H 11 scmGraph.foreground4 1px\npath M 11 0 V 11 scmGraph.foreground1 1px\ncircle 11 11 5 2px scmGraph.foreground1\nancho 44px"
+  ],
+  "inout": [
+   "path M 11 11 V 22 scmGraph.historyItemRefColor 1px\ncircle 11 11 7 2px scmGraph.historyItemRefColor\ncircle 11 11 5 3px \ncircle 11 11 5 1px scmGraph.historyItemRefColor rayas\nancho 22px",
+   "path M 11 0 V 11 scmGraph.historyItemRefColor 1px\npath M 11 11 V 22 scmGraph.historyItemRefColor 1px\ncircle 11 11 7 2px scmGraph.historyItemRefColor\ncircle 11 11 2 4px \nancho 22px",
+   "path M 11 0 V 11 scmGraph.historyItemRefColor 1px\npath M 11 11 V 22 scmGraph.historyItemRefColor 1px\ncircle 11 11 5 2px scmGraph.historyItemRefColor\nancho 22px",
+   "path M 11 0 V 22 scmGraph.historyItemRefColor 1px\npath M 22 11 V 22 scmGraph.historyItemRemoteRefColor 1px\ncircle 22 11 5 2px scmGraph.historyItemRemoteRefColor\nancho 33px",
+   "path M 11 0 V 22 scmGraph.historyItemRefColor 1px\npath M 22 0 V 11 scmGraph.historyItemRemoteRefColor 1px\npath M 22 11 V 22 scmGraph.historyItemRemoteRefColor 1px\ncircle 22 11 5 2px scmGraph.historyItemRemoteRefColor\nancho 33px",
+   "path M 11 0 V 22 scmGraph.historyItemRefColor 1px\npath M 22 0 V 11 scmGraph.historyItemRemoteRefColor 1px\npath M 22 11 V 22 scmGraph.historyItemRemoteRefColor 1px\ncircle 22 11 7 2px scmGraph.historyItemRemoteRefColor\ncircle 22 11 5 3px \ncircle 22 11 5 1px scmGraph.historyItemRemoteRefColor rayas\nancho 33px",
+   "path M 22 0 A 11 11 0 0 1 11 11 H 11 scmGraph.historyItemRemoteRefColor 1px\npath M 11 0 V 11 scmGraph.historyItemRefColor 1px\npath M 11 11 V 22 scmGraph.historyItemRefColor 1px\ncircle 11 11 5 2px scmGraph.historyItemRefColor\nancho 33px",
+   "path M 11 0 V 11 scmGraph.historyItemRefColor 1px\npath M 11 11 V 22 scmGraph.historyItemRefColor 1px\ncircle 11 11 5 2px scmGraph.historyItemRefColor\nancho 22px"
+  ]
+ }
+}

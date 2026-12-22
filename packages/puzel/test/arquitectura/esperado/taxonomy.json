@@ -1,0 +1,526 @@
+{
+ "id": "taxonomy",
+ "repo": "shadcn-ui/taxonomy",
+ "url": "https://github.com/shadcn-ui/taxonomy",
+ "commit": "298a8857c7128a0d121e7f699dfd729f23b3966d",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Next.js app router + Prisma (MySQL/PlanetScale) + Stripe + NextAuth",
+ "resumen": "Monolito Next.js 13 (app router) desplegable en Vercel: páginas SSR/RSC, rutas API en app/api, NextAuth (GitHub + enlace mágico por Postmark) con adaptador Prisma, MySQL vía Prisma, suscripciones Stripe (checkout + portal + webhook), contenido MDX con Contentlayer (build), Vercel Analytics.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/layout.tsx",
+     "linea": 87,
+     "extracto": "<Analytics />"
+    }
+   ]
+  },
+  {
+   "id": "borde:middleware",
+   "nombre": "Middleware NextAuth",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "middleware"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "middleware.ts",
+     "linea": 5,
+     "extracto": "export default withAuth("
+    },
+    {
+     "archivo": "middleware.ts",
+     "linea": 47,
+     "extracto": ""
+    }
+   ],
+   "tecnologia": "next-auth/middleware"
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Next.js (app router + rutas API)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api",
+     "funcion"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/posts/route.ts",
+     "linea": 41,
+     "extracto": "export async function POST(req: Request) {"
+    },
+    {
+     "archivo": "app/api/webhooks/stripe/route.ts",
+     "linea": 8,
+     "extracto": "export async function POST(req: Request) {"
+    }
+   ],
+   "tecnologia": "Next.js 13 app router"
+  },
+  {
+   "id": "datos:mysql",
+   "nombre": "MySQL (Prisma)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "mysql",
+     "planetscale",
+     "prisma"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "prisma/schema.prisma",
+     "linea": 9,
+     "extracto": "provider = \"mysql\""
+    },
+    {
+     "archivo": "lib/db.ts",
+     "linea": 1,
+     "extracto": "import { PrismaClient } from \"@prisma/client\""
+    }
+   ],
+   "tecnologia": "Prisma → MySQL"
+  },
+  {
+   "id": "terceros:stripe",
+   "nombre": "Stripe",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos"
+    ],
+    "proveedor": [
+     "stripe"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/stripe.ts",
+     "linea": 5,
+     "extracto": "export const stripe = new Stripe(env.STRIPE_API_KEY, {"
+    },
+    {
+     "archivo": "app/api/users/stripe/route.ts",
+     "linea": 35,
+     "extracto": "const stripeSession = await stripe.checkout.sessions.create({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:postmark",
+   "nombre": "Postmark",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "postmark"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/auth.ts",
+     "linea": 11,
+     "extracto": "const postmarkClient = new Client(env.POSTMARK_API_TOKEN)"
+    },
+    {
+     "archivo": "lib/auth.ts",
+     "linea": 48,
+     "extracto": "const result = await postmarkClient.sendEmailWithTemplate({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:github",
+   "nombre": "GitHub OAuth",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "github"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/auth.ts",
+     "linea": 25,
+     "extracto": "GitHubProvider({"
+    }
+   ]
+  },
+  {
+   "id": "obs:vercel",
+   "nombre": "Vercel Analytics",
+   "coincide": {
+    "capa": "observabilidad",
+    "tipo": [
+     "analitica",
+     "metricas"
+    ],
+    "proveedor": [
+     "vercel"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "components/analytics.tsx",
+     "linea": 3,
+     "extracto": "import { Analytics as VercelAnalytics } from \"@vercel/analytics/react\""
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "tipo": [
+      "analitica"
+     ]
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest",
+    "rsc"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/posts/route.ts",
+     "linea": 41,
+     "extracto": "export async function POST(req: Request) {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:mysql",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/posts/route.ts",
+     "linea": 69,
+     "extracto": "const post = await db.post.create({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:stripe",
+   "protocolo": [
+    "sdk",
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/users/stripe/route.ts",
+     "linea": 35,
+     "extracto": "const stripeSession = await stripe.checkout.sessions.create({"
+    }
+   ]
+  },
+  {
+   "de": "terceros:stripe",
+   "a": "servidor:web",
+   "protocolo": [
+    "webhook"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/webhooks/stripe/route.ts",
+     "linea": 15,
+     "extracto": "event = stripe.webhooks.constructEvent("
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:postmark",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/auth.ts",
+     "linea": 48,
+     "extracto": "const result = await postmarkClient.sendEmailWithTemplate({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:github",
+   "protocolo": [
+    "https",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "lib/auth.ts",
+     "linea": 25,
+     "extracto": "GitHubProvider({"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "pagar",
+   "nombre": "Pagar suscripción",
+   "disparador": "GET /api/users/stripe",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "pide sesión de pago",
+     "evidencia": {
+      "archivo": "app/api/users/stripe/route.ts",
+      "linea": 12,
+      "extracto": "export async function GET(req: Request) {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:mysql",
+     "accion": "lee plan del usuario",
+     "evidencia": {
+      "archivo": "app/api/users/stripe/route.ts",
+      "linea": 20,
+      "extracto": "const subscriptionPlan = await getUserSubscriptionPlan(session.user.id)"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "crea checkout session",
+     "evidencia": {
+      "archivo": "app/api/users/stripe/route.ts",
+      "linea": 35,
+      "extracto": "const stripeSession = await stripe.checkout.sessions.create({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "webhook",
+   "nombre": "Webhook de pago",
+   "disparador": "webhook stripe",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "terceros:stripe",
+     "a": "servidor:web",
+     "accion": "POST firmado (constructEvent)",
+     "evidencia": {
+      "archivo": "app/api/webhooks/stripe/route.ts",
+      "linea": 15,
+      "extracto": "event = stripe.webhooks.constructEvent("
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "recupera la suscripción",
+     "evidencia": {
+      "archivo": "app/api/webhooks/stripe/route.ts",
+      "linea": 28,
+      "extracto": "const subscription = await stripe.subscriptions.retrieve("
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "datos:mysql",
+     "accion": "actualiza usuario",
+     "evidencia": {
+      "archivo": "app/api/webhooks/stripe/route.ts",
+      "linea": 35,
+      "extracto": "await db.user.update({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cuenta",
+   "nombre": "Entrar con enlace mágico",
+   "disparador": "POST /api/auth/signin/email",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:web",
+     "a": "datos:mysql",
+     "accion": "busca usuario",
+     "evidencia": {
+      "archivo": "lib/auth.ts",
+      "linea": 32,
+      "extracto": "const user = await db.user.findUnique({"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:postmark",
+     "accion": "manda el correo",
+     "evidencia": {
+      "archivo": "lib/auth.ts",
+      "linea": 48,
+      "extracto": "const result = await postmarkClient.sendEmailWithTemplate({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Crear post",
+   "disparador": "POST /api/posts",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "POST /api/posts",
+     "evidencia": {
+      "archivo": "app/api/posts/route.ts",
+      "linea": 41,
+      "extracto": "export async function POST(req: Request) {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:mysql",
+     "accion": "cuenta y crea post",
+     "evidencia": {
+      "archivo": "app/api/posts/route.ts",
+      "linea": 69,
+      "extracto": "const post = await db.post.create({"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay cola ni worker",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay Postgres (es MySQL)",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres",
+     "supabase",
+     "neon"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay cola",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [],
+  "nota": "No declara despliegue (sin vercel.json/Dockerfile): debe ser «recomendado». README dice Vercel + PlanetScale."
+ },
+ "notasSenior": [
+  "Webhook de Stripe sin idempotencia (no guarda event.id); reintentos de Stripe repiten updates (idempotentes por casualidad).",
+  "invoice.payment_succeeded asume session.subscription con un objeto Invoice casteado a Checkout.Session.",
+  "Prisma con MySQL serverless: riesgo de agotar conexiones en funciones (falta pooler / Data Proxy).",
+  "Sesión JWT: el middleware solo protege /dashboard y /editor; las rutas API validan sesión cada una.",
+  "Contentlayer es de build (MDX), no un servicio en ejecución."
+ ],
+ "consola": {
+  "esperaNota": false,
+  "inferidos": [],
+  "noSeSabe": [
+   "proveedor real de MySQL (PlanetScale según .env.example)"
+  ]
+ }
+}

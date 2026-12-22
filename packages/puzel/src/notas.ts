@@ -24,7 +24,12 @@ export type Ligada =
   /** una página de la app, por su dirección («/carrito») */
   | { tipo: 'pagina'; ruta: string }
 export type EstadoNota = 'pendiente' | 'hecha'
-export interface Nota { id: string; texto: string; ligada: Ligada; estado: EstadoNota; creada: string; cambiada: string }
+/** El color del papel de la nota (las notas guardadas antes de que hubiera colores son amarillas). */
+export const COLORES_NOTA = ['amarillo', 'rosado', 'celeste', 'verde', 'naranjo'] as const
+export type ColorNota = (typeof COLORES_NOTA)[number]
+export const COLOR_NOTA_POR_DEFECTO: ColorNota = 'amarillo'
+const esColor = (x: unknown): x is ColorNota => typeof x === 'string' && (COLORES_NOTA as readonly string[]).includes(x)
+export interface Nota { id: string; texto: string; ligada: Ligada; estado: EstadoNota; color: ColorNota; creada: string; cambiada: string }
 /** Dónde quedó lo ligado a un archivo hoy. */
 export type Donde = { esta: true; desde: number; hasta: number; movida: boolean } | { esta: false; por: 'sin-archivo' | 'sin-renglones' }
 
@@ -47,7 +52,7 @@ function sana(x: unknown): Nota | null {
   const n = x as Record<string, unknown>
   if (typeof n.id !== 'string' || !ID_NOTA.test(n.id) || typeof n.texto !== 'string' || (n.estado !== 'pendiente' && n.estado !== 'hecha')) return null
   try {
-    return { id: n.id, texto: n.texto.slice(0, TOPES.texto), ligada: ligadaSana(n.ligada, true), estado: n.estado, creada: String(n.creada ?? ''), cambiada: String(n.cambiada ?? n.creada ?? '') }
+    return { id: n.id, texto: n.texto.slice(0, TOPES.texto), ligada: ligadaSana(n.ligada, true), estado: n.estado, color: esColor(n.color) ? n.color : COLOR_NOTA_POR_DEFECTO, creada: String(n.creada ?? ''), cambiada: String(n.cambiada ?? n.creada ?? '') }
   } catch {
     return null
   }
@@ -84,6 +89,11 @@ const corto = (x: unknown, tope: number, que: string) => {
   const t = textoSano(x, tope, que)
   if (CONTROL.test(t) || t.includes('\n')) throw new NotaMal(tr('git-cambios.notas.no_entiende', { que: `${que[0]!.toUpperCase()}${que.slice(1)}` }))
   return t
+}
+const colorSano = (x: unknown): ColorNota => {
+  if (x === undefined || x === null) return COLOR_NOTA_POR_DEFECTO
+  if (!esColor(x)) throw new NotaMal(tr('git-cambios.notas.no_entiende_color'))
+  return x
 }
 const entero = (x: unknown) => (typeof x === 'number' && Number.isInteger(x) && x >= 1 && x <= 1_000_000 ? x : null)
 
@@ -144,6 +154,7 @@ function textoDelArchivo(carpeta: string, ruta: string): string {
 
 export function crearNota(raiz: string, app: string, carpeta: string, x: Record<string, unknown>): Nota {
   const texto = textoSano(x.texto, TOPES.texto, tr('git-cambios.notas.que_texto_nota'))
+  const color = colorSano(x.color)
   let ligada = ligadaSana(x.ligada)
   if (ligada.tipo === 'archivo') {
     // el archivo existe y es de la app; el texto de los renglones se toma del archivo, no de lo que llega
@@ -163,7 +174,7 @@ export function crearNota(raiz: string, app: string, carpeta: string, x: Record<
   const notas = notasDe(raiz, app)
   if (notas.length >= TOPES.notas) throw new NotaMal(tr('git-cambios.notas.tope_notas', { n: TOPES.notas }))
   const ahora = new Date().toISOString()
-  const n: Nota = { id: `n${randomBytes(6).toString('hex')}`, texto, ligada, estado: 'pendiente', creada: ahora, cambiada: ahora }
+  const n: Nota = { id: `n${randomBytes(6).toString('hex')}`, texto, ligada, estado: 'pendiente', color, creada: ahora, cambiada: ahora }
   guardar(raiz, app, [n, ...notas])
   return n
 }
@@ -179,6 +190,7 @@ export function cambiarNota(raiz: string, app: string, id: string, x: Record<str
     if (x.estado !== 'pendiente' && x.estado !== 'hecha') throw new NotaMal(tr('git-cambios.notas.no_entiende_estado'))
     n.estado = x.estado
   }
+  if (x.color !== undefined) n.color = colorSano(x.color)
   n.cambiada = new Date().toISOString()
   notas[i] = n
   guardar(raiz, app, notas)

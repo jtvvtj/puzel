@@ -1,0 +1,191 @@
+{
+ "id": "go-gin-realworld",
+ "repo": "realworld-apps/golang-gin-realworld-example-app",
+ "url": "https://github.com/realworld-apps/golang-gin-realworld-example-app",
+ "commit": "de2be2ab883217c609a22b3872f200d9fad9cfb9",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Go + Gin API REST + GORM SQLite + JWT",
+ "resumen": "API REST Go/Gin (RealWorld) sin frontend: usuarios, perfiles, artículos, comentarios, tags. GORM con SQLite en archivo (DB_PATH). JWT propio en cabecera Authorization. Sin despliegue declarado (solo CI).",
+ "componentes": [
+  {
+   "id": "servidor:api",
+   "nombre": "API Go (Gin)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "hello.go",
+     "linea": 41,
+     "extracto": "v1 := r.Group(\"/api\")"
+    },
+    {
+     "archivo": "hello.go",
+     "linea": 67,
+     "extracto": "if err := r.Run(\":\" + port); err != nil {"
+    }
+   ],
+   "tecnologia": "Go + Gin"
+  },
+  {
+   "id": "datos:sqlite",
+   "nombre": "SQLite (GORM)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "sqlite"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "common/database.go",
+     "linea": 57,
+     "extracto": "db, err := gorm.Open(sqlite.Open(dbPath), &gorm.Config{"
+    }
+   ]
+  },
+  {
+   "id": "cliente:navegador",
+   "nombre": "Cliente de la API",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador",
+     "movil"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "users/middlewares.go",
+     "linea": 15,
+     "extracto": "bearerToken := c.GetHeader(\"Authorization\")"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "servidor:api",
+   "a": "datos:sqlite",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "articles/models.go",
+     "linea": 147,
+     "extracto": "err := db.Save(data).Error"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "guardar",
+   "nombre": "Crear artículo",
+   "disparador": "POST /api/articles",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST /api/articles",
+     "evidencia": {
+      "archivo": "articles/routers.go",
+      "linea": 16,
+      "extracto": "router.POST(\"\", ArticleCreate)"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:sqlite",
+     "accion": "db.Save",
+     "evidencia": {
+      "archivo": "articles/models.go",
+      "linea": 147,
+      "extracto": "err := db.Save(data).Error"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cuenta",
+   "nombre": "Registrarse",
+   "disparador": "POST /api/users",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST /api/users",
+     "evidencia": {
+      "archivo": "users/routers.go",
+      "linea": 13,
+      "extracto": "router.POST(\"\", UsersRegistration)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay terceros",
+   "coincide": {
+    "capa": "terceros"
+   }
+  },
+  {
+   "motivo": "no hay Postgres/MySQL",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres",
+     "mysql"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay worker",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "github-actions"
+  ],
+  "nota": "solo CI: recomendado"
+ },
+ "notasSenior": [
+  "SQLite en archivo local: una sola instancia; sin volumen persistente se pierde al redeploy."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

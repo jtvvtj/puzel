@@ -78,6 +78,7 @@
   "git-cambios.notas.falta": "Falta {que}.",
   "git-cambios.notas.menos_renglones": "Marca menos renglones (hasta {n}).",
   "git-cambios.notas.no_entiende": "{que} no se entiende.",
+  "git-cambios.notas.no_entiende_color": "No entendí el color de la nota.",
   "git-cambios.notas.no_entiende_estado": "No entendí cómo quedó la nota.",
   "git-cambios.notas.no_entiende_ligada": "No entendí a qué va ligada la nota.",
   "git-cambios.notas.no_entiende_pedido": "No entendí el pedido.",

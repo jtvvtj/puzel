@@ -131,7 +131,7 @@ export function ExportDialog({
                 type="button"
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
-                className={cn('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium', tab === t.id ? 'bg-background shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+                className={cn('inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium', tab === t.id ? 'bg-background' : 'text-muted-foreground hover:text-foreground')}
               >
                 {t.icon} {t.label}
               </button>
@@ -141,14 +141,14 @@ export function ExportDialog({
           {onExcludeRestrictedChange && <ExcludeRestrictedToggle checked={excludeRestricted} disabled={busy} onChange={onExcludeRestrictedChange} />}
 
           {result.excluded.length > 0 && (
-            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs" data-testid="export-excluded">
+            <p className="rounded-md bg-amber-500/10 p-2 text-xs" data-testid="export-excluded">
               {t('pantalla-lienzo.export.excluidos', { n: result.excluded.length, ids: result.excluded.map((r) => r.id).join(', ') })}{' '}
               <code>src/page.tsx</code>.
             </p>
           )}
 
           {restricted.length > 0 && (
-            <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-xs">
+            <p className="rounded-md bg-amber-500/10 p-2 text-xs">
               {t('pantalla-lienzo.export.incluye_privados', { n: restricted.length, ids: restricted.map((r) => r.id).join(', ') })}
             </p>
           )}
@@ -214,7 +214,7 @@ export function ExportDialog({
                   </li>
                 ))}
               </ul>
-              <pre className="max-h-72 overflow-auto rounded-md border bg-muted/40 p-3 font-mono text-[11px] whitespace-pre-wrap">{result.files['THIRD_PARTY_NOTICES.md']}</pre>
+              <pre className="max-h-72 overflow-auto rounded-md bg-muted/40 p-3 font-mono text-[11px] whitespace-pre-wrap">{result.files['THIRD_PARTY_NOTICES.md']}</pre>
             </>
           )}
 

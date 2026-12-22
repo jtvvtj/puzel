@@ -43,7 +43,7 @@ const BOT_LABELS: Record<'dependabot' | 'renovate' | 'none', string> = {
 
 function Row({ k, children }: { k: string; children: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-dashed py-1.5 text-sm last:border-0">
+    <div className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
       <dt className="shrink-0 text-muted-foreground">{k}</dt>
       <dd className="min-w-0 text-right break-words">{children}</dd>
     </div>
@@ -75,7 +75,7 @@ function CloneCommand({ id }: { id: string }) {
     }
   }
   return (
-    <div className="flex items-center gap-2 rounded-lg border bg-muted/40 py-1 pr-1 pl-3">
+    <div className="flex items-center gap-2 rounded-lg bg-muted/40 py-1 pr-1 pl-3">
       <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap select-all">{cmd}</code>
       <Button size="icon-sm" variant="ghost" onClick={copy} aria-label={t('catalogo-inicio.detalle.copiar_comando')} title={t('catalogo-inicio.detalle.copiar')}>
         {done ? <Check /> : <Copy />}
@@ -104,20 +104,20 @@ function DetailBody({ r, marca }: { r: IndexRow; marca?: AvisoMarca | null }) {
   const verified = isVerified(r.t)
 
   return (
-    <div className="divide-y">
+    <div>
       <div className="space-y-3 px-5 pb-4">
         <div className="flex flex-wrap items-center gap-1.5">
           <TierBadge tier={r.t} observations={r.v?.ob?.length ?? 0} />
           {r.top === 1 && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-200">{t('catalogo-inicio.detalle.top_curado')}</span>}
           {platformGroupsOf(r.p).map((p) => (
-            <span key={p} className="rounded-full border px-2 py-0.5 text-[11px]">
+            <span key={p} className="rounded-full bg-muted px-2 py-0.5 text-[11px]">
               {PLATFORM_GROUPS[p].label}
             </span>
           ))}
         </div>
         {r.d && <p className="text-sm text-pretty">{cleanDesc(r.d)}</p>}
         {avisos.length > 0 && (
-          <div role="note" aria-label={t('catalogo-inicio.marca.titulo')} className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">
+          <div role="note" aria-label={t('catalogo-inicio.marca.titulo')} className="rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">
             {avisos.map((x) => <p key={x} className="font-medium">{x}</p>)}
           </div>
         )}
@@ -222,7 +222,7 @@ function DetailBody({ r, marca }: { r: IndexRow; marca?: AvisoMarca | null }) {
           </p>
           <ul className="space-y-2">
             {r.v.ob.map((o) => (
-              <li key={`${o.k}-${o.r}`} className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-sm">
+              <li key={`${o.k}-${o.r}`} className="rounded-md bg-amber-500/5 p-2 text-sm">
                 <div className="font-mono text-xs text-amber-800 dark:text-amber-300">
                   {o.k === 'osv' ? t('catalogo-inicio.detalle.dependencia') : t('catalogo-inicio.detalle.codigo')} · {o.r}
                 </div>
@@ -242,7 +242,7 @@ function DetailBody({ r, marca }: { r: IndexRow; marca?: AvisoMarca | null }) {
               </span>
             ))}
             {r.c.map((c) => (
-              <span key={`c-${c}`} className="rounded-full border px-2 py-0.5 text-xs">
+              <span key={`c-${c}`} className="rounded-full bg-muted px-2 py-0.5 text-xs">
                 {c}
               </span>
             ))}

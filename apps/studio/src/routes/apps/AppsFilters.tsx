@@ -44,8 +44,8 @@ function FacetGroup({
               title={v.hint}
               onClick={() => onToggle(v.value)}
               className={cn(
-                'rounded-full border px-2.5 py-0.5 text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                on ? 'border-foreground bg-foreground text-background' : 'bg-card hover:bg-accent',
+                'rounded-full px-2.5 py-0.5 text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                on ? 'bg-foreground text-background' : 'bg-card hover:bg-accent',
               )}
             >
               {v.label ?? v.value} <span className="tabular-nums opacity-60">{v.count.toLocaleString(locale())}</span>
@@ -156,7 +156,7 @@ export function AppsFilters({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setScore(min as number, max as number)}
-                className={cn('rounded-md border px-2 py-0.5 text-xs', on ? 'border-foreground bg-foreground text-background' : 'bg-card hover:bg-accent')}
+                className={cn('rounded-md px-2 py-0.5 text-xs', on ? 'bg-foreground text-background' : 'bg-card hover:bg-accent')}
               >
                 {label}
               </button>

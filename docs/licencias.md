@@ -37,6 +37,13 @@ código como colección. Por eso:
   archivo y su entrada en `CREDITS.md` del proyecto, con el aviso de que se pueden usar pero no redistribuir.
 - Nada Pro ni de pago, nunca.
 
+## Íconos y textos de VS Code (pantalla «Control de código fuente»)
+
+- Íconos: **@vscode/codicons** 0.0.36 (© Microsoft Corporation), licencia **CC BY 4.0**
+  (<https://github.com/microsoft/vscode-codicons>). Crédito: «Codicons de Microsoft, CC BY 4.0».
+- Medidas, colores y comportamiento copiados de **Code - OSS** (<https://github.com/microsoft/vscode>, MIT) y textos de
+  sus paquetes de idioma (**vscode-loc**, <https://github.com/microsoft/vscode-loc>, MIT).
+
 ## Avisos de terceros
 
 `THIRD_PARTY_NOTICES.md` (raíz) se genera con un script reproducible y determinista:
@@ -142,3 +149,9 @@ gratuitos de Figma Community son CC BY 4.0 (crédito obligatorio), y en Iconify 
 Los logos de Supabase, Render, Stripe y otros son marcas de sus dueños y **no** están cubiertos por la licencia MIT de
 Puzel. Se usan solo para nombrar cada servicio, sin cambios. De dónde salió cada uno y su regla está en
 `data/infra/logos/logos.yml`; los que piden permiso aparecen solo con su nombre. Puzel no está asociado con ellos.
+
+## Banderas de países (`apps/studio/src/assets/banderas`)
+
+Las banderas de los filtros de la Tienda de conexiones vienen de [flag-icons](https://github.com/lipis/flag-icons)
+v7.9.0 (Panayiotis Lipiridis), licencia **MIT** (permisiva). El texto de la licencia va junto a los archivos
+(`LICENSE`) y los cambios hechos (números redondeados; 12 banderas con escudo pasadas a PNG chico) están en `LEEME.md`.

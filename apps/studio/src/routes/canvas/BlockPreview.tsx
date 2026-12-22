@@ -64,7 +64,7 @@ function Thumb({ item }: { item: Item }) {
     return (
       <div className="puzel-dots grid h-full w-full place-items-center text-muted-foreground">
         <span className="flex flex-col items-center gap-1.5">
-          <span className="grid size-9 place-items-center rounded-lg border bg-card shadow-xs">
+          <span className="grid size-9 place-items-center rounded-lg bg-card">
             <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-4" />
           </span>
           {blank && <span className="text-[10px]">{t('pantalla-lienzo.bloques.pasa_cursor')}</span>}
@@ -104,7 +104,7 @@ export const BookBlockCard = memo(function BookBlockCard({ item, libTitle }: { i
     <div
       ref={ref}
       data-block-card={item.id}
-      className="group/block overflow-hidden rounded-lg border bg-card text-card-foreground shadow-xs transition-[border-color,box-shadow] hover:border-primary/50 hover:shadow-md"
+      className="group/block overflow-hidden rounded-lg bg-card text-card-foreground transition-colors hover:bg-accent"
       onPointerEnter={(e) => e.pointerType === 'mouse' && show()}
       onPointerLeave={hide}
       onPointerDown={hide}
@@ -112,9 +112,9 @@ export const BookBlockCard = memo(function BookBlockCard({ item, libTitle }: { i
       onBlur={hide}
       onKeyDown={(e) => e.key === 'Escape' && hide()}
     >
-      <div className="relative h-24 overflow-hidden border-b bg-muted/40">
+      <div className="relative h-24 overflow-hidden bg-muted/40">
         <Thumb item={item} />
-        <span className="pointer-events-none absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-md bg-background/85 text-muted-foreground opacity-0 shadow-sm backdrop-blur transition-opacity group-hover/block:opacity-100">
+        <span className="pointer-events-none absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-md bg-background/85 text-muted-foreground opacity-0 backdrop-blur transition-opacity group-hover/block:opacity-100">
           <GripVertical className="size-3.5" />
         </span>
       </div>
@@ -131,7 +131,7 @@ export const BookBlockCard = memo(function BookBlockCard({ item, libTitle }: { i
 /** Bloque base (Sección, Pila…): nombre + para qué sirve, para no tener que adivinar. */
 export function PrimitiveBlockCard({ label, description }: { label: string; description?: string }) {
   return (
-    <div className="flex items-start gap-2 rounded-lg border bg-card px-2.5 py-2 shadow-xs transition-colors hover:border-primary/50">
+    <div className="flex items-start gap-2 rounded-lg bg-card px-2.5 py-2 transition-colors hover:bg-accent">
       <GripVertical className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
       <div className="min-w-0">
         <p className="text-[13px] leading-5 font-medium">{label}</p>
@@ -169,13 +169,13 @@ export function BlockHoverPreview() {
   return createPortal(
     <div
       role="tooltip"
-      className={cn('pointer-events-none fixed z-[70] overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-2xl')}
+      className={cn('pointer-events-none fixed z-[70] overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-2xl')}
       style={{ top, left, width: PANEL_W }}
     >
       <div className="relative bg-background" style={{ height: PANEL_H }}>
         <PreviewFrame key={hover.item.id} id={hover.item.id} theme={theme} height={PANEL_H} lazy={false} decorative showLoader />
       </div>
-      <div className="flex items-center justify-between gap-2 border-t px-3 py-2">
+      <div className="flex items-center justify-between gap-2 px-3 py-2">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{hover.item.title}</p>
           <p className="truncate text-xs text-muted-foreground">{hover.libTitle}</p>

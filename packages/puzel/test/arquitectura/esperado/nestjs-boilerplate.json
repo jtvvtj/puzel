@@ -1,0 +1,459 @@
+{
+ "id": "nestjs-boilerplate",
+ "repo": "brocoders/nestjs-boilerplate",
+ "url": "https://github.com/brocoders/nestjs-boilerplate",
+ "commit": "9620f159eefe38f47747d02ab162852367c5472c",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "NestJS API REST + TypeORM Postgres (o Mongoose) + correo SMTP + archivos S3 opcional + OAuth sociales",
+ "resumen": "API NestJS (sin frontend). Persistencia relacional (TypeORM→Postgres) o documental (Mongoose→MongoDB) según DATABASE_TYPE; compose de dev con postgres, maildev (SMTP falso), adminer y api. Archivos: driver local por defecto, o Amazon S3 (S3Client) / S3 con URL prefirmada según FILE_DRIVER. Correo con nodemailer por SMTP (proveedor no fijado). Login con email + Google/Facebook/Apple.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Cliente de la API (frontend aparte)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador",
+     "movil"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/main.ts",
+     "linea": 37,
+     "extracto": "app.setGlobalPrefix("
+    }
+   ],
+   "nota": "No hay frontend en el repo; FRONTEND_DOMAIN apunta a otro proyecto"
+  },
+  {
+   "id": "servidor:api",
+   "nombre": "API NestJS",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/main.ts",
+     "linea": 72,
+     "extracto": "await app.listen(configService.getOrThrow('app.port', { infer: true }));"
+    },
+    {
+     "archivo": "src/auth/auth.controller.ts",
+     "linea": 42,
+     "extracto": "@Post('email/login')"
+    }
+   ],
+   "tecnologia": "NestJS"
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres (TypeORM)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/app.module.ts",
+     "linea": 37,
+     "extracto": ": TypeOrmModule.forRootAsync({"
+    },
+    {
+     "archivo": "docker-compose.yaml",
+     "linea": 3,
+     "extracto": "image: postgres:17.9-alpine"
+    }
+   ]
+  },
+  {
+   "id": "aws:s3",
+   "nombre": "Amazon S3 (opcional, FILE_DRIVER=s3)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "aws",
+     "s3"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/files/infrastructure/uploader/s3-presigned/files.service.ts",
+     "linea": 77,
+     "extracto": "const command = new PutObjectCommand({"
+    },
+    {
+     "archivo": "src/files/infrastructure/uploader/s3/files.module.ts",
+     "linea": 35,
+     "extracto": "const s3 = new S3Client({"
+    }
+   ],
+   "nota": "Inferido del SDK; bucket y región solo por variables vacías"
+  },
+  {
+   "id": "terceros:smtp",
+   "nombre": "Correo SMTP (nodemailer)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "smtp",
+     "nodemailer",
+     "maildev"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/mailer/mailer.service.ts",
+     "linea": 12,
+     "extracto": "this.transporter = nodemailer.createTransport({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:google",
+   "nombre": "Google Sign-In",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "google"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/auth-google/auth-google.service.ts",
+     "linea": 17,
+     "extracto": "this.google = new OAuth2Client("
+    }
+   ]
+  },
+  {
+   "id": "terceros:facebook",
+   "nombre": "Facebook Login",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "facebook"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/auth-facebook/auth-facebook.service.ts",
+     "linea": 11,
+     "extracto": "private readonly baseUrl = 'https://graph.facebook.com';"
+    }
+   ]
+  },
+  {
+   "id": "terceros:apple",
+   "nombre": "Sign in with Apple",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "apple"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/auth-apple/auth-apple.service.ts",
+     "linea": 19,
+     "extracto": "const data = await appleSigninAuth.verifyIdToken(loginDto.idToken, {"
+    }
+   ]
+  },
+  {
+   "id": "datos:disco",
+   "nombre": "Disco local (multer diskStorage, FILE_DRIVER=local)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "disco",
+     "local",
+     "computador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/files/infrastructure/uploader/local/files.module.ts",
+     "linea": 50,
+     "extracto": "storage: diskStorage({"
+    },
+    {
+     "archivo": "env-example-relational",
+     "linea": 27,
+     "extracto": "FILE_DRIVER=local"
+    }
+   ],
+   "nota": "driver por defecto del ejemplo; S3 es la alternativa"
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "servidor:api",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/auth/auth.service.ts",
+     "linea": 201,
+     "extracto": "const user = await this.usersService.create({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:s3",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/files/infrastructure/uploader/s3-presigned/files.service.ts",
+     "linea": 84,
+     "extracto": "const signedUrl = await getSignedUrl(this.s3, command, { expiresIn: 3600 });"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "terceros:smtp",
+   "protocolo": [
+    "smtp"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/mail/mail.service.ts",
+     "linea": 41,
+     "extracto": "await this.mailerService.sendMail({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "terceros:google",
+   "protocolo": [
+    "https",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/auth-google/auth-google.service.ts",
+     "linea": 17,
+     "extracto": "this.google = new OAuth2Client("
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Crear cuenta",
+   "disparador": "POST /api/v1/auth/email/register",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST email/register",
+     "evidencia": {
+      "archivo": "src/auth/auth.controller.ts",
+      "linea": 51,
+      "extracto": "@Post('email/register')"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:postgres",
+     "accion": "crea usuario",
+     "evidencia": {
+      "archivo": "src/auth/auth.service.ts",
+      "linea": 201,
+      "extracto": "const user = await this.usersService.create({"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "terceros:smtp",
+     "accion": "correo de confirmación",
+     "evidencia": {
+      "archivo": "src/auth/auth.service.ts",
+      "linea": 226,
+      "extracto": "await this.mailService.userSignUp({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "archivo",
+   "nombre": "Subir archivo (S3 prefirmado)",
+   "disparador": "POST /api/v1/files/upload",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "pide URL",
+     "evidencia": {
+      "archivo": "src/files/infrastructure/uploader/s3-presigned/files.controller.ts",
+      "linea": 21,
+      "extracto": "@Post('upload')"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "aws:s3",
+     "accion": "firma PutObject",
+     "evidencia": {
+      "archivo": "src/files/infrastructure/uploader/s3-presigned/files.service.ts",
+      "linea": 84,
+      "extracto": "const signedUrl = await getSignedUrl(this.s3, command, { expiresIn: 3600 });"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "datos:postgres",
+     "accion": "guarda registro del archivo",
+     "evidencia": {
+      "archivo": "src/files/infrastructure/uploader/s3-presigned/files.service.ts",
+      "linea": 77,
+      "extracto": "const command = new PutObjectCommand({"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "WORKER_HOST=redis:// está en el .env de ejemplo pero ningún código usa Redis/colas: no inventar worker ni Redis con confianza alta",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay cola",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ]
+   }
+  },
+  {
+   "motivo": "no inventar región de S3 (AWS_S3_REGION vacío)",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "aws",
+     "s3"
+    ],
+    "conRegion": true
+   }
+  },
+  {
+   "motivo": "adminer/maildev son herramientas de desarrollo, no producción",
+   "coincide": {
+    "capa": "servidor",
+    "nombreRe": "(?i)adminer"
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "compose",
+   "github-actions"
+  ],
+  "nota": "compose de desarrollo (postgres+maildev+adminer+api); no hay destino de producción declarado."
+ },
+ "notasSenior": [
+  "S3 es opcional: estado debe ser «desconocido» o «falta» si FILE_DRIVER=local.",
+  "Sin cola: correos se envían en la petición (latencia y fallos del SMTP afectan al registro).",
+  "Variable WORKER_HOST sin uso: señal falsa de worker."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "bucket S3 (AWS_DEFAULT_S3_BUCKET)",
+   "servidor SMTP (MAIL_HOST)"
+  ],
+  "noSeSabe": [
+   "nombre y región del bucket",
+   "política CORS/IAM del bucket",
+   "proveedor SMTP en producción",
+   "dónde corre Postgres en producción"
+  ]
+ }
+}

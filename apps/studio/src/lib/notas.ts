@@ -11,15 +11,18 @@ export type Ligada =
   | { tipo: 'archivo'; ruta: string; desde?: number; hasta?: number; texto?: string }
   | { tipo: 'pagina'; ruta: string }
 export type Donde = { esta: true; desde: number; hasta: number; movida: boolean } | { esta: false; por: 'sin-archivo' | 'sin-renglones' }
-export interface NotaT { id: string; texto: string; ligada: Ligada; estado: 'pendiente' | 'hecha'; creada: string; cambiada: string; donde?: Donde }
+export const COLORES_NOTA = ['amarillo', 'rosado', 'celeste', 'verde', 'naranjo'] as const
+export type ColorNota = (typeof COLORES_NOTA)[number]
+/** `color` puede faltar si el motor es de antes de los colores: se ve amarilla. */
+export interface NotaT { id: string; texto: string; ligada: Ligada; estado: 'pendiente' | 'hecha'; color?: ColorNota; creada: string; cambiada: string; donde?: Donde }
 
 interface S {
   app: string | null
   notas: NotaT[] | null
   error: string
   cargar: (app: string) => Promise<void>
-  crear: (app: string, texto: string, ligada: Ligada) => Promise<NotaT>
-  cambiar: (app: string, id: string, x: { texto?: string; estado?: NotaT['estado'] }) => Promise<void>
+  crear: (app: string, texto: string, ligada: Ligada, color?: ColorNota) => Promise<NotaT>
+  cambiar: (app: string, id: string, x: { texto?: string; estado?: NotaT['estado']; color?: ColorNota }) => Promise<void>
   borrar: (app: string, id: string) => Promise<void>
 }
 export const useNotas = create<S>((set, get) => ({
@@ -35,8 +38,8 @@ export const useNotas = create<S>((set, get) => ({
       if (get().app === app) set({ error: e instanceof Error ? e.message : t('pantalla-textos-lib.notas.error_leer') })
     }
   },
-  crear: async (app, texto, ligada) => {
-    const n = await pedir<NotaT>(`/apps/${app}/notas`, { texto, ligada })
+  crear: async (app, texto, ligada, color) => {
+    const n = await pedir<NotaT>(`/apps/${app}/notas`, color ? { texto, ligada, color } : { texto, ligada })
     void get().cargar(app)
     return n
   },
@@ -88,7 +91,7 @@ export function tomarIr<T = string>(k: string, json = false): T | null {
 export const IR = { mapa: 'puzel-ir-mapa', infra: 'puzel-ir-infra', renglon: (app: string) => `puzel-ir-renglon:${app}`, pagina: (app: string) => `puzel-ir-pagina:${app}` }
 
 /** Abrir un archivo en «Archivos»: se suma a sus pestañas y queda a la vista. */
-function abrirEnArchivos(app: string, ruta: string) {
+export function abrirEnArchivos(app: string, ruta: string) {
   const k = `puzel-pestanas:${app}`
   let antes: { pestanas: string[]; activa: string | null } = { pestanas: [], activa: null }
   try {

@@ -8,6 +8,7 @@ import { esTecla, useAjustes } from './ajustes'
 import { dentro, LADOS, MIN, type Lado, useVentanas, vistas, type Caja, type VentanaT } from './ventanas'
 import { preparar } from './vista'
 import { t as tr, useT } from '@/lib/idioma'
+import { logoDe } from '@/components/LogoDe'
 
 const I = ({ d, s = 16 }: { d: string; s?: number }) => (
   <svg width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -22,9 +23,13 @@ const OpenCode = () => (
     <path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#EEEEEE" />
   </svg>
 )
-/** El símbolo de Claude Code es el que manda su propio título. Los demás: su logo si se puede usar, o un ícono neutro. */
+/** Claude Code y Codex: el ícono público de su sitio (data/infra/logos, versión para fondo oscuro si hay). Mientras Claude
+ *  Code trabaja se ve el símbolo que gira en su propio título, que avisa que está ocupado. Los demás: un ícono neutro. */
 export function Simbolo({ e }: { e: Pick<EstadoT, 'programa' | 'simbolo'> | undefined }) {
-  if (e?.programa === 'claude') return <span aria-hidden className="grid w-4 shrink-0 place-items-center text-[15px] leading-none text-[#e8be74]">{e.simbolo || '✳'}</span>
+  const l = e?.programa === 'claude' || e?.programa === 'codex' ? logoDe(e.programa) : null
+  const img = l?.oscuro ?? l?.claro
+  if (e?.programa === 'claude' && (!img || (e.simbolo && !/^[✳✱✻*●○]/u.test(e.simbolo)))) return <span aria-hidden className="grid w-4 shrink-0 place-items-center text-[15px] leading-none text-[#e8be74]">{e.simbolo || '✳'}</span>
+  if (img) return <span aria-hidden className="grid w-4 shrink-0 place-items-center"><img src={img} alt="" className="size-3.5 object-contain" /></span>
   if (e?.programa === 'opencode') return <OpenCode />
   return <span className="shrink-0 text-[#9aa0a3]"><I d={e?.programa === 'codex' ? D.codigo : D.term} s={15} /></span>
 }
@@ -69,7 +74,7 @@ function Elegir({ alElegir, alCerrar }: { alElegir: (q: Que) => void; alCerrar: 
     </button>
   )
   return (
-    <div ref={ref} role="menu" aria-label={t('pantalla-chat.comun.elegir_que_abrir')} onKeyDown={mueve} className="absolute top-11 left-2 z-20 max-h-[var(--alto)] w-[320px] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_30px_70px_rgb(0_0_0/0.8)]">
+    <div ref={ref} role="menu" aria-label={t('pantalla-chat.comun.elegir_que_abrir')} onKeyDown={mueve} className="absolute top-11 left-2 z-20 max-h-[var(--alto)] w-[320px] max-w-[calc(100%-16px)] overflow-y-auto rounded-xl bg-[#202224] p-1.5 text-[15px] shadow-[0_8px_28px_rgb(0_0_0/0.5)]">
       {OPCIONES.map((o) => fila(o, o.que))}
       <div className="my-1.5 h-px bg-[#35393b]" />
       {fila({ que: 'seguir', nombre: t('pantalla-chat.terminal.seguir'), dice: t('pantalla-chat.terminal.seguir_detalle'), e: { programa: 'claude', simbolo: '' } }, 'seguir')}
@@ -180,7 +185,7 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
       ref={ref}
       aria-label={t('pantalla-chat.comun.terminal')}
       onPointerDownCapture={() => alFrente(v.clave)}
-      className={cn('fixed flex flex-col overflow-hidden border bg-[#0c0d0e] text-[#d5d9db]', grande ? 'rounded-none' : 'rounded-[13px] shadow-[0_40px_90px_rgb(0_0_0/0.6),0_10px_26px_rgb(0_0_0/0.45)]', frente ? 'border-[#5a6064]' : 'border-[#3a3f42]')}
+      className={cn('fixed flex flex-col overflow-hidden bg-[#0c0d0e] text-[#d5d9db]', grande ? 'rounded-none' : cn('rounded-[10px]', frente ? 'shadow-[0_12px_40px_rgb(0_0_0/0.45)]' : 'shadow-[0_8px_28px_rgb(0_0_0/0.3)]'))}
       style={grande ? { inset: 0 } : { left: v.x, top: v.y, width: v.w, height: v.h }}
     >
       <Barra
@@ -203,7 +208,7 @@ function Flotante({ v, frente }: { v: VentanaT; frente: boolean }) {
         }
       />
       <Hueco id={v.activa} />
-      {marca && <div aria-hidden className={cn('pointer-events-none fixed z-[60] border-2 border-[#62b4d8] bg-[#62b4d8]/15', marca === 'abajo' ? 'inset-x-0 bottom-9 h-[38vh]' : marca === 'arriba' ? 'inset-x-0 top-12 h-[38vh]' : marca === 'izquierda' ? 'top-12 left-[316px] bottom-9 w-[38vw]' : 'top-12 right-0 bottom-9 w-[38vw]')} />}
+      {marca && <div aria-hidden className={cn('pointer-events-none fixed z-[60] rounded-md bg-[#62b4d8]/20', marca === 'abajo' ? 'inset-x-0 bottom-9 h-[38vh]' : marca === 'arriba' ? 'inset-x-0 top-12 h-[38vh]' : marca === 'izquierda' ? 'top-12 left-[316px] bottom-9 w-[38vw]' : 'top-12 right-0 bottom-9 w-[38vw]')} />}
       {!grande && BORDES.map(([b, c]) => <span key={b} onPointerDown={(e) => arrastra(e, b)} onDoubleClick={() => b === 'se' && centrar(v.clave)} className={cn('absolute touch-none', c)} />)}
     </section>
   )
@@ -223,7 +228,7 @@ function Anclar({ actual, alElegir }: { actual?: Lado; alElegir: (l: Lado) => vo
     <div ref={ref} className="relative" style={{ WebkitAppRegion: 'no-drag' } as CSSProperties}>
       <Bot n={t('pantalla-chat.terminal.anclar_menu')} alPulsar={() => setAbierto((x) => !x)}><I d={D.anclaAbajo} /></Bot>
       {abierto && (
-        <div role="menu" aria-label={t('pantalla-chat.terminal.anclar')} className="absolute top-11 right-0 z-30 w-48 rounded-xl border border-[#4b5054] bg-[#202224] p-1.5 text-[15px] shadow-[0_20px_50px_rgb(0_0_0/0.7)]">
+        <div role="menu" aria-label={t('pantalla-chat.terminal.anclar')} className="absolute top-11 right-0 z-30 w-48 rounded-xl bg-[#202224] p-1.5 text-[15px] shadow-[0_8px_28px_rgb(0_0_0/0.5)]">
           {LADOS.map(([l]) => <button key={l} type="button" role="menuitem" disabled={l === actual} onClick={() => (setAbierto(false), alElegir(l))} className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 disabled:opacity-50">{t(LADO_CLAVE[l])}</button>)}
         </div>
       )}
@@ -254,7 +259,7 @@ function Anclada({ v }: { v: VentanaT }) {
     agarra.addEventListener('lostpointercapture', () => (agarra.removeEventListener('pointermove', mueve), poner(v.clave, { tam: t })), { once: true })
   }
   return (
-    <section ref={ref} aria-label={t('pantalla-chat.terminal.anclada')} className={cn('relative flex flex-col overflow-hidden border-[#3a3f42] bg-[#0c0d0e] text-[#d5d9db]', medio ? 'min-h-0 flex-1' : 'shrink-0', v.anclada === 'abajo' && 'border-t', v.anclada === 'arriba' && 'border-b', v.anclada === 'derecha' && 'border-l', v.anclada === 'izquierda' && 'border-r')} style={medio ? undefined : abajo ? { height: tam } : { width: tam }}>
+    <section ref={ref} aria-label={t('pantalla-chat.terminal.anclada')} className={cn('relative flex flex-col overflow-hidden bg-[#0c0d0e] text-[#d5d9db]', medio ? 'min-h-0 flex-1' : 'shrink-0')} style={medio ? undefined : abajo ? { height: tam } : { width: tam }}>
       {!medio && <span role="separator" aria-orientation={abajo ? 'horizontal' : 'vertical'} aria-label={t('pantalla-chat.terminal.cambiar_tamano')} onPointerDown={estira} onDoubleClick={() => poner(v.clave, { tam: 320 })} className={cn('absolute z-10 touch-none hover:bg-[#62b4d8]/40', abajo ? `inset-x-0 h-1.5 cursor-ns-resize ${fin ? 'top-0' : 'bottom-0'}` : `inset-y-0 w-1.5 cursor-ew-resize ${fin ? 'left-0' : 'right-0'}`)} />}
       <Barra
         ids={v.ids}
@@ -315,13 +320,13 @@ export function Terminales() {
         ))}
       </div>
       {escondidas && ventanas.length > 0 && (
-        <button type="button" onClick={() => mostrar(e?.id)} className="fixed bottom-14 left-1/2 z-50 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-3 rounded-xl border border-[#4b5054] bg-[#202224] px-4 text-[15px] text-white shadow-[0_18px_44px_rgb(0_0_0/0.6)] focus-visible:outline-2 focus-visible:outline-[#62b4d8]">
+        <button type="button" onClick={() => mostrar(e?.id)} className="fixed bottom-14 left-1/2 z-50 flex h-11 -translate-x-1/2 cursor-pointer items-center gap-3 rounded-xl bg-[#202224] px-4 text-[15px] text-white shadow-[0_8px_28px_rgb(0_0_0/0.4)] focus-visible:outline-2 focus-visible:outline-[#62b4d8]">
           <Simbolo e={e} />
           <span className="max-w-60 truncate">{e?.titulo ?? t('pantalla-chat.comun.terminal')}</span>
           {e && (e.trabajando || e.aviso) && <span className="text-[#62b4d8]">{e.trabajando ? t('pantalla-chat.terminal.trabajando') : t('pantalla-chat.comun.termino')}</span>}
         </button>
       )}
-      {error && <p role="alert" className="fixed right-6 bottom-12 z-50 rounded-xl border border-[#f0857c] bg-[#202224] px-4 py-3 text-white">{error}</p>}
+      {error && <p role="alert" className="fixed right-6 bottom-12 z-50 rounded-xl bg-[#3a2220] px-4 py-3 text-white shadow-[0_8px_28px_rgb(0_0_0/0.4)]">{error}</p>}
     </div>
   )
 }
@@ -349,7 +354,7 @@ export function Suelta({ ids: primeras }: { ids: string[] }) {
     if (id) setActiva(id)
   }
   return (
-    <div className="flex h-dvh flex-col border border-[#4b5054] bg-[#0c0d0e] text-[#d5d9db]">
+    <div className="flex h-dvh flex-col bg-[#0c0d0e] text-[#d5d9db]">
       <Barra
         ids={ids}
         activa={activa}

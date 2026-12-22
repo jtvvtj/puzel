@@ -161,7 +161,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: number }, { er
 }
 
 const ErrorBox = ({ title, message }: { title: string; message: string }) => (
-  <div className="m-4 rounded-lg border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-700 dark:text-red-300">
+  <div className="m-4 rounded-lg bg-red-500/10 p-3 font-mono text-xs text-red-700 dark:text-red-300">
     <b>{title}</b>
     <pre className="mt-1 whitespace-pre-wrap">{message}</pre>
   </div>

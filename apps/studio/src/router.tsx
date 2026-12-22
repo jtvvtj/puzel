@@ -37,7 +37,7 @@ const miRoutes = [
   ...([['/mi/falta', '/mi/terminar', 'obligatorio'], ['/mi/agregar', '/mi/terminar', 'opcional'], ['/mi/publicar', '/mi/terminar', 'internet'], ['/mi/pruebas', '/mi/revisar', 'pruebas'], ['/mi/limpio', '/mi/revisar', 'limpio']] as const).map(([path, to, pestana]) =>
     createRoute({ getParentRoute: () => rootRoute, path, beforeLoad: () => { throw redirect({ to, search: { pestana }, replace: true }) } }),
   ),
-  createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa', component: lazyRouteComponent(paginas, 'MapaPage') }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa', component: lazyRouteComponent(() => import('./escritorio/piezas/MapaPiezas'), 'MapaPiezasPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/mapa-app', component: lazyRouteComponent(() => import('./escritorio/MapaInfra'), 'MapaInfraPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/copia', beforeLoad: () => { throw redirect({ to: '/archivos', search: { ver: 'cambios' }, replace: true }) } }),
 ]

@@ -6,8 +6,7 @@
  */
 import { useState } from 'react'
 import { ArrowUpRight, Check, RefreshCw } from '@/components/icons'
-import { Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/components/piezas-ui'
-import { Muro } from '@/components/Puzle'
+import { Avance, Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { useT, locale } from '@/lib/idioma'
@@ -91,11 +90,11 @@ function Ficha({ f, ocupado, guardar }: { f: FichaArranque; ocupado: boolean; gu
     <label className="grid gap-1.5">
       <span className="font-medium">{titulo}</span>
       <span className="text-sm text-muted-foreground">{ayuda}</span>
-      <textarea rows={filas} value={valor} onChange={(e) => cambiar(e.target.value)} spellCheck={false} className="rounded-lg border bg-fondo px-3 py-2 font-mono text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" />
+      <textarea rows={filas} value={valor} onChange={(e) => cambiar(e.target.value)} spellCheck={false} className="rounded-lg bg-[var(--campo)] px-3 py-2 font-mono text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" />
     </label>
   )
   return (
-    <div className="grid gap-4 border-t p-5">
+    <div className="grid gap-4 p-5">
       <p className="text-sm text-muted-foreground">
         {f.confirmada ? t('pantalla-revisar.ficha.ya_confirmaste') : f.desde.length ? t('pantalla-revisar.ficha.deduje_de', { desde: f.desde.join(', ') }) : t('pantalla-revisar.ficha.no_encontre')} {t('pantalla-revisar.ficha.un_comando_por_renglon')}
         {f.notas.length > 0 && ` ${f.notas.join(' ')}`}
@@ -123,14 +122,14 @@ function Seccion({ s }: { s: SeccionPerfil }) {
   const actual = s.reglas.find((x) => x.id === elegida) ?? reglas.find((x) => x.estado === 'falta') ?? reglas[0]
   return (
     <section aria-label={s.titulo} className="contents">
-      <section className="flex flex-wrap items-center gap-x-10 gap-y-5 rounded-xl border bg-fondo p-6">
-        <p>
-          <span className="block text-sm font-semibold text-muted-foreground">{s.titulo}</span>
-          <span className="block text-5xl font-semibold tabular-nums">{s.puntaje.cumple}</span>
+      <section className="flex flex-col gap-3 rounded-xl bg-card px-5 py-4">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="w-full text-sm font-semibold text-muted-foreground">{s.titulo}</span>
+          <span className="font-mono text-3xl font-semibold tabular-nums">{s.puntaje.cumple}</span>
           <span className="text-muted-foreground">{t('pantalla-revisar.comun.reglas_cumplidas', { total: s.puntaje.total })}</span>
         </p>
-        <div className="min-w-0 flex-[1_1_320px]"><Muro hechas={s.puntaje.cumple} total={Math.max(s.puntaje.total, 1)} /></div>
-        {s.reglas.length - s.puntaje.total > 0 && <p className="basis-full text-sm text-muted-foreground">{t('pantalla-revisar.perfil.no_pude_medir', { n: s.reglas.length - s.puntaje.total })}</p>}
+        <Avance hechas={s.puntaje.cumple} total={Math.max(s.puntaje.total, 1)} />
+        {s.reglas.length - s.puntaje.total > 0 && <p className="text-sm text-muted-foreground">{t('pantalla-revisar.perfil.no_pude_medir', { n: s.reglas.length - s.puntaje.total })}</p>}
       </section>
       {!s.reglas.length ? (
         <Dicho tono="azul" titulo={t('pantalla-revisar.perfil.no_la_pude_encender')}>{t('pantalla-revisar.perfil.no_la_pude_encender_texto')}</Dicho>

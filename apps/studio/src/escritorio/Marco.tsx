@@ -37,7 +37,7 @@ const DE_PUZEL = () => [['/conectar', tr('pantalla-marco.menu.conectar'), Plug],
 
 function Item({ to, n, I, cuenta }: { to: string; n: string; I: typeof House; cuenta?: number | null }) {
   return (
-    <Link to={to} className={cn('flex h-9 shrink-0 items-center gap-3 rounded-lg border border-transparent px-2.5 font-medium text-foreground/90 hover:bg-accent', foco)} activeProps={{ className: '!border-border bg-card', 'aria-current': 'page' }}>
+    <Link to={to} className={cn('flex h-9 shrink-0 items-center gap-3 rounded-lg px-2.5 font-medium text-foreground/90 hover:bg-[var(--lado-encima)]', foco)} activeProps={{ className: '!bg-[var(--lado-activo)] text-foreground', 'aria-current': 'page' }}>
       <I className="size-[17px] shrink-0 text-enlace" aria-hidden />
       <span className="min-w-0 flex-1 truncate">{n}</span>
       {!!cuenta && <span className="text-sm text-muted-foreground tabular-nums">{cuenta}</span>}
@@ -64,12 +64,12 @@ function TuApp() {
   const fila = cn('flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-accent', foco)
   return (
     <div ref={ref} className="relative" style={quieto}>
-      <button type="button" aria-haspopup="menu" aria-expanded={abierto} onClick={() => setAbierto((x) => !x)} className={cn('flex h-[34px] cursor-pointer items-center gap-2.5 rounded-lg border border-input bg-card px-3 font-medium hover:bg-accent', foco)}>
+      <button type="button" aria-haspopup="menu" aria-expanded={abierto} onClick={() => setAbierto((x) => !x)} className={cn('flex h-[34px] cursor-pointer items-center gap-2.5 rounded-lg bg-[var(--boton-gris)] px-3 font-medium hover:bg-[var(--boton-gris-encima)]', foco)}>
         <span className="max-w-60 truncate">{app?.nombre ?? t('pantalla-marco.tuapp.elige')}</span>
         <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
       </button>
       {abierto && (
-        <div role="menu" aria-label={t('pantalla-marco.comun.tus_apps')} className="absolute top-10 left-0 z-[70] max-h-[70vh] w-72 overflow-y-auto rounded-xl border border-input bg-popover p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.45)]">
+        <div role="menu" aria-label={t('pantalla-marco.comun.tus_apps')} className="absolute top-10 left-0 z-[70] max-h-[70vh] w-72 overflow-y-auto rounded-xl bg-popover p-1.5 shadow-[0_8px_28px_rgb(0_0_0/0.3)]">
           {apps.map((a) => (
             <button key={a.id} type="button" role="menuitem" className={fila} onClick={() => (elegir(a.id), setAbierto(false), void ir({ to: '/' }))}>
               <span className="min-w-0 flex-1"><span className="block truncate font-medium">{a.nombre}</span><span className="block text-[13px] text-muted-foreground">{ESTADO[a.fase]}</span></span>
@@ -208,7 +208,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
   return (
     <div className="relative flex h-full flex-col overflow-clip bg-fondo text-[15px]">
       <a href="#contenido" onClick={(e) => (e.preventDefault(), document.getElementById('marco')?.focus())} className="sr-only z-[90] rounded-lg bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2">{t('pantalla-marco.marco.saltar')}</a>
-      <header className="flex h-12 shrink-0 items-center border-b pl-4" style={arrastra} onDoubleClick={(e) => e.target === e.currentTarget && pe().ventana('agrandar')}>
+      <header className="flex h-12 shrink-0 items-center pl-4" style={arrastra} onDoubleClick={(e) => e.target === e.currentTarget && pe().ventana('agrandar')}>
         <Link to="/bienvenida" style={quieto} className={cn('mr-5 flex items-center gap-3.5 rounded-md text-base font-semibold', foco)}><Logo className="size-5" /> Puzel</Link>
         <TuApp />
         <span className="ml-auto flex">
@@ -218,7 +218,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
         </span>
       </header>
       <div className="flex min-h-0 flex-1">
-        <nav aria-label={t('pantalla-marco.riel.aria')} className="flex w-12 shrink-0 flex-col border-r">
+        <nav aria-label={t('pantalla-marco.riel.aria')} className="flex w-12 shrink-0 flex-col">
           {RIEL().map(([to, n, I]) =>
             to === 'buscar' ? (
               <span key={to} className="contents">
@@ -235,7 +235,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
             {menuChico ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
           </button>
         </nav>
-        <nav aria-label={t('pantalla-marco.menu.secciones')} hidden={menuChico} className="flex w-[268px] shrink-0 flex-col overflow-y-auto border-r px-3.5 py-3.5 [scrollbar-width:thin] max-[1000px]:hidden">
+        <nav aria-label={t('pantalla-marco.menu.secciones')} hidden={menuChico} className="flex w-[268px] shrink-0 flex-col overflow-y-auto px-3.5 py-3.5 [scrollbar-width:thin] max-[1000px]:hidden">
           <button type="button" onClick={() => void abrir('vacia')} className={btn({ variant: 'primary', size: 'md', className: 'w-full text-[15px]' })}><Terminal /> {t('pantalla-marco.menu.abrir_terminal')}</button>
           {app && (
             <div className="mt-2 grid gap-2">
@@ -244,12 +244,12 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
               <Link to="/mi/mapa-app" className={btn({ size: 'md', className: 'text-[15px]' })}><Network /> {t('pantalla-marco.menu.arquitectura')}</Link>
             </div>
           )}
-          <hr className="my-2.5 shrink-0" />
+          <div aria-hidden className="h-4 shrink-0" />
           {app ? DE_APP().filter(([to]) => !app.abierta || to === '/notas' || to === '/mi/revisar').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c === 'notas' ? notasPendientes : c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n={t('pantalla-marco.menu.empezar')} I={House} /><Item to="/crear" n={t('pantalla-marco.comun.crear_app')} I={Plus} /></>}
-          <hr className="my-2.5 shrink-0" />
+          <div aria-hidden className="h-4 shrink-0" />
           {PARA_APP().map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
           <span className="min-h-3 flex-1" />
-          <hr className="mb-2.5 shrink-0" />
+          <div aria-hidden className="h-2.5 shrink-0" />
           {DE_PUZEL().map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
         </nav>
         {/* la terminal anclada donde la persona quiera: la página se acomoda al lado, o queda detrás si va al medio */}
@@ -258,7 +258,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <div id="ancla-arriba" className="contents" />
             {arrastrando && (
-              <div aria-hidden className="pointer-events-none fixed inset-3 z-[70] grid place-items-center rounded-2xl border-2 border-dashed border-[#62b4d8] bg-[#62b4d8]/10 text-xl font-semibold text-[#cfeaf6]">{t('pantalla-marco.arrastrar.suelta')}</div>
+              <div aria-hidden className="pointer-events-none fixed inset-3 z-[70] grid place-items-center rounded-xl bg-[#62b4d8]/20 text-xl font-semibold text-[#cfeaf6]">{t('pantalla-marco.arrastrar.suelta')}</div>
             )}
             <main id="marco" tabIndex={-1} className="min-h-0 min-w-0 flex-1 overflow-clip bg-background outline-none has-[~#ancla-medio>*]:hidden">{children ?? <Outlet />}</main>
             <div id="ancla-medio" className="contents" />
@@ -267,7 +267,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
           <div id="ancla-derecha" className="contents" />
         </div>
       </div>
-      <footer className="flex h-9 shrink-0 items-center gap-5 border-t px-4 text-sm text-muted-foreground">
+      <footer className="flex h-9 shrink-0 items-center gap-5 px-4 text-sm text-muted-foreground">
         {/* la rama y sincronizar, abajo a la izquierda como en VS Code */}
         <span className="-ml-2 flex items-center gap-1"><BarraGit /></span>
         <Link to="/ajustes" search={{ ver: 'computador' }} title={t('pantalla-marco.pie.computador_titulo')} className={cn('flex min-w-0 items-center gap-2 rounded', foco, partes && (mal ? 'text-destructive' : falta ? 'text-aviso' : 'text-enlace'))}><Monitor className="size-4 shrink-0" aria-hidden /><span className="truncate">{!partes ? t('pantalla-marco.pie.revisando') : dichoComputador(partes)}</span></Link>

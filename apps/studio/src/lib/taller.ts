@@ -66,10 +66,17 @@ const CABECERA = { 'x-puzel-action': 'taller' }
 export async function pedir<T>(ruta: string, cuerpo?: object): Promise<T> {
   const r = await fetch(`/__puzel/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
   const j = await r?.json().catch(() => null)
-  if (!r?.ok || !j) throw new Error(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.')
+  if (!r?.ok || !j) throw new ErrorTaller(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.', typeof j?.detalle === 'string' ? j.detalle : '')
   return j as T
 }
+/** Un error del motor: lo que se le dice a la persona y, aparte, lo técnico (lo que dijo el programa) para mostrarlo plegado. */
+export class ErrorTaller extends Error {
+  constructor(mensaje: string, readonly detalle = '') {
+    super(mensaje)
+  }
+}
 export const textoDe = (e: unknown) => (e instanceof Error ? e.message : 'Algo falló. Intenta de nuevo.')
+export const detalleDe = (e: unknown) => (e instanceof ErrorTaller ? e.detalle : '')
 export const ESTADO: Record<Fase, string> = { trabajando: 'Trabajando', probando: 'Probándola', lista: 'Lista', con_pendientes: 'Le falta un poco', detenida: 'Detenida', fallo: 'No resultó' }
 export const andando = (f?: Fase) => f === 'trabajando' || f === 'probando'
 

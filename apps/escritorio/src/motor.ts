@@ -41,8 +41,10 @@ export class Encendido {
   motor: Promise<Motor> | null = null
   /** antes: lo que hay que hacer primero (en Mac, encender la máquina Linux) */
   constructor(private donde: Donde, private alCaerse: () => void, private lima?: Lima, private antes: () => Promise<void> = async () => {}) {}
-  enciende(idioma: Idioma = 'es'): Promise<Motor> {
+  /** paso: avisa cuándo parte el motor y cuándo ya dijo dónde escucha (desde ahí se espera que responda). */
+  enciende(idioma: Idioma = 'es', paso: (que: 'encender' | 'esperar') => void = () => {}): Promise<Motor> {
     return (this.motor ??= this.antes().then(() => new Promise((ok, mal) => {
+      paso('encender')
       const [cmd, args] = comandoMotor(this.donde, sistema(), this.lima)
       const h = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
       this.h = h
@@ -57,7 +59,10 @@ export class Encendido {
         clearTimeout(reloj)
         const m = JSON.parse(l) as Motor & { error?: string }
         if (m.error) mal(new Error(m.error))
-        else void responde(m, idioma).then(() => ok(m), mal)
+        else {
+          paso('esperar')
+          void responde(m, idioma).then(() => ok(m), mal)
+        }
       })
       h.on('error', (e) => mal(e))
       h.on('exit', () => {

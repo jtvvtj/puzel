@@ -87,13 +87,13 @@ export function FiltersPanel({ view, onView, totalCount, favoritesCount, collect
               onBlur={() => !newName.trim() && setNewName(null)}
               onKeyDown={(e) => e.key === 'Escape' && setNewName(null)}
               placeholder={tr('piezas.comun.ej_proyecto_x')}
-              className="h-8 w-full rounded-lg border bg-background px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-8 w-full rounded-lg bg-[var(--campo)] px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </form>
         )}
       </Section>
 
-      <div className="flex items-center justify-between border-t pt-4">
+      <div className="flex items-center justify-between pt-4">
         <span className="px-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{tr('piezas.comun.filtros')}</span>
         {activeCount > 0 && (
           <button type="button" onClick={onClear} className="rounded px-2 text-xs font-medium text-enlace hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
@@ -200,7 +200,7 @@ function Facet({
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder={tr('piezas.facetas.filtrar_placeholder', { titulo: title.toLowerCase() })}
-                className="h-7 w-full rounded-md border bg-background pr-2 pl-7 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-7 w-full rounded-md bg-[var(--campo)] pr-2 pl-7 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
           )}

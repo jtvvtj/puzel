@@ -55,7 +55,7 @@ function Elegir({ op }: { op: Opciones }) {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {op.tipos.map((t) => (
           <li key={t.id}>
-            <Link to="/crear" search={{ tipo: t.id, desc: texto.trim() || undefined }} className="block h-full rounded-xl border bg-card px-5 py-4 transition-colors hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+            <Link to="/crear" search={{ tipo: t.id, desc: texto.trim() || undefined }} className="block h-full rounded-xl bg-card px-5 py-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
               <span className="block text-base font-semibold">{t.titulo}</span>
               <span className="mt-0.5 block text-muted-foreground">{t.ejemplo}</span>
             </Link>
@@ -140,7 +140,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
             <Cabeza>{tr('pantalla-crear.formulario.aspecto')}</Cabeza>
             <div role="radiogroup" aria-label={tr('pantalla-crear.formulario.aspecto_aria')} className="grid gap-3.5 p-5 sm:grid-cols-3">
               {op.estilos.map((e) => (
-                <label key={e.id} className={cn('relative cursor-pointer overflow-hidden rounded-[11px] border has-focus-visible:ring-2 has-focus-visible:ring-ring', d.estilo === e.id ? 'border-ring ring-2 ring-ring' : 'border-input')}>
+                <label key={e.id} className={cn('relative cursor-pointer overflow-hidden rounded-[11px] has-focus-visible:ring-2 has-focus-visible:ring-ring', d.estilo === e.id ? 'outline-2 outline-offset-2 outline-ring' : '')}>
                   <input type="radio" name="estilo" className="sr-only" checked={d.estilo === e.id} onChange={() => setD({ ...d, estilo: e.id })} />
                   <Muestra estilo={e.id} nombre={d.nombre} />
                   <span className="flex items-center gap-2 bg-accent px-3.5 py-2.5 font-medium">
@@ -171,7 +171,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
           ) : op.constructores.length ? (
             <>
               <QuienConstruye quienes={op.constructores} valor={d.modelo} alElegir={(modelo) => setD({ ...d, modelo })} />
-              <p className="border-t pt-4 text-sm text-muted-foreground">{tr('pantalla-crear.formulario.aviso')}</p>
+              <p className="pt-4 text-sm text-muted-foreground">{tr('pantalla-crear.formulario.aviso')}</p>
               {error && <Dicho>{error}</Dicho>}
               <Button type="submit" variant="primary" size="lg" className="w-full" disabled={enviando || !d.nombre.trim()}>
                 <span className="truncate">{enviando ? tr('pantalla-crear.formulario.empezando') : tr('pantalla-crear.formulario.crear', { nombre: d.nombre.trim() || tr('pantalla-crear.mi_app') })}</span>

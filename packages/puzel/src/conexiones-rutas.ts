@@ -4,10 +4,13 @@
  *                               tiene adaptador («Agregar a tu app») y qué claves pide.
  *   POST /conexiones/agregar    { app, id } copia el adaptador a la app y anota las claves en su ejemplo de .env.
  */
+import { existsSync, readFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { join } from 'node:path'
 import { adaptadores, agregarAdaptador, formaDe } from './adaptadores'
 import { cargarConexiones, CATEGORIAS, type Catalogo } from './conexiones'
 import { t } from './idioma'
+import { PUZEL_ROOT } from './paths'
 
 /** Texto traducido si existe la clave; si no, el original del catálogo (en español). */
 const o = (clave: string, original: string) => {
@@ -16,9 +19,24 @@ const o = (clave: string, original: string) => {
 }
 const llave = (id: string) => id.replace(/-/g, '_')
 
+/** Los íconos públicos de cada sitio (data/conexiones/iconos, los baja packages/puzel/scripts/iconos-conexiones.ts).
+ *  La pantalla los trae con su propio armado; aquí solo se dice cuál le toca a cada una y si necesita fondo. */
+export const ICONOS_DIR = join(PUZEL_ROOT, 'data', 'conexiones', 'iconos')
+type Tono = 'oscuro' | 'claro' | null
+export function iconosDeConexiones(dir = ICONOS_DIR): Map<string, { archivo: string; tono: Tono }> {
+  const m = new Map<string, { archivo: string; tono: Tono }>()
+  try {
+    const f = JSON.parse(readFileSync(join(dir, 'fuentes.json'), 'utf8')) as { iconos?: Record<string, { tono?: Tono }> }
+    for (const [id, x] of Object.entries(f.iconos ?? {})) if (/^[a-z0-9-]+$/.test(id) && existsSync(join(dir, `${id}.png`))) m.set(id, { archivo: `${id}.png`, tono: x.tono ?? null })
+  } catch { /* sin íconos: la pantalla dibuja las iniciales */ }
+  return m
+}
+
 let cache: Catalogo | null = null
+let iconos: ReturnType<typeof iconosDeConexiones> | null = null
 export function catalogoParaPantalla(c: Catalogo = (cache ??= cargarConexiones())) {
   const ads = new Map(adaptadores().map((a) => [a.id, a]))
+  const ics = (iconos ??= iconosDeConexiones())
   const activas = c.conexiones.filter((x) => x.estado === 'activo')
   const paises = [...new Set(activas.flatMap((x) => x.paises))].sort((a, b) => (a === 'global' ? -1 : b === 'global' ? 1 : a.localeCompare(b)))
   return {
@@ -43,6 +61,9 @@ export function catalogoParaPantalla(c: Catalogo = (cache ??= cargarConexiones()
         mcp: x.mcp ?? null,
         verificado: x.verificado,
         logo: x.logo.estado,
+        // el ícono público de su sitio (nombre de archivo en data/conexiones/iconos) y si pide fondo; null = iniciales
+        icono: ics.get(x.id)?.archivo ?? null,
+        icono_tono: ics.get(x.id)?.tono ?? null,
         // solo las que se muestran (activas); el validador ya revisó que existan
         alternativas: (x.alternativas ?? []).filter((id) => activas.some((y) => y.id === id)),
         adaptador: a ? { claves: a.claves.map((k) => ({ nombre: k.nombre, obligatoria: k.obligatoria, secreta: k.secreta, explica: t(k.explica), forma: formaDe(a, k.nombre) })), formas: a.grupos?.length ?? 0, uso: t(a.uso) } : null,

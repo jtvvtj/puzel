@@ -34,7 +34,7 @@ export function CodeView({ code, lang = 'tsx', maxHeight = 560, className, bare 
     }
   }, [code, lang, theme])
   return (
-    <div className={cn('relative overflow-hidden', !bare && 'rounded-xl border bg-card', className)}>
+    <div className={cn('relative overflow-hidden', !bare && 'rounded-xl bg-card', className)}>
       {!bare && <CopyButton text={code} className="absolute top-2 right-2 z-10" />}
       <div
         tabIndex={0}
@@ -57,8 +57,8 @@ export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { file
   const code = sources[active]
   const lines = code ? code.split('\n').length : 0
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-      <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
+    <div className="overflow-hidden rounded-2xl bg-card">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-2">
         <div role="tablist" aria-label={tr('pantalla-piezas-2.codigo.archivos')} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {files.map((f) => (
             <button
@@ -89,7 +89,7 @@ export function CodeBrowser({ files, sources, initial, maxHeight = 600 }: { file
               a.click()
               setTimeout(() => URL.revokeObjectURL(url), 1000)
             }}
-            className="inline-flex h-7 items-center gap-1.5 rounded-md border bg-background px-2 text-xs hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="inline-flex h-7 items-center gap-1.5 rounded-md bg-background px-2 text-xs hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             aria-label={tr('pantalla-piezas-2.codigo.descargar_archivo', { archivo: active })}
           >
             <Download className="size-3.5" />
@@ -118,7 +118,7 @@ export function CopyButton({ text, className, label }: { text: string; className
     <button
       type="button"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border bg-background/90 px-2 py-1 text-xs backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+        'inline-flex items-center gap-1.5 rounded-md bg-background/90 px-2 py-1 text-xs transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         className,
       )}
       aria-label={label ?? tr('pantalla-piezas-2.codigo.copiar_portapapeles')}

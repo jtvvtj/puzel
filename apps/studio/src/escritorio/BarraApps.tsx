@@ -58,7 +58,7 @@ export function BarraApps() {
         <span className="truncate">{titulo}</span>
       </button>
       {abierta && (
-        <div role="menu" aria-label={t('pantalla-marco.barra.aria')} className="absolute bottom-8 left-0 z-[70] w-[min(560px,80vw)] rounded-xl border border-input bg-popover p-1.5 text-[15px] text-popover-foreground shadow-[0_24px_60px_rgb(0_0_0/0.45)]">
+        <div role="menu" aria-label={t('pantalla-marco.barra.aria')} className="absolute bottom-8 left-0 z-[70] w-[min(560px,80vw)] rounded-xl bg-popover p-1.5 text-[15px] text-popover-foreground shadow-[0_8px_28px_rgb(0_0_0/0.3)]">
           {todas.map((a) => (
             <button key={a.id} type="button" role="menuitem" onClick={() => (setAbierta(false), irA(a.id))} className={cn('flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-accent', foco)}>
               <span className={andando(a.fase) ? 'text-enlace' : 'text-aviso'}>{icono(a)}</span>

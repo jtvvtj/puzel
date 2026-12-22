@@ -46,7 +46,7 @@ const letraComun = (doc: FreeDoc) => {
 export type AlignOp = 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom' | 'hdist' | 'vdist'
 
 const label = 'mb-1 block text-[12px] font-medium text-muted-foreground'
-const input = 'h-8 w-full rounded-md border bg-background px-2 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25'
+const input = 'h-8 w-full rounded-md bg-[var(--campo)] px-2 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 function Field({ name, children }: { name: string; children: ReactNode }) {
   return (
@@ -69,7 +69,7 @@ function Color({ name, value, onChange }: { name: string; value: string; onChang
   return (
     <Field name={name}>
       <span className="flex items-center gap-2">
-        <input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : '#000000'} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded-md border bg-background p-0.5" />
+        <input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : '#000000'} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded-md bg-[var(--campo)] p-0.5" />
         <input className={input} value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
       </span>
     </Field>
@@ -80,7 +80,7 @@ function Seg<T extends string>({ name, value, options, onChange }: { name: strin
   return (
     <div>
       <span className={label}>{name}</span>
-      <div className="flex overflow-hidden rounded-md border text-[12px]">
+      <div className="flex overflow-hidden rounded-md bg-[var(--campo)] text-[12px]">
         {options.map(([v, l]) => (
           <button key={v} type="button" onClick={() => onChange(v)} className={cn('flex-1 py-1.5', value === v ? 'bg-primary text-primary-foreground' : 'hover:bg-accent')} aria-pressed={value === v}>
             {l}
@@ -93,7 +93,7 @@ function Seg<T extends string>({ name, value, options, onChange }: { name: strin
 
 function IconBtn({ label: l, onClick, children, danger }: { label: string; onClick: () => void; children: ReactNode; danger?: boolean }) {
   return (
-    <button type="button" onClick={onClick} title={l} aria-label={l} className={cn('grid size-8 place-items-center rounded-md border bg-card hover:bg-accent [&_svg]:size-4', danger && 'text-destructive hover:bg-destructive/10')}>
+    <button type="button" onClick={onClick} title={l} aria-label={l} className={cn('pz-gris grid size-8 place-items-center rounded-md [&_svg]:size-4', danger && 'text-destructive hover:bg-destructive/10')}>
       {children}
     </button>
   )
@@ -121,7 +121,7 @@ export function Inspector({ doc, sel, update, updateDoc, actions, ponerLetra }: 
         <Color name={tr('pantalla-lienzo.comun.fondo')} value={doc.background} onChange={(background) => updateDoc({ background })} />
         <Num name={tr('pantalla-lienzo.inspector.alto_px')} value={doc.height} min={200} max={40000} onChange={(height) => updateDoc({ height })} />
         {doc.elements.some((e) => e.type === 'text' || e.type === 'button') ? <Letra name={tr('pantalla-lienzo.inspector.letra_todo')} value={letraComun(doc)} onChange={ponerLetra} /> : <ProbarEnTuApp />}
-        <div className="rounded-xl border bg-muted/40 p-3 text-[12px] leading-5 text-muted-foreground">
+        <div className="rounded-xl bg-card p-3 text-[12px] leading-5 text-muted-foreground">
           <p className="font-medium text-foreground">{tr('pantalla-lienzo.inspector.como_se_uso')}</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-4">
             <li>{tr('pantalla-lienzo.inspector.uso1')}</li>
@@ -255,7 +255,7 @@ export function Inspector({ doc, sel, update, updateDoc, actions, ponerLetra }: 
 
       {el.type === 'image' && typeof p.icono !== 'string' && (
         <>
-          <button type="button" onClick={() => actions.pickImage(el.id)} className="flex h-9 items-center justify-center gap-2 rounded-md border bg-card text-[13px] font-medium hover:bg-accent">
+          <button type="button" onClick={() => actions.pickImage(el.id)} className="flex h-9 items-center justify-center gap-2 pz-gris rounded-md text-[13px] font-medium">
             <ImagePlus className="size-4" /> {p.src ? tr('pantalla-lienzo.inspector.cambiar_imagen') : tr('pantalla-lienzo.comun.subir_imagen')}
           </button>
           <Field name="URL">
@@ -305,7 +305,7 @@ export function Inspector({ doc, sel, update, updateDoc, actions, ponerLetra }: 
         </>
       )}
 
-      <div className="grid grid-cols-2 gap-2 border-t pt-4">
+      <div className="grid grid-cols-2 gap-2 pt-4">
         <Num name="X" value={el.x} min={-2000} max={8000} onChange={(x) => update(el.id, { x })} />
         <Num name="Y" value={el.y} min={-2000} max={40000} onChange={(y) => update(el.id, { y })} />
         <Num name={tr('pantalla-lienzo.comun.ancho')} value={el.w} min={8} max={8000} onChange={(w) => update(el.id, { w })} />

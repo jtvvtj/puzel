@@ -1,0 +1,570 @@
+{
+ "id": "nestjs-cqrs-sqs",
+ "repo": "kyhsa93/nestjs-rest-cqrs-example",
+ "url": "https://github.com/kyhsa93/nestjs-rest-cqrs-example",
+ "commit": "da66be5d5868b88f631df354e5d26af310618bcb",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "NestJS CQRS/DDD + MySQL + outbox → SQS/SNS + SES + Secrets Manager (AWS por SDK; LocalStack en dev; k8s)",
+ "resumen": "API NestJS con CQRS. Escribe agregados y eventos de dominio en una tabla outbox (misma transacción MySQL); un poller (@Cron cada 5 s) publica a SQS (domain-events); un consumidor (@Interval 5 s) lee SQS y publica eventos de integración a SNS (temas AccountOpened…), suscritos a la cola SQS «example»; el módulo de notificaciones consume esa cola y envía correo por SES. La clave de la base sale de Secrets Manager. Infra AWS creada con awslocal en dev; en producción el manifest k8s pide pegar URLs de colas creadas a mano (placeholders <ACCOUNT_ID>).",
+ "componentes": [
+  {
+   "id": "borde:proxy",
+   "nombre": "nginx",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "proxy"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "docker-compose.yml",
+     "linea": 3,
+     "extracto": "image: nginx:alpine"
+    }
+   ]
+  },
+  {
+   "id": "servidor:api",
+   "nombre": "API NestJS (CQRS)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/account/interface/accounts-controller.ts",
+     "linea": 119,
+     "extracto": "@Post('accounts')"
+    }
+   ]
+  },
+  {
+   "id": "servidor:worker",
+   "nombre": "Poller/consumidor de outbox y eventos",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/outbox/outbox-poller.ts",
+     "linea": 19,
+     "extracto": "@Cron(CronExpression.EVERY_5_SECONDS)"
+    },
+    {
+     "archivo": "src/outbox/outbox-consumer.ts",
+     "linea": 29,
+     "extracto": "@Interval(5000)"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "tipo": [
+      "cron"
+     ]
+    }
+   ],
+   "nota": "corre dentro del mismo proceso Nest"
+  },
+  {
+   "id": "datos:mysql",
+   "nombre": "MySQL (TypeORM) + outbox",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "mysql"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "libs/database/database-module.ts",
+     "linea": 66,
+     "extracto": "type: 'mysql',"
+    },
+    {
+     "archivo": "docker-compose.yml",
+     "linea": 50,
+     "extracto": "image: mysql:8.4"
+    }
+   ]
+  },
+  {
+   "id": "aws:sqs",
+   "nombre": "Amazon SQS (example, domain-events + DLQ)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ],
+    "proveedor": [
+     "aws",
+     "sqs"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "libs/message/message-module.ts",
+     "linea": 39,
+     "extracto": "private readonly sqsClient = new SQSClient({"
+    },
+    {
+     "archivo": "libs/message/message-module.ts",
+     "linea": 191,
+     "extracto": "new SendMessageCommand({"
+    }
+   ]
+  },
+  {
+   "id": "aws:sns",
+   "nombre": "Amazon SNS (temas de eventos)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ],
+    "proveedor": [
+     "aws",
+     "sns"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "libs/message/message-module.ts",
+     "linea": 147,
+     "extracto": "private readonly snsClient = new SNSClient({"
+    },
+    {
+     "archivo": "libs/message/message-module.ts",
+     "linea": 159,
+     "extracto": "await this.snsClient.send(new PublishCommand(message));"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "tipo": [
+      "nube",
+      "tercero"
+     ],
+     "proveedor": [
+      "aws"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aws:ses",
+   "nombre": "Amazon SES",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "aws",
+     "ses"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/notification/infrastructure/adaptor/email-adaptor-implement.ts",
+     "linea": 8,
+     "extracto": "private readonly sesClient = new SESClient({"
+    }
+   ]
+  },
+  {
+   "id": "aws:secretsmanager",
+   "nombre": "AWS Secrets Manager",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "nube",
+     "tercero"
+    ],
+    "proveedor": [
+     "aws",
+     "secretsmanager"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "libs/secret/secret-manager.ts",
+     "linea": 10,
+     "extracto": "const client = new SecretsManagerClient({"
+    },
+    {
+     "archivo": "libs/secret/secret-manager.ts",
+     "linea": 22,
+     "extracto": "new GetSecretValueCommand({ SecretId: secretId }),"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "datos",
+     "tipo": [
+      "base",
+      "archivos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cliente:navegador",
+   "nombre": "Cliente de la API",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador",
+     "movil"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/account/interface/accounts-controller.ts",
+     "linea": 119,
+     "extracto": "@Post('accounts')"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "borde:proxy",
+   "a": "servidor:api",
+   "protocolo": [
+    "https",
+    "interno",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "docker-compose.yml",
+     "linea": 3,
+     "extracto": "image: nginx:alpine"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:mysql",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/outbox/outbox-writer.ts",
+     "linea": 17,
+     "extracto": "await writeConnection.manager.getRepository(OutboxEntity).save(rows);"
+    }
+   ]
+  },
+  {
+   "de": "servidor:worker",
+   "a": "aws:sqs",
+   "protocolo": [
+    "sdk",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/outbox/outbox-poller.ts",
+     "linea": 34,
+     "extracto": "await this.sqsClient.send("
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:sns",
+   "protocolo": [
+    "sdk",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "libs/message/message-module.ts",
+     "linea": 159,
+     "extracto": "await this.snsClient.send(new PublishCommand(message));"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:ses",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/notification/infrastructure/adaptor/email-adaptor-implement.ts",
+     "linea": 14,
+     "extracto": "await this.sesClient.send("
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:secretsmanager",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "libs/secret/secret-manager.ts",
+     "linea": 22,
+     "extracto": "new GetSecretValueCommand({ SecretId: secretId }),"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "guardar",
+   "nombre": "Abrir cuenta (outbox)",
+   "disparador": "POST /accounts",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST /accounts",
+     "evidencia": {
+      "archivo": "src/account/interface/accounts-controller.ts",
+      "linea": 119,
+      "extracto": "@Post('accounts')"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:mysql",
+     "accion": "guarda cuenta + evento en outbox (misma transacción)",
+     "evidencia": {
+      "archivo": "src/outbox/outbox-writer.ts",
+      "linea": 17,
+      "extracto": "await writeConnection.manager.getRepository(OutboxEntity).save(rows);"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:worker",
+     "a": "datos:mysql",
+     "accion": "lee outbox cada 5 s",
+     "evidencia": {
+      "archivo": "src/outbox/outbox-poller.ts",
+      "linea": 19,
+      "extracto": "@Cron(CronExpression.EVERY_5_SECONDS)"
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:worker",
+     "a": "aws:sqs",
+     "accion": "publica evento de dominio",
+     "evidencia": {
+      "archivo": "src/outbox/outbox-poller.ts",
+      "linea": 34,
+      "extracto": "await this.sqsClient.send("
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tarea",
+   "nombre": "Notificar por correo",
+   "disparador": "cola SQS example",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:api",
+     "a": "aws:sns",
+     "accion": "publica evento de integración",
+     "evidencia": {
+      "archivo": "libs/message/message-module.ts",
+      "linea": 159,
+      "extracto": "await this.snsClient.send(new PublishCommand(message));"
+     }
+    },
+    {
+     "n": 2,
+     "de": "aws:sns",
+     "a": "aws:sqs",
+     "accion": "suscripción tema→cola",
+     "evidencia": {
+      "archivo": ".aws/localstack.sh",
+      "linea": 10,
+      "extracto": ""
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:worker",
+     "a": "aws:sqs",
+     "accion": "ReceiveMessage",
+     "evidencia": {
+      "archivo": "libs/message/message-module.ts",
+      "linea": 49,
+      "extracto": "new ReceiveMessageCommand({"
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:api",
+     "a": "aws:ses",
+     "accion": "SendEmail",
+     "evidencia": {
+      "archivo": "src/notification/infrastructure/adaptor/email-adaptor-implement.ts",
+      "linea": 14,
+      "extracto": "await this.sesClient.send("
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tarea",
+   "nombre": "Tarea diaria de cuentas",
+   "disparador": "cron EVERY_DAY_AT_MIDNIGHT",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:worker",
+     "a": "datos:mysql",
+     "accion": "tarea programada",
+     "evidencia": {
+      "archivo": "src/account/infrastructure/scheduler/account-scheduler.ts",
+      "linea": 24,
+      "extracto": "@Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay Redis/BullMQ",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "redis",
+     "bullmq"
+    ]
+   }
+  },
+  {
+   "motivo": "no inventar tamaño/plan/costo de SQS/SES desde el código",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "aws"
+    ],
+    "conCostoNoEstimado": true
+   }
+  },
+  {
+   "motivo": "LocalStack es emulador de dev, no un servicio de producción",
+   "coincide": {
+    "nombreRe": "(?i)localstack",
+    "capa": "terceros"
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "compose",
+   "k8s",
+   "github-actions"
+  ],
+  "region": "ap-northeast-2",
+  "evidencia": [
+   {
+    "archivo": "manifest.yaml",
+    "linea": 1,
+    "extracto": "apiVersion: v1"
+   },
+   {
+    "archivo": "docker-compose.yml",
+    "linea": 20,
+    "extracto": "AWS_ENDPOINT: http://localstack:4566"
+   }
+  ],
+  "nota": "k8s Service LoadBalancer + Deployment (1 réplica) con IRSA; colas reales con placeholders <ACCOUNT_ID> → creadas a mano."
+ },
+ "notasSenior": [
+  "Patrón outbox transaccional: entrega al-menos-una-vez; los consumidores deben ser idempotentes.",
+  "DLQ con maxReceiveCount=3 configurada SOLO en el script de LocalStack: en producción no se sabe.",
+  "Poller y consumidor dentro del proceso API con 1 réplica: con N réplicas, varios pollers compiten por la outbox (falta lock/claim).",
+  "Secrets Manager en el arranque: si falla, la API no levanta."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "colas SQS (AWS_SQS_QUEUE_URL, SQS_DOMAIN_EVENT_QUEUE_URL)",
+   "temas SNS (CreateTopic en código)",
+   "identidad SES (EMAIL)",
+   "secreto nest/database"
+  ],
+  "noSeSabe": [
+   "URLs/ARNs reales de colas y temas (placeholders en manifest.yaml)",
+   "DLQ y redrive en producción",
+   "identidad SES verificada / sandbox",
+   "rol IAM (IRSA) y sus permisos",
+   "costo real"
+  ]
+ }
+}

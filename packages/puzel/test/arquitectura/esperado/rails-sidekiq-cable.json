@@ -1,0 +1,332 @@
+{
+ "id": "rails-sidekiq-cable",
+ "repo": "nickjj/docker-rails-example",
+ "url": "https://github.com/nickjj/docker-rails-example",
+ "commit": "a9ea6ed6a27c78168b9fb3d2e85609e69bc34262",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Rails + Sidekiq + Action Cable (WebSocket) + Redis + Postgres (Docker Compose)",
+ "resumen": "Rails servido por puma (web), Sidekiq como worker de Active Job (servicio aparte), Action Cable en su propio puma (servicio «cable», puerto 28080) con adaptador Redis; Redis también como caché; Postgres. Active Storage en disco. No hay jobs ni canales propios todavía (solo las clases base).",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador (Hotwire)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/javascript/application.js",
+     "linea": 1,
+     "extracto": "// Entry point for the build script in your package.json."
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Rails (puma)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "compose.yaml",
+     "linea": 74,
+     "extracto": "web:"
+    },
+    {
+     "archivo": "app/controllers/pages_controller.rb",
+     "linea": 2,
+     "extracto": "def home"
+    }
+   ],
+   "tecnologia": "Rails"
+  },
+  {
+   "id": "servidor:worker",
+   "nombre": "Sidekiq",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "compose.yaml",
+     "linea": 93,
+     "extracto": "command: \"bundle exec sidekiq -C config/sidekiq.yml\""
+    },
+    {
+     "archivo": "config/application.rb",
+     "linea": 38,
+     "extracto": "config.active_job.queue_adapter = :sidekiq"
+    }
+   ]
+  },
+  {
+   "id": "servidor:ws",
+   "nombre": "Action Cable (WebSocket)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "tiempo-real"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "compose.yaml",
+     "linea": 104,
+     "extracto": "command: \"puma -p 28080 cable/config.ru\""
+    },
+    {
+     "archivo": "config/cable.yml",
+     "linea": 2,
+     "extracto": "adapter: \"redis\""
+    }
+   ]
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/database.yml",
+     "linea": 2,
+     "extracto": "adapter: \"postgresql\""
+    }
+   ]
+  },
+  {
+   "id": "datos:redis",
+   "nombre": "Redis (Sidekiq + Cable + caché)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache",
+     "cola"
+    ],
+    "proveedor": [
+     "redis"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/application.rb",
+     "linea": 31,
+     "extracto": "config.cache_store = :redis_cache_store, {"
+    },
+    {
+     "archivo": "config/cable.yml",
+     "linea": 3,
+     "extracto": "url: \"<%= ENV.fetch('REDIS_URL') { 'redis://redis:6379/1' } %>\""
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "datos",
+     "tipo": [
+      "cola"
+     ]
+    },
+    {
+     "capa": "datos",
+     "tipo": [
+      "cache"
+     ]
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/controllers/pages_controller.rb",
+     "linea": 2,
+     "extracto": "def home"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:ws",
+   "protocolo": [
+    "websocket"
+   ],
+   "modo": "asincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/channels/application_cable/connection.rb",
+     "linea": 2,
+     "extracto": "class Connection < ActionCable::Connection::Base"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/database.yml",
+     "linea": 2,
+     "extracto": "adapter: \"postgresql\""
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/application.rb",
+     "linea": 38,
+     "extracto": "config.active_job.queue_adapter = :sidekiq"
+    }
+   ]
+  },
+  {
+   "de": "servidor:worker",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "compose.yaml",
+     "linea": 93,
+     "extracto": "command: \"bundle exec sidekiq -C config/sidekiq.yml\""
+    }
+   ]
+  },
+  {
+   "de": "servidor:ws",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis"
+   ],
+   "modo": "asincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/cable.yml",
+     "linea": 2,
+     "extracto": "adapter: \"redis\""
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "pagina",
+   "nombre": "Abrir la portada",
+   "disparador": "PAGE /",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "GET /",
+     "evidencia": {
+      "archivo": "app/controllers/pages_controller.rb",
+      "linea": 2,
+      "extracto": "def home"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no inventar jobs o canales concretos",
+   "coincide": {
+    "flujo": {
+     "tipo": [
+      "tarea"
+     ]
+    }
+   }
+  },
+  {
+   "motivo": "no hay S3 (Active Storage en disco)",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "aws",
+     "s3"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "compose",
+   "github-actions"
+  ]
+ },
+ "notasSenior": [
+  "Redis único para cola, pub/sub de Cable y caché: punto único de falla y eviction puede borrar trabajos (usar instancias separadas o noeviction).",
+  "Cable en proceso aparte: escalar conexiones WS independiente del web."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

@@ -12,7 +12,7 @@ import { Selector } from '@/components/Selector'
 import { LogoIA } from '@/components/ElegirModelo'
 import { cn } from '@/lib/cn'
 import { IDIOMAS, useIdioma, useT, type Idioma } from '@/lib/idioma'
-import { andando, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resumen, type Version } from '@/lib/taller'
+import { andando, detalleDe, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resumen, type Version } from '@/lib/taller'
 import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
 import { SIMPLE } from '@/lib/computador'
 import { useAjustes, type AjustesT } from './ajustes'
@@ -25,6 +25,7 @@ import { escribeComando } from './comando'
 import type { Parte } from './Marco'
 import { Simbolo } from './Terminal'
 import { useVentanas } from './ventanas'
+import { VerDetalle } from './VerDetalle'
 
 // ---------------------------------------------------------------- la mesa: tu código y tu app, con la terminal encima
 export function MesaPage() {
@@ -48,6 +49,7 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
   const [vista, setVista] = useState<string | null>(null)
   const [estado, setEstado] = useState<'abriendo' | 'lista' | 'mal'>('abriendo')
   const [error, setError] = useState('')
+  const [detalle, setDetalle] = useState('')
   const [cel, setCel] = useState(false)
   const [vez, setVez] = useState(0)
   // desde «Notas»: se abre en la página de la nota
@@ -59,6 +61,7 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
     async (rearmar: boolean) => {
       setEstado('abriendo')
       setError('')
+      setDetalle('')
       try {
         // en una carpeta tuya no se rearma: se apaga y se vuelve a encender
         if (rearmar && app.abierta) await pedir(`/apps/${app.id}/cerrar`, {})
@@ -69,6 +72,7 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
       } catch (e) {
         setEstado('mal')
         setError(textoDe(e))
+        setDetalle(detalleDe(e))
       }
     },
     [app.id, app.abierta],
@@ -83,8 +87,8 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
     panel.abrirIa()
   }
   return (
-    <section aria-label={t('pantalla-ajustes-2.asivaquedando.titulo')} className={cn('flex w-full min-w-0 flex-col border-l', className)}>
-      <div className="flex h-12 shrink-0 items-center border-b bg-fondo pr-2 pl-4">
+    <section aria-label={t('pantalla-ajustes-2.asivaquedando.titulo')} className={cn('flex w-full min-w-0 flex-col bg-fondo', className)}>
+      <div className="flex h-12 shrink-0 items-center bg-fondo pr-2 pl-4">
         <h2 className="truncate font-semibold">{t('pantalla-ajustes-2.asivaquedando.titulo')}</h2>
         <span className="ml-auto flex">
           {url && <Anotar app={app.id} conPagina ligada={() => ({ tipo: 'pagina', ruta: paginaQueSeVe(app.nombre) ?? (pagina || '/') })} className={btn({ variant: 'ghost', size: 'icon-sm' })}><StickyNote aria-label={t('pantalla-ajustes-2.asivaquedando.anotar')} /></Anotar>}
@@ -98,7 +102,7 @@ export function AppAlLado({ app, panel, className }: { app: Resumen; panel?: Pan
         {enciende && estado !== 'mal' ? (
           !vista ? <Espera>{lado?.marco ? t('pantalla-ajustes-2.asivaquedando.encendiendo_marco', { marco: lado.marco }) : t('pantalla-ajustes-2.asivaquedando.encendiendo')}</Espera> : <Marquito url={pagina && vista ? new URL(pagina, vista).href : vista} ancho={ancho} clave={`${vez}${cel}`} nombre={app.nombre} />
         ) : !app.abierta ? (
-          <Dicho der={<Button onClick={() => void abrir(true)}>{t('pantalla-ajustes-2.asivaquedando.reintentar')}</Button>}>{error}</Dicho>
+          <Dicho der={<Button onClick={() => void abrir(true)}>{t('pantalla-ajustes-2.asivaquedando.reintentar')}</Button>}>{error}<VerDetalle detalle={detalle} /></Dicho>
         ) : !lado ? (
           <Espera>{t('pantalla-ajustes-2.asivaquedando.mirando_carpeta')}</Espera>
         ) : (
@@ -139,23 +143,23 @@ function TuCarpeta({ lado, url, ancho, clave, nombre, problema, alPedir }: { lad
   if (url) return <Marquito url={url} ancho={ancho} clave={clave} nombre={nombre} />
   if (lado.tipo === 'nada')
     return (
-      <div className="space-y-2 rounded-xl border bg-card px-5 py-4">
+      <div className="max-h-full space-y-2 overflow-y-auto rounded-xl bg-card px-5 py-4 [overflow-wrap:anywhere]">
         <p className="font-semibold">{t('pantalla-ajustes-2.tucarpeta.nada')}</p>
         <p className="text-muted-foreground">{t('pantalla-ajustes-2.tucarpeta.trae')}{lado.leeme ? <>{t('pantalla-ajustes-2.tucarpeta.como')}<strong className="text-foreground">{lado.leeme}</strong>{t('pantalla-ajustes-2.tucarpeta.cierra')}</> : t('pantalla-ajustes-2.tucarpeta.textos')}{t('pantalla-ajustes-2.tucarpeta.fin')}</p>
       </div>
     )
   return (
-    <div className="flex h-full min-h-0 flex-col gap-4">
-      <div className="space-y-3 rounded-xl border bg-card px-5 py-4">
+    <div className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto [scrollbar-width:thin]">
+      <div className="shrink-0 space-y-3 rounded-xl bg-card px-5 py-4 [overflow-wrap:anywhere]">
         <p className="font-semibold">{t('pantalla-ajustes-2.tucarpeta.es_tuya')}</p>
         <p className="text-muted-foreground">{t('pantalla-ajustes-2.tucarpeta.no_enciende')}{lado.leeme && <>{t('pantalla-ajustes-2.tucarpeta.va_leer')} <strong className="text-foreground">{lado.leeme}</strong>{t('pantalla-ajustes-2.tucarpeta.para_saber')}</>}</p>
         {problema && <p className="text-sm text-muted-foreground">{t('pantalla-ajustes-2.tucarpeta.problema', { problema })}</p>}
-        {alPedir && <Button variant="primary" size="md" onClick={alPedir}><Sparkles /> {t('pantalla-ajustes-2.tucarpeta.pedir_ia')}</Button>}
+        {alPedir && <Button variant="primary" size="md" onClick={alPedir} className="h-auto min-h-10 max-w-full shrink py-2 text-left whitespace-normal"><Sparkles /> <span className="min-w-0">{t('pantalla-ajustes-2.tucarpeta.pedir_ia')}</span></Button>}
         <p className="text-sm text-muted-foreground">{t('pantalla-ajustes-2.tucarpeta.explica')}</p>
       </div>
       {lado.imagen?.src && (
-        <figure className="flex min-h-0 flex-1 flex-col gap-2">
-          <img src={lado.imagen.src} draggable={false} alt={t('pantalla-ajustes-2.tucarpeta.imagen_alt', { ruta: lado.imagen.ruta })} className="min-h-0 flex-1 rounded-xl border border-input bg-white object-contain [image-rendering:pixelated]" />
+        <figure className="flex min-h-48 flex-1 flex-col gap-2">
+          <img src={lado.imagen.src} draggable={false} alt={t('pantalla-ajustes-2.tucarpeta.imagen_alt', { ruta: lado.imagen.ruta })} className="min-h-0 flex-1 rounded-xl bg-white object-contain [image-rendering:pixelated]" />
           <figcaption className="truncate text-sm text-muted-foreground" title={lado.imagen.ruta}>{lado.imagen.ruta}</figcaption>
         </figure>
       )}
@@ -185,7 +189,7 @@ function Marquito({ url, ancho, clave, nombre }: { url: string; ancho: number; c
   const k = t.w ? Math.min(1, t.w / ancho) : 1
   return (
     <div ref={setCaja} className="h-full overflow-hidden">
-      <iframe key={clave} src={url} title={`${nombre}, funcionando`} sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" className="origin-top-left rounded-xl border-0 bg-white outline outline-input" style={{ width: ancho, height: t.h / k, transform: `scale(${k})`, marginInline: ancho < t.w ? (t.w - ancho) / 2 : 0 }} />
+      <iframe key={clave} src={url} title={`${nombre}, funcionando`} sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" className="origin-top-left rounded-xl border-0 bg-white" style={{ width: ancho, height: t.h / k, transform: `scale(${k})`, marginInline: ancho < t.w ? (t.w - ancho) / 2 : 0 }} />
     </div>
   )
 }
@@ -202,37 +206,47 @@ export function BienvenidaPage() {
     { i: <FolderOpen />, t: t('pantalla-ajustes-2.bienvenida.abrir_tuya'), d: t('pantalla-ajustes-2.bienvenida.abrir_tuya_detalle'), a: <AbrirCarpeta variant="ghost" /> },
     { i: <Package />, t: t('pantalla-ajustes-2.bienvenida.buscar_pieza'), d: t('pantalla-ajustes-2.bienvenida.buscar_pieza_detalle'), a: <Link to="/book" search={{}} className={btn({ size: 'md' })}>{t('pantalla-ajustes-2.bienvenida.mirar')}</Link> },
   ]
+  const terminal = hayEscritorio()
+  // con algo a la derecha (terminales o tus apps), en un área ancha va en dos columnas
+  const dos = terminal || !!apps?.length
   return (
-    <div className="grid h-full place-items-center overflow-y-auto p-6">
-      <div className="w-full max-w-[700px] space-y-7">
-        <div className="flex items-center gap-5">
-          <Logo className="size-[70px]" />
-          <div>
-            <h1 className="text-[32px] leading-tight font-semibold tracking-tight">{t('pantalla-ajustes-2.bienvenida.titulo')}</h1>
-            <p className="mt-1 text-[17px] text-muted-foreground">{t('pantalla-ajustes-2.bienvenida.bajada')}</p>
+    // centrado «seguro»: si cabe queda al medio (un poco más arriba), si no, empieza arriba con aire y se desplaza
+    <div className="@container h-full overflow-y-auto">
+      <div className={cn('mx-auto flex min-h-full w-full flex-col px-8 pt-12 pb-20', dos ? 'max-w-[760px] @min-[1120px]:max-w-[1200px] @min-[1120px]:px-12' : 'max-w-[760px]')}>
+        <div className={cn('my-auto grid gap-12', dos && '@min-[1120px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @min-[1120px]:gap-x-12')}>
+          <div data-bloque="titulo" className={cn('flex items-center gap-5', dos && '@min-[1120px]:col-span-2')}>
+            <Logo className="size-[70px] shrink-0" />
+            <div>
+              <h1 className="text-[32px] leading-tight font-semibold tracking-tight">{t('pantalla-ajustes-2.bienvenida.titulo')}</h1>
+              <p className="mt-1.5 text-[17px] text-muted-foreground">{t('pantalla-ajustes-2.bienvenida.bajada')}</p>
+            </div>
           </div>
+          <div data-bloque="opciones"><Caja><Lista>{O.map((o) => <Renglon key={o.t} antes={<span className="text-enlace [&_svg]:size-5">{o.i}</span>} titulo={o.t} detalle={o.d}>{o.a}</Renglon>)}</Lista></Caja></div>
+          {dos && (
+            <div className="flex min-w-0 flex-col gap-12">
+              {terminal && (
+                <section data-bloque="terminal">
+                  <h2 className="mb-4 font-semibold">{t('pantalla-ajustes-2.bienvenida.terminal_titulo')}</h2>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {([['claude', 'Claude Code'], ['opencode', 'OpenCode'], ['vacia', 'Terminal']] as const).map(([q, n]) => (
+                      <button key={q} type="button" onClick={() => void useVentanas.getState().abrir(q)} className="flex h-[50px] min-w-0 cursor-pointer items-center justify-center gap-3 rounded-[10px] bg-[#0c0d0e] px-3 font-medium whitespace-nowrap text-white hover:bg-[#1d1f21] dark:bg-[var(--boton-gris)] dark:hover:bg-[var(--boton-gris-encima)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Simbolo e={{ programa: q === 'vacia' ? '' : q, simbolo: '' }} />{q === 'vacia' ? t('pantalla-ajustes-2.bienvenida.terminal_vacia') : n}</button>
+                    ))}
+                  </div>
+                </section>
+              )}
+              {!!apps?.length && (
+                <section data-bloque="apps">
+                  <h2 className="mb-4 font-semibold">{t('pantalla-ajustes-2.tus_apps')}</h2>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {apps.slice(0, 4).map((a) => (
+                      <button key={a.id} type="button" onClick={() => (elegir(a.id), void ir({ to: '/' }))} className="flex min-w-0 cursor-pointer items-center gap-3 rounded-[11px] bg-card p-3 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Portada a={a} className="h-14 !w-[88px] rounded-md" /><span className="min-w-0"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{ESTADO[a.fase]}</span></span></button>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          )}
         </div>
-        <Caja><Lista>{O.map((o) => <Renglon key={o.t} antes={<span className="text-enlace [&_svg]:size-5">{o.i}</span>} titulo={o.t} detalle={o.d}>{o.a}</Renglon>)}</Lista></Caja>
-        {hayEscritorio() && (
-          <div>
-            <h2 className="mb-2.5 font-semibold">{t('pantalla-ajustes-2.bienvenida.terminal_titulo')}</h2>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {([['claude', 'Claude Code'], ['opencode', 'OpenCode'], ['vacia', 'Terminal']] as const).map(([q, n]) => (
-                <button key={q} type="button" onClick={() => void useVentanas.getState().abrir(q)} className="flex h-[50px] cursor-pointer items-center justify-center gap-3 rounded-[10px] border border-input bg-[#0c0d0e] font-medium text-white hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Simbolo e={{ programa: q === 'vacia' ? '' : q, simbolo: '' }} />{q === 'vacia' ? t('pantalla-ajustes-2.bienvenida.terminal_vacia') : n}</button>
-              ))}
-            </div>
-          </div>
-        )}
-        {!!apps?.length && (
-          <div>
-            <h2 className="mb-2.5 font-semibold">{t('pantalla-ajustes-2.tus_apps')}</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {apps.slice(0, 4).map((a) => (
-                <button key={a.id} type="button" onClick={() => (elegir(a.id), void ir({ to: '/' }))} className="flex cursor-pointer items-center gap-3 rounded-[11px] border bg-card p-3 text-left hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Portada a={a} className="h-14 !w-[88px] rounded-md" /><span className="min-w-0"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{ESTADO[a.fase]}</span></span></button>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )
@@ -241,7 +255,7 @@ function Portada({ a, className }: { a: Resumen; className?: string }) {
   const t = useT()
   const { datos } = useDatos<{ versiones: Version[] }>(a.hecha ? `/apps/${a.id}` : null)
   const v = datos?.versiones.find((x) => x.foto)
-  return <Foto ruta={a.hecha && !datos ? null : v ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={t('pantalla-ajustes-2.portada.de', { nombre: a.nombre })} sin={a.hecha ? t('pantalla-ajustes-2.portada.sin_foto') : t('pantalla-ajustes-2.portada.construccion')} className={cn('shrink-0 border border-input text-xs [&_svg]:size-4', className)} />
+  return <Foto ruta={a.hecha && !datos ? null : v ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={t('pantalla-ajustes-2.portada.de', { nombre: a.nombre })} sin={a.hecha ? t('pantalla-ajustes-2.portada.sin_foto') : t('pantalla-ajustes-2.portada.construccion')} className={cn('shrink-0 text-xs [&_svg]:size-4', className)} />
 }
 
 // ---------------------------------------------------------------- tus apps
@@ -256,8 +270,8 @@ export function TusAppsPage() {
       {error && <Dicho>{error}</Dicho>}
       <ul className="grid gap-5 sm:grid-cols-2">
         {apps.map((a) => (
-          <li key={a.id} className={cn('overflow-hidden rounded-[13px] border bg-card', a.id === app?.id && 'border-ring')}>
-            <Portada a={a} className="!h-[196px] border-0 border-b text-sm" />
+          <li key={a.id} className={cn('overflow-hidden rounded-[13px] bg-card', a.id === app?.id && 'bg-ring/12')}>
+            <Portada a={a} className="!h-[196px] text-sm" />
             <div className="flex flex-wrap items-center gap-3 p-4">
               <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{a.nombre}</span><span className="block text-sm text-muted-foreground">{a.abierta ? t('pantalla-ajustes-2.tusapps.carpeta_tuya') : andando(a.fase) ? `${a.ahora}…` : ESTADO[a.fase]}{a.reglas ? t('pantalla-ajustes-2.tusapps.reglas', { cumple: a.reglas.cumple, total: a.reglas.total }) : ''}</span></span>
               {a.id === app?.id ? <Etiqueta azul>{t('pantalla-ajustes-2.tusapps.actual')}</Etiqueta> : <Button size="md" onClick={() => (elegir(a.id), void ir({ to: '/' }))}>{t('pantalla-ajustes-2.tusapps.trabajar')}</Button>}
@@ -265,7 +279,7 @@ export function TusAppsPage() {
             </div>
           </li>
         ))}
-        <li className="grid min-h-[262px] place-items-center rounded-[13px] border border-dashed border-input">
+        <li className="grid min-h-[262px] place-items-center rounded-[13px] bg-card">
           <div className="flex flex-col items-center gap-3"><Link to="/crear" search={{}} className={btn({ variant: 'primary', size: 'md' })}><Plus /> {t('pantalla-ajustes-2.bienvenida.crear')}</Link><Link to="/hechas" search={{}} className={btn({ variant: 'ghost', size: 'md' })}>{t('pantalla-ajustes-2.tusapps.ya_hecha')}</Link><AbrirCarpeta /><span className="text-sm text-muted-foreground">{t('pantalla-ajustes-2.tusapps.arrastra')}</span></div>
         </li>
       </ul>
@@ -386,7 +400,7 @@ function MisVersiones({ id }: { id: string }) {
 }
 
 // ---------------------------------------------------------------- ajustes
-const Tecla = ({ children }: { children: ReactNode }) => <kbd className="inline-block min-w-[34px] rounded-[7px] border border-input bg-fondo px-2 py-1 text-center font-sans text-sm">{children}</kbd>
+const Tecla = ({ children }: { children: ReactNode }) => <kbd className="inline-block min-w-[34px] rounded-[7px] bg-[var(--boton-gris)] px-2 py-1 text-center font-sans text-sm">{children}</kbd>
 export function AjustesPage() {
   const t = useT()
   const { ver } = useSearch({ strict: false }) as { ver?: 'computador' }

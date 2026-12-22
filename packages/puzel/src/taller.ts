@@ -6,6 +6,7 @@
  * Cada app es una carpeta normal en ~/Puzel (o PUZEL_TALLER). Su avance, su gasto, su conversación y sus versiones viven
  * aparte, en ~/Puzel/.puzel: el asistente escribe en la carpeta de la app y no debe poder cambiar lo que Puzel decide.
  */
+import { dondeEnSimple } from './comprobar/pantalla'
 import { ponerIdioma, t as tr } from './idioma'
 import { anotarTiempo, avanceDe, type Proceso, type Tiempo } from './tiempos'
 import { execFile, spawn, type ChildProcess } from 'node:child_process'
@@ -38,9 +39,11 @@ import { Puzel } from './index'
 import { mapaDe, queFalta, revisarApp } from './pantallas'
 import { buscar as buscarArchivos, escribir, huellaDe, leer as leerArchivo, listar, portada } from './archivos'
 import { abiertaDe, abiertas, anotar, quitar } from './abiertas'
+import { paquetesDeclarados, paqueteQueFalta, paquetesSinInstalar } from './paquetes-app'
 import { Vigia } from './vigia'
 import { correr as correrGit, GitError } from './git'
-import { asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA } from './versiones'
+import * as L from './linea-tiempo'
+import { asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA, type CambioConfigIA } from './versiones'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
 export const QUE_HACER: Record<Exclude<Tipo, 'otra'>, { titulo: string; ejemplo: string; frase: string }> = {
@@ -169,10 +172,17 @@ export interface NuevaApp {
   modelo: string
 }
 
+/** Como limpio, pero conserva los saltos de línea (para el detalle plegado). */
+const limpioVarias = (x: unknown, largo = 4000) => String(x ?? '').replace(/\x1b\[[0-9;]*m/g, '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(-largo)
 const limpio = (x: unknown, largo: number) => String(x ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, largo)
 export const slug = (nombre: string) => fold(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'mi-app'
 
-export class Aviso extends Error {}
+export class Aviso extends Error {
+  /** lo técnico (lo que dijo el programa), para quien quiera verlo: la pantalla lo muestra plegado */
+  constructor(mensaje: string, readonly detalle = '') {
+    super(mensaje)
+  }
+}
 export function validar(x: Record<string, unknown>): NuevaApp {
   const tipo = x.tipo as NuevaApp['tipo']
   if (!Object.hasOwn(QUE_HACER, tipo)) throw new Aviso(tr('taller.validar.elige_que_hacer'))
@@ -414,12 +424,7 @@ export class Taller {
   }
   ver(id: string) {
     const p = this.leer(id)
-    try {
-      this.vigia.vigilar(id, this.dir(id), () => {
-        const v = versiones(this.raiz, id)[0]
-        return !!v && cambio(this.raiz, id, v.id)
-      })
-    } catch {}
+    this.mirarCarpeta(id)
     const v = this.vistas.get(id)
     const est = readEstado(this.dir(id))
     const porN = new Map(reglas().map((r) => [r.n, r.regla]))
@@ -457,7 +462,9 @@ export class Taller {
   private pz?: Puzel
   falta(id: string) {
     const p = this.leer(id)
-    return { pasos: queFalta(this.dir(id), { hecha: p.hecha, fase: p.fase, reglas: p.reglas, detalles: p.detalles, inv: leerInventario(this.aparte(id)), copia: leerCopia(this.raiz, id)?.url ?? this.remoto(id), pagina: p.tipo === 'pagina' }), detalles: p.detalles }
+    // el «dónde» en simple también en el paso («La portada (la página de inicio), en la tablet», no «/ en la tablet»)
+    const detalles = p.detalles.map((d) => ({ ...d, donde: dondeEnSimple(d.donde) }))
+    return { pasos: queFalta(this.dir(id), { hecha: p.hecha, fase: p.fase, reglas: p.reglas, detalles, inv: leerInventario(this.aparte(id)), copia: leerCopia(this.raiz, id)?.url ?? this.remoto(id), pagina: p.tipo === 'pagina' }), detalles }
   }
   revision(id: string) {
     this.pz ??= new Puzel()
@@ -535,7 +542,9 @@ export class Taller {
     try {
       if (o.buscar != null) return { encontrados: buscarArchivos(d, o.buscar) }
       const c = o.carpeta ?? ''
-      return { ...listar(d, c), ...(c ? {} : { portada: portada(d), cambiados: cambio() }) }
+      const l = listar(d, c)
+      // lo que Git ignora en esta carpeta, para pintarlo en gris en el árbol como VS Code (linea-tiempo.ts)
+      return { ...l, ignorados: L.ignoradas(d, l.entradas.map((e) => (e.carpeta ? `${e.ruta}/` : e.ruta))), ...(c ? {} : { portada: portada(d), cambiados: cambio() }) }
     } catch (e) {
       throw new Aviso(e instanceof Error && !/ENOENT|EACCES|EPERM/.test(e.message) ? e.message : tr('taller.aviso.no_pude_mirar_carpeta'))
     }
@@ -863,21 +872,20 @@ export class Taller {
     const de = versiones(this.raiz, id).find((x) => x.id === a)
     if (!de) throw new Aviso(tr('taller.aviso.version_no_existe'))
     const d = this.dir(id)
+    // lo que cambió en la configuración de las IA desde ese punto (volver no lo toca): la pantalla lo avisa
+    let configIA: CambioConfigIA[] = []
     this.ocupados.add(id)
     try {
       await this.cerrar(id)
       this.guardar(id, { proceso: 'volver', fase: 'probando', ahora: tr('taller.ahora.vuelvo'), paso: 3 })
-      const { paquetes } = volverA(this.raiz, id, a)
+      const { paquetes, configIA: cambioIA } = volverA(this.raiz, id, a)
+      configIA = cambioIA ?? []
       this.inventarioDe(id, a, 'recuperar')
       const nueva = versiones(this.raiz, id)[0]
       if (nueva) this.inventarioDe(id, nueva.id, 'guardar')
       if (paquetes) {
-        // los paquetes de una app que escribió un asistente se instalan encerrados y sin ejecutar sus instaladores
-        rmSync(safeTarget(d, '.npmrc'), { force: true })
-        if (!puedeEncerrar() && !process.env.PUZEL_SIN_ENCIERRO) throw new Aviso(NO_AISLA)
         if (!paquetesSanos(d)) throw new Aviso(tr('taller.aviso.paquetes_desconocidos'))
-        const [ci, ai] = comando(d, ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', '--registry=https://registry.npmjs.org/'])
-        await correr(ci, ai, d)
+        await this.instalarPaquetes(d)
       }
       const [c, x] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, x, d)
@@ -886,7 +894,7 @@ export class Taller {
     } finally {
       this.ocupados.delete(id)
     }
-    return this.ver(id)
+    return { ...this.ver(id), configIA }
   }
 
   /** Lo que tenía la original y sigue estando, y lo que la persona pidió sacar. */
@@ -1269,6 +1277,15 @@ export class Taller {
       guardarVersion(this.raiz, id, texto, undefined, quien === 'Afuera' ? 'Afuera' : quien)
     } catch {}
   }
+  /** La vigía mira la carpeta (al abrir la app en la pantalla o cuando alguien avisa que trabaja en ella). */
+  private mirarCarpeta(id: string) {
+    try {
+      this.vigia.vigilar(id, this.dir(id), () => {
+        const v = versiones(this.raiz, id)[0]
+        return !!v && cambio(this.raiz, id, v.id)
+      })
+    } catch {}
+  }
   /** La terminal, el chat o Archivos avisan que alguien empieza o termina de trabajar. */
   actividad(x: Record<string, unknown>) {
     const quien = limpio(x.quien, 40)
@@ -1286,8 +1303,73 @@ export class Taller {
     }
     if (!id) return { otras: [] }
     this.dir(id)
-    if (this.vigia.marcar(id, quien, x.trabajando === true)) this.puntoDeRegreso(id, tr('taller.version.punto_trabaje', { quien }))
+    // sin esto, si la app no estaba abierta en la pantalla nadie miraba la carpeta y lo que hizo la terminal no quedaba
+    this.mirarCarpeta(id)
+    const trabajando = x.trabajando === true
+    const estaba = this.vigia.ocupada(id).includes(quien)
+    if (this.vigia.marcar(id, quien, trabajando)) this.puntoDeRegreso(id, tr('taller.version.punto_trabaje', { quien }))
+    else if (!trabajando && estaba) {
+      // terminó: su punto se guarda ya, con su nombre (si no cambió nada, guardarVersion no crea otro). La vigía, que espera
+      // a que la carpeta quede quieta, llegaría tarde o diría «Afuera» si el aviso de fin llega antes que el del disco.
+      const q = this.vigia.quien(id, Date.now())
+      this.puntoDeRegreso(id, tr('taller.version.cambios_de', { quien: q }), q)
+    }
     return { otras: this.vigia.ocupada(id, quien) }
+  }
+  /** «Restaurar contenido» de la Escala de tiempo (`scm/restaurar`, linea-tiempo.ts): guarda antes un punto de regreso. */
+  restaurar(id: string, x: Record<string, unknown>) {
+    this.dir(id)
+    try {
+      this.libre(id)
+      this.puntoDeRegreso(id, tr('motor-linea-tiempo.antes_restaurar', { archivo: typeof x.ruta === 'string' ? x.ruta.slice(0, 200) : '' }), 'Tú')
+      this.vigia.marcar(id, 'Tú', true)
+      try {
+        return L.restaurarArchivo(this.raiz, id, x)
+      } finally {
+        this.vigia.marcar(id, 'Tú', false)
+      }
+    } catch (e) {
+      if (e instanceof GitError || (e instanceof Error && /^(No escribo|Esta carpeta|La configuración)/.test(e.message))) throw new Aviso(e.message)
+      throw e
+    }
+  }
+  /** «Control de código fuente» igual al de VS Code (scm.ts; contrato en docs/scm/contrato.md). */
+  async scm(id: string, que: string, leer: boolean, x: Record<string, unknown>) {
+    const S = await import('./scm')
+    const d = this.dir(id)
+    try {
+      if (leer) {
+        if (que === 'estado') (this.guardarCopia(id), asegurarRepo(this.raiz, id))
+        if (que === 'puntos') return { puntos: L.puntos(this.raiz, id, { max: Math.min(300, Number(x.cuantos) || 100) }) }
+        // los puntos del Historial local (sin internos), con sus renglones y si tienen foto
+        const puntos = () => {
+          const fotos = new Map(versiones(this.raiz, id).map((v) => [v.id, v.foto]))
+          return L.puntos(this.raiz, id, { max: 100 }).map((p) => ({ ...p, foto: fotos.get(p.id) ?? false }))
+        }
+        const r = S.leer(d, que, x, puntos)
+        if (r === undefined) throw new Aviso(tr('taller.aviso.no_existe'))
+        return r
+      }
+      if (que === 'iniciar') return asegurarRepo(this.raiz, id), S.estadoScm(d)
+      if (que === 'restaurar') return this.restaurar(id, x)
+      const toca = Object.hasOwn(S.TOCAN, que)
+      // lo que cambia o borra archivos: antes, un punto de regreso, y la vigía sabe que fuiste tú
+      if (toca) {
+        this.libre(id)
+        this.puntoDeRegreso(id, tr(S.TOCAN[que]!), 'Tú')
+        this.vigia.marcar(id, 'Tú', true)
+      }
+      try {
+        const r = S.hacer(d, que, x)
+        if (r === undefined) throw new Aviso(tr('taller.aviso.no_existe'))
+        return r
+      } finally {
+        if (toca) this.vigia.marcar(id, 'Tú', false)
+      }
+    } catch (e) {
+      if (e instanceof GitError || (e instanceof Error && e.constructor.name === 'NoCopia') || (e instanceof Error && /^(Hay un|Esta carpeta|La configuración)/.test(e.message))) throw new Aviso(e.message)
+      throw e
+    }
   }
   /** «Control de código»: el Git de verdad de la app, como en VS Code (cambios.ts). */
   async git(id: string, que: string, x: Record<string, unknown>) {
@@ -1612,6 +1694,26 @@ export class Taller {
     const n = await parecido(a, b)
     this.guardar(id, { distinta: n < POCO_PARECIDA ? { parecido: n, copia: copia.id } : null })
   }
+  /**
+   * Antes de encender la app: si package.json nombra paquetes que no están instalados (la carpeta llegó sin node_modules,
+   * o la IA agregó una pieza sin instalarla), se instalan como al volver a una versión. Si no se puede, se dice en simple.
+   */
+  private async ponerPaquetes(d: string) {
+    const faltan = paquetesSinInstalar(d)
+    if (!faltan.length) return
+    const cuales = faltan.slice(0, 3).join(', ') + (faltan.length > 3 ? '…' : '')
+    if (!existsSync(join(d, 'package-lock.json')) || !paquetesSanos(d)) throw new Aviso(tr('taller.aviso.falta_pieza_desconocida', { paquetes: cuales }), faltan.join('\n'))
+    const r = await this.instalarPaquetes(d)
+    const siguen = paquetesSinInstalar(d)
+    if (siguen.length) throw new Aviso(tr('taller.aviso.falta_pieza_no_se_pudo', { paquetes: siguen.slice(0, 3).join(', ') + (siguen.length > 3 ? '…' : '') }), limpioVarias(r.salida))
+  }
+  /** Los paquetes de una app que escribió un asistente se instalan encerrados y sin ejecutar sus instaladores (antes, paquetesSanos). */
+  protected async instalarPaquetes(d: string): Promise<{ codigo: number; salida: string }> {
+    rmSync(safeTarget(d, '.npmrc'), { force: true })
+    if (!puedeEncerrar() && !process.env.PUZEL_SIN_ENCIERRO) throw new Aviso(NO_AISLA)
+    const [ci, ai] = comando(d, ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', '--registry=https://registry.npmjs.org/'])
+    return correr(ci, ai, d)
+  }
   /** Abre la app para mirarla: con correos, pagos e IA de mentira, y sus datos guardados en .puzel/vista. */
   abrir(id: string) {
     // dos páginas pueden pedirla a la vez: se enciende una sola
@@ -1626,6 +1728,7 @@ export class Taller {
     if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.trabajando_app'))
     if (this.leer(id).abierta) return this.encenderAbierta(id, d)
     if (!existsSync(join(d, 'dist'))) throw new Aviso(tr('taller.aviso.nada_mostrar'))
+    await this.ponerPaquetes(d)
     if (this.leer(id).tipo === 'pagina') {
       const { puertoLibre } = await import('./comprobar/arnes')
       const puerto = await puertoLibre()
@@ -1663,7 +1766,14 @@ export class Taller {
       await app.iniciar()
     } catch (e) {
       await this.apagar(id)
-      throw new Aviso(this.leer(id).aMedias ? tr('taller.aviso.app_no_abrio_a_medias') : tr('taller.aviso.app_no_abrio', { error: limpio(e instanceof Error ? e.message : e, 300) }))
+      const dijo = String(e instanceof Error ? e.message : e)
+      // el detalle plegado: todo lo que escribió la app al caerse (con su pila), sin la ruta de la carpeta
+      const pila = limpioVarias(app.salida.replaceAll(d, '.')) || dijo
+      if (this.leer(id).aMedias) throw new Aviso(tr('taller.aviso.app_no_abrio_a_medias'), pila)
+      // lo de Node (la pila) no se entiende: se dice qué pasó y qué hacer, y lo técnico queda plegado
+      const falta = paqueteQueFalta(dijo)
+      if (falta) throw new Aviso(paquetesDeclarados(d).includes(falta) ? tr('taller.aviso.falta_pieza_no_instalo', { paquetes: falta }) : tr('taller.aviso.falta_pieza_sin_nombrar', { paquetes: falta }), pila)
+      throw new Aviso(tr('taller.aviso.app_no_abrio'), pila)
     }
     this.vistas.get(id)!.url = app.url
     return this.ver(id)
@@ -1738,19 +1848,19 @@ export class Taller {
       }),
       revisado: datos.revisado,
       pasos: [
-        { titulo: tr('taller.publicar.paso1.titulo'), detalle: tr('taller.publicar.paso1.detalle') },
+        { id: 'lugar', titulo: tr('taller.publicar.paso1.titulo'), detalle: tr('taller.publicar.paso1.detalle') },
         ...(conServidor
           ? [
-              { titulo: tr('taller.publicar.paso2_servidor.titulo'), detalle: tr('taller.publicar.paso2_servidor.detalle', { carpeta: join(this.raiz, id) }) },
-              { titulo: tr('taller.publicar.paso3.titulo'), detalle: tr('taller.publicar.paso3.detalle') },
-              { titulo: tr('taller.publicar.paso4.titulo'), detalle: tr('taller.publicar.paso4.detalle') },
-              { titulo: tr('taller.publicar.paso_correos.titulo'), detalle: tr('taller.publicar.paso_correos.detalle') },
-              ...(codigoDe(join(d, 'servidor')).some((f) => !f.archivo.startsWith('base/') && f.texto.includes('PAGO_URL')) ? [{ titulo: tr('taller.publicar.paso_pagos.titulo'), detalle: tr('taller.publicar.paso_pagos.detalle') }] : []),
-              ...(p.tipo === 'ia' ? [{ titulo: tr('taller.publicar.paso_ia.titulo'), detalle: tr('taller.publicar.paso_ia.detalle') }] : []),
+              { id: 'subir', titulo: tr('taller.publicar.paso2_servidor.titulo'), detalle: tr('taller.publicar.paso2_servidor.detalle', { carpeta: join(this.raiz, id) }) },
+              { id: 'disco', titulo: tr('taller.publicar.paso3.titulo'), detalle: tr('taller.publicar.paso3.detalle') },
+              { id: 'claves', titulo: tr('taller.publicar.paso4.titulo'), detalle: tr('taller.publicar.paso4.detalle') },
+              { id: 'correos', titulo: tr('taller.publicar.paso_correos.titulo'), detalle: tr('taller.publicar.paso_correos.detalle') },
+              ...(existsSync(join(d, 'servidor')) && codigoDe(join(d, 'servidor')).some((f) => !f.archivo.startsWith('base/') && f.texto.includes('PAGO_URL')) ? [{ id: 'pagos', titulo: tr('taller.publicar.paso_pagos.titulo'), detalle: tr('taller.publicar.paso_pagos.detalle') }] : []),
+              ...(p.tipo === 'ia' ? [{ id: 'ia', titulo: tr('taller.publicar.paso_ia.titulo'), detalle: tr('taller.publicar.paso_ia.detalle') }] : []),
             ]
-          : [{ titulo: tr('taller.publicar.paso2_pagina.titulo'), detalle: tr('taller.publicar.paso2_pagina.detalle', { carpeta: join(this.raiz, id, 'dist') }) }]),
-        { titulo: tr('taller.publicar.paso_prueba.titulo'), detalle: conServidor ? tr('taller.publicar.paso_prueba.detalle_servidor') : tr('taller.publicar.paso_prueba.detalle_pagina') },
-        ...(conServidor ? [{ titulo: tr('taller.publicar.paso_respaldos.titulo'), detalle: tr('taller.publicar.paso_respaldos.detalle') }] : []),
+          : [{ id: 'subir', titulo: tr('taller.publicar.paso2_pagina.titulo'), detalle: tr('taller.publicar.paso2_pagina.detalle', { carpeta: join(this.raiz, id, 'dist') }) }]),
+        { id: 'probar', titulo: tr('taller.publicar.paso_prueba.titulo'), detalle: conServidor ? tr('taller.publicar.paso_prueba.detalle_servidor') : tr('taller.publicar.paso_prueba.detalle_pagina') },
+        ...(conServidor ? [{ id: 'respaldos', titulo: tr('taller.publicar.paso_respaldos.titulo'), detalle: tr('taller.publicar.paso_respaldos.detalle') }] : []),
       ],
     }
   }
@@ -1950,9 +2060,12 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (GET && ruta === '/computador') return json(200, { partes: await t.computador() })
       if (ruta === '/ajustes') return json(200, t.ajustes(GET ? undefined : await cuerpo(req)))
       if (GET && ruta === '/conectar') return json(200, await t.servicios())
+      // el panel «Control de código fuente» igual al de VS Code (scm.ts, docs/scm/contrato.md)
+      const scm = /^\/apps\/([a-z0-9-]+)\/scm\/([a-z]+(?:-[a-z]+){0,3})$/.exec(ruta)
+      if (scm && (GET || req.method === 'POST')) return json(200, await t.scm(scm[1]!, scm[2]!, GET, GET ? Object.fromEntries(q) : await cuerpo(req)))
       // el panel «Cambios» (Git como en VS Code)
       if (m?.[2] && (GET ? ['cambios', 'diferencia', 'historial', 'commit-archivos', 'git-salida', 'ultimo-commit'] : ['commit', 'rama', 'subir', 'bajar', 'github', 'preparar', 'quitar', 'descartar', 'resolver', 'sincronizar', 'traer', 'remoto', 'stash', 'borrar-rama', 'deshacer-commit']).includes(m[2])) return json(200, await t.git(m[1]!, m[2], GET ? Object.fromEntries(q) : await cuerpo(req)))
-      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }), perfil: (id) => import('./perfiles').then((P) => P.leerPerfil(t.raiz, id, t.ver(id).carpeta)), lado: (id) => import('./lado-abierta').then(({ ladoAbierta }) => ladoAbierta(t.raiz, id, t.ver(id).carpeta, abiertaDe(t.raiz, id)?.creado ?? '', q.get('ya') ?? '')) }
+      const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), arquitectura: (id) => import('./arquitectura/rutas').then((R) => { const v = t.ver(id); return R.verArquitectura({ raiz: t.raiz, id, carpeta: v.carpeta, nombre: v.nombre, abierta: t.esAbierta(id) }, { fresco: q.get('fresco') === '1' }) }), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }), perfil: (id) => import('./perfiles').then((P) => P.leerPerfil(t.raiz, id, t.ver(id).carpeta)), lado: (id) => import('./lado-abierta').then(({ ladoAbierta }) => ladoAbierta(t.raiz, id, t.ver(id).carpeta, abiertaDe(t.raiz, id)?.creado ?? '', q.get('ya') ?? '')) }
       if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
       const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)
       if (GET && foto) {
@@ -1988,12 +2101,13 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
           dejarprueba: () => t.dejarPrueba(id),
           abrir: () => t.abrir(id),
           cerrar: async () => (await t.cerrar(id), t.ver(id)),
+          arquitectura: async () => { const R = await import('./arquitectura/rutas'); const v = t.ver(id); return R.cambiarArquitectura({ raiz: t.raiz, id, carpeta: v.carpeta, nombre: v.nombre, abierta: t.esAbierta(id) }, await cuerpo(req)).catch((e: Error) => { throw e instanceof R.AvisoArquitectura ? new Aviso(e.message) : e }) },
         }
         if (['cambiar', 'continuar', 'revisar', 'aceptar', 'recoger', 'refrescar', 'letra', 'probar', 'usarprueba', 'dejarprueba', 'copia'].includes(m[2]) && t.esAbierta(id)) throw new Aviso(tr('taller.aviso.solo_apps_puzel'))
         if (Object.hasOwn(hacer, m[2])) return json(200, await hacer[m[2]]!())
       }
       json(404, { error: tr('taller.aviso.no_existe') })
-    })().catch((e) => json(e instanceof Aviso || e instanceof SyntaxError ? 400 : 500, { error: e instanceof Aviso ? e.message : 'Algo falló. Intenta de nuevo.', ...(e instanceof Aviso ? {} : { detalle: String(e).slice(0, 300) }) }))
+    })().catch((e) => json(e instanceof Aviso || e instanceof SyntaxError ? 400 : 500, { error: e instanceof Aviso ? e.message : 'Algo falló. Intenta de nuevo.', ...(e instanceof Aviso ? (e.detalle ? { detalle: e.detalle.slice(0, 4000) } : {}) : { detalle: String(e).slice(0, 300) }) }))
   })
   return new Promise((ok, no) => {
     server.once('error', no)

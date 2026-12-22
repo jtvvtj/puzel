@@ -1,0 +1,52 @@
+{
+  "extends": [
+    "github>harryzcy/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "automerge": true,
+      "groupName": "all AWS Go dependencies",
+      "groupSlug": "all-aws-sdk-go",
+      "matchPackageNames": [
+        "/^github.com/aws/aws-sdk-go-v2$/",
+        "/^github.com/aws/aws-sdk-go-v2//",
+        "/^github.com/aws/smithy-go$/",
+        "/^github.com/aws/aws-lambda-go$/"
+      ]
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "digest": {
+        "automerge": true
+      }
+    },
+    {
+      "description": "Renovate reads required_version as Terraform, and the CI workflow already tracks OpenTofu",
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchDepTypes": [
+        "required_version"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Look up providers where OpenTofu gets them, so lock file hashes match its builds",
+      "matchDatasources": [
+        "terraform-provider"
+      ],
+      "registryUrls": [
+        "https://registry.opentofu.org"
+      ]
+    },
+    {
+      "description": "Frozen until HashiCorp finishes rotating release keys stolen in HCSEC-2026-64",
+      "matchPackageNames": [
+        "/^hashicorp\\//"
+      ],
+      "enabled": false
+    }
+  ]
+}

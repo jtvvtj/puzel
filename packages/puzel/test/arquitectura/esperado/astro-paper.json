@@ -1,0 +1,170 @@
+{
+ "id": "astro-paper",
+ "repo": "satnaing/astro-paper",
+ "url": "https://github.com/satnaing/astro-paper",
+ "commit": "217c4e3362aa481951a6e1cc8ebde4a468f1074c",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Astro sitio estático + búsqueda Pagefind + Docker/nginx",
+ "resumen": "Blog 100 % estático: astro build genera HTML (rutas .ts de og.png, rss y robots se prerenderizan). Búsqueda en el navegador con Pagefind (índice estático generado en build). Dockerfile: build + nginx sirviendo dist. compose.yaml es solo para desarrollo.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/layouts/Layout.astro",
+     "linea": 1,
+     "extracto": "---"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Sitio estático (nginx)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "Dockerfile",
+     "linea": 15,
+     "extracto": "FROM nginx:mainline-alpine-slim AS runtime"
+    },
+    {
+     "archivo": "Dockerfile",
+     "linea": 16,
+     "extracto": "COPY --from=base /app/dist /usr/share/nginx/html"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "borde",
+     "tipo": [
+      "cdn",
+      "proxy"
+     ]
+    }
+   ],
+   "nota": "estático; un motor puede mostrarlo como web estática o CDN"
+  },
+  {
+   "id": "datos:busqueda",
+   "nombre": "Índice Pagefind (estático)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "busqueda"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/config.ts",
+     "linea": 35,
+     "extracto": "search: userConfig.features?.search ?? \"pagefind\","
+    },
+    {
+     "archivo": "package.json",
+     "linea": 4,
+     "extracto": "\"version\": \"7.2.1\","
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "cliente",
+     "tipo": [
+      "navegador"
+     ]
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "Dockerfile",
+     "linea": 16,
+     "extracto": "COPY --from=base /app/dist /usr/share/nginx/html"
+    }
+   ]
+  }
+ ],
+ "flujos": [],
+ "prohibidos": [
+  {
+   "motivo": "no hay API ni servidor dinámico",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "worker",
+     "cron",
+     "funcion",
+     "tiempo-real"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay base de datos",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base",
+     "cache",
+     "cola"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay terceros con claves",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos",
+     "correo",
+     "auth",
+     "ia"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "github-actions",
+   "compose"
+  ],
+  "nota": "Dockerfile multi-etapa a nginx; compose es para dev (pnpm dev)."
+ },
+ "notasSenior": [
+  "Sin estado ni servidor: escala con CDN; el único «riesgo» es el tiempo de build."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

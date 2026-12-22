@@ -1,0 +1,17 @@
+# Cada cambio se revisa solo antes de publicarse: instala lo mismo de siempre, compila y busca fallas conocidas.
+name: calidad
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --audit-level=high --omit=dev

@@ -265,7 +265,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
   return (
     <div className="flex h-full flex-col bg-background" data-free-editor>
       {/* cabecera */}
-      <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-1.5 border-b px-3 py-2">
+      <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-1.5 px-3 py-2">
         <span className="mr-1 max-w-40 truncate text-[15px] font-semibold" title={projectName}>
           {projectName}
         </span>
@@ -300,13 +300,13 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
       </header>
 
       <div className="relative flex min-h-0 flex-1">
-        <aside className={cn('w-72 shrink-0 overflow-y-auto border-r bg-background max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full', parte !== 'agregar' && 'max-xl:hidden')} aria-label={tr('pantalla-lienzo.libre.agregar_elementos_aria')}>
+        <aside className={cn('w-72 shrink-0 overflow-y-auto bg-background max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full', parte !== 'agregar' && 'max-xl:hidden')} aria-label={tr('pantalla-lienzo.libre.agregar_elementos_aria')}>
           <AddPanel onAdd={(k) => (add(k), alAgregar())} onAddItem={(id) => (void addItem(id), alAgregar())} onAddIcon={(l, n) => (agregarIcono(l, n), alAgregar())} />
         </aside>
 
-        <main className="relative min-w-0 flex-1 overflow-hidden bg-muted/50">
+        <main className="relative min-w-0 flex-1 overflow-hidden bg-[var(--fondo)]">
           {/* controles de la mesa */}
-          <div className="absolute top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-xl border bg-background/90 p-1 shadow-sm backdrop-blur">
+          <div className="absolute top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-xl bg-background/90 p-1 backdrop-blur">
             {(Object.keys(DEVICES) as FreeDevice[]).map((d) => (
               <button
                 key={d}
@@ -352,7 +352,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
           <AnimatePresence>
             {empty && (
               <motion.div className="pointer-events-none absolute inset-0 grid place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <div className="pointer-events-auto max-w-md rounded-2xl border bg-background/95 p-6 text-center shadow-xl backdrop-blur">
+                <div className="pointer-events-auto max-w-md rounded-2xl bg-background/95 p-6 text-center shadow-xl backdrop-blur">
                   <p className="font-serif text-2xl font-semibold tracking-tight">{tr('pantalla-lienzo.libre.arma_algo')}</p>
                   <p className="mt-2 text-sm text-muted-foreground">{tr('pantalla-lienzo.libre.arma_explica')}</p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -369,7 +369,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
           </AnimatePresence>
         </main>
 
-        <aside className={cn('w-72 shrink-0 overflow-y-auto border-l max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full max-xl:bg-background', parte !== 'cambiar' && 'max-xl:hidden')} aria-label={tr('pantalla-lienzo-2.libre.propiedades_aria')}>
+        <aside className={cn('w-72 shrink-0 overflow-y-auto max-xl:absolute max-xl:inset-0 max-xl:z-20 max-xl:w-full max-xl:bg-background', parte !== 'cambiar' && 'max-xl:hidden')} aria-label={tr('pantalla-lienzo-2.libre.propiedades_aria')}>
           <Inspector
             doc={doc}
             sel={sel}
@@ -390,7 +390,7 @@ export function FreeEditor({ initial, projectName, onChange, onConvert, avisoLet
           />
         </aside>
       </div>
-      <div className="flex shrink-0 justify-center border-t bg-background p-2 xl:hidden">
+      <div className="flex shrink-0 justify-center bg-background p-2 xl:hidden">
         <Pestanas etiqueta={tr('pantalla-lienzo.libre.que_ver')} valor={parte} alCambiar={setParte} opciones={[['agregar', tr('pantalla-lienzo.comun.agregar')], ['mesa', tr('pantalla-lienzo.libre.ver_mesa')], ['cambiar', tr('pantalla-lienzo.libre.cambiar')]]} />
       </div>
 

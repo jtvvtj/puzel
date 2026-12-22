@@ -7,12 +7,13 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { type ReactNode, useMemo, useState } from 'react'
 import { ArrowUpRight, Search } from '@/components/icons'
-import { LogoDe } from '@/components/LogoDe'
 import { Dicho, entrada, Espera, Etiqueta, Hoja, useMiApp } from '@/components/piezas-ui'
 import { Selector } from '@/components/Selector'
 import { btn, Button, Dialog } from '@/components/ui'
 import { localeDe, useIdioma, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
+import { IconoConexion } from './IconoConexion'
+import { Bandera, IconoTipo } from './tienda-visual'
 
 interface Clave { nombre: string; obligatoria: boolean; secreta: boolean; explica: string; forma?: number | null }
 export interface Conexion {
@@ -30,6 +31,9 @@ export interface Conexion {
   mcp: { tipo: 'remoto' | 'local'; donde: string; fuente: string } | null
   verificado: 'si' | 'parcial' | 'no'
   logo: string
+  /** ícono público de su sitio (archivo en data/conexiones/iconos) y si pide fondo; null = logo oficial o iniciales */
+  icono?: string | null
+  icono_tono?: 'oscuro' | 'claro' | null
   adaptador: { claves: Clave[]; formas?: number; uso: string } | null
   /** ids de otras conexiones del catálogo que sirven mientras tanto (agregadores, pasarelas, marketplaces) */
   alternativas?: string[]
@@ -106,12 +110,12 @@ export function TiendaPage() {
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input type="search" value={q} onChange={(e) => filtrar(() => setQ(e.target.value))} placeholder={t('tienda.buscar_placeholder')} className={`${entrada} pl-9`} />
             </label>
-            <Selector etiqueta={t('tienda.filtro.categoria')} valor={cat} onCambio={(v) => filtrar(() => setCat(v))} opciones={[{ valor: '', texto: t('tienda.filtro.todas_categorias') }, ...datos.categorias.map((k) => ({ valor: k, texto: t(`tienda.categoria.${k}`) }))]} anchoMenu={240} />
-            <Selector etiqueta={t('tienda.filtro.pais')} valor={donde} onCambio={(v) => filtrar(() => setDonde(v))} opciones={[{ valor: '', texto: t('tienda.filtro.todos_paises') }, ...datos.paises.map((p) => ({ valor: p, texto: pais(p) })).sort((a, b) => Number(b.valor === 'global') - Number(a.valor === 'global') || Number(b.valor === mio) - Number(a.valor === mio) || a.texto.localeCompare(b.texto))]} anchoMenu={260} />
+            <Selector etiqueta={t('tienda.filtro.categoria')} valor={cat} onCambio={(v) => filtrar(() => setCat(v))} opciones={[{ valor: '', texto: t('tienda.filtro.todas_categorias'), icono: <IconoTipo tipo="" /> }, ...datos.categorias.map((k) => ({ valor: k, texto: t(`tienda.categoria.${k}`), icono: <IconoTipo tipo={k} /> }))]} anchoMenu={240} />
+            <Selector etiqueta={t('tienda.filtro.pais')} valor={donde} onCambio={(v) => filtrar(() => setDonde(v))} opciones={[{ valor: '', texto: t('tienda.filtro.todos_paises'), icono: <Bandera pais="" /> }, ...datos.paises.map((p) => ({ valor: p, texto: pais(p), icono: <Bandera pais={p} /> })).sort((a, b) => Number(b.valor === 'global') - Number(a.valor === 'global') || Number(b.valor === mio) - Number(a.valor === mio) || a.texto.localeCompare(b.texto))]} anchoMenu={260} />
           </div>
           <p role="status" className="text-sm text-muted-foreground">{t('tienda.cuantas', { n: lista.length })}{primero && !donde ? ` · ${t('tienda.primero_de', { pais: pais(primero) })}` : ''}</p>
           {lista.length === 0 ? (
-            <p className="rounded-xl border bg-card p-6 text-muted-foreground">{t('tienda.ninguna')}</p>
+            <p className="rounded-xl bg-card p-6 text-muted-foreground">{t('tienda.ninguna')}</p>
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {lista.slice(0, cuantas).map((c) => (
@@ -151,15 +155,15 @@ function Etiquetas({ c, completa = false }: { c: Conexion; completa?: boolean })
 function Tarjeta({ c, alAbrir }: { c: Conexion; alAbrir: () => void }) {
   const t = useT()
   return (
-    <button type="button" onClick={alAbrir} aria-label={t('tienda.ver_aria', { nombre: c.nombre })} className="flex h-full w-full flex-col gap-3 rounded-xl border bg-card p-4 text-left transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+    <button type="button" onClick={alAbrir} aria-label={t('tienda.ver_aria', { nombre: c.nombre })} className="flex h-full w-full flex-col gap-3 rounded-xl bg-card p-4 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
       <span className="flex items-center gap-3">
-        <LogoDe nombre={c.nombre} />
+        <IconoConexion c={c} />
         <span className="min-w-0">
           <span className="block truncate font-semibold">{c.nombre}</span>
-          <span className="block text-sm text-muted-foreground">{t(`tienda.categoria.${c.categoria}`)}</span>
+          <span className="flex items-center gap-1.5 text-sm text-muted-foreground"><IconoTipo tipo={c.categoria} className="size-3.5" />{t(`tienda.categoria.${c.categoria}`)}</span>
         </span>
       </span>
-      <span className="line-clamp-3 flex-1 text-[15px] text-foreground/85">{c.que_hace}</span>
+      <span className="flex-1"><span className="line-clamp-3 text-[15px] text-foreground/85">{c.que_hace}</span></span>
       <Etiquetas c={c} />
     </button>
   )
@@ -190,7 +194,7 @@ function Contrato({ c, todas, alAbrir, agregar, yendo, hecho }: { c: Conexion; t
   const privada = noPublica(c)
   const alts = (c.alternativas ?? []).map((id) => todas.find((x) => x.id === id)).filter((x): x is Conexion => !!x)
   return (
-    <section aria-labelledby={`contrato-${c.id}`} className="space-y-3 rounded-xl border border-aviso/70 bg-card px-5 py-4">
+    <section aria-labelledby={`contrato-${c.id}`} className="space-y-3 rounded-xl bg-aviso/10 px-5 py-4">
       <h3 id={`contrato-${c.id}`} className="font-semibold">{t(privada ? 'tienda.contrato.titulo_privada' : 'tienda.contrato.titulo_mixta')}</h3>
       <p className="text-sm text-muted-foreground">{t(privada ? 'tienda.contrato.explica_privada' : 'tienda.contrato.explica_mixta')}</p>
       <div>
@@ -203,9 +207,9 @@ function Contrato({ c, todas, alAbrir, agregar, yendo, hecho }: { c: Conexion; t
           <ul className="space-y-2">
             {alts.map((a) => (
               <li key={a.id} className="space-y-2">
-                <div className="flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2">
+                <div className="flex flex-wrap items-center gap-3 rounded-lg bg-fondo px-3 py-2">
                   <button type="button" onClick={() => alAbrir(a.id)} aria-label={t('tienda.ver_aria', { nombre: a.nombre })} className="flex min-w-0 flex-[1_1_220px] items-center gap-3 rounded-md text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-                    <LogoDe nombre={a.nombre} />
+                    <IconoConexion c={a} tam="sm" />
                     <span className="min-w-0">
                       <span className="block font-semibold text-enlace">{a.nombre}</span>
                       <span className="line-clamp-2 block text-sm text-muted-foreground">{a.que_hace}</span>
@@ -248,7 +252,7 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
       {c && (
         <div className="space-y-5 px-6 pb-6">
           <div className="flex items-start gap-3">
-            <LogoDe nombre={c.nombre} />
+            <IconoConexion c={c} tam="lg" />
             <div className="min-w-0 space-y-2">
               <p className="text-[15px]">{c.que_hace}</p>
               <Etiquetas c={c} completa />
@@ -265,7 +269,7 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
               {!!c.adaptador.formas && <p className="mb-2 text-sm">{t('tienda.detalle.formas', { total: c.adaptador.formas })}</p>}
               <ul className="space-y-2">
                 {c.adaptador.claves.map((k) => (
-                  <li key={k.nombre} className="rounded-lg border px-3 py-2">
+                  <li key={k.nombre} className="rounded-lg bg-fondo px-3 py-2">
                     <span className="flex flex-wrap items-center gap-2">
                       <code className="font-mono text-[13px]">{k.nombre}</code>
                       {k.secreta && <Etiqueta>{t('tienda.detalle.secreta')}</Etiqueta>}

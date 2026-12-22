@@ -101,7 +101,9 @@ it('distingue el uso agotado de un tropiezo pasajero', () => {
 })
 
 // un asistente de mentira que hace lo que diga el archivo `modo` (por si se cuelga, deja anotado su proceso)
-async function conAsistente(nombre: string, f: (x: { t: Taller; d: string; modo: (m: string) => void; hasta: (que: (p: any) => boolean) => Promise<any>; pedido: () => string }) => Promise<void>) {
+// `espera`: cuándo avisa y corta por silencio (cortos para probar eso; largos donde el silencio no es lo que se prueba, para
+// que con la máquina cargada el corte no se adelante a lo que hace la prueba)
+async function conAsistente(nombre: string, f: (x: { t: Taller; d: string; modo: (m: string) => void; hasta: (que: (p: any) => boolean) => Promise<any>; pedido: () => string }) => Promise<void>, espera = { avisa: 400, corta: 1500, cada: 100 }) {
   const raiz = join(tmp, nombre)
   const bin = join(raiz, 'bin')
   mkdirSync(bin, { recursive: true })
@@ -121,10 +123,11 @@ async function conAsistente(nombre: string, f: (x: { t: Taller; d: string; modo:
   const modo = (m: string) => (writeFileSync(guion, `#!/bin/sh\nprintf '%s' "$2" > pedido.txt\n${modos[m]}\n`), chmodSync(guion, 0o755))
   modo('bien')
   process.env.PATH = `${bin}:${antes}`
-  const t = new Taller(join(raiz, 'apps'), ['node', 'x', 'mcp'], { avisa: 400, corta: 1500, cada: 100 })
+  const t = new Taller(join(raiz, 'apps'), ['node', 'x', 'mcp'], espera)
   const d = join(raiz, 'apps', 'cafe-andino')
   const hasta = async (que: (p: any) => boolean) => {
-    for (let i = 0; i < 150; i++) {
+    // por tiempo y no por vueltas: con la máquina cargada cada vuelta tarda más (sigue fallando si nunca llega)
+    for (const fin = Date.now() + 20_000; Date.now() < fin; ) {
       const p = t.ver('cafe-andino')
       if (que(p)) return p
       await new Promise((ok) => setTimeout(ok, 50))
@@ -196,7 +199,7 @@ it('detener un cambio no bloquea la app; una app nueva a medias no se da por lis
   t.cambiar('cafe-andino', 'segundo cambio')
   expect(await hasta(quieta)).toMatchObject({ fase: 'lista', aMedias: '' })
   expect(pedido()).toMatch(/segundo cambio[\s\S]*a medias[\s\S]*primer cambio/)
-}), 30_000)
+}, { avisa: 30_000, corta: 60_000, cada: 100 }), 40_000)
 it('«Arreglarla» una copia que no arma: manda a arreglar lo que no deja armarla y anota lo que tardó', () => conAsistente('arreglarla', async ({ t, d, modo, hasta, pedido }) => {
   t.crear({ ...base, tipo: 'pagina' })
   await hasta(quieta)

@@ -1,0 +1,381 @@
+{
+ "id": "atomic-crm",
+ "repo": "marmelab/atomic-crm",
+ "url": "https://github.com/marmelab/atomic-crm",
+ "commit": "06572fa83cfc4b341a8d8830c7a4fcb6bf0a1f52",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Vite SPA (react-admin) + Supabase directo (PostgREST, Auth, Storage, Edge Functions) + webhook entrante Postmark",
+ "resumen": "CRM SPA sin servidor propio: el navegador habla directo con Supabase (supabase-js: tablas/vistas vía PostgREST, rpc, Auth, Storage bucket de adjuntos, functions.invoke). Edge Functions (Deno) para operaciones privilegiadas: users (crear/invitar con service role), update_password, merge_contacts, delete_note_attachments, mcp (servidor MCP) y postmark (webhook ENTRANTE de correo inbound que crea notas/contactos). Despliegue: SPA a GitHub Pages (make prod-deploy) + `supabase db push` y `functions deploy`; el proyecto Supabase de producción se crea en el panel.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "SPA react-admin (Vite)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador",
+     "admin"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/components/atomic-crm/providers/supabase/supabase.ts",
+     "linea": 9,
+     "extracto": "supabaseClient = createClient("
+    }
+   ]
+  },
+  {
+   "id": "terceros:supabase",
+   "nombre": "Supabase Postgres (PostgREST + RLS)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "supabase"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+     "linea": 257,
+     "extracto": "const { data, error, status } = await getSupabaseClient().rpc("
+    },
+    {
+     "archivo": "supabase/config.toml",
+     "linea": 1,
+     "extracto": "# A string used to distinguish different Supabase projects on the same host. Defaults to the"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "tipo": [
+      "tercero",
+      "auth",
+      "nube"
+     ],
+     "proveedor": [
+      "supabase"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servidor:funcion",
+   "nombre": "Supabase Edge Functions (Deno)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "funcion",
+     "api"
+    ],
+    "proveedor": [
+     "supabase"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "supabase/functions/postmark/index.ts",
+     "linea": 35,
+     "extracto": "Deno.serve(async (req) => {"
+    },
+    {
+     "archivo": "supabase/config.toml",
+     "linea": 163,
+     "extracto": "[functions.merge_contacts]"
+    }
+   ]
+  },
+  {
+   "id": "datos:archivos",
+   "nombre": "Supabase Storage (adjuntos)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "supabase"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+     "linea": 514,
+     "extracto": ".storage.from(ATTACHMENTS_BUCKET)"
+    }
+   ]
+  },
+  {
+   "id": "terceros:postmark",
+   "nombre": "Postmark (correo entrante)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "postmark"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "supabase/functions/postmark/index.ts",
+     "linea": 51,
+     "extracto": "// https://postmarkapp.com/developer/webhooks/inbound-webhook#errors-and-retries"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "terceros:supabase",
+   "protocolo": [
+    "https",
+    "rest",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+     "linea": 257,
+     "extracto": "const { data, error, status } = await getSupabaseClient().rpc("
+    }
+   ],
+   "nota": "sin backend propio: RLS es el control de acceso"
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:funcion",
+   "protocolo": [
+    "https",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+     "linea": 134,
+     "extracto": "const { data, error } = await getSupabaseClient().functions.invoke<{"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "datos:archivos",
+   "protocolo": [
+    "https",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+     "linea": 515,
+     "extracto": ".upload(filePath, dataContent);"
+    }
+   ]
+  },
+  {
+   "de": "terceros:postmark",
+   "a": "servidor:funcion",
+   "protocolo": [
+    "webhook"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "supabase/functions/postmark/index.ts",
+     "linea": 35,
+     "extracto": "Deno.serve(async (req) => {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:funcion",
+   "a": "terceros:supabase",
+   "protocolo": [
+    "sdk",
+    "sql",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "supabase/functions/postmark/index.ts",
+     "linea": 59,
+     "extracto": ".from(\"sales\")"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "webhook",
+   "nombre": "Correo entrante crea nota",
+   "disparador": "webhook postmark",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "terceros:postmark",
+     "a": "servidor:funcion",
+     "accion": "POST inbound (Basic auth)",
+     "evidencia": {
+      "archivo": "supabase/functions/postmark/index.ts",
+      "linea": 35,
+      "extracto": "Deno.serve(async (req) => {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:funcion",
+     "a": "terceros:supabase",
+     "accion": "busca vendedor",
+     "evidencia": {
+      "archivo": "supabase/functions/postmark/index.ts",
+      "linea": 59,
+      "extracto": ".from(\"sales\")"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:funcion",
+     "a": "datos:archivos",
+     "accion": "sube adjuntos",
+     "evidencia": {
+      "archivo": "supabase/functions/postmark/extractAndUploadAttachments.ts",
+      "linea": 1,
+      "extracto": "import { decode } from \"base64-arraybuffer\";"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "archivo",
+   "nombre": "Subir adjunto",
+   "disparador": "upload",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "datos:archivos",
+     "accion": "storage.upload",
+     "evidencia": {
+      "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+      "linea": 515,
+      "extracto": ".upload(filePath, dataContent);"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cuenta",
+   "nombre": "Invitar usuario",
+   "disparador": "functions.invoke users",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:funcion",
+     "accion": "invoke users",
+     "evidencia": {
+      "archivo": "src/components/atomic-crm/providers/supabase/dataProvider.ts",
+      "linea": 134,
+      "extracto": "const { data, error } = await getSupabaseClient().functions.invoke<{"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:funcion",
+     "a": "terceros:supabase",
+     "accion": "auth.admin.createUser",
+     "evidencia": {
+      "archivo": "supabase/functions/users/index.ts",
+      "linea": 158,
+      "extracto": "const { data, error: userError } = await supabaseAdmin.auth.admin.createUser({"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay servidor Node/Express propio",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web"
+    ],
+    "tecnologiaRe": "(?i)(express|node|next)"
+   }
+  },
+  {
+   "motivo": "los hooks de .claude/ no son parte de la app",
+   "coincide": {
+    "evidenciaRe": "^\\.claude/"
+   }
+  },
+  {
+   "motivo": "no hay Stripe",
+   "coincide": {
+    "proveedor": [
+     "stripe"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "github-actions"
+  ],
+  "nota": "deploy.yml publica la DEMO/doc a GitHub Pages; producción con make prod-deploy (gh-pages + supabase db push + functions deploy). config.toml es la config LOCAL de Supabase CLI."
+ },
+ "notasSenior": [
+  "Toda la autorización depende de RLS en Postgres: revisar políticas.",
+  "Webhook de Postmark autenticado con Basic auth compartida; sin idempotencia por MessageID.",
+  "SPA estática + BaaS: el proyecto Supabase es punto único de falla."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "proyecto Supabase (VITE_SUPABASE_URL)",
+   "bucket VITE_ATTACHMENTS_BUCKET",
+   "servidor inbound de Postmark"
+  ],
+  "noSeSabe": [
+   "región/plan del proyecto Supabase de producción",
+   "URL del webhook configurada en Postmark",
+   "proveedor SMTP de Supabase Auth"
+  ]
+ }
+}

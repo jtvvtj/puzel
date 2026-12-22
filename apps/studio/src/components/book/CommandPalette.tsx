@@ -126,7 +126,7 @@ export function CommandPalette() {
   const idBase = 'puzel-cmd'
   return (
     <Dialog open={open} onClose={close} title={t('piezas.comun.buscar')} hideTitle side="top" initialFocus="#puzel-cmd-input" className="max-h-[min(70vh,560px)]">
-      <div className="flex items-center gap-2 border-b px-4">
+      <div className="flex items-center gap-2 px-4">
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <input
           id="puzel-cmd-input"
@@ -185,7 +185,7 @@ export function CommandPalette() {
           )
         })}
       </ul>
-      <div className="flex items-center gap-3 border-t px-4 py-2 text-[11px] text-muted-foreground">
+      <div className="flex items-center gap-3 px-4 py-2 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1">
           <Kbd>↑</Kbd>
           <Kbd>↓</Kbd> {t('piezas.paleta.navegar')}

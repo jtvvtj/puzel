@@ -1,0 +1,387 @@
+{
+ "id": "saas-starter",
+ "repo": "nextjs/saas-starter",
+ "url": "https://github.com/nextjs/saas-starter",
+ "commit": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Next.js 15 app router + Drizzle (Postgres) + Stripe + auth propia (JWT en cookie)",
+ "resumen": "Next.js con server actions para login/registro/equipo, sesión JWT propia (jose) en cookie, Postgres vía Drizzle (postgres-js), Stripe checkout+portal; el retorno del checkout es un GET /api/stripe/checkout (no webhook) y el webhook maneja customer.subscription.updated/deleted.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/layout.tsx",
+     "linea": 1,
+     "extracto": "import './globals.css';"
+    }
+   ]
+  },
+  {
+   "id": "borde:middleware",
+   "nombre": "Middleware de sesión",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "middleware"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "middleware.ts",
+     "linea": 7,
+     "extracto": "export async function middleware(request: NextRequest) {"
+    }
+   ],
+   "tecnologia": "Next middleware (cookie session)"
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Next.js (server actions + rutas API)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api",
+     "funcion"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/(login)/actions.ts",
+     "linea": 52,
+     "extracto": "export const signIn = validatedAction(signInSchema, async (data, formData) => {"
+    },
+    {
+     "archivo": "app/api/stripe/webhook/route.ts",
+     "linea": 7,
+     "extracto": "export async function POST(request: NextRequest) {"
+    }
+   ]
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres (Drizzle)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres",
+     "drizzle"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/db/drizzle.ts",
+     "linea": 12,
+     "extracto": "export const client = postgres(process.env.POSTGRES_URL);"
+    },
+    {
+     "archivo": "lib/db/schema.ts",
+     "linea": 11,
+     "extracto": "export const users = pgTable('users', {"
+    }
+   ],
+   "tecnologia": "Drizzle → Postgres"
+  },
+  {
+   "id": "terceros:stripe",
+   "nombre": "Stripe",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos"
+    ],
+    "proveedor": [
+     "stripe"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/payments/stripe.ts",
+     "linea": 10,
+     "extracto": "export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {"
+    },
+    {
+     "archivo": "lib/payments/stripe.ts",
+     "linea": 27,
+     "extracto": "const session = await stripe.checkout.sessions.create({"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest",
+    "rsc"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/(login)/actions.ts",
+     "linea": 52,
+     "extracto": "export const signIn = validatedAction(signInSchema, async (data, formData) => {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/(login)/actions.ts",
+     "linea": 134,
+     "extracto": "const [createdUser] = await db.insert(users).values(newUser).returning();"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:stripe",
+   "protocolo": [
+    "sdk",
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/payments/stripe.ts",
+     "linea": 27,
+     "extracto": "const session = await stripe.checkout.sessions.create({"
+    }
+   ]
+  },
+  {
+   "de": "terceros:stripe",
+   "a": "servidor:web",
+   "protocolo": [
+    "webhook"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/stripe/webhook/route.ts",
+     "linea": 14,
+     "extracto": "event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Crear cuenta",
+   "disparador": "ACTION signUp",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "server action signUp",
+     "evidencia": {
+      "archivo": "app/(login)/actions.ts",
+      "linea": 109,
+      "extracto": "export const signUp = validatedAction(signUpSchema, async (data, formData) => {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:postgres",
+     "accion": "inserta usuario",
+     "evidencia": {
+      "archivo": "app/(login)/actions.ts",
+      "linea": 134,
+      "extracto": "const [createdUser] = await db.insert(users).values(newUser).returning();"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "datos:postgres",
+     "accion": "crea equipo",
+     "evidencia": {
+      "archivo": "app/(login)/actions.ts",
+      "linea": 187,
+      "extracto": "[createdTeam] = await db.insert(teams).values(newTeam).returning();"
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:web",
+     "a": "cliente:navegador",
+     "accion": "cookie de sesión JWT",
+     "evidencia": {
+      "archivo": "app/(login)/actions.ts",
+      "linea": 212,
+      "extracto": "setSession(createdUser)"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "pagar",
+   "nombre": "Pagar",
+   "disparador": "ACTION checkoutAction",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "crea checkout session",
+     "evidencia": {
+      "archivo": "lib/payments/stripe.ts",
+      "linea": 27,
+      "extracto": "const session = await stripe.checkout.sessions.create({"
+     }
+    },
+    {
+     "n": 2,
+     "de": "terceros:stripe",
+     "a": "servidor:web",
+     "accion": "vuelve a GET /api/stripe/checkout?session_id",
+     "evidencia": {
+      "archivo": "lib/payments/stripe.ts",
+      "linea": 36,
+      "extracto": "success_url: `${process.env.BASE_URL}/api/stripe/checkout?session_id={CHECKOUT_SESSION_ID}`,"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "recupera sesión y suscripción",
+     "evidencia": {
+      "archivo": "app/api/stripe/checkout/route.ts",
+      "linea": 18,
+      "extracto": "const session = await stripe.checkout.sessions.retrieve(sessionId, {"
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:web",
+     "a": "datos:postgres",
+     "accion": "guarda suscripción del equipo",
+     "evidencia": {
+      "archivo": "app/api/stripe/checkout/route.ts",
+      "linea": 78,
+      "extracto": ""
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "webhook",
+   "nombre": "Webhook de pago",
+   "disparador": "webhook stripe",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "terceros:stripe",
+     "a": "servidor:web",
+     "accion": "POST firmado",
+     "evidencia": {
+      "archivo": "app/api/stripe/webhook/route.ts",
+      "linea": 14,
+      "extracto": "event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:postgres",
+     "accion": "actualiza suscripción del equipo",
+     "evidencia": {
+      "archivo": "lib/payments/stripe.ts",
+      "linea": 133,
+      "extracto": "await updateTeamSubscription(team.id, {"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay worker/cola",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay proveedor de correo (invitaciones solo se guardan en la tabla)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ]
+   }
+  },
+  {
+   "motivo": "auth es propia, no un tercero",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [],
+  "nota": "Sin config de despliegue: recomendado (README sugiere Vercel)."
+ },
+ "notasSenior": [
+  "El retorno del checkout (GET /api/stripe/checkout) escribe la suscripción: no confundir con webhook.",
+  "Webhook sin idempotencia ni registro de event.id.",
+  "Invitaciones se guardan pero no se envían por correo (falta proveedor).",
+  "Middleware excluye /api: cada ruta API valida la sesión por su cuenta."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

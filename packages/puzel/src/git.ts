@@ -8,6 +8,15 @@ import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
 
 export class GitError extends Error {}
+
+/**
+ * Lo de Puzel y de las IA que no es de la app (en la raíz de la carpeta): el panel de Git los marca «internos» y los
+ * oculta por defecto, nunca entran en «todo» (almacenar, confirmar, descartar, stash) ni en los puntos de regreso.
+ */
+export const INTERNOS = ['.puzel', '.opencode', '.claude', 'opencode.json', '.mcp.json'] as const
+export const esInterno = (r: string) => /^(\.puzel|\.opencode|\.claude)(\/|$)|^(opencode\.json|\.mcp\.json)$/.test(r)
+/** Para pathspecs de git: todo menos los internos. */
+export const SIN_INTERNOS = INTERNOS.map((x) => `:(exclude,literal)${x}`)
 export const ARBOL_VACIO = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
 
 /** La carpeta `.git` de la app (o null si no tiene). Sigue un `.git` archivo («gitdir: …») de worktrees. */
@@ -71,6 +80,8 @@ export function revisarConfig(gitDir: string, comun = gitDir) {
       const [k, ...v] = par.split('\n')
       const clave = k!.toLowerCase()
       const valor = v.join('\n')
+      // un remoto o rama llamado «--upload-pack=./x» llega a `git fetch <remoto>` como opción y corre ese programa
+      if (/^[^.]+\.-/.test(clave) || (/^branch\..+\.(remote|pushremote)$/.test(clave) && valor.startsWith('-'))) throw new GitError(`La configuración de Git de esta carpeta (.git/config) tiene «${k!.slice(0, 60)}», con un nombre que Git tomaría como una orden. Por seguridad no la uso: quítala de ahí, o pídele a alguien que la revise.`)
       if (/^filter\.lfs\.(clean|smudge|process)$/.test(clave) && LFS.test(valor)) continue
       if (clave === 'filter.lfs.required') continue
       if (!PERMITIDAS.some((re) => re.test(clave))) throw new GitError(`La configuración de Git de esta carpeta (.git/config) tiene «${k!.slice(0, 60)}», que puede hacer que se ejecuten programas. Por seguridad no la uso: quítala de ahí, o pídele a alguien que la revise.`)
@@ -86,8 +97,10 @@ export interface Opciones {
   aunqueFalle?: boolean
   timeout?: number
   env?: Record<string, string>
+  /** la salida tal cual (bytes), en `bytes`: para leer archivos que pueden no ser UTF-8 */
+  bytes?: boolean
 }
-export interface Salida { ok: boolean; out: string; err: string }
+export interface Salida { ok: boolean; out: string; err: string; bytes?: Buffer }
 
 /** Corre git en la carpeta de la app, sin shell, con su `.git` revisado. */
 export function correr(dir: string, args: string[], o: Opciones = {}): Salida {
@@ -106,8 +119,8 @@ export function correrEn(dir: string, gitDir: string, args: string[], o: Opcione
   if (!o.persona) delete env.GIT_ASKPASS
   if (o.indice) env.GIT_INDEX_FILE = o.indice
   Object.assign(env, o.env)
-  const r = spawnSync('git', [...base, ...(o.persona ? [] : sinPersona), ...args], { cwd: dir, input: o.entrada, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: o.timeout ?? 120_000, env: env as NodeJS.ProcessEnv })
-  const s = { ok: r.status === 0, out: r.stdout ?? '', err: (r.stderr || r.error?.message || '').trim() }
+  const r = spawnSync('git', [...base, ...(o.persona ? [] : sinPersona), ...args], { cwd: dir, input: o.entrada === undefined ? undefined : Buffer.from(o.entrada, 'utf8'), encoding: 'buffer', maxBuffer: 256 * 1024 * 1024, timeout: o.timeout ?? 120_000, env: env as NodeJS.ProcessEnv })
+  const s: Salida = { ok: r.status === 0, out: o.bytes ? '' : (r.stdout?.toString('utf8') ?? ''), err: (r.stderr?.toString('utf8') || r.error?.message || '').trim(), ...(o.bytes ? { bytes: r.stdout ?? Buffer.alloc(0) } : {}) }
   if (!s.ok && !o.aunqueFalle) throw new GitError(`Git no pudo: ${s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? ''}`)
   return s
 }

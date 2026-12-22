@@ -1,0 +1,279 @@
+{
+ "id": "flask-blueprint",
+ "repo": "jelmerdejong/flask-app-blueprint",
+ "url": "https://github.com/jelmerdejong/flask-app-blueprint",
+ "commit": "f152e8d715e1330907087d78c4127d66ccdd2887",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Flask + SQLAlchemy (Postgres en Heroku / SQLite local) + correo SMTP Mandrill (hilo) + Heroku",
+ "resumen": "App Flask con plantillas (no SPA), usuarios y CRUD de items, SQLAlchemy + Flask-Migrate. Base: DATABASE_URL (Postgres de Heroku, addon heroku-postgresql en app.json) o SQLite local. Correo con Flask-Mail por SMTP (Mandrill por defecto) enviado en un hilo daemon (no es una cola). Despliegue declarado: Heroku (Procfile release+web, app.json).",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "project/templates/_base.html",
+     "linea": 1,
+     "extracto": "<!DOCTYPE html>"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Flask (gunicorn)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "Procfile",
+     "linea": 2,
+     "extracto": "web: gunicorn project:app"
+    },
+    {
+     "archivo": "project/items/views.py",
+     "linea": 29,
+     "extracto": "@items_blueprint.route('/add_item', methods=['GET', 'POST'])"
+    }
+   ],
+   "tecnologia": "Flask"
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres (Heroku) / SQLite local",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres",
+     "heroku",
+     "sqlite"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config.py",
+     "linea": 11,
+     "extracto": "database_uri = os.environ.get('DATABASE_URL')"
+    },
+    {
+     "archivo": "app.json",
+     "linea": 21,
+     "extracto": "\"heroku-postgresql:essential-0\""
+    }
+   ]
+  },
+  {
+   "id": "terceros:mandrill",
+   "nombre": "SMTP Mandrill",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "mandrill",
+     "mailchimp",
+     "smtp"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config.py",
+     "linea": 41,
+     "extracto": "MAIL_SERVER = os.environ.get('MAIL_SERVER') or 'smtp.mandrillapp.com'"
+    },
+    {
+     "archivo": "project/mailers.py",
+     "linea": 11,
+     "extracto": "mail.send(message)"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "project/users/views.py",
+     "linea": 58,
+     "extracto": "@users_blueprint.route('/register', methods=['GET', 'POST'])"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "project/items/views.py",
+     "linea": 37,
+     "extracto": "db.session.add(new_item)"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:mandrill",
+   "protocolo": [
+    "smtp"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "project/mailers.py",
+     "linea": 23,
+     "extracto": "thread = Thread("
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Registrarse y confirmar correo",
+   "disparador": "POST /register",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "POST /register",
+     "evidencia": {
+      "archivo": "project/users/views.py",
+      "linea": 58,
+      "extracto": "@users_blueprint.route('/register', methods=['GET', 'POST'])"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:mandrill",
+     "accion": "correo de confirmación (hilo)",
+     "evidencia": {
+      "archivo": "project/users/views.py",
+      "linea": 35,
+      "extracto": "send_email('Confirm Your Email Address', [user_email], html)"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Agregar item",
+   "disparador": "POST /add_item",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "POST /add_item",
+     "evidencia": {
+      "archivo": "project/items/views.py",
+      "linea": 29,
+      "extracto": "@items_blueprint.route('/add_item', methods=['GET', 'POST'])"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:postgres",
+     "accion": "INSERT",
+     "evidencia": {
+      "archivo": "project/items/views.py",
+      "linea": 37,
+      "extracto": "db.session.add(new_item)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "el hilo de correo no es una cola ni un worker",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay cola",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "procfile"
+  ],
+  "proveedor": "heroku",
+  "evidencia": [
+   {
+    "archivo": "Procfile",
+    "linea": 1,
+    "extracto": "release: FLASK_APP=project:app flask db upgrade"
+   },
+   {
+    "archivo": "app.json",
+    "linea": 20,
+    "extracto": "\"addons\": ["
+   }
+  ]
+ },
+ "notasSenior": [
+  "Correos en hilo daemon: se pierden si el dyno reinicia; sin reintentos.",
+  "Release ejecuta migraciones antes de cada despliegue (Procfile release)."
+ ],
+ "consola": {
+  "esperaNota": false,
+  "noSeSabe": [
+   "credenciales/cuenta Mandrill"
+  ]
+ }
+}

@@ -228,5 +228,7 @@
   "comprobar-generales.salud.sin_rol_ve_lista": "someone without a role can view the patient list",
   "comprobar-generales.salud.solo_algunos_accesos": "only some people's accesses are logged",
   "comprobar-generales.salud.tres_cambios": "3 changes at once on the same version were accepted {n} times: they overwrite each other",
-  "comprobar-generales.salud.version_vieja_responde": "saving over an old version responds {s}; 409 was expected"
+  "comprobar-generales.salud.version_vieja_responde": "saving over an old version responds {s}; 409 was expected",
+  "comprobar-generales.pantalla.y": "and",
+  "comprobar-generales.pantalla.en_lugar": "on {lugar}"
 }

@@ -29,8 +29,8 @@ function ColorField({ value, onChange, label }: { value: unknown; onChange: (v: 
     <label className="flex flex-col gap-1 text-xs">
       <span className="font-medium">{label}</span>
       <span className="flex items-center gap-2">
-        <input type="color" value={/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded border" />
-        <input type="text" value={v} placeholder={t('pantalla-lienzo-2.config.color_vacio')} onChange={(e) => onChange(e.target.value)} className="h-8 flex-1 rounded border px-2 font-mono" />
+        <input type="color" value={/^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded bg-[var(--campo)]" />
+        <input type="text" value={v} placeholder={t('pantalla-lienzo-2.config.color_vacio')} onChange={(e) => onChange(e.target.value)} className="h-8 flex-1 rounded bg-[var(--campo)] px-2 font-mono" />
       </span>
     </label>
   )
@@ -45,7 +45,7 @@ function CodeField({ value, onChange, label }: { value: unknown; onChange: (v: s
         onChange={(e) => onChange(e.target.value)}
         spellCheck={false}
         rows={16}
-        className="w-full resize-y rounded border bg-neutral-950 p-2 font-mono text-[11px] leading-relaxed text-neutral-100"
+        className="w-full resize-y rounded bg-neutral-950 p-2 font-mono text-[11px] leading-relaxed text-neutral-100"
       />
     </label>
   )
@@ -142,7 +142,7 @@ class CustomBoundary extends Component<{ children: ReactNode; resetKey: string }
 }
 
 const CustomError = ({ message }: { message: string }) => (
-  <div role="alert" className="m-2 rounded-lg border border-red-500/40 bg-red-500/10 p-3 font-sans text-xs text-red-700">
+  <div role="alert" className="m-2 rounded-lg bg-red-500/10 p-3 font-sans text-xs text-red-700">
     <p className="font-semibold">{tr('pantalla-lienzo-2.config.error_jsx')}</p>
     <p className="mt-1 font-mono break-words">{message}</p>
   </div>

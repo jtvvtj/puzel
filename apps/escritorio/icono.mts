@@ -1,11 +1,19 @@
-/** Los íconos de Windows (.ico), Linux (.png) y Mac (.icns), desde el mismo dibujo del Studio. uso: tsx icono.mts */
-import { readFileSync, writeFileSync } from 'node:fs'
+/**
+ * Los íconos de Windows (.ico), Linux (.png y hicolor) y Mac (.icns), desde el logo maestro: recursos/puzel.svg
+ * (la pieza con una muesca redonda hacia adentro en cada lado). Para 16, 24 y 32 px usa dibujos ajustados
+ * (puzel-16.svg, puzel-chico.svg y puzel-32.svg: bordes en el píxel y muescas más grandes) para que se lean. uso: tsx icono.mts
+ */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-const sharp = createRequire(join(import.meta.dirname, '../studio/package.json'))('sharp') as typeof import('sharp')
-const svg = readFileSync(join(import.meta.dirname, '../studio/public/favicon.svg'))
+const sharp = createRequire(join(import.meta.dirname, '../../packages/puzel/package.json'))('sharp') as typeof import('sharp')
+const rec = (f: string) => join(import.meta.dirname, 'recursos', f)
+const dibujo = (n: number) => readFileSync(rec(n <= 16 ? 'puzel-16.svg' : n <= 24 ? 'puzel-chico.svg' : n <= 32 ? 'puzel-32.svg' : 'puzel.svg'))
+const de = (n: number) => sharp(dibujo(n), { density: Math.max(72, Math.ceil((n / 24) * 72 * 4)) }).resize(n, n, { fit: 'contain', background: '#0000' }).png({ compressionLevel: 9 }).toBuffer()
+
+// Windows: un .ico con PNG dentro (16 … 256)
 const L = [16, 24, 32, 48, 64, 128, 256]
-const png = await Promise.all(L.map((n) => sharp(svg, { density: 600 }).resize(n, n, { fit: 'contain', background: '#0000' }).png().toBuffer()))
+const png = await Promise.all(L.map(de))
 const cab = Buffer.alloc(6 + 16 * L.length)
 cab.writeUInt16LE(1, 2)
 cab.writeUInt16LE(L.length, 4)
@@ -20,10 +28,15 @@ L.forEach((n, i) => {
   cab.writeUInt32LE(donde, b + 12)
   donde += png[i]!.length
 })
-writeFileSync(join(import.meta.dirname, 'recursos/puzel.ico'), Buffer.concat([cab, ...png]))
-// Linux: un PNG grande. Mac: un .icns con sus tamaños en PNG (ic07 = 128 … ic10 = 1024)
-const de = (n: number) => sharp(svg, { density: 1200 }).resize(n, n, { fit: 'contain', background: '#0000' }).png().toBuffer()
-writeFileSync(join(import.meta.dirname, 'recursos/puzel.png'), await de(512))
+writeFileSync(rec('puzel.ico'), Buffer.concat([cab, ...png]))
+
+// Linux: el PNG grande (ventana y AppImage), uno de 256 y los tamaños del tema de íconos (hicolor) para el .deb
+writeFileSync(rec('puzel.png'), await de(512))
+writeFileSync(rec('puzel-256.png'), await de(256))
+mkdirSync(rec('hicolor'), { recursive: true })
+for (const n of [16, 24, 32, 48, 64, 128, 256, 512]) writeFileSync(rec(`hicolor/${n}.png`), await de(n))
+
+// Mac: un .icns con sus tamaños en PNG (ic07 = 128 … ic10 = 1024)
 const partes = await Promise.all(([['ic07', 128], ['ic08', 256], ['ic09', 512], ['ic10', 1024]] as const).map(async ([t, n]) => {
   const b = await de(n)
   const c = Buffer.alloc(8)
@@ -34,4 +47,4 @@ const partes = await Promise.all(([['ic07', 128], ['ic08', 256], ['ic09', 512], 
 const icns = Buffer.alloc(8)
 icns.write('icns', 0, 'ascii')
 icns.writeUInt32BE(8 + partes.reduce((a, b) => a + b.length, 0), 4)
-writeFileSync(join(import.meta.dirname, 'recursos/puzel.icns'), Buffer.concat([icns, ...partes]))
+writeFileSync(rec('puzel.icns'), Buffer.concat([icns, ...partes]))

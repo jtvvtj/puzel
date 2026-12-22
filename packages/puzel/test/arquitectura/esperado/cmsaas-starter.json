@@ -1,0 +1,375 @@
+{
+ "id": "cmsaas-starter",
+ "repo": "scosman/CMSaasStarter",
+ "url": "https://github.com/scosman/CMSaasStarter",
+ "commit": "2e61406c0764585031b40e657ebebf50187c8429",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "SvelteKit + Supabase (auth + Postgres) + Stripe + Resend",
+ "resumen": "SvelteKit SSR (adapter-auto) con Supabase como auth y base (cliente SSR en hooks, cliente navegador en +layout.ts, service-role para escrituras privilegiadas). Stripe: checkout y portal; el estado de la suscripción se consulta en vivo a Stripe (subscriptions.list) — NO hay webhook. Correo con Resend. Búsqueda local con Fuse.js (índice en build).",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/routes/(admin)/account/+layout.ts",
+     "linea": 6,
+     "extracto": "createBrowserClient,"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "SvelteKit SSR",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/hooks.server.ts",
+     "linea": 13,
+     "extracto": "event.locals.supabase = createServerClient("
+    },
+    {
+     "archivo": "src/routes/(admin)/account/subscribe/[slug]/+page.server.ts",
+     "linea": 47,
+     "extracto": "const stripeSession = await stripe.checkout.sessions.create({"
+    }
+   ],
+   "tecnologia": "SvelteKit"
+  },
+  {
+   "id": "terceros:supabase",
+   "nombre": "Supabase (Postgres + Auth)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "supabase"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/hooks.server.ts",
+     "linea": 13,
+     "extracto": "event.locals.supabase = createServerClient("
+    },
+    {
+     "archivo": "supabase/migrations/20240730010101_initial.sql",
+     "linea": 2,
+     "extracto": "create table profiles ("
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "tipo": [
+      "auth",
+      "tercero"
+     ],
+     "proveedor": [
+      "supabase"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terceros:stripe",
+   "nombre": "Stripe",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos"
+    ],
+    "proveedor": [
+     "stripe"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/routes/(admin)/account/subscribe/[slug]/+page.server.ts",
+     "linea": 9,
+     "extracto": "const stripe = new Stripe(PRIVATE_STRIPE_API_KEY, { apiVersion: \"2023-08-16\" })"
+    }
+   ]
+  },
+  {
+   "id": "terceros:resend",
+   "nombre": "Resend",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "resend"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/mailer.ts",
+     "linea": 24,
+     "extracto": "const resend = new Resend(env.PRIVATE_RESEND_API_KEY)"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/hooks.server.ts",
+     "linea": 13,
+     "extracto": "event.locals.supabase = createServerClient("
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "terceros:supabase",
+   "protocolo": [
+    "https",
+    "sdk",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/routes/(admin)/account/+layout.ts",
+     "linea": 6,
+     "extracto": "createBrowserClient,"
+    }
+   ],
+   "nota": "el navegador habla directo con Supabase (auth/RLS)"
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:supabase",
+   "protocolo": [
+    "sdk",
+    "https",
+    "sql",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/routes/(marketing)/contact_us/+page.server.ts",
+     "linea": 55,
+     "extracto": "const { error: insertError } = await supabaseServiceRole"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:stripe",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/routes/(admin)/account/subscription_helpers.server.ts",
+     "linea": 85,
+     "extracto": "stripeSubscriptions = await stripe.subscriptions.list({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:resend",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/mailer.ts",
+     "linea": 25,
+     "extracto": "const resp = await resend.emails.send({"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "pagar",
+   "nombre": "Pagar suscripción",
+   "disparador": "GET /account/subscribe/[slug]",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:web",
+     "a": "terceros:supabase",
+     "accion": "busca/crea stripe_customers",
+     "evidencia": {
+      "archivo": "src/routes/(admin)/account/subscription_helpers.server.ts",
+      "linea": 17,
+      "extracto": ".from(\"stripe_customers\")"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "crea cliente si falta",
+     "evidencia": {
+      "archivo": "src/routes/(admin)/account/subscription_helpers.server.ts",
+      "linea": 44,
+      "extracto": "customer = await stripe.customers.create({"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "crea checkout session",
+     "evidencia": {
+      "archivo": "src/routes/(admin)/account/subscribe/[slug]/+page.server.ts",
+      "linea": 47,
+      "extracto": "const stripeSession = await stripe.checkout.sessions.create({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Formulario de contacto",
+   "disparador": "ACTION contact_us",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "envía formulario",
+     "evidencia": {
+      "archivo": "src/routes/(marketing)/contact_us/+page.server.ts",
+      "linea": 55,
+      "extracto": "const { error: insertError } = await supabaseServiceRole"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:supabase",
+     "accion": "inserta contact_requests (service role)",
+     "evidencia": {
+      "archivo": "src/routes/(marketing)/contact_us/+page.server.ts",
+      "linea": 56,
+      "extracto": ".from(\"contact_requests\")"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "terceros:resend",
+     "accion": "avisa al admin",
+     "evidencia": {
+      "archivo": "src/lib/mailer.ts",
+      "linea": 25,
+      "extracto": "const resp = await resend.emails.send({"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "NO hay webhook de Stripe: la suscripción se consulta en vivo",
+   "coincide": {
+    "flujo": {
+     "tipo": [
+      "webhook"
+     ]
+    }
+   }
+  },
+  {
+   "motivo": "NO hay interacción webhook Stripe→servidor",
+   "coincide": {
+    "interaccion": {
+     "protocolo": [
+      "webhook"
+     ]
+    }
+   }
+  },
+  {
+   "motivo": "no hay worker/cola",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "github-actions"
+  ],
+  "nota": "Workflows solo de CI (build/test/lint), no de despliegue; adapter-auto: debe quedar como recomendado (Cloudflare Pages/Vercel/Netlify según README)."
+ },
+ "notasSenior": [
+  "Sin webhook: cada carga de /account consulta Stripe (latencia y límite de tasa); cambios de plan sin eventos.",
+  "PRIVATE_SUPABASE_SERVICE_ROLE salta RLS: solo debe usarse en servidor (lo hace).",
+  "Supabase es punto único de falla para auth + datos."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "proyecto Supabase (PUBLIC_SUPABASE_URL)"
+  ],
+  "noSeSabe": [
+   "región/plan del proyecto Supabase",
+   "políticas RLS aplicadas fuera de las migraciones",
+   "productos/precios creados en el panel de Stripe (ids en pricing_plans.ts)"
+  ]
+ }
+}

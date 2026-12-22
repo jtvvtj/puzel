@@ -1,17 +1,55 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'HUELLA'"><title>Puzel</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'HUELLA'"><meta name="color-scheme" content="dark light"><title>Puzel</title>
 <style>
-*{box-sizing:border-box}html{background:#121314;color:#edeeef;font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}body{margin:0;height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:14px;height:48px;padding-left:16px;background:#191a1b;border-bottom:1px solid #2a2b2c;font-weight:600;-webkit-app-region:drag}header svg{width:20px}header span{margin-left:auto;display:flex;-webkit-app-region:no-drag}header button{width:46px;height:48px;border:0;background:none;color:#a5a9ac;cursor:pointer}header button:hover{background:#252729;color:#fff}
-main{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:24px}.c{width:min(720px,100%);display:flex;flex-direction:column;gap:28px}.t{display:flex;align-items:center;gap:22px}.t svg{width:58px;flex:none}h1{font-size:30px;line-height:1.2;font-weight:600;margin:0;letter-spacing:-.01em}.t p{margin:6px 0 0;color:#a5a9ac;font-size:17px}
-#pasos svg{width:100%;display:block}#pasos text{font-weight:600;font-size:16px;font-family:inherit}
-#cuerpo{display:flex;flex-direction:column;gap:12px;min-height:150px}.caja{border:1px solid #2a2b2c;border-radius:12px;background:#1c1d1f;overflow:hidden}.li{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid #2a2b2c}.li:first-child{border-top:0}.li b{font-weight:600;flex:1}.li small,.op small{color:#a5a9ac;font-size:14px}.li i{font-style:normal;color:#62b4d8;width:18px}.li.no i{color:#e8be74}
-.barra{height:10px;border-radius:5px;background:#35373a;overflow:hidden}.barra div{height:100%;width:0;background:#3994bc;transition:width .2s}
-.op{display:flex;align-items:center;gap:16px;padding:15px 18px;border:1px solid #35373a;border-radius:12px;background:#1c1d1f;cursor:pointer}.op:has(:checked){border-color:#62b4d8;box-shadow:0 0 0 1px #62b4d8;background:#252729}.op:has(:focus-visible){outline:2px solid #62b4d8;outline-offset:3px}.op input{position:absolute;opacity:0}.op span{flex:1}.op b{display:block;font-weight:600}.op em{font-style:normal;font-size:13px;border:1px solid #35373a;border-radius:6px;padding:2px 9px;color:#a5a9ac}.op svg,.op u{width:20px;text-align:center;text-decoration:none;flex:none}
-footer{display:flex;align-items:center;gap:12px}footer p{margin:0 auto 0 0;color:#a5a9ac;font-size:15px}.b{height:44px;padding:0 20px;border-radius:10px;border:1px solid #7a7f83;background:linear-gradient(#5a5e62,#3d4043);color:#fff;font:500 16px inherit;font-family:inherit;cursor:pointer}.b.a{border-color:#63b4d6;background:linear-gradient(#2c7fa5,#1d607f)}.b:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid #62b4d8;outline-offset:2px}.mal{border-color:#f0857c;padding:14px 18px}[hidden]{display:none!important}
+/*LETRAS*/
+:root{--f:#1e1f22;--t1:#2b2d30;--t2:#393b40;--t3:#43454a;--tx:#dfe1e5;--fuerte:#f0f1f3;--sub:#8b8f96;--tenue:#6f737a;--hecho:#9da0a6;--pt:#4e5157;--az:#3d8fd1;--ok:#5fb67a;--mal:#f75464;--logo:#2f6fd6;--boton:#2f6fd6;--boton2:#3a7be6;--aviso:#e8be74;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--f:#f7f8fa;--t1:#ebecf0;--t2:#dfe1e5;--t3:#d3d5db;--tx:#1e1f22;--fuerte:#0b0c0e;--sub:#6c707e;--tenue:#818594;--hecho:#5c5f69;--pt:#c4c7cc;--az:#3574f0;--ok:#208a3c;--mal:#d43a4a;--logo:#2f6fd6;--boton:#2f6fd6;--boton2:#2560c0;--aviso:#9a6400;color-scheme:light}}
+*{box-sizing:border-box}html{background:var(--f);color:var(--tx);font:13px/1.45 "Inter Variable",Inter,"Segoe UI",system-ui,sans-serif}body{margin:0;height:100vh;display:flex;flex-direction:column}
+.mono{font-family:"JetBrains Mono Variable","JetBrains Mono",ui-monospace,Consolas,monospace}
+header{display:flex;align-items:center;gap:10px;height:36px;flex:none;padding-left:12px;background:var(--t1);font-weight:600;-webkit-app-region:drag}header svg{width:16px;height:16px}header span{margin-left:auto;display:flex;-webkit-app-region:no-drag}header button{width:46px;height:36px;border:0;background:none;color:var(--sub);font:inherit;cursor:pointer}header button:hover{background:var(--t2);color:var(--fuerte)}header #cer:hover{background:#c42b1c;color:#fff}
+main{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:24px}
+/* abriendo: la vista de siempre */
+.arr{width:min(420px,100%);display:flex;flex-direction:column;gap:28px}
+.marca{display:flex;align-items:center;gap:16px}.logo{width:56px;height:56px;flex:none;border-radius:12px;background:var(--t1);display:flex;align-items:center;justify-content:center}.logo svg{width:30px;height:30px}
+.marca div{display:flex;flex-direction:column;gap:4px}.marca h1{margin:0;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:var(--fuerte)}.marca .mono{font-size:12px;color:var(--sub)}
+.prog{display:flex;flex-direction:column;gap:10px}.linea{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.linea #h{font-size:13px}.linea .mono{font-size:12px;color:var(--sub);flex:none}
+.barra{position:relative;height:3px;border-radius:2px;background:var(--t2);overflow:hidden}.barra .lleno{position:absolute;inset:0 auto 0 0;width:0;background:var(--az);border-radius:2px;transition:width .3s ease}
+.barra .viva{position:absolute;top:0;bottom:0;overflow:hidden}.barra .viva i{position:absolute;top:0;bottom:0;width:40%;background:var(--az);opacity:.45;border-radius:2px;animation:avanza 1.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes avanza{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}ol li{display:flex;align-items:center;gap:10px;height:22px;font-size:12.5px;color:var(--hecho)}ol li .ic{width:14px;display:flex;justify-content:center;flex:none}ol li .ic svg{width:12px;height:12px}
+ol li .t{margin-left:auto;font-size:11px;color:var(--tenue)}ol li.ahora{color:var(--fuerte)}ol li.falta{color:var(--tenue)}ol li.mal{color:var(--mal)}
+.p8{width:8px;height:8px;border-radius:50%;background:var(--az)}.p6{width:6px;height:6px;border-radius:50%;background:var(--pt)}
+.err{display:flex;flex-direction:column;gap:12px;margin-top:10px}.err p{margin:0;color:var(--fuerte)}.err pre{margin:0;padding:10px 12px;border-radius:6px;background:var(--t1);color:var(--sub);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:168px;overflow:auto;user-select:text}
+.botones{display:flex;gap:8px}
+.mal-barra .lleno{background:var(--mal)}.mal-cuenta{color:var(--mal)!important}
+.pie{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 14px;font-size:11.5px;color:var(--tenue)}
+/* botones rellenos, sin borde */
+.b{height:30px;padding:0 14px;border-radius:6px;border:0;background:var(--t2);color:var(--fuerte);font:500 13px/1 inherit;font-family:inherit;cursor:pointer}.b:hover{background:var(--t3)}.b.a{background:var(--boton);color:#fff}.b.a:hover{background:var(--boton2)}.b:disabled{opacity:.5;cursor:default}
+button:focus-visible,.op:has(:focus-visible){outline:2px solid var(--az);outline-offset:2px}
+/* la primera vez: instalar, revisar, elegir la IA */
+.c{width:min(560px,100%);display:flex;flex-direction:column;gap:24px}.t{display:flex;align-items:center;gap:16px}.t h1{font-size:22px;line-height:1.25;font-weight:600;margin:0;letter-spacing:-.01em;color:var(--fuerte)}.t p{margin:4px 0 0;color:var(--sub);font-size:13px}
+#pasos ol{flex-direction:row;gap:8px;margin:0}#pasos li{flex:1;flex-direction:column;align-items:stretch;gap:8px;height:auto;font-size:12px}#pasos li u{height:3px;border-radius:2px;background:var(--t2)}#pasos li.hecho u{background:var(--az)}#pasos li.ahora u{background:var(--az);opacity:.55}#pasos li.ahora{color:var(--fuerte)}#pasos li.falta{color:var(--tenue)}#pasos u{text-decoration:none}
+#cuerpo{display:flex;flex-direction:column;gap:10px;min-height:120px}.caja{border-radius:8px;background:var(--t1);overflow:hidden}.li{display:flex;align-items:center;gap:12px;padding:9px 14px}.li b{font-weight:500;flex:1}.li small,.op small{color:var(--sub);font-size:12px}.li i{font-style:normal;color:var(--ok);width:14px;text-align:center}.li.no i{color:var(--aviso)}div.caja.li{line-height:1.55;padding:12px 14px}
+#cuerpo .barra{height:3px}#cuerpo .barra div{height:100%;width:0;background:var(--az);transition:width .2s}
+.op{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:8px;background:var(--t1);cursor:pointer}.op:hover{background:var(--t2)}.op:has(:checked){background:var(--t2)}.op:has(:checked)::after{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--az)}.op input{position:absolute;opacity:0}.op span{flex:1}.op b{display:block;font-weight:600}.op em{font-style:normal;font-size:11.5px;border-radius:4px;padding:2px 8px;background:var(--t3);color:var(--sub)}.op svg,.op u{width:20px;text-align:center;text-decoration:none;flex:none}
+footer{display:flex;align-items:center;gap:8px}footer p{margin:0 auto 0 0;color:var(--sub);font-size:12.5px}.caja.mal{padding:12px 14px;color:var(--fuerte)}.caja.mal::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mal);margin-right:10px;vertical-align:1px}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.barra .viva{display:none}.barra .lleno,#cuerpo .barra div{transition:none}}
 </style>
-<svg hidden><symbol id="pz" viewBox="0 0 28 28"><path fill="#3994bc" d="M4 9h5c.9 0 1-.7.7-1.4a2.7 2.7 0 1 1 4.6 0c-.3.7-.2 1.4.7 1.4h5v5c0 .9.7 1 1.4.7a2.7 2.7 0 1 1 0 4.6c-.7-.3-1.4-.2-1.4.7v5h-5c-.9 0-1-.7-.7-1.4a2.7 2.7 0 1 0-4.6 0c.3.7.2 1.4-.7 1.4H4z"/></symbol></svg>
-<header><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#pz"/></svg>Puzel<span><button id="min" aria-label="Minimizar">&#8211;</button><button id="cer" aria-label="Cerrar">&#10005;</button></span></header>
-<main><div class="c"><div class="t"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#pz"/></svg><div><h1 id="h" aria-live="polite">Abriendo Puzel…</h1><p id="p"></p></div></div><div id="pasos"></div><div id="cuerpo"></div><footer id="f" hidden><p id="n" role="status"></p><button class="b" id="b1" hidden></button><button class="b a" id="b2"></button></footer></div></main>
+<svg hidden><symbol id="pz" viewBox="0 0 24 24"><path fill="#2f6fd6" d="M2 2H9.5v1a2.5 2.5 0 0 0 5 0V2H22v7.5h-1a2.5 2.5 0 0 0 0 5h1V22h-7.5v-1a2.5 2.5 0 0 0-5 0v1H2v-7.5h1a2.5 2.5 0 0 0 0-5H2Z"/></symbol></svg>
+<header><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pz"/></svg>Puzel<span><button id="min" aria-label="Minimizar">&#8211;</button><button id="cer" aria-label="Cerrar">&#10005;</button></span></header>
+<main>
+<section class="arr" id="arr" hidden>
+ <div class="marca"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pz"/></svg></span><div><h1>Puzel</h1><span class="mono" id="ver"></span></div></div>
+ <div class="prog">
+  <div class="linea"><span id="h" aria-live="polite"></span><span class="mono" id="cuenta"></span></div>
+  <div class="barra" id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lleno" id="lleno"></div><div class="viva" id="viva" hidden><i></i></div></div>
+  <ol id="lista"></ol>
+  <div class="err" id="err" hidden><p id="errt" aria-live="assertive"></p><pre class="mono" id="det" hidden></pre><div class="botones"><button class="b a" id="re"></button><button class="b" id="verdet" aria-controls="det" aria-expanded="false" hidden></button></div></div>
+ </div>
+</section>
+<div class="c" id="mago" hidden><div class="t"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pz"/></svg></span><div><h1 id="hm" aria-live="polite"></h1><p id="p"></p></div></div><div id="pasos"></div><div id="cuerpo"></div><footer id="f" hidden><p id="n" role="status"></p><button class="b" id="b1" hidden></button><button class="b a" id="b2"></button></footer></div>
+</main>
+<div class="pie" id="pie"><span id="pie1"></span><span class="mono" id="pie2"></span></div>
 <script>
 const DIC={
  es:{
@@ -23,6 +61,10 @@ const DIC={
   'copiando':'Copiando Puzel…','acomodando':'Acomodando las piezas…','bajando_navegador':'Bajando el navegador con que pruebo tus apps…','sin_wsl':'No encontré Linux en tu Windows.',
   'revisa.titulo':'Reviso tu computador','revisa.texto':'Miro que esté todo lo que hace falta.','revisa.node':'El motor de las apps','revisa.git':'Historial de versiones','revisa.biblioteca':'Las piezas','revisa.asistente':'La IA que escribe','revisa.aislamiento':'Tus otros archivos, protegidos','revisa.navegador':'Navegador para probar','revisa.listo':'Listo','revisa.falta':'Falta','revisa.parcial':'Lo que falta lo arreglas después, en «Mi computador».','revisa.todo_listo':'Está todo listo.','seguir':'Seguir',
   'elige.titulo':'Ya casi. ¿Quién va a escribir por ti?','elige.texto':'Es la IA que arma tu app. La puedes cambiar cuando quieras.','ia.opencode.gratis':'Tiene opciones gratis.','ia.opencode.instalar':'Tiene opciones gratis. Yo la instalo.','ia.ya':'Ya la tienes','ia.gratis':'Gratis','ia.claude':'Usa tu cuenta de Claude','ia.con_cuenta':'Con cuenta','ia.codex':'Usa tu cuenta de ChatGPT. Todavía no la puedo encerrar: ve todo tu computador.','quien_escribe':'Quién escribe','instalando_opencode':'Instalando OpenCode…','no_pude_instalar':'No pude instalarlo. Revisa tu internet o elige otra.','atras':'Atrás','empieza.titulo':'Todo listo','empieza.texto':'Ya puedes crear tu primera app.','empieza.sin_ia':'Esa IA todavía no está instalada. En Puzel, entra a «Conectar»: ahí está el sitio oficial para instalarla.','empezar':'Empezar'
+  ,'arr.aria':'Abriendo Puzel','arr.version':'versión {v}','arr.de':'{n} de {t}','arr.pie':'Todo corre en tu computador · no hace falta una cuenta','arr.motor':'motor {v} · {s}','arr.listo':'Listo',
+  'paso.revisar':'Revisar tu computador','paso.linux':'Encender Linux','paso.copiar':'Dejar el motor en tu computador','paso.copiar.actualiza':'Poner al día el motor','paso.encender':'Encender el motor','paso.esperar':'Esperar que responda','paso.abrir':'Abrir la pantalla',
+  'fallo.revisar':'No pude revisar tu computador.','fallo.linux':'No pude encender Linux.','fallo.copiar':'No pude dejar el motor en tu computador.','fallo.encender':'El motor de Puzel no encendió.','fallo.esperar':'El motor encendió, pero no contesta.','fallo.abrir':'No pude abrir la pantalla.',
+  'ver_detalles':'Ver detalles','ocultar_detalles':'Ocultar detalles','paso.hecho':'hecho','paso.ahora':'en curso','paso.falta':'falta','paso.mal':'falló'
  },
  en:{
   'abriendo':'Opening Puzel…','error.abrir':"Puzel couldn't open",'minimizar':'Minimize','cerrar':'Close',
@@ -33,6 +75,10 @@ const DIC={
   'copiando':'Copying Puzel…','acomodando':'Putting the pieces in place…','bajando_navegador':"Downloading the browser I use to test your apps…",'sin_wsl':"I didn't find Linux on your Windows.",
   'revisa.titulo':"I'm checking your computer",'revisa.texto':'I look for everything that is needed.','revisa.node':'The engine for the apps','revisa.git':'Version history','revisa.biblioteca':'The pieces','revisa.asistente':'The AI that writes','revisa.aislamiento':'Your other files, protected','revisa.navegador':'Browser for testing','revisa.listo':'Ready','revisa.falta':'Missing','revisa.parcial':'You can fix what is missing later, in «My computer».','revisa.todo_listo':"Everything's ready.",'seguir':'Continue',
   'elige.titulo':'Almost there. Who will write for you?','elige.texto':"It's the AI that builds your app. You can change it whenever you want.",'ia.opencode.gratis':'It has free options.','ia.opencode.instalar':"It has free options. I'll install it.",'ia.ya':'You already have it','ia.gratis':'Free','ia.claude':'Uses your Claude account','ia.con_cuenta':'With an account','ia.codex':"Uses your ChatGPT account. I can't sandbox it yet: it sees your whole computer.",'quien_escribe':'Who writes','instalando_opencode':'Installing OpenCode…','no_pude_instalar':"I couldn't install it. Check your internet or choose another.",'atras':'Back','empieza.titulo':'All set','empieza.texto':'You can now create your first app.','empieza.sin_ia':"That AI isn't installed yet. In Puzel, go to «Connect»: the official site to install it is there.",'empezar':'Start'
+  ,'arr.aria':'Opening Puzel','arr.version':'version {v}','arr.de':'{n} of {t}','arr.pie':'Everything runs on your computer · no account needed','arr.motor':'engine {v} · {s}','arr.listo':'Ready',
+  'paso.revisar':'Check your computer','paso.linux':'Start Linux','paso.copiar':'Put the engine on your computer','paso.copiar.actualiza':'Update the engine','paso.encender':'Start the engine','paso.esperar':'Wait for it to respond','paso.abrir':'Open the screen',
+  'fallo.revisar':"I couldn't check your computer.",'fallo.linux':"I couldn't start Linux.",'fallo.copiar':"I couldn't put the engine on your computer.",'fallo.encender':"Puzel's engine didn't start.",'fallo.esperar':"The engine started, but it isn't responding.",'fallo.abrir':"I couldn't open the screen.",
+  'ver_detalles':'Show details','ocultar_detalles':'Hide details','paso.hecho':'done','paso.ahora':'in progress','paso.falta':'pending','paso.mal':'failed'
  },
  zh:{
   'abriendo':'正在打开 Puzel…','error.abrir':'Puzel 无法打开','minimizar':'最小化','cerrar':'关闭',
@@ -43,28 +89,74 @@ const DIC={
   'copiando':'正在复制 Puzel…','acomodando':'正在放置组件…','bajando_navegador':'正在下载用于测试你应用的浏览器…','sin_wsl':'我在你的 Windows 上找不到 Linux。',
   'revisa.titulo':'正在检查你的电脑','revisa.texto':'我在检查所需的一切是否齐全。','revisa.node':'应用的引擎','revisa.git':'版本历史','revisa.biblioteca':'组件','revisa.asistente':'写代码的 AI','revisa.aislamiento':'你的其他文件，受保护','revisa.navegador':'用于测试的浏览器','revisa.listo':'通过','revisa.falta':'缺少','revisa.parcial':'缺少的部分可以稍后在「我的电脑」中修复。','revisa.todo_listo':'一切就绪。','seguir':'继续',
   'elige.titulo':'就快好了。谁来帮你写代码？','elige.texto':'这是帮你搭建应用的 AI。你可以随时更换。','ia.opencode.gratis':'有免费选项。','ia.opencode.instalar':'有免费选项。我来安装它。','ia.ya':'你已拥有','ia.gratis':'免费','ia.claude':'使用你的 Claude 账户','ia.con_cuenta':'使用账户','ia.codex':'使用你的 ChatGPT 账户。我还无法将它沙箱化：它能看到你的整个电脑。','quien_escribe':'谁来写代码','instalando_opencode':'正在安装 OpenCode…','no_pude_instalar':'我无法安装它。请检查网络或选择其他。','atras':'返回','empieza.titulo':'一切就绪','empieza.texto':'现在你可以创建第一个应用了。','empieza.sin_ia':'该 AI 尚未安装。在 Puzel 中进入「连接」：官方网站在那里可以安装它。','empezar':'开始'
+  ,'arr.aria':'正在打开 Puzel','arr.version':'版本 {v}','arr.de':'{n} / {t}','arr.pie':'一切都在你的电脑上运行 · 无需账户','arr.motor':'引擎 {v} · {s}','arr.listo':'就绪',
+  'paso.revisar':'检查你的电脑','paso.linux':'启动 Linux','paso.copiar':'把引擎放到你的电脑上','paso.copiar.actualiza':'更新引擎','paso.encender':'启动引擎','paso.esperar':'等待引擎响应','paso.abrir':'打开界面',
+  'fallo.revisar':'我无法检查你的电脑。','fallo.linux':'我无法启动 Linux。','fallo.copiar':'我无法把引擎放到你的电脑上。','fallo.encender':'Puzel 的引擎没有启动。','fallo.esperar':'引擎已启动，但没有响应。','fallo.abrir':'我无法打开界面。',
+  'ver_detalles':'查看详情','ocultar_detalles':'隐藏详情','paso.hecho':'已完成','paso.ahora':'进行中','paso.falta':'待完成','paso.mal':'失败'
  }
 }
 const IDIOMA=(navigator.language||'').toLowerCase().startsWith('zh')?'zh':(navigator.language||'').toLowerCase().startsWith('en')?'en':'es'
 document.documentElement.lang=IDIOMA==='zh'?'zh-Hans':IDIOMA
 const T=(k,v={})=>{const s=(DIC[IDIOMA]&&DIC[IDIOMA][k])||DIC.es[k]||k;return s.replace(/\{(\w+)\}/g,(todo,x)=>(x in v?String(v[x]):todo))}
 const $=(i)=>document.getElementById(i),I=window.puzelInicio,q=new URLSearchParams(location.search);$('min').onclick=()=>I.ventana('minimizar');$('cer').onclick=()=>I.ventana('cerrar')
-$('min').setAttribute('aria-label',T('minimizar'));$('cer').setAttribute('aria-label',T('cerrar'));$('h').textContent=T('abriendo')
-const di=(h,p='')=>{$('h').textContent=h;$('p').textContent=p}
+$('min').setAttribute('aria-label',T('minimizar'));$('cer').setAttribute('aria-label',T('cerrar'))
+const HP=$('h'),HM=$('hm')
+// dos vistas: «abriendo» (la de siempre) y la de la primera vez; el título que se ve es siempre #h
+const modo=(m)=>{HP.id='hp';HM.id='hm2';if(m==='arr')HP.id='h';else HM.id='h';$('arr').hidden=m!=='arr';$('mago').hidden=m!=='mago'}
+$('pie1').textContent=T('arr.pie');HP.textContent=T('abriendo');$('barra').setAttribute('aria-label',T('arr.aria'))
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-const pasos=(n)=>{const N=[T('pasos.instalar'),T('pasos.revisar'),T('pasos.ia'),T('empezar')];let s='';N.forEach((t,k)=>{const x=k*180,a=k>0?`V30 q0 6 -8 4 a10 10 0 1 0 0 22 q8 -2 8 4 V92`:'V92';const r=k<3?`V60 q0 -6 -8 -4 a10 10 0 1 1 0 -22 q8 2 8 -4 V0`:'V0';s+=`<path d="M${x} 0 ${a} H${x+180} ${r} Z" fill="${k<n?(k?'#297aa0':'#1b5b7b'):'#1c1d1f'}" stroke="${k<n?'#080909':k===n?'#62b4d8':'#35373a'}" stroke-width="2"${k===n?' stroke-dasharray="7 6"':''}/><text x="${x+(k?84:90)}" y="52" text-anchor="middle" fill="${k<n?'#fff':k===n?'#62b4d8':'#a5a9ac'}">${t}</text>`});$('pasos').innerHTML=`<svg viewBox="-2 -2 724 96" role="img" aria-label="${T('pasos.aria',{n:n+1})}">${s}</svg>`}
+const SVG={hecho:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>',mal:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--mal)" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}
+const dur=(ms)=>{if(ms<1000)return Math.round(ms)+' ms';const s=ms/1000;if(s<60){const x=s.toFixed(1);return(IDIOMA==='es'?x.replace('.',','):x)+' s'}const e=Math.round(s);return Math.floor(e/60)+' min '+String(e%60).padStart(2,'0')+' s'}
+const cuanto=(P)=>P.length?Math.min(1,P.reduce((v,p)=>v+(p.estado==='hecho'?1:p.estado==='ahora'?(typeof p.parte==='number'?p.parte:0.5):0),0)/P.length):0
+const nombre=(p)=>T(p.id==='copiar'&&q.get('actualiza')?'paso.copiar.actualiza':'paso.'+p.id)
+let ult=-1,foto=null
+/** Lo que manda el programa (ver arranque.ts): una foto entera de los pasos; solo se pinta la más nueva. */
+function render(f){if(!f||typeof f!=='object'||!Array.isArray(f.pasos))return;if(typeof f.vez==='number'){if(f.vez<ult)return;ult=f.vez}foto=f;pinta()}
+function pinta(){
+  const f=foto;if(!f)return
+  $('ver').textContent=f.version?T('arr.version',{v:f.version}):'';$('pie2').textContent=[f.motor&&T('arr.motor',{v:f.motor,s:f.sistema}),!f.motor&&f.sistema].filter(Boolean).join('')
+  const P=f.pasos,t=P.length,i=P.findIndex((p)=>p.estado==='ahora'||p.estado==='mal'),cur=i<0?null:P[i],hechos=P.filter((p)=>p.estado==='hecho').length
+  const n=i<0?(hechos||1):i+1
+  HP.textContent=f.fallo?T('error.abrir'):cur?nombre(cur)+'…':t&&hechos===t?T('arr.listo'):T('abriendo')
+  $('cuenta').textContent=t?T('arr.de',{n:Math.min(n,t),t}):'';$('cuenta').classList.toggle('mal-cuenta',!!f.fallo)
+  const va=f.fallo?(i+0.5)/t:cuanto(P),b=$('barra');$('lleno').style.width=(va*100).toFixed(1)+'%';b.setAttribute('aria-valuenow',String(Math.round(va*100)));b.setAttribute('aria-valuetext',HP.textContent);b.classList.toggle('mal-barra',!!f.fallo)
+  const viva=$('viva'),sin=cur&&cur.estado==='ahora'&&typeof cur.parte!=='number';viva.hidden=!sin;if(sin){viva.style.left=(i/t*100)+'%';viva.style.width=(100/t)+'%'}
+  $('lista').replaceChildren(...P.map((p)=>{const l=el('li',p.estado),ic=el('span','ic');ic.setAttribute('aria-hidden','true');if(SVG[p.estado])ic.innerHTML=SVG[p.estado];else ic.append(el('span',p.estado==='ahora'?'p8':'p6'))
+    const tx=p.estado==='hecho'&&typeof p.ms==='number'?dur(p.ms):p.estado==='ahora'&&typeof p.parte==='number'?Math.round(p.parte*100)+' %':''
+    const nom=el('span','',nombre(p));nom.append(el('span','sr',' · '+T('paso.'+p.estado)))
+    l.append(ic,nom,el('span','t mono',tx));if(p.estado==='ahora'||p.estado==='mal')l.setAttribute('aria-current','step');return l}))
+  const e=$('err');e.hidden=!f.fallo
+  if(f.fallo){const sw=f.fallo.detalle==='SIN_WSL',d=sw?'':String(f.fallo.detalle||'').replace(/^Error invoking remote method 'inicio': (Error: )?/,'')
+    $('errt').textContent=f.fallo.simple||(sw?T('sin_wsl'):T('fallo.'+f.fallo.paso));$('errt').setAttribute('role','alert')
+    $('det').textContent=d;$('verdet').hidden=!d;if(!d)$('det').hidden=true;$('verdet').textContent=$('det').hidden?T('ver_detalles'):T('ocultar_detalles')
+    $('re').textContent=T('reintentar');$('re').disabled=false}
+  else $('errt').removeAttribute('role')
+}
+$('verdet').onclick=()=>{const d=$('det');d.hidden=!d.hidden;$('verdet').setAttribute('aria-expanded',String(!d.hidden));$('verdet').textContent=d.hidden?T('ver_detalles'):T('ocultar_detalles')}
+$('re').onclick=()=>{$('re').disabled=true;$('det').hidden=true;$('verdet').setAttribute('aria-expanded','false');const p=foto&&foto.fallo&&foto.fallo.paso;if(q.get('actualiza')&&(!p||p==='linux'||p==='copiar'))instalar();else I.pedir('empezar')}
+/** Sin foto del programa (por ejemplo, un error antes de empezar): el mismo diseño, con el error. */
+const sinFoto=(msg)=>render({pasos:[],version:'',motor:'',sistema:'',vez:ult+1,fallo:{paso:'encender',simple:String(msg)}})
+const errorDe=(e)=>String((e&&e.message)||e).replace(/^Error invoking remote method 'inicio': (Error: )?/,'')
+const falloEnVista=async(e)=>{modo('arr');const f=await I.pedir('estado').catch(()=>null);if(f&&f.fallo)render(f);else sinFoto(/SIN_WSL/.test(String(e))?T('sin_wsl'):errorDe(e))}
+I.arranque(render)
+// la primera vez: un paso a la vez, con las preguntas
+const di=(h,p='')=>{HM.textContent=h;$('p').textContent=p}
+const pasos=(n)=>{const N=[T('pasos.instalar'),T('pasos.revisar'),T('pasos.ia'),T('empezar')],o=el('ol');o.setAttribute('aria-label',T('pasos.aria',{n:n+1}));N.forEach((t,k)=>{const l=el('li',k<n?'hecho':k===n?'ahora':'falta');l.append(el('u'),el('span','',t));if(k===n)l.setAttribute('aria-current','step');o.append(l)});$('pasos').replaceChildren(o)}
 const pie=(n,t2,f2,t1,f1)=>{$('f').hidden=false;$('n').textContent=n;$('b2').hidden=!t2;$('b2').textContent=t2||'';$('b2').onclick=f2;$('b2').disabled=false;$('b1').hidden=!t1;$('b1').textContent=t1||'';$('b1').onclick=f1}
 const limpia=()=>$('cuerpo').replaceChildren()
-const mal=(e,f)=>{limpia();const c=el('div','caja mal',String(e.message||e).replace(/^Error invoking remote method 'inicio': (Error: )?/,''));c.setAttribute('role','alert');$('cuerpo').append(c);pie('',T('reintentar'),f)}
+const mal=(e,f)=>{limpia();const c=el('div','caja mal',errorDe(e));c.setAttribute('role','alert');$('cuerpo').append(c);pie('',T('reintentar'),f)}
 async function instalar(){
-  const ac=q.get('actualiza');if(!ac)pasos(0);di(ac?T('instalar.actualiza.titulo'):T('instalar.bienvenida.titulo'),ac?T('instalar.actualiza.texto'):T('instalar.bienvenida.texto'));limpia();$('f').hidden=true
+  const ac=q.get('actualiza')
+  if(!ac){modo('mago');pasos(0);di(T('instalar.bienvenida.titulo'),T('instalar.bienvenida.texto'));limpia();$('f').hidden=true}
   try{
-    if(I.sistema==='mac'&&!(await I.pedir('hayWsl'))){di(T('mac.falta.titulo'),T('mac.falta.texto'));$('cuerpo').append(el('div','caja li',T('mac.preparar.detalle')));return pie('',T('mac.preparar.boton'),async()=>{$('b2').disabled=true;$('n').textContent=T('mac.preparando');I.aviso((t)=>{$('n').textContent=t});try{await I.pedir('prepararWsl');instalar()}catch(e){mal(e,instalar)}})}
-    if(!(await I.pedir('hayWsl'))){di(T('win.falta.titulo'),T('win.falta.texto'));$('cuerpo').append(el('div','caja li',T('win.preparar.detalle')));return pie('',T('win.preparar.boton'),async()=>{$('b2').disabled=true;$('n').textContent=T('win.preparando');try{await I.pedir('prepararWsl');instalar()}catch(e){mal(e,instalar)}})}
+    if(I.sistema==='mac'&&!(await I.pedir('hayWsl'))){modo('mago');di(T('mac.falta.titulo'),T('mac.falta.texto'));limpia();$('cuerpo').append(el('div','caja li',T('mac.preparar.detalle')));return pie('',T('mac.preparar.boton'),async()=>{$('b2').disabled=true;$('n').textContent=T('mac.preparando');I.aviso((t)=>{$('n').textContent=t});try{await I.pedir('prepararWsl');instalar()}catch(e){mal(e,instalar)}})}
+    if(!(await I.pedir('hayWsl'))){modo('mago');di(T('win.falta.titulo'),T('win.falta.texto'));limpia();$('cuerpo').append(el('div','caja li',T('win.preparar.detalle')));return pie('',T('win.preparar.boton'),async()=>{$('b2').disabled=true;$('n').textContent=T('win.preparando');try{await I.pedir('prepararWsl');instalar()}catch(e){mal(e,instalar)}})}
+    // al poner al día: la vista de siempre, con el paso de dejar el motor y su porcentaje (lo manda el programa)
+    if(ac){modo('arr');I.pedir('estado').then(render);await I.pedir('motor');return I.pedir('empezar')}
     const t=el('p','',T('copiando')),b=el('div','barra'),x=el('div');t.style.margin=0;b.append(x);$('cuerpo').append(t,b);I.avance((n)=>{x.style.width=n*100+'%';if(n>=1)t.textContent=T('acomodando')})
-    await I.pedir('motor');if(ac)return I.pedir('empezar')
+    await I.pedir('motor')
     t.textContent=T('bajando_navegador');await I.pedir('navegador').catch(()=>{});revisa()
-  }catch(e){mal(/SIN_WSL/.test(e)?T('sin_wsl'):e,instalar)}
+  }catch(e){if(ac)return falloEnVista(e);mal(/SIN_WSL/.test(e)?T('sin_wsl'):e,instalar)}
 }
 async function revisa(){
   pasos(1);di(T('revisa.titulo'),T('revisa.texto'));limpia();$('f').hidden=true
@@ -75,12 +167,16 @@ async function revisa(){
 }
 async function elige(){
   pasos(2);di(T('elige.titulo'),T('elige.texto'));limpia();$('f').hidden=true
-  const hay=await I.pedir('ias').catch(()=>[]);const OC='<svg viewBox="0 0 240 300" height="24" fill="none"><path d="M180 240H60V120H180V240Z" fill="#EEE" fill-opacity=".28"/><path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="#EEE"/></svg>'
-  const O=[['opencode','OpenCode',hay.includes('opencode')?T('ia.opencode.gratis'):T('ia.opencode.instalar'),hay.includes('opencode')?T('ia.ya'):T('ia.gratis'),OC],['claude','Claude Code',T('ia.claude'),hay.includes('claude')?T('ia.ya'):T('ia.con_cuenta'),'<u style="color:#e8be74">✳</u>'],['codex','Codex',T('ia.codex'),hay.includes('codex')?T('ia.ya'):T('ia.con_cuenta'),'<u>&lt;&gt;</u>']]
-  const g=el('div');g.setAttribute('role','radiogroup');g.setAttribute('aria-label',T('quien_escribe'));g.style.cssText='display:flex;flex-direction:column;gap:12px'
+  const hay=await I.pedir('ias').catch(()=>[]);const OC='<svg viewBox="0 0 240 300" height="24" fill="none"><path d="M180 240H60V120H180V240Z" fill="currentColor" fill-opacity=".28"/><path d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z" fill="currentColor"/></svg>'
+  const O=[['opencode','OpenCode',hay.includes('opencode')?T('ia.opencode.gratis'):T('ia.opencode.instalar'),hay.includes('opencode')?T('ia.ya'):T('ia.gratis'),OC],['claude','Claude Code',T('ia.claude'),hay.includes('claude')?T('ia.ya'):T('ia.con_cuenta'),'<u style="color:#d97757">✳</u>'],['codex','Codex',T('ia.codex'),hay.includes('codex')?T('ia.ya'):T('ia.con_cuenta'),'<u>&lt;&gt;</u>']]
+  const g=el('div');g.setAttribute('role','radiogroup');g.setAttribute('aria-label',T('quien_escribe'));g.style.cssText='display:flex;flex-direction:column;gap:8px'
   O.forEach(([id,n,d,e,s])=>{const l=el('label','op');l.innerHTML=`<input type="radio" name="ia" value="${id}">${s}`;const t=el('span');t.append(el('b','',n),el('small','',d));l.append(t,el('em','',e));g.append(l)});const de=hay[0]||'opencode';g.querySelector(`[value=${de}]`).checked=true;$('cuerpo').append(g)
   pie('',T('seguir'),async()=>{const ia=g.querySelector(':checked').value;if(ia==='opencode'&&!hay.includes(ia)){$('b2').disabled=true;$('n').textContent=T('instalando_opencode');try{await I.pedir('opencode')}catch{$('b2').disabled=false;return void($('n').textContent=T('no_pude_instalar'))}}empieza(ia,hay.includes(ia)||ia==='opencode')},T('atras'),revisa)
 }
-function empieza(ia,esta){pasos(3);di(T('empieza.titulo'),T('empieza.texto'));limpia();if(!esta)$('cuerpo').append(el('div','caja li',T('empieza.sin_ia')));pie('',T('empezar'),()=>{$('b2').disabled=true;di(T('abriendo'));I.pedir('empezar',ia)},T('atras'),elige)}
-const er=q.get('error');if(er){di(T('error.abrir'));mal(er,()=>{di(T('abriendo'));limpia();$('f').hidden=true;I.pedir('empezar')})}else if(q.get('primera')||q.get('actualiza'))instalar()
+// al empezar se pasa a la vista de siempre: encender el motor, esperar que responda y abrir la pantalla
+function empieza(ia,esta){pasos(3);di(T('empieza.titulo'),T('empieza.texto'));limpia();if(!esta)$('cuerpo').append(el('div','caja li',T('empieza.sin_ia')));pie('',T('empezar'),()=>{$('b2').disabled=true;modo('arr');I.pedir('estado').then(render);I.pedir('empezar',ia)},T('atras'),elige)}
+const er=q.get('error')
+if(q.get('primera'))(I.pedir('estado').then(render).catch(()=>{}),instalar())
+else if(q.get('actualiza'))(modo('arr'),instalar())
+else{modo('arr');I.pedir('estado').then((f)=>{if(f&&(f.fallo||!er))render(f);else if(er)sinFoto(er)}).catch(()=>er&&sinFoto(er))}
 </script></html>

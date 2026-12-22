@@ -1,0 +1,2921 @@
+{
+ "revisado": "2026-12-22",
+ "nota": "Ícono público de cada sitio (el de la pestaña del navegador), solo para identificar el servicio en la Tienda. Si una empresa pide quitarlo: borrar su <id>.png y su línea aquí (docs/permisos-logos.md).",
+ "iconos": {
+  "2c2p": {
+   "sitio": "https://2c2p.com/",
+   "icono": "https://prod-2c2pwebsite.2c2p.com/wp-content/uploads/2025/10/29110349/cropped-Favicon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "99minutos": {
+   "sitio": "https://www.99minutos.com/",
+   "icono": "https://cdn.prod.website-files.com/695ea0ff55e50a834d07fbe5/6aaa8536068c9e97e26dbf59_webclip_512x512.avif",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "addon-payments": {
+   "sitio": "https://www.addonpayments.com/",
+   "icono": "https://www.addonpayments.com/-/media/project/gpn/addonpayments/addonpayments/addon-fav.png?rev=e520e3cbfce0432491f4eb28a1f825e5",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 32
+  },
+  "adyen": {
+   "sitio": "https://www.adyen.com/",
+   "icono": "https://www.adyen.com/icon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "africas-talking": {
+   "sitio": "https://africastalking.com/",
+   "icono": "https://africastalking.com/img/favicons/favicon-96x96.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 96
+  },
+  "airtable": {
+   "sitio": "https://www.airtable.com/",
+   "icono": "https://www.airtable.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "alegra": {
+   "sitio": "https://www.alegra.com/",
+   "icono": "https://www.alegra.com/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "alipay": {
+   "sitio": "https://www.alipay.com/",
+   "icono": "https://img.alicdn.com/tfs/TB1qEwuzrj1gK0jSZFOXXc7GpXa-32-32.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "aliyun-sms": {
+   "sitio": "https://www.aliyun.com/",
+   "icono": "https://www.aliyun.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "allegro": {
+   "sitio": "https://allegro.pl/",
+   "icono": "https://allegro.pl/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 48
+  },
+  "amazon-sp-api": {
+   "sitio": "https://sell.amazon.com/",
+   "icono": "https://m.media-amazon.com/images/G/01/sell/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "americanas-marketplace": {
+   "sitio": "https://www.americanas.com.br/",
+   "icono": "https://www.americanas.com.br/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "andreani": {
+   "sitio": "https://www.andreani.com/",
+   "icono": "https://www.andreani.com/icons/icon192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 216
+  },
+  "aplazo": {
+   "sitio": "https://aplazo.mx/",
+   "icono": "https://aplazoassets.s3.us-west-2.amazonaws.com/icons/aplazo/favicon-196x196.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 196
+  },
+  "aramex": {
+   "sitio": "https://www.aramex.com/",
+   "icono": "https://www.aramex.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "asaas": {
+   "sitio": "https://www.asaas.com/",
+   "icono": "https://www.asaas.com/staticboto/web-app-manifest-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "at-efatura-portugal": {
+   "sitio": "https://www.portaldasfinancas.gov.pt/",
+   "icono": "https://www.portaldasfinancas.gov.pt/at/html/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "authorize-net": {
+   "sitio": "https://www.authorize.net/",
+   "icono": "https://www.authorize.net/content/dam/anet2021/images/evergreen/favicon-64x64.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 56
+  },
+  "avalara": {
+   "sitio": "https://www.avalara.com/",
+   "icono": "https://www.avalara.com/etc.clientlibs/avalara/clientlibs/clientlib-ava-26-site/resources/favicons/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "azul-rd": {
+   "sitio": "https://www.azul.com.do/",
+   "icono": "https://www.azul.com.do/SiteCollectionImages/icons/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "azure": {
+   "sitio": "https://azure.microsoft.com/",
+   "icono": "https://azure.microsoft.com/favicon.ico?v2",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 128
+  },
+  "bac-credomatic": {
+   "sitio": "https://www.baccredomatic.com/",
+   "icono": "https://www.baccredomatic.com/themes/custom/bac_theme/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 64
+  },
+  "baiwang-fapiao": {
+   "sitio": "https://www.baiwang.com/",
+   "icono": "https://web.baiwang.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "bancard-vpos": {
+   "sitio": "https://www.bancard.com.py/",
+   "icono": "https://www.bancard.com.py/themes/default/assets/images/apple-touch-icon-144x144-precomposed.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 144
+  },
+  "banco-inter-api": {
+   "sitio": "https://inter.co/",
+   "icono": "https://inter.co/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "banco-pichincha": {
+   "sitio": "https://www.pichincha.com/",
+   "icono": "https://www.pichincha.com/themes/custom/pichincha_theme/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "bancontact-payconiq": {
+   "sitio": "https://www.bancontact.com/",
+   "icono": "https://www.bancontact.com/img/favicons/apple-touch-icon-114x114.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 114
+  },
+  "banesco-pagos": {
+   "sitio": "https://www.banesco.com/",
+   "icono": "https://banescoprod-2026.s3.amazonaws.com/wp-content/uploads/2024/06/cropped-favicon-banesco-00-200x200.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 200
+  },
+  "banorte-api": {
+   "sitio": "https://www.banorte.com/",
+   "icono": "https://www.banorte.com/.resources/banorte-core/webresources/images/icons/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 16
+  },
+  "bbva-api-market-mx": {
+   "sitio": "https://www.bbva.mx/",
+   "icono": "https://www.bbva.mx/content/dam/public-web/global/images/favicon/v1/android-chrome-256x256.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "bci-api-market": {
+   "sitio": "https://www.bci.cl/",
+   "icono": "https://cdn3.bci.cl/uploads/6d025b7e-058b-40ec-b6a3-379e81365475/C144x144/favicon-bci.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 144
+  },
+  "belvo": {
+   "sitio": "https://belvo.com/",
+   "icono": "https://belvo.com/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "bizum": {
+   "sitio": "https://bizum.es/",
+   "icono": "https://bizum.com/es/wp-content/themes/bizum/public/build/assets/favicon-2Kgs0Z4D.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 55
+  },
+  "bling": {
+   "sitio": "https://www.bling.com.br/",
+   "icono": "https://www.bling.com.br/wp-content/uploads/2026/07/cropped-bling_favicon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "blip": {
+   "sitio": "https://docs.blip.ai/",
+   "icono": "https://docs.blip.ai/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "blue-express": {
+   "sitio": "https://www.blue.cl/",
+   "icono": "https://www.blue.cl/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "bold-co": {
+   "sitio": "https://bold.co/",
+   "icono": "https://bold.co/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "bosta": {
+   "sitio": "https://bosta.co/",
+   "icono": "https://bosta.co/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "braintree": {
+   "sitio": "https://www.braintreepayments.com/",
+   "icono": "https://www.paypalobjects.com/marketing/web/icons/monogram/pp258.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 258,
+   "dudoso": "igual al de paypal"
+  },
+  "brasilapi": {
+   "sitio": "https://brasilapi.com.br/",
+   "icono": "https://brasilapi.com.br/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "bsale": {
+   "sitio": "https://www.bsale.cl/",
+   "icono": "https://dojiw2m9tvv09.cloudfront.net/4/14/favicon.ico?3309&t=1797909142",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "cainiao": {
+   "sitio": "https://www.cainiao.com/",
+   "icono": "https://www.cainiao.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 200
+  },
+  "canada-post": {
+   "sitio": "https://www.canadapost-postescanada.ca/",
+   "icono": "https://www.canadapost-postescanada.ca/cpc/assets/cpc/img/logos/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "cardcom": {
+   "sitio": "https://www.cardcom.solutions/",
+   "icono": "https://www.cardcom.solutions/assets/brand-logos/favicon-cardcom.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "cardda": {
+   "sitio": "https://www.cardda.com/",
+   "icono": "https://www.cardda.com/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 206
+  },
+  "cardnet-rd": {
+   "sitio": "https://www.cardnet.com.do/",
+   "icono": "https://www.cardnet.com.do/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "careem": {
+   "sitio": "https://www.careem.com/",
+   "icono": "https://www.careem.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "cash-app-pay": {
+   "sitio": "https://cash.app/",
+   "icono": "https://cash.app/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "cashfree": {
+   "sitio": "https://www.cashfree.com/",
+   "icono": "https://cdn.prod.website-files.com/6a60525e5f4d2e4f1faed952/6a9071adf2e50b884a7b33d0_Icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "ceca-tpv": {
+   "sitio": "https://www.cecabank.es/",
+   "icono": "https://www.cecabank.es/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 64
+  },
+  "cerebras": {
+   "sitio": "https://www.cerebras.ai/",
+   "icono": "https://cdn.sanity.io/images/e4qjo92p/production/e7a55ae5ab7e2c4fdfd4e66a51f628d1f2f44207-967x967.png?w=512&h=512&fit=max&auto=format",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "checkout-com": {
+   "sitio": "https://www.checkout.com/",
+   "icono": "https://cdn.prod.website-files.com/64db80a5e88c6b1723ff760b/652d4e6c02966c743d614ba5_Webclip.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "cielo-ecommerce": {
+   "sitio": "https://www.cielo.com.br/",
+   "icono": "https://www.cielo.com.br/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "clave-espana": {
+   "sitio": "https://clave.gob.es/",
+   "icono": "https://clave.gob.es/content/dam/clave/favicons.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "claveunica": {
+   "sitio": "https://claveunica.gob.cl/",
+   "icono": "https://claveunica.gob.cl/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "clip-mx": {
+   "sitio": "https://clip.mx/",
+   "icono": "https://cdn.prod.website-files.com/640a110ff475260ce6551685/64149439c68c4e0b64b8b075_fav-clip.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "cloudflare-workers-ai": {
+   "sitio": "https://www.cloudflare.com/",
+   "icono": "https://www.cloudflare.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 96
+  },
+  "clover": {
+   "sitio": "https://www.clover.com/",
+   "icono": "https://cloverstatic.com/content/icons/web/favicons/android-chrome-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "cmi-maroc": {
+   "sitio": "https://www.cmi.co.ma/",
+   "icono": "https://www.cmi.co.ma/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "colppy": {
+   "sitio": "https://colppy.com/",
+   "icono": "https://colppy.com/hubfs/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "compraqui-bancoestado": {
+   "sitio": "https://www.compraqui.cl/",
+   "icono": "https://www.bancoestado.cl/etc.clientlibs/bancoestado-public/clientlibs/clientlib-site/resources/images/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "conekta": {
+   "sitio": "https://www.conekta.com/",
+   "icono": "https://cdn.prod.website-files.com/627d6459c869502c47565dac/6369073b27284747cce0d7c5_Conekta%20Engine.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "conta-azul": {
+   "sitio": "https://contaazul.com/",
+   "icono": "https://contaazul.com/images/apple-icon.webp",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "contifico": {
+   "sitio": "https://contifico.com/",
+   "icono": "https://sapdecusiigowebstatic.blob.core.windows.net/images/01_Branding/favicon-contifico.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "coordinadora": {
+   "sitio": "https://coordinadora.com/",
+   "icono": "https://coordinadora.com/wp-content/uploads/2025/03/cropped-favicon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "correios-brasil": {
+   "sitio": "https://www.correios.com.br/",
+   "icono": "https://www.correios.com.br/++theme++tema-do-portal-correios/static/imagens/favicon-32x32.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "correo-argentino": {
+   "sitio": "https://www.correoargentino.com.ar/",
+   "icono": "https://www.correoargentino.com.ar/sites/default/files/favicon_0.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "correos-de-chile": {
+   "sitio": "https://www.correos.cl/",
+   "icono": "https://www.correos.cl/o/correos-de-chile-theme/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 32
+  },
+  "correos-espana": {
+   "sitio": "https://www.correos.es/",
+   "icono": "https://www.correos.es/content/dam/correos/imagenes/iconos/CORREOS-favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 256
+  },
+  "ctt-portugal": {
+   "sitio": "https://www.ctt.pt/",
+   "icono": "https://www.ctt.pt/application/themes/images/icons/apple-touch-icon-152x152.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 152
+  },
+  "culqi": {
+   "sitio": "https://culqi.com/",
+   "icono": "https://culqi.com/assets/images/brand/p-os-brand.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "cybersource": {
+   "sitio": "https://developer.cybersource.com/",
+   "icono": "https://developer.cybersource.com/content/dam/cybsdeveloper2021/images/evergreen/favicon-64x64.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "datafast": {
+   "sitio": "https://www.datafast.com.ec/",
+   "icono": "https://www.datafast.com.ec/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 16
+  },
+  "datil": {
+   "sitio": "https://datil.com/",
+   "icono": "https://datil.com/static/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "daviplata": {
+   "sitio": "https://www.daviplata.com/",
+   "icono": "https://www.daviplata.com/documents/33100/247243/Logo+dav/9c05b554-7487-ae4f-d805-84323b99ba7b",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "defontana": {
+   "sitio": "https://www.defontana.com/",
+   "icono": "https://www.defontana.com/hubfs/favicon-2022.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "delhivery": {
+   "sitio": "https://www.delhivery.com/",
+   "icono": "https://www.delhivery.com/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 128
+  },
+  "deuna-ecuador": {
+   "sitio": "https://www.deuna.ec/",
+   "icono": "https://www.deuna.ec/assets/images/icon-deuna.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "dgi-panama-fe": {
+   "sitio": "https://dgi.mef.gob.pa/",
+   "icono": "https://dgi.mef.gob.pa/img/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "dgi-uruguay-cfe": {
+   "sitio": "https://www.gub.uy/direccion-general-impositiva/",
+   "icono": "https://www.gub.uy/direccion-general-impositiva/themes/custom/portalbase/favicon-192.png?v=4",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "dgii-ecf-rd": {
+   "sitio": "https://dgii.gov.do/",
+   "icono": "https://dgii.gov.do/Style%20Library/DGII/assets/icons-9a85ba209e35f721b1c4e5c90b9a0360/apple-touch-icon-180x180.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "dhl-ecommerce-europe": {
+   "sitio": "https://www.dhl.com/",
+   "icono": "https://www.dhl.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16,
+   "dudoso": "igual al de dhl-express"
+  },
+  "dhl-express": {
+   "sitio": "https://www.dhl.com/",
+   "icono": "https://www.dhl.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16,
+   "dudoso": "igual al de dhl-ecommerce-europe"
+  },
+  "dian-facturacion": {
+   "sitio": "https://www.dian.gov.co/",
+   "icono": "https://www.dian.gov.co/imagenes/favicon.ico?rev=1",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "didi-food": {
+   "sitio": "https://www.didi-food.com/",
+   "icono": "https://img0.didiglobal.com/static/gstar/img/44jNTMtjaN1545446385429.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "dingtalk": {
+   "sitio": "https://www.dingtalk.com/",
+   "icono": "https://gw.alicdn.com/imgextra/i3/O1CN014ZbI6ZTEhdC0ttN2_!!6000000003783-2-tps-444-444.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 444
+  },
+  "discord": {
+   "sitio": "https://discord.com/",
+   "icono": "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/6266bc493fb42d4e27bb8393_847541504914fd33810e70a0ea73177e.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "dlocal": {
+   "sitio": "https://www.dlocal.com/",
+   "icono": "https://www.dlocal.com/assets/images/static/favicon-2024-light.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 200
+  },
+  "docusign": {
+   "sitio": "https://www.docusign.com/",
+   "icono": "https://www.docusign.com/assets/images/android-chrome-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "doordash-drive": {
+   "sitio": "https://www.doordash.com/",
+   "icono": "https://www.doordash.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "douyin-ecommerce": {
+   "sitio": "https://op.jinritemai.com/",
+   "icono": "https://p3-ecom-fe.byteimg.com/tos-cn-i-w59vco1lho/fuwu-main-logo~tplv-w59vco1lho-png.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "dpd": {
+   "sitio": "https://www.dpd.com/",
+   "icono": "https://www.dpd.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 16
+  },
+  "dte-el-salvador": {
+   "sitio": "https://factura.gob.sv/",
+   "icono": "https://factura.gob.sv/wp-content/uploads/2020/08/Logo_Gobierno.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "dwolla": {
+   "sitio": "https://www.dwolla.com/",
+   "icono": "https://www.dwolla.com/hubfs/favicon/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "easypay": {
+   "sitio": "https://www.easypay.pt/",
+   "icono": "https://www.easypay.pt/wp-content/uploads/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 100
+  },
+  "easypost": {
+   "sitio": "https://www.easypost.com/",
+   "icono": "https://www.easypost.com/wp-content/uploads/2025/03/icon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "ebay": {
+   "sitio": "https://www.ebay.com/",
+   "icono": "https://www.ebay.com/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 60
+  },
+  "ecpay": {
+   "sitio": "https://www.ecpay.com.tw/",
+   "icono": "https://www.ecpay.com.tw/Content/Themes/WebStyle20131201/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "efi-pix": {
+   "sitio": "https://sejaefi.com.br/",
+   "icono": "https://sejaefi.com.br/images/favicon/android-chrome-256x256.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "envia-com": {
+   "sitio": "https://envia.com/",
+   "icono": "https://envia.com/assets/images/favicon/android-chrome-384x384.png?v=20240924",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": "oscuro",
+   "lado": 384
+  },
+  "enviame": {
+   "sitio": "https://enviame.io/",
+   "icono": "https://enviame.io/wp-content/uploads/2024/11/cropped-logo-enviame-dark-1-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "epayco": {
+   "sitio": "https://www.davipay.com/",
+   "icono": "https://www.davipay.com/wp-content/uploads/footer-2026/isotipo-davipay-favicon-192.png?v=20261119",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "estafeta": {
+   "sitio": "https://www.estafeta.com/",
+   "icono": "https://www.estafeta.com/documents/32464/120759/favicon.ico/58c57b1e-4f31-8887-29d4-0c3d868f4b9c",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "eta-einvoice-egipto": {
+   "sitio": "https://www.eta.gov.eg/",
+   "icono": "https://eta.gov.eg/themes/custom/etax/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "etsy": {
+   "sitio": "https://www.etsy.com/",
+   "icono": "https://www.etsy.com/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 57
+  },
+  "eupago": {
+   "sitio": "https://www.eupago.pt/",
+   "icono": "https://www.eupago.pt/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "facebook-messenger": {
+   "sitio": "https://www.messenger.com/",
+   "icono": "https://static.xx.fbcdn.net/rsrc.php/yO/r/qa11ER6rke_.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 128
+  },
+  "facturae-face": {
+   "sitio": "https://face.gob.es/",
+   "icono": "https://proveedores.face.gob.es/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "facturama": {
+   "sitio": "https://www.facturama.mx/",
+   "icono": "https://facturama.mx/img/facturama-favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "facturante": {
+   "sitio": "https://www.facturante.com/",
+   "icono": "https://cdn.prod.website-files.com/65f063ae99a04ba58ec9c15f/65ff3361a5a507884692bc56_256.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "facturapi": {
+   "sitio": "https://www.facturapi.io/",
+   "icono": "https://www.facturapi.io/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "factus": {
+   "sitio": "https://www.factus.com.co/",
+   "icono": "https://www.factus.com.co/_astro/favicon.DMncryqX.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 96
+  },
+  "falabella-seller-center": {
+   "sitio": "https://www.falabella.com/",
+   "icono": "https://images.falabella.com/v3/assets/blt7c5c2f2f888a7cc3/blt4c8eb5b1a3fcf71e/falabella.com@256px.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "fawry": {
+   "sitio": "https://fawry.com/",
+   "icono": "https://www.fawry.com/wp-content/uploads/2026/09/cropped-icon-fawry-1-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "fedex": {
+   "sitio": "https://www.fedex.com/",
+   "icono": "https://www.fedex.com/etc.clientlibs/designs/fedex-common/images/resources/fx-favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "feishu-lark": {
+   "sitio": "https://www.feishu.cn/",
+   "icono": "https://p16-hera-overseas.larksuitecdn.com/tos-mya-i-lojyj5t9n9/9b87226605154fb7b8141a9c94de22e9.png~tplv-lojyj5t9n9-origin.image",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 700
+  },
+  "fintoc": {
+   "sitio": "https://fintoc.com/",
+   "icono": "https://www.fintoc.com/apple-icon.png?e6c5fcc567fc49c9",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "flow": {
+   "sitio": "https://www.flow.cl/",
+   "icono": "https://web.flow.cl/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "flutterwave": {
+   "sitio": "https://flutterwave.com/",
+   "icono": "https://flutterwave.com/_nuxt/icons/icon_512x512.776a2a.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "focus-nfe": {
+   "sitio": "https://focusnfe.com.br/",
+   "icono": "https://focusnfe.com.br/assets/img/favicon/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "freee": {
+   "sitio": "https://www.freee.co.jp/",
+   "icono": "https://www.freee.co.jp/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "frenet": {
+   "sitio": "https://www.frenet.com.br/",
+   "icono": "https://frenet.com.br/wp-content/uploads/2025/07/versaoprimaria-horientacaosimbolo.webp",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 100
+  },
+  "freshbooks": {
+   "sitio": "https://www.freshbooks.com/",
+   "icono": "https://www.freshbooks.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 96
+  },
+  "getnet-chile": {
+   "sitio": "https://www.getnet.cl/",
+   "icono": "https://banco.santander.cl/uploads/000/015/775/fc90a3ff-ee70-4965-8b5e-ef8498343f9c/C144x144/100x100-2.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 144
+  },
+  "gib-efatura-turquia": {
+   "sitio": "https://www.gib.gov.tr/",
+   "icono": "https://www.gib.gov.tr/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 256
+  },
+  "glovo": {
+   "sitio": "https://glovoapp.com/",
+   "icono": "https://glovoapp.com/favicon.ico?de37b08259df3750",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "gls": {
+   "sitio": "https://gls-group.com/",
+   "icono": "https://gls-group.eu/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "gmail": {
+   "sitio": "https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico",
+   "icono": "https://ssl.gstatic.com/ui/v1/icons/mail/rfr/gmail.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "gocardless": {
+   "sitio": "https://gocardless.com/",
+   "icono": "https://framerusercontent.com/images/HGclCakwkjXTJWerSl9H76gCo.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "google-ai-studio": {
+   "sitio": "https://aistudio.google.com/",
+   "icono": "https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "google-calendar": {
+   "sitio": "https://ssl.gstatic.com/calendar/images/dynamiclogo_2020q4/calendar_31_2x.png",
+   "icono": "https://ssl.gstatic.com/calendar/images/dynamiclogo_2020q4/calendar_31_2x.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 80
+  },
+  "google-cloud": {
+   "sitio": "https://cloud.google.com/",
+   "icono": "https://www.gstatic.com/cgc/super_cloud_gradient.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "google-maps": {
+   "sitio": "https://mapsplatform.google.com/",
+   "icono": "https://mapsplatform.google.com/static/images/logo_maps_2025_color_1x_web_512dp.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "google-sheets": {
+   "sitio": "https://ssl.gstatic.com/docs/spreadsheets/spreadsheets_2023q4.ico",
+   "icono": "https://ssl.gstatic.com/docs/spreadsheets/spreadsheets_2023q4.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "gov-br-login": {
+   "sitio": "https://www.gov.br/",
+   "icono": "https://www.gov.br/++theme++padrao_govbr/favicons/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "grabpay": {
+   "sitio": "https://www.grab.com/",
+   "icono": "https://www.grab.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 96
+  },
+  "groq": {
+   "sitio": "https://groq.com/",
+   "icono": "https://groq.com/icon-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "gupshup": {
+   "sitio": "https://www.gupshup.io/",
+   "icono": "https://www.gupshup.io/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "gusto": {
+   "sitio": "https://docs.gusto.com/",
+   "icono": "https://docs.gusto.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "hacienda-cr-comprobantes": {
+   "sitio": "https://www.hacienda.go.cr/",
+   "icono": "https://www.hacienda.go.cr/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 48
+  },
+  "handy": {
+   "sitio": "https://handy.uy/",
+   "icono": "https://bunny-wp-pullzone-cteaprygvw.b-cdn.net/wp-content/uploads/2026/10/cropped-RRSS-ReBranding_Foto-de-Perfil-Redes-Sociales-1.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "helcim": {
+   "sitio": "https://www.helcim.com/",
+   "icono": "https://www.helcim.com/favicons/android-icon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 192
+  },
+  "hepsiburada": {
+   "sitio": "https://www.hepsiburada.com/",
+   "icono": "https://www.hepsiburada.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "holded": {
+   "sitio": "https://help.holded.com/",
+   "icono": "https://help.holded.com/assets/favicon",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 96
+  },
+  "hyperpay": {
+   "sitio": "https://www.hyperpay.com/",
+   "icono": "https://www.hyperpay.com/wp-content/uploads/2024/12/cropped-logo-2-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "id-me": {
+   "sitio": "https://www.id.me/",
+   "icono": "https://cdn.prod.website-files.com/6aabb238a3f4c69e81191fa7/6ae1c709016b5252001dc0ef_favicon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "ifthenpay": {
+   "sitio": "https://ifthenpay.com/",
+   "icono": "https://ifthenpay.com/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "instagram": {
+   "sitio": "https://www.instagram.com/",
+   "icono": "https://static.cdninstagram.com/rsrc.php/yw/r/icwX0xAk0pz.webp",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "interac-debito": {
+   "sitio": "https://www.interac.ca/",
+   "icono": "https://www.interac.ca/wp-content/uploads/2023/01/cropped-Interac_Two-Colour_RGB-favicon512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512,
+   "dudoso": "igual al de interac-e-transfer"
+  },
+  "interac-e-transfer": {
+   "sitio": "https://www.interac.ca/",
+   "icono": "https://www.interac.ca/wp-content/uploads/2023/01/cropped-Interac_Two-Colour_RGB-favicon512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512,
+   "dudoso": "igual al de interac-debito"
+  },
+  "interrapidisimo": {
+   "sitio": "https://www.interrapidisimo.com/",
+   "icono": "https://www.interrapidisimo.com/icon.svg?icon.3wlj4_zx95t_q.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "interswitch": {
+   "sitio": "https://www.interswitchgroup.com/",
+   "icono": "https://interswitchgroup.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 48
+  },
+  "invoicexpress": {
+   "sitio": "https://www.invoicexpress.com/",
+   "icono": "https://021ecdac.delivery.rocketcdn.me/wp-content/uploads/2023/11/favicon-1-300x300.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 300
+  },
+  "israel-numero-asignacion": {
+   "sitio": "https://www.gov.il/",
+   "icono": "https://www.gov.il/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 31
+  },
+  "iugu": {
+   "sitio": "https://www.iugu.com/",
+   "icono": "https://www.iugu.com/hubfs/raw_assets/public/iugu-theme/assets/favicon/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "iyzico": {
+   "sitio": "https://www.iyzico.com/",
+   "icono": "https://www.iyzico.com/assets/img/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 96
+  },
+  "izipay": {
+   "sitio": "https://developers.izipay.pe/",
+   "icono": "https://developers.izipay.pe/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "jadlog": {
+   "sitio": "https://www.jadlog.com.br/",
+   "icono": "https://www.jadlog.com.br/jadlog/img/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 50
+  },
+  "jd-logistics": {
+   "sitio": "https://www.jdl.com/",
+   "icono": "https://www.jdl.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "jpmorgan-payments": {
+   "sitio": "https://www.jpmorgan.com/",
+   "icono": "https://www.jpmorgan.com/etc.clientlibs/cws/clientlibs/clientlib-base/resources/jpm/images/jpm-favicon-152.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 152
+  },
+  "jt-express": {
+   "sitio": "https://www.jtexpress.com/",
+   "icono": "https://www.jtexpress.com/icons/favicon-128x128.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 128
+  },
+  "jumia": {
+   "sitio": "https://vendor.jumia.com/",
+   "icono": "https://vendor.jumia.com/wp-content/uploads/2026/10/LOGO.e9b984d0-1.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "jumpseller": {
+   "sitio": "https://jumpseller.cl/",
+   "icono": "https://jumpseller.cl/images/favicons/favicon-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "just-eat-takeaway": {
+   "sitio": "https://www.justeattakeaway.com/",
+   "icono": "https://s205.q4cdn.com/266311280/files/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 64
+  },
+  "kakaopay": {
+   "sitio": "https://www.kakaopay.com/icons/favicon.ico",
+   "icono": "https://www.kakaopay.com/icons/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "kakaotalk-channel": {
+   "sitio": "https://business.kakao.com/",
+   "icono": "https://business.kakao.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 100
+  },
+  "khipu": {
+   "sitio": "https://khipu.com/",
+   "icono": "https://framerusercontent.com/images/DnauVRwtOtuqRtW6pf6x1dqs50.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 28
+  },
+  "klarna": {
+   "sitio": "https://www.klarna.com/",
+   "icono": "https://owp.klarna.com/public/klarna/b2b/img/brand-2.0/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "klaviyo": {
+   "sitio": "https://www.klaviyo.com/",
+   "icono": "https://www.klaviyo.com/icons/icon-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "komoju": {
+   "sitio": "https://komoju.com/",
+   "icono": "https://en.komoju.com/wp-content/uploads/2021/04/5fac5839c59681caee17bdf2_Favicon-Black.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "kra-etims": {
+   "sitio": "https://www.kra.go.ke/",
+   "icono": "https://www.kra.go.ke/templates/kra/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 16
+  },
+  "kueski-pay": {
+   "sitio": "https://kueskipay.com/",
+   "icono": "https://cdn.prod.website-files.com/614d688b383096276930acef/6453fb116d748452fefbf007_Webclip.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "kushki": {
+   "sitio": "https://www.kushki.com/",
+   "icono": "https://kushkipagos.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "lazada-open": {
+   "sitio": "https://www.lazada.com/",
+   "icono": "https://lazada-com.oss-ap-southeast-1.aliyuncs.com/static/image/new-lazada-logo-small.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "libelula": {
+   "sitio": "https://libelula.bo/",
+   "icono": "https://libelula.bo/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "claro",
+   "lado": 256
+  },
+  "libredte": {
+   "sitio": "https://www.libredte.cl/",
+   "icono": "https://www.libredte.cl/img/libredte-icono.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 128
+  },
+  "lightspeed": {
+   "sitio": "https://www.lightspeedhq.com/",
+   "icono": "https://www.lightspeedhq.com/favicon.svg?v=5",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "line-messaging": {
+   "sitio": "https://line.me/",
+   "icono": "https://www.line.me/static/img/apple-touch-icon-180x180.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "line-pay-taiwan": {
+   "sitio": "https://pay.line.me/",
+   "icono": "https://pay.line.me/portal/tw/new-static/favicon_tw_th.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 32
+  },
+  "loggi": {
+   "sitio": "https://www.loggi.com/",
+   "icono": "https://www.loggi.com/icon.jpg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 233
+  },
+  "magalu-marketplace": {
+   "sitio": "https://www.magazineluiza.com.br/",
+   "icono": "https://www.magazineluiza.com.br/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "mailchimp": {
+   "sitio": "https://mailchimp.com/",
+   "icono": "https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/mailchimp-favicons/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "make": {
+   "sitio": "https://www.make.com/",
+   "icono": "https://cdn.prod.website-files.com/6a294495bc84130c6dd0c4fd/6a7b9441e295d2f297063147_favicon-32x32.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "meituan-open": {
+   "sitio": "https://www.meituan.com/",
+   "icono": "https://s3plus.meituan.net/v1/mss_e2821d7f0cfe4ac1bf9202ecf9590e67/cdn-prod/file:1040877d/favicon-mt.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "melhor-envio": {
+   "sitio": "https://melhorenvio.com.br/",
+   "icono": "https://melhorenvio.com.br/nuxt-assets/images/favicons/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "mercado-libre": {
+   "sitio": "https://www.mercadolibre.com/",
+   "icono": "https://http2.mlstatic.com/ui/navigation/5.6.1/mercadolibre/152x152-precomposed.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 152
+  },
+  "mercado-pago": {
+   "sitio": "https://www.mercadopago.com/",
+   "icono": "https://http2.mlstatic.com/frontend-assets/mp-web-navigation/ui-navigation/7.9.0/mercadopago/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "mercantil-pago-movil": {
+   "sitio": "https://www.mercantilbanco.com/",
+   "icono": "https://www.mercantilbanco.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "midtrans": {
+   "sitio": "https://midtrans.com/",
+   "icono": "https://midtrans.com/assets/img/ico.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "mipaquete": {
+   "sitio": "https://www.mipaquete.com/",
+   "icono": "https://www.mipaquete.com/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "mistral": {
+   "sitio": "https://mistral.ai/",
+   "icono": "https://mistral.ai/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "modo": {
+   "sitio": "https://www.modo.com.ar/",
+   "icono": "https://www.modo.com.ar/static/images/favicons/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "mollie": {
+   "sitio": "https://www.mollie.com/",
+   "icono": "https://framerusercontent.com/images/qv5pP6IyH5pkUJsKlgG23E4RbBM.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 270
+  },
+  "moloni": {
+   "sitio": "https://www.moloni.pt/",
+   "icono": "https://www.moloni.pt/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "momo-vn": {
+   "sitio": "https://www.momo.vn/",
+   "icono": "https://homepage.momocdn.net/img/momo-amazone-s3-api-241023152559-638652939595693626.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "moneris": {
+   "sitio": "https://developer.moneris.com/",
+   "icono": "https://developer.moneris.com/icon-512.png?v=b48e9321f8af",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "money-forward": {
+   "sitio": "https://developers.biz.moneyforward.com/",
+   "icono": "https://developers.biz.moneyforward.com/img/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "moyasar": {
+   "sitio": "https://moyasar.com/",
+   "icono": "https://moyasar.com/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "mpesa-daraja": {
+   "sitio": "https://www.safaricom.co.ke/",
+   "icono": "https://www.safaricom.co.ke/templates/protostar/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 48
+  },
+  "msg91": {
+   "sitio": "https://msg91.com/",
+   "icono": "https://msg91.com/assets/brand/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "mtn-momo": {
+   "sitio": "https://momodeveloper.mtn.com/",
+   "icono": "https://momodeveloper.mtn.com/content/image%20(3).ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 256
+  },
+  "multibanco": {
+   "sitio": "https://www.multibanco.pt/",
+   "icono": "https://www.multibanco.pt/wp-content/uploads/2025/10/MULTIBANCO-ico.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "n8n": {
+   "sitio": "https://n8n.io/",
+   "icono": "https://n8n.io/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "naranja-x": {
+   "sitio": "https://www.naranjax.com/",
+   "icono": "https://www.naranjax.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "naver-pay": {
+   "sitio": "https://pay.naver.com/",
+   "icono": "https://nid.naver.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "nequi": {
+   "sitio": "https://www.nequi.com.co/",
+   "icono": "https://cdn.prod.website-files.com/6317a229ebf7723658463b4b/652fd8c4a4ac25119892bb21_256x256%20N.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 256
+  },
+  "nfe-io": {
+   "sitio": "https://nfe.io/",
+   "icono": "https://nfe.io/app/themes/nfe_site/img/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "nfse-nacional": {
+   "sitio": "https://www.gov.br/nfse/",
+   "icono": "https://www.gov.br/nfse/icon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "ninja-van": {
+   "sitio": "https://www.ninjavan.co/",
+   "icono": "https://www.ninjavan.co/favicon/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "niubiz": {
+   "sitio": "https://www.niubiz.com.pe/",
+   "icono": "https://www.niubiz.com.pe/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "nota-gateway": {
+   "sitio": "https://notagateway.com.br/",
+   "icono": "https://notagateway.com.br/wp-content/uploads/2025/02/cropped-notagateway_favicon-3-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "notion": {
+   "sitio": "https://www.notion.com/",
+   "icono": "https://www.notion.com/front-static/shared/logos/block-sticker-v3.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "nubefact": {
+   "sitio": "https://www.nubefact.com/",
+   "icono": "https://www.nubefact.com/assets/favicon-5267b509ee5b22d008207c4c4ab3621cf979ec7d9a79357817bad6345ea9e081.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 105
+  },
+  "nubox": {
+   "sitio": "https://www.nubox.com/",
+   "icono": "https://www.nubox.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 100
+  },
+  "nuvei": {
+   "sitio": "https://www.nuvei.com/",
+   "icono": "https://cdn.prod.website-files.com/69bbe852f53519cb6c89312c/69dcf0f537de7b86c63f8b69_webclip.jpg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "oca": {
+   "sitio": "https://www.oca.com.ar/",
+   "icono": "https://www.oca.com.ar/Content/images/favicon/Favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "odoo": {
+   "sitio": "https://www.odoo.com/",
+   "icono": "https://odoocdn.com/web/image/website/1/favicon?unique=dd95875",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "olist-erp-tiny": {
+   "sitio": "https://erp.olist.com/",
+   "icono": "https://erp.olist.com/favicons/apple-touch-icon.png?v=4.0",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "olva-courier": {
+   "sitio": "https://www.olvacourier.com/",
+   "icono": "https://www.olvacourier.com/wp-content/uploads/2026/03/favicon_olva-1-300x300.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 300
+  },
+  "omie": {
+   "sitio": "https://www.omie.com.br/",
+   "icono": "https://www.omie.com.br/favicon-omie.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "omise-promptpay": {
+   "sitio": "https://www.omise.co/",
+   "icono": "https://cdn.prod.website-files.com/67481ca1f2e8301c5e5e3895/67b31dccf355a66a3924d211_favicon-256.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "openbcb-qr": {
+   "sitio": "https://www.bcb.gob.bo/",
+   "icono": "https://www.bcb.gob.bo/misc/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "openfactura": {
+   "sitio": "https://www.openfactura.cl/",
+   "icono": "https://www.openfactura.cl/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 250
+  },
+  "openpay-mx": {
+   "sitio": "https://www.openpay.mx/",
+   "icono": "https://www.openpay.mx/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 501
+  },
+  "ozow": {
+   "sitio": "https://ozow.com/",
+   "icono": "https://cdn.prod.website-files.com/6282d4840afd19e1afa62e70/6282d4840afd19228fa62eba_mobile-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "packlink-pro": {
+   "sitio": "https://www.packlink.es/",
+   "icono": "https://cdn.packlink.com/brand/packlink_cons/favicons/favicon-196.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 196
+  },
+  "pagadito": {
+   "sitio": "https://www.pagadito.com/",
+   "icono": "https://www.pagadito.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 150
+  },
+  "pagbank": {
+   "sitio": "https://pagbank.com.br/",
+   "icono": "https://acq-static-pages.pagseguro.com.br/static-pages/website/website-home-pages/_next/static/media/favicon.8d97ac92.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "pagoefectivo": {
+   "sitio": "https://www.pagoefectivo.pe/",
+   "icono": "https://www.pagoefectivo.la/_assets/04e34e93cc563bf473e989ab645174d0/images/favicon/web-app-manifest-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "pagopar": {
+   "sitio": "https://www.pagopar.com/",
+   "icono": "https://upay.com.py/wp-content/uploads/sites/4/2025/11/new-favicon-upay.svg?w=32",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "paquetexpress": {
+   "sitio": "https://www.paquetexpress.com.mx/",
+   "icono": "https://www.paquetexpress.com.mx/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "paycomet": {
+   "sitio": "https://www.paycomet.com/",
+   "icono": "https://www.paycomet.com/img/favicon.webp",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 300
+  },
+  "payfast": {
+   "sitio": "https://payfast.io/",
+   "icono": "https://payfast.io/wp-content/uploads/2024/05/cropped-network_favicon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "paymob": {
+   "sitio": "https://paymob.com/",
+   "icono": "https://paymob.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 74
+  },
+  "paymongo": {
+   "sitio": "https://www.paymongo.com/",
+   "icono": "https://www.paymongo.com/apple-icon.png?62bb1b201cd0ad5f",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "paypal": {
+   "sitio": "https://www.paypal.com/",
+   "icono": "https://www.paypalobjects.com/marketing/web/icons/monogram/pp258.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 258,
+   "dudoso": "igual al de braintree"
+  },
+  "paypay": {
+   "sitio": "https://paypay.ne.jp/",
+   "icono": "https://paypay.ne.jp/uploads/2022/03/cropped-cropped-paypay-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "payphone": {
+   "sitio": "https://www.payphone.app/",
+   "icono": "https://cdn.prod.website-files.com/68013add215ea6b316cbe481/683df565cb376434b82e2aed_webclip.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "paytm-pg": {
+   "sitio": "https://paytm.com/",
+   "icono": "https://paytm.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "paytr": {
+   "sitio": "https://www.paytr.com/",
+   "icono": "https://www.paytr.com/wp-content/uploads/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "payu-india": {
+   "sitio": "https://payu.in/",
+   "icono": "https://payu.in/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "payu-latam": {
+   "sitio": "https://www.payulatam.com/",
+   "icono": "https://corporate.payu.com/wp-content/uploads/2020/05/cropped-PAYU_LOGO_SQUARE_LIME-e1589274472992-192x192.jpg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "payway": {
+   "sitio": "https://developers.payway.com.ar/",
+   "icono": "https://developers.payway.com.ar/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 64
+  },
+  "peach-payments": {
+   "sitio": "https://www.peachpayments.com/",
+   "icono": "https://www.peachpayments.com/wp-content/uploads/2026/09/peach-favicon-v2-512x512-1.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "pedidosya": {
+   "sitio": "https://www.pedidosya.com/",
+   "icono": "https://live.pystatic.com/webassets/AppscoreWeb/global-page/0.6.11/_next/static/media/favicon.1836-agwvq3do.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "peppol": {
+   "sitio": "https://peppol.org/",
+   "icono": "https://peppol.org/wp-content/uploads/2024/01/cropped-Peppol-Logo-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "persona": {
+   "sitio": "https://withpersona.com/",
+   "icono": "https://cdn.withpersona.com/favicons/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 512
+  },
+  "phonepe-pg": {
+   "sitio": "https://www.phonepe.com/",
+   "icono": "https://www.phonepe.com/icons/icon-512x512.png?v=1e5c98f168b1aeec4e1d02c0739fa229",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "picpay-empresas": {
+   "sitio": "https://picpay.com/",
+   "icono": "https://picpay.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 128
+  },
+  "pinduoduo-open": {
+   "sitio": "https://open.pinduoduo.com/",
+   "icono": "https://open-static.pddpic.com/application/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 48
+  },
+  "pix-brasil": {
+   "sitio": "https://www.bcb.gov.br/",
+   "icono": "https://www.bcb.gov.br/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "placetopay": {
+   "sitio": "https://www.placetopay.com/",
+   "icono": "https://evertecinc.com/wp-content/uploads/2025/05/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "plaid": {
+   "sitio": "https://plaid.com/",
+   "icono": "https://plaid.com/assets/img/favicons/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "plin": {
+   "sitio": "https://www.plin.pe/",
+   "icono": "https://plin.pe/wp-content/themes/plin/favicon/android-icon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "pluggy": {
+   "sitio": "https://www.pluggy.ai/",
+   "icono": "https://www.pluggy.ai/images/logos/pluggy-icon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "postnl": {
+   "sitio": "https://www.postnl.nl/",
+   "icono": "https://www.postnl.nl/favicon-postnl-384.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 384
+  },
+  "pse-colombia": {
+   "sitio": "https://www.pse.com.co/",
+   "icono": "https://www.pse.com.co/documents/1176709/210072903/favicon-pse/18554499-7c72-d1ab-5022-e8bf6e5c5e88",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 79
+  },
+  "purolator": {
+   "sitio": "https://www.purolator.com/",
+   "icono": "https://www.purolator.com/themes/custom/purolator_theme/src/img/favicons/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 180
+  },
+  "quickbooks-online": {
+   "sitio": "https://quickbooks.intuit.com/",
+   "icono": "https://quickbooks.intuit.com/cas/dam/IMAGE/A7mjJ5rpg/apple-touch-icon-196x196.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 196
+  },
+  "quipu": {
+   "sitio": "https://getquipu.com/",
+   "icono": "https://getquipu.com/images/webclip.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "rakuten-rms": {
+   "sitio": "https://www.rakuten.co.jp/",
+   "icono": "https://r.r10s.jp/com/img/home/logo/touch_google.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "rappi": {
+   "sitio": "https://www.rappi.com/",
+   "icono": "https://www.rappi.cl/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 192
+  },
+  "razorpay": {
+   "sitio": "https://razorpay.com/",
+   "icono": "https://razorpay.com/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 163
+  },
+  "redpack": {
+   "sitio": "https://www.redpack.com.mx/",
+   "icono": "https://www.redpack.com.mx/wp-content/uploads/2021/06/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 100
+  },
+  "redsys": {
+   "sitio": "https://redsys.es/",
+   "icono": "https://redsys.es/o/redsys-theme/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 225
+  },
+  "revolut-business": {
+   "sitio": "https://www.revolut.com/",
+   "icono": "https://assets.revolut.com/assets/favicons/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 180
+  },
+  "royal-mail": {
+   "sitio": "https://www.royalmail.com/",
+   "icono": "https://www.royalmail.com/themes/custom/rmlcwr/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "sagawa": {
+   "sitio": "https://www.sagawa-exp.co.jp/",
+   "icono": "https://www.sagawa-exp.co.jp/touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "sage-accounting": {
+   "sitio": "https://www.sage.com/",
+   "icono": "https://www.sage.com/Areas/SageDotCom/img/favicon/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 512
+  },
+  "satispay": {
+   "sitio": "https://www.satispay.com/",
+   "icono": "https://www.satispay.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 50
+  },
+  "sendcloud": {
+   "sitio": "https://www.sendcloud.com/",
+   "icono": "https://framerusercontent.com/images/prlm5ywcyJBE7DyF4DgXNRNXtg.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "serpro-consulta-cnpj": {
+   "sitio": "https://www.serpro.gov.br/",
+   "icono": "https://www.serpro.gov.br/++theme++serpro.portalserprotema/++resource++serpro.portalserprotema/img/capa/favico.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 33
+  },
+  "seur": {
+   "sitio": "https://www.seur.com/",
+   "icono": "https://www.seur.com/favicon.jpg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "sf-express": {
+   "sitio": "https://www.sf-express.com/",
+   "icono": "https://www.sf-express.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 64
+  },
+  "shipit": {
+   "sitio": "https://www.shipit.cl/",
+   "icono": "https://www.shipit.cl/hubfs/raw_assets/public/shipit-br-2027-portal/images/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "shippo": {
+   "sitio": "https://goshippo.com/",
+   "icono": "https://cdn.prod.website-files.com/6462967bbf70fa5b5b227351/662680002605ee5735982802_img-shipp-favicon-256x256.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 256
+  },
+  "shiprocket": {
+   "sitio": "https://www.shiprocket.in/",
+   "icono": "https://sr-website.shiprocket.in/wp-content/uploads/2025/09/srFavicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 160
+  },
+  "shipstation": {
+   "sitio": "https://www.shipstation.com/",
+   "icono": "https://www.shipstation.com/wp-content/uploads/2026/02/Station-Favicon-2026.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "shopee-open": {
+   "sitio": "https://open.shopee.com/",
+   "icono": "https://open.shopee.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "shopify": {
+   "sitio": "https://www.shopify.com/",
+   "icono": "https://www.shopify.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "siat-impuestos-bolivia": {
+   "sitio": "https://www.impuestos.gob.bo/",
+   "icono": "https://www.impuestos.gob.bo/wp-content/uploads/2026/08/cropped-Diseno-sin-titulo2-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "sibs-gateway": {
+   "sitio": "https://www.sibs.com/",
+   "icono": "https://www.sibs.com/wp-content/uploads/2025/05/sibs_favicon-300x300.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 300
+  },
+  "sifen-e-kuatia": {
+   "sitio": "https://www.dnit.gov.py/",
+   "icono": "https://www.dnit.gov.py/documents/20123/209165/ICO_Mesa_de_trabajo_1/16bfa2d4-458b-2f73-277f-b7850c6cadd8",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 33
+  },
+  "signaturit": {
+   "sitio": "https://docs.signaturit.com/",
+   "icono": "https://d11pfpqgty9104.cloudfront.net/698afd0/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 144
+  },
+  "sii-aeat": {
+   "sitio": "https://sede.agenciatributaria.gob.es/",
+   "icono": "https://sede.agenciatributaria.gob.es/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16,
+   "dudoso": "igual al de verifactu-aeat"
+  },
+  "sii-chile-dte": {
+   "sitio": "https://www.sii.cl/",
+   "icono": "https://www.sii.cl/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "siigo": {
+   "sitio": "https://www.siigo.com/",
+   "icono": "https://www.siigo.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "sinpe-movil": {
+   "sitio": "https://www.bccr.fi.cr/",
+   "icono": "https://www.bccr.fi.cr/content/dam/bccr/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 16
+  },
+  "sipay": {
+   "sitio": "https://www.sipay.es/",
+   "icono": "https://sipay.es/wp-content/uploads/sipay-favicon-300x300.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 300
+  },
+  "skydropx": {
+   "sitio": "https://www.skydropx.com/",
+   "icono": "https://www.skydropx.com/wp-content/uploads/2025/05/favicon-sky.svg",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 512
+  },
+  "slack": {
+   "sitio": "https://slack.com/",
+   "icono": "https://slack.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "smsa-express": {
+   "sitio": "https://www.smsaexpress.com/",
+   "icono": "https://www.smsaexpress.com/sites/default/files/Favicon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 87
+  },
+  "square": {
+   "sitio": "https://squareup.com/",
+   "icono": "https://pw-renderer-production-c.squarecdn.com/0d8bb455247adc2878163c1c190443f9dc4639cb/_svelte/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "sri-comprobantes": {
+   "sitio": "https://www.sri.gob.ec/",
+   "icono": "https://www.sri.gob.ec/o/sri-portlet-tema-internet/images/sri/favico/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 180
+  },
+  "stark-bank": {
+   "sitio": "https://starkbank.com/",
+   "icono": "https://starkbank.com/static/icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "starken": {
+   "sitio": "https://www.starken.cl/",
+   "icono": "https://www.starken.cl/logo512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "stp-spei": {
+   "sitio": "https://stp.mx/",
+   "icono": "https://stp.mx/hubfs/45910734/favicon/v2/favicon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "sumup": {
+   "sitio": "https://www.sumup.com/",
+   "icono": "https://static.sumup.com/favicons/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "sunat-see": {
+   "sitio": "https://www.sunat.gob.pe/",
+   "icono": "https://www.sunat.gob.pe/img/favicon.7124d68e.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 128
+  },
+  "sw-sapien": {
+   "sitio": "https://sw.com.mx/",
+   "icono": "https://1735765.fs1.hubspotusercontent-na1.net/hubfs/1735765/cropped-sw-icon-32x32.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "takealot": {
+   "sitio": "https://www.takealot.com/",
+   "icono": "https://www.takealot.com/apple-icon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 180
+  },
+  "tallyprime": {
+   "sitio": "https://tallysolutions.com/",
+   "icono": "https://resources.tallysolutions.com/wp-content/themes/tally/assets/images/Tally_Favicon/android-icon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "tango-gestion": {
+   "sitio": "https://www.axoft.com/",
+   "icono": "https://www.axoft.com/img/tango.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "taobao-tmall-open": {
+   "sitio": "https://www.taobao.com/",
+   "icono": "https://img.alicdn.com/tps/i3/T1OjaVFl4dXXa.JOZB-114-114.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 114
+  },
+  "tap-payments": {
+   "sitio": "https://developers.tap.company/",
+   "icono": "https://developers.tap.company/icon-512.png?v=0045e935a653",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "taxjar": {
+   "sitio": "https://www.taxjar.com/",
+   "icono": "https://www.taxjar.com/wp-content/themes/TaxJar/assets/images/apple-icon-touch.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 129
+  },
+  "telr": {
+   "sitio": "https://telr.com/",
+   "icono": "https://telr.com/brand/webclip.jpg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "tencent-cloud-sms": {
+   "sitio": "https://cloud.tencent.com/",
+   "icono": "https://cloudcache.tencent-cloud.com/qcloud/favicon.ico?t=201902181234",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "termii": {
+   "sitio": "https://termii.com/",
+   "icono": "https://termii.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
+  },
+  "the-factory-hka": {
+   "sitio": "https://www.thefactoryhka.com.co/",
+   "icono": "https://thefactoryhka.com.co/wp-content/uploads/2026/09/cropped-Isologo-TFHKA-CO-2-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "tiendanube": {
+   "sitio": "https://www.tiendanube.com/",
+   "icono": "https://app-insti-cdn.nuvemshop.com.br/site/dist/images/favicon.ico?v=df6fd96",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "tigo-money-bolivia": {
+   "sitio": "https://www.tigo.com.bo/",
+   "icono": "https://www.tigo.com.bo/assets/favicon/web-app-manifest-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 512
+  },
+  "tilopay": {
+   "sitio": "https://tilopay.com/",
+   "icono": "https://tilopay.com/favicon-light.png?v=3",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 180
+  },
+  "toast": {
+   "sitio": "https://pos.toasttab.com/",
+   "icono": "https://d2w1ef2ao9g8r9.cloudfront.net/images/icons/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 31
+  },
+  "tokopedia-tiktok-shop": {
+   "sitio": "https://www.tokopedia.com/",
+   "icono": "https://p16-images-comn-sg.tokopedia-static.net/tos-alisg-i-zr7vqa5nfb-sg/img/lite-sw/assets/512px.png~tplv-zr7vqa5nfb-image.image",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "toss-payments": {
+   "sitio": "https://www.tosspayments.com/",
+   "icono": "https://static.toss.im/tds/favicon/favicon-196x196.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 196
+  },
+  "transbank-webpay": {
+   "sitio": "https://www.transbank.cl/",
+   "icono": "https://publico.transbank.cl/o/fragmentos-theme/images/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 32
+  },
+  "tranzila": {
+   "sitio": "https://www.tranzila.com/",
+   "icono": "https://www.tranzila.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "tray": {
+   "sitio": "https://www.tray.com.br/",
+   "icono": "https://cdn.prod.website-files.com/67d1834d6d39b346e39c47bf/68de7d379a7ddb653ecbcf5c_webclip.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "trendyol": {
+   "sitio": "https://www.trendyol.com/",
+   "icono": "https://www.trendyol.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "twilio": {
+   "sitio": "https://www.twilio.com/",
+   "icono": "https://www.twilio.com/content/dam/twilio-com/core-assets/social/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "uala-bis": {
+   "sitio": "https://www.uala.com.ar/",
+   "icono": "https://www.uala.com.ar/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "uber-direct": {
+   "sitio": "https://www.uber.com/",
+   "icono": "https://www.uber.com/_static/de0e97ed977ad313.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "uber-eats-marketplace": {
+   "sitio": "https://www.ubereats.com/",
+   "icono": "https://tb-static.uber.com/prod/eats-web-feed/static/icon/eats.ico",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 32
+  },
+  "unifonic": {
+   "sitio": "https://www.unifonic.com/",
+   "icono": "https://www.unifonic.com/hubfs/Favicon_Round_Green.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 2084
+  },
+  "unionpay": {
+   "sitio": "https://www.unionpayintl.com/",
+   "icono": "https://www.unionpayintl.com/imp_file/global/cn/images/favicon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "ups": {
+   "sitio": "https://www.ups.com/",
+   "icono": "https://www.ups.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "urbaner": {
+   "sitio": "https://urbaner.com/",
+   "icono": "https://www.urbaner.com/android-chrome-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "usps": {
+   "sitio": "https://www.usps.com/",
+   "icono": "https://www.usps.com/assets/images/home/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "venmo": {
+   "sitio": "https://venmo.com/",
+   "icono": "https://www.paypalobjects.com/venmocmsnodeweb/brand-assets/favicons/favicon_258x258.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 258
+  },
+  "verifactu-aeat": {
+   "sitio": "https://sede.agenciatributaria.gob.es/",
+   "icono": "https://sede.agenciatributaria.gob.es/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16,
+   "dudoso": "igual al de sii-aeat"
+  },
+  "viacep": {
+   "sitio": "https://viacep.com.br/",
+   "icono": "https://viacep.com.br/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "vtex": {
+   "sitio": "https://vtex.com/",
+   "icono": "https://d2xsxph8kpxj0f.cloudfront.net/310519663235196769/ir2mAiEiy6V6FHnfh5R7EL/vtex_icon_512_5492d5b8.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "wallapop": {
+   "sitio": "https://es.wallapop.com/",
+   "icono": "https://web-static.wallapop.com/nextjs/next-assets/pwa/manifest-icon-512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "claro",
+   "lado": 512
+  },
+  "walmart-marketplace": {
+   "sitio": "https://marketplace.walmart.com/",
+   "icono": "https://marketplace.walmart.com/wp-content/uploads/2025/10/cropped-WMT-Marketplace-Spark_square-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "walmart-marketplace-mx": {
+   "sitio": "https://www.walmart.com.mx/",
+   "icono": "https://www.walmart.com.mx/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 150
+  },
+  "wave": {
+   "sitio": "https://www.waveapps.com/",
+   "icono": "https://cdn.prod.website-files.com/62446230dcb514b828a6e237/627e0a14ff7686635f162d06_favicon-large.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "wechat-official-account": {
+   "sitio": "https://mp.weixin.qq.com/",
+   "icono": "https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 180
+  },
+  "wechat-pay": {
+   "sitio": "https://pay.weixin.qq.com/",
+   "icono": "https://gtimg.wechatpay.cn/core/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "wecom": {
+   "sitio": "https://work.weixin.qq.com/",
+   "icono": "https://wwcdn.weixin.qq.com/node/wwnl/wwnl/style/images/independent/favicon/favicon_48h$c976bd14.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 48
+  },
+  "wero-ideal": {
+   "sitio": "https://wero-wallet.eu/",
+   "icono": "https://wero-wallet.eu/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "whatsapp-business": {
+   "sitio": "https://www.whatsapp.com/",
+   "icono": "https://static.whatsapp.net/rsrc.php/y1/r/FJbTMJqMap7.svg",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 512
+  },
+  "wompi": {
+   "sitio": "https://wompi.com/",
+   "icono": "https://public-assets.wompi.com/brand_wompi/icons/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
+  },
+  "woocommerce": {
+   "sitio": "https://woocommerce.com/",
+   "icono": "https://woocommerce.com/wp-content/uploads/2024/12/cropped-logo-w-favicon.png?w=192",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "xendit": {
+   "sitio": "https://www.xendit.co/",
+   "icono": "https://www.xendit.co/wp-content/uploads/2025/09/xd-favicon.png",
+   "fecha": "2026-12-22",
+   "via": "navegador",
+   "tono": null,
+   "lado": 503
+  },
+  "xero": {
+   "sitio": "https://www.xero.com/",
+   "icono": "https://www.xero.com/content/dam/xero/pilot-images/admin/icons/favicon/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "xubio": {
+   "sitio": "https://xubio.com/",
+   "icono": "https://xubio.com/favicon.svg",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 512
+  },
+  "yamato-b2-cloud": {
+   "sitio": "https://www.kuronekoyamato.co.jp/",
+   "icono": "https://www.kuronekoyamato.co.jp/app-files/img/symbol/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "yape": {
+   "sitio": "https://www.yape.com.pe/",
+   "icono": "https://www.yape.com.pe/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 48
+  },
+  "yappy": {
+   "sitio": "https://www.yappy.com.pa/",
+   "icono": "https://yappyazipd9bfe9e9311.blob.core.windows.net/blobyappyazipd9bfe9e9311/wp-content/uploads/2021/07/favicon-iphone-retina.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
+  },
+  "yoco": {
+   "sitio": "https://www.yoco.com/",
+   "icono": "https://www.yoco.com/icons/icon-512x512.png?v=dbf952510fd25cdd51080a06cb2d96b6",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "yurtici-kargo": {
+   "sitio": "https://www.yurticikargo.com/",
+   "icono": "https://www.yurticikargo.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "zalando": {
+   "sitio": "https://www.zalando.com/",
+   "icono": "https://secure-skin.ztat.net/s/xk1/zalando/img/MAIN/zalando.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 16
+  },
+  "zalopay": {
+   "sitio": "https://zalopay.vn/",
+   "icono": "https://zalopay.vn/favicon.1024.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 1024
+  },
+  "zapier": {
+   "sitio": "https://zapier.com/",
+   "icono": "https://zapier.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 192
+  },
+  "zatca-fatoora": {
+   "sitio": "https://zatca.gov.sa/",
+   "icono": "https://zatca.gov.sa/_layouts/15/ZATCA/Design/images/favicons/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 256
+  },
+  "zelle": {
+   "sitio": "https://www.zellepay.com/",
+   "icono": "https://www.zelle.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 48
+  },
+  "zenvia": {
+   "sitio": "https://zenvia.com/",
+   "icono": "https://zenvia.com/wp-content/uploads/2021/04/cropped-favicon-192x192.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": "oscuro",
+   "lado": 192
+  },
+  "zoho-books": {
+   "sitio": "https://www.zoho.com/books/",
+   "icono": "https://www.zoho.com/books/books-app-logo.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 1024
+  }
+ },
+ "oficiales": {
+  "correo-resend": "resend",
+  "hugging-face": "hugging-face",
+  "openrouter": "openrouter",
+  "stripe": "stripe",
+  "telegram": "telegram"
+ },
+ "sin_icono": {
+  "arca-factura-electronica": "no se pudo bajar un ícono que se vea bien",
+  "ath-movil": "no se pudo bajar un ícono que se vea bien",
+  "bre-b": "no se pudo bajar un ícono que se vea bien",
+  "cargo-expreso-gt": "no se pudo bajar un ícono que se vea bien",
+  "chilexpress": "su sitio solo publica un favicon de 16 px que no se distingue (revisado a mano 2026-12-22)",
+  "fel-guatemala": "no se pudo bajar un ícono que se vea bien",
+  "finkok": "no se pudo bajar un ícono que se vea bien",
+  "ifood": "no se pudo bajar un ícono que se vea bien",
+  "india-gst-einvoice": "no se pudo bajar un ícono que se vea bien",
+  "loja-integrada": "no se pudo bajar un ícono que se vea bien",
+  "mb-way": "no se pudo bajar un ícono que se vea bien",
+  "mrw": "no se pudo bajar un ícono que se vea bien",
+  "noon": "no se pudo bajar un ícono que se vea bien",
+  "oxxo-pay": "no se pudo bajar un ícono que se vea bien",
+  "pagar-me": "no se pudo bajar un ícono que se vea bien",
+  "pago-facil-rapipago": "no se pudo bajar un ícono que se vea bien",
+  "paystack": "no se pudo bajar un ícono que se vea bien",
+  "plexo": "no se pudo bajar un ícono que se vea bien",
+  "seniat-factura-digital": "no se pudo bajar un ícono que se vea bien",
+  "servientrega": "no se pudo bajar un ícono que se vea bien",
+  "shalom": "no se pudo bajar un ícono que se vea bien",
+  "stone-openbank": "no se pudo bajar un ícono que se vea bien",
+  "talabat": "no se pudo bajar un ícono que se vea bien",
+  "the-courier-guy": "no se pudo bajar un ícono que se vea bien",
+  "ticketbai": "ticketbai.eus lleva a euskadi.eus (Gobierno Vasco): no hay un ícono propio de TicketBAI (revisado a mano 2026-12-22)",
+  "world-office": "no se pudo bajar un ícono que se vea bien"
+ }
+}

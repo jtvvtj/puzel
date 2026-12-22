@@ -228,5 +228,7 @@
   "comprobar-generales.salud.sin_rol_ve_lista": "没有角色的人可以查看患者列表",
   "comprobar-generales.salud.solo_algunos_accesos": "只记录了部分人的访问",
   "comprobar-generales.salud.tres_cambios": "同一版本上同时进行了 3 处修改，被接受了 {n} 次：它们互相覆盖",
-  "comprobar-generales.salud.version_vieja_responde": "保存到旧版本返回 {s}；应为 409"
+  "comprobar-generales.salud.version_vieja_responde": "保存到旧版本返回 {s}；应为 409",
+  "comprobar-generales.pantalla.y": "和",
+  "comprobar-generales.pantalla.en_lugar": "在{lugar}上"
 }

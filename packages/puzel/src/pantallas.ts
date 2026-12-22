@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { conexionesAgregadas } from './adaptadores'
 import { analyze } from './analyze'
 import { codigoDe, sinEnlaces } from './comprobar/codigo'
+import { completarPiezas, nombreRecurso, recursosDe, type PiezaMapa, type Semilla } from './mapa-piezas'
 import { cargarConexiones } from './conexiones'
 import { comparar } from './comparar'
 import { readEstado } from './estado'
@@ -35,8 +36,9 @@ export function revisarApp(dir: string, finder: Parameters<typeof analyze>[1], l
   }
 }
 
-/** «Mapa»: las partes de la app como piezas; las que faltan salen de comparar con las grandes. */
-export async function mapaDe(dir: string, pedido?: string) {
+/** «Mapa»: las partes de la app como piezas; las que faltan salen de comparar con las grandes. Cada pieza lleva sus
+ *  archivos, el servicio de afuera que usa, con qué otras se conecta y de dónde salió (mapa-piezas.ts). */
+export async function mapaDe(dir: string, pedido?: string): Promise<PiezaMapa[]> {
   sinEnlaces(dir)
   const fs = codigoDe(dir)
   const rutas = fs.filter((f) => /^servidor\/(?!base\/)/.test(f.archivo)).map((f) => f.texto).join('\n')
@@ -50,35 +52,51 @@ export async function mapaDe(dir: string, pedido?: string) {
     const rs = reglas().filter((r) => re.test(r.grupo) && est[r.n])
     return rs.length ? { cumple: rs.filter((r) => est[r.n]!.estado === 'cumple').length, total: rs.length } : null
   }
-  type Pieza = { nombre: string; tipo: 'base' | 'adentro' | 'pagina' | 'prueba' | 'falta'; detalle: string }
-  const ps: (Pieza | false)[] = [
-    conServidor && { nombre: t('mapa.pantalla.pieza.cuentas.titulo'), tipo: 'base', detalle: t('mapa.pantalla.pieza.cuentas.detalle') },
-    conServidor && { nombre: t('mapa.pantalla.pieza.permisos.titulo'), tipo: 'base', detalle: t('mapa.pantalla.pieza.permisos.detalle') },
-    conServidor && { nombre: t('mapa.pantalla.pieza.correos.titulo'), tipo: 'base', detalle: t('mapa.pantalla.pieza.correos.detalle') },
-    conServidor && { nombre: t('mapa.pantalla.pieza.respaldos.titulo'), tipo: 'base', detalle: t('mapa.pantalla.pieza.respaldos.detalle') },
-    tiene(/PAGO_URL|\/cobros/) && { nombre: t('mapa.pantalla.pieza.pagos.titulo'), tipo: 'base', detalle: t('mapa.pantalla.pieza.pagos.detalle') },
-    tiene(/api\/productos|products/) && { nombre: t('mapa.pantalla.pieza.catalogo.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.catalogo.detalle') },
-    tiene(/carrito|cart/) && { nombre: t('mapa.pantalla.pieza.carrito.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.carrito.detalle') },
-    tiene(/pedidos|orders/) && { nombre: t('mapa.pantalla.pieza.pedidos.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.pedidos.detalle') },
-    tiene(/stock/) && { nombre: t('mapa.pantalla.pieza.stock.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.stock.detalle') },
-    ruta('cupon|coupon') && { nombre: t('mapa.pantalla.pieza.cupones.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.cupones.detalle') },
-    tiene(/envio|shipping|despach/) && { nombre: t('mapa.pantalla.pieza.envios.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.envios.detalle') },
-    tiene(/favorit|wishlist/i) && { nombre: t('mapa.pantalla.pieza.favoritos.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.favoritos.detalle') },
-    ruta('reserva|booking|horas') && { nombre: t('mapa.pantalla.pieza.reservas.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.reservas.detalle') },
-    ruta('articulo|posts?\\b|noticia|publicacion') && { nombre: t('mapa.pantalla.pieza.articulos.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.articulos.detalle') },
-    ruta('mensaje|conversacion|chat') && { nombre: t('mapa.pantalla.pieza.mensajes.titulo'), tipo: 'adentro', detalle: t('mapa.pantalla.pieza.mensajes.detalle') },
-    { nombre: t('mapa.pantalla.pieza.portada.titulo'), tipo: 'pagina', detalle: t('mapa.pantalla.pieza.portada.detalle') },
-    tiene(/admin/i, paginas) && { nombre: t('mapa.pantalla.pieza.administrar.titulo'), tipo: 'pagina', detalle: t('mapa.pantalla.pieza.administrar.detalle') },
-    tiene(/buscar|search/i, paginas) && { nombre: t('mapa.pantalla.pieza.buscador.titulo'), tipo: 'pagina', detalle: t('mapa.pantalla.pieza.buscador.detalle') },
-    tiene(/dark|oscuro/i, paginas) && { nombre: t('mapa.pantalla.pieza.modo_oscuro.titulo'), tipo: 'pagina', detalle: t('mapa.pantalla.pieza.modo_oscuro.detalle') },
+  const pz = (id: string, tipo: Semilla['tipo'], icono: string, extra: Partial<Semilla> & { clave?: string; v?: Record<string, string | number> } = {}): Semilla => {
+    const { clave = id, v, ...resto } = extra
+    return { id, tipo, icono, nombre: t(`mapa.pantalla.pieza.${clave}.titulo`), detalle: t(`mapa.pantalla.pieza.${clave}.detalle`, v), ...resto }
+  }
+  // lo que atiende el servidor de la app (no la base): el mismo texto que decide si la pieza está
+  const sv = (re: RegExp, api: RegExp): Partial<Semilla> => ({ busca: re, en: 'servidor', api })
+  const ADENTRO: [string, boolean, RegExp, RegExp, string][] = [
+    ['catalogo', tiene(/api\/productos|products/), /api\/productos|products/, /\/api\/(productos|products)/, 'catalogo'],
+    ['carrito', tiene(/carrito|cart/), /carrito|cart/, /\/api\/(carrito|cart)/, 'carrito'],
+    ['pedidos', tiene(/pedidos|orders/), /pedidos|orders/, /\/api\/(pedidos|orders)/, 'pedidos'],
+    ['stock', tiene(/stock/), /stock/, /\/api\/stock/, 'stock'],
+    ['cupones', ruta('cupon|coupon'), /cupon|coupon/i, /\/api\/(cupon|coupon)/i, 'cupones'],
+    ['envios', tiene(/envio|shipping|despach/), /envio|shipping|despach/, /\/api\/(envio|shipping|despach)/, 'envios'],
+    ['favoritos', tiene(/favorit|wishlist/i), /favorit|wishlist/i, /\/api\/(favorit|wishlist)/i, 'favoritos'],
+    ['reservas', ruta('reserva|booking|horas'), /reserva|booking|horas/i, /\/api\/(reserva|booking|horas)/i, 'reservas'],
+    ['articulos', ruta('articulo|posts?\\b|noticia|publicacion'), /articulo|posts?\b|noticia|publicacion/i, /\/api\/(articulo|posts?\b|noticia|publicacion)/i, 'articulos'],
+    ['mensajes', ruta('mensaje|conversacion|chat'), /mensaje|conversacion|chat/i, /\/api\/(mensaje|conversacion|chat)/i, 'mensajes'],
+  ]
+  const ps: (Semilla | false)[] = [
+    conServidor && pz('cuentas', 'base', 'cuentas', { origen: { tipo: 'base' }, fijos: ['servidor/base/cuentas.ts', 'src/base/cuentas.tsx', 'src/base/paginas-cuentas.tsx'], api: /\/api\/cuentas/ }),
+    conServidor && pz('permisos', 'base', 'permisos', { origen: { tipo: 'base' }, fijos: ['servidor/base/seguridad.ts'], uso: /exigir(Admin|Persona)\(/ }),
+    conServidor && pz('correos', 'base', 'correos', { origen: { tipo: 'base' }, fijos: ['servidor/base/correo.ts'] }),
+    conServidor && pz('respaldos', 'base', 'respaldos', { origen: { tipo: 'base' }, fijos: ['servidor/base/respaldo.ts'] }),
+    tiene(/PAGO_URL|\/cobros/) && pz('pagos', 'base', 'pagos', { origen: { tipo: 'base' }, fijos: ['servidor/base/mercadopago.ts', 'src/base/pago.tsx'], busca: /PAGO_URL|\/cobros/, en: 'servidor' }),
+    ...ADENTRO.map(([id, esta, re, api, icono]) => esta && pz(id, 'adentro', icono, sv(re, api))),
+    // lo propio de la app que no calza con ninguna pieza conocida: cada /api/<recurso> del servidor
+    ...recursosDe(fs, ADENTRO.map(([, , , api]) => api)).map((r): Semilla => ({ id: `recurso:${r}`, tipo: 'adentro', icono: 'recurso', nombre: nombreRecurso(r), detalle: t('mapa.pantalla.pieza.recurso.detalle', { ruta: `/api/${r}` }), busca: new RegExp(`['"\`]/api/${r}\\b`), en: 'servidor', api: new RegExp(`/api/${r}\\b`) })),
+    // las conexiones agregadas desde la Tienda
+    ...conexionesAgregadas(dir).map((c): Semilla => ({ id: `conexion:${c.id}`, tipo: 'base', icono: 'conexion', nombre: nombreConexion(c.id), detalle: c.faltan.length ? t('tienda.falta.porque', { claves: c.faltan.join(', ') }) : t('tienda.falta.lista'), origen: { tipo: 'tienda' }, proveedores: [{ id: c.id, nombre: nombreConexion(c.id), conexion: c.id, listo: !c.faltan.length }] })),
+    pz('portada', 'pagina', 'portada', { fijos: ['src/page.tsx', 'src/app/page.tsx', 'app/page.tsx', 'src/App.tsx', 'src/pages/index.tsx'] }),
+    tiene(/admin/i, paginas) && pz('administrar', 'pagina', 'administrar', { busca: /admin/i, en: 'src' }),
+    tiene(/buscar|search/i, paginas) && pz('buscador', 'pagina', 'buscador', { busca: /buscar|search/i, en: 'src' }),
+    tiene(/dark|oscuro/i, paginas) && pz('modo_oscuro', 'pagina', 'modo_oscuro', { busca: /dark|oscuro/i, en: 'src' }),
   ]
   const gente = grupo(/^(pagos|datos|velocidad|operacion|tareas)$/)
-  if (gente) ps.push({ nombre: t('mapa.pantalla.pieza.mucha_gente.titulo'), tipo: 'prueba', detalle: t('mapa.pantalla.pieza.mucha_gente.detalle', { cumple: gente.cumple, total: gente.total }) })
+  if (gente) ps.push(pz('mucha_gente', 'prueba', 'mucha_gente', { v: gente, origen: { tipo: 'pruebas', ...gente } }))
   const seg = grupo(/^(ataques|secretos|cuentas|permisos|privacidad)$/)
-  if (seg) ps.push({ nombre: t('mapa.pantalla.pieza.seguridad.titulo'), tipo: 'prueba', detalle: t('mapa.pantalla.pieza.seguridad.detalle', { cumple: seg.cumple, total: seg.total }) })
+  if (seg) ps.push(pz('seguridad', 'prueba', 'seguridad', { v: seg, origen: { tipo: 'pruebas', ...seg } }))
   const c = await comparar(dir, pedido).catch(() => null)
-  for (const f of c?.faltan ?? []) ps.push({ nombre: f.replace(/\s*\(.*\)$/, ''), tipo: 'falta', detalle: t('mapa.pantalla.pieza.lo_tienen', { apps: c!.referencia.apps.slice(0, 2).map(([n]) => n).join(' y ') }) })
-  return ps.filter((p): p is Pieza => !!p)
+  const apps = c?.referencia.apps.slice(0, 2).map(([n]) => n) ?? []
+  for (const f of c?.faltan ?? []) {
+    const nombre = f.replace(/\s*\(.*\)$/, '')
+    ps.push({ id: `idea:${nombre.toLowerCase()}`, nombre, tipo: 'falta', icono: 'idea', detalle: t('mapa.pantalla.pieza.lo_tienen', { apps: apps.join(' y ') }), origen: { tipo: 'idea', apps } })
+  }
+  return completarPiezas(dir, fs, ps.filter((p): p is Semilla => !!p))
 }
 
 export interface PasoFalta { id: string; titulo: string; porque: string; listo: boolean; hacer?: 'abrir' | 'seguir' | 'fotos' | 'textos' | 'copia' | 'correos' | 'pagos' | 'conexion' | 'publicar'; conexion?: string }

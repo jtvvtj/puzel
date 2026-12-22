@@ -25,7 +25,7 @@ function Tool({ icon, label, onClick, hint, abierto }: { icon: ReactNode; label:
       onClick={onClick}
       title={hint}
       aria-expanded={abierto}
-      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border bg-card px-2 py-3 text-[12px] font-medium shadow-xs transition hover:-translate-y-px hover:border-primary/50 hover:shadow-md"
+      className="flex flex-col items-center justify-center gap-1.5 rounded-xl bg-card px-2 py-3 text-[12px] font-medium transition-colors hover:bg-accent"
     >
       <span className="text-muted-foreground [&_svg]:size-5">{icon}</span>
       {label}
@@ -63,7 +63,7 @@ export function AddPanel({ onAdd, onAddItem, onAddIcon }: { onAdd: (k: AddKind) 
       </section>
       <section className={cn('flex min-h-0 flex-col')}>
         <h3 className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{tr('pantalla-lienzo.agregar.del_libro')}</h3>
-        <label className="mb-2 flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
+        <label className="mb-2 flex items-center gap-2 rounded-md bg-[var(--campo)] px-2 py-1.5">
           <Search size={14} className="opacity-60" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('pantalla-lienzo.agregar.buscar_placeholder', { n: webItems.length })} className="w-full bg-transparent outline-none" aria-label={tr('pantalla-lienzo.agregar.buscar_aria')} />
         </label>

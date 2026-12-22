@@ -103,7 +103,7 @@ export function ProjectsDialog({
         ) : list.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">{t('pantalla-lienzo.proyectos.vacio')}</p>
         ) : (
-          <ul className="divide-y rounded-xl border">
+          <ul className="space-y-px overflow-hidden rounded-xl">
             {list.map((p) => {
               const isCurrent = p.id === currentId
               const isEditing = editing?.id === p.id
@@ -125,7 +125,7 @@ export function ProjectsDialog({
                           onChange={(e) => setEditing({ id: p.id, name: e.target.value })}
                           onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), setEditing(null))}
                           aria-label={t('pantalla-lienzo.proyectos.nuevo_nombre')}
-                          className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm"
+                          className="h-8 min-w-0 flex-1 rounded-md bg-[var(--campo)] px-2 text-sm"
                         />
                         <Button type="submit" size="icon-sm" variant="ghost" aria-label={t('pantalla-lienzo.proyectos.guardar_nombre')}>
                           <Check />
