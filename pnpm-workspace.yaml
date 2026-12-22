@@ -11,3 +11,5 @@ overrides:
   "ws@>=8 <8.23.0": "^8.23.0"
   "terser@>=5 <5.51.3": "^5.51.3"
   "minimatch@>=11.0.6 <11.0.10": "^11.0.10"
+  # avisos de GitHub del 2026-12-22: documentos muy anidados lo hacían lentísimo o lo caían (viene con htmlparser2)
+  "domutils@<4.1.0": "^4.1.0"
