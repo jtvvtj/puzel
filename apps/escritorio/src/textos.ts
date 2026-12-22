@@ -50,6 +50,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'motor.no_alcanza.windows': 'Windows no alcanza el motor de Puzel. Reinicia tu computador y vuelve a abrirlo.',
     'motor.no_partio': 'El motor de Puzel no partió.',
     'motor.se_corto': 'El motor de Puzel se cortó. Lo estoy encendiendo de nuevo (intento {n} de {de}). Si la IA estaba trabajando, después toca «Seguir».',
+    'motor.volvio': 'El motor de Puzel se cortó y ya volvió. Si la IA estaba trabajando, toca «Seguir».',
   },
   en: {
     'actualizar.archivo_mal': "The file didn't arrive correctly, so I didn't open it. Try again.",
@@ -99,6 +100,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'motor.no_alcanza.windows': "Windows can't reach Puzel's engine. Restart your computer and open it again.",
     'motor.no_partio': "Puzel's engine didn't start.",
     'motor.se_corto': "Puzel's engine stopped. I'm starting it again (attempt {n} of {de}). If the AI was working, press «Continue» afterwards.",
+    'motor.volvio': "Puzel's engine stopped and is running again. If the AI was working, press «Continue».",
   },
   zh: {
     'actualizar.archivo_mal': '文件未正确下载，所以我没有打开它。请再试一次。',
@@ -148,6 +150,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'motor.no_alcanza.windows': 'Windows 无法连接到 Puzel 的引擎。请重启你的电脑后重新打开。',
     'motor.no_partio': 'Puzel 的引擎未能启动。',
     'motor.se_corto': 'Puzel 的引擎中断了。我正在重新启动它（第 {n} 次，共 {de} 次）。如果 AI 当时正在工作，之后请点击「继续」。',
+    'motor.volvio': 'Puzel 的引擎中断后已恢复。如果 AI 当时正在工作，请点击「继续」。',
   },
 }
 

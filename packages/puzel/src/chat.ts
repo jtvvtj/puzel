@@ -439,12 +439,13 @@ const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_S
 async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
   const e0 = process.env.PUZEL_SIN_ENCIERRO
     ? sinEncerrar(o.agente, args, entornoAgente())
-    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { conserva: { de: o.guardada, en: CONVERSA[o.agente as 'claude' | 'opencode'] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, conserva: { de: o.guardada, en: CONVERSA[o.agente as 'claude' | 'opencode'] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
   const e = o.agente === 'opencode' ? conPuente(e0) : e0
   const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
   return { h, e }
 }
-function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => void) {
+/** Devuelve cómo olvidar lo dicho hasta ahora: un tropiezo de un mensaje anterior no explica el de este. */
+function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => void): () => void {
   let cola = ''
   createInterface({ input: h.stdout! }).on('line', linea)
   h.stderr!.on('data', (x) => (cola = `${cola}${String(x)}`.slice(-12_000)))
@@ -452,6 +453,7 @@ function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => 
   h.on('error', (x) => (cola += x.message))
   // sale de aquí ya sin claves: más allá nadie sabe cuáles se prestaron
   h.on('close', () => (e.limpiar(), o.alCerrar(sinSecretos(cola, e.claves).slice(-1500))))
+  return () => void (cola = '')
 }
 
 /** Lo último que dijo el programa antes de cerrarse, sin claves ni rutas. */
@@ -518,7 +520,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   let registro = ''
   h.stderr!.on('data', (x) => (registro = elFinal(`${registro}${String(x)}`)))
   const enClaro = (error: string, ref?: string) => explicarFalla({ error, ref, registro, claves: e.claves }).texto
-  vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(loUltimo(c, e.claves) || tr('chat.opencode.se_cerro'))), o.alCerrar(c)) }, (l) => {
+  const olvida = vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(loUltimo(c, e.claves) || tr('chat.opencode.se_cerro'))), o.alCerrar(c)) }, (l) => {
     let x: any
     try {
       x = JSON.parse(l)
@@ -542,6 +544,8 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   const [providerID, ...resto] = o.modelo.split('/')
   return {
     async enviar(texto, imagenes) {
+      registro = ''
+      olvida()
       lector.empezar()
       const parts = [{ type: 'text', text: texto }, ...imagenes.map((i) => ({ type: 'file', mime: i.mime, filename: i.nombre, url: `data:${i.mime};base64,${i.datos}` }))]
       await pedir('POST', `/session/${lector.sesion}/prompt_async`, { model: { providerID, modelID: resto.join('/') }, system: o.instruye, parts })

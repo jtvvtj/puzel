@@ -30,12 +30,18 @@ export function sinSecretos(texto: string, claves: string[] = []): string {
     .slice(-MAXIMO)
     .replace(/\b(https?:\/\/)[^\s/@"']{1,300}@/gi, '$1')
     .replace(/(https?:\/\/[^\s?#"')]{1,1000})[?#][^\s"')]*/gi, '$1')
-    .replace(/(\/home\/|\/Users\/|\b[a-z]:\\+Users\\+)[^\s"'`),;:]+/gi, '~/…')
+    // en Windows el nombre de la persona puede llevar espacios: hasta la barra que sigue
+    .replace(/\b[a-z]:\\{1,4}Users\\{1,4}[^\\"'\n]{1,80}(\\[^\s"'`),;:]*)?/gi, '~/…')
+    .replace(/\\{2,8}(wsl[\w.$]{0,20}\\)[^\s"'`),;]+/gi, '~/…')
+    .replace(/(\/home\/|\/Users\/)[^\s"'`),;:]+/gi, '~/…')
+    .replace(/\b((?:set-)?cookie\\?["']?\s{0,5}[:=]\s{0,5})[^\n]+/gi, `$1${OCULTO}`)
+    .replace(/(["']key\\?["']\s{0,5}:\s{0,5}\\?["'])[^"'\\]+/gi, `$1${OCULTO}`)
     .replace(/(?<![\w.+-])[\w.+-]{1,100}@[\w-]{1,63}(\.[\w-]{1,63}){1,8}/g, OCULTO)
     .replace(/\b(bearer|basic)\s+[\w.~+/=-]+/gi, `$1 ${OCULTO}`)
     // clave=…, "apiKey":"…", x-api-key: …
-    .replace(/((?:api[_-]?key|token|secret|password|passwd|authorization|cookie|credential)[\w-]{0,40}\\?["']?\s{0,5}[:=]\s{0,5})(?!bearer|basic)(\\?["'])?[^\s"',;}\\]+/gi, `$1$2${OCULTO}`)
-    .replace(/\b(sk|pk|rk|ghp|gho|github_pat|xox[a-z])[-_][\w-]{6,}/gi, OCULTO)
+    .replace(/((?:api[_-]?key|token(?!s\\?["']?\s{0,5}[:=]\s{0,5}\d)|secret|password|passwd|authorization|cookie|credential)[\w-]{0,40}\\?["']?\s{0,5}[:=]\s{0,5})(?!bearer|basic)(\\?["'])?[^\s"',;}\\]+/gi, `$1$2${OCULTO}`)
+    .replace(/\b(sk|pk|rk|ghp|gho|github_pat|xox[a-z]|npm|gsk)[-_][\w-]{6,}/gi, OCULTO)
+    .replace(/\b(AKIA|ASIA)[A-Z0-9]{12,}/g, OCULTO)
     .replace(/\beyJ[\w-]+(\.[\w-]+)*/g, OCULTO)
     .replace(/\b(ses|msg|prt|per)_\w+/g, OCULTO)
     .replace(/[A-Za-z0-9+=_]{24,}|[A-Za-z0-9+/=_-]{36,}/g, (s) => (/\d/.test(s) ? OCULTO : s))
@@ -94,6 +100,8 @@ export function explicarFalla(x: { error: string; ref?: string; registro: string
   const generico = esGenerico(x.error)
   if (x.error && !generico) return { texto: limpia(x.error), detalle }
   let clave = TIPOS.find(([, s]) => s.test(causa))?.[0]
+  // algo de este mismo computador que no contesta no es la conexión a internet
+  if (clave === 'taller.aviso.falla_red' && /\b(127\.0\.0\.1|localhost)\b|\[::1\]/.test(causa)) clave = undefined
   // el modelo no aparece porque no se pudo bajar la lista de modelos: es la conexión, no el modelo
   if (clave === 'taller.aviso.falla_modelo' && malas.some((c) => /fetch models/i.test(c.message ?? ''))) clave = 'taller.aviso.falla_red'
   if (clave) return { texto: tr(clave), detalle }

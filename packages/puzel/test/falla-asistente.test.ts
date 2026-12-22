@@ -59,3 +59,13 @@ it('una clave cortada por el tope no queda a medias', () => {
   expect(elFinal(`clave-secreta-larga\n${'x'.repeat(90)}\n`, 100)).toBe(`${'x'.repeat(90)}\n`)
   expect(elFinal('corto', 100)).toBe('corto')
 })
+it('más datos ajenos que no deben verse, y números que sí', () => {
+  const x = sinSecretos(String.raw`C:\Users\Ana Perez\secreto \\wsl.localhost\Ubuntu\home\ana\x npm_abcdef12 gsk_abcdef12 ${'AKIA' + 'ABCDEFGH'.repeat(2)} {"key":"valor9"} tokens: 210000` + '\nCookie: a=b1; sesion=zzz')
+  for (const s of ['Perez', 'secreto', 'ana', 'abcdef12', 'ABCDEFGH', 'valor9', 'b1', 'zzz']) expect(x, s).not.toContain(s)
+  expect(x).toContain('tokens: 210000')
+  expect(sinSecretos('token: 123456')).not.toContain('123456')
+})
+it('un servicio de este computador que no contesta no es falta de internet', () => {
+  expect(explicarFalla({ error, registro: renglon('Error: connect ECONNREFUSED 127.0.0.1:4100') }).texto).not.toBe(t('taller.aviso.falla_red'))
+  expect(explicarFalla({ error, registro: renglon('Error: connect ECONNREFUSED 104.18.2.2:443') }).texto).toBe(t('taller.aviso.falla_red'))
+})

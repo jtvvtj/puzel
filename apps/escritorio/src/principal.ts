@@ -11,7 +11,7 @@ import { rutaParaLinux } from './rutas'
 import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
 import { detenerCopia, distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar, usarLima } from './inicio'
 import { apagar, compartible, compartidas, compartir, encender, estado } from './maquina'
-import { Encendido, leerDonde, type Motor } from './motor'
+import { Encendido, faltaMotor, leerDonde, type Motor } from './motor'
 import { limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
 import { idiomaDe, texto, TEXTOS } from './textos'
@@ -369,19 +369,33 @@ const frena = (id: PasoId) => {
 let volver = ''
 let porDevolver: string[] = []
 let ultimoError: unknown = null
+/** Ya se instaló de nuevo un motor que faltaba, desde que se abrió Puzel. */
+let reinstalado = false
+/** Con la ventana escondida o minimizada, lo que pase con el motor se cuenta con un aviso del sistema. */
+function avisaAfuera(que: string) {
+  if (!principal || (principal.isVisible() && !principal.isMinimized()) || PRUEBA) return
+  const n = new Notification({ title: 'Puzel', body: que, icon: ICONO })
+  n.on('click', muestra)
+  n.show()
+}
 /** Al cortarse solo: se guarda dónde estaba, se le cuenta y se enciende de nuevo (ver reencendido.ts). El trabajo de la IA no se retoma: gasta. */
 const reencendido = new Reencendido({
   avisa: (n, de) => {
     nuevoArranque(false, texto(idioma, 'motor.se_corto', { n, de })).empieza('revisar')
     partida({})
   },
-  enciende: () => parte('', true),
+  enciende: async () => {
+    const bien = await parte('', true)
+    if (bien && sabe) avisaAfuera(texto(idioma, 'motor.volvio'))
+    return bien
+  },
   agotado: () => motorCerrado(),
 })
 /** El motor se cerró y no se enciende solo: el aviso, con «Intentar de nuevo». */
 function motorCerrado() {
   nuevoArranque().falla({ simple: texto(idioma, 'error.motor_cerrado'), ...(ultimoError instanceof Error ? { detalle: ultimoError.message.slice(0, 1500) } : {}) }, 'encender')
   partida({ error: texto(idioma, 'error.motor_cerrado') })
+  avisaAfuera(texto(idioma, 'error.motor_cerrado'))
 }
 async function seCorto() {
   void apagaMotor()
@@ -480,8 +494,10 @@ async function parte(ia = '', solo = false): Promise<boolean> {
     // se cortó o se apagó a mitad de camino: ya se está encargando otro
     if (yo !== turno || w.isDestroyed()) return true
     // si el motor anotado ya no está (se borró a mano o quedó a medias), se instala de nuevo en vez de mostrar el error
-    const falta = e instanceof Error && /No such file or directory|ENOENT/.test(e.message)
+    // (una sola vez: si vuelve a faltar, otra copia no lo arregla)
+    const falta = !reinstalado && !!donde && e instanceof Error && faltaMotor(e.message, donde)
     if (falta) {
+      reinstalado = true
       nuevoArranque(true).motor = paquete?.version ?? ''
       arr!.termina('revisar')
     } else if (solo) return (ultimoError = e), false
