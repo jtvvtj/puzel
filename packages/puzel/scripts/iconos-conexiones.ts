@@ -1,5 +1,6 @@
 /**
- * Íconos de la Tienda de conexiones: para cada conexión activa baja el ícono que la propia empresa publica en su sitio
+ * Íconos de la Tienda y de «Conectar»: para cada conexión activa y cada servicio de «Conectar» (data/infra/mcp.yml; si
+ * está en los dos, comparten id e ícono) baja el ícono que la propia empresa publica en su sitio
  * (el de la pestaña del navegador: <link rel="icon">, apple-touch-icon, el del manifest o /favicon.ico), elige el más
  * grande y lo guarda como PNG cuadrado de 64×64 en data/conexiones/iconos/<id>.png. Anota de dónde salió cada uno en
  * data/conexiones/iconos/fuentes.json. Los sitios oficiales están en data/conexiones/iconos/sitios.yml.
@@ -22,6 +23,7 @@ import { join } from 'node:path'
 import sharp, { type SharpOptions } from 'sharp'
 import { parse } from 'yaml'
 import { cargarConexiones } from '../src/conexiones'
+import { loadInfraData } from '../src/infra'
 import { PUZEL_ROOT } from '../src/paths'
 
 const DIR = join(PUZEL_ROOT, 'data', 'conexiones', 'iconos')
@@ -288,15 +290,24 @@ export function conExtras(urls: string[], delCatalogo: (string | null)[]): strin
   return [...new Set([...urls, ...extra])]
 }
 
+interface PorBuscar { id: string; nombre: string; docs: string | null; fuentes: string[] }
+/** Lo que necesita ícono: las conexiones activas de la Tienda y los servicios de «Conectar» que no están en ella. */
+export function porBuscar(): PorBuscar[] {
+  const tienda = cargarConexiones().conexiones.filter((c) => c.estado === 'activo').map((c) => ({ id: c.id, nombre: c.nombre, docs: c.docs ?? null, fuentes: c.fuentes }))
+  const ya = new Set(tienda.map((c) => c.id))
+  const conectar = Object.entries(loadInfraData().mcp).filter(([id]) => !ya.has(id)).map(([id, m]) => ({ id, nombre: m.nombre, docs: null, fuentes: m.fuente ? [m.fuente] : [] }))
+  return [...tienda, ...conectar]
+}
+
 async function main() {
   const args = process.argv.slice(2)
   const rehacer = args.includes('--rehacer')
   const solo = args.includes('--solo') ? new Set((args[args.indexOf('--solo') + 1] ?? '').split(',')) : null
   // una línea con un texto en vez de una lista: se revisó a mano y el sitio no da un ícono usable (queda en iniciales)
   const sitios = parse(readFileSync(join(DIR, 'sitios.yml'), 'utf8')) as Record<string, string[] | string>
-  const activas = cargarConexiones().conexiones.filter((c) => c.estado === 'activo')
+  const activas = porBuscar()
   const reg: Registro = existsSync(FUENTES) ? JSON.parse(readFileSync(FUENTES, 'utf8')) : { revisado: '', nota: '', iconos: {}, oficiales: {}, sin_icono: {} }
-  reg.nota = 'Ícono público de cada sitio (el de la pestaña del navegador), solo para identificar el servicio en la Tienda. Si una empresa pide quitarlo: borrar su <id>.png y su línea aquí (docs/permisos-logos.md).'
+  reg.nota = 'Ícono público de cada sitio (el de la pestaña del navegador), solo para identificar el servicio en la Tienda y en Conectar. Si una empresa pide quitarlo: borrar su <id>.png y su línea aquí (docs/permisos-logos.md).'
   reg.oficiales = {}
   const hoy = new Date().toISOString().slice(0, 10)
   const ids = logosOficiales()
@@ -454,7 +465,7 @@ async function main() {
       else delete x.dudoso
     }
   }
-  // los que ya no están en el catálogo
+  // los que ya no están en el catálogo ni en «Conectar»
   for (const f of readdirSync(DIR).filter((x) => x.endsWith('.png'))) if (!activas.some((c) => `${c.id}.png` === f)) unlinkSync(join(DIR, f))
   reg.revisado = hoy
   const orden = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)))

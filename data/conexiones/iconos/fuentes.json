@@ -1,6 +1,6 @@
 {
  "revisado": "2026-12-22",
- "nota": "Ícono público de cada sitio (el de la pestaña del navegador), solo para identificar el servicio en la Tienda. Si una empresa pide quitarlo: borrar su <id>.png y su línea aquí (docs/permisos-logos.md).",
+ "nota": "Ícono público de cada sitio (el de la pestaña del navegador), solo para identificar el servicio en la Tienda y en Conectar. Si una empresa pide quitarlo: borrar su <id>.png y su línea aquí (docs/permisos-logos.md).",
  "iconos": {
   "2c2p": {
    "sitio": "https://2c2p.com/",
@@ -153,6 +153,14 @@
    "via": "pedido",
    "tono": null,
    "lado": 512
+  },
+  "aws": {
+   "sitio": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png",
+   "icono": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 144
   },
   "azul-rd": {
    "sitio": "https://www.azul.com.do/",
@@ -450,6 +458,14 @@
    "via": "pedido",
    "tono": null,
    "lado": 256
+  },
+  "cloudflare": {
+   "sitio": "https://www.cloudflare.com/",
+   "icono": "https://www.cloudflare.com/apple-touch-icon.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
   },
   "cloudflare-workers-ai": {
    "sitio": "https://www.cloudflare.com/",
@@ -941,6 +957,14 @@
    "tono": null,
    "lado": 180
   },
+  "firebase": {
+   "sitio": "https://firebase.google.com/",
+   "icono": "https://firebase.google.com/_pwa/firebase/icons/icon-512x512.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
   "flow": {
    "sitio": "https://www.flow.cl/",
    "icono": "https://web.flow.cl/favicon.ico",
@@ -952,6 +976,14 @@
   "flutterwave": {
    "sitio": "https://flutterwave.com/",
    "icono": "https://flutterwave.com/_nuxt/icons/icon_512x512.776a2a.png",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 512
+  },
+  "fly": {
+   "sitio": "https://fly.io/",
+   "icono": "https://fly.io/phx/ui/images/favicon/android-chrome-512x512.png",
    "fecha": "2026-12-22",
    "via": "pedido",
    "tono": null,
@@ -1148,6 +1180,14 @@
    "via": "pedido",
    "tono": null,
    "lado": 48
+  },
+  "heroku": {
+   "sitio": "https://www.heroku.com/",
+   "icono": "https://www.heroku.com/wp-content/uploads/2025/01/apple-touch-icon-180x180-1.png?w=180",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 180
   },
   "holded": {
    "sitio": "https://help.holded.com/",
@@ -1582,6 +1622,14 @@
    "via": "pedido",
    "tono": null,
    "lado": 32
+  },
+  "mongodb": {
+   "sitio": "https://www.mongodb.com/",
+   "icono": "https://www.mongodb.com/favicon.ico",
+   "fecha": "2026-12-22",
+   "via": "pedido",
+   "tono": null,
+   "lado": 64
   },
   "moyasar": {
    "sitio": "https://moyasar.com/",
@@ -2886,9 +2934,16 @@
  "oficiales": {
   "correo-resend": "resend",
   "hugging-face": "hugging-face",
+  "neon": "neon",
+  "netlify": "netlify",
   "openrouter": "openrouter",
+  "railway": "railway",
+  "render": "render",
+  "sentry": "sentry",
   "stripe": "stripe",
-  "telegram": "telegram"
+  "supabase": "supabase",
+  "telegram": "telegram",
+  "vercel": "vercel"
  },
  "sin_icono": {
   "arca-factura-electronica": "no se pudo bajar un ícono que se vea bien",

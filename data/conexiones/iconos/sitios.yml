@@ -1,4 +1,4 @@
-# El sitio oficial de cada conexión, de donde se toma su ícono público (el que sale en la pestaña del navegador).
+# El sitio oficial de cada conexión (y de cada servicio de «Conectar», al final), de donde se toma su ícono público (el que sale en la pestaña del navegador).
 # Lo usa packages/puzel/scripts/iconos-conexiones.ts (no corre en el CI). Se prueban en orden; las redirecciones solo
 # pueden quedarse dentro de los dominios de esta misma lista. Siempre el sitio de la empresa, nunca un tercero.
 # Una línea con un texto en vez de una lista: se revisó a mano y su sitio no da un ícono usable; queda en iniciales.
@@ -393,3 +393,11 @@ mailchimp: [https://mailchimp.com/]
 persona: [https://withpersona.com/]
 id-me: [https://www.id.me/]
 docusign: [https://www.docusign.com/]
+# Servicios de «Conectar» (data/infra/mcp.yml) que no están en la Tienda y no tienen logo en data/infra/logos.
+cloudflare: [https://www.cloudflare.com/]
+heroku: [https://www.heroku.com/]
+fly: [https://fly.io/]
+# la página de AWS declara este (el actual); el que deja en la raíz del sitio todavía es el de su logo antiguo
+aws: [https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png, https://aws.amazon.com/]
+mongodb: [https://www.mongodb.com/]
+firebase: [https://firebase.google.com/]

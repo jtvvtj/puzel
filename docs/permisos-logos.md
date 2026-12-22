@@ -1,7 +1,8 @@
 # Pedir permiso para usar un logo
 
-Estos servicios aparecen en Puzel solo con su nombre y un ícono neutro. Para poner su logo hace falta que respondan que sí,
-por escrito. Los correos van en inglés porque así responden más rápido. Cámbiales **[TU NOMBRE]** y envíalos desde tu correo.
+El logo oficial de estos servicios no está en Puzel: para ponerlo hace falta que respondan que sí, por escrito. Mientras
+tanto, en «Conectar» y en la Tienda se muestra el ícono público de su sitio junto a su nombre (ver «Conectar: el ícono
+público de cada sitio»); en los demás lugares van solo con su nombre y un ícono neutro. Los correos van en inglés porque así responden más rápido. Cámbiales **[TU NOMBRE]** y envíalos desde tu correo.
 
 Cuando te respondan que sí: guarda el archivo en `data/infra/logos/` y mueve el servicio a `con_logo` en
 `data/infra/logos/logos.yml`, anotando la fecha del permiso. No hay que tocar nada más.
@@ -166,6 +167,23 @@ usen con su propia cuenta. Se muestra chico (40×40), sin cambiarle nada más qu
 **Si una empresa pide quitar su ícono, se quita:** borrar `data/conexiones/iconos/<id>.png`, su línea en
 `fuentes.json` (dentro de `iconos`) y su línea en `sitios.yml` (para que el script no lo vuelva a bajar). La Tienda
 pasa sola a mostrar sus iniciales.
+
+## Conectar: el ícono público de cada sitio (2026-12-22)
+
+En «Conectar» se aplica el mismo criterio de la Tienda: si hay logo oficial con permiso (`data/infra/logos/`), ese; si no,
+el ícono que la propia empresa publica en su sitio, chico (32×32), sin cambiarle nada más que el tamaño y junto a su
+nombre. Hoy lo usan Cloudflare, Heroku, Fly.io, AWS, MongoDB Atlas, Firebase, Google Cloud, Microsoft Azure y n8n (los tres
+últimos comparten el archivo con la Tienda). Están en `data/conexiones/iconos/<id>.png`, con el id de
+`data/infra/mcp.yml`, y su origen en `fuentes.json` y `sitios.yml`, igual que los demás.
+
+**AWS, MongoDB y Fly.io piden autorización para usar su logo**, y todavía no la tenemos: lo que se muestra es el ícono
+público de su sitio, por decisión de quien mantiene Puzel, no un permiso de ellos. Los correos y formularios de arriba
+siguen sirviendo para pedirlo.
+
+**Si una empresa pide quitar su ícono, se quita:** borrar `data/conexiones/iconos/<id>.png` y su línea en `fuentes.json`
+(dentro de `iconos`), y en `sitios.yml` cambiar su lista por un texto con el motivo, por ejemplo
+`aws: "Pidieron quitarlo (fecha)"`. Así el script no lo vuelve a bajar, la prueba lo acepta y «Conectar» pasa sola a
+mostrar sus iniciales.
 
 ## Claude Code y Codex: el ícono público de su sitio (2026-12-22)
 
