@@ -21,7 +21,7 @@ import { IconoConexion, type ConIcono } from '@/routes/conexiones/IconoConexion'
 import { SinTerminar } from '@/routes/mi/paginas'
 import { Anotar, Puntito, useNotasDe } from '@/escritorio/Notas'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { enumerar, useT } from '@/lib/idioma'
 import { abrirEnArchivos, IR, pendientes, tomarIr } from '@/lib/notas'
 import { usePedirle } from '@/lib/pedirle'
 import { useDatos, type Resumen } from '@/lib/taller'
@@ -354,7 +354,7 @@ function Tabla({ piezas, elegida, elegir, notasDe, conexiones }: { piezas: Pieza
                   {p.archivos.length > 1 && <span className="block" style={{ color: 'var(--mp-t3)' }}>{t('mapa-piezas.mas_archivos', { n: p.archivos.length - 1 })}</span>}
                 </td>
                 <td className="px-3 py-2" style={{ color: 'var(--mp-t2)' }}>
-                  {p.vecinos.slice(0, 4).map((v) => nombre.get(v.id)).filter(Boolean).join(', ') || <span style={{ color: 'var(--mp-t3)' }}>—</span>}
+                  {enumerar(p.vecinos.slice(0, 4).map((v) => nombre.get(v.id)).filter(Boolean)) || <span style={{ color: 'var(--mp-t3)' }}>—</span>}
                   {p.vecinos.length > 4 && <span className="block" style={{ color: 'var(--mp-t3)' }}>{t('mapa-piezas.mas_archivos', { n: p.vecinos.length - 4 })}</span>}
                 </td>
                 <td className="px-3 py-2" style={{ color: 'var(--mp-t2)' }}><Origen p={p} /></td>

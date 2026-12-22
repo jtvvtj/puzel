@@ -81,6 +81,9 @@ export const useIdioma = create<{ idioma: Idioma; poner: (i: Idioma) => void }>(
 /** Fuera de componentes (no se actualiza solo al cambiar de idioma). */
 export const t = (clave: string, v?: Variables) => traducir(useIdioma.getState().idioma, clave, v)
 
+/** Una lista en un renglón, separada como se escribe en el idioma elegido: «Chile, Perú» y «智利、秘鲁». */
+export const enumerar = (xs: readonly (string | undefined)[]) => xs.join(useIdioma.getState().idioma === 'zh' ? '、' : ', ')
+
 /**
  * Nombres fijos por clave (los de un filtro, un orden…): cada uno se busca en los textos al leerlo, así sigue al idioma
  * elegido. `nombres('x.orden', ['a', 'b'])` → { a: t('x.orden.a'), b: t('x.orden.b') }.

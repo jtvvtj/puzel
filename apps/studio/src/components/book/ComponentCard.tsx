@@ -19,7 +19,7 @@ import { Highlight, toast } from '../ui'
 import { catLabel, libTitle, missingThumbs, realId, sinFoto, thumbUrl } from './catalog'
 import { CategoryIcon } from './CategoryIcon'
 import { openSaveDialog } from './overlays'
-import { useT } from '@/lib/idioma'
+import { enumerar, useT } from '@/lib/idioma'
 
 /** Solo una tarjeta en vivo a la vez. */
 const useLive = create<{ id: string | null }>(() => ({ id: null }))
@@ -121,7 +121,7 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
           <p className="mt-0.5 truncate text-xs text-muted-foreground">
             <Highlight text={libTitle(item.library)} terms={terms} />
             <span aria-hidden> · </span>
-            {item.categories.slice(0, 2).map(catLabel).join(', ')}
+            {enumerar(item.categories.slice(0, 2).map(catLabel))}
           </p>
         </div>
         <LicenseBadge kind={item.source.licenseKind} className="mt-0.5" />

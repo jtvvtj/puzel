@@ -28,6 +28,7 @@ import {
   KIND_LABELS,
   LICENSE_FAMILIES,
   licenseFamily,
+  nombreCategoria,
   PLATFORM_GROUPS,
   platformGroupsOf,
   SORT_LABELS,
@@ -137,7 +138,7 @@ function buildFacets(rows: IndexRow[]): FacetSet {
       (v) => (v === 'NOASSERTION' ? tr('catalogo-inicio.pagina.sin_aserccion') : undefined),
     ),
     stacks: asFacets(countValues(rows, (r) => r.s)),
-    cats: asFacets(countValues(rows, (r) => r.c)),
+    cats: asFacets(countValues(rows, (r) => r.c), nombreCategoria),
   }
 }
 
@@ -230,7 +231,8 @@ function Catalog({ index, marcaDe }: { index: IndexFile; marcaDe: MarcaDe }) {
 
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows])
   const haystack = useMemo(() => new Map(rows.map((r) => [r.id, haystackOf(r)])), [rows])
-  const facets = useMemo(() => buildFacets(rows), [rows])
+  // con t: los nombres de las facetas cambian al elegir otro idioma
+  const facets = useMemo(() => buildFacets(rows), [rows, t])
   const stats = useMemo(() => {
     let verified = 0
     let t1 = 0

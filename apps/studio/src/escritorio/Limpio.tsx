@@ -8,7 +8,7 @@ import { ArrowUpRight, Check, RefreshCw } from '@/components/icons'
 import { Avance, Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT, locale } from '@/lib/idioma'
+import { enumerar, t as tr, useT, locale } from '@/lib/idioma'
 import { pedir, textoDe, useDatos, type Resumen } from '@/lib/taller'
 import { textoLimpio } from '@/lib/textos-reglas'
 
@@ -98,7 +98,7 @@ function Resultado({ r }: { r: ResultadoLimpio }) {
         <Avance hechas={r.puntaje.cumple} total={Math.max(r.puntaje.total, 1)} />
         <p className="text-sm text-muted-foreground">
           {t('pantalla-revisar.limpio.revisados', { n: r.revisados })}{r.lenguajes.length ? t('pantalla-revisar.limpio.revisados_lenguajes', { lenguajes: r.lenguajes.map((l) => LENGUAJE[l] ?? l).join(', ') }) : ''}{t('pantalla-revisar.limpio.el_fecha', { fecha: cuando(r.cuando) })}
-          {r.fuera.length > 0 && ` ${t('pantalla-revisar.limpio.no_revisados', { lista: r.fuera.map((f) => t('pantalla-barrido.limpio.cuantos_de', { n: f.cuantos, que: f.motivo })).join(', ') })}`}
+          {r.fuera.length > 0 && ` ${t('pantalla-revisar.limpio.no_revisados', { lista: enumerar(r.fuera.map((f) => t('pantalla-barrido.limpio.cuantos_de', { n: f.cuantos, que: f.motivo }))) })}`}
         </p>
       </section>
       {!r.reglas.length ? (

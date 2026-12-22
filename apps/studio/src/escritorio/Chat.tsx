@@ -38,7 +38,7 @@ const PERMISOS: { id: Permisos; titulo: string }[] = [
   { id: 'preguntar', get titulo() { return tr('pantalla-chat.chat.permisos.cambios') } },
   { id: 'todo', get titulo() { return tr('pantalla-chat.chat.permisos.nada') } },
 ]
-const plata = (d: number) => (d <= 0 ? tr('pantalla-chat.chat.gratis') : d < 0.01 ? tr('pantalla-chat.chat.menos_centavo') : d < 1 ? tr('pantalla-chat.chat.centavos', { n: Math.round(d * 100) }) : tr('pantalla-chat.chat.dolares', { n: d.toFixed(2).replace('.', ',') }))
+const plata = (d: number) => (d <= 0 ? tr('pantalla-chat.chat.gratis') : d < 0.01 ? tr('pantalla-chat.chat.menos_centavo') : d < 1 ? tr('pantalla-chat.chat.centavos', { n: Math.round(d * 100) }) : tr('pantalla-chat.chat.dolares', { n: d.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))
 const clave = (app: string) => `puzel-chat-${app}`
 const leerUltima = (app: string) => {
   try {

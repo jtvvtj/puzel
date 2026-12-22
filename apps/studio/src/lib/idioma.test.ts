@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { idiomaDelSistema, locale, localeDe, rellenar, traducir, useIdioma, type Idioma, type Textos } from './idioma'
+import { enumerar, idiomaDelSistema, locale, localeDe, rellenar, traducir, useIdioma, type Idioma, type Textos } from './idioma'
 
 const carpeta = join(__dirname, '../../../../data/idiomas')
 const secciones = (i: Idioma) => readdirSync(join(carpeta, i)).filter((f) => f.endsWith('.json')).sort()
@@ -71,5 +71,15 @@ describe('fechas y números en el idioma elegido', () => {
     }
     recorrer(src)
     expect(malos).toEqual([])
+  })
+})
+
+describe('las listas en un renglón', () => {
+  it('se separan como en cada idioma', () => {
+    const antes = useIdioma.getState().idioma
+    expect(enumerar(['Chile', 'Perú'])).toBe('Chile, Perú')
+    useIdioma.getState().poner('zh')
+    expect(enumerar(['智利', '秘鲁'])).toBe('智利、秘鲁')
+    useIdioma.getState().poner(antes)
   })
 })

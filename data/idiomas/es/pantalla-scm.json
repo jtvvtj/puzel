@@ -99,6 +99,7 @@
   "pantalla-scm.elegir.rama": "Seleccionar una rama o etiqueta para extraer del repositorio",
   "pantalla-scm.elegir.rama_borrar": "Seleccione una rama para borrar",
   "pantalla-scm.elegir.rama_existe": "La rama \"{nombre}\" ya existe",
+  "pantalla-scm.elegir.rama_invalida": "Ese nombre no sirve. Usa letras, números, guiones y barras, sin espacios.",
   "pantalla-scm.elegir.rama_remota_borrar": "Seleccionar una rama remota para eliminar",
   "pantalla-scm.elegir.rama_separado": "Seleccionar una rama para desproteger en modo desasociado",
   "pantalla-scm.elegir.ramas": "ramas",

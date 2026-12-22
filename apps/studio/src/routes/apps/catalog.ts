@@ -176,6 +176,13 @@ export function filterRows(rows: IndexRow[], f: Filters, sort: Sort, haystack?: 
   return out.sort(SORTERS[sort])
 }
 
+/** El nombre de una categoría del catálogo en el idioma elegido; una que todavía no tiene nombre se ve tal cual. */
+export function nombreCategoria(c: string): string {
+  const clave = `catalogo-inicio.categoria.${c}`
+  const nombre = t(clave)
+  return nombre === clave ? c : nombre
+}
+
 /** Conteo de valores (facetas), de mayor a menor. */
 export function countValues(rows: IndexRow[], get: (r: IndexRow) => readonly string[] | string | null, n = Infinity): [string, number][] {
   const c = new Map<string, number>()

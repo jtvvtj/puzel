@@ -3,17 +3,18 @@
  * tres; aquí se revisa que estén traducidas de verdad, que cada regla, idea y categoría tenga su clave, y que la pantalla
  * no vuelva a llevar textos en español escritos en el código.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from 'typescript'
 import { afterEach, describe, expect, it } from 'vitest'
 import { CATEGORIES } from '@puzel/registry/schema'
 import { LICENSE_INFO } from '@/components/LicenseBadge'
 import { nombreAtacante } from '@/routes/mi/ciber/opciones'
-import { ACTIVITY_LABELS, LICENSE_FAMILIES, relativeDate, SORT_LABELS, TIER_INFO } from '@/routes/apps/catalog'
+import { ACTIVITY_LABELS, LICENSE_FAMILIES, nombreCategoria, relativeDate, SORT_LABELS, TIER_INFO } from '@/routes/apps/catalog'
 import { CATEGORIES as TEMAS, RESOURCES } from '@/routes/resources/data'
 import { bookHeadHtml, BOOK_HEAD_GATE } from './book-head'
 import { categoryLabel } from './category-labels'
+import { notaBiblioteca } from './notas-bibliotecas'
 import { t, TEXTOS, useIdioma } from './idioma'
 import { claveIdea, temaLimpio, textoIdea, textoLimpio, textoRegla } from './textos-reglas'
 import { dichoVersion, esDeAntes } from './texto-version'
@@ -46,6 +47,33 @@ describe('las secciones nuevas están traducidas, no copiadas del español', () 
       }
       expect(malas).toEqual([])
     })
+})
+
+describe('las bibliotecas de piezas y las categorías del catálogo', () => {
+  const items = join(raiz, 'packages/registry/items')
+  const conNota = readdirSync(items)
+    .filter((l) => existsSync(join(items, l, 'library.json')))
+    .map((l) => json<{ library: string; notes?: string }>(`packages/registry/items/${l}/library.json`))
+    .filter((l) => l.notes)
+
+  it('la nota de cada biblioteca dice en español lo mismo que su library.json, y está en inglés y en chino', () => {
+    expect(conNota.length).toBeGreaterThan(0)
+    for (const l of conNota) {
+      expect([l.library, en('es', () => notaBiblioteca(l))]).toEqual([l.library, l.notes])
+      expect([l.library, en('en', () => notaBiblioteca(l))]).not.toEqual([l.library, l.notes])
+      expect(en('zh', () => notaBiblioteca(l))).toMatch(HAN)
+    }
+  })
+  it('una nota sin traducir se ve como está, y una biblioteca sin nota no muestra nada', () => {
+    expect(en('en', () => notaBiblioteca({ library: 'nueva', notes: 'Recién agregada.' }))).toBe('Recién agregada.')
+    expect(notaBiblioteca({ library: 'nueva' })).toBeUndefined()
+  })
+  it('cada categoría tiene un nombre propio en cada idioma, y una desconocida se ve tal cual', () => {
+    const claves = Object.keys(TEXTOS.es).filter((k) => k.startsWith('catalogo-inicio.categoria.')).map((k) => k.slice('catalogo-inicio.categoria.'.length))
+    for (const i of ['es', 'en', 'zh'] as const) expect(new Set(claves.map((c) => en(i, () => nombreCategoria(c)))).size).toBe(claves.length)
+    expect(en('en', () => nombreCategoria('por-revisar'))).toBe('To review')
+    expect(nombreCategoria('otra-cosa')).toBe('otra-cosa')
+  })
 })
 
 describe('las reglas y las ideas', () => {
