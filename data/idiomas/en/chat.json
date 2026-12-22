@@ -20,6 +20,7 @@
   "chat.enviar.vacio": "Write something for the AI.",
   "chat.error.ia_cerrada": "The AI closed before finishing.",
   "chat.error.ia_cerrada_dijo": " It said: {detalle}",
+  "chat.enviar.solo_imagen": "Image",
   "chat.error.ia_problema": "The AI had a problem.",
   "chat.error.silencio": "The AI stopped replying and I stopped it. You can write to it again.",
   "chat.error.tope_gasto_detenido": "You've reached the estimate you chose, so I stopped the AI. Whatever it managed to do was saved.",

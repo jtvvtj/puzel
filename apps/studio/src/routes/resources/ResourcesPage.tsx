@@ -4,6 +4,7 @@ import { TriangleExclamationPoint, ArrowUpRight, BadgeCheck, BookOpen, Boxes, Cl
 import { items, index as manifest } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import { useT, t as tr } from '@/lib/idioma'
+import { notaBiblioteca } from '@/lib/notas-bibliotecas'
 import { MoreLibraries } from '@/components/libraries/MoreLibraries'
 import {
   CATEGORIES,
@@ -98,7 +99,7 @@ const RESOURCES: Resource[] = [
         name: l.title,
         url: l.url,
         category: 'componentes',
-        get description() { return l.notes ?? tr('pantalla-recursos.libreria.descripcion', { x: l.license }) },
+        get description() { return notaBiblioteca(l, tr) ?? tr('pantalla-recursos.libreria.descripcion', { x: l.license }) },
         license: l.license,
         licenseKind: KIND_FROM_REGISTRY[l.licenseKind] ?? 'varia',
         licenseUrl: l.repo,

@@ -23,6 +23,7 @@ import { catLabel, libTitle, neighbors, pushRecent, readPref, relatedItems, writ
 import { InstallSteps } from './Install'
 import { askPuzel, inIde } from '@/lib/ide-host'
 import { useT, locale } from '@/lib/idioma'
+import { notaBiblioteca } from '@/lib/notas-bibliotecas'
 
 const LiveEditor = lazy(() => import('@/components/playground/LiveEditor'))
 
@@ -115,7 +116,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
   const frameH = width ? (vp === 'mobile' ? 720 : 640) : Math.max(item.preview.height, 440)
   const onError = useCallback((m: string) => setError(m), [])
 
-  const usage = useMemo(() => usageSnippet(item, mode === 'component' ? props : initialProps(item)), [item, props, mode])
+  const usage = useMemo(() => usageSnippet(item, mode === 'component' ? props : initialProps(item), tr('piezas.item.ejemplo_funcion')), [item, props, mode, tr])
 
   return (
     <div className="h-full overflow-y-auto" id="contenido" tabIndex={-1}>
@@ -401,7 +402,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
               </p>
             )}
             {item.source.attribution && <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">{item.source.attribution}</p>}
-            {libInfo?.notes && <p className="mt-3 text-xs text-muted-foreground">{libInfo.notes}</p>}
+            {libInfo?.notes && <p className="mt-3 text-xs text-muted-foreground">{notaBiblioteca(libInfo, tr)}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={item.source.url} target="_blank" rel="noreferrer" className={btn({ size: 'sm' })}>
                 <ExternalLink /> {tr('piezas.item.ver_original')}
@@ -609,7 +610,7 @@ function jsxValue(v: unknown): string | null {
 }
 
 /** `<Componente prop="…">children</Componente>` con los valores actuales del playground. */
-function usageSnippet(item: ManifestEntry, props: Record<string, unknown>): string {
+function usageSnippet(item: ManifestEntry, props: Record<string, unknown>, nombre: string): string {
   const C = item.exportName === 'default' ? item.name.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase()) : item.exportName
   const file = item.files[0]!.replace(/\.(tsx?|jsx?)$/, '')
   const imp = item.exportName === 'default' ? `import ${C} from '@/components/${file}'` : `import { ${C} } from '@/components/${file}'`
@@ -622,7 +623,7 @@ function usageSnippet(item: ManifestEntry, props: Record<string, unknown>): stri
     .filter(Boolean) as string[]
   const open = attrs.length > 2 ? `<${C}\n  ${attrs.join('\n  ')}\n` : `<${C}${attrs.length ? ' ' + attrs.join(' ') : ''}`
   const body = typeof children === 'string' && children ? `${open}>\n  ${children}\n</${C}>` : `${open}${attrs.length > 2 ? '' : ' '}/>`
-  return `${imp}\n\nexport function Ejemplo() {\n  return (\n${body
+  return `${imp}\n\nexport function ${nombre}() {\n  return (\n${body
     .split('\n')
     .map((l) => '    ' + l)
     .join('\n')}\n  )\n}\n`
@@ -645,7 +646,7 @@ function PonerEnMiApp({ id, titulo }: { id: string; titulo: string }) {
         else pedirle(`Pon la pieza «${titulo}» (${id}) en `)
       }}
     >
-      <Puzzle /> {window.puzelEscritorio ? tr('piezas.item.probarla') : tr('piezas.item.ponerla')}{tr('piezas.item.en_app', { nombre: app.nombre })}
+      <Puzzle /> {tr(window.puzelEscritorio ? 'piezas.item.probarla_en' : 'piezas.item.ponerla_en', { nombre: app.nombre })}
     </Button>
   )
 }

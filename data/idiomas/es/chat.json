@@ -20,6 +20,7 @@
   "chat.enviar.vacio": "Escribe algo para la IA.",
   "chat.error.ia_cerrada": "La IA se cerró sin terminar.",
   "chat.error.ia_cerrada_dijo": " Dijo: {detalle}",
+  "chat.enviar.solo_imagen": "Imagen",
   "chat.error.ia_problema": "La IA tuvo un problema.",
   "chat.error.silencio": "La IA dejó de responder y la detuve. Puedes escribirle de nuevo.",
   "chat.error.tope_gasto_detenido": "Llegaste al tope de gasto que elegiste, así que detuve a la IA. Lo que alcanzó a hacer quedó guardado.",

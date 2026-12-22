@@ -99,6 +99,7 @@
   "pantalla-scm.elegir.rama": "选择要签出的分支或标记",
   "pantalla-scm.elegir.rama_borrar": "选择要删除的分支",
   "pantalla-scm.elegir.rama_existe": "分支“{nombre}”已存在",
+  "pantalla-scm.elegir.rama_invalida": "这个名称不能用。请使用字母、数字、连字符和斜杠，不要有空格。",
   "pantalla-scm.elegir.rama_remota_borrar": "选择要删除的远程分支",
   "pantalla-scm.elegir.rama_separado": "选择要在分离模式下签出的分支",
   "pantalla-scm.elegir.ramas": "分支",

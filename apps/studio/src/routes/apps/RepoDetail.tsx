@@ -18,6 +18,7 @@ import {
   KIND_LABELS,
   LICENSE_FAMILIES,
   licenseFamily,
+  nombreCategoria,
   PLATFORM_GROUPS,
   platformGroupsOf,
   relativeDate,
@@ -243,7 +244,7 @@ function DetailBody({ r, marca }: { r: IndexRow; marca?: AvisoMarca | null }) {
             ))}
             {r.c.map((c) => (
               <span key={`c-${c}`} className="rounded-full bg-muted px-2 py-0.5 text-xs">
-                {c}
+                {nombreCategoria(c)}
               </span>
             ))}
           </div>

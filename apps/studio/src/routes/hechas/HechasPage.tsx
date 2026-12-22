@@ -8,7 +8,7 @@ import { btn, Button } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
 import { pedir, textoDe, useDatos, useMia, type Opciones, type Resumen } from '@/lib/taller'
-import { t as tr, useT } from '@/lib/idioma'
+import { enumerar, t as tr, useT } from '@/lib/idioma'
 import { useVista, VistaApp, type Fuente } from './VistaApp'
 
 type Camino = 'conecta' | 'abre'
@@ -174,7 +174,7 @@ function Una({ repo }: { repo: string }) {
               <Caja>
                 <Lista>
                   {[
-                    [tr('pantalla-conectar-hechas.hecha.que_es'), `${a.terminal ? tr('pantalla-conectar-hechas.hecha.programa_terminal_intro') : ''}${a.tipos.length ? `${a.tipos.filter((t) => !a.terminal || t !== tr('servicios-gasto.hechas.categoria.terminal')).slice(0, 3).join(', ')}.` : tr('pantalla-conectar-hechas.hecha.un_programa')}`, a.que, a.queEs],
+                    [tr('pantalla-conectar-hechas.hecha.que_es'), `${a.terminal ? tr('pantalla-conectar-hechas.hecha.programa_terminal_intro') : ''}${a.tipos.length ? `${enumerar(a.tipos.filter((t) => !a.terminal || t !== tr('servicios-gasto.hechas.categoria.terminal')).slice(0, 3))}${tr('pantalla-mi-3.publicar.punto')}` : tr('pantalla-conectar-hechas.hecha.un_programa')}`, a.que, a.queEs],
                     [tr('pantalla-conectar-hechas.hecha.en_que_esta_hecha'), a.lenguaje ? tr('pantalla-conectar-hechas.hecha.en_lenguaje', { lenguaje: a.lenguaje }) : tr('pantalla-conectar-hechas.hecha.no_cambia')],
                     [tr('pantalla-conectar-hechas.hecha.la_puedo_usar'), PERMISO[a.permiso](a.licencia)],
                     [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: nivel(a.confianza) }), tr('pantalla-conectar-hechas.hecha.baja_sin_ejecutar', { detalle: CONFIANZA[a.confianza] })],
@@ -196,7 +196,7 @@ function Una({ repo }: { repo: string }) {
               <Caja>
                 <Lista>
                   {[
-                    [tr('pantalla-conectar-hechas.hecha.que_es'), a.tipos.length ? `${a.tipos.slice(0, 3).join(', ')}.` : tr('pantalla-conectar-hechas.hecha.una_app_web'), a.que],
+                    [tr('pantalla-conectar-hechas.hecha.que_es'), a.tipos.length ? `${enumerar(a.tipos.slice(0, 3))}${tr('pantalla-mi-3.publicar.punto')}` : tr('pantalla-conectar-hechas.hecha.una_app_web'), a.que],
                     [tr('pantalla-conectar-hechas.hecha.la_puedo_usar'), tr('pantalla-conectar-hechas.hecha.permiso_nombrar', { permiso: PERMISO[a.permiso](a.licencia) })],
                     [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: nivel(a.confianza) }), tr('pantalla-conectar-hechas.hecha.confianza_arreglo', { detalle: CONFIANZA[a.confianza] })],
                     [tr('pantalla-conectar-hechas.hecha.y_despues'), tr('pantalla-conectar-hechas.hecha.se_conserva')],

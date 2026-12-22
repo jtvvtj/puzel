@@ -10,7 +10,7 @@ import { ArrowUpRight, Search } from '@/components/icons'
 import { Dicho, entrada, Espera, Etiqueta, Hoja, useMiApp } from '@/components/piezas-ui'
 import { Selector } from '@/components/Selector'
 import { btn, Button, Dialog } from '@/components/ui'
-import { localeDe, useIdioma, useT } from '@/lib/idioma'
+import { enumerar, localeDe, useIdioma, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 import { IconoConexion } from './IconoConexion'
 import { Bandera, IconoTipo } from './tienda-visual'
@@ -145,7 +145,7 @@ function Etiquetas({ c, completa = false }: { c: Conexion; completa?: boolean })
   return (
     <span className="flex flex-wrap gap-1.5">
       {c.adaptador && <Etiqueta azul>{t('tienda.etiqueta.se_agrega')}</Etiqueta>}
-      <Etiqueta>{c.paises.length > 3 && !completa ? t('tienda.etiqueta.paises', { n: c.paises.length }) : c.paises.map(pais).join(', ')}</Etiqueta>
+      <Etiqueta>{c.paises.length > 3 && !completa ? t('tienda.etiqueta.paises', { n: c.paises.length }) : enumerar(c.paises.map(pais))}</Etiqueta>
       {c.gratis === 'si' && <Etiqueta>{t('tienda.etiqueta.gratis')}</Etiqueta>}
       {conContrato(c) && <Etiqueta>{t('tienda.etiqueta.contrato_empresa')}</Etiqueta>}
     </span>

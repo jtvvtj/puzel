@@ -20,6 +20,7 @@
   "chat.enviar.vacio": "给 AI 写点什么吧。",
   "chat.error.ia_cerrada": "AI 没做完就关闭了。",
   "chat.error.ia_cerrada_dijo": " 它说：{detalle}",
+  "chat.enviar.solo_imagen": "图片",
   "chat.error.ia_problema": "AI 出了点问题。",
   "chat.error.silencio": "AI 没回应，我把它停下了。你可以再给它写消息。",
   "chat.error.tope_gasto_detenido": "你已经达到所选的预估费用，所以我停下了 AI。它做到哪一步都已保存。",

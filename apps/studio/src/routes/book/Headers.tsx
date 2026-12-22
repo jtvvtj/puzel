@@ -16,6 +16,7 @@ import { getItem } from '@/lib/registry-detail'
 import { librariesById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import { useT, locale } from '@/lib/idioma'
+import { notaBiblioteca } from '@/lib/notas-bibliotecas'
 
 export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number }) {
   const tr = useT()
@@ -43,7 +44,7 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
           <p className="mt-1 text-sm text-muted-foreground">
             {tr('piezas.comun.pieza_cuantas', { n: count })} · {tr('piezas.comun.licencia')} <b className="font-medium text-foreground">{lib.license}</b> — {info.title.toLowerCase()}.
           </p>
-          {lib.notes && <p className="mt-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{lib.notes}</p>}
+          {lib.notes && <p className="mt-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">{notaBiblioteca(lib, tr)}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           <a href={lib.url} target="_blank" rel="noreferrer" className={btn({ size: 'sm' })}>

@@ -411,7 +411,7 @@ function Internet({ x, pendientes, cerrada, alVerFalta, conexiones, pais }: { x:
     <>
       {(!!x.avisos.length || pendientes > 0) && (
         <li role="status" className="flex flex-col items-start gap-2 rounded-[5px] bg-[color-mix(in_oklch,var(--aviso)_9%,transparent)] p-3 text-xs">
-          <span><span className="font-medium text-foreground">{t('pantalla-mi-3.publicar.antes_de_publicar')}.</span> <span className="text-muted-foreground">{pendientes > 0 && (pendientes === 1 ? t('pantalla-mi-3.publicar.falta_una') : t('pantalla-mi-3.publicar.faltan', { n: pendientes }))}{x.avisos.join(' ')}</span></span>
+          <span><span className="font-medium text-foreground">{t('pantalla-mi-3.publicar.antes_de_publicar')}{t('pantalla-mi-3.publicar.punto')}</span> <span className="text-muted-foreground">{pendientes > 0 && (pendientes === 1 ? t('pantalla-mi-3.publicar.falta_una') : t('pantalla-mi-3.publicar.faltan', { n: pendientes }))}{x.avisos.join(' ')}</span></span>
           <button type="button" className={GRIS} onClick={alVerFalta}>{t('pantalla-mi-3.publicar.ver_obligatorio')}</button>
         </li>
       )}

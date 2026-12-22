@@ -190,7 +190,7 @@ export async function updateProject(id: string, patch: Partial<Pick<CanvasProjec
 export async function duplicateProject(id: string): Promise<CanvasProject | null> {
   const p = await getProject(id)
   if (!p) return null
-  return createProject(`${p.name} (copia)`.slice(0, MAX_NAME), p.data, { viewport: p.viewport, template: p.template, free: p.free, mode: p.mode })
+  return createProject(t('pantalla-lienzo.proyecto.copia', { nombre: p.name }).slice(0, MAX_NAME), p.data, { viewport: p.viewport, template: p.template, free: p.free, mode: p.mode })
 }
 
 export async function deleteProject(id: string): Promise<void> {
@@ -226,12 +226,12 @@ export async function openInitialProject(requested: string | undefined, empty: u
   if (legacy) {
     try {
       const data = JSON.parse(legacy) as unknown
-      const p = await createProject('Mi proyecto', data)
+      const p = await createProject(t('pantalla-lienzo.proyecto.nombre'), data)
       ls.del(LEGACY_KEY)
       return p
     } catch {
       /* JSON corrupto: se ignora */
     }
   }
-  return createProject('Mi proyecto', empty)
+  return createProject(t('pantalla-lienzo.proyecto.nombre'), empty)
 }

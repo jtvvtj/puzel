@@ -11,7 +11,7 @@ import { btn, Button } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { LogoIA } from '@/components/ElegirModelo'
 import { cn } from '@/lib/cn'
-import { IDIOMAS, useIdioma, useT, type Idioma } from '@/lib/idioma'
+import { IDIOMAS, locale, useIdioma, useT, type Idioma } from '@/lib/idioma'
 import { andando, detalleDe, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resumen, type Version } from '@/lib/taller'
 import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
 import { SinTerminar } from '@/routes/mi/paginas'
@@ -451,7 +451,7 @@ function AjustesGenerales({ pestanas }: { pestanas: ReactNode }) {
         <Cabeza>{t('pantalla-ajustes-2.ajustes.ia_gasto')}</Cabeza>
         <Lista>
           {hayEscritorio() && <Renglon titulo={<label htmlFor="quien">{t('pantalla-ajustes-2.ajustes.quien_escribe')}</label>} detalle={t('pantalla-ajustes-2.ajustes.quien_detalle')}><Selector id="quien" etiqueta={t('pantalla-ajustes-2.ajustes.quien_escribe')} estilo="campo" tamano="grande" className="h-10 min-w-48" valor={a.agente} onCambio={(v) => a.poner({ agente: v as AjustesT['agente'] })} opciones={[{ valor: 'claude', texto: 'Claude Code', icono: <LogoIA agente="claude" /> }, { valor: 'opencode', texto: 'OpenCode', icono: <LogoIA agente="opencode" /> }, { valor: 'codex', texto: 'Codex', icono: <LogoIA agente="codex" /> }]} /></Renglon>}
-          <Renglon titulo={<label htmlFor="tope">{t('pantalla-ajustes-2.ajustes.parar')}</label>} detalle={t('pantalla-ajustes-2.ajustes.parar_detalle')}><Selector id="tope" etiqueta={t('pantalla-ajustes-2.ajustes.parar')} estilo="campo" tamano="grande" className="h-10 min-w-32" disabled={!datos} valor={String(datos?.tope ?? 0.5)} onCambio={(v) => void pedir('/ajustes', { tope: Number(v) }).then(otraVez, (x) => setMal(textoDe(x)))} opciones={[0.2, 0.5, 1, 2, 5].map((n) => ({ valor: String(n), texto: 'US$' + n.toFixed(2).replace('.', ',') }))} /></Renglon>
+          <Renglon titulo={<label htmlFor="tope">{t('pantalla-ajustes-2.ajustes.parar')}</label>} detalle={t('pantalla-ajustes-2.ajustes.parar_detalle')}><Selector id="tope" etiqueta={t('pantalla-ajustes-2.ajustes.parar')} estilo="campo" tamano="grande" className="h-10 min-w-32" disabled={!datos} valor={String(datos?.tope ?? 0.5)} onCambio={(v) => void pedir('/ajustes', { tope: Number(v) }).then(otraVez, (x) => setMal(textoDe(x)))} opciones={[0.2, 0.5, 1, 2, 5].map((n) => ({ valor: String(n), texto: 'US$' + n.toLocaleString(locale(), { minimumFractionDigits: 2 }) }))} /></Renglon>
         </Lista>
       </Caja>
       {hayEscritorio() && (

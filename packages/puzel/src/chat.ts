@@ -717,7 +717,7 @@ export class Chats {
     this.reglasDe(app)
     await this.g.antesDeMensaje?.(app)
     c.turno++
-    if (c.titulo === 'Conversación nueva') c.titulo = corto(texto || 'Imagen', 60)
+    if (c.titulo === 'Conversación nueva') c.titulo = corto(texto || tr('chat.enviar.solo_imagen'), 60)
     const v = this.vivoPara(app, c)
     const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
     v.turno = t

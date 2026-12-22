@@ -13,7 +13,7 @@ import { PreviewFrame } from '@/components/PreviewFrame'
 import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { catLabel, missingThumbs, thumbUrl } from '@/components/book/catalog'
 import { useTheme } from '@/lib/theme'
-import { useT } from '@/lib/idioma'
+import { enumerar, useT } from '@/lib/idioma'
 import { cn } from '@/lib/cn'
 
 type Item = Pick<ManifestIndexEntry, 'id' | 'library' | 'name' | 'title' | 'status' | 'categories'>
@@ -121,7 +121,7 @@ export const BookBlockCard = memo(function BookBlockCard({ item, libTitle }: { i
       <div className="px-2.5 py-1.5">
         <p className="truncate text-[13px] leading-5 font-medium">{item.title}</p>
         <p className="truncate text-[11px] text-muted-foreground">
-          {libTitle} · {item.categories.slice(0, 2).map(catLabel).join(', ')}
+          {libTitle} · {enumerar(item.categories.slice(0, 2).map(catLabel))}
         </p>
       </div>
     </div>
