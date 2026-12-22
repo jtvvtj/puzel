@@ -1,6 +1,7 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, redirect } from '@tanstack/react-router'
 import { AppShell } from './components/AppShell'
 import { hayEscritorio } from './escritorio/conexion'
+import { tipoDeCategoria } from './lib/categorias-hechas'
 
 const rootRoute = createRootRoute({ component: AppShell })
 
@@ -18,7 +19,7 @@ const nuevas = [
   createRoute({ getParentRoute: () => rootRoute, path: '/notas', component: lazyRouteComponent(() => import('./escritorio/Notas'), 'NotasPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/ajustes', validateSearch: (s: Record<string, unknown>): { ver?: 'computador' } => (s.ver === 'computador' ? { ver: 'computador' } : {}), component: lazyRouteComponent(del, 'AjustesPage') }),
   // «Aprende construyendo» se cambió por programas ya hechos de esos temas, en «Apps ya hechas»
-  createRoute({ getParentRoute: () => rootRoute, path: '/aprende', beforeLoad: () => { throw redirect({ to: '/hechas', search: { tipo: 'Programas de base (bases de datos, Git, emuladores…)' }, replace: true }) } }),
+  createRoute({ getParentRoute: () => rootRoute, path: '/aprende', beforeLoad: () => { throw redirect({ to: '/hechas', search: { cat: 'programas-base' }, replace: true }) } }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/probar',
@@ -44,12 +45,18 @@ const texto = (x: unknown) => (typeof x === 'string' && x ? x : undefined)
 const hechasRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/hechas',
-  validateSearch: (s: Record<string, unknown>): { q?: string; tipo?: string; camino?: string; app?: string } => ({ q: texto(s.q), tipo: texto(s.tipo), camino: s.camino === 'conecta' || s.camino === 'abre' ? s.camino : undefined, app: texto(s.app) }),
+  validateSearch: (s: Record<string, unknown>): { q?: string; tipo?: string; cat?: string; camino?: string; app?: string } => ({ q: texto(s.q), tipo: texto(s.tipo), cat: texto(s.cat), camino: s.camino === 'conecta' || s.camino === 'abre' ? s.camino : undefined, app: texto(s.app) }),
+  // ?cat=<id de categoría> filtra igual en cualquier idioma: se cambia por su nombre en el idioma elegido (el motor acepta los dos)
+  beforeLoad: ({ search: { cat, ...resto } }) => {
+    if (cat) throw redirect({ to: '/hechas', search: { ...resto, tipo: tipoDeCategoria(cat) ?? cat }, replace: true })
+  },
   component: lazyRouteComponent(() => import('./routes/hechas/HechasPage'), 'HechasPage'),
 })
 const puzelRoutes = [
   // «Íconos y letras» vive ahora dentro de «Diseñar a mano», como panel
   createRoute({ getParentRoute: () => rootRoute, path: '/letras', beforeLoad: () => { throw redirect({ to: '/canvas', search: { panel: 'letras' }, replace: true }) } }),
+  // la Tienda de conexiones: lo que se le agrega a TU app (Conectar trata de las cuentas que usa Puzel)
+  createRoute({ getParentRoute: () => rootRoute, path: '/conexiones', validateSearch: (s: Record<string, unknown>): { ver?: string } => (typeof s.ver === 'string' && /^[a-z0-9-]{1,60}$/.test(s.ver) ? { ver: s.ver } : {}), component: lazyRouteComponent(() => import('./routes/conexiones/TiendaPage'), 'TiendaPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/conectar', component: lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ConectarPage') }),
   // en el programa, «Tu computador» es una pestaña de Ajustes
   createRoute({ getParentRoute: () => rootRoute, path: '/computador', ...(escritorio ? { beforeLoad: () => { throw redirect({ to: '/ajustes', search: { ver: 'computador' }, replace: true }) } } : { component: lazyRouteComponent(() => import('./routes/puzel/paginas'), 'ComputadorPage') }) }),

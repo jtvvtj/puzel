@@ -1,0 +1,45 @@
+{
+  "name": "color-wheel",
+  "title": "Color Wheel (Clypra)",
+  "description": "Componente de la app AIEraDev/Clypra, extraído tal cual (src/components/editor/properties/primitives/ColorWheel.tsx).",
+  "library": "app-clypra",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-clypra",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ColorWheel",
+  "files": [
+    "color-wheel.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "label": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AIEraDev/Clypra/blob/4e674c877d132137a37e4e44dd35938e76fa25fe/src/components/editor/properties/primitives/ColorWheel.tsx",
+    "repo": "https://github.com/AIEraDev/Clypra",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AIEraDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

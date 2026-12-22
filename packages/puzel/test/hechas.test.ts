@@ -19,6 +19,7 @@ beforeAll(async () => {
     fila('g/sin-licencia', { l: null }),
     fila('h/base-de-datos', { c: ['programas-base', 'terminal'], l: 'BSD-3-Clause', lang: 'C', es: 'Base de datos en memoria, muy rápida.' }),
   ] }))
+  writeFileSync(join(raiz, 'data', 'apps', 'vistas.json'), JSON.stringify({ v: 1, apps: { 'c/ghidra': { s: 'x', i: ['https://raw.githubusercontent.com/c/ghidra/x/shot.png'] }, 'h/base-de-datos': { s: 'x', e: '$ redis-cli ping\nPONG' }, 'f/juego': { s: 'x', e: '$ juego' } } }))
   writeFileSync(join(raiz, 'data', 'apps', 'bases.json'), JSON.stringify({ 'a/tienda': { forma: 'next-app', carpeta: '' } }))
   process.env.PUZEL_TGH_ROOT = raiz
   H = await import('../src/hechas')
@@ -60,4 +61,43 @@ it('los programas de base dicen qué hacen en español y los de terminal se pued
   expect(H.hecha('h/base-de-datos')).toMatchObject({ que: 'Base de datos en memoria, muy rápida.', queEs: true, terminal: true, camino: 'abre', permiso: 'libre' })
   // las demás siguen con lo que dicen de sí mismas
   expect(H.hecha('c/ghidra')).toMatchObject({ que: 'La app c/ghidra', queEs: false, terminal: false })
+})
+
+it('sin foto: cada app dice si tiene imagen del README, ejemplo de terminal y su tipo para la tarjeta', () => {
+  expect(H.hecha('c/ghidra')).toMatchObject({ imagen: true, ejemplo: null, cat: 'ingenieria-inversa' })
+  expect(H.hecha('h/base-de-datos')).toMatchObject({ imagen: false, ejemplo: '$ redis-cli ping\nPONG', cat: 'programas-base' })
+  // el ejemplo solo se usa en programas de terminal
+  expect(H.hecha('f/juego')).toMatchObject({ imagen: false, ejemplo: null, cat: 'juegos' })
+  expect(H.imagenDelReadme('f/juego')).toBeNull()
+  expect(H.imagenDelReadme('no/existe')).toBeNull()
+})
+
+it('el tipo también se puede pedir por su identificador fijo, que no cambia con el idioma', async () => {
+  const { ponerIdioma, idiomaActual } = await import('../src/idioma')
+  const antes = idiomaActual()
+  expect(H.hechas('', 'programas-base').apps.map((a) => a.repo)).toEqual(['h/base-de-datos'])
+  ponerIdioma('en')
+  expect(H.hechas('', 'programas-base').apps.map((a) => a.repo)).toEqual(['h/base-de-datos'])
+  expect(H.hechas('', 'Programas de base (bases de datos, Git, emuladores…)').total).toBe(0)
+  ponerIdioma(antes)
+})
+
+it('la descripción sale en el idioma de la pantalla cuando está traducida', async () => {
+  const { ponerIdioma } = await import('../src/idioma')
+  const { readFileSync, readdirSync } = await import('node:fs')
+  const { join } = await import('node:path')
+  const d = join(import.meta.dirname, '..', '..', '..', 'data', 'apps', 'descripciones')
+  const f = readdirSync(join(d, 'es')).filter((x) => x.endsWith('.json')).sort()[0]
+  if (!f) return
+  const es = JSON.parse(readFileSync(join(d, 'es', f), 'utf8')) as Record<string, string>
+  const zh = JSON.parse(readFileSync(join(d, 'zh', f), 'utf8')) as Record<string, string>
+  const repo = Object.keys(es).find((r) => es[r] && zh[r] && es[r] !== zh[r])!
+  const { descripcionDe } = await import('../src/hechas')
+  const fila = { r: repo, d: 'original' } as Parameters<typeof descripcionDe>[0]
+  ponerIdioma('es')
+  expect(descripcionDe(fila)).toBe(es[repo])
+  ponerIdioma('zh')
+  expect(descripcionDe(fila)).toBe(zh[repo])
+  ponerIdioma('es')
+  expect(descripcionDe({ r: 'nadie/no-existe', d: 'original' } as Parameters<typeof descripcionDe>[0])).toBe('original')
 })

@@ -1,0 +1,12 @@
+{
+  "id": "twilio",
+  "modulo": "modulo.ts",
+  "archivo": "twilio.ts",
+  "claves": [
+    { "nombre": "TWILIO_ACCOUNT_SID", "obligatoria": true, "secreta": false, "explica": "adaptador.twilio.clave.account_sid" },
+    { "nombre": "TWILIO_AUTH_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.twilio.clave.auth_token" },
+    { "nombre": "TWILIO_FROM", "obligatoria": true, "secreta": false, "explica": "adaptador.twilio.clave.desde" },
+    { "nombre": "TWILIO_WHATSAPP_FROM", "obligatoria": false, "secreta": false, "explica": "adaptador.twilio.clave.desde_whatsapp" }
+  ],
+  "uso": "adaptador.twilio.uso"
+}

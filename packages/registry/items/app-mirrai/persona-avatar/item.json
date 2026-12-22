@@ -1,0 +1,39 @@
+{
+  "name": "persona-avatar",
+  "title": "Persona Avatar (Mirrai)",
+  "description": "Componente de la app Ch1rpys/Mirrai, extraído tal cual (client/src/components/PersonaAvatar.tsx).",
+  "library": "app-mirrai",
+  "categories": [
+    "avatar"
+  ],
+  "tags": [
+    "app-mirrai",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PersonaAvatar",
+  "files": [
+    "persona-avatar.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Ch1rpys/Mirrai/blob/3809032619537f43fc2c42eab54bd13f86f31046/client/src/components/PersonaAvatar.tsx",
+    "repo": "https://github.com/Ch1rpys/Mirrai",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Ch1rpys"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

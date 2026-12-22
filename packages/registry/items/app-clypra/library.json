@@ -1,0 +1,9 @@
+{
+  "library": "app-clypra",
+  "title": "Clypra",
+  "url": "https://github.com/AIEraDev/Clypra",
+  "repo": "https://github.com/AIEraDev/Clypra",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app AIEraDev/Clypra (SHA 4e674c877d) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

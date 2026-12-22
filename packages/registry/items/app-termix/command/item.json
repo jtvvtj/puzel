@@ -1,0 +1,42 @@
+{
+  "name": "command",
+  "title": "Command (Termix)",
+  "description": "Componente de la app Termix-SSH/Termix, extraído tal cual (src/ui/components/command.tsx).",
+  "library": "app-termix",
+  "categories": [
+    "menu"
+  ],
+  "tags": [
+    "app-termix",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Command",
+  "files": [
+    "command.tsx"
+  ],
+  "dependencies": [
+    "cmdk",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Termix-SSH/Termix/blob/bf67af7dfa3b649d68643eb9de2727f51ee89e53/src/ui/components/command.tsx",
+    "repo": "https://github.com/Termix-SSH/Termix",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Termix-SSH"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

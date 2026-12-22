@@ -1,0 +1,9 @@
+{
+  "library": "app-workout-cool",
+  "title": "workout-cool",
+  "url": "https://github.com/Snouzy/workout-cool",
+  "repo": "https://github.com/Snouzy/workout-cool",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app Snouzy/workout-cool (SHA d52f9f62d2) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

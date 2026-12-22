@@ -4,7 +4,7 @@
 import { GitFork, ShieldAlert, ShieldCheck, Sparkles, Star, Funnel, Clock } from '@/components/icons'
 import type { IndexRow, Tier } from '../../../../../packages/catalog/src/index-format'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc } from './catalog'
 
 export const CARD_H = 216
@@ -99,10 +99,10 @@ export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onO
             </a>
           </h3>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.estrellas_titulo', { n: r.st.toLocaleString('es') })}>
+            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.estrellas_titulo', { n: r.st.toLocaleString(locale()) })}>
               <Star className="size-3" aria-hidden /> {fmtNum(r.st)}
             </span>
-            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.forks_titulo', { n: r.fo.toLocaleString('es') })}>
+            <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.forks_titulo', { n: r.fo.toLocaleString(locale()) })}>
               <GitFork className="size-3" aria-hidden /> {fmtNum(r.fo)}
             </span>
             <span className="inline-flex items-center gap-1" title={t('catalogo-inicio.tarjeta.actividad_titulo', { label: ACTIVITY_LABELS[act], pu: r.pu })}>

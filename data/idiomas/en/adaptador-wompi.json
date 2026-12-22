@@ -1,0 +1,8 @@
+{
+  "adaptador.wompi.clave.ambiente": "«sandbox» to test or «produccion» to charge for real. It's required with production keys.",
+  "adaptador.wompi.clave.llave_privada": "Your Wompi private key (prv_test_… or prv_prod_…), used to check transactions and create links. You get it at comercios.wompi.co → Desarrolladores. It's secret: it goes only in .env.",
+  "adaptador.wompi.clave.llave_publica": "Your Wompi public key (pub_test_… in sandbox, pub_prod_… in production). You get it at comercios.wompi.co → Desarrolladores.",
+  "adaptador.wompi.clave.secreto_eventos": "The events secret (test_events_… or prod_events_…), used to check that notifications really come from Wompi. It's at comercios.wompi.co → Desarrolladores → Secretos para integración técnica. It's secret: it goes only in .env.",
+  "adaptador.wompi.clave.secreto_integridad": "The integrity secret (test_integrity_… or prod_integrity_…), used to sign the payment page so nobody can change the amount. It's in the same place as the events secret. It's secret: it goes only in .env.",
+  "adaptador.wompi.uso": "crearPago({ referencia, monto, volverA }) and send the person to irA (or crearLinkDePago to share a link); in your events route, verificarEvento(rawBody, X-Event-Checksum header) and, if primeraVez(evento.clave), consultarTransaccion(id, { referencia, monto }) and deliver only if aprobado."
+}

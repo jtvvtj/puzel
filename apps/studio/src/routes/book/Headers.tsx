@@ -15,7 +15,7 @@ import { libTitle } from '@/components/book/catalog'
 import { getItem } from '@/lib/registry-detail'
 import { librariesById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 
 export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number }) {
   const tr = useT()
@@ -151,7 +151,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
         )}
         <p className="text-sm text-muted-foreground">
           {tr('piezas.comun.pieza_cuantas', { n: items.length })}
-          {collection && <> · {tr('piezas.detalle.actualizada')} {new Date(collection.updatedAt).toLocaleDateString('es', { day: 'numeric', month: 'short' })}</>}
+          {collection && <> · {tr('piezas.detalle.actualizada')} {new Date(collection.updatedAt).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}</>}
           <span className="hidden sm:inline"> · {tr('piezas.detalle.guardado_navegador')}</span>
         </p>
       </div>

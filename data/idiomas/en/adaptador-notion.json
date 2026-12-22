@@ -1,0 +1,6 @@
+{
+  "adaptador.notion.clave.base": "The link to your Notion database (in the database: «…», Copy link) or just its 32-character id.",
+  "adaptador.notion.clave.fuente": "Only if your database has several data sources: the id of the one you want to use. Empty = its only one.",
+  "adaptador.notion.clave.token": "Your Notion connection's key. You create it at notion.so/profile/integrations (internal connection). Then, in your database: «…», Connections, and add it. It's secret: it goes only in .env.",
+  "adaptador.notion.uso": "crearPagina({ Nombre: titulo('Pedido #12'), Monto: numero(15990) }) adds a row; consultar({ filtro }) reads them. The column names must be the ones in your database."
+}

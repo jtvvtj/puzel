@@ -1,7 +1,7 @@
 # Logos oficiales de los servicios que Puzel nombra. Cada archivo está tal como lo entrega su dueño, sin cambios.
 # No los cubre la licencia MIT de Puzel: son marcas de sus dueños. Puzel no está asociado con ellos.
 # Agregar uno: leer sus reglas, bajar el archivo de su página oficial y anotarlo aquí. `<id>-oscuro.svg` va sobre fondo oscuro.
-revisado: 2026-12-20
+revisado: 2026-12-21
 
 con_logo:
   supabase: { nombre: Supabase, origen: https://supabase.com/brand-assets, regla: "Solo para nombrar a Supabase, sin cambiar el archivo ni el color. Supabase y su logo son marcas de Supabase Inc." }
@@ -14,6 +14,9 @@ con_logo:
   resend: { nombre: Resend, origen: https://resend.com/brand, regla: "No cambiar los archivos de ninguna forma. «Resend» va con mayúscula." }
   vercel: { nombre: Vercel, origen: https://vercel.com/geist/brands, regla: "Para nombrar su servicio de forma veraz, sin cambiarlo; el símbolo va donde se muestran símbolos de varias marcas. Pide mostrar su aviso de marca a la vista (está en la página Conectar). Vercel puede cambiar o retirar el permiso.", permiso: 2026-12-21 }
   railway: { nombre: Railway, origen: https://railway.com/design, regla: "Su página de diseño entrega los archivos sin poner condiciones; se usan tal cual. Los términos de railway.com/legal/terms no se revisaron.", permiso: 2026-12-21 }
+  telegram: { nombre: Telegram, origen: https://telegram.org/tour/screenshots, regla: "Logo.svg del paquete oficial de esa página, sin cambios. Se puede usar en ilustraciones y botones: «Just make sure people understand you're not representing Telegram officially».", permiso: 2026-12-21 }
+  openrouter: { nombre: OpenRouter, origen: https://openrouter.ai/brand, regla: "El símbolo («glyph», color grape) de su página de marca, sin cambios: «Please don't stretch, recolor, or remix the marks».", permiso: 2026-12-21 }
+  hugging-face: { nombre: Hugging Face, origen: https://huggingface.co/brand, regla: "hf-logo.svg de sus archivos de marca oficiales, sin cambios: «Download the official Hugging Face brand assets to use in your projects».", permiso: 2026-12-21 }
   opencode: { nombre: OpenCode, origen: https://opencode.ai/brand, regla: "Sin cambiar colores; para decir que funciona con OpenCode." }
 
 # Su nombre, con un ícono neutro, hasta tener permiso escrito. Los correos están en docs/permisos-logos.md.

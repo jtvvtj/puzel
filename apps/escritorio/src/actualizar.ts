@@ -1,9 +1,10 @@
-/** «Actualizar Puzel»: mira si hay una versión nueva en GitHub, la baja, comprueba que llegó entera y abre su instalador. */
+/** «Actualizar Puzel»: mira si hay una versión nueva en GitHub, la baja, comprueba que llegó entera y firmada, y abre su instalador. */
 import { execFile, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { chmodSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { comprobarFirma, FIRMA, LISTA, LLAVE_PUBLICA } from './firma'
 import { enWsl } from './rutas'
 import { archivoDe, sistema } from './sistema'
 import { texto, type Idioma } from './textos'
@@ -42,14 +43,30 @@ export async function poner(actual: string, distro: string, idioma: Idioma = 'es
   if (!a || !masNueva(s.tag_name, actual) || !/^v?[\w.-]{1,40}$/.test(s.tag_name)) throw new Error(texto(idioma, 'actualizar.ya_actualizado'))
   const d = mkdtempSync(join(tmpdir(), 'puzel-'))
   const f = join(d, ARCHIVO)
-  if (privada) await gh(distro, ['release', 'download', s.tag_name, '-R', REPO, '-p', ARCHIVO, '-D', S === 'windows' ? enWsl(d) : d])
-  else {
-    const r = await fetch(a.browser_download_url)
-    if (!r.ok) throw new Error(texto(idioma, 'actualizar.descarga_cortada'))
-    writeFileSync(f, Buffer.from(await r.arrayBuffer()))
+  const pem = LLAVE_PUBLICA.trim()
+  // con llave pública, también la lista de huellas firmada; si falta, no se instala
+  const nombres = pem ? [ARCHIVO, LISTA, FIRMA] : [ARCHIVO]
+  const assets = nombres.map((n) => s.assets.find((x) => x.name === n))
+  const mal = (clave: string, motivo?: string) => {
+    if (motivo) console.warn(`Puzel: no se instala ${s.tag_name}: ${motivo}`)
+    rmSync(d, { recursive: true, force: true })
+    return new Error(texto(idioma, clave))
+  }
+  if (assets.some((x) => !x)) throw mal('actualizar.firma_mal', `faltan ${LISTA} o ${FIRMA} en la versión`)
+  if (privada) await gh(distro, ['release', 'download', s.tag_name, '-R', REPO, ...nombres.flatMap((n) => ['-p', n]), '-D', S === 'windows' ? enWsl(d) : d])
+  else for (const x of assets) {
+    const r = await fetch(x!.browser_download_url)
+    if (!r.ok) throw mal('actualizar.descarga_cortada')
+    writeFileSync(join(d, x!.name), Buffer.from(await r.arrayBuffer()))
   }
   // sin la huella que publica GitHub, o si no calza, no se abre
-  if (!a.digest || a.digest !== `sha256:${createHash('sha256').update(readFileSync(f)).digest('hex')}`) throw new Error(texto(idioma, 'actualizar.archivo_mal'))
+  const huella = createHash('sha256').update(readFileSync(f)).digest('hex')
+  if (!a.digest || a.digest !== `sha256:${huella}`) throw mal('actualizar.archivo_mal')
+  if (!pem) console.warn('Puzel: esta copia todavía no trae llave pública; la actualización se comprobó solo con la huella que publica GitHub, sin firma.')
+  else {
+    const motivo = comprobarFirma({ lista: readFileSync(join(d, LISTA)), firma: readFileSync(join(d, FIRMA), 'utf8'), pem, etiqueta: s.tag_name, nombre: ARCHIVO, huella })
+    if (motivo) throw mal('actualizar.firma_mal', motivo)
+  }
   if (S === 'windows') return void spawn(f, [], { detached: true, stdio: 'ignore' }).unref()
   if (APPIMAGE) {
     // el nuevo queda en el mismo lugar y con el mismo nombre: los accesos directos siguen sirviendo

@@ -145,9 +145,14 @@ export interface Avance { proceso: Proceso; n: number; de: number; falta: string
 export function avanceDe(p: { fase: string; paso: number; tiempos?: Tiempo[] }, historia: Tiempo[], etapas: readonly number[], ahora = Date.now()): Avance | null {
   const ab = p.tiempos?.at(-1)
   if (!anda(p.fase) || !ab || ab.hasta !== undefined) return null
-  const i = etapas.indexOf(p.paso)
+  // el número de paso no retrocede dentro de una misma vuelta: la revisión marca «probar» antes de «abrir las páginas»
+  const posicion = (paso: number) => {
+    const i = etapas.indexOf(paso)
+    return i < 0 ? Math.max(1, Math.min(etapas.length, etapas.filter((x) => x < paso).length)) : i + 1
+  }
+  const n = Math.max(posicion(p.paso), ...p.tiempos!.filter((x) => x.vez === ab.vez).map((x) => posicion(x.paso)))
   const minutos = estimar(historia, p.tiempos, ahora, SEMILLA_TIEMPOS, etapas)
   const r = minutos === null ? null : Math.round(minutos * 10) / 10
   const falta = textoFalta(r)
-  return { proceso: ab.proceso, n: i < 0 ? Math.max(1, Math.min(etapas.length, etapas.filter((x) => x < p.paso).length)) : i + 1, de: etapas.length, falta: ab.proceso === 'copiar' ? t('tiempos.solo-copia', { falta }) : falta, minutos: r }
+  return { proceso: ab.proceso, n, de: etapas.length, falta: ab.proceso === 'copiar' ? t('tiempos.solo-copia', { falta }) : falta, minutos: r }
 }

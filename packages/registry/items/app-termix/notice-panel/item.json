@@ -1,0 +1,46 @@
+{
+  "name": "notice-panel",
+  "title": "Notice Panel (Termix)",
+  "description": "Componente de la app Termix-SSH/Termix, extraído tal cual (src/ui/components/notice-panel.tsx).",
+  "library": "app-termix",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "app-termix",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "NoticePanel",
+  "files": [
+    "notice-panel.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Termix-SSH/Termix/blob/bf67af7dfa3b649d68643eb9de2727f51ee89e53/src/ui/components/notice-panel.tsx",
+    "repo": "https://github.com/Termix-SSH/Termix",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Termix-SSH"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

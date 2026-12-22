@@ -18,6 +18,7 @@
     "clone": "tsx scripts/clone.ts",
     "verify": "tsx scripts/verify.ts",
     "review": "tsx scripts/review.ts",
+    "revision": "tsx scripts/revision-semanal.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p ."
   },

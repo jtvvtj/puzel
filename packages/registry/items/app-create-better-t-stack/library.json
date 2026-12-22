@@ -1,0 +1,9 @@
+{
+  "library": "app-create-better-t-stack",
+  "title": "create-better-t-stack",
+  "url": "https://github.com/AmanVarshney01/create-better-t-stack",
+  "repo": "https://github.com/AmanVarshney01/create-better-t-stack",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app AmanVarshney01/create-better-t-stack (SHA a9bd456ccc) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

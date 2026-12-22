@@ -1,0 +1,54 @@
+{
+  "name": "highlight-segment",
+  "title": "Highlight Segment (create-better-t-stack)",
+  "description": "Componente de la app AmanVarshney01/create-better-t-stack, extraído tal cual (apps/web/src/components/charts/highlight-segment.tsx).",
+  "library": "app-create-better-t-stack",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-create-better-t-stack",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HighlightSegment",
+  "files": [
+    "highlight-segment.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "visible": {
+      "type": "boolean"
+    },
+    "stroke": {
+      "type": "color"
+    },
+    "strokeWidth": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AmanVarshney01/create-better-t-stack/blob/a9bd456ccc9d80b8b90e65075aac99b08d7af43f/apps/web/src/components/charts/highlight-segment.tsx",
+    "repo": "https://github.com/AmanVarshney01/create-better-t-stack",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmanVarshney01"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

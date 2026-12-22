@@ -1,0 +1,9 @@
+{
+  "library": "app-yournextstore",
+  "title": "yournextstore",
+  "url": "https://github.com/yournextstore/yournextstore",
+  "repo": "https://github.com/yournextstore/yournextstore",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app yournextstore/yournextstore (SHA 699a77ef7f) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

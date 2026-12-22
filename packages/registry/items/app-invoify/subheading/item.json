@@ -1,0 +1,39 @@
+{
+  "name": "subheading",
+  "title": "subheading (invoify)",
+  "description": "Componente de la app al1abb/invoify, extraído tal cual (app/components/reusables/Subheading.tsx).",
+  "library": "app-invoify",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-invoify",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "subheading.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/al1abb/invoify/blob/3859b3cbae28ca4ec559db5ef87e41b798740340/app/components/reusables/Subheading.tsx",
+    "repo": "https://github.com/al1abb/invoify",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "al1abb"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

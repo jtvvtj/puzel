@@ -1,0 +1,7 @@
+{
+  "adaptador.n8n.clave.api_key": "你的 n8n API 密钥，用来查看你的流程以及是否有流程失败。在 n8n 的「Settings > n8n API > Create an API key」中创建。n8n 云端的免费试用不提供。它是机密：只能放在 .env 里。",
+  "adaptador.n8n.clave.url": "你的 n8n 地址，例如「https://your-name.app.n8n.cloud」；如果你装在自己的电脑上，就是「http://localhost:5678」。n8n 是一个用连接小方块来搭建自动化的程序。",
+  "adaptador.n8n.clave.webhook_cabecera": "你在 Webhook 方块里选择「Header Auth」时填写的请求头名称。留空 = 「Authorization」。",
+  "adaptador.n8n.clave.webhook_clave": "这个请求头的值，和你在 n8n 里填写的相同。这样别人就无法触发你的流程。它是机密：只能放在 .env 里。",
+  "adaptador.n8n.uso": "在你的服务器中调用 llamarFlujo('路径', { 你的数据 })：数据会到达该流程的「Webhook」方块（请先发布流程）。加上 { prueba: true } 会使用编辑器的测试地址。"
+}

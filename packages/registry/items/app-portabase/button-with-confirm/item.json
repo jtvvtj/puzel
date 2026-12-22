@@ -1,0 +1,74 @@
+{
+  "name": "button-with-confirm",
+  "title": "Button With Confirm (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/components/common/button-with-confirm.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ButtonWithConfirm",
+  "files": [
+    "button-with-confirm.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button",
+    "shadcn/popover",
+    "shadcn/tooltip"
+  ],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "text": {
+      "type": "text"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "tooltipText": {
+      "type": "text"
+    },
+    "confirmButtonText": {
+      "type": "text"
+    },
+    "cancelButtonText": {
+      "type": "text"
+    },
+    "isPending": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/components/common/button-with-confirm.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

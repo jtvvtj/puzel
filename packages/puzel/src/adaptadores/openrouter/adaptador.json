@@ -1,0 +1,11 @@
+{
+  "id": "openrouter",
+  "modulo": "modulo.ts",
+  "archivo": "openrouter.ts",
+  "claves": [
+    { "nombre": "OPENROUTER_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.openrouter.clave.api_key" },
+    { "nombre": "OPENROUTER_MODELO", "obligatoria": false, "secreta": false, "explica": "adaptador.openrouter.clave.modelo" },
+    { "nombre": "OPENROUTER_PERMITIR_PAGO", "obligatoria": false, "secreta": false, "explica": "adaptador.openrouter.clave.permitir_pago" }
+  ],
+  "uso": "adaptador.openrouter.uso"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "safe-overlay",
+  "title": "Safe Overlay (Clypra)",
+  "description": "Componente de la app AIEraDev/Clypra, extraído tal cual (src/components/editor/viewport/SafeOverlay.tsx).",
+  "library": "app-clypra",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "app-clypra",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "SafeOverlay",
+  "files": [
+    "safe-overlay.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "visible": {
+      "type": "boolean"
+    },
+    "displayWidth": {
+      "type": "number"
+    },
+    "displayHeight": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AIEraDev/Clypra/blob/4e674c877d132137a37e4e44dd35938e76fa25fe/src/components/editor/viewport/SafeOverlay.tsx",
+    "repo": "https://github.com/AIEraDev/Clypra",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AIEraDev"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

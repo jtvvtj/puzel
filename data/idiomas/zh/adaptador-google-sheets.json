@@ -1,0 +1,6 @@
+{
+  "adaptador.google_sheets.clave.correo": "服务账号的邮箱（给你的应用用的 Google 用户）。获取方法：在 console.cloud.google.com 创建一个项目；在「API 和服务」>「库」中启用「Google Sheets API」；在「IAM 和管理」>「服务账号」中点「创建服务账号」（项目权限可以跳过）。这个邮箱以 .iam.gserviceaccount.com 结尾。然后打开你的表格，点「共享」，把这个邮箱加为编辑者，并取消「通知」。不共享的话，这个账号看不到表格。",
+  "adaptador.google_sheets.clave.hoja": "要用哪个表格：你的表格地址中 /d/ 和 /edit 之间的部分（也可以粘贴完整地址）。它不是机密，但表格必须共享给服务账号的邮箱。",
+  "adaptador.google_sheets.clave.llave": "服务账号的私钥。在账号的「密钥」标签中，点「添加密钥」>「创建新密钥」> JSON：文件只会下载一次。把其中完整的「private_key」复制成一行，放在双引号里，换行写成 \\n，像这样：\"-----BEGIN …\\nMIIE…\\n-----END PRIVATE KEY-----\\n\"。它是机密：只能放在 .env 里；把文件存到安全的地方或删除。如果 Google 不让你创建密钥，说明你的组织禁止了（2024 年 5 月以后创建的组织默认如此）：请管理员为这个项目开放。",
+  "adaptador.google_sheets.uso": "在你的服务器中：agregarFilas('Pedidos!A:D', [['2026-12-21', 'Ana', 'Pan amasado', 3]]) 在末尾添加行；leerTabla('Pedidos') 把行作为对象返回（第一行是列名），leerFilas('Pedidos!A1:D20') 原样返回。免费：每个用户每分钟 60 次请求，每个项目 300 次。"
+}

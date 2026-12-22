@@ -1,0 +1,43 @@
+{
+  "name": "theme-toggle",
+  "title": "Theme Toggle (create-better-t-stack)",
+  "description": "Componente de la app AmanVarshney01/create-better-t-stack, extraído tal cual (apps/web/src/components/theme-toggle.tsx).",
+  "library": "app-create-better-t-stack",
+  "categories": [
+    "toggle"
+  ],
+  "tags": [
+    "app-create-better-t-stack",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ThemeToggle",
+  "files": [
+    "theme-toggle.tsx"
+  ],
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "next-themes"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AmanVarshney01/create-better-t-stack/blob/a9bd456ccc9d80b8b90e65075aac99b08d7af43f/apps/web/src/components/theme-toggle.tsx",
+    "repo": "https://github.com/AmanVarshney01/create-better-t-stack",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmanVarshney01"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

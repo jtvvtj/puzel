@@ -1,0 +1,42 @@
+{
+  "name": "hud-icons",
+  "title": "ICON_SIZE (openscreen)",
+  "description": "Componente de la app getopenscreen/openscreen, extraído tal cual (src/components/launch/HudIcons.tsx).",
+  "library": "app-openscreen",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-openscreen",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ICON_SIZE",
+  "files": [
+    "hud-icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react",
+    "react-icons"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/getopenscreen/openscreen/blob/fe92cceee614602d9912c53521f256077db1d0f1/src/components/launch/HudIcons.tsx",
+    "repo": "https://github.com/getopenscreen/openscreen",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "getopenscreen"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

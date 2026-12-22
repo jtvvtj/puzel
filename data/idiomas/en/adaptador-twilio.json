@@ -1,0 +1,7 @@
+{
+  "adaptador.twilio.clave.account_sid": "Your Twilio Account SID (it starts with AC). It's at console.twilio.com, in «Account Info». To test without spending, use the one from the test credentials.",
+  "adaptador.twilio.clave.auth_token": "Your Twilio Auth Token, at console.twilio.com, «Account Info». To test without spending or sending anything, use the one from the test credentials. It's secret: it goes only in .env.",
+  "adaptador.twilio.clave.desde": "Your Twilio number that sends the SMS, with + and country code (+15551234567). With the test credentials, use +15005550006.",
+  "adaptador.twilio.clave.desde_whatsapp": "The WhatsApp number that sends the messages. To test, use the Twilio Sandbox number (+14155238886): first, from your WhatsApp, send it «join» and your code.",
+  "adaptador.twilio.uso": "enviarSms({ para, texto }) or enviarWhatsapp({ para, texto }) from your server. When you receive notices from Twilio: verificarFirma(req.headers, url, parametros) before using them."
+}

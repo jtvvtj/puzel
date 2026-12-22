@@ -1,0 +1,201 @@
+# Prueba de actualización: instala la última versión publicada de Puzel, le deja datos de prueba, pone encima la versión
+# recién armada por «Escritorio» y comprueba que Puzel abre, que los datos y los ajustes siguen y que el motor responde.
+# No arma nada: usa los instaladores que dejó «Escritorio» en su ejecución (duran 3 días).
+#   - Sola: cuando «Escritorio» termina bien con una etiqueta v* (antes de publicar el borrador, revisa que esta pasó).
+#   - A mano: gh workflow run actualizacion.yml -R jtvvtj/puzel [-f ejecucion=<id de una ejecución de Escritorio>]
+#     (sin id, toma la última de Escritorio que terminó bien).
+# Si todavía no hay ninguna versión publicada (o la publicada no es más vieja), no prueba nada y lo dice en el resumen.
+# Minutos: Linux ~25, Windows ~10 (cuentan x2), Mac Apple Silicon ~8 (cuentan x10).
+name: Actualización
+on:
+  workflow_run:
+    workflows: [Escritorio]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      ejecucion:
+        description: 'Id de la ejecución de «Escritorio» con los instaladores nuevos (vacío = la última que terminó bien)'
+        type: string
+        default: ''
+permissions: { contents: read }
+concurrency:
+  group: actualizacion
+  cancel-in-progress: false
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  DO_NOT_TRACK: 1
+  ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+jobs:
+  anterior:
+    name: Qué versiones comparar
+    # solo con una etiqueta v* que pasó todas las pruebas, o a mano
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, actions: read }
+    outputs:
+      ejecucion: ${{ steps.ver.outputs.ejecucion }}
+      sha: ${{ steps.ver.outputs.sha }}
+      anterior: ${{ steps.ver.outputs.anterior }}
+      nueva: ${{ steps.ver.outputs.nueva }}
+    steps:
+      - id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PEDIDA: ${{ inputs.ejecucion }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RUN_ID" ]; then id=$RUN_ID; sha=$RUN_SHA
+          elif [ -n "$PEDIDA" ]; then
+            [[ $PEDIDA =~ ^[0-9]+$ ]] || { echo "::error::El id de la ejecución tiene que ser un número."; exit 1; }
+            id=$PEDIDA; sha=$(gh api "repos/$REPO/actions/runs/$id" --jq .head_sha)
+          else
+            read -r id sha < <(gh run list -R "$REPO" -w escritorio.yml -s success -L 1 --json databaseId,headSha --jq '.[0] | "\(.databaseId) \(.headSha)"')
+          fi
+          [ -n "${id:-}" ] || { echo "::error::No encontré una ejecución de Escritorio que haya terminado bien."; exit 1; }
+          nueva=$(gh api "repos/$REPO/contents/apps/escritorio/package.json?ref=$sha" --jq .content | base64 -d | jq -r .version)
+          anterior=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || true)
+          anterior=${anterior#v}
+          [[ $nueva =~ ^[0-9][0-9A-Za-z.-]*$ ]] || { echo "::error::Versión nueva rara: $nueva"; exit 1; }
+          [[ -z $anterior || $anterior =~ ^[0-9][0-9A-Za-z.-]*$ ]] || { echo "::error::Etiqueta publicada rara: $anterior"; exit 1; }
+          if [ -z "$anterior" ]; then
+            m="Todavía no hay ninguna versión publicada de Puzel: no hay desde dónde actualizar, así que esta prueba no corre. Corre sola desde que se publique la primera."
+            echo "::notice title=Prueba de actualización omitida::$m"; echo "$m" >> "$GITHUB_STEP_SUMMARY"; anterior=''
+          elif [ "$(printf '%s\n%s\n' "$anterior" "$nueva" | sort -V | tail -1)" != "$nueva" ] || [ "$anterior" = "$nueva" ]; then
+            m="La versión publicada ($anterior) no es más vieja que la armada ($nueva): no hay nada que actualizar, así que esta prueba no corre."
+            echo "::notice title=Prueba de actualización omitida::$m"; echo "$m" >> "$GITHUB_STEP_SUMMARY"; anterior=''
+          else
+            echo "Se prueba de $anterior a $nueva (ejecución $id de Escritorio)." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          { echo "ejecucion=$id"; echo "sha=$sha"; echo "anterior=$anterior"; echo "nueva=$nueva"; } >> "$GITHUB_OUTPUT"
+
+  linux:
+    name: Linux (AppImage, Puzel entero)
+    needs: anterior
+    if: needs.anterior.outputs.anterior != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: read, actions: read }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ANTERIOR: v${{ needs.anterior.outputs.anterior }}
+      PUZEL_VERSION_NUEVA: ${{ needs.anterior.outputs.nueva }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { ref: '${{ needs.anterior.outputs.sha }}', persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb fuse3 libgtk-3-0t64 libnss3 libgbm1 libasound2t64 libxss1 libxtst6
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Bajar la versión publicada y revisar sus huellas
+        run: |
+          gh release download "$ANTERIOR" -R "$REPO" -p Puzel-x86_64.AppImage -p SHA256SUMS.txt -D viejo
+          (cd viejo && grep -E '  Puzel-x86_64\.AppImage$' SHA256SUMS.txt | sha256sum -c -)
+          mkdir -p "$HOME/Aplicaciones" && install -m 755 viejo/Puzel-x86_64.AppImage "$HOME/Aplicaciones/Puzel.AppImage"
+      - name: Con la versión anterior, dejar datos de prueba
+        env: { PUZEL_PRUEBA_APP: '${{ runner.temp }}/mi-app' }
+        run: |
+          mkdir -p "$PUZEL_PRUEBA_APP" && cd "$PUZEL_PRUEBA_APP"
+          printf '{"name":"prueba-actualizacion","private":true}\n' > package.json
+          printf '<!doctype html><title>Hola</title><h1>Hola</h1>\n' > index.html
+          cd "$GITHUB_WORKSPACE"
+          timeout 1200 xvfb-run -a -s '-screen 0 1440x900x24' node apps/escritorio/prueba/actualizacion.mjs sembrar "$HOME/Aplicaciones/Puzel.AppImage" "$RUNNER_TEMP/semilla.json" fotos/1-anterior
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: instalador-linux, path: nuevo, run-id: '${{ needs.anterior.outputs.ejecucion }}', github-token: '${{ github.token }}' }
+      - name: Poner la nueva encima, como «Actualizar Puzel» (mismo lugar y mismo nombre)
+        run: |
+          pkill -f 'Aplicaciones/Puzel.AppImage' || true
+          install -m 755 nuevo/Puzel-x86_64.AppImage "$HOME/Aplicaciones/.puzel-nuevo"
+          mv -f "$HOME/Aplicaciones/.puzel-nuevo" "$HOME/Aplicaciones/Puzel.AppImage"
+      - name: Con la versión nueva, revisar que todo siga
+        run: timeout 1200 xvfb-run -a -s '-screen 0 1440x900x24' node apps/escritorio/prueba/actualizacion.mjs comprobar "$HOME/Aplicaciones/Puzel.AppImage" "$RUNNER_TEMP/semilla.json" fotos/2-nueva
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: fotos-actualizacion-linux, path: fotos, retention-days: 7, if-no-files-found: ignore }
+
+  windows:
+    name: Windows (instalador encima)
+    needs: anterior
+    if: needs.anterior.outputs.anterior != ''
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions: { contents: read, actions: read }
+    defaults: { run: { shell: bash } }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ANTERIOR: v${{ needs.anterior.outputs.anterior }}
+      PUZEL_VERSION_NUEVA: ${{ needs.anterior.outputs.nueva }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { ref: '${{ needs.anterior.outputs.sha }}', persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - name: Bajar la versión publicada, revisar sus huellas e instalarla
+        run: |
+          gh release download "$ANTERIOR" -R "$REPO" -p Puzel-Instalador.exe -p SHA256SUMS.txt -D viejo
+          (cd viejo && grep -E '  Puzel-Instalador\.exe$' SHA256SUMS.txt | sha256sum -c -)
+          powershell -NoProfile -Command "Start-Process -FilePath 'viejo\Puzel-Instalador.exe' -ArgumentList '/S' -Wait"
+          test -f "$LOCALAPPDATA/Programs/Puzel/Puzel.exe"
+      - name: Con la versión anterior, dejar datos de prueba
+        run: node apps/escritorio/prueba/actualizacion.mjs sembrar "$LOCALAPPDATA/Programs/Puzel/Puzel.exe" "$RUNNER_TEMP/semilla.json" fotos/1-anterior partida
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: instalador-windows, path: nuevo, run-id: '${{ needs.anterior.outputs.ejecucion }}', github-token: '${{ github.token }}' }
+      - name: Abrir el instalador nuevo encima, como «Actualizar Puzel» (sin preguntas)
+        run: powershell -NoProfile -Command "Start-Process -FilePath 'nuevo\Puzel-Instalador.exe' -ArgumentList '/S' -Wait"
+      - name: Con la versión nueva, revisar que todo siga
+        run: node apps/escritorio/prueba/actualizacion.mjs comprobar "$LOCALAPPDATA/Programs/Puzel/Puzel.exe" "$RUNNER_TEMP/semilla.json" fotos/2-nueva partida
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: fotos-actualizacion-windows, path: fotos, retention-days: 7, if-no-files-found: ignore }
+
+  mac:
+    name: Mac Apple Silicon (Puzel.app reemplazado)
+    needs: anterior
+    if: needs.anterior.outputs.anterior != ''
+    runs-on: macos-latest
+    timeout-minutes: 25
+    permissions: { contents: read, actions: read }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ANTERIOR: v${{ needs.anterior.outputs.anterior }}
+      PUZEL_VERSION_NUEVA: ${{ needs.anterior.outputs.nueva }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { ref: '${{ needs.anterior.outputs.sha }}', persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - name: Bajar la versión publicada, revisar sus huellas y copiarla a Aplicaciones
+        run: |
+          gh release download "$ANTERIOR" -R "$REPO" -p Puzel-Mac-AppleSilicon.dmg -p SHA256SUMS.txt -D viejo
+          (cd viejo && grep -E '  Puzel-Mac-AppleSilicon\.dmg$' SHA256SUMS.txt | shasum -a 256 -c -)
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" viejo/Puzel-Mac-AppleSilicon.dmg
+          mkdir -p "$HOME/Applications" && ditto "$RUNNER_TEMP/dmg/Puzel.app" "$HOME/Applications/Puzel.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+      - name: Con la versión anterior, dejar datos de prueba
+        run: node apps/escritorio/prueba/actualizacion.mjs sembrar "$HOME/Applications/Puzel.app/Contents/MacOS/Electron" "$RUNNER_TEMP/semilla.json" fotos/1-anterior partida
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: instalador-mac-arm64, path: nuevo, run-id: '${{ needs.anterior.outputs.ejecucion }}', github-token: '${{ github.token }}' }
+      - name: Arrastrar la nueva a Aplicaciones, reemplazando la anterior
+        run: |
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" nuevo/Puzel-Mac-AppleSilicon.dmg
+          rm -rf "$HOME/Applications/Puzel.app"
+          ditto "$RUNNER_TEMP/dmg/Puzel.app" "$HOME/Applications/Puzel.app"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict "$HOME/Applications/Puzel.app"
+      - name: Con la versión nueva, revisar que todo siga
+        run: node apps/escritorio/prueba/actualizacion.mjs comprobar "$HOME/Applications/Puzel.app/Contents/MacOS/Electron" "$RUNNER_TEMP/semilla.json" fotos/2-nueva partida
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: fotos-actualizacion-mac, path: fotos, retention-days: 7, if-no-files-found: ignore }

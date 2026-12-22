@@ -1,0 +1,5 @@
+{
+  "adaptador.google_ai_studio.clave.api_key": "Clave de Gemini. Se crea en aistudio.google.com, en «Get API key». Los límites son por proyecto: no abras otros para juntarlos. Es secreta: va solo en .env.",
+  "adaptador.google_ai_studio.clave.modelo": "El modelo que quieres usar, por ejemplo gemini-3.5-flash-lite. Vacío = gemini-helium.",
+  "adaptador.google_ai_studio.uso": "preguntarIA('tu pregunta') desde tu servidor. En lo gratis, Google usa lo que mandas para mejorar sus productos y puede leerlo una persona: no envíes datos personales ni privados. Si tu app la usan personas de la Unión Europea, Suiza o el Reino Unido, solo vale la versión pagada."
+}

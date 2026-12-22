@@ -1,0 +1,43 @@
+{
+  "name": "heartbeat-pulse",
+  "title": "Heartbeat Pulse (openclaw-nerve)",
+  "description": "Componente de la app daggerhashimoto/openclaw-nerve, extraído tal cual (src/features/chat/components/HeartbeatPulse.tsx).",
+  "library": "app-openclaw-nerve",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-openclaw-nerve",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "HeartbeatPulse",
+  "files": [
+    "heartbeat-pulse.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "lastEventTimestamp": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/daggerhashimoto/openclaw-nerve/blob/e74065ec59d66ba61071d06224b141632620a46d/src/features/chat/components/HeartbeatPulse.tsx",
+    "repo": "https://github.com/daggerhashimoto/openclaw-nerve",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "daggerhashimoto"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

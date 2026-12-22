@@ -1,0 +1,835 @@
+# Región andina: Colombia, Perú, Ecuador y Venezuela. Revisado 2026-12-21 en las páginas oficiales (lo que no se pudo
+# leer dice «sin confirmar»). Mismo formato que data/conexiones/conexiones.yml; ahí ya están Wompi, Servientrega,
+# Mercado Pago, Mercado Libre, Rappi y PedidosYa (que también cubren estos países), por eso no se repiten aquí.
+# Ninguna empresa de esta lista tiene página de marca pública con reglas para terceros: logo «pedir» (ícono neutro).
+# Los logos de entidades del Estado (DIAN, SUNAT, SRI, SENIAT) quedan «sin_confirmar»: son sellos oficiales.
+
+conexiones:
+  # ───────────── PAGOS · COLOMBIA ─────────────
+  - id: pse-colombia
+    nombre: PSE (ACH Colombia)
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Pago desde la cuenta del banco del comprador en Colombia. Se usa casi siempre a través de una pasarela (Wompi, ePayco, PayU, Bold, Mercado Pago)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Directo con ACH no hay ambiente público. Se prueba con el sandbox de la pasarela elegida (por ejemplo Wompi o ePayco)." }
+    requisitos: "Para conexión directa, contrato con ACH Colombia como empresa (sin confirmar). Lo normal es usarlo dentro de una pasarela."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://www.pse.com.co
+      - https://www.davipay.com/desarrolladores/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "ACH Colombia (contacto comercial)"
+    alternativas: [wompi, epayco]
+
+  - id: nequi
+    nombre: Nequi (Nequi Conecta)
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Cobrar con la billetera Nequi (Bancolombia): el cliente aprueba una notificación en su celular o paga con QR."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar: el portal Nequi Conecta no respondió en esta revisión. Wompi ofrece Nequi en su sandbox (llaves pub_test_)." }
+    requisitos: "Empresa registrada y alta en Nequi Conecta (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.nequi.com.co
+      - https://docs.wompi.co/docs/colombia/ambientes-y-llaves/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Nequi (canal empresas)"
+    alternativas: [wompi]
+
+  - id: daviplata
+    nombre: DaviPlata
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Cobrar con la billetera DaviPlata (Davivienda): el cliente confirma con una clave de un solo uso."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Su guía de APIs (2022) describe inscripción en su API Market, certificado y pruebas con Postman; no se confirmó si sigue vigente." }
+    requisitos: "Inscripción del comercio en el portal de APIs de DaviPlata con certificado (sin confirmar si sigue así)."
+    docs: https://conectesunegocio.daviplata.com/sites/default/files/2022-12/Guia%20APIs%20Pago%20con%20DaviPlata.pdf
+    condiciones: "Sin confirmar. También se ofrece dentro de Wompi y otras pasarelas."
+    verificado: parcial
+    fuentes:
+      - https://conectesunegocio.daviplata.com/sites/default/files/2022-12/Guia%20APIs%20Pago%20con%20DaviPlata.pdf
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "DaviPlata / Davivienda (canal empresas)"
+    alternativas: [wompi]
+
+  - id: bre-b
+    nombre: Bre-B (pagos inmediatos)
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Sistema de pagos inmediatos del Banco de la República: transferencias al instante entre bancos y billeteras usando una «llave» (celular, cédula, correo) o QR."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No hay API pública para comercios: se usa a través del banco o billetera donde el comercio tiene su cuenta (QR y código de comercio)." }
+    requisitos: "Cuenta en una entidad participante. Los comercios obtienen su QR y código desde su banco."
+    docs: null
+    condiciones: "El registro de llaves es gratis. Cobros entre empresas y pagos recurrentes están anunciados para 2026 (sin confirmar fechas)."
+    verificado: parcial
+    fuentes:
+      - https://www.banrep.gov.co/es/bre-b
+      - https://banrep.gov.co/es/bre-b/preguntas-frecuentes
+    logo:
+      estado: sin_confirmar
+      regla: "Marca del Banco de la República; no se encontró regla de uso para terceros."
+      fuente: null
+      archivo: null
+
+  - id: bold-co
+    nombre: Bold
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Cobros en línea en Colombia: botón de pagos, links de pago y API propia; también datáfonos."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "En bold.co > Integraciones > Llaves de integración se activan llaves de pruebas y producción; tiene ambiente de pruebas documentado." }
+    requisitos: "Cuenta Bold del comercio. Para producción en la API de pagos en línea hay que pedir activación y pasar certificación."
+    docs: https://developers.bold.co/
+    condiciones: "Comisiones en su sitio (no revisadas)."
+    verificado: si
+    fuentes:
+      - https://developers.bold.co/
+      - https://developers.bold.co/pagos-en-linea/llaves-de-integracion
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Bold (soporte comercios)"
+
+  - id: epayco
+    nombre: ePayco (Davipay)
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Pasarela colombiana con más de 22 medios: tarjetas, PSE, efectivo y billeteras. Su sitio ahora redirige a la marca Davipay."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Modo pruebas en el Dashboard y en el checkout con test: true, con medios de pago de prueba." }
+    requisitos: "Cuenta ePayco/Davipay. Llaves en Dashboard > Configuración > Personalizaciones > Llaves secretas."
+    docs: https://www.davipay.com/desarrolladores/
+    condiciones: "Sin confirmar."
+    verificado: si
+    fuentes:
+      - https://www.davipay.com/desarrolladores/
+      - https://docs.davipay.com/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "ePayco (soporte)"
+
+  - id: payu-latam
+    nombre: PayU Latam
+    categoria: pagos
+    paises: [AR, BR, CL, CO, MX, PA, PE]
+    que_hace: "Pasarela regional muy usada en Colombia y Perú: tarjetas, PSE, efectivo y otros medios locales."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Entorno de pruebas de PayU documentado. No se confirmaron credenciales públicas en esta revisión." }
+    requisitos: "Cuenta de comercio PayU."
+    docs: https://developers.payulatam.com/latam/es/docs/getting-started.html
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers.payulatam.com/latam/es/docs/getting-started.html
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "PayU Latam (soporte)"
+
+  # ───────────── PAGOS · PERÚ ─────────────
+  - id: yape
+    nombre: Yape
+    categoria: pagos
+    paises: [PE]
+    que_hace: "La billetera más usada de Perú (BCP). Para cobrar en una tienda en línea se usa a través de una pasarela (Culqi, Izipay, Niubiz)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de desarrolladores de Yape. Se prueba con el sandbox de la pasarela (Culqi tiene tokens Yape)." }
+    requisitos: "Sin confirmar para conexión directa. Los pagos a usuarios (dispersión) se contratan vía procesadores como Kashio, Prontopaga o Monnet."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.yape.com.pe
+      - https://culqi.com/es/documentacion/pagos-online/cargo-unico/tokens-yape
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Yape / BCP (canal empresas)"
+    alternativas: [culqi, izipay]
+
+  - id: plin
+    nombre: Plin
+    categoria: pagos
+    paises: [PE]
+    que_hace: "Billetera de Interbank, BBVA, Scotiabank y otros bancos peruanos. En tiendas en línea se usa a través de pasarelas (Izipay tiene «Plin Interbank»)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública propia. Izipay lo ofrece en su sandbox." }
+    requisitos: "Sin confirmar: no se encontró programa público para comercios."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.plin.pe
+      - https://developers.izipay.pe/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Plin (contacto)"
+    alternativas: [izipay]
+
+  - id: culqi
+    nombre: Culqi
+    categoria: pagos
+    paises: [PE]
+    que_hace: "Pasarela peruana (grupo BCP): tarjetas, Yape, PagoEfectivo, links de pago y suscripciones."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Llaves de integración y tarjetas de prueba documentadas; API 2.0 con tokens, cargos, clientes y suscripciones." }
+    requisitos: "Cuenta Culqi. Afiliación sin costo según su sitio; requisitos de RUC sin confirmar."
+    docs: https://apidocs.culqi.com/
+    condiciones: "Sin costos de afiliación ni mantenimiento según su sitio; comisión por venta."
+    verificado: parcial
+    fuentes:
+      - https://docs.culqi.com/es/documentacion/
+      - https://culqi.com/es/documentacion/pagos-online/tarjetas-de-prueba
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Culqi (soporte)"
+
+  - id: niubiz
+    nombre: Niubiz
+    categoria: pagos
+    paises: [PE]
+    que_hace: "El mayor procesador de tarjetas de Perú (antes VisaNet): botón de pago web, links y POS."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Tiene portal de desarrolladores con «Botón de pago», pero no se pudo leer en esta revisión." }
+    requisitos: "Afiliación como comercio Niubiz (merchantId). Sin confirmar."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.niubiz.com.pe
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Niubiz (canal comercios)"
+
+  - id: izipay
+    nombre: Izipay
+    categoria: pagos
+    paises: [PE]
+    que_hace: "Pasarela peruana (Interbank): tarjeta, QR, links de pago, Yape, Plin y Apple Pay; SDK web y móvil y plugins."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox disponible 24/7 y simuladores de pago; credenciales pk_test_ se generan en su panel." }
+    requisitos: "Cuenta Izipay."
+    docs: https://developers.izipay.pe/
+    condiciones: "Sin confirmar."
+    verificado: si
+    fuentes:
+      - https://developers.izipay.pe/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Izipay (soporte)"
+
+  - id: pagoefectivo
+    nombre: PagoEfectivo
+    categoria: pagos
+    paises: [PE, EC]
+    que_hace: "Pago en efectivo o banca por internet con un código (CIP): la tienda genera el código y el cliente paga en agente, bodega o su app del banco."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se pudo leer su portal de desarrolladores. Se puede ofrecer a través de Culqi o Mercado Pago, que lo tienen en sus pruebas." }
+    requisitos: "Contrato de comercio con PagoEfectivo (credenciales de servicio). Sin confirmar."
+    docs: null
+    condiciones: "Sin confirmar. Presencia en Ecuador sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.pagoefectivo.pe
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "PagoEfectivo (contacto comercial)"
+
+  # ───────────── PAGOS · ECUADOR ─────────────
+    alternativas: [culqi, mercado-pago]
+  - id: payphone
+    nombre: Payphone
+    categoria: pagos
+    paises: [EC]
+    que_hace: "Cobros en Ecuador: cajita de pagos web, links de pago, tokenización, pagos divididos y pagos masivos."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox para probar toda la integración; pasar a producción no requiere aprobación manual según su documentación." }
+    requisitos: "Cuenta Payphone Business."
+    docs: https://docs.payphone.app/
+    condiciones: "5% + IVA por cobro con tarjeta, sin costo fijo (según su documentación)."
+    verificado: si
+    fuentes:
+      - https://docs.payphone.app/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Payphone (https://payphone.app/contacto)"
+
+  - id: datafast
+    nombre: Datafast
+    categoria: pagos
+    paises: [EC]
+    que_hace: "El principal procesador de tarjetas de Ecuador; su botón de pagos web se llama Dataweb."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Entrega credenciales de desarrollo y luego de producción; no se encontró documentación pública oficial." }
+    requisitos: "Contrato con Datafast y certificación con escaneo de vulnerabilidades antes de producción (según un integrador, sin confirmar en fuente oficial)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.datafast.com.ec
+      - https://docs.jelou.ai/en/guides/integraciones/pagos/proveedores/datafast.md
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Datafast (servicio a comercios)"
+
+  - id: kushki
+    nombre: Kushki
+    categoria: pagos
+    paises: [CL, CO, EC, MX, PE]
+    que_hace: "Adquirente regional nacido en Ecuador: tarjetas, transferencias y efectivo con una sola integración."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su documentación (docs.kushki.com) pide contraseña; no se pudo confirmar el ambiente de pruebas." }
+    requisitos: "Cuenta de comercio Kushki (sin confirmar)."
+    docs: https://docs.kushki.com/
+    condiciones: "Sin confirmar. Países: sin confirmar en fuente oficial."
+    verificado: no
+    fuentes:
+      - https://kushkipagos.com/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Kushki (contacto comercial)"
+
+  - id: deuna-ecuador
+    nombre: Deuna (Banco Pichincha)
+    categoria: pagos
+    paises: [EC]
+    que_hace: "Billetera de Banco Pichincha: el cliente paga escaneando un QR dinámico. Solo en Ecuador y en dólares."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Hay sandbox y producción según integradores; las claves las entrega el equipo comercial tras el alta (sin confirmar)." }
+    requisitos: "Alta comercial con Deuna (sin confirmar)."
+    docs: null
+    condiciones: "Reembolsos solo el mismo día y por el total (según integradores). Ojo: no confundir con DEUNA (deuna.com), otra empresa de checkout."
+    verificado: no
+    fuentes:
+      - https://www.deuna.ec
+      - https://docs.deuna.com/docs/deuna-wallet-via-widget
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Deuna Ecuador (canal comercios)"
+
+  - id: banco-pichincha
+    nombre: Banco Pichincha (APIs)
+    categoria: pagos
+    paises: [EC]
+    que_hace: "El banco más grande de Ecuador. No tiene portal público de APIs para comercios; para cobrar se usa Deuna o una pasarela."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No hay ambiente público. El portal con sandbox que aparece en buscadores es de Banco Pichincha España, otra entidad." }
+    requisitos: "Acuerdo empresarial con el banco (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.pichincha.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Banco Pichincha (banca empresas)"
+
+  # ───────────── PAGOS · VENEZUELA ─────────────
+  - id: mercantil-pago-movil
+    nombre: Mercantil Banco (Pago Móvil C2P y botón de pago)
+    categoria: pagos
+    paises: [VE]
+    que_hace: "Cobrar en Venezuela con Pago Móvil C2P (el cliente da su clave de pago) o tarjeta, mediante el portal de APIs de Mercantil."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública; las claves se emiten en el portal de APIs del banco tras el contrato (sin confirmar)." }
+    requisitos: "Ser comercio afiliado a Mercantil con contrato de API (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.mercantilbanco.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Mercantil Banco (banca empresas)"
+
+  - id: banesco-pagos
+    nombre: Banesco (Suite BanescoPagos)
+    categoria: pagos
+    paises: [VE]
+    que_hace: "Herramientas de Banesco para comercios: validar al instante Pago Móvil recibido, dar vuelto por Pago Móvil y cobrar con QR."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No se encontró API pública ni ambiente de pruebas; se usa desde su app para comercios." }
+    requisitos: "Cliente Banesco con datos actualizados, Pago Móvil y afiliación a cada servicio (según prensa; sin confirmar en fuente oficial)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.banesco.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Banesco (banca empresas)"
+
+  # ───────────── FACTURACIÓN Y CONTABILIDAD ─────────────
+  - id: alegra
+    nombre: Alegra
+    categoria: facturacion
+    paises: [CO, PE]
+    que_hace: "Programa de contabilidad y facturación electrónica en la nube muy usado por pymes de Colombia; API para facturas, pagos, inventario, contactos y reportes."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar: la documentación no menciona sandbox. Tiene prueba gratis del programa (sin confirmar duración)." }
+    requisitos: "Cuenta Alegra; usuario y token de API (sin confirmar el plan que lo incluye)."
+    docs: https://developer.alegra.com/
+    condiciones: "Sin confirmar. También opera en México, Costa Rica, Panamá, República Dominicana y España según su documentación."
+    mcp: { tipo: remoto, donde: "https://developer.alegra.com/mcp (sin confirmar si opera la cuenta o solo consulta la documentación)", fuente: https://developer.alegra.com/docs/mcp }
+    verificado: parcial
+    fuentes:
+      - https://developer.alegra.com/
+      - https://developer.alegra.com/docs/mcp
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Alegra (soporte)"
+
+  - id: siigo
+    nombre: Siigo
+    categoria: facturacion
+    paises: [CO, EC, PE]
+    que_hace: "El programa contable y de facturación electrónica más usado en Colombia (Siigo Nube): API para productos, clientes, facturas, notas crédito y reportes."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "La documentación no menciona sandbox; hay que pedir ambiente de pruebas a soporte (sin confirmar)." }
+    requisitos: "Plan de Siigo Nube que incluya API; usuario, access key y Partner-Id generados en Siigo (según integradores, sin confirmar)."
+    docs: https://developers.siigo.com/docs/siigoapi/
+    condiciones: "Sin confirmar. Presencia en Ecuador y Perú sin confirmar en la API."
+    verificado: parcial
+    fuentes:
+      - https://developers.siigo.com/docs/siigoapi/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Siigo (soporte)"
+
+  - id: world-office
+    nombre: World Office
+    categoria: facturacion
+    paises: [CO]
+    que_hace: "Programa contable colombiano para pymes y contadores (contabilidad, nómina, inventario, punto de venta)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública documentada." }
+    requisitos: "Sin confirmar: preguntar a World Office si da acceso de API a socios."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.worldoffice.com.co
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "World Office Colombia (contacto)"
+
+  - id: factus
+    nombre: Factus
+    categoria: facturacion
+    paises: [CO]
+    que_hace: "API colombiana para emitir factura electrónica válida ante la DIAN, bajar PDF/XML y registrar eventos RADIAN."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Sandbox en https://api-sandbox.factus.com.co según documentación de terceros; sin confirmar en fuente oficial." }
+    requisitos: "Cuenta Factus (OAuth2; tokens de una hora). Sin confirmar."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.factus.com.co
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Factus (soporte)"
+
+  - id: the-factory-hka
+    nombre: The Factory HKA
+    categoria: facturacion
+    paises: [CO, PE, VE]
+    que_hace: "Proveedor de factura electrónica (Colombia, Perú) e imprenta digital (Venezuela); servicio web para que tu programa emita facturas."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "En Colombia tiene ambiente demo (demorecepcion21.thefactoryhka.com.co) que no transmite a la DIAN; el token lo entrega HKA." }
+    requisitos: "Contrato con The Factory HKA; NIT y token de empresa (Colombia). Perú y Venezuela: sin confirmar."
+    docs: https://felcowiki.thefactoryhka.com.co/index.php/Generalities_-_Direct_Integration_Manual_Index_-_Electronic_Bill
+    condiciones: "Servicio web SOAP en Colombia. Sin confirmar precios."
+    verificado: parcial
+    fuentes:
+      - https://felcowiki.thefactoryhka.com.co/index.php/Generalities_-_HKA_Reception_Direct_Integration_Manual_Index
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "The Factory HKA (comercial)"
+
+  - id: dian-facturacion
+    nombre: DIAN – Factura electrónica
+    categoria: facturacion
+    paises: [CO]
+    que_hace: "La autoridad de impuestos de Colombia valida cada factura electrónica. Tiene un facturador gratis en su portal y un servicio web para software propio."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "El proceso de habilitación incluye un set de pruebas antes de quedar «Habilitado»." }
+    requisitos: "RUT, firma digital, rangos de numeración en MUISCA y habilitación como facturador (con software propio o proveedor)."
+    docs: https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/
+    condiciones: "Gratis. El anexo técnico cambia por resolución (Resolución 000042 de 2020 y sus actualizaciones)."
+    verificado: parcial
+    fuentes:
+      - https://micrositios.dian.gov.co/sistema-de-facturacion-electronica/facturacion-preguntas-frecuentes/
+    logo:
+      estado: sin_confirmar
+      regla: "Sello de una entidad del Estado; no se encontró regla para terceros."
+      fuente: null
+      archivo: null
+
+  - id: nubefact
+    nombre: Nubefact
+    categoria: facturacion
+    paises: [PE]
+    que_hace: "Proveedor (OSE/PSE) de factura electrónica en Perú: envías un JSON o TXT y Nubefact arma PDF y XML, lo manda a SUNAT y guarda la constancia."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Prueba gratis con registro: entrega una RUTA y un TOKEN para probar la integración (duración sin confirmar)." }
+    requisitos: "Cuenta Nubefact con RUC."
+    docs: https://www.nubefact.com/integracion
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://www.nubefact.com/integracion
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Nubefact (soporte)"
+
+  - id: sunat-see
+    nombre: SUNAT – Comprobantes electrónicos
+    categoria: facturacion
+    paises: [PE]
+    que_hace: "La autoridad de impuestos de Perú. Se emite con su facturador, con software propio (SEE del contribuyente) o a través de un OSE/PSE."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Servicio BETA de SUNAT para probar antes de la homologación o producción (no para pruebas de carga)." }
+    requisitos: "RUC, clave SOL, certificado digital y homologación si se usa software propio."
+    docs: https://cpe.sunat.gob.pe/informacion_general/conceptos_generales
+    condiciones: "Gratis. Reglas actualizadas en 2026 (Resolución 000048-2026/SUNAT)."
+    verificado: parcial
+    fuentes:
+      - https://orientacion.sunat.gob.pe/12-pautas-servicio-beta
+      - https://cpe.sunat.gob.pe/aliados/pse
+    logo:
+      estado: sin_confirmar
+      regla: "Sello de una entidad del Estado; no se encontró regla para terceros."
+      fuente: null
+      archivo: null
+
+  - id: datil
+    nombre: Dátil
+    categoria: facturacion
+    paises: [EC]
+    que_hace: "API para emitir facturas, retenciones, notas y guías de remisión electrónicas ante el SRI de Ecuador; firma, envía y manda el correo en segundos."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Campo ambiente: 1 = pruebas, 2 = producción." }
+    requisitos: "Cuenta en app.datil.co (clave X-Key) y certificado de firma electrónica (X-Password)."
+    docs: https://datil.dev/
+    condiciones: "Precios sin confirmar."
+    verificado: si
+    fuentes:
+      - https://datil.dev/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Dátil (soporte)"
+
+  - id: sri-comprobantes
+    nombre: SRI – Comprobantes electrónicos
+    categoria: facturacion
+    paises: [EC]
+    que_hace: "La autoridad de impuestos de Ecuador recibe y autoriza los comprobantes electrónicos por servicio web."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Autorización gratuita de ambiente de pruebas en SRI en línea (sin validez tributaria)." }
+    requisitos: "RUC, clave del SRI, firma electrónica y autorización de ambiente de pruebas y luego de producción."
+    docs: https://www.gob.ec/sri/tramites/autorizacion-ambientes-pruebas-comprobantes-electronicos
+    condiciones: "Gratis."
+    verificado: parcial
+    fuentes:
+      - https://www.gob.ec/sri/tramites/autorizacion-ambientes-pruebas-comprobantes-electronicos
+      - https://www.gob.ec/sri/tramites/autorizacion-ambientes-produccion-comprobantes-electronicos
+    logo:
+      estado: sin_confirmar
+      regla: "Sello de una entidad del Estado; no se encontró regla para terceros."
+      fuente: null
+      archivo: null
+
+  - id: contifico
+    nombre: Siigo Contífico
+    categoria: facturacion
+    paises: [EC]
+    que_hace: "Programa contable y de facturación electrónica de Ecuador (hoy parte de Siigo)."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública; las credenciales de API se piden a soporte (según integradores)." }
+    requisitos: "Plan con API (desde Sistema Contable Plus según un integrador; sin confirmar) y credenciales entregadas por soporte."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://siigo.com/ec/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Siigo Contífico (soporte Ecuador)"
+
+  - id: seniat-factura-digital
+    nombre: SENIAT – Factura digital
+    categoria: facturacion
+    paises: [VE]
+    que_hace: "En Venezuela las facturas digitales se emiten por una imprenta digital autorizada o por la API del SENIAT; desde 2026 las máquinas fiscales dejan de ser obligatorias."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación técnica oficial de la API del SENIAT." }
+    requisitos: "RIF y contrato con una imprenta digital con providencia vigente (lista en el portal del SENIAT). Sin confirmar."
+    docs: null
+    condiciones: "Norma vigente: Providencia SNAT/2026/00093 (sin confirmar texto oficial); la 2014/0032 quedó derogada."
+    verificado: no
+    fuentes:
+      - https://www.seniat.gob.ve
+    logo:
+      estado: sin_confirmar
+      regla: "Sello de una entidad del Estado; no se encontró regla para terceros."
+      fuente: null
+      archivo: null
+
+  # ───────────── ENVÍOS ─────────────
+  - id: coordinadora
+    nombre: Coordinadora
+    categoria: envios
+    paises: [CO]
+    que_hace: "Una de las transportadoras más grandes de Colombia; tiene portal de desarrolladores y app para Shopify."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Tiene ambiente de pruebas (api-test.coordinadora.tech) según su portal; el portal pide iniciar sesión." }
+    requisitos: "Credenciales de cliente emitidas por Coordinadora para cada servicio (sin confirmar)."
+    alternativas: [envia-com, mipaquete]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers.coordinadora.com/api/186
+      - https://apps.shopify.com/coordinadora-1
+      - https://envia.com/sitemap.xml
+      - https://www.mipaquete.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Coordinadora (comercial)"
+
+  - id: interrapidisimo
+    nombre: Interrapidísimo
+    categoria: envios
+    paises: [CO]
+    que_hace: "Mensajería con muy amplia cobertura en municipios de Colombia."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API oficial pública; solo rastreo vía terceros (Track123, TrackingMore)." }
+    requisitos: "Cuenta empresa con Interrapidísimo; acceso de integración a pedir al área comercial (sin confirmar)."
+    alternativas: [envia-com]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.interrapidisimo.com
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Interrapidísimo (comercial)"
+
+  - id: envia-com
+    nombre: Envia.com
+    categoria: envios
+    paises: [AR, BR, CL, CO, ES, IN, MX, PE, US]
+    que_hace: "Agregador de envíos: cotiza con muchas transportadoras a la vez, crea la guía y rastrea. Tiene guías por país para Colombia y Perú (también México, Chile y otros)."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox en api-test.envia.com (tarifas y guías) y queries.test.envia.com (consultas)." }
+    requisitos: "Cuenta Envia y token. Las guías reales se cobran del saldo."
+    docs: https://docs.envia.com/
+    condiciones: "Los errores llegan como HTTP 200 con meta: error. Ojo: no es la transportadora colombiana «Envía» (Colvanes)."
+    verificado: si
+    fuentes:
+      - https://docs.envia.com/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Envia.com (soporte)"
+
+  - id: mipaquete
+    nombre: Mipaquete
+    categoria: envios
+    paises: [CO]
+    que_hace: "Agregador colombiano de envíos: cotiza y despacha con Servientrega, Envía, Coordinadora y TCC desde una sola cuenta."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Un SDK comunitario muestra modo sandbox; no se encontró documentación oficial." }
+    requisitos: "Cuenta Mipaquete (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.mipaquete.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Mipaquete (soporte)"
+
+  - id: olva-courier
+    nombre: Olva Courier
+    categoria: envios
+    paises: [PE]
+    que_hace: "Courier con cobertura nacional en Perú."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública; carga masiva de guías por Excel en su web, o integración vía terceros (Chazki, Envíame, AfterShip para rastreo)." }
+    requisitos: "Cuenta empresa en Olva (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.olvacourier.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Olva Courier (comercial)"
+
+  - id: shalom
+    nombre: Shalom
+    categoria: envios
+    paises: [PE]
+    que_hace: "Envíos a agencias en todo Perú, muy usado por tiendas en línea para provincias."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró API pública; las guías se generan en su web o app." }
+    requisitos: "Cuenta empresa con Shalom; acceso de integración a pedir directamente (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.shalom.com.pe
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Shalom (contacto)"
+
+  - id: urbaner
+    nombre: Urbaner
+    categoria: envios
+    paises: [PE]
+    que_hace: "Envíos rápidos en Lima (motorizados). Tiene app para Shopify que crea los pedidos y los sigue."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de API; solo su app de Shopify." }
+    requisitos: "Cuenta Urbaner (sin confirmar)."
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://apps.shopify.com/urbaner
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Urbaner (soporte)"
+
+  # ───────────── VENTAS ─────────────
+  - id: falabella-seller-center
+    nombre: Falabella Seller Center
+    categoria: ventas
+    paises: [CL, CO, PE]
+    que_hace: "Vender en falabella.com (que absorbió a Linio): API para productos, stock, precios, pedidos y facturas."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar si hay ambiente de pruebas." }
+    requisitos: "Ser vendedor aprobado en Falabella Seller Center; cada llamada se firma con HMAC-SHA256 usando tu UserID y API key."
+    docs: https://developers.falabella.com/reference/signing-requests
+    condiciones: "Linio cerró en México (2024) y en Ecuador y Panamá; en Colombia y Perú quedó dentro de falabella.com."
+    verificado: parcial
+    fuentes:
+      - https://developers.falabella.com/reference/signing-requests
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Falabella Seller Center (soporte vendedores)"

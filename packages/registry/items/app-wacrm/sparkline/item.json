@@ -1,0 +1,41 @@
+{
+  "name": "sparkline",
+  "title": "Sparkline (wacrm)",
+  "description": "Componente de la app ArnasDon/wacrm, extraído tal cual (src/components/dashboard/sparkline.tsx).",
+  "library": "app-wacrm",
+  "categories": [
+    "chart"
+  ],
+  "tags": [
+    "app-wacrm",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "Sparkline",
+  "files": [
+    "sparkline.tsx"
+  ],
+  "dependencies": [
+    "recharts"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/ArnasDon/wacrm/blob/c81299d1488aac02fa584f68d97c2524c1e7a661/src/components/dashboard/sparkline.tsx",
+    "repo": "https://github.com/ArnasDon/wacrm",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "ArnasDon"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

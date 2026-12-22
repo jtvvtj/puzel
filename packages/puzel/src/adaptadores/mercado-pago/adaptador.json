@@ -1,0 +1,12 @@
+{
+  "id": "mercado-pago",
+  "modulo": "modulo.ts",
+  "archivo": "mercado-pago.ts",
+  "claves": [
+    { "nombre": "MP_ACCESS_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.mercado_pago.clave.access_token" },
+    { "nombre": "MP_WEBHOOK_SECRETO", "obligatoria": true, "secreta": true, "explica": "adaptador.mercado_pago.clave.webhook_secreto" },
+    { "nombre": "MP_WEBHOOK_SECRETO_ANTERIOR", "obligatoria": false, "secreta": true, "explica": "adaptador.mercado_pago.clave.webhook_secreto_anterior" },
+    { "nombre": "MP_AMBIENTE", "obligatoria": false, "secreta": false, "explica": "adaptador.mercado_pago.clave.ambiente" }
+  ],
+  "uso": "adaptador.mercado_pago.uso"
+}

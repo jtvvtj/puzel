@@ -1,0 +1,11 @@
+{
+  "id": "conekta",
+  "modulo": "modulo.ts",
+  "archivo": "conekta.ts",
+  "claves": [
+    { "nombre": "CONEKTA_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.conekta.clave.ambiente" },
+    { "nombre": "CONEKTA_LLAVE_PRIVADA", "obligatoria": true, "secreta": true, "explica": "adaptador.conekta.clave.llave_privada" },
+    { "nombre": "CONEKTA_LLAVE_WEBHOOK", "obligatoria": true, "secreta": false, "explica": "adaptador.conekta.clave.llave_webhook" }
+  ],
+  "uso": "adaptador.conekta.uso"
+}

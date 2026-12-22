@@ -1,0 +1,46 @@
+{
+  "name": "math-equation",
+  "title": "Math Equation (workout-cool)",
+  "description": "Componente de la app Snouzy/workout-cool, extraído tal cual (app/[locale]/(app)/tools/bmi-calculator/shared/components/MathEquation.tsx).",
+  "library": "app-workout-cool",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-workout-cool",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MathEquation",
+  "files": [
+    "math-equation.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "equation": {
+      "type": "text"
+    },
+    "display": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Snouzy/workout-cool/blob/d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e/app/[locale]/(app)/tools/bmi-calculator/shared/components/MathEquation.tsx",
+    "repo": "https://github.com/Snouzy/workout-cool",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Snouzy"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

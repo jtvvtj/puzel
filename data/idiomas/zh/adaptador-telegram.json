@@ -1,0 +1,6 @@
+{
+  "adaptador.telegram.clave.chat": "机器人发送通知的聊天（一个数字；群组以 - 开头），或你的频道 @名称。想知道数字，就给机器人发条消息，然后查看 getUpdates。",
+  "adaptador.telegram.clave.secreto_webhook": "你自己设定的密码（字母、数字、_ 和 -，最多 256 个），用来确认通知来自 Telegram。只在机器人需要接收消息时使用。它是机密。",
+  "adaptador.telegram.clave.token": "你的 Telegram 机器人密钥。在 Telegram 里向 @BotFather 申请：发送 /newbot 并按步骤操作。它是机密：只能放在 .env 里。",
+  "adaptador.telegram.uso": "enviarMensaje({ texto }) 向 TELEGRAM_CHAT_ID 的聊天发送通知。要接收消息：先调用一次 configurarWebhook({ url })，然后在那个路由里先用 verificarWebhook(req.headers) 检查，再读取通知。"
+}

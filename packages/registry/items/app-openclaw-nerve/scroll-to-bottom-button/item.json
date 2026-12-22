@@ -1,0 +1,43 @@
+{
+  "name": "scroll-to-bottom-button",
+  "title": "Scroll To Bottom Button (openclaw-nerve)",
+  "description": "Componente de la app daggerhashimoto/openclaw-nerve, extraído tal cual (src/features/chat/components/ScrollToBottomButton.tsx).",
+  "library": "app-openclaw-nerve",
+  "categories": [
+    "button"
+  ],
+  "tags": [
+    "app-openclaw-nerve",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ScrollToBottomButton",
+  "files": [
+    "scroll-to-bottom-button.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "unreadCount": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/daggerhashimoto/openclaw-nerve/blob/e74065ec59d66ba61071d06224b141632620a46d/src/features/chat/components/ScrollToBottomButton.tsx",
+    "repo": "https://github.com/daggerhashimoto/openclaw-nerve",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "daggerhashimoto"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

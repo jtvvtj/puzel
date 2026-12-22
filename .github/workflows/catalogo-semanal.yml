@@ -1,0 +1,54 @@
+# Revisión semanal del catálogo de apps: pregunta a GitHub si cada app de data/apps/index.json sigue viva (borrada o
+# privada, archivada, licencia cambiada, dueño o nombre cambiado). NO borra nada: deja marcas en
+# data/apps/revision-semanal.json y lo deja como archivo descargable («revision-semanal», 30 días) con un resumen.
+# No abre PR aquí: este repo se genera desde el privado, así que el archivo se lleva allá y entra por el camino normal
+# (gh run download -R jtvvtj/puzel -n revision-semanal).
+# Si GitHub no contesta claro o cambian demasiadas de golpe (más del 3 %), no propone nada y la ejecución queda en rojo
+# con el aviso: eso es una falla de GitHub o del token, no borrados reales.
+#   Sola los lunes, o a mano: gh workflow run catalogo-semanal.yml -R jtvvtj/puzel
+# Minutos: ~10 (Linux, cuenta x1). Pedidos: ~250 consultas GraphQL de 50 repos + las confirmaciones, dentro del límite del token.
+name: Catálogo (revisión semanal)
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: catalogo-semanal
+  cancel-in-progress: false
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  DO_NOT_TRACK: 1
+jobs:
+  revisar:
+    name: Preguntar a GitHub por cada app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      cambios: ${{ steps.revisar.outputs.cambios }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Pruebas de la revisión (con respuestas de mentira)
+        run: pnpm --filter @tgh/catalog exec vitest run test/revision-semanal.test.ts
+      - id: revisar
+        name: Revisar el catálogo
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pnpm --filter @tgh/catalog revision --escribir --informe "$RUNNER_TEMP/informe.md"
+          if git diff --quiet -- data/apps/revision-semanal.json && [ -z "$(git ls-files --others -- data/apps/revision-semanal.json)" ]; then
+            echo "Nada nuevo esta semana: todas las apps siguen como estaban." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "cambios=false" >> "$GITHUB_OUTPUT"
+          else
+            cat "$RUNNER_TEMP/informe.md" >> "$GITHUB_STEP_SUMMARY"
+            mkdir -p "$RUNNER_TEMP/sale" && cp data/apps/revision-semanal.json "$RUNNER_TEMP/informe.md" "$RUNNER_TEMP/sale/"
+            echo "cambios=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.revisar.outputs.cambios == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: revision-semanal, path: '${{ runner.temp }}/sale', retention-days: 30 }

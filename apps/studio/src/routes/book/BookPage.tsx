@@ -28,7 +28,7 @@ import { FiltersPanel, facetLabel, type FacetKey, type FacetOption } from './Fil
 import { MoreLibraries } from '@/components/libraries/MoreLibraries'
 import { VirtualGrid } from './VirtualGrid'
 import { CollectionHeader, LibraryHeader } from './Headers'
-import { t, useT } from '@/lib/idioma'
+import { t, useT, locale } from '@/lib/idioma'
 
 const FACETS: FacetKey[] = ['cat', 'lib', 'lic', 'platform', 'status']
 const parseList = (v?: string) => (v ? v.split(',').filter(Boolean) : [])
@@ -150,7 +150,7 @@ export function BookPage() {
         .map((v) => ({ value: v, label: facetLabel(key, v), count: counts.get(v) ?? 0 }))
         // ocultar opciones que no existen en todo el catálogo (p. ej. "mobile" si no hay ninguno)
         .filter((o) => o.count > 0 || selected[key].includes(o.value) || (key !== 'platform' && key !== 'lic' && key !== 'status' && bookItems.some((i) => facetValues(i, key).includes(o.value))))
-      if (key === 'cat' || key === 'lib') opts.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'es'))
+      if (key === 'cat' || key === 'lib') opts.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale()))
       out[key] = opts
     }
     return out
@@ -237,7 +237,7 @@ export function BookPage() {
                     scrollRef.current?.querySelector<HTMLElement>('[data-card-index="0"] a')?.focus()
                   }
                 }}
-                placeholder={tr('piezas.book.buscar_en', { n: bookItems.length.toLocaleString('es') })}
+                placeholder={tr('piezas.book.buscar_en', { n: bookItems.length.toLocaleString(locale()) })}
                 className="h-10 w-full rounded-xl border bg-card pr-24 pl-9 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {q ? (
@@ -259,7 +259,7 @@ export function BookPage() {
 
           <div className="mt-2 flex min-h-6 flex-wrap items-center gap-1.5 text-xs">
             <p className="mr-1 text-muted-foreground" aria-live="polite" aria-atomic>
-              <b className="font-semibold text-foreground tabular-nums">{sorted.length.toLocaleString('es')}</b> {sorted.length === 1 ? tr('piezas.book.resultado') : tr('piezas.book.resultados_palabra')}
+              <b className="font-semibold text-foreground tabular-nums">{sorted.length.toLocaleString(locale())}</b> {sorted.length === 1 ? tr('piezas.book.resultado') : tr('piezas.book.resultados_palabra')}
               {view.kind === 'favorites' && tr('piezas.book.en_favoritos')}
               {activeCollection && tr('piezas.book.en_coleccion', { nombre: activeCollection.name })}
             </p>

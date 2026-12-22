@@ -9,7 +9,7 @@ import { Barra, Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Hoja, Lista, Nu
 import { btn, Button } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
 import { Anotar, Puntito, useNotasDe } from '@/escritorio/Notas'
@@ -55,7 +55,7 @@ export const Cargada = <T,>({ d, children }: { d: { datos: T | null; error: stri
 }
 
 // ---------------------------------------------------------------- qué falta
-export interface Paso { id: string; titulo: string; porque: string; listo: boolean; hacer?: string }
+export interface Paso { id: string; titulo: string; porque: string; listo: boolean; hacer?: string; conexion?: string }
 const CORTO: Record<string, string> = {
   get hecha() { return tr('pantalla-mi-3.corto.hecha') },
   get probada() { return tr('pantalla-mi-3.corto.probada') },
@@ -85,6 +85,7 @@ export function Falta({ a, d: dado }: { a: Resumen; d?: Cargable<DatosFalta> }) 
           if (p.id === 'hecha' || p.hacer === 'seguir') return <Link to={p.id === 'probada' && p.listo ? '/mi/revisar' : '/mi'} search={p.id === 'probada' && p.listo ? { pestana: 'pruebas' } : undefined} className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? (p.id === 'hecha' ? tr('pantalla-mi-3.falta.abrirla') : tr('pantalla-mi-3.falta.ver_pruebas')) : tr('pantalla-mi-3.falta.seguir')}</Link>
           if (p.hacer === 'copia') return <Link to="/mi/copia" className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{p.listo ? tr('pantalla-mi-3.comun.ver') : tr('pantalla-mi-3.falta.guardar_copia')}</Link>
           if (p.hacer === 'fotos') return <Link to="/mi" className={btn({ variant: v, size: 'md' })}>{tr('pantalla-mi-3.falta.ponerlas')}</Link>
+          if (p.hacer === 'conexion') return <Link to="/conexiones" search={p.conexion ? { ver: p.conexion } : {}} className={btn({ variant: p.listo ? 'ghost' : v, size: 'md' })}>{tr('tienda.falta.ir')}</Link>
           if (p.hacer === 'textos') return <Button variant={v} size="md" onClick={() => pedirle(`Completa los textos que quedaron en blanco (${p.porque.split(': ')[1] ?? ''}). Estos son los míos:\n`)}>{tr('pantalla-mi-3.comun.ayudame')}</Button>
           return p.listo ? null : <Link to="/mi/terminar" search={{ pestana: 'internet' }} className={btn({ variant: v, size: 'md' })}>{tr('pantalla-mi-3.comun.ayudame')}</Link>
         }
@@ -518,7 +519,7 @@ function Guardar({ a, c, alGuardar }: { a: Resumen; c: Copias; alGuardar: () => 
           <Punto />
           <p className="min-w-0 flex-1">
             <span className="font-semibold">{tr('pantalla-mi-3.guardar.guardada_en', { cuenta: c.copia.cuenta })}</span>
-            <span className="block text-sm text-muted-foreground">{c.copia.publica ? tr('pantalla-mi-3.guardar.cualquiera_puede') : tr('pantalla-mi-3.guardar.solo_tu_ves')} · {new Intl.DateTimeFormat('es', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(c.copia.cuando))}</span>
+            <span className="block text-sm text-muted-foreground">{c.copia.publica ? tr('pantalla-mi-3.guardar.cualquiera_puede') : tr('pantalla-mi-3.guardar.solo_tu_ves')} · {new Intl.DateTimeFormat(locale(), { dateStyle: 'long', timeStyle: 'short' }).format(new Date(c.copia.cuando))}</span>
           </p>
           <a href={c.copia.url} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>{tr('pantalla-mi-3.guardar.verla')} <ArrowUpRight /></a>
         </div>
@@ -609,7 +610,7 @@ export function Publica({ a, pendientes = 0, alVerFalta }: { a: Resumen; pendien
               </label>
             ))}
           </div>
-          <p className="text-sm text-muted-foreground">{tr('pantalla-mi-3.publicar.precios_antes')}{new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(x.revisado))}{tr('pantalla-mi-3.publicar.precios_despues')}<a className="text-enlace underline underline-offset-2" href={x.opciones[elegida]?.url} target="_blank" rel="noreferrer">{tr('pantalla-mi-3.publicar.el_sitio_de', { nombre: x.opciones[elegida]?.nombre })}</a>{tr('pantalla-mi-3.publicar.punto')}</p>
+          <p className="text-sm text-muted-foreground">{tr('pantalla-mi-3.publicar.precios_antes')}{new Intl.DateTimeFormat(locale(), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(x.revisado))}{tr('pantalla-mi-3.publicar.precios_despues')}<a className="text-enlace underline underline-offset-2" href={x.opciones[elegida]?.url} target="_blank" rel="noreferrer">{tr('pantalla-mi-3.publicar.el_sitio_de', { nombre: x.opciones[elegida]?.nombre })}</a>{tr('pantalla-mi-3.publicar.punto')}</p>
           <Caja>
             <Cabeza nota={x.pasos.length}>{tr('pantalla-mi-3.publicar.los_pasos')}</Cabeza>
             <ol className="divide-y">

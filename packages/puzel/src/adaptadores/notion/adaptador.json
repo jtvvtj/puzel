@@ -1,0 +1,11 @@
+{
+  "id": "notion",
+  "modulo": "modulo.ts",
+  "archivo": "notion.ts",
+  "claves": [
+    { "nombre": "NOTION_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.notion.clave.token" },
+    { "nombre": "NOTION_BASE_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.notion.clave.base" },
+    { "nombre": "NOTION_FUENTE_ID", "obligatoria": false, "secreta": false, "explica": "adaptador.notion.clave.fuente" }
+  ],
+  "uso": "adaptador.notion.uso"
+}

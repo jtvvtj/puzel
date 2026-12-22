@@ -1,0 +1,6 @@
+{
+  "adaptador.openrouter.clave.api_key": "Clave de OpenRouter. Se crea en openrouter.ai, en «Keys». Una cuenta por persona: está prohibido abrir varias para juntar límites gratis. Es secreta: va solo en .env.",
+  "adaptador.openrouter.clave.modelo": "El modelo que quieres usar, por ejemplo uno que termine en «:free». Vacío = el primer modelo gratis disponible.",
+  "adaptador.openrouter.clave.permitir_pago": "Pon «si» solo si aceptas usar modelos que cobran. Vacío = solo modelos gratis.",
+  "adaptador.openrouter.uso": "preguntarIA('tu pregunta') desde tu servidor. Los modelos gratis tienen límite (50 al día) y algunos guardan lo que les mandas: no envíes datos personales."
+}

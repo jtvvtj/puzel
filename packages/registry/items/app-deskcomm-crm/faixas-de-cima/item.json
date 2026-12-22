@@ -1,0 +1,44 @@
+{
+  "name": "faixas-de-cima",
+  "title": "Faixas De Cima (DeskcommCRM)",
+  "description": "Componente de la app melgarafael/DeskcommCRM, extraído tal cual (components/shell/FaixasDeCima.tsx).",
+  "library": "app-deskcomm-crm",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "app-deskcomm-crm",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "FaixasDeCima",
+  "files": [
+    "faixas-de-cima.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/melgarafael/DeskcommCRM/blob/df25973096875affdd4682845a0e55c07468bf5e/components/shell/FaixasDeCima.tsx",
+    "repo": "https://github.com/melgarafael/DeskcommCRM",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "melgarafael"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

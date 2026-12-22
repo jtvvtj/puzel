@@ -1,0 +1,13 @@
+{
+  "id": "shopify",
+  "modulo": "modulo.ts",
+  "archivo": "shopify.ts",
+  "claves": [
+    { "nombre": "SHOPIFY_TIENDA", "obligatoria": true, "secreta": false, "explica": "adaptador.shopify.clave.tienda" },
+    { "nombre": "SHOPIFY_CLIENT_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.shopify.clave.client_id" },
+    { "nombre": "SHOPIFY_CLIENT_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.shopify.clave.client_secret" },
+    { "nombre": "SHOPIFY_ACCESS_TOKEN", "obligatoria": false, "secreta": true, "explica": "adaptador.shopify.clave.access_token" },
+    { "nombre": "SHOPIFY_API_VERSION", "obligatoria": false, "secreta": false, "explica": "adaptador.shopify.clave.version" }
+  ],
+  "uso": "adaptador.shopify.uso"
+}

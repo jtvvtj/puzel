@@ -1,0 +1,11 @@
+{
+  "id": "google-calendar",
+  "modulo": "modulo.ts",
+  "archivo": "calendario.ts",
+  "claves": [
+    { "nombre": "GOOGLE_CUENTA_SERVICIO_CORREO", "obligatoria": true, "secreta": false, "explica": "adaptador.google_calendar.clave.correo" },
+    { "nombre": "GOOGLE_CUENTA_SERVICIO_LLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.google_calendar.clave.llave" },
+    { "nombre": "GOOGLE_CALENDARIO_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.google_calendar.clave.calendario" }
+  ],
+  "uso": "adaptador.google_calendar.uso"
+}

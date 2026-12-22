@@ -1,0 +1,10 @@
+{
+  "id": "google-maps",
+  "modulo": "modulo.ts",
+  "archivo": "google-maps.ts",
+  "claves": [
+    { "nombre": "GOOGLE_MAPS_CLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.google_maps.clave.clave" },
+    { "nombre": "GOOGLE_MAPS_REGION", "obligatoria": false, "secreta": false, "explica": "adaptador.google_maps.clave.region" }
+  ],
+  "uso": "adaptador.google_maps.uso"
+}

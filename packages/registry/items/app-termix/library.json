@@ -1,0 +1,9 @@
+{
+  "library": "app-termix",
+  "title": "Termix",
+  "url": "https://github.com/Termix-SSH/Termix",
+  "repo": "https://github.com/Termix-SSH/Termix",
+  "license": "Apache-2.0",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app Termix-SSH/Termix (SHA bf67af7dfa) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

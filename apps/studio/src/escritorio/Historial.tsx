@@ -6,11 +6,11 @@ import { useState } from 'react'
 import { Dicho, Espera, Etiqueta, Hoja } from '@/components/piezas-ui'
 import { Button, toast } from '@/components/ui'
 import { pedir, textoDe, useDatos, type AppT, type Version } from '@/lib/taller'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 
 const hace = (x: string) => {
   const m = Math.round((Date.now() - new Date(x).getTime()) / 60_000)
-  return m < 1 ? tr('pantalla-archivos.comun.reciente') : m < 60 ? tr('pantalla-archivos.comun.hace_minutos', { n: m }) : m < 1440 ? tr('pantalla-archivos.comun.hace_horas', { n: Math.round(m / 60) }) : new Date(x).toLocaleString('es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+  return m < 1 ? tr('pantalla-archivos.comun.reciente') : m < 60 ? tr('pantalla-archivos.comun.hace_minutos', { n: m }) : m < 1440 ? tr('pantalla-archivos.comun.hace_horas', { n: Math.round(m / 60) }) : new Date(x).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 }
 const COLOR: [RegExp, string][] = [[/^Tú$/, 'bg-[#62b4d8]/15 text-[#8fd0ee]'], [/^Chat/, 'bg-violet-500/15 text-violet-300'], [/terminal/, 'bg-amber-500/15 text-amber-300'], [/^Afuera$/, 'bg-white/10 text-muted-foreground']]
 function Quien({ q }: { q?: string }) {

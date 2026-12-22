@@ -1,0 +1,6 @@
+{
+  "adaptador.transbank_webpay.clave.ambiente": "Set «produccion» only once Transbank has given you your keys. Empty = integration environment: tests without charging, with Transbank's public test code and key.",
+  "adaptador.transbank_webpay.clave.codigo": "Your Webpay Plus commerce code. Transbank gives it to you when you sign up and validate your integration.",
+  "adaptador.transbank_webpay.clave.llave": "Your Webpay Plus secret key (Api Key Secret). Transbank gives it to you after validation. It's secret: it goes only in .env.",
+  "adaptador.transbank_webpay.uso": "crearPago({ ordenCompra, sesion, monto, volverA }) and send the person to irA; when they come back, leerVuelta(...) and confirmarPago(token) only once. devolver(token, monto) to refund."
+}

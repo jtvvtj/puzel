@@ -1,0 +1,10 @@
+{
+  "id": "khipu",
+  "modulo": "modulo.ts",
+  "archivo": "khipu.ts",
+  "claves": [
+    { "nombre": "KHIPU_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.khipu.clave.api_key" },
+    { "nombre": "KHIPU_SECRETO", "obligatoria": true, "secreta": true, "explica": "adaptador.khipu.clave.secreto" }
+  ],
+  "uso": "adaptador.khipu.uso"
+}

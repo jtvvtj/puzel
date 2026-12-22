@@ -1,0 +1,46 @@
+{
+  "name": "sidebar-section-header",
+  "title": "Collapsible Section Header (atlas)",
+  "description": "Componente de la app tryatlas/atlas, extraído tal cual (src/features/sidebar/components/sidebar-section-header.tsx).",
+  "library": "app-atlas",
+  "categories": [
+    "navigation"
+  ],
+  "tags": [
+    "app-atlas",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CollapsibleSectionHeader",
+  "files": [
+    "sidebar-section-header.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/tryatlas/atlas/blob/13633db751183f2278aac81a557658e19696a3e6/src/features/sidebar/components/sidebar-section-header.tsx",
+    "repo": "https://github.com/tryatlas/atlas",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "tryatlas"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

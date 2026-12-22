@@ -1,0 +1,9 @@
+{
+  "library": "app-openclaw-nerve",
+  "title": "openclaw-nerve",
+  "url": "https://github.com/daggerhashimoto/openclaw-nerve",
+  "repo": "https://github.com/daggerhashimoto/openclaw-nerve",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app daggerhashimoto/openclaw-nerve (SHA e74065ec59) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

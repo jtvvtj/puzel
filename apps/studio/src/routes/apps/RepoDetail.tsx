@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react'
 import type { IndexRow } from '../../../../../packages/catalog/src/index-format'
 import { btn, Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useT, locale } from '@/lib/idioma'
 import {
   ACTIVITY_LABELS,
   activityOf,
@@ -169,15 +169,15 @@ function DetailBody({ r }: { r: IndexRow }) {
         <dl>
           <Row k={t('catalogo-inicio.detalle.estrellas')}>
             <span className="inline-flex items-center gap-1">
-              <Star className="size-3.5" /> {r.st.toLocaleString('es')}
+              <Star className="size-3.5" /> {r.st.toLocaleString(locale())}
             </span>
           </Row>
           <Row k={t('catalogo-inicio.detalle.forks')}>
             <span className="inline-flex items-center gap-1">
-              <GitFork className="size-3.5" /> {r.fo.toLocaleString('es')}
+              <GitFork className="size-3.5" /> {r.fo.toLocaleString(locale())}
             </span>
           </Row>
-          <Row k={t('catalogo-inicio.detalle.issues_abiertos')}>{r.is.toLocaleString('es')}</Row>
+          <Row k={t('catalogo-inicio.detalle.issues_abiertos')}>{r.is.toLocaleString(locale())}</Row>
           <Row k={t('catalogo-inicio.detalle.ultimo_push')}>
             {relativeDate(r.pu)} <span className="text-muted-foreground">({r.pu} · {ACTIVITY_LABELS[act].toLowerCase()})</span>
           </Row>

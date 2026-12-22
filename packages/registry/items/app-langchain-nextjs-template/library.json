@@ -1,0 +1,9 @@
+{
+  "library": "app-langchain-nextjs-template",
+  "title": "langchain-nextjs-template",
+  "url": "https://github.com/langchain-ai/langchain-nextjs-template",
+  "repo": "https://github.com/langchain-ai/langchain-nextjs-template",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app langchain-ai/langchain-nextjs-template (SHA 07f6fa1287) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

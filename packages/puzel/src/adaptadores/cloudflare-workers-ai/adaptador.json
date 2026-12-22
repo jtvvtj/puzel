@@ -1,0 +1,11 @@
+{
+  "id": "cloudflare-workers-ai",
+  "modulo": "modulo.ts",
+  "archivo": "cloudflare-ia.ts",
+  "claves": [
+    { "nombre": "CLOUDFLARE_ACCOUNT_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.cloudflare_workers_ai.clave.cuenta" },
+    { "nombre": "CLOUDFLARE_API_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.cloudflare_workers_ai.clave.token" },
+    { "nombre": "CLOUDFLARE_MODELO", "obligatoria": false, "secreta": false, "explica": "adaptador.cloudflare_workers_ai.clave.modelo" }
+  ],
+  "uso": "adaptador.cloudflare_workers_ai.uso"
+}

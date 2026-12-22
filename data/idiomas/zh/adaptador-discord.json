@@ -1,0 +1,5 @@
+{
+  "adaptador.discord.clave.llave_publica": "只在你有带命令的机器人时需要：你的应用的「Public Key」，在 Discord 开发者门户（General Information）里。用来确认命令来自 Discord。",
+  "adaptador.discord.clave.webhook": "频道的 webhook 地址。在你的 Discord 服务器里：频道设置、整合、Webhooks、新建 Webhook、复制网址。它是机密：拿到它的人都能在你的频道发消息。",
+  "adaptador.discord.uso": "enviarAviso({ texto }) 在 webhook 的频道发消息（默认不会 @everyone）。有机器人时：atenderInteraccion(req.headers, cuerpoCrudo, responder) 会检查签名并回复。"
+}

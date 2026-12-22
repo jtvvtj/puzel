@@ -1,33 +1,185 @@
+# Flujo principal. «detectar» mira qué archivos cambiaron y solo se prueban esas partes; «guardias» corre siempre.
+# El único resultado que hay que exigir en GitHub es «todo-paso»: una parte que no se eligió cuenta como bien.
+# Todo en Linux: en un repo privado, cada minuto de Mac cuenta como 10 y cada minuto de Windows como 2.
+# Explicación de cada parte y minutos aproximados en .github/workflows/README.md.
 name: CI
 on:
-  push: { branches: [main] }
   pull_request:
+  push: { branches: [main] }
   workflow_dispatch:
 permissions: { contents: read }
+# en un PR, una ejecución nueva cancela la vieja; en main cada subida se prueba entera
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
   TURBO_TELEMETRY_DISABLED: 1
   DO_NOT_TRACK: 1
+  ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+# «shell: bash» explícito agrega pipefail: si detectar.sh falla dentro de «| tee», el paso falla (y no se salta pruebas)
+defaults:
+  run: { shell: bash }
+
 jobs:
-  revisar:
-    name: Validar, tipos, pruebas y compilación
+  detectar:
+    name: Qué cambió
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
+    outputs:
+      motor: ${{ steps.partes.outputs.motor }}
+      pantalla: ${{ steps.partes.outputs.pantalla }}
+      escritorio: ${{ steps.partes.outputs.escritorio }}
+      catalogo: ${{ steps.partes.outputs.catalogo }}
+      apps: ${{ steps.partes.outputs.apps }}
+      exportador: ${{ steps.partes.outputs.exportador }}
+      registro: ${{ steps.partes.outputs.registro }}
+      idiomas: ${{ steps.partes.outputs.idiomas }}
+      flujos: ${{ steps.partes.outputs.flujos }}
+    steps:
+      # solo la historia y la carpeta .github: no hace falta bajar el contenido de los archivos
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+      - name: Partes que cambiaron
+        id: partes
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          base=$(bash .github/scripts/base.sh)
+          if [[ -n $base ]]; then git diff --name-only --no-renames "$base" HEAD; else echo '*'; fi > cambios.txt
+          echo "Comparado con: ${base:-nada (se prueba todo)}; $(wc -l < cambios.txt) archivos"
+          bash .github/scripts/detectar.sh < cambios.txt | tee -a "$GITHUB_OUTPUT"
+
+  guardias:
+    name: Guardias
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ACTIONLINT_VERSION: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - name: Tamaño, claves, fechas fijas e instalador
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+        run: bash .github/scripts/guardias.sh "$(bash .github/scripts/base.sh)"
+      # siempre: es un segundo y un flujo roto no avisa hasta que se usa
+      - name: Revisar los flujos (actionlint)
+        run: |
+          url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/actionlint.tgz" "$url"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+
+  motor:
+    name: Motor (packages/puzel)
+    needs: detectar
+    if: needs.detectar.outputs.motor == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      # algunas pruebas abren la app en un navegador de verdad
       - run: pnpm exec playwright install --with-deps chromium
       # Ubuntu 24.04 bloquea los espacios de nombres que usa el encierro
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - run: pnpm registry:validate
-      - run: pnpm --filter @tgh/registry notices -- --check
       - run: pnpm registry:build && pnpm puzel build-index
-      - run: pnpm typecheck
-      - run: pnpm exec turbo run test --concurrency=1
-      - run: pnpm build
-      - run: bash -n install.sh && node packages/puzel/bin/puzel.mjs help
+      - run: pnpm --filter @tgh/puzel typecheck
+      - run: pnpm --filter @tgh/puzel test
+      - run: node packages/puzel/bin/puzel.mjs help
+
+  pantalla:
+    name: Pantalla (apps/studio) e idiomas
+    needs: detectar
+    if: needs.detectar.outputs.pantalla == 'true' || needs.detectar.outputs.idiomas == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPLETA: ${{ needs.detectar.outputs.pantalla }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # solo cambiaron textos: basta la prueba de que los tres idiomas tienen las mismas claves
+      - name: Idiomas (mismas claves en español, inglés y chino)
+        if: env.COMPLETA != 'true'
+        run: pnpm --filter @tgh/studio exec vitest run src/lib/idioma.test.ts
+      - if: env.COMPLETA == 'true'
+        run: pnpm registry:build && pnpm puzel build-index
+      - if: env.COMPLETA == 'true'
+        run: pnpm --filter @tgh/studio typecheck
+      - if: env.COMPLETA == 'true'
+        run: pnpm --filter @tgh/studio test
+      - if: env.COMPLETA == 'true'
+        run: pnpm --filter @tgh/studio build
+
+  paquetes:
+    name: Escritorio, catálogo, exportador y registro
+    needs: detectar
+    if: >-
+      needs.detectar.outputs.escritorio == 'true' || needs.detectar.outputs.catalogo == 'true' ||
+      needs.detectar.outputs.exportador == 'true' || needs.detectar.outputs.registro == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Registro de componentes (validar y avisos de licencia)
+        if: needs.detectar.outputs.registro == 'true'
+        run: pnpm registry:validate && pnpm --filter @tgh/registry notices -- --check
+      # turbo arma antes lo que cada paquete necesita (el registro, por ejemplo)
+      - name: Tipos y pruebas de lo que cambió
+        env:
+          ESCRITORIO: ${{ needs.detectar.outputs.escritorio }}
+          CATALOGO: ${{ needs.detectar.outputs.catalogo }}
+          EXPORTADOR: ${{ needs.detectar.outputs.exportador }}
+          REGISTRO: ${{ needs.detectar.outputs.registro }}
+        run: |
+          filtros=()
+          [[ $ESCRITORIO == true ]] && filtros+=(--filter=@tgh/escritorio)
+          [[ $CATALOGO == true ]] && filtros+=(--filter=@tgh/catalog)
+          [[ $EXPORTADOR == true ]] && filtros+=(--filter=@tgh/exporter)
+          [[ $REGISTRO == true ]] && filtros+=(--filter=@tgh/registry --filter=@tgh/html2jsx)
+          echo "Paquetes: ${filtros[*]}"
+          pnpm exec turbo run typecheck test --concurrency=1 "${filtros[@]}"
+
+  todo-paso:
+    # el único resultado que hay que exigir: «omitido porque no tocaba» cuenta como bien, fallar o cancelar no
+    name: todo-paso
+    needs: [detectar, guardias, motor, pantalla, paquetes]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTADOS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$RESULTADOS"
+          malos=$(jq -r 'to_entries[] | select(.value.result != "success" and (.value.result != "skipped" or .key == "detectar" or .key == "guardias")) | .key' <<<"$RESULTADOS")
+          if [[ -n $malos ]]; then
+            echo "::error::No pasaron: $(tr '\n' ' ' <<<"$malos")"
+            exit 1
+          fi
+          echo 'Todo pasó.'

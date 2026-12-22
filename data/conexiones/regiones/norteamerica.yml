@@ -1,0 +1,858 @@
+# Conexiones de Norteamérica: Estados Unidos y Canadá. Revisado 2026-12-21.
+# Mismo formato que data/conexiones/conexiones.yml (lo junta cargarConexiones en packages/puzel/src/conexiones.ts).
+# Stripe, PayPal, Shopify, WooCommerce, Amazon (SP-API), Twilio, Xero, Sage, Odoo, Zoho Books y Klarna ya están en el
+# archivo principal o en otras regiones: no se repiten aquí.
+# Lo que no se pudo leer en una página oficial dice «sin confirmar». Varias páginas oficiales no se dejaron leer
+# (UPS, DoorDash, FreshBooks, Wave respondieron 403): esas quedan «verificado: no». Logos: ninguno «permitido»
+# (no se leyó una página de marca que deje usarlo para nombrar una integración y entregue el archivo). USPS y
+# Canada Post son del Estado: no_usar.
+# Hallazgos clave:
+# - Zelle NO tiene API pública: la empresa se inscribe en Zelle a través de SU banco y cobra desde la app del banco.
+#   Algunos bancos ofrecen APIs propias para pagar por Zelle (contrato con el banco).
+# - Interac e-Transfer (la transferencia instantánea de Canadá) tampoco se conecta directo: se contrata con el banco
+#   o con una pasarela que lo ofrece (p. ej. Nuvei, solo Canadá, CAD, aprobación manual de Interac en pruebas).
+# - Venmo y Cash App Pay solo funcionan en Estados Unidos (vendedor y comprador en EE. UU., en dólares).
+# - Ni EE. UU. ni Canadá tienen factura electrónica obligatoria del fisco como en Latinoamérica o Europa; lo que sí
+#   pesa es el impuesto a las ventas por estado/provincia (Avalara, TaxJar, Stripe Tax).
+# - USPS: las etiquetas por API piden además cuenta de pago empresarial (Enterprise Payment Account) e inscripción en
+#   USPS Ship; las consultas (direcciones, precios, seguimiento) vienen por defecto.
+# - Gusto (nóminas) da sandbox, pero el paso a producción tiene revisión de seguridad y «no todas las apps se aprueban».
+# - MCP oficiales encontrados: Square (remoto mcp.squareup.com y local square-mcp-server), Shippo (remoto
+#   mcp.shippo.com), Klaviyo (remoto y local). QuickBooks tiene uno en la organización GitHub de Intuit (local).
+
+conexiones:
+  # ───────────── PAGOS · ESTADOS UNIDOS ─────────────
+  - id: square
+    nombre: Square
+    categoria: pagos
+    paises: [US, CA]
+    que_hace: "Cobros con tarjeta en tienda y en línea, punto de venta, inventario, clientes y facturas, con una sola cuenta."
+    acceso: [oauth, api_clave, mcp_remoto, mcp_local]
+    pruebas: { gratis: si, como: "Sandbox gratis: cada app creada en el Developer Console trae su cuenta de prueba (y hasta 10 más); los pagos no se cobran." }
+    requisitos: "Cuenta Square y app en developer.squareup.com. Opera en EE. UU., Canadá, Australia, Francia, Irlanda, Japón, España y Reino Unido."
+    docs: https://developer.squareup.com/docs/devtools/sandbox/overview
+    condiciones: "Comisión por pago según el país (ver la página de precios de Square)."
+    mcp: { tipo: remoto, donde: "https://mcp.squareup.com/mcp (beta, entra con OAuth, solo producción); local: npx square-mcp-server start (SANDBOX=true para pruebas)", fuente: https://developer.squareup.com/docs/mcp }
+    verificado: si
+    fuentes:
+      - https://developer.squareup.com/docs/devtools/sandbox/overview
+      - https://developer.squareup.com/docs/payment-card-support-by-country
+      - https://developer.squareup.com/docs/mcp
+    logo:
+      estado: pedir
+      regla: "No se leyó una página de marca de Square con reglas para terceros."
+      fuente: null
+      archivo: null
+      correo: "Square (soporte de desarrolladores)"
+
+  - id: cash-app-pay
+    nombre: Cash App Pay
+    categoria: pagos
+    paises: [US]
+    que_hace: "Botón para que el cliente pague con su cuenta de Cash App escaneando un código QR o desde el teléfono."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Se prueba en el sandbox de Square: el QR se escanea con la cámara del teléfono (no con la de Cash App)." }
+    requisitos: "Cuenta Square en Estados Unidos; se agrega con el Web Payments SDK de Square."
+    docs: https://developer.squareup.com/docs/web-payments/add-cash-app-pay
+    condiciones: "Solo Estados Unidos; fuera de EE. UU. el botón no aparece."
+    verificado: si
+    fuentes:
+      - https://developer.squareup.com/docs/web-payments/add-cash-app-pay
+    logo:
+      estado: pedir
+      regla: "No se leyó una página de marca de Cash App con reglas para terceros."
+      fuente: null
+      archivo: null
+    alternativas: [square]
+
+  - id: venmo
+    nombre: Venmo
+    categoria: pagos
+    paises: [US]
+    que_hace: "El pago entre personas más usado en EE. UU.; tu tienda puede mostrar el botón «Pagar con Venmo»."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: si, como: "Se integra con PayPal (JavaScript SDK) o con Braintree, que tienen sandbox; el detalle de pruebas de Venmo está en su guía de integración (sin confirmar)." }
+    requisitos: "Cuenta PayPal Business o Braintree. Vendedor y comprador en EE. UU., cobro en dólares y el comprador con la app de Venmo."
+    docs: https://developer.paypal.com/docs/checkout/pay-with-venmo/
+    condiciones: "Comisión según PayPal/Braintree."
+    verificado: parcial
+    fuentes:
+      - https://developer.paypal.com/docs/checkout/pay-with-venmo/
+      - https://developer.paypal.com/braintree/docs/start/overview
+    logo:
+      estado: sin_confirmar
+      regla: "Marca de PayPal; no se leyó su página de marca para Venmo."
+      fuente: null
+      archivo: null
+    alternativas: [paypal, braintree]
+
+  - id: braintree
+    nombre: Braintree (PayPal)
+    categoria: pagos
+    paises: [global]
+    que_hace: "Pasarela de PayPal para cobrar con tarjeta, PayPal, Venmo (solo EE. UU.) y billeteras en una misma integración."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuenta sandbox con tarjetas de prueba (si es gratis: la página no lo dice; sin confirmar)." }
+    requisitos: "Cuenta de comercio Braintree aprobada para cobrar de verdad; claves en el panel."
+    docs: https://developer.paypal.com/braintree/docs/start/overview
+    condiciones: "Comisión por transacción (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.paypal.com/braintree/docs/start/overview
+    logo:
+      estado: sin_confirmar
+      regla: "Marca de PayPal; no se leyó página de marca de Braintree."
+      fuente: null
+      archivo: null
+
+  - id: zelle
+    nombre: Zelle
+    categoria: pagos
+    paises: [US]
+    que_hace: "Transferencia instantánea entre cuentas bancarias de EE. UU. con correo o teléfono; los clientes pueden pagarle a tu negocio."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: "no", como: "No hay sandbox público de Zelle. Se usa desde la app del banco." }
+    requisitos: "No tiene API pública. Inscribe la cuenta de tu negocio en Zelle desde la app de tu banco (no todos los bancos lo ofrecen a empresas). Para automatizar pagos, pregunta a tu banco si tiene una API propia de Zelle (p. ej. U.S. Bank tiene una de pagos por Zelle); se firma contrato con el banco."
+    docs: null
+    condiciones: "Lo fija cada banco."
+    verificado: parcial
+    fuentes:
+      - https://www.zelle.com/business
+      - https://developer.usbank.com
+    logo:
+      estado: pedir
+      regla: "No se leyó una página de marca de Zelle con reglas para terceros."
+      fuente: null
+      archivo: null
+      correo: "Early Warning Services (dueña de Zelle)"
+
+  - id: authorize-net
+    nombre: Authorize.net
+    categoria: pagos
+    paises: [US, CA]
+    que_hace: "Pasarela de pagos veterana (de Visa) para cobrar con tarjeta y cheque electrónico en tiendas en línea."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Cuenta sandbox con formulario en developer.authorize.net (si cuesta: la página no lo dice; sin confirmar)." }
+    requisitos: "Cuenta de comercio y pasarela Authorize.net para producción; sandbox con nombre, correo y moneda."
+    docs: https://developer.authorize.net/hello_world/sandbox.html
+    condiciones: "Tarifa mensual y por transacción según plan (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.authorize.net/hello_world/sandbox.html
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: plaid
+    nombre: Plaid
+    categoria: datos
+    paises: [US, CA]
+    que_hace: "Conecta las cuentas bancarias de tus usuarios para ver saldos y movimientos, verificar la cuenta o pagar desde el banco."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox gratis y completo (usuario user_good / pass_good). Además hay plan de prueba con datos reales gratis solo para EE. UU. y Canadá." }
+    requisitos: "Claves en dashboard.plaid.com. Para producción hay que postular; algunos bancos grandes (Chase, Bank of America, Wells Fargo) piden acceso completo y registro OAuth."
+    docs: https://plaid.com/docs/sandbox/
+    condiciones: "Precio por producto y conexión (ver plaid.com/pricing, sin confirmar)."
+    verificado: si
+    fuentes:
+      - https://plaid.com/docs/sandbox/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca de Plaid."
+      fuente: null
+      archivo: null
+
+  - id: dwolla
+    nombre: Dwolla
+    categoria: pagos
+    paises: [US]
+    que_hace: "Mueve dinero entre cuentas bancarias de EE. UU. (ACH y pagos instantáneos) desde tu app: cobros, pagos a proveedores, reembolsos."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Sandbox gratis y completo; solo pide un correo verificado." }
+    requisitos: "Para producción hay que firmar con Dwolla (los requisitos exactos no están en la página de pruebas: sin confirmar)."
+    docs: https://developers.dwolla.com/docs/testing
+    condiciones: "Según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.dwolla.com/docs/testing
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: jpmorgan-payments
+    nombre: J.P. Morgan Payments
+    categoria: pagos
+    paises: [US]
+    que_hace: "APIs del banco J.P. Morgan para cobrar con tarjeta y enviar pagos ACH y en tiempo real (RTP)."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Ofrece un entorno de simulación («mock») desde el primer día; si es gratis y autoservicio: sin confirmar." }
+    requisitos: "Para mover dinero de verdad hay que hablar con ventas de J.P. Morgan (botón «Contact Sales»); normalmente exige ser cliente del banco (sin confirmar)."
+    docs: https://developer.payments.jpmorgan.com/
+    condiciones: "Según contrato con el banco."
+    verificado: parcial
+    fuentes:
+      - https://developer.payments.jpmorgan.com/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── PAGOS · CANADÁ ─────────────
+  - id: interac-e-transfer
+    nombre: Interac e-Transfer
+    categoria: pagos
+    paises: [CA]
+    que_hace: "La transferencia instantánea de Canadá: el cliente paga desde su banco con correo o teléfono; también sirve para pagar a proveedores."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: "no", como: "No hay sandbox público de Interac. Algunas pasarelas (Nuvei) entregan datos de prueba si se piden; las pruebas las aprueba Interac a mano." }
+    requisitos: "No tiene API pública para cualquiera. Pide «Interac e-Transfer for Business» a tu banco canadiense, o contrata una pasarela que lo ofrezca (p. ej. Nuvei); solo en Canadá y en dólares canadienses."
+    docs: https://www.interac.ca/en/business/
+    condiciones: "Lo fija el banco o la pasarela."
+    verificado: parcial
+    fuentes:
+      - https://www.interac.ca/en/business/
+      - https://docs.nuvei.com/documentation/apms-overview/interac-etransfer/
+    logo:
+      estado: pedir
+      regla: "No se leyó una página de marca de Interac con reglas para terceros."
+      fuente: null
+      archivo: null
+      correo: "Interac Corp."
+    alternativas: [nuvei]
+
+  - id: interac-debito
+    nombre: Interac Debit
+    categoria: pagos
+    paises: [CA]
+    que_hace: "La tarjeta de débito de los bancos canadienses; se acepta en tienda (y en línea en algunos casos) a través de un adquirente."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Se prueba con el entorno del adquirente que contrates (Moneris, Helcim, Square…). Sin confirmar." }
+    requisitos: "Contratar un adquirente o procesador canadiense que acepte Interac (Interac publica la lista «Find an Acquirer»)."
+    docs: https://www.interac.ca/en/business/
+    condiciones: "Comisión según el adquirente."
+    verificado: parcial
+    fuentes:
+      - https://www.interac.ca/en/business/
+    logo:
+      estado: pedir
+      regla: "No se leyó una página de marca de Interac con reglas para terceros."
+      fuente: null
+      archivo: null
+      correo: "Interac Corp."
+    alternativas: [moneris, helcim]
+
+  - id: moneris
+    nombre: Moneris
+    categoria: pagos
+    paises: [CA]
+    que_hace: "El procesador de pagos más grande de Canadá (de RBC y BMO): tarjetas, Interac y terminales, en tienda y en línea."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Tiene entorno de pruebas y certificación en developer.moneris.com; si es gratis: sin confirmar." }
+    requisitos: "Cuenta de comercio con Moneris para cobrar de verdad (se pide a Moneris o a tu banco RBC/BMO); credenciales de prueba en su portal de desarrolladores."
+    docs: https://developer.moneris.com/
+    condiciones: "Según contrato (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.moneris.com/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: helcim
+    nombre: Helcim
+    categoria: pagos
+    paises: [CA, US]
+    que_hace: "Procesador canadiense con precios a costo para cobrar con tarjeta en tienda y en línea (HelcimPay.js, páginas de pago)."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Cuenta de pruebas para desarrolladores: se pide por correo a tier2support@helcim.com con tu número de comercio Helcim." }
+    requisitos: "Cuenta de comercio Helcim (para pedir la de pruebas ya hace falta el número de comercio)."
+    docs: https://devdocs.helcim.com/docs/developer-testing
+    condiciones: "Precio «interchange plus» (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://devdocs.helcim.com/docs/developer-testing
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: nuvei
+    nombre: Nuvei
+    categoria: pagos
+    paises: [global]
+    que_hace: "Pasarela de Montreal para cobrar con tarjetas y muchos medios locales, entre ellos Interac e-Transfer en Canadá."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Para Interac e-Transfer, Nuvei entrega credenciales y casos de prueba si se le piden." }
+    requisitos: "Contrato comercial con Nuvei (se habla con su equipo de ventas); luego claves de API en su panel."
+    docs: https://docs.nuvei.com/documentation/home/
+    condiciones: "Según contrato."
+    verificado: parcial
+    fuentes:
+      - https://www.nuvei.com/
+      - https://docs.nuvei.com/documentation/apms-overview/interac-etransfer/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── VENTAS / PUNTO DE VENTA ─────────────
+  - id: clover
+    nombre: Clover (Fiserv)
+    categoria: ventas
+    paises: [US, CA]
+    que_hace: "Punto de venta de Fiserv muy usado en comercios: pedidos, inventario, pagos; tiene tienda de apps donde vender tu app."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Se crea una cuenta sandbox de desarrollador; si es gratis: sin confirmar." }
+    requisitos: "Cuenta de desarrollador Clover; para publicar en la App Market hay que pasar su aprobación. Opera en EE. UU., Canadá, Reino Unido, Irlanda, Alemania, Austria y Argentina."
+    docs: https://docs.clover.com/dev/docs/home
+    condiciones: "El desarrollador recibe el 70 % del ingreso neto por suscripciones de la App Market."
+    verificado: parcial
+    fuentes:
+      - https://docs.clover.com/dev/docs/home
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: toast
+    nombre: Toast
+    categoria: ventas
+    paises: [US, CA]
+    que_hace: "Punto de venta para restaurantes: menús, pedidos, cocina y pagos."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Tiene entornos para integraciones de socios y personalizadas; las condiciones: sin confirmar." }
+    requisitos: "El acceso se da caso a caso: hay que postular al proceso de socios de integración de Toast o pedirlo el restaurante (integración a medida)."
+    docs: https://doc.toasttab.com/doc/devguide/apiOverview.html
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://doc.toasttab.com/doc/devguide/apiOverview.html
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: lightspeed
+    nombre: Lightspeed
+    categoria: ventas
+    paises: [CA, US]
+    que_hace: "Punto de venta de Montreal para tiendas y restaurantes, con tienda en línea; varias APIs según el producto (Retail X/R, Restaurant K/L, eCom)."
+    acceso: [oauth, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Cada producto tiene su documentación; cuentas de prueba: sin confirmar." }
+    requisitos: "Cuenta Lightspeed del producto que uses; para algunas APIs (p. ej. restaurante) se pide acceso a Lightspeed por su página de contacto (sin confirmar)."
+    docs: https://developers.lightspeedhq.com/
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers.lightspeedhq.com/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: ebay
+    nombre: eBay
+    categoria: ventas
+    paises: [global]
+    que_hace: "Publica productos, gestiona pedidos e inventario en eBay desde tu app."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Programa de desarrolladores gratis (aprobación en ~1 día hábil); keyset de Sandbox y usuarios de prueba TESTUSER_." }
+    requisitos: "Correo de empresa para registrarse. El keyset de producción exige suscribirse (o excluirse) a las notificaciones de cierre de cuentas; APIs restringidas piden una revisión de crecimiento."
+    docs: https://developer.ebay.com/api-docs/static/gs_ebay-rest-getting-started-landing.html
+    condiciones: "Uso gratis con límites de llamadas."
+    verificado: si
+    fuentes:
+      - https://developer.ebay.com/api-docs/static/gs_ebay-rest-getting-started-landing.html
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca de eBay para terceros."
+      fuente: null
+      archivo: null
+
+  - id: etsy
+    nombre: Etsy
+    categoria: ventas
+    paises: [global]
+    que_hace: "Lee y gestiona los productos y pedidos de una tienda Etsy (artesanía, hecho a mano, vintage)."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "No menciona sandbox; tiene una «política de pruebas de API» aparte (sin confirmar)." }
+    requisitos: "App de vendedor para tu propia tienda (se aprueba en minutos si la tienda está activa). Para apps que usan otros vendedores hay «Commercial Access» con revisión manual."
+    docs: https://developers.etsy.com/documentation/
+    condiciones: "Las apps comerciales deben mostrar el aviso de marca de Etsy y cumplir su política de marcas."
+    verificado: parcial
+    fuentes:
+      - https://developers.etsy.com/documentation/
+    logo:
+      estado: pedir
+      regla: "Sus términos piden seguir la Trademark Policy de Etsy; no se pudo leer (403)."
+      fuente: null
+      archivo: null
+
+  - id: walmart-marketplace
+    nombre: Walmart Marketplace
+    categoria: ventas
+    paises: [US]
+    que_hace: "Publica productos, inventario y pedidos en el marketplace de Walmart en EE. UU."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Sandbox dinámico de autoservicio (productos, pedidos, entregas y devoluciones simulados) y sandbox estático con sus propias credenciales." }
+    requisitos: "Ser vendedor aprobado de Walmart Marketplace (o proveedor de soluciones aprobado). Client ID y Client Secret en el Developer Portal."
+    docs: https://developer.walmart.com/us-marketplace/docs/introduction-to-marketplace-apis
+    condiciones: "Comisión por venta del marketplace (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.walmart.com/us-marketplace/docs/introduction-to-marketplace-apis
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: uber-eats-marketplace
+    nombre: Uber Eats (APIs de tienda)
+    categoria: ventas
+    paises: [global]
+    que_hace: "Recibe los pedidos de Uber Eats en el sistema del restaurante o tienda y actualiza menús."
+    acceso: [acuerdo_comercial, oauth]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
+    requisitos: "Solo para socios: puede requerir aprobación escrita de Uber. Se pide al administrador de socios de Uber Eats o por el formulario de soporte de integración."
+    docs: https://developer.uber.com/docs/eats/introduction
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developer.uber.com/docs/eats/introduction
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── ENVÍOS ─────────────
+  - id: usps
+    nombre: USPS (Correo de EE. UU.)
+    categoria: envios
+    paises: [US]
+    que_hace: "Correo de Estados Unidos: validar direcciones, precios, seguimiento y, con permiso extra, etiquetas de envío."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Cuenta de desarrollador gratis; se prueba en el entorno TEM (apis-tem.usps.com) con las mismas credenciales." }
+    requisitos: "Cuenta empresarial USPS y app en el Customer Onboarding Portal. Para etiquetas: aprobación extra, inscripción en USPS Ship y Enterprise Payment Account."
+    docs: https://developers.usps.com/getting-started
+    condiciones: "Se paga el franqueo de cada etiqueta."
+    verificado: si
+    fuentes:
+      - https://developers.usps.com/getting-started
+    logo:
+      estado: no_usar
+      regla: "Marca del Estado (servicio postal federal); no se usa."
+      fuente: null
+      archivo: null
+    alternativas: [easypost]
+
+  - id: ups
+    nombre: UPS
+    categoria: envios
+    paises: [global]
+    que_hace: "Cotizar, crear etiquetas y seguir envíos UPS."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Su portal no se dejó leer (403). Sin confirmar." }
+    requisitos: "Cuenta UPS y app en developer.ups.com (sin confirmar)."
+    docs: https://developer.ups.com/
+    condiciones: "Tarifas de tu cuenta UPS."
+    verificado: "no"
+    fuentes:
+      - https://developer.ups.com/
+      - https://docs.goshippo.com/docs/carriers/carrieraccounts
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+    alternativas: [shippo, easypost]
+
+  - id: fedex
+    nombre: FedEx
+    categoria: envios
+    paises: [global]
+    que_hace: "Cotizar, crear etiquetas y seguir envíos FedEx."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Se prueba la integración antes de producción; el detalle de claves de prueba: sin confirmar." }
+    requisitos: "Crear usuario y organización en developer.fedex.com, proyecto, pruebas, paso a producción y certificación de la API (etiquetas)."
+    docs: https://developer.fedex.com/api/en-us/get-started.html
+    condiciones: "Tarifas de tu cuenta FedEx."
+    verificado: parcial
+    fuentes:
+      - https://developer.fedex.com/api/en-us/get-started.html
+      - https://developer.fedex.com/api/en-us/catalog/authorization/docs.html
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+    alternativas: [shippo, easypost]
+
+  - id: canada-post
+    nombre: Canada Post / Postes Canada
+    categoria: envios
+    paises: [CA]
+    que_hace: "Correo de Canadá: tarifas, etiquetas, seguimiento y validación de direcciones."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Al unirse al Developer Program entrega dos claves: una de desarrollo y una de producción (si cuesta: sin confirmar)." }
+    requisitos: "Usuario de canadapost.ca, unirse al Developer Program y aceptar sus términos."
+    docs: https://www.canadapost-postescanada.ca/info/mc/business/productsservices/developers/services/gettingstarted.jsf
+    condiciones: "Tarifas comerciales con contrato de empresa (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://www.canadapost-postescanada.ca/info/mc/business/productsservices/developers/services/gettingstarted.jsf
+      - https://www.easypost.com/carriers
+    logo:
+      estado: no_usar
+      regla: "Marca de empresa del Estado canadiense (Crown corporation); no se usa."
+      fuente: null
+      archivo: null
+    alternativas: [shippo, easypost]
+
+  - id: purolator
+    nombre: Purolator
+    categoria: envios
+    paises: [CA]
+    que_hace: "Courier canadiense: cotizar, etiquetas y seguimiento (E-Ship Web Services)."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su página no se dejó leer (403). Sin confirmar." }
+    requisitos: "Cuenta de empresa con Purolator y pedirle las claves de E-Ship Web Services (sin confirmar el trámite exacto); mientras tanto se puede usar por Shippo."
+    docs: null
+    condiciones: "Tarifas de tu cuenta Purolator."
+    verificado: "no"
+    fuentes:
+      - https://www.purolator.com/en/business-solutions/web-services
+      - https://docs.goshippo.com/docs/carriers/carrieraccounts
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+    alternativas: [shippo]
+
+  - id: shippo
+    nombre: Shippo
+    categoria: envios
+    paises: [US, CA]
+    que_hace: "Una sola API para comparar tarifas e imprimir etiquetas de muchos couriers (USPS, UPS, FedEx, Canada Post, Purolator, DHL…)."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: si, como: "Clave de prueba (shippo_test_) gratis: tarifas y etiquetas de prueba sin cobro." }
+    requisitos: "Cuenta Shippo. Puedes usar tus cuentas de courier o las de Shippo (con descuentos negociados, envíos desde EE. UU.)."
+    docs: https://docs.goshippo.com/docs/guides_general/authentication
+    condiciones: "Se cobra cada etiqueta comprada."
+    mcp: { tipo: remoto, donde: "https://mcp.shippo.com (OAuth por usuario: tarifas, etiquetas, seguimiento, direcciones, aduana)", fuente: https://docs.goshippo.com/docs/guides_general/authentication }
+    verificado: si
+    fuentes:
+      - https://docs.goshippo.com/docs/guides_general/authentication
+      - https://docs.goshippo.com/docs/carriers/carrieraccounts
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: easypost
+    nombre: EasyPost
+    categoria: envios
+    paises: [US, CA]
+    que_hace: "API de envíos multi-courier: tarifas, etiquetas y seguimiento de USPS, UPS, FedEx, Canada Post y DHL."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Claves de prueba sin costo después de registrarse." }
+    requisitos: "Cuenta EasyPost; claves de prueba y de producción en el panel."
+    docs: https://docs.easypost.com/docs/authentication
+    condiciones: "Se paga cada etiqueta y según plan (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://docs.easypost.com/docs/authentication
+      - https://www.easypost.com/carriers
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: shipstation
+    nombre: ShipStation
+    categoria: envios
+    paises: [US, CA]
+    que_hace: "Gestiona pedidos de varias tiendas y crea etiquetas de muchos couriers (incluye la antigua ShipEngine)."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "La ShipStation API (ex ShipEngine) tiene claves sandbox con prefijo TEST_." }
+    requisitos: "Cuenta ShipStation con un plan que incluya envíos; la clave V2 se genera en API Settings (se muestra una sola vez)."
+    docs: https://docs.shipstation.com/getting-started
+    condiciones: "Según plan de ShipStation."
+    verificado: parcial
+    fuentes:
+      - https://docs.shipstation.com/getting-started
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: doordash-drive
+    nombre: DoorDash Drive
+    categoria: envios
+    paises: [US, CA]
+    que_hace: "Pide repartidores de DoorDash para entregar los pedidos de tu tienda o restaurante el mismo día."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Su portal no se dejó leer (403). Sin confirmar." }
+    requisitos: "Cuenta en el portal de desarrolladores de DoorDash (sin confirmar requisitos de producción)."
+    docs: https://developer.doordash.com/en-US/
+    condiciones: "Tarifa por entrega (sin confirmar)."
+    verificado: "no"
+    fuentes:
+      - https://developer.doordash.com/en-US/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: uber-direct
+    nombre: Uber Direct
+    categoria: envios
+    paises: [global]
+    que_hace: "Entregas a domicilio con repartidores de Uber pedidas desde tu app (cotizar, crear y seguir entregas)."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Credenciales de prueba en el panel (pestaña Developer); no generan entregas reales. Hay un «robo courier» para pruebas automáticas." }
+    requisitos: "Cuenta en direct.uber.com (solo en algunas regiones). Para producción: agregar datos de facturación y aprobación de Uber."
+    docs: https://developer.uber.com/docs/deliveries/get-started
+    condiciones: "Tarifa por entrega."
+    verificado: parcial
+    fuentes:
+      - https://developer.uber.com/docs/deliveries/get-started
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── CONTABILIDAD, IMPUESTOS Y NÓMINAS ─────────────
+  - id: quickbooks-online
+    nombre: QuickBooks Online (Intuit)
+    categoria: facturacion
+    paises: [US, CA]
+    que_hace: "La contabilidad más usada por pymes de EE. UU. y Canadá: facturas, clientes, gastos y reportes."
+    acceso: [oauth, mcp_local]
+    pruebas: { gratis: si, como: "Al crear la cuenta de desarrollador se crea sola una empresa sandbox de EE. UU.; hasta 10 sandboxes (también Canadá), válidas dos años." }
+    requisitos: "Cuenta en developer.intuit.com y app con OAuth 2.0. Producción: claves de producción (con su evaluación de la app, sin confirmar el detalle)."
+    docs: https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes/sandbox-faqs
+    condiciones: "El sandbox no trae nóminas ni conexiones bancarias reales."
+    mcp: { tipo: local, donde: "Repositorio intuit/quickbooks-online-mcp-server (se clona y compila; necesita Client ID/Secret y token; QUICKBOOKS_ENVIRONMENT=sandbox)", fuente: https://github.com/intuit/quickbooks-online-mcp-server }
+    verificado: parcial
+    fuentes:
+      - https://static.developer.intuit.com/output_html/qbo/docs/develop/sandboxes/sandbox-faqs.html
+      - https://github.com/intuit/quickbooks-online-mcp-server
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca de Intuit."
+      fuente: null
+      archivo: null
+
+  - id: freshbooks
+    nombre: FreshBooks
+    categoria: facturacion
+    paises: [CA, US]
+    que_hace: "Facturación y contabilidad para independientes y pequeñas empresas (de Toronto)."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Su sitio no se dejó leer (403). Sin confirmar." }
+    requisitos: "Cuenta FreshBooks y app OAuth (sin confirmar)."
+    docs: https://www.freshbooks.com/api/start
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://www.freshbooks.com/api/start
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: wave
+    nombre: Wave
+    categoria: facturacion
+    paises: [CA, US]
+    que_hace: "Contabilidad y facturas gratis para pequeños negocios (de Toronto, hoy de H&R Block)."
+    acceso: [oauth]
+    pruebas: { gratis: sin_confirmar, como: "Su centro de desarrolladores no se dejó leer (403). Sin confirmar." }
+    requisitos: "Cuenta Wave; requisitos de la API pública sin confirmar."
+    docs: https://developer.waveapps.com/hc/en-us
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://developer.waveapps.com/hc/en-us
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: avalara
+    nombre: Avalara AvaTax
+    categoria: facturacion
+    paises: [global]
+    que_hace: "Calcula el impuesto a las ventas correcto según estado, condado y ciudad (y otros países) en cada venta."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Prueba gratis de 90 días con cuenta propia para integrar; además un «Playground» sin registro." }
+    requisitos: "Cuenta Avalara (la de prueba de 90 días sirve para desarrollar); luego contrato."
+    docs: https://developer.avalara.com/
+    condiciones: "Precio según volumen (ventas: 877-282-5585). Tiene un servidor MCP para su ecosistema de desarrolladores (alcance sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.avalara.com/
+      - https://developer.avalara.com/avatax/signup/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: taxjar
+    nombre: TaxJar
+    categoria: facturacion
+    paises: [US]
+    que_hace: "Calcula el impuesto a las ventas de EE. UU. en el carrito y ayuda con las declaraciones (de Stripe)."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Hay sandbox (api.sandbox.taxjar.com); en qué plan viene: sin confirmar." }
+    requisitos: "Cuenta TaxJar; la clave se genera en Account > API Access."
+    docs: https://developers.taxjar.com/api/reference/
+    condiciones: "Solo EE. UU. (internacional limitado). Plan pagado (sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.taxjar.com/api/reference/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: gusto
+    nombre: Gusto
+    categoria: facturacion
+    paises: [US]
+    que_hace: "Nóminas, beneficios y recursos humanos para pymes de EE. UU.; la API lee empleados y nóminas."
+    acceso: [oauth, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Entorno demo (api.gusto-demo.com) con empresas de prueba, empleados y nóminas generadas; si es gratis: sin confirmar." }
+    requisitos: "Ser socio de Gusto (App Integration o Embedded Payroll). Para producción: pre-aprobación, revisión de seguridad y QA; no todas las apps se aprueban."
+    docs: https://docs.gusto.com/app-integrations/docs/introduction
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://docs.gusto.com/app-integrations/docs/introduction
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── MENSAJES Y MARKETING ─────────────
+  - id: klaviyo
+    nombre: Klaviyo
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Correos y SMS de marketing para tiendas en línea, con listas, segmentos y flujos automáticos."
+    acceso: [api_clave, mcp_remoto, mcp_local]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
+    requisitos: "Cuenta Klaviyo y clave de API privada (sin confirmar el detalle)."
+    docs: https://developers.klaviyo.com/en/docs/klaviyo_mcp_server
+    condiciones: "Según plan."
+    mcp: { tipo: remoto, donde: "Servidor remoto de Klaviyo (recomendado) o local; la dirección está en su guía «Connect to the MCP server» (sin confirmar)", fuente: https://developers.klaviyo.com/en/docs/klaviyo_mcp_server }
+    verificado: parcial
+    fuentes:
+      - https://developers.klaviyo.com/en/docs/klaviyo_mcp_server
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: mailchimp
+    nombre: Mailchimp (Intuit)
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Listas de contactos y campañas de correo; tu app puede sumar suscriptores y enviar campañas."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: sin_confirmar, como: "No tiene sandbox según la guía rápida; si una cuenta gratis sirve: sin confirmar." }
+    requisitos: "Cuenta Mailchimp y clave de la Marketing API."
+    docs: https://mailchimp.com/developer/marketing/guides/quick-start/
+    condiciones: "Según plan."
+    verificado: parcial
+    fuentes:
+      - https://mailchimp.com/developer/marketing/guides/quick-start/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  # ───────────── IDENTIDAD Y FIRMA ─────────────
+  - id: persona
+    nombre: Persona
+    categoria: datos
+    paises: [global]
+    que_hace: "Verifica la identidad de tus usuarios (foto del documento, selfie, bases de datos) muy usada en EE. UU."
+    acceso: [api_clave]
+    pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
+    requisitos: "Cuenta Persona (sin confirmar el detalle)."
+    docs: https://docs.withpersona.com/
+    condiciones: "Tiene un MCP para leer su documentación (docs.withpersona.com/_mcp/server), no para operar la cuenta."
+    verificado: parcial
+    fuentes:
+      - https://docs.withpersona.com/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: id-me
+    nombre: ID.me
+    categoria: datos
+    paises: [US]
+    que_hace: "Identidad digital usada por agencias del gobierno de EE. UU. y empresas para verificar a una persona (también militares, estudiantes, etc.)."
+    acceso: [acuerdo_comercial, oauth]
+    pruebas: { gratis: sin_confirmar, como: "Su portal no mostró la información. Sin confirmar." }
+    requisitos: "Contrato con ID.me como empresa socia: se pide a su equipo comercial desde developers.id.me (sin confirmar el trámite)."
+    docs: https://developers.id.me/
+    condiciones: "Sin confirmar."
+    verificado: "no"
+    fuentes:
+      - https://developers.id.me/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null
+
+  - id: docusign
+    nombre: Docusign
+    categoria: automatizacion
+    paises: [global]
+    que_hace: "Firma electrónica de contratos y documentos desde tu app."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Cuenta de desarrollador gratis (sandbox); las firmas ahí no tienen validez legal." }
+    requisitos: "Cuenta de desarrollador; para producción hay que pasar el «Go-Live» y tener cuenta empresarial o plan de API."
+    docs: https://developers.docusign.com/platform/account/
+    condiciones: "Plan pagado en producción. Tiene un MCP de su documentación (docusign.docs.buildwithfern.com/_mcp/server)."
+    verificado: si
+    fuentes:
+      - https://developers.docusign.com/platform/account/
+    logo:
+      estado: pedir
+      regla: "No se leyó página de marca."
+      fuente: null
+      archivo: null

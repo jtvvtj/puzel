@@ -1,0 +1,7 @@
+{
+  "adaptador.n8n.clave.api_key": "Clave de la API de tu n8n, para ver tus flujos y si alguno falló. Se crea en n8n, en «Settings > n8n API > Create an API key». En la nube de n8n no está en la prueba gratis. Es secreta: va solo en .env.",
+  "adaptador.n8n.clave.url": "La dirección de tu n8n, por ejemplo «https://tu-nombre.app.n8n.cloud», o «http://localhost:5678» si lo instalaste en tu computador. n8n es un programa para armar automatizaciones con cajitas conectadas.",
+  "adaptador.n8n.clave.webhook_cabecera": "El nombre de la cabecera que pusiste en la cajita Webhook al elegir «Header Auth». Vacío = «Authorization».",
+  "adaptador.n8n.clave.webhook_clave": "El valor de esa cabecera, el mismo que pusiste en n8n. Así nadie más puede disparar tus flujos. Es secreta: va solo en .env.",
+  "adaptador.n8n.uso": "Llama a llamarFlujo('ruta', { tus datos }) desde tu servidor: llega a la cajita «Webhook» de ese flujo (publícalo antes). Con { prueba: true } usa la dirección de prueba del editor."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bsale",
+  "modulo": "modulo.ts",
+  "archivo": "bsale.ts",
+  "claves": [
+    { "nombre": "BSALE_ACCESS_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.bsale.clave.access_token" },
+    { "nombre": "BSALE_SUCURSAL", "obligatoria": false, "secreta": false, "explica": "adaptador.bsale.clave.sucursal" }
+  ],
+  "uso": "adaptador.bsale.uso"
+}

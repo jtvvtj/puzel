@@ -4,7 +4,7 @@
  */
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 import { activeFilterCount, LICENSE_FAMILIES, type Filters } from './catalog'
 
 export type Facet = { value: string; count: number; label?: string; hint?: string }
@@ -48,7 +48,7 @@ function FacetGroup({
                 on ? 'border-foreground bg-foreground text-background' : 'bg-card hover:bg-accent',
               )}
             >
-              {v.label ?? v.value} <span className="tabular-nums opacity-60">{v.count.toLocaleString('es')}</span>
+              {v.label ?? v.value} <span className="tabular-nums opacity-60">{v.count.toLocaleString(locale())}</span>
             </button>
           )
         })}

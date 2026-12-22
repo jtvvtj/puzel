@@ -1,0 +1,9 @@
+{
+  "library": "app-deskcomm-crm",
+  "title": "DeskcommCRM",
+  "url": "https://github.com/melgarafael/DeskcommCRM",
+  "repo": "https://github.com/melgarafael/DeskcommCRM",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app melgarafael/DeskcommCRM (SHA df25973096) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

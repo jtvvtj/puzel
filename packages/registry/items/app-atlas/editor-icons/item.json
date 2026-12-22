@@ -1,0 +1,41 @@
+{
+  "name": "editor-icons",
+  "title": "Editor Icon (atlas)",
+  "description": "Componente de la app tryatlas/atlas, extraído tal cual (src/features/external-editor/components/editor-icons.tsx).",
+  "library": "app-atlas",
+  "categories": [
+    "form"
+  ],
+  "tags": [
+    "app-atlas",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "EditorIcon",
+  "files": [
+    "editor-icons.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/tryatlas/atlas/blob/13633db751183f2278aac81a557658e19696a3e6/src/features/external-editor/components/editor-icons.tsx",
+    "repo": "https://github.com/tryatlas/atlas",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "tryatlas"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

@@ -10,7 +10,7 @@ import { Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/
 import { Muro } from '@/components/Puzle'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 import { pedir, textoDe, useDatos, type Resumen } from '@/lib/taller'
 
 export interface ReglaPerfil { id: string; regla: string; porque: string; estado: 'cumple' | 'falta' | 'sin-medir'; detalle: string; donde?: string[]; enlace: string }
@@ -29,7 +29,7 @@ export interface ResultadoPerfil {
 export interface DatosPerfil { resultado: ResultadoPerfil | null; arranque: FichaArranque }
 
 const LENGUAJE: Record<string, string> = { javascript: 'JavaScript', typescript: 'TypeScript', python: 'Python', php: 'PHP', go: 'Go', rust: 'Rust', ruby: 'Ruby', java: 'Java', c: 'C', 'c++': 'C++', csharp: 'C#', shell: 'Shell' }
-const cuando = (iso: string) => new Date(iso).toLocaleString('es', { dateStyle: 'long', timeStyle: 'short' })
+const cuando = (iso: string) => new Date(iso).toLocaleString(locale(), { dateStyle: 'long', timeStyle: 'short' })
 const comoTexto = (ps: Paso[]) => ps.map((p) => p.cmd.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ')).join('\n')
 /** Un comando por renglón; las palabras se separan por espacios (entre comillas, una sola). */
 const deTexto = (t: string, red: boolean): Paso[] =>

@@ -1,0 +1,5 @@
+{
+  "adaptador.cerebras.clave.api_key": "Clave de Cerebras. Se crea en cloud.cerebras.ai, en «API Keys». No hay plan gratis permanente: dan 5 dólares de crédito que vencen a los 30 días. Una sola cuenta. Es secreta: va solo en .env.",
+  "adaptador.cerebras.clave.modelo": "El modelo que quieres usar, por ejemplo gpt-oss-120b. Vacío = qwen-3.8-27b.",
+  "adaptador.cerebras.uso": "preguntarIA('tu pregunta') desde tu servidor. Cada modelo tiene su límite por minuto y por día; al pasarte, espera un minuto. No envíes datos personales."
+}

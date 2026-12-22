@@ -58,6 +58,9 @@
   "pantalla-conectar-hechas.hecha.en_lenguaje": "En {lenguaje}. Puzel no la cambia de lenguaje: la abre tal como viene.",
   "pantalla-conectar-hechas.hecha.en_que_esta_hecha": "¿En qué está hecha?",
   "pantalla-conectar-hechas.hecha.es_confiar": "¿Es de confiar? {confianza}",
+  "pantalla-conectar-hechas.hecha.foto_ejemplo": "No tiene foto: es un programa que se usa escribiendo en la terminal. Este ejemplo sale de su README; Puzel no lo ejecuta.",
+  "pantalla-conectar-hechas.hecha.foto_readme": "Es una imagen que sus autores pusieron en la presentación de su proyecto (el README). Puede no mostrar la versión más nueva.",
+  "pantalla-conectar-hechas.hecha.foto_tarjeta": "No encontramos una foto ni una imagen de esta app: te mostramos de qué se trata.",
   "pantalla-conectar-hechas.hecha.foto_web_distinta": "Es una foto de su sitio web: la app puede verse distinta. Si sus imágenes no vienen incluidas, verás dibujos hasta que pongas las tuyas.",
   "pantalla-conectar-hechas.hecha.foto_web_simple": "Es una foto de su sitio web, si tiene uno.",
   "pantalla-conectar-hechas.hecha.la_puedo_usar": "¿La puedo usar?",
@@ -157,5 +160,10 @@
   "pantalla-conectar-hechas.servicios.titulo": "Servicios para publicar tu app",
   "pantalla-conectar-hechas.servicios.ver_guia": "Ver la guía",
   "pantalla-conectar-hechas.servicios.ver_guia_aria": "Ver la guía de {nombre}",
-  "pantalla-conectar-hechas.servicios.ya_no": "Ya no"
+  "pantalla-conectar-hechas.servicios.ya_no": "Ya no",
+  "pantalla-conectar-hechas.vista.ejemplo_alt": "Ejemplo de uso de {nombre} en la terminal",
+  "pantalla-conectar-hechas.vista.ejemplo_uso": "Ejemplo de uso",
+  "pantalla-conectar-hechas.vista.imagen_readme": "Imagen del README",
+  "pantalla-conectar-hechas.vista.readme_alt": "Imagen del README de {nombre}",
+  "pantalla-conectar-hechas.vista.tarjeta_alt": "Resumen de {nombre}"
 }

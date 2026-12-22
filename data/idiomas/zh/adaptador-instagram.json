@@ -1,0 +1,8 @@
+{
+  "adaptador.instagram.clave.cuenta_id": "你的 Instagram 专业账号 ID（只有数字）。在 Meta for Developers > 你的应用 > Instagram > API setup with Instagram login 中，和令牌显示在一起。它不是机密。",
+  "adaptador.instagram.clave.secreto_app": "你的应用的「Instagram app secret」，用来确认收到的通知（消息、评论）确实来自 Meta。在 Meta for Developers > 你的应用 > Instagram > API setup with Instagram login > Business login settings 中。只有要接收通知时才需要。它是机密：只能放在 .env 里。",
+  "adaptador.instagram.clave.token": "Instagram 访问令牌（长期令牌）。获取方法：在 developers.facebook.com 创建一个「Business」类型的应用并添加「Instagram」产品；在「API setup with Instagram login」中添加你的专业账号（企业或创作者账号；个人账号不行），然后点「Generate token」。它有效 60 天：在过期前用 renovarToken() 续期，并把新令牌保存在这里。它是机密：只能放在 .env 里。",
+  "adaptador.instagram.clave.token_verificacion": "一个你自己想出来的秘密词，在 Meta 的 Instagram webhook 设置里填一样的。用来让 Meta 确认这个地址是你的。只有要接收通知时才需要。",
+  "adaptador.instagram.clave.version": "Meta API 的版本，例如「v27.0」。留空 = 使用模块自带的版本。",
+  "adaptador.instagram.uso": "在你的服务器中：用 publicarImagen(图片地址, 文字) 或 publicarCarrusel([图片], 文字) 发帖（JPEG 图片，放在公开的 https 地址；每天最多 100 条），用 enviarMensaje(id, 文字) 在 24 小时内回复私信，用 responderVerificacion 和 leerAviso 接收消息和评论。你的应用需要的权限：instagram_business_basic、instagram_business_content_publish（发帖）、instagram_business_manage_messages（消息）和 instagram_business_manage_comments（评论）。用你自己的账号不需要其他手续。要管理别人的账号，Meta 需要审核你的应用（App Review：说明每个权限的用途并提供视频）并验证你的企业。API 免费。"
+}

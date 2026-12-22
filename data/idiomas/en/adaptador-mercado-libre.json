@@ -1,0 +1,9 @@
+{
+  "adaptador.mercado_libre.clave.ambiente": "Mercado Libre has no test environment: everything happens for real. Empty = only test listings are published (with the title Mercado Libre asks for), using test users. Set «produccion» only when you want to publish for real.",
+  "adaptador.mercado_libre.clave.app_id": "Your Mercado Libre app's APP ID. You'll see it in developers.mercadolibre → My applications → your app, after you create it.",
+  "adaptador.mercado_libre.clave.client_secret": "Your Mercado Libre app's Secret Key (in the same place as the APP ID). It's secret: it goes only in .env.",
+  "adaptador.mercado_libre.clave.pais": "The country where the account sells: AR, BR, CL, CO, MX, PE or UY. Empty = CL.",
+  "adaptador.mercado_libre.clave.pkce": "Set «si» only if you turned on PKCE in your Mercado Libre app's settings (it adds extra protection when connecting the account).",
+  "adaptador.mercado_libre.clave.redirect_uri": "Your app's https address where Mercado Libre sends the seller back after giving permission. It must be exactly the same one you registered in your app, with no changing parts.",
+  "adaptador.mercado_libre.uso": "urlAutorizacion() and send the seller to irA; when they come back, estadoCalza(...) and canjearCodigo(code). Save the refresh token in your database and use renovarToken(refresco) every 6 hours. Then: listarArticulos, publicarArticulo and leerPedidos."
+}

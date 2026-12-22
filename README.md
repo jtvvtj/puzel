@@ -1,146 +1,290 @@
 <p align="center">
-  <img src="assets/portada.png" alt="Puzel: una app armada con piezas de distintos juegos" width="100%">
+  <img src="assets/banner.svg" alt="Puzel" width="100%">
 </p>
 
-# Puzel
+<h3 align="center">Arma apps de verdad juntando piezas, como un rompecabezas, sin saber programar.</h3>
 
 <p align="center">
-  <a href="docs/instalacion.md"><img src="https://img.shields.io/badge/Docs-en%20este%20repo-297aa0?style=for-the-badge" alt="Documentación"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-297aa0?style=for-the-badge" alt="Licencia MIT"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-17485d?style=for-the-badge" alt="English"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-297aa0?style=flat-square" alt="Windows 10 y 11"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Linux-AppImage%20%C2%B7%20.deb-297aa0?style=flat-square" alt="Linux: AppImage y .deb"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%C2%B7%20Intel-297aa0?style=flat-square" alt="Mac: Apple Silicon e Intel"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/versi%C3%B3n-0.6.0-17485d?style=flat-square" alt="Versión 0.5.2"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-17485d?style=flat-square" alt="Licencia MIT"></a>
+  <a href="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml"><img src="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml/badge.svg?branch=main" alt="Pruebas (todo-paso)"></a>
 </p>
 
-**Cuenta qué necesitas y Puzel arma la app completa, la prueba y te dice qué le falta.** Funciona como un rompecabezas: junta piezas ya hechas de muchas bibliotecas, le pide a la IA que tú elijas solo lo que falta, y después usa el resultado como lo harían mil clientes apurados.
+<p align="center">
+  <a href="#instalar"><b>Instalar</b></a> ·
+  <a href="#qué-puedes-hacer"><b>Qué hace</b></a> ·
+  <a href="#tienda-de-conexiones"><b>Tienda de conexiones</b></a> ·
+  <a href="#seguridad"><b>Seguridad</b></a> ·
+  <a href="#documentación"><b>Docs</b></a>
+</p>
 
-Sirve con la IA que ya tienes: [OpenCode](https://opencode.ai) (con modelos gratis), Claude Code o Codex. Todo corre en tu computador: sin cuenta de Puzel y sin servidor nuestro.
-
-<table>
-<tr><td><b>Sin saber programar</b></td><td>Cuentas qué quieres, ves el avance, pruebas la app con pagos y correos de mentira, y la cambias conversando. Cada cambio se puede deshacer. Publicar siempre lo decides tú.</td></tr>
-<tr><td><b>Todo en una ventana</b></td><td>Tu app funcionando, su código y la terminal, que flota encima y puedes sacar a otra pantalla sin cortar lo que corre. <a href="docs/escritorio.md">El programa para Windows, Linux y Mac</a>.</td></tr>
-<tr><td><b>Parte de una app que ya existe</b></td><td>La eliges mirando su foto. Puzel la conserva entera, le pone debajo cuentas y pagos ya probados, y revisa que no se pierda nada.</td></tr>
-<tr><td><b>273 reglas de calidad</b></td><td>No cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro. Salen de apps grandes de código abierto, y Puzel las prueba de verdad en la tuya.</td></tr>
-<tr><td><b>La IA ve solo tu app</b></td><td>Claude Code y OpenCode abren encerrados en la carpeta de tu app: no ven tus otros archivos. <a href="SECURITY.md">Cómo funciona y qué no cubre</a>.</td></tr>
-<tr><td><b>Cuesta centavos</b></td><td>En nuestras pruebas, los modelos baratos cumplieron todas las reglas por 2 a 18 centavos de dólar por app. <a href="docs/resultados.md">Los números y sus límites</a>.</td></tr>
-</table>
+<p align="center">
+  <b>Español</b> · <a href="README.en.md">English</a>
+</p>
 
 ---
 
-## Míralo funcionando
+**Cuéntale a Puzel qué necesitas y te arma la app completa: la prueba, te muestra qué le falta y te deja cambiarla conversando.** Junta piezas ya hechas por otras personas (cuentas, pagos, correos, páginas) y le pide a la IA que tú elijas solo lo que falta. Todo corre en tu computador: no necesitas una cuenta de Puzel y no hay un servidor nuestro de por medio.
 
-Son grabaciones del programa de verdad, con una tienda de ropa hecha en Puzel.
+Funciona con la IA que ya tienes: [OpenCode](https://opencode.ai) (tiene modelos gratis), Claude Code o Codex.
 
-### La terminal, donde la necesites
+<p align="center">
+  <img src="assets/capturas/bienvenida.webp" alt="La bienvenida de Puzel: crear una app, empezar con una ya hecha, abrir una carpeta tuya o buscar una pieza" width="70%">
+</p>
 
-Se abre al instante, reconoce qué programa corre, se arrastra y se esconde. «Explícame esto» deja la pregunta escrita: tú decides si la envías.
+---
 
-<p align="center"><img src="assets/terminal.webp" alt="La terminal de Puzel se abre, muestra qué puedes abrir, inicia OpenCode, se arrastra y se minimiza" width="90%"></p>
+## Qué puedes hacer
 
-### Mira una letra puesta antes de elegirla
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Letras e íconos se ven al instante en tu propia app, sin usar IA. Los cambios más grandes se hacen en una copia: comparas el antes y el después, y recién ahí decides.
+### Crear una app contándola
+Respondes unas preguntas simples y ves el avance. Después la pruebas con pagos y correos de mentira, y la cambias conversando. Cada cambio se puede deshacer, y publicar siempre lo decides tú.
 
-<p align="center"><img src="assets/letras.webp" alt="La misma tienda con cuatro letras distintas" width="90%"></p>
+</td>
+<td width="50%" valign="top">
 
-### Te dice qué falta, y lo prueba
+### Partir de una app que ya existe
+Hay **12.433 apps** de código abierto revisadas (actividad, licencia y fallas de seguridad conocidas). Las miras con su foto y eliges una. Antes de gastar en IA, Puzel te muestra cómo quedó la copia, qué le falta y cuánto costaría arreglarla.
 
-Qué falta para usarla de verdad, qué tienen las apps grandes que la tuya no, y cada versión guardada por si quieres volver.
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-<p align="center"><img src="assets/paseo.webp" alt="Un paseo por Qué falta, Pruebas, Qué agregar, Versiones, Piezas y Mapa" width="90%"></p>
+### Agregarle servicios reales
+Cobrar, mandar correos y mensajes, enviar paquetes, emitir boletas o usar IA, desde la [Tienda de conexiones](#tienda-de-conexiones): **394 servicios de 79 países**.
 
-### Empieza con una app que ya existe
+</td>
+<td valign="top">
 
-Estas dos son de otras personas, con permiso libre. Puzel conservó sus páginas, las pasó al español y les conectó cuentas y datos. Cada una costó entre 10 y 12 centavos de dólar y pasa todas las pruebas que le tocan.
+### Saber si está lista
+Puzel enciende tu app y la usa como lo harían muchos clientes apurados: **273 reglas de calidad** sacadas de apps grandes (no cobrar dos veces, no vender lo que no queda, que nadie vea los datos de otro).
 
-| | |
-|---|---|
-| <img src="assets/base-blog.webp" alt="Blog con una portada grande"> | <img src="assets/base-proyectos.webp" alt="App de proyectos con la ventana para entrar encima"> |
-| [Un blog](https://github.com/codebucks27/Nextjs-tailwindcss-blog-template), de CodeBucks | [Una app de proyectos](https://github.com/moinulmoin/chadnext), de Moinul Moin |
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Verla por dentro sin perderte
+El **mapa de piezas** muestra de qué está hecha tu app, y la **arquitectura**, dónde vive cada parte. Tu app, su código, sus archivos y la terminal están en una sola ventana.
+
+</td>
+<td valign="top">
+
+### Abrir una app tuya, o buscar piezas
+Abre una carpeta de tu computador tal como está y trabaja en ella con la misma ventana. O busca entre **9.844 piezas** de 68 bibliotecas (botones, menús, portadas), cada una con su licencia y su crédito.
+
+</td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="assets/capturas/apps-ya-hechas.webp" alt="Apps ya hechas: tarjetas con la foto de cada app, su tipo y qué tan confiable es" width="90%">
+  <br><sub>Apps ya hechas: eliges mirando cómo se ven, no leyendo código.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/capturas/mapa-de-piezas.webp" alt="El mapa de piezas de una app: cuentas, permisos, correos, respaldos, portada y buscador encajados como un rompecabezas" width="90%">
+  <br><sub>El mapa de piezas: cada parte de tu app es una pieza. Las punteadas son ideas que podrías agregar.</sub>
+</p>
 
 ---
 
 ## Instalar
 
-### El programa, en Windows, Linux o Mac
+Baja el programa de tu sistema desde **[Versiones](https://github.com/jtvvtj/puzel/releases)**. Al lado de cada versión está `SHA256SUMS.txt`, con la huella de cada archivo, para comprobar que llegó entero.
 
-Baja el de tu sistema desde [Versiones](https://github.com/jtvvtj/puzel/releases) y revisa su huella con `SHA256SUMS.txt`:
-
-| Sistema | Archivo | Cómo se abre |
+| Sistema | Archivo | Qué necesitas |
 |---|---|---|
-| Windows 10 u 11 | `Puzel-Instalador.exe` | Doble clic. Si no tienes WSL, la primera vez ofrece prepararlo |
-| Linux (Ubuntu 22.04 o más nuevo, Debian 12 o más nuevo) | `Puzel-x86_64.AppImage` o `Puzel-amd64.deb` | El AppImage no se instala: se abre. El `.deb`, con el instalador de programas |
-| Mac con Apple Silicon (M1 o más nuevo) | `Puzel-Mac-AppleSilicon.dmg` | Arrastra Puzel a Aplicaciones. La primera vez, ver abajo |
-| Mac con Intel | `Puzel-Mac-Intel.dmg` | Igual |
+| **Windows** 10 u 11 | `Puzel-Instalador.exe` | Nada más. Si no tienes WSL (el Linux de Microsoft), Puzel ofrece prepararlo la primera vez |
+| **Linux** x86-64 | `Puzel-x86_64.AppImage` o `Puzel-amd64.deb` | Ubuntu 22.04 o más nuevo, Debian 12 o más nuevo, o uno basado en ellos (Mint, Pop!_OS…) |
+| **Mac** con chip M1 o más nuevo | `Puzel-Mac-AppleSilicon.dmg` | macOS 13 o más nuevo |
+| **Mac** con Intel | `Puzel-Mac-Intel.dmg` | macOS 13 o más nuevo |
 
-Los pasos de cada sistema, y cómo armarlo tú desde el código: [docs/escritorio.md](docs/escritorio.md#instalarlo).
+> [!NOTE]
+> Puzel no está firmado con un certificado pagado, así que cada sistema avisa la primera vez que lo abres. Es normal: abajo están los pasos. El código está entero en este repo para quien quiera revisarlo.
 
-### Linux, macOS y Windows con WSL
+### Windows
+
+1. Abre `Puzel-Instalador.exe`. Si aparece «Windows protegió tu equipo», toca **Más información › Ejecutar de todas formas**.
+2. Se instala solo para tu usuario, sin pedir permiso de administrador.
+3. La primera vez, si no tienes WSL, Puzel ofrece prepararlo. Eso sí pide permiso de administrador y a veces reiniciar.
+
+### Linux
+
+- **AppImage** (no se instala): clic derecho › Propiedades › «Permitir ejecutar como programa», y doble clic. O en una terminal: `chmod +x Puzel-x86_64.AppImage && ./Puzel-x86_64.AppImage`.
+- **.deb**: ábrelo con el instalador de programas, o `sudo apt install ./Puzel-amd64.deb`.
+
+En Ubuntu 23.10 o más nuevo hay que dar un permiso para que Puzel pueda encerrar a la IA: la pantalla «Revisar» lo avisa y [la guía](docs/instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl) explica cómo.
+
+### Mac: abrirlo la primera vez (sin cuenta de Apple)
+
+¿Cuál bajar? Menú Apple › **Acerca de este Mac**: si dice «Chip» (M1, M2, M3…) es Apple Silicon; si dice «Procesador Intel», es Intel.
+
+1. Abre el `.dmg` y arrastra **Puzel** a **Aplicaciones**.
+2. La primera vez, macOS dice que no puede comprobar quién lo hizo. Elige uno de estos dos caminos:
+   - En Aplicaciones, haz **clic derecho (o Control + clic) en Puzel › Abrir**, y en el aviso toca **Abrir**.
+   - O ábrelo con doble clic, cierra el aviso, ve a **Ajustes del Sistema › Privacidad y seguridad**, baja hasta el mensaje sobre Puzel y toca **Abrir igualmente**. Te pide la clave de tu Mac una sola vez.
+3. Desde ahí se abre normal, con doble clic.
+
+En Mac, Puzel trabaja dentro de un Linux pequeño y aparte que viene incluido. La primera vez lo prepara solo: baja unos 400 MB y ocupa unos 4 GB. Ese Linux **no ve tus archivos del Mac**, salvo una carpeta que tú abras.
+
+<details>
+<summary><b>Sin programa de escritorio: instalar desde la terminal</b> (Linux, macOS, Windows con WSL)</summary>
+
+<br>
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jtvvtj/puzel/main/install.sh | bash
-```
-
-Instala todo en `~/.puzel` (si te falta Node 24, también lo deja ahí) y agrega el comando `puzel`. No usa `sudo`. Ocupa unos 3 GB. Si prefieres mirar antes de correrlo: [install.sh](install.sh). Otras formas: [docs/instalacion.md](docs/instalacion.md).
-
-«Crear» necesita Windows con WSL o Linux, porque ahí se puede aislar al asistente ([en Ubuntu nuevo hay que permitirlo](docs/instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl)). En macOS, con este comando funciona lo demás; el programa de Mac sí puede crear, porque trae su propio Linux.
-
-Después:
-
-```bash
 puzel doctor     # revisa que esté todo
 puzel crear      # abre la página para crear tu primera app
 ```
 
-<p align="center"><img src="assets/crear.png" alt="La página «Crear»: elige qué quieres hacer" width="85%"></p>
+Deja todo en `~/.puzel` (unos 3 GB), sin `sudo`. Mientras el repo sea privado, esa línea no funciona: clónalo con `gh repo clone jtvvtj/puzel` y corre `./install.sh`. Más opciones en [docs/instalacion.md](docs/instalacion.md).
+
+</details>
 
 ---
 
-## Primeros pasos
+## Tienda de conexiones
 
-```bash
-puzel crear                       # una app completa, respondiendo preguntas
-puzel                             # abre tu asistente ya conectado a Puzel, en la carpeta actual
-puzel reglas --comprobar          # prueba de verdad las reglas de tu app
-puzel comparar                    # tu app al lado de las grandes
-puzel analizar                    # un proyecto que ya existe: qué tiene y qué le falta
-puzel infra                       # dónde publicarla y cuánto cuesta
-puzel partir usuario/repo --dir d # usa una app abierta como base, entera
-puzel studio                      # la misma página de «crear», con las piezas y las apps ya hechas
-puzel update                      # baja la última versión
+> **Nueva en la versión 0.6.0.**
+
+Lo que le puedes agregar a tu app: cobrar, mandar correos y mensajes, enviar paquetes, emitir boletas y facturas, usar IA y más. Cada ficha dice qué hace, **cómo se prueba sin pagar**, qué necesitas para usarla de verdad y en qué países sirve.
+
+| | |
+|---:|---|
+| **394** | servicios revisados en su página oficial |
+| **79** | países, más los que sirven en todo el mundo |
+| **34** | listos para «Agregar a tu app» con un clic |
+| **183** | se pueden probar gratis |
+
+Por tipo: 153 de pagos, 72 de boletas y facturas, 65 de envíos, 48 de ventas y tiendas, 24 de mensajes, 17 de datos y calendarios, 8 de IA y otros de automatización, redes y nube.
+
+**«Agregar a tu app»** copia a tu app un archivo pequeño y probado, y anota qué claves hacen falta, **sin su valor**. Las claves de verdad las pones tú en el archivo `.env` de tu app: Puzel no las escribe, no las muestra y no se las pasa a la IA. Cada uno de los 34 viene con un servicio de mentira para probarlo sin cuenta. Hoy están listos, entre otros: Mercado Pago, Transbank Webpay, Flow, Khipu, Stripe, PayPal, Wompi, Conekta, Redsys, Mercado Libre, Shopify, Bsale, OpenFactura, WhatsApp Business, Telegram, Discord, Slack, Twilio, Gmail, Resend, Google Sheets, Google Calendar, Google Maps, Notion, Airtable, n8n, OpenRouter, Groq, Mistral y Google AI Studio.
+
+<p align="center">
+  <img src="assets/capturas/tienda-de-conexiones.webp" alt="La Tienda de conexiones: buscador, filtros por tipo y país, y tarjetas de Bsale, Flow, Khipu, Mercado Libre, Mercado Pago y OpenFactura" width="90%">
+</p>
+
+### Los que existen pero no tienen una conexión abierta
+
+Muchos servicios importantes (varias empresas de envíos, bancos, servicios del Estado) **sí se pueden conectar a una app, pero no lo dejan hacer a cualquiera**: la conexión se pide como empresa, con contrato, ejecutivo comercial, volumen mínimo o certificación. Puzel no los esconde: los muestra con la marca **«API con contrato de empresa»**, te dice **qué pedir y a quién**, y te ofrece **alternativas que sí puedes usar mientras tanto** (por ejemplo, un agregador de envíos). 172 de los 394 piden algún trámite así, y para 90 es la única forma.
+
+<p align="center">
+  <img src="assets/capturas/api-con-contrato.webp" alt="Ficha de Chilexpress: existe, pero su conexión no es pública; qué pedir y a quién, y alternativas como Shipit, Enviame y Bsale" width="75%">
+</p>
+
+Los nombres y logos son de sus dueños; Puzel no está asociado con ellos. Un logo solo se muestra cuando la marca lo permite; si no, va un ícono neutro. Los límites gratis cambian seguido, por eso cada ficha lleva su fecha de revisión.
+
+---
+
+## Idiomas
+
+La pantalla, los avisos y los mensajes del programa están en **español, inglés y chino simplificado**. Al abrirlo por primera vez usa el idioma de tu computador, y se cambia cuando quieras en **Ajustes**.
+
+<p align="center">
+  <img src="assets/capturas/idioma-chino.webp" alt="La página Apps ya hechas con Puzel en chino simplificado" width="80%">
+</p>
+
+Todavía en español: estas guías, los requisitos y condiciones de cada ficha de la Tienda, y parte de las descripciones del catálogo de apps (se están traduciendo).
+
+---
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    T["Tú: cuentas qué quieres"] --> V["La ventana de Puzel"]
+    subgraph MOTOR["El motor, en tu computador"]
+        P["Piezas ya probadas"] --> A["La IA que elegiste, encerrada en la carpeta de tu app"]
+        A --> R["Pruebas: 273 reglas, con pagos y correos de mentira"]
+        R -- "falta algo" --> A
+    end
+    V --> P
+    R --> APP["Tu app, lista para probar"]
+    APP --> PUB["Publicas solo cuando tú decides"]
 ```
 
-¿Ya usas Claude Code, OpenCode, Cursor, Codex o ChatGPT? Puzel también es un servidor MCP: `puzel agents --out tu-proyecto` deja la configuración lista.
+1. **Cuentas qué quieres** o eliges una app ya hecha.
+2. **Puzel pone las piezas** que ya están probadas: cuentas, permisos, correos, pagos, respaldos.
+3. **La IA escribe solo lo que falta**, encerrada en la carpeta de tu app.
+4. **Puzel la prueba de verdad** y le devuelve a la IA lo que falló, de a poco, hasta que pase.
+5. **Tú la miras, la cambias conversando y decides** cuándo publicarla.
 
-## Qué prueba Puzel
+---
 
-`puzel reglas --comprobar` levanta tu app con datos de prueba y servicios simulados, y hace lo que pasa en la vida real. Entrega las fallas de a pocas, con lo que pasó y lo que se espera, para que un modelo barato las corrija sin perderse:
+## Seguridad
 
-```
-110 de 111 reglas cumplen.
-✖ 161. Mensajes que vencen se borran de verdad
-  Pasó: el mensaje vencido ya no se muestra, pero su texto sigue guardado en la tabla eventos
-  Debe: Los mensajes vencidos no se entregan y una tarea cada 30 segundos los borra de la base.
-Corrige y vuelve a comprobar.
-```
+| | |
+|---|---|
+| **La IA trabaja encerrada** | Claude Code y OpenCode ven solo la carpeta de tu app. No ven tus otros archivos, tus discos, tus terminales ni tu red local, y salen a internet solo por https. Si el sistema no permite encerrarla, Puzel no la deja correr código. El encierro se puede apagar, y Codex o una terminal vacía no van encerrados: la pantalla lo dice |
+| **Puzel no le da tus claves a la IA** | La Tienda anota qué claves hacen falta, nunca su valor, y Puzel no las escribe ni las muestra. Tú las pones en el `.env` de tu app. Ojo: ese archivo está dentro de la carpeta que la IA sí ve |
+| **Tu app se prueba aparte** | Se arma, se prueba y se muestra en otro encierro, sin internet. Pagos, correos e IA son de mentira mientras pruebas |
+| **Descargas comprobables** | Cada versión publica la huella SHA-256 de cada instalador, y «Actualizar» no instala nada cuya huella no calce. La firma de las descargas con cosign está lista en el código y **se activa en una próxima versión** |
+| **Piezas con origen** | Cada pieza se copia con su autor y su licencia. Puzel nunca escribe fuera de tu proyecto |
 
-Incluye 68 de los 70 requisitos básicos de [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/); los otros dos dependen de dónde publiques. La lista completa: [docs/reglas.md](docs/reglas.md).
+Qué cubre esto y qué no (por ejemplo, la IA sí puede leer la clave del servicio de IA que elegiste, porque la necesita): [SECURITY.md](SECURITY.md). ¿Encontraste una falla de seguridad? No abras un issue: sigue los pasos de ese archivo.
+
+---
+
+## Para quién es
+
+- **Para quien tiene una idea y no sabe programar:** una tienda, reservas para su negocio, un blog, una app para su club. Puzel habla simple y explica cada paso.
+- **Para quien está aprendiendo:** ves cómo está hecha una app de verdad, pieza por pieza, y en «Apps ya hechas» hay programas de base terminados (bases de datos, Git, emuladores) para mirar por dentro.
+- **Para quien ya programa:** te ahorra lo repetitivo (cuentas, pagos, correos, pruebas) y te avisa lo que se suele descubrir tarde. Puzel también es un servidor MCP para tu asistente de siempre.
+
+Lo que **no** es: no reemplaza una revisión profesional antes de manejar pagos o datos delicados de verdad, y no publica nada sin que tú lo pidas.
+
+---
+
+## Míralo funcionando
+
+<details>
+<summary><b>La terminal, donde la necesites</b></summary>
+<br>
+<p align="center"><img src="assets/terminal.webp" alt="La terminal de Puzel se abre, inicia OpenCode, se arrastra y se minimiza" width="90%"></p>
+</details>
+
+<details>
+<summary><b>Mira una letra puesta antes de elegirla</b></summary>
+<br>
+<p align="center"><img src="assets/letras.webp" alt="La misma tienda con cuatro letras distintas" width="90%"></p>
+</details>
+
+<details>
+<summary><b>Qué falta, pruebas y versiones</b></summary>
+<br>
+<p align="center"><img src="assets/paseo.webp" alt="Un paseo por Qué falta, Pruebas, Qué agregar, Versiones, Piezas y Mapa" width="90%"></p>
+</details>
+
+---
 
 ## Documentación
 
 | Guía | De qué trata |
 |---|---|
-| [Instalación](docs/instalacion.md) | Formas de instalar, actualizar y desinstalar |
-| [El programa de escritorio](docs/escritorio.md) | Instalarlo en Windows, Linux o Mac, la ventana y la terminal |
+| [El programa de escritorio](docs/escritorio.md) | Instalarlo, la ventana, la terminal y cómo comprobar las descargas |
+| [Instalación desde la terminal](docs/instalacion.md) | Otras formas de instalar, actualizar y desinstalar |
 | [Crear una app](docs/crear.md) | De la idea a tenerla andando, sin programar |
-| [Puzel en la terminal](packages/puzel/README.md) | Herramientas, agentes y servidor MCP |
+| [Tienda de conexiones](docs/conexiones.md) | Cómo se revisó cada servicio y qué significa cada dato |
+| [Adaptadores](docs/adaptadores.md) | Cómo sumar un servicio nuevo a «Agregar a tu app» |
 | [Reglas de calidad](docs/reglas.md) | Las 273, por grupo, y cómo se comprueban |
 | [Resultados](docs/resultados.md) | Con y sin Puzel, y qué no demuestran |
+| [Puzel en la terminal](packages/puzel/README.md) | Comandos, agentes y servidor MCP |
 | [Arquitectura](docs/arquitectura.md) | Cómo está hecho por dentro |
 | [Licencias de las piezas](docs/licencias.md) | Qué se puede usar y cómo se dan los créditos |
 
 ## Colaborar
 
-Se agradecen piezas, reglas, arreglos y reportes. Empieza por [CONTRIBUTING.md](CONTRIBUTING.md). ¿Encontraste una falla de seguridad? No abras un issue: mira [SECURITY.md](SECURITY.md).
+Se agradecen piezas, reglas, conexiones, arreglos y reportes. Empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
-El código de Puzel es [MIT](LICENSE). Cada pieza conserva la licencia de su autor: están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), y Puzel las anota en el `CREDITS.md` de tu proyecto. React Bits, Animate UI y Aceternity UI no permiten redistribuir su código: aquí solo están sus fichas, y cada persona las descarga de su autor si las quiere.
+El código de Puzel es [MIT](LICENSE). Cada pieza conserva la licencia de su autor: están en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), y Puzel las anota en el `CREDITS.md` de tu proyecto. React Bits, Animate UI y Aceternity UI no permiten redistribuir su código: aquí solo están sus fichas, y cada persona las baja de su autor si las quiere.

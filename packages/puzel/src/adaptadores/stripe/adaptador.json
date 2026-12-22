@@ -1,0 +1,12 @@
+{
+  "id": "stripe",
+  "modulo": "modulo.ts",
+  "archivo": "stripe.ts",
+  "claves": [
+    { "nombre": "STRIPE_SECRET_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.stripe.clave.secret_key" },
+    { "nombre": "STRIPE_WEBHOOK_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.stripe.clave.webhook_secret" },
+    { "nombre": "STRIPE_MONEDA", "obligatoria": false, "secreta": false, "explica": "adaptador.stripe.clave.moneda" },
+    { "nombre": "STRIPE_AMBIENTE", "obligatoria": false, "secreta": false, "explica": "adaptador.stripe.clave.ambiente" }
+  ],
+  "uso": "adaptador.stripe.uso"
+}

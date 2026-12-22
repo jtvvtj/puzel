@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { idiomaDelSistema, rellenar, traducir, type Idioma, type Textos } from './idioma'
+import { idiomaDelSistema, locale, localeDe, rellenar, traducir, useIdioma, type Idioma, type Textos } from './idioma'
 
 const carpeta = join(__dirname, '../../../../data/idiomas')
 const secciones = (i: Idioma) => readdirSync(join(carpeta, i)).filter((f) => f.endsWith('.json')).sort()
@@ -44,5 +44,32 @@ describe('idiomas', () => {
     expect(idiomaDelSistema(['en-US', 'es'])).toBe('en')
     expect(idiomaDelSistema(['fr-FR', 'es-CL'])).toBe('es')
     expect(idiomaDelSistema(['de-DE'])).toBe('es')
+  })
+})
+
+describe('fechas y números en el idioma elegido', () => {
+  it('cada idioma tiene su código para Intl, y locale() sigue al idioma elegido', () => {
+    expect([localeDe('es'), localeDe('en'), localeDe('zh')]).toEqual(['es', 'en', 'zh-Hans'])
+    const antes = useIdioma.getState().idioma
+    useIdioma.getState().poner('zh')
+    expect(locale()).toBe('zh-Hans')
+    expect(new Intl.DateTimeFormat(locale(), { month: 'long', timeZone: 'UTC' }).format(new Date('2026-03-05T12:00:00Z'))).toBe('三月')
+    useIdioma.getState().poner('en')
+    expect(new Intl.DateTimeFormat(locale(), { month: 'long', timeZone: 'UTC' }).format(new Date('2026-03-05T12:00:00Z'))).toBe('March')
+    useIdioma.getState().poner(antes)
+  })
+  it('la pantalla no deja fechas ni números fijos en español', () => {
+    const src = join(__dirname, '..')
+    const fijo = /(Intl\.(DateTimeFormat|NumberFormat|RelativeTimeFormat)|toLocale(Date|Time)?String|localeCompare)\([^)]*['"]es(-[A-Z]+)?['"]/
+    const malos: string[] = []
+    const recorrer = (d: string) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const r = join(d, e.name)
+        if (e.isDirectory()) recorrer(r)
+        else if (/\.tsx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name)) readFileSync(r, 'utf8').split('\n').forEach((l, i) => fijo.test(l) && malos.push(`${r.slice(src.length + 1)}:${i + 1}`))
+      }
+    }
+    recorrer(src)
+    expect(malos).toEqual([])
   })
 })

@@ -1,0 +1,9 @@
+{
+  "adaptador.gmail.clave.cliente_id": "你的项目的 OAuth「客户端 ID」（以 .apps.googleusercontent.com 结尾）。获取方法：在 console.cloud.google.com 创建项目；在「API 和服务」>「库」中启用「Gmail API」；配置同意屏幕（@gmail.com 选「外部」类型）并把自己加为测试用户；在「凭据」>「创建凭据」>「OAuth 客户端 ID」中选择「Web 应用」，在「已获授权的重定向 URI」中填 https://developers.google.com/oauthplayground。这是推荐的方式：@gmail.com 和 Workspace 都能用。",
+  "adaptador.gmail.clave.cliente_secreto": "在 Google Cloud >「凭据」中和客户端 ID 一起显示的「客户端密钥」。它是机密：只能放在 .env 里。",
+  "adaptador.gmail.clave.cuenta_servicio_correo": "（仅限 Google Workspace，用来代替上面三个密钥。）一个开启了「全网域授权」的服务账号的邮箱：在 Google Cloud >「IAM 和管理」>「服务账号」中创建，再由 Workspace 管理员在管理控制台 >「安全」>「访问权限和数据控制」>「API 控制」>「全网域授权」中，用它的客户端 ID 和权限 https://www.googleapis.com/auth/gmail.send 授权。这样应用可以以域名中任何人的身份发信，不需要有人点「允许」。@gmail.com 账号不能用。",
+  "adaptador.gmail.clave.cuenta_servicio_llave": "（仅限服务账号。）它的私钥：在账号的「密钥」标签 >「添加密钥」>「创建新密钥」> JSON。把完整的「private_key」复制成一行，放在双引号里，换行写成 \\n。它是机密：只能放在 .env 里。",
+  "adaptador.gmail.clave.remitente": "发送邮件的 Gmail 或 Google Workspace 邮箱（例如 ventas@mitienda.cl）。必须是你授权时用的同一个账号；如果用服务账号，则是你域名里的某个人。",
+  "adaptador.gmail.clave.token_refresco": "你的账号发送邮件的长期许可（刷新令牌）。只需获取一次：打开 developers.google.com/oauthplayground，点齿轮，勾选「Use your own OAuth credentials」并粘贴你的客户端 ID 和密钥；在第 1 步填 https://www.googleapis.com/auth/gmail.send，点「Authorize APIs」并用发件账号登录；在第 2 步点「Exchange authorization code for tokens」，复制「Refresh token」。注意：你的 Google Cloud 应用处于「测试」状态时，这个令牌 7 天后过期；把它改成「正式版」才能长期使用。它是机密：只能放在 .env 里。",
+  "adaptador.gmail.uso": "在你的服务器中：enviarCorreo({ para, asunto, texto }) 从 GMAIL_REMITENTE 发送邮件（也支持 html、cc、responderA 和 nombre）。选择一种登录方式：你账号的许可（GMAIL_CLIENTE_ID、GMAIL_CLIENTE_SECRETO 和 GMAIL_TOKEN_REFRESCO；推荐，任何账号都能用），或者仅在 Google Workspace 中使用带授权的服务账号（GMAIL_CUENTA_SERVICIO_CORREO 和 GMAIL_CUENTA_SERVICIO_LLAVE）。只申请发信权限，不读取你的邮件。API 免费；Workspace 每人每天可以发 2,000 封邮件。"
+}

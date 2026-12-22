@@ -1,0 +1,11 @@
+{
+  "id": "flow",
+  "modulo": "modulo.ts",
+  "archivo": "flow.ts",
+  "claves": [
+    { "nombre": "FLOW_AMBIENTE", "obligatoria": false, "secreta": false, "explica": "adaptador.flow.clave.ambiente" },
+    { "nombre": "FLOW_API_KEY", "obligatoria": true, "secreta": false, "explica": "adaptador.flow.clave.api_key" },
+    { "nombre": "FLOW_SECRET_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.flow.clave.secret_key" }
+  ],
+  "uso": "adaptador.flow.uso"
+}

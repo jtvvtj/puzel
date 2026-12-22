@@ -1,0 +1,6 @@
+{
+  "adaptador.conekta.clave.ambiente": "«pruebas» o «produccion» (cobrar de verdad), sin tildes. Es obligatoria: las llaves de prueba y las de producción se ven iguales.",
+  "adaptador.conekta.clave.llave_privada": "Tu llave privada de Conekta (empieza con key_). Se saca en panel.conekta.com → Desarrolladores → API Keys; con «Modo Pruebas» activado salen las de prueba. Es secreta: va solo en .env.",
+  "adaptador.conekta.clave.llave_webhook": "La llave pública que te entrega Conekta al crear tu llave de webhook («-----BEGIN PUBLIC KEY-----…»; puede ir en una línea con \\n). Sirve para revisar que los avisos vengan de Conekta. No es secreta.",
+  "adaptador.conekta.uso": "crearPago({ metodo: 'checkout' | 'oxxo' | 'spei' | 'tarjeta', productos, cliente, referencia, exitoA, falloA, llave }) y muestra irA, efectivo.referencia o spei.clabe; en la ruta de avisos, verificarAviso(cuerpoCrudo, cabecera digest) y, si primeraVez(aviso.clave), consultarPago(aviso.ordenId, { referencia, monto }) y entrega solo si aprobado."
+}

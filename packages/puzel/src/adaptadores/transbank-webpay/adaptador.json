@@ -1,0 +1,11 @@
+{
+  "id": "transbank-webpay",
+  "modulo": "modulo.ts",
+  "archivo": "webpay.ts",
+  "claves": [
+    { "nombre": "WEBPAY_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.transbank_webpay.clave.ambiente" },
+    { "nombre": "WEBPAY_CODIGO_COMERCIO", "obligatoria": true, "secreta": false, "explica": "adaptador.transbank_webpay.clave.codigo" },
+    { "nombre": "WEBPAY_LLAVE_SECRETA", "obligatoria": true, "secreta": true, "explica": "adaptador.transbank_webpay.clave.llave" }
+  ],
+  "uso": "adaptador.transbank_webpay.uso"
+}

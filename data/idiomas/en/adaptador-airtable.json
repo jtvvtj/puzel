@@ -1,0 +1,5 @@
+{
+  "adaptador.airtable.clave.base_id": "Your base ID: it starts with «app» and is in the base's address when you open it (airtable.com/appXXXXXXXXXXXXXX/…). It's not secret.",
+  "adaptador.airtable.clave.token": "Airtable personal access token. Create it at airtable.com/create/tokens with «Create new token»: give it the data.records:read and data.records:write scopes and, under «Access», add your base. Airtable shows it only once: copy it right away. It's secret: it goes only in .env.",
+  "adaptador.airtable.uso": "From your server: crearRegistros('Pedidos', [{ Cliente: 'Ana', Cantidad: 3 }]) adds records (10 per request, automatically) and listarRegistros('Pedidos', { vista, formula, max }) reads them. Limit: 5 requests per second per base (the module waits between them on its own); if you go over, you have to wait 30 seconds. The free plan includes 1,000 calls a month per workspace."
+}

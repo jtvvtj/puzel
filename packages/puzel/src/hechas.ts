@@ -1,12 +1,14 @@
 /** «Apps ya hechas»: las del catálogo que Puzel puede usar como base, con foto de su sitio y explicadas en simple. */
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { AppFinder, PERMISSIVE, wantedCategories, type AppRow } from './base'
 import { idiomaActual, t } from './idioma'
 import { fold } from './lexicon'
-import { APPS_INDEX_PATH, BASES_PATH } from './paths'
+import { bajarImagen, revisarImagen, type TipoImagen } from './hechas-imagen'
+import { APPS_INDEX_PATH, BASES_PATH, TGH_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
 
 const CACHE = join(homedir(), '.cache', 'puzel', 'fotos')
@@ -89,13 +91,41 @@ export const AVISOS: Record<string, string> = {
 }
 const COPYLEFT = /^(A?GPL|LGPL|MPL-1|EPL-1|OSL|CDDL|EUPL)/
 export type Camino = 'conecta' | 'abre'
-export interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal: boolean; queEs: boolean }
+/** Lo que el catálogo anotó del README (packages/catalog/scripts/vistas.ts): capturas y ejemplo de terminal. */
+interface Vista { i?: string[]; e?: string }
+let vistas: Record<string, Vista> | undefined
+const VISTAS_PATH = join(TGH_ROOT, 'data', 'apps', 'vistas.json')
+const vistaDe = (repo: string): Vista => (vistas ??= existsSync(VISTAS_PATH) ? (JSON.parse(readFileSync(VISTAS_PATH, 'utf8')) as { apps: Record<string, Vista> }).apps : {})[repo] ?? {}
+/** De dónde sale la imagen cuando no hay foto: `imagen` (del README), `ejemplo` (de uso, en programas de terminal) y `cat` (su tipo, para la tarjeta dibujada). */
+export interface Hecha { imagen: boolean; ejemplo: string | null; cat: string | null; repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal: boolean; queEs: boolean }
+/** Las descripciones traducidas (data/apps/descripciones/<idioma>/*.json), una vez por idioma. */
+const DESCRIPCIONES = [join(TGH_ROOT, 'data', 'apps', 'descripciones'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'apps', 'descripciones')].find((d) => existsSync(d)) ?? join(TGH_ROOT, 'data', 'apps', 'descripciones')
+const traducidas = new Map<string, Record<string, string>>()
+function descripciones(i: string): Record<string, string> {
+  let x = traducidas.get(i)
+  if (!x) {
+    const y: Record<string, string> = Object.create(null)
+    const d = join(DESCRIPCIONES, i)
+    if (existsSync(d)) for (const f of readdirSync(d).filter((f) => f.endsWith('.json')).sort()) {
+      try {
+        // solo textos y sin tocar el prototipo: una clave «__proto__» o un valor raro no llega a la pantalla
+        for (const [k, v] of Object.entries(JSON.parse(readFileSync(join(d, f), 'utf8')) as Record<string, unknown>)) if (typeof v === 'string' && v.length <= 400) y[k] = v
+      } catch {}
+    }
+    x = y
+    traducidas.set(i, x)
+  }
+  return x
+}
+/** En el idioma de la pantalla; si no está traducida, la del catálogo en español o la original. */
+export const descripcionDe = (a: Pick<Fila, "r" | "es" | "d">) => descripciones(idiomaActual())[a.r] || (idiomaActual() === 'es' ? a.es : undefined) || a.d
 const enSimple = (a: Fila, conectan: Set<string>): Hecha => {
   const tipos = [...new Set(a.c.map((c) => CATEGORIA[c]).filter((x): x is string => !!x))]
   const n = a.r.split('/')[1]!.replace(/[-_.]+/g, ' ').trim()
   const avisos = [...new Set(a.c.map((c) => AVISOS[c]).filter((x): x is string => !!x))]
   const permiso = PERMISSIVE.test(a.l!) ? 'libre' : COPYLEFT.test(a.l!) ? 'compartir' : 'revisar'
-  return { repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: a.es ?? a.d, tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [t('servicios-gasto.hechas.nota_ia_local')] : [], permiso, terminal: a.c.includes('terminal'), queEs: !!a.es }
+  const v = vistaDe(a.r)
+  return { imagen: !!v.i?.length, ejemplo: a.c.includes('terminal') && v.e ? v.e : null, cat: a.c.find((c) => Object.hasOwn(CATEGORIA, c) && c !== 'por-revisar') ?? null, repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: descripcionDe(a), tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [t('servicios-gasto.hechas.nota_ia_local')] : [], permiso, terminal: a.c.includes('terminal'), queEs: !!a.es }
 }
 /** Los tipos, siempre a mano: la lista no puede vaciarse mientras se busca. Primero las de todo tipo. */
 const tipos = new Map<string, string[]>()
@@ -107,7 +137,7 @@ export const tiposHechas = () => {
 }
 export function hechas(q = '', tipo = '', desde = 0, camino: Camino | '' = ''): { total: number; apps: Hecha[]; tipos: string[] } {
   const c = cargar()
-  const cats = Object.entries(CATEGORIA).filter(([, n]) => n === tipo).map(([id]) => id)
+  const cats = Object.hasOwn(CATEGORIA, tipo) ? [tipo] : Object.entries(CATEGORIA).filter(([, n]) => n === tipo).map(([id]) => id) // el id fijo (programas-base) o el nombre en el idioma actual
   const orden = (a: Fila) => (c.conectan.has(a.r) ? 100 : 0) + (a.k === 'template' ? 8 : 0) + a.sc
   const base = q.trim() ? c.buscador.find(q, null, 240).map((h) => h.app as Fila) : [...c.filas].sort((a, b) => orden(b) - orden(a))
   // pidió algo conocido («una tienda»): primero las que de verdad son eso
@@ -123,7 +153,7 @@ export const hecha = (repo: string): Hecha | null => {
   return a ? enSimple(a, c.conectan) : null
 }
 /** Para pruebas: vuelve a leer el índice. */
-export const olvidarHechas = () => void ((filas = undefined), tipos.clear())
+export const olvidarHechas = () => void ((filas = undefined), (vistas = undefined), tipos.clear())
 
 /** Las que se están esperando → cuándo se preguntó por última vez. */
 const pedidas = new Map<string, { a: Hecha; f: string; cuando: number; orden: number }>()
@@ -186,4 +216,29 @@ async function sacar(sitio: string, a: Hecha): Promise<Buffer | null> {
     await nav.close()
     red.cerrar()
   }
+}
+
+/** Imagen del README (captura o demo), bajada en el motor y guardada un mes. Se prueban las anotadas en orden. */
+const bajandoImagen = new Map<string, Promise<void>>()
+export function imagenDelReadme(repo: string): { datos: Buffer; tipo: TipoImagen } | null | 'pendiente' {
+  const urls = vistaDe(repo).i ?? []
+  if (!urls.length || !hecha(repo)) return null
+  const f = join(CACHE, `r-${createHash('sha256').update(`${repo} ${urls.join(' ')}`).digest('hex').slice(0, 24)}.img`)
+  if (existsSync(f) && Date.now() - statSync(f).mtimeMs < 30 * 86_400_000) {
+    const datos = statSync(f).size ? readFileSync(f) : null
+    const x = datos && revisarImagen(datos)
+    return datos && x ? { datos, tipo: x.tipo } : null
+  }
+  if (!bajandoImagen.has(repo) && bajandoImagen.size < 6) {
+    bajandoImagen.set(
+      repo,
+      (async () => {
+        let datos: Buffer | null = null
+        for (const u of urls.slice(0, 3)) if ((datos = (await bajarImagen(u).catch(() => null))?.datos ?? null)) break
+        mkdirSync(CACHE, { recursive: true })
+        writeFileSync(f, datos ?? '')
+      })().finally(() => bajandoImagen.delete(repo)),
+    )
+  }
+  return 'pendiente'
 }

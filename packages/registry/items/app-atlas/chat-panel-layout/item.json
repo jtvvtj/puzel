@@ -1,0 +1,47 @@
+{
+  "name": "chat-panel-layout",
+  "title": "Chat Panel Layout (atlas)",
+  "description": "Componente de la app tryatlas/atlas, extraído tal cual (src/features/chat/components/views/chat-panel-layout.tsx).",
+  "library": "app-atlas",
+  "categories": [
+    "layout"
+  ],
+  "tags": [
+    "app-atlas",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ChatPanelLayout",
+  "files": [
+    "chat-panel-layout.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "isEmpty": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/tryatlas/atlas/blob/13633db751183f2278aac81a557658e19696a3e6/src/features/chat/components/views/chat-panel-layout.tsx",
+    "repo": "https://github.com/tryatlas/atlas",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "tryatlas"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

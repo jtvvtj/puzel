@@ -1,0 +1,7 @@
+{
+  "adaptador.twilio.clave.account_sid": "你的 Twilio 账户 Account SID（以 AC 开头）。在 console.twilio.com 的「Account Info」里。想不花钱测试，就用测试凭据里的那个。",
+  "adaptador.twilio.clave.auth_token": "你的 Twilio Auth Token，在 console.twilio.com 的「Account Info」里。想不花钱、也不真的发送来测试，就用测试凭据里的那个。它是机密：只能放在 .env 里。",
+  "adaptador.twilio.clave.desde": "发送短信的 Twilio 号码，带 + 和国家代码（+15551234567）。使用测试凭据时，填 +15005550006。",
+  "adaptador.twilio.clave.desde_whatsapp": "发送消息的 WhatsApp 号码。测试时用 Twilio Sandbox 的号码（+14155238886）：先用你的 WhatsApp 给它发「join」加上你的代码。",
+  "adaptador.twilio.uso": "在你的服务器上调用 enviarSms({ para, texto }) 或 enviarWhatsapp({ para, texto })。收到 Twilio 的通知时：先用 verificarFirma(req.headers, url, parametros) 检查再使用。"
+}

@@ -1,0 +1,5 @@
+{
+  "adaptador.groq.clave.api_key": "Your Groq key. Create it at console.groq.com, under «API Keys». One account per person: Groq forbids opening several to get past the limits. It's secret: it goes only in .env.",
+  "adaptador.groq.clave.modelo": "The model you want to use, for example openai/gpt-oss-120b or qwen/qwen3.8-27b. Empty = openai/gpt-oss-20b.",
+  "adaptador.groq.uso": "preguntarIA('your question') from your server. The free plan has a limit (10 a minute and 100 a day per model); if you go over, wait as long as the message says. Don't send personal data."
+}

@@ -1,0 +1,5 @@
+{
+  "adaptador.cerebras.clave.api_key": "你的 Cerebras 密钥。在 cloud.cerebras.ai 的「API Keys」中创建。没有永久免费计划：会给你 5 美元额度，30 天后过期。只用一个账户。它是机密：只能放在 .env 里。",
+  "adaptador.cerebras.clave.modelo": "你想用的模型，例如 gpt-oss-120b。留空 = qwen-3.8-27b。",
+  "adaptador.cerebras.uso": "在你的服务器中调用 preguntarIA('你的问题')。每个模型都有每分钟和每天的上限；超过后，等一分钟。不要发送个人数据。"
+}

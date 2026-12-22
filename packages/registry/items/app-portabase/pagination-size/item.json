@@ -1,0 +1,45 @@
+{
+  "name": "pagination-size",
+  "title": "Pagination Size (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/components/common/pagination-size.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PaginationSize",
+  "files": [
+    "pagination-size.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "shadcn/select"
+  ],
+  "props": {
+    "pageSize": {
+      "type": "number"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/components/common/pagination-size.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

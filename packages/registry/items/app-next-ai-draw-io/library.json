@@ -1,0 +1,9 @@
+{
+  "library": "app-next-ai-draw-io",
+  "title": "next-ai-draw-io",
+  "url": "https://github.com/DayuanJiang/next-ai-draw-io",
+  "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
+  "license": "Apache-2.0",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app DayuanJiang/next-ai-draw-io (SHA 9534a668e3) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

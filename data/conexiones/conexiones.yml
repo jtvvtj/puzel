@@ -1,0 +1,1216 @@
+# Catálogo de la futura «Tienda de conexiones» de Puzel (estilo plugins de Shopify). Solo datos, todavía sin pantalla.
+# Lo revisa packages/puzel/src/conexiones.ts (prueba: packages/puzel/test/conexiones.test.ts). Resumen en docs/conexiones.md.
+#
+# acceso:   api_clave = clave de API · oauth = la persona entra con su cuenta y autoriza · mcp_remoto / mcp_local = servidor MCP oficial
+#           programa_oficial = programa del proveedor con login (gcloud, az) · acuerdo_comercial = hay que firmar contrato o pedir alta
+# pruebas:  gratis si/no/sin_confirmar y cómo se prueba sin plata real.
+# logo:     permitido (su página de marca deja usarlo para nombrar una integración) · pedir (hace falta permiso escrito)
+#           no_usar (la página lo prohíbe) · sin_confirmar (no se pudo leer o no lo dice). Todo lo que no sea «permitido»
+#           se muestra con su nombre y un ícono neutro (regla de docs/permisos-logos.md). Los correos para pedir permiso están ahí.
+# verificado: si = todo lo importante se leyó en la fuente oficial · parcial = parte se leyó, lo demás dice «sin confirmar» · no = no se encontró fuente oficial.
+# Nunca abrir varias cuentas para juntar pruebas o capas gratis: casi todos los términos lo prohíben y cierran todas las cuentas.
+
+revisado: 2026-12-21
+aviso: "Los nombres y logos son marcas de sus dueños. Puzel no está asociado con ellos. Los límites gratis cambian seguido: se muestran con la fecha de revisión."
+
+conexiones:
+  # ───────────── MENSAJES Y REDES (global) ─────────────
+  - id: whatsapp-business
+    nombre: WhatsApp Business (Cloud API)
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Enviar y recibir mensajes de WhatsApp desde tu app: avisos de pedidos, respuestas a clientes y plantillas aprobadas."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: si, como: "Los mensajes que escriben los clientes son gratis y cada número tiene 1.000 mensajes de servicio gratis al mes. El número de prueba gratis que da Meta: sin confirmar en la documentación nueva." }
+    requisitos: "App en Meta for Developers y portafolio de negocio en Meta. Un portafolio nuevo puede escribir a 250 personas al día fuera de la ventana de 24 h; verificar el negocio sube el límite a 2.000. App Review para permisos."
+    docs: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+    condiciones: "Se paga por mensaje entregado según tipo de plantilla (marketing, utilidad, autenticación) y país. Desde el 1 de octubre de 2026 se cobran los mensajes de servicio sobre los 1.000 gratis."
+    verificado: parcial
+    fuentes:
+      - https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md
+      - https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits.md
+      - https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/
+    logo:
+      estado: sin_confirmar
+      regla: "«DON'T use the WhatsApp Brand Resources in a way that implies partnership, sponsorship, or endorsement by WhatsApp». No habla de integraciones; solo archivos de su centro de marca."
+      fuente: https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/
+      archivo: null
+      correo: "Meta (formulario de su centro de marca)"
+
+  - id: instagram
+    nombre: Instagram (API de Instagram)
+    categoria: redes
+    paises: [global]
+    que_hace: "Publicar fotos y videos, leer comentarios y responder mensajes directos de una cuenta profesional."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "La API no cobra; se prueba con tu propia cuenta profesional mientras la app está en modo desarrollo (modo desarrollo: sin confirmar en esta revisión)." }
+    requisitos: "Cuenta profesional (empresa o creador). Con «Instagram Login» no hace falta página de Facebook; con «Facebook Login» sí. Permisos avanzados pasan por App Review (sin confirmar)."
+    docs: https://developers.facebook.com/docs/instagram-platform/
+    condiciones: "Las apps que usan la API solo pueden decir que son «for Instagram» de forma descriptiva."
+    verificado: parcial
+    fuentes:
+      - https://developers.facebook.com/docs/instagram-platform/
+      - https://www.meta.com/brand/resources/instagram/instagram-brand/
+    logo:
+      estado: sin_confirmar
+      regla: "«Anyone using Instagram's assets should only use the logos and screenshots found on our Brand Resource Center». No dice si sirve para nombrar una integración."
+      fuente: https://www.meta.com/brand/resources/instagram/instagram-brand/
+      archivo: null
+      correo: "Meta (formulario de su centro de marca)"
+
+  - id: facebook-messenger
+    nombre: Facebook y Messenger
+    categoria: redes
+    paises: [global]
+    que_hace: "Contestar y mandar mensajes de Messenger desde una página de Facebook."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "La API no cobra; se prueba con tu página y usuarios de prueba de la app (usuarios de prueba: sin confirmar)." }
+    requisitos: "Página de Facebook y app en Meta for Developers; permisos avanzados con App Review (sin confirmar)."
+    docs: https://developers.facebook.com/docs/messenger-platform/
+    condiciones: "Términos de la plataforma de Meta."
+    verificado: parcial
+    fuentes:
+      - https://www.meta.com/brand/resources/facebook/logo/
+    logo:
+      estado: pedir
+      regla: "«may only be used as provided in these guidelines or with Meta's permission». Para socios: «please speak to your Facebook contact»."
+      fuente: https://www.meta.com/brand/resources/facebook/logo/
+      archivo: null
+      correo: "Meta (formulario de su centro de marca)"
+
+  - id: telegram
+    nombre: Telegram (bots)
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Un bot que avisa pedidos, contesta preguntas o manda alertas a un grupo."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Se crea un bot con BotFather y se prueba en un chat propio. Costo de la API: sin confirmar en la página leída (en la práctica no cobra)." }
+    requisitos: "Una cuenta de Telegram para hablar con BotFather y recibir la clave del bot."
+    docs: https://core.telegram.org/bots/api
+    condiciones: "Términos de bots de Telegram (no revisados en esta pasada)."
+    verificado: parcial
+    fuentes:
+      - https://core.telegram.org/bots/api
+      - https://telegram.org/tour/screenshots
+    logo:
+      estado: permitido
+      regla: "Se pueden usar en ilustraciones y botones «forward to Telegram»: «Just make sure people understand you're not representing Telegram officially»."
+      fuente: https://telegram.org/tour/screenshots
+      archivo: https://telegram.org/file/464001088/1/bI7AJLo7oX4.287931.zip/374fe3b0a59dc60005
+
+  - id: discord
+    nombre: Discord
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Un bot o webhook que avisa en un servidor de Discord (nuevos pedidos, errores, ventas)."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: si, como: "Se crea una app y un servidor propio para probar. Costo: sin confirmar en esta revisión (la API de bots no cobra)." }
+    requisitos: "Cuenta de Discord y app en el portal de desarrolladores."
+    docs: https://discord.com/developers/docs/intro
+    condiciones: "No usar «Discord» en el nombre del producto ni del bot."
+    verificado: parcial
+    fuentes:
+      - https://discord.com/branding
+    logo:
+      estado: pedir
+      regla: "Hace falta su permiso salvo lo que dicen las reglas; deja mostrar que eres usuario de Discord, pero sin que parezca que actúas por Discord. No en nombres de productos ni de bots."
+      fuente: https://discord.com/branding
+      archivo: null
+      correo: "Discord (formulario de soporte, tipo marca)"
+
+  - id: slack
+    nombre: Slack
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Avisos y comandos en canales de Slack para el equipo."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Se prueba en un espacio de trabajo gratis propio (sin confirmar en esta revisión)." }
+    requisitos: "Espacio de trabajo y app en api.slack.com."
+    docs: https://api.slack.com/
+    condiciones: "Usos no cubiertos por sus reglas se piden con un ticket de soporte y una maqueta."
+    verificado: parcial
+    fuentes:
+      - https://slack.com/media-kit
+    logo:
+      estado: sin_confirmar
+      regla: "Su kit de prensa no habla de integraciones; para usos no cubiertos pide un ticket con maqueta. El centro de marca (brand.slackhq.com) no abrió."
+      fuente: https://slack.com/media-kit
+      archivo: null
+      correo: "Slack (ticket de soporte con maqueta)"
+
+  - id: twilio
+    nombre: Twilio (SMS, voz, WhatsApp)
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Mandar SMS, llamadas automáticas y códigos de verificación."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuenta de prueba por 30 días con unidades gratis (100 SMS, 100 WhatsApp, 3.000 correos, 75 minutos). Solo a 5 números verificados y del país de registro." }
+    requisitos: "Cuenta Twilio; para pasar a real, cargar saldo."
+    docs: https://www.twilio.com/docs/usage/tutorials/how-to-use-your-free-trial-account
+    condiciones: "En la prueba solo plantillas de Twilio, sin texto propio."
+    verificado: si
+    fuentes:
+      - https://www.twilio.com/docs/usage/tutorials/how-to-use-your-free-trial-account
+      - https://www.twilio.com/en-us/legal/logo-use
+    logo:
+      estado: pedir
+      regla: "«you may not use it without our express written permission». Excepción: la insignia «Powered by Twilio» para productos que se integran, con cuenta al día."
+      fuente: https://www.twilio.com/en-us/legal/logo-use
+      archivo: null
+      correo: trademark@twilio.com
+
+  - id: correo-resend
+    nombre: Resend (correo)
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Enviar correos desde tu app: confirmaciones, recibos, recuperar contraseña."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Plan gratis: 3.000 correos al mes, 100 al día, 3 dominios." }
+    requisitos: "Cuenta Resend y un dominio propio verificado para mandar a cualquiera."
+    docs: https://resend.com/docs
+    condiciones: "Términos de Resend."
+    verificado: si
+    fuentes:
+      - https://resend.com/pricing
+      - https://resend.com/brand
+    logo:
+      estado: permitido
+      regla: "No cambiar los archivos de ninguna forma. «Resend» va con mayúscula. (Ya está en data/infra/logos/logos.yml.)"
+      fuente: https://resend.com/brand
+      archivo: https://resend.com/brand
+
+  - id: gmail
+    nombre: Gmail
+    categoria: mensajes
+    paises: [global]
+    que_hace: "Enviar correos desde la cuenta Gmail de la persona o de su empresa (Google Workspace)."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "La API no cobra; se prueba con tu cuenta como usuario de prueba de la app (sin confirmar en esta revisión)." }
+    requisitos: "Proyecto en Google Cloud y pantalla de permiso OAuth. Los permisos de leer correo son «restringidos» y piden revisión de Google para salir del modo prueba (sin confirmar)."
+    docs: https://developers.google.com/workspace/gmail/api/guides
+    condiciones: "Política de datos de usuario de las API de Google."
+    verificado: no
+    fuentes:
+      - https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+    logo:
+      estado: pedir
+      regla: "Google da licencia solo si «expressly approves your permission request»."
+      fuente: https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+      archivo: null
+      correo: "Google (formulario de partnermarketinghub.withgoogle.com)"
+
+  # ───────────── VENTAS ─────────────
+  - id: mercado-libre
+    nombre: Mercado Libre
+    categoria: ventas
+    paises: [AR, BR, CL, CO, MX, PE, UY]
+    que_hace: "Publicar productos, responder preguntas y gestionar ventas y envíos de Mercado Libre."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "No hay sandbox: se prueba en producción con usuarios de prueba (POST /users/test_user, hasta 10 por cuenta; se borran tras 60 días sin uso). Solo compran y venden artículos de prueba." }
+    requisitos: "Cuenta de Mercado Libre y app en su portal de desarrolladores."
+    docs: https://developers.mercadolibre.com.ar/es_ar/realiza-pruebas
+    condiciones: "Términos para desarrolladores (no revisados en esta pasada)."
+    verificado: parcial
+    fuentes:
+      - https://developers.mercadolibre.com.ar/es_ar/realiza-pruebas
+    logo:
+      estado: sin_confirmar
+      regla: "Su página de marca no abrió (respuesta 403)."
+      fuente: null
+      archivo: null
+      correo: "Mercado Libre (soporte de desarrolladores)"
+
+  - id: shopify
+    nombre: Shopify
+    categoria: ventas
+    paises: [global]
+    que_hace: "Leer y crear productos, pedidos y clientes de una tienda Shopify."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: si, como: "Tiendas de desarrollo desde el Dev Dashboard o «shopify store create dev»: sin pagos reales, con clave de acceso fija, hasta 250 por organización. Precio: la página no lo dice." }
+    requisitos: "Cuenta de socio/desarrollador de Shopify."
+    docs: https://shopify.dev/docs/apps/build/dev-dashboard/development-stores
+    condiciones: "Las tiendas de desarrollo no se pueden pasar a tiendas reales."
+    verificado: si
+    fuentes:
+      - https://shopify.dev/docs/apps/build/dev-dashboard/development-stores
+      - https://www.shopify.com/brand-assets
+    logo:
+      estado: pedir
+      regla: "«Use of our brand assets must be expressly authorized in writing»; enlazar a su sitio, mínimo 80 px de ancho."
+      fuente: https://www.shopify.com/brand-assets
+      archivo: https://shopify-assets.shopifycdn.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-primary-logo-456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f.svg
+      correo: "Shopify (formulario de su página de marca)"
+
+  - id: woocommerce
+    nombre: WooCommerce
+    categoria: ventas
+    paises: [global]
+    que_hace: "Productos y pedidos de una tienda WordPress con WooCommerce, por su API REST."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Es programa libre: se instala un WordPress de prueba en tu computador y se crean claves en Ajustes > Avanzado > REST API (pasos: sin confirmar en esta revisión)." }
+    requisitos: "Un sitio WordPress con WooCommerce."
+    docs: https://woocommerce.github.io/woocommerce-rest-api-docs/
+    condiciones: "El código es libre pero la licencia no da derecho a la marca. Se puede decir «compatible con WooCommerce» en texto."
+    verificado: parcial
+    fuentes:
+      - https://woocommerce.com/style-guide/
+    logo:
+      estado: no_usar
+      regla: "«You may not use the WooCommerce and Woo logos for any purpose» sin licencia de marca. El nombre en texto sí."
+      fuente: https://woocommerce.com/style-guide/
+      archivo: null
+      correo: "Automattic (formulario de su página de marcas)"
+
+  - id: bsale
+    nombre: Bsale
+    categoria: ventas
+    paises: [CL, PE, MX]
+    que_hace: "Punto de venta, inventario y boletas/facturas electrónicas de pequeños comercios."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Cuenta de pruebas (sandbox) en account.bsale.dev en un minuto; la clave va en el encabezado access_token." }
+    requisitos: "Para datos reales: cliente de Bsale y clave por OAuth. Países fuera de Chile: sin confirmar."
+    docs: https://docs.bsale.dev/get-started
+    condiciones: "Términos de Bsale (no revisados)."
+    verificado: parcial
+    fuentes:
+      - https://docs.bsale.dev/get-started
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Bsale (ayuda o canal de desarrolladores)"
+
+  - id: rappi
+    nombre: Rappi (comercios)
+    categoria: ventas
+    paises: [AR, BR, CL, CO, CR, EC, MX, PE, UY]
+    que_hace: "Recibir pedidos de Rappi en el sistema del restaurante o tienda y actualizar menú y stock."
+    acceso: [acuerdo_comercial, oauth]
+    pruebas: { gratis: sin_confirmar, como: "Su portal muestra un ambiente de desarrollo (api.dev.rappi.com), pero las claves se entregan solo tras aprobación comercial (dato de terceros: sin confirmar)." }
+    requisitos: "Ser comercio de Rappi y que su equipo apruebe la integración y la certifique para producción (sin confirmar)."
+    docs: https://dev-portal.rappi.com/en/api-reference/content/
+    condiciones: "Sin confirmar. Lista de países: sin confirmar."
+    verificado: no
+    fuentes:
+      - https://dev-portal.rappi.com/en/api-reference/content/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Rappi (contacto comercial de integraciones)"
+
+  - id: pedidosya
+    nombre: PedidosYa (comercios)
+    categoria: ventas
+    paises: [AR, BO, CL, CR, DO, EC, GT, HN, NI, PA, PY, SV, UY, VE]
+    que_hace: "Recibir pedidos de PedidosYa en el sistema del local."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de su API en esta revisión." }
+    requisitos: "Sin confirmar: probablemente ser socio y pedir acceso a su equipo de integraciones."
+    docs: null
+    condiciones: "Sin confirmar. Lista de países: sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.pedidosya.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "PedidosYa (portal de socios)"
+
+  # ───────────── PAGOS (global) ─────────────
+  - id: stripe
+    nombre: Stripe
+    categoria: pagos
+    paises: [global]
+    que_hace: "Cobros con tarjeta, suscripciones y links de pago."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: si, como: "Ambientes de prueba (sandbox) sin mover dinero; tarjeta 4242 4242 4242 4242 con cualquier fecha futura. Si se usan antes de activar la cuenta: la página no lo dice." }
+    requisitos: "Cuenta Stripe; para cobrar de verdad, activar la cuenta con datos del negocio. Chile no está entre los países donde se abre cuenta (sin confirmar en esta revisión)."
+    docs: https://docs.stripe.com/testing
+    condiciones: "Términos de Stripe."
+    mcp: { tipo: remoto, donde: "https://mcp.stripe.com (OAuth)", fuente: https://docs.stripe.com/mcp }
+    verificado: parcial
+    fuentes:
+      - https://docs.stripe.com/testing
+      - https://docs.stripe.com/mcp
+    logo:
+      estado: permitido
+      regla: "Solo junto a lo que trata de Stripe, sin cambiarlo (stripe.com/legal/marks). Ya está en data/infra/logos/logos.yml."
+      fuente: https://stripe.com/newsroom/information
+      archivo: https://stripe.com/newsroom/information
+
+  - id: paypal
+    nombre: PayPal
+    categoria: pagos
+    paises: [global]
+    que_hace: "Botón de pago con PayPal y cobros con tarjeta."
+    acceso: [oauth, api_clave]
+    pruebas: { gratis: si, como: "Sandbox con cuentas de prueba creadas en developer.paypal.com; transacciones simuladas. Si es gratis: la página no lo dice (en la práctica sí)." }
+    requisitos: "Cuenta PayPal y cuenta de desarrollador verificada por correo."
+    docs: https://developer.paypal.com/docs/api-basics/sandbox/
+    condiciones: "Fuera de las reglas de marca, usar sus marcas pide aprobación previa (texto de contrato visto en fuente secundaria: sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developer.paypal.com/docs/api-basics/sandbox/
+    logo:
+      estado: sin_confirmar
+      regla: "Su centro de logos no abrió (403). Sus guías de botones piden usar el ícono oficial sin cambiarlo."
+      fuente: https://developer.paypal.com/log-in/designer-guide
+      archivo: null
+      correo: "PayPal (soporte de desarrolladores)"
+
+  - id: mercado-pago
+    nombre: Mercado Pago
+    categoria: pagos
+    paises: [AR, BR, CL, CO, MX, PE, UY]
+    que_hace: "Cobros con tarjeta, saldo de Mercado Pago, QR y links de pago."
+    acceso: [api_clave, oauth, mcp_remoto]
+    pruebas: { gratis: si, como: "Credenciales de prueba (ya no empiezan con TEST-: el ambiente se indica con MP_AMBIENTE), tarjetas de prueba y hasta 15 cuentas de prueba (vendedor, comprador, integrador) con saldo ficticio, del mismo país." }
+    requisitos: "Cuenta de Mercado Pago y una app en «Tus integraciones»."
+    docs: https://www.mercadopago.cl/developers/es/docs/your-integrations/test/accounts
+    condiciones: "Los términos para desarrolladores prohíben ciertas palabras (como «mercado», «pago») en el nombre de tu app."
+    mcp: { tipo: remoto, donde: "Servidor MCP oficial de Mercado Pago (dirección: sin confirmar en esta revisión; hay herramientas para crear usuarios de prueba y simular pagos)", fuente: https://www.mercadopago.cl/developers/es/docs }
+    verificado: parcial
+    fuentes:
+      - https://www.mercadopago.cl/developers/es/docs/your-integrations/test/accounts
+      - https://www.mercadopago.cl/ayuda/48610
+    logo:
+      estado: sin_confirmar
+      regla: "Su página de logo (Brasil) no abrió (403); según una búsqueda, da reglas de forma pero no dice quién puede usarlo."
+      fuente: https://www.mercadopago.com.br/mp/logo-oficial
+      archivo: null
+      correo: "Mercado Pago (soporte de desarrolladores; ya está en docs/permisos-logos.md)"
+
+  # ───────────── DATOS (global) ─────────────
+  - id: google-sheets
+    nombre: Google Sheets
+    categoria: datos
+    paises: [global]
+    que_hace: "Leer y escribir planillas: guardar pedidos, inventario o contactos en una hoja."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "La API es gratis: 300 lecturas y 300 escrituras por minuto por proyecto; pasarse no cobra." }
+    requisitos: "Proyecto en Google Cloud y pantalla de permiso OAuth."
+    docs: https://developers.google.com/workspace/sheets/api/limits
+    condiciones: "Política de datos de usuario de las API de Google."
+    verificado: si
+    fuentes:
+      - https://developers.google.com/workspace/sheets/api/limits
+    logo:
+      estado: pedir
+      regla: "Google da licencia solo si «expressly approves your permission request»."
+      fuente: https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+      archivo: null
+      correo: "Google (formulario de partnermarketinghub.withgoogle.com)"
+
+  - id: google-calendar
+    nombre: Google Calendar
+    categoria: datos
+    paises: [global]
+    que_hace: "Crear y leer citas y reservas en el calendario de la persona."
+    acceso: [oauth]
+    pruebas: { gratis: si, como: "Se prueba con tu cuenta como usuario de prueba de la app. Costo y cuotas: sin confirmar en esta revisión." }
+    requisitos: "Proyecto en Google Cloud y pantalla de permiso OAuth."
+    docs: https://developers.google.com/workspace/calendar/api/guides/overview
+    condiciones: "Política de datos de usuario de las API de Google."
+    verificado: no
+    fuentes:
+      - https://developers.google.com/workspace/calendar/api/guides/overview
+    logo:
+      estado: pedir
+      regla: "Google da licencia solo si «expressly approves your permission request»."
+      fuente: https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+      archivo: null
+      correo: "Google (formulario de partnermarketinghub.withgoogle.com)"
+
+  - id: google-maps
+    nombre: Google Maps Platform
+    categoria: datos
+    paises: [global]
+    que_hace: "Mapas, búsqueda de direcciones y cálculo de rutas para envíos."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Llamadas gratis al mes por cada producto: 10.000 (Essentials), 5.000 (Pro), 1.000 (Enterprise). Reemplazó el crédito de 200 dólares." }
+    requisitos: "Proyecto en Google Cloud; cuenta de facturación: la página no lo dice explícito (sin confirmar)."
+    docs: https://mapsplatform.google.com/pricing/
+    condiciones: "Términos de Google Maps Platform."
+    verificado: parcial
+    fuentes:
+      - https://mapsplatform.google.com/pricing/
+    logo:
+      estado: pedir
+      regla: "Google da licencia solo si «expressly approves your permission request»."
+      fuente: https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+      archivo: null
+      correo: "Google (formulario de partnermarketinghub.withgoogle.com)"
+
+  - id: notion
+    nombre: Notion
+    categoria: datos
+    paises: [global]
+    que_hace: "Leer y escribir páginas y bases de datos de Notion."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Conexión interna con clave fija de un espacio propio; o pública con OAuth. Costo y límites: sin confirmar en esta revisión." }
+    requisitos: "Espacio de Notion; las páginas se comparten a mano con la conexión."
+    docs: https://developers.notion.com/docs/authorization
+    condiciones: "No usar «Notion» en el nombre del producto. Existe la insignia «Made for Notion» (según búsqueda: sin confirmar)."
+    verificado: parcial
+    fuentes:
+      - https://developers.notion.com/docs/authorization
+    logo:
+      estado: sin_confirmar
+      regla: "Sus páginas de marca (notion.site) no se pudieron leer; según búsqueda, los socios solo usan lo que diga su acuerdo."
+      fuente: https://notion.notion.site/Notion-Trademark-Usage-Guidelines-9826313c686a4f6e9d8a48347162714b
+      archivo: null
+      correo: "Notion (correo de marca: sin confirmar)"
+
+  - id: airtable
+    nombre: Airtable
+    categoria: datos
+    paises: [global]
+    que_hace: "Leer y escribir tablas de Airtable como base de datos simple."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Clave personal con una base propia. Límite: 5 pedidos por segundo por base. Llamadas al mes del plan gratis: sin confirmar." }
+    requisitos: "Cuenta Airtable."
+    docs: https://airtable.com/developers/web/api/rate-limits
+    condiciones: "Usar la marca como adjetivo («la plataforma Airtable») y dar crédito a Formagrid Inc."
+    verificado: parcial
+    fuentes:
+      - https://airtable.com/developers/web/api/rate-limits
+      - https://www.airtable.com/company/trademark-guidelines
+    logo:
+      estado: sin_confirmar
+      regla: "Sus reglas de marca piden atribución; no se confirmó la parte de integraciones."
+      fuente: https://www.airtable.com/company/trademark-guidelines
+      archivo: null
+      correo: press@airtable.com
+
+  # ───────────── AUTOMATIZACIÓN ─────────────
+  - id: n8n
+    nombre: n8n
+    categoria: automatizacion
+    paises: [global]
+    que_hace: "Programa para armar automatizaciones con cajitas conectadas («cuando llega un pedido, avisa por WhatsApp y anota en una planilla»). Se usa en su nube o se instala uno mismo."
+    acceso: [mcp_remoto, api_clave]
+    pruebas: { gratis: si, como: "La versión para instalar uno mismo (Docker o npm) se prueba gratis en tu computador. La nube tiene prueba gratis (duración: sin confirmar)." }
+    requisitos: "MCP oficial: en Ajustes > Instance-level MCP (dueño o admin), activarlo y luego activar cada flujo; la dirección termina en /mcp-server/http y entra con OAuth o una clave. La API pública usa una clave de Ajustes > API."
+    docs: https://docs.n8n.io/connect/connect-to-n8n-mcp-server
+    condiciones: "Licencia «Sustainable Use» (código visible, no es libre OSI; uso comercial con límites: sin confirmar en esta revisión)."
+    mcp: { tipo: remoto, donde: "Tu instancia de n8n, dirección <tu-n8n>/mcp-server/http (beta)", fuente: https://docs.n8n.io/connect/connect-to-n8n-mcp-server }
+    verificado: parcial
+    fuentes:
+      - https://docs.n8n.io/connect/connect-to-n8n-mcp-server
+      - https://guidelines.n8n.design/logo
+    logo:
+      estado: sin_confirmar
+      regla: "Su guía solo explica el logo junto a socios («Pair the n8n logo with a partner logo using a plus symbol»); no habla de integraciones."
+      fuente: https://guidelines.n8n.design/logo
+      archivo: https://guidelines.n8n.design/downloads/logo/symbol/n8n-symbol-accent.svg
+      correo: "n8n (correo de marca: sin confirmar)"
+
+  - id: zapier
+    nombre: Zapier
+    categoria: automatizacion
+    paises: [global]
+    que_hace: "Conecta miles de apps sin programar; su MCP deja que el asistente use esas apps."
+    acceso: [mcp_remoto, oauth]
+    pruebas: { gratis: si, como: "Plan gratis con tareas limitadas (cantidad: sin confirmar). El MCP no tiene límite propio: gasta tareas del plan." }
+    requisitos: "Cuenta Zapier; el MCP se configura al entrar con OAuth."
+    docs: https://docs.zapier.com/mcp/home
+    condiciones: "El MCP solo funciona por Streamable HTTP."
+    mcp: { tipo: remoto, donde: "Se crea al iniciar sesión desde el cliente (https://mcp.zapier.com)", fuente: https://docs.zapier.com/mcp/home }
+    verificado: parcial
+    fuentes:
+      - https://docs.zapier.com/mcp/home
+      - https://brand.zapier.com/
+    logo:
+      estado: sin_confirmar
+      regla: "Su guía de marca dice cubrir a socios e integraciones, pero no se pudo leer el detalle."
+      fuente: https://brand.zapier.com/
+      archivo: null
+      correo: "Zapier (correo de marca: sin confirmar)"
+
+  - id: make
+    nombre: Make
+    categoria: automatizacion
+    paises: [global]
+    que_hace: "Automatizaciones visuales entre apps, parecido a Zapier; tiene servidor MCP oficial."
+    acceso: [mcp_remoto, api_clave]
+    pruebas: { gratis: si, como: "Plan gratis con operaciones limitadas (cantidad: sin confirmar)." }
+    requisitos: "Cuenta Make."
+    docs: https://developers.make.com/mcp-server/
+    condiciones: "Sin confirmar."
+    mcp: { tipo: remoto, donde: "Servidor MCP en la nube de Make (dirección exacta: sin confirmar)", fuente: https://developers.make.com/mcp-server/ }
+    verificado: no
+    fuentes:
+      - https://developers.make.com/mcp-server/
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró su página de marca (404)."
+      fuente: null
+      archivo: null
+      correo: "Make (soporte)"
+
+  # ───────────── NUBE ─────────────
+  - id: google-cloud
+    nombre: Google Cloud
+    categoria: nube
+    paises: [global]
+    que_hace: "Servidores, bases de datos y almacenamiento de Google. gcloud es su programa de línea de comandos."
+    acceso: [programa_oficial, mcp_remoto, mcp_local]
+    pruebas: { gratis: si, como: "Crédito de prueba para clientes nuevos (300 dólares según la página de Maps) y productos con capa gratis (detalle: sin confirmar)." }
+    requisitos: "Cuenta Google y proyecto; la prueba pide tarjeta (sin confirmar). El MCP de gcloud remoto está en vista previa, corre con tu identidad y bloquea gcloud auth/config."
+    docs: https://docs.cloud.google.com/mcp/overview
+    condiciones: "Los MCP remotos quedan activos al activar cada producto (desde marzo de 2026)."
+    mcp: { tipo: remoto, donde: "Servidores MCP administrados por producto; el de gcloud expone run_gcloud_command y run_bq_command. Versión local en el repo gcloud-mcp.", fuente: https://docs.cloud.google.com/mcp/overview }
+    verificado: parcial
+    fuentes:
+      - https://docs.cloud.google.com/mcp/overview
+      - https://docs.cloud.google.com/sdk/use-gcloud-mcp.md
+    logo:
+      estado: pedir
+      regla: "Ya está en solo_nombre de data/infra/logos/logos.yml: sus íconos son para diagramas; logos de Google piden aprobación."
+      fuente: https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+      archivo: null
+      correo: "Google (formulario de partnermarketinghub.withgoogle.com)"
+
+  - id: azure
+    nombre: Microsoft Azure
+    categoria: nube
+    paises: [global]
+    que_hace: "Servidores, bases de datos e IA de Microsoft. az es su programa de línea de comandos."
+    acceso: [programa_oficial, mcp_local]
+    pruebas: { gratis: si, como: "Cuenta gratis con crédito inicial (monto: sin confirmar en esta revisión)." }
+    requisitos: "Cuenta Microsoft. El Azure MCP Server oficial se inicia con «npx -y @azure/mcp@latest server start» y usa tu sesión de «az login»."
+    docs: https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started
+    condiciones: "En modo «all» expone más de 200 herramientas; se recomienda el modo agrupado."
+    mcp: { tipo: local, donde: "npx -y @azure/mcp@latest server start", fuente: https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started }
+    verificado: parcial
+    fuentes:
+      - https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started
+      - https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general
+    logo:
+      estado: pedir
+      regla: "«Don't use Microsoft's logos, icons, or designs, in any manner» sin licencia. Sí se puede decir en texto «funciona con Microsoft Azure»."
+      fuente: https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general
+      archivo: null
+      correo: "Microsoft (formulario de permisos de marca)"
+
+  # ───────────── IA CON CAPA GRATIS ─────────────
+  - id: openrouter
+    nombre: OpenRouter
+    categoria: ia
+    paises: [global]
+    que_hace: "Una sola clave para cientos de modelos de IA; algunos con «:free» no cobran."
+    acceso: [api_clave, oauth]
+    pruebas: { gratis: si, como: "Modelos :free: 20 por minuto y 50 al día; con 10 dólares comprados alguna vez, 1.000 al día." }
+    requisitos: "Cuenta OpenRouter."
+    docs: https://openrouter.ai/docs/api-reference/limits
+    condiciones: "Prohíbe abrir varias cuentas para saltarse límites. Algunos modelos guardan o entrenan con lo que envías: revisar cada modelo."
+    verificado: si
+    fuentes:
+      - https://openrouter.ai/docs/api-reference/limits
+      - https://openrouter.ai/terms
+      - https://openrouter.ai/brand
+    logo:
+      estado: permitido
+      regla: "Entrega los archivos en su página de marca y solo pide «Please don't stretch, recolor, or remix the marks»."
+      fuente: https://openrouter.ai/brand
+      archivo: https://openrouter.ai/brand/logos/transparent/horizontal/svg/horizontal-grape.svg
+
+  - id: github-models
+    nombre: GitHub Models
+    categoria: ia
+    paises: [global]
+    que_hace: "Era una capa gratis de modelos de IA con la cuenta de GitHub. Ya no existe."
+    acceso: [api_clave]
+    pruebas: { gratis: no, como: "Retirado: desde el 30 de julio de 2026 no hay catálogo, ni API, ni playground para nadie." }
+    requisitos: "Ninguno: no se puede usar. GitHub apunta a Azure AI Foundry o a Copilot."
+    docs: https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models
+    condiciones: "No ofrecer en la tienda."
+    estado: retirado
+    verificado: si
+    fuentes:
+      - https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models
+    logo:
+      estado: permitido
+      regla: "Logo de GitHub ya permitido en data/infra/logos/logos.yml (solo para decir que se conecta con GitHub)."
+      fuente: https://brand.github.com/foundations/logo
+      archivo: https://brand.github.com/foundations/logo
+
+  - id: google-ai-studio
+    nombre: Google AI Studio (Gemini)
+    categoria: ia
+    paises: [global]
+    que_hace: "Modelos Gemini con cuota gratis usando una clave de AI Studio."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Cuota gratis por modelo (números exactos: sin confirmar, cambian seguido)." }
+    requisitos: "Cuenta Google en un país disponible. Si tu app la usan personas de la UE, Suiza o Reino Unido, solo se permite la versión pagada."
+    docs: https://aistudio.google.com/docs/terms
+    condiciones: "En lo gratis, Google usa lo enviado y respondido para mejorar sus productos y puede leerlo una persona. No enviar datos personales ni privados."
+    verificado: parcial
+    fuentes:
+      - https://aistudio.google.com/docs/terms
+    logo:
+      estado: pedir
+      regla: "Google da licencia solo si «expressly approves your permission request»."
+      fuente: https://partnermarketinghub.withgoogle.com/brands/google/trademarks-and-terms/terms-and-conditions/
+      archivo: null
+      correo: "Google (formulario de partnermarketinghub.withgoogle.com)"
+
+  - id: groq
+    nombre: Groq
+    categoria: ia
+    paises: [global]
+    que_hace: "Modelos abiertos (Llama, gpt-oss y otros) muy rápidos, con plan gratis."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Plan gratis con límites por modelo (ej. gpt-oss-120b: 10 por minuto, 100 al día según su página; si es el plan gratis o el Developer: sin confirmar)." }
+    requisitos: "Cuenta en console.groq.com."
+    docs: https://console.groq.com/docs/rate-limits
+    condiciones: "Uso de datos para entrenar: sin confirmar en esta revisión."
+    verificado: parcial
+    fuentes:
+      - https://console.groq.com/docs/rate-limits
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró su página de marca (404)."
+      fuente: null
+      archivo: null
+      correo: "Groq (correo de marca: sin confirmar)"
+
+  - id: mistral
+    nombre: Mistral AI
+    categoria: ia
+    paises: [global]
+    que_hace: "Modelos de IA de Mistral, empresa europea. Su API es de pago."
+    acceso: [api_clave]
+    pruebas: { gratis: no, como: "Hoy el plan gratis no incluye la API: cada pedido responde 402 hasta activar un plan pagado (revisado 2026-12-21). Se prueba con poco gasto, con límite de gasto en su consola." }
+    requisitos: "Cuenta en Mistral con teléfono."
+    docs: https://docs.mistral.ai/deployment/ai-studio/tier
+    condiciones: "Las llamadas pueden usarse para mejorar sus servicios; se apaga en Admin > Privacy > «Anonymous improvement data»."
+    verificado: parcial
+    fuentes:
+      - https://help.mistral.ai/en/articles/455207-can-i-try-the-api-for-free
+      - https://mistral.ai/brand
+    logo:
+      estado: sin_confirmar
+      regla: "«Partners and collaborators may use the brand»: no dice nada de quien no es socio. Solo PNG, sin SVG."
+      fuente: https://mistral.ai/brand
+      archivo: https://cms.mistral.ai/api/documents/file/Mistral-Icon-Gradient-RGB.png
+      correo: "Mistral (correo de marca: sin confirmar)"
+
+  - id: cloudflare-workers-ai
+    nombre: Cloudflare Workers AI
+    categoria: ia
+    paises: [global]
+    que_hace: "Modelos de IA que corren en la red de Cloudflare."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: si, como: "10.000 «Neurons» gratis al día en el plan gratis y en el pagado; se reinicia a medianoche UTC." }
+    requisitos: "Cuenta Cloudflare."
+    docs: https://developers.cloudflare.com/workers-ai/platform/pricing/
+    condiciones: "Términos de Cloudflare."
+    mcp: { tipo: remoto, donde: "https://bindings.mcp.cloudflare.com/mcp (ya en data/infra/mcp.yml)", fuente: https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare }
+    verificado: si
+    fuentes:
+      - https://developers.cloudflare.com/workers-ai/platform/pricing/
+    logo:
+      estado: pedir
+      regla: "Ya en solo_nombre de data/infra/logos/logos.yml: el logo pide permiso; el nombre no."
+      fuente: https://www.cloudflare.com/trademark/
+      archivo: null
+      correo: "Cloudflare (formulario de su página de marca)"
+
+  - id: hugging-face
+    nombre: Hugging Face (Inference Providers)
+    categoria: ia
+    paises: [global]
+    que_hace: "Acceso a más de 200 modelos de varios proveedores con una clave de Hugging Face."
+    acceso: [api_clave]
+    pruebas: { gratis: no, como: "Las cuentas gratis ya no traen crédito mensual: hay que comprar crédito. PRO trae 2 dólares al mes." }
+    requisitos: "Cuenta Hugging Face y clave (token)."
+    docs: https://huggingface.co/docs/inference-providers/pricing
+    condiciones: "Cobra lo mismo que el proveedor, sin recargo."
+    verificado: si
+    fuentes:
+      - https://huggingface.co/docs/inference-providers/pricing
+      - https://huggingface.co/brand
+    logo:
+      estado: permitido
+      regla: "«Download the official Hugging Face brand assets to use in your projects»."
+      fuente: https://huggingface.co/brand
+      archivo: https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg
+
+  - id: cerebras
+    nombre: Cerebras Inference
+    categoria: ia
+    paises: [global]
+    que_hace: "Modelos abiertos muy rápidos con prueba gratis."
+    acceso: [api_clave]
+    pruebas: { gratis: no, como: "No hay plan gratis que se renueve: dan 5 dólares de crédito al agregar un medio de pago verificado, que vencen a los 30 días; límites por modelo (ej. gpt-oss-120b: 5 por minuto, 1 millón de tokens al día)." }
+    requisitos: "Cuenta en Cerebras Cloud."
+    docs: https://inference-docs.cerebras.ai/support/rate-limits
+    condiciones: "Uso de datos para entrenar: sin confirmar en esta revisión."
+    verificado: parcial
+    fuentes:
+      - https://inference-docs.cerebras.ai/support/rate-limits
+    logo:
+      estado: sin_confirmar
+      regla: "No se encontró su página de marca (404)."
+      fuente: null
+      archivo: null
+      correo: "Cerebras (correo de marca: sin confirmar)"
+
+  # ───────────── CHILE ─────────────
+  - id: transbank-webpay
+    nombre: Transbank Webpay Plus
+    categoria: pagos
+    paises: [CL]
+    que_hace: "El pago con tarjeta de crédito, débito (Redcompra) y prepago más usado en Chile."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Ambiente de integración público: código de comercio 597055555532 con su clave pública de prueba; tarjetas de prueba (VISA 4051 8856 0044 6623, CVV 123) y RUT 11.111.111-1 / clave 123." }
+    requisitos: "Para producción: ser cliente de Transbank, llenar el formulario de validación con sitio activo y logo, que revisen tus compras de prueba y hacer una compra real."
+    docs: https://www.transbankdevelopers.cl/documentacion/como_empezar
+    condiciones: "Contrato comercial con Transbank."
+    verificado: si
+    fuentes:
+      - https://www.transbankdevelopers.cl/documentacion/como_empezar
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca; para comercios suele entregar logos de Webpay para el botón de pago (sin confirmar)."
+      fuente: null
+      archivo: null
+      correo: "Transbank (soporte de desarrolladores)"
+
+  - id: flow
+    nombre: Flow
+    categoria: pagos
+    paises: [CL]
+    que_hace: "Pasarela chilena: Webpay, Servipag, Mach y otros medios con una sola integración."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Existe un ambiente sandbox (sandbox.flow.cl). Cómo se pide la cuenta de prueba: sin confirmar." }
+    requisitos: "Cuenta Flow; la API usa apiKey y una firma con secretKey (detalle: sin confirmar)."
+    docs: https://www.flow.cl/docs/api.html
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://www.flow.cl/docs/api.html
+      - https://web.sandbox.flow.cl/en-mx/ayuda/
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Flow (soporte@flow.cl, sin confirmar)"
+
+  - id: khipu
+    nombre: Khipu
+    categoria: pagos
+    paises: [CL]
+    que_hace: "Pago por transferencia bancaria simplificada, sin tarjeta."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Clave de «modo desarrollo» para pruebas. Banco de prueba (DemoBank): sin confirmar en esta revisión." }
+    requisitos: "Cuenta de cobro en Khipu. La API usa autenticación básica con id de cobrador y clave secreta."
+    docs: https://docs.khipu.com/quick-start
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://docs.khipu.com/quick-start
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Khipu (soporte)"
+
+  - id: getnet-chile
+    nombre: Getnet Chile
+    categoria: pagos
+    paises: [CL, AR, BR, MX, UY]
+    que_hace: "Pasarela y Web Checkout de Getnet (Santander), con abono el mismo día."
+    acceso: [acuerdo_comercial, oauth]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró ambiente de pruebas público para Chile; su API regional usa OAuth 2.0 (docs.globalgetnet.com, sin revisar)." }
+    requisitos: "Contrato con Getnet; entrega App Key y App Token."
+    docs: null
+    condiciones: "Sin confirmar. Países: sin confirmar."
+    verificado: no
+    fuentes:
+      - https://help.vtex.com/en/docs/tutorials/setting-up-payments-with-getnet-chile
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Getnet Chile (ejecutivo comercial)"
+
+  - id: compraqui-bancoestado
+    nombre: Compraquí (BancoEstado)
+    categoria: pagos
+    paises: [CL]
+    que_hace: "Red de pagos de BancoEstado para comercios: POS, QR y link de pago."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No se encontró API pública para desarrolladores; los links de pago se crean desde su app." }
+    requisitos: "Ser comercio de Compraquí."
+    docs: null
+    condiciones: "Sin API pública conocida: no sirve como adaptador por ahora."
+    verificado: no
+    fuentes:
+      - https://www.24horas.cl/te-sirve/bancoestado/que-es-compraqui-bancoestado-cuanto-cuesta
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "BancoEstado (contacto comercial)"
+
+  - id: cardda
+    nombre: Cardda
+    categoria: pagos
+    paises: [CL, MX, PE]
+    que_hace: "Plataforma chilena de tarjetas corporativas y control de gastos para empresas, con pagos masivos y conexión con el SII."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No se encontró documentación pública de API; una reseña menciona una «Payments API» para transferencias masivas (sin confirmar)." }
+    requisitos: "Ser empresa cliente de Cardda."
+    docs: null
+    condiciones: "No es una tienda ni pasarela para cobrar a clientes: sirve para pagar gastos de la empresa."
+    verificado: no
+    fuentes:
+      - https://www.ycombinator.com/companies/cardda
+      - https://intercom.help/centro-de-ayuda-cardda/es/articles/9237129-que-es-cardda
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Cardda (centro de ayuda)"
+
+  - id: correos-de-chile
+    nombre: Correos de Chile
+    categoria: envios
+    paises: [CL]
+    que_hace: "Cotizar y seguir envíos de Correos de Chile."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No se encontró API pública oficial; solo cotizador y seguimiento en su sitio. Las «API de Correos Chile» que aparecen son de terceros." }
+    requisitos: "Contrato de cliente empresa con Correos de Chile y pedir la integración a su área comercial. Documentación y requisitos exactos: sin confirmar."
+    alternativas: [enviame, envia-com]
+    docs: null
+    condiciones: "Sin API pública conocida."
+    verificado: no
+    fuentes:
+      - https://www.chileatiende.gob.cl/fichas/10888-cotizacion-y-seguimiento-de-envio-de-documentos-y-paqueteria
+      - https://enviame.io/en/shipping-to-chile/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Correos de Chile (centro de ayuda)"
+
+  - id: blue-express
+    nombre: Blue Express
+    categoria: envios
+    paises: [CL]
+    que_hace: "Envíos a todo Chile: cotizar, crear etiqueta y seguir el paquete."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No se encontró portal público para desarrolladores; un proveedor documenta un servicio web de seguimiento de Blue Express (sin confirmar)." }
+    requisitos: "Cuenta empresa en Blue Express y pedir la integración a tu ejecutivo comercial (también tiene app oficial en Shopify). Qué piden exactamente: sin confirmar."
+    alternativas: [shipit, envia-com]
+    docs: null
+    condiciones: "Sin API pública conocida."
+    verificado: no
+    fuentes:
+      - https://developer.manh.com/docs/reference/app/mao/parcel-carrier/blue-express/
+      - https://www.shipit.cl/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Blue Express (ejecutivo comercial)"
+
+  - id: chilexpress
+    nombre: Chilexpress
+    categoria: envios
+    paises: [CL]
+    que_hace: "Envíos a todo Chile: cotizar, emitir etiquetas y seguimiento."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: si, como: "Te registras en developers.wschilexpress.com, te suscribes a sus APIs (cobertura, cotizador y envíos) y recibes una clave para el ambiente de prueba." }
+    requisitos: "Para envíos reales, escribe a soporteintegraciones@chilexpress.cl y pide tus credenciales de producción y la habilitación de tu cuenta empresa (TCC, Tarjeta de Cliente Chilexpress). Si no tienes TCC, en ese mismo trámite te dan una de alta automática con tope de 15 envíos y $50.000 al mes; el cupo sube después del primer mes pagado. La integración no se cobra: solo los envíos."
+    alternativas: [shipit, enviame, bsale, envia-com]
+    docs: https://developers.wschilexpress.com/
+    condiciones: "La integración no tiene costo; solo se cobran los envíos. Los envíos internacionales no van por integración (se hacen en Portal Empresa)."
+    verificado: si
+    fuentes:
+      - https://apps.shopify.com/chilexpress-oficial
+      - https://developers.wschilexpress.com/como-integrarse
+      - https://developers.wschilexpress.com/faq
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Chilexpress (ejecutivo comercial)"
+
+  - id: starken
+    nombre: Starken
+    categoria: envios
+    paises: [CL]
+    que_hace: "Envíos a todo Chile, con retiro en sucursal."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: no, como: "No se encontró documentación pública de API; tiene app oficial en Shopify." }
+    requisitos: "Cuenta empresa (cliente con cuenta corriente) en Starken y pedir la integración a tu ejecutivo comercial. No tiene portal público de desarrolladores; qué piden exactamente: sin confirmar."
+    alternativas: [shipit, enviame, envia-com]
+    docs: null
+    condiciones: "Sin API pública conocida."
+    verificado: no
+    fuentes:
+      - https://apps.shopify.com/starken-envios-a-todo-chile
+      - https://www.shipit.cl/
+      - https://enviame.io/en/shipping-to-chile/
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Starken (ejecutivo comercial)"
+
+  - id: openfactura
+    nombre: OpenFactura (Haulmer)
+    categoria: facturacion
+    paises: [CL]
+    que_hace: "Emitir boletas y facturas electrónicas válidas ante el SII por API."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Ambiente de desarrollo en dev-api.haulmer.com con claves públicas de prueba en su documentación (valores: sin confirmar). Desde abril de 2025 no hay pantalla demo: todo por API." }
+    requisitos: "Para emitir de verdad: cuenta OpenFactura, certificado digital y empresa autorizada en el SII (sin confirmar)."
+    docs: https://docsapi-openfactura.haulmer.com/
+    condiciones: "Términos de Haulmer (no revisados)."
+    verificado: parcial
+    fuentes:
+      - https://docsapi-openfactura.haulmer.com/view/metadata/RztfvrGa
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Haulmer (soporte)"
+
+  - id: libredte
+    nombre: LibreDTE
+    categoria: facturacion
+    paises: [CL]
+    que_hace: "Facturación electrónica chilena: biblioteca de código abierto y servicio web con API."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "La biblioteca se prueba en tu computador; el SII tiene ambiente de certificación (pasos: sin confirmar)." }
+    requisitos: "Certificado digital y empresa en el SII para emitir."
+    docs: https://www.libredte.cl/docs/integracion/api.pdf
+    condiciones: "La biblioteca principal es AGPL-3.0: si la usas, tu código también se publica con AGPL. El servicio web tiene sus propios términos (libredte.cl/legal, sin revisar)."
+    verificado: parcial
+    fuentes:
+      - https://www.libredte.cl/docs/integracion/api.pdf
+      - https://mintlify.com/LibreDTE/libredte-lib-core
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "LibreDTE (contacto de su sitio)"
+
+  # ───────────── OTROS PAÍSES ─────────────
+  - id: andreani
+    nombre: Andreani
+    categoria: envios
+    paises: [AR]
+    que_hace: "Envíos en Argentina: cotizar, crear envíos y seguirlos."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Tiene portal de desarrolladores con ambiente de prueba (developers-sandbox.andreani.com); cómo se piden las claves: sin confirmar." }
+    requisitos: "Contrato con Andreani para producción (sin confirmar)."
+    alternativas: [envia-com]
+    docs: https://developers-sandbox.andreani.com/en
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers-sandbox.andreani.com/en
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Andreani (portal de desarrolladores)"
+
+  - id: oca
+    nombre: OCA (e-Pak)
+    categoria: envios
+    paises: [AR]
+    que_hace: "Envíos en Argentina por servicios web (SOAP/XML): cotizar, crear y seguir."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Documentación pública en developers.oca.com.ar; sandbox de e-Pak no encontrado (solo un usuario demo para su API de geolocalización)." }
+    requisitos: "Usuario de e-Pak y códigos de operación que da OCA."
+    alternativas: [envia-com]
+    docs: https://developers.oca.com.ar/epakenglish.html
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers.oca.com.ar/epakenglish.html
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "OCA (contacto comercial)"
+
+  - id: conekta
+    nombre: Conekta
+    categoria: pagos
+    paises: [MX]
+    que_hace: "Cobros en México: tarjeta, OXXO y transferencia SPEI."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Modo de prueba con claves de prueba; no procesa pagos." }
+    requisitos: "Cuenta Conekta."
+    docs: https://developers.conekta.com/
+    condiciones: "Sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://developers.conekta.com/
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Conekta (soporte)"
+
+  - id: estafeta
+    nombre: Estafeta
+    categoria: envios
+    paises: [MX]
+    que_hace: "Envíos en México."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública en esta revisión." }
+    requisitos: "Contrato de cliente con Estafeta y pedir acceso a sus servicios web a tu ejecutivo de ventas. Qué piden exactamente: sin confirmar."
+    alternativas: [envia-com]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.estafeta.com
+      - https://envia.com/sitemap.xml
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Estafeta (contacto comercial)"
+
+  - id: wompi
+    nombre: Wompi
+    categoria: pagos
+    paises: [CO]
+    que_hace: "Cobros en Colombia: tarjeta, PSE, Nequi y otros (Bancolombia)."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "Sandbox en https://sandbox.wompi.co/v1 con llaves que empiezan con pub_test_." }
+    requisitos: "Cuenta Wompi."
+    docs: https://docs.wompi.co/docs/colombia/ambientes-y-llaves/
+    condiciones: "Sin confirmar."
+    verificado: si
+    fuentes:
+      - https://docs.wompi.co/docs/colombia/ambientes-y-llaves/
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Wompi (soporte)"
+
+  - id: servientrega
+    nombre: Servientrega
+    categoria: envios
+    paises: [CO, EC]
+    que_hace: "Envíos en Colombia."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública en esta revisión." }
+    requisitos: "Contrato de cliente corporativo con Servientrega y pedir la integración a su área comercial. Qué piden exactamente: sin confirmar."
+    alternativas: [envia-com, mipaquete]
+    docs: null
+    condiciones: "Sin confirmar. Países: sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.servientrega.com
+      - https://envia.com/sitemap.xml
+      - https://www.mipaquete.com
+    logo:
+      estado: pedir
+      regla: "No se encontró página de marca pública."
+      fuente: null
+      archivo: null
+      correo: "Servientrega (contacto comercial)"
+
+  - id: redsys
+    nombre: Redsys (TPV Virtual)
+    categoria: pagos
+    paises: [ES]
+    que_hace: "El TPV virtual de los bancos españoles para cobrar con tarjeta."
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: si, como: "Entorno de pruebas sis-t.redsys.es con tarjetas de prueba; los datos de acceso los envía tu banco al contratar el TPV." }
+    requisitos: "Contratar el TPV Virtual con un banco."
+    docs: https://pagosonline.redsys.es/desarrolladores.html
+    condiciones: "Contrato con el banco. Manuales vistos en copias de bancos (2019-2021): versión vigente sin confirmar."
+    verificado: parcial
+    fuentes:
+      - https://canales.redsys.es/ayuda/documentacion/Manual%20integracion%20para%20conexion%20por%20Redireccion.pdf
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Redsys (a través del banco)"
+
+  - id: bizum
+    nombre: Bizum (vía Redsys)
+    categoria: pagos
+    paises: [ES]
+    que_hace: "Pago con el móvil por Bizum en la tienda, activado en el TPV de Redsys."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Una guía de banco dice que se quitó el entorno de pruebas de Bizum; otras fuentes hablan de un modo prueba. Sin confirmar." }
+    requisitos: "Pide a tu banco el TPV Virtual de Redsys con Bizum activado (lo da el banco, no Bizum), o usa una pasarela que ya lo trae."
+    alternativas: [paycomet]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://bbva.es/en/content/dam/public-web/bbvaes/documents/productos/tpv/manual-de-integracion-bizum.pdf
+      - https://www.paycomet.com/
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Bizum (a través del banco)"
+
+  - id: correos-espana
+    nombre: Correos (España)
+    categoria: envios
+    paises: [ES]
+    que_hace: "Envíos en España: preregistro de envíos, etiquetas y seguimiento."
+    acceso: [acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública oficial en esta revisión." }
+    requisitos: "Ser cliente con contrato de Correos (empresa o autónomo) y pedir el acceso a su integración de preregistro a tu gestor comercial. Detalles: sin confirmar."
+    alternativas: [sendcloud, packlink-pro]
+    docs: null
+    condiciones: "Sin confirmar."
+    verificado: no
+    fuentes:
+      - https://www.correos.es
+      - https://www.sendcloud.com/es/transportistas/
+      - https://www.packlink.es/
+    logo:
+      estado: pedir
+      regla: "No se revisó página de marca."
+      fuente: null
+      archivo: null
+      correo: "Correos (contacto empresas)"

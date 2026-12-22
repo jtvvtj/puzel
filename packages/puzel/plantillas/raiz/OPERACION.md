@@ -13,9 +13,9 @@
 
 ## Pagos de verdad (Mercado Pago)
 1. En mercadopago.cl/developers entra a «Tus integraciones» y crea una aplicación **solo para esta app**, con Checkout Pro. Si la compartes con otra tienda, cada una recibe los avisos de la otra.
-2. Parte con las credenciales **de prueba**: pon el Access Token en `MP_ACCESS_TOKEN`.
+2. Parte con las credenciales **de prueba**: pon el Access Token en `MP_ACCESS_TOKEN` y `MP_AMBIENTE=prueba` (las claves de prueba ya no empiezan con «TEST-», así que Puzel no puede adivinarlo).
 3. En «Webhooks», pon `https://tu-direccion/api/pagos/aviso`, marca «Pagos», y copia la clave secreta en `MP_WEBHOOK_SECRETO`. Si falta, los pagos igual se confirman, pero hasta un minuto después.
-4. Compra algo con una tarjeta de prueba, y devuélvelo. Recién entonces cambia las dos claves por las de producción y haz una compra chica de verdad.
+4. Compra algo con una tarjeta de prueba, y devuélvelo. Recién entonces cambia las dos claves por las de producción, pon `MP_AMBIENTE=produccion` y haz una compra chica de verdad.
 
 Para cambiar la clave secreta sin perder avisos, deja la antigua en `MP_WEBHOOK_SECRETO_ANTERIOR` unos días.
 

@@ -1,0 +1,7 @@
+{
+  "adaptador.n8n.clave.api_key": "Your n8n API key, to see your workflows and whether any failed. Create it in n8n, under «Settings > n8n API > Create an API key». It's not available on the n8n cloud free trial. It's secret: it goes only in .env.",
+  "adaptador.n8n.clave.url": "The address of your n8n, for example «https://your-name.app.n8n.cloud», or «http://localhost:5678» if you installed it on your computer. n8n is a program for building automations by connecting little boxes.",
+  "adaptador.n8n.clave.webhook_cabecera": "The header name you set in the Webhook box when you chose «Header Auth». Empty = «Authorization».",
+  "adaptador.n8n.clave.webhook_clave": "The value of that header, the same one you set in n8n. This way nobody else can trigger your workflows. It's secret: it goes only in .env.",
+  "adaptador.n8n.uso": "Call llamarFlujo('path', { your data }) from your server: it reaches that workflow's «Webhook» box (publish it first). With { prueba: true } it uses the editor's test address."
+}

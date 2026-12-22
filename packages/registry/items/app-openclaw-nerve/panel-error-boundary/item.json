@@ -1,0 +1,47 @@
+{
+  "name": "panel-error-boundary",
+  "title": "Panel Error Boundary (openclaw-nerve)",
+  "description": "Componente de la app daggerhashimoto/openclaw-nerve, extraído tal cual (src/components/PanelErrorBoundary.tsx).",
+  "library": "app-openclaw-nerve",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "app-openclaw-nerve",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "PanelErrorBoundary",
+  "files": [
+    "panel-error-boundary.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "name": {
+      "type": "text"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/daggerhashimoto/openclaw-nerve/blob/e74065ec59d66ba61071d06224b141632620a46d/src/components/PanelErrorBoundary.tsx",
+    "repo": "https://github.com/daggerhashimoto/openclaw-nerve",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "daggerhashimoto"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

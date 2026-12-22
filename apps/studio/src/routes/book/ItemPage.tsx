@@ -22,7 +22,7 @@ import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { catLabel, libTitle, neighbors, pushRecent, readPref, relatedItems, writePref } from '@/components/book/catalog'
 import { InstallSteps } from './Install'
 import { askPuzel, inIde } from '@/lib/ide-host'
-import { useT } from '@/lib/idioma'
+import { useT, locale } from '@/lib/idioma'
 
 const LiveEditor = lazy(() => import('@/components/playground/LiveEditor'))
 
@@ -391,7 +391,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
               {item.addedAt && (
                 <>
                   <dt className="text-muted-foreground">{tr('piezas.item.agregado')}</dt>
-                  <dd>{new Date(item.addedAt + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
+                  <dd>{new Date(item.addedAt + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })}</dd>
                 </>
               )}
             </dl>

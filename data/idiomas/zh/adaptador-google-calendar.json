@@ -1,0 +1,6 @@
+{
+  "adaptador.google_calendar.clave.calendario": "要用哪个日历。一个人的主日历的 id 通常就是他的 Gmail 邮箱。先在 Google 日历中打开该日历的「设置和共享」，在「共享对象」中添加服务账号的邮箱，并给它修改活动的权限。",
+  "adaptador.google_calendar.clave.correo": "服务账号的邮箱（给你的应用用的 Google 用户；如果你已经连接了 Google Sheets，就是同一个）。获取方法：在 console.cloud.google.com 创建一个项目；在「API 和服务」>「库」中启用「Google Calendar API」；在「IAM 和管理」>「服务账号」中点「创建服务账号」（项目权限可以跳过）。这个邮箱以 .iam.gserviceaccount.com 结尾。",
+  "adaptador.google_calendar.clave.llave": "服务账号的私钥（如果你已经有 Google Sheets 的，就用同一个）。在账号的「密钥」标签中，点「添加密钥」>「创建新密钥」> JSON：文件只会下载一次。把其中完整的「private_key」复制成一行，放在双引号里，换行写成 \\n，像这样：\"-----BEGIN …\\nMIIE…\\n-----END PRIVATE KEY-----\\n\"。它是机密：只能放在 .env 里。如果 Google 不让你创建密钥，说明你的组织禁止了（2024 年 5 月以后创建的组织默认如此）：请管理员为这个项目开放。",
+  "adaptador.google_calendar.uso": "在你的服务器中：crearEvento({ titulo, inicio: '2026-12-22T10:00:00-03:00', fin: '2026-12-22T10:30:00-03:00' }) 添加一个预约，不发送通知；listarEventos({ desde, hasta }) 按顺序返回预约。服务账号不能添加邀请对象：把客户的名字或邮箱写在标题或描述里。"
+}

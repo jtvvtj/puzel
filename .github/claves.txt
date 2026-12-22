@@ -1,0 +1,13 @@
+gh[opsu]_[A-Za-z0-9]{30}
+github_pat_[A-Za-z0-9_]{30}
+-----BEGIN [A-Z ]*PRIVATE KEY-----([^.]|$)
+xox[abprs]-[0-9]{6}
+AIza[0-9A-Za-z_-]{35}
+APP_USR-[0-9]{10}
+TEST-[0-9]{10,}-
+re_[A-Za-z0-9]{8}_[A-Za-z0-9]{20}
+sk-(ant|proj|or)-[A-Za-z0-9_-]{20}
+sk_(live|test)_[A-Za-z0-9]{20}
+(AKIA|ASIA)[0-9A-Z]{16}
+npm_[A-Za-z0-9]{36}
+hf_[A-Za-z0-9]{30}

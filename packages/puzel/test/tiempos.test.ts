@@ -95,3 +95,16 @@ it('«paso n de m» sale de la misma lista que ve la persona en «Tu app», y la
   expect([arreglo.n, arreglo.de, base[arreglo.n - 1]!.texto]).toEqual([3, 5, 'Conecto sus datos'])
   expect(arreglo.falta).not.toMatch(/copia/)
 })
+
+it('el número de paso no retrocede al final de un trabajo (la revisión marca el 5 antes que el 4)', () => {
+  let ts: Tiempo[] = []
+  const etapas = [0, 1, 2, 3, 4]
+  ts = anotarTiempo(ts, { proceso: 'crear' }, { fase: 'trabajando', paso: 2, proceso: 'crear' }, 0)
+  ts = anotarTiempo(ts, { fase: 'probando', paso: 4 }, { fase: 'probando', paso: 4, proceso: 'crear' }, 10)
+  expect(avanceDe({ fase: 'probando', paso: 4, tiempos: ts }, [], etapas, 11)).toMatchObject({ n: 5, de: 5 })
+  ts = anotarTiempo(ts, { paso: 3 }, { fase: 'probando', paso: 3, proceso: 'crear' }, 20)
+  expect(avanceDe({ fase: 'probando', paso: 3, tiempos: ts }, [], etapas, 21)).toMatchObject({ n: 5, de: 5 })
+  // una vuelta nueva (otro trabajo) sí parte de nuevo
+  ts = anotarTiempo(ts, { proceso: 'cambiar', paso: 2 }, { fase: 'trabajando', paso: 2, proceso: 'cambiar' }, 30)
+  expect(avanceDe({ fase: 'trabajando', paso: 2, tiempos: ts }, [], etapas, 31)).toMatchObject({ n: 3 })
+})

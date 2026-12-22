@@ -1,0 +1,76 @@
+/**
+ * La Tienda de conexiones en el taller:
+ *   GET  /conexiones            el catálogo activo (sin las retiradas), con lo que se traduce en el idioma pedido y si
+ *                               tiene adaptador («Agregar a tu app») y qué claves pide.
+ *   POST /conexiones/agregar    { app, id } copia el adaptador a la app y anota las claves en su ejemplo de .env.
+ */
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { adaptadores, agregarAdaptador } from './adaptadores'
+import { cargarConexiones, CATEGORIAS, type Catalogo } from './conexiones'
+import { t } from './idioma'
+
+/** Texto traducido si existe la clave; si no, el original del catálogo (en español). */
+const o = (clave: string, original: string) => {
+  const x = t(clave)
+  return x === clave ? original : x
+}
+const llave = (id: string) => id.replace(/-/g, '_')
+
+let cache: Catalogo | null = null
+export function catalogoParaPantalla(c: Catalogo = (cache ??= cargarConexiones())) {
+  const ads = new Map(adaptadores().map((a) => [a.id, a]))
+  const activas = c.conexiones.filter((x) => x.estado === 'activo')
+  const paises = [...new Set(activas.flatMap((x) => x.paises))].sort((a, b) => (a === 'global' ? -1 : b === 'global' ? 1 : a.localeCompare(b)))
+  return {
+    revisado: c.revisado,
+    aviso: o('conexiones.catalogo.aviso', c.aviso),
+    categorias: CATEGORIAS.filter((k) => activas.some((x) => x.categoria === k)),
+    paises,
+    conexiones: activas.map((x) => {
+      const a = ads.get(x.id)
+      return {
+        id: x.id,
+        nombre: x.nombre,
+        categoria: x.categoria,
+        paises: x.paises,
+        que_hace: o(`conexiones.cat.${llave(x.id)}.que_hace`, x.que_hace),
+        acceso: x.acceso,
+        gratis: x.pruebas.gratis,
+        como_probar: o(`conexiones.cat.${llave(x.id)}.como_probar`, x.pruebas.como),
+        requisitos: o(`conexiones.cat.${llave(x.id)}.requisitos`, x.requisitos),
+        condiciones: o(`conexiones.cat.${llave(x.id)}.condiciones`, x.condiciones),
+        docs: x.docs,
+        mcp: x.mcp ?? null,
+        verificado: x.verificado,
+        logo: x.logo.estado,
+        // solo las que se muestran (activas); el validador ya revisó que existan
+        alternativas: (x.alternativas ?? []).filter((id) => activas.some((y) => y.id === id)),
+        adaptador: a ? { claves: a.claves.map((k) => ({ nombre: k.nombre, obligatoria: k.obligatoria, secreta: k.secreta, explica: t(k.explica) })), uso: t(a.uso) } : null,
+      }
+    }),
+  }
+}
+
+export async function rutasConexiones(
+  carpetaDe: (app: string) => string,
+  req: IncomingMessage,
+  res: ServerResponse,
+  ruta: string,
+  cuerpo: (r: IncomingMessage) => Promise<Record<string, unknown>>,
+): Promise<boolean> {
+  const json = (s: number, x: unknown) => res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
+  if (req.method === 'GET' && ruta === '/conexiones') return json(200, catalogoParaPantalla()), true
+  if (req.method === 'POST' && ruta === '/conexiones/agregar') {
+    const b = await cuerpo(req)
+    const id = typeof b.id === 'string' ? b.id : ''
+    const app = typeof b.app === 'string' ? b.app : ''
+    const c = (cache ??= cargarConexiones()).conexiones.find((x) => x.id === id && x.estado === 'activo')
+    if (!c || !app) return json(400, { error: t('tienda.agregar.sin_adaptador') }), true
+    try {
+      return json(200, agregarAdaptador(carpetaDe(app), id, c.nombre)), true
+    } catch (e) {
+      return json(400, { error: e instanceof Error ? e.message : String(e) }), true
+    }
+  }
+  return false
+}

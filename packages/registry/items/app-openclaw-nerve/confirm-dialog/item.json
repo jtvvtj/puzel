@@ -1,0 +1,67 @@
+{
+  "name": "confirm-dialog",
+  "title": "Confirm Dialog (openclaw-nerve)",
+  "description": "Componente de la app daggerhashimoto/openclaw-nerve, extraído tal cual (src/components/ConfirmDialog.tsx).",
+  "library": "app-openclaw-nerve",
+  "categories": [
+    "dialog"
+  ],
+  "tags": [
+    "app-openclaw-nerve",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ConfirmDialog",
+  "files": [
+    "confirm-dialog.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/button"
+  ],
+  "props": {
+    "open": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "text"
+    },
+    "message": {
+      "type": "text"
+    },
+    "confirmLabel": {
+      "type": "text"
+    },
+    "cancelLabel": {
+      "type": "text"
+    },
+    "variant": {
+      "type": "select",
+      "options": [
+        "danger",
+        "warning",
+        "default"
+      ]
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/daggerhashimoto/openclaw-nerve/blob/e74065ec59d66ba61071d06224b141632620a46d/src/components/ConfirmDialog.tsx",
+    "repo": "https://github.com/daggerhashimoto/openclaw-nerve",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "daggerhashimoto"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

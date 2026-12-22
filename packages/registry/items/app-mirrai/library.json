@@ -1,0 +1,9 @@
+{
+  "library": "app-mirrai",
+  "title": "Mirrai",
+  "url": "https://github.com/Ch1rpys/Mirrai",
+  "repo": "https://github.com/Ch1rpys/Mirrai",
+  "license": "MIT",
+  "licenseKind": "permissive",
+  "notes": "Piezas sacadas de la app Ch1rpys/Mirrai (SHA 3809032619) con el importer «desde apps»: solo los componentes que se sostienen solos."
+}

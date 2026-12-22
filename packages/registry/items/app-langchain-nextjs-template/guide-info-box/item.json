@@ -1,0 +1,44 @@
+{
+  "name": "guide-info-box",
+  "title": "Guide Info Box (langchain-nextjs-template)",
+  "description": "Componente de la app langchain-ai/langchain-nextjs-template, extraído tal cual (components/guide/GuideInfoBox.tsx).",
+  "library": "app-langchain-nextjs-template",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-langchain-nextjs-template",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "GuideInfoBox",
+  "files": [
+    "guide-info-box.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/langchain-ai/langchain-nextjs-template/blob/07f6fa1287f03be0d8e79871ba29850159a9245f/components/guide/GuideInfoBox.tsx",
+    "repo": "https://github.com/langchain-ai/langchain-nextjs-template",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "langchain-ai"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

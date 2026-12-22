@@ -1,0 +1,7 @@
+{
+  "adaptador.mercado_pago.clave.access_token": "Your Mercado Pago app's Access Token. You get it in Your integrations → your app → Credentials: first the Test one (no charges), then the Production one. It's secret: it goes only in .env.",
+  "adaptador.mercado_pago.clave.ambiente": "Set «produccion» only when you charge for real with the Production Access Token. Empty = testing: the person goes to the test payment page.",
+  "adaptador.mercado_pago.clave.webhook_secreto": "Your app's Webhooks secret key (Your integrations → your app → Webhooks). It checks that payment notices really come from Mercado Pago. It's not the Access Token.",
+  "adaptador.mercado_pago.clave.webhook_secreto_anterior": "The Webhooks secret key you had before, only while you change it, so you don't lose notices. Delete it when you're done.",
+  "adaptador.mercado_pago.uso": "crearPreferencia({ items, referencia, llave, volverA, avisarA }) and send the person to irA. In your notices route: leerAviso(query, cabeceras) checks the signature; then obtenerPago(id) tells you if it was approved."
+}

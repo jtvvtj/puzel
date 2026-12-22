@@ -1,0 +1,6 @@
+{
+  "adaptador.transbank_webpay.clave.ambiente": "只有在 Transbank 给你密钥后才填写「produccion」。留空 = 集成环境：不收费的测试，使用 Transbank 公开的测试代码和密钥。",
+  "adaptador.transbank_webpay.clave.codigo": "你的 Webpay Plus 商户代码。签约并验证集成后由 Transbank 提供。",
+  "adaptador.transbank_webpay.clave.llave": "你的 Webpay Plus 密钥（Api Key Secret）。验证后由 Transbank 提供。它是机密：只能放在 .env 里。",
+  "adaptador.transbank_webpay.uso": "调用 crearPago({ ordenCompra, sesion, monto, volverA })，把用户送到 irA；用户返回时调用 leerVuelta(...)，并且只调用一次 confirmarPago(token)。退款用 devolver(token, monto)。"
+}

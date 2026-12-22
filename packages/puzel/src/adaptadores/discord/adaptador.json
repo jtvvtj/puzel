@@ -1,0 +1,10 @@
+{
+  "id": "discord",
+  "modulo": "modulo.ts",
+  "archivo": "discord.ts",
+  "claves": [
+    { "nombre": "DISCORD_WEBHOOK_URL", "obligatoria": true, "secreta": true, "explica": "adaptador.discord.clave.webhook" },
+    { "nombre": "DISCORD_PUBLIC_KEY", "obligatoria": false, "secreta": false, "explica": "adaptador.discord.clave.llave_publica" }
+  ],
+  "uso": "adaptador.discord.uso"
+}

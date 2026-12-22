@@ -1,0 +1,45 @@
+# Busca fallas de seguridad conocidas en las dependencias fijadas (pnpm-lock.yaml) con OSV-Scanner de Google.
+# Semanal (los lunes, para enterarse de fallas publicadas después de fijar una versión), en cada PR que toque el
+# lockfile, y a mano. Si encuentra algo, la ejecución falla y GitHub le manda un correo al dueño del repo.
+# No sube resultados a la pestaña Seguridad: en un repo privado eso pide GitHub Advanced Security (de pago).
+# Para aceptar una falla a sabiendas, anótala en osv-scanner.toml en la raíz (ver README de esta carpeta).
+name: OSV-Scanner
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  pull_request:
+    paths: [pnpm-lock.yaml, osv-scanner.toml]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: osv-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  revisar:
+    name: Dependencias con fallas conocidas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OSV_VERSION: 2.8.0
+      OSV_SHA256: 8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pnpm-lock.yaml
+            osv-scanner.toml
+          sparse-checkout-cone-mode: false
+      - name: Bajar OSV-Scanner (versión y huella fijas)
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "$OSV_SHA256  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+      - name: Revisar pnpm-lock.yaml
+        run: |
+          r=0
+          "$RUNNER_TEMP/osv-scanner" scan source --lockfile=pnpm-lock.yaml --format=markdown --output-file="$RUNNER_TEMP/osv.md" || r=$?
+          { echo '## OSV-Scanner'; echo; cat "$RUNNER_TEMP/osv.md"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          # 0 = nada; 1 = hay fallas; otro = no pudo revisar (también es un error)
+          exit "$r"

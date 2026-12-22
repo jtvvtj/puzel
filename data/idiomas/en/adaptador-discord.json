@@ -1,0 +1,5 @@
+{
+  "adaptador.discord.clave.llave_publica": "Only if you have a bot with commands: your app's «Public Key», in the Discord developer portal (General Information). It checks that commands come from Discord.",
+  "adaptador.discord.clave.webhook": "The channel's webhook address. In your Discord server: channel Settings, Integrations, Webhooks, New Webhook, Copy URL. It's secret: anyone who has it can post in your channel.",
+  "adaptador.discord.uso": "enviarAviso({ texto }) posts in the webhook's channel (no @everyone by default). With a bot: atenderInteraccion(req.headers, cuerpoCrudo, responder) checks the signature and replies."
+}

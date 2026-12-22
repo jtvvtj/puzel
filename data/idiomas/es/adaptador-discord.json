@@ -1,0 +1,5 @@
+{
+  "adaptador.discord.clave.llave_publica": "Solo si tienes un bot con comandos: la «Public Key» de tu app, en el portal de desarrolladores de Discord (General Information). Sirve para comprobar que los comandos vienen de Discord.",
+  "adaptador.discord.clave.webhook": "La dirección del webhook del canal. En tu servidor de Discord: Ajustes del canal, Integraciones, Webhooks, Nuevo webhook, Copiar URL. Es secreta: quien la tenga puede escribir en tu canal.",
+  "adaptador.discord.uso": "enviarAviso({ texto }) publica en el canal del webhook (sin @everyone por defecto). Con bot: atenderInteraccion(req.headers, cuerpoCrudo, responder) revisa la firma y contesta."
+}

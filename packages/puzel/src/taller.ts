@@ -33,7 +33,7 @@ import { comprobar, reglas, tipoDe, TIPOS } from './reglas'
 import { anotarCopia, copiarAGitHub, cuentas, leerCopia, NoCopia } from './copia'
 import { revisar as revisarComputador, type Revision } from './doctor'
 import { ponerLetra } from './pintar'
-import { fotoDeSitio, hecha, hechas } from './hechas'
+import { fotoDeSitio, hecha, hechas, imagenDelReadme } from './hechas'
 import { Puzel } from './index'
 import { mapaDe, queFalta, revisarApp } from './pantallas'
 import { buscar as buscarArchivos, escribir, huellaDe, leer as leerArchivo, listar, portada } from './archivos'
@@ -1911,6 +1911,8 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
     ponerIdioma(req.headers['x-puzel-idioma'])
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
     if (/^\/servicios(\/|$)/.test(ruta)) return void import('./servicios-rutas').then(({ rutasServicios }) => rutasServicios(t.raiz, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
+    // la Tienda de conexiones: catálogo y «Agregar a tu app» (conexiones-rutas.ts)
+    if (/^\/conexiones(\/|$)/.test(ruta)) return void import('./conexiones-rutas').then(({ rutasConexiones }) => rutasConexiones((app) => t.ver(app).carpeta, req, res, ruta, (r) => cuerpo(r))).then((hecho) => hecho || json(404, { error: tr('taller.aviso.no_existe') }), () => json(500, { error: tr('taller.http.algo_fallo') }))
     if (/^\/apps\/[a-z0-9-]+\/notas(\/|$)/.test(ruta)) return void import('./notas').then(({ rutasNotas }) => rutasNotas(t, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
     if (/^\/apps\/[a-z0-9-]+\/chat(\/|$)/.test(ruta)) return void import('./chat').then(({ rutasChat }) => rutasChat(t, req, res, ruta)).then((hecho) => hecho || json(404, { error: tr('taller.aviso.no_existe') }), () => json(500, { error: tr('taller.http.algo_fallo') }))
     const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+(?:-[a-z]+)?))?$/.exec(ruta)
@@ -1932,6 +1934,12 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         // todavía no está: se contesta al tiro, y la página vuelve a preguntar mientras la estén mirando
         if (f === 'pendiente') return json(202, { pendiente: true })
         return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: tr('taller.http.no_hay_foto') })
+      }
+      // sin foto del sitio: la primera captura del README (solo PNG, JPEG, GIF o WebP revisados; nunca SVG)
+      if (GET && ruta === '/hechas/imagen') {
+        const f = imagenDelReadme(q.get('repo') ?? '')
+        if (f === 'pendiente') return json(202, { pendiente: true })
+        return f ? void res.writeHead(200, { 'content-type': f.tipo, 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" }).end(f.datos) : json(404, { error: tr('taller.http.no_hay_foto') })
       }
       if (req.method === 'POST' && ruta === '/actividad') return json(200, t.actividad(await cuerpo(req)))
       if (req.method === 'POST' && ruta === '/abrir-carpeta') return json(200, t.abrirCarpeta(await cuerpo(req)))

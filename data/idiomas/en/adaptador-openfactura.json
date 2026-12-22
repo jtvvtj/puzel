@@ -1,0 +1,5 @@
+{
+  "adaptador.openfactura.clave.ambiente": "Empty = development environment: issues test receipts and invoices with OpenFactura's public key, with no value before the SII and at no cost. Set «produccion» only when your company can already issue them for real.",
+  "adaptador.openfactura.clave.api_key": "Your OpenFactura (Haulmer) API key, from your openfactura.cl account with the service contracted. To issue for real, your company must be authorized by the SII (Chile's tax office), have a digital certificate (your electronic signature) and folios (the receipt and invoice numbers the SII gives you), loaded into OpenFactura. It's secret: it goes only in .env.",
+  "adaptador.openfactura.uso": "emitirBoleta({ items, llave }) with prices including VAT, or emitirFactura({ receptor, items, llave }) with net prices. llave = your order number, so nothing is issued twice. estadoDocumento(token) tells you if the SII accepted it; pdfDocumento(token) gives you the PDF."
+}

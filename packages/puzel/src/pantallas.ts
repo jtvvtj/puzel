@@ -4,8 +4,10 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { conexionesAgregadas } from './adaptadores'
 import { analyze } from './analyze'
 import { codigoDe, sinEnlaces } from './comprobar/codigo'
+import { cargarConexiones } from './conexiones'
 import { comparar } from './comparar'
 import { readEstado } from './estado'
 import { t } from './idioma'
@@ -79,7 +81,7 @@ export async function mapaDe(dir: string, pedido?: string) {
   return ps.filter((p): p is Pieza => !!p)
 }
 
-export interface PasoFalta { id: string; titulo: string; porque: string; listo: boolean; hacer?: 'abrir' | 'seguir' | 'fotos' | 'textos' | 'copia' | 'correos' | 'pagos' | 'publicar' }
+export interface PasoFalta { id: string; titulo: string; porque: string; listo: boolean; hacer?: 'abrir' | 'seguir' | 'fotos' | 'textos' | 'copia' | 'correos' | 'pagos' | 'conexion' | 'publicar'; conexion?: string }
 /** «Qué falta» para que la use otra gente. */
 export function queFalta(dir: string, o: { hecha: boolean; fase: string; reglas: { cumple: number; total: number } | null; detalles: Falta[]; inv: Inventario | null; copia: string | null; pagina: boolean }): PasoFalta[] {
   sinEnlaces(dir)
@@ -100,8 +102,19 @@ export function queFalta(dir: string, o: { hecha: boolean; fase: string; reglas:
     { id: 'copia', titulo: t('mapa.falta.copia.titulo'), porque: t('mapa.falta.copia.porque'), listo: !!o.copia, hacer: 'copia' },
     ...(o.pagina ? [] : [{ id: 'correos', titulo: t('mapa.falta.correos.titulo'), porque: t('mapa.falta.correos.porque'), listo: puesta('RESEND_API_KEY'), hacer: 'correos' as const }]),
     ...(usa(/PAGO_URL|\/cobros/) ? [{ id: 'pagos', titulo: t('mapa.falta.pagos.titulo'), porque: t('mapa.falta.pagos.porque'), listo: puesta('MP_ACCESS_TOKEN'), hacer: 'pagos' as const }] : []),
+    // lo que se agregó desde la Tienda de conexiones y todavía no tiene sus claves en .env
+    ...conexionesAgregadas(dir).map((c) => ({ id: `conexion-${c.id}`, titulo: t('tienda.falta.titulo', { nombre: nombreConexion(c.id) }), porque: c.faltan.length ? t('tienda.falta.porque', { claves: c.faltan.join(', ') }) : t('tienda.falta.lista'), listo: !c.faltan.length, hacer: 'conexion' as const, conexion: c.id })),
     { id: 'publicar', titulo: t('mapa.falta.publicar.titulo'), porque: t('mapa.falta.publicar.porque'), listo: false, hacer: 'publicar' },
   ]
+}
+let nombres: Map<string, string> | null = null
+const nombreConexion = (id: string) => {
+  try {
+    nombres ??= new Map(cargarConexiones().conexiones.map((c) => [c.id, c.nombre]))
+  } catch {
+    nombres = new Map()
+  }
+  return nombres.get(id) ?? id
 }
 /** Cuándo se armó el índice de piezas (para «Mi computador»). */
 export const piezasListas = () => existsSync(INDEX_PATH) && statSync(INDEX_PATH).size > 1000

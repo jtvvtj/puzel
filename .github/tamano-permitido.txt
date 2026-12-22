@@ -1,0 +1,9 @@
+# Archivos que pueden pasar el tope de tamaño de las guardias (500 KiB).
+# El tope se aplica a: todo archivo NUEVO de más de 500 KiB, y a todo archivo binario (imagen, video,
+# comprimido) de más de 500 KiB que se cambie. Un texto grande que ya existía (data/apps/index.json,
+# pnpm-lock.yaml) se puede cambiar sin estar aquí.
+#
+# Una ruta exacta por línea, sin comodines ni carpetas. Lista corta: cada versión de un archivo grande
+# se queda para siempre en la historia y todos la bajan al clonar.
+# Las líneas que empiezan con # y las vacías no cuentan.
+data/apps/vistas.json

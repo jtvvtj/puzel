@@ -1,0 +1,6 @@
+{
+  "adaptador.telegram.clave.chat": "The chat where the bot sends notices (a number; in groups it starts with -) or your channel's @name. To find the number, message the bot and check getUpdates.",
+  "adaptador.telegram.clave.secreto_webhook": "A password you make up (letters, numbers, _ and -, up to 256) to check that notices come from Telegram. Only if your bot receives messages. It's secret.",
+  "adaptador.telegram.clave.token": "Your Telegram bot's key. You get it from @BotFather in Telegram: type /newbot and follow the steps. It's secret: it goes only in .env.",
+  "adaptador.telegram.uso": "enviarMensaje({ texto }) sends a notice to the TELEGRAM_CHAT_ID chat. To receive messages: configurarWebhook({ url }) once and, on that route, verificarWebhook(req.headers) before reading the notice."
+}

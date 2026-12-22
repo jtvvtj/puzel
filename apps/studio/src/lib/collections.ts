@@ -8,6 +8,7 @@
  */
 import Dexie, { liveQuery, type Table } from 'dexie'
 import { create } from 'zustand'
+import { locale } from '@/lib/idioma'
 
 export type Favorite = { id: string; addedAt: number }
 export type ItemCollection = {
@@ -178,7 +179,7 @@ export function serializeList(name: string, list: ExportItem[], format: ExportFo
   if (format === 'ids') return list.map((i) => i.id).join('\n')
   if (format === 'json')
     return JSON.stringify({ name, exportedAt: new Date().toISOString(), count: list.length, items: list }, null, 2)
-  const lines = [`# ${name}`, '', `${list.length} componentes · exportado ${new Date().toLocaleDateString('es')}`, '']
+  const lines = [`# ${name}`, '', `${list.length} componentes · exportado ${new Date().toLocaleDateString(locale())}`, '']
   for (const i of list) lines.push(`- **${i.title}** (\`${i.id}\`) — ${i.library}, ${i.license} · ${i.url}`)
   return lines.join('\n') + '\n'
 }

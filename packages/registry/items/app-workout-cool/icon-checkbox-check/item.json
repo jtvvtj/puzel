@@ -1,0 +1,39 @@
+{
+  "name": "icon-checkbox-check",
+  "title": "icon checkbox check (workout-cool)",
+  "description": "Componente de la app Snouzy/workout-cool, extraído tal cual (src/components/svg/IconCheckboxCheck.tsx).",
+  "library": "app-workout-cool",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "app-workout-cool",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "default",
+  "files": [
+    "icon-checkbox-check.tsx"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Snouzy/workout-cool/blob/d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e/src/components/svg/IconCheckboxCheck.tsx",
+    "repo": "https://github.com/Snouzy/workout-cool",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Snouzy"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

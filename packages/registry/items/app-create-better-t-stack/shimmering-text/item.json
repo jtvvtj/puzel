@@ -1,0 +1,58 @@
+{
+  "name": "shimmering-text",
+  "title": "Shimmering Text (create-better-t-stack)",
+  "description": "Componente de la app AmanVarshney01/create-better-t-stack, extraído tal cual (apps/web/src/components/shimmering-text.tsx).",
+  "library": "app-create-better-t-stack",
+  "categories": [
+    "misc"
+  ],
+  "tags": [
+    "app-create-better-t-stack",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "ShimmeringText",
+  "files": [
+    "shimmering-text.tsx"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    },
+    "text": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "number"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "isStopped": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/AmanVarshney01/create-better-t-stack/blob/a9bd456ccc9d80b8b90e65075aac99b08d7af43f/apps/web/src/components/shimmering-text.tsx",
+    "repo": "https://github.com/AmanVarshney01/create-better-t-stack",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "AmanVarshney01"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

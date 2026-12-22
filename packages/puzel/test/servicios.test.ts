@@ -112,6 +112,21 @@ describe('frenos', () => {
     expect(frena({ name: 'execute_sql' }, { query: 'select 1' })).toBeNull()
     expect(frena({ name: 'execute_sql' }, { query: 'DROP TABLE x' })).toMatch(/datos/)
   })
+  it('seguridad: un SELECT que llama funciones que cambian datos, o trae otra consulta escondida, espera permiso', () => {
+    for (const query of [
+      'select pg_terminate_backend(pid) from pg_stat_activity',
+      "select setval('pedidos_id_seq', 1)",
+      "select pg_catalog.setval('pedidos_id_seq', 1)",
+      "select dblink_exec('dbname=x', 'dr' || 'op table pedidos')",
+      "select query_to_xml('dele' || 'te from pedidos', true, true, '')",
+      'select borrar_todo()',
+      'select * from pedidos for update',
+      'select lower (nombre) from x where id in (select y from z) and pg_sleep(100) is null',
+    ])
+      expect(frena({ name: 'execute_sql' }, { query }), query).toMatch(/datos/)
+    expect(frena({ name: 'execute_sql' }, { query: 'select 1', extra: { query: 'drop table x' } })).toMatch(/datos/)
+    expect(frena({ name: 'execute_sql' }, { query: "select count(*), max(creado), lower(nombre) from pedidos where estado in ('pagado') group by 3" })).toBeNull()
+  })
 })
 
 describe('cuentas de servicios y puente', () => {

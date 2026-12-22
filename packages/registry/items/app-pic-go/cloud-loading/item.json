@@ -1,0 +1,43 @@
+{
+  "name": "cloud-loading",
+  "title": "Cloud Album Loading (PicGo)",
+  "description": "Componente de la app Molunerfinn/PicGo, extraído tal cual (src/renderer/components/main/album/cloud-loading.tsx).",
+  "library": "app-pic-go",
+  "categories": [
+    "loader"
+  ],
+  "tags": [
+    "app-pic-go",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "CloudAlbumLoading",
+  "files": [
+    "cloud-loading.tsx"
+  ],
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/skeleton"
+  ],
+  "props": {},
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Molunerfinn/PicGo/blob/dfdb991188fae25abe9d35fd97885086d0b5e173/src/renderer/components/main/album/cloud-loading.tsx",
+    "repo": "https://github.com/Molunerfinn/PicGo",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Molunerfinn"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

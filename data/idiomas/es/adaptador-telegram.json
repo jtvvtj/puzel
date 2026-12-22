@@ -1,0 +1,6 @@
+{
+  "adaptador.telegram.clave.chat": "El chat al que el bot manda los avisos (un número; en grupos empieza con -) o @nombre de tu canal. Para saber el número, escríbele al bot y revisa getUpdates.",
+  "adaptador.telegram.clave.secreto_webhook": "Una contraseña que tú inventas (letras, números, _ y -, hasta 256) para comprobar que los avisos vienen de Telegram. Solo si tu bot recibe mensajes. Es secreta.",
+  "adaptador.telegram.clave.token": "La clave de tu bot de Telegram. Se la pides a @BotFather en Telegram: escribe /newbot y sigue los pasos. Es secreta: va solo en .env.",
+  "adaptador.telegram.uso": "enviarMensaje({ texto }) manda un aviso al chat de TELEGRAM_CHAT_ID. Para recibir mensajes: configurarWebhook({ url }) una vez y, en esa ruta, verificarWebhook(req.headers) antes de leer el aviso."
+}

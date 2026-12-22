@@ -56,6 +56,23 @@ Baja el archivo de tu sistema desde [Versiones](https://github.com/jtvvtj/puzel/
 
 Puzel no está firmado con un certificado pagado, así que cada sistema avisa la primera vez. El código está aquí mismo para quien quiera revisarlo.
 
+### Comprobar que la descarga es de Puzel (firma)
+
+La huella dice que el archivo llegó entero; la firma dice además que lo publicó Puzel y no alguien que entró a la cuenta de GitHub. Cada versión trae `SHA256SUMS.txt.sig` (la firma de la lista de huellas) y un `.sig` por instalador. Se comprueba con [cosign](https://github.com/sigstore/cosign/releases), gratis y abierto, y la llave pública de Puzel: el texto entre `-----BEGIN PUBLIC KEY-----` y `-----END PUBLIC KEY-----` de `apps/escritorio/src/firma.ts`, guardado en un archivo `puzel.pub`.
+
+1. Que la lista de huellas está firmada por Puzel:
+
+   ```
+   cosign verify-blob --key puzel.pub --signature SHA256SUMS.txt.sig --insecure-ignore-tlog=true SHA256SUMS.txt
+   ```
+
+   Debe decir `Verified OK`. (El aviso sobre «tlog» es normal: mientras el repositorio sea privado, las firmas no se anotan en el registro público de Sigstore.)
+2. Que tu archivo está en esa lista: `sha256sum -c SHA256SUMS.txt --ignore-missing` (en Mac, `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`). Debe decir `OK` al lado de tu archivo.
+
+Sin cosign, el paso 1 también sale con openssl: `base64 -d SHA256SUMS.txt.sig > firma.der && openssl dgst -sha256 -verify puzel.pub -signature firma.der SHA256SUMS.txt`.
+
+«Actualizar Puzel» hace lo mismo solo: baja la versión nueva, la lista y su firma, y no abre nada si la firma no es de Puzel, si la lista es de otra versión o si la huella del instalador no está en ella.
+
 ### Windows
 
 1. Abre `Puzel-Instalador.exe`. Si aparece «Windows protegió tu equipo», toca **Más información › Ejecutar de todas formas**.
@@ -103,5 +120,18 @@ pnpm --filter @tgh/escritorio instalador -- --para windows     # en Linux o WSL,
 ```
 
 Quedan en `apps/escritorio/dist`, con `SHA256SUMS.txt`. Electron, el arranque del AppImage y Lima se bajan en versiones fijas y se comprueba su huella antes de usarlos. El motor (lo que corre dentro de Linux) se arma en Linux: para Mac, `node --import tsx instalador/motor.mts dist --arch arm64` lo arma para Apple Silicon, y luego en un Mac `--para mac --arch arm64 --mismo-motor`.
+
+### Firma de las descargas (para quien publica)
+
+Al publicar una etiqueta `v*`, GitHub Actions firma `SHA256SUMS.txt` y cada instalador con una llave propia de Puzel (cosign, versión y huella fijas). Se prepara una sola vez:
+
+1. En tu computador, en una carpeta fuera del repositorio: `cosign generate-key-pair`. Pide una contraseña (larga, guárdala en tu gestor de contraseñas) y deja `cosign.key` (la privada, cifrada con esa contraseña) y `cosign.pub` (la pública).
+2. En GitHub, repositorio `jtvvtj/puzel` → Settings → Secrets and variables → Actions → New repository secret: `COSIGN_PRIVATE_KEY` con el contenido entero de `cosign.key`, y `COSIGN_PASSWORD` con la contraseña. Con `gh`: `gh secret set COSIGN_PRIVATE_KEY -R jtvvtj/puzel < cosign.key` y `gh secret set COSIGN_PASSWORD -R jtvvtj/puzel`.
+3. Copia el contenido de `cosign.pub` dentro de las comillas de `LLAVE_PUBLICA` en `apps/escritorio/src/firma.ts`. Desde la versión que lo traiga, Puzel solo se actualiza a versiones firmadas con esa llave.
+4. Guarda `cosign.key` y la contraseña en un lugar seguro fuera del computador (si se pierden, las copias ya instaladas no aceptarán versiones firmadas con una llave nueva: habría que reinstalar a mano). Nunca la subas al repositorio.
+
+Mientras falte el secreto, la versión sale sin firma y el flujo lo avisa; si Puzel ya trae la llave pública y falta el secreto, el flujo se detiene. Si el secreto no es la pareja de la llave de `firma.ts`, también se detiene.
+
+Cuando el repositorio sea público: crea la variable `FIRMA_REGISTRO_PUBLICO` = `true` (Settings → Variables). Además de la firma con llave, cada versión llevará `SHA256SUMS.txt.sigstore.json`, una firma sin llave con la identidad de este flujo anotada en el registro público de Sigstore. Se comprueba con `cosign verify-blob --bundle SHA256SUMS.txt.sigstore.json --certificate-identity-regexp '^https://github.com/jtvvtj/puzel/.github/workflows/escritorio.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS.txt`. (No se activa antes porque ese registro deja a la vista el nombre del repositorio y del flujo.)
 
 En GitHub, el flujo **Escritorio** (`.github/workflows/escritorio.yml`) arma y prueba los cuatro instaladores. Corre solo a mano o al crear una etiqueta `v…`, porque en un repo privado los minutos de Mac cuentan diez veces.

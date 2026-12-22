@@ -1,0 +1,70 @@
+{
+  "name": "multi-select",
+  "title": "Multi Select (portabase)",
+  "description": "Componente de la app Portabase/portabase, extraído tal cual (src/components/common/multi-select.tsx).",
+  "library": "app-portabase",
+  "categories": [
+    "input"
+  ],
+  "tags": [
+    "app-portabase",
+    "desde-app"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "MultiSelect",
+  "files": [
+    "multi-select.tsx"
+  ],
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "shadcn/badge",
+    "shadcn/button",
+    "shadcn/command",
+    "shadcn/popover",
+    "shadcn/separator"
+  ],
+  "props": {
+    "label": {
+      "type": "text"
+    },
+    "value": {
+      "type": "text"
+    },
+    "placeholder": {
+      "type": "text"
+    },
+    "animation": {
+      "type": "number"
+    },
+    "maxCount": {
+      "type": "number"
+    },
+    "modalPopover": {
+      "type": "boolean"
+    },
+    "asChild": {
+      "type": "boolean"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 360,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/Portabase/portabase/blob/b3f452d35c7ccef9b14d1e3d371d23edab8905bf/src/components/common/multi-select.tsx",
+    "repo": "https://github.com/Portabase/portabase",
+    "license": "Apache-2.0",
+    "licenseKind": "permissive",
+    "author": "Portabase"
+  },
+  "status": "untested",
+  "addedAt": "2026-12-15"
+}

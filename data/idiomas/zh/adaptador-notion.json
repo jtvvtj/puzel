@@ -1,0 +1,6 @@
+{
+  "adaptador.notion.clave.base": "你的 Notion 数据库链接（在数据库里：「…」、复制链接），或者只填它 32 位的 id。",
+  "adaptador.notion.clave.fuente": "只在你的数据库有多个数据源时需要：你要用的那个数据源的 id。留空 = 用它唯一的那个。",
+  "adaptador.notion.clave.token": "你的 Notion 连接的密钥。在 notion.so/profile/integrations 创建（内部连接）。然后在你的数据库里：「…」、连接，把它加进去。它是机密：只能放在 .env 里。",
+  "adaptador.notion.uso": "crearPagina({ Nombre: titulo('Pedido #12'), Monto: numero(15990) }) 添加一行；consultar({ filtro }) 读取数据。列名必须和你数据库里的一模一样。"
+}

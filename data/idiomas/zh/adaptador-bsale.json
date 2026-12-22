@@ -1,0 +1,5 @@
+{
+  "adaptador.bsale.clave.access_token": "你的 Bsale 访问令牌。测试时，在 account.bsale.dev 免费注册一个测试账户（只要一分钟），复制它的令牌。真实店铺的令牌要向 Bsale 申请。它是机密：只能放在 .env 里。",
+  "adaptador.bsale.clave.sucursal": "没有指定其他门店时使用的门店编号（id），用于库存和单据。可以在 Bsale 的门店列表里看到。",
+  "adaptador.bsale.uso": "用 listarProductos({ nombre }) 列出商品，用 verStock({ sku }) 查看剩余库存，用 crearDocumento({ tipoDocumento, declararSii, detalles, idExterno }) 开收据或发票（净价，不含增值税）。declararSii: true 时会申报给 SII（智利税务局）。"
+}

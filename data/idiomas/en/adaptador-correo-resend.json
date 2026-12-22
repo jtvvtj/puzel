@@ -1,0 +1,5 @@
+{
+  "adaptador.correo_resend.clave.api_key": "Your Resend API key. Create it at resend.com, under «API Keys». It's secret: it goes only in .env.",
+  "adaptador.correo_resend.clave.desde": "Who sends the emails, for example «Your shop <hello@yourdomain.com>». The domain must be verified in Resend.",
+  "adaptador.correo_resend.uso": "Call enviarCorreo({ para, asunto, texto }) from your server. Use «llave» so a retry doesn't send the same email twice."
+}

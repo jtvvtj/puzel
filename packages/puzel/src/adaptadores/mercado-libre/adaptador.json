@@ -1,0 +1,14 @@
+{
+  "id": "mercado-libre",
+  "modulo": "modulo.ts",
+  "archivo": "mercado-libre.ts",
+  "claves": [
+    { "nombre": "ML_APP_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.mercado_libre.clave.app_id" },
+    { "nombre": "ML_CLIENT_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.mercado_libre.clave.client_secret" },
+    { "nombre": "ML_REDIRECT_URI", "obligatoria": true, "secreta": false, "explica": "adaptador.mercado_libre.clave.redirect_uri" },
+    { "nombre": "ML_PAIS", "obligatoria": false, "secreta": false, "explica": "adaptador.mercado_libre.clave.pais" },
+    { "nombre": "ML_PKCE", "obligatoria": false, "secreta": false, "explica": "adaptador.mercado_libre.clave.pkce" },
+    { "nombre": "ML_AMBIENTE", "obligatoria": false, "secreta": false, "explica": "adaptador.mercado_libre.clave.ambiente" }
+  ],
+  "uso": "adaptador.mercado_libre.uso"
+}
