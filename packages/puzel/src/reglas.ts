@@ -139,6 +139,13 @@ export async function comprobar(dirIn: string, pedido?: string, solo?: number[])
     const antes = e.reglas ?? {}
     e.reglas = { ...antes, ...Object.fromEntries(resultados.map((r): [number, EstadoRegla] => [r.regla, { estado: r.estado, detalle: r.detalle, version, cumplio: r.estado === 'cumple' || !!antes[r.regla]?.cumplio, ...(r.estado === 'cumple' ? {} : { veces: repetida(r, antes) + 1 }) }])) }
   })
+  // las pruebas fijas de seguridad (hallazgos de ataques anteriores) se vuelven a correr al final, solo si lo demás cumple
+  if (resultados.every((r) => r.estado === 'cumple')) {
+    try {
+      const { correrFijasGuardadas } = await import('./ciber/repetir')
+      await correrFijasGuardadas(dir)
+    } catch {}
+  }
   return { resultados, rasgos: [...rasgos], tipo }
 }
 

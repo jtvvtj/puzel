@@ -32,8 +32,8 @@
     "shadcn/input-group",
     "watermelon/avatar",
     "watermelon/button",
-    "watermelon/dropdown-menu",
-    "watermelon/tabs",
+    "shadcn/dropdown-menu",
+    "shadcn/tabs",
     "watermelon/tooltip",
     "shadcn/sidebar"
   ],

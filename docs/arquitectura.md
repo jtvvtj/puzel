@@ -62,7 +62,7 @@ El acceso al registry está dividido según su costo (`apps/studio/src/lib/`):
 | `registry-detail.ts` | `getItem(id)` / `useItem(id)`: el JSON de **una** librería; `loadComponent`, `loadDemo` y `loadSource` vía `dist/loaders/<lib>.ts` | ficha, preview (iframe), playground |
 | `registry-full.ts` | todas las librerías (top-level await) | canvas y exportadores |
 
-Así el libro no descarga props ni archivos de 9.600 componentes, y cada iframe de preview solo carga la librería
+Así el libro no descarga props ni archivos de miles de componentes, y cada iframe de preview solo carga la librería
 de su item. Ningún componente se descarga hasta que se muestra.
 
 ## Preview aislado (iframe)

@@ -25,7 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 
 type MenuLink = {
   icon: LucideIcon;

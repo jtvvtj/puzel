@@ -39,11 +39,11 @@
     "watermelon/badge",
     "watermelon/button",
     "watermelon/card",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/input",
     "watermelon/select",
     "watermelon/table",
-    "watermelon/tabs",
+    "shadcn/tabs",
     "shadcn/sidebar"
   ],
   "props": {

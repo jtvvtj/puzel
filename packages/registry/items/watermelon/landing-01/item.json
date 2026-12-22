@@ -54,7 +54,7 @@
     "watermelon/breadcrumb",
     "watermelon/button",
     "watermelon/checkbox",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/label",
     "watermelon/switch"
   ],

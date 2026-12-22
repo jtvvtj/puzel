@@ -11,7 +11,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 
 const themes = [
   { value: 'light', label: 'Light', icon: FaSun },

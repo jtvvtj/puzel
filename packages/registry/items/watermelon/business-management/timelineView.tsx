@@ -25,9 +25,9 @@ import {
 import { Switch } from "@reg/watermelon/switch/switch";
 import { Button } from "@reg/watermelon/button/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";
-import { Tabs, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@reg/watermelon/dialog/dialog";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@reg/watermelon/dropdown-menu/dropdown-menu";
+import { Tabs, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@reg/shadcn/dialog/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import {
     ChartContainer,
     ChartTooltip,

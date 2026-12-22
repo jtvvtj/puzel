@@ -25,7 +25,7 @@
     "watermelon/calendar",
     "watermelon/card",
     "watermelon/chart",
-    "watermelon/popover"
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},

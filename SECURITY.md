@@ -2,7 +2,19 @@
 
 ## Reportar una falla
 
-Usa **Security → Report a vulnerability** en la página del repo (es privado). No abras un issue público. Cuenta qué pasa, cómo repetirlo y qué versión usas. Solo se corrige la última versión.
+Repórtala en privado con **[este formulario de GitHub](https://github.com/jtvvtj/puzel/security/advisories/new)** (también está en la pestaña **Security › Report a vulnerability**). Solo lo ven quienes mantienen Puzel. Necesitas una cuenta de GitHub. No abras un issue público ni publiques los detalles antes de que haya un arreglo.
+
+Cuenta:
+
+- qué pasa y qué podría hacer alguien con eso;
+- los pasos para repetirlo;
+- qué versión de Puzel y qué sistema usas.
+
+No pongas claves de verdad ni datos de otras personas. Prueba solo en tu propio computador y con tus propias apps. Te respondemos por el mismo formulario y, si quieres, tu nombre queda en el aviso que se publique con el arreglo.
+
+Solo se corrige la última versión. Si la falla es de una pieza o de una app hecha por otra persona, avísale también a su autor.
+
+*English: please report vulnerabilities privately with [this form](https://github.com/jtvvtj/puzel/security/advisories/new). You can write in English.*
 
 ## Cómo te cuida Puzel
 
@@ -13,9 +25,11 @@ Usa **Security → Report a vulnerability** en la página del repo (es privado).
 - Recibe únicamente la clave del servicio que elegiste. De Claude Code recibe solo el pase de corta duración, no el que renueva la sesión.
 - Si el sistema no permite aislarlo, no arranca. `PUZEL_SIN_ENCIERRO=1` lo salta bajo tu responsabilidad.
 
-**En el programa para Windows,** Claude Code y OpenCode abren con ese mismo encierro en la terminal, viendo solo la carpeta de tu app. Se puede apagar. Codex y la terminal vacía no van encerrados, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.
+**En el programa de escritorio,** Claude Code y OpenCode abren con ese mismo encierro en la terminal, viendo solo la carpeta de tu app. Se puede apagar. Codex y la terminal vacía no van encerrados, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.
 
 **La app que escribió** se compila, se prueba y se muestra en otro encierro. Al revisarla y al mostrarla no tiene internet. Correos, pagos e IA son simulados.
+
+**La sección Ciberseguridad** prueba una copia de tu app, en tu computador y con datos inventados, y solo si tú lo autorizas. Los agentes corren encerrados. Si además eliges revisar tu sitio publicado, antes tienes que demostrar que el dominio es tuyo, y Puzel solo lo mira desde afuera.
 
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
@@ -24,4 +38,5 @@ Usa **Security → Report a vulnerability** en la página del repo (es privado).
 - El asistente puede leer la clave del servicio que elegiste y lo que le escribas: los necesita para trabajar. Como tiene internet, un asistente malicioso podría enviarlos a otro lado.
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.
+- Que Ciberseguridad no encuentre nada no significa que no haya fallas.
 - Cumplir las 273 reglas reduce errores conocidos; no reemplaza una revisión profesional antes de manejar pagos o datos delicados de verdad.

@@ -1,4 +1,4 @@
-import { RadioGroup, RadioGroupItem } from '@reg/watermelon/radio-group/radio-group';
+import { RadioGroup, RadioGroupItem } from '@reg/shadcn/radio-group/radio-group';
 import { FaBolt, FaUsers, FaCrown } from 'react-icons/fa6';
 
 const RadioGroup4 = () => {

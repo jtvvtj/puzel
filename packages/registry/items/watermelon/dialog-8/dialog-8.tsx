@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@reg/watermelon/dialog/dialog';
+} from '@reg/shadcn/dialog/dialog';
 
 const Dialog8: React.FC = () => {
   return (

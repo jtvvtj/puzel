@@ -1,7 +1,7 @@
 # Puzel
 
-Ve tu app como un puzzle y la arma con piezas de la biblioteca de Puzel (9.600+ componentes y 11.600 apps del
-catálogo), para escribir menos código y **gastar menos tokens**.
+Ve tu app como un puzzle y la arma con piezas de la biblioteca de Puzel (9.792 componentes de 68 librerías y
+12.433 apps del catálogo), para escribir menos código y **gastar menos tokens**.
 
 El ahorro sale de una regla: **el código de las piezas no pasa por el modelo**. El modelo ve fichas cortas
 (nombre, props, uso en 3 líneas) y `add` copia los archivos al proyecto. Puzel no tiene LLM propio: el «cerebro» es
@@ -36,8 +36,9 @@ y Puzel comprueba que no se pierda ninguna página, botón ni acción (`src/part
 
 ## Probar las reglas de calidad
 
-`puzel reglas --comprobar` levanta la app con datos de prueba y servicios simulados y la ataca; devuelve lo que falla de a
-pocas. `puzel reglas --owasp` muestra los requisitos de OWASP y `puzel comparar`, qué tienen las apps grandes.
+Son 273 reglas; a cada app le tocan las de su tipo. `puzel reglas --comprobar` levanta la app con datos de prueba y
+servicios simulados y la ataca; devuelve lo que falla de a pocas. `puzel reglas --owasp` muestra los 70 requisitos básicos
+de OWASP y `puzel comparar`, qué tienen las apps grandes.
 
 ## Abrir tu agente con Puzel
 

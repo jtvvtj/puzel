@@ -31,8 +31,8 @@
   "registryDependencies": [
     "shadcn/input-group",
     "watermelon/button",
-    "watermelon/dropdown-menu",
-    "watermelon/sheet",
+    "shadcn/dropdown-menu",
+    "shadcn/sheet",
     "watermelon/table",
     "shadcn/sidebar"
   ],

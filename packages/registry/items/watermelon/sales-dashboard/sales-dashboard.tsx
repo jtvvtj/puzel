@@ -1,6 +1,6 @@
 import { CompanyFilters } from './company-filters';
 import { CompaniesTable } from './companies-table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@reg/watermelon/tabs/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@reg/shadcn/tabs/tabs';
 
 export const CompanyView = () => {
   return (

@@ -3,13 +3,14 @@
  * encontraron las cuatro revisiones agrupado por tipo, por archivo o por urgencia; a la derecha, el detalle de lo elegido.
  * Al elegir un grupo de tipo se ve su revisión completa (lo que antes eran las pestañas de «El detalle»: la ficha de
  * arranque, el modo del código limpio, las pruebas por tema…); abajo a la izquierda, «De dónde salen las reglas».
+ * Arriba, el selector de vistas: «Revisión» (el árbol) y «Mis reglas» (?pestana=mias, en MisReglas.tsx).
  * La lógica (juntar, agrupar, teclado) está en arbol.ts.
  */
 import '@fontsource-variable/jetbrains-mono'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { AlertTriangle, ArrowUpRight, BookOpen, ChevronRight, FileText, RefreshCw } from '@/components/icons'
-import { ElegirApp, Espera } from '@/components/piezas-ui'
+import { Dicho, ElegirApp, Espera } from '@/components/piezas-ui'
 import { cn } from '@/lib/cn'
 import { useT } from '@/lib/idioma'
 import { abrirEnArchivos, IR } from '@/lib/notas'
@@ -18,18 +19,22 @@ import { andando, pedir, textoDe, useDatos, type Resumen } from '@/lib/taller'
 import { Limpio, type DatosLimpio } from '@/escritorio/Limpio'
 import { Perfil, type DatosPerfil } from '@/escritorio/Perfil'
 import { GRUPO, Pruebas, Repetir, Revisar, type DatosPruebas, type Revision } from '../paginas'
-import { agrupar, avances, elegidoDePestana, filas, hallazgos, MODOS, nodoDe, tecla, urgenciaDe, type Fila, type Grupo, type Hallazgo, type Lugar, type Modo, type Tipo, type Urgencia } from './arbol'
+import { agrupar, avances, elegidoDePestana, filas, hallazgos, MODOS, nodoDe, tecla, urgenciaDe, vistaDePestana, type Fila, type Grupo, type Hallazgo, type Lugar, type Modo, type Tipo, type Urgencia, type Vista } from './arbol'
 import { cargarFuentes, Fuentes, nombreDeFuente, type FuentesT } from './Fuentes'
+import { MisReglas, Resumen as ResumenMias } from './MisReglas'
+import { comprobable, queFallan } from './mis-reglas'
+import { TODAS, useMisReglas, type UsoMisReglas } from './useMisReglas'
 
 const MONO: CSSProperties = { fontFamily: "'JetBrains Mono Variable', 'JetBrains Mono', var(--font-mono)" }
 /** Colores por tipo, con contraste AA sobre los fondos de Puzel (claro: blanco y #f6f8f9; oscuro: #121314 y #1c1d1f). */
-const COLORES = '[--rv-reglas:#9a6200] [--rv-estructura:#6a46c0] [--rv-pruebas:#1a68b8] [--rv-limpio:#23794a] [--rv-alta:#b3261e] [--rv-media:#9a6200] [--rv-baja:#4e585d] dark:[--rv-reglas:#e3ab4b] dark:[--rv-estructura:#b39dff] dark:[--rv-pruebas:#6cb0f5] dark:[--rv-limpio:#5fc584] dark:[--rv-alta:#f28b82] dark:[--rv-media:#e3ab4b] dark:[--rv-baja:#a5a9ac]'
+const COLORES = '[--rv-reglas:#9a6200] [--rv-estructura:#6a46c0] [--rv-pruebas:#1a68b8] [--rv-limpio:#23794a] [--rv-mias:#a8327a] [--rv-alta:#b3261e] [--rv-media:#9a6200] [--rv-baja:#4e585d] dark:[--rv-reglas:#e3ab4b] dark:[--rv-estructura:#b39dff] dark:[--rv-pruebas:#6cb0f5] dark:[--rv-limpio:#5fc584] dark:[--rv-mias:#f08fc4] dark:[--rv-alta:#f28b82] dark:[--rv-media:#e3ab4b] dark:[--rv-baja:#a5a9ac]'
 /** Íconos del diseño (trazo de 24×24). */
 const ICONO: Record<Tipo, string> = {
   reglas: 'M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z',
   estructura: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13v7M13 16.5h7',
   pruebas: 'M8 5l11 7-11 7z',
   limpio: 'M5 12l4.5 4.5L19 7',
+  mias: 'M5 19l1-4L16 5l3 3L9 18zM13.5 7.5l3 3',
 }
 const color = (c: string): CSSProperties => ({ ['--c' as string]: `var(--rv-${c})` })
 /** Botones planos: rellenos, sin borde ni sombra. */
@@ -63,10 +68,41 @@ const modoGuardado = (): Modo => {
   }
 }
 
+/** Las dos vistas. Las que ya se abrieron quedan armadas (escondidas), para no perder lo escrito ni lo elegido al cambiar. */
 export function RevisarArbol({ a }: { a: Resumen }) {
   const t = useT()
-  const deCarpeta = !!a.abierta
   const { pestana } = useSearch({ strict: false }) as { pestana?: string }
+  const ir = useNavigate()
+  const vista = vistaDePestana(pestana)
+  const [abiertas, setAbiertas] = useState<ReadonlySet<Vista>>(new Set([vista]))
+  if (!abiertas.has(vista)) setAbiertas(new Set([...abiertas, vista]))
+  const mias = useMisReglas(a.id)
+  const irA = (v: Vista) => void ir({ to: '/mi/revisar', search: v === 'mias' ? { pestana: 'mias' } : {}, replace: true })
+  const VISTAS: [Vista, string][] = [['revision', t('pantalla-mis-reglas.vista.revision')], ['mias', t('pantalla-mis-reglas.vista.mias')]]
+  return (
+    <div className={cn('flex h-full min-h-0 flex-col', COLORES)}>
+      <header className="flex min-h-[52px] shrink-0 flex-wrap items-center gap-x-5 gap-y-1.5 bg-fondo px-4 py-1.5">
+        <h1 className="text-[15px] font-semibold">{t('pantalla-revisar.revisar.titulo')}</h1>
+        <nav aria-label={t('pantalla-mis-reglas.vista.aria')} className="flex gap-1">
+          {VISTAS.map(([v, nombre]) => (
+            <button key={v} type="button" aria-current={v === vista ? 'page' : undefined} onClick={() => v !== vista && irA(v)} className={cn('inline-flex h-9 cursor-pointer items-center gap-2 rounded-[6px] px-3.5 text-sm font-medium whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-ring', v === vista ? 'bg-[var(--pestana-activa)] text-foreground' : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground')}>
+              {nombre}
+              {v === 'mias' && !!mias.datos?.reglas.length && <span className="text-xs text-muted-foreground tabular-nums">{mias.datos.reglas.length}</span>}
+            </button>
+          ))}
+        </nav>
+        {/* en el programa la app se elige arriba, en la barra de la ventana */}
+        {!window.puzelEscritorio && <div className="ml-auto empty:hidden max-sm:ml-0"><ElegirApp /></div>}
+      </header>
+      {abiertas.has('revision') && <div className={cn('min-h-0 flex-1', vista !== 'revision' && 'hidden')}><Arbol a={a} pestana={pestana} mias={mias} alVerMias={() => irA('mias')} /></div>}
+      {abiertas.has('mias') && <div className={cn('min-h-0 flex-1', vista !== 'mias' && 'hidden')}><MisReglas a={a} m={mias} /></div>}
+    </div>
+  )
+}
+
+function Arbol({ a, pestana, mias, alVerMias }: { a: Resumen; pestana: string | undefined; mias: UsoMisReglas; alVerMias: () => void }) {
+  const t = useT()
+  const deCarpeta = !!a.abierta
   const ir = useNavigate()
   const rev = useDatos<Revision>(deCarpeta ? null : `/apps/${a.id}/revision`)
   const pru = useDatos<DatosPruebas>(deCarpeta ? null : `/apps/${a.id}/pruebas`)
@@ -82,11 +118,13 @@ export function RevisarArbol({ a }: { a: Resumen }) {
   const filasDom = useRef(new Map<string, HTMLDivElement>())
   const conTeclado = useRef(false)
 
-  const otraVez = () => (rev.otraVez(), pru.otraVez(), per.otraVez(), lim.otraVez(), setVez((n) => n + 1))
-  // «Revisar de nuevo»: las reglas generales y el código limpio (las pruebas de uso encienden la app: tienen su botón)
+  const otraVez = () => (rev.otraVez(), pru.otraVez(), per.otraVez(), lim.otraVez(), void mias.recargar(), setVez((n) => n + 1))
+  // «Revisar de nuevo»: las reglas generales, el código limpio y las reglas de la persona que tienen prueba (las pruebas de uso encienden la app: tienen su botón)
   const todo = async () => {
     setOcupado(true)
     await Promise.allSettled([pedir(`/apps/${a.id}/perfil`, {}), lim.datos?.modo !== 'apagado' ? pedir(`/apps/${a.id}/limpio`, {}) : null])
+    // después y no a la vez: las dos necesitan la app quieta
+    if (mias.datos?.reglas.some((r) => comprobable(r, deCarpeta))) await mias.comprobar()
     setOcupado(false)
     otraVez()
   }
@@ -105,11 +143,11 @@ export function RevisarArbol({ a }: { a: Resumen }) {
   }, [pestana])
   useEffect(() => void cargarFuentes().then(setFuentes, () => {}), [])
 
-  const lista = useMemo(() => hallazgos({ deCarpeta, pagina: a.tipo === 'pagina', rev: rev.datos, pru: pru.datos, per: per.datos, lim: lim.datos }, t, (g) => GRUPO[g] ?? g), [deCarpeta, a.tipo, rev.datos, pru.datos, per.datos, lim.datos, t])
-  const cuanto = useMemo(() => avances({ deCarpeta, pagina: a.tipo === 'pagina', rev: rev.datos, pru: pru.datos, per: per.datos, lim: lim.datos }), [deCarpeta, a.tipo, rev.datos, pru.datos, per.datos, lim.datos])
+  const lista = useMemo(() => hallazgos({ deCarpeta, pagina: a.tipo === 'pagina', rev: rev.datos, pru: pru.datos, per: per.datos, lim: lim.datos, mias: mias.datos }, t, (g) => GRUPO[g] ?? g), [deCarpeta, a.tipo, rev.datos, pru.datos, per.datos, lim.datos, mias.datos, t])
+  const cuanto = useMemo(() => avances({ deCarpeta, pagina: a.tipo === 'pagina', rev: rev.datos, pru: pru.datos, per: per.datos, lim: lim.datos, mias: mias.datos }), [deCarpeta, a.tipo, rev.datos, pru.datos, per.datos, lim.datos, mias.datos])
   const grupos = useMemo(() => agrupar(lista, modo, deCarpeta), [lista, modo, deCarpeta])
   const vistas = useMemo(() => filas(grupos, cerrados), [grupos, cerrados])
-  const cargando = (!deCarpeta && (!rev.datos || !pru.datos) && !rev.error && !pru.error) || (!per.datos && !per.error) || (!lim.datos && !lim.error)
+  const cargando = (!deCarpeta && (!rev.datos || !pru.datos) && !rev.error && !pru.error) || (!per.datos && !per.error) || (!lim.datos && !lim.error) || (!mias.datos && !mias.error)
 
   // lo elegido: si ya no está (se arregló), el primero de la lista
   const elegido: Eleccion | null = sel === 'fuentes' || (sel && 'g' in sel && grupos.some((g) => g.clave === sel.g)) || (sel && 'h' in sel && lista.some((h) => h.clave === sel.h)) ? sel : lista[0] ? { h: lista[0].clave } : null
@@ -151,19 +189,18 @@ export function RevisarArbol({ a }: { a: Resumen }) {
   const MODO_TXT: Record<Modo, string> = { tipo: t('pantalla-revisar.arbol.por_tipo'), archivo: t('pantalla-revisar.arbol.por_archivo'), urgencia: t('pantalla-revisar.arbol.por_urgencia') }
 
   return (
-    <div className={cn('flex h-full min-h-0 text-[13px] max-md:flex-col', COLORES)}>
+    <div className="flex h-full min-h-0 text-[13px] max-md:flex-col">
       <p id="revisar-bajada" className="sr-only">{deCarpeta ? t('pantalla-revisar.revisar.bajada_carpeta') : t('pantalla-revisar.revisar.bajada')}</p>
       {/* ---------------- izquierda: el árbol */}
       <section aria-describedby="revisar-bajada" className="flex min-h-0 w-[min(520px,46%)] shrink-0 flex-col bg-card max-md:max-h-[55%] max-md:w-full">
         <div className="flex h-[52px] shrink-0 items-center gap-2.5 px-4">
-          <h1 className="text-[15px] font-semibold">{t('pantalla-revisar.revisar.titulo')}</h1>
+          <h2 className="text-[13px] font-semibold">{t('pantalla-revisar.arbol.lo_encontrado')}</h2>
           <span style={MONO} className="text-xs text-muted-foreground tabular-nums">{cargando && !lista.length ? '…' : t('pantalla-revisar.arbol.por_ver', { n: lista.length })}</span>
           <button type="button" className={cn(BOTON, AZUL, 'ml-auto h-7 px-3 text-xs')} disabled={ocupado} onClick={() => void todo()} title={t('pantalla-revisar.revisar.revisar_todo_de_nuevo')}>
             <RefreshCw aria-hidden className={cn(ocupado && 'motion-safe:animate-spin')} /> {ocupado ? t('pantalla-revisar.limpio.revisando') : t('pantalla-revisar.comun.revisar_de_nuevo')}
           </button>
         </div>
-        {/* en el programa la app se elige arriba, en la barra de la ventana */}
-        {!window.puzelEscritorio && <div className="px-4 pb-2.5 empty:hidden"><ElegirApp /></div>}
+        {(mias.error || mias.fallos[TODAS]) && <p role="alert" className="mx-4 mb-2.5 text-xs break-words text-destructive">{t('pantalla-mis-reglas.vista.mias')}: {mias.error || mias.fallos[TODAS]}</p>}
         <div role="radiogroup" aria-label={t('pantalla-revisar.arbol.agrupar')} className="mx-4 mb-2.5 flex gap-0.5 rounded-[5px] bg-foreground/[0.06] p-0.5">
           {MODOS.map((m) => (
             <button key={m} type="button" role="radio" aria-checked={modo === m} onClick={() => cambiarModo(m)} className={cn('h-[26px] flex-1 cursor-pointer rounded-[4px] text-xs outline-none focus-visible:outline-1 focus-visible:outline-[#3574f0]', modo === m ? 'bg-background text-foreground' : 'text-muted-foreground hover:text-foreground')}>{MODO_TXT[m]}</button>
@@ -229,7 +266,7 @@ export function RevisarArbol({ a }: { a: Resumen }) {
             <div className="flex max-w-[1000px] flex-col gap-5 text-[14px]"><Fuentes /></div>
           </Panel>
         ) : hElegido ? (
-          <Detalle key={hElegido.clave} a={a} h={hElegido} fuentes={fuentes} alRevisar={otraVez} irA={(x) => void ir({ to: x })} />
+          <Detalle key={hElegido.clave} a={a} h={hElegido} fuentes={fuentes} mias={mias} alVerMias={alVerMias} alRevisar={otraVez} irA={(x) => void ir({ to: x })} />
         ) : gElegido ? (
           <Panel cabeza={<>{gElegido.tipo ? <Cuadrito c={gElegido.tipo} d={ICONO[gElegido.tipo]} /> : <Cuadrito c={gElegido.urgencia ?? 'baja'} />}<span style={color(gElegido.tipo ?? gElegido.urgencia ?? 'baja')} className="text-xs font-semibold text-(--c)">{gElegido.tipo ? nombreTipo(t, gElegido.tipo) : gElegido.urgencia ? nombreUrgencia(t, gElegido.urgencia) : t('pantalla-revisar.arbol.archivo')}</span>{gElegido.ruta !== undefined && <><span className="text-tenue">·</span><span style={MONO} className="truncate text-xs text-muted-foreground">{gElegido.ruta || t('pantalla-revisar.arbol.toda_la_app')}</span></>}</>}>
             {gElegido.tipo ? (
@@ -243,6 +280,7 @@ export function RevisarArbol({ a }: { a: Resumen }) {
                 )}
                 {gElegido.tipo === 'reglas' && <Perfil key={vez} a={a} datos={per.datos ?? undefined} alCambiar={otraVez} />}
                 {gElegido.tipo === 'limpio' && <Limpio key={vez} a={a} datos={lim.datos ?? undefined} alCambiar={otraVez} />}
+                {gElegido.tipo === 'mias' && <GrupoMias m={mias} deCarpeta={deCarpeta} alVer={alVerMias} />}
               </div>
             ) : (
               <>
@@ -275,6 +313,7 @@ function nombreTipo(t: ReturnType<typeof useT>, k: Tipo, corto = false) {
   if (k === 'estructura') return corto ? t('pantalla-revisar.arbol.tipo_estructura') : t('pantalla-revisar.comun.como_esta_hecha')
   if (k === 'pruebas') return t('pantalla-revisar.comun.pruebas_uso')
   if (k === 'reglas') return t('pantalla-revisar.arbol.tipo_reglas')
+  if (k === 'mias') return t('pantalla-mis-reglas.vista.mias')
   return t('pantalla-revisar.comun.codigo_limpio')
 }
 const nombreUrgencia = (t: ReturnType<typeof useT>, u: Urgencia) => (u === 'alta' ? t('pantalla-revisar.arbol.urgente') : u === 'media' ? t('pantalla-revisar.arbol.importante') : t('pantalla-revisar.arbol.puede_esperar'))
@@ -299,14 +338,30 @@ function Panel({ cabeza, children }: { cabeza: ReactNode; children: ReactNode })
 }
 const Rotulo = ({ children }: { children: ReactNode }) => <span className="text-[11px] font-semibold tracking-[.05em] text-muted-foreground uppercase">{children}</span>
 
+/** El grupo «Mis reglas» del árbol: cómo van y el paso a la lista, que es donde se escriben y cambian. */
+function GrupoMias({ m, deCarpeta, alVer }: { m: UsoMisReglas; deCarpeta: boolean; alVer: () => void }) {
+  const t = useT()
+  const boton = <button type="button" className={cn(BOTON, AZUL)} onClick={alVer}>{t('pantalla-mis-reglas.arbol.ver')}</button>
+  if (!m.datos) return m.error ? <Dicho der={<button type="button" className={cn(BOTON, GRIS)} onClick={() => void m.recargar()}>{t('pantalla-revisar.comun.reintentar')}</button>}>{m.error}</Dicho> : <Espera />
+  const fallan = queFallan(m.datos, deCarpeta).length
+  return (
+    <>
+      <h2 className="text-xl leading-[1.3] font-semibold">{!m.datos.reglas.length ? t('pantalla-mis-reglas.arbol.ninguna') : fallan ? t('pantalla-mis-reglas.arbol.fallan', { n: fallan }) : t('pantalla-mis-reglas.arbol.no_fallan')}</h2>
+      {m.datos.reglas.length ? <ResumenMias reglas={m.datos.reglas} deCarpeta={deCarpeta} /> : <p className="max-w-[60ch] text-muted-foreground">{t('pantalla-mis-reglas.vacio.texto')}</p>}
+      <div>{boton}</div>
+    </>
+  )
+}
+
 /** El detalle de un hallazgo. */
-function Detalle({ a, h, fuentes, alRevisar, irA }: { a: Resumen; h: Hallazgo; fuentes: FuentesT | null; alRevisar: () => void; irA: (x: string) => void }) {
+function Detalle({ a, h, fuentes, mias, alVerMias, alRevisar, irA }: { a: Resumen; h: Hallazgo; fuentes: FuentesT | null; mias: UsoMisReglas; alVerMias: () => void; alRevisar: () => void; irA: (x: string) => void }) {
   const t = useT()
   const pedirle = usePedirle()
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
   const [todos, setTodos] = useState(false)
   const l = h.lugares[0]
+  const comprobandoMia = !!h.mia && (!!mias.datos?.comprobando || !!mias.haciendo[h.mia.id])
   const correr = (ruta: string, despues: () => void) => {
     setOcupado(true)
     setError('')
@@ -316,7 +371,7 @@ function Detalle({ a, h, fuentes, alRevisar, irA }: { a: Resumen; h: Hallazgo; f
   try {
     host = h.fuente ? new URL(h.fuente.url).hostname.replace(/^www\./, '') : ''
   } catch {}
-  const fuente = h.fuente ? (h.fuente.nombre ?? nombreDeFuente(fuentes, h.fuente.url) ?? host) : 'Puzel'
+  const fuente = h.mia ? t('pantalla-mis-reglas.arbol.fuente_tu') : h.fuente ? (h.fuente.nombre ?? nombreDeFuente(fuentes, h.fuente.url) ?? host) : 'Puzel'
   const ver = todos ? h.lugares : h.lugares.slice(0, 12)
   return (
     <Panel
@@ -333,6 +388,8 @@ function Detalle({ a, h, fuentes, alRevisar, irA }: { a: Resumen; h: Hallazgo; f
       <h2 className="max-w-[720px] text-xl leading-[1.3] font-semibold text-balance">{h.titulo}</h2>
       <p className="max-w-[640px] text-[14px] leading-[1.6] text-foreground/85">{h.detalle}</p>
       {h.porque && <p className="-mt-2 max-w-[640px] text-[13px] leading-[1.6] text-muted-foreground">{t('pantalla-revisar.perfil.por_que_importa', { porque: h.porque })}</p>}
+      {h.mia && <p className="-mt-2 max-w-[640px] text-[13px] leading-[1.6] text-muted-foreground">{t('pantalla-mis-reglas.regla.prueba', { prueba: h.mia.prueba })}</p>}
+      {h.mia?.vieja && <p className="max-w-[640px] rounded-[6px] bg-aviso/10 px-3.5 py-2.5 text-[13px] leading-[1.6]">{t('pantalla-mis-reglas.regla.vieja_explica')}</p>}
       {h.ejemplo && (
         <div className="flex flex-col gap-1.5">
           <Rotulo>{t('pantalla-revisar.arbol.como_se_arregla')}</Rotulo>
@@ -370,6 +427,13 @@ function Detalle({ a, h, fuentes, alRevisar, irA }: { a: Resumen; h: Hallazgo; f
         )}
         {l && <button type="button" className={cn(BOTON, GRIS)} onClick={() => abrirArchivo(a.id, l, irA)}>{t('pantalla-revisar.arbol.abrir_archivo')}</button>}
         {h.fuente && <a href={h.fuente.url} target="_blank" rel="noreferrer" className={cn(BOTON, SUAVE)}>{t('pantalla-revisar.comun.para_saber_mas')} <ArrowUpRight aria-hidden /></a>}
+        {h.mia && (
+          <>
+            <button type="button" className={cn(BOTON, GRIS)} aria-disabled={comprobandoMia} onClick={() => comprobandoMia || void mias.comprobar(h.mia!.id)}><RefreshCw aria-hidden className={cn(comprobandoMia && 'motion-safe:animate-spin')} /> {comprobandoMia ? t('pantalla-mis-reglas.estado.comprobando') : t('pantalla-mis-reglas.accion.comprobar_de_nuevo')}</button>
+            <button type="button" className={cn(BOTON, SUAVE)} onClick={alVerMias}>{t('pantalla-mis-reglas.arbol.ver')}</button>
+            {mias.fallos[h.mia.id] && <span role="alert" className="basis-full text-sm text-destructive">{mias.fallos[h.mia.id]}</span>}
+          </>
+        )}
         {error && <span role="alert" className="basis-full text-sm text-destructive">{error}</span>}
       </div>
       {!h.accion && <div className="mt-auto flex flex-wrap gap-x-7 gap-y-1 pt-3.5 text-xs text-muted-foreground">

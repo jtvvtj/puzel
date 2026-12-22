@@ -11,7 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@reg/watermelon/sheet/sheet';
+} from '@reg/shadcn/sheet/sheet';
 import {
   FaChevronUp,
   FaChevronRight,

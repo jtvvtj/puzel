@@ -15,6 +15,7 @@ const writeFileSync = (p: string, data: string) => {
 }
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { excluida } from './importers/excluidas'
 import { itemSchema, libraryLicenseSchema, splitManifest, type Manifest, type ManifestEntry, type LibraryInfo } from '../src/schema'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -45,6 +46,7 @@ for (const lib of readdirSync(itemsDir).sort()) {
   for (const name of readdirSync(libDir).sort()) {
     const dir = join(libDir, name)
     if (!isDir(dir)) continue
+    if (excluida(lib, name)) errors.push(`${lib}/${name}: está en importers/excluidas.ts (copia de una pieza que no se puede redistribuir)`)
     const itemJson = join(dir, 'item.json')
     if (!existsSync(itemJson)) {
       errors.push(`${lib}/${name}: falta item.json`)

@@ -3,7 +3,7 @@
 import { IconBrandSlack, IconClockFilled, IconMailFilled, IconPlus, IconSearch } from "@tabler/icons-react"
 import { SidebarInput, SidebarTrigger } from "@reg/shadcn/sidebar/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs"
 import { mails as mailData, pinnedUsers, type Mail } from "./data"
 import { cn } from "@reg/lib/utils"
 import { Button } from "@reg/watermelon/button/button"
@@ -15,7 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import { Input } from "@reg/watermelon/input/input"
 import { Textarea } from "@reg/watermelon/textarea/textarea"
 import { Label } from "@reg/watermelon/label/label"

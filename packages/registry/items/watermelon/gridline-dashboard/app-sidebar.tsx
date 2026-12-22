@@ -23,7 +23,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@reg/watermelon/sheet/sheet";
+} from "@reg/shadcn/sheet/sheet";
 import { Switch } from "@reg/watermelon/switch/switch";
 import {
   Tooltip,

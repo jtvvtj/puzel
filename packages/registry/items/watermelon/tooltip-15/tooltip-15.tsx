@@ -5,7 +5,7 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from '@reg/watermelon/hover-card/hover-card';
+} from '@reg/shadcn/hover-card/hover-card';
 
 const Tooltip15 = () => {
   return (

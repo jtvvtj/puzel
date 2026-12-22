@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader } from "@reg/watermelon/card/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";
 import { Button } from "@reg/watermelon/button/button";
 import { Badge } from "@reg/watermelon/badge/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
 import { ScrollArea } from "@reg/shadcn/scroll-area/scroll-area";
 
 export type UpdateType = "pull_request" | "alert" | "team" | "deploy" | "doc";

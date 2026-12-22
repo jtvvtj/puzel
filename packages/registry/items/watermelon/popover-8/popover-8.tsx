@@ -5,7 +5,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@reg/watermelon/popover/popover';
+} from '@reg/shadcn/popover/popover';
 import { Textarea } from '@reg/watermelon/textarea/textarea';
 import { Label } from '@reg/watermelon/label/label';
 

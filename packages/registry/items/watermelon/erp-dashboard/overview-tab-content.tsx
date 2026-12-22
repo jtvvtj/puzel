@@ -16,7 +16,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu"
+} from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import {
     Dialog,
     DialogContent,
@@ -24,7 +24,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import {
     Bar,
     BarChart,

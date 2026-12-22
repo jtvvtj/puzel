@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@reg/watermelon/tabs/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@reg/shadcn/tabs/tabs'
 import { Button } from '@reg/watermelon/button/button'
 
 const taskBoard = [

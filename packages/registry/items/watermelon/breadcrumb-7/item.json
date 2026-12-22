@@ -20,7 +20,7 @@
   ],
   "registryDependencies": [
     "watermelon/breadcrumb",
-    "watermelon/dropdown-menu"
+    "shadcn/dropdown-menu"
   ],
   "props": {},
   "defaultProps": {},

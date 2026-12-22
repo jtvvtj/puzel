@@ -21,8 +21,8 @@
   "registryDependencies": [
     "watermelon/button",
     "watermelon/card",
-    "watermelon/dropdown-menu",
-    "watermelon/progress"
+    "shadcn/dropdown-menu",
+    "shadcn/progress"
   ],
   "props": {
     "title": {

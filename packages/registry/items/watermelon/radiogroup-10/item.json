@@ -19,7 +19,7 @@
   "registryDependencies": [
     "watermelon/badge",
     "watermelon/label",
-    "watermelon/radio-group"
+    "shadcn/radio-group"
   ],
   "props": {},
   "defaultProps": {},

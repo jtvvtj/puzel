@@ -22,7 +22,7 @@
     "watermelon/calendar",
     "watermelon/input",
     "watermelon/label",
-    "watermelon/popover"
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},

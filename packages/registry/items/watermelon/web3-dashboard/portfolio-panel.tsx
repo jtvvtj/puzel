@@ -1,6 +1,6 @@
 import { GoTriangleUp } from "react-icons/go";
 import { Card, CardContent, CardHeader, CardTitle } from "@reg/watermelon/card/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
 import { PortfolioChart } from "./charts";
 import { portfolioDataRanges } from "./data";
 

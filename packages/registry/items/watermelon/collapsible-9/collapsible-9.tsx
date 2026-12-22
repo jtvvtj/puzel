@@ -13,7 +13,7 @@ import {
 } from '@reg/watermelon/collapsible/collapsible';
 import { Input } from '@reg/watermelon/input/input';
 import { Label } from '@reg/watermelon/label/label';
-import { RadioGroup, RadioGroupItem } from '@reg/watermelon/radio-group/radio-group';
+import { RadioGroup, RadioGroupItem } from '@reg/shadcn/radio-group/radio-group';
 import { Separator } from '@reg/watermelon/separator/separator';
 import { Textarea } from '@reg/watermelon/textarea/textarea';
 

@@ -10,7 +10,7 @@ import {
   AlertTitle,
 } from '@reg/watermelon/alert/alert';
 import { Button } from '@reg/watermelon/button/button';
-import { Progress } from '@reg/watermelon/progress/progress';
+import { Progress } from '@reg/shadcn/progress/progress';
 
 const Alert7 = () => {
   const [isActive, setIsActive] = useState(true);

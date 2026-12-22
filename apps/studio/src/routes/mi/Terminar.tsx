@@ -30,7 +30,8 @@ import {
 
 export type Tramo = 'obligatorio' | 'opcional' | 'internet'
 const TRAMOS: Tramo[] = ['obligatorio', 'opcional', 'internet']
-interface Publicar { lista: boolean; avisos: string[]; opciones: { nombre: string; precios: number[]; nota: string; url: string }[]; revisado: string; pasos: { id?: string; titulo: string; detalle: string }[] }
+/** `frenada`: una falla de seguridad ya arreglada volvió a entrar; no se ofrece publicar */
+interface Publicar { lista: boolean; frenada?: boolean; avisos: string[]; opciones: { nombre: string; precios: number[]; nota: string; url: string }[]; revisado: string; pasos: { id?: string; titulo: string; detalle: string }[] }
 type Cargable<T> = { datos: T | null; error: string; otraVez: () => void }
 
 // ---------------------------------------------------------------- colores (el color solo como marcador pequeño)
@@ -188,7 +189,8 @@ export function TerminarB({ a }: { a: Resumen }) {
   }, [pestana])
   const irATramo = (x: Tramo) => (pestana === x ? verTramo(x) : void ir({ to: '/mi/terminar', search: { pestana: x }, replace: true }))
 
-  const siguiente = !ob ? null : ob.sigue ? ob.sigue.titulo.toLowerCase() : t('pantalla-terminar.siguiente_internet')
+  const frenada = !!publicar.datos?.frenada
+  const siguiente = !ob ? null : ob.sigue ? ob.sigue.titulo.toLowerCase() : t(frenada ? 'pantalla-terminar.siguiente_frenada' : 'pantalla-terminar.siguiente_internet')
   return (
     <div className="@container h-full overflow-y-auto bg-background text-[13px] text-foreground">
       <div className="flex min-h-full flex-col px-6 pb-5">
@@ -231,11 +233,11 @@ export function TerminarB({ a }: { a: Resumen }) {
           <Columna
             tramo="internet"
             nombre={t('pantalla-revisar.terminar.ponerla_internet')}
-            cuenta={publicar.datos ? `0/${publicar.datos.pasos.length}` : undefined}
-            estado={!falta.datos ? undefined : antes ? t('pantalla-terminar.estado_columna.bloqueada') : t('pantalla-terminar.estado_columna.cuando_quieras')}
+            cuenta={publicar.datos && !frenada ? `0/${publicar.datos.pasos.length}` : undefined}
+            estado={frenada ? t('pantalla-terminar.estado_columna.frenada') : !falta.datos ? undefined : antes ? t('pantalla-terminar.estado_columna.bloqueada') : t('pantalla-terminar.estado_columna.cuando_quieras')}
             refTitulo={(e) => void (titulos.current.internet = e)}
           >
-            <Carga d={publicar}>{(x) => <Internet x={x} pendientes={falta.datos ? antes : 0} cerrada={!falta.datos || antes > 0} alVerFalta={() => irATramo('obligatorio')} conexiones={conexiones} pais={pais} />}</Carga>
+            <Carga d={publicar}>{(x) => x.frenada ? <Frenada avisos={x.avisos} /> : <Internet x={x} pendientes={falta.datos ? antes : 0} cerrada={!falta.datos || antes > 0} alVerFalta={() => irATramo('obligatorio')} conexiones={conexiones} pais={pais} />}</Carga>
           </Columna>
         </div>
       </div>
@@ -437,6 +439,17 @@ function Internet({ x, pendientes, cerrada, alVerFalta, conexiones, pais }: { x:
         )
       })}
     </>
+  )
+}
+/** Una falla de seguridad volvió: en vez de los pasos para publicar, por qué no y dónde verla. */
+function Frenada({ avisos }: { avisos: string[] }) {
+  const t = useT()
+  return (
+    <li role="alert" data-frenada className="flex flex-col items-start gap-2 rounded-[5px] bg-destructive/10 p-3 text-xs">
+      <span className="text-[13px] font-medium text-foreground">{t('pantalla-terminar.frenada.titulo')}</span>
+      {(avisos.length ? avisos : [t('pantalla-terminar.frenada.texto')]).map((x) => <span key={x} className="text-muted-foreground">{x}</span>)}
+      <Link to="/mi/ciberseguridad" search={{ pestana: 'informe' }} className={AZUL}>{t('pantalla-terminar.frenada.ver')}</Link>
+    </li>
   )
 }
 /** Lo que cuesta cada lugar al mes (al partir, con 25 mil y con 250 mil visitas), con el enlace a su sitio. */

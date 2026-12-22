@@ -20,7 +20,7 @@ import {
 } from '@reg/watermelon/card/card'
 import type { ChartConfig } from '@reg/watermelon/chart/chart'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@reg/watermelon/chart/chart'
-import { Popover, PopoverContent, PopoverTrigger } from '@reg/watermelon/popover/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@reg/shadcn/popover/popover'
 
 const chartData = [
   { date: '2025-01-01', visitors: 210 },

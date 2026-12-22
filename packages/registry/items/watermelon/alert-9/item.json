@@ -19,7 +19,7 @@
   "registryDependencies": [
     "watermelon/alert",
     "watermelon/avatar",
-    "watermelon/progress"
+    "shadcn/progress"
   ],
   "props": {},
   "defaultProps": {},

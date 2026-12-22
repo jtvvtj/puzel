@@ -45,7 +45,7 @@ import {
     TabsContent,
     TabsList,
     TabsTrigger,
-} from "@reg/watermelon/tabs/tabs"
+} from "@reg/shadcn/tabs/tabs"
 import { SidebarTrigger, useSidebar } from "@reg/shadcn/sidebar/sidebar"
 import { Badge } from "@reg/watermelon/badge/badge"
 import { Card, CardContent, CardHeader } from "@reg/watermelon/card/card"
@@ -59,7 +59,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -67,12 +67,12 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu"
+} from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 import { Label } from "@reg/watermelon/label/label"
 import { Textarea } from "@reg/watermelon/textarea/textarea"
 import { amsGroups, visualizeGroups, type Task, type Group } from "./data"

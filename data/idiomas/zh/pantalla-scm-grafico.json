@@ -32,6 +32,7 @@
   "pantalla-scm-grafico.copiado": "已复制",
   "pantalla-scm-grafico.copiar_hash": "复制提交哈希",
   "pantalla-scm-grafico.copiar_mensaje": "复制提交消息",
+  "pantalla-scm-grafico.correo_copiado": "已复制邮箱：{correo}",
   "pantalla-scm-grafico.crear_etiqueta": "创建标记...",
   "pantalla-scm-grafico.crear_etiqueta_nombre": "标记名称",
   "pantalla-scm-grafico.crear_rama": "创建分支...",

@@ -27,7 +27,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@reg/watermelon/dialog/dialog";
+} from "@reg/shadcn/dialog/dialog";
 import {
   Sidebar,
   SidebarContent,

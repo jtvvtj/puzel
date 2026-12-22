@@ -20,7 +20,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 export function DashboardContent() {
   return (
     <main className="mx-auto w-full max-w-screen-2xl flex-1 p-4 md:p-8">

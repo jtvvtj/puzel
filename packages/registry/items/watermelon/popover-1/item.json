@@ -22,8 +22,8 @@
   "registryDependencies": [
     "watermelon/badge",
     "watermelon/button",
-    "watermelon/popover",
-    "watermelon/progress",
+    "shadcn/popover",
+    "shadcn/progress",
     "watermelon/separator"
   ],
   "props": {},

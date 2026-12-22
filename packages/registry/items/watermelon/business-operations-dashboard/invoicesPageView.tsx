@@ -22,7 +22,7 @@ import {
     TabsContent,
     TabsList,
     TabsTrigger,
-} from "@reg/watermelon/tabs/tabs"
+} from "@reg/shadcn/tabs/tabs"
 import {
     Dialog,
     DialogContent,
@@ -31,12 +31,12 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -44,7 +44,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu"
+} from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import { SidebarTrigger, useSidebar } from "@reg/shadcn/sidebar/sidebar"
 import { InvoiceCard } from "./invoice-card"
 import { Separator } from '@reg/watermelon/separator/separator'

@@ -43,9 +43,9 @@ import {
 } from "@reg/shadcn/sidebar/sidebar"
 import { Button } from "@reg/watermelon/button/button"
 import { useLocation } from "react-router-dom"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@reg/watermelon/dialog/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@reg/shadcn/dialog/dialog"
 import { Input } from "@reg/watermelon/input/input"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@reg/watermelon/dropdown-menu/dropdown-menu"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@reg/shadcn/dropdown-menu/dropdown-menu"
 
 const data = {
   quickActions: [

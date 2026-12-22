@@ -1,5 +1,5 @@
 /** Las secciones de Puzel, con sus nombres: las usan el menú y el buscador. */
-import { Archive, BookOpen, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Network, Plug, Plus, Puzzle, StickyNote, Store } from '@/components/icons'
+import { Archive, BookOpen, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, MessageCircle, Monitor, Network, Plug, Plus, Puzzle, ShieldCheck, StickyNote, Store } from '@/components/icons'
 import { t } from '@/lib/idioma'
 
 export type Ir = { to: string; label: string; icon: typeof House }
@@ -11,6 +11,7 @@ export const GRUPOS: { titulo: string; items: Ir[] }[] = [
       { to: '/mi', get label() { return t('pantalla-textos-lib.secciones.conversar') }, icon: MessageCircle },
       { to: '/mi/terminar', get label() { return t('pantalla-textos-lib.secciones.terminar') }, icon: ListChecks },
       { to: '/mi/revisar', get label() { return t('pantalla-textos-lib.secciones.revisar') }, icon: FlaskConical },
+      { to: '/mi/ciberseguridad', get label() { return t('pantalla-textos-lib.secciones.ciberseguridad') }, icon: ShieldCheck },
       { to: '/mi/mapa', get label() { return t('pantalla-textos-lib.secciones.mapa_de_piezas') }, icon: Puzzle },
       { to: '/mi/mapa-app', get label() { return t('pantalla-textos-lib.secciones.arquitectura') }, icon: Network },
       { to: '/notas', get label() { return t('pantalla-textos-lib.secciones.notas') }, icon: StickyNote },

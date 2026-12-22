@@ -1,6 +1,6 @@
 # Flujo principal. «detectar» mira qué archivos cambiaron y solo se prueban esas partes; «guardias» corre siempre.
 # El único resultado que hay que exigir en GitHub es «todo-paso»: una parte que no se eligió cuenta como bien.
-# Todo en Linux: en un repo privado, cada minuto de Mac cuenta como 10 y cada minuto de Windows como 2.
+# Todo en Linux, que es lo más rápido; Windows y Mac se prueban en escritorio.yml.
 # Explicación de cada parte y minutos aproximados en .github/workflows/README.md.
 name: CI
 on:

@@ -9,7 +9,7 @@ import {
 } from "@reg/watermelon/card/card";
 import { Button } from "@reg/watermelon/button/button";
 import { Badge } from "@reg/watermelon/badge/badge";
-import { Progress } from "@reg/watermelon/progress/progress";
+import { Progress } from "@reg/shadcn/progress/progress";
 import {
   FaFilePdf,
   FaFileImage,

@@ -22,7 +22,7 @@
   "registryDependencies": [
     "watermelon/button",
     "watermelon/input",
-    "watermelon/sheet"
+    "shadcn/sheet"
   ],
   "props": {},
   "defaultProps": {},

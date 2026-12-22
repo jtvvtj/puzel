@@ -36,7 +36,7 @@ import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 import {
     Dialog,
     DialogContent,
@@ -44,7 +44,7 @@ import {
     DialogTitle,
     DialogDescription,
     DialogFooter,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@reg/watermelon/select/select"
 import { Separator } from "@reg/watermelon/separator/separator"
 import { Label } from "@reg/watermelon/label/label"

@@ -5,7 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 import { FaUser, FaBell, FaLock, FaSignOutAlt, FaCog } from 'react-icons/fa';
 
 const DropdownMenu1 = () => {

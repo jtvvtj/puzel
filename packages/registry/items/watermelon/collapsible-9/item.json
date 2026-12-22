@@ -23,7 +23,7 @@
     "watermelon/collapsible",
     "watermelon/input",
     "watermelon/label",
-    "watermelon/radio-group",
+    "shadcn/radio-group",
     "watermelon/separator",
     "watermelon/textarea"
   ],

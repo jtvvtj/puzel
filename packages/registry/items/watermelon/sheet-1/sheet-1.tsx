@@ -11,7 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@reg/watermelon/sheet/sheet';
+} from '@reg/shadcn/sheet/sheet';
 import { FaBell, FaPalette, FaGlobe } from 'react-icons/fa';
 
 const Sheet1 = () => {

@@ -1,13 +1,13 @@
 import * as React from "react";
 import { Card, CardContent } from "@reg/watermelon/card/card";
 import { Button } from "@reg/watermelon/button/button";
-import { Progress } from "@reg/watermelon/progress/progress";
+import { Progress } from "@reg/shadcn/progress/progress";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import { FaChevronDown } from "react-icons/fa6";
 
 export interface ApiUsageWidgetProps {

@@ -22,7 +22,7 @@
   "registryDependencies": [
     "watermelon/calendar",
     "watermelon/label",
-    "watermelon/popover"
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},

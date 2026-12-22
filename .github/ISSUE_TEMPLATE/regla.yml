@@ -1,5 +1,6 @@
 name: Proponer una regla de calidad
 description: Algo que la gente descubre tarde
+labels: [enhancement]
 body:
   - type: textarea
     attributes: { label: La regla, description: 'En una frase, y qué pasa cuando falta.' }

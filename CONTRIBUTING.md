@@ -1,75 +1,84 @@
-# Cómo contribuir
+# Cómo colaborar
 
-¡Gracias por querer mejorar Puzel! Todo corre en tu máquina: no hay servidor ni página web que mantener. Lo
-que agregas al repo lo usa cada persona en su propio equipo.
+Gracias por querer mejorar Puzel. No hace falta programar: avisar de una falla, proponer una regla o corregir una traducción también ayuda. Puedes escribir en español o en inglés (*you can write issues and pull requests in English*).
+
+## Sin programar
+
+- **Algo no funciona, o tienes una idea:** [abre un issue](https://github.com/jtvvtj/puzel/issues/new/choose). Mira antes si alguien ya lo contó.
+- **Una falla de seguridad:** no abras un issue. Sigue [SECURITY.md](SECURITY.md).
+- **Una traducción que suena mal:** los textos están en `data/idiomas/{es,en,zh}`. Se pueden corregir desde la misma página de GitHub, con el lápiz.
 
 ## Preparar el entorno
 
-Requisitos: Node ≥ 24 y pnpm 10 (`corepack enable`).
+Necesitas Git, Node 24 o más nuevo y pnpm 10. Todo corre en tu computador: no hay un servidor nuestro. En Windows, trabaja dentro de WSL.
 
 ```bash
-pnpm i
-pnpm dev                      # Studio en http://localhost:5173 (libro, canvas, catálogo y recursos)
-pnpm typecheck && pnpm test   # antes de abrir un PR
+git clone https://github.com/jtvvtj/puzel && cd puzel    # o tu copia (fork)
+corepack enable                                          # deja listo pnpm, en la versión del repo
+pnpm install
+pnpm registry:build && pnpm puzel build-index            # arma la biblioteca de piezas y su índice
+pnpm exec playwright install chromium                    # el navegador que usan algunas pruebas
 ```
 
-## Qué puedes aportar
+| Para | Comando |
+|---|---|
+| Ver las páginas en http://localhost:5173 | `pnpm dev` |
+| Usar tu copia de Puzel en la terminal | `pnpm puzel help` |
+| Abrir «Crear» con el motor | `pnpm puzel crear` |
+| Revisar los tipos | `pnpm typecheck` |
+| Correr las pruebas | `pnpm test` |
+| Solo las de una parte | `pnpm --filter @puzel/puzel test` |
 
-| Aporte | Dónde | Guía |
+En Ubuntu 23.10 o más nuevo, las pruebas del encierro piden [un permiso del sistema](docs/instalacion.md#ubuntu-2310-o-más-nuevo-sin-wsl). Armar los instaladores se explica en [docs/escritorio.md](docs/escritorio.md#armarlo).
+
+## Dónde está cada cosa
+
+| Quieres cambiar | Carpeta | Guía |
 |---|---|---|
-| Una librería de componentes nueva | `packages/registry/items/<librería>/` | [docs/agregar-libreria.md](docs/agregar-libreria.md) |
-| Arreglar un componente roto o su demo | `packages/registry/items/<librería>/<nombre>/` | este archivo, «Componentes» |
-| Mejoras a Puzel (búsqueda, plan, encaje) | `packages/puzel/` | [packages/puzel/README.md](packages/puzel/README.md) |
-| Tareas del benchmark de tokens | `packages/bench/src/tasks.ts` | [packages/bench/README.md](packages/bench/README.md) |
-| Apps al catálogo | `data/apps/*.yml` | [docs/catalog.md](docs/catalog.md) |
-| Recursos (íconos, fuentes…) | `apps/studio/src/routes/resources/data.ts` | licencia y enlace obligatorios |
+| Las páginas que se ven | `apps/studio` | [arquitectura.md](docs/arquitectura.md) |
+| El programa de escritorio | `apps/escritorio` | [escritorio.md](docs/escritorio.md) |
+| El motor: crear, reglas, ciberseguridad | `packages/puzel` | [README del motor](packages/puzel/README.md) |
+| Una conexión de la Tienda | `data/conexiones`, `packages/puzel/src/adaptadores` | [adaptadores.md](docs/adaptadores.md) |
+| Una regla de calidad | `data/reglas/reglas.json`, `packages/puzel/src/comprobar` | [reglas.md](docs/reglas.md) |
+| Textos y traducciones | `data/idiomas` | [idiomas.md](docs/idiomas.md) |
+| Una biblioteca de piezas | `packages/registry/items` | [agregar-libreria.md](docs/agregar-libreria.md) |
+| El catálogo de apps | `data/apps` | [catalog.md](docs/catalog.md) |
 
-## Licencias: la regla número uno
+Para un cambio grande, abre primero un issue y cuéntalo: así no trabajas de más.
 
-Antes de agregar código de terceros, **lee el archivo LICENSE real del repo de origen** (no el badge ni el README) y
-clasifícalo según [docs/licencias.md](docs/licencias.md):
+## Código de otras personas
 
-- `permissive` (MIT, ISC, Apache, BSD) y `attribution` (exige crédito): el código puede vivir en el repo, con su
-  `LICENSE` original íntegro en `items/<librería>/LICENSE`.
-- `restricted` (Commons Clause, «no redistribuir», licencias propias): el repo lleva **solo las fichas**
-  (`item.json` con descripción propia, props y categorías) y la librería se marca con `"distribution": "download"`.
-  Cada usuario baja el código desde la fuente del autor con `pnpm registry:fetch <librería>` o con el botón
-  «Descargar librería» del Studio. **Nunca subas su código.**
-- Nada Pro, de pago o sin licencia. Esas fuentes van, como mucho, como enlace en `/resources`.
+Antes de copiar algo, lee el archivo LICENSE de su repo (no basta con lo que diga el README) y mira [docs/licencias.md](docs/licencias.md).
 
-Puzel agrega los créditos solo (cabecera `Origen:` en cada archivo y `CREDITS.md` en el proyecto del usuario), a
-partir de `source` en cada `item.json`: complétalo bien (url, repo, autor, licencia).
+- **Licencia libre (MIT, ISC, Apache, BSD) o que pide crédito:** el código puede estar aquí, con su `LICENSE` original completo.
+- **No permite redistribuir:** aquí va solo la ficha. Cada persona baja el código de su autor con `pnpm registry:fetch <librería>`. Nunca subas ese código.
+- **De pago o sin licencia:** no se incluye.
 
-## Componentes
+Completa bien `source` en cada `item.json` (enlace, repo, autor y licencia): de ahí salen los créditos.
 
-- Imports dentro de los items: `@reg/lib/utils` (cn) y `@reg/<librería>/<nombre>/<archivo-sin-ext>`. Nunca `@/...`.
-- Solo paquetes npm que ya estén en `packages/registry/package.json`. Si hace falta uno nuevo, propónlo en el PR
-  explicando por qué (evita conflictos del lockfile).
-- `demo.tsx` exporta `default`, se ve bien sola y usa textos de ejemplo realistas (en español cuando son nuestros).
-- `props`: campos editables reales con `default` sensatos; `children` → `slot`.
-- `preview.layout`: `fill` para fondos, heros y efectos de pantalla completa; `centered` para el resto.
+## Piezas
 
-Antes del PR:
+- Dentro de una pieza se importa con `@reg/lib/utils` y `@reg/<librería>/<nombre>/<archivo-sin-extensión>`, nunca con `@/...`.
+- Usa solo paquetes que ya estén en `packages/registry/package.json`. Si falta uno, propónlo en un cambio aparte.
+- `demo.tsx` exporta `default` y se entiende sola, con textos de ejemplo creíbles.
 
 ```bash
-pnpm registry:validate                                # 0 errores
-pnpm --filter @puzel/studio smoke -- --lib <librería>   # monta cada componente, captura miniatura, marca ok/broken
+pnpm registry:validate                                    # tiene que dar 0 errores
+pnpm --filter @puzel/studio smoke -- --lib <librería>     # abre cada pieza y anota si funciona
 ```
 
-Los que quedan `broken` y no puedas arreglar se quedan así: el libro los oculta.
+## Proponer el cambio
 
-## Pruebas
+1. Haz una copia del repo en tu cuenta (**Fork**) y crea una rama.
+2. Haz un cambio por tema, con commits pequeños que digan qué cambia. Si arreglas una falla, agrega una prueba que la detecte.
+3. Corre `pnpm typecheck && pnpm test`.
+4. Abre un pull request contra `main`. Cuenta qué cambia, por qué y cómo lo probaste. Si cambia algo que se ve, agrega una captura.
+5. GitHub corre las pruebas de las partes que tocaste. Tiene que quedar en verde el resultado `todo-paso`. Si es tu primera vez, alguien del proyecto tiene que autorizar esa corrida.
 
-- `pnpm test`: unitarias de todos los paquetes (Vitest).
-- `pnpm --filter @puzel/studio e2e`: Playwright sobre el Studio (canvas, exportación, accesibilidad, descargas).
-- Benchmark de Puzel: gasta tokens reales; corre una tanda chica y adjunta el reporte si tu cambio afecta a Puzel.
+Si usaste IA para escribirlo, está bien: revísalo tú antes y asegúrate de entenderlo.
 
-## Commits y PRs
+Nunca subas claves, archivos `.env` ni datos de personas. Lo que aportas queda con la licencia [MIT](LICENSE) del proyecto.
 
-- Commits en español, pequeños y descriptivos («Canvas: …», «Puzel: …», «Registry: …»).
-- Un PR por tema. Explica qué cambia, cómo lo probaste y, si agregas código de terceros, su licencia.
-- La CI corre `validate`, `typecheck`, `test` y `build` en cada PR.
+## Trato
 
-## Conducta
-
-Sé amable y concreto. Las críticas van a las ideas y al código, nunca a las personas.
+Sé amable y concreto: se critican las ideas y el código, no a las personas. Lo demás está en el [código de conducta](CODE_OF_CONDUCT.md).

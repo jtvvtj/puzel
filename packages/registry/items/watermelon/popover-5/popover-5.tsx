@@ -5,7 +5,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@reg/watermelon/popover/popover';
+} from '@reg/shadcn/popover/popover';
 
 const Popover5 = () => {
   return (

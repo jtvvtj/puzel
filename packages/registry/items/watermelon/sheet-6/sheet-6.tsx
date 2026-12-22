@@ -23,7 +23,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@reg/watermelon/sheet/sheet';
+} from '@reg/shadcn/sheet/sheet';
 
 const Sheet6 = () => {
   const [form, setForm] = useState({

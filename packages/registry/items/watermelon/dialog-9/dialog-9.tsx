@@ -6,7 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@reg/watermelon/dialog/dialog';
+} from '@reg/shadcn/dialog/dialog';
 import { Input } from '@reg/watermelon/input/input';
 import { Label } from '@reg/watermelon/label/label';
 

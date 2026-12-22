@@ -15,6 +15,7 @@ import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe } from './abiertas'
 import { safeTarget } from './add'
 import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
+import { misReglasPara, NoSeGuarda } from './mis-reglas/datos'
 import { cobroDe, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
@@ -413,6 +414,8 @@ interface Abrir {
   /** cada salida traducida; `cerrado` cuando el programa termina */
   alSalir: (s: Salida) => void
   alCerrar: (problema: string) => void
+  /** cómo responde y las reglas que la persona escribió para la app */
+  instruye: string
 }
 const matar = (h: ChildProcess) => {
   if (!h.pid || h.exitCode !== null) return
@@ -445,7 +448,7 @@ async function abrirClaude(o: Abrir): Promise<Programa> {
   const lector = new LectorClaude(o.dir)
   const args = [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
-    '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', PIDE,
+    '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', o.instruye,
     '--permission-mode', o.permisos === 'preguntar' ? 'default' : 'acceptEdits',
     '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
     ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}${o.servicios ? ',mcp__servicios' : ''}`] : []),
@@ -524,7 +527,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
     async enviar(texto, imagenes) {
       lector.empezar()
       const parts = [{ type: 'text', text: texto }, ...imagenes.map((i) => ({ type: 'file', mime: i.mime, filename: i.nombre, url: `data:${i.mime};base64,${i.datos}` }))]
-      await pedir('POST', `/session/${lector.sesion}/prompt_async`, { model: { providerID, modelID: resto.join('/') }, system: PIDE, parts })
+      await pedir('POST', `/session/${lector.sesion}/prompt_async`, { model: { providerID, modelID: resto.join('/') }, system: o.instruye, parts })
     },
     permiso(id, si) {
       if (largos.delete(id)) si = false
@@ -549,6 +552,8 @@ interface Vivo {
   agente: AgentName
   modelo: string
   permisos: Permisos
+  /** las reglas de la persona con que se abrió: si cambian, se abre de nuevo y la conversación sigue */
+  reglas: string
   prog: Programa | null
   abriendo: Promise<Programa> | null
   turno: Turno | null
@@ -692,6 +697,7 @@ export class Chats {
     }
     if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
     if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app)) throw new Aviso(tr('chat.enviar.tope_gasto'))
+    this.reglasDe(app)
     await this.g.antesDeMensaje?.(app)
     c.turno++
     if (c.titulo === 'Conversación nueva') c.titulo = corto(texto || 'Imagen', 60)
@@ -732,11 +738,20 @@ export class Chats {
       return { tipo: 'archivo', ruta }
     })
   }
+  private reglasDe(app: string): string {
+    try {
+      return misReglasPara(this.t.raiz, app)
+    } catch (e) {
+      // el archivo de reglas está dañado: seguir sin ellas sería romperlas callado
+      throw e instanceof NoSeGuarda ? new Aviso(e.message) : e
+    }
+  }
   private vivoPara(app: string, c: Conversacion): Vivo {
     const v = this.vivos.get(app)
-    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos) return v
+    const reglas = this.reglasDe(app)
+    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas) return v
     if (v) this.cerrarVivo(app)
-    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, prog: null, abriendo: null, turno: null }
+    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, prog: null, abriendo: null, turno: null }
     this.vivos.set(app, nuevo)
     return nuevo
   }
@@ -758,7 +773,7 @@ export class Chats {
       const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}`)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, ...(servicios ? { servicios } : {}),
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: v.reglas ? `${PIDE}\n\n${v.reglas}` : PIDE, ...(servicios ? { servicios } : {}),
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }

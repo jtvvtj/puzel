@@ -494,10 +494,10 @@ function CuerpoGrafico({ g }: { g: G }) {
     setGlobo(null)
     setMenu({ vm, x, y })
   }
-  const copiar = (texto: string) => {
+  const copiar = (texto: string, aviso = t(P + 'copiado')) => {
     if (window.puzelEscritorio) window.puzelEscritorio.copiar(texto)
     else void navigator.clipboard?.writeText(texto)
-    toast(t(P + 'copiado'))
+    toast(aviso)
   }
 
   // globo con retraso (setupDelayedHover): aparece a la derecha de la fila, se puede entrar en él
@@ -663,7 +663,7 @@ function Insignias({ refs }: { refs: RefHistoria[] }) {
 }
 
 /** El globo del commit (toHistoryItemHoverContent + getHistoryItemHover de extensions/git). */
-function Globo({ vm, r, t, datos, alEntrar, alSalir, alCopiar, alAbrirCommit }: { vm: ItemVista; r: DOMRect; t: T; datos: DatosGrafico; alEntrar: () => void; alSalir: () => void; alCopiar: (x: string) => void; alAbrirCommit: () => void }) {
+function Globo({ vm, r, t, datos, alEntrar, alSalir, alCopiar, alAbrirCommit }: { vm: ItemVista; r: DOMRect; t: T; datos: DatosGrafico; alEntrar: () => void; alSalir: () => void; alCopiar: (x: string, aviso?: string) => void; alAbrirCommit: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const [top, setTop] = useState(r.top)
   const oscuro = document.documentElement.classList.contains('dark')
@@ -687,7 +687,7 @@ function Globo({ vm, r, t, datos, alEntrar, alSalir, alCopiar, alAbrirCommit }: 
           {it.autor && (
             <p>
               <span className="codicon codicon-account" aria-hidden />{' '}
-              {it.correo ? <a className="g-enlace" href={`mailto:${it.correo}`} onClick={(e) => (e.preventDefault(), window.puzelEscritorio?.abrirEnlace(`mailto:${it.correo}`))}><strong>{it.autor}</strong></a> : <strong>{it.autor}</strong>}
+              {it.correo ? <button type="button" className="g-enlace" title={it.correo} onClick={() => alCopiar(it.correo!, t(P + 'correo_copiado', { correo: it.correo }))}><strong>{it.autor}</strong></button> : <strong>{it.autor}</strong>}
               {fecha && <>, <span className="codicon codicon-history" aria-hidden /> {haceCuanto(fecha, t)} ({new Date(fecha).toLocaleString(locale(), { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric' })})</>}
             </p>
           )}

@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 import { Badge } from '@reg/watermelon/badge/badge';
 import { Label } from '@reg/watermelon/label/label';
-import { RadioGroup, RadioGroupItem } from '@reg/watermelon/radio-group/radio-group';
+import { RadioGroup, RadioGroupItem } from '@reg/shadcn/radio-group/radio-group';
 import { FaUser, FaUsers, FaBuilding } from 'react-icons/fa6';
 
 

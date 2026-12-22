@@ -21,8 +21,8 @@
   ],
   "registryDependencies": [
     "watermelon/button",
-    "watermelon/popover",
-    "watermelon/progress"
+    "shadcn/popover",
+    "shadcn/progress"
   ],
   "props": {},
   "defaultProps": {},

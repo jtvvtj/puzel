@@ -1,4 +1,4 @@
-# Instala Puzel desde cero como lo haría una persona. A mano: en un repo privado, Mac gasta 10 veces más minutos.
+# Instala Puzel desde cero como lo haría una persona. Solo a mano.
 name: Instalar desde cero
 on:
   workflow_dispatch:

@@ -23,7 +23,7 @@
     "watermelon/input",
     "watermelon/label",
     "watermelon/separator",
-    "watermelon/tabs"
+    "shadcn/tabs"
   ],
   "props": {
     "brandName": {

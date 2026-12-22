@@ -22,8 +22,8 @@ import {
 } from "@reg/watermelon/select/select"
 import {
     Tabs, TabsList, TabsTrigger
-} from "@reg/watermelon/tabs/tabs"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@reg/watermelon/sheet/sheet"
+} from "@reg/shadcn/tabs/tabs"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@reg/shadcn/sheet/sheet"
 import {
     Dialog,
     DialogContent,
@@ -32,7 +32,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import { Command, Maximize2, Plus } from "lucide-react"
 
 import { MEETING_COLUMNS, MEETINGS } from "./data"

@@ -1,9 +1,8 @@
-# Archivos que pueden pasar el tope de tamaño de las guardias (500 KiB).
-# El tope se aplica a: todo archivo NUEVO de más de 500 KiB, y a todo archivo binario (imagen, video,
-# comprimido) de más de 500 KiB que se cambie. Un texto grande que ya existía (data/apps/index.json,
-# pnpm-lock.yaml) se puede cambiar sin estar aquí.
+# Excepciones al tope de 500 KiB que revisa .github/scripts/guardias.sh.
 #
-# Una ruta exacta por línea, sin comodines ni carpetas. Lista corta: cada versión de un archivo grande
-# se queda para siempre en la historia y todos la bajan al clonar.
-# Las líneas que empiezan con # y las vacías no cuentan.
+# Cómo se usa: escribe la ruta completa del archivo, una en cada renglón. No sirven los asteriscos ni el nombre de
+# una carpeta. Los renglones vacíos y los que empiezan con # se ignoran.
+#
+# Antes de agregar uno, prueba a achicarlo: aunque después se borre, queda en Git y hace más lenta la descarga del repo.
+# Un archivo de texto que ya estaba (data/apps/index.json, pnpm-lock.yaml) no necesita permiso para crecer.
 data/apps/vistas.json

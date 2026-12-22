@@ -24,7 +24,7 @@
     "watermelon/alert",
     "watermelon/button",
     "watermelon/input",
-    "watermelon/sheet"
+    "shadcn/sheet"
   ],
   "props": {},
   "defaultProps": {},

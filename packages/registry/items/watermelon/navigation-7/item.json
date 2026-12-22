@@ -22,7 +22,7 @@
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "shadcn/popover"
   ],
   "props": {},

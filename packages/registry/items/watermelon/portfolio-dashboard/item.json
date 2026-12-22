@@ -36,7 +36,7 @@
     "watermelon/badge",
     "watermelon/button",
     "watermelon/card",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/input",
     "shadcn/sidebar"
   ],

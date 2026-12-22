@@ -22,7 +22,7 @@
   "registryDependencies": [
     "watermelon/button",
     "watermelon/collapsible",
-    "watermelon/sheet"
+    "shadcn/sheet"
   ],
   "props": {
     "children": {

@@ -10,6 +10,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { abiertas } from './abiertas'
 import { safeTarget } from './add'
 import { encerrarAgente } from './encierro-agente'
+import { misReglasPara } from './mis-reglas/datos'
 import { prepareProject } from './open'
 
 /** Con esto en 1, un programa encerrado podría «teclear» en la terminal de afuera. WSL y los Linux de hoy lo traen en 0. */
@@ -35,19 +36,21 @@ export async function dentro(agente: string, dirPedida: string, args: string[], 
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(dir, f), { recursive: true, force: true })
     prepareProject(dir, agente, mcp)
   }
+  // las reglas que la persona escribió para esta app: el asistente las recibe al abrir
+  const reglas = misReglasPara(raiz, abierta?.id ?? basename(dir))
   const guardada = join(raiz, '.puzel', 'conversaciones', `${abierta?.id ?? basename(dir)}-${agente}`)
   mkdirSync(guardada, { recursive: true, mode: 0o700 })
   // las cuentas de servicios que usa esta app (Vercel, Supabase…) llegan por el puente de Puzel, sin la sesión
   const serv = await import('./puente-servicios').then((p) => p.paraEncierro(raiz, abierta?.id ?? basename(dir))).catch(() => null)
   const servConfig: Record<string, string> = serv && agente === 'claude' ? { 'servicios-mcp.json': JSON.stringify({ mcpServers: { servicios: serv.mcp } }) } : {}
-  const e = await encerrarAgente(dir, agente, '', serv && agente === 'claude' ? ['--mcp-config', '/tmp/casa/servicios-mcp.json', ...args] : args, {
+  const e = await encerrarAgente(dir, agente, '', [...(serv && agente === 'claude' ? ['--mcp-config', '/tmp/casa/servicios-mcp.json'] : []), ...(reglas && agente === 'claude' ? ['--append-system-prompt', reglas] : []), ...args], {
     terminal: true,
     ...(serv ? { enRed: serv.enRed } : {}),
     conserva: { de: guardada, en: CONVERSA[agente] },
     // Claude Code pregunta el color y si confía en la carpeta la primera vez: ya va contestado
-    ...(agente === 'claude' ? { archivos: { '.claude.json': JSON.stringify({ theme: 'dark', hasCompletedOnboarding: true, projects: { [dir]: { hasTrustDialogAccepted: true, enabledMcpjsonServers: ['puzel'] } } }), ...servConfig } } : {}),
+    ...(agente === 'claude' ? { archivos: { '.claude.json': JSON.stringify({ theme: 'dark', hasCompletedOnboarding: true, projects: { [dir]: { hasTrustDialogAccepted: true, enabledMcpjsonServers: ['puzel'] } } }), ...servConfig } } : reglas ? { archivos: { 'mis-reglas.md': reglas } } : {}),
   })
-  if (serv && agente === 'opencode') e.env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ mcp: { servicios: { type: 'local', command: [serv.mcp.command, ...serv.mcp.args], enabled: true, timeout: 600_000 } } })
+  if ((serv || reglas) && agente === 'opencode') e.env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ ...(reglas ? { instructions: ['/tmp/casa/mis-reglas.md'] } : {}), ...(serv ? { mcp: { servicios: { type: 'local', command: [serv.mcp.command, ...serv.mcp.args], enabled: true, timeout: 600_000 } } } : {}) })
   // Ctrl+C es para el asistente, no para esto que lo cuida
   process.on('SIGINT', () => {})
   // si la terminal se cierra de golpe, el asistente se cierra con ella

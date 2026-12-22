@@ -1,8 +1,11 @@
 # Flujos de GitHub Actions
 
-Aquí están las revisiones automáticas de Puzel. Todas corren en Linux salvo las del programa de escritorio. El repo
-es privado y el plan gratis trae 2.000 minutos al mes: un minuto de Windows cuenta como 2 y uno de Mac como 10.
-GitHub cobra cada trabajo por separado y redondea hacia arriba: un trabajo de 10 segundos cuenta como 1 minuto.
+Aquí están las revisiones automáticas de Puzel. Todas corren en Linux salvo las del programa de escritorio.
+En un repo público GitHub no cobra estos minutos; los tiempos de abajo sirven para saber cuánto esperar. Si las corres en
+una copia privada, un minuto de Windows cuenta como 2 y uno de Mac como 10.
+
+Los pull request de otras cuentas corren sin acceso a las claves del repo. La primera vez que alguien propone un cambio,
+una persona del proyecto autoriza la ejecución.
 
 Todas las acciones van fijadas por su huella (SHA) y Dependabot las pone al día cada lunes. Las dos herramientas que
 se bajan sueltas (actionlint y OSV-Scanner) tienen la versión y la huella escritas en el flujo. Dependabot no las
@@ -29,7 +32,7 @@ Si cambian `package.json`, `pnpm-lock.yaml`, `turbo.json`, `tsconfig*.json`, el 
 `.github/scripts/`, se prueba todo. A mano también se prueba todo. Lo que decide qué parte corre está en
 `.github/scripts/detectar.sh` (una lista de rutas fácil de leer y de cambiar).
 
-**Gasto:** un PR que solo cambia documentación gasta unos 3 minutos. Uno que toca el motor, unos 12. Uno que toca
+**Duración:** un PR que solo cambia documentación usa unos 3 minutos. Uno que toca el motor, unos 12. Uno que toca
 todo, unos 20.
 
 **El único resultado que importa es `todo-paso`.** Pasa si todo lo que corrió pasó. Un trabajo que no corrió porque
@@ -41,10 +44,9 @@ reglas cada vez que se agrega o se cambia el nombre de un trabajo.
 
 Son baratas: no instalan nada y tardan segundos (`.github/scripts/guardias.sh`).
 
-- **Tamaño:** un archivo nuevo de más de 500 KiB, o un binario (imagen, video, comprimido) de más de 500 KiB que se
-  cambie, hace fallar la revisión. Todo lo que entra al repo se queda para siempre en la historia y todos lo bajan
-  al clonar. Si un archivo de verdad tiene que ir, su ruta va en `.github/tamano-permitido.txt`. Un texto grande que
-  ya existía (como `data/apps/index.json`) se puede cambiar sin anotarlo.
+- **Tamaño:** nada nuevo puede pesar más de 500 KiB, y tampoco una imagen, un video o un comprimido que cambies. Así el
+  repo se baja rápido. Los textos grandes que ya estaban (como `data/apps/index.json`) sí pueden crecer. Las excepciones
+  se anotan en `.github/tamano-permitido.txt`.
 - **Claves a la vista:** busca en todo el repo cosas con forma de clave (GitHub, Anthropic, OpenAI, AWS, Google,
   Mercado Pago, Stripe, Slack, npm, Hugging Face, Resend, llaves privadas). Los patrones están en
   `.github/claves.txt`, un patrón por línea, sin comentarios ni líneas vacías (una línea vacía encontraría todo).
@@ -64,8 +66,6 @@ Una dependencia que estaba bien puede tener una falla publicada después: por es
 nada. Si encuentra algo, la ejecución falla (GitHub te manda un correo) y la lista queda en el resumen de la
 ejecución. No cambia nada solo.
 
-Los resultados no van a la pestaña «Seguridad»: en un repo privado eso pide GitHub Advanced Security, que es de pago.
-
 Para aceptar a sabiendas una falla que no te afecta, crea `osv-scanner.toml` en la raíz:
 
 ```toml
@@ -75,47 +75,43 @@ ignoreUntil = 2027-03-01
 reason = "Solo afecta al servidor de desarrollo, que Puzel no expone"
 ```
 
-**Gasto:** 1 minuto por ejecución, unos 5 al mes.
+**Duración:** 1 minuto.
 
 ## CodeQL (`codeql.yml`): errores de seguridad en el código propio
 
-**Cuándo corre:** solo a mano.
+**Cuándo corre:** los lunes y a mano.
 
 **Qué hace:** el análisis de código de GitHub busca errores de seguridad en el JavaScript y TypeScript propio:
 inyecciones, rutas sin validar, datos que se filtran. No revisa los componentes copiados de otros
 (`packages/registry/items`).
 
-**Por qué solo a mano y por qué hoy no hace nada:** en un repo privado CodeQL necesita GitHub Advanced Security
-(hoy se llama GitHub Code Security), que se paga aparte y solo existe para cuentas de equipo o empresa, no para
-el plan gratis. Usarlo en código privado sin esa licencia no está permitido. Mientras el repo sea privado,
-el flujo termina en segundos y lo explica en el resumen. Si el repo pasa a ser público, CodeQL es gratis: basta
-con agregar un horario en `on:` (por ejemplo `schedule: [{ cron: '0 10 * * 1' }]`) y los hallazgos aparecen en la
-pestaña «Seguridad».
+Los hallazgos aparecen en la pestaña «Seguridad», que solo ven quienes mantienen el repo. Es gratis en repos públicos. En
+una copia privada pide un plan de pago de GitHub: ahí no analiza nada y lo dice en el resumen.
 
-**Gasto:** hoy 1 minuto. Con el repo público, unos 10 a 15 minutos (gratis en repos públicos).
+**Duración:** unos 10 a 15 minutos.
 
 ## Instalar desde cero (`instalar.yml`)
 
 **Cuándo corre:** solo a mano. **Qué hace:** instala Puzel como lo haría una persona, en Linux y en Mac, crea un
-proyecto y lo compila. **Gasto:** unos 5 minutos de Linux y unos 10 de Mac (que cuentan como 100).
+proyecto y lo compila. **Duración:** unos 5 minutos en Linux y unos 10 en Mac.
 
 ## Escritorio (`escritorio.yml`)
 
 **Cuándo corre:** a mano, o al subir una etiqueta de versión (`v*`). **Qué hace:** arma y prueba el programa de
-escritorio en Linux, Windows y Mac, y con una etiqueta deja un borrador de versión con los instaladores firmados.
-**Gasto:** el más caro, sobre todo por Mac. Ver los comentarios al comienzo del archivo.
+escritorio en Linux, Windows y Mac, y con una etiqueta deja un borrador de versión con los instaladores y sus huellas.
+**Duración:** el más largo. Ver los comentarios al comienzo del archivo.
 
 ## Revisión semanal del catálogo (`catalogo-semanal.yml`)
 
 **Cuándo corre:** los lunes a las 06:23 UTC y a mano. **Qué hace:** pregunta a GitHub si cada app del catálogo sigue
 viva (borrada o privada, archivada, licencia cambiada, dueño o nombre cambiado). **No borra nada:** deja las marcas en un
 archivo descargable `revision-semanal` (30 días) y un resumen. Si cambian más del 3 % de golpe, no propone nada y queda
-en rojo: eso es una falla de GitHub, no borrados reales. El archivo se lleva al repo privado de origen
-(`gh run download -R jtvvtj/puzel -n revision-semanal`) y entra con la siguiente actualización. **Gasto:** unos 10 minutos.
+en rojo: eso es una falla de GitHub, no borrados reales. Una persona baja el archivo
+(`gh run download -R jtvvtj/puzel -n revision-semanal`), lo mira y lo suma en una versión siguiente. **Duración:** unos 10 minutos.
 
 ## Prueba de actualización (`actualizacion.yml`)
 
 **Cuándo corre:** sola cuando «Escritorio» termina bien con una etiqueta `v*`, y a mano. **Qué hace:** instala la versión
 anterior publicada, deja datos de prueba (idioma, tema, una app con una nota), pone la nueva encima y revisa que todo
 siga ahí, en Linux, Windows y Mac. Si todavía no hay una versión anterior publicada, se omite con un aviso. Mira que haya
-pasado antes de publicar el borrador de la versión. **Gasto:** unos 125 minutos de la cuota por versión.
+pasado antes de publicar el borrador de la versión. **Duración:** unos 25 minutos.

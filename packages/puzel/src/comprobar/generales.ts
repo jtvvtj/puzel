@@ -35,7 +35,8 @@ export async function conNavegador(a: App, f: (nav: import('@playwright/test').B
   } catch {
     throw new NoSePudo(t('comprobar-generales.generales.falta_playwright'))
   }
-  const nav = await pw.chromium.launch()
+  // el video y la voz entre navegadores (WebRTC) no pasan por el proxy: sin esto, una página podría hablar con otro sitio
+  const nav = await pw.chromium.launch({ args: ['--force-webrtc-ip-handling-policy=disable_non_proxied_udp'] })
   // tsx agrega __name a las funciones; dentro de la página no existe
   const contexto = nav.newContext.bind(nav)
   nav.newContext = async (o) => {

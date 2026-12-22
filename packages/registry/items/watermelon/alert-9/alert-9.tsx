@@ -12,7 +12,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from '@reg/watermelon/avatar/avatar';
-import { Progress } from '@reg/watermelon/progress/progress';
+import { Progress } from '@reg/shadcn/progress/progress';
 
 const Alert9 = () => {
   const [progress, setProgress] = useState(0);

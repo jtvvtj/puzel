@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 import { Label } from "@reg/watermelon/label/label";
-import { RadioGroup, RadioGroupItem } from "@reg/watermelon/radio-group/radio-group";
+import { RadioGroup, RadioGroupItem } from "@reg/shadcn/radio-group/radio-group";
 
 const RadioGroup11 = () => {
   const id = useId();

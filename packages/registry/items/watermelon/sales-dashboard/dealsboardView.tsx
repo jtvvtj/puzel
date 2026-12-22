@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogClose,
-} from '@reg/watermelon/dialog/dialog';
+} from '@reg/shadcn/dialog/dialog';
 import { Input } from '@reg/watermelon/input/input';
 
 export const DealsBoardView = () => {

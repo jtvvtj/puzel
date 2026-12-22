@@ -1,10 +1,10 @@
 # Análisis de código de GitHub (CodeQL) para JavaScript y TypeScript: busca errores de seguridad en el código propio
-# (inyecciones, rutas sin validar, datos que se filtran). SOLO A MANO, y solo hace algo si el repo es público:
-# en un repo privado CodeQL pide GitHub Advanced Security (GitHub Code Security), que no viene en el plan gratis.
-# Mientras el repo sea privado, la ejecución termina en segundos y lo explica. Si el repo pasa a ser público,
-# se puede agregar un horario semanal (ver README de esta carpeta).
+# (inyecciones, rutas sin validar, datos que se filtran). Corre los lunes y a mano. Es gratis en repos públicos; en una
+# copia privada pide un plan de pago de GitHub, así que ahí termina en segundos y lo explica.
 name: CodeQL
 on:
+  schedule:
+    - cron: '0 10 * * 1'
   workflow_dispatch:
 permissions: { contents: read }
 concurrency:
