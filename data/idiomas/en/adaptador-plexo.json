@@ -1,0 +1,7 @@
+{
+  "adaptador.plexo.clave.ambiente": "«testing» to test without real money or «produccion» to charge for real, without accents. It's required: Plexo credentials don't say which environment they're from.",
+  "adaptador.plexo.clave.api_key": "Your Plexo apiKey. Plexo support gives it to you, one for testing and another for production. It's secret: it goes only in .env.",
+  "adaptador.plexo.clave.client_id": "Your Plexo clientId. Plexo support gives it to you along with the apiKey, one for each environment.",
+  "adaptador.plexo.clave.merchant_id": "Your store's number in Plexo (merchantId), from the same environment as the clientId. Plexo support gives it to you.",
+  "adaptador.plexo.uso": "crearPago({ orden, monto, moneda, avisarEn, volverA }) and send the person to irA. When Plexo notifies avisarEn: leerAviso(rawBody) only to get the id, then consultarPago(aviso.idPago, { orden, monto, moneda }); deliver only if pagado and primeraVez(result.clave) (the notification isn't signed: anyone can make up its clave)."
+}

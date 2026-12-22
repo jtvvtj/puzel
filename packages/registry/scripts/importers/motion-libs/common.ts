@@ -673,7 +673,7 @@ export function ensureDefaultExport(code: string): string {
 }
 
 // ---------------------------------------------------------------------------------------------
-// shadcn base (otro agente es dueño de items/shadcn: solo se crea si no existe)
+// shadcn base (items/shadcn lo arma su propio importer: aquí solo se crea si no existe)
 // ---------------------------------------------------------------------------------------------
 export async function ensureShadcnBase(names: Iterable<string>): Promise<string[]> {
   const failed: string[] = []

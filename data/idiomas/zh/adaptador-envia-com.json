@@ -1,0 +1,5 @@
+{
+  "adaptador.envia_com.clave.ambiente": "填「pruebas」（sandbox：假运单，不收费）或「produccion」（真实运单，从你的余额扣费）。这一项必填：token 本身看不出属于哪个环境。",
+  "adaptador.envia_com.clave.token": "你的 Envia token。在你的 Envia 账户 → Desarrolladores 创建；测试用的要在 accounts-sandbox.envia.com 另开账户创建（每个 token 只能在自己的环境里用）。它是机密：只能放在 .env 里。",
+  "adaptador.envia_com.uso": "调用 cotizar({ origen, destino, paquetes, paqueterias: ['dhl', 'fedex', 'estafeta'] })，显示各个选项（从便宜到贵）；crearEtiqueta({ origen, destino, paquetes, paqueteria, servicio, llave })，保存 guia 和 etiqueta；用 rastrear([guia]) 查看运送进度。"
+}

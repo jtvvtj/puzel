@@ -59,6 +59,20 @@ describe('adaptador Redsys (TPV Virtual por redirección)', () => {
     })
   }
 
+  it('seguridad: la vuelta con parámetros firmados y la notificación del mismo pago entregan una sola vez', async () => {
+    const pedido = '2026A0000040'
+    await enviar(crearPago(pago(pedido), f.env))
+    const firmado = f.pagar(pedido, '0000')
+    let entregas = 0
+    // la vuelta a exitoA trae los mismos parámetros firmados (query) y la notificación llega por POST, a veces repetida
+    for (const datos of [new URLSearchParams(firmado.toString()), firmado.toString(), Object.fromEntries(firmado)]) {
+      const r = verificarNotificacion(datos, { pedido, monto: 4345 }, f.env)
+      expect(r.clave).toBe(`redsys:${pedido}`)
+      if (r.aprobado && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
+
   it('tarjeta denegada: la notificación es válida pero no queda aprobada', async () => {
     const form = crearPago(pago('2026A0000020'), f.env)
     await enviar(form)

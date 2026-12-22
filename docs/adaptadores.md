@@ -47,6 +47,18 @@ de prueba públicas) y `openrouter` (IA, con límites y modelos gratis).
   (Resend: `RESEND_API_KEY` y `CORREO_DESDE`; Mercado Pago: `MP_ACCESS_TOKEN`).
 - `obligatoria: true` = sin ella no funciona con la cuenta real; «Terminar» la pide. Las opcionales salen marcadas
   «(Opcional.)» en `.env.example`.
+- `grupos` (opcional) = «una de estas formas», para servicios que se conectan de varias maneras. Cada grupo es una forma
+  completa; basta con que estén puestas todas las claves de **una** forma (además de las `obligatoria: true`). Las claves
+  de los grupos van con `obligatoria: false`, existen en `claves`, no se repiten y hay al menos dos formas. En
+  `.env.example` salen marcadas «(Forma 1 de 2.)»; en la Tienda, «Forma 1»; y «Terminar» (`conexionesAgregadas` →
+  `clavesQueFaltan`) solo pide lo que falta de la forma más avanzada si ninguna está completa. Ejemplo (Gmail):
+
+  ```json
+  "grupos": [
+    ["GMAIL_CLIENTE_ID", "GMAIL_CLIENTE_SECRETO", "GMAIL_TOKEN_REFRESCO"],
+    ["GMAIL_CUENTA_SERVICIO_CORREO", "GMAIL_CUENTA_SERVICIO_LLAVE"]
+  ]
+  ```
 - `secreta: true` = clave, token o firma: nunca se muestra en la pantalla ni se escribe con valor.
 - `explica` y `uso`: **claves de texto**, no texto. Formato `adaptador.<id con _ en vez de ->.<qué>`.
   `explica` dice qué es y **dónde se saca** («Se crea en resend.com, en API Keys»). `uso` dice qué función llamar.
@@ -71,6 +83,14 @@ Reglas (la prueba común `packages/puzel/test/adaptadores.test.ts` revisa varias
   las de integración de Transbank), con el enlace de dónde salen.
 - Si el servicio tiene modo de prueba y modo real, el modo real se elige con una variable explícita
   (`WEBPAY_AMBIENTE=produccion`), nunca por defecto.
+- **Todo adaptador que cobra devuelve `clave` estable del pago confirmado y su ejemplo usa
+  `r.pagado && primeraVez(r.clave)`** (o `r.aprobado`). La `clave` va en el resultado de la consulta o confirmación del
+  pago (`<servicio>:<id del pago u orden>`) y sale de lo que respondió la API o de datos firmados, nunca de cabeceras
+  sin firma ni de un aviso sin firma. Así una app que confirma por dos caminos (la vuelta del navegador y el aviso) o
+  recibe avisos repetidos o inventados entrega una sola vez. Primero `pagado`, después `primeraVez`: una consulta antes
+  de pagar no gasta la clave. El módulo exporta `primeraVez(clave)`, y su prueba confirma por la vuelta y luego por el
+  aviso del mismo pago (la segunda vez `primeraVez(r.clave)` es `false`). La prueba común lo revisa en los de categoría
+  `pagos`.
 
 ### falso.ts (servidor de mentira)
 

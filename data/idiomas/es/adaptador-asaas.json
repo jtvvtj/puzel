@@ -1,0 +1,7 @@
+{
+  "adaptador.asaas.clave.ambiente": "«sandbox» para probar o «produccion» para cobrar de verdad, sin tildes. Siempre va, y la clave de API tiene que ser de ese mismo ambiente.",
+  "adaptador.asaas.clave.api_key": "Tu clave de API de Asaas: en sandbox empieza con $aact_hmlg_ y en producción con $aact_prod_. Se crea en tu cuenta Asaas → Integrações → Chaves de API (la de sandbox, en tu cuenta de sandbox.asaas.com). Es secreta: va solo en .env, entre comillas simples por el signo $.",
+  "adaptador.asaas.clave.nombre_app": "Opcional. El nombre de tu app, que va en el User-Agent de cada llamada (Asaas lo exige en las cuentas nuevas). Si no lo pones, va «app-hecha-con-puzel».",
+  "adaptador.asaas.clave.webhook_token": "Un texto largo y al azar que inventas tú (32 caracteres o más) y pones como «token de autenticação» al crear el webhook en Asaas. Sirve para reconocer que el aviso viene de Asaas. No uses la clave de API. Es secreto: va solo en .env.",
+  "adaptador.asaas.uso": "crearCliente({ nombre, cpfCnpj }) y crearCobro({ cliente, medio: 'PIX', monto, vence, referencia }); manda a la persona a irA o muestra pixDelCobro(id). En la ruta del webhook, verificarAviso(cuerpoCrudo, cabecera asaas-access-token) y consultarCobro(aviso.cobroId, { referencia, monto }). Entrega solo si pagado y primeraVez(resultado.clave): así los avisos repetidos (y la vuelta) del mismo cobro no entregan dos veces."
+}

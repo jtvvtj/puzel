@@ -101,3 +101,31 @@ it('la descripción sale en el idioma de la pantalla cuando está traducida', as
   ponerIdioma('es')
   expect(descripcionDe({ r: 'nadie/no-existe', d: 'original' } as Parameters<typeof descripcionDe>[0])).toBe('original')
 })
+
+it('la revisión semanal: una borrada o privada se oculta, una archivada o con otra licencia lo avisa, y nada se borra del índice', () => {
+  const marcas = join(raiz, 'data', 'apps', 'revision-semanal.json')
+  writeFileSync(marcas, JSON.stringify({ v: 1, revisado: '2026-12-21', marcas: {
+    'e__juego-viejo': { repo: 'e/juego-viejo', estados: ['no-responde'], detalle: 'no responde', desde: '2026-12-21' },
+    'b__odoo': { repo: 'b/odoo', estados: ['archivado'], detalle: 'archivado', desde: '2026-12-21' },
+    'c__ghidra': { repo: 'c/ghidra', estados: ['licencia'], detalle: 'licencia', licenciaAntes: 'Apache-2.0', licenciaAhora: 'AGPL-3.0', desde: '2026-12-21' },
+    'raro': { repo: 'f/juego', estados: ['otra-cosa'], detalle: 'x', desde: '2026-12-21' },
+  } }))
+  try {
+    H.olvidarHechas()
+    expect(H.hechas().total).toBe(6)
+    expect(H.hecha('e/juego-viejo')).toBeNull()
+    expect(H.hecha('b/odoo')!.marcas).toEqual(['Su autor la dejó de mantener: ya no recibe arreglos ni mejoras. Puedes usarla igual, pero los arreglos te tocan a ti.'])
+    expect(H.hecha('c/ghidra')!.marcas.join()).toMatch(/^Cambió su licencia a AGPL-3\.0/)
+    // «¿La puedo usar?» ya habla de la licencia nueva
+    expect(H.hecha('c/ghidra')).toMatchObject({ licencia: 'AGPL-3.0', permiso: 'compartir' })
+    expect(H.hecha('f/juego')!.marcas).toEqual([])
+    expect(H.hecha('a/tienda')!.marcas).toEqual([])
+    // un archivo roto no rompe la lista
+    writeFileSync(marcas, '{no es json')
+    H.olvidarHechas()
+    expect(H.hechas().total).toBe(7)
+  } finally {
+    rmSync(marcas, { force: true })
+    H.olvidarHechas()
+  }
+})

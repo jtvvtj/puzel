@@ -1,0 +1,7 @@
+{
+  "adaptador.dlocal.clave.ambiente": "«sandbox» para probar sin dinero real o «produccion» para cobrar de verdad, sin tildes. Es obligatoria: las credenciales de dLocal no dicen de qué ambiente son.",
+  "adaptador.dlocal.clave.secret_key": "Tu Secret key de dLocal: firma cada llamada y cada aviso. Se muestra una sola vez al crear las credenciales. Es secreta: va solo en .env.",
+  "adaptador.dlocal.clave.x_login": "Tu x-login de dLocal: identifica tu cuenta. Se saca en dashboard.dlocal.com → Settings → Integration, con el interruptor en Sandbox (pruebas) o Live (de verdad). La cuenta la abre el equipo de ventas de dLocal.",
+  "adaptador.dlocal.clave.x_trans_key": "Tu x-trans-key de dLocal, del mismo lugar y del mismo ambiente que el x-login. Es secreta: va solo en .env.",
+  "adaptador.dlocal.uso": "crearPago({ orden, monto, moneda, pais, pagador, avisarEn, volverA }) y manda a la persona a irA. Cuando dLocal avise en avisarEn: verificarAviso(cuerpoCrudo, cabeceras) y consultarPago(aviso.id, { orden, monto, moneda }) (también al volver, con el id que guardaste). Entrega solo si pagado y primeraVez(resultado.clave): así la vuelta y el aviso del mismo pago no entregan dos veces."
+}

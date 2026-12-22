@@ -1,0 +1,10 @@
+{
+  "adaptador.efi_pix.clave.ambiente": "«homologacion» para probar o «produccion» para cobrar de verdad, sin tildes. Es obligatoria porque las credenciales no dicen de qué ambiente son.",
+  "adaptador.efi_pix.clave.aviso_hmac": "Opcional. Un texto largo y al azar (32 caracteres o más) que va en la dirección del aviso (?hmac=…), para reconocer los avisos de Efí. Es secreto: va solo en .env.",
+  "adaptador.efi_pix.clave.certificado": "La ruta del certificado .p12 que da Efí (por ejemplo ./certificados/homologacion.p12). Se crea en tu cuenta Efí → API → Meus Certificados → elige el ambiente → Novo Certificado, y se baja una sola vez. Guárdalo fuera de la carpeta pública y no lo subas a GitHub.",
+  "adaptador.efi_pix.clave.certificado_clave": "Opcional. La contraseña del certificado .p12, solo si tiene una (el de Efí normalmente no tiene). Es secreta: va solo en .env.",
+  "adaptador.efi_pix.clave.chave_pix": "Tu clave Pix registrada en la cuenta Efí (correo, celular, CPF/CNPJ o clave aleatoria). A ella llegan los pagos.",
+  "adaptador.efi_pix.clave.client_id": "El Client_Id de tu aplicación en Efí: tu cuenta Efí → API → Aplicações. Hay uno para Homologação (pruebas) y otro para Produção.",
+  "adaptador.efi_pix.clave.client_secret": "El Client_Secret de tu aplicación en Efí, en el mismo lugar y del mismo ambiente que el Client_Id. Es secreto: va solo en .env.",
+  "adaptador.efi_pix.uso": "crearCobroPix({ monto }) da copiaYPega (para el QR) y el txid; guárdalo con tu pedido. consultarCobro(txid, { monto }) dice si está pagado. Para avisos, registrarAviso(url) una vez y en la ruta verificarAviso(cuerpoCrudo, hmac de la dirección); por cada pago, consultarCobro(txid, { monto }) y entrega solo si pagado y primeraVez(resultado.clave) (la clave del aviso la puede inventar cualquiera)."
+}

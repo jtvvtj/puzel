@@ -1,0 +1,8 @@
+{
+  "adaptador.tiendanube.clave.access_token": "El token de acceso de la tienda. Lo entrega cambiarCodigo(code) cuando la tienda instala tu app; no vence hasta que la desinstalen. Es secreto: va solo en .env.",
+  "adaptador.tiendanube.clave.app_id": "El id (número) de tu app en Tiendanube. Se ve en tu panel de socio de Tiendanube, en Aplicaciones → tu app. Registrarse como socio es gratis.",
+  "adaptador.tiendanube.clave.client_secret": "El Client Secret de tu app, del mismo lugar que el id. Sirve para instalar la app y para revisar que los avisos vengan de Tiendanube. Es secreto: va solo en .env.",
+  "adaptador.tiendanube.clave.store_id": "El número de la tienda conectada (user_id). Lo entrega cambiarCodigo(code) junto con el token.",
+  "adaptador.tiendanube.clave.user_agent": "El nombre de tu app y un correo de contacto, por ejemplo «Mi tienda (hola@mitienda.cl)». Tiendanube lo pide en cada llamada.",
+  "adaptador.tiendanube.uso": "Para conectar una tienda: enlaceInstalar(estado) y, al volver, cambiarCodigo(code). Después: listarProductos(), crearProducto({ nombre, precio, stock }), listarPedidos({ estadoPago }), consultarPedido(id). Avisos: registrarAviso('order/paid', url) y verificarAviso(cuerpoCrudo, cabecera x-linkedstore-hmac-sha256)."
+}

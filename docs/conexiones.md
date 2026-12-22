@@ -1,6 +1,6 @@
 # Tienda de conexiones: investigación (2026-12-21)
 
-Catálogo: `data/conexiones/conexiones.yml` más las regiones de `data/conexiones/regiones/` (394 conexiones activas). Lo revisa `packages/puzel/src/conexiones.ts`
+Catálogo: `data/conexiones/conexiones.yml` más las regiones de `data/conexiones/regiones/` (390 conexiones activas, tras unir las repetidas). Lo revisa `packages/puzel/src/conexiones.ts`
 (prueba: `packages/puzel/test/conexiones.test.ts`). La pantalla es la **Tienda de conexiones** (`/conexiones`, en el menú
 «Para tu app»; código en `apps/studio/src/routes/conexiones/TiendaPage.tsx`), que el motor alimenta con `GET /conexiones`
 (`packages/puzel/src/conexiones-rutas.ts`). Las que tienen adaptador muestran «Agregar a tu app»: formato y paso a paso en

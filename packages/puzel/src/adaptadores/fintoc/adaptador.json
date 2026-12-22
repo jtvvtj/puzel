@@ -1,0 +1,11 @@
+{
+  "id": "fintoc",
+  "modulo": "modulo.ts",
+  "archivo": "fintoc.ts",
+  "claves": [
+    { "nombre": "FINTOC_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.fintoc.clave.ambiente" },
+    { "nombre": "FINTOC_SECRET_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.fintoc.clave.secret_key" },
+    { "nombre": "FINTOC_WEBHOOK_SECRET", "obligatoria": false, "secreta": true, "explica": "adaptador.fintoc.clave.webhook_secret" }
+  ],
+  "uso": "adaptador.fintoc.uso"
+}

@@ -1,0 +1,7 @@
+{
+  "adaptador.tilopay.clave.ambiente": "«pruebas» o «produccion» (cobrar de verdad), sin tildes. Tiene que calzar con el modo que tienes activo en el panel de Tilopay. Es obligatoria: las credenciales y la dirección son las mismas en los dos modos.",
+  "adaptador.tilopay.clave.clave_api": "La contraseña de API que va con tu usuario, en el mismo lugar. Es secreta: va solo en .env.",
+  "adaptador.tilopay.clave.llave": "La llave de integración (key) de Tilopay, en el mismo lugar. Es secreta: va solo en .env.",
+  "adaptador.tilopay.clave.usuario_api": "Tu usuario de API de Tilopay. Está en admin.tilopay.com → Platform integrations (Integraciones).",
+  "adaptador.tilopay.uso": "crearPago({ monto, moneda: 'CRC' | 'USD', referencia, volverA, cliente }) y manda a la persona a irA; cuando vuelva (o llegue el aviso), leerAviso(datos) para saber la referencia y consultarPago(referencia, { monto, moneda }); entrega solo si aprobado y primeraVez(resultado.clave). SINPE Móvil todavía no (su documentación no alcanza)."
+}

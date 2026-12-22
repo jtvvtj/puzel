@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { IndexRow } from '../../../../../packages/catalog/src/index-format'
-import { activeFilterCount, cleanDesc, cloneCommand, emptyFilters, filterRows, isVerified, licenseFamily, platformGroupsOf, relativeDate, repoHref, safeHref, scoreBreakdown } from './catalog'
+import { activeFilterCount, cleanDesc, cloneCommand, emptyFilters, filterRows, isVerified, licenseFamily, platformGroupsOf, relativeDate, repoHref, safeHref, scoreBreakdown, textosMarca } from './catalog'
 
 const row = (o: Partial<IndexRow>): IndexRow => ({
   id: 'a__b',
@@ -104,5 +104,15 @@ describe('formato', () => {
     expect(relativeDate('2026-11-14', now)).toBe('hoy')
     expect(relativeDate('2026-11-04', now)).toBe('hace 10 días')
     expect(relativeDate('2024-11-01', now)).toBe('hace 2 años')
+  })
+})
+
+describe('textosMarca (revisión semanal)', () => {
+  const t = (k: string, v?: Record<string, string | number>) => (v ? `${k}:${JSON.stringify(v)}` : k)
+  it('archivada, licencia cambiada (a otra o a ninguna) y sin marca', () => {
+    expect(textosMarca(null, t)).toEqual([])
+    expect(textosMarca({ oculta: false, archivada: true, licenciaCambio: false, licencia: null }, t)).toEqual(['catalogo-inicio.marca.archivada'])
+    expect(textosMarca({ oculta: false, archivada: false, licenciaCambio: true, licencia: 'GPL-3.0' }, t)).toEqual(['catalogo-inicio.marca.licencia:{"licencia":"GPL-3.0"}'])
+    expect(textosMarca({ oculta: true, archivada: false, licenciaCambio: true, licencia: null }, t)).toEqual(['catalogo-inicio.marca.no_responde', 'catalogo-inicio.marca.sin_licencia'])
   })
 })

@@ -1,0 +1,5 @@
+{
+  "adaptador.envia_com.clave.ambiente": "«pruebas» (sandbox: fake labels, no charges) or «produccion» (real labels, charged to your balance). It's required: the token doesn't say which environment it belongs to.",
+  "adaptador.envia_com.clave.token": "Your Envia token. You create it in your Envia account → Desarrolladores; for testing, in a separate account at accounts-sandbox.envia.com (each token only works in its own environment). It's secret: it goes only in .env.",
+  "adaptador.envia_com.uso": "cotizar({ origen, destino, paquetes, paqueterias: ['dhl', 'fedex', 'estafeta'] }) and show the options (cheapest first); crearEtiqueta({ origen, destino, paquetes, paqueteria, servicio, llave }) and keep guia and etiqueta; rastrear([guia]) to see how it's going."
+}

@@ -109,7 +109,7 @@ export function montarFalso(s: Servicios) {
     /** El aviso que PayPal mandaría tras capturar, con sus cabeceras. */
     aviso(id: string, tipo = 'PAYMENT.CAPTURE.COMPLETED') {
       const p = pedidos.get(id)!
-      const crudo = JSON.stringify({ id: `WH-${randomBytes(8).toString('hex').toUpperCase()}`, event_version: '1.0', create_time: new Date().toISOString(), resource_type: 'capture', event_type: tipo, resource: { id: p.captura?.id ?? p.id, status: 'COMPLETED', custom_id: p.custom_id, amount: { currency_code: p.currency_code, value: p.value } } })
+      const crudo = JSON.stringify({ id: `WH-${randomBytes(8).toString('hex').toUpperCase()}`, event_version: '1.0', create_time: new Date().toISOString(), resource_type: 'capture', event_type: tipo, resource: { id: p.captura?.id ?? p.id, status: 'COMPLETED', custom_id: p.custom_id, amount: { currency_code: p.currency_code, value: p.value }, supplementary_data: { related_ids: { order_id: p.id } } } })
       const firma = randomBytes(32).toString('base64')
       firmas.set(firma, crudo)
       const cabeceras = {

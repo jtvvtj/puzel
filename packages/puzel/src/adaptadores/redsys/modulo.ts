@@ -11,7 +11,9 @@
  *   2. Redsys avisa a `avisarA` (POST con Ds_SignatureVersion, Ds_MerchantParameters y Ds_Signature). Ahí:
  *        const r = verificarNotificacion(cuerpoDelFormulario, { pedido: '2026A0001234', monto: 4345 })   // si la firma no calza, lanza error
  *        if (r.aprobado && primeraVez(r.clave)) entregar()
- *      La vuelta de la persona a exitoA no sirve para dar por pagado: vale solo la notificación firmada.
+ *      La vuelta de la persona a exitoA sin parámetros firmados no sirve para dar por pagado. Si vuelve con
+ *      Ds_MerchantParameters y Ds_Signature, pásalos por verificarNotificacion y usa el mismo if: r.clave es una por
+ *      pedido (sale de los datos firmados) y la vuelta y la notificación del mismo pago no entregan dos veces.
  *
  * Firma: HMAC_SHA256_V1 (la clave del comercio, decodificada de Base64, cifra el número de pedido con 3DES y con eso se
  * calcula el HMAC-SHA256 de Ds_MerchantParameters) o HMAC_SHA512_V2 (AES + HMAC-SHA512, la que documenta hoy
@@ -159,7 +161,7 @@ export interface Notificacion {
   moneda: string
   autorizacion?: string
   datos?: string
-  /** pedido + código: Redsys puede notificar más de una vez; guárdala para no entregar dos veces. */
+  /** Una por pedido (sale de los datos firmados): úsala con primeraVez para no entregar dos veces. */
   clave: string
   /** true = entorno de pruebas: nadie pagó de verdad. En tu tienda publicada, no entregues nada si es true. */
   pruebas: boolean
@@ -220,7 +222,7 @@ export function verificarNotificacion(datos: URLSearchParams | Record<string, un
     moneda: p.DS_CURRENCY ?? '',
     autorizacion: p.DS_AUTHORISATIONCODE?.trim() || undefined,
     datos: p.DS_MERCHANTDATA,
-    clave: `${pedido}:${codigo}`,
+    clave: `redsys:${pedido}`,
     pruebas: !c.produccion,
     parametros: p,
   }

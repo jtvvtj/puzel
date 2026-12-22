@@ -32,6 +32,7 @@ export const Clave = z.object({
   explica: z.string().regex(CLAVE_TEXTO),
 }).strict()
 
+const NOMBRE_CLAVE = /^[A-Z][A-Z0-9_]{1,60}$/
 export const Manifiesto = z.object({
   id: z.string().regex(ID),
   /** Archivo de esta carpeta que se copia (casi siempre modulo.ts). */
@@ -41,8 +42,44 @@ export const Manifiesto = z.object({
   claves: z.array(Clave).min(1),
   /** Clave del texto con el uso en una o dos frases (qué función llamar). */
   uso: z.string().regex(CLAVE_TEXTO),
-}).strict()
+  /**
+   * «Una de estas formas»: cuando el servicio se conecta de varias maneras (Gmail: con tu cuenta por OAuth o con una
+   * cuenta de servicio), cada grupo es una forma completa. Basta con que estén puestas todas las claves de UNA forma
+   * (además de las `obligatoria: true`). Las claves de los grupos van con `obligatoria: false`.
+   */
+  grupos: z.array(z.array(z.string().regex(NOMBRE_CLAVE)).min(1)).min(2).optional(),
+}).strict().superRefine((m, ctx) => {
+  const claves = new Map(m.claves.map((c) => [c.nombre, c]))
+  const vistas = new Set<string>()
+  for (const g of m.grupos ?? []) for (const n of g) {
+    const c = claves.get(n)
+    if (!c) ctx.addIssue({ code: 'custom', path: ['grupos'], message: `${n} está en grupos pero no en claves` })
+    else if (c.obligatoria) ctx.addIssue({ code: 'custom', path: ['grupos'], message: `${n} está en una forma: va con obligatoria: false` })
+    if (vistas.has(n)) ctx.addIssue({ code: 'custom', path: ['grupos'], message: `${n} está en dos formas` })
+    vistas.add(n)
+  }
+})
 export type Manifiesto = z.infer<typeof Manifiesto>
+
+/** En qué forma (1, 2…) está una clave, o null si no es de ninguna. */
+export const formaDe = (m: Pick<Manifiesto, 'grupos'>, nombre: string) => {
+  const i = (m.grupos ?? []).findIndex((g) => g.includes(nombre))
+  return i < 0 ? null : i + 1
+}
+/**
+ * Las claves que faltan para que funcione: las obligatorias sin poner y, si tiene formas y ninguna está completa, las
+ * que faltan de la forma más avanzada (la primera si empatan).
+ */
+export function clavesQueFaltan(m: Pick<Manifiesto, 'claves' | 'grupos'>, puesta: (nombre: string) => boolean): string[] {
+  const faltan = m.claves.filter((c) => c.obligatoria && !puesta(c.nombre)).map((c) => c.nombre)
+  if (!m.grupos?.length) return faltan
+  const porForma = m.grupos.map((g) => g.filter((n) => !puesta(n)))
+  if (porForma.some((f) => !f.length)) return faltan
+  const avance = (g: string[], f: string[]) => (g.length - f.length) / g.length
+  let mejor = 0
+  porForma.forEach((f, i) => { if (avance(m.grupos![i]!, f) > avance(m.grupos![mejor]!, porForma[mejor]!)) mejor = i })
+  return [...faltan, ...porForma[mejor]!]
+}
 
 /** Todos los adaptadores (cada carpeta con adaptador.json). `carpeta` solo para pruebas. */
 export function adaptadores(carpeta = CARPETA_ADAPTADORES): Manifiesto[] {
@@ -68,10 +105,14 @@ const inicio = (id: string) => `# --- puzel:${id} ---`
 const fin = (id: string) => `# --- fin puzel:${id} ---`
 /** El bloque de claves para .env.example: cada una con su explicación y SIN valor. */
 export function bloqueEnv(m: Manifiesto, nombre: string): string {
-  return [inicio(m.id), `# ${t('tienda.env.titulo', { nombre })}`, ...m.claves.flatMap((c) => [`# ${t(c.explica)}${c.obligatoria ? '' : ` ${t('tienda.env.opcional')}`}`, `${c.nombre}=`]), fin(m.id)].join('\n')
+  const nota = (c: Manifiesto['claves'][number]) => {
+    const f = formaDe(m, c.nombre)
+    return f ? ` ${t('tienda.env.forma', { n: f, total: m.grupos!.length })}` : c.obligatoria ? '' : ` ${t('tienda.env.opcional')}`
+  }
+  return [inicio(m.id), `# ${t('tienda.env.titulo', { nombre })}`, ...(m.grupos ? [`# ${t('tienda.env.formas', { total: m.grupos.length })}`] : []), ...m.claves.flatMap((c) => [`# ${t(c.explica)}${nota(c)}`, `${c.nombre}=`]), fin(m.id)].join('\n')
 }
 
-export interface Agregado { id: string; archivo: string; ejemplo: string; claves: { nombre: string; obligatoria: boolean; secreta: boolean; explica: string }[]; uso: string; yaEstaba: boolean }
+export interface Agregado { id: string; archivo: string; ejemplo: string; claves: { nombre: string; obligatoria: boolean; secreta: boolean; explica: string; forma: number | null }[]; uso: string; yaEstaba: boolean }
 /**
  * Copia el módulo a la app y anota sus claves. Si ya estaba, lo deja al día (vuelve a copiar el módulo y reemplaza su
  * bloque). No sigue enlaces simbólicos ni escribe fuera de la carpeta de la app; no toca .env.
@@ -92,7 +133,7 @@ export function agregarAdaptador(dir: string, id: string, nombre: string, carpet
   const re = new RegExp(`${inicio(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?${fin(id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)
   const despues = re.test(antes) ? antes.replace(re, bloque) : `${antes}${antes && !antes.endsWith('\n') ? '\n' : ''}${antes ? '\n' : ''}${bloque}\n`
   writeFileSync(absEj, despues)
-  return { id, archivo, ejemplo, claves: m.claves.map((c) => ({ ...c, explica: t(c.explica) })), uso: t(m.uso), yaEstaba }
+  return { id, archivo, ejemplo, claves: m.claves.map((c) => ({ ...c, explica: t(c.explica), forma: formaDe(m, c.nombre) })), uso: t(m.uso), yaEstaba }
 }
 
 /** Las conexiones agregadas a la app (por sus marcas en el ejemplo de claves) y qué claves obligatorias faltan en .env. */
@@ -105,5 +146,5 @@ export function conexionesAgregadas(dir: string, carpeta = CARPETA_ADAPTADORES):
   const puesta = (k: string) => new RegExp(`^${k}=\\S+`, 'm').test(env)
   return adaptadores(carpeta)
     .filter((m) => texto.includes(inicio(m.id)))
-    .map((m) => ({ id: m.id, faltan: m.claves.filter((c) => c.obligatoria && !puesta(c.nombre)).map((c) => c.nombre) }))
+    .map((m) => ({ id: m.id, faltan: clavesQueFaltan(m, puesta) }))
 }

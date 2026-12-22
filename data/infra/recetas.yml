@@ -33,7 +33,7 @@ recetas:
     evitar_si: [tiempo-real, escritura-intensa]
     sirve_para: >-
       Sitios de contenido o catálogos de mucha lectura y poca escritura, con una API chica y archivos pesados
-      (PDFs, imágenes). Probada en producción en un proyecto propio desde agosto de 2026.
+      (PDFs, imágenes). Probada en producción desde agosto de 2026.
     no_sirve_para: Apps con mucha escritura, tiempo real, colas o sesiones pesadas (el backend gratis duerme).
     precio: { prototipo: 0, medio: 0, alto: 32 }
     extra: >-
@@ -150,4 +150,4 @@ recetas:
     catalogo: [railway]
     fuentes: [https://railway.com/pricing]
 
-revisado_por: tgh (fuentes oficiales de cada proveedor; las de Cloudflare, Render, Supabase, Fly.io y Railway también verificadas el 1-ago-2026 en un proyecto propio)
+revisado_por: Puzel (fuentes oficiales de cada proveedor; las de Cloudflare, Render, Supabase, Fly.io y Railway también verificadas en producción el 1-ago-2026)

@@ -7,9 +7,10 @@
  *   1. const p = await crearPedido({ monto: 1500, moneda: 'USD', referencia: 'pedido-12', volverA: 'https://tu.app/paypal/vuelta',
  *        cancelarA: 'https://tu.app/carrito', llave: 'pedido-12' })   → manda a la persona a p.irA
  *   2. PayPal la devuelve a `volverA` con ?token=<id del pedido>. Ahí: const r = await capturarPago(token, { referencia: 'pedido-12', monto: 1500, moneda: 'USD' })
- *      y entrega solo si r.aprobado (capturar dos veces no cobra dos veces: va con la misma PayPal-Request-Id).
- *   3. Avisos (webhooks): const a = await verificarAviso(cuerpoCrudo, req.headers) (PayPal confirma la firma) y, si
- *      primeraVez(a.clave), revisa el pedido con consultarPedido.
+ *        if (r.aprobado && primeraVez(r.clave)) entregar()   // capturar dos veces no cobra dos veces: va con la misma PayPal-Request-Id
+ *   3. Avisos (webhooks): const a = await verificarAviso(cuerpoCrudo, req.headers) (PayPal confirma la firma) y
+ *        if (a.pedidoId) { const r = await consultarPedido(a.pedidoId, process.env, { referencia: 'pedido-12', monto: 1500, moneda: 'USD' }); if (r.aprobado && primeraVez(r.clave)) entregar() }
+ *      r.clave es una por pedido (sale de lo que respondió PayPal): la vuelta y el aviso del mismo pago no entregan dos veces.
  *
  * Montos: enteros en la unidad más chica de la moneda (1500 = 15,00 USD). En HUF, JPY y TWD, que no usan decimales, 500 = 500.
  * Claves en .env: PAYPAL_AMBIENTE («sandbox» para pruebas o «produccion»; obligatoria porque las credenciales no dicen
@@ -170,6 +171,8 @@ export interface ResultadoPago {
   referencia: string | null
   /** true = sandbox: nadie pagó de verdad. En tu tienda publicada, no entregues nada si es true. */
   pruebas: boolean
+  /** Una por pedido (sale de lo que respondió PayPal): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 interface PedidoPaypal {
   id: string
@@ -192,6 +195,7 @@ function resultado(j: PedidoPaypal, env: Env, e: Esperado = {}): ResultadoPago {
     moneda: dinero?.currency_code ?? null,
     referencia: cap?.custom_id ?? u?.custom_id ?? null,
     pruebas: !configPaypal(env).produccion,
+    clave: `paypal:${j.id}`,
   }
   if (e.referencia !== undefined && r.referencia !== e.referencia) throw new Error(`PayPal: el pago es de otro pedido (${r.referencia}), no de ${e.referencia}. No lo marques pagado.`)
   if (e.monto !== undefined && r.monto !== e.monto) throw new Error(`PayPal: el monto pagado (${r.monto}) no es el del pedido (${e.monto}). No lo marques pagado.`)
@@ -225,7 +229,9 @@ export interface Aviso {
   tipo: string
   /** id del recurso del evento (la captura o el pedido) */
   recursoId: string | null
-  /** tipo + recurso: guárdala para no aplicar dos veces lo mismo. */
+  /** id del pedido de PayPal del evento (para consultarPedido), o null si el evento no es de un pedido. */
+  pedidoId: string | null
+  /** tipo + recurso: sirve para no procesar dos veces el mismo aviso. Para no entregar dos veces usa la `clave` de consultarPedido. */
   clave: string
   evento: Record<string, unknown>
 }
@@ -236,7 +242,8 @@ const cabecera = (h: Record<string, string | string[] | undefined> | Headers, k:
 /**
  * Revisa que el aviso venga de PayPal: le manda a PayPal las cabeceras PAYPAL-* y el evento tal cual llegó
  * (verify-webhook-signature) y solo sigue si responde SUCCESS. `crudo` es el cuerpo sin convertir. Si algo falla,
- * lanza error: responde 400 y no hagas nada. PayPal puede mandar el mismo aviso más de una vez: usa primeraVez(a.clave).
+ * lanza error: responde 400 y no hagas nada. PayPal puede mandar el mismo aviso más de una vez: entrega con
+ * consultarPedido(a.pedidoId) y primeraVez(r.clave).
  */
 export async function verificarAviso(crudo: string | Uint8Array, cabeceras: Record<string, string | string[] | undefined> | Headers, env: Env = process.env): Promise<Aviso> {
   const webhookId = env.PAYPAL_WEBHOOK_ID?.trim()
@@ -249,7 +256,7 @@ export async function verificarAviso(crudo: string | Uint8Array, cabeceras: Reco
   } catch {
     throw new Error('PayPal: el aviso no es JSON.')
   }
-  const e = evento as { id?: unknown; event_type?: unknown; resource?: { id?: unknown } }
+  const e = evento as { id?: unknown; event_type?: unknown; resource?: { id?: unknown; supplementary_data?: { related_ids?: { order_id?: unknown } } } }
   if (!e || typeof e !== 'object' || Array.isArray(e) || typeof e.id !== 'string' || typeof e.event_type !== 'string') throw new Error('PayPal: el aviso no tiene la forma de un evento.')
   const datos = {
     auth_algo: cabecera(cabeceras, 'paypal-auth-algo'),
@@ -266,7 +273,10 @@ export async function verificarAviso(crudo: string | Uint8Array, cabeceras: Reco
   const r = await llamar<{ verification_status?: string }>('POST', '/v1/notifications/verify-webhook-signature', undefined, env, undefined, cuerpo)
   if (r.verification_status !== 'SUCCESS') throw new Error('PayPal: la firma del aviso no es válida (PayPal respondió FAILURE). Revisa PAYPAL_WEBHOOK_ID y usa el cuerpo crudo.')
   const recursoId = typeof e.resource?.id === 'string' ? e.resource.id : null
-  return { id: e.id, tipo: e.event_type, recursoId, clave: `${e.event_type}:${recursoId ?? e.id}`, evento: e as Record<string, unknown> }
+  // capturas: el pedido viene en supplementary_data.related_ids.order_id; eventos CHECKOUT.ORDER.*: el recurso es el pedido
+  const relacionado = e.resource?.supplementary_data?.related_ids?.order_id
+  const pedidoId = typeof relacionado === 'string' ? relacionado : e.event_type.startsWith('CHECKOUT.ORDER.') ? recursoId : null
+  return { id: e.id, tipo: e.event_type, recursoId, pedidoId, clave: `${e.event_type}:${recursoId ?? e.id}`, evento: e as Record<string, unknown> }
 }
 
 /**

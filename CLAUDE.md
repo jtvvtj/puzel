@@ -1,4 +1,6 @@
-# tgh — Libro de componentes UI/UX + Canvas + Catálogo de apps
+# Puzel — instrucciones para asistentes de código
+
+Convenciones del repo para quien programe en él (personas o asistentes como Claude Code u OpenCode). En el código verás el nombre **tgh**: es la biblioteca de piezas y el Studio, de donde nació Puzel.
 
 Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **español**.
 
@@ -18,14 +20,14 @@ Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **españ
 
 ## Convenciones del registry (OBLIGATORIAS)
 - Imports dentro de items: `@reg/lib/utils` (cn), `@reg/<library>/<name>/<archivo-sin-ext>` para otros items. Nunca `@/...`.
-- Solo usar paquetes npm ya instalados en `packages/registry/package.json`. Si falta uno, NO lo instales (evita conflictos de lockfile entre agentes): sáltate el componente y anótalo en tu reporte.
+- Solo usar paquetes npm ya instalados en `packages/registry/package.json`. Si falta uno, no lo agregues en el mismo cambio que el componente: propónlo aparte en el pull request.
 - `exportName` = export nombrado del componente principal (`files[0]`). `demo.tsx` exporta `default`.
 - `demo.tsx` debe verse bien solo (contenido de ejemplo realista, en español cuando sea texto propio).
 - `props`: campos editables reales (text/textarea/number/boolean/color/select/slot) con `default` sensatos; `children` → `slot`.
 - `preview.layout`: `fill` para backgrounds/heros/efectos de pantalla completa, `centered` para el resto.
 - `source.licenseKind`: `permissive` (MIT/ISC/Apache/BSD), `attribution` (requiere crédito), `restricted` (Commons Clause / "no redistribuir"). Nunca vendorizar contenido Pro/pago ni sin licencia.
 - Componentes Next.js: quitar `"use client"` no es necesario, pero reemplazar `next/image`→`<img>`, `next/link`→`<a>`, `next/navigation` hooks → props/estado local.
-- Gate antes de terminar: `pnpm --filter @tgh/registry validate` (0 errores) y `pnpm --filter @tgh/studio smoke -- --lib <tu-lib>` (marca ok/broken). Los `broken` que no puedas arreglar se quedan `broken` (se ocultan del libro).
+- Antes de terminar: `pnpm --filter @tgh/registry validate` (0 errores) y `pnpm --filter @tgh/studio smoke -- --lib <librería>` (marca ok/broken). Los `broken` que no puedas arreglar se quedan `broken` (se ocultan del libro).
 
 ## Comandos
 - `pnpm dev` — Studio en :5173 (regenera el manifest antes).
@@ -33,4 +35,4 @@ Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **españ
 - `pnpm typecheck` · `pnpm test` · `pnpm build`
 
 ## Git
-Repo: `github.com/jtvvtj/puzel`. Commits en español, pequeños y descriptivos.
+Repo: `github.com/jtvvtj/puzel`. Commits en español, pequeños y descriptivos. Más detalles en [CONTRIBUTING.md](CONTRIBUTING.md).

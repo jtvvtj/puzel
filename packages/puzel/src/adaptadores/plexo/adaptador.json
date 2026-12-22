@@ -1,0 +1,12 @@
+{
+  "id": "plexo",
+  "modulo": "modulo.ts",
+  "archivo": "plexo.ts",
+  "claves": [
+    { "nombre": "PLEXO_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.plexo.clave.ambiente" },
+    { "nombre": "PLEXO_CLIENT_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.plexo.clave.client_id" },
+    { "nombre": "PLEXO_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.plexo.clave.api_key" },
+    { "nombre": "PLEXO_MERCHANT_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.plexo.clave.merchant_id" }
+  ],
+  "uso": "adaptador.plexo.uso"
+}

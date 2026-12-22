@@ -464,14 +464,17 @@ conexiones:
     categoria: envios
     paises: [global]
     que_hace: "Cotizar, crear etiquetas y seguir envíos UPS."
-    acceso: [oauth]
-    pruebas: { gratis: sin_confirmar, como: "Su portal no se dejó leer (403). Sin confirmar." }
-    requisitos: "Cuenta UPS y app en developer.ups.com (sin confirmar)."
+    acceso: [oauth, mcp_local]
+    pruebas: { gratis: sin_confirmar, como: "Tiene un ambiente de pruebas (CIE) aparte del de producción, según el repositorio oficial de UPS en GitHub; el portal no se dejó leer." }
+    requisitos: "Crear una app en el portal de desarrolladores de UPS para obtener Client ID y Client Secret (OAuth: código de autorización o credenciales de cliente). Si hace falta una cuenta de envíos UPS: sin confirmar."
     docs: https://developer.ups.com/
     condiciones: "Tarifas de tu cuenta UPS."
-    verificado: "no"
+    mcp: { tipo: local, donde: "uvx --from git+https://github.com/UPS-API/ups-mcp ups-mcp (seguimiento de envíos; con el Client ID y Client Secret de tu app UPS y ENVIRONMENT=test para el ambiente de pruebas)", fuente: https://github.com/UPS-API/ups-mcp }
+    verificado: parcial
     fuentes:
       - https://developer.ups.com/
+      - https://github.com/UPS-API/ups-mcp
+      - https://github.com/UPS-API
       - https://docs.goshippo.com/docs/carriers/carrieraccounts
     logo:
       estado: pedir
@@ -528,12 +531,13 @@ conexiones:
     paises: [CA]
     que_hace: "Courier canadiense: cotizar, etiquetas y seguimiento (E-Ship Web Services)."
     acceso: [acuerdo_comercial, api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Su página no se dejó leer (403). Sin confirmar." }
-    requisitos: "Cuenta de empresa con Purolator y pedirle las claves de E-Ship Web Services (sin confirmar el trámite exacto); mientras tanto se puede usar por Shippo."
-    docs: null
+    pruebas: { gratis: sin_confirmar, como: "Ambiente de pruebas: sin confirmar (la página del catálogo de su portal de desarrolladores no lo dice)." }
+    requisitos: "Cuenta de empresa con Purolator. Su portal de desarrolladores publica APIs REST (autenticación con token, cotización, envíos y etiquetas, retiros, seguimiento, sucursales); cómo se piden las credenciales: sin confirmar. Mientras tanto se puede usar por Shippo."
+    docs: https://ship.purolator.com/developer/restapicatalogue?lang=en
     condiciones: "Tarifas de tu cuenta Purolator."
-    verificado: "no"
+    verificado: parcial
     fuentes:
+      - https://ship.purolator.com/developer/restapicatalogue?lang=en
       - https://www.purolator.com/en/business-solutions/web-services
       - https://docs.goshippo.com/docs/carriers/carrieraccounts
     logo:
@@ -608,14 +612,15 @@ conexiones:
     categoria: envios
     paises: [US, CA]
     que_hace: "Pide repartidores de DoorDash para entregar los pedidos de tu tienda o restaurante el mismo día."
-    acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Su portal no se dejó leer (403). Sin confirmar." }
-    requisitos: "Cuenta en el portal de desarrolladores de DoorDash (sin confirmar requisitos de producción)."
-    docs: https://developer.doordash.com/en-US/
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: si, como: "Las claves de acceso se crean primero para el ambiente Sandbox: puedes crear entregas de prueba sin costo ni repartidores reales y avanzarlas con su Simulador de entregas." }
+    requisitos: "Acceso limitado: la API de Drive aún no está abierta a todos y se postula desde el portal de desarrolladores (pestaña Integrations). Para producción: pedir acceso en el portal, confirmar datos del negocio y medio de pago, aceptar sus términos y hacer una demo en vivo con el equipo de DoorDash, que decide si lo aprueba."
+    docs: https://developer.doordash.com/en-US/docs/drive/tutorials/get_started/
     condiciones: "Tarifa por entrega (sin confirmar)."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://developer.doordash.com/en-US/
+      - https://developer.doordash.com/en-US/docs/drive/tutorials/get_started/
+      - https://developer.doordash.com/en-US/docs/drive/how_to/get_production_access/
     logo:
       estado: pedir
       regla: "No se leyó página de marca."
@@ -669,13 +674,14 @@ conexiones:
     paises: [CA, US]
     que_hace: "Facturación y contabilidad para independientes y pequeñas empresas (de Toronto)."
     acceso: [oauth]
-    pruebas: { gratis: sin_confirmar, como: "Su sitio no se dejó leer (403). Sin confirmar." }
-    requisitos: "Cuenta FreshBooks y app OAuth (sin confirmar)."
+    pruebas: { gratis: sin_confirmar, como: "Se desarrolla con una cuenta FreshBooks, que su soporte puede pasar al «partner plan» para desarrolladores; sandbox aparte: sin confirmar." }
+    requisitos: "Cuenta FreshBooks y una app creada en su página de desarrolladores (nombre único y dirección de retorno HTTPS); cada usuario autoriza por OAuth 2.0 y la app recibe un token de acceso y otro de renovación."
     docs: https://www.freshbooks.com/api/start
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
       - https://www.freshbooks.com/api/start
+      - https://www.freshbooks.com/api/authentication
     logo:
       estado: pedir
       regla: "No se leyó página de marca."
@@ -688,13 +694,15 @@ conexiones:
     paises: [CA, US]
     que_hace: "Contabilidad y facturas gratis para pequeños negocios (de Toronto, hoy de H&R Block)."
     acceso: [oauth]
-    pruebas: { gratis: sin_confirmar, como: "Su centro de desarrolladores no se dejó leer (403). Sin confirmar." }
-    requisitos: "Cuenta Wave; requisitos de la API pública sin confirmar."
+    pruebas: { gratis: si, como: "No hay cuenta sandbox: se usa una cuenta Wave inicial gratis con un negocio de prueba; no hace falta la cuenta Pro para desarrollar." }
+    requisitos: "Cuenta Wave y una app creada en su portal de desarrolladores (Manage applications)."
     docs: https://developer.waveapps.com/hc/en-us
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
       - https://developer.waveapps.com/hc/en-us
+      - https://developer.waveapps.com/hc/en-us/articles/50675235838996-1-Create-a-Wave-account-and-test-business
+      - https://developer.waveapps.com/hc/en-us/articles/50869865197460-Manage-applications
     logo:
       estado: pedir
       regla: "No se leyó página de marca."
@@ -825,13 +833,15 @@ conexiones:
     paises: [US]
     que_hace: "Identidad digital usada por agencias del gobierno de EE. UU. y empresas para verificar a una persona (también militares, estudiantes, etc.)."
     acceso: [acuerdo_comercial, oauth]
-    pruebas: { gratis: sin_confirmar, como: "Su portal no mostró la información. Sin confirmar." }
-    requisitos: "Contrato con ID.me como empresa socia: se pide a su equipo comercial desde developers.id.me (sin confirmar el trámite)."
-    docs: https://developers.id.me/
+    pruebas: { gratis: sin_confirmar, como: "Al crear la cuenta de desarrollador quedas en un sandbox para probar el inicio de sesión (OAuth 2.0, OpenID Connect o SAML) con un usuario de prueba; el sandbox de verificación de identidad se pide a su equipo (partnersupport@id.me)." }
+    requisitos: "Cuenta de desarrollador de ID.me (Client ID, Client Secret y dirección de retorno). Para pasar a producción se completa su lista de pruebas y se pide acceso a su equipo; el contrato comercial para producción: sin confirmar."
+    docs: https://docs.id.me/home
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://developers.id.me/
+      - https://docs.id.me/guides/o-auth-2-0/integration
+      - https://docs.id.me/integrations/deploy-and-monitor/launching-in-production
+      - https://docs.id.me/developer_terms
     logo:
       estado: pedir
       regla: "No se leyó página de marca."

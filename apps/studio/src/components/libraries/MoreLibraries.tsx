@@ -1,5 +1,5 @@
 /**
- * «Más librerías para descargar»: invitación a bajar las librerías que tgh no puede redistribuir (React Bits,
+ * «Más librerías para descargar»: invitación a bajar las librerías que Puzel no puede redistribuir (React Bits,
  * Animate UI, Aceternity…). El repo trae solo sus fichas; el código se descarga en la máquina del usuario desde la
  * fuente oficial del autor (endpoint local del servidor de desarrollo, ver lib-fetch-plugin.ts).
  *

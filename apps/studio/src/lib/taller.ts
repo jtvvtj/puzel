@@ -92,7 +92,8 @@ const traer = async (ruta: string): Promise<string | null | undefined> => {
   if (fotos.has(ruta)) return fotos.get(ruta)
   const r = await fetch(`/__tgh/taller${ruta}`, { headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma } }).catch(() => null)
   if (r?.status === 202) return undefined
-  const u = r?.ok ? URL.createObjectURL(await r.blob()) : null
+  // 204: no hay foto (es normal; se muestra el respaldo)
+  const u = r?.ok && r.status !== 204 ? URL.createObjectURL(await r.blob()) : null
   fotos.set(ruta, u)
   return u
 }

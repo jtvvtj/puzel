@@ -1,5 +1,5 @@
 {
   "adaptador.khipu.clave.api_key": "你的 Khipu API key。在 khipu.com 的账户选项「API Keys」里，点「Nueva API Key」创建（只显示一次）。想不用真钱测试，就用开发模式收款账户的 key：付款在 DemoBank 这个模拟银行里完成。",
   "adaptador.khipu.clave.secreto": "你的 Khipu 收款账户密钥，在同一个账户选项里。用来确认付款通知确实来自 Khipu。它是机密：只能放在 .env 里。",
-  "adaptador.khipu.uso": "调用 crearCobro({ asunto, monto, orden, volverA, avisarA })，把用户送到 irA。当 Khipu 通知 avisarA 时：leerAviso(cuerpoCrudo, x-khipu-signature 请求头) 会检查签名并告诉你付了什么。用 estadoCobro(id) 查询。"
+  "adaptador.khipu.uso": "调用 crearCobro({ asunto, monto, orden, volverA, avisarA })，把用户送到 irA。当 Khipu 通知 avisarA 时：leerAviso(cuerpoCrudo, x-khipu-signature 请求头) 会检查签名；然后调用 estadoCobro(aviso.id)（用户返回时也可以），只有 pagado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
 }

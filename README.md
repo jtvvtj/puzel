@@ -8,7 +8,7 @@
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-297aa0?style=flat-square" alt="Windows 10 y 11"></a>
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Linux-AppImage%20%C2%B7%20.deb-297aa0?style=flat-square" alt="Linux: AppImage y .deb"></a>
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%C2%B7%20Intel-297aa0?style=flat-square" alt="Mac: Apple Silicon e Intel"></a>
-  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/versi%C3%B3n-0.6.0-17485d?style=flat-square" alt="Versión 0.5.2"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/versi%C3%B3n-0.6.1-17485d?style=flat-square" alt="Versión 0.5.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-17485d?style=flat-square" alt="Licencia MIT"></a>
   <a href="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml"><img src="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml/badge.svg?branch=main" alt="Pruebas (todo-paso)"></a>
 </p>
@@ -58,7 +58,7 @@ Hay **12.433 apps** de código abierto revisadas (actividad, licencia y fallas d
 <td valign="top">
 
 ### Agregarle servicios reales
-Cobrar, mandar correos y mensajes, enviar paquetes, emitir boletas o usar IA, desde la [Tienda de conexiones](#tienda-de-conexiones): **394 servicios de 79 países**.
+Cobrar, mandar correos y mensajes, enviar paquetes, emitir boletas o usar IA, desde la [Tienda de conexiones](#tienda-de-conexiones): **390 servicios de 79 países**.
 
 </td>
 <td valign="top">
@@ -160,10 +160,10 @@ Lo que le puedes agregar a tu app: cobrar, mandar correos y mensajes, enviar paq
 
 | | |
 |---:|---|
-| **394** | servicios revisados en su página oficial |
+| **390** | servicios revisados en su página oficial |
 | **79** | países, más los que sirven en todo el mundo |
-| **34** | listos para «Agregar a tu app» con un clic |
-| **183** | se pueden probar gratis |
+| **48** | listos para «Agregar a tu app» con un clic |
+| **185** | se pueden probar gratis |
 
 Por tipo: 153 de pagos, 72 de boletas y facturas, 65 de envíos, 48 de ventas y tiendas, 24 de mensajes, 17 de datos y calendarios, 8 de IA y otros de automatización, redes y nube.
 
@@ -175,7 +175,7 @@ Por tipo: 153 de pagos, 72 de boletas y facturas, 65 de envíos, 48 de ventas y 
 
 ### Los que existen pero no tienen una conexión abierta
 
-Muchos servicios importantes (varias empresas de envíos, bancos, servicios del Estado) **sí se pueden conectar a una app, pero no lo dejan hacer a cualquiera**: la conexión se pide como empresa, con contrato, ejecutivo comercial, volumen mínimo o certificación. Puzel no los esconde: los muestra con la marca **«API con contrato de empresa»**, te dice **qué pedir y a quién**, y te ofrece **alternativas que sí puedes usar mientras tanto** (por ejemplo, un agregador de envíos). 172 de los 394 piden algún trámite así, y para 90 es la única forma.
+Muchos servicios importantes (varias empresas de envíos, bancos, servicios del Estado) **sí se pueden conectar a una app, pero no lo dejan hacer a cualquiera**: la conexión se pide como empresa, con contrato, ejecutivo comercial, volumen mínimo o certificación. Puzel no los esconde: los muestra con la marca **«API con contrato de empresa»**, te dice **qué pedir y a quién**, y te ofrece **alternativas que sí puedes usar mientras tanto** (por ejemplo, un agregador de envíos). 173 de los 390 piden algún trámite así, y para 90 es la única forma.
 
 <p align="center">
   <img src="assets/capturas/api-con-contrato.webp" alt="Ficha de Chilexpress: existe, pero su conexión no es pública; qué pedir y a quién, y alternativas como Shipit, Enviame y Bsale" width="75%">

@@ -1,6 +1,6 @@
 /**
  * pnpm apps:review <id> [--keep]
- * Clona la app en el SHA de su última verificación y escribe en el scratchpad (o --out <dir>) un informe con cada
+ * Clona la app en el SHA de su última verificación y escribe en la carpeta temporal del sistema (o --out <dir>) un informe con cada
  * hallazgo pendiente y su código, más borradores de revisión. El clon se borra al terminar salvo --keep.
  * Las revisiones las decide una persona: el borrador trae `reason: TODO` y no se acepta sin motivo real.
  */

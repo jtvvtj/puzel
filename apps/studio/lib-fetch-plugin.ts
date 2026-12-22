@@ -1,5 +1,5 @@
 /**
- * «Descargar librería» desde el Studio. Solo existe en el servidor de desarrollo local (tgh se usa en la máquina de
+ * «Descargar librería» desde el Studio. Solo existe en el servidor de desarrollo local (Puzel se usa en la máquina de
  * cada usuario; no hay versión web). Rutas y trabajo de descarga: ver `libFetch`.
  *
  * Seguridad: solo librerías con distribution «download» (nombre validado contra el disco, nunca interpolado en un

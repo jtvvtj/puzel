@@ -62,6 +62,25 @@ describe('adaptador PayPal (Orders v2)', () => {
     expect((await consultarPedido(p.id, f.env)).aprobado).toBe(true)
   })
 
+  it('seguridad: la vuelta (captura) y el aviso del mismo pago entregan una sola vez', async () => {
+    const p = await crearPedido(pedido({ referencia: 'pedido-40', llave: 'pedido-40' }), f.env)
+    f.aprobar(p.id)
+    let entregas = 0
+    const esperado = { referencia: 'pedido-40', monto: 1500, moneda: 'USD' }
+    const r1 = await capturarPago(p.id, esperado, f.env)
+    expect(r1.clave).toBe(`paypal:${p.id}`)
+    if (r1.aprobado && primeraVez(r1.clave)) entregas++
+    const a = f.aviso(p.id)
+    for (let i = 0; i < 2; i++) {
+      const v = await verificarAviso(a.crudo, a.cabeceras, f.env)
+      expect(v.pedidoId).toBe(p.id)
+      const r = await consultarPedido(v.pedidoId!, f.env, esperado)
+      expect(r.clave).toBe(r1.clave)
+      expect(primeraVez(r.clave)).toBe(false)
+      if (r.aprobado && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
   it('seguridad: con lo esperado, un pedido de otra referencia o de otro monto no se da por pagado', async () => {
     const p = await crearPedido(pedido({ referencia: 'pedido-20' }), f.env)
     f.aprobar(p.id)

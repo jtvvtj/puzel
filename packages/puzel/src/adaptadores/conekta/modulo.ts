@@ -10,8 +10,10 @@
  *      Con metodo 'oxxo' recibes p.efectivo.referencia (para pagar en la tienda) y con 'spei' p.spei.clabe.
  *   2. Conekta avisa a tu webhook (evento order.paid). Ahí, con el cuerpo CRUDO:
  *        const a = verificarAviso(cuerpoCrudo, req.headers['digest'])   // firma RSA de Conekta; si no calza, lanza error
- *        if (primeraVez(a.clave) && a.tipo === 'order.paid') { const r = await consultarPago(a.ordenId, { referencia: 'pedido-12', monto: 25000 }); if (r.aprobado) entregar() }
- *      Responde 200 para que Conekta no reintente.
+ *        if (a.tipo === 'order.paid') { const r = await consultarPago(a.ordenId, { referencia: 'pedido-12', monto: 25000 }); if (r.aprobado && primeraVez(r.clave)) entregar() }
+ *      Responde 200 para que Conekta no reintente. Si cuando la persona vuelve a exitoA también consultas la orden (con el
+ *      p.id que guardaste), usa el mismo if: r.clave es una por orden (sale de Conekta) y la vuelta y el aviso del mismo
+ *      pago no entregan dos veces.
  *
  * Montos: enteros en centavos de peso mexicano (MXN): $250.00 = 25000.
  * Claves en .env: CONEKTA_AMBIENTE («pruebas» o «produccion»; obligatoria porque las llaves no dicen de qué modo son),
@@ -174,6 +176,8 @@ export interface ResultadoPago {
   referencia: string | null
   /** true = modo de pruebas: nadie pagó de verdad. En tu tienda publicada, no entregues nada si es true. */
   pruebas: boolean
+  /** Una por orden (sale de lo que respondió Conekta): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 /** Lo que esperabas: si lo pasas y no calza (otra referencia u otro monto), es un error y no hay que entregar. */
 export interface Esperado { referencia?: string; monto?: number }
@@ -182,7 +186,7 @@ export async function consultarPago(id: string, esperado: Esperado = {}, env: En
   if (typeof id !== 'string' || !/^ord_[A-Za-z0-9]{4,64}$/.test(id)) throw new Error('Conekta: el id de la orden no tiene el formato esperado (ord_…).')
   const o = await llamar<OrdenConekta>('GET', `/orders/${id}`, undefined, env)
   const ref = o.external_reference ?? (typeof o.metadata?.referencia === 'string' ? o.metadata.referencia : null)
-  const r: ResultadoPago = { aprobado: o.payment_status === 'paid', estado: o.payment_status, id: o.id, monto: Number(o.amount), moneda: o.currency, referencia: ref, pruebas: !configConekta(env).produccion }
+  const r: ResultadoPago = { aprobado: o.payment_status === 'paid', estado: o.payment_status, id: o.id, monto: Number(o.amount), moneda: o.currency, referencia: ref, pruebas: !configConekta(env).produccion, clave: `conekta:${o.id}` }
   if (esperado.referencia !== undefined && r.referencia !== esperado.referencia) throw new Error(`Conekta: el pago es de otra referencia (${r.referencia}), no de ${esperado.referencia}. No lo marques pagado.`)
   if (esperado.monto !== undefined && (r.monto !== esperado.monto || r.moneda !== 'MXN')) throw new Error(`Conekta: el monto pagado (${r.monto} ${r.moneda}) no es el del pedido (${esperado.monto} MXN). No lo marques pagado.`)
   return r
@@ -196,7 +200,7 @@ export interface Aviso {
   objetoId: string | null
   /** la orden (ord_…) a la que se refiere, para consultarPago */
   ordenId: string | null
-  /** tipo + objeto: guárdala para no aplicar dos veces el mismo aviso. */
+  /** tipo + objeto: sirve para no procesar dos veces el mismo aviso. Para no entregar dos veces usa la `clave` de consultarPago. */
   clave: string
   evento: Record<string, unknown>
 }

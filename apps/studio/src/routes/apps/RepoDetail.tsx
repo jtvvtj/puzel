@@ -5,6 +5,7 @@
 import { Check, Copy, ExternalLink, GitFork, Globe, FolderGit2, ShieldExclamationPoint, ShieldCheck, Star } from '@/components/icons'
 import { useState, type ReactNode } from 'react'
 import type { IndexRow } from '../../../../../packages/catalog/src/index-format'
+import type { AvisoMarca } from '../../../../../packages/catalog/src/revision-semanal'
 import { btn, Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { t as tr, useT, locale } from '@/lib/idioma'
@@ -22,6 +23,7 @@ import {
   relativeDate,
   repoHref,
   safeHref,
+  textosMarca,
   scoreBreakdown,
   TIER_INFO,
 } from './catalog'
@@ -82,17 +84,18 @@ function CloneCommand({ id }: { id: string }) {
   )
 }
 
-export function RepoDetail({ r, onClose }: { r: IndexRow | null; onClose: () => void }) {
+export function RepoDetail({ r, onClose, marca }: { r: IndexRow | null; onClose: () => void; marca?: AvisoMarca | null }) {
   const t = useT()
   return (
     <Dialog open={!!r} onClose={onClose} side="right" title={r?.r ?? ''} description={r ? `${KIND_LABELS[r.k]} · ${r.lang ?? t('catalogo-inicio.detalle.lenguaje_incognito')}` : undefined} className="w-[min(94vw,38rem)]">
-      {r && <DetailBody r={r} />}
+      {r && <DetailBody r={r} marca={marca} />}
     </Dialog>
   )
 }
 
-function DetailBody({ r }: { r: IndexRow }) {
+function DetailBody({ r, marca }: { r: IndexRow; marca?: AvisoMarca | null }) {
   const t = useT()
+  const avisos = textosMarca(marca, t)
   const repo = repoHref(r.r)
   const home = safeHref(r.h)
   const parts = scoreBreakdown(r)
@@ -113,6 +116,11 @@ function DetailBody({ r }: { r: IndexRow }) {
           ))}
         </div>
         {r.d && <p className="text-sm text-pretty">{cleanDesc(r.d)}</p>}
+        {avisos.length > 0 && (
+          <div role="note" aria-label={t('catalogo-inicio.marca.titulo')} className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">
+            {avisos.map((x) => <p key={x} className="font-medium">{x}</p>)}
+          </div>
+        )}
         {r.n && <p className="rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-100">{r.n}</p>}
         <div className="flex flex-wrap gap-2">
           {repo && (

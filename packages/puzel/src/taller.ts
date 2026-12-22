@@ -1907,6 +1907,8 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
   setTimeout(() => void t.servicios().catch(() => {}), 3000)
   const server = createServer((req, res) => {
     const json = (s: number, x: unknown) => res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
+    /** Una foto que no hay: «sin contenido». La pantalla muestra su respaldo (README, ejemplo o tarjeta dibujada). */
+    const sinFoto = () => void res.writeHead(204, { 'cache-control': 'no-store' }).end()
     if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: tr('taller.http.falta_llave') })
     ponerIdioma(req.headers['x-puzel-idioma'])
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
@@ -1933,13 +1935,14 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         const f = fotoDeSitio(q.get('repo') ?? '')
         // todavía no está: se contesta al tiro, y la página vuelve a preguntar mientras la estén mirando
         if (f === 'pendiente') return json(202, { pendiente: true })
-        return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: tr('taller.http.no_hay_foto') })
+        // no tener foto es normal (la pantalla cae al respaldo): 204 y no 404, que la consola anotaría como error
+        return f ? void res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400' }).end(f) : sinFoto()
       }
       // sin foto del sitio: la primera captura del README (solo PNG, JPEG, GIF o WebP revisados; nunca SVG)
       if (GET && ruta === '/hechas/imagen') {
         const f = imagenDelReadme(q.get('repo') ?? '')
         if (f === 'pendiente') return json(202, { pendiente: true })
-        return f ? void res.writeHead(200, { 'content-type': f.tipo, 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" }).end(f.datos) : json(404, { error: tr('taller.http.no_hay_foto') })
+        return f ? void res.writeHead(200, { 'content-type': f.tipo, 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'" }).end(f.datos) : sinFoto()
       }
       if (req.method === 'POST' && ruta === '/actividad') return json(200, t.actividad(await cuerpo(req)))
       if (req.method === 'POST' && ruta === '/abrir-carpeta') return json(200, t.abrirCarpeta(await cuerpo(req)))
@@ -1955,7 +1958,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (GET && foto) {
         t.ver(foto[1]!)
         const f = fotoDe(t.raiz, foto[1]!, foto[2]!, foto[3])
-        return f ? void res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'private, max-age=86400' }).end(f) : json(404, { error: tr('taller.http.sin_foto') })
+        return f ? void res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'private, max-age=86400' }).end(f) : sinFoto()
       }
       if (GET && m?.[2] === 'publicar') return json(200, await t.publicar(m[1]!))
       if (GET && m?.[2] === 'comparar') return json(200, { html: await t.comparar(m[1]!) })

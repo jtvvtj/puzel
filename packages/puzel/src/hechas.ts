@@ -10,6 +10,7 @@ import { fold } from './lexicon'
 import { bajarImagen, revisarImagen, type TipoImagen } from './hechas-imagen'
 import { APPS_INDEX_PATH, BASES_PATH, TGH_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
+import { leerMarcas, type AvisoMarca } from '../../catalog/src/revision-semanal'
 
 const CACHE = join(homedir(), '.cache', 'puzel', 'fotos')
 type Fila = AppRow & { h?: string | null; lang?: string | null; nx?: string[]; es?: string }
@@ -24,15 +25,31 @@ export const baseDe = (repo: string): Base | null => (bases ??= existsSync(BASES
 /** «Puzel la conecta por ti»: las que Puzel sabe pasar a su molde (piezas, pruebas, servicios, publicar). */
 const conecta = (a: Fila) => {
   const b = baseDe(a.r)
-  return !!b && SABE(b) && !!a.l && PERMISSIVE.test(a.l)
+  const l = licenciaDe(a)
+  return !!b && SABE(b) && !!l && PERMISSIVE.test(l)
 }
 /** Las demás del catálogo, en cualquier lenguaje: «La abres y la IA te acompaña». Todas pasaron la revisión del catálogo. */
 const seAbre = (a: Fila) => !!a.l && /^[\w.-]+\/[\w.-]+$/.test(a.r)
 let conectan: Set<string> | undefined
+/** Marcas de la revisión semanal (data/apps/revision-semanal.json, packages/catalog/src/revision-semanal.ts): las que ya no
+ *  responden en GitHub (borradas o privadas) no se ofrecen; las archivadas o con otra licencia dicen por qué. No se borra nada. */
+const MARCAS_PATH = join(TGH_ROOT, 'data', 'apps', 'revision-semanal.json')
+let marcaDe: ((f: { id: string; r: string }) => AvisoMarca | null) | undefined
+const marcas = () =>
+  (marcaDe ??= leerMarcas(existsSync(MARCAS_PATH) ? (() => { try { return JSON.parse(readFileSync(MARCAS_PATH, 'utf8')) as unknown } catch { return null } })() : null))
+/** La licencia que vale: si la revisión semanal vio que cambió, la nueva (null = ya no dice ninguna). */
+const licenciaDe = (a: Fila): string | null => {
+  const m = marcas()(a)
+  return m?.licenciaCambio ? m.licencia : a.l
+}
+const textosMarca = (m: AvisoMarca | null): string[] => [
+  ...(m?.archivada ? [t('servicios-gasto.hechas.marca_archivada')] : []),
+  ...(m?.licenciaCambio ? [m.licencia ? t('servicios-gasto.hechas.marca_licencia', { licencia: m.licencia }) : t('servicios-gasto.hechas.marca_sin_licencia')] : []),
+]
 function cargar() {
   if (!filas) {
     const x = JSON.parse(readFileSync(APPS_INDEX_PATH, 'utf8')) as { rows: Fila[] }
-    const ys = x.rows.filter((a) => conecta(a) || seAbre(a))
+    const ys = x.rows.filter((a) => (conecta(a) || seAbre(a)) && !marcas()(a)?.oculta)
     conectan = new Set(ys.filter(conecta).map((a) => a.r))
     filas = ys
     buscador = new AppFinder(ys)
@@ -97,7 +114,7 @@ let vistas: Record<string, Vista> | undefined
 const VISTAS_PATH = join(TGH_ROOT, 'data', 'apps', 'vistas.json')
 const vistaDe = (repo: string): Vista => (vistas ??= existsSync(VISTAS_PATH) ? (JSON.parse(readFileSync(VISTAS_PATH, 'utf8')) as { apps: Record<string, Vista> }).apps : {})[repo] ?? {}
 /** De dónde sale la imagen cuando no hay foto: `imagen` (del README), `ejemplo` (de uso, en programas de terminal) y `cat` (su tipo, para la tarjeta dibujada). */
-export interface Hecha { imagen: boolean; ejemplo: string | null; cat: string | null; repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal: boolean; queEs: boolean }
+export interface Hecha { imagen: boolean; ejemplo: string | null; cat: string | null; repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal: boolean; queEs: boolean; /** de la revisión semanal: archivada o con otra licencia */ marcas: string[] }
 /** Las descripciones traducidas (data/apps/descripciones/<idioma>/*.json), una vez por idioma. */
 const DESCRIPCIONES = [join(TGH_ROOT, 'data', 'apps', 'descripciones'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'apps', 'descripciones')].find((d) => existsSync(d)) ?? join(TGH_ROOT, 'data', 'apps', 'descripciones')
 const traducidas = new Map<string, Record<string, string>>()
@@ -123,9 +140,10 @@ const enSimple = (a: Fila, conectan: Set<string>): Hecha => {
   const tipos = [...new Set(a.c.map((c) => CATEGORIA[c]).filter((x): x is string => !!x))]
   const n = a.r.split('/')[1]!.replace(/[-_.]+/g, ' ').trim()
   const avisos = [...new Set(a.c.map((c) => AVISOS[c]).filter((x): x is string => !!x))]
-  const permiso = PERMISSIVE.test(a.l!) ? 'libre' : COPYLEFT.test(a.l!) ? 'compartir' : 'revisar'
+  const l = licenciaDe(a) ?? 'NOASSERTION'
+  const permiso = PERMISSIVE.test(l) ? 'libre' : COPYLEFT.test(l) ? 'compartir' : 'revisar'
   const v = vistaDe(a.r)
-  return { imagen: !!v.i?.length, ejemplo: a.c.includes('terminal') && v.e ? v.e : null, cat: a.c.find((c) => Object.hasOwn(CATEGORIA, c) && c !== 'por-revisar') ?? null, repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: descripcionDe(a), tipos, confianza: a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: a.l!, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [t('servicios-gasto.hechas.nota_ia_local')] : [], permiso, terminal: a.c.includes('terminal'), queEs: !!a.es }
+  return { imagen: !!v.i?.length, ejemplo: a.c.includes('terminal') && v.e ? v.e : null, cat: a.c.find((c) => Object.hasOwn(CATEGORIA, c) && c !== 'por-revisar') ?? null, repo: a.r, nombre: n[0]!.toUpperCase() + n.slice(1), autor: a.r.split('/')[0]!, que: descripcionDe(a), tipos, confianza: marcas()(a)?.archivada ? (a.sc >= 50 ? 'Media' : 'Baja') : a.sc >= 75 ? 'Alta' : a.sc >= 50 ? 'Media' : 'Baja', puntos: a.sc, licencia: l, sitio: a.h && /^https:\/\//.test(a.h) ? a.h : null, estrellas: a.st, camino: conectan.has(a.r) ? 'conecta' : 'abre', lenguaje: a.lang ?? null, avisos, notas: a.nx?.length ? [t('servicios-gasto.hechas.nota_ia_local')] : [], permiso, terminal: a.c.includes('terminal'), queEs: !!a.es, marcas: textosMarca(marcas()(a)) }
 }
 /** Los tipos, siempre a mano: la lista no puede vaciarse mientras se busca. Primero las de todo tipo. */
 const tipos = new Map<string, string[]>()
@@ -153,7 +171,7 @@ export const hecha = (repo: string): Hecha | null => {
   return a ? enSimple(a, c.conectan) : null
 }
 /** Para pruebas: vuelve a leer el índice. */
-export const olvidarHechas = () => void ((filas = undefined), (vistas = undefined), tipos.clear())
+export const olvidarHechas = () => void ((filas = undefined), (vistas = undefined), (marcaDe = undefined), tipos.clear())
 
 /** Las que se están esperando → cuándo se preguntó por última vez. */
 const pedidas = new Map<string, { a: Hecha; f: string; cuando: number; orden: number }>()

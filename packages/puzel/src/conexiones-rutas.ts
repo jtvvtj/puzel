@@ -5,7 +5,7 @@
  *   POST /conexiones/agregar    { app, id } copia el adaptador a la app y anota las claves en su ejemplo de .env.
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { adaptadores, agregarAdaptador } from './adaptadores'
+import { adaptadores, agregarAdaptador, formaDe } from './adaptadores'
 import { cargarConexiones, CATEGORIAS, type Catalogo } from './conexiones'
 import { t } from './idioma'
 
@@ -45,7 +45,7 @@ export function catalogoParaPantalla(c: Catalogo = (cache ??= cargarConexiones()
         logo: x.logo.estado,
         // solo las que se muestran (activas); el validador ya revisó que existan
         alternativas: (x.alternativas ?? []).filter((id) => activas.some((y) => y.id === id)),
-        adaptador: a ? { claves: a.claves.map((k) => ({ nombre: k.nombre, obligatoria: k.obligatoria, secreta: k.secreta, explica: t(k.explica) })), uso: t(a.uso) } : null,
+        adaptador: a ? { claves: a.claves.map((k) => ({ nombre: k.nombre, obligatoria: k.obligatoria, secreta: k.secreta, explica: t(k.explica), forma: formaDe(a, k.nombre) })), formas: a.grupos?.length ?? 0, uso: t(a.uso) } : null,
       }
     }),
   }

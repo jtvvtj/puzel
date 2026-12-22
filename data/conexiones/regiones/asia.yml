@@ -58,13 +58,14 @@ conexiones:
     paises: [CN, HK]
     que_hace: "Cobrar con tarjetas UnionPay y el pago en línea de UnionPay (网关支付, pago por QR)."
     acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "UnionPay tiene un ambiente de prueba para comercios integrados (sin confirmar en esta revisión)." }
-    requisitos: "Contrato de comercio con UnionPay o con un adquirente; empresa china (sin confirmar)."
+    pruebas: { gratis: sin_confirmar, como: "La plataforma abierta de UnionPay tiene «pruebas de alta de comercio» (商户入网测试) después de registrarse; costo y detalles sin confirmar." }
+    requisitos: "Contrato de comercio con UnionPay o con un adquirente (收单机构); la plataforma abierta separa los accesos para comercios, adquirentes y proveedores de servicios. Si exige empresa china: sin confirmar."
     docs: https://open.unionpay.com/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://open.unionpay.com/
+      - https://open.unionpay.com/tjweb/productHome/index
     logo:
       estado: pedir
       regla: "Las marcas de tarjeta suelen tener reglas de aceptación propias; no se pudo leer la de UnionPay."
@@ -78,13 +79,14 @@ conexiones:
     paises: [CN]
     que_hace: "Responder mensajes de clientes en una cuenta oficial de WeChat, mandar avisos con plantilla y publicar un miniprograma dentro de WeChat."
     acceso: [api_clave]
-    pruebas: { gratis: si, como: "La plataforma de WeChat da una «cuenta de prueba» (测试号) para probar la API de cuentas oficiales sin registrar empresa (sin confirmar en esta revisión)." }
+    pruebas: { gratis: si, como: "La plataforma de WeChat da una «cuenta de prueba de interfaces» (接口测试号) sin tener cuenta oficial: se entra escaneando con WeChat y permite probar todas las interfaces avanzadas." }
     requisitos: "Registro en la plataforma pública de WeChat; cuentas de servicio y miniprogramas con pagos o funciones avanzadas necesitan verificación de empresa (认证, con costo anual). Registro ICP para miniprogramas (sin confirmar)."
     docs: https://developers.weixin.qq.com/doc/
     condiciones: "Verificación de empresa con pago anual (monto sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://developers.weixin.qq.com/doc/
+      - https://mp.weixin.qq.com/debug/cgi-bin/sandbox?t=sandbox/login
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -97,13 +99,14 @@ conexiones:
     paises: [CN]
     que_hace: "Mandar avisos a los equipos de una empresa, crear robots de grupo y atender clientes de WeChat desde la cuenta de la empresa."
     acceso: [api_clave, oauth]
-    pruebas: { gratis: si, como: "Se puede crear una empresa en WeCom gratis y probar con su app propia y los robots de grupo (webhook)." }
+    pruebas: { gratis: sin_confirmar, como: "Los grupos tienen «envío de mensajes» (antes «robot de grupo»): una dirección webhook a la que se envía un POST, hasta 20 mensajes por minuto. Si crear la empresa de prueba es gratis: sin confirmar." }
     requisitos: "Cuenta de WeCom; funciones de atención a clientes y algunas APIs exigen empresa verificada (sin confirmar)."
     docs: https://developer.work.weixin.qq.com/document/
-    condiciones: "Sin confirmar."
-    verificado: no
+    condiciones: "Cada envío de mensajes de grupo admite hasta 20 mensajes por minuto. Costos: sin confirmar."
+    verificado: parcial
     fuentes:
       - https://developer.work.weixin.qq.com/document/
+      - https://developer.work.weixin.qq.com/document/path/91770
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -116,13 +119,14 @@ conexiones:
     paises: [CN]
     que_hace: "Mensajes y robots en los grupos de trabajo de DingTalk, aprobaciones, asistencia y avisos para equipos."
     acceso: [api_clave, oauth]
-    pruebas: { gratis: si, como: "Se crea una organización gratis y una app interna en la consola de desarrolladores; los robots de grupo funcionan con webhook (sin confirmar en esta revisión)." }
-    requisitos: "Cuenta de DingTalk y organización; apps para vender a otras empresas requieren registro como proveedor (sin confirmar)."
-    docs: https://open.dingtalk.com/
+    pruebas: { gratis: sin_confirmar, como: "En la consola de desarrolladores se crea una app (interna de la empresa o de terceros) y se obtienen Client ID y Client Secret; hay una herramienta para probar la API en el navegador. Los robots personalizados de grupo envían mensajes con webhook." }
+    requisitos: "Cuenta de DingTalk con permisos de desarrollador en la organización; cada API pide permisos que se solicitan en la consola, y los permisos sensibles requieren autorización de la organización y del usuario. Apps para vender a otras empresas: registro como proveedor (sin confirmar)."
+    docs: https://open.dingtalk.com/document/development/server-api-calling-guide
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://open.dingtalk.com/
+      - https://open.dingtalk.com/document/development/server-api-calling-guide
+      - https://open.dingtalk.com/document/development/development-robot-overview
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -156,13 +160,14 @@ conexiones:
     paises: [CN]
     que_hace: "Enviar SMS de verificación y avisos a teléfonos chinos (y de otros países con el servicio internacional)."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Paquetes de prueba para cuentas nuevas: sin confirmar." }
-    requisitos: "Cuenta de Alibaba Cloud con identidad verificada; firma (签名) y plantillas aprobadas antes de enviar en China."
-    docs: https://help.aliyun.com/zh/sms/
-    condiciones: "Se paga por mensaje."
-    verificado: no
+    pruebas: { gratis: si, como: "Paquete de prueba gratis para cuentas nuevas con identidad verificada: 100 SMS en China (persona) o 200 (empresa), válido 3 meses, una vez por usuario. También se puede enviar un SMS de prueba gratis con su «Skill» para agentes de IA." }
+    requisitos: "Cuenta de Alibaba Cloud con identidad verificada y clave de acceso (AccessKey). Para SMS en China: aprobar documentos (资质), firma (签名) y plantillas, y esperar el registro con las operadoras (7 a 15 días hábiles). Las cuentas de persona no pasan el registro de firma: hace falta cuenta de empresa."
+    docs: https://help.aliyun.com/zh/sms/getting-started/get-started-with-sms
+    condiciones: "Desde 0,045 yuanes por SMS de código o aviso y 0,055 por promoción; más de 70 caracteres se cobra como varios. Promociones prohibidas de 20:00 a 8:00."
+    verificado: si
     fuentes:
-      - https://help.aliyun.com/zh/sms/
+      - https://help.aliyun.com/zh/sms/getting-started/get-started-with-sms
+      - https://help.aliyun.com/zh/sms/getting-started/test-and-usage-guide
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -176,12 +181,13 @@ conexiones:
     que_hace: "Enviar SMS de verificación y avisos en China y otros países."
     acceso: [api_clave]
     pruebas: { gratis: sin_confirmar, como: "Paquete gratis para cuentas nuevas: sin confirmar." }
-    requisitos: "Cuenta de Tencent Cloud con identidad verificada; firma y plantillas aprobadas."
+    requisitos: "Cuenta de Tencent Cloud con identidad verificada (persona o empresa: las funciones de SMS cambian según el tipo). Para pedir una firma hay que dar los documentos del dueño de la firma; firma y plantillas se revisan en unas 2 horas y luego la firma se registra con las operadoras (7 a 10 días hábiles)."
     docs: https://cloud.tencent.com/document/product/382
     condiciones: "Se paga por mensaje."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://cloud.tencent.com/document/product/382
+      - https://cloud.tencent.com/document/product/382/18071
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -196,10 +202,10 @@ conexiones:
     que_hace: "Leer pedidos, productos y stock de una tienda de Taobao o Tmall para manejarlos desde tu sistema."
     acceso: [oauth, acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "Sandbox de la plataforma: sin confirmar." }
-    requisitos: "Registro como desarrollador (persona o empresa china) y aprobación de la app; muchas APIs solo para empresas (sin confirmar)."
+    requisitos: "Registro como desarrollador y aprobación de la app. La plataforma abierta admite a proveedores de servicios (ISV) y a marcas y tiendas que conectan su propio sistema (自研系统接入) para productos, pedidos, socios y envíos. Requisitos exactos (persona o empresa china): sin confirmar."
     docs: https://open.taobao.com/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://open.taobao.com/
     logo:
@@ -233,13 +239,13 @@ conexiones:
     paises: [CN]
     que_hace: "Manejar pedidos, productos y envíos de una tienda en Douyin (el TikTok de China)."
     acceso: [oauth, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
+    pruebas: { gratis: no, como: "La plataforma abierta de Douyin Shop solo da ambiente de producción a los desarrolladores (no hay sandbox), según su guía para llamar a la API." }
     requisitos: "Empresa china registrada como proveedor de servicios; aprobación de la app (sin confirmar)."
-    docs: https://op.jinritemai.com/
+    docs: https://op.jinritemai.com/docs/guide-docs/9/23
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://op.jinritemai.com/
+      - https://op.jinritemai.com/docs/guide-docs/9/23
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -253,10 +259,10 @@ conexiones:
     que_hace: "Recibir y manejar pedidos de delivery y reservas de Meituan desde el sistema del restaurante o local."
     acceso: [acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
-    requisitos: "Empresa china y alta como desarrollador o proveedor de sistemas (sin confirmar)."
+    requisitos: "Alta en su centro de socios técnicos como proveedor de servicios (empresa), cadena de marcas o desarrollador individual; este último se abre con verificación de identidad y da acceso gratis a su MCP y Skills."
     docs: https://developer.meituan.com/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://developer.meituan.com/
     logo:
@@ -272,11 +278,11 @@ conexiones:
     paises: [CN, HK, TW]
     que_hace: "Crear envíos, imprimir etiquetas y seguir paquetes de SF Express."
     acceso: [api_clave, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "La plataforma abierta de SF tiene ambiente de prueba (sin confirmar en esta revisión)." }
-    requisitos: "Registro en la plataforma abierta de SF y cuenta mensual (月结) para producción (sin confirmar)."
+    pruebas: { gratis: sin_confirmar, como: "La plataforma abierta de SF (丰桥) tiene sandbox para hacer pruebas por cuenta propia las 24 horas, y SDK para descargar." }
+    requisitos: "Registro en la plataforma abierta de SF: empresas con sistema propio (ISV) se conectan por API; quienes usan un ERP de terceros entran con su código de cliente SF. Cuenta mensual (月结) para producción: sin confirmar."
     docs: https://open.sf-express.com/
     condiciones: "Tarifas de envío según contrato."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://open.sf-express.com/
     logo:
@@ -311,11 +317,12 @@ conexiones:
     que_hace: "Crear envíos y seguir paquetes de JD Logistics."
     acceso: [acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
-    requisitos: "Cuenta de cliente de JD Logistics y registro en su plataforma abierta (sin confirmar)."
-    docs: https://cloud.jdl.com/
+    requisitos: "Registro en la plataforma abierta de JD Logistics (open.jdl.com), con APIs para pedidos de envío B2C, C2B y C2C, almacenaje y despacho, e impresión de etiquetas en la nube. Requisitos de alta: sin confirmar."
+    docs: https://open.jdl.com/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://open.jdl.com/
       - https://cloud.jdl.com/
     logo:
       estado: pedir
@@ -370,13 +377,14 @@ conexiones:
     paises: [TW]
     que_hace: "Cobrar en Taiwán con tarjeta, transferencia y tiendas de conveniencia; también facturas electrónicas y envíos a tiendas."
     acceso: [api_clave, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "ECPay publica datos de comercio de prueba en su documentación (sin confirmar en esta revisión)." }
+    pruebas: { gratis: si, como: "Panel de comercio de prueba (vendor-stage.ecpay.com.tw) con simulación de pago, datos de comercio de prueba y tarjeta de prueba 4311-9511-1111-1111; el código 3D de prueba siempre es 1234." }
     requisitos: "Comercio o persona registrada en Taiwán (sin confirmar)."
-    docs: https://developers.ecpay.com.tw/
+    docs: https://developers.ecpay.com.tw/2856/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://developers.ecpay.com.tw/
+      - https://developers.ecpay.com.tw/2856/
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -412,13 +420,14 @@ conexiones:
     paises: [IN]
     que_hace: "Cobrar con UPI, tarjetas y billeteras en India, y pagar a proveedores (payouts)."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Cashfree tiene ambiente sandbox con claves de prueba (no se pudo leer la página en esta revisión)." }
+    pruebas: { gratis: si, como: "Ambiente sandbox que imita producción (medios de pago, reembolsos y avisos), con tarjetas y direcciones UPI de prueba; PayPal y transferencias bancarias no se pueden probar ahí." }
     requisitos: "Empresa en India y activación con KYC (sin confirmar)."
     docs: https://www.cashfree.com/docs/
     condiciones: "Comisión por transacción (sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://www.cashfree.com/docs/
+      - https://www.cashfree.com/docs/payments/online/resources/sandbox-environment
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -431,13 +440,14 @@ conexiones:
     paises: [IN]
     que_hace: "Cobrar con UPI, tarjetas, billeteras y cuotas en India."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Claves de prueba en su documentación (sin confirmar en esta revisión)." }
+    pruebas: { gratis: si, como: "Ambiente de prueba (sandbox), copia del de producción, con tarjetas, UPI y billeteras de prueba publicadas en su documentación." }
     requisitos: "Empresa en India y KYC (sin confirmar)."
     docs: https://docs.payu.in/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://docs.payu.in/
+      - https://docs.payu.in/docs/test-cards-upi-id-and-wallets
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -450,13 +460,14 @@ conexiones:
     paises: [IN]
     que_hace: "Cobrar con Paytm, UPI y tarjetas en India."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Credenciales de prueba en el panel de comercio (sin confirmar en esta revisión)." }
+    pruebas: { gratis: si, como: "Ambiente de pruebas (staging) con credenciales de prueba, y tarjetas y billetera de prueba publicadas en su documentación." }
     requisitos: "Comercio en India y KYC (sin confirmar)."
     docs: https://www.paytmpayments.com/docs/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://www.paytmpayments.com/docs/
+      - https://www.paytmpayments.com/docs/test-instruments/testing-integration/
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -487,12 +498,13 @@ conexiones:
     categoria: envios
     paises: [IN]
     que_hace: "Agregador de envíos de India: compara empresas de reparto, crea envíos, etiquetas y seguimiento con una sola cuenta."
-    acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Se crea un usuario de API dentro de la cuenta; ambiente de prueba aparte: sin confirmar." }
-    requisitos: "Cuenta de Shiprocket (India) (sin confirmar en esta revisión)."
+    acceso: [api_clave, mcp_local]
+    pruebas: { gratis: sin_confirmar, como: "La documentación no menciona ambiente de prueba: la API trabaja sobre la cuenta real. Se crea un «usuario de API» en Settings → API → Add New API User con otro correo." }
+    requisitos: "Cuenta de Shiprocket (India) y un usuario de API con un correo distinto al de la cuenta principal; al crearlo eliges a qué módulos puede entrar."
     docs: https://apidocs.shiprocket.in/
     condiciones: "Se paga por envío."
-    verificado: no
+    mcp: { tipo: local, donde: "Servidor MCP oficial de código abierto (github.com/bfrs/shiprocket-mcp): se instala con Node.js 22 y usa el correo y la contraseña de un usuario de tu cuenta Shiprocket.", fuente: https://apidocs.shiprocket.in/ }
+    verificado: parcial
     fuentes:
       - https://apidocs.shiprocket.in/
     logo:
@@ -508,12 +520,13 @@ conexiones:
     que_hace: "Crear envíos, etiquetas, retiros y seguimiento con Delhivery."
     acceso: [api_clave, acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "Ambiente de prueba (staging) para clientes: sin confirmar." }
-    requisitos: "Cuenta de cliente de Delhivery (sin confirmar)."
+    requisitos: "Cuenta de cliente de Delhivery. Su portal de desarrolladores tiene APIs B2C (envíos, retiros inversos, cambios, cobertura, etiquetas y seguimiento) y B2B (carga). Cómo se piden las claves: sin confirmar."
     alternativas: [envia-com]
-    docs: https://www.delhivery.com/
+    docs: https://one.delhivery.com/developer-portal/documents
     condiciones: "Tarifas según contrato."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://one.delhivery.com/developer-portal/documents
       - https://www.delhivery.com/
       - https://envia.com/sitemap.xml
     logo:
@@ -547,13 +560,13 @@ conexiones:
     paises: [global]
     que_hace: "Contabilidad, facturas (con factura electrónica GST en India), clientes y pagos en Zoho Books; la misma cuenta abre el resto de Zoho (CRM, Inventory)."
     acceso: [oauth]
-    pruebas: { gratis: si, como: "Zoho Books tiene plan gratis y prueba gratis; organización de prueba (sandbox) en planes pagos (sin confirmar)." }
-    requisitos: "Cuenta de Zoho y app registrada en su consola de API; el centro de datos (in, com, eu…) cambia la dirección de la API."
-    docs: https://www.zoho.com/books/api/v3/
-    condiciones: "Límites de llamadas por plan (sin confirmar)."
-    verificado: no
+    pruebas: { gratis: si, como: "Zoho Books tiene plan gratis, y ese plan permite 1000 llamadas a la API por día." }
+    requisitos: "Cuenta de Zoho y app registrada como cliente OAuth en su consola de API; hay 9 centros de datos (com, eu, in…) y cada uno cambia la dirección de la API."
+    docs: https://www.zoho.com/books/api/v3/introduction/
+    condiciones: "Hasta 100 llamadas por minuto por organización; por día: plan gratis 1000, Standard 2000, Professional 5000, Premium, Elite y Ultimate 10000."
+    verificado: si
     fuentes:
-      - https://www.zoho.com/books/api/v3/
+      - https://www.zoho.com/books/api/v3/introduction/
     logo:
       estado: sin_confirmar
       regla: "Zoho tiene página de marca; no se leyó en esta revisión."
@@ -567,12 +580,12 @@ conexiones:
     que_hace: "El programa de contabilidad más usado por pymes de India; se conecta leyendo y escribiendo datos en el programa instalado (XML por puerto local)."
     acceso: [programa_oficial]
     pruebas: { gratis: si, como: "Modo educativo gratis de TallyPrime (sin confirmar en esta revisión)." }
-    requisitos: "TallyPrime instalado en el computador del negocio (Windows); no es una API en la nube."
-    docs: https://help.tallysolutions.com/
+    requisitos: "TallyPrime instalado en el computador del negocio (Windows); otros programas se conectan con él intercambiando XML o, desde la versión 7.0, JSON. No es una API en la nube."
+    docs: https://help.tallysolutions.com/tally-prime-integration-using-json-1/
     condiciones: "Licencia de TallyPrime pagada."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://help.tallysolutions.com/
+      - https://help.tallysolutions.com/tally-prime-integration-using-json-1/
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -624,13 +637,14 @@ conexiones:
     paises: [JP]
     que_hace: "Cobrar con PayPay (el pago por QR más usado en Japón) en web y apps."
     acceso: [api_clave, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "PayPay for Developers ofrece sandbox (no se pudo leer la página en esta revisión)." }
-    requisitos: "Comercio afiliado a PayPay en Japón (sin confirmar)."
-    docs: https://developer.paypay.ne.jp/
+    pruebas: { gratis: si, como: "Al registrar una cuenta de comercio en PayPay for Developers se obtienen clave y secreto de sandbox para desarrollar; el SDK se conecta al sandbox por defecto." }
+    requisitos: "Registrar una cuenta de comercio en PayPay for Developers; para cobrar de verdad hay que ser comercio afiliado a PayPay en Japón (sin confirmar)."
+    docs: https://developer.paypay.ne.jp/products/docs/webpayment
     condiciones: "Comisión por transacción (sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://developer.paypay.ne.jp/
+      - https://developer.paypay.ne.jp/products/docs/webpayment
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -701,12 +715,13 @@ conexiones:
     paises: [JP]
     que_hace: "Emitir guías de envío de Yamato (Kuroneko) directamente desde tu sistema de ventas."
     acceso: [acuerdo_comercial]
-    pruebas: { gratis: no, como: "Requiere contrato de la opción API (costo inicial y mensual según integradores; sin confirmar)." }
-    requisitos: "Cliente empresa de Yamato con B2クラウド; API abierta desde junio de 2024 (según prensa; página oficial sin confirmar)."
+    pruebas: { gratis: sin_confirmar, como: "Costo y ambiente de prueba de la API: sin confirmar (según integradores hay costo inicial y mensual)." }
+    requisitos: "Cliente empresa de Yamato con B2クラウド (sistema de emisión de guías para empresas). La API B2クラウド se publicó el 12 de junio de 2024 (comunicado oficial): emite guías de 宅急便 desde tu propio sistema y devuelve los datos. Cómo pedirla: sin confirmar."
     docs: null
     condiciones: "Opción API con costo inicial y mensual (sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://www.yamato-hd.co.jp/english/news/2024/pdf/newsrelease_20240612_en01.pdf
       - https://ecnomikata.com/ecnews/eclogistics/43356/
     logo:
       estado: pedir
@@ -739,13 +754,14 @@ conexiones:
     paises: [JP]
     que_hace: "Contabilidad, facturas y gastos de pymes japonesas en freee."
     acceso: [oauth]
-    pruebas: { gratis: si, como: "freee da una empresa de prueba para desarrolladores al registrar una app (sin confirmar en esta revisión)." }
+    pruebas: { gratis: si, como: "Al empezar creas una empresa de prueba (テスト事業所) y una app de prueba para desarrollo; con ellas obtienes client ID, secreto y token y puedes probar la API desde su referencia en el navegador." }
     requisitos: "Cuenta de freee y app en su portal de desarrolladores."
     docs: https://developer.freee.co.jp/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://developer.freee.co.jp/
+      - https://developer.freee.co.jp/startguide
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -757,14 +773,16 @@ conexiones:
     categoria: facturacion
     paises: [JP]
     que_hace: "Contabilidad y facturas de pymes japonesas en Money Forward Cloud."
-    acceso: [oauth]
+    acceso: [oauth, api_clave, mcp_remoto]
     pruebas: { gratis: sin_confirmar, como: "Sin confirmar." }
-    requisitos: "Cuenta de Money Forward Cloud; qué productos tienen API pública: sin confirmar."
+    requisitos: "Cuenta de Money Forward Cloud. Tienen API pública para contabilidad, gastos, facturas (請求書), pagos a proveedores y contabilidad consolidada. Se entra con OAuth 2.0 (apps registradas en su portal) o con clave de API."
     docs: https://developers.biz.moneyforward.com/
     condiciones: "Sin confirmar."
-    verificado: no
+    mcp: { tipo: remoto, donde: "Servidor MCP remoto oficial de Money Forward Cloud Accounting (クラウド会計), en todos los planes; también es conector oficial de Claude. Se conecta solo con la configuración, con OAuth o clave de API.", fuente: https://developers.biz.moneyforward.com/mcp/ }
+    verificado: parcial
     fuentes:
       - https://developers.biz.moneyforward.com/
+      - https://developers.biz.moneyforward.com/mcp/
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -836,12 +854,13 @@ conexiones:
     que_hace: "Atender clientes por el canal de tu negocio en KakaoTalk y entrar con cuenta Kakao. Los avisos de pedido (알림톡) se mandan por distribuidores autorizados."
     acceso: [oauth, acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "Kakao Developers es gratis para crear apps; mensajes de negocio por distribuidores con costo (sin confirmar)." }
-    requisitos: "Cuenta de Kakao, canal de negocio y, para 알림톡, contrato con un distribuidor oficial (sin confirmar)."
+    requisitos: "Cuenta de Kakao y app en Kakao Developers conectada a un canal de KakaoTalk (el usuario debe aceptar el permiso del canal). Para 알림톡 (avisos): plantillas aprobadas por Kakao y envío por la API de mensajes de negocio a través de un distribuidor oficial (공식 딜러사)."
     docs: https://developers.kakao.com/
-    condiciones: "Sin confirmar."
-    verificado: no
+    condiciones: "알림톡 solo admite mensajes informativos (pedido, pago, envío). Costo según el distribuidor (sin confirmar)."
+    verificado: parcial
     fuentes:
       - https://developers.kakao.com/
+      - https://kakaobusiness.gitbook.io/main/ad/infotalk
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -855,13 +874,14 @@ conexiones:
     paises: [ID, PH, TH, VN, MY, SG]
     que_hace: "Cobrar y pagar en el Sudeste asiático: transferencias, billeteras (OVO, DANA, GCash…), QR y tarjetas con una integración."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Modo de prueba con claves propias (no se pudo leer en esta revisión)." }
+    pruebas: { gratis: sin_confirmar, como: "Modo de prueba con un endpoint para simular el pago de una solicitud (solo en modo de prueba); cómo se obtienen las claves de prueba: sin confirmar." }
     requisitos: "Empresa en uno de los países atendidos y activación (lista de países y requisitos sin confirmar)."
     docs: https://docs.xendit.co/
     condiciones: "Comisión por medio de pago (sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
       - https://docs.xendit.co/
+      - https://docs.xendit.co/apidocs/simulate-payment-test-mode
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca oficial."
@@ -893,13 +913,14 @@ conexiones:
     paises: [PH]
     que_hace: "Cobrar en Filipinas con tarjetas, GCash, Maya y otras billeteras."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Claves de prueba en el panel (no se pudo leer la página en esta revisión)." }
-    requisitos: "Empresa o persona registrada en Filipinas y activación (sin confirmar)."
+    pruebas: { gratis: si, como: "Modo de prueba igual a la API real, sin mover dinero: claves sk_test_/pk_test_ en el panel (Developers > API Keys) y tarjetas de prueba." }
+    requisitos: "Cuenta PayMongo con verificación de identidad (KYC) y del negocio (KYB) completas, que no se pueden saltar. QR Ph queda activo al activar la cuenta; tarjetas, GCash, Maya y los demás medios se piden uno por uno en el panel."
     docs: https://docs.paymongo.com/
     condiciones: "Comisión por medio de pago (sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://docs.paymongo.com/
+      - https://docs.paymongo.com/docs/payment-acceptance-testing
+      - https://docs.paymongo.com/docs/get-started-go-live-checklist
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -912,13 +933,17 @@ conexiones:
     paises: [SG, MY, PH]
     que_hace: "Cobrar con la billetera de Grab."
     acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Grab tiene ambiente de prueba para socios; se suele usar vía Stripe, Adyen o Xendit (sin confirmar)." }
-    requisitos: "Contrato de socio con Grab o una pasarela que lo ofrezca (sin confirmar)."
-    docs: https://developer.grab.com/
+    pruebas: { gratis: sin_confirmar, como: "Grab tiene ambiente de prueba para socios (sin confirmar)." }
+    requisitos: "Contrato de socio con Grab o usar una pasarela que lo ofrezca: Stripe (cuentas de Malasia y Singapur), Adyen (Malasia, Singapur y Filipinas) o Xendit (Filipinas)."
+    alternativas: [stripe, adyen, xendit]
+    docs: https://developer.grab.com/docs/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://developer.grab.com/
+      - https://developer.grab.com/docs/
+      - https://docs.stripe.com/payments/grabpay
+      - https://docs.adyen.com/payment-methods/grabpay
+      - https://docs.xendit.co/docs/grabpay
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -951,12 +976,13 @@ conexiones:
     que_hace: "Cobrar con ZaloPay, la billetera ligada a la app de mensajes Zalo."
     acceso: [api_clave, acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "Sandbox con app de prueba (sin confirmar en esta revisión)." }
-    requisitos: "Empresa en Vietnam y contrato con ZaloPay (sin confirmar)."
-    docs: https://docs.zalopay.vn/
+    requisitos: "Empresa en Vietnam registrada como comercio en Zalopay (registro en mc.zalopay.vn). Requisitos exactos: sin confirmar."
+    docs: https://docs.zalopay.vn/docs/guides/intro/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://docs.zalopay.vn/
+      - https://docs.zalopay.vn/docs/guides/intro/
+      - https://docs.zalopay.vn/docs/developer-tools/intro/
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -988,12 +1014,13 @@ conexiones:
     paises: [TH, SG, MY, ID, PH, VN]
     que_hace: "Pasarela de pagos regional: tarjetas, billeteras, QR y transferencias en varios países del Sudeste asiático."
     acceso: [api_clave, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Ambiente sandbox con comercio de prueba (sin confirmar en esta revisión)." }
+    pruebas: { gratis: si, como: "Sandbox con cuentas de comercio de demostración públicas por país (por ejemplo Singapur y Myanmar), sin registrarse, más tarjetas de prueba." }
     requisitos: "Contrato de comercio (sin confirmar)."
-    docs: https://developer.2c2p.com/
+    docs: https://developer.2c2p.com/docs/sandbox
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://developer.2c2p.com/docs/sandbox
       - https://developer.2c2p.com/
     logo:
       estado: pedir
@@ -1004,16 +1031,18 @@ conexiones:
   - id: shopee-open
     nombre: Shopee Open Platform
     categoria: ventas
-    paises: [SG, MY, TH, ID, PH, VN, TW]
-    que_hace: "Manejar productos, pedidos, stock y envíos de tiendas en Shopee."
+    paises: [SG, MY, TH, ID, PH, VN, TW, BR]
+    que_hace: "Manejar productos, pedidos, stock y envíos de tiendas en Shopee, en el sudeste de Asia, Taiwán y Brasil."
     acceso: [oauth, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Ambiente de prueba con tiendas de prueba (la página no se pudo leer en esta revisión)." }
-    requisitos: "Registro como vendedor o como desarrollador (ISV) y aprobación de la app (sin confirmar)."
-    docs: https://open.shopee.com/
-    condiciones: "Sin confirmar."
-    verificado: no
+    pruebas: { gratis: sin_confirmar, como: "Sandbox V2: creas una cuenta y una tienda de prueba, una app de Sandbox (con su Partner ID de Sandbox) y simulas productos, pedidos y envíos. Sandbox y producción son ambientes separados y algunas funciones no están en Sandbox." }
+    requisitos: "Cuenta en Shopee Open Platform aprobada por Shopee, como vendedor o como plataforma de terceros. Vendedores: requisitos por país (en Brasil, empresa con documentos válidos y al menos 1 pedido en los últimos 30 días). Plataformas: empresa registrada, con un producto ya en línea e integrado a otros comercios, y una cuenta de prueba para que Shopee lo revise."
+    docs: https://open.shopee.com/developer-guide/4
+    condiciones: "Comisiones de Shopee por venta (sin confirmar)."
+    verificado: parcial
     fuentes:
-      - https://open.shopee.com/
+      - https://open.shopee.com/developer-guide/4
+      - https://open.shopee.com/developer-guide/12
+      - https://open.shopee.com/developer-guide/744
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."
@@ -1065,12 +1094,13 @@ conexiones:
     paises: [ID, MY, PH, TH, VN, SG, CN]
     que_hace: "Crear envíos y seguir paquetes de J&T, muy usado por vendedores de marketplaces."
     acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Sin portal público común: cada país tiene su propia integración (sin confirmar)." }
-    requisitos: "Cuenta de cliente de J&T en cada país (sin confirmar)."
-    docs: null
+    pruebas: { gratis: sin_confirmar, como: "En China la plataforma abierta tiene un sistema de pruebas propio; en otros países cada uno tiene su integración (sin confirmar)." }
+    requisitos: "Cuenta de cliente de J&T en cada país. En China, su plataforma abierta (open.jtexpress.com.cn) pide registrarse, verificar la empresa, hacer pruebas de conexión y publicar. Otros países: sin confirmar."
+    docs: https://open.jtexpress.com.cn/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://open.jtexpress.com.cn/
       - https://www.jtexpress.com/
     logo:
       estado: pedir
@@ -1084,13 +1114,13 @@ conexiones:
     paises: [SG, MY, ID, PH, TH, VN]
     que_hace: "Crear envíos, etiquetas y seguimiento con Ninja Van en el Sudeste asiático."
     acceso: [api_clave, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Ambiente sandbox para clientes (la página no respondió en esta revisión)." }
-    requisitos: "Cuenta de remitente (shipper) de Ninja Van (sin confirmar)."
-    docs: https://www.ninjavan.co/
+    pruebas: { gratis: sin_confirmar, como: "Tu Account Manager crea cuentas de Ninja Dashboard en sandbox y producción; se prueba en sandbox y se aprueba una auditoría con pedidos de prueba antes de pasar a producción." }
+    requisitos: "Acuerdo comercial con Ninja Van (con tu Account Manager); las credenciales (Client ID y Client Key) se generan en Ninja Dashboard, en Settings > IT Settings. Si envías en varios países, la auditoría se hace por país."
+    docs: https://api-docs.ninjavan.co/en
     condiciones: "Tarifas según contrato."
-    verificado: no
+    verificado: si
     fuentes:
-      - https://www.ninjavan.co/
+      - https://api-docs.ninjavan.co/en
     logo:
       estado: pedir
       regla: "No se encontró página de marca pública con reglas para terceros."

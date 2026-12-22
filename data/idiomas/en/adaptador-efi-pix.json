@@ -1,0 +1,10 @@
+{
+  "adaptador.efi_pix.clave.ambiente": "«homologacion» to test or «produccion» to charge for real. It's required because the credentials don't say which environment they belong to.",
+  "adaptador.efi_pix.clave.aviso_hmac": "Optional. A long random text (32 characters or more) added to the notice address (?hmac=…), used to recognize Efí's notices. It's secret: it goes only in .env.",
+  "adaptador.efi_pix.clave.certificado": "The path to the .p12 certificate Efí gives you (for example ./certificados/homologacion.p12). You create it in your Efí account → API → Meus Certificados → choose the environment → Novo Certificado, and you can download it only once. Keep it outside the public folder and don't upload it to GitHub.",
+  "adaptador.efi_pix.clave.certificado_clave": "Optional. The .p12 certificate's password, only if it has one (Efí's usually doesn't). It's secret: it goes only in .env.",
+  "adaptador.efi_pix.clave.chave_pix": "Your Pix key registered in your Efí account (email, mobile number, CPF/CNPJ or random key). Payments arrive to it.",
+  "adaptador.efi_pix.clave.client_id": "Your Efí application's Client_Id: your Efí account → API → Aplicações. There's one for Homologação (testing) and another for Produção.",
+  "adaptador.efi_pix.clave.client_secret": "Your Efí application's Client_Secret, in the same place and from the same environment as the Client_Id. It's secret: it goes only in .env.",
+  "adaptador.efi_pix.uso": "crearCobroPix({ monto }) gives copiaYPega (for the QR) and the txid; save it with your order. consultarCobro(txid, { monto }) tells you if it's paid. For notices, call registrarAviso(url) once and in the route use verificarAviso(rawBody, hmac from the address); for each payment, consultarCobro(txid, { monto }) and deliver only if pagado and primeraVez(result.clave) (anyone can make up the notice's clave)."
+}

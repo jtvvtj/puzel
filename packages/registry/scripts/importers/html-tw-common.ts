@@ -3,7 +3,7 @@
  * (HyperUI, Mamba UI, Tailblocks).
  *
  * - Bajada de archivos individuales (raw.githubusercontent.com) con caché temporal en
- *   /tmp/cache/tgh-html-cache (sin clonar repos).
+ *   $TGH_IMPORT_CACHE/html o <carpeta temporal del sistema>/tgh-html-cache (sin clonar repos).
  * - `upgradeTailwindClasses`: porta clases de Tailwind v1–v3 a v4 (renombres, opacidades,
  *   color de borde por defecto, container centrado).
  * - Typecheck en memoria del TSX generado y escritura con `writeRegistryItem`.
@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { HtmlItemBuild, PropBinding } from '@tgh/html2jsx'
@@ -20,7 +21,7 @@ import type ts from 'typescript'
 
 const require = createRequire(import.meta.url)
 export const REG_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const CACHE_DIR = '/tmp/cache/tgh-html-cache'
+const CACHE_DIR = process.env.TGH_IMPORT_CACHE ? join(process.env.TGH_IMPORT_CACHE, 'html') : join(tmpdir(), 'tgh-html-cache')
 
 export const kebab = (s: string) =>
   s

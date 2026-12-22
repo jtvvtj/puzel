@@ -8,7 +8,7 @@
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-297aa0?style=flat-square" alt="Windows 10 and 11"></a>
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Linux-AppImage%20%C2%B7%20.deb-297aa0?style=flat-square" alt="Linux: AppImage and .deb"></a>
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%C2%B7%20Intel-297aa0?style=flat-square" alt="Mac: Apple Silicon and Intel"></a>
-  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/version-0.6.0-17485d?style=flat-square" alt="Version 0.5.2"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/version-0.6.1-17485d?style=flat-square" alt="Version 0.5.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-17485d?style=flat-square" alt="MIT license"></a>
   <a href="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml"><img src="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests (todo-paso)"></a>
 </p>
@@ -58,7 +58,7 @@ There are **12,433 open source apps**, checked for activity, licence and known s
 <td valign="top">
 
 ### Add real services
-Take payments, send emails and messages, ship parcels, issue tax receipts or use AI, from the [Connection store](#connection-store): **394 services from 79 countries**.
+Take payments, send emails and messages, ship parcels, issue tax receipts or use AI, from the [Connection store](#connection-store): **390 services from 79 countries**.
 
 </td>
 <td valign="top">
@@ -160,10 +160,10 @@ What you can add to your app: take payments, send emails and messages, ship parc
 
 | | |
 |---:|---|
-| **394** | services checked on their official pages |
+| **390** | services checked on their official pages |
 | **79** | countries, plus the ones that work worldwide |
-| **34** | ready for «Add to your app» in one click |
-| **183** | can be tried for free |
+| **48** | ready for «Add to your app» in one click |
+| **185** | can be tried for free |
 
 By type: 153 payments, 72 receipts and invoices, 65 shipping, 48 sales and stores, 24 messaging, 17 data and calendars, 8 AI, and a few for automation, social networks and cloud.
 
@@ -175,7 +175,7 @@ By type: 153 payments, 72 receipts and invoices, 65 shipping, 48 sales and store
 
 ### Services that exist but have no open connection
 
-Many important services (several shipping companies, banks, government services) **can be connected to an app, but not by just anyone**: the connection has to be requested as a business, with a contract, a sales representative, a minimum volume or a certification. Puzel does not hide them: it marks them **«API with a business contract»**, tells you **what to ask for and who to ask**, and suggests **alternatives you can use in the meantime** (for example, a shipping aggregator). 172 of the 394 require some paperwork like this, and for 90 it is the only way.
+Many important services (several shipping companies, banks, government services) **can be connected to an app, but not by just anyone**: the connection has to be requested as a business, with a contract, a sales representative, a minimum volume or a certification. Puzel does not hide them: it marks them **«API with a business contract»**, tells you **what to ask for and who to ask**, and suggests **alternatives you can use in the meantime** (for example, a shipping aggregator). 173 of the 390 require some paperwork like this, and for 90 it is the only way.
 
 <p align="center">
   <img src="assets/capturas/api-con-contrato.webp" alt="The Chilexpress card: it exists, but its connection is not public; what to ask for and who to ask, and alternatives such as Shipit, Enviame and Bsale (shown in Spanish)" width="75%">

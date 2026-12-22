@@ -1,0 +1,15 @@
+{
+  "id": "efi-pix",
+  "modulo": "modulo.ts",
+  "archivo": "efi-pix.ts",
+  "claves": [
+    { "nombre": "EFI_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.efi_pix.clave.ambiente" },
+    { "nombre": "EFI_CLIENT_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.efi_pix.clave.client_id" },
+    { "nombre": "EFI_CLIENT_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.efi_pix.clave.client_secret" },
+    { "nombre": "EFI_CERTIFICADO", "obligatoria": true, "secreta": false, "explica": "adaptador.efi_pix.clave.certificado" },
+    { "nombre": "EFI_CERTIFICADO_CLAVE", "obligatoria": false, "secreta": true, "explica": "adaptador.efi_pix.clave.certificado_clave" },
+    { "nombre": "EFI_CHAVE_PIX", "obligatoria": true, "secreta": false, "explica": "adaptador.efi_pix.clave.chave_pix" },
+    { "nombre": "EFI_AVISO_HMAC", "obligatoria": false, "secreta": true, "explica": "adaptador.efi_pix.clave.aviso_hmac" }
+  ],
+  "uso": "adaptador.efi_pix.uso"
+}

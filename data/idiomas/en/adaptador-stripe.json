@@ -3,5 +3,5 @@
   "adaptador.stripe.clave.moneda": "Currency for your charges, as its 3-letter lowercase code (usd, eur, mxn…). Empty = usd.",
   "adaptador.stripe.clave.secret_key": "Your Stripe secret key. To test, use your sandbox key (it starts with sk_test_); you get it at dashboard.stripe.com/apikeys. It's secret: it goes only in .env.",
   "adaptador.stripe.clave.webhook_secret": "The secret that signs Stripe's notifications (it starts with whsec_). You get it in Workbench → Webhooks, on your destination, with «Reveal»; or «stripe listen» shows it when you test on your computer. It's secret: it goes only in .env.",
-  "adaptador.stripe.uso": "crearPago({ productos, exitoA, referencia, llave }) and send the person to url; in your notifications route, verificarAviso(rawBody, Stripe-Signature header) and, if primeraVez(aviso.clave), consultarPago(aviso.objetoId) and deliver only if pagado."
+  "adaptador.stripe.uso": "crearPago({ productos, exitoA, referencia, llave }) and send the person to url; in your notifications route, verificarAviso(rawBody, Stripe-Signature header) and consultarPago(aviso.objetoId) (on the return, with the session_id). Deliver only if pagado and primeraVez(result.clave), so the return and the notification of the same payment don't deliver twice."
 }

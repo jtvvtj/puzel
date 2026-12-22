@@ -1,0 +1,8 @@
+{
+  "adaptador.openpay_mx.clave.ambiente": "«pruebas» (sandbox) or «produccion» (charge for real). It's required: sandbox keys and production keys look the same.",
+  "adaptador.openpay_mx.clave.id_comercio": "Your Openpay merchant ID. It's in your Openpay dashboard → Configuración (the test one is at sandbox-dashboard.openpay.mx). It isn't secret.",
+  "adaptador.openpay_mx.clave.llave_privada": "Your Openpay private key (it starts with sk_). It's in the same place as the merchant ID. It's secret: it goes only in .env.",
+  "adaptador.openpay_mx.clave.webhook_clave": "The password you set when you create the webhook in the Openpay dashboard (at least 12 random characters). It's secret: it goes only in .env.",
+  "adaptador.openpay_mx.clave.webhook_usuario": "The user name you set when you create the webhook in the Openpay dashboard (basic authentication). Openpay doesn't sign notifications: this user and its password are how you check they come from your webhook.",
+  "adaptador.openpay_mx.uso": "crearPago({ metodo: 'tienda' | 'spei' | 'tarjeta', monto, descripcion, referencia, cliente, ipCliente }) and show tienda.referencia or spei.clabe; for cards, also send tokenTarjeta and sesionDispositivo from Openpay.js. In your notifications route, verificarAviso(rawBody, authorization header); if it's «verification», type codigoVerificacion in the dashboard; if it's «charge.succeeded», consultarPago(aviso.cargoId, { referencia, monto }) and deliver only if aprobado and primeraVez(result.clave), so repeated notifications (and the return) for the same charge don't deliver twice."
+}

@@ -1,0 +1,7 @@
+{
+  "adaptador.nfe_io.clave.ambiente": "填「pruebas」（没有税务效力的发票）或「produccion」（真实发票）。必须填写，因为密钥本身看不出属于哪个环境；它要和你在 app.nfe.io 的 Inscrição Municipal 的 Environment（Development 或 Production）一致。",
+  "adaptador.nfe_io.clave.api_key": "你的 NFE.io API 密钥，选「Nota Fiscal」那一个。在 app.nfe.io → Conta → Chaves de acesso 获取。它是机密：只能放在 .env 里。",
+  "adaptador.nfe_io.clave.empresa_id": "你的公司在 NFE.io 的 id（字母和数字）。在 app.nfe.io 中开具发票的公司资料里可以看到。",
+  "adaptador.nfe_io.clave.webhook_secreto": "可选。在 NFE.io 创建 webhook 时设置的 32 到 64 个字符的密钥，用来确认通知来自 NFE.io。它是机密：只能放在 .env 里。",
+  "adaptador.nfe_io.uso": "emitirNotaServicio({ codigoServicio, descripcion, monto, tomador, referencia }) 提交发票；consultarNota(id, { referencia, monto }) 告诉你是否已开具、是否为测试；descargarPdf(id) 给出 PDF。通知：verificarAviso(原始请求体, x-hub-signature 请求头, x-hook-id 请求头) 和 primeraVez(通知.clave)。"
+}

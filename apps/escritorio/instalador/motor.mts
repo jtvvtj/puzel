@@ -1,6 +1,6 @@
 /**
  * Arma el motor que va dentro del instalador: Node, Puzel, la biblioteca y las páginas, en un solo archivo para Linux.
- * Corre desde la copia limpia (~/puzel), que no trae código de librerías que no se pueden repartir.
+ * Corre desde la copia pública del repo, que no trae código de librerías que no se pueden repartir.
  *   tsx instalador/motor.mts <carpeta de salida> [--arch arm64]
  * Con --arch arm64 arma el de Linux arm64 (la máquina de los Mac con Apple Silicon) desde un Linux x64: Node oficial de
  * arm64 con su huella y los paquetes de esa plataforma. Ese no se puede probar aquí: se prueba al abrirlo en el Mac.
@@ -9,7 +9,7 @@ import { bajar } from './bajar.mts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { homedir, userInfo } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 
 const raiz = resolve(import.meta.dirname, '../../..')
@@ -48,7 +48,8 @@ for (const p of ['exporter', 'registry', 'puzel', 'catalog']) symlinkSync(`../..
 // el mismo Node con que se armó (o su gemelo oficial de la otra plataforma), con npm: la persona no tiene que instalar nada
 const nodo = cruzado ? await nodeDe(arch) : dirname(dirname(process.execPath))
 // LICENSE, README y CHANGELOG: con ellos el encierro reconoce un Node oficial y se lo presta a la app
-for (const f of ['bin/node', 'LICENSE', 'README.md', 'CHANGELOG.md', 'lib/node_modules/npm']) cpSync(join(nodo, f), join(t, 'node', f), { recursive: true, verbatimSymlinks: true })
+// sin __pycache__: node-gyp los deja en el npm de quien compiló (al armar node-pty) y llevan la ruta de su carpeta personal
+for (const f of ['bin/node', 'LICENSE', 'README.md', 'CHANGELOG.md', 'lib/node_modules/npm']) cpSync(join(nodo, f), join(t, 'node', f), { recursive: true, verbatimSymlinks: true, filter: (x) => !/(^|\/)__pycache__(\/|$)|\.pyc$/.test(x) })
 for (const x of ['npm', 'npx']) symlinkSync(`../lib/node_modules/npm/bin/${x}-cli.js`, join(t, 'node/bin', x))
 // lo que el código pide de su carpeta tiene que estar: si no, se vería recién en el computador de otra persona
 const NO_AQUI = /^(\.git|apps\/studio\/public\/thumbs)$/ // solo los usa la versión instalada con git
@@ -64,8 +65,19 @@ const dijo = execFileSync(join(t, 'node/bin/node'), ['--import', 'tsx', '--input
 rmSync(prueba, { recursive: true, force: true })
 if (!dijo.includes('ENCERRADO')) throw new Error(`El motor no puede encerrar una app: ${dijo.trim()}`)
 }
+// nada de quien lo arma dentro del motor: ni su carpeta personal, ni sus correos, ni carpetas de trabajo, ni .git o .env
+const propio = [...new Set([
+  '/tmp/' + 'claude-',
+  // en el CI la carpeta es /home/runner, que aparece en paquetes de terceros y no es de nadie
+  ...(process.env.CI ? [] : [`${homedir()}/`, `/mnt/c/Users/${userInfo().username}/`, `C:\\Users\\${userInfo().username}\\`]),
+  ...['--global', '--local'].map((d) => { try { return execFileSync('git', ['config', d, 'user.email'], { cwd: raiz, encoding: 'utf8' }).trim() } catch { return '' } }).filter((c) => c.includes('@') && !c.includes('noreply')),
+])]
+const filtra = (() => { try { return execFileSync('grep', ['-rlaF', ...propio.flatMap((p) => ['-e', p]), '.'], { cwd: t, encoding: 'utf8', maxBuffer: 1 << 26 }) } catch (e) { if ((e as { status?: number }).status === 1) return ''; throw e } })()
+const sobra = readdirSync(t, { recursive: true }).map(String).filter((f) => /(^|\/)(\.git|\.env(\.[\w.-]+)?)$/.test(f) && !/\.env\.example$/.test(f))
+if (filtra || sobra.length) throw new Error(`El motor lleva datos de este computador:\n${filtra}${sobra.join('\n')}`)
 mkdirSync(destino, { recursive: true })
-corre('tar', ['-C', t, '-czf', join(destino, 'motor.tar.gz'), '.'])
+// dueño 0 en el archivo, no el usuario de quien lo arma (tar guarda su nombre en cada entrada)
+corre('tar', ['--owner=0', '--group=0', '--numeric-owner', '-C', t, '-czf', join(destino, 'motor.tar.gz'), '.'])
 writeFileSync(join(destino, 'version.json'), JSON.stringify({ version }))
 console.log(`motor ${version} ${arch}: ${Math.round(statSync(join(destino, 'motor.tar.gz')).size / 1e6)} MB`)
 

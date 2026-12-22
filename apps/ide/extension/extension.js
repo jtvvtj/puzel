@@ -1,6 +1,6 @@
 /**
  * Integración de Puzel en el IDE (fork liviano de VS Code). Sin dependencias ni paso de build: JavaScript plano que
- * usa el mismo Studio y el mismo CLI de Puzel del repo de tgh.
+ * usa el mismo Studio y el mismo CLI de Puzel de este repo.
  *
  * - Libro / canvas / recursos: el Studio local en un panel (iframe con CSP que solo permite su dirección).
  * - «Pedir a Puzel»: el Studio avisa al panel con postMessage; aquí se valida el id y se corre `puzel add` en la
@@ -105,7 +105,7 @@ async function isUp(url) {
   }
 }
 
-/** Levanta el Studio (pnpm dev en el repo de tgh) si no está corriendo. */
+/** Levanta el Studio (pnpm dev en el repo de Puzel) si no está corriendo. */
 async function ensureStudio() {
   const url = studioUrl()
   if (await isUp(url)) return true

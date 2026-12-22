@@ -1,7 +1,7 @@
 /** «Apps ya hechas»: se miran con foto, se abre una, y se usa como base conservándola entera. */
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { ArrowUpRight, ChevronLeft, Download, FolderOpen, Plus, Search, Terminal } from '@/components/icons'
+import { AlertTriangle, ArrowUpRight, ChevronLeft, Download, FolderOpen, Plus, Search, Terminal } from '@/components/icons'
 import { Barra, Caja, Dicho, entrada, Espera, Hoja, Lista, Pestanas } from '@/components/piezas-ui'
 import { QuienConstruye, SinAsistente } from '@/components/QuienConstruye'
 import { btn, Button } from '@/components/ui'
@@ -12,7 +12,7 @@ import { t as tr, useT } from '@/lib/idioma'
 import { useVista, VistaApp, type Fuente } from './VistaApp'
 
 type Camino = 'conecta' | 'abre'
-interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: string; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas?: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal?: boolean; queEs?: boolean; imagen?: boolean; ejemplo?: string | null; cat?: string | null }
+interface Hecha { repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: string; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas?: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal?: boolean; queEs?: boolean; imagen?: boolean; ejemplo?: string | null; cat?: string | null; marcas?: string[] }
 /** Los dos caminos, dichos en simple en cada base. */
 export const CAMINO: Record<Camino, { titulo: string; detalle: string }> = {
   conecta: {
@@ -115,6 +115,7 @@ function Todas() {
                 <p className="text-sm text-muted-foreground">{a.tipos.filter((t) => !a.terminal || t !== TERMINAL).slice(0, 2).join(' · ') || (a.camino === 'conecta' ? tr('pantalla-conectar-hechas.hechas.app_web') : tr('pantalla-conectar-hechas.hechas.programa'))}{a.lenguaje ? ` · ${a.lenguaje}` : ''}</p>
               </div>
               {a.terminal && <p className="flex items-center gap-1.5 self-start rounded-md border px-2 py-0.5 text-sm font-medium"><Terminal className="size-4" aria-hidden /> {tr('pantalla-conectar-hechas.hechas.programa_terminal')}</p>}
+              {a.marcas?.map((x) => <p key={x} className="flex gap-1.5 rounded-md bg-amber-500/10 px-2 py-1 text-sm text-amber-900 dark:text-amber-100"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden /> {x}</p>)}
               {a.queEs && <p className="line-clamp-3 text-sm">{a.que}</p>}
               <p className={cn('flex items-center gap-1.5 text-sm font-medium', a.camino === 'conecta' ? 'text-enlace' : 'text-foreground/80')}>{a.camino === 'conecta' ? <Plus className="size-4" aria-hidden /> : <FolderOpen className="size-4" aria-hidden />}{CAMINO[a.camino].titulo}</p>
               <div className="mt-auto">
@@ -168,7 +169,7 @@ function Una({ repo }: { repo: string }) {
         </div>
         <div className="min-w-0 flex-[2_1_300px] space-y-4">
           <Dicho tono="azul" titulo={CAMINO[a.camino].titulo}>{CAMINO[a.camino].detalle}</Dicho>
-          {a.avisos.map((x) => <Dicho key={x} tono="aviso" titulo={tr('pantalla-conectar-hechas.hecha.antes_usar')}>{x}</Dicho>)}
+          {[...(a.marcas ?? []), ...a.avisos].map((x) => <Dicho key={x} tono="aviso" titulo={tr('pantalla-conectar-hechas.hecha.antes_usar')}>{x}</Dicho>)}
           {a.notas?.map((x) => <p key={x} className="text-sm text-muted-foreground">{x}</p>)}
           {a.camino === 'abre' ? (
             <>

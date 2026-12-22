@@ -1,0 +1,8 @@
+{
+  "adaptador.tiendanube.clave.access_token": "The store's access token. cambiarCodigo(code) gives it to you when the store installs your app; it doesn't expire until they uninstall it. It's secret: it goes only in .env.",
+  "adaptador.tiendanube.clave.app_id": "Your app's id (a number) in Tiendanube. You can see it in your Tiendanube partner panel, under Aplicaciones → your app. Signing up as a partner is free.",
+  "adaptador.tiendanube.clave.client_secret": "Your app's Client Secret, from the same place as the id. It's used to install the app and to check that notifications come from Tiendanube. It's secret: it goes only in .env.",
+  "adaptador.tiendanube.clave.store_id": "The connected store's number (user_id). cambiarCodigo(code) gives it to you along with the token.",
+  "adaptador.tiendanube.clave.user_agent": "Your app's name and a contact email, for example «My store (hello@mystore.com)». Tiendanube asks for it on every call.",
+  "adaptador.tiendanube.uso": "To connect a store: enlaceInstalar(estado) and, when they come back, cambiarCodigo(code). Then: listarProductos(), crearProducto({ nombre, precio, stock }), listarPedidos({ estadoPago }), consultarPedido(id). Notifications: registrarAviso('order/paid', url) and verificarAviso(rawBody, x-linkedstore-hmac-sha256 header)."
+}

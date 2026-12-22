@@ -1,0 +1,7 @@
+{
+  "adaptador.tilopay.clave.ambiente": "填「pruebas」或「produccion」（真实收款）。必须和你在 Tilopay 后台打开的模式一致。这一项必填：两种模式的凭证和地址都一样。",
+  "adaptador.tilopay.clave.clave_api": "和用户名配套的 API 密码，在同一个地方。它是机密：只能放在 .env 里。",
+  "adaptador.tilopay.clave.llave": "Tilopay 的集成密钥（key），在同一个地方。它是机密：只能放在 .env 里。",
+  "adaptador.tilopay.clave.usuario_api": "你的 Tilopay API 用户名。在 admin.tilopay.com → Platform integrations（Integraciones）里。",
+  "adaptador.tilopay.uso": "调用 crearPago({ monto, moneda: 'CRC' | 'USD', referencia, volverA, cliente })，把用户带到 irA；用户返回（或收到通知）时，用 leerAviso(数据) 取得订单号，再调用 consultarPago(referencia, { monto, moneda })；只有 aprobado 为真且 primeraVez(结果.clave) 为真时才发货。暂不支持 SINPE Móvil（它的文档不够）。"
+}

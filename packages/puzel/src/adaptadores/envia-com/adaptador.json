@@ -1,0 +1,10 @@
+{
+  "id": "envia-com",
+  "modulo": "modulo.ts",
+  "archivo": "envia.ts",
+  "claves": [
+    { "nombre": "ENVIA_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.envia_com.clave.ambiente" },
+    { "nombre": "ENVIA_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.envia_com.clave.token" }
+  ],
+  "uso": "adaptador.envia_com.uso"
+}

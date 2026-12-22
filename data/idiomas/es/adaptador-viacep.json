@@ -1,0 +1,4 @@
+{
+  "adaptador.viacep.clave.cache_minutos": "Opcional. Cuántos minutos se recuerda cada CEP ya buscado, para no preguntar lo mismo muchas veces (60 si no la pones; 0 = no recordar). ViaCEP no pide cuenta ni clave.",
+  "adaptador.viacep.uso": "buscarCep('01001-000') devuelve calle, barrio, ciudad y estado (o null si el CEP no existe); buscarPorDireccion(uf, ciudad, calle) busca el CEP. Úsalo solo cuando una persona escribe su CEP: ViaCEP bloquea a quien consulta en masa."
+}

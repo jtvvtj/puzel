@@ -1,0 +1,12 @@
+{
+  "id": "asaas",
+  "modulo": "modulo.ts",
+  "archivo": "asaas.ts",
+  "claves": [
+    { "nombre": "ASAAS_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.asaas.clave.ambiente" },
+    { "nombre": "ASAAS_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.asaas.clave.api_key" },
+    { "nombre": "ASAAS_WEBHOOK_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.asaas.clave.webhook_token" },
+    { "nombre": "ASAAS_NOMBRE_APP", "obligatoria": false, "secreta": false, "explica": "adaptador.asaas.clave.nombre_app" }
+  ],
+  "uso": "adaptador.asaas.uso"
+}

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Servicios } from '../../comprobar/arnes'
 import { montarFalso } from './falso'
-import { borrarCobro, crearCobro, estadoCobro, leerAviso } from './modulo'
+import { borrarCobro, crearCobro, estadoCobro, leerAviso, primeraVez } from './modulo'
 
 describe('adaptador Khipu', () => {
   const s = new Servicios()
@@ -24,6 +24,24 @@ describe('adaptador Khipu', () => {
     expect(leerAviso(aviso.cuerpo, aviso.cabecera, {}, f.env)).toMatchObject({ id: c.id, orden: 'pedido-12', monto: 15990, moneda: 'CLP', banco: 'DemoBank' })
     expect(await estadoCobro(c.id, f.env)).toMatchObject({ pagado: true, estado: 'done', detalle: 'normal', monto: 15990, orden: 'pedido-12' })
   })
+  it('seguridad: la vuelta y el aviso del mismo cobro entregan una sola vez', async () => {
+    const c = await crearCobro(cobro('pedido-40'), f.env)
+    const aviso = f.pagar(c.id)
+    let entregas = 0
+    const r1 = await estadoCobro(c.id, f.env)
+    expect(r1.clave).toBe(`khipu:${c.id}`)
+    if (r1.pagado && r1.orden === 'pedido-40' && primeraVez(r1.clave)) entregas++
+    for (let i = 0; i < 2; i++) {
+      const a = leerAviso(aviso.cuerpo, aviso.cabecera, {}, f.env)
+      expect(a.clave).toBe(r1.clave)
+      const r = await estadoCobro(a.id, f.env)
+      expect(r.clave).toBe(r1.clave)
+      expect(primeraVez(r.clave)).toBe(false)
+      if (r.pagado && r.orden === 'pedido-40' && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
+
   it('revisa la firma con el ejemplo publicado por Khipu (mismo secreto, t y cuerpo de su documentación)', () => {
     // valores simulados de https://docs.khipu.com/en/payment-solutions/instant-payments/payment-webhook (no son claves reales)
     const cuerpo = String.raw`{"payment_id":"zfxnocsow6mz","receiver_id":990939,"subject":"TEST_COBRO","amount":"1000.0000","discount":"0.0000","currency":"CLP","receipt_url":"https:\/\/s3.amazonaws.com\/staging.notifications.khipu.com\/CPKH-1804240956-zfxnocsow6mz.pdf","bank":"DemoBank","bank_id":"Bawdf","payer_name":"Cobrador de desarrollo #990.939","payer_email":"test@khipu.com","personal_identifier":"44.444.444-4","bank_account_number":"000000000000444444444","out_of_date_conciliation":false,"transaction_id":"15f836bd-e8a7-4d12-b2f1-56403012b555","authorizer_operation_code":"AUT-20240418-0001","responsible_user_email":"test@khipu.com","payment_method":"simplified_transfer","conciliation_date":"2024-04-18T13:56:54.859Z"}`

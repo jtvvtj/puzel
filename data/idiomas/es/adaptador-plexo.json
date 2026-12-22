@@ -1,0 +1,7 @@
+{
+  "adaptador.plexo.clave.ambiente": "«testing» para probar sin dinero real o «produccion» para cobrar de verdad, sin tildes. Es obligatoria: las credenciales de Plexo no dicen de qué ambiente son.",
+  "adaptador.plexo.clave.api_key": "Tu apiKey de Plexo. La entrega el soporte de Plexo, una para testing y otra para producción. Es secreta: va solo en .env.",
+  "adaptador.plexo.clave.client_id": "Tu clientId de Plexo. Lo entrega el soporte de Plexo junto con la apiKey, uno para cada ambiente.",
+  "adaptador.plexo.clave.merchant_id": "El número de tu comercio en Plexo (merchantId), del mismo ambiente que el clientId. Lo entrega el soporte de Plexo.",
+  "adaptador.plexo.uso": "crearPago({ orden, monto, moneda, avisarEn, volverA }) y manda a la persona a irA. Cuando Plexo avise en avisarEn: leerAviso(cuerpoCrudo) solo para saber el id y consultarPago(aviso.idPago, { orden, monto, moneda }); entrega solo si pagado y primeraVez(resultado.clave) (el aviso no viene firmado: su clave la puede inventar cualquiera)."
+}

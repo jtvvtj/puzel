@@ -4,7 +4,7 @@
  *   tsx scripts/importers/animata.ts [--only typing-text,ai-button]
  *
  * Fuente: el árbol del repo vía `gh api` (sin clonar) + cada archivo suelto por raw.githubusercontent.com,
- * con caché en $TGH_IMPORT_CACHE/animata o /tmp/cache/animata-cache.
+ * con caché en $TGH_IMPORT_CACHE/animata o <carpeta temporal del sistema>/animata-cache.
  *
  * Qué se importa: cada `animata/<categoría>/<nombre>.tsx` que tiene historia de Storybook
  * (`<nombre>.stories.tsx`) es un item; `text-animator` también (lo usan ~20 presets). Los archivos sin historia
@@ -31,6 +31,7 @@
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join, posix } from 'node:path'
 import ts from 'typescript'
 import type { Category, ItemInput, PropField } from '../../src/schema'
@@ -42,7 +43,7 @@ const LIB = 'animata'
 const REPO = 'codse/animata'
 const REF = 'main'
 const RAW = `https://raw.githubusercontent.com/${REPO}/${REF}`
-const CACHE = process.env.TGH_IMPORT_CACHE ? join(process.env.TGH_IMPORT_CACHE, 'animata') : '/tmp/cache/animata-cache'
+const CACHE = process.env.TGH_IMPORT_CACHE ? join(process.env.TGH_IMPORT_CACHE, 'animata') : join(tmpdir(), 'animata-cache')
 const LIB_DIR = join(ITEMS_DIR, LIB)
 const TODAY = new Date().toISOString().slice(0, 10)
 

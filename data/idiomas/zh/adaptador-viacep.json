@@ -1,0 +1,4 @@
+{
+  "adaptador.viacep.clave.cache_minutos": "可选。每个已查过的 CEP 记住多少分钟，避免重复查询（不填则为 60；填 0 表示不记住）。ViaCEP 不需要账户或密钥。",
+  "adaptador.viacep.uso": "buscarCep('01001-000') 返回街道、街区、城市和州（CEP 不存在时返回 null）；buscarPorDireccion(uf, 城市, 街道) 用来查 CEP。只在有人输入自己的 CEP 时使用：ViaCEP 会封锁大量查询。"
+}

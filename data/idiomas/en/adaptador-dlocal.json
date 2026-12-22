@@ -1,0 +1,7 @@
+{
+  "adaptador.dlocal.clave.ambiente": "«sandbox» to test without real money or «produccion» to charge for real, without accents. It's required: dLocal credentials don't say which environment they're from.",
+  "adaptador.dlocal.clave.secret_key": "Your dLocal Secret key: it signs every call and every notification. It's shown only once when you create the credentials. It's secret: it goes only in .env.",
+  "adaptador.dlocal.clave.x_login": "Your dLocal x-login: it identifies your account. You get it on dashboard.dlocal.com → Settings → Integration, with the toggle on Sandbox (tests) or Live (real). The account is opened by dLocal's sales team.",
+  "adaptador.dlocal.clave.x_trans_key": "Your dLocal x-trans-key, from the same place and the same environment as the x-login. It's secret: it goes only in .env.",
+  "adaptador.dlocal.uso": "crearPago({ orden, monto, moneda, pais, pagador, avisarEn, volverA }) and send the person to irA. When dLocal notifies avisarEn: verificarAviso(rawBody, headers) and consultarPago(aviso.id, { orden, monto, moneda }) (also on the return, with the id you saved). Deliver only if pagado and primeraVez(result.clave), so the return and the notification of the same payment don't deliver twice."
+}

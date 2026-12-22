@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { combinar, compara, confirmar, demasiadas, informe, revisar, revisarLote, SinRespuestaClara, vacias, type Fila, type Pedir } from '../src/revision-semanal'
+import { combinar, compara, confirmar, demasiadas, informe, leerMarcas, revisar, revisarLote, SinRespuestaClara, vacias, type Fila, type Pedir } from '../src/revision-semanal'
 
 const f = (r: string, l: string | null = 'MIT'): Fila => ({ id: r.toLowerCase().replace('/', '__'), r, l })
 const nodo = (nameWithOwner: string, o: { archivado?: boolean; lic?: string | null; bloqueado?: boolean } = {}) => ({ nameWithOwner, isArchived: !!o.archivado, isDisabled: !!o.bloqueado, licenseInfo: o.lic === null ? null : { spdxId: o.lic ?? 'MIT' } })
@@ -115,5 +115,28 @@ describe('demasiadas e informe', () => {
     expect(t).toContain('queda marcada, no se borra')
     expect(t).toContain('[a/b](https://github.com/a/b)')
     expect(t).toContain('- c__d')
+  })
+})
+
+describe('leerMarcas (lo que muestran las pantallas)', () => {
+  const m = (x: Record<string, unknown>) => ({ v: 1, revisado: '2026-12-21', marcas: x })
+  it('dice si se oculta, si está archivada o si cambió su licencia; busca por id o por repo', () => {
+    const de = leerMarcas(m({
+      a__b: { repo: 'a/b', estados: ['no-responde'], detalle: '', desde: 'x' },
+      c__d: { repo: 'c/d', estados: ['archivado', 'licencia'], detalle: '', licenciaAntes: 'MIT', licenciaAhora: 'GPL-3.0', desde: 'x' },
+      e__f: { repo: 'E/F', estados: ['licencia'], detalle: '', licenciaAhora: null, desde: 'x' },
+      g__h: { repo: 'g/h', estados: ['movido'], detalle: '', desde: 'x' },
+    }))
+    expect(de({ id: 'a__b', r: 'a/b' })).toMatchObject({ oculta: true, archivada: false })
+    expect(de({ id: 'c__d', r: 'c/d' })).toEqual({ oculta: false, archivada: true, licenciaCambio: true, licencia: 'GPL-3.0' })
+    expect(de({ id: 'otro-id', r: 'e/f' })).toEqual({ oculta: false, archivada: false, licenciaCambio: true, licencia: null })
+    expect(de({ id: 'g__h', r: 'g/h' })).toBeNull()
+    expect(de({ id: 'x', r: 'x/y' })).toBeNull()
+  })
+  it('ignora lo que no tiene forma de marca', () => {
+    for (const x of [null, 'hola', [], { v: 2, marcas: { a__b: { repo: 'a/b', estados: ['archivado'] } } }, m({ a__b: { repo: 'a/b', estados: 'archivado' } }), m({ a__b: { repo: 'a/b', estados: ['nuevo'] } })]) {
+      expect(leerMarcas(x)({ id: 'a__b', r: 'a/b' })).toBeNull()
+    }
+    expect(leerMarcas(m({ a__b: { repo: 'a/b', estados: ['licencia'], licenciaAhora: '<script>' } }))({ id: 'a__b', r: 'a/b' })?.licencia).toBeNull()
   })
 })

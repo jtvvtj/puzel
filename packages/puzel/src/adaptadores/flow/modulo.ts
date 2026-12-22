@@ -3,9 +3,13 @@
  * Tienda de conexiones. Documentación oficial: https://www.flow.cl/docs/api.html · Va en el servidor de tu app: la
  * llave secreta nunca debe llegar al navegador.
  *
- *   import { crearPago, confirmarPago, leerToken } from './conexiones/flow.ts'
+ *   import { crearPago, confirmarPago, leerToken, primeraVez } from './conexiones/flow.ts'
  *   const p = await crearPago({ orden: 'pedido-12', asunto: 'Pedido 12', monto: 15990, correo: 'cliente@correo.cl', confirmarEn: 'https://tu.app/api/flow/aviso', volverA: 'https://tu.app/gracias' })
- *   // manda a la persona a p.irA. Flow avisa por POST a `confirmarEn` con un token: const r = await confirmarPago(leerToken(cuerpo), { orden: 'pedido-12', monto: 15990 })
+ *   // manda a la persona a p.irA. Flow avisa por POST a `confirmarEn` con un token:
+ *   const r = await confirmarPago(leerToken(cuerpo), { orden: 'pedido-12', monto: 15990 })
+ *   if (r.pagado && primeraVez(r.clave)) entregar()
+ *   // a `volverA` la persona vuelve con el mismo token: si ahí también confirmas, usa el mismo if. r.clave es una por
+ *   // pago (el número de orden de Flow, sale de su respuesta firmada), así la vuelta y el aviso no entregan dos veces.
  *
  * Cómo se confirma: el aviso de Flow solo trae un `token`; el resultado se pide a Flow con payment/getStatus, firmado
  * con tu llave secreta. Así nadie puede inventar un aviso de pago: sin tu llave no hay respuesta válida.
@@ -138,6 +142,8 @@ export interface ResultadoPago {
   correo?: string
   medio?: string
   fechaPago?: string
+  /** Una por pago (el número de orden de Flow, sale de lo que respondió Flow): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 interface EstadoFlow { flowOrder: number; commerceOrder: string; status: number; amount: number; currency: string; payer?: string; paymentData?: { media?: string | null; date?: string | null } }
 const resultado = (j: EstadoFlow): ResultadoPago => ({
@@ -150,12 +156,13 @@ const resultado = (j: EstadoFlow): ResultadoPago => ({
   correo: j.payer,
   medio: j.paymentData?.media ?? undefined,
   fechaPago: j.paymentData?.date ?? undefined,
+  clave: `flow:${j.flowOrder}`,
 })
 
 /**
  * Pide a Flow cómo quedó el pago del token que llegó en el aviso. Si le pasas lo que esperabas (orden y monto), revisa
  * que calce: si no, lanza error (alguien podría estar mandando el token de otro pago). Responde 200 a Flow siempre que
- * lo hayas recibido; Flow puede avisar más de una vez, así que marca el pedido pagado una sola vez.
+ * lo hayas recibido; Flow puede avisar más de una vez: entrega solo si pagado y primeraVez(r.clave).
  */
 export async function confirmarPago(token: string, esperado: { orden?: string; monto?: number } = {}, env: Env = process.env): Promise<ResultadoPago> {
   const t = leerToken({ token })
@@ -169,4 +176,17 @@ export async function confirmarPago(token: string, esperado: { orden?: string; m
 export async function estadoPorOrden(orden: string, env: Env = process.env): Promise<ResultadoPago> {
   if (!/^[A-Za-z0-9_.:-]{1,45}$/.test(orden ?? '')) throw new Error('Flow: la orden no tiene el formato esperado.')
   return resultado(await llamar<EstadoFlow>('GET', '/payment/getStatusByCommerceId', { commerceId: orden }, env))
+}
+
+/**
+ * Flow puede avisar más de una vez, y la persona vuelve a `volverA` con el mismo token. primeraVez(clave) dice
+ * true solo la primera. Ojo: esto vive en la memoria del servidor (se borra al reiniciar). En una app con base de datos, guarda la
+ * clave ahí.
+ */
+const vistos = new Map<string, number>()
+export function primeraVez(clave: string, guardar: Map<string, number> = vistos): boolean {
+  if (guardar.has(clave)) return false
+  guardar.set(clave, Date.now())
+  if (guardar.size > 10_000) guardar.delete(guardar.keys().next().value as string)
+  return true
 }

@@ -1,0 +1,12 @@
+{
+  "id": "razorpay",
+  "modulo": "modulo.ts",
+  "archivo": "razorpay.ts",
+  "claves": [
+    { "nombre": "RAZORPAY_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.razorpay.clave.ambiente" },
+    { "nombre": "RAZORPAY_KEY_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.razorpay.clave.key_id" },
+    { "nombre": "RAZORPAY_KEY_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.razorpay.clave.key_secret" },
+    { "nombre": "RAZORPAY_WEBHOOK_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.razorpay.clave.webhook_secret" }
+  ],
+  "uso": "adaptador.razorpay.uso"
+}

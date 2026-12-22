@@ -2,5 +2,5 @@
   "adaptador.transbank_webpay.clave.ambiente": "Set «produccion» only once Transbank has given you your keys. Empty = integration environment: tests without charging, with Transbank's public test code and key.",
   "adaptador.transbank_webpay.clave.codigo": "Your Webpay Plus commerce code. Transbank gives it to you when you sign up and validate your integration.",
   "adaptador.transbank_webpay.clave.llave": "Your Webpay Plus secret key (Api Key Secret). Transbank gives it to you after validation. It's secret: it goes only in .env.",
-  "adaptador.transbank_webpay.uso": "crearPago({ ordenCompra, sesion, monto, volverA }) and send the person to irA; when they come back, leerVuelta(...) and confirmarPago(token) only once. devolver(token, monto) to refund."
+  "adaptador.transbank_webpay.uso": "crearPago({ ordenCompra, sesion, monto, volverA }) and send the person to irA; when they come back, leerVuelta(...) and confirmarPago(token, env, { ordenCompra, monto }) only once (if the connection dropped, estadoPago(token)). Deliver only if aprobado and primeraVez(result.clave), so a repeated return doesn't deliver twice. devolver(token, monto) to refund. ordenCompra must be unique per payment (the key against double deliveries comes from it): crearPago throws an error if you reuse one that was already paid."
 }

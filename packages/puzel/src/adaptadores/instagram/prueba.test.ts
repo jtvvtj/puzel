@@ -82,6 +82,13 @@ describe('adaptador Instagram', () => {
     expect(responderVerificacion(p('otro'), f.env).estado).toBe(403)
     expect(responderVerificacion(p(''), { ...f.env, INSTAGRAM_TOKEN_VERIFICACION: '' }).estado).toBe(403)
   })
+  it('seguridad: el hub.challenge solo se devuelve si son dígitos (nada de HTML ni texto que se refleje)', () => {
+    const conChallenge = (c: string) => new URLSearchParams({ 'hub.mode': 'subscribe', 'hub.verify_token': f.env.INSTAGRAM_TOKEN_VERIFICACION, 'hub.challenge': c })
+    for (const malo of ['<script>alert(1)</script>', '123abc', '12 34', '-1', '1.5', '', '1'.repeat(201), '123\n<b>']) {
+      expect(responderVerificacion(conChallenge(malo), f.env), malo).toEqual({ estado: 403, cuerpo: '' })
+    }
+    expect(responderVerificacion(conChallenge('0042'), f.env)).toEqual({ estado: 200, cuerpo: '0042' })
+  })
   it('lee avisos firmados (mensajes sin ecos y comentarios) y rechaza firmas falsas', () => {
     const a = f.aviso({ texto: '¿Tienen torta sin azúcar?', id: 'mid.uno' })
     expect(leerAviso(a.crudo, a.firma, f.env)).toEqual({ mensajes: [{ id: 'mid.uno', de: '6789012345678901', fecha: new Date(1766300000123), texto: '¿Tienen torta sin azúcar?' }], comentarios: [] })

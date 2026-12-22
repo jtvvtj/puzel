@@ -1,0 +1,7 @@
+{
+  "adaptador.dlocal.clave.ambiente": "填「sandbox」表示不用真钱测试，填「produccion」表示真正收款，不带重音符号。这是必填项：dLocal 的凭证不会说明它属于哪个环境。",
+  "adaptador.dlocal.clave.secret_key": "你的 dLocal Secret key：它为每次调用和每条通知签名。只在创建凭证时显示一次。它是机密：只能放在 .env 里。",
+  "adaptador.dlocal.clave.x_login": "你的 dLocal x-login：用来识别你的账户。在 dashboard.dlocal.com → Settings → Integration 获取，开关要放在 Sandbox（测试）或 Live（真实）。账户由 dLocal 的销售团队开通。",
+  "adaptador.dlocal.clave.x_trans_key": "你的 dLocal x-trans-key，和 x-login 在同一个地方、属于同一个环境。它是机密：只能放在 .env 里。",
+  "adaptador.dlocal.uso": "调用 crearPago({ orden, monto, moneda, pais, pagador, avisarEn, volverA })，把用户送到 irA。当 dLocal 通知 avisarEn 时：verificarAviso(原始请求体, 请求头)，再调用 consultarPago(aviso.id, { orden, monto, moneda })（用户返回时也可以用你保存的 id）。只有 pagado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
+}

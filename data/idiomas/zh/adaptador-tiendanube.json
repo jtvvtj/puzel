@@ -1,0 +1,8 @@
+{
+  "adaptador.tiendanube.clave.access_token": "店铺的访问令牌。店铺安装你的应用时，由 cambiarCodigo(code) 提供；在对方卸载应用之前不会过期。它是机密：只能放在 .env 里。",
+  "adaptador.tiendanube.clave.app_id": "你的应用在 Tiendanube 的 id（数字）。在 Tiendanube 合作伙伴后台的「Aplicaciones」→ 你的应用里可以看到。注册成为合作伙伴是免费的。",
+  "adaptador.tiendanube.clave.client_secret": "你的应用的 Client Secret，和 id 在同一个地方。用于安装应用，以及检查通知是否真的来自 Tiendanube。它是机密：只能放在 .env 里。",
+  "adaptador.tiendanube.clave.store_id": "已连接店铺的编号（user_id）。由 cambiarCodigo(code) 和令牌一起提供。",
+  "adaptador.tiendanube.clave.user_agent": "你的应用名称和一个联系邮箱，例如「我的店铺 (hello@mystore.com)」。Tiendanube 每次调用都要求提供。",
+  "adaptador.tiendanube.uso": "连接店铺：调用 enlaceInstalar(estado)，用户返回后调用 cambiarCodigo(code)。之后可以用：listarProductos()、crearProducto({ nombre, precio, stock })、listarPedidos({ estadoPago })、consultarPedido(id)。通知：registrarAviso('order/paid', url) 和 verificarAviso(原始请求体, x-linkedstore-hmac-sha256 请求头)。"
+}

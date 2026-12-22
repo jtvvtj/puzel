@@ -3,9 +3,10 @@
  */
 import { GitFork, ShieldAlert, ShieldCheck, Sparkles, Star, Funnel, Clock } from '@/components/icons'
 import type { IndexRow, Tier } from '../../../../../packages/catalog/src/index-format'
+import type { AvisoMarca } from '../../../../../packages/catalog/src/revision-semanal'
 import { cn } from '@/lib/cn'
 import { useT, locale } from '@/lib/idioma'
-import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc } from './catalog'
+import { ACTIVITY_LABELS, activityOf, fmtNum, KIND_LABELS, PLATFORM_GROUPS, platformGroupsOf, relativeDate, scoreBreakdown, TIER_INFO, cleanDesc, textosMarca } from './catalog'
 
 export const CARD_H = 216
 
@@ -77,8 +78,9 @@ export function ScoreBar({ r }: { r: IndexRow }) {
 
 const ACT_DOT = { active: 'bg-emerald-500', recent: 'bg-sky-500', slow: 'bg-amber-500', stale: 'bg-neutral-400' } as const
 
-export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onOpen: (r: IndexRow) => void }) {
+export function RepoCard({ r, index, onOpen, marca }: { r: IndexRow; index: number; onOpen: (r: IndexRow) => void; marca?: AvisoMarca | null }) {
   const t = useT()
+  const avisos = textosMarca(marca, t)
   const act = activityOf(r.pu)
   const plats = platformGroupsOf(r.p)
   return (
@@ -118,7 +120,13 @@ export function RepoCard({ r, index, onOpen }: { r: IndexRow; index: number; onO
       </header>
 
       <p className="line-clamp-2 min-h-[2.5rem] text-sm text-pretty">{cleanDesc(r.d) || <span className="text-muted-foreground italic">{t('catalogo-inicio.tarjeta.sin_descripcion')}</span>}</p>
-      {r.n ? <p className="line-clamp-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-xs text-amber-800 dark:text-amber-200">{r.n}</p> : <ScoreBar r={r} />}
+      {avisos.length ? (
+        <p className="line-clamp-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-200" title={avisos.join(' · ')}>{avisos.join(' · ')}</p>
+      ) : r.n ? (
+        <p className="line-clamp-1 rounded-md bg-amber-500/10 px-2 py-0.5 text-xs text-amber-800 dark:text-amber-200">{r.n}</p>
+      ) : (
+        <ScoreBar r={r} />
+      )}
 
       <footer className="mt-auto flex flex-nowrap items-center gap-1.5 overflow-hidden">
         <TierBadge tier={r.t} observations={r.v?.ob?.length ?? 0} />

@@ -4,5 +4,5 @@
   "adaptador.paypal.clave.client_secret": "Your PayPal app's Secret, from the same place and environment as the Client ID. It's secret: it goes only in .env.",
   "adaptador.paypal.clave.moneda": "Currency for your charges, as its 3-letter code (USD, EUR, MXN…). Empty = USD. (Optional.)",
   "adaptador.paypal.clave.webhook_id": "The id of the webhook you create in your PayPal app (Apps & Credentials → your app → Webhooks). It's used to check that notifications really come from PayPal. (Optional if you only charge when the person comes back.)",
-  "adaptador.paypal.uso": "crearPedido({ monto, moneda, referencia, volverA, cancelarA, llave }) and send the person to irA; when they come back, capturarPago(token, { referencia, monto, moneda }) and deliver only if aprobado. Notifications: verificarAviso(rawBody, headers) and primeraVez(aviso.clave)."
+  "adaptador.paypal.uso": "crearPedido({ monto, moneda, referencia, volverA, cancelarA, llave }) and send the person to irA; when they come back, capturarPago(token, { referencia, monto, moneda }). Notifications: verificarAviso(rawBody, headers) and consultarPedido(aviso.pedidoId, env, { referencia, monto, moneda }). In both cases deliver only if aprobado and primeraVez(result.clave), so the return and the notification of the same payment don't deliver twice."
 }

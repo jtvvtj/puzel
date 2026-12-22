@@ -1,0 +1,7 @@
+{
+  "adaptador.asaas.clave.ambiente": "«sandbox» to test or «produccion» to charge for real. It's always required, and the API key must be from that same environment.",
+  "adaptador.asaas.clave.api_key": "Your Asaas API key: in sandbox it starts with $aact_hmlg_ and in production with $aact_prod_. You create it in your Asaas account → Integrações → Chaves de API (the sandbox one, in your sandbox.asaas.com account). It's secret: it goes only in .env, in single quotes because of the $ sign.",
+  "adaptador.asaas.clave.nombre_app": "Optional. Your app's name, sent in the User-Agent of every call (Asaas requires it for new accounts). If you leave it empty, «app-hecha-con-puzel» is sent.",
+  "adaptador.asaas.clave.webhook_token": "A long random text you make up (32 characters or more) and set as the «token de autenticação» when you create the webhook in Asaas. It lets you recognize that the notice comes from Asaas. Don't use the API key. It's secret: it goes only in .env.",
+  "adaptador.asaas.uso": "crearCliente({ nombre, cpfCnpj }) and crearCobro({ cliente, medio: 'PIX', monto, vence, referencia }); send the person to irA or show pixDelCobro(id). In the webhook route, verificarAviso(rawBody, asaas-access-token header) and consultarCobro(aviso.cobroId, { referencia, monto }). Deliver only if pagado and primeraVez(result.clave), so repeated notifications (and the return) for the same charge don't deliver twice."
+}

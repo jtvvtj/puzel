@@ -14,7 +14,7 @@ import { btn, Button, Dialog } from '@/components/ui'
 import { localeDe, useIdioma, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 
-interface Clave { nombre: string; obligatoria: boolean; secreta: boolean; explica: string }
+interface Clave { nombre: string; obligatoria: boolean; secreta: boolean; explica: string; forma?: number | null }
 export interface Conexion {
   id: string
   nombre: string
@@ -30,7 +30,7 @@ export interface Conexion {
   mcp: { tipo: 'remoto' | 'local'; donde: string; fuente: string } | null
   verificado: 'si' | 'parcial' | 'no'
   logo: string
-  adaptador: { claves: Clave[]; uso: string } | null
+  adaptador: { claves: Clave[]; formas?: number; uso: string } | null
   /** ids de otras conexiones del catálogo que sirven mientras tanto (agregadores, pasarelas, marketplaces) */
   alternativas?: string[]
 }
@@ -134,13 +134,14 @@ export function TiendaPage() {
   )
 }
 
-function Etiquetas({ c }: { c: Conexion }) {
+/** En la tarjeta, con muchos países solo dice cuántos; en la ficha (`completa`) los nombra todos. */
+function Etiquetas({ c, completa = false }: { c: Conexion; completa?: boolean }) {
   const t = useT()
   const pais = usePais()
   return (
     <span className="flex flex-wrap gap-1.5">
       {c.adaptador && <Etiqueta azul>{t('tienda.etiqueta.se_agrega')}</Etiqueta>}
-      <Etiqueta>{c.paises.length > 3 ? t('tienda.etiqueta.paises', { n: c.paises.length }) : c.paises.map(pais).join(', ')}</Etiqueta>
+      <Etiqueta>{c.paises.length > 3 && !completa ? t('tienda.etiqueta.paises', { n: c.paises.length }) : c.paises.map(pais).join(', ')}</Etiqueta>
       {c.gratis === 'si' && <Etiqueta>{t('tienda.etiqueta.gratis')}</Etiqueta>}
       {conContrato(c) && <Etiqueta>{t('tienda.etiqueta.contrato_empresa')}</Etiqueta>}
     </span>
@@ -250,7 +251,7 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
             <LogoDe nombre={c.nombre} />
             <div className="min-w-0 space-y-2">
               <p className="text-[15px]">{c.que_hace}</p>
-              <Etiquetas c={c} />
+              <Etiquetas c={c} completa />
             </div>
           </div>
           {c.categoria === 'ia' && <Dicho tono="aviso">{t('tienda.aviso_ia')}</Dicho>}
@@ -261,13 +262,14 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
           {c.adaptador && (
             <Parte titulo={t('tienda.detalle.claves')}>
               <p className="mb-2 text-sm text-muted-foreground">{t('tienda.detalle.claves_explica')}</p>
+              {!!c.adaptador.formas && <p className="mb-2 text-sm">{t('tienda.detalle.formas', { total: c.adaptador.formas })}</p>}
               <ul className="space-y-2">
                 {c.adaptador.claves.map((k) => (
                   <li key={k.nombre} className="rounded-lg border px-3 py-2">
                     <span className="flex flex-wrap items-center gap-2">
                       <code className="font-mono text-[13px]">{k.nombre}</code>
                       {k.secreta && <Etiqueta>{t('tienda.detalle.secreta')}</Etiqueta>}
-                      {!k.obligatoria && <Etiqueta>{t('tienda.detalle.opcional')}</Etiqueta>}
+                      {k.forma ? <Etiqueta>{t('tienda.detalle.forma', { n: k.forma })}</Etiqueta> : !k.obligatoria && <Etiqueta>{t('tienda.detalle.opcional')}</Etiqueta>}
                     </span>
                     <span className="mt-1 block text-sm text-muted-foreground">{k.explica}</span>
                   </li>

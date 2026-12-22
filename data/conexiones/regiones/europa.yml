@@ -54,14 +54,15 @@ conexiones:
     categoria: pagos
     paises: [ES]
     que_hace: "Pasarela de pago española para cobrar con tarjeta y métodos alternativos en tiendas en línea."
-    acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública de su entorno de pruebas. Sin confirmar." }
-    requisitos: "Contrato comercial con Sipay (sin confirmar)."
-    docs: null
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Primero se integra en su entorno de pruebas (sandbox) y después se pasa a producción (live). Sipay entrega tres datos por entorno: key (identificador público), secret (para firmar las peticiones) y resource." }
+    requisitos: "Ser cliente de Sipay: las credenciales de sandbox y de producción las entrega Sipay. Cómo se contrata y qué piden: sin confirmar."
+    docs: https://developer.sipay.es/docs/api/intro
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://www.sipay.es/
+      - https://developer.sipay.es/docs/api/intro
+      - https://developer.sipay.es/docs
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca."
@@ -75,11 +76,12 @@ conexiones:
     que_hace: "TPV virtual que ofrecen algunas cajas y bancos españoles a través de Cecabank para cobrar con tarjeta."
     acceso: [acuerdo_comercial]
     pruebas: { gratis: sin_confirmar, como: "La documentación y el entorno de pruebas los entrega la entidad financiera al contratar. Sin confirmar." }
-    requisitos: "Contratar el TPV con una entidad que use la pasarela de Cecabank (sin confirmar cuáles)."
+    requisitos: "Contratar el TPV virtual en una oficina de una de las entidades que lo ofrecen (así lo indica la consola de comercios de Cecabank). Qué entidades son: la página solo muestra sus logos; sin confirmar."
     docs: null
     condiciones: "Contrato con la entidad financiera."
-    verificado: "no"
+    verificado: parcial
     fuentes:
+      - https://comercios.ceca.es/
       - https://www.cecabank.es/
     logo:
       estado: pedir
@@ -183,15 +185,17 @@ conexiones:
     nombre: Eupago
     categoria: pagos
     paises: [PT]
-    que_hace: "Pasarela portuguesa para cobrar con Multibanco, MB WAY y otros medios locales."
-    acceso: [acuerdo_comercial, api_clave]
-    pruebas: { gratis: sin_confirmar, como: "No se encontró su documentación oficial ni su sandbox (solo un SDK de la comunidad). Sin confirmar." }
-    requisitos: "Contrato con Eupago (sin confirmar)."
-    docs: null
+    que_hace: "Pasarela portuguesa para cobrar con Multibanco, MB WAY, Payshop, tarjeta, Apple Pay, Google Pay, Bizum y otros medios."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Entorno sandbox (sandbox.eupago.pt; para producción se cambia «sandbox» por «clientes» en la dirección) y una tarjeta de prueba para simular pagos aprobados y fallidos. Cómo se piden las claves de sandbox: sin confirmar." }
+    requisitos: "Cuenta de comercio con Eupago (institución de pago registrada en el Banco de Portugal). La API usa clave de API y, para algunas funciones, token OAuth. Qué piden para abrir la cuenta: sin confirmar."
+    docs: https://docs.eupago.pt/reference/api-eupago
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://pypi.org/project/eupago/
+      - https://docs.eupago.pt/reference/api-eupago
+      - https://docs.eupago.pt/reference/test-cards
+      - https://www.eupago.pt/
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca."
@@ -429,12 +433,14 @@ conexiones:
     paises: [ES]
     que_hace: "Enviar a la Agencia Tributaria el detalle de las facturas emitidas y recibidas en pocos días. Obligatorio para empresas grandes."
     acceso: [programa_oficial]
-    pruebas: { gratis: si, como: "Servicios web con entorno de pruebas de la AEAT (dirección sin confirmar en esta revisión)." }
-    requisitos: "Certificado electrónico. Obligatorio para empresas con más de 6 millones de euros de facturación, grupos de IVA e inscritos en REDEME (sin confirmar en la fuente oficial esta vez); quien está en el SII no usa VERI*FACTU."
-    docs: null
-    condiciones: "Gratis (servicio público)."
-    verificado: "no"
+    pruebas: { gratis: si, como: "La AEAT tiene un portal de pruebas externas (preportal.aeat.es) para probar el envío por servicio web antes de producción." }
+    requisitos: "Certificado electrónico. Obligatorio para quien declara el IVA cada mes: grandes empresas (más de 6 millones de euros de facturación), grupos de IVA, inscritos en el REDEME y, desde 2025, titulares de depósitos fiscales de hidrocarburos. Cualquier otra empresa puede entrar de forma voluntaria (al menos un año). Quien está en el SII no usa VERI*FACTU."
+    docs: https://sede.agenciatributaria.gob.es/Sede/iva/suministro-inmediato-informacion/informacion-tecnica.html
+    condiciones: "Gratis (servicio público). Los registros de facturas se envían en un plazo de cuatro días hábiles."
+    verificado: si
     fuentes:
+      - https://sede.agenciatributaria.gob.es/Sede/iva/suministro-inmediato-informacion/informacion-general.html
+      - https://sede.agenciatributaria.gob.es/Sede/iva/suministro-inmediato-informacion/informacion-tecnica.html
       - https://sede.agenciatributaria.gob.es/static_files/AEAT_Desarrolladores/EEDD/IVA/VERI-FACTU/FAQs-Desarrolladores.pdf
     logo:
       estado: no_usar
@@ -507,13 +513,13 @@ conexiones:
     paises: [PT]
     que_hace: "Programa portugués de facturación certificado por la AT: emite facturas legales y las comunica a Hacienda."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Su API usa client_id y client_secret; no se encontró la documentación oficial en esta revisión. Sin confirmar." }
-    requisitos: "Cuenta Moloni (plan con API sin confirmar)."
-    docs: null
+    pruebas: { gratis: si, como: "Para desarrollar para otros clientes basta registrarse gratis y activar la conexión a la API (Developer ID); no hace falta pagar un plan. Ambiente de pruebas aparte: sin confirmar." }
+    requisitos: "Cuenta Moloni con la API activada (según el plan, la cuenta tiene o no acceso a la API). Autenticación OAuth; respuestas en JSON."
+    docs: https://www.moloni.pt/dev/
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://www.moloni.pt/
+      - https://www.moloni.pt/dev/
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca."
@@ -565,14 +571,15 @@ conexiones:
     categoria: envios
     paises: [ES]
     que_hace: "Paquetería urgente líder en España (grupo DPD): etiquetas, recogidas y seguimiento."
-    acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de desarrolladores. Se integra con contrato SEUR (credenciales ATLAS) o vía agregadores como Sendcloud." }
-    requisitos: "Contrato de empresa con SEUR y pedir la integración a tu comercial de SEUR (te dan credenciales propias). Qué piden exactamente: sin confirmar."
+    acceso: [acuerdo_comercial, programa_oficial]
+    pruebas: { gratis: sin_confirmar, como: "SEUR no publica un portal de desarrolladores: ofrece plugins oficiales para PrestaShop, Magento y WooCommerce, sus programas SEUR Pro y SEUR Print, o instala un programa de conexión en tu empresa. Ambiente de prueba: sin confirmar." }
+    requisitos: "Contrato de empresa con SEUR; la integración se pide a SEUR («Te contactamos» en su página de integración) y te dan credenciales propias. Qué piden exactamente: sin confirmar."
     alternativas: [sendcloud, packlink-pro, envia-com]
-    docs: null
+    docs: https://www.seur.com/es/empresas/integracion-con-seur/
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
+      - https://www.seur.com/es/empresas/integracion-con-seur/
       - https://www.sendcloud.com/carrier-apis/seur-api/
       - https://www.sendcloud.com/es/transportistas/
       - https://www.packlink.es/
@@ -611,15 +618,16 @@ conexiones:
     categoria: envios
     paises: [global]
     que_hace: "Paquetería europea con red en casi toda la UE: etiquetas, seguimiento, entrega flexible y devoluciones en tienda."
-    acceso: [acuerdo_comercial, api_clave]
-    pruebas: { gratis: sin_confirmar, como: "GLS Europa está unificando sus APIs con credenciales nuevas (clave, secreto, Contact-ID, país); portal oficial y sandbox sin confirmar." }
-    requisitos: "Contrato con GLS del país (GLS Spain, GLS Portugal, etc.) y pedir el acceso a la API a tu contacto comercial de GLS."
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Se crea una cuenta en el portal de desarrolladores de GLS (dev-portal.gls-group.net), se registra una app y se obtienen clave y secreto. Las APIs públicas se usan de inmediato; las restringidas necesitan aprobación. Sandbox: sin confirmar." }
+    requisitos: "Para las APIs restringidas hay que pedir aprobación en el portal; GLS indica hablar con tu representante local de GLS (si exige contrato con GLS de tu país: sin confirmar)."
     alternativas: [sendcloud, packlink-pro]
-    docs: null
+    docs: https://dev-portal.gls-group.net/get-started
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://www.sendcloud.com/es/transportista-apis/gls-api/
+      - https://dev-portal.gls-group.net/get-started
+      - https://dev-portal.gls-group.net/
       - https://www.sendcloud.com/es/transportistas/
       - https://www.packlink.es/
     logo:
@@ -635,14 +643,14 @@ conexiones:
     paises: [PT]
     que_hace: "El correo de Portugal: envíos de paquetes, etiquetas y seguimiento para tiendas."
     acceso: [acuerdo_comercial, programa_oficial]
-    pruebas: { gratis: sin_confirmar, como: "No se encontró portal público de API. Tiene app oficial para Shopify; las APIs que aparecen en buscadores son de terceros (TrackingMore, ClickPost)." }
-    requisitos: "Contrato de empresa con CTT y pedir la integración a tu gestor comercial (sin confirmar si dan API directa). Sendcloud y Envia.com ofrecen CTT Express, la marca exprés de CTT."
+    pruebas: { gratis: sin_confirmar, como: "CTT Expresso no publica una API abierta: ofrece plugins de expedición oficiales (para las principales plataformas de tiendas y para Amazon) que crean documentos de transporte, etiquetas de devolución y seguimiento. Ambiente de prueba: sin confirmar." }
+    requisitos: "Con contrato CTT Expresso, pedir las credenciales de los plugins a tu gestor comercial; sin contrato, pedir una propuesta comercial («Soluções de E-commerce», indicando «acesso a plugin de expedição»). Sendcloud y Envia.com ofrecen CTT Express."
     alternativas: [sendcloud, envia-com]
-    docs: null
+    docs: https://www.ctt.pt/empresas/e-commerce-e-logistica/e-commerce/plugins-para-lojas-online
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
-      - https://apps.shopify.com/envios-ecommerce
+      - https://www.ctt.pt/empresas/e-commerce-e-logistica/e-commerce/plugins-para-lojas-online
       - https://www.sendcloud.com/es/transportistas/
       - https://envia.com/sitemap.xml
     logo:
@@ -666,6 +674,8 @@ conexiones:
     fuentes:
       - https://developer.dhl.com/parcel-connect
       - https://developer.dhl.com/api-reference/dhl-ecommerce-europe-econnect-beta
+      - https://www.sendcloud.com/carrier-apis/dhl-api/
+      - https://www.sendcloud.com/es/transportistas/
     logo:
       estado: pedir
       regla: "No se leyó la página de marca de DHL para integraciones."
@@ -737,14 +747,17 @@ conexiones:
     categoria: envios
     paises: [global]
     que_hace: "Paquetería europea del grupo La Poste (dueña también de SEUR): etiquetas, seguimiento y entrega con aviso de hora."
-    acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Cada país de DPD tiene su propia API; no se encontró portal oficial en esta revisión. Sin confirmar." }
-    requisitos: "Contrato con DPD del país."
-    docs: null
+    acceso: [acuerdo_comercial, api_clave]
+    pruebas: { gratis: sin_confirmar, como: "DPD Alemania publica sus DPD Webservices en esolutions.dpd.com, con ejemplos de código y un sandbox para probar (registro en el mismo portal). Otros países de DPD tienen su propia integración: sin confirmar." }
+    requisitos: "Contrato con DPD del país. En Alemania, los clientes myDPD Business se conectan por el DPD Cloud Webservice; soporte técnico: cit@dpd.de."
+    alternativas: [sendcloud]
+    docs: https://esolutions.dpd.com/
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
+      - https://esolutions.dpd.com/
       - https://www.shippypro.com/es/dpd-api
+      - https://www.sendcloud.com/carrier-apis/dpd-api/
     logo:
       estado: pedir
       regla: "No se leyó página de marca."
@@ -876,19 +889,20 @@ conexiones:
 
   # ───────────── MARKETPLACES Y DELIVERY ─────────────
   - id: amazon-sp-api
-    nombre: Amazon (Selling Partner API, Europa)
+    nombre: Amazon (Selling Partner API)
     categoria: ventas
     paises: [global]
-    que_hace: "Conectar tu app con tu cuenta de vendedor de Amazon: productos, stock, pedidos, envíos y reportes en Amazon.es, .de, .fr, .it, .co.uk y más."
+    que_hace: "Conectar tu app con tu cuenta de vendedor de Amazon: productos, stock, pedidos, envíos y reportes en Amazon México, Amazon.es, .de, .fr, .it, .co.uk y más."
     acceso: [oauth]
-    pruebas: { gratis: si, como: "Sandbox con respuestas simuladas (sandbox.sellingpartnerapi-eu.amazon.com) que no exige cuenta de vendedor Profesional." }
-    requisitos: "Perfil de desarrollador en el Solution Provider Portal (lo completa el usuario principal). Las apps públicas deben publicarse en el Selling Partner Appstore."
+    pruebas: { gratis: si, como: "Sandbox con respuestas simuladas, uno por región (Europa: sandbox.sellingpartnerapi-eu.amazon.com; el de Norteamérica sirve a México), que no exige cuenta de vendedor Profesional." }
+    requisitos: "Perfil de desarrollador en el Solution Provider Portal o desde Seller Central (lo completa el usuario principal). Las apps públicas pasan revisión y se publican en el Selling Partner Appstore; los datos personales requieren permisos extra."
     docs: https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
-    condiciones: "Acuerdo de proveedor de soluciones de Amazon."
+    condiciones: "Acuerdo de desarrollador de Amazon Services API (proveedores de soluciones)."
     verificado: si
     fuentes:
       - https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
       - https://developer-docs.amazon.com/sp-api/lang-US/docs/sp-api-registration-overview
+      - https://developer-docs.amazon.com/sp-api/docs/onboarding-overview
     logo:
       estado: pedir
       regla: "No se leyó la guía de marca de Amazon para socios."
@@ -983,13 +997,16 @@ conexiones:
     categoria: ventas
     paises: [GB, IE, ES, IT, NL, DE, AT, BE, PL]
     que_hace: "Recibir los pedidos de comida a domicilio de Just Eat y sus marcas en el sistema de tu local."
-    acceso: [acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación pública oficial; se activa con su soporte o vía integradores (Deliverect, Toast)." }
-    requisitos: "Ser restaurante socio y pedir la interfaz POS a su soporte (sin confirmar)."
-    docs: null
+    acceso: [api_clave, acuerdo_comercial]
+    pruebas: { gratis: sin_confirmar, como: "Su portal de desarrolladores dice que la cuenta de prueba está «por llegar»: se dará cuando el proyecto empiece y te compartan las claves de API." }
+    requisitos: "Ser restaurante o socio de Just Eat Takeaway y pedir una clave de API en su portal («Register interest»); su equipo hace una llamada técnica antes de dar acceso. También se puede usar un socio de integración de su lista; en Reino Unido, Toast lo integra directo en su TPV."
+    alternativas: [toast]
+    docs: https://developers.just-eat.com/
     condiciones: "Sin confirmar."
-    verificado: "no"
+    verificado: parcial
     fuentes:
+      - https://developers.just-eat.com/
+      - https://support.toasttab.com/en/article/Get-Started-with-Just-Eat
       - https://deliverect.com/en-ca/integrations/just-eat
     logo:
       estado: pedir

@@ -4,5 +4,5 @@
   "adaptador.paypal.clave.client_secret": "El Secret de tu app de PayPal, del mismo lugar que el Client ID y del mismo ambiente. Es secreto: va solo en .env.",
   "adaptador.paypal.clave.moneda": "Moneda de los cobros, con su código de 3 letras (USD, EUR, MXN…). Vacío = USD. (Opcional.)",
   "adaptador.paypal.clave.webhook_id": "El id del webhook que creas en tu app de PayPal (Apps & Credentials → tu app → Webhooks). Sirve para revisar que los avisos vengan de PayPal. (Opcional si solo cobras al volver la persona.)",
-  "adaptador.paypal.uso": "crearPedido({ monto, moneda, referencia, volverA, cancelarA, llave }) y manda a la persona a irA; al volver, capturarPago(token, { referencia, monto, moneda }) y entrega solo si aprobado. Avisos: verificarAviso(cuerpoCrudo, cabeceras) y primeraVez(aviso.clave)."
+  "adaptador.paypal.uso": "crearPedido({ monto, moneda, referencia, volverA, cancelarA, llave }) y manda a la persona a irA; al volver, capturarPago(token, { referencia, monto, moneda }). Avisos: verificarAviso(cuerpoCrudo, cabeceras) y consultarPedido(aviso.pedidoId, env, { referencia, monto, moneda }). En los dos casos entrega solo si aprobado y primeraVez(resultado.clave): así la vuelta y el aviso del mismo pago no entregan dos veces."
 }

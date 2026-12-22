@@ -55,6 +55,11 @@ echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json
   }
   try {
     expect((await pedir('/apps', undefined, 'mala')).s).toBe(401)
+    // una app sin foto no es un error: 204 sin cuerpo (un 404 salía en la consola de «Apps ya hechas»)
+    for (const r of ['/hechas/foto?repo=nadie%2Fnada', '/hechas/imagen?repo=nadie%2Fnada']) {
+      const f = await fetch(url + r, { headers: { 'x-puzel-llave': llave } })
+      expect([r, f.status, (await f.arrayBuffer()).byteLength]).toEqual([r, 204, 0])
+    }
     expect((await pedir('/opciones')).j.constructores[0].titulo).toContain('gratis')
     const c = await pedir('/apps', { ...base, tipo: 'pagina' })
     expect([c.s, c.j.id]).toEqual([201, 'cafe-andino'])

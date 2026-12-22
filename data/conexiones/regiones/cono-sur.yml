@@ -12,7 +12,7 @@ conexiones:
     nombre: Fintoc
     categoria: pagos
     paises: [CL, MX]
-    que_hace: "Cobrar por transferencia bancaria directa desde la cuenta del cliente (sin tarjeta), cobros recurrentes y leer movimientos de cuentas del negocio."
+    que_hace: "Cobrar por transferencia bancaria o tarjeta en Chile y México. También ofrece pagos recurrentes y lectura de cuentas (no incluidos en el módulo de Puzel)."
     acceso: [api_clave, mcp_remoto]
     pruebas: { gratis: si, como: "Modo test (sandbox) con claves sk_test_/pk_test_ del panel; crea objetos simulados sin mover plata. Las credenciales de prueba de cada producto están en su documentación." }
     requisitos: "Cuenta de Fintoc (empresa). Las claves del panel deciden el modo (test o live). Requisitos para pasar a live: sin confirmar."
@@ -198,14 +198,15 @@ conexiones:
     paises: [AR]
     que_hace: "Cobrar con la billetera de los bancos argentinos (pago con QR o botón desde la app MODO o la del banco)."
     acceso: [acuerdo_comercial, api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Su portal de desarrolladores carga solo con JavaScript y no se pudo leer; ambiente de pruebas sin confirmar." }
+    pruebas: { gratis: sin_confirmar, como: "Su portal de desarrolladores pide iniciar sesión con una cuenta de MODO Central; ambiente de pruebas sin confirmar." }
     requisitos: "Alta como comercio en MODO (sin confirmar). También llega ya integrado en Tiendanube, VTEX y Shopify (app MODO Checkout)."
     docs: https://developers.modo.com.ar/
-    condiciones: "Sin confirmar."
-    verificado: no
+    condiciones: "Según su página para comercios, MODO no suma costos ni comisiones: se pagan las mismas comisiones que al cobrar con tarjeta."
+    verificado: parcial
     fuentes:
       - https://developers.modo.com.ar/
       - https://apps.shopify.com/modo-checkout
+      - https://www.modo.com.ar/comercios
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública; ícono neutro."
@@ -257,14 +258,16 @@ conexiones:
     paises: [AR]
     que_hace: "Pasarela de pagos con tarjeta de Prisma, la más usada por comercios grandes en Argentina (antes «Decidir»)."
     acceso: [api_clave, acuerdo_comercial]
-    pruebas: { gratis: sin_confirmar, como: "Sandbox con clave pública (tokenizar) y privada (pagos) según SDKs y guías de terceros (developers.decidir.com): sin confirmar en su portal, que no se pudo leer." }
-    requisitos: "Contrato de comercio con Payway; claves por encabezado «apikey» (sin confirmar)."
-    docs: https://developers.payway.com.ar/
+    pruebas: { gratis: sin_confirmar, como: "Tiene un ambiente de pruebas («developer», https://developers-ventasonline.payway.com.ar/api/v2) separado del de producción; las claves las entrega su equipo de Integraciones." }
+    requisitos: "Ser comercio de Payway. Las claves (pública para tokenizar la tarjeta y privada para cobrar) las entrega su equipo de Integraciones (integraciones-ventasonline@payway.com.ar). Si tu sitio no tiene certificación PCI, los datos de la tarjeta se capturan con su SDK del navegador o desde la app móvil, nunca en tu servidor."
+    docs: https://documentacion-ventasonline.payway.com.ar/
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://documentacion-ventasonline.payway.com.ar/
+      - https://documentacion-ventasonline.payway.com.ar/docs/sdk-s/8eucdoynmh3ox-alcance
+      - https://github.com/payway-ar/sdk-node-ventaonline
       - https://developers.payway.com.ar/
-      - https://packagist.org/packages/payway-ar/php-sdk-venta-online
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública; ícono neutro."
@@ -312,22 +315,24 @@ conexiones:
   - id: tiendanube
     nombre: Tiendanube / Nuvemshop
     categoria: ventas
-    paises: [AR, BR, CL, CO]
-    que_hace: "La plataforma de tiendas en línea más usada en Argentina y Brasil: leer y crear productos, pedidos, clientes y envíos de una tienda."
+    paises: [AR, BR, CL, CO, MX]
+    que_hace: "La plataforma de tiendas en línea más usada en Argentina y Brasil, también en México: leer y crear productos, pedidos, clientes y envíos de una tienda, o publicar una app en su tienda de aplicaciones."
     acceso: [oauth, api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Se crea una app desde la cuenta de Partner; tienda de prueba para desarrolladores: sin confirmar. Las «Aplicaciones a medida» dan un token sin ser partner (solo planes Escala y Evolución)." }
-    requisitos: "Cuenta de Partner Tecnológico y app en su panel; OAuth 2 con código de autorización. Límite: 2 pedidos por segundo por tienda (ráfaga de 40)."
+    pruebas: { gratis: si, como: "Los socios tecnológicos tienen tiendas de prueba gratis de por vida. Las «Aplicaciones a medida» dan un token sin ser socio (solo planes Escala y Evolución)." }
+    requisitos: "Registrarse como socio tecnológico (partner) de Tiendanube y crear la app en su panel; OAuth 2 con código de autorización. Publicar una app en su tienda requiere acuerdo y revisión técnica. Límite: 2 pedidos por segundo por tienda (ráfaga de 40)."
     docs: https://tiendanube.github.io/api-documentation/intro
-    condiciones: "Términos de partners de Tiendanube. México está en mexico-centroamerica.yml (tiendanube-mx); Chile y Colombia: sin confirmar."
+    condiciones: "Términos de socios de Tiendanube. Recomiendan cobrar las apps con su API de facturación. Chile y Colombia: sin confirmar."
     verificado: parcial
     fuentes:
       - https://tiendanube.github.io/api-documentation/intro
       - https://tiendanube.github.io/api-documentation/authentication
+      - https://www.tiendanube.com/socios/tecnologicos
     logo:
-      estado: sin_confirmar
-      regla: "No se encontró página de marca pública; ícono neutro."
+      estado: pedir
+      regla: "No se encontró página de marca pública."
       fuente: null
       archivo: null
+      correo: "api@tiendanube.com (sin confirmar)"
 
   - id: arca-factura-electronica
     nombre: ARCA (ex AFIP) factura electrónica
@@ -523,6 +528,7 @@ conexiones:
     verificado: parcial
     fuentes:
       - https://www.bancard.com.py/
+      - https://www.bancard.com.py/vpos
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública; ícono neutro."
@@ -573,14 +579,15 @@ conexiones:
     nombre: Libélula
     categoria: pagos
     paises: [BO]
-    que_hace: "Pasarela de pagos boliviana: tarjetas, QR y pagos bancarios en bolivianos y dólares."
+    que_hace: "Pasarela de pagos boliviana con facturación electrónica incluida: cobros por QR, Visa, Google Pay, Tigo Money, PIX y otros canales, y links de pago."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "Sin documentación pública; su sitio no respondió en esta revisión." }
-    requisitos: "Cuenta en Libélula y clave de API (según un módulo de terceros; sin confirmar)."
+    pruebas: { gratis: sin_confirmar, como: "Sin documentación pública ni ambiente de pruebas publicado." }
+    requisitos: "Cuenta de comercio en Libélula. Su sitio ofrece integrar tu sistema o tienda y facturar por API, pero no publica documentación: cómo se entregan las claves, sin confirmar."
     docs: null
     condiciones: "Sin confirmar."
-    verificado: no
+    verificado: parcial
     fuentes:
+      - https://libelula.bo/
       - https://marketplace.whmcs.com/product/7911-libelulabo
     logo:
       estado: sin_confirmar

@@ -494,7 +494,7 @@ async function importBlock(o: BlockOpts): Promise<'new' | 'skip'> {
 }
 
 /**
- * Items base que ya existían (semilla u otros agentes): solo sincroniza metadatos (título, descripción en
+ * Items base que ya existían (semilla u otros importers): solo sincroniza metadatos (título, descripción en
  * español, categorías, tags, fuente). No toca archivos, props, preview ni status (pueden tener arreglos manuales).
  */
 function syncUiMeta(name: string, meta: (typeof UI)[string]) {

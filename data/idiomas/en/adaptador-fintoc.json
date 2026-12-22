@@ -1,0 +1,6 @@
+{
+  "adaptador.fintoc.clave.ambiente": "«sandbox» to test without real money or «produccion» to charge for real, without accents. It's required: this way Puzel doesn't guess whether your key charges for real.",
+  "adaptador.fintoc.clave.secret_key": "Your Fintoc secret key. You get it on dashboard.fintoc.com, under Credentials; the test one starts with sk_test_. It's secret: it goes only in .env.",
+  "adaptador.fintoc.clave.webhook_secret": "The secret Fintoc shows you only once when you register your webhook (the address where it tells you about payments). It checks that the notifications come from Fintoc. (Optional if you only check the payment when the person comes back.)",
+  "adaptador.fintoc.uso": "crearPago({ orden, monto, volverA, cancelarA }), save the id and send the person to irA. To know if they paid: consultarPago(id, { orden, monto }), on the return or with the notification (verificarAviso(rawBody, Fintoc-Signature header) gives aviso.idSesion). Deliver only if pagado and primeraVez(result.clave), so the return and the notification of the same payment don't deliver twice."
+}

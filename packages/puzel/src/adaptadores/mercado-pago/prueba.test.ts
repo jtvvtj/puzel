@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Servicios } from '../../comprobar/arnes'
 import { montarFalso } from './falso'
-import { configMp, crearPreferencia, firmaValida, leerAviso, obtenerPago } from './modulo'
+import { configMp, crearPreferencia, firmaValida, leerAviso, obtenerPago, primeraVez } from './modulo'
 
 describe('adaptador Mercado Pago', () => {
   const s = new Servicios()
@@ -35,9 +35,28 @@ describe('adaptador Mercado Pago', () => {
     const aviso = f.pagar(p.id, 'approved')
     const a = leerAviso(aviso.query, aviso.cabeceras, f.env)
     expect(a).toEqual({ tipo: 'payment', id: String(aviso.pago.id) })
-    const pago = await obtenerPago(a.id, f.env)
-    expect(pago).toMatchObject({ aprobado: true, estado: 'approved', monto: 15980, moneda: 'CLP', referencia: 'pedido-20', pruebas: true, clave: `mp:${aviso.pago.id}:approved` })
+    const pago = await obtenerPago(a.id, {}, f.env)
+    expect(pago).toMatchObject({ aprobado: true, estado: 'approved', monto: 15980, moneda: 'CLP', referencia: 'pedido-20', pruebas: true, clave: `mp:${aviso.pago.id}` })
   })
+  it('seguridad: la vuelta (?payment_id=…) y el aviso del mismo pago entregan una sola vez', async () => {
+    const p = await crearPreferencia(pedido('40'), f.env)
+    const aviso = f.pagar(p.id, 'approved')
+    let entregas = 0
+    // la vuelta trae payment_id sin firma: solo sirve para saber qué pago pedirle a Mercado Pago
+    const vuelta = new URLSearchParams({ payment_id: String(aviso.pago.id), status: 'approved', external_reference: 'pedido-40' })
+    const r1 = await obtenerPago(vuelta.get('payment_id')!, {}, f.env)
+    expect(r1.clave).toBe(`mp:${aviso.pago.id}`)
+    if (r1.aprobado && r1.referencia === 'pedido-40' && primeraVez(r1.clave)) entregas++
+    for (let i = 0; i < 2; i++) {
+      const a = leerAviso(aviso.query, aviso.cabeceras, f.env)
+      const r = await obtenerPago(a.id, {}, f.env)
+      expect(r.clave).toBe(r1.clave)
+      expect(primeraVez(r.clave)).toBe(false)
+      if (r.aprobado && r.referencia === 'pedido-40' && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
+
   it('rechaza avisos con firma falsa, de otra clave, cambiados o sin firma', async () => {
     const p = await crearPreferencia(pedido('21'), f.env)
     const aviso = f.pagar(p.id, 'approved')
@@ -54,9 +73,20 @@ describe('adaptador Mercado Pago', () => {
   })
   it('pago rechazado o con otro monto: no queda aprobado y lo dice', async () => {
     const p = await crearPreferencia(pedido('22'), f.env)
-    const r = await obtenerPago(f.pagar(p.id, 'rejected').pago.id, f.env)
+    const r = await obtenerPago(f.pagar(p.id, 'rejected').pago.id, {}, f.env)
     expect(r).toMatchObject({ aprobado: false, estado: 'rejected', detalle: 'cc_rejected_other_reason' })
-    expect((await obtenerPago(f.pagar(p.id, 'approved', 100).pago.id, f.env)).monto).toBe(100)
+    expect((await obtenerPago(f.pagar(p.id, 'approved', 100).pago.id, {}, f.env)).monto).toBe(100)
+  })
+  it('seguridad: con `esperado`, un pago de otro pedido, otro monto u otra moneda da error', async () => {
+    const p = await crearPreferencia(pedido('50'), f.env)
+    const id = f.pagar(p.id, 'approved').pago.id
+    expect(await obtenerPago(id, { referencia: 'pedido-50', monto: 15980, moneda: 'clp' }, f.env)).toMatchObject({ aprobado: true, referencia: 'pedido-50' })
+    await expect(obtenerPago(id, { referencia: 'pedido-51' }, f.env)).rejects.toThrow(/otro pedido/)
+    await expect(obtenerPago(id, { monto: 15979.99 }, f.env)).rejects.toThrow(/monto/)
+    await expect(obtenerPago(id, { moneda: 'USD' }, f.env)).rejects.toThrow(/USD/)
+    // un pago aprobado por menos plata no pasa aunque la referencia sea la tuya
+    const barato = f.pagar(p.id, 'approved', 100).pago.id
+    await expect(obtenerPago(barato, { referencia: 'pedido-50', monto: 15980 }, f.env)).rejects.toThrow(/monto/)
   })
   it('valida antes de llamar', async () => {
     const n = s.llamadas.length
@@ -64,13 +94,13 @@ describe('adaptador Mercado Pago', () => {
     await expect(crearPreferencia({ ...pedido(), items: [{ titulo: 'x', cantidad: 1, precio: 10.123 }] }, f.env)).rejects.toThrow(/decimales/)
     await expect(crearPreferencia({ ...pedido(), llave: 'payment_123' }, f.env)).rejects.toThrow(/guion bajo/)
     await expect(crearPreferencia({ ...pedido(), volverA: { exito: 'http://localhost:3000/ok' } }, f.env)).rejects.toThrow(/https/)
-    await expect(obtenerPago('../../users/me', f.env)).rejects.toThrow(/dígitos/)
+    await expect(obtenerPago('../../users/me', {}, f.env)).rejects.toThrow(/dígitos/)
     await expect(crearPreferencia(pedido(), {})).rejects.toThrow(/falta MP_ACCESS_TOKEN/)
     expect(s.llamadas.length).toBe(n)
   })
   it('reconoce los errores de Mercado Pago: token malo, no existe, límite y caído', async () => {
     await expect(crearPreferencia(pedido('30'), { ...f.env, MP_ACCESS_TOKEN: 'APP_USR-otro' })).rejects.toThrow(/no reconoce MP_ACCESS_TOKEN/)
-    await expect(obtenerPago('1', f.env)).rejects.toThrow(/404/)
+    await expect(obtenerPago('1', {}, f.env)).rejects.toThrow(/404/)
     f.estado.limite = true
     await expect(crearPreferencia(pedido('31'), f.env)).rejects.toThrow(/429/)
     f.estado.limite = false
