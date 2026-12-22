@@ -19,7 +19,7 @@ ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;g
 ol li .t{margin-left:auto;font-size:11px;color:var(--tenue)}ol li.ahora{color:var(--fuerte)}ol li.falta{color:var(--tenue)}ol li.mal{color:var(--mal)}
 .p8{width:8px;height:8px;border-radius:50%;background:var(--az)}.p6{width:6px;height:6px;border-radius:50%;background:var(--pt)}
 .err{display:flex;flex-direction:column;gap:12px;margin-top:10px}.err p{margin:0;color:var(--fuerte)}.err pre{margin:0;padding:10px 12px;border-radius:6px;background:var(--t1);color:var(--sub);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:168px;overflow:auto;user-select:text}
-.botones{display:flex;gap:8px}
+.botones{display:flex;gap:8px}.porque{margin:0;color:var(--aviso)}
 .mal-barra .lleno{background:var(--mal)}.mal-cuenta{color:var(--mal)!important}
 .pie{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 14px;font-size:11.5px;color:var(--tenue)}
 /* botones rellenos, sin borde */
@@ -40,6 +40,7 @@ footer{display:flex;align-items:center;gap:8px}footer p{margin:0 auto 0 0;color:
 <main>
 <section class="arr" id="arr" hidden>
  <div class="marca"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pz"/></svg></span><div><h1>Puzel</h1><span class="mono" id="ver"></span></div></div>
+ <p class="porque" id="porque" role="status" hidden></p>
  <div class="prog">
   <div class="linea"><span id="h" aria-live="polite"></span><span class="mono" id="cuenta"></span></div>
   <div class="barra" id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lleno" id="lleno"></div><div class="viva" id="viva" hidden><i></i></div></div>
@@ -115,6 +116,7 @@ function render(f){if(!f||typeof f!=='object'||!Array.isArray(f.pasos))return;if
 function pinta(){
   const f=foto;if(!f)return
   $('ver').textContent=f.version?T('arr.version',{v:f.version}):'';$('pie2').textContent=[f.motor&&T('arr.motor',{v:f.motor,s:f.sistema}),!f.motor&&f.sistema].filter(Boolean).join('')
+  $('porque').hidden=!f.aviso;$('porque').textContent=f.aviso||''
   const P=f.pasos,t=P.length,i=P.findIndex((p)=>p.estado==='ahora'||p.estado==='mal'),cur=i<0?null:P[i],hechos=P.filter((p)=>p.estado==='hecho').length
   const n=i<0?(hechos||1):i+1
   HP.textContent=f.fallo?T('error.abrir'):cur?nombre(cur)+'…':t&&hechos===t?T('arr.listo'):T('abriendo')

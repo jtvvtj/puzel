@@ -108,6 +108,36 @@ Ese Linux **no ve tus archivos del Mac**. Tus apps viven dentro de él. Cuando a
 
 Para borrar ese Linux: cierra Puzel y borra la carpeta `.puzel-maquina` de tu carpeta personal (en el Finder, Cmd + Mayús + . muestra las carpetas escondidas). Puzel lo vuelve a crear si lo abres de nuevo.
 
+## Si Puzel se cierra o el disco C: se llena solo
+
+Esto es para Windows. Puzel trabaja dentro de Linux (WSL), y Linux puede tomar mucha memoria. Cuando a Windows le falta, usa el disco C: como memoria de apoyo, y C: puede llenarse en segundos. Al liberarse la memoria, ese espacio suele volver, a veces recién al reiniciar.
+
+Puzel te avisa cuando quedan menos de 2 GB libres. No borra nada: tú decides qué quitar.
+
+Para que no se repita, ponle un tope a la memoria de Linux:
+
+1. Abre PowerShell y ejecuta `notepad "$env:USERPROFILE\.wslconfig"`. Es el archivo `C:\Users\<tu usuario>\.wslconfig`; si no existe, el Bloc de notas ofrece crearlo.
+2. Escribe esto y guarda. Si el archivo ya tiene `[wsl2]`, agrega o cambia solo la línea `memory` debajo:
+
+   ```ini
+   [wsl2]
+   memory=8GB
+   ```
+
+3. Guarda tu trabajo, cierra Puzel y todo lo que uses en Linux, y ejecuta `wsl --shutdown` en PowerShell. **Eso apaga todo lo que corra en Linux**, también lo que no es de Puzel. El tope vale desde la próxima vez que abras Puzel.
+
+| Memoria de tu computador | Tope para empezar | Si se sigue llenando |
+|---|---|---|
+| 8 GB | `4GB` | Cierra otros programas mientras usas Puzel |
+| 16 GB | `8GB` | `6GB` |
+| 32 GB | `12GB` | `8GB` |
+
+Si nunca cambiaste ese archivo, Linux ya tiene como tope la mitad de tu memoria: 8 GB en un computador de 16. En ese caso, para notar la diferencia hay que poner menos. Con un tope muy bajo, lo que corre en Linux va más lento o se puede cerrar.
+
+También puedes cambiarlo sin tocar el archivo, en **WSL Settings**, en el menú Inicio de Windows. Todas las opciones están en [la guía de Microsoft](https://learn.microsoft.com/es-es/windows/wsl/wsl-config#main-wsl-settings).
+
+Puzel no cambia ese archivo por su cuenta.
+
 ## Armarlo
 
 Desde una copia del repo, con Node 24 y pnpm:
