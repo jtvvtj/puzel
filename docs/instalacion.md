@@ -54,7 +54,7 @@ Instala WSL (`wsl --install` en PowerShell como administrador, y reinicia). Abre
 
 ## El asistente
 
-Puzel no trae un modelo. El más simple para empezar es OpenCode, que tiene modelos gratis: <https://opencode.ai>. También sirven Claude Code y Codex (Codex no está en la página «Crear»).
+Puzel no trae un modelo. El más simple para empezar es [OpenCode](https://opencode.ai), que tiene modelos gratis. También sirven [Claude Code](https://claude.com/product/claude-code) y [Codex](https://openai.com/codex/) (Codex no está en la página «Crear»).
 
 ## Actualizar y revisar
 
