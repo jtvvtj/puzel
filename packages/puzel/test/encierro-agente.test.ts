@@ -7,7 +7,7 @@ import os, { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { carpetaDeNode, nodeMezclado, puedeEncerrar } from '../src/comprobar/arnes'
-import { claudeVencida, credencial, encerrarAgente } from '../src/encierro-agente'
+import { catalogo, claudeVencida, credencial, encerrarAgente } from '../src/encierro-agente'
 import { abrirSalida, esPublica } from '../src/salida-red'
 import { PUZEL_ROOT } from '../src/paths'
 
@@ -47,6 +47,20 @@ describe('credenciales del asistente', () => {
   })
 })
 
+it('presta la lista de modelos ya bajada, solo si trae el elegido y sin los demás servicios', () => {
+  const c = join(tmp, 'cache')
+  const env = { XDG_CACHE_HOME: c }
+  expect(catalogo('opencode-go/hy4-flash', env)).toBeNull()
+  mkdirSync(join(c, 'opencode'), { recursive: true })
+  const f = join(c, 'opencode', 'models.json')
+  writeFileSync(f, '{"a medias')
+  expect(catalogo('opencode-go/hy4-flash', env)).toBeNull()
+  writeFileSync(f, JSON.stringify({ opencode: { models: {} }, 'opencode-go': { models: { 'hy4-flash': { id: 'x' } } }, openai: { models: {} } }))
+  expect(JSON.parse(catalogo('opencode-go/hy4-flash', env)!.texto)).toEqual({ 'opencode-go': { models: { 'hy4-flash': { id: 'x' } } } })
+  expect(catalogo('opencode-go/otro', env)).toBeNull()
+  // en el chat y la terminal se cambia de modelo sin salir
+  expect(Object.keys(JSON.parse(catalogo('', env)!.texto))).toEqual(['opencode', 'opencode-go'])
+})
 it('Node se presta solo si su carpeta es nada más que Node', () => {
   const n = join(tmp, 'nodo')
   mkdirSync(join(n, 'bin'), { recursive: true })

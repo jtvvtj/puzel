@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
 import { pideServidor, tipoDe, TIPOS } from '../src/reglas'
+import { t as tr } from '../src/idioma'
 import { armarPedido, entornoAgente, limiteAgotado, servirTaller, Taller, traducir, validar } from '../src/taller'
 
 const base = { nombre: 'Café «Andino»', descripcion: 'Vendo café y doy cursos', estilo: 'alegre', funciones: ['Favoritos'], agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free' }
@@ -110,6 +111,7 @@ async function conAsistente(nombre: string, f: (x: { t: Taller; d: string; modo:
   const guion = join(bin, 'opencode')
   const LIMITE = 'level=ERROR message="stream error" small=false error.error="AI_APICallError: Free usage limit reached. Free models work"'
   const paso = `echo '{"type":"step_finish","part":{"cost":0,"tokens":{"input":1}}}'`
+  const GENERICO = `echo '{"type":"error","error":{"name":"UnknownError","data":{"message":"Unexpected server error. Check server logs for details.","ref":"err_1a2b3c4d"}}}'; exit 1`
   const modos: Record<string, string> = {
     bien: `${paso}; echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json`,
     base: `echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json; ${paso}; sleep 60`,
@@ -118,6 +120,9 @@ async function conAsistente(nombre: string, f: (x: { t: Taller; d: string; modo:
     mudo: `${paso}; sleep 60`,
     tropiezo: `echo 'level=ERROR small=false error.error="Rate limit exceeded"' >&2; echo '{"type":"error","error":{"message":"Overloaded"}}'; sleep 0.3; ${paso}`,
     falla: `echo '{"type":"error","error":{"message":"se cayó"}}'`,
+    porDentro: `echo 'level=ERROR message=failed ref=err_1a2b3c4d error="TypeError: algo raro con apiKey=MI-CLAVE-77 en /home/ana/Puzel/x"' >&2; ${GENERICO}`,
+    sinCausa: GENERICO,
+    porDentroLimite: `echo '${LIMITE.replace('message=', 'ref=err_1a2b3c4d message=')}' >&2; ${GENERICO}`,
   }
   // el encierro no deja ver archivos de afuera: el modo se escribe dentro del programa, y el pedido, en la carpeta de la app
   const modo = (m: string) => (writeFileSync(guion, `#!/bin/sh\nprintf '%s' "$2" > pedido.txt\n${modos[m]}\n`), chmodSync(guion, 0o755))
@@ -164,6 +169,30 @@ it('si se acaba el uso, lo detiene enseguida, lo dice y deja seguir con otro asi
   expect(t.ver('cafe-andino').tope).toBeLessThan(10)
   expect(t.ver('cafe-andino').modelo).toBe('opencode/hy4-flash-free')
 }), 30_000)
+it('un error que no dice nada: busca la causa, la guarda sin claves y dice qué hacer', () => conAsistente('por-dentro', async ({ t, modo, hasta }) => {
+  t.crear({ ...base, tipo: 'pagina' })
+  await hasta(quieta)
+  modo('porDentro')
+  t.cambiar('cafe-andino', 'letra más grande')
+  let p = await hasta(quieta)
+  expect(p).toMatchObject({ hecha: true, aMedias: 'letra más grande' })
+  expect(p.error).toBe(tr('taller.aviso.falla_con_causa', { causa: 'TypeError: algo raro con apiKey=[oculto] en ~/…' }))
+  expect(p.falla).toContain('TypeError: algo raro')
+  expect(JSON.stringify(p)).not.toMatch(/MI-CLAVE-77|home\/ana/)
+  modo('sinCausa')
+  t.continuar('cafe-andino')
+  p = await hasta(quieta)
+  expect(p.error).toBe(tr('taller.aviso.falla_sin_causa'))
+  // el límite agotado se sigue diciendo como siempre
+  modo('porDentroLimite')
+  t.continuar('cafe-andino')
+  p = await hasta(quieta)
+  expect(p.error).toContain('Se acabó el uso gratis de Muse')
+  // al terminar bien no queda nada de lo anterior
+  modo('bien')
+  t.continuar('cafe-andino')
+  expect(await hasta(quieta)).toMatchObject({ fase: 'lista', error: '', falla: '' })
+}, { avisa: 20_000, corta: 30_000, cada: 100 }), 40_000)
 it('si se queda mudo, avisa y después lo detiene', () => conAsistente('mudo', async ({ t, modo, hasta }) => {
   t.crear({ ...base, tipo: 'pagina' })
   await hasta(quieta)

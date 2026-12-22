@@ -5,7 +5,7 @@
  * `solo`, además, únicamente a esos servidores; `alCortar` avisa de cada pedido a otro.
  */
 import { spawnSync } from 'node:child_process'
-import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
@@ -52,6 +52,39 @@ export function credencial(agente: AgentName, modelo: string, env: NodeJS.Proces
   }
 }
 
+/**
+ * La lista de modelos que OpenCode ya bajó en este computador, solo la parte de sus propios servicios. Su carpeta
+ * prestada parte vacía: sin esto la baja de nuevo cada vez y, si esa bajada falla, no conoce los modelos más nuevos que
+ * él y se cae con un error que no dice nada. Con su fecha original: si ya está vieja, OpenCode intenta renovarla.
+ */
+export function catalogo(modelo: string, env: NodeJS.ProcessEnv = process.env): { texto: string; fecha: Date } | null {
+  const f = join(env.XDG_CACHE_HOME || join(env.HOME ?? homedir(), '.cache'), 'opencode', 'models.json')
+  const todos = leerJson(f)
+  if (!todos || typeof todos !== 'object') return null
+  const [servicio, ...resto] = modelo.split('/')
+  // si no trae el modelo elegido no sirve: que baje la de hoy
+  if (modelo && !todos[servicio!]?.models?.[resto.join('/')]) return null
+  const suyos = Object.fromEntries(Object.entries(todos).filter(([k]) => (modelo ? k === servicio : /^opencode(-go)?$/.test(k))))
+  return Object.keys(suyos).length ? { texto: JSON.stringify(suyos), fecha: statSync(f).mtime } : null
+}
+const CATALOGO = '.cache/opencode/models.json'
+/** Los textos secretos que hay en lo que se presta, para poder quitarlos de un mensaje de error. */
+function secretosDe(cred: ReturnType<typeof credencial>): string[] {
+  const r: string[] = []
+  const ver = (x: unknown) => {
+    if (typeof x === 'string') r.push(x)
+    else if (x && typeof x === 'object') Object.entries(x).forEach(([k, v]) => k !== 'type' && ver(v))
+  }
+  for (const t of [...Object.values(cred.archivos), ...Object.values(cred.env)]) {
+    try {
+      ver(JSON.parse(t))
+    } catch {
+      ver(t)
+    }
+  }
+  return r.filter((x) => x.length >= 6)
+}
+
 function programa(nombre: string, path = process.env.PATH ?? ''): string {
   for (const d of path.split(delimiter)) {
     const f = join(d, nombre)
@@ -70,6 +103,8 @@ process.on('exit', () => casas.forEach((c) => rmSync(c, { recursive: true, force
 export interface Encerrado {
   /** su carpeta personal prestada, vista desde afuera */
   casa?: string
+  /** las claves que se le prestaron, para no mostrarlas nunca en un mensaje */
+  claves?: string[]
   cmd: string
   args: string[]
   env: Record<string, string>
@@ -104,6 +139,12 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       mkdirSync(dirname(join(casa, f)), { recursive: true })
       writeFileSync(join(casa, f), t, { mode: 0o600 })
     }
+    const lista = agente === 'opencode' && !o.archivos?.[CATALOGO] ? catalogo(modelo) : null
+    if (lista) {
+      mkdirSync(dirname(join(casa, CATALOGO)), { recursive: true })
+      writeFileSync(join(casa, CATALOGO), lista.texto)
+      utimesSync(join(casa, CATALOGO), lista.fecha, lista.fecha)
+    }
   } catch (e) {
     limpiar()
     throw e
@@ -127,6 +168,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       ...cred.env,
     },
     casa,
+    claves: secretosDe(cred),
     limpiar,
   }
 }

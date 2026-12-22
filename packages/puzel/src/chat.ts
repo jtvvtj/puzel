@@ -20,6 +20,7 @@ import { cobroDe, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
 import type { Taller } from './taller'
+import { explicarFalla } from './falla-asistente'
 import { Aviso, entornoAgente, limiteAgotado } from './taller'
 
 // ---------- formato común ----------
@@ -168,6 +169,8 @@ export interface Salida {
   costo?: number
   fin?: boolean
   error?: string
+  /** la referencia del error en los registros de OpenCode */
+  ref?: string
   /** un cambio de archivo que hay que leer del disco */
   cambio?: { id: string; archivo: string; patch: string; antes?: string | null }
   /** listo para recibir mensajes (OpenCode) */
@@ -328,7 +331,7 @@ export class LectorOpencode {
       const f = que === 'edit' ? tr('chat-pasos.puedo.cambiar', { x: relDe(this.dir, m.filepath) || donde }) : que === 'bash' ? tr('chat-pasos.puedo.correr', { x: corto(m.command ?? donde, 80) }) : que === 'webfetch' ? tr('chat-pasos.puedo.una_pagina') : tr('chat-pasos.puedo.usar', { x: que })
       r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, detalle: muestra(String(p.id), String(m.diff ?? m.command ?? donde)) } })
     }
-    if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? tr('chat.error.ia_problema'), 300) })
+    if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? tr('chat.error.ia_problema'), 300), ...(p.error?.data?.ref ? { ref: String(p.error.data.ref) } : {}) })
     if ((e.type === 'session.idle' || (e.type === 'session.status' && p.status?.type === 'idle')) && this.ocupado && !this.terminado) {
       this.terminado = true
       r.push({ fin: true })
@@ -450,6 +453,9 @@ function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => 
   h.on('close', () => (e.limpiar(), o.alCerrar(cola)))
 }
 
+/** Lo último que dijo el programa antes de cerrarse, sin claves ni rutas. */
+const loUltimo = (cola: string, claves?: string[]) => explicarFalla({ error: '', registro: cola, claves }).detalle.split('\n').pop() ?? ''
+
 async function abrirClaude(o: Abrir): Promise<Programa> {
   const lector = new LectorClaude(o.dir)
   const args = [
@@ -496,7 +502,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   const lector = new LectorOpencode(o.dir)
   const modo = o.permisos === 'todo' ? 'allow' : 'ask'
   const permission = { external_directory: 'deny', edit: o.permisos === 'preguntar' ? 'ask' : 'allow', bash: modo, webfetch: modo }
-  const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0'], {
+  const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0', '--print-logs', '--log-level', 'ERROR'], {
     // el opencode.json de la carpeta no se lee: la configuración es solo la de Puzel
     OPENCODE_DISABLE_PROJECT_CONFIG: '1',
     OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission, mcp: { ...(o.mcp && o.permisos === 'todo' ? { puzel: { type: 'local', command: o.mcp, enabled: true, timeout: 600_000 } } : {}), ...(o.servicios ? { servicios: { type: 'local', command: [o.servicios.mcp.command, ...o.servicios.mcp.args], enabled: true, timeout: 600_000 } } : {}) } }),
@@ -507,7 +513,11 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   let fallo: (x: Error) => void = () => {}
   const ya = new Promise<void>((ok, no) => ((listo = ok), (fallo = no)))
   const reloj = setTimeout(() => fallo(new Error(tr('chat.opencode.no_abrio'))), 90_000)
-  vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(c.trim().split('\n').pop() || tr('chat.opencode.se_cerro'))), o.alCerrar(c)) }, (l) => {
+  // sus registros: cuando el error no dice nada, ahí está la causa
+  let registro = ''
+  h.stderr!.on('data', (x) => (registro = `${registro}${String(x)}`.slice(-12_000)))
+  const enClaro = (error: string, ref?: string) => explicarFalla({ error, ref, registro, claves: e.claves }).texto
+  vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(loUltimo(c, e.claves) || tr('chat.opencode.se_cerro'))), o.alCerrar(c)) }, (l) => {
     let x: any
     try {
       x = JSON.parse(l)
@@ -515,12 +525,12 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
       return
     }
     if (typeof x?.r === 'number') return void (espera.get(x.r)?.(x), espera.delete(x.r))
-    for (const s of lector.leer(x?.e)) (s.listo ? (clearTimeout(reloj), listo()) : o.alSalir(s))
+    for (const s of lector.leer(x?.e)) (s.listo ? (clearTimeout(reloj), listo()) : o.alSalir(s.error ? { ...s, error: enClaro(s.error, s.ref) } : s))
   })
   const pedir = (m: string, p: string, b?: object) =>
     new Promise<any>((ok, no) => {
       const r = ++n
-      espera.set(r, (x) => (x.s >= 200 && x.s < 300 ? ok(x.b) : no(new Error(typeof x.b === 'string' ? x.b : (x.b?.data?.message ?? x.b?.message ?? tr('chat.opencode.respondio', { status: x.s }))))))
+      espera.set(r, (x) => (x.s >= 200 && x.s < 300 ? ok(x.b) : no(new Error(enClaro(typeof x.b === 'string' && x.b ? x.b : (x.b?.data?.message ?? x.b?.message ?? tr('chat.opencode.respondio', { status: x.s })), x.b?.data?.ref)))))
       h.stdin!.write(`${JSON.stringify({ r, m, p, b })}\n`)
     })
   await ya
@@ -838,8 +848,9 @@ export class Chats {
     v.prog = null
     if (!v.turno) return
     const c = this.leer(app, v.conv)
-    const ultima = cola.trim().split('\n').filter(Boolean).pop() ?? ''
-    this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(cola) ? tr('chat.error.uso_agotado') : `${tr('chat.error.ia_cerrada')}${ultima ? tr('chat.error.ia_cerrada_dijo', { detalle: corto(ultima, 200) }) : ''}` })
+    const { texto } = explicarFalla({ error: '', registro: cola })
+    const ultima = loUltimo(cola)
+    this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(cola) ? tr('chat.error.uso_agotado') : texto || `${tr('chat.error.ia_cerrada')}${ultima ? tr('chat.error.ia_cerrada_dijo', { detalle: corto(ultima, 200) }) : ''}` })
     void this.terminar(app, v, false)
   }
   private async terminar(app: string, v: Vivo, detenido: boolean) {

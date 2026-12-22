@@ -22,6 +22,7 @@ import { codigoDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
+import { explicarFalla, sinSecretos, sumarRegistro } from './falla-asistente'
 import { fold } from './lexicon'
 import { CLAUDE, modelosOpencode, type Modelo } from './modelos'
 import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
@@ -124,6 +125,8 @@ export interface Proyecto {
   tokens: number
   cambios: string[]
   error: string
+  /** lo técnico de la última vez que falló el asistente, sin claves ni rutas y acotado (falla-asistente.ts) */
+  falla?: string
   /** alguna vez compiló: se puede abrir y cambiar aunque el último cambio haya quedado a medias */
   hecha: boolean
   /** el cambio pedido que todavía no termina bien */
@@ -237,7 +240,7 @@ function avisoLimite(agente: AgentName, modelo: string): string {
 }
 
 /** Un evento del agente (OpenCode o Claude Code) → qué paso es y una frase que entiende cualquiera. */
-export function traducir(linea: string): { dice?: string; paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string } {
+export function traducir(linea: string): { dice?: string; paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string; ref?: string } {
   let ev: any
   try {
     ev = JSON.parse(linea)
@@ -245,7 +248,7 @@ export function traducir(linea: string): { dice?: string; paso?: number; ahora?:
     return {}
   }
   if (!ev || typeof ev !== 'object') return {}
-  if (ev.type === 'error') return { error: limpio(ev.error?.data?.message ?? ev.error?.message ?? ev.error?.name, 300) }
+  if (ev.type === 'error') return { error: limpio(ev.error?.data?.message ?? ev.error?.message ?? ev.error?.name, 300), ...(ev.error?.data?.ref ? { ref: String(ev.error.data.ref) } : {}) }
   if (ev.type === 'step_finish') {
     const t = ev.part?.tokens ?? {}
     return { costo: Number(ev.part?.cost) || 0, tokens: [t.input, t.output, t.reasoning, t.cache?.read, t.cache?.write].reduce((a, x) => a + (Number(x) || 0), 0) }
@@ -1541,7 +1544,7 @@ export class Taller {
     pedido = this.conReglas(id, pedido)
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
-    this.guardar(id, { fase: 'trabajando', error: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: tr('taller.ahora.traduzco_textos') } : etapa === 'conectar' ? { paso: 2, ahora: tr('taller.ahora.conecto_datos') } : {}) })
+    this.guardar(id, { fase: 'trabajando', error: '', falla: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: tr('taller.ahora.traduzco_textos') } : etapa === 'conectar' ? { paso: 2, ahora: tr('taller.ahora.conecto_datos') } : {}) })
     let yaProbo = false
     let dijo = ''
     if (etapa === 'cambiar') sinEnlaces(d)
@@ -1571,6 +1574,9 @@ export class Taller {
     this.trabajos.set(id, h)
     let cola = ''
     let error = ''
+    // la referencia de ese error y lo que el asistente escribió en sus registros: ahí va la causa
+    let ref = ''
+    let registro = ''
     // por qué lo detuvo Puzel, si lo detuvo
     let razon = ''
     const cortar = (por: string) => {
@@ -1597,6 +1603,7 @@ export class Taller {
     }
     h.stdout!.on('data', lineas((l) => {
       const t = traducir(l)
+      if (t.error) ref = t.ref ?? ''
       if (t.error) error = limiteAgotado(t.error) ? avisoLimite(agente, modelo) : t.error
       else if (t.tokens) error = '' // siguió trabajando después del tropiezo
       quieto = 0
@@ -1616,6 +1623,7 @@ export class Taller {
       }
     }))
     h.stderr!.on('data', lineas((l) => {
+      registro = sumarRegistro(registro, l)
       if (agente === 'opencode' && /\blevel=ERROR\b/.test(l)) return void (limiteAgotado(l) && cortar(avisoLimite(agente, modelo)))
       cola = `${cola}${l}\n`.slice(-600)
     }))
@@ -1627,6 +1635,11 @@ export class Taller {
       if (this.trabajos.get(id) !== h) return // la detuvo la persona
       this.trabajos.delete(id)
       const pausa = razon === ' '
+      if (!razon && (error || codigo !== 0)) {
+        const f = explicarFalla({ error, ref, registro, claves: e.claves })
+        error = f.texto
+        this.guardar(id, { falla: f.detalle })
+      }
       error = pausa ? '' : razon || error
       if (pausa) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: '' })
       if (etapa === 'textos' && !error && codigo === 0) {
@@ -1646,7 +1659,7 @@ export class Taller {
       if (etapa === 'cambiar' && dijo) this.anotar(id, 'puzel', dijo)
       // con la original copiada ya hay proyecto: si falló antes de terminar, se sigue desde ahí
       if (etapa === 'textos' || (etapa === 'conectar' && (error || codigo !== 0))) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error: error || tr('taller.aviso.asistente_cerro') })
-      if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', lento: false, error: error || limpio(cola, 300) || tr('taller.aviso.termino_sin_crear', { codigo }) })
+      if (!existsSync(join(d, 'package.json'))) return void this.guardar(id, { fase: 'fallo', ahora: '', lento: false, error: error || limpio(sinSecretos(cola, e.claves), 300) || tr('taller.aviso.termino_sin_crear', { codigo }) })
       if (!error && codigo !== 0) error = tr('taller.aviso.asistente_cerro')
       // una app nueva sin terminar también puede compilar: es la base vacía, y no hay que decir que está lista
       if (error && !this.leer(id).hecha) return void this.guardar(id, { fase: 'detenida', ahora: '', lento: false, error })
