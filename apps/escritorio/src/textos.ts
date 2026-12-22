@@ -28,6 +28,8 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'error.no_pude_partir': 'No pude partir.',
     'error.sin_motor': 'A este Puzel le falta su motor. Vuelve a bajar el instalador.',
     'error.solo_puzel': 'Solo desde Puzel.',
+    'espacio.texto': 'Quedan {queda} libres. Conviene liberar espacio: si se llena, Puzel se puede cerrar.',
+    'espacio.titulo': 'Queda poco espacio en tu disco',
     'inicio.no_pude_dejar': 'No pude dejar Puzel en tu computador.',
     'inicio.wsl_no_preparado': 'Windows no terminó de prepararse. Puedes intentarlo de nuevo.',
     'mac.carpeta.detalle': 'Elige la carpeta de tu proyecto, dentro de tu carpeta personal. Por seguridad, Linux nunca ve tu carpeta personal entera ni las carpetas escondidas (donde están tus llaves y cuentas).',
@@ -47,6 +49,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'motor.no_alcanza.mac': 'No alcanzo el motor de Puzel dentro de Linux. Cierra Puzel y vuelve a abrirlo.',
     'motor.no_alcanza.windows': 'Windows no alcanza el motor de Puzel. Reinicia tu computador y vuelve a abrirlo.',
     'motor.no_partio': 'El motor de Puzel no partió.',
+    'motor.se_corto': 'El motor de Puzel se cortó. Lo estoy encendiendo de nuevo (intento {n} de {de}). Si la IA estaba trabajando, después toca «Seguir».',
   },
   en: {
     'actualizar.archivo_mal': "The file didn't arrive correctly, so I didn't open it. Try again.",
@@ -74,6 +77,8 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'error.no_pude_partir': "I couldn't start.",
     'error.sin_motor': "This Puzel is missing its engine. Download the installer again.",
     'error.solo_puzel': 'Only from Puzel.',
+    'espacio.texto': "{queda} left. It's a good idea to free up space: if the disk fills up, Puzel may close.",
+    'espacio.titulo': 'Your disk is almost full',
     'inicio.no_pude_dejar': "I couldn't put Puzel on your computer.",
     'inicio.wsl_no_preparado': "Windows didn't finish setting up. You can try again.",
     'mac.carpeta.detalle': 'Choose your project folder, inside your home folder. For safety, Linux never sees your whole home folder or hidden folders (where your keys and accounts are).',
@@ -93,6 +98,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'motor.no_alcanza.mac': "I can't reach Puzel's engine inside Linux. Close Puzel and open it again.",
     'motor.no_alcanza.windows': "Windows can't reach Puzel's engine. Restart your computer and open it again.",
     'motor.no_partio': "Puzel's engine didn't start.",
+    'motor.se_corto': "Puzel's engine stopped. I'm starting it again (attempt {n} of {de}). If the AI was working, press «Continue» afterwards.",
   },
   zh: {
     'actualizar.archivo_mal': '文件未正确下载，所以我没有打开它。请再试一次。',
@@ -120,6 +126,8 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'error.no_pude_partir': '我无法启动。',
     'error.sin_motor': '此 Puzel 缺少其引擎。请重新下载安装程序。',
     'error.solo_puzel': '仅从 Puzel 访问。',
+    'espacio.texto': '仅剩 {queda} 可用空间。建议清理磁盘：如果空间用尽，Puzel 可能会关闭。',
+    'espacio.titulo': '磁盘空间不足',
     'inicio.no_pude_dejar': '我无法将 Puzel 安装到你的电脑上。',
     'inicio.wsl_no_preparado': 'Windows 未完成准备。你可以再试一次。',
     'mac.carpeta.detalle': '请选择你的项目文件夹，需在你的个人文件夹内。为安全起见，Linux 不会看到你的整个个人文件夹或隐藏文件夹（你的密钥和账户存放在那里）。',
@@ -139,6 +147,7 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'motor.no_alcanza.mac': '我无法连接到 Linux 中的 Puzel 引擎。请关闭 Puzel 后重新打开。',
     'motor.no_alcanza.windows': 'Windows 无法连接到 Puzel 的引擎。请重启你的电脑后重新打开。',
     'motor.no_partio': 'Puzel 的引擎未能启动。',
+    'motor.se_corto': 'Puzel 的引擎中断了。我正在重新启动它（第 {n} 次，共 {de} 次）。如果 AI 当时正在工作，之后请点击「继续」。',
   },
 }
 

@@ -16,6 +16,8 @@ import { limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
 import { idiomaDe, texto, TEXTOS } from './textos'
 import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
+import { Reencendido } from './reencendido'
+import { vigilarEspacio } from './espacio'
 
 const AQUI = __dirname
 /** El idioma que ve la persona en los avisos y diálogos del programa. */
@@ -95,6 +97,7 @@ ipcMain.on('ventana', (e, que) => {
 })
 let ocupado: string[] = []
 let saliendo = false
+let actualizando = false
 let bandeja: Tray | null = null
 const muestra = () => {
   bandeja?.destroy()
@@ -112,7 +115,7 @@ function esconde() {
   principal?.hide()
 }
 const frase = (t: unknown) => String(t ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 140)
-ipcMain.on('ocupado', (e, x) => esPuzel(e) && de(e) === principal && (ocupado = Array.isArray(x) ? x.slice(0, 20).map(frase) : []))
+ipcMain.on('ocupado', (e, x) => esPuzel(e) && de(e) === principal && ((ocupado = Array.isArray(x) ? x.slice(0, 20).map(frase) : []), void devuelveTerminales()))
 ipcMain.on('avisar', (e, t) => {
   if (!esPuzel(e) || principal?.isFocused() || PRUEBA) return
   const n = new Notification({ title: 'Puzel', body: frase(t), icon: ICONO })
@@ -191,7 +194,9 @@ ipcMain.handle('actualizar', async (e, que) => {
   if (!esPuzel(e) || de(e as unknown as IpcMainEvent) !== principal) return null
   const distro = sabe?.distro ?? ''
   if (que !== 'poner') return buscar(app.getVersion(), distro, idioma)
-  await poner(app.getVersion(), distro, idioma)
+  // mientras se actualiza, un motor que se corta no se vuelve a encender solo
+  actualizando = true
+  await poner(app.getVersion(), distro, idioma).finally(() => (actualizando = false))
   saliendo = true
   principal?.close()
   return null
@@ -227,11 +232,16 @@ async function abrirEnMac(v: BrowserWindow | null, p: string): Promise<string | 
   if (compartidas(CARPETAS).includes(r)) return r
   const { response } = await pregunta({ type: 'question', buttons: [texto(idioma, 'boton.abrir'), texto(idioma, 'boton.cancelar')], defaultId: 0, cancelId: 1, message: texto(idioma, 'mac.reiniciar.mensaje'), detail: texto(idioma, 'mac.reiniciar.detalle') })
   if (response !== 0) return null
-  motor?.apaga()
-  motor = sabe = null
+  // se corta a propósito: no se enciende solo mientras la máquina se reinicia
+  reencendido.cancela()
+  turno++
+  const salio = apagaMotor()
   nuevoArranque().empieza('revisar')
   partida({})
   try {
+    await salio
+    // se cerró Puzel mientras tanto: la máquina no se vuelve a encender
+    if (!principal) return null
     await compartir(LIMA, YAML, r, homedir(), undefined, idioma)
     void parte()
   } catch (e) {
@@ -253,7 +263,9 @@ const no = (s: number, t: string) => new Response(t, { status: s, headers: { 'co
 async function sirve(q: Request): Promise<Response> {
   const u = new URL(q.url)
   if (u.host === 'app' && u.pathname === AVISO) return new Response(paginaAviso(u.searchParams.get('u') ?? '', idioma), { headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'", 'cache-control': 'no-store' } })
-  const m = await motor!.enciende(idioma)
+  // una página nunca enciende el motor: con uno cortado, encendería otro además del que ya viene
+  const m = await motor?.motor
+  if (!m) return no(502, texto(idioma, 'error.motor_no_responde'))
   if (u.host === 'piezas') {
     // las piezas solo alcanzan su propia vista y sus archivos: ni las páginas de Puzel ni el taller
     if (!/^\/(preview\.html$|assets\/|thumbs\/|[\w-]+\.(svg|png|webp|jpg|mp4|lottie|json)$)/.test(u.pathname)) return no(404, texto(idioma, 'error.no_existe'))
@@ -327,6 +339,14 @@ function dejaVer() {
 const DATOS = process.env.PUZEL_DATOS ?? app.getPath('userData')
 let motor: Encendido | null = null
 let sabe: Motor | null = null
+let apagado: Promise<unknown> = Promise.resolve()
+/** Olvida el motor y todo lo suyo (direcciones, llaves, apps que encendió) y lo apaga. Termina cuando salió de verdad. */
+function apagaMotor(): Promise<unknown> {
+  const viejo = motor
+  motor = sabe = null
+  abiertas.clear()
+  return (apagado = Promise.all([apagado, viejo?.apaga()]))
+}
 /** En Mac: cómo se arma la máquina Linux (la escribe el programa la primera vez). */
 const YAML = join(DATOS, 'maquina.yaml')
 const CARPETAS = join(DATOS, 'carpetas.json')
@@ -334,7 +354,7 @@ const partida = (q: Record<string, string>) => void principal?.loadFile(join(AQU
 /** Los pasos que se ven al abrir (ver arranque.ts): cada cambio va a la página de arranque, si es la que se está viendo. */
 let arr: Arranque | null = null
 const enPartida = () => !!principal && !principal.isDestroyed() && principal.webContents.getURL().split('?')[0] === PARTIDA
-const nuevoArranque = (copiar = false) => (arr = new Arranque({ linux: !!LIMA, copiar, version: app.getVersion(), sistema: dondeCorre(S) }, (f) => enPartida() && principal!.webContents.send('arranque', f)))
+const nuevoArranque = (copiar = false, aviso = '') => (arr = new Arranque({ linux: !!LIMA, copiar, version: app.getVersion(), sistema: dondeCorre(S), aviso, desde: arr?.foto().vez }, (f) => enPartida() && principal!.webContents.send('arranque', f)))
 /** Los errores que el programa ya dice en simple; lo demás va a «Ver detalles». */
 const SIMPLES = Object.entries(TEXTOS[idioma]).filter(([k]) => /^(motor|error|comun|inicio|maquina)\./.test(k)).map(([, v]) => v)
 const falla = (e: unknown, id?: PasoId) => arr?.falla(separaError(e instanceof Error ? e.message : String(e ?? ''), SIMPLES), id)
@@ -345,8 +365,66 @@ const frena = (id: PasoId) => {
   const [p, ms] = PAUSA.split(':')
   return p === id ? new Promise((x) => setTimeout(x, Math.min(Number(ms) || 0, 300_000))) : Promise.resolve()
 }
-async function parte(ia = '') {
-  const w = principal!
+/** La pantalla en la que estaba la persona cuando se cortó el motor, y las terminales que tenía a la vista. */
+let volver = ''
+let porDevolver: string[] = []
+let ultimoError: unknown = null
+/** Al cortarse solo: se guarda dónde estaba, se le cuenta y se enciende de nuevo (ver reencendido.ts). El trabajo de la IA no se retoma: gasta. */
+const reencendido = new Reencendido({
+  avisa: (n, de) => {
+    nuevoArranque(false, texto(idioma, 'motor.se_corto', { n, de })).empieza('revisar')
+    partida({})
+  },
+  enciende: () => parte('', true),
+  agotado: () => motorCerrado(),
+})
+/** El motor se cerró y no se enciende solo: el aviso, con «Intentar de nuevo». */
+function motorCerrado() {
+  nuevoArranque().falla({ simple: texto(idioma, 'error.motor_cerrado'), ...(ultimoError instanceof Error ? { detalle: ultimoError.message.slice(0, 1500) } : {}) }, 'encender')
+  partida({ error: texto(idioma, 'error.motor_cerrado') })
+}
+async function seCorto() {
+  void apagaMotor()
+  ultimoError = null
+  ocupado = []
+  const w = principal
+  if (!w || saliendo) return
+  const yo = ++turno
+  if (suya(w.webContents.getURL())) {
+    volver = w.webContents.getURL()
+    // las terminales no dependen del motor y siguen vivas, pero la página que las muestra se va
+    const lee = w.webContents.executeJavaScript('[...(window.__vistas?.keys() ?? [])]').catch(() => [])
+    porDevolver = ids(await Promise.race([lee, new Promise((x) => setTimeout(x, 500))]))
+    if (yo !== turno || !principal || saliendo) return
+  }
+  if (actualizando) motorCerrado()
+  else reencendido.corte()
+}
+/** Las terminales que siguen vivas. */
+const vivas = () => new Promise<string[]>((ok) => {
+  const { port1, port2 } = new MessageChannelMain()
+  const fin = (l: string[]) => (clearTimeout(reloj), port2.close(), ok(l))
+  const reloj = setTimeout(() => fin([]), 2000)
+  port2.on('message', (e) => e.data?.t === 'estados' && fin(e.data.lista.map((x: { id: string }) => x.id)))
+  port2.start()
+  terminales().postMessage({ t: 'ventana' }, [port1])
+  port2.postMessage({ t: 'lista' })
+})
+/** La página nueva ya está escuchando (dijo qué tiene ocupado): recupera las terminales que mostraba la anterior. */
+async function devuelveTerminales() {
+  if (!porDevolver.length || !sabe) return
+  const antes = porDevolver.splice(0)
+  const hay = await vivas()
+  const l = antes.filter((id) => hay.includes(id))
+  if (l.length && principal) principal.webContents.send('devueltas', l)
+}
+/** Cambia con cada encendido: uno que quedó atrás (se cortó, o partió otro) no toca la pantalla ni el motor. */
+let turno = 0
+/** Enciende el motor y abre la pantalla. solo: lo pidió el reencendido; si falla devuelve false y él decide, sin mostrar el error. */
+async function parte(ia = '', solo = false): Promise<boolean> {
+  const w = principal
+  if (!w) return true
+  const yo = ++turno
   if (!arr?.sigue()) nuevoArranque()
   const a = arr!
   a.empieza('revisar')
@@ -358,18 +436,17 @@ async function parte(ia = '') {
     a.conCopia()
     a.motor = paquete?.version ?? a.motor
     a.termina('revisar')
-    return partida(donde ? { actualiza: '1' } : { primera: '1' })
+    partida(donde ? { actualiza: '1' } : { primera: '1' })
+    return true
   }
   await frena('revisar')
+  // nunca dos a la vez: el anterior tiene que haber salido
+  await apagaMotor()
+  if (yo !== turno || !principal) return true
   a.termina('revisar')
-  motor = new Encendido(
+  const mio: Encendido = (motor = new Encendido(
     donde,
-    () => {
-      if (!principal) return
-      nuevoArranque().motor = donde.version ?? ''
-      falla(new Error(texto(idioma, 'error.motor_cerrado')), 'encender')
-      partida({ error: texto(idioma, 'error.motor_cerrado') })
-    },
+    () => void (motor === mio && seCorto()),
     LIMA,
     LIMA
       ? async () => {
@@ -378,7 +455,7 @@ async function parte(ia = '') {
           a.termina('linux')
         }
       : undefined,
-  )
+  ))
   try {
     if (fallaDePrueba) {
       fallaDePrueba = false
@@ -386,21 +463,31 @@ async function parte(ia = '') {
       await new Promise((x) => setTimeout(x, 900))
       throw new Error('connect ECONNREFUSED 127.0.0.1:4317 (prueba)')
     }
-    const m = (sabe = await motor.enciende(idioma, (q) => a.empieza(q)))
+    const m = await mio.enciende(idioma, (q) => a.empieza(q))
+    if (yo !== turno) return true
+    sabe = m
     a.termina('esperar')
     a.empieza('abrir')
     await frena('abrir')
     terminales().postMessage({ t: 'config', distro: donde.distro ?? '', raiz: m.carpeta, nodo: m.nodo, bin: m.bin })
-    if (!w.isDestroyed()) await w.loadURL(`${ORIGEN}/${ia ? `?ia=${ia}` : ''}`)
+    if (yo !== turno) return true
+    if (!w.isDestroyed()) await w.loadURL(ia ? `${ORIGEN}/?ia=${ia}` : volver || `${ORIGEN}/`)
+    if (yo !== turno) return true
     a.termina('abrir')
+    volver = ''
+    return true
   } catch (e) {
+    // se cortó o se apagó a mitad de camino: ya se está encargando otro
+    if (yo !== turno || w.isDestroyed()) return true
     // si el motor anotado ya no está (se borró a mano o quedó a medias), se instala de nuevo en vez de mostrar el error
     const falta = e instanceof Error && /No such file or directory|ENOENT/.test(e.message)
     if (falta) {
       nuevoArranque(true).motor = paquete?.version ?? ''
       arr!.termina('revisar')
-    } else falla(e)
-    if (!w.isDestroyed()) partida(falta ? { actualiza: '1' } : { error: e instanceof Error ? e.message.slice(0, 400) : texto(idioma, 'error.no_pude_partir') })
+    } else if (solo) return (ultimoError = e), false
+    else falla(e)
+    partida(falta ? { actualiza: '1' } : { error: e instanceof Error ? e.message.slice(0, 400) : texto(idioma, 'error.no_pude_partir') })
+    return true
   }
 }
 /** Solo la página de partida, que viene con el programa, puede pedir estas cosas. */
@@ -442,7 +529,7 @@ ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   if (que === 'revisar') return revisar(donde())
   if (que === 'ias') return iasPuestas(donde())
   if (que === 'opencode') return ponerOpencode(donde()).then(() => true)
-  if (que === 'empezar') return void parte(['claude', 'opencode', 'codex'].includes(String(x)) ? String(x) : '')
+  if (que === 'empezar') return reencendido.cancela(), void parte(['claude', 'opencode', 'codex'].includes(String(x)) ? String(x) : '')
   return null
 })
 void app.whenReady().then(async () => {
@@ -460,6 +547,13 @@ void app.whenReady().then(async () => {
   principal = ventana(null, { width: 1440, height: 900, backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1f22' : '#f7f8fa' })
   partida({})
   void parte()
+  // poco espacio en el disco del sistema: se avisa, sin detener ni borrar nada
+  if (!PRUEBA)
+    app.on('will-quit', vigilarEspacio((queda) => {
+      const n = new Notification({ title: texto(idioma, 'espacio.titulo'), body: texto(idioma, 'espacio.texto', { queda }), icon: ICONO })
+      n.on('click', muestra)
+      n.show()
+    }, idioma))
   principal.on('close', (e) => {
     if (saliendo || !ocupado.length || !principal || !suya(principal.webContents.getURL())) return
     e.preventDefault()
@@ -471,7 +565,9 @@ void app.whenReady().then(async () => {
     principal = null
     for (const w of sueltas.keys()) w.destroy()
     casa?.postMessage({ t: 'fin' })
-    motor?.apaga()
+    reencendido.cierra()
+    turno++
+    void apagaMotor()
     if (LIMA && !PRUEBA) apagar(LIMA)
     setTimeout(() => app.quit(), 250)
   })

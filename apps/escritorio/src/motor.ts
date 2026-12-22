@@ -28,53 +28,101 @@ const noAlcanza = (idioma: Idioma): Record<Sistema, string> => ({
   mac: texto(idioma, 'motor.no_alcanza.mac'),
 })
 /** Windows demora un instante en ver un servidor recién encendido en WSL: se espera a que los dos contesten. */
-async function responde(m: Motor, idioma: Idioma = 'es') {
-  for (let i = 0; i < 100; i++) {
+async function responde(m: Motor, idioma: Idioma, sigue: () => boolean) {
+  for (let i = 0; i < 100 && sigue(); i++) {
     const r = await Promise.all([m.studio, m.taller].map((p) => fetch(p.url, { headers: { 'x-puzel-llave': p.llave } }).then(() => true, () => false)))
     if (r.every(Boolean)) return
     await new Promise((x) => setTimeout(x, 100))
   }
   throw new Error(noAlcanza(idioma)[sistema()])
 }
+/** Lo que demora el motor en guardar todo y salir cuando se cierra su entrada (él mismo se pone 8 segundos). */
+const SALIR = 9_000
+/**
+ * Un motor encendido. Sirve para una sola vida: si se corta o no parte, se apaga y se hace otro. Así las direcciones y
+ * llaves de uno viejo no quedan guardadas en ninguna parte.
+ */
 export class Encendido {
   private h: ChildProcess | null = null
+  private salio: Promise<void> = Promise.resolve()
+  private apagado = false
+  /** El que está encendido o encendiéndose; null si no hay. Nunca queda aquí uno que falló. */
   motor: Promise<Motor> | null = null
-  /** antes: lo que hay que hacer primero (en Mac, encender la máquina Linux) */
-  constructor(private donde: Donde, private alCaerse: () => void, private lima?: Lima, private antes: () => Promise<void> = async () => {}) {}
+  /** alCaerse: se cortó solo, ya estando listo. antes: lo que hay que hacer primero (en Mac, encender la máquina Linux) */
+  constructor(private donde: Donde, private alCaerse: () => void, private lima?: Lima, private antes: () => Promise<void> = async () => {}, private lanza: typeof spawn = spawn) {}
   /** paso: avisa cuándo parte el motor y cuándo ya dijo dónde escucha (desde ahí se espera que responda). */
   enciende(idioma: Idioma = 'es', paso: (que: 'encender' | 'esperar') => void = () => {}): Promise<Motor> {
-    return (this.motor ??= this.antes().then(() => new Promise((ok, mal) => {
+    if (this.motor) return this.motor
+    const m: Promise<Motor> = this.parte(idioma, paso).catch((e: unknown) => {
+      if (this.motor === m) this.motor = null
+      // uno que no alcanzó a quedar listo puede seguir corriendo: no se deja suelto
+      void this.termina()
+      throw e
+    })
+    return (this.motor = m)
+  }
+  private async parte(idioma: Idioma, paso: (que: 'encender' | 'esperar') => void): Promise<Motor> {
+    await this.antes()
+    // el anterior, si lo hubo, tiene que haber salido
+    await this.salio
+    if (this.apagado) throw new Error(texto(idioma, 'motor.no_partio'))
+    return new Promise((ok, mal) => {
       paso('encender')
       const [cmd, args] = comandoMotor(this.donde, sistema(), this.lima)
-      const h = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+      const h = this.lanza(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
       this.h = h
+      let sale = () => {}
+      this.salio = new Promise((x) => (sale = x))
       let dicho = ''
+      let hablo = false
       let listo = false
+      h.stdin!.on('error', () => {})
       h.stderr!.on('data', (d) => (dicho = (dicho + String(d).replace(/\0/g, '')).slice(-1500)))
       const reloj = setTimeout(() => mal(new Error(texto(idioma, 'motor.demorando'))), 60_000)
       createInterface({ input: h.stdout! }).on('line', (l) => {
         // la configuración de la persona puede escribir cosas antes: se espera la línea de Puzel
-        if (listo || !/^\{"(puzel|error)":/.test(l)) return
-        listo = true
+        if (hablo || !/^\{"(puzel|error)":/.test(l)) return
+        hablo = true
         clearTimeout(reloj)
         const m = JSON.parse(l) as Motor & { error?: string }
-        if (m.error) mal(new Error(m.error))
-        else {
-          paso('esperar')
-          void responde(m, idioma).then(() => ok(m), mal)
-        }
+        if (m.error) return mal(new Error(m.error))
+        paso('esperar')
+        responde(m, idioma, () => this.h === h).then(() => {
+          // si salió mientras contestaba, no está listo
+          if (this.h !== h || this.apagado) return mal(new Error(texto(idioma, 'motor.no_partio')))
+          listo = true
+          ok(m)
+        }, mal)
       })
-      h.on('error', (e) => mal(e))
-      h.on('exit', () => {
+      const fin = (e?: Error) => {
         clearTimeout(reloj)
-        if (this.h === h) this.h = this.motor = null
-        if (listo) this.alCaerse()
-        else mal(new Error(dicho.trim().split('\n').slice(-3).join(' ') || texto(idioma, 'motor.no_partio')))
-      })
-    })))
+        sale()
+        if (this.h !== h) return
+        this.h = null
+        // si no llegó a estar listo, falla el encendido; si ya andaba, se cayó
+        if (!listo) return mal(e ?? new Error(dicho.trim().split('\n').slice(-3).join(' ') || texto(idioma, 'motor.no_partio')))
+        this.motor = null
+        if (!this.apagado) this.alCaerse()
+      }
+      // «error» también llega sin que el proceso haya salido (no se pudo cerrar): solo cuenta si nunca partió
+      h.on('error', (e) => h.pid === undefined && fin(e))
+      h.on('exit', () => fin())
+    })
   }
-  apaga() {
-    this.alCaerse = () => {}
-    this.h?.stdin?.end()
+  /** Le cierra la entrada, que es como se le pide salir, y espera. Si no hace caso, se corta. */
+  private async termina(): Promise<void> {
+    const h = this.h
+    if (!h) return
+    h.stdin?.end()
+    const reloj = setTimeout(() => h.kill('SIGKILL'), SALIR)
+    // no retiene al programa si se está cerrando
+    reloj.unref?.()
+    await this.salio
+    clearTimeout(reloj)
+  }
+  /** Lo apaga a propósito: no avisa que se cayó, y este ya no vuelve a encender. Termina cuando el motor salió. */
+  apaga(): Promise<void> {
+    this.apagado = true
+    return this.termina()
   }
 }

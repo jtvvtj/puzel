@@ -7,8 +7,8 @@ export type PasoId = 'revisar' | 'linux' | 'copiar' | 'encender' | 'esperar' | '
 export type EstadoPaso = 'falta' | 'ahora' | 'hecho' | 'mal'
 export interface Paso { id: PasoId; estado: EstadoPaso; ms?: number; parte?: number }
 export interface Fallo { paso: PasoId; simple?: string; detalle?: string }
-/** vez: cuenta cada foto, para que la página no pinte una vieja encima de una nueva. */
-export interface Foto { pasos: Paso[]; version: string; motor: string; sistema: string; vez: number; fallo?: Fallo }
+/** vez: cuenta cada foto, para que la página no pinte una vieja encima de una nueva. aviso: por qué se está encendiendo otra vez. */
+export interface Foto { pasos: Paso[]; version: string; motor: string; sistema: string; vez: number; fallo?: Fallo; aviso?: string }
 
 const ORDEN: PasoId[] = ['revisar', 'linux', 'copiar', 'encender', 'esperar', 'abrir']
 
@@ -16,10 +16,14 @@ export class Arranque {
   private pasos: (Paso & { desde?: number })[]
   fallo: Fallo | undefined
   motor = ''
-  private vez = 0
-  constructor(o: { linux?: boolean; copiar?: boolean; version: string; sistema: string }, private avisa: (f: Foto) => void = () => {}, private reloj: () => number = Date.now) {
+  private vez: number
+  private readonly aviso: string
+  /** desde: la última foto del arranque anterior; la página, que sigue abierta, solo pinta las que vienen después */
+  constructor(o: { linux?: boolean; copiar?: boolean; version: string; sistema: string; aviso?: string; desde?: number }, private avisa: (f: Foto) => void = () => {}, private reloj: () => number = Date.now) {
     this.version = o.version
     this.sistema = o.sistema
+    this.aviso = o.aviso ?? ''
+    this.vez = o.desde ?? 0
     this.pasos = ORDEN.filter((id) => (id === 'linux' ? !!o.linux : id === 'copiar' ? !!o.copiar : true)).map((id) => ({ id, estado: 'falta' }))
   }
   readonly version: string
@@ -91,7 +95,7 @@ export class Arranque {
   /** Sigue en camino: ni falló ni terminó. */
   sigue = () => !this.fallo && this.pasos.some((p) => p.estado !== 'hecho')
   foto(): Foto {
-    return { pasos: this.pasos.map(({ id, estado, ms, parte }) => ({ id, estado, ...(ms !== undefined ? { ms } : {}), ...(parte !== undefined ? { parte } : {}) })), version: this.version, motor: this.motor, sistema: this.sistema, vez: this.vez, ...(this.fallo ? { fallo: { ...this.fallo } } : {}) }
+    return { pasos: this.pasos.map(({ id, estado, ms, parte }) => ({ id, estado, ...(ms !== undefined ? { ms } : {}), ...(parte !== undefined ? { parte } : {}) })), version: this.version, motor: this.motor, sistema: this.sistema, vez: this.vez, ...(this.aviso && !this.fallo ? { aviso: this.aviso } : {}), ...(this.fallo ? { fallo: { ...this.fallo } } : {}) }
   }
   private manda() {
     this.vez++
