@@ -20,7 +20,7 @@ import { cobroDe, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
 import type { Taller } from './taller'
-import { explicarFalla } from './falla-asistente'
+import { elFinal, explicarFalla, sinSecretos } from './falla-asistente'
 import { Aviso, entornoAgente, limiteAgotado } from './taller'
 
 // ---------- formato común ----------
@@ -447,10 +447,11 @@ async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Pr
 function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => void) {
   let cola = ''
   createInterface({ input: h.stdout! }).on('line', linea)
-  h.stderr!.on('data', (x) => (cola = `${cola}${String(x)}`.slice(-1500)))
+  h.stderr!.on('data', (x) => (cola = `${cola}${String(x)}`.slice(-12_000)))
   h.stdin!.on('error', () => {})
   h.on('error', (x) => (cola += x.message))
-  h.on('close', () => (e.limpiar(), o.alCerrar(cola)))
+  // sale de aquí ya sin claves: más allá nadie sabe cuáles se prestaron
+  h.on('close', () => (e.limpiar(), o.alCerrar(sinSecretos(cola, e.claves).slice(-1500))))
 }
 
 /** Lo último que dijo el programa antes de cerrarse, sin claves ni rutas. */
@@ -515,7 +516,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   const reloj = setTimeout(() => fallo(new Error(tr('chat.opencode.no_abrio'))), 90_000)
   // sus registros: cuando el error no dice nada, ahí está la causa
   let registro = ''
-  h.stderr!.on('data', (x) => (registro = `${registro}${String(x)}`.slice(-12_000)))
+  h.stderr!.on('data', (x) => (registro = elFinal(`${registro}${String(x)}`)))
   const enClaro = (error: string, ref?: string) => explicarFalla({ error, ref, registro, claves: e.claves }).texto
   vigilar(h, e, { ...o, alCerrar: (c) => (fallo(new Error(loUltimo(c, e.claves) || tr('chat.opencode.se_cerro'))), o.alCerrar(c)) }, (l) => {
     let x: any

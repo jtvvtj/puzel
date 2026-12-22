@@ -10,26 +10,31 @@ import { t as tr } from './idioma'
 export const LARGO_DETALLE = 1500
 /** Lo último de la salida de error que se tiene en memoria mientras el asistente trabaja. */
 const LARGO_REGISTRO = 12_000
-export const sumarRegistro = (registro: string, linea: string) => `${registro}${linea.slice(0, 3000)}\n`.slice(-LARGO_REGISTRO)
+/** Deja el final. El renglón que quedó cortado se bota: a media clave ya no se la reconoce para ocultarla. */
+export const elFinal = (x: string, largo = LARGO_REGISTRO) => (x.length <= largo ? x : x.slice(-largo).replace(/^[^\n]*\n?/, ''))
+export const sumarRegistro = (registro: string, linea: string) => elFinal(`${registro}${linea.slice(0, 3000)}\n`)
 
 /** Un error que no dice nada: solo manda a mirar los registros. */
 export const esGenerico = (error: string) => /unexpected server error|check (the )?server logs|^\W*(unknown ?error|internal server error)\W*$/i.test(error)
 
 const OCULTO = '[oculto]'
+const MAXIMO = 40_000
 /** Sin claves, sesiones, correos ni rutas de la persona. `claves`: las que se le prestaron, para quitarlas tal cual. */
 export function sinSecretos(texto: string, claves: string[] = []): string {
   let x = texto
   for (const c of claves) if (c.length >= 6) x = x.replaceAll(c, OCULTO)
   const casa = homedir()
   if (casa.length > 1) x = x.replaceAll(casa, '/home/yo')
+  // con tope: esto lo escribe el asistente, y puede ser tan largo como quiera
   return x
-    .replace(/\b(https?:\/\/)[^\s/@"']+@/gi, '$1')
-    .replace(/(https?:\/\/[^\s?#"')]+)[?#][^\s"')]*/gi, '$1')
+    .slice(-MAXIMO)
+    .replace(/\b(https?:\/\/)[^\s/@"']{1,300}@/gi, '$1')
+    .replace(/(https?:\/\/[^\s?#"')]{1,1000})[?#][^\s"')]*/gi, '$1')
     .replace(/(\/home\/|\/Users\/|\b[a-z]:\\+Users\\+)[^\s"'`),;:]+/gi, '~/…')
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, OCULTO)
+    .replace(/(?<![\w.+-])[\w.+-]{1,100}@[\w-]{1,63}(\.[\w-]{1,63}){1,8}/g, OCULTO)
     .replace(/\b(bearer|basic)\s+[\w.~+/=-]+/gi, `$1 ${OCULTO}`)
     // clave=…, "apiKey":"…", x-api-key: …
-    .replace(/([\w-]*(?:api[_-]?key|token|secret|password|passwd|authorization|cookie|credential)[\w-]*\\?["']?\s*[:=]\s*)(?!bearer|basic)(\\?["'])?[^\s"',;}\\]+/gi, `$1$2${OCULTO}`)
+    .replace(/((?:api[_-]?key|token|secret|password|passwd|authorization|cookie|credential)[\w-]{0,40}\\?["']?\s{0,5}[:=]\s{0,5})(?!bearer|basic)(\\?["'])?[^\s"',;}\\]+/gi, `$1$2${OCULTO}`)
     .replace(/\b(sk|pk|rk|ghp|gho|github_pat|xox[a-z])[-_][\w-]{6,}/gi, OCULTO)
     .replace(/\beyJ[\w-]+(\.[\w-]+)*/g, OCULTO)
     .replace(/\b(ses|msg|prt|per)_\w+/g, OCULTO)
@@ -39,7 +44,7 @@ export function sinSecretos(texto: string, claves: string[] = []): string {
 /** Los datos de un renglón de registro: message="…" ref=… error="…" */
 function campos(linea: string): Record<string, string> {
   const r: Record<string, string> = {}
-  for (const m of linea.matchAll(/([\w.]+)=("(?:[^"\\]|\\.)*"|\S+)/g)) {
+  for (const m of linea.matchAll(/(?<![\w.])([\w.]{1,80})=("(?:[^"\\]|\\.)*"|\S+)/g)) {
     let v = m[2]!
     if (v.startsWith('"')) {
       try {
