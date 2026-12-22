@@ -59,7 +59,7 @@ Puzel no está firmado con un certificado pagado, así que cada sistema avisa la
 
 ### Comprobar que la descarga es de Puzel (firma)
 
-La huella dice que el archivo llegó entero; la firma dice además que lo publicó Puzel y no alguien que entró a la cuenta de GitHub. **Todavía no está activada:** hasta que lo esté, las versiones salen solo con sus huellas. Cuando se active, cada versión traerá `SHA256SUMS.txt.sig` (la firma de la lista de huellas) y un `.sig` por instalador. Se comprueba con [cosign](https://github.com/sigstore/cosign/releases), gratis y abierto, y la llave pública de Puzel: el texto entre `-----BEGIN PUBLIC KEY-----` y `-----END PUBLIC KEY-----` de `apps/escritorio/src/firma.ts`, guardado en un archivo `puzel.pub`.
+La huella dice que el archivo llegó entero; la firma dice además que lo publicó Puzel y no alguien que entró a la cuenta de GitHub. **Está activada desde la versión que sigue a la 0.7.0:** la 0.7.0 salió solo con sus huellas. Cada versión firmada trae `SHA256SUMS.txt.sig` (la firma de la lista de huellas) y un `.sig` por instalador. Se comprueba con [cosign](https://github.com/sigstore/cosign/releases), gratis y abierto, y la llave pública de Puzel: el texto entre `-----BEGIN PUBLIC KEY-----` y `-----END PUBLIC KEY-----` de `apps/escritorio/src/firma.ts`, guardado en un archivo `puzel.pub`.
 
 1. Que la lista de huellas está firmada por Puzel:
 

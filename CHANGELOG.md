@@ -2,6 +2,11 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## Próxima versión
+
+- **Descargas firmadas.** Cada versión lleva la firma de Puzel, y el programa solo se actualiza a versiones que la traen.
+- **Mac:** el armado del instalador ya no falla si el sistema está ocupado.
+
 ## 0.7.0
 
 La primera versión pública.

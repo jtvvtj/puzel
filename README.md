@@ -226,7 +226,7 @@ flowchart LR
 | **La IA trabaja encerrada** | Claude Code y OpenCode ven solo la carpeta de tu app. No ven tus otros archivos, tus discos, tus terminales ni tu red local, y salen a internet solo por https. Si el sistema no permite encerrarla, Puzel no la deja correr código. El encierro se puede apagar, y Codex o una terminal vacía no van encerrados: la pantalla lo dice |
 | **Puzel no le da tus claves a la IA** | La Tienda anota qué claves hacen falta, nunca su valor, y Puzel no las escribe ni las muestra. Tú las pones en el `.env` de tu app. Ojo: ese archivo está dentro de la carpeta que la IA sí ve |
 | **Tu app se prueba aparte** | Se arma, se prueba y se muestra en otro encierro, sin internet. Pagos, correos e IA son de mentira mientras pruebas |
-| **Descargas comprobables** | Cada versión publica la huella SHA-256 de cada instalador, y «Actualizar» no instala nada cuya huella no calce. La firma de las descargas con cosign está lista en el código y **se activa en una próxima versión** |
+| **Descargas comprobables** | Cada versión publica la huella SHA-256 de cada instalador, y «Actualizar» no instala nada cuya huella no calce. Desde la versión que sigue a la 0.7.0, además van firmadas con [cosign](docs/escritorio.md) y Puzel no se actualiza a una que no lleve su firma |
 | **Piezas con origen** | Cada pieza se copia con su autor y su licencia. Puzel nunca escribe fuera de tu proyecto |
 
 Qué cubre esto y qué no (por ejemplo, la IA sí puede leer la clave del servicio de IA que elegiste, porque la necesita): [SECURITY.md](SECURITY.md). ¿Encontraste una falla de seguridad? No abras un issue: sigue los pasos de ese archivo.

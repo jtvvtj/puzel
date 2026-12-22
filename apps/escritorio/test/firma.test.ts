@@ -1,6 +1,6 @@
-import { createHash, generateKeyPairSync, sign } from 'node:crypto'
+import { createHash, createPublicKey, generateKeyPairSync, sign } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { comprobarFirma, firmaBuena, leerLista } from '../src/firma'
+import { comprobarFirma, firmaBuena, leerLista, LLAVE_PUBLICA } from '../src/firma'
 
 const huella = (t: string) => createHash('sha256').update(t).digest('hex')
 const par = () => {
@@ -16,6 +16,10 @@ const firma = firmar(lista, privada)
 const base = { lista, firma, pem, etiqueta: 'v0.6.0', nombre: 'Puzel-x86_64.AppImage', huella: huella('appimage') }
 
 describe('firma de las versiones', () => {
+  it('la llave pública que trae Puzel está puesta, es P-256 y no es la privada', () => {
+    expect(LLAVE_PUBLICA).toMatch(/^-----BEGIN PUBLIC KEY-----\n[\s\S]+\n-----END PUBLIC KEY-----$/)
+    expect(createPublicKey(LLAVE_PUBLICA).asymmetricKeyDetails?.namedCurve).toBe('prime256v1')
+  })
   it('acepta la lista firmada con la llave de Puzel', () => {
     expect(comprobarFirma(base)).toBeNull()
     expect(comprobarFirma({ ...base, firma: `${firma}\n`, etiqueta: '0.6.0' })).toBeNull()
