@@ -23,6 +23,15 @@ It runs on your computer. There is no Puzel account and no server of ours in bet
   <img src="assets/capturas/en/hechas.webp" alt="Puzel's Ready-made apps screen: open source apps with a picture of each one" width="100%">
 </p>
 
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><h3>273 rules</h3><sub>to test apps, by type</sub></td>
+<td align="center" valign="top" width="25%"><h3>12,433 apps</h3><sub>open source, ready to start from</sub></td>
+<td align="center" valign="top" width="25%"><h3>390 services</h3><sub>to connect, from 79 countries</sub></td>
+<td align="center" valign="top" width="25%"><h3>0 accounts</h3><sub>to create with us</sub></td>
+</tr>
+</table>
+
 ## Install
 
 <table>
@@ -148,7 +157,22 @@ Write down what your app must always do, in your own words. The AI takes your ru
 4. **Puzel tests the app** and hands the failures back to the AI, a few at a time.
 5. **You try it, change it and decide** when to publish. Puzel never publishes on its own.
 
-We measured 14 apps built with and without Puzel. With it they met more of the rules, but used more tokens. The [results](docs/resultados.md) include what they don't prove.
+## Does it help?
+
+We built the same 14 apps with and without Puzel, using two inexpensive models, and tested every app rule by rule (December 2026).
+
+| | Hy4 Flash alone | with Puzel | Muse Ember 1.1 alone | with Puzel |
+|---|---:|---:|---:|---:|
+| Rules met by every app they apply to, out of 273 | 113 | **273** | 129 | **273** |
+| AI cost, all 14 apps | $0.53 | $0.64 | $0.49 | $0.69 |
+
+Read it with care:
+
+- **The rules are ours.** While it works, the AI gets almost the same checks we grade with. In checks it was never told about, the difference is small.
+- **It costs more.** Puzel uses more tokens, because it does more.
+- **It is one final run per app**, not an average, and some were repeated after we fixed Puzel.
+
+The [full results](docs/resultados.md) (in Spanish) list everything they don't prove, and you can [run the benchmark yourself](packages/bench/README.md).
 
 ## Security
 
