@@ -408,7 +408,9 @@ const PARTIDA = pathToFileURL(join(AQUI, 'partida.html')).href
 ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   if (!principal || e.sender !== principal.webContents || e.senderFrame !== e.sender.mainFrame || e.senderFrame.url.split('?')[0] !== PARTIDA) return null
   const donde = () => leerDonde(join(DATOS, 'motor.json'))!
-  const aviso = (t: string) => e.sender.send('aviso', t)
+  // la ventana se puede cerrar a media instalación: avisarle a una que ya no está mostraría un error y no dejaría salir
+  const manda = (canal: string, x: unknown) => void (e.sender.isDestroyed() || e.sender.send(canal, x))
+  const aviso = (t: string) => manda('aviso', t)
   if (que === 'estado') return arr?.foto() ?? null
   if (que === 'hayWsl') return LIMA ? (await estado(LIMA)) !== 'falta' : (await distros()).length > 0
   if (que === 'prepararWsl') return LIMA ? encender(LIMA, YAML, aviso, homedir(), idioma) : prepararWsl(idioma)
@@ -428,7 +430,7 @@ ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
         a.termina('linux')
       }
       a.empieza('copiar')
-      await instalarMotor(p, DATOS, (n) => (e.sender.send('avance', n), a.avance('copiar', n)), idioma)
+      await instalarMotor(p, DATOS, (n) => (manda('avance', n), a.avance('copiar', n)), idioma)
       a.termina('copiar')
     } catch (x) {
       falla(x)
