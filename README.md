@@ -260,7 +260,7 @@ That is about 5 cents per app. It costs a little more than the model alone becau
 - **Codex is the exception.** It runs without that sandbox, so it can see all the files on your computer, like any program you open in a terminal. Puzel says so on screen, and offers Codex only in the terminal, not in the guided **Create** flow. If you'd rather not allow that, use Claude Code or OpenCode.
 - **Your keys stay with you.** Puzel notes which keys your app needs, never their values. You put them in the app's `.env` file, which is inside the folder the AI can see.
 - **Your app is tested apart**, in its own sandbox with no internet and with simulated payments, emails and AI.
-- **Downloads can be verified.** Every release lists the SHA-256 checksum of each file. Starting with the release after 0.7.0, they are also [signed](docs/escritorio.md#comprobar-que-la-descarga-es-de-puzel-firma), and Puzel only updates to versions that carry its signature.
+- **Downloads can be verified.** Every release lists the SHA-256 checksum of each file. Starting with 0.7.1, they are also [signed](docs/escritorio.md#comprobar-que-la-descarga-es-de-puzel-firma), and Puzel only updates to versions that carry its signature.
 
 [SECURITY.md](SECURITY.md) covers the limits and how to report a vulnerability privately.
 
