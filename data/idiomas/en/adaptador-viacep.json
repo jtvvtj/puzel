@@ -1,0 +1,4 @@
+{
+  "adaptador.viacep.clave.cache_minutos": "Optional. How many minutes each CEP you already looked up is remembered, so you don't ask the same thing many times (60 if you leave it empty; 0 = don't remember). ViaCEP needs no account or key.",
+  "adaptador.viacep.uso": "buscarCep('01001-000') returns street, neighborhood, city and state (or null if the CEP doesn't exist); buscarPorDireccion(uf, city, street) finds the CEP. Use it only when a person types their CEP: ViaCEP blocks mass lookups."
+}

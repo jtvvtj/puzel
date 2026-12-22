@@ -108,7 +108,7 @@ previo falló, p. ej. no arranca).
 - Prueba sola: con la ficha de arranque, se enciende con variables de mentira (los servicios de prueba de Puzel: pagos, correo, IA) y sin red a internet; cumple si queda vivo y responde.
 - Herramienta: arnés de Puzel + ficha de arranque.
 - Base: [12factor, III y IV](https://12factor.net/backing-services); los compose de Twenty y Frappe usan solo variables.
-- Estado: **Infra** (ficha de arranque y servicios de prueba para cualquier lenguaje, plan §8 pasos 1 y 2).
+- Estado: **Infra** (ficha de arranque y servicios de prueba para cualquier lenguaje).
 
 **UNI-05 · Las claves no aparecen en lo que el programa imprime.**
 - Por qué: los registros se comparten para pedir ayuda; una clave en ellos queda expuesta.
@@ -218,7 +218,7 @@ previo falló, p. ej. no arranca).
 - Por qué: compilar no es funcionar.
 - Prueba sola: según el tipo: web → el puerto responde 2xx/3xx en menos de 60 s; terminal → `--help` sale con 0 y `--version` imprime algo; biblioteca → se importa (`python -c "import x"`, `node -e "require('x')"`); firmware → arranca en el simulador. Se registra el tiempo.
 - Herramienta: arnés de Puzel.
-- Base: plan §8 paso 1.
+- Base: ficha de arranque de Puzel.
 - Estado: **Infra**.
 
 **UNI-20 · No sale a internet sin decirlo.**
@@ -425,8 +425,8 @@ duplicados en más de 150 formatos; falta sumar el revisor de estilo de cada len
 
 | Pieza | Qué es | Esfuerzo aprox. |
 |---|---|---|
-| **Ficha de arranque** (plan §8.1) | Deducir instalar/construir/arrancar/probar/puerto desde `docker-compose.yml`, `package.json`, `pyproject.toml`, `manage.py`, `artisan`, `Cargo.toml`, `go.mod`, `pom.xml`/`build.gradle`, `CMakeLists.txt`, `platformio.ini`, `Makefile`, `Procfile`, `justfile`, `Taskfile.yml`; la persona confirma. | 4–6 días |
-| **Herramientas por lenguaje** (plan §8.6) | uv/Python, PHP+Composer, Go, Rust, JDK+Maven, Ruby+Bundler bajados con versión fija a `~/.cache/puzel/herramientas` (la mecánica ya existe en `limpio/herramientas.ts`). Probablemente vía [mise](https://github.com/jdx/mise) (MIT, 37k★), que instala todos sin permisos de administrador. | 3–4 días |
+| **Ficha de arranque** | Deducir instalar/construir/arrancar/probar/puerto desde `docker-compose.yml`, `package.json`, `pyproject.toml`, `manage.py`, `artisan`, `Cargo.toml`, `go.mod`, `pom.xml`/`build.gradle`, `CMakeLists.txt`, `platformio.ini`, `Makefile`, `Procfile`, `justfile`, `Taskfile.yml`; la persona confirma. | 4–6 días |
+| **Herramientas por lenguaje** | uv/Python, PHP+Composer, Go, Rust, JDK+Maven, Ruby+Bundler bajados con versión fija a `~/.cache/puzel/herramientas` (la mecánica ya existe en `limpio/herramientas.ts`). Probablemente vía [mise](https://github.com/jdx/mise) (MIT, 37k★), que instala todos sin permisos de administrador. | 3–4 días |
 | **Herramientas de revisión** | Bajar binarios de OSV-Scanner, gitleaks, syft, zizmor, actionlint, lychee, licensee (Ruby) o un sustituto en JS, hadolint, Semgrep CE. Con sha256 fijados. | 2 días |
 | **Encierro para cualquier lenguaje** | Hoy el encierro de la app ve «su carpeta y Node». Hay que permitir el runtime elegido (Python, PHP…) y, para web, Docker o Podman sin red (las apps con compose). | 4–6 días (Docker es lo más delicado: no tocar recursos de otros proyectos) |
 | **Mutación y estabilidad** | Envolver Stryker/mutmut/cargo-mutants/PIT/Infection con un tope de tiempo y de mutantes. | 3 días |

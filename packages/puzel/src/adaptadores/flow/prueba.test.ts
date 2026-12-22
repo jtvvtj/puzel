@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Servicios } from '../../comprobar/arnes'
 import { montarFalso } from './falso'
-import { configFlow, confirmarPago, crearPago, estadoPorOrden, firmarFlow, leerToken } from './modulo'
+import { configFlow, confirmarPago, crearPago, estadoPorOrden, firmarFlow, leerToken, primeraVez } from './modulo'
 
 describe('adaptador Flow', () => {
   const s = new Servicios()
@@ -42,6 +42,23 @@ describe('adaptador Flow', () => {
     const r = await confirmarPago(token, { orden: 'pedido-12', monto: 15990 }, f.env)
     expect(r).toMatchObject({ pagado: true, estado: 'pagado', orden: 'pedido-12', monto: 15990, medio: 'webpay' })
     expect((await estadoPorOrden('pedido-12', f.env)).pagado).toBe(true)
+  })
+  it('seguridad: la vuelta y el aviso del mismo pago entregan una sola vez', async () => {
+    const p = await crearPago(pedido('pedido-40'), f.env)
+    f.pagar(p.token, 2)
+    const esperado = { orden: 'pedido-40', monto: 15990 }
+    let entregas = 0
+    // la persona vuelve a volverA con el token
+    const r1 = await confirmarPago(leerToken(new URLSearchParams(`token=${p.token}`)), esperado, f.env)
+    expect(r1.clave).toBe(`flow:${p.ordenFlow}`)
+    if (r1.pagado && primeraVez(r1.clave)) entregas++
+    // Flow avisa (y repite el aviso); también se puede consultar por la orden: siempre la misma clave
+    for (const r of [await confirmarPago(leerToken(`token=${p.token}`), esperado, f.env), await confirmarPago(p.token, esperado, f.env), await estadoPorOrden('pedido-40', f.env)]) {
+      expect(r.clave).toBe(r1.clave)
+      expect(primeraVez(r.clave)).toBe(false)
+      if (r.pagado && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
   })
   it('rechazado no queda pagado; y si el aviso es de otro pedido o monto, no se acepta', async () => {
     const p = await crearPago(pedido('pedido-13'), f.env)

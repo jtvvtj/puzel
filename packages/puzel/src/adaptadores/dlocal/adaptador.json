@@ -1,0 +1,12 @@
+{
+  "id": "dlocal",
+  "modulo": "modulo.ts",
+  "archivo": "dlocal.ts",
+  "claves": [
+    { "nombre": "DLOCAL_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.dlocal.clave.ambiente" },
+    { "nombre": "DLOCAL_X_LOGIN", "obligatoria": true, "secreta": false, "explica": "adaptador.dlocal.clave.x_login" },
+    { "nombre": "DLOCAL_X_TRANS_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.dlocal.clave.x_trans_key" },
+    { "nombre": "DLOCAL_SECRET_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.dlocal.clave.secret_key" }
+  ],
+  "uso": "adaptador.dlocal.uso"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "facturapi",
+  "modulo": "modulo.ts",
+  "archivo": "facturapi.ts",
+  "claves": [
+    { "nombre": "FACTURAPI_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.facturapi.clave.ambiente" },
+    { "nombre": "FACTURAPI_LLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.facturapi.clave.llave" }
+  ],
+  "uso": "adaptador.facturapi.uso"
+}

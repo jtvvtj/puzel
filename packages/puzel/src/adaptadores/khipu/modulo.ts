@@ -3,14 +3,19 @@
  * de conexiones. Documentación oficial: https://docs.khipu.com/en/apis/v3/instant-payments/openapi ·
  * avisos: https://docs.khipu.com/en/payment-solutions/instant-payments/payment-webhook · Va en el servidor de tu app.
  *
- *   import { crearCobro, leerAviso } from './conexiones/khipu.ts'
+ *   import { crearCobro, estadoCobro, leerAviso, primeraVez } from './conexiones/khipu.ts'
  *   const c = await crearCobro({ asunto: 'Pedido 12', monto: 15990, orden: 'pedido-12', volverA: 'https://tu.app/gracias', avisarA: 'https://tu.app/api/khipu/aviso' })
- *   // manda a la persona a c.irA. Khipu avisa por POST a `avisarA`: const a = leerAviso(cuerpoCrudo, req.headers['x-khipu-signature'])
+ *   // manda a la persona a c.irA (guarda c.id). Khipu avisa por POST a `avisarA`:
+ *   const a = leerAviso(cuerpoCrudo, req.headers['x-khipu-signature'])   // firmado: si no calza, lanza error
+ *   const r = await estadoCobro(a.id)
+ *   if (r.pagado && r.orden === 'pedido-12' && primeraVez(r.clave)) entregar()
+ *   // al volver la persona a `volverA` puedes llamar estadoCobro(c.id) con el mismo if: r.clave es una por cobro (sale
+ *   // de Khipu), así la vuelta y el aviso del mismo pago no entregan dos veces.
  *
  * El aviso (versión 3.0) trae los datos del pago y la cabecera x-khipu-signature «t=<milisegundos>,s=<firma>»: la firma
  * es HMAC-SHA256 en base64 de «t.cuerpo» con el secreto de tu cuenta de cobro. leerAviso la revisa en tiempo constante
  * y rechaza avisos de más de 5 minutos (para que no repitan uno viejo). Usa el cuerpo TAL CUAL llegó (texto, sin
- * JSON.parse antes). Khipu reintenta hasta 2 días si no respondes 200: marca el pedido pagado una sola vez (payment_id).
+ * JSON.parse antes). Khipu reintenta hasta 2 días si no respondes 200: entrega una sola vez con primeraVez(r.clave).
  *
  * Claves en .env:
  *   KHIPU_API_KEY (obligatoria): en khipu.com → Opciones de la cuenta → «Para integrar Khipu a tu sitio web» → API Keys
@@ -102,6 +107,8 @@ export interface EstadoCobro {
   monto: number
   orden: string
   banco?: string
+  /** Una por cobro (el payment_id de Khipu): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 const idValido = (id: string) => {
   if (!/^[A-Za-z0-9]{12}$/.test(id ?? '')) throw new Error('Khipu: el id del cobro son 12 letras y números.')
@@ -112,7 +119,7 @@ const idValido = (id: string) => {
 export async function estadoCobro(id: string, env: Env = process.env): Promise<EstadoCobro> {
   const j = await llamar<{ status?: string; status_detail: string; amount: string | number; transaction_id: string; bank?: string; message?: string }>('GET', `/payments/${idValido(id)}`, undefined, env)
   if (!j.status) throw new Error(`Khipu: la respuesta no trajo el estado del cobro${j.message ? ` (${j.message})` : ''}.`)
-  return { pagado: j.status === 'done', estado: j.status, detalle: j.status_detail, monto: Number(j.amount), orden: j.transaction_id, banco: j.bank || undefined }
+  return { pagado: j.status === 'done', estado: j.status, detalle: j.status_detail, monto: Number(j.amount), orden: j.transaction_id, banco: j.bank || undefined, clave: `khipu:${id}` }
 }
 
 /** Borra un cobro que nadie ha pagado todavía (solo si está «pending»). */
@@ -120,7 +127,18 @@ export async function borrarCobro(id: string, env: Env = process.env): Promise<v
   await llamar('DELETE', `/payments/${idValido(id)}`, undefined, env)
 }
 
-export interface Aviso { id: string; orden: string; monto: number; moneda: string; asunto: string; banco?: string; pagador?: string; fecha?: string }
+export interface Aviso {
+  id: string
+  orden: string
+  monto: number
+  moneda: string
+  asunto: string
+  banco?: string
+  pagador?: string
+  fecha?: string
+  /** La misma que da estadoCobro para este cobro (sale del aviso firmado): úsala con primeraVez para no entregar dos veces. */
+  clave: string
+}
 /**
  * Revisa la firma del aviso de Khipu y devuelve los datos del pago. Lanza error si la firma no calza, si falta, o si el
  * aviso tiene más de `toleranciaMs` (5 minutos por defecto). `cuerpo` = el texto crudo tal cual llegó.
@@ -146,5 +164,18 @@ export function leerAviso(cuerpo: string, cabecera: string | string[] | undefine
     throw new Error('Khipu: el aviso no es JSON.')
   }
   if (!j.payment_id) throw new Error('Khipu: el aviso no trae payment_id.')
-  return { id: j.payment_id, orden: String(j.transaction_id ?? ''), monto: Number(j.amount), moneda: String(j.currency ?? ''), asunto: String(j.subject ?? ''), banco: j.bank, pagador: j.payer_email, fecha: j.conciliation_date }
+  return { id: j.payment_id, orden: String(j.transaction_id ?? ''), monto: Number(j.amount), moneda: String(j.currency ?? ''), asunto: String(j.subject ?? ''), banco: j.bank, pagador: j.payer_email, fecha: j.conciliation_date, clave: `khipu:${j.payment_id}` }
+}
+
+/**
+ * Khipu puede avisar más de una vez, y la persona vuelve a `volverA`. primeraVez(clave) dice true solo la
+ * primera. Ojo: esto vive en la memoria del servidor (se borra al reiniciar). En una app con base de datos, guarda la
+ * clave ahí.
+ */
+const vistos = new Map<string, number>()
+export function primeraVez(clave: string, guardar: Map<string, number> = vistos): boolean {
+  if (guardar.has(clave)) return false
+  guardar.set(clave, Date.now())
+  if (guardar.size > 10_000) guardar.delete(guardar.keys().next().value as string)
+  return true
 }

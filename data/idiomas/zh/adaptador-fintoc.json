@@ -1,0 +1,6 @@
+{
+  "adaptador.fintoc.clave.ambiente": "填「sandbox」表示不用真钱测试，填「produccion」表示真正收款，不带重音符号。这是必填项：这样 Puzel 不会去猜你的密钥是否真的收款。",
+  "adaptador.fintoc.clave.secret_key": "你的 Fintoc 密钥。在 dashboard.fintoc.com 的「Credenciales」里获取；测试用的以 sk_test_ 开头。它是机密：只能放在 .env 里。",
+  "adaptador.fintoc.clave.webhook_secret": "你注册 webhook（Fintoc 通知你付款情况的地址）时，Fintoc 只显示一次的密钥。用来检查通知是否真的来自 Fintoc。（如果你只在用户返回时检查付款，可以不填。）",
+  "adaptador.fintoc.uso": "调用 crearPago({ orden, monto, volverA, cancelarA })，保存 id，并把用户送到 irA。要知道是否已付款：在用户返回时或收到通知时调用 consultarPago(id, { orden, monto })（verificarAviso(原始请求体, Fintoc-Signature 请求头) 会给出 aviso.idSesion）。只有 pagado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
+}

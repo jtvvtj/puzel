@@ -24,8 +24,10 @@ writeFileSync(join(app, 'partida.html'), p.replace('HUELLA', `sha256-${createHas
 // node-pty trae sus partes de Windows y Mac ya hechas; la de Linux se compila una vez aquí
 const pty = dirname(createRequire(import.meta.url).resolve('node-pty/package.json'))
 const va = join(app, 'node_modules', 'node-pty')
-for (const f of ['package.json', 'lib', 'LICENSE']) cpSync(join(pty, f), join(va, f), { recursive: true, dereference: true })
-if (existsSync(join(pty, 'prebuilds', plataforma))) cpSync(join(pty, 'prebuilds', plataforma), join(va, 'prebuilds', plataforma), { recursive: true, dereference: true })
+// sin sus pruebas, mapas de código ni símbolos de depuración (.pdb): no hacen falta para correr
+const sinSobras = (x: string) => !/\.(test\.js|map|pdb)$/.test(x)
+for (const f of ['package.json', 'lib', 'LICENSE']) cpSync(join(pty, f), join(va, f), { recursive: true, dereference: true, filter: sinSobras })
+if (existsSync(join(pty, 'prebuilds', plataforma))) cpSync(join(pty, 'prebuilds', plataforma), join(va, 'prebuilds', plataforma), { recursive: true, dereference: true, filter: sinSobras })
 else if (plataforma === `${process.platform}-${process.arch}`) cpSync(ptyCompilado(), join(va, 'build', 'Release', 'pty.node'))
 else throw new Error(`node-pty para ${plataforma} solo se puede compilar en ${plataforma}.`)
 writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'puzel', productName: 'Puzel', version: (JSON.parse(readFileSync(join(aqui, 'package.json'), 'utf8')) as { version: string }).version, main: 'principal.cjs' }))

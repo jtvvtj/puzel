@@ -1,0 +1,12 @@
+{
+  "id": "tilopay",
+  "modulo": "modulo.ts",
+  "archivo": "tilopay.ts",
+  "claves": [
+    { "nombre": "TILOPAY_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.tilopay.clave.ambiente" },
+    { "nombre": "TILOPAY_USUARIO_API", "obligatoria": true, "secreta": false, "explica": "adaptador.tilopay.clave.usuario_api" },
+    { "nombre": "TILOPAY_CLAVE_API", "obligatoria": true, "secreta": true, "explica": "adaptador.tilopay.clave.clave_api" },
+    { "nombre": "TILOPAY_LLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.tilopay.clave.llave" }
+  ],
+  "uso": "adaptador.tilopay.uso"
+}

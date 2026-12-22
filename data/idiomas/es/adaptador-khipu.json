@@ -1,5 +1,5 @@
 {
   "adaptador.khipu.clave.api_key": "Tu API key de Khipu. Se crea en khipu.com, en Opciones de la cuenta, «API Keys», botón «Nueva API Key» (se ve una sola vez). Para probar sin plata de verdad, usa la de una cuenta de cobro de modo desarrollo: se paga en DemoBank, un banco de mentira.",
   "adaptador.khipu.clave.secreto": "El secreto de tu cuenta de cobro en Khipu, en las mismas Opciones de la cuenta. Sirve para comprobar que los avisos de pago vienen de verdad de Khipu. Es secreto: va solo en .env.",
-  "adaptador.khipu.uso": "crearCobro({ asunto, monto, orden, volverA, avisarA }) y manda a la persona a irA. Cuando Khipu avise en avisarA: leerAviso(cuerpoCrudo, cabecera x-khipu-signature) revisa la firma y te dice qué se pagó. estadoCobro(id) para consultar."
+  "adaptador.khipu.uso": "crearCobro({ asunto, monto, orden, volverA, avisarA }) y manda a la persona a irA. Cuando Khipu avise en avisarA: leerAviso(cuerpoCrudo, cabecera x-khipu-signature) revisa la firma; después estadoCobro(aviso.id) (también al volver la persona) y entrega solo si pagado y primeraVez(resultado.clave): así la vuelta y el aviso del mismo pago no entregan dos veces."
 }

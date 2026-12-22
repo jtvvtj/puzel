@@ -1,0 +1,5 @@
+{
+  "adaptador.facturapi.clave.ambiente": "«pruebas» (facturas sin validez, no van al SAT) o «produccion» (timbrar de verdad), sin tildes. Es obligatoria: así una llave puesta en el lugar equivocado no emite facturas reales sin querer.",
+  "adaptador.facturapi.clave.llave": "La llave secreta de tu organización en Facturapi. Se saca en dashboard.facturapi.io → Desarrolladores; la de pruebas empieza con sk_test_. Es secreta: va solo en .env.",
+  "adaptador.facturapi.uso": "crearCliente({ razonSocial, rfc, regimen, cp, correo }) y guarda cliente.id; emitirFactura({ cliente, productos: [{ descripcion, claveProducto, precio }], formaPago, referencia, llave }); descargarFactura(factura.id, 'pdf' | 'xml' | 'zip'); cancelarFactura(factura.id, motivo, sustituta) y consultarFactura(factura.id) para ver si la cancelación quedó aceptada."
+}

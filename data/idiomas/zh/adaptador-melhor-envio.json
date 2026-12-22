@@ -1,0 +1,7 @@
+{
+  "adaptador.melhor_envio.clave.ambiente": "填「sandbox」用于测试，填「produccion」用于购买真实运单。必须填写，因为令牌本身看不出属于哪个环境。",
+  "adaptador.melhor_envio.clave.contacto": "一个技术联系邮箱。Melhor Envio 要求每次调用都带上应用名称和邮箱。",
+  "adaptador.melhor_envio.clave.secreto": "可选。你在 Melhor Envio 的应用的 secret（Integrações → Área Dev.），用来核对状态变更通知的签名。它是机密：只能放在 .env 里。",
+  "adaptador.melhor_envio.clave.token": "你在 Melhor Envio 的应用的 access_token（Integrações → Área Dev.；测试时在 sandbox.melhorenvio.com.br）。有效期 30 天，用 refresh_token 续期。它是机密：只能放在 .env 里。",
+  "adaptador.melhor_envio.uso": "cotizarEnvio({ desde, hasta, productos }) 给出每家承运商的价格和天数；comprarEtiqueta({ servicio, remitente, destinatario, productos, volumenes }) 用你的余额购买运单；imprimirEtiquetas([id]) 给出 PDF，seguirEnvios([id]) 给出状态。通知：verificarAviso(原始请求体, X-ME-Signature 请求头)。"
+}

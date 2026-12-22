@@ -1,0 +1,8 @@
+{
+  "adaptador.openpay_mx.clave.ambiente": "«pruebas» (sandbox) o «produccion» (cobrar de verdad), sin tildes. Es obligatoria: las llaves de sandbox y de producción se ven iguales.",
+  "adaptador.openpay_mx.clave.id_comercio": "El ID de comercio de Openpay. Está en tu panel de Openpay → Configuración (el de pruebas, en sandbox-dashboard.openpay.mx). No es secreto.",
+  "adaptador.openpay_mx.clave.llave_privada": "Tu llave privada de Openpay (empieza con sk_). Está en el mismo lugar que el ID de comercio. Es secreta: va solo en .env.",
+  "adaptador.openpay_mx.clave.webhook_clave": "La contraseña que pones al crear el webhook en el panel de Openpay (al menos 12 caracteres al azar). Es secreta: va solo en .env.",
+  "adaptador.openpay_mx.clave.webhook_usuario": "El usuario que pones al crear el webhook en el panel de Openpay (autenticación básica). Openpay no firma los avisos: con este usuario y su contraseña se revisa que vengan de tu webhook.",
+  "adaptador.openpay_mx.uso": "crearPago({ metodo: 'tienda' | 'spei' | 'tarjeta', monto, descripcion, referencia, cliente, ipCliente }) y muestra tienda.referencia o spei.clabe; con tarjeta, manda también tokenTarjeta y sesionDispositivo de Openpay.js. En la ruta de avisos, verificarAviso(cuerpoCrudo, cabecera authorization); si es «verification», escribe codigoVerificacion en el panel; si es «charge.succeeded», consultarPago(aviso.cargoId, { referencia, monto }) y entrega solo si aprobado y primeraVez(resultado.clave): así los avisos repetidos (y la vuelta) del mismo cargo no entregan dos veces."
+}

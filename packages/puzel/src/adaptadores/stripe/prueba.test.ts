@@ -48,6 +48,25 @@ describe('adaptador Stripe Checkout', () => {
     expect(r).toMatchObject({ pagado: true, estado: 'complete', estadoPago: 'paid', monto: 3500, moneda: 'usd', referencia: 'pedido-12', correo: 'cliente@correo.cl' })
   })
 
+  it('seguridad: la vuelta a «gracias» y el aviso del mismo pago entregan una sola vez', async () => {
+    const p = await crearPago(pedido({ referencia: 'pedido-40' }), f.env)
+    const aviso = f.pagar(p.id)
+    let entregas = 0
+    // 1) la persona vuelve con ?session_id=…
+    const r1 = await consultarPago(p.id, f.env)
+    expect(r1.clave).toBe(`stripe:${p.id}`)
+    if (r1.pagado && primeraVez(r1.clave)) entregas++
+    // 2) llega el aviso (y además repetido)
+    for (let i = 0; i < 2; i++) {
+      const a = verificarAviso(aviso.crudo, aviso.firma, {}, f.env)
+      const r = await consultarPago(a.objetoId!, f.env)
+      expect(r.clave).toBe(r1.clave)
+      expect(primeraVez(r.clave)).toBe(false)
+      if (r.pagado && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
+
   it('con la misma llave no crea dos cobros; con otros datos Stripe lo rechaza', async () => {
     const a = await crearPago(pedido({ llave: 'pedido-20' }), f.env)
     const b = await crearPago(pedido({ llave: 'pedido-20' }), f.env)

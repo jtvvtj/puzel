@@ -1,0 +1,7 @@
+{
+  "adaptador.melhor_envio.clave.ambiente": "«sandbox» to test or «produccion» to buy real labels. It's required because the token doesn't say which environment it belongs to.",
+  "adaptador.melhor_envio.clave.contacto": "A technical contact email. Melhor Envio requires the app name and an email on every call.",
+  "adaptador.melhor_envio.clave.secreto": "Optional. Your Melhor Envio app's secret (Integrações → Área Dev.), used to check the signature of status-change notices. It's secret: it goes only in .env.",
+  "adaptador.melhor_envio.clave.token": "Your Melhor Envio app's access_token (Integrações → Área Dev.; on sandbox.melhorenvio.com.br to test). It lasts 30 days and is renewed with the refresh_token. It's secret: it goes only in .env.",
+  "adaptador.melhor_envio.uso": "cotizarEnvio({ desde, hasta, productos }) gives price and days for each carrier; comprarEtiqueta({ servicio, remitente, destinatario, productos, volumenes }) pays for it with your balance; imprimirEtiquetas([id]) gives the PDF and seguirEnvios([id]) the status. Notices: verificarAviso(rawBody, X-ME-Signature header)."
+}

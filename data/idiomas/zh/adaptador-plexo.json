@@ -1,0 +1,7 @@
+{
+  "adaptador.plexo.clave.ambiente": "填「testing」表示不用真钱测试，填「produccion」表示真正收款，不带重音符号。这是必填项：Plexo 的凭证不会说明它属于哪个环境。",
+  "adaptador.plexo.clave.api_key": "你的 Plexo apiKey。由 Plexo 客服提供，测试和正式环境各一个。它是机密：只能放在 .env 里。",
+  "adaptador.plexo.clave.client_id": "你的 Plexo clientId。由 Plexo 客服和 apiKey 一起提供，每个环境一个。",
+  "adaptador.plexo.clave.merchant_id": "你的店铺在 Plexo 的编号（merchantId），和 clientId 属于同一个环境。由 Plexo 客服提供。",
+  "adaptador.plexo.uso": "调用 crearPago({ orden, monto, moneda, avisarEn, volverA })，把用户送到 irA。当 Plexo 通知 avisarEn 时：leerAviso(原始请求体) 只用来取得 id，再调用 consultarPago(aviso.idPago, { orden, monto, moneda })；只有 pagado 为 true 且 primeraVez(结果.clave) 为真时才发货（通知没有签名：任何人都能伪造它的 clave）。"
+}

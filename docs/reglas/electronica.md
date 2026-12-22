@@ -248,7 +248,7 @@ ESPHome) y confirma la persona en la ficha de arranque.
   git (`secrets.h`, `secrets.yaml` con `!secret`, `credentials.h`) o se piden al configurar y se guardan en NVS.
   Por qué: al subir a GitHub se publica la clave del WiFi de la casa. · Prueba: escaneo de secretos + `.gitignore`. ·
   gitleaks (MIT). · Base: ESPHome «It is highly recommended to use secrets»; ETSI 5.4. · `[hoy]` (es la regla universal
-  del plan aplicada a firmware)
+  aplicada a firmware)
 - **EL-CLAVE-2 · Sin contraseña universal por defecto** (OTA, página web, AP): única por aparato o elegida al configurar.
   Por qué: es la disposición 5.1 de ETSI y la puerta de entrada de las botnets de aparatos. · Prueba: contraseñas
   literales repetidas (`admin`, `12345678`, la misma en todos). · `[hoy]`
@@ -330,8 +330,8 @@ ESPHome) y confirma la persona en la ficha de arranque.
 ## 4. Qué infraestructura le falta a Puzel
 
 Lo que ya existe y sirve: el encierro (`comprobar/encierro.sh`, con `unshare` y opción sin red), el historial de
-versiones (para EL-COMP-6 y EL-PRU-2), el escaneo de secretos de las reglas universales y la ficha de arranque del plan
-(sección 8, paso 1) donde se guarda la placa.
+versiones (para EL-COMP-6 y EL-PRU-2), el escaneo de secretos de las reglas universales y la ficha de arranque
+donde se guarda la placa.
 
 | Falta | Para qué reglas | Esfuerzo |
 |---|---|---|

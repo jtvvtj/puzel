@@ -129,7 +129,7 @@ function abrir(m: Extract<AlProceso, { t: 'abrir' }>): string {
   todas.set(x.id, x)
   if (m.que !== 'vacia' && m.que !== 'windows') {
     // el id de una conversación solo tiene letras, números y guiones: nunca llega otra cosa a la terminal
-    // «command» se salta el encierro que pone puzel.bashrc: la persona pidió que viera todo
+    // «command» se salta el encierro que pone puzel.bashrc: quien usa Puzel eligió el modo libre (que la IA vea todo)
     const c = `${m.libre ? 'command ' : ''}${COMANDO[m.que]}${m.conversacion && /^[\w-]{1,80}$/.test(m.conversacion) ? ` ${m.conversacion}` : ''}\r`
     if (x.lista) x.pty.write(c)
     else x.luego.push(c)

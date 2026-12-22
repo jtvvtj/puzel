@@ -211,3 +211,34 @@ export function informe(r: { nuevas: Hallazgo[]; resueltas: string[]; total: Mar
   partes.push(`Marcas en total: ${ORDEN.map((e) => `${QUE[e].toLowerCase()} ${cuenta[e]}`).join(' · ')}.`, '', 'Abierto por `.github/workflows/catalogo-semanal.yml`, que vuelve a revisar todo cada semana.')
   return `${partes.join('\n')}\n`
 }
+
+// ---------------------------------------------------------------- lo que ven las pantallas
+
+/** Lo que una pantalla dice de una app marcada: se oculta (no responde: borrada, privada o bloqueada), su autor la
+ *  dejó de mantener (archivada) o cambió su licencia (a `licencia`; null = ya no dice ninguna). Nunca borra nada del catálogo. */
+export interface AvisoMarca { oculta: boolean; archivada: boolean; licenciaCambio: boolean; licencia: string | null }
+
+const ESTADOS = new Set<string>(ORDEN)
+const REPO = /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/
+/**
+ * Lee data/apps/revision-semanal.json con cuidado (lo escribe un robot, pero se revisa igual): solo marcas con forma
+ * válida. Devuelve un buscador por id del índice o por repo (`dueño/nombre`, sin distinguir mayúsculas).
+ */
+export function leerMarcas(x: unknown): (fila: { id: string; r: string }) => AvisoMarca | null {
+  const porId = new Map<string, AvisoMarca>()
+  const porRepo = new Map<string, AvisoMarca>()
+  const m = (x && typeof x === 'object' && (x as Marcas).v === 1 ? (x as Marcas).marcas : null) ?? {}
+  if (m && typeof m === 'object' && !Array.isArray(m)) {
+    for (const [id, v] of Object.entries(m)) {
+      if (!v || typeof v !== 'object' || !Array.isArray(v.estados)) continue
+      const estados = v.estados.filter((e): e is Estado => typeof e === 'string' && ESTADOS.has(e))
+      if (!estados.length) continue
+      const ahora = typeof v.licenciaAhora === 'string' && /^[\w.+-]{1,60}$/.test(v.licenciaAhora) ? v.licenciaAhora : null
+      const aviso: AvisoMarca = { oculta: estados.includes('no-responde'), archivada: estados.includes('archivado'), licenciaCambio: estados.includes('licencia'), licencia: ahora }
+      if (!aviso.oculta && !aviso.archivada && !aviso.licenciaCambio) continue // «movido» solo: no cambia nada para quien la usa
+      porId.set(id, aviso)
+      if (typeof v.repo === 'string' && REPO.test(v.repo)) porRepo.set(v.repo.toLowerCase(), aviso)
+    }
+  }
+  return (f) => porId.get(f.id) ?? porRepo.get(f.r.toLowerCase()) ?? null
+}

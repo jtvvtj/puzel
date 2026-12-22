@@ -1,0 +1,13 @@
+{
+  "id": "openpay-mx",
+  "modulo": "modulo.ts",
+  "archivo": "openpay.ts",
+  "claves": [
+    { "nombre": "OPENPAY_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.openpay_mx.clave.ambiente" },
+    { "nombre": "OPENPAY_ID_COMERCIO", "obligatoria": true, "secreta": false, "explica": "adaptador.openpay_mx.clave.id_comercio" },
+    { "nombre": "OPENPAY_LLAVE_PRIVADA", "obligatoria": true, "secreta": true, "explica": "adaptador.openpay_mx.clave.llave_privada" },
+    { "nombre": "OPENPAY_WEBHOOK_USUARIO", "obligatoria": true, "secreta": false, "explica": "adaptador.openpay_mx.clave.webhook_usuario" },
+    { "nombre": "OPENPAY_WEBHOOK_CLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.openpay_mx.clave.webhook_clave" }
+  ],
+  "uso": "adaptador.openpay_mx.uso"
+}

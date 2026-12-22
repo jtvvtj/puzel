@@ -1,0 +1,7 @@
+{
+  "adaptador.razorpay.clave.ambiente": "«pruebas» (Test Mode) or «produccion» (charge for real). It's required: Razorpay's documentation doesn't say how to tell a test key from a live one.",
+  "adaptador.razorpay.clave.key_id": "Your Razorpay key_id. You get it in the Razorpay Dashboard → Account & Settings → API Keys; in Test Mode you see the test keys. It isn't secret: the browser uses it to open Razorpay Checkout.",
+  "adaptador.razorpay.clave.key_secret": "The key_secret that goes with your key_id (it's shown only once when you generate the key, in the same place). It signs payments. It's secret: it goes only in .env.",
+  "adaptador.razorpay.clave.webhook_secret": "The secret you choose when you create the webhook in the Razorpay Dashboard → Webhooks. It's used to check that notifications really come from Razorpay. It's secret: it goes only in .env.",
+  "adaptador.razorpay.uso": "crearOrden({ monto, recibo }) and open Razorpay Checkout with orden.id and orden.keyId; when it comes back, confirmarPago({ ordenId, pagoId, firma }, { monto, recibo }). In your notifications route, verificarAviso(rawBody, x-razorpay-signature header, x-razorpay-event-id header) and consultarPago(aviso.pagoId, { ordenId, monto }). In both cases deliver only if aprobado and primeraVez(result.clave), so the return and the notification of the same payment don't deliver twice."
+}

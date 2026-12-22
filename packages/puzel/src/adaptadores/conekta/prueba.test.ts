@@ -44,6 +44,24 @@ describe('adaptador Conekta', () => {
     expect(await consultarPago(a.ordenId!, { referencia: 'pedido-12', monto: 30000 }, f.env)).toMatchObject({ aprobado: true, estado: 'paid', monto: 30000, moneda: 'MXN', referencia: 'pedido-12', pruebas: true })
   })
 
+  it('seguridad: la vuelta a exitoA y el aviso del mismo pago entregan una sola vez', async () => {
+    const p = await crearPago(pago({ referencia: 'pedido-40', llave: 'pedido-40' }), f.env)
+    const aviso = f.pagar(p.id)
+    const esperado = { referencia: 'pedido-40', monto: 30000 }
+    let entregas = 0
+    const r1 = await consultarPago(p.id, esperado, f.env)
+    expect(r1.clave).toBe(`conekta:${p.id}`)
+    if (r1.aprobado && primeraVez(r1.clave)) entregas++
+    for (let i = 0; i < 2; i++) {
+      const a = verificarAviso(aviso.crudo, aviso.digest, f.env)
+      const r = await consultarPago(a.ordenId!, esperado, f.env)
+      expect(r.clave).toBe(r1.clave)
+      expect(primeraVez(r.clave)).toBe(false)
+      if (r.aprobado && primeraVez(r.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
+
   it('OXXO, SPEI y tarjeta', async () => {
     const vence = new Date(Date.now() + 86_400_000)
     const o = await crearPago(pago({ metodo: 'oxxo', referencia: 'pedido-13', venceEn: vence }), f.env)

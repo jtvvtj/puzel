@@ -1,0 +1,7 @@
+{
+  "adaptador.nfe_io.clave.ambiente": "«pruebas» (invoices with no tax value) or «produccion» (real invoices). It's required because the key doesn't say which environment it belongs to; it must match the Environment of your Inscrição Municipal on app.nfe.io (Development or Production).",
+  "adaptador.nfe_io.clave.api_key": "Your NFE.io API key, the «Nota Fiscal» one. You get it at app.nfe.io → Conta → Chaves de acesso. It's secret: it goes only in .env.",
+  "adaptador.nfe_io.clave.empresa_id": "Your company's id in NFE.io (letters and numbers). You see it on app.nfe.io, in the details of the company that issues the invoices.",
+  "adaptador.nfe_io.clave.webhook_secreto": "Optional. The 32 to 64 character secret you set when you create the webhook in NFE.io, used to check that notices come from NFE.io. It's secret: it goes only in .env.",
+  "adaptador.nfe_io.uso": "emitirNotaServicio({ codigoServicio, descripcion, monto, tomador, referencia }) sends the invoice; consultarNota(id, { referencia, monto }) tells you if it was issued and whether it's a test; descargarPdf(id) gives the PDF. Notices: verificarAviso(rawBody, x-hub-signature header, x-hook-id header) and primeraVez(notice.clave)."
+}

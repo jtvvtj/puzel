@@ -9,9 +9,11 @@
  *      cambiarle el monto). O crea un link para compartir: await crearLinkDePago({ nombre, descripcion, monto }).
  *   2. Wompi avisa a la URL de eventos de tu cuenta (POST). Ahí, con el cuerpo CRUDO:
  *        const e = verificarEvento(cuerpoCrudo, req.headers['x-event-checksum'])   // si el checksum no calza, lanza error
- *        if (primeraVez(e.clave)) { const t = await consultarTransaccion(e.transaccion.id, { referencia: 'pedido-12', monto: 2490000 }); if (t.aprobado) entregar() }
- *      Responde 200; si no, Wompi reintenta (a los 30 minutos, 3 horas y 24 horas). La vuelta a `volverA` (?id=…) no
- *      sirve para dar por pagado: Wompi pide validar con los eventos en tu servidor.
+ *        const t = await consultarTransaccion(e.transaccion.id, { referencia: 'pedido-12', monto: 2490000 })
+ *        if (t.aprobado && primeraVez(t.clave)) entregar()   // t.clave sale de Wompi: un evento repetido no entrega dos veces
+ *      Responde 200; si no, Wompi reintenta (a los 30 minutos, 3 horas y 24 horas). La vuelta a `volverA` (?id=…) por sí
+ *      sola no sirve para dar por pagado; si ahí también consultas la transacción, usa el mismo if con t.clave y la
+ *      vuelta y el evento del mismo pago no entregan dos veces.
  *
  * Montos: enteros en centavos de peso colombiano (COP): $24.900 = 2490000.
  * Claves en .env (comercios.wompi.co → Desarrolladores): WOMPI_LLAVE_PUBLICA (pub_test_… o pub_prod_…),
@@ -180,6 +182,8 @@ export interface ResultadoPago {
   correo?: string
   /** true = sandbox: nadie pagó de verdad. En tu tienda publicada, no entregues nada si es true. */
   pruebas: boolean
+  /** Una por transacción (sale de lo que respondió Wompi): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 /** Lo que esperabas: si lo pasas y no calza (otra referencia u otro monto), es un error y no hay que entregar. */
 export interface Esperado { referencia?: string; monto?: number }
@@ -200,6 +204,7 @@ export async function consultarTransaccion(id: string, esperado: Esperado = {}, 
     medio: t.payment_method_type,
     correo: t.customer_email,
     pruebas: !configWompi(env).produccion,
+    clave: `wompi:${t.id}`,
   }
   if (esperado.referencia !== undefined && r.referencia !== esperado.referencia) throw new Error(`Wompi: el pago es de otra referencia (${r.referencia}), no de ${esperado.referencia}. No lo marques pagado.`)
   if (esperado.monto !== undefined && (r.monto !== esperado.monto || r.moneda !== 'COP')) throw new Error(`Wompi: el monto pagado (${r.monto} ${r.moneda}) no es el del pedido (${esperado.monto} COP). No lo marques pagado.`)
@@ -211,7 +216,7 @@ export interface Evento {
   tipo: string
   /** Solo lo que viene firmado en el checksum (lo demás del evento podría estar cambiado: confírmalo con consultarTransaccion). */
   transaccion: { id: string; estado: string; monto: number | null; referencia: string | null }
-  /** id + estado: el mismo evento puede llegar más de una vez; guárdala para no aplicarlo dos veces. */
+  /** id + estado: sirve para no procesar dos veces el mismo evento. Para no entregar dos veces usa la `clave` de consultarTransaccion. */
   clave: string
   /** test o prod */
   ambiente: string

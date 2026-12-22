@@ -3,5 +3,5 @@
   "adaptador.mercado_pago.clave.ambiente": "Pon «produccion» solo cuando cobres de verdad con el Access Token de Producción. Vacío = pruebas: la persona va a la página de pago de prueba.",
   "adaptador.mercado_pago.clave.webhook_secreto": "La clave secreta de Webhooks de tu app (Tus integraciones → tu app → Webhooks). Sirve para revisar que los avisos de pago vienen de verdad de Mercado Pago. No es el Access Token.",
   "adaptador.mercado_pago.clave.webhook_secreto_anterior": "La clave secreta de Webhooks que tenías antes, solo mientras la cambias, para no perder avisos. Bórrala cuando termines.",
-  "adaptador.mercado_pago.uso": "crearPreferencia({ items, referencia, llave, volverA, avisarA }) y manda a la persona a irA. En tu ruta de avisos: leerAviso(query, cabeceras) revisa la firma; después obtenerPago(id) dice si quedó aprobado."
+  "adaptador.mercado_pago.uso": "crearPreferencia({ items, referencia, llave, volverA, avisarA }) y manda a la persona a irA. En tu ruta de avisos: leerAviso(query, cabeceras) revisa la firma; después obtenerPago(id, { referencia, monto, moneda }) (también con el payment_id de la vuelta): si el pago no es de tu pedido, por ese monto y en esa moneda, da error. Entrega solo si aprobado y primeraVez(pago.clave): así la vuelta y el aviso del mismo pago no entregan dos veces."
 }

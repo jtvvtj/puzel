@@ -38,6 +38,16 @@ describe('formato de adaptadores', () => {
         // ninguna clave de verdad (re_..., sk_..., sk-or-...) dentro del código
         expect(m).not.toMatch(/\b(re_[A-Za-z0-9]{16,}|sk_(live|test)_[A-Za-z0-9]{8,}|sk-or-v1-[a-f0-9]{16,})/)
       })
+      if (catalogo.conexiones.find((x) => x.id === a.id)?.categoria === 'pagos')
+        it('si cobra: devuelve una clave estable del pago confirmado y su ejemplo entrega con primeraVez(r.clave)', () => {
+          const m = readFileSync(join(dir, a.modulo), 'utf8')
+          expect(m).toMatch(/export function primeraVez\(/)
+          // algún resultado de la consulta del pago (no el aviso, que puede venir sin firma) trae `clave: string`
+          const resultados = [...m.matchAll(/export interface (\w+) \{\n([\s\S]*?)\n\}/g)].filter(([, n]) => n !== 'Aviso' && n !== 'Evento')
+          expect(resultados.filter(([, , cuerpo]) => /\n\s*clave: string/.test(cuerpo!)).map(([, n]) => n), 'falta `clave: string` en el resultado del pago').not.toEqual([])
+          // el ejemplo de arriba entrega solo con «r.pagado && primeraVez(r.clave)» (o aprobado)
+          expect(m.slice(0, m.indexOf('*/'))).toMatch(/\.(pagado|aprobado) && [^\n]*primeraVez\(\w+\.clave\)/)
+        })
       it('sus textos están en los tres idiomas', () => {
         const claves = [a.uso, ...a.claves.map((c) => c.explica)]
         for (const i of ['es', 'en', 'zh']) for (const k of claves) expect([i, k, !!textos(i, a.id)[k]]).toEqual([i, k, true])

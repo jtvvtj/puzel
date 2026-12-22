@@ -1,0 +1,6 @@
+{
+  "adaptador.fintoc.clave.ambiente": "«sandbox» para probar sin dinero real o «produccion» para cobrar de verdad, sin tildes. Es obligatoria: así Puzel no adivina si tu llave cobra de verdad.",
+  "adaptador.fintoc.clave.secret_key": "Tu llave secreta de Fintoc. Se saca en dashboard.fintoc.com, en Credenciales; la de prueba empieza con sk_test_. Es secreta: va solo en .env.",
+  "adaptador.fintoc.clave.webhook_secret": "El secreto que te muestra Fintoc una sola vez al registrar tu webhook (la dirección donde te avisa de los pagos). Sirve para revisar que los avisos vengan de Fintoc. (Opcional si solo revisas el pago cuando la persona vuelve.)",
+  "adaptador.fintoc.uso": "crearPago({ orden, monto, volverA, cancelarA }), guarda el id y manda a la persona a irA. Para saber si pagó: consultarPago(id, { orden, monto }), al volver o con el aviso (verificarAviso(cuerpoCrudo, cabecera Fintoc-Signature) da aviso.idSesion). Entrega solo si pagado y primeraVez(resultado.clave): así la vuelta y el aviso del mismo pago no entregan dos veces."
+}

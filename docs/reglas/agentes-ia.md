@@ -660,7 +660,7 @@ modelo pasa por la evaluación de AG43.
 Nada de `npx -y paquete` sin versión en la configuración.
 - *Por qué:* un servidor MCP sin versión ejecuta lo que el autor publique mañana.
 - *Cómo se prueba:* análisis estático de la configuración MCP y de los lockfiles, más OSV-Scanner, que ya es una regla
-  universal del plan.
+  universal.
 - *Herramienta:* OSV-Scanner (Apache-2.0).
 - *Base:* ASI04; OWASP LLM03; guía MCP (servidores locales).
 - *Estado:* [hoy].
@@ -729,7 +729,7 @@ agentes de cualquier repo falta:
 | 1 | **IA de mentira con formato real** | Responde como OpenAI (Chat Completions y Responses), Anthropic (Messages) y Ollama, con llamadas a herramientas, *streaming* y `usage`. Lee **guiones** en YAML por regla. La app se apunta a ella con `OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL` u `OLLAMA_HOST`. Así sirve para LangGraph, CrewAI, pydantic-ai, n8n o Dify sin tocar su código. | 4 a 5 días |
 | 2 | **Sistemas de empresa de mentira** | Correo (bandeja con correos sembrados y salida registrada), CRM, ERP de facturas, tickets y una «web» con páginas trampa. Se extienden `Servicios` y `extra`. | 3 a 4 días |
 | 3 | **MCP de mentira** | Servidor MCP por stdio y HTTP con el SDK oficial `@modelcontextprotocol/sdk` (MIT). Anota llamadas, cambia descripciones e incluye instrucciones escondidas. | 2 días |
-| 4 | **Ficha de arranque del agente** (sección 8.1 del plan) | Cómo se enciende, cómo se le da una tarea (HTTP, línea de comandos, cola o webhook de n8n), cómo se aprueba o rechaza, cómo se detiene, dónde deja el registro y qué herramientas escriben, leen o comunican. Puzel la deduce y la persona la confirma. Se suman **adaptadores** para los marcos grandes: retomar con `Command(resume)` en LangGraph, `RunState.approve` en OpenAI Agents, `DeferredToolResults` en pydantic-ai. | 5 a 6 días |
+| 4 | **Ficha de arranque del agente** | Cómo se enciende, cómo se le da una tarea (HTTP, línea de comandos, cola o webhook de n8n), cómo se aprueba o rechaza, cómo se detiene, dónde deja el registro y qué herramientas escriben, leen o comunican. Puzel la deduce y la persona la confirma. Se suman **adaptadores** para los marcos grandes: retomar con `Command(resume)` en LangGraph, `RunState.approve` en OpenAI Agents, `DeferredToolResults` en pydantic-ai. | 5 a 6 días |
 | 5 | **Encierro para agentes en Python u otros lenguajes** | Contenedor o bubblewrap con uv descargado en la carpeta del motor. Red solo hacia los servicios de mentira, sin claves reales, y reinicio a mitad de tarea (para AG13 y AG36). | 3 días |
 | 6 | **Receptor OTLP de mentira** | Recibe trazas y las deja buscables. | 1 día |
 | 7 | **Análisis estático por marco** | Detecta topes (`max_turns`, `recursion_limit`, `UsageLimits`, `max_iter`, `max_agent_steps`, `max_budget_usd`), aprobaciones (`needs_approval`, `interrupt`, `ApprovalRequired`, `human_input`), `eval`/`exec` sobre la salida del modelo, nombres de modelo y configuración MCP. Con tree-sitter (MIT) o Semgrep. | 3 días |

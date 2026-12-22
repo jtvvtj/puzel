@@ -1,0 +1,9 @@
+{
+  "id": "viacep",
+  "modulo": "modulo.ts",
+  "archivo": "viacep.ts",
+  "claves": [
+    { "nombre": "VIACEP_CACHE_MINUTOS", "obligatoria": false, "secreta": false, "explica": "adaptador.viacep.clave.cache_minutos" }
+  ],
+  "uso": "adaptador.viacep.uso"
+}

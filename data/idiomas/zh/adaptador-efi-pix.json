@@ -1,0 +1,10 @@
+{
+  "adaptador.efi_pix.clave.ambiente": "填「homologacion」用于测试，填「produccion」用于真实收款。必须填写，因为凭据本身看不出属于哪个环境。",
+  "adaptador.efi_pix.clave.aviso_hmac": "可选。一段较长的随机文字（32 个字符以上），加在通知地址里（?hmac=…），用来识别 Efí 的通知。它是机密：只能放在 .env 里。",
+  "adaptador.efi_pix.clave.certificado": "Efí 提供的 .p12 证书的路径（例如 ./certificados/homologacion.p12）。在你的 Efí 账户 → API → Meus Certificados → 选择环境 → Novo Certificado 创建，只能下载一次。把它放在公开文件夹之外，不要上传到 GitHub。",
+  "adaptador.efi_pix.clave.certificado_clave": "可选。.p12 证书的密码，只有设置了密码时才需要（Efí 的证书通常没有）。它是机密：只能放在 .env 里。",
+  "adaptador.efi_pix.clave.chave_pix": "你在 Efí 账户中登记的 Pix 密钥（邮箱、手机号、CPF/CNPJ 或随机密钥）。款项会打到这个密钥。",
+  "adaptador.efi_pix.clave.client_id": "你在 Efí 的应用的 Client_Id：你的 Efí 账户 → API → Aplicações。Homologação（测试）和 Produção（正式）各有一个。",
+  "adaptador.efi_pix.clave.client_secret": "你在 Efí 的应用的 Client_Secret，与 Client_Id 在同一位置、同一环境获取。它是机密：只能放在 .env 里。",
+  "adaptador.efi_pix.uso": "crearCobroPix({ monto }) 返回 copiaYPega（用于二维码）和 txid；把它和订单一起保存。consultarCobro(txid, { monto }) 告诉你是否已付款。通知：先调用一次 registrarAviso(url)，在路由里使用 verificarAviso(原始请求体, 地址里的 hmac)；对每笔付款调用 consultarCobro(txid, { monto })，只有 pagado 为真且 primeraVez(结果.clave) 为真时才交付（通知里的 clave 任何人都能伪造）。"
+}

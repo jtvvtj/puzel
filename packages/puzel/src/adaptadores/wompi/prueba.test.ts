@@ -63,6 +63,22 @@ describe('adaptador Wompi', () => {
     expect((await consultarTransaccion(rechazado.transaccion.id, {}, f.env)).aprobado).toBe(false)
   })
 
+  it('seguridad: la vuelta (?id=…) y el evento del mismo pago entregan una sola vez', async () => {
+    const ev = f.pagar('pedido-40', 2490000)
+    const esperado = { referencia: 'pedido-40', monto: 2490000 }
+    let entregas = 0
+    const t1 = await consultarTransaccion(ev.transaccion.id, esperado, f.env)
+    expect(t1.clave).toBe(`wompi:${ev.transaccion.id}`)
+    if (t1.aprobado && primeraVez(t1.clave)) entregas++
+    for (let i = 0; i < 2; i++) {
+      const e = verificarEvento(ev.crudo, ev.checksum, f.env)
+      const t = await consultarTransaccion(e.transaccion.id, esperado, f.env)
+      expect(t.clave).toBe(t1.clave)
+      expect(primeraVez(t.clave)).toBe(false)
+      if (t.aprobado && primeraVez(t.clave)) entregas++
+    }
+    expect(entregas).toBe(1)
+  })
   it('seguridad: evento cambiado, de otro ambiente, sin firma del estado o con otro secreto se rechaza', () => {
     const ev = f.pagar('pedido-15', 100000, 'DECLINED')
     expect(() => verificarEvento(ev.crudo.replace('"DECLINED"', '"APPROVED"'), ev.checksum, f.env)).toThrow(/no calza/)

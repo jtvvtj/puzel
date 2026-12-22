@@ -1,0 +1,5 @@
+{
+  "adaptador.envia_com.clave.ambiente": "«pruebas» (sandbox: guías de mentira, sin cobros) o «produccion» (guías reales, se cobran de tu saldo), sin tildes. Es obligatoria: el token no dice de qué ambiente es.",
+  "adaptador.envia_com.clave.token": "Tu token de Envia. Se crea en tu cuenta de Envia → Desarrolladores; para pruebas, en una cuenta aparte en accounts-sandbox.envia.com (cada token sirve solo en su ambiente). Es secreto: va solo en .env.",
+  "adaptador.envia_com.uso": "cotizar({ origen, destino, paquetes, paqueterias: ['dhl', 'fedex', 'estafeta'] }) y muestra las opciones (de la más barata a la más cara); crearEtiqueta({ origen, destino, paquetes, paqueteria, servicio, llave }) y guarda guia y etiqueta; rastrear([guia]) para ver cómo va."
+}

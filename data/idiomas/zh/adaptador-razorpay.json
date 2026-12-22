@@ -1,0 +1,7 @@
+{
+  "adaptador.razorpay.clave.ambiente": "填「pruebas」（Test Mode）或「produccion」（真实收款）。这一项必填：Razorpay 的文档没有说明怎么区分测试 key 和正式 key。",
+  "adaptador.razorpay.clave.key_id": "你的 Razorpay key_id。在 Razorpay Dashboard → Account & Settings → API Keys 获取；在 Test Mode 下显示的是测试 key。它不是机密：浏览器用它打开 Razorpay Checkout。",
+  "adaptador.razorpay.clave.key_secret": "和 key_id 配套的 key_secret（生成 key 时只显示一次，在同一个地方）。它用来给支付签名。它是机密：只能放在 .env 里。",
+  "adaptador.razorpay.clave.webhook_secret": "你在 Razorpay Dashboard → Webhooks 创建 webhook 时自己设定的密钥。用来确认通知确实来自 Razorpay。它是机密：只能放在 .env 里。",
+  "adaptador.razorpay.uso": "调用 crearOrden({ monto, recibo })，用 orden.id 和 orden.keyId 打开 Razorpay Checkout；返回后调用 confirmarPago({ ordenId, pagoId, firma }, { monto, recibo })。在通知路由里调用 verificarAviso(原始请求体, x-razorpay-signature 请求头, x-razorpay-event-id 请求头)，再调用 consultarPago(aviso.pagoId, { ordenId, monto })。两种情况都只有 aprobado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
+}

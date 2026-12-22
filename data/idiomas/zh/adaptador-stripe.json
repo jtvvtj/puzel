@@ -3,5 +3,5 @@
   "adaptador.stripe.clave.moneda": "收款使用的货币，填写 3 个小写字母的代码（usd、eur、mxn…）。留空 = usd。",
   "adaptador.stripe.clave.secret_key": "你的 Stripe 密钥。测试时用你沙箱的密钥（以 sk_test_ 开头），在 dashboard.stripe.com/apikeys 获取。它是机密：只能放在 .env 里。",
   "adaptador.stripe.clave.webhook_secret": "给 Stripe 通知签名的密钥（以 whsec_ 开头）。在 Workbench → Webhooks 中你的目标里点「显示」获取；在你的电脑上测试时，「stripe listen」也会显示它。它是机密：只能放在 .env 里。",
-  "adaptador.stripe.uso": "调用 crearPago({ productos, exitoA, referencia, llave })，把用户送到 url；在通知路由里调用 verificarAviso(原始请求体, Stripe-Signature 请求头)，如果 primeraVez(aviso.clave) 为真，再调用 consultarPago(aviso.objetoId)，只有 pagado 为真时才发货。"
+  "adaptador.stripe.uso": "调用 crearPago({ productos, exitoA, referencia, llave })，把用户送到 url；在通知路由里调用 verificarAviso(原始请求体, Stripe-Signature 请求头)，再调用 consultarPago(aviso.objetoId)（用户返回时用 session_id）。只有 pagado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
 }

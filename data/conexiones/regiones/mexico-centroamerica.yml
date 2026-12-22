@@ -579,27 +579,6 @@ conexiones:
       archivo: null
 
   # ───────────── ENVÍOS ─────────────
-  - id: envia-com-mx
-    nombre: Envia.com (México)
-    categoria: envios
-    paises: [MX]
-    que_hace: "Cotizar con muchas paqueterías a la vez, comprar la guía y seguir el envío desde tu app."
-    acceso: [api_clave]
-    pruebas: { gratis: si, como: "Cuenta sandbox aparte (accounts-sandbox.envia.com) con su propia clave; no genera guías ni cobros reales." }
-    requisitos: "Cuenta de producción aparte para guías reales; claves de prueba y reales no se mezclan."
-    docs: https://docs.envia.com/docs/integration-guide
-    condiciones: "Se paga cada guía comprada."
-    verificado: si
-    fuentes:
-      - https://docs.envia.com/docs/authentication
-      - https://docs.envia.com/docs/production-checklist
-    logo:
-      estado: pedir
-      regla: "No se encontró página de marca pública."
-      fuente: null
-      archivo: null
-      correo: "Envia.com (soporte)"
-
   - id: skydropx
     nombre: Skydropx
     categoria: envios
@@ -726,26 +705,6 @@ conexiones:
       correo: "Cargo Expreso (contacto comercial)"
 
   # ───────────── VENTAS Y DELIVERY ─────────────
-  - id: amazon-sp-api-mx
-    nombre: Amazon (Selling Partner API, México)
-    categoria: ventas
-    paises: [MX]
-    que_hace: "Publicar productos, leer pedidos y manejar inventario de tu tienda en Amazon México."
-    acceso: [oauth]
-    pruebas: { gratis: si, como: "Sandbox de Norteamérica (sirve a México) con respuestas de ejemplo fijas; no hace falta cuenta de vendedor profesional para desarrollar." }
-    requisitos: "Registrarse como desarrollador SP-API desde Seller Central; las apps públicas pasan revisión y se listan en su Appstore; datos personales requieren permisos extra."
-    docs: https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
-    condiciones: "Acuerdo de desarrollador de Amazon Services API."
-    verificado: si
-    fuentes:
-      - https://developer-docs.amazon.com/sp-api/docs/sp-api-sandbox
-      - https://developer-docs.amazon.com/sp-api/docs/onboarding-overview
-    logo:
-      estado: sin_confirmar
-      regla: "No se revisó su página de marca."
-      fuente: null
-      archivo: null
-
   - id: walmart-marketplace-mx
     nombre: Walmart Marketplace México
     categoria: ventas
@@ -765,27 +724,6 @@ conexiones:
       regla: "No se revisó su página de marca."
       fuente: null
       archivo: null
-
-  - id: tiendanube-mx
-    nombre: Tiendanube
-    categoria: ventas
-    paises: [MX]
-    que_hace: "Leer y crear productos, pedidos y clientes de una tienda Tiendanube, o publicar una app en su tienda de aplicaciones."
-    acceso: [oauth]
-    pruebas: { gratis: si, como: "Los socios tecnológicos tienen tiendas de prueba gratis de por vida." }
-    requisitos: "Registrarse como socio (partner) de Tiendanube; publicar una app requiere acuerdo y revisión técnica."
-    docs: https://tiendanube.github.io/api-documentation/intro
-    condiciones: "Recomiendan cobrar las apps con su API de facturación."
-    verificado: si
-    fuentes:
-      - https://tiendanube.github.io/api-documentation/intro
-      - https://www.tiendanube.com/socios/tecnologicos
-    logo:
-      estado: pedir
-      regla: "No se encontró página de marca pública."
-      fuente: null
-      archivo: null
-      correo: "api@tiendanube.com (sin confirmar)"
 
   - id: didi-food
     nombre: DiDi Food

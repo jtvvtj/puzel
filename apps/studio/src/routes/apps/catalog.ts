@@ -4,6 +4,7 @@
  */
 import type { IndexRow, Kind, Platform, ScoreKey, Tier } from '../../../../../packages/catalog/src/index-format'
 import { SCORE_KEYS, SCORE_MAX } from '../../../../../packages/catalog/src/index-format'
+import type { AvisoMarca } from '../../../../../packages/catalog/src/revision-semanal'
 import { locale } from '@/lib/idioma'
 
 export const KIND_LABELS: Record<Kind, string> = { app: 'App', template: 'Template', boilerplate: 'Boilerplate', example: 'Ejemplo' }
@@ -209,3 +210,15 @@ export const cleanDesc = (d: string) =>
     .replace(/(^|\s):[a-z0-9_+-]{2,40}:(?=\s|$)/gi, '$1')
     .replace(/\s{2,}/g, ' ')
     .trim()
+
+// ---------------------------------------------------------------- revisión semanal
+
+/** Avisos de la revisión semanal (data/apps/revision-semanal.json) para una app: no se borra nada del catálogo, solo se dice. */
+export function textosMarca(m: AvisoMarca | null | undefined, t: (clave: string, v?: Record<string, string | number>) => string): string[] {
+  if (!m) return []
+  return [
+    ...(m.oculta ? [t('catalogo-inicio.marca.no_responde')] : []),
+    ...(m.archivada ? [t('catalogo-inicio.marca.archivada')] : []),
+    ...(m.licenciaCambio ? [m.licencia ? t('catalogo-inicio.marca.licencia', { licencia: m.licencia }) : t('catalogo-inicio.marca.sin_licencia')] : []),
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tiendanube",
+  "modulo": "modulo.ts",
+  "archivo": "tiendanube.ts",
+  "claves": [
+    { "nombre": "TIENDANUBE_APP_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.tiendanube.clave.app_id" },
+    { "nombre": "TIENDANUBE_CLIENT_SECRET", "obligatoria": true, "secreta": true, "explica": "adaptador.tiendanube.clave.client_secret" },
+    { "nombre": "TIENDANUBE_USER_AGENT", "obligatoria": true, "secreta": false, "explica": "adaptador.tiendanube.clave.user_agent" },
+    { "nombre": "TIENDANUBE_ACCESS_TOKEN", "obligatoria": true, "secreta": true, "explica": "adaptador.tiendanube.clave.access_token" },
+    { "nombre": "TIENDANUBE_STORE_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.tiendanube.clave.store_id" }
+  ],
+  "uso": "adaptador.tiendanube.uso"
+}

@@ -1,0 +1,7 @@
+{
+  "adaptador.tilopay.clave.ambiente": "«pruebas» or «produccion» (charge for real). It has to match the mode you have turned on in the Tilopay dashboard. It's required: the credentials and the address are the same in both modes.",
+  "adaptador.tilopay.clave.clave_api": "The API password that goes with your user, in the same place. It's secret: it goes only in .env.",
+  "adaptador.tilopay.clave.llave": "Your Tilopay integration key, in the same place. It's secret: it goes only in .env.",
+  "adaptador.tilopay.clave.usuario_api": "Your Tilopay API user. It's at admin.tilopay.com → Platform integrations (Integraciones).",
+  "adaptador.tilopay.uso": "crearPago({ monto, moneda: 'CRC' | 'USD', referencia, volverA, cliente }) and send the person to irA; when they come back (or the notification arrives), leerAviso(data) to get the reference and consultarPago(referencia, { monto, moneda }); deliver only if aprobado and primeraVez(result.clave). SINPE Móvil isn't supported yet (its documentation isn't enough)."
+}

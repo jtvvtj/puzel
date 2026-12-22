@@ -1,0 +1,7 @@
+{
+  "adaptador.asaas.clave.ambiente": "填「sandbox」用于测试，填「produccion」用于真实收款。必须填写，而且 API 密钥必须属于同一个环境。",
+  "adaptador.asaas.clave.api_key": "你的 Asaas API 密钥：测试环境以 $aact_hmlg_ 开头，正式环境以 $aact_prod_ 开头。在你的 Asaas 账户 → Integrações → Chaves de API 创建（测试用的在 sandbox.asaas.com 的账户里）。它是机密：只能放在 .env 里，因为有 $ 符号，要用单引号括起来。",
+  "adaptador.asaas.clave.nombre_app": "可选。你的应用名称，会放在每次调用的 User-Agent 里（Asaas 对新账户有此要求）。不填则使用「app-hecha-con-puzel」。",
+  "adaptador.asaas.clave.webhook_token": "你自己编的一段较长的随机文字（32 个字符以上），在 Asaas 创建 webhook 时填为「token de autenticação」。用来确认通知来自 Asaas。不要使用 API 密钥。它是机密：只能放在 .env 里。",
+  "adaptador.asaas.uso": "crearCliente({ nombre, cpfCnpj }) 和 crearCobro({ cliente, medio: 'PIX', monto, vence, referencia })；把对方带到 irA，或显示 pixDelCobro(id)。在 webhook 路由里调用 verificarAviso(原始请求体, asaas-access-token 请求头)，再调用 consultarCobro(aviso.cobroId, { referencia, monto })。只有 pagado 为真且 primeraVez(结果.clave) 为真时才交付，这样同一笔收款的重复通知（以及返回）不会交付两次。"
+}

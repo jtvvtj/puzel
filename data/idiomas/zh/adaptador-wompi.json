@@ -4,5 +4,5 @@
   "adaptador.wompi.clave.llave_publica": "你的 Wompi 公钥（沙箱为 pub_test_…，正式环境为 pub_prod_…）。在 comercios.wompi.co → Desarrolladores 获取。",
   "adaptador.wompi.clave.secreto_eventos": "事件密钥（test_events_… 或 prod_events_…），用来确认通知确实来自 Wompi。在 comercios.wompi.co → Desarrolladores → Secretos para integración técnica 中。它是机密：只能放在 .env 里。",
   "adaptador.wompi.clave.secreto_integridad": "完整性密钥（test_integrity_… 或 prod_integrity_…），用来给付款页面签名，防止别人修改金额。和事件密钥在同一个位置。它是机密：只能放在 .env 里。",
-  "adaptador.wompi.uso": "调用 crearPago({ referencia, monto, volverA })，把用户送到 irA（或用 crearLinkDePago 生成可分享的链接）；在事件路由里调用 verificarEvento(原始请求体, X-Event-Checksum 请求头)，如果 primeraVez(evento.clave) 为真，再调用 consultarTransaccion(id, { referencia, monto })，只有 aprobado 为真时才发货。"
+  "adaptador.wompi.uso": "调用 crearPago({ referencia, monto, volverA })，把用户送到 irA（或用 crearLinkDePago 生成可分享的链接）；在事件路由里调用 verificarEvento(原始请求体, X-Event-Checksum 请求头)，再调用 consultarTransaccion(evento.transaccion.id, { referencia, monto })（用户返回时也可以用返回里的 id）。只有 aprobado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和事件不会发货两次。"
 }

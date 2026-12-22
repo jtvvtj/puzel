@@ -1,0 +1,7 @@
+{
+  "adaptador.nfe_io.clave.ambiente": "«pruebas» (notas sin valor fiscal) o «produccion» (notas de verdad), sin tildes. Es obligatoria porque la clave no dice de qué ambiente es; tiene que calzar con el Environment de tu Inscrição Municipal en app.nfe.io (Development o Production).",
+  "adaptador.nfe_io.clave.api_key": "Tu clave de API de NFE.io, la de «Nota Fiscal». Se saca en app.nfe.io → Conta → Chaves de acesso. Es secreta: va solo en .env.",
+  "adaptador.nfe_io.clave.empresa_id": "El id de tu empresa en NFE.io (letras y números). Lo ves en app.nfe.io, en los datos de la empresa que emite las notas.",
+  "adaptador.nfe_io.clave.webhook_secreto": "Opcional. El secreto de 32 a 64 letras que pones al crear el webhook en NFE.io, para revisar que los avisos vengan de NFE.io. Es secreto: va solo en .env.",
+  "adaptador.nfe_io.uso": "emitirNotaServicio({ codigoServicio, descripcion, monto, tomador, referencia }) manda la nota; consultarNota(id, { referencia, monto }) dice si quedó emitida y si es de prueba; descargarPdf(id) da el PDF. Avisos: verificarAviso(cuerpoCrudo, cabecera x-hub-signature, cabecera x-hook-id) y primeraVez(aviso.clave)."
+}

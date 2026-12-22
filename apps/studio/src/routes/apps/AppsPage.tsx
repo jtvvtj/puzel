@@ -11,6 +11,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, PackageSearch, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from '@/components/icons'
 import type { IndexFile, IndexRow, Kind, Tier } from '../../../../../packages/catalog/src/index-format'
+import { leerMarcas, type AvisoMarca } from '../../../../../packages/catalog/src/revision-semanal'
 import { Button, Dialog, EmptyState } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { cn } from '@/lib/cn'
@@ -43,6 +44,10 @@ import { RepoDetail } from './RepoDetail'
 // ?url + fetch: el JSON pesa varios MB y no conviene transformarlo como módulo.
 const indexUrls = import.meta.glob<string>('../../../../../data/apps/index.json', { query: '?url', import: 'default', eager: true })
 const indexUrl = Object.values(indexUrls)[0]
+// La revisión semanal (packages/catalog/src/revision-semanal.ts) deja marcas aparte; si no existe, no se avisa nada.
+// Es chica: va dentro del programa (como URL data: la bloquearía la política de contenido del escritorio).
+type MarcaDe = (r: { id: string; r: string }) => AvisoMarca | null
+const marcaDe: MarcaDe = leerMarcas(Object.values(import.meta.glob<unknown>('../../../../../data/apps/revision-semanal.json', { eager: true, import: 'default' }))[0] ?? null)
 
 async function fetchIndex(url: string, signal: AbortSignal): Promise<IndexFile> {
   const r = await fetch(url, { signal })
@@ -187,7 +192,7 @@ export function AppsPage() {
     )
   }
   if (state.status === 'loading') return <LoadingSkeleton />
-  return <Catalog index={state.index} />
+  return <Catalog index={state.index} marcaDe={marcaDe} />
 }
 
 function LoadingSkeleton() {
@@ -211,7 +216,7 @@ function LoadingSkeleton() {
   )
 }
 
-function Catalog({ index }: { index: IndexFile }) {
+function Catalog({ index, marcaDe }: { index: IndexFile; marcaDe: MarcaDe }) {
   const t = useT()
   const rows = index.rows
   const saved = useMemo(loadSaved, [])
@@ -389,7 +394,7 @@ function Catalog({ index }: { index: IndexFile }) {
               rowHeight={CARD_H}
               minColumnWidth={320}
               label={t('catalogo-inicio.pagina.repos_catalogo')}
-              renderItem={(r, k) => <RepoCard r={r} index={k} onOpen={openRepo} />}
+              renderItem={(r, k) => <RepoCard r={r} index={k} onOpen={openRepo} marca={marcaDe(r)} />}
             />
           ) : (
             <NoResults q={deferred.q} hasFilters={count > 0} onClear={clear} onQuery={setQ} />
@@ -397,7 +402,7 @@ function Catalog({ index }: { index: IndexFile }) {
         </div>
       </section>
 
-      <RepoDetail r={open} onClose={closeRepo} />
+      <RepoDetail r={open} onClose={closeRepo} marca={open ? marcaDe(open) : null} />
     </div>
   )
 }

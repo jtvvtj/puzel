@@ -15,11 +15,14 @@ conexiones:
     acceso: [acuerdo_comercial]
     pruebas: { gratis: si, como: "Se prueba en el ambiente de pruebas del banco o empresa de pagos elegida (ver sus fichas). El Banco Central no da ambiente para apps." }
     requisitos: "Solo bancos e instituciones autorizadas («participantes») se conectan directo al Pix. Una app necesita cuenta en un participante que ofrezca API Pix."
+    alternativas: [efi-pix, asaas]
     docs: https://www.bcb.gov.br/estabilidadefinanceira/pix
     condiciones: "Reglamento del Pix del Banco Central; el participante cobra su propia tarifa por cada Pix recibido."
     verificado: parcial
     fuentes:
       - https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/I_manual_uso_marca_pix.pdf
+      - https://dev.efipay.com.br/docs/api-pix/credenciais
+      - https://www.asaas.com/
     logo:
       estado: pedir
       regla: "Manual de uso de la marca Pix (v1.6, IN BCB 632/2025): el Banco Central da a los participantes «uma licença temporária, não exclusiva e intransferível»; prohíbe crear marcas nuevas con el nombre Pix o agregarle elementos. Una app que no es participante debe usarlo a través de su proveedor o pedir permiso."
@@ -229,6 +232,7 @@ conexiones:
     acceso: [acuerdo_comercial, api_clave]
     pruebas: { gratis: si, como: "Ambiente de homologación (cwshom.correios.com.br; APIs en apihom.correios.com.br), pero solo con credenciales de contrato." }
     requisitos: "Contrato con Correios. La clave se genera en CWS > Chaves de Acesso y se cambia por un token. La API de Precios exige el servicio 38202 y la de Plazos el 38210 en el contrato (modalidad «a faturar»). El seguimiento solo muestra objetos del propio contrato."
+    alternativas: [melhor-envio]
     docs: https://www.correios.com.br/atendimento/developers
     condiciones: "Límite de 150 pedidos por segundo por usuario e IP en la API de Plazos."
     verificado: parcial
@@ -236,6 +240,7 @@ conexiones:
       - https://www.correios.com.br/atendimento/developers/manuais/manual-api-preco-1
       - https://www.correios.com.br/atendimento/developers/manuais/manual-api-prazo
       - https://www.correios.com.br/atendimento/developers/manuais/manual-uso-da-api-token
+      - https://centraldeajuda.melhorenvio.com.br/hc/pt-br/articles/31220760653588-Quais-s%C3%A3o-as-transportadoras-parceiras-do-Melhor-Envio
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
@@ -270,11 +275,13 @@ conexiones:
     acceso: [acuerdo_comercial, api_clave]
     pruebas: { gratis: sin_confirmar, como: "Su documento de integración no describe ambiente de pruebas: sin confirmar." }
     requisitos: "Ser cliente: se pide el acceso a la franquicia Jadlog que te atiende, que solicita el token al área comercial. El token va en el encabezado Authorization."
+    alternativas: [melhor-envio]
     docs: https://www.jadlog.com.br/jadlog/arquivos/api_integracao.pdf
     condiciones: "Tarifas del contrato de envíos."
     verificado: parcial
     fuentes:
       - https://www.jadlog.com.br/jadlog/arquivos/api_integracao.pdf
+      - https://centraldeajuda.melhorenvio.com.br/hc/pt-br/articles/31220760653588-Quais-s%C3%A3o-as-transportadoras-parceiras-do-Melhor-Envio
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
@@ -289,12 +296,14 @@ conexiones:
     acceso: [acuerdo_comercial, api_clave]
     pruebas: { gratis: sin_confirmar, como: "La documentación no menciona sandbox: sin confirmar. Según su guía de 2022, las primeras llamadas de prueba se hacen acompañadas por Loggi." }
     requisitos: "Alta como cliente (formulario al equipo de operaciones). Token idToken en el encabezado Authorization (autenticación V1 y V2)."
+    alternativas: [melhor-envio]
     docs: https://docs.api.loggi.com/
     condiciones: "Tarifas del contrato (sin confirmar)."
     verificado: parcial
     fuentes:
       - https://docs.api.loggi.com/
       - https://www.loggi.com/conteudos/inovacao/integracoes-loggi/
+      - https://centraldeajuda.melhorenvio.com.br/hc/pt-br/articles/31220760653588-Quais-s%C3%A3o-as-transportadoras-parceiras-do-Melhor-Envio
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."
@@ -497,38 +506,21 @@ conexiones:
       fuente: null
       archivo: null
 
-  - id: shopee-brasil
-    nombre: Shopee Brasil (Open Platform)
-    categoria: ventas
-    paises: [BR]
-    que_hace: "Publicar productos, recibir pedidos y manejar envíos de una tienda Shopee en Brasil."
-    acceso: [oauth]
-    pruebas: { gratis: si, como: "Sandbox con partner_id de prueba y tienda de prueba autorizada desde su herramienta de pruebas (según integradores; la página oficial no se pudo leer: sin confirmar)." }
-    requisitos: "Cuenta en Shopee Open Platform, validación y app publicada para tener credenciales reales; llamadas firmadas con HMAC-SHA256. Requisitos para vendedores de Brasil: sin confirmar."
-    docs: https://open.shopee.com/
-    condiciones: "Comisiones de Shopee por venta (sin confirmar)."
-    verificado: no
-    fuentes:
-      - https://api2cart.com/how-to-connect-shopee-to-api2cart
-    logo:
-      estado: sin_confirmar
-      regla: "No se pudo leer su página de marca. Usar nombre e ícono neutro."
-      fuente: null
-      archivo: null
-
   - id: americanas-marketplace
     nombre: Americanas Marketplace (Skyhub)
     categoria: ventas
     paises: [BR]
     que_hace: "Vender en Americanas, Submarino y Shoptime: productos y pedidos a través de Skyhub, su capa de integración."
     acceso: [api_clave]
-    pruebas: { gratis: sin_confirmar, como: "No se encontró documentación oficial pública: sin confirmar." }
-    requisitos: "Ser vendedor aprobado y tener cuenta Skyhub (según integradores; sin confirmar)."
-    docs: null
+    pruebas: { gratis: sin_confirmar, como: "Al pedir la homologación te dan una cuenta de prueba de la API, los encabezados obligatorios y la planilla de lo que van a validar." }
+    requisitos: "Pasar la homologación de la API de Americanas: si es el sistema propio de tu tienda, pídela a srv.mktp.api@americanas.io; si es un ERP o plataforma para varias tiendas, llena su formulario de socios. Cada llamada lleva X-User-Email, X-Api-Key y X-Accountmanager-Key."
+    docs: https://desenvolvedores.skyhub.com.br/
     condiciones: "Comisión por venta (sin confirmar)."
-    verificado: no
+    verificado: parcial
     fuentes:
-      - https://upseller.com/pt/help-doc-article-444
+      - https://desenvolvedores.skyhub.com.br/processo-de-homologacao/perfil-para-homologacao
+      - https://desenvolvedores.skyhub.com.br/processo-de-homologacao/pre-requisitos
+      - https://desenvolvedores.skyhub.com.br/guias-api-skyhub/autenticacao-e-formato-dos-dados
     logo:
       estado: sin_confirmar
       regla: "No se encontró página de marca pública con reglas para terceros. Usar nombre e ícono neutro."

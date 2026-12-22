@@ -1,0 +1,5 @@
+{
+  "adaptador.facturapi.clave.ambiente": "填「pruebas」（发票没有法律效力，不会发送给 SAT）或「produccion」（真实盖章开票）。这一项必填：这样即使密钥放错地方，也不会误开真实发票。",
+  "adaptador.facturapi.clave.llave": "你在 Facturapi 的组织密钥。在 dashboard.facturapi.io → Desarrolladores 获取；测试密钥以 sk_test_ 开头。它是机密：只能放在 .env 里。",
+  "adaptador.facturapi.uso": "调用 crearCliente({ razonSocial, rfc, regimen, cp, correo }) 并保存 cliente.id；emitirFactura({ cliente, productos: [{ descripcion, claveProducto, precio }], formaPago, referencia, llave })；descargarFactura(factura.id, 'pdf' | 'xml' | 'zip')；cancelarFactura(factura.id, motivo, sustituta)，再用 consultarFactura(factura.id) 查看取消是否已被接受。"
+}

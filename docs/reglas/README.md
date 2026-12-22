@@ -1,6 +1,6 @@
 # Reglas de Puzel por tipo de software
 
-Investigación del 2026-12-20 (plan, sección 8). Cada archivo compara con los repositorios grandes de su tipo y con normas reconocidas, y propone reglas que se prueban solas, sin gastar.
+Investigación del 2026-12-20. Cada archivo compara con los repositorios grandes de su tipo y con normas reconocidas, y propone reglas que se prueban solas, sin gastar.
 
 | Perfil | Archivo | Reglas | Se miden hoy |
 |---|---|---|---|

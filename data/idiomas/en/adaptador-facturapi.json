@@ -1,0 +1,5 @@
+{
+  "adaptador.facturapi.clave.ambiente": "«pruebas» (invoices with no legal value that don't go to the SAT) or «produccion» (stamp them for real). It's required: this way a key put in the wrong place doesn't issue real invoices by mistake.",
+  "adaptador.facturapi.clave.llave": "Your organization's secret key in Facturapi. You get it at dashboard.facturapi.io → Desarrolladores; the test one starts with sk_test_. It's secret: it goes only in .env.",
+  "adaptador.facturapi.uso": "crearCliente({ razonSocial, rfc, regimen, cp, correo }) and keep cliente.id; emitirFactura({ cliente, productos: [{ descripcion, claveProducto, precio }], formaPago, referencia, llave }); descargarFactura(factura.id, 'pdf' | 'xml' | 'zip'); cancelarFactura(factura.id, motivo, sustituta) and consultarFactura(factura.id) to see if the cancellation was accepted."
+}

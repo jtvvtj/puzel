@@ -1,0 +1,7 @@
+{
+  "adaptador.melhor_envio.clave.ambiente": "«sandbox» para probar o «produccion» para comprar etiquetas de verdad, sin tildes. Es obligatoria porque el token no dice de qué ambiente es.",
+  "adaptador.melhor_envio.clave.contacto": "Un correo técnico de contacto. Melhor Envio exige el nombre de la app y un correo en cada llamada.",
+  "adaptador.melhor_envio.clave.secreto": "Opcional. El secret de tu aplicativo en Melhor Envio (Integrações → Área Dev.), para revisar la firma de los avisos de cambio de estado. Es secreto: va solo en .env.",
+  "adaptador.melhor_envio.clave.token": "El access_token de tu aplicativo en Melhor Envio (Integrações → Área Dev.; en sandbox.melhorenvio.com.br para probar). Dura 30 días y se renueva con el refresh_token. Es secreto: va solo en .env.",
+  "adaptador.melhor_envio.uso": "cotizarEnvio({ desde, hasta, productos }) da precio y días de cada transportadora; comprarEtiqueta({ servicio, remitente, destinatario, productos, volumenes }) la paga con tu saldo; imprimirEtiquetas([id]) da el PDF y seguirEnvios([id]) el estado. Avisos: verificarAviso(cuerpoCrudo, cabecera X-ME-Signature)."
+}

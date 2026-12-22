@@ -716,19 +716,21 @@ conexiones:
     nombre: Envia.com
     categoria: envios
     paises: [AR, BR, CL, CO, ES, IN, MX, PE, US]
-    que_hace: "Agregador de envíos: cotiza con muchas transportadoras a la vez, crea la guía y rastrea. Tiene guías por país para Colombia y Perú (también México, Chile y otros)."
+    que_hace: "Agregador de envíos: cotiza con muchas transportadoras y paqueterías a la vez, compra la guía y rastrea el envío desde tu app. Tiene guías por país para México, Colombia, Perú, Chile y otros."
     acceso: [api_clave]
-    pruebas: { gratis: si, como: "Sandbox en api-test.envia.com (tarifas y guías) y queries.test.envia.com (consultas)." }
-    requisitos: "Cuenta Envia y token. Las guías reales se cobran del saldo."
+    pruebas: { gratis: si, como: "Cuenta sandbox aparte (accounts-sandbox.envia.com) con su propia clave, que usa api-test.envia.com (tarifas y guías) y queries.test.envia.com (consultas); no genera guías ni cobros reales." }
+    requisitos: "Cuenta Envia y token. Las guías reales necesitan una cuenta de producción aparte y se cobran del saldo; claves de prueba y reales no se mezclan."
     docs: https://docs.envia.com/
-    condiciones: "Los errores llegan como HTTP 200 con meta: error. Ojo: no es la transportadora colombiana «Envía» (Colvanes)."
+    condiciones: "Se paga cada guía comprada. Los errores llegan como HTTP 200 con meta: error. Ojo: no es la transportadora colombiana «Envía» (Colvanes)."
     verificado: si
     fuentes:
       - https://docs.envia.com/
       - https://envia.com/sitemap.xml
+      - https://docs.envia.com/docs/authentication
+      - https://docs.envia.com/docs/production-checklist
     logo:
       estado: pedir
-      regla: "No se revisó página de marca."
+      regla: "No se encontró página de marca pública."
       fuente: null
       archivo: null
       correo: "Envia.com (soporte)"

@@ -68,6 +68,11 @@ describe('adaptador Airtable', () => {
     await expect(crearRegistros('Pedidos', [{}], {}, f.env)).rejects.toThrow(/al menos un campo/)
     await expect(crearRegistros('Pedidos', [['x'] as never], {}, f.env)).rejects.toThrow(/objeto/)
     await expect(crearRegistros('', [{ a: 1 }], {}, f.env)).rejects.toThrow(/nombre de la tabla/)
+    // «.» y «..» como tabla subirían de carpeta en la dirección de la API (/v0/<base>/..): se rechazan antes de llamar
+    for (const t of ['.', '..', ' .. ', ' . ']) {
+      await expect(listarRegistros(t, {}, f.env), t).rejects.toThrow(/nombre de la tabla/)
+      await expect(crearRegistros(t, [{ a: 1 }], {}, f.env), t).rejects.toThrow(/nombre de la tabla/)
+    }
     await expect(listarRegistros('Pedidos', { max: 0 }, f.env)).rejects.toThrow(/max/)
     await expect(listarRegistros('Pedidos', { orden: [{ campo: 'x', direccion: 'arriba' as never }] }, f.env)).rejects.toThrow(/orden/)
     await expect(listarRegistros('Pedidos', {}, { ...f.env, AIRTABLE_TOKEN: '' })).rejects.toThrow(/falta AIRTABLE_TOKEN/)

@@ -3,5 +3,5 @@
   "adaptador.mercado_pago.clave.ambiente": "只有在用正式 Access Token 真正收款时才填写「produccion」。留空 = 测试：用户会进入测试付款页面。",
   "adaptador.mercado_pago.clave.webhook_secreto": "你的应用的 Webhooks 密钥（Tus integraciones → 你的应用 → Webhooks）。用来检查付款通知确实来自 Mercado Pago。它不是 Access Token。",
   "adaptador.mercado_pago.clave.webhook_secreto_anterior": "你之前的 Webhooks 密钥，只在更换期间使用，避免丢失通知。换完后删除。",
-  "adaptador.mercado_pago.uso": "调用 crearPreferencia({ items, referencia, llave, volverA, avisarA })，把用户送到 irA。在你的通知路由里：leerAviso(query, cabeceras) 检查签名；然后 obtenerPago(id) 告诉你是否已批准。"
+  "adaptador.mercado_pago.uso": "调用 crearPreferencia({ items, referencia, llave, volverA, avisarA })，把用户送到 irA。在你的通知路由里：leerAviso(query, cabeceras) 检查签名；然后调用 obtenerPago(id, { referencia, monto, moneda })（用户返回时也可以用返回里的 payment_id）：如果这笔付款不属于你的订单、金额或币种不符，就会报错。只有 aprobado 为真并且 primeraVez(pago.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
 }

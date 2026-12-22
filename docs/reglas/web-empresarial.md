@@ -59,7 +59,7 @@ implementa reglas de un país: comprueba los invariantes comunes.
 
 Las 273 reglas actuales llaman a rutas conocidas (`/api/asientos`). Una app ajena tiene las suyas. La propuesta:
 
-1. **Ficha de arranque** (plan §8.1). Puzel deduce cómo encender la app, en este orden:
+1. **Ficha de arranque**. Puzel deduce cómo encender la app, en este orden:
    - `docker-compose.yml`/`compose.yaml` (Twenty, frappe_docker `pwd.yml` con puerto 8080, InvenTree `contrib/container`) → `docker compose up -d` y espera a la sonda de salud (`/healthz` en Twenty).
    - Django: `manage.py` → `migrate`, `createsuperuser --noinput` (con `DJANGO_SUPERUSER_*`), `runserver`.
    - Frappe: `bench new-site --admin-password … --install-app erpnext`, `bench start`.
@@ -75,7 +75,7 @@ Las 273 reglas actuales llaman a rutas conocidas (`/api/asientos`). Una app ajen
    REST), InvenTree (`/api/…`), Metabase (`/api/session`). Si no hay API para algo, el adaptador usa el navegador
    (Playwright). La IA barata **propone** el adaptador; las reglas lo usan **sin IA** y deterministas. Un adaptador que
    no sabe hacer una acción → la regla da «no se pudo», nunca «cumple».
-3. **Servicios de mentira** (plan §8.2): correo con [Mailpit](https://github.com/axllent/mailpit) (MIT, 11k★) o el
+3. **Servicios de mentira**: correo con [Mailpit](https://github.com/axllent/mailpit) (MIT, 11k★) o el
    servidor de correo de Puzel; pagos con el simulador de Puzel o [stripe-mock](https://github.com/stripe/stripe-mock)
    (MIT); cualquier otro HTTP con [WireMock](https://github.com/wiremock/wiremock) (Apache-2.0, 7,5k★). Se apuntan con
    las variables de entorno de la app (SMTP_HOST, MAIL_HOST…).
@@ -563,7 +563,7 @@ Total: **5 a 7 semanas** para el perfil completo; las primeras 10 reglas, ~3 sem
 9. **WEB-29 (stock no negativo, con paralelo)** — reutiliza la regla 123; ERPNext da el ejemplo exacto.
 10. **WEB-43 (respaldo que se restaura)** — prueba la red de seguridad de todo lo demás.
 
-Para validar el perfil (plan §8, verificación): correr estas 10 en ERPNext, Odoo, InvenTree y Dolibarr sin cambios
+Para validar el perfil (verificación): correr estas 10 en ERPNext, Odoo, InvenTree y Dolibarr sin cambios
 (deberían salir bien) y luego con fallas plantadas (quitar el chequeo de `docstatus`, poner `allow_negative_stock`,
 cambiar `no_gap` por `standard`) para comprobar que se detectan.
 

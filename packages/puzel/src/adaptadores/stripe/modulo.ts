@@ -7,8 +7,10 @@
  *        exitoA: 'https://tu.app/gracias', referencia: 'pedido-12', llave: 'pedido-12' })   → manda a la persona a p.url
  *   2. Stripe avisa a tu servidor (aviso «checkout.session.completed»). En esa ruta, con el cuerpo CRUDO (sin JSON.parse):
  *        const a = verificarAviso(cuerpoCrudo, req.headers['stripe-signature'])   // si la firma no calza, lanza error
- *        if (primeraVez(a.clave) && a.tipo === 'checkout.session.completed') { const r = await consultarPago(a.objetoId); if (r.pagado) entregar() }
- *   3. consultarPago(id) también sirve en la página de «gracias» (Stripe pone ?session_id=… en exitoA).
+ *        if (a.tipo === 'checkout.session.completed') { const r = await consultarPago(a.objetoId); if (r.pagado && primeraVez(r.clave)) entregar() }
+ *   3. consultarPago(id) también sirve en la página de «gracias» (Stripe pone ?session_id=… en exitoA), con el mismo
+ *      if (r.pagado && primeraVez(r.clave)) entregar(): r.clave es una por pago (sale de lo que respondió Stripe), así
+ *      la vuelta y el aviso del mismo pago no entregan dos veces.
  *
  * Montos en la unidad más chica de la moneda y enteros: 1500 = 15,00 USD; en monedas sin decimales (como JPY) 500 = 500.
  * Claves en .env: STRIPE_SECRET_KEY (sk_test_… de tu sandbox, en dashboard.stripe.com/apikeys) y STRIPE_WEBHOOK_SECRET
@@ -123,6 +125,8 @@ export interface ResultadoPago {
   moneda: string | null
   referencia: string | null
   correo: string | null
+  /** Una por pago (sale de lo que respondió Stripe): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 const idValido = (id: string) => {
   if (typeof id !== 'string' || !/^cs_(test|live)_[A-Za-z0-9]{1,250}$/.test(id)) throw new Error('Stripe: el id del pago no tiene el formato esperado (cs_test_…).')
@@ -140,6 +144,7 @@ export async function consultarPago(id: string, env: Env = process.env): Promise
     moneda: j.currency,
     referencia: j.client_reference_id,
     correo: j.customer_details?.email ?? j.customer_email ?? null,
+    clave: `stripe:${j.id}`,
   }
 }
 
@@ -150,7 +155,7 @@ export interface Aviso {
   tipo: string
   /** id del objeto del evento (cs_… en los de Checkout) */
   objetoId: string | null
-  /** tipo + objeto: Stripe a veces manda dos eventos distintos por lo mismo; usa esta clave para no entregar dos veces. */
+  /** tipo + objeto: sirve para no procesar dos veces el mismo aviso. Para no entregar dos veces usa la `clave` de consultarPago. */
   clave: string
   evento: Record<string, unknown>
 }

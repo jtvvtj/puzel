@@ -6,10 +6,18 @@
  *   1. const p = await crearPago({ ordenCompra: 'pedido-12', sesion: 'visita-abc', monto: 15990, volverA: 'https://tu.app/api/webpay/vuelta' })
  *      → manda a la persona a p.irA (la página de pago de Transbank).
  *   2. Transbank la devuelve a `volverA` (por GET o POST). Ahí: const v = leerVuelta(parametros)
- *      v.tipo === 'confirmar' → const r = await confirmarPago(v.token, process.env, { ordenCompra, monto }); r.aprobado dice si se
- *      pagó (confirma UNA vez; marca pagado el pedido r.ordenCompra, nunca el que diga la sesión).
+ *      v.tipo === 'confirmar' → const r = await confirmarPago(v.token, process.env, { ordenCompra, monto })
+ *        if (r.aprobado && primeraVez(r.clave)) entregar()   // marca pagado el pedido r.ordenCompra, nunca el que diga la sesión
+ *      Si la conexión se cortó al confirmar, estadoPago(token) con el mismo if: r.clave es una por orden de compra (sale
+ *      de lo que respondió Transbank), así la vuelta repetida y la consulta del mismo pago no entregan dos veces.
  *      v.tipo === 'anulado' | 'tiempo' | 'error' → no se pagó; no confirmes.
  *   3. Devolver plata: await devolver(token, monto).
+ *
+ * Ojo: ordenCompra (buy_order) tiene que ser ÚNICA por pago (tu número de pedido, o pedido + intento si la persona
+ * reintenta). La clave contra entregas dobles (r.clave = «webpay:<ordenCompra>») sale de ahí: si reusas una orden ya
+ * pagada, el pago nuevo tendría la misma clave y primeraVez diría false (no entregarías). Por eso crearPago da error si
+ * le pasas una orden que ya se confirmó aprobada en esta ejecución del servidor (lo que no cubre un reinicio: guarda
+ * tus órdenes en la base de datos con restricción única).
  *
  * Sin claves en .env usa el AMBIENTE DE INTEGRACIÓN con el código de comercio y la llave públicos de prueba que publica
  * Transbank (https://www.transbankdevelopers.cl/documentacion/como_empezar): no se cobra nada. Tarjeta de prueba
@@ -61,6 +69,7 @@ export async function crearPago(p: NuevoPago, env: Env = process.env): Promise<{
   if (!p.sesion || p.sesion.length > 61) throw new Error('Webpay: el id de sesión es obligatorio y tiene 61 caracteres como máximo.')
   if (!Number.isInteger(p.monto) || p.monto <= 0) throw new Error('Webpay: el monto va en pesos chilenos, entero y mayor que cero.')
   if (!/^https?:\/\/\S+$/.test(p.volverA) || p.volverA.length > 256) throw new Error('Webpay: la dirección de vuelta tiene que ser http(s) y de 256 caracteres como máximo.')
+  if (confirmadas.has(p.ordenCompra) || vistos.has(`webpay:${p.ordenCompra}`)) throw new Error(`Webpay: la orden de compra ${p.ordenCompra} ya se pagó; usa una orden nueva para cada pago (por ejemplo, pedido + número de intento).`)
   const r = await llamar<{ token: string; url: string }>('POST', '', { buy_order: p.ordenCompra, session_id: p.sesion, amount: p.monto, return_url: p.volverA }, env)
   return { ...r, irA: `${r.url}?token_ws=${encodeURIComponent(r.token)}` }
 }
@@ -78,6 +87,8 @@ export interface ResultadoPago {
   codigoRespuesta: number
   /** true = ambiente de integración (pruebas): nadie pagó de verdad. En tu tienda publicada, no entregues nada si es true. */
   pruebas: boolean
+  /** Una por orden de compra (sale de lo que respondió Transbank): úsala con primeraVez para no entregar dos veces. */
+  clave: string
 }
 const resultado = (j: { status: string; response_code: number; amount: number; buy_order: string; session_id: string; authorization_code?: string; card_detail?: { card_number?: string }; payment_type_code?: string; installments_number?: number }): ResultadoPago => ({
   aprobado: j.status === 'AUTHORIZED' && j.response_code === 0,
@@ -91,6 +102,7 @@ const resultado = (j: { status: string; response_code: number; amount: number; b
   cuotas: j.installments_number,
   codigoRespuesta: j.response_code,
   pruebas: false,
+  clave: `webpay:${j.buy_order}`,
 })
 const tokenValido = (token: string) => {
   if (!/^[A-Za-z0-9]{10,100}$/.test(token)) throw new Error('Webpay: el token no tiene el formato esperado.')
@@ -99,8 +111,14 @@ const tokenValido = (token: string) => {
 
 /** Lo que esperabas del pedido: si lo pasas y no calza (otra orden u otro monto), es un error y no hay que darlo por pagado. */
 export interface Esperado { ordenCompra?: string; monto?: number }
+/** Órdenes de compra que Transbank ya respondió como aprobadas en esta ejecución (para que crearPago no las reuse). */
+const confirmadas = new Set<string>()
 const revisar = (r: ResultadoPago, env: Env, e: Esperado = {}) => {
   r.pruebas = !configWebpay(env).produccion
+  if (r.aprobado && r.ordenCompra) {
+    confirmadas.add(r.ordenCompra)
+    if (confirmadas.size > 10_000) confirmadas.delete(confirmadas.values().next().value as string)
+  }
   if (e.ordenCompra !== undefined && r.ordenCompra !== e.ordenCompra) throw new Error(`Webpay: el pago es de otra orden (${r.ordenCompra}), no de ${e.ordenCompra}. No lo marques pagado.`)
   if (e.monto !== undefined && r.monto !== e.monto) throw new Error(`Webpay: el monto pagado (${r.monto}) no es el del pedido (${e.monto}). No lo marques pagado.`)
   return r
@@ -134,4 +152,17 @@ export function leerVuelta(p: URLSearchParams | Record<string, string | undefine
   if (token && tbk) return { tipo: 'error', ordenCompra }
   if (tbk) return { tipo: 'anulado', ordenCompra }
   return { tipo: ordenCompra ? 'tiempo' : 'error', ordenCompra }
+}
+
+/**
+ * La persona puede volver dos veces a `volverA` (o recargar), y además puedes consultar con estadoPago.
+ * primeraVez(clave) dice true solo la primera. Ojo: esto vive en la memoria del servidor (se borra al reiniciar). En una app con base de datos, guarda la
+ * clave ahí.
+ */
+const vistos = new Map<string, number>()
+export function primeraVez(clave: string, guardar: Map<string, number> = vistos): boolean {
+  if (guardar.has(clave)) return false
+  guardar.set(clave, Date.now())
+  if (guardar.size > 10_000) guardar.delete(guardar.keys().next().value as string)
+  return true
 }

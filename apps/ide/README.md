@@ -3,7 +3,7 @@
 Un fork liviano de VS Code (Code-OSS, licencia MIT) con Puzel adentro: editor, libro de piezas, canvas, vista previa
 y tu agente (Claude Code, OpenCode o Codex) conectado a Puzel, en una sola ventana.
 
-Es **una forma más** de usar tgh y Puzel. Lo de siempre sigue igual:
+Es **una forma más** de usar Puzel. Lo de siempre sigue igual:
 
 - `pnpm dev` / `puzel studio`: el Studio (libro, canvas, recursos) en el navegador.
 - `puzel open`, `puzel plan`, `puzel add`…: Puzel en la terminal con tu agente.

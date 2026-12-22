@@ -2,5 +2,5 @@
   "adaptador.flow.clave.ambiente": "留空或填「sandbox」= 在 sandbox.flow.cl 测试，不收费。只有当你想用自己的 Flow 账户真正收款时，才填「produccion」。",
   "adaptador.flow.clave.api_key": "你的 Flow apiKey。在 flow.cl 的「Mis datos」里获取。测试时，在 sandbox.flow.cl 免费注册一个账户，并在那里的「Mis datos」获取。",
   "adaptador.flow.clave.secret_key": "你的 Flow secretKey：它为每次调用签名，这样别人无法冒充你。它在「Mis datos」里，就在 apiKey 旁边。它是机密：只能放在 .env 里。",
-  "adaptador.flow.uso": "调用 crearPago({ orden, asunto, monto, correo, confirmarEn, volverA })，把用户送到 irA。当 Flow 通知 confirmarEn 时：confirmarPago(leerToken(cuerpo), { orden, monto })；pagado 告诉你是否已付款。"
+  "adaptador.flow.uso": "调用 crearPago({ orden, asunto, monto, correo, confirmarEn, volverA })，把用户送到 irA。当 Flow 通知 confirmarEn 时（或用户带着 token 返回时）：confirmarPago(leerToken(cuerpo), { orden, monto })；只有 pagado 为真且 primeraVez(结果.clave) 为真时才发货，这样同一笔付款的返回和通知不会发货两次。"
 }

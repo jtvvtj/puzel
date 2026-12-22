@@ -1,0 +1,7 @@
+{
+  "adaptador.razorpay.clave.ambiente": "«pruebas» (Test Mode) o «produccion» (cobrar de verdad), sin tildes. Es obligatoria: la documentación de Razorpay no dice cómo distinguir una key de prueba de una real.",
+  "adaptador.razorpay.clave.key_id": "Tu key_id de Razorpay. Se saca en el Dashboard de Razorpay → Account & Settings → API Keys; en Test Mode salen las de prueba. No es secreta: el navegador la usa para abrir Razorpay Checkout.",
+  "adaptador.razorpay.clave.key_secret": "El key_secret que va con tu key_id (se muestra una sola vez al generar la key, en el mismo lugar). Firma los pagos. Es secreto: va solo en .env.",
+  "adaptador.razorpay.clave.webhook_secret": "El secreto que tú eliges al crear el webhook en el Dashboard de Razorpay → Webhooks. Sirve para revisar que los avisos vengan de Razorpay. Es secreto: va solo en .env.",
+  "adaptador.razorpay.uso": "crearOrden({ monto, recibo }) y abre Razorpay Checkout con orden.id y orden.keyId; cuando vuelva, confirmarPago({ ordenId, pagoId, firma }, { monto, recibo }). En la ruta de avisos, verificarAviso(cuerpoCrudo, cabecera x-razorpay-signature, cabecera x-razorpay-event-id) y consultarPago(aviso.pagoId, { ordenId, monto }). En los dos casos entrega solo si aprobado y primeraVez(resultado.clave): así la vuelta y el aviso del mismo pago no entregan dos veces."
+}

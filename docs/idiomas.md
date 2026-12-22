@@ -1,7 +1,6 @@
 # Puzel en español, inglés y chino
 
-Guía para pasar los textos de Puzel a claves y traducirlos. La siguen los agentes (OpenCode Go con modelos baratos) y la
-revisión de Claude. Base: `apps/studio/src/lib/idioma.ts` (pantalla) y `data/idiomas/{es,en,zh}.json` (los textos).
+Guía para pasar los textos de Puzel a claves y traducirlos, la hagas tú o un asistente de IA. Base: `apps/studio/src/lib/idioma.ts` (pantalla) y `data/idiomas/{es,en,zh}.json` (los textos).
 
 ## Reglas al pasar textos a claves (pantalla)
 1. **Todo texto que ve la persona** va por `t()`: lo que está entre etiquetas JSX, y los atributos `aria-label`, `title`,
@@ -58,7 +57,7 @@ revisión de Claude. Base: `apps/studio/src/lib/idioma.ts` (pantalla) y `data/id
 | cumple / falta / sin medir | passes / missing / not measured | 通过 / 缺少 / 未测量 |
 | Tu computador | Your computer | 你的电脑 |
 
-## Revisión (Claude)
+## Revisión
 `pnpm typecheck`; `npx vitest run` en apps/studio (incluye `lib/idioma.test.ts`: mismas claves y variables en los tres
 idiomas); detector de textos en español sin pasar; muestra de diffs por carpeta; fotos de las pantallas principales en
 los tres idiomas (que los textos largos del inglés y el chino no rompan botones ni menús).

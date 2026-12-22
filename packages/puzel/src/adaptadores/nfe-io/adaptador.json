@@ -1,0 +1,12 @@
+{
+  "id": "nfe-io",
+  "modulo": "modulo.ts",
+  "archivo": "nfe-io.ts",
+  "claves": [
+    { "nombre": "NFEIO_AMBIENTE", "obligatoria": true, "secreta": false, "explica": "adaptador.nfe_io.clave.ambiente" },
+    { "nombre": "NFEIO_API_KEY", "obligatoria": true, "secreta": true, "explica": "adaptador.nfe_io.clave.api_key" },
+    { "nombre": "NFEIO_EMPRESA_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.nfe_io.clave.empresa_id" },
+    { "nombre": "NFEIO_WEBHOOK_SECRETO", "obligatoria": false, "secreta": true, "explica": "adaptador.nfe_io.clave.webhook_secreto" }
+  ],
+  "uso": "adaptador.nfe_io.uso"
+}

@@ -8,9 +8,14 @@
  *        referencia: 'pedido-12', llave: 'pedido-12', volverA: { exito: 'https://tu.app/pago?ok' }, avisarA: 'https://tu.app/api/mp/aviso' })
  *      → manda a la persona a p.irA (la página de pago de Mercado Pago).
  *   2. Mercado Pago avisa a `avisarA` (POST). Ahí: const a = leerAviso(query, cabeceras) (revisa la firma x-signature)
- *      y, si a.tipo === 'payment', const pago = await obtenerPago(a.id). El aviso solo despierta: lo que vale es
- *      pago.aprobado y pago.monto que responde Mercado Pago. Responde 200 rápido; el mismo aviso puede llegar dos veces:
- *      guarda pago.clave (pago + estado) y no apliques dos veces la misma.
+ *      y, si a.tipo === 'payment', pregúntale a Mercado Pago pasando lo que esperas de tu pedido:
+ *        const pago = await obtenerPago(a.id, { referencia: 'pedido-12', monto: 15990, moneda: 'CLP' })
+ *      El aviso solo despierta: lo que vale es lo que responde Mercado Pago. Si la referencia, el monto o la moneda no
+ *      calzan con `esperado`, obtenerPago lanza un error (no entregues). Después:
+ *        if (pago.aprobado && primeraVez(pago.clave)) entregar()
+ *      Responde 200 rápido. El mismo aviso puede llegar dos veces, y a volverA la persona vuelve con ?payment_id=…: si
+ *      ahí también llamas obtenerPago, usa el mismo if. pago.clave es una por pago (sale de Mercado Pago), así la
+ *      vuelta y el aviso del mismo pago no entregan dos veces.
  *
  * Pruebas sin cobrar: usa las credenciales de PRUEBA de tu app (Tus integraciones → tu app → Credenciales → Prueba) con
  * las tarjetas de prueba (https://www.mercadopago.cl/developers/es/docs/your-integrations/test/cards). Si necesitas otra
@@ -117,15 +122,20 @@ export interface Pago {
   moneda: string
   referencia?: string
   pruebas: boolean
-  /** «mp:<id>:<estado>»: guárdala con restricción única para no aplicar dos veces lo mismo (avisos repetidos). */
+  /** Una por pago (sale de lo que respondió Mercado Pago): úsala con primeraVez (o guárdala con restricción única) para no entregar dos veces. */
   clave: string
 }
-/** Pregunta a Mercado Pago cómo está un pago. Es lo único que vale para dar un pedido por pagado. */
-export async function obtenerPago(id: string | number, env: Env = process.env): Promise<Pago> {
+/** Lo que esperas de tu pedido. `monto` va en la misma unidad que el precio (15990 CLP, 10.5 ARS). */
+export interface Esperado { referencia?: string; monto?: number; moneda?: string }
+/**
+ * Pregunta a Mercado Pago cómo está un pago. Es lo único que vale para dar un pedido por pagado. Pasa `esperado` con
+ * tu pedido: si la referencia, el monto o la moneda no calzan, lanza un error y no debes entregar.
+ */
+export async function obtenerPago(id: string | number, esperado: Esperado = {}, env: Env = process.env): Promise<Pago> {
   const s = String(id)
   if (!/^\d{1,20}$/.test(s)) throw new Error('Mercado Pago: el número de pago va solo con dígitos.')
   const j = await llamar<{ id: number | string; status: string; status_detail?: string; transaction_amount: number; currency_id: string; external_reference?: string | null; live_mode?: boolean }>('GET', `/v1/payments/${s}`, undefined, env)
-  return {
+  const r: Pago = {
     id: String(j.id),
     estado: j.status,
     detalle: j.status_detail,
@@ -134,8 +144,13 @@ export async function obtenerPago(id: string | number, env: Env = process.env): 
     moneda: j.currency_id,
     referencia: j.external_reference ?? undefined,
     pruebas: j.live_mode === false,
-    clave: `mp:${j.id}:${j.status}`,
+    clave: `mp:${j.id}`,
   }
+  const centavos = (n: number) => Math.round(n * 100)
+  if (esperado.referencia !== undefined && r.referencia !== esperado.referencia) throw new Error(`Mercado Pago: el pago es de otro pedido (${r.referencia ?? 'sin referencia'}), no de ${esperado.referencia}. No lo marques pagado.`)
+  if (esperado.monto !== undefined && (!Number.isFinite(r.monto) || centavos(r.monto) !== centavos(esperado.monto))) throw new Error(`Mercado Pago: el monto pagado (${r.monto}) no es el del pedido (${esperado.monto}). No lo marques pagado.`)
+  if (esperado.moneda !== undefined && r.moneda !== esperado.moneda.toUpperCase()) throw new Error(`Mercado Pago: el pago es en ${r.moneda}, no en ${esperado.moneda}. No lo marques pagado.`)
+  return r
 }
 
 /**
@@ -173,4 +188,17 @@ export function leerAviso(query: Datos, cabeceras: Datos, env: Env = process.env
   const id = leer(query, 'data.id') ?? ''
   if (!firmaValida({ firma: leer(cabeceras, 'x-signature'), solicitud: leer(cabeceras, 'x-request-id'), dataId: id }, env)) throw new Error('Mercado Pago: la firma del aviso no calza; no lo proceses (responde 401).')
   return { tipo, id }
+}
+
+/**
+ * Mercado Pago puede mandar el mismo aviso más de una vez, y la persona vuelve a volverA con el mismo pago.
+ * primeraVez(clave) dice true solo la primera. Ojo: esto vive en la memoria del servidor (se borra al reiniciar). En una app con base de datos, guarda la
+ * clave ahí.
+ */
+const vistos = new Map<string, number>()
+export function primeraVez(clave: string, guardar: Map<string, number> = vistos): boolean {
+  if (guardar.has(clave)) return false
+  guardar.set(clave, Date.now())
+  if (guardar.size > 10_000) guardar.delete(guardar.keys().next().value as string)
+  return true
 }
