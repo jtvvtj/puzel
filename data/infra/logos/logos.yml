@@ -21,7 +21,9 @@ con_logo:
   claude: { nombre: Claude Code, origen: https://claude.com/icon.svg, regla: "Ícono público del sitio oficial (el de la pestaña de claude.com/product/claude-code), dibujado a PNG sin cambiarle nada más que el tamaño. Mismo criterio que la Tienda. Si Anthropic pide quitarlo, se quita.", permiso: 2026-12-22 }
   codex: { nombre: Codex, origen: https://openai.com/favicon.svg, regla: "Ícono público del sitio oficial (el de la pestaña de openai.com/codex). Su SVG trae la versión clara y la oscura; se dibujaron las dos a PNG con los colores que él mismo declara. Mismo criterio que la Tienda. Si OpenAI pide quitarlo, se quita.", permiso: 2026-12-22 }
 
-# Su nombre, con un ícono neutro, hasta tener permiso escrito. Los correos están en docs/permisos-logos.md.
+# Sin logo oficial aquí hasta tener permiso escrito: van con su nombre y un ícono neutro, salvo en «Conectar» y en la Tienda,
+# que muestran el ícono público de su sitio (data/conexiones/iconos). Los correos, el criterio y cómo quitar uno están en
+# docs/permisos-logos.md.
 solo_nombre:
   openai: "Pide permiso para usar el logo (ChatGPT, la API). Codex usa el ícono público de su sitio (ver con_logo)."
   cloudflare: "El logo pide permiso; el nombre no."

@@ -1,12 +1,12 @@
 /** En «Conectar»: las cuentas de servicios (Vercel, Supabase…) que usa la IA por el puente de Puzel, y cuál usa cada app. */
 import { ArrowUpRight } from '@/components/icons'
-import { LogoDe } from '@/components/LogoDe'
 import { Cabeza, Caja, Dicho, Lista, Renglon, useMiApp } from '@/components/piezas-ui'
 import { btn, Button, Dialog } from '@/components/ui'
 import { Selector } from '@/components/Selector'
 import { useEffect, useState } from 'react'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 import { useT } from '@/lib/idioma'
+import { IconoConexion, iconoServicio } from '@/routes/conexiones/IconoConexion'
 
 export interface Servicio { id: string; nombre: string; url: string }
 interface Cuenta { id: string; servicio: string; apodo: string; falta: boolean }
@@ -61,7 +61,7 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
             {conectables.map((s) => {
               const cs = deServicio(s.id)
               return (
-                <Renglon key={s.id} antes={<LogoDe nombre={s.nombre} />} titulo={s.nombre} detalle={cs.length ? cs.map((c) => (c.falta ? t('pantalla-conectar-hechas.servicios.falta_entrar', { apodo: c.apodo }) : t('pantalla-conectar-hechas.servicios.conectado_como', { apodo: c.apodo }))).join(' · ') : para[s.id] ?? ''}>
+                <Renglon key={s.id} antes={<IconoConexion c={iconoServicio(s)} tam="sm" />} titulo={s.nombre} detalle={cs.length ? cs.map((c) => (c.falta ? t('pantalla-conectar-hechas.servicios.falta_entrar', { apodo: c.apodo }) : t('pantalla-conectar-hechas.servicios.conectado_como', { apodo: c.apodo }))).join(' · ') : para[s.id] ?? ''}>
                   <span className="flex flex-wrap gap-2">
                     {cs.filter((c) => c.falta).map((c) => <Button key={c.id} size="md" variant="primary" onClick={() => empezar(s, c.apodo, c)}>{t('pantalla-conectar-hechas.servicios.entrar_de_nuevo', { apodo: c.apodo })}</Button>)}
                     <Button size="md" variant={cs.length ? 'outline' : 'primary'} disabled={!!espera} onClick={() => (setApodo(cs.length ? '' : 'personal'), setEntrar({ s }))}>{cs.length ? t('pantalla-conectar-hechas.servicios.agregar_otra') : t('pantalla-conectar-hechas.comun.conectar')}</Button>
@@ -83,10 +83,10 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {guias.map((s) => (
               <li key={s.id} className="flex items-center gap-3 rounded-xl bg-card px-4 py-3.5">
-                <LogoDe nombre={s.nombre} />
+                <IconoConexion c={iconoServicio(s)} tam="sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{s.nombre}</span>
-                  <span className="block truncate text-sm text-muted-foreground">{para[s.id] ?? ''}</span>
+                  <span className="block font-semibold leading-tight">{s.nombre}</span>
+                  <span className="block text-sm leading-snug text-muted-foreground">{para[s.id] ?? ''}</span>
                 </span>
                 <a href={s.url} target="_blank" rel="noreferrer" className={btn()} aria-label={t('pantalla-conectar-hechas.servicios.ver_guia_aria', { nombre: s.nombre })}>{t('pantalla-conectar-hechas.servicios.ver_guia')} <ArrowUpRight /></a>
               </li>
@@ -144,7 +144,7 @@ function ParaEstaApp({ servicios, cuentas }: { servicios: Servicio[]; cuentas: C
           const usada = d?.usadas[s.id]
           const id = `cuenta-${s.id}`
           return (
-            <Renglon key={s.id} antes={<LogoDe nombre={s.nombre} />} titulo={<label htmlFor={id}>{s.nombre}</label>} detalle={!d ? t('pantalla-conectar-hechas.paraesta.reviso') : usada ? t('pantalla-conectar-hechas.paraesta.usa_cuenta', { apodo: usada.apodo }) : t('pantalla-conectar-hechas.paraesta.no_la_usa')}>
+            <Renglon key={s.id} antes={<IconoConexion c={iconoServicio(s)} tam="sm" />} titulo={<label htmlFor={id}>{s.nombre}</label>} detalle={!d ? t('pantalla-conectar-hechas.paraesta.reviso') : usada ? t('pantalla-conectar-hechas.paraesta.usa_cuenta', { apodo: usada.apodo }) : t('pantalla-conectar-hechas.paraesta.no_la_usa')}>
               <Selector
                 id={id}
                 etiqueta={t('pantalla-conectar-hechas.paraesta.cuenta_de', { nombre: s.nombre })}

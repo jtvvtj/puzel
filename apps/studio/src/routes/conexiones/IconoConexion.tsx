@@ -1,5 +1,5 @@
 /**
- * El ícono de cada conexión en la Tienda, en este orden:
+ * El ícono de cada conexión en la Tienda y de cada servicio en «Conectar», en este orden:
  *   1. su logo oficial con permiso (data/infra/logos, el mismo de LogoDe),
  *   2. el ícono público de su sitio, el que sale en la pestaña del navegador (data/conexiones/iconos/<id>.png; de dónde
  *      salió cada uno está en fuentes.json; ver docs/permisos-logos.md),
@@ -39,6 +39,10 @@ export function iniciales(nombre: string): string {
 }
 
 export interface ConIcono { nombre: string; categoria: string; icono?: string | null; icono_tono?: 'oscuro' | 'claro' | null }
+
+/** El de un servicio de «Conectar» (data/infra/mcp.yml), con el mismo criterio: su archivo lleva el id del servicio. Hoy
+ *  ninguno pide fondo por tema (tono null en fuentes.json); si uno lo pidiera, la prueba avisa y se agrega `icono_tono`. */
+export const iconoServicio = (s: { id: string; nombre: string }): ConIcono => ({ nombre: s.nombre, categoria: 'nube', icono: `${s.id}.png` })
 
 /** Fondo del cuadrado para que el ícono se vea en los dos temas, sin contorno: un tono que lo separa de lo de atrás.
  *  Oscuro con transparencia → blanco suave en tema oscuro; claro con transparencia → oscuro en los dos. */

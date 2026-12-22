@@ -148,7 +148,8 @@ gratuitos de Figma Community son CC BY 4.0 (crédito obligatorio), y en Iconify 
 
 Los logos de Supabase, Render, Stripe y otros son marcas de sus dueños y **no** están cubiertos por la licencia MIT de
 Puzel. Se usan solo para nombrar cada servicio, sin cambios. De dónde salió cada uno y su regla está en
-`data/infra/logos/logos.yml`; los que piden permiso aparecen solo con su nombre. Puzel no está asociado con ellos.
+`data/infra/logos/logos.yml`. Los que piden permiso no tienen aquí su logo: en «Conectar» y en la Tienda se muestra el
+ícono público de su sitio (ver `docs/permisos-logos.md`). Puzel no está asociado con ellos.
 
 ## Banderas de países (`apps/studio/src/assets/banderas`)
 
