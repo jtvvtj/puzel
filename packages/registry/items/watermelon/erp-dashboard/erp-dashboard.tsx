@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs"
 import { Button } from "@reg/watermelon/button/button"
 import { Mail, RefreshCcw, Calendar, Download } from "lucide-react"
 import {
@@ -13,7 +13,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu"
+} from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import OverviewTabContent from "./overview-tab-content"
 
 export default function DashboardPageView() {

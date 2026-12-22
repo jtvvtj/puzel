@@ -1,7 +1,7 @@
 /** La ventana de Puzel: barra con tu app, riel, menú, la página, la barra de abajo y las terminales por encima de todo. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, Outlet, useNavigate } from '@tanstack/react-router'
-import { BookOpen, PanelLeftClose, PanelLeftOpen, Check, ChevronDown, Download, Eye, FileText, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Network, Plug, Plus, Puzzle, Search, SlidersHorizontal, StickyNote, Store, Terminal } from '@/components/icons'
+import { BookOpen, PanelLeftClose, PanelLeftOpen, Check, ChevronDown, Download, Eye, FileText, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Network, Plug, Plus, Puzzle, Search, ShieldCheck, SlidersHorizontal, StickyNote, Store, Terminal } from '@/components/icons'
 import { openPalette } from '@/components/book/overlays'
 import { Logo } from '@/components/Puzle'
 import { useArrastrarCarpeta } from '@/components/AbrirCarpeta'
@@ -30,7 +30,7 @@ const foco = 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline
 
 const RIEL = () => [['/', tr('pantalla-marco.riel.codigo'), Puzzle], ['/tus-apps', tr('pantalla-marco.comun.tus_apps'), LayoutGrid], ['/archivos', tr('pantalla-marco.riel.archivos'), FileText], ['buscar', tr('pantalla-marco.riel.buscar'), Search], ['/book', tr('pantalla-marco.riel.piezas'), BookOpen]] as const
 // «Terminar» junta Qué falta, Qué agregar y Publicar; «Revisar» junta Revisar, Pruebas y Código limpio
-const DE_APP = () => [['/mi/terminar', tr('pantalla-marco.menu.terminar'), ListChecks, 'falta'], ['/mi/revisar', tr('pantalla-marco.menu.revisar'), FlaskConical, ''], ['/notas', tr('pantalla-marco.menu.notas'), StickyNote, 'notas']] as const
+const DE_APP = () => [['/mi/terminar', tr('pantalla-marco.menu.terminar'), ListChecks, 'falta'], ['/mi/revisar', tr('pantalla-marco.menu.revisar'), FlaskConical, ''], ['/mi/ciberseguridad', tr('pantalla-marco.menu.ciberseguridad'), ShieldCheck, ''], ['/notas', tr('pantalla-marco.menu.notas'), StickyNote, 'notas']] as const
 const PARA_APP = () => [['/book', tr('pantalla-marco.riel.piezas'), BookOpen], ['/canvas', tr('pantalla-marco.menu.disenar'), LayoutTemplate], ['/hechas', tr('pantalla-marco.menu.hechas'), Download], ['/conexiones', tr('tienda.menu'), Store]] as const
 // «Tu computador» es una pestaña de Ajustes; la barra de abajo lleva ahí
 const DE_PUZEL = () => [['/conectar', tr('pantalla-marco.menu.conectar'), Plug], ['/ajustes', tr('pantalla-marco.menu.ajustes'), SlidersHorizontal]] as const
@@ -245,7 +245,7 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
             </div>
           )}
           <div aria-hidden className="h-4 shrink-0" />
-          {app ? DE_APP().filter(([to]) => !app.abierta || to === '/notas' || to === '/mi/revisar').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c === 'notas' ? notasPendientes : c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n={t('pantalla-marco.menu.empezar')} I={House} /><Item to="/crear" n={t('pantalla-marco.comun.crear_app')} I={Plus} /></>}
+          {app ? DE_APP().filter(([to]) => !app.abierta || to === '/notas' || to === '/mi/revisar' || to === '/mi/ciberseguridad').map(([to, n, I, c]) => <Item key={to} to={to} n={n} I={I} cuenta={c === 'notas' ? notasPendientes : c ? cuentas?.[c] : null} />) : <><Item to="/bienvenida" n={t('pantalla-marco.menu.empezar')} I={House} /><Item to="/crear" n={t('pantalla-marco.comun.crear_app')} I={Plus} /></>}
           <div aria-hidden className="h-4 shrink-0" />
           {PARA_APP().map(([to, n, I]) => <Item key={to} to={to} n={n} I={I} />)}
           <span className="min-h-3 flex-1" />

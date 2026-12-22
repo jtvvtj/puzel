@@ -469,8 +469,10 @@ export interface Ctx {
 }
 export type Sonda = (c: Ctx) => Promise<void>
 
-/** Corre una comprobación con su propia app y sus propios servicios; siempre limpia al terminar. */
-export async function correrSonda(regla: number, sonda: Sonda, dir: string, rutas: Record<string, string> = {}): Promise<Resultado> {
+/** Corre una comprobación con su propia app y sus propios servicios; siempre limpia al terminar.
+ * `aislada`: para pedidos que no escribió Puzel (los de un agente, los de una regla de la persona): la app corre sin
+ * internet y sin poder escribir fuera de sus datos. Si este computador no puede encerrarla, no se corre. */
+export async function correrSonda(regla: number, sonda: Sonda, dir: string, rutas: Record<string, string> = {}, o: { aislada?: boolean } = {}): Promise<Resultado> {
   const t0 = Date.now()
   const serv = await new Servicios().abrir()
   const apps: App[] = []
@@ -480,10 +482,12 @@ export async function correrSonda(regla: number, sonda: Sonda, dir: string, ruta
     const ctx: Ctx = {
       dir,
       serv,
-      app: (o, gemela) => {
+      app: async (arranque, gemela) => {
+        if (o.aislada && !puedeEncerrar()) throw new NoSePudo('este computador no puede correr la app encerrada, y sin eso no se prueba')
         const a = new App(dir, serv, rutas, gemela)
+        if (o.aislada) a.aislada = true
         apps.push(a)
-        return a.iniciar(o)
+        return a.iniciar(arranque)
       },
     }
     await Promise.race([

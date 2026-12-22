@@ -9,7 +9,7 @@ import { Button } from '@reg/watermelon/button/button'
 import { Calendar } from '@reg/watermelon/calendar/calendar'
 import { Input } from '@reg/watermelon/input/input'
 import { Label } from '@reg/watermelon/label/label'
-import { Popover, PopoverContent, PopoverTrigger } from '@reg/watermelon/popover/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@reg/shadcn/popover/popover'
 
 const initialTimeValue = '10:10:00' as const;
 

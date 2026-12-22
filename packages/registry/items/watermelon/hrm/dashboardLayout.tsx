@@ -1,7 +1,7 @@
 import { IconRail, SecondarySidebar } from "./hrm"
 import { TooltipProvider } from "@reg/watermelon/tooltip/tooltip";
 import { Button } from "@reg/watermelon/button/button";
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@reg/watermelon/sheet/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@reg/shadcn/sheet/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +9,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import { Menu, User, Settings, LogOut } from "lucide-react";
 import { useState } from "react";
 

@@ -23,7 +23,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 import {
   Sidebar,
   SidebarContent,
@@ -43,7 +43,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@reg/watermelon/sheet/sheet';
+} from '@reg/shadcn/sheet/sheet';
 import { cn } from '@reg/lib/utils';
 import {
   type NavigationItem,

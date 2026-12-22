@@ -24,9 +24,9 @@
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/button",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/input",
-    "watermelon/sheet"
+    "shadcn/sheet"
   ],
   "props": {},
   "defaultProps": {},

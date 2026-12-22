@@ -7,7 +7,7 @@ import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 import { IconUser, IconMailForward } from '@tabler/icons-react'
 
 export const StatusMarker = ({ type }: { type: string }) => {

@@ -138,4 +138,37 @@ v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${PUZEL_R
     })
     expect(existsSync(casa)).toBe(false)
   }, 90_000)
+
+  it('con la red cerrada llega solo a los servidores de su lista, y se sabe qué más pidió', async () => {
+    const bin = join(tmp, 'bin-solo')
+    const app = join(tmp, 'app-solo')
+    mkdirSync(bin)
+    mkdirSync(app)
+    writeFileSync(
+      join(bin, 'opencode'),
+      `#!/bin/bash
+v() { if eval "$2" >/dev/null 2>&1; then echo "$1 si"; else echo "$1 no"; fi; }
+{
+v otro_cortado "curl -s -m 5 -o /dev/null -w %{http_connect} https://example.com/ | grep -q 403"
+v npm_cortado "curl -s -m 5 -o /dev/null -w %{http_connect} https://registry.npmjs.org/ | grep -q 403"
+v sin_proxy "curl -s --noproxy '*' -m 3 https://1.1.1.1/"
+v nombres "getent hosts example.com"
+v cache_comun "ls /tmp/npm/* /tmp/npm/_cacache"
+v escribe_cache "touch /tmp/npm/x"
+} > ${app}/resultado.txt
+`,
+    )
+    chmodSync(join(bin, 'opencode'), 0o755)
+    process.env.PATH = `${bin}:${antes.PATH}`
+    const cortados: string[] = []
+    const e = await encerrarAgente(app, 'opencode', 'opencode-go/hy4-flash', [], { solo: ['opencode.ai'], alCortar: (x) => cortados.push(x) })
+    const h = spawn(e.cmd, e.args, { env: e.env, stdio: 'ignore', timeout: 60_000 })
+    const codigo = await new Promise((ok) => h.on('close', ok))
+    e.limpiar()
+    expect(codigo).toBe(0)
+    expect(Object.fromEntries(readFileSync(join(app, 'resultado.txt'), 'utf8').trim().split('\n').map((l) => l.split(' ')))).toEqual({
+      otro_cortado: 'si', npm_cortado: 'si', sin_proxy: 'no', nombres: 'no', cache_comun: 'no', escribe_cache: 'si',
+    })
+    expect(cortados).toEqual(['example.com', 'registry.npmjs.org'])
+  }, 60_000)
 })

@@ -3,7 +3,7 @@
 | Documento | De qué trata |
 | --- | --- |
 | [instalacion.md](instalacion.md) | Instalar, actualizar y desinstalar |
-| [escritorio.md](escritorio.md) | El programa para Windows, con la terminal adentro |
+| [escritorio.md](escritorio.md) | El programa para Windows, Linux y Mac, con la terminal adentro |
 | [crear.md](crear.md) | Crear una app sin programar |
 | [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
 | [resultados.md](resultados.md) | Con y sin Puzel, con sus límites |
@@ -11,6 +11,9 @@
 | [arquitectura.md](arquitectura.md) | Monorepo, paquetes, Studio, vista previa y flujo de datos |
 | [agregar-libreria.md](agregar-libreria.md) | Cómo sumar una biblioteca de piezas |
 | [licencias.md](licencias.md) | Qué se puede incluir y la tabla por biblioteca (generada) |
+| [conexiones.md](conexiones.md) | La Tienda de conexiones: cómo se revisó cada servicio |
+| [adaptadores.md](adaptadores.md) | Cómo sumar un servicio a «Agregar a tu app» |
+| [idiomas.md](idiomas.md) | Cómo se traducen los textos |
 | [catalog.md](catalog.md) | El catálogo de apps: de dónde sale y cómo se puntúa |
 | [canvas-export.md](canvas-export.md) | El lienzo y cómo exporta a Vite o Expo |
 

@@ -32,6 +32,7 @@
   "pantalla-scm-grafico.copiado": "Copied",
   "pantalla-scm-grafico.copiar_hash": "Copy Commit Hash",
   "pantalla-scm-grafico.copiar_mensaje": "Copy Commit Message",
+  "pantalla-scm-grafico.correo_copiado": "Email copied: {correo}",
   "pantalla-scm-grafico.crear_etiqueta": "Create Tag...",
   "pantalla-scm-grafico.crear_etiqueta_nombre": "Tag name",
   "pantalla-scm-grafico.crear_rama": "Create Branch...",

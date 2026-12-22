@@ -34,8 +34,8 @@
     "watermelon/button",
     "watermelon/card",
     "watermelon/chart",
-    "watermelon/dropdown-menu",
-    "watermelon/sheet",
+    "shadcn/dropdown-menu",
+    "shadcn/sheet",
     "watermelon/tooltip",
     "shadcn/sidebar"
   ],

@@ -34,6 +34,8 @@ const miRoutes = [
   // «Revisar» y «Terminar» juntan seis páginas; las direcciones viejas llevan a su pestaña
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/revisar', validateSearch: (s: Record<string, unknown>): { pestana?: string } => ({ pestana: texto(s.pestana) }), component: lazyRouteComponent(vistas, 'RevisarTuAppPage') }),
   createRoute({ getParentRoute: () => rootRoute, path: '/mi/terminar', validateSearch: (s: Record<string, unknown>): { pestana?: string } => ({ pestana: texto(s.pestana) }), component: lazyRouteComponent(vistas, 'TerminarTuAppPage') }),
+  // «Ciberseguridad»: reglas, preparar el ataque, ataque en vivo e informe (routes/mi/ciber/)
+  createRoute({ getParentRoute: () => rootRoute, path: '/mi/ciberseguridad', validateSearch: (s: Record<string, unknown>): { pestana?: string } => ({ pestana: texto(s.pestana) }), component: lazyRouteComponent(() => import('./routes/mi/ciber/CiberseguridadPage'), 'CiberseguridadPage') }),
   ...([['/mi/falta', '/mi/terminar', 'obligatorio'], ['/mi/agregar', '/mi/terminar', 'opcional'], ['/mi/publicar', '/mi/terminar', 'internet'], ['/mi/pruebas', '/mi/revisar', 'pruebas'], ['/mi/limpio', '/mi/revisar', 'limpio']] as const).map(([path, to, pestana]) =>
     createRoute({ getParentRoute: () => rootRoute, path, beforeLoad: () => { throw redirect({ to, search: { pestana }, replace: true }) } }),
   ),

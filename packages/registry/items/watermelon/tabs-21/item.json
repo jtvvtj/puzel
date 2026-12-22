@@ -19,7 +19,7 @@
     "@tabler/icons-react"
   ],
   "registryDependencies": [
-    "watermelon/tabs",
+    "shadcn/tabs",
     "watermelon/tooltip"
   ],
   "props": {},

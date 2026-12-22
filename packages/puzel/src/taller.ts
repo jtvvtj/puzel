@@ -43,6 +43,8 @@ import { paquetesDeclarados, paqueteQueFalta, paquetesSinInstalar } from './paqu
 import { Vigia } from './vigia'
 import { correr as correrGit, GitError } from './git'
 import * as L from './linea-tiempo'
+import { fijasQueVolvieron } from './ciber/repetir'
+import { conMisReglas, NoSeGuarda, olvidarApp, RESERVADOS } from './mis-reglas/datos'
 import { asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, renglonesNuevos, fotoDe, guardarVersion, versiones, volverA, type CambioConfigIA } from './versiones'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
@@ -287,6 +289,8 @@ export class Taller {
   private trabajos = new Map<string, ChildProcess>()
   private vistas = new Map<string, Vista>()
   private ocupados = new Set<string>()
+  /** el ataque de ciberseguridad que corre en segundo plano dentro de este proceso (ciber/rutas.ts), si hay uno */
+  vivo: { id: string; parar: () => void; hecho: Promise<unknown> } | null = null
   readonly raiz: string
   constructor(
     raiz = process.env.PUZEL_TALLER ?? join(homedir(), 'Puzel'),
@@ -747,6 +751,7 @@ export class Taller {
     await this.cerrar(p.id)
     if (!usada && p.costo) this.guardar(id, { costo: this.leer(id).costo + p.costo })
     await rm(join(this.raiz, p.id), { recursive: true, force: true })
+    olvidarApp(this.raiz, p.id)
     for (const f of [this.aparte(p.id), join(this.raiz, '.puzel', 'versiones', p.id), this.archivoCharla(p.id), this.ficha(p.id)]) await rm(f, { recursive: true, force: true })
     return { prueba: null }
   }
@@ -1079,7 +1084,12 @@ export class Taller {
   private nueva(n: NuevaApp, tipo: Tipo): Proyecto {
     mkdirSync(this.raiz, { recursive: true })
     let id = slug(n.nombre)
-    for (let i = 2; existsSync(join(this.raiz, id)) || abiertaDe(this.raiz, id); i++) id = `${slug(n.nombre)}-${i}`
+    // «Mis reglas» como nombre de una app escribiría su avance encima de las reglas de la persona
+    if (RESERVADOS.test(id)) id = `app-${id}`.slice(0, 40).replace(/-+$/, '')
+    const base = id
+    for (let i = 2; existsSync(join(this.raiz, id)) || abiertaDe(this.raiz, id); i++) id = `${base}-${i}`
+    // si hubo otra con ese nombre y se borró a mano, sus reglas no son de esta
+    olvidarApp(this.raiz, id)
     const d = join(this.raiz, id)
     mkdirSync(join(d, '.puzel'), { recursive: true })
     const normal = esperado(this.raiz, { tipo, base: false, modelo: n.modelo, paginas: 0 })
@@ -1157,7 +1167,12 @@ export class Taller {
     } catch (e) {
       throw new Aviso(e instanceof Error ? e.message : tr('taller.aviso.no_pude_abrir_carpeta'))
     }
+    if (RESERVADOS.test(a.id)) {
+      quitar(this.raiz, a.id)
+      throw new Aviso(tr('mis-reglas.aviso.nombre_reservado'))
+    }
     if (!existsSync(this.ficha(a.id))) {
+      olvidarApp(this.raiz, a.id)
       const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
       const hay = detectAgents()
       const agente: AgentName = hay.includes('claude') && !hay.includes('opencode') ? 'claude' : 'opencode'
@@ -1442,6 +1457,7 @@ export class Taller {
       // sus puntos de regreso escondidos salen de su Git; sus ramas y commits no se tocan
       borrarVersiones(this.raiz, id)
       quitar(this.raiz, id)
+      olvidarApp(this.raiz, id)
       const guarda = join(this.raiz, '.puzel')
       for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
@@ -1452,8 +1468,38 @@ export class Taller {
     await this.cerrar(id)
     const guarda = join(this.raiz, '.puzel')
     await rm(join(this.raiz, id), { recursive: true, force: true })
+    // sus reglas propias se van con ella; las de su tipo y las de siempre quedan
+    olvidarApp(this.raiz, id)
     for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
     return this.lista()
+  }
+  /** Hace algo con la app quieta: mientras dura, nadie la cambia (Mis reglas la compila y la prueba). */
+  async mientras<T>(id: string, f: () => Promise<T>): Promise<T> {
+    if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.trabajando_app'))
+    this.ocupados.add(id)
+    try {
+      return await f()
+    } finally {
+      this.ocupados.delete(id)
+    }
+  }
+  /** La IA de esa app, si está instalada, encendida en Ajustes y le queda gasto. */
+  iaPara(id: string): { agente: AgentName; modelo: string } {
+    const { agente, modelo, costo, tope } = this.leer(id)
+    if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
+    if (!detectAgents().includes(agente) || this.ajustes().apagadas.includes(agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[agente] }))
+    if (costo >= tope && cobroDe(agente, modelo) !== 'gratis') throw new Aviso(tr('mis-reglas.proponer.tope'))
+    return { agente, modelo }
+  }
+  /** Suma uso de la IA fuera de un cambio. false: se pasó del tope. */
+  gastar(id: string, usd: number, tokens: number): boolean {
+    try {
+      const p = this.leer(id)
+      const q = this.guardar(id, { costo: p.costo + usd, tokens: p.tokens + tokens, gasto: { ...p.gasto, reglas: p.gasto.reglas + usd } })
+      return q.costo < q.tope || cobroDe(q.agente, q.modelo) === 'gratis'
+    } catch {
+      return false // se borró la app
+    }
   }
   private libre(id: string) {
     if (this.trabajos.has(id) || this.ocupados.has(id)) throw new Aviso(tr('taller.aviso.trabajando_app'))
@@ -1474,6 +1520,14 @@ export class Taller {
       }),
     )
   }
+  private conReglas(id: string, pedido: string): string {
+    try {
+      return conMisReglas(this.raiz, id, pedido)
+    } catch (e) {
+      // el archivo de reglas está dañado: seguir sin ellas sería romperlas callado
+      throw e instanceof NoSeGuarda ? new Aviso(e.message) : e
+    }
+  }
   private async lanzarla(id: string, pedido: string, etapa: Etapa) {
     const d = this.dir(id)
     void this.cerrar(id) // nunca la app andando mientras el agente trabaja en su carpeta
@@ -1483,6 +1537,8 @@ export class Taller {
     // en una carpeta tuya no se borra tu configuración, y Puzel no lanza una IA por su cuenta que la obedezca: ahí se usa
     // la terminal o el chat, donde la ves trabajar
     if (this.leer(id).abierta) throw new Aviso(tr('taller.aviso.carpeta_tuya_pide_ia'))
+    // todo lo que se le pide a la IA sobre una app pasa por aquí: crear, cambiar, continuar, arreglar, conectar, traducir y limpiar
+    pedido = this.conReglas(id, pedido)
     for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
     prepareProject(d, agente, this.mcp)
     this.guardar(id, { fase: 'trabajando', error: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: tr('taller.ahora.traduzco_textos') } : etapa === 'conectar' ? { paso: 2, ahora: tr('taller.ahora.conecto_datos') } : {}) })
@@ -1816,9 +1872,15 @@ export class Taller {
     v?.serv?.cerrar()
   }
   async cerrarTodo() {
+    const { vivo } = this
+    this.vivo = null
+    vivo?.parar()
     for (const h of this.trabajos.values()) matar(h)
     this.trabajos.clear()
+    void import('./mis-reglas/proponer').then((p) => p.pararPropuestas())
     for (const id of [...this.vistas.keys()]) await this.cerrar(id)
+    // que alcance a guardar lo que encontró y a borrar la copia
+    if (vivo) await Promise.race([vivo.hecho.catch(() => {}), new Promise((ok) => setTimeout(ok, 5000).unref())])
   }
 
   async comparar(id: string): Promise<string> {
@@ -1837,9 +1899,12 @@ export class Taller {
     const p = this.ver(id)
     const faltan = p.pendientes.filter((x) => x.falta).length
     const conServidor = p.tipo !== 'pagina'
+    // las pruebas fijas de seguridad (hallazgos de ataques que ya no entraban): si algo volvió a entrar, se frena
+    const volvio = fijasQueVolvieron(d).length
     return {
-      lista: p.fase === 'lista',
-      avisos: [...(p.fase !== 'lista' ? [tr('taller.publicar.aviso_ultima_prueba')] : []), ...(faltan ? [tr('taller.publicar.aviso_reglas_faltan', { n: faltan })] : [])],
+      lista: p.fase === 'lista' && !volvio,
+      ...(volvio ? { frenada: true } : {}),
+      avisos: [...(p.fase !== 'lista' ? [tr('taller.publicar.aviso_ultima_prueba')] : []), ...(faltan ? [tr('taller.publicar.aviso_reglas_faltan', { n: faltan })] : []), ...(volvio ? [tr('ciber.publicar.freno', { n: volvio })] : [])],
       opciones: (conServidor ? CON_DISCO() : SIN_SERVIDOR()).map(([h, nota, desde]) => {
         const x = datos.precios.hosting[h]!
         const n = x.precio
@@ -2065,6 +2130,18 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (scm && (GET || req.method === 'POST')) return json(200, await t.scm(scm[1]!, scm[2]!, GET, GET ? Object.fromEntries(q) : await cuerpo(req)))
       // el panel «Cambios» (Git como en VS Code)
       if (m?.[2] && (GET ? ['cambios', 'diferencia', 'historial', 'commit-archivos', 'git-salida', 'ultimo-commit'] : ['commit', 'rama', 'subir', 'bajar', 'github', 'preparar', 'quitar', 'descartar', 'resolver', 'sincronizar', 'traer', 'remoto', 'stash', 'borrar-rama', 'deshacer-commit']).includes(m[2])) return json(200, await t.git(m[1]!, m[2], GET ? Object.fromEntries(q) : await cuerpo(req)))
+      // ciberseguridad (contrato docs/ciber/CONTRATO.md §4): las reglas, el ataque y el informe
+      const ciber = /^\/apps\/([a-z0-9-]+)\/ciber\/(reglas|ataque|informe|atacar|parar|repetir|arreglar|descartar)$/.exec(ruta)
+      if (ciber && (GET === ['reglas', 'ataque', 'informe'].includes(ciber[2]!)) && (GET || req.method === 'POST')) {
+        const { rutasCiber } = await import('./ciber/rutas')
+        return json(200, await rutasCiber(t, ciber[1]!, ciber[2]!, GET ? Object.fromEntries(q) : await cuerpo(req)))
+      }
+      // las reglas que escribe la persona (contrato en mis-reglas/tipos.ts)
+      const mias = /^\/apps\/([a-z0-9-]+)\/mis-reglas(?:\/(crear|editar|quitar|proponer|aprobar|comprobar))?$/.exec(ruta)
+      if (mias && (mias[2] ? req.method === 'POST' : GET)) {
+        const { rutasMisReglas } = await import('./mis-reglas/rutas')
+        return json(200, await rutasMisReglas(t, mias[1]!, mias[2] ?? '', GET ? {} : await cuerpo(req)))
+      }
       const leen: Record<string, (id: string) => unknown> = { limpio: (id) => t.limpio(id), falta: (id) => t.falta(id), revision: (id) => t.revision(id), mapa: (id) => t.mapa(id), agregar: (id) => t.agregar(id), pruebas: (id) => t.pruebas(id), copia: (id) => t.copiaDe(id), prueba: (id) => t.verPrueba(id), resumen: (id) => t.resumen(id), archivos: (id) => t.archivos(id, { carpeta: q.get('carpeta'), buscar: q.get('buscar') }), archivo: (id) => t.archivo(id, q.get('ruta') ?? '', q.get('solo') === 'huella'), arquitectura: (id) => import('./arquitectura/rutas').then((R) => { const v = t.ver(id); return R.verArquitectura({ raiz: t.raiz, id, carpeta: v.carpeta, nombre: v.nombre, abierta: t.esAbierta(id) }, { fresco: q.get('fresco') === '1' }) }), 'mapa-infra': (id) => import('./mapa-infra').then(({ mapaInfra }) => { const v = t.ver(id); return mapaInfra(v.carpeta, { nombre: v.nombre, abierta: t.esAbierta(id) }) }), perfil: (id) => import('./perfiles').then((P) => P.leerPerfil(t.raiz, id, t.ver(id).carpeta)), lado: (id) => import('./lado-abierta').then(({ ladoAbierta }) => ladoAbierta(t.raiz, id, t.ver(id).carpeta, abiertaDe(t.raiz, id)?.creado ?? '', q.get('ya') ?? '')) }
       if (GET && m?.[2] && Object.hasOwn(leen, m[2])) return json(200, await leen[m[2]]!(m[1]!))
       const foto = /^\/apps\/([a-z0-9-]+)\/foto\/([a-f0-9]{40})\/(computador|celular)$/.exec(ruta)

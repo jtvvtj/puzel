@@ -8,7 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@reg/watermelon/alert-dialog/alert-dialog';
+} from '@reg/shadcn/alert-dialog/alert-dialog';
 import { Button } from '@reg/watermelon/button/button';
 
 import type { FC } from 'react';

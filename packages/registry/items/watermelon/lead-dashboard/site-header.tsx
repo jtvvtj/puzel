@@ -28,7 +28,7 @@ import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 
 export function SiteHeader() {
     const { isMobile, state } = useSidebar()

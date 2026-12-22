@@ -15,7 +15,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import { Bell, Blocks, Search, X } from "lucide-react";
 import { NavCmdIcon, NavSearchIcon } from "./icons";
 import {

@@ -1,7 +1,7 @@
 # Revisión semanal del catálogo de apps: pregunta a GitHub si cada app de data/apps/index.json sigue viva (borrada o
 # privada, archivada, licencia cambiada, dueño o nombre cambiado). NO borra nada: deja marcas en
 # data/apps/revision-semanal.json y lo deja como archivo descargable («revision-semanal», 30 días) con un resumen.
-# No abre PR aquí: este repo se genera desde el privado, así que el archivo se lleva allá y entra por el camino normal
+# No abre un PR: una persona baja el archivo, lo mira y lo suma en una versión siguiente
 # (gh run download -R jtvvtj/puzel -n revision-semanal).
 # Si GitHub no contesta claro o cambian demasiadas de golpe (más del 3 %), no propone nada y la ejecución queda en rojo
 # con el aviso: eso es una falla de GitHub o del token, no borrados reales.

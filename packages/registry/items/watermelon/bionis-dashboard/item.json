@@ -33,7 +33,7 @@
   "registryDependencies": [
     "shadcn/input-group",
     "watermelon/button",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "shadcn/sidebar"
   ],
   "props": {

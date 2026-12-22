@@ -9,7 +9,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@reg/watermelon/tabs/tabs';
+} from '@reg/shadcn/tabs/tabs';
 
 const changelog = [
   {

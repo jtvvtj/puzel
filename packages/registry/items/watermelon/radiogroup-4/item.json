@@ -19,7 +19,7 @@
     "react-icons"
   ],
   "registryDependencies": [
-    "watermelon/radio-group"
+    "shadcn/radio-group"
   ],
   "props": {},
   "defaultProps": {},

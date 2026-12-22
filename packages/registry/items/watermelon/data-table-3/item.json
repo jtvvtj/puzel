@@ -20,7 +20,7 @@
   ],
   "registryDependencies": [
     "watermelon/checkbox",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/input",
     "watermelon/table"
   ],

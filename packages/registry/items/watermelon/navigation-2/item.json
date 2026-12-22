@@ -24,7 +24,7 @@
     "watermelon/accordion",
     "watermelon/badge",
     "watermelon/button",
-    "watermelon/sheet"
+    "shadcn/sheet"
   ],
   "props": {},
   "defaultProps": {},

@@ -31,7 +31,7 @@ import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 import {
     Dialog,
     DialogContent,
@@ -40,7 +40,7 @@ import {
     DialogTitle,
     DialogTrigger,
     DialogFooter
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import {
     Select,
     SelectContent,
@@ -52,7 +52,7 @@ import {
     Tabs,
     TabsList,
     TabsTrigger,
-} from "@reg/watermelon/tabs/tabs"
+} from "@reg/shadcn/tabs/tabs"
 import { boardData as initialBoardData } from "./data"
 import { KanbanCard } from "./KanbanCard"
 import { BoardColumn } from "./KanbanColumn"

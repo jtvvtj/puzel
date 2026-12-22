@@ -16,7 +16,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 import { Switch } from '@reg/watermelon/switch/switch';
 
 const people = [

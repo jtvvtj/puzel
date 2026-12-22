@@ -22,7 +22,7 @@
   ],
   "registryDependencies": [
     "watermelon/avatar",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/tooltip"
   ],
   "props": {},

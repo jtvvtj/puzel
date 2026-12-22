@@ -49,7 +49,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@reg/watermelon/dialog/dialog";
+} from "@reg/shadcn/dialog/dialog";
 import {
   Popover,
   PopoverContent,

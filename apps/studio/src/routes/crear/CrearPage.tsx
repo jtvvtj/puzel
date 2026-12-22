@@ -1,6 +1,7 @@
 /** «Crear»: cuentas de qué se trata en una sola página. Todo corre en este computador (ver taller-plugin.ts). */
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { IconoTipoApp } from '@/components/IconoTipoApp'
 import { Check, ChevronLeft } from '@/components/icons'
 import { Cabeza, Caja, Dicho, entrada, Espera, Hoja } from '@/components/piezas-ui'
 import { QuienConstruye, SinAsistente } from '@/components/QuienConstruye'
@@ -55,9 +56,12 @@ function Elegir({ op }: { op: Opciones }) {
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {op.tipos.map((t) => (
           <li key={t.id}>
-            <Link to="/crear" search={{ tipo: t.id, desc: texto.trim() || undefined }} className="block h-full rounded-xl bg-card px-5 py-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-              <span className="block text-base font-semibold">{t.titulo}</span>
-              <span className="mt-0.5 block text-muted-foreground">{t.ejemplo}</span>
+            <Link to="/crear" search={{ tipo: t.id, desc: texto.trim() || undefined }} className="flex h-full items-start gap-3.5 rounded-xl bg-card px-5 py-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <IconoTipoApp tipo={t.id} tamano={36} className="mt-0.5" />
+              <span className="min-w-0">
+                <span className="block text-base font-semibold">{t.titulo}</span>
+                <span className="mt-0.5 block text-muted-foreground">{t.ejemplo}</span>
+              </span>
             </Link>
           </li>
         ))}

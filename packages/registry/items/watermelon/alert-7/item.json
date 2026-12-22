@@ -21,7 +21,7 @@
   "registryDependencies": [
     "watermelon/alert",
     "watermelon/button",
-    "watermelon/progress"
+    "shadcn/progress"
   ],
   "props": {},
   "defaultProps": {},

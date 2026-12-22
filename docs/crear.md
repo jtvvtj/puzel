@@ -38,7 +38,7 @@ En **Mi app** escribe como a una persona: «que los precios se vean más grandes
 
 Antes de cada cambio se guarda una versión. Ves el antes y el después, y eliges «Me gusta» o «Dejarla como estaba». Volver atrás no borra pedidos ni cuentas.
 
-En el [programa para Windows](escritorio.md) también puedes probar un cambio en una copia: tu app no se toca hasta que digas que sí.
+En el [programa de escritorio](escritorio.md) también puedes probar un cambio en una copia: tu app no se toca hasta que digas que sí.
 
 ## Probarla
 

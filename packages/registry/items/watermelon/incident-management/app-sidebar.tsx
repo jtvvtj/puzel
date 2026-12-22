@@ -21,7 +21,7 @@ import {
 } from "lucide-react"
 import { useLocation } from "react-router-dom"
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar"
-import { DropdownMenu, DropdownMenuTrigger } from "@reg/watermelon/dropdown-menu/dropdown-menu"
+import { DropdownMenu, DropdownMenuTrigger } from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,

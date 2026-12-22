@@ -8,7 +8,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu'
+} from '@reg/shadcn/dropdown-menu/dropdown-menu'
 import { cn } from '@reg/lib/utils'
 
 type ThemeIcon = ComponentType<SVGProps<SVGSVGElement>>

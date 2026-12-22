@@ -32,6 +32,7 @@
   "pantalla-scm-grafico.copiado": "Copiado",
   "pantalla-scm-grafico.copiar_hash": "Copiar hash de confirmación",
   "pantalla-scm-grafico.copiar_mensaje": "Copiar mensaje de confirmación",
+  "pantalla-scm-grafico.correo_copiado": "Correo copiado: {correo}",
   "pantalla-scm-grafico.crear_etiqueta": "Crear etiqueta...",
   "pantalla-scm-grafico.crear_etiqueta_nombre": "Nombre de la etiqueta",
   "pantalla-scm-grafico.crear_rama": "Crear rama...",

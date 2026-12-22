@@ -13,7 +13,7 @@ import { cn } from "@reg/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@reg/watermelon/card/card";
 
 import { Button } from "@reg/watermelon/button/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
 
 import { ScrollArea } from "@reg/shadcn/scroll-area/scroll-area";
 

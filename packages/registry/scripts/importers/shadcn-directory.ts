@@ -25,6 +25,7 @@ import { baseCacheElegida, carpetaCache } from './cache-privada'
 import { fileURLToPath } from 'node:url'
 import type { Category, ItemInput } from '../../src/schema'
 import { ITEMS_DIR, detectExportName, detectProps, fetchJson } from './shadcn-registry'
+import { excluida } from './excluidas'
 import { finalizeLibrary, guessCategories, postProcessItem, readItem, writeItem } from './more-libs-common'
 
 // opcional (solo si se pide con PUZEL_IMPORT_CACHE): cache local de JSON descargados, en carpeta privada
@@ -342,7 +343,7 @@ export class LibImporter {
     const idx = await fetchJson<{ items: RItem[] }>(cfg.index)
     for (const it of idx.items) this.byName.set(it.name, it)
     for (const it of idx.items) if (it.type === 'registry:hook' || it.type === 'registry:lib') if (!/^(utils|cn)$/.test(it.name)) this.hookLib.add(it.name)
-    const prim = idx.items.filter((it) => cfg.primary(it) && !this.hookLib.has(it.name) && !(cfg.skip?.(it.name)))
+    const prim = idx.items.filter((it) => cfg.primary(it) && !this.hookLib.has(it.name) && !(cfg.skip?.(it.name)) && !excluida(cfg.slug, kebab(cfg.rename ? cfg.rename(it.name) : it.name)))
     for (const p of prim) {
       this.primaries.add(p.name)
       this.ourName.set(p.name, kebab(cfg.rename ? cfg.rename(p.name) : p.name))

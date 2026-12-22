@@ -13,7 +13,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import {
   Sidebar,
   SidebarContent,

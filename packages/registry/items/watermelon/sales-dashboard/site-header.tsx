@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { Dialog, DialogContent } from '@reg/watermelon/dialog/dialog';
+import { Dialog, DialogContent } from '@reg/shadcn/dialog/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,7 +25,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu';
+} from '@reg/shadcn/dropdown-menu/dropdown-menu';
 import { Input } from '@reg/watermelon/input/input';
 import { companiesData, deals } from './data';
 

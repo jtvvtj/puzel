@@ -31,6 +31,8 @@ export interface Estado {
   archivos: Record<string, { pieza: string; sha: string }>
   /** reglas de calidad comprobadas (número → resultado de la última vez) */
   reglas?: Record<number, EstadoRegla>
+  /** pruebas fijas de seguridad (hallazgos de ataques, número del hallazgo → resultado) */
+  ataquesFijos?: Record<number, EstadoRegla>
 }
 export interface EstadoRegla {
   estado: 'cumple' | 'falta' | 'no_comprobada'
@@ -72,7 +74,7 @@ export function readEstado(dir: string): Estado | null {
   if (!existsSync(p)) return null
   try {
     const e = JSON.parse(readFileSync(p, 'utf8')) as Partial<Estado>
-    return { version: 1, pedidos: e.pedidos ?? [], ranuras: e.ranuras ?? [], archivos: e.archivos ?? {}, ...(e.reglas ? { reglas: e.reglas } : {}) }
+    return { version: 1, pedidos: e.pedidos ?? [], ranuras: e.ranuras ?? [], archivos: e.archivos ?? {}, ...(e.reglas ? { reglas: e.reglas } : {}), ...(e.ataquesFijos ? { ataquesFijos: e.ataquesFijos } : {}) }
   } catch {
     return null
   }

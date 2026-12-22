@@ -8,17 +8,19 @@
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-297aa0?style=flat-square" alt="Windows 10 and 11"></a>
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Linux-AppImage%20%C2%B7%20.deb-297aa0?style=flat-square" alt="Linux: AppImage and .deb"></a>
   <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%C2%B7%20Intel-297aa0?style=flat-square" alt="Mac: Apple Silicon and Intel"></a>
-  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/version-0.6.1-17485d?style=flat-square" alt="Version 0.5.2"></a>
+  <a href="https://github.com/jtvvtj/puzel/releases"><img src="https://img.shields.io/badge/version-0.7.0-17485d?style=flat-square" alt="Version 0.7.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-17485d?style=flat-square" alt="MIT license"></a>
   <a href="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml"><img src="https://github.com/jtvvtj/puzel/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests (todo-paso)"></a>
 </p>
 
 <p align="center">
+  <a href="https://puzelagent.com/en"><b>puzelagent.com</b></a> ·
   <a href="#install"><b>Install</b></a> ·
   <a href="#what-you-can-do"><b>What it does</b></a> ·
   <a href="#connection-store"><b>Connection store</b></a> ·
   <a href="#security"><b>Security</b></a> ·
-  <a href="#documentation"><b>Docs</b></a>
+  <a href="#documentation"><b>Docs</b></a> ·
+  <a href="#contributing"><b>Contributing</b></a>
 </p>
 
 <p align="center">
@@ -64,7 +66,7 @@ Take payments, send emails and messages, ship parcels, issue tax receipts or use
 <td valign="top">
 
 ### Know whether it is ready
-Puzel starts your app and uses it the way a crowd of impatient customers would: **273 quality rules** taken from large apps (never charge twice, never sell what is out of stock, nobody sees someone else's data).
+Puzel starts your app and uses it the way a crowd of impatient customers would: **273 quality rules** taken from large apps (never charge twice, never sell what is out of stock, nobody sees someone else's data). You can also write **your own rules**: the AI follows them and Puzel checks the ones that can be checked.
 
 </td>
 </tr>
@@ -78,7 +80,7 @@ The **piece map** shows what your app is made of, and the **architecture** view 
 <td valign="top">
 
 ### Open your own app, or look for pieces
-Open a folder on your computer as it is and work on it in the same window. Or browse **9,844 pieces** from 68 libraries (buttons, menus, hero sections), each with its licence and credit.
+Open a folder on your computer as it is and work on it in the same window. Or browse **9,792 pieces** from 68 libraries (buttons, menus, hero sections), each with its licence and credit.
 
 </td>
 </tr>
@@ -98,7 +100,7 @@ Open a folder on your computer as it is and work on it in the same window. Or br
 
 ## Install
 
-Download the program for your system from **[Releases](https://github.com/jtvvtj/puzel/releases)**. Each release includes `SHA256SUMS.txt`, with the fingerprint of every file, so you can check that it arrived intact.
+Download the program for your system from **[puzelagent.com](https://puzelagent.com/en)** or from **[Releases](https://github.com/jtvvtj/puzel/releases/latest)**. Each release includes `SHA256SUMS.txt`, with the fingerprint of every file, so you can check that it arrived intact.
 
 | System | File | What you need |
 |---|---|---|
@@ -128,15 +130,14 @@ On Ubuntu 23.10 or newer you need to grant one permission so Puzel can isolate t
 Which one? Apple menu › **About This Mac**: if it says «Chip» (M1, M2, M3…) it is Apple Silicon; if it says «Processor Intel», it is Intel.
 
 1. Open the `.dmg` and drag **Puzel** into **Applications**.
-2. The first time, macOS says it cannot verify who made it. Pick one of these two ways:
-   - In Applications, **right-click (or Control-click) Puzel › Open**, then click **Open** in the warning.
-   - Or double-click it, close the warning, go to **System Settings › Privacy & Security**, scroll to the message about Puzel and click **Open Anyway**. It asks for your Mac password once.
-3. From then on it opens normally with a double-click.
+2. Double-click it. The first time, macOS warns that it cannot verify who made it: close that warning.
+3. Go to **System Settings › Privacy & Security**, scroll to the message about Puzel and click **Open Anyway**. It asks for your Mac password.
+4. From then on it opens normally with a double-click.
 
 On a Mac, Puzel works inside a small, separate Linux that comes bundled with it. The first time it prepares it on its own: about 400 MB to download and 4 GB of disk. That Linux **cannot see your Mac's files**, except a folder you open.
 
 <details>
-<summary><b>No desktop program: install from the terminal</b> (Linux, macOS, Windows with WSL)</summary>
+<summary><b>No desktop program: install from the terminal</b> (Linux and Windows with WSL)</summary>
 
 <br>
 
@@ -146,15 +147,13 @@ puzel doctor     # checks that everything is in place
 puzel crear      # opens the page to create your first app
 ```
 
-Everything goes into `~/.puzel` (about 3 GB), without `sudo`. While the repo is private that line does not work: clone it with `gh repo clone jtvvtj/puzel` and run `./install.sh`. More options in [docs/instalacion.md](docs/instalacion.md) (Spanish).
+Everything goes into `~/.puzel` (about 3 GB), without `sudo`. On a Mac, use the desktop program: installed this way Puzel opens, but it cannot isolate the AI, so «Crear» does not let it work. More options in [docs/instalacion.md](docs/instalacion.md) (Spanish).
 
 </details>
 
 ---
 
 ## Connection store
-
-> **New in version 0.6.0.**
 
 What you can add to your app: take payments, send emails and messages, ship parcels, issue receipts and invoices, use AI and more. Each card says what it does, **how to try it without paying**, what you need to use it for real and which countries it works in.
 
@@ -163,11 +162,11 @@ What you can add to your app: take payments, send emails and messages, ship parc
 | **390** | services checked on their official pages |
 | **79** | countries, plus the ones that work worldwide |
 | **48** | ready for «Add to your app» in one click |
-| **185** | can be tried for free |
+| **189** | can be tried for free |
 
-By type: 153 payments, 72 receipts and invoices, 65 shipping, 48 sales and stores, 24 messaging, 17 data and calendars, 8 AI, and a few for automation, social networks and cloud.
+By type: 153 payments, 72 receipts and invoices, 64 shipping, 45 sales and stores, 24 messaging, 17 data and calendars, 7 AI, and a few for automation, social networks and cloud.
 
-**«Add to your app»** copies a small, tested file into your app and notes which keys it needs, **without their values**. You put the real keys in your app's `.env` file: Puzel does not write them, show them or hand them to the AI. Each of the 34 comes with a fake service so you can try it without an account. Ready today, among others: Mercado Pago, Transbank Webpay, Flow, Khipu, Stripe, PayPal, Wompi, Conekta, Redsys, Mercado Libre, Shopify, Bsale, OpenFactura, WhatsApp Business, Telegram, Discord, Slack, Twilio, Gmail, Resend, Google Sheets, Google Calendar, Google Maps, Notion, Airtable, n8n, OpenRouter, Groq, Mistral and Google AI Studio.
+**«Add to your app»** copies a small, tested file into your app and notes which keys it needs, **without their values**. You put the real keys in your app's `.env` file: Puzel does not write them, show them or hand them to the AI. Each of the 48 comes with a fake service so you can try it without an account. Ready today, among others: Mercado Pago, Transbank Webpay, Flow, Khipu, Stripe, PayPal, Wompi, Conekta, Redsys, Mercado Libre, Shopify, Bsale, OpenFactura, WhatsApp Business, Telegram, Discord, Slack, Twilio, Gmail, Resend, Google Sheets, Google Calendar, Google Maps, Notion, Airtable, n8n, OpenRouter, Groq, Mistral and Google AI Studio.
 
 <p align="center">
   <img src="assets/capturas/tienda-de-conexiones.webp" alt="The Connection store: search box, filters by type and country, and cards for Bsale, Flow, Khipu, Mercado Libre, Mercado Pago and OpenFactura (shown in Spanish)" width="90%">
@@ -175,7 +174,7 @@ By type: 153 payments, 72 receipts and invoices, 65 shipping, 48 sales and store
 
 ### Services that exist but have no open connection
 
-Many important services (several shipping companies, banks, government services) **can be connected to an app, but not by just anyone**: the connection has to be requested as a business, with a contract, a sales representative, a minimum volume or a certification. Puzel does not hide them: it marks them **«API with a business contract»**, tells you **what to ask for and who to ask**, and suggests **alternatives you can use in the meantime** (for example, a shipping aggregator). 173 of the 390 require some paperwork like this, and for 90 it is the only way.
+Many important services (several shipping companies, banks, government services) **can be connected to an app, but not by just anyone**: the connection has to be requested as a business, with a contract, a sales representative, a minimum volume or a certification. Puzel does not hide them: it marks them **«API with a business contract»**, tells you **what to ask for and who to ask**, and suggests **alternatives you can use in the meantime** (for example, a shipping aggregator). 173 of the 390 require some paperwork like this, and for 88 it is the only way.
 
 <p align="center">
   <img src="assets/capturas/api-con-contrato.webp" alt="The Chilexpress card: it exists, but its connection is not public; what to ask for and who to ask, and alternatives such as Shipit, Enviame and Bsale (shown in Spanish)" width="75%">
@@ -234,6 +233,18 @@ What this covers and what it does not (for example, the AI can read the key of t
 
 ---
 
+### Cybersecurity: test your app before publishing it
+
+> **New in version 0.7.0.**
+
+1. **Rules.** Puzel checks the security rules that apply to your type of app (a store, a chat, a game…) and says which ones a person has to look at.
+2. **A test on a copy.** If you authorize it, a group of AI agents looks for ways into a copy of your app, on your computer and with made-up data. It uses OpenCode: what the agents see of the copy travels to the AI model you choose. You set the maximum time and cost, and you can stop it.
+3. **Report, fix and repeat.** You see what failed, with the evidence. You choose what to fix and Puzel repeats the test to check it. If one cannot be repeated automatically, it tells you.
+
+Finding nothing does not mean there are no flaws. It does not test attacks that flood the site, tricks on people or your provider's servers.
+
+---
+
 ## Who it is for
 
 - **People with an idea who cannot code:** a store, bookings for their business, a blog, an app for their club. Puzel speaks plainly and explains every step.
@@ -285,7 +296,22 @@ The guides are in Spanish.
 
 ## Contributing
 
-Pieces, rules, connections, fixes and reports are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Puzel is open source and help is welcome, also from people who do not code: reporting a problem, proposing a rule or fixing a translation is a real contribution. You can write in Spanish or English.
+
+- **Something is broken, or you have an idea:** [open an issue](https://github.com/jtvvtj/puzel/issues/new/choose).
+- **You want to change something:** with Node 24 and pnpm 10,
+
+  ```bash
+  git clone https://github.com/jtvvtj/puzel && cd puzel
+  corepack enable
+  pnpm install
+  pnpm dev        # opens http://localhost:5173
+  ```
+
+  then run `pnpm registry:build && pnpm puzel build-index` once, and `pnpm typecheck && pnpm test` before opening a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) (Spanish) covers the rest.
+- **A security flaw:** report it privately with [this form](https://github.com/jtvvtj/puzel/security/advisories/new).
+
+Please be kind: [code of conduct](CODE_OF_CONDUCT.md) (Spanish). What changed in each version: [CHANGELOG.md](CHANGELOG.md) (Spanish).
 
 ## License
 

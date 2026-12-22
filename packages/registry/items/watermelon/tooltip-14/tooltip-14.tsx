@@ -10,8 +10,8 @@ import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from '@reg/watermelon/hover-card/hover-card';
-import { Progress } from '@reg/watermelon/progress/progress';
+} from '@reg/shadcn/hover-card/hover-card';
+import { Progress } from '@reg/shadcn/progress/progress';
 
 const members = [
   {

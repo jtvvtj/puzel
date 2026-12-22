@@ -9,7 +9,7 @@ import {
 } from "@reg/shadcn/navigation-menu/navigation-menu";
 import { Button } from "@reg/watermelon/button/button";
 import { Badge } from "@reg/watermelon/badge/badge";
-import { Sheet, SheetContent, SheetTrigger } from "@reg/watermelon/sheet/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@reg/shadcn/sheet/sheet";
 import {
   Accordion,
   AccordionContent,

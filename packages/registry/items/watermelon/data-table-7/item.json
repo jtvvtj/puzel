@@ -19,7 +19,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/table"
   ],
   "props": {},

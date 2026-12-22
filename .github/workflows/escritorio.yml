@@ -1,5 +1,5 @@
-# Arma y prueba el programa de escritorio en Windows, Linux y Mac. Solo a mano o al publicar una versión (v*):
-# en un repo privado, cada minuto de Mac cuenta como 10 y cada minuto de Windows como 2.
+# Arma y prueba el programa de escritorio en Windows, Linux y Mac. Solo a mano o al publicar una versión (v*),
+# porque tarda bastante.
 #   gh workflow run escritorio.yml -R jtvvtj/puzel                    (sin crear la máquina Linux en Mac)
 #   gh workflow run escritorio.yml -R jtvvtj/puzel -f maquina=true    (además intenta crearla: más minutos de Mac)
 # Con una etiqueta v*, si todo pasa, deja un borrador de versión con los instaladores, SHA256SUMS.txt y sus firmas cosign (se publica a mano).
@@ -189,7 +189,7 @@ jobs:
     needs: [linux-prueba, windows, mac]
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # id-token solo se usa si se activa la firma con registro público (FIRMA_REGISTRO_PUBLICO, cuando el repo sea público)
+    # id-token solo se usa si se activa la firma con registro público (variable FIRMA_REGISTRO_PUBLICO)
     permissions: { contents: write, id-token: write }
     env:
       # cosign (Sigstore) con versión y huella fijas: https://github.com/sigstore/cosign/releases
@@ -217,7 +217,7 @@ jobs:
           echo "$COSIGN_SHA256  $RUNNER_TEMP/cosign" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/cosign"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Firmar SHA256SUMS.txt y cada instalador (llave propia, sin registro público mientras el repo sea privado)
+      - name: Firmar SHA256SUMS.txt y cada instalador (llave propia, sin registro público)
         env:
           COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
           COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
@@ -242,7 +242,7 @@ jobs:
           else
             echo "::warning::Firmado, pero Puzel todavía no trae la llave pública (apps/escritorio/src/firma.ts): las actualizaciones aún no revisan la firma"
           fi
-          # cuando el repo sea público: además, firma sin llave con la identidad de este flujo, anotada en el registro público de Sigstore
+          # si se activó: además, firma sin llave con la identidad de este flujo, anotada en el registro público de Sigstore
           if [ "$REGISTRO_PUBLICO" = true ]; then cosign sign-blob --yes --bundle SHA256SUMS.txt.sigstore.json SHA256SUMS.txt; fi
       - name: Borrador
         env:

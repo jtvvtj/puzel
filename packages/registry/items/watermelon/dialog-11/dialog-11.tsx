@@ -12,9 +12,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@reg/watermelon/dialog/dialog';
+} from '@reg/shadcn/dialog/dialog';
 import { Label } from '@reg/watermelon/label/label';
-import { RadioGroup, RadioGroupItem } from '@reg/watermelon/radio-group/radio-group';
+import { RadioGroup, RadioGroupItem } from '@reg/shadcn/radio-group/radio-group';
 import { Textarea } from '@reg/watermelon/textarea/textarea';
 import React from 'react';
 

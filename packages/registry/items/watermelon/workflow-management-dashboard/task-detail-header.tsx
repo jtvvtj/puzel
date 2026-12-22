@@ -11,14 +11,14 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogFooter,
-} from "@reg/watermelon/dialog/dialog";
+} from "@reg/shadcn/dialog/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import { Badge } from "@reg/watermelon/badge/badge";
 
 export default function TaskDetailHeader() {

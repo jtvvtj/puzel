@@ -29,7 +29,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,  
-} from "@reg/watermelon/dropdown-menu/dropdown-menu"
+} from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import { data } from "./data"
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (

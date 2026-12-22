@@ -4,7 +4,7 @@ import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@reg/watermelon/popover/popover"
+} from "@reg/shadcn/popover/popover"
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const BoardColumn = ({ column, children }: { column: any, children: React.ReactNode }) => {

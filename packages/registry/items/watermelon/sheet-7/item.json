@@ -24,7 +24,7 @@
     "watermelon/input",
     "watermelon/label",
     "watermelon/select",
-    "watermelon/sheet"
+    "shadcn/sheet"
   ],
   "props": {},
   "defaultProps": {},

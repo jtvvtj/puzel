@@ -9,7 +9,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@reg/watermelon/popover/popover'
+} from '@reg/shadcn/popover/popover'
 import { Calendar } from '@reg/watermelon/calendar/calendar'
 import { CalendarIcon } from "lucide-react"
 import { format } from "date-fns"

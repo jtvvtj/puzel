@@ -1,14 +1,13 @@
 /** Inicio: qué quieres hacer, en un rompecabezas, y tus apps. */
 import { useEffect } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Bike, Bot, Calculator, CalendarDays, FolderOpen, Gamepad2, GraduationCap, MessagesSquare, Newspaper, Repeat, Smartphone, Stethoscope, Store, User, Video } from '@/components/icons'
+import { IconoTipoApp, SOBRE_PIEZA } from '@/components/IconoTipoApp'
 import { Tablero, type Tono } from '@/components/Puzle'
 import { Barra, Cabeza, Caja, Dicho, Espera, Foto, Hoja, Lista, Renglon } from '@/components/piezas-ui'
 import { btn } from '@/components/ui'
 import { t as tr, useT } from '@/lib/idioma'
 import { andando, ESTADO, useDatos, useMia, type Opciones, type Resumen, type Version } from '@/lib/taller'
 
-const ICONO: Record<string, typeof Store> = { tienda: Store, pagina: User, reservas: CalendarDays, aprendizaje: GraduationCap, contenido: Newspaper, chat: MessagesSquare, suscripciones: Repeat, archivos: FolderOpen, ia: Bot, salud: Stethoscope, contabilidad: Calculator, delivery: Bike, juego: Gamepad2, video: Video, celular: Smartphone }
 const CORTO: Record<string, string> = {
   get pagina() { return tr('catalogo-inicio.inicio.corto.pagina') },
   get contenido() { return tr('catalogo-inicio.inicio.corto.contenido') },
@@ -36,10 +35,7 @@ export function InicioPage() {
         <Tablero
           etiqueta={t('catalogo-inicio.inicio.que_crear')}
           alto={0.62}
-          piezas={op.tipos.map((t, i) => {
-            const I = ICONO[t.id] ?? Store
-            return { nombre: CORTO[t.id] ?? t.titulo, titulo: t.ejemplo, icono: <I className="size-5 shrink-0" aria-hidden />, tono: TONOS[i % TONOS.length]!, alElegir: () => void ir({ to: '/crear', search: { tipo: t.id } }) }
-          })}
+          piezas={op.tipos.map((t, i) => ({ nombre: <span className="-mx-1 max-[380px]:text-xs max-[340px]:text-[11px] sm:mx-0">{CORTO[t.id] ?? t.titulo}</span>, titulo: t.ejemplo, icono: <IconoTipoApp tipo={t.id} tamano={38} className={`-my-1.5 size-7 sm:-my-1 sm:size-[38px] ${SOBRE_PIEZA}`} />, tono: TONOS[i % TONOS.length]!, alElegir: () => void ir({ to: '/crear', search: { tipo: t.id } }) }))}
         />
       )}
       {!!apps?.length && (

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { agrupar, avances, elegidoDePestana, filas, hallazgos, lugarDe, nodoDe, tecla, urgenciaDe, type Datos } from './arbol'
+import type { MisReglas } from './mis-reglas-tipos'
+import { agrupar, avances, elegidoDePestana, filas, hallazgos, lugarDe, lugaresEn, nodoDe, tecla, urgenciaDe, vistaDePestana, type Datos } from './arbol'
 
 const t = (k: string, v?: Record<string, string | number>) => (v ? `${k}${JSON.stringify(v)}` : k)
 const grupo = (g: string) => `G:${g}`
@@ -46,7 +47,7 @@ describe('los hallazgos de Revisar', () => {
   it('en una carpeta tuya solo hay reglas generales y código limpio', () => {
     const h = hallazgos(datos({ deCarpeta: true }), t, grupo)
     expect(new Set(h.map((x) => x.tipo))).toEqual(new Set(['reglas', 'limpio']))
-    expect(agrupar(h, 'tipo', true).map((g) => g.tipo)).toEqual(['reglas', 'limpio'])
+    expect(agrupar(h, 'tipo', true).map((g) => g.tipo)).toEqual(['reglas', 'limpio', 'mias'])
   })
   it('lee rutas con renglón y descarta lo que no es una ruta', () => {
     expect(lugarDe('src/a.ts:3')).toEqual({ ruta: 'src/a.ts', linea: 3 })
@@ -55,16 +56,16 @@ describe('los hallazgos de Revisar', () => {
     for (const x of ['algo suelto', '../fuera.ts', '/etc/passwd', 'https://x.dev/a', 'LICENSE']) expect(lugarDe(x)).toBeNull()
   })
   it('cuenta cuánto cumple cada tipo', () => {
-    expect(avances(datos())).toEqual({ estructura: { cumple: 11, total: 12 }, pruebas: { cumple: 3, total: 5 }, reglas: { cumple: 15, total: 24 }, limpio: { cumple: 10, total: 11 } })
-    expect(avances(datos({ deCarpeta: true, per: null, lim: null }))).toEqual({ estructura: null, pruebas: null, reglas: null, limpio: null })
+    expect(avances(datos())).toEqual({ estructura: { cumple: 11, total: 12 }, pruebas: { cumple: 3, total: 5 }, reglas: { cumple: 15, total: 24 }, limpio: { cumple: 10, total: 11 }, mias: null })
+    expect(avances(datos({ deCarpeta: true, per: null, lim: null }))).toEqual({ estructura: null, pruebas: null, reglas: null, limpio: null, mias: null })
   })
 })
 
 describe('agrupar', () => {
   const h = hallazgos(datos(), t, grupo)
-  it('por tipo: siempre los cuatro, en el orden del diseño', () => {
+  it('por tipo: siempre los cinco, en el orden del diseño', () => {
     const g = agrupar(h, 'tipo')
-    expect(g.map((x) => [x.tipo, x.items.length])).toEqual([['reglas', 2], ['estructura', 2], ['pruebas', 2], ['limpio', 1]])
+    expect(g.map((x) => [x.tipo, x.items.length])).toEqual([['reglas', 2], ['estructura', 2], ['pruebas', 2], ['limpio', 1], ['mias', 0]])
     expect(agrupar([], 'tipo').every((x) => x.items.length === 0)).toBe(true)
   })
   it('por archivo: cada hallazgo en cada archivo que toca, sin repetir, y «toda la app» al final', () => {
@@ -86,7 +87,7 @@ describe('el árbol', () => {
   const g = agrupar(hallazgos(datos(), t, grupo), 'tipo')
   it('muestra los grupos abiertos (los vacíos y los cerrados, sin hijos)', () => {
     const f = filas(g, new Set(['t:estructura']))
-    expect(f.map((x) => x.nodo)).toEqual(['t:reglas', 't:reglas|runiversalUNI-03', 't:reglas|runiversalUNI-09', 't:estructura', 't:pruebas', 't:pruebas|p7', 't:pruebas|p9', 't:limpio', 't:limpio|llargo'])
+    expect(f.map((x) => x.nodo)).toEqual(['t:reglas', 't:reglas|runiversalUNI-03', 't:reglas|runiversalUNI-09', 't:estructura', 't:pruebas', 't:pruebas|p7', 't:pruebas|p9', 't:limpio', 't:limpio|llargo', 't:mias'])
     expect(filas(agrupar([], 'tipo'), new Set()).every((x) => x.nivel === 1 && !x.abierto)).toBe(true)
   })
   it('se recorre con el teclado como un árbol', () => {
@@ -94,9 +95,9 @@ describe('el árbol', () => {
     const f = filas(g, cerrados)
     expect(tecla(f, 't:reglas', 'ArrowDown')).toEqual({ foco: 't:reglas|runiversalUNI-03' })
     expect(tecla(f, 't:reglas', 'ArrowUp')).toEqual({ foco: 't:reglas' })
-    expect(tecla(f, 't:limpio|llargo', 'ArrowDown')).toEqual({ foco: 't:limpio|llargo' })
+    expect(tecla(f, 't:mias', 'ArrowDown')).toEqual({ foco: 't:mias' })
     expect(tecla(f, 't:pruebas|p9', 'Home')).toEqual({ foco: 't:reglas' })
-    expect(tecla(f, 't:reglas', 'End')).toEqual({ foco: 't:limpio|llargo' })
+    expect(tecla(f, 't:reglas', 'End')).toEqual({ foco: 't:mias' })
     expect(tecla(f, 't:estructura', 'ArrowRight')).toEqual({ foco: 't:estructura', abrir: 't:estructura' })
     expect(tecla(f, 't:pruebas', 'ArrowRight')).toEqual({ foco: 't:pruebas|p7' })
     expect(tecla(f, 't:pruebas', 'ArrowLeft')).toEqual({ foco: 't:pruebas', cerrar: 't:pruebas' })
@@ -106,5 +107,38 @@ describe('el árbol', () => {
   })
   it('las direcciones de antes eligen su revisión', () => {
     expect([elegidoDePestana('como'), elegidoDePestana('pruebas'), elegidoDePestana('fuentes'), elegidoDePestana('urgente'), elegidoDePestana(undefined)]).toEqual([{ grupo: 'estructura' }, { grupo: 'pruebas' }, 'fuentes', null, null])
+  })
+})
+
+describe('las reglas de la persona en el árbol', () => {
+  const mias: MisReglas = {
+    app: 'a1', tipo: 'tienda', resumen: { cumple: 1, falla: 1, persona: 0, apagadas: 0 }, comprobando: false,
+    reglas: [
+      { id: 'x1', texto: 'No decir barato', modo: 'comprueba', alcance: 'siempre', activa: true, creada: '', prueba: { que: { forma: 'texto', busca: 'barato', debe: 'no_aparecer' }, enPalabras: 'Busca «barato»', huella: 'h', aprobada: true }, resultado: { estado: 'falla', detalle: 'Aparece en src/api.ts:3 y src/api.ts:9.', cuando: '2026-12-22T00:00:00Z', vieja: true } },
+      { id: 'x2', texto: 'Con el signo $', modo: 'comprueba', alcance: 'siempre', activa: true, creada: '', prueba: { que: { forma: 'pantalla', ruta: '/', sesion: 'sin', seVe: '$' }, enPalabras: 'Mira el inicio', huella: 'h', aprobada: true }, resultado: { estado: 'cumple', detalle: '', cuando: '2026-12-22T00:00:00Z' } },
+    ],
+  }
+  const h = hallazgos(datos({ mias }), t, grupo)
+  it('la que falla entra entre lo importante, con su pedido y sus archivos', () => {
+    expect(h.map((x) => x.clave).slice(0, 4)).toEqual(['p7', 'runiversalUNI-03', 'mx1', 'p9'])
+    const m = h[2]!
+    expect(m).toMatchObject({ tipo: 'mias', titulo: 'No decir barato', mia: { id: 'x1', prueba: 'Busca «barato»', vieja: true }, lugares: [{ ruta: 'src/api.ts', linea: 3 }, { ruta: 'src/api.ts', linea: 9 }] })
+    expect(m.pedido).toContain('«No decir barato»')
+    expect(urgenciaDe(m)).toBe('media')
+    expect(avances(datos({ mias })).mias).toEqual({ cumple: 1, total: 2 })
+  })
+  it('sale por tipo, por archivo una sola vez, y también en una carpeta tuya', () => {
+    expect(agrupar(h, 'tipo').at(-1)).toMatchObject({ clave: 't:mias', items: [{ clave: 'mx1' }] })
+    expect(agrupar(h, 'archivo').find((g) => g.ruta === 'src/api.ts')!.items.filter((x) => x.clave === 'mx1')).toHaveLength(1)
+    expect(hallazgos(datos({ mias, deCarpeta: true }), t, grupo).some((x) => x.clave === 'mx1')).toBe(true)
+  })
+  it('saca los archivos de una frase y no inventa otros', () => {
+    expect(lugaresEn('Está en «src/a.tsx:3», index.html:7 y src/b.ts.')).toEqual([{ ruta: 'src/a.tsx', linea: 3 }, { ruta: 'index.html', linea: 7 }, { ruta: 'src/b.ts' }])
+    expect(hallazgos({ ...({} as Datos), deCarpeta: true, pagina: false, mias: { app: 'a', tipo: 'otra', comprobando: false, resumen: { cumple: 0, falla: 1, persona: 0, apagadas: 0 }, reglas: [{ id: 'r', texto: 'x', modo: 'comprueba', alcance: { app: 'a' }, activa: true, creada: '', prueba: { que: { forma: 'texto', busca: 'x', debe: 'no_aparecer' }, enPalabras: '', huella: 'h', aprobada: true }, resultado: { estado: 'falla', detalle: 'x', cuando: '2026-12-22', lugares: ['app/(tienda)/mi página/[id].tsx:3'] } }] } } as Datos, (k) => k, (g) => g)[0]?.lugares).toEqual([{ ruta: 'app/(tienda)/mi página/[id].tsx', linea: 3 }])
+    expect(lugaresEn('La página / respondió 404 a las 10:30 (https://x.dev/a.html), versión 2.1')).toEqual([])
+  })
+  it('«?pestana=mias» abre Mis reglas; las direcciones de antes, la revisión', () => {
+    expect(['mias', 'pruebas', 'fuentes', undefined].map(vistaDePestana)).toEqual(['mias', 'revision', 'revision', 'revision'])
+    expect(elegidoDePestana('mias')).toBeNull()
   })
 })

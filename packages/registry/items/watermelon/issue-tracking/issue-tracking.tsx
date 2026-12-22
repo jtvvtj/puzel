@@ -48,7 +48,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import { Separator } from "@reg/watermelon/separator/separator"
 import { Button } from "@reg/watermelon/button/button"
 

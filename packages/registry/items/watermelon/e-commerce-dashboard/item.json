@@ -33,7 +33,7 @@
     "watermelon/avatar",
     "watermelon/badge",
     "watermelon/card",
-    "watermelon/dropdown-menu",
+    "shadcn/dropdown-menu",
     "watermelon/select",
     "watermelon/separator",
     "watermelon/table",

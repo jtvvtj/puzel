@@ -22,7 +22,7 @@
     "shadcn/scroll-area",
     "watermelon/button",
     "watermelon/card",
-    "watermelon/tabs"
+    "shadcn/tabs"
   ],
   "props": {
     "badge": {

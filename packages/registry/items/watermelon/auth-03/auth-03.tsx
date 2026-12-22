@@ -5,7 +5,7 @@ import { Button } from "@reg/watermelon/button/button";
 import { Input } from "@reg/watermelon/input/input";
 import { Label } from "@reg/watermelon/label/label";
 import { Separator } from "@reg/watermelon/separator/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
 import {
   MdEmail,
   MdLock,

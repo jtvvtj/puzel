@@ -7,7 +7,7 @@ import {
   FaLayerGroup,
 } from "react-icons/fa";
 
-import { RadioGroup, RadioGroupItem } from "@reg/watermelon/radio-group/radio-group";
+import { RadioGroup, RadioGroupItem } from "@reg/shadcn/radio-group/radio-group";
 
 const RadioGroup13 = () => {
   const id = useId();

@@ -1,0 +1,14 @@
+name: Una idea / An idea
+description: Algo que te gustaría que Puzel hiciera. Puedes escribir en español o en inglés.
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: Qué quieres lograr, description: 'Cuenta el problema antes que la solución.' }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Cómo te gustaría que funcionara }
+  - type: checkboxes
+    attributes:
+      label: ¿Quieres ayudar a hacerlo?
+      options:
+        - label: Sí, puedo proponer el cambio

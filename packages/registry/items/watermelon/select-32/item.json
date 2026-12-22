@@ -22,7 +22,7 @@
   "registryDependencies": [
     "watermelon/button",
     "watermelon/label",
-    "watermelon/popover"
+    "shadcn/popover"
   ],
   "props": {},
   "defaultProps": {},

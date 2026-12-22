@@ -10,7 +10,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@reg/watermelon/dropdown-menu/dropdown-menu'
+} from '@reg/shadcn/dropdown-menu/dropdown-menu'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@reg/watermelon/table/table'
 
 type Discontinued = 'no' | 'yes'

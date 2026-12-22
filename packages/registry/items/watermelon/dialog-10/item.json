@@ -20,7 +20,7 @@
     "watermelon/avatar",
     "watermelon/button",
     "watermelon/checkbox",
-    "watermelon/dialog",
+    "shadcn/dialog",
     "watermelon/input",
     "watermelon/label"
   ],

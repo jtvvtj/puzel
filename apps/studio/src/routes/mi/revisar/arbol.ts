@@ -1,14 +1,16 @@
 /**
  * «Revisar tu app» como árbol (diseño B): junta lo que encontró cada revisión (cómo está hecha, pruebas de uso, reglas
- * generales y código limpio) en una lista de hallazgos, los agrupa por tipo, por archivo o por urgencia, y arma las
+ * generales, código limpio y las reglas de la persona) en una lista de hallazgos, los agrupa por tipo, por archivo o por urgencia, y arma las
  * filas visibles del árbol con su manejo de teclado. Sin React: se prueba en arbol.test.ts.
  */
 import type { DatosLimpio } from '@/escritorio/Limpio'
 import type { DatosPerfil } from '@/escritorio/Perfil'
 import type { DatosPruebas, Revision } from '../paginas'
+import type { MisReglas } from './mis-reglas-tipos'
+import { avanceMias, pedidoDe, queFallan } from './mis-reglas'
 
-export type Tipo = 'estructura' | 'pruebas' | 'reglas' | 'limpio'
-export const TIPOS: readonly Tipo[] = ['reglas', 'estructura', 'pruebas', 'limpio']
+export type Tipo = 'estructura' | 'pruebas' | 'reglas' | 'limpio' | 'mias'
+export const TIPOS: readonly Tipo[] = ['reglas', 'estructura', 'pruebas', 'limpio', 'mias']
 export type Urgencia = 'alta' | 'media' | 'baja'
 export const URGENCIAS: readonly Urgencia[] = ['alta', 'media', 'baja']
 export type Modo = 'tipo' | 'archivo' | 'urgencia'
@@ -38,6 +40,8 @@ export interface Hallazgo {
   pedido?: string
   /** Si en vez de un arreglo hay que correr la revisión. */
   accion?: Accion
+  /** Una regla de la persona: su id, cómo se comprobó y si la app cambió desde entonces. */
+  mia?: { id: string; prueba: string; vieja: boolean }
 }
 
 export interface Datos {
@@ -47,6 +51,7 @@ export interface Datos {
   pru: DatosPruebas | null
   per: DatosPerfil | null
   lim: DatosLimpio | null
+  mias?: MisReglas | null
 }
 type T = (clave: string, vars?: Record<string, string | number>) => string
 
@@ -61,6 +66,22 @@ export function lugarDe(x: string): Lugar | null {
   if (!ruta || /\s/.test(ruta) || ruta.includes('..') || ruta.startsWith('/') || /^[a-z]+:\/\//i.test(ruta)) return null
   if (!/[./]/.test(ruta)) return null
   return m ? { ruta, linea: Number(m[2]) } : { ruta }
+}
+
+/** «app/(tienda)/mi página.tsx:3», tal como lo manda el motor: puede tener espacios o paréntesis. */
+const lugarExacto = (x: string): Lugar => {
+  const m = /^(.*):(\d+)$/.exec(x)
+  return m ? { ruta: m[1]!, linea: Number(m[2]) } : { ruta: x }
+}
+
+/** Los lugares del código nombrados dentro de una frase («está en src/a.ts:12 y src/b.ts»), sin repetir. */
+export function lugaresEn(frase: string): Lugar[] {
+  const por = new Map<string, Lugar>()
+  for (const x of frase.split(/[\s,;()«»"'`，；（）、。]+/)) {
+    const l = lugarDe(x.replace(/[.:]+$/, ''))
+    if (l && /\.[a-z]\w*$/i.test(l.ruta) && (l.linea || l.ruta.includes('/'))) por.set(`${l.ruta}:${l.linea ?? ''}`, l)
+  }
+  return [...por.values()]
 }
 
 /** Todo lo que hay por ver, de lo más urgente a lo menos. */
@@ -99,6 +120,9 @@ export function hallazgos(d: Datos, t: T, grupoPrueba: (g: string) => string): H
     if (d.rev.colores.length)
       u.push({ clave: 'colores', tipo: 'estructura', peso: 30, titulo: t('pantalla-revisar.revisar.colores_sueltos'), detalle: `${t('pantalla-revisar.revisar.colores_sueltos_detalle', { n: d.rev.colores.length })} ${t('pantalla-mi-3.revisar.colores_detalle_muchos')}`, tema: t('pantalla-revisar.revisar.colores_sueltos'), lugares: d.rev.colores.map((c) => ({ ruta: c.archivo, nota: t('pantalla-mi-3.revisar.colores_cuenta', { n: c.colores }) })), pedido: `Junta los colores sueltos en un solo lugar, sin que cambie cómo se ve nada. Están en: ${d.rev.colores.slice(0, 12).map((c) => c.archivo).join(', ')}.` })
   }
+  // las reglas que escribió la persona y no se cumplen: importantes (son suyas), sin adelantarse a una falla de seguridad
+  for (const r of queFallan(d.mias, d.deCarpeta))
+    u.push({ clave: `m${r.id}`, tipo: 'mias', peso: 110, titulo: r.texto, detalle: r.resultado.detalle, tema: t('pantalla-revisar.arbol.toda_la_app'), lugares: r.resultado.lugares?.map(lugarExacto) ?? lugaresEn(r.resultado.detalle), pedido: pedidoDe(r), mia: { id: r.id, prueba: r.prueba!.enPalabras, vieja: !!r.resultado.vieja } })
   return u.sort((x, y) => y.peso - x.peso)
 }
 
@@ -113,6 +137,7 @@ export function avances(d: Datos): Record<Tipo, { cumple: number; total: number 
     pruebas: d.pru && !d.deCarpeta ? { cumple: d.pru.reglas?.cumple ?? 0, total: d.pru.reglas?.total ?? 0 } : null,
     reglas: per ? per.secciones.reduce((s, x) => ({ cumple: s.cumple + x.puntaje.cumple, total: s.total + x.puntaje.total }), { cumple: 0, total: 0 }) : null,
     limpio: lim ? lim.puntaje : null,
+    mias: avanceMias(d.mias, d.deCarpeta),
   }
 }
 
@@ -125,10 +150,10 @@ export interface Grupo {
   items: Hallazgo[]
 }
 
-/** Arma los grupos. Por tipo salen siempre los cuatro (o los dos de una carpeta tuya), aunque estén vacíos. */
+/** Arma los grupos. Por tipo salen siempre los cinco (o los tres de una carpeta tuya), aunque estén vacíos. */
 export function agrupar(lista: Hallazgo[], modo: Modo, deCarpeta = false): Grupo[] {
   if (modo === 'tipo')
-    return TIPOS.filter((k) => !deCarpeta || k === 'reglas' || k === 'limpio').map((k) => ({ clave: `t:${k}`, tipo: k, items: lista.filter((h) => h.tipo === k) }))
+    return TIPOS.filter((k) => !deCarpeta || k === 'reglas' || k === 'limpio' || k === 'mias').map((k) => ({ clave: `t:${k}`, tipo: k, items: lista.filter((h) => h.tipo === k) }))
   if (modo === 'urgencia') return URGENCIAS.map((k) => ({ clave: `u:${k}`, urgencia: k, items: lista.filter((h) => urgenciaDe(h) === k) })).filter((g) => g.items.length)
   // por archivo: un hallazgo sale en cada archivo que toca (una vez por archivo); los que no tocan uno, en «toda la app»
   const por = new Map<string, Hallazgo[]>()
@@ -181,6 +206,10 @@ export function tecla(fs: Fila[], foco: string, k: string): { foco: string; abri
   }
   return null
 }
+
+/** Las dos vistas de Revisar. «?pestana=mias» es Mis reglas; cualquier otra (también las de antes), la revisión. */
+export type Vista = 'revision' | 'mias'
+export const vistaDePestana = (p: string | undefined): Vista => (p === 'mias' ? 'mias' : 'revision')
 
 /** «?pestana=» de las direcciones de antes → qué queda elegido. */
 export function elegidoDePestana(p: string | undefined): { grupo: Tipo } | 'fuentes' | null {

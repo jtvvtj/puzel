@@ -1,5 +1,5 @@
 import { IconActivity, IconCloudLock, IconServer } from '@tabler/icons-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@reg/watermelon/tabs/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@reg/shadcn/tabs/tabs'
 
 const systems = [
   {

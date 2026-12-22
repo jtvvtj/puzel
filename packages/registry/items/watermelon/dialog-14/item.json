@@ -20,7 +20,7 @@
   ],
   "registryDependencies": [
     "watermelon/button",
-    "watermelon/dialog",
+    "shadcn/dialog",
     "watermelon/input",
     "watermelon/label"
   ],

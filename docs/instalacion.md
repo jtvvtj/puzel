@@ -1,6 +1,12 @@
 # Instalación
 
-## En una línea (Linux, macOS, Windows con WSL)
+La forma más simple es el programa de escritorio: bájalo de [puzelagent.com](https://puzelagent.com) y sigue los pasos de [escritorio.md](escritorio.md#instalarlo). En Mac, la primera vez hay que permitirlo en **Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente**.
+
+Lo que sigue es para instalarlo desde la terminal.
+
+En un Mac usa el programa de escritorio. La línea de abajo también instala ahí, pero sin él Puzel no puede encerrar a la IA y «Crear» no la deja trabajar.
+
+## En una línea (Linux y Windows con WSL)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jtvvtj/puzel/main/install.sh | bash
@@ -20,11 +26,15 @@ git clone https://github.com/jtvvtj/puzel && cd puzel
 ./install.sh          # usa esta misma carpeta
 ```
 
-Mientras el repo sea privado, clónalo con `gh repo clone jtvvtj/puzel`: la línea con `curl` funcionará cuando sea público.
-
 ## Ubuntu 23.10 o más nuevo (sin WSL)
 
-Ubuntu bloquea el mecanismo con que Puzel aísla al asistente, y sin él «Crear» no lo abre. `puzel doctor` lo detecta y da el comando para permitirlo. Ese comando quita una protección extra de Ubuntu para todos los programas: decide tú si te conviene. Lo demás funciona igual.
+Ubuntu bloquea el mecanismo con que Puzel aísla al asistente, y sin él «Crear» no lo abre. Pasa igual con el AppImage, con el `.deb` y al instalar desde la terminal. Para permitirlo:
+
+```bash
+echo kernel.apparmor_restrict_unprivileged_userns=0 | sudo tee /etc/sysctl.d/60-puzel.conf && sudo sysctl --system
+```
+
+Ese comando quita una protección extra de Ubuntu para todos los programas: decide tú si te conviene. Lo demás funciona igual.
 
 ## Windows
 

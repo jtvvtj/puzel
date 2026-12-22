@@ -9,7 +9,7 @@ import {
 } from "@reg/shadcn/navigation-menu/navigation-menu";
 import { Button } from "@reg/watermelon/button/button";
 import { Badge } from "@reg/watermelon/badge/badge";
-import { Sheet, SheetContent, SheetTrigger } from "@reg/watermelon/sheet/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@reg/shadcn/sheet/sheet";
 import { Input } from "@reg/watermelon/input/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@reg/watermelon/avatar/avatar";
 import {
@@ -19,7 +19,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import {
   Accordion,
   AccordionContent,

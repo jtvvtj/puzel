@@ -6,8 +6,8 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@reg/watermelon/popover/popover';
-import { Progress } from '@reg/watermelon/progress/progress';
+} from '@reg/shadcn/popover/popover';
+import { Progress } from '@reg/shadcn/progress/progress';
 import { Separator } from '@reg/watermelon/separator/separator';
 import { cn } from '@reg/lib/utils';
 

@@ -1,5 +1,5 @@
 import { Label } from "@reg/watermelon/label/label";
-import { RadioGroup, RadioGroupItem } from "@reg/watermelon/radio-group/radio-group";
+import { RadioGroup, RadioGroupItem } from "@reg/shadcn/radio-group/radio-group";
 import { FaSun, FaMoon, FaDesktop } from "react-icons/fa";
 
 const RadioGroup3 = () => {

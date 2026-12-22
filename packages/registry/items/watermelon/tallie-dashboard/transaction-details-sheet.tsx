@@ -15,7 +15,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from "@reg/watermelon/sheet/sheet";
+} from "@reg/shadcn/sheet/sheet";
 import {
   getTransactionDetails,
   type BatchStatus,

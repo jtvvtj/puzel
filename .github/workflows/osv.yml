@@ -1,7 +1,7 @@
 # Busca fallas de seguridad conocidas en las dependencias fijadas (pnpm-lock.yaml) con OSV-Scanner de Google.
 # Semanal (los lunes, para enterarse de fallas publicadas después de fijar una versión), en cada PR que toque el
 # lockfile, y a mano. Si encuentra algo, la ejecución falla y GitHub le manda un correo al dueño del repo.
-# No sube resultados a la pestaña Seguridad: en un repo privado eso pide GitHub Advanced Security (de pago).
+# La lista queda en el resumen de la ejecución, no en la pestaña Seguridad.
 # Para aceptar una falla a sabiendas, anótala en osv-scanner.toml en la raíz (ver README de esta carpeta).
 name: OSV-Scanner
 on:

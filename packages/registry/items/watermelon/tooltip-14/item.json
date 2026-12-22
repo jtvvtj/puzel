@@ -22,8 +22,8 @@
   "registryDependencies": [
     "watermelon/avatar",
     "watermelon/button",
-    "watermelon/hover-card",
-    "watermelon/progress"
+    "shadcn/hover-card",
+    "shadcn/progress"
   ],
   "props": {},
   "defaultProps": {},

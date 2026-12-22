@@ -3,7 +3,7 @@
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
 <!-- Regenerar: pnpm --filter @puzel/registry notices -->
 
-Este repositorio incluye código de **68 librerías de terceros** (9.844 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
+Este repositorio incluye código de **68 librerías de terceros** (9.792 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
 > [!WARNING]
 > **Aceternity UI**, **Animate UI**, **React Bits** tienen licencias **restringidas**: se pueden usar dentro de aplicaciones, pero no redistribuir ni vender los componentes en sí. Por eso el Studio los marca como «Uso privado» y el exportador del canvas advierte y los señala en el README y THIRD_PARTY_NOTICES del proyecto exportado.
@@ -16,7 +16,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | --- | ---: | --- | --- | --- |
 | [8bitcn](#8bitcn) | 100 | MIT | Permisiva | <https://github.com/TheOrcDev/8bitcn-ui> |
 | [Aceternity UI](#aceternity-ui) | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | <https://ui.aceternity.com> |
-| [Animata](#animata) | 202 | MIT | Permisiva | <https://github.com/codse/animata> |
+| [Animata](#animata) | 201 | MIT | Permisiva | <https://github.com/codse/animata> |
 | [Animate UI](#animate-ui) | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | <https://github.com/imskyleen/animate-ui> |
 | [Agentero](#agentero) | 11 | MIT | Permisiva | <https://github.com/poco-ai/Agentero> |
 | [atlas](#atlas) | 26 | Apache-2.0 | Permisiva | <https://github.com/tryatlas/atlas> |
@@ -56,7 +56,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Kibo UI](#kibo-ui) | 90 | MIT | Permisiva | <https://github.com/shadcnblocks/kibo> |
 | [Kokonut UI](#kokonut-ui) | 116 | MIT | Permisiva | <https://github.com/kokonut-labs/kokonutui> |
 | [Lucide Animated](#lucide-animated) | 469 | MIT | Permisiva | <https://github.com/pqoqubbw/icons> |
-| [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
+| [Magic UI](#magic-ui) | 169 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
 | [Mamba UI](#mamba-ui) | 141 | MIT | Permisiva | <https://github.com/Microwawe/mamba-ui> |
 | [Motion Primitives](#motion-primitives) | 33 | MIT | Permisiva | <https://github.com/ibelick/motion-primitives> |
 | [Puzel Lottie](#puzel-lottie) | 8 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
@@ -68,7 +68,7 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [React Native Reusables](#react-native-reusables) | 31 | MIT | Permisiva | <https://github.com/founded-labs/react-native-reusables> |
 | [shadcn/ui](#shadcnui) | 194 | MIT | Permisiva | <https://github.com/shadcn-ui/ui> |
 | [SmoothUI](#smoothui) | 261 | MIT | Permisiva | <https://github.com/educlopez/smoothui> |
-| [Spectrum UI](#spectrum-ui) | 270 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
+| [Spectrum UI](#spectrum-ui) | 269 | Apache-2.0 | Permisiva | <https://github.com/arihantcodes/spectrum-ui> |
 | [Systaliko UI](#systaliko-ui) | 101 | MIT | Permisiva | <https://github.com/YoucefBnm/Systaliko-UI> |
 | [Tailark](#tailark) | 189 | MIT | Permisiva | <https://github.com/tailark/blocks> |
 | [Tailblocks](#tailblocks) | 126 | MIT | Permisiva | <https://github.com/mertJF/tailblocks> |
@@ -76,11 +76,11 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Tamagui](#tamagui) | 17 | MIT | Permisiva | <https://github.com/tamagui/tamagui> |
 | [Tremor](#tremor) | 37 | Apache-2.0 | Permisiva | <https://github.com/tremorlabs/tremor> |
 | [UI Layouts](#ui-layouts) | 267 | MIT | Permisiva | <https://github.com/ui-layouts/uilayouts> |
-| [Uiable](#uiable) | 127 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
+| [Uiable](#uiable) | 122 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
 | [UI TripleD](#ui-tripled) | 153 | MIT | Permisiva | <https://github.com/moumen-soliman/uitripled> |
 | [Uiverse](#uiverse) | 1310 | MIT | Permisiva | <https://github.com/uiverse-io/galaxy> |
 | [Vanta.js](#vantajs) | 13 | MIT | Permisiva | <https://github.com/tengbao/vanta> |
-| [Watermelon UI](#watermelon-ui) | 979 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
+| [Watermelon UI](#watermelon-ui) | 937 | MIT | Permisiva | <https://github.com/WatermelonCorp/watermelon-platform> |
 | [Wigggle UI](#wigggle-ui) | 86 | MIT | Permisiva | <https://github.com/wigggle-ui/ui> |
 
 ## Librerías vendorizadas
@@ -174,7 +174,7 @@ Thank you for supporting the authors by adhering to these licensing terms.
 
 ### Animata
 
-- **Carpeta:** `packages/registry/items/animata/` (202 componentes)
+- **Carpeta:** `packages/registry/items/animata/` (201 componentes)
 - **Sitio:** <https://animata.design>
 - **Repositorio:** <https://github.com/codse/animata>
 - **Licencia:** MIT — Permisiva
@@ -2555,7 +2555,7 @@ SOFTWARE.
 
 ### Magic UI
 
-- **Carpeta:** `packages/registry/items/magicui/` (172 componentes)
+- **Carpeta:** `packages/registry/items/magicui/` (169 componentes)
 - **Sitio:** <https://magicui.design>
 - **Repositorio:** <https://github.com/magicuidesign/magicui>
 - **Licencia:** MIT — Permisiva
@@ -3010,7 +3010,7 @@ SOFTWARE.
 
 ### Spectrum UI
 
-- **Carpeta:** `packages/registry/items/spectrumui/` (270 componentes)
+- **Carpeta:** `packages/registry/items/spectrumui/` (269 componentes)
 - **Sitio:** <https://ui.spectrumhq.in>
 - **Repositorio:** <https://github.com/arihantcodes/spectrum-ui>
 - **Licencia:** Apache-2.0 — Permisiva
@@ -3712,7 +3712,7 @@ SOFTWARE.
 
 ### Uiable
 
-- **Carpeta:** `packages/registry/items/uiable/` (127 componentes)
+- **Carpeta:** `packages/registry/items/uiable/` (122 componentes)
 - **Sitio:** <https://uiable.com>
 - **Repositorio:** <https://github.com/codedthemes/uiable>
 - **Licencia:** MIT — Permisiva
@@ -3843,7 +3843,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### Watermelon UI
 
-- **Carpeta:** `packages/registry/items/watermelon/` (979 componentes)
+- **Carpeta:** `packages/registry/items/watermelon/` (937 componentes)
 - **Sitio:** <https://ui.watermelon.sh>
 - **Repositorio:** <https://github.com/WatermelonCorp/watermelon-platform>
 - **Licencia:** MIT — Permisiva

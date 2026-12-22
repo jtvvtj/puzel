@@ -17,7 +17,7 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "watermelon/tabs"
+    "shadcn/tabs"
   ],
   "props": {},
   "defaultProps": {},

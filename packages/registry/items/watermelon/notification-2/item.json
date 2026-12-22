@@ -24,7 +24,7 @@
     "watermelon/badge",
     "watermelon/button",
     "watermelon/card",
-    "watermelon/tabs"
+    "shadcn/tabs"
   ],
   "props": {
     "heading": {

@@ -30,10 +30,10 @@
     "watermelon/button",
     "watermelon/card",
     "watermelon/collapsible",
-    "watermelon/dialog",
+    "shadcn/dialog",
     "watermelon/input",
     "watermelon/label",
-    "watermelon/popover",
+    "shadcn/popover",
     "watermelon/select",
     "watermelon/separator",
     "shadcn/sidebar"

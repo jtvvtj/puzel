@@ -1,11 +1,19 @@
-name: Algo no funciona
-description: Cuéntanos qué pasó
+name: Algo no funciona / Something is broken
+description: Cuéntanos qué pasó. Puedes escribir en español o en inglés.
+labels: [bug]
 body:
   - type: textarea
-    attributes: { label: Qué hiciste y qué pasó, description: 'Si puedes, pega el mensaje tal cual (sin claves).' }
+    attributes: { label: Qué hiciste y qué pasó, description: 'Los pasos, uno por uno. Si puedes, pega el mensaje tal cual (sin claves) o una captura.' }
     validations: { required: true }
   - type: textarea
     attributes: { label: Qué esperabas }
-  - type: textarea
-    attributes: { label: Resultado de «puzel doctor», render: text }
+  - type: input
+    attributes: { label: Versión de Puzel, placeholder: 0.7.0 }
     validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Sistema
+      options: [Windows, Mac con Apple Silicon, Mac con Intel, 'Linux (AppImage)', 'Linux (.deb)', Instalado desde la terminal]
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Resultado de «puzel doctor», description: 'Solo si lo instalaste desde la terminal. Borra lo que no quieras mostrar.', render: text }

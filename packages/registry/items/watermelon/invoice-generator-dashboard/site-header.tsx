@@ -18,12 +18,12 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@reg/watermelon/dialog/dialog";
+} from "@reg/shadcn/dialog/dialog";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@reg/watermelon/popover/popover";
+} from "@reg/shadcn/popover/popover";
 import { Input } from "@reg/watermelon/input/input";
 import { Label } from "@reg/watermelon/label/label";
 

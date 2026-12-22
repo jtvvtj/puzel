@@ -10,7 +10,7 @@ import {
     CollapsibleContent,
     CollapsibleTrigger
 } from "@reg/watermelon/collapsible/collapsible"
-import { RadioGroup, RadioGroupItem } from "@reg/watermelon/radio-group/radio-group"
+import { RadioGroup, RadioGroupItem } from "@reg/shadcn/radio-group/radio-group"
 import { Label } from "@reg/watermelon/label/label"
 import { Input } from "@reg/watermelon/input/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@reg/watermelon/select/select"

@@ -62,13 +62,13 @@ La tabla siguiente la regenera el script; no la edites a mano.
 
 <!-- tabla-licencias:inicio (generado por packages/registry/scripts/notices.ts) -->
 
-68 librerías · 9.844 componentes.
+68 librerías · 9.792 componentes.
 
 | Librería | Carpeta | Componentes | Licencia | Tipo | ¿Export público? | Fuente |
 | --- | --- | ---: | --- | --- | --- | --- |
 | 8bitcn | `8bitcn` | 100 | MIT | Permisiva | Sí | <https://github.com/TheOrcDev/8bitcn-ui> |
 | Aceternity UI | `aceternity` | 117 | Aceternity UI License | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://ui.aceternity.com> |
-| Animata | `animata` | 202 | MIT | Permisiva | Sí | <https://github.com/codse/animata> |
+| Animata | `animata` | 201 | MIT | Permisiva | Sí | <https://github.com/codse/animata> |
 | Animate UI | `animate-ui` | 132 | MIT + Commons Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/imskyleen/animate-ui> |
 | Agentero | `app-agentero` | 11 | MIT | Permisiva | Sí | <https://github.com/poco-ai/Agentero> |
 | atlas | `app-atlas` | 26 | Apache-2.0 | Permisiva | Sí | <https://github.com/tryatlas/atlas> |
@@ -108,7 +108,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Kibo UI | `kibo-ui` | 90 | MIT | Permisiva | Sí | <https://github.com/shadcnblocks/kibo> |
 | Kokonut UI | `kokonut-ui` | 116 | MIT | Permisiva | Sí | <https://github.com/kokonut-labs/kokonutui> |
 | Lucide Animated | `lucide-animated` | 469 | MIT | Permisiva | Sí | <https://github.com/pqoqubbw/icons> |
-| Magic UI | `magicui` | 172 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
+| Magic UI | `magicui` | 169 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
 | Mamba UI | `mamba` | 141 | MIT | Permisiva | Sí | <https://github.com/Microwawe/mamba-ui> |
 | Motion Primitives | `motion-primitives` | 33 | MIT | Permisiva | Sí | <https://github.com/ibelick/motion-primitives> |
 | Puzel Lottie | `puzel-lottie` | 8 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
@@ -120,7 +120,7 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | React Native Reusables | `rn-reusables` | 31 | MIT | Permisiva | Sí | <https://github.com/founded-labs/react-native-reusables> |
 | shadcn/ui | `shadcn` | 194 | MIT | Permisiva | Sí | <https://github.com/shadcn-ui/ui> |
 | SmoothUI | `smoothui` | 261 | MIT | Permisiva | Sí | <https://github.com/educlopez/smoothui> |
-| Spectrum UI | `spectrumui` | 270 | Apache-2.0 | Permisiva | Sí | <https://github.com/arihantcodes/spectrum-ui> |
+| Spectrum UI | `spectrumui` | 269 | Apache-2.0 | Permisiva | Sí | <https://github.com/arihantcodes/spectrum-ui> |
 | Systaliko UI | `systaliko-ui` | 101 | MIT | Permisiva | Sí | <https://github.com/YoucefBnm/Systaliko-UI> |
 | Tailark | `tailark` | 189 | MIT | Permisiva | Sí | <https://github.com/tailark/blocks> |
 | Tailblocks | `tailblocks` | 126 | MIT | Permisiva | Sí | <https://github.com/mertJF/tailblocks> |
@@ -128,11 +128,11 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Tamagui | `tamagui` | 17 | MIT | Permisiva | Sí | <https://github.com/tamagui/tamagui> |
 | Tremor | `tremor` | 37 | Apache-2.0 | Permisiva | Sí | <https://github.com/tremorlabs/tremor> |
 | UI Layouts | `ui-layouts` | 267 | MIT | Permisiva | Sí | <https://github.com/ui-layouts/uilayouts> |
-| Uiable | `uiable` | 127 | MIT | Permisiva | Sí | <https://github.com/codedthemes/uiable> |
+| Uiable | `uiable` | 122 | MIT | Permisiva | Sí | <https://github.com/codedthemes/uiable> |
 | UI TripleD | `uitripled` | 153 | MIT | Permisiva | Sí | <https://github.com/moumen-soliman/uitripled> |
 | Uiverse | `uiverse` | 1310 | MIT | Permisiva | Sí | <https://github.com/uiverse-io/galaxy> |
 | Vanta.js | `vanta` | 13 | MIT | Permisiva | Sí | <https://github.com/tengbao/vanta> |
-| Watermelon UI | `watermelon` | 979 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
+| Watermelon UI | `watermelon` | 937 | MIT | Permisiva | Sí | <https://github.com/WatermelonCorp/watermelon-platform> |
 | Wigggle UI | `wigggle-ui` | 86 | MIT | Permisiva | Sí | <https://github.com/wigggle-ui/ui> |
 
 <!-- tabla-licencias:fin -->

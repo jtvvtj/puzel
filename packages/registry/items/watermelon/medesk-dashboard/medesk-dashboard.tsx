@@ -43,7 +43,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu";
+} from "@reg/shadcn/dropdown-menu/dropdown-menu";
 import {
   dashboardAppointmentStatusFilters,
   dashboardTimelineData,
@@ -64,7 +64,7 @@ import {
   SheetContent,
   SheetDescription,
   SheetTitle,
-} from "@reg/watermelon/sheet/sheet";
+} from "@reg/shadcn/sheet/sheet";
 
 const dashboardColors = {
   scheduled: "var(--dashboard-scheduled)",

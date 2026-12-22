@@ -14,6 +14,7 @@ import { cn } from '@/lib/cn'
 import { IDIOMAS, useIdioma, useT, type Idioma } from '@/lib/idioma'
 import { andando, detalleDe, ESTADO, pedir, textoDe, useDatos, useMia, type AppT, type Resumen, type Version } from '@/lib/taller'
 import { MiAppPage, Versiones } from '@/routes/mi/MiAppPage'
+import { SinTerminar } from '@/routes/mi/paginas'
 import { SIMPLE } from '@/lib/computador'
 import { useAjustes, type AjustesT } from './ajustes'
 import { Archivos, type PanelLado } from './Archivos'
@@ -354,23 +355,25 @@ function TuComputador() {
 }
 
 /** Lo común de las páginas que necesitan una app hecha. */
-function ConApp({ children, para }: { children: (a: Resumen) => ReactNode; para: string }) {
+function ConApp({ children, para, titulo }: { children: (a: Resumen) => ReactNode; para: string; titulo: string }) {
   const { app, apps } = useMiApp()
   if (!apps) return <Espera />
-  if (!app?.hecha) return <SinApp para={para} />
+  // sin app, la invitación a elegir una; con una app que todavía se está armando, lo que falta (como en Revisar y Terminar)
+  if (!app) return <SinApp para={para} />
+  if (!app.hecha) return <Hoja titulo={titulo}><SinTerminar app={app} /></Hoja>
   return children(app)
 }
 
 // ---------------------------------------------------------------- archivos
 export const ArchivosPage = () => {
   const t = useT()
-  return <ConApp para={t('pantalla-ajustes-2.archivos.para')}>{(a) => <Archivos key={a.id} a={a} />}</ConApp>
+  return <ConApp titulo={t('pantalla-ajustes-2.archivos.titulo')} para={t('pantalla-ajustes-2.archivos.para')}>{(a) => <Archivos key={a.id} a={a} />}</ConApp>
 }
 
 // ---------------------------------------------------------------- versiones
 export const VersionesPage = () => {
   const t = useT()
-  return <ConApp para={t('pantalla-ajustes-2.versiones.para')}>{(a) => <Historial key={a.id} id={a.id} />}</ConApp>
+  return <ConApp titulo={t('pantalla-ajustes-2.versiones.titulo')} para={t('pantalla-ajustes-2.versiones.para')}>{(a) => <Historial key={a.id} id={a.id} />}</ConApp>
 }
 function MisVersiones({ id }: { id: string }) {
   const t = useT()

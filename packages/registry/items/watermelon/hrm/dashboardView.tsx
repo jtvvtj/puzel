@@ -25,7 +25,7 @@ import {
 } from "recharts";
 import { Filter, List, LayoutGrid } from "lucide-react";
 import { Button } from "@reg/watermelon/button/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
 import { EmployeeTable } from "./employee-table";
 import {
   employees,
@@ -49,7 +49,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@reg/watermelon/popover/popover";
+} from "@reg/shadcn/popover/popover";
 import { Label } from "@reg/watermelon/label/label";
 import { Input } from "@reg/watermelon/input/input";
 

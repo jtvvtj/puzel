@@ -9,7 +9,7 @@ import {
 } from "react-icons/fa";
 import { Card, CardContent, CardHeader, CardTitle } from "@reg/watermelon/card/card";
 import { Button } from "@reg/watermelon/button/button";
-import { Progress } from "@reg/watermelon/progress/progress";
+import { Progress } from "@reg/shadcn/progress/progress";
 
 type UploadStatus = "uploading" | "completed" | "error";
 type UploadTone = "default" | "danger" | "muted";

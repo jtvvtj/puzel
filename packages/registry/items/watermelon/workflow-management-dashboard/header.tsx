@@ -1,7 +1,7 @@
 import { Settings } from "lucide-react";
 import { Separator } from "@reg/watermelon/separator/separator";
 import { SidebarTrigger } from "@reg/shadcn/sidebar/sidebar";
-import { Tabs, TabsList, TabsTrigger } from "@reg/watermelon/tabs/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@reg/shadcn/tabs/tabs";
 import { ModeToggle } from "./theme-toggle";
 import { Button } from "@reg/watermelon/button/button";
 import {
@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@reg/watermelon/dialog/dialog";
+} from "@reg/shadcn/dialog/dialog";
 import { Label } from "@reg/watermelon/label/label";
 import { Switch } from "@reg/watermelon/switch/switch";
 

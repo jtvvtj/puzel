@@ -32,7 +32,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@reg/watermelon/dialog/dialog"
+} from "@reg/shadcn/dialog/dialog"
 import {
     Popover,
     PopoverContent,
@@ -44,7 +44,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
     DropdownMenuSeparator,
-} from "@reg/watermelon/dropdown-menu/dropdown-menu"
+} from "@reg/shadcn/dropdown-menu/dropdown-menu"
 import { Input } from "@reg/watermelon/input/input"
 import { Label } from "@reg/watermelon/label/label"
 import {

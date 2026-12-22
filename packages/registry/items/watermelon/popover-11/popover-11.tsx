@@ -17,7 +17,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@reg/watermelon/popover/popover';
+} from '@reg/shadcn/popover/popover';
 import { cn } from '@reg/lib/utils';
 
 const notifications = [

@@ -4,6 +4,8 @@
  *   puzel mapa ["<pedido>"] [--dir d] [--watch] [--check] [--json] [--ascii] [--web [--port p]]   el puzzle: piezas, huecos y cambios (--web: en el navegador)
  *   puzel analizar [--dir d] [--compilar] [--all] [--json]   qué piezas tiene un proyecto, huecos, problemas y qué le falta
  *   puzel reglas ["<pedido>"] [--dir d] [--comprobar] [--todas] [--solo 37,40]   reglas de calidad que le tocan a la app y cuáles cumple de verdad
+ *   puzel reglas mias [--dir d] [--json]   las reglas que escribió la persona: las lista y comprueba; sale con error si alguna falla
+ *   puzel ciber reglas|atacar|informe|parar|arreglar [--dir d]   la ciberseguridad: revisar las reglas, atacar una copia, arreglar y vigilar
  *   puzel comparar ["<pedido>"] [--dir d] [--pantallas] [--json]   tu app al lado de las grandes: funciones, reglas y capturas
  *   puzel infra [--dir d] [--mcp agente [--write]] [--guia [--opcion n]] [--json]   dónde publicar la app, con precio, MCP y guías para lo que no tiene MCP
  *   puzel scan [dir]
@@ -39,12 +41,15 @@ const flag = (k: string) => {
   const i = rest.indexOf(`--${k}`)
   return i >= 0 ? (rest[i + 1] && !rest[i + 1]!.startsWith('--') ? rest[i + 1]! : 'true') : undefined
 }
-const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas', '--pantallas', '--owasp']
+const BOOL_FLAGS = ['--dry-run', '--allow-restricted', '--print', '--add', '--no-install', '--watch', '--check', '--json', '--ascii', '--write', '--comprobar', '--todas', '--pantallas', '--owasp', '--copia', '--repetir', '--sí']
 const positional = rest.filter((a, i) => !a.startsWith('--') && !(i > 0 && rest[i - 1]!.startsWith('--') && !BOOL_FLAGS.includes(rest[i - 1]!)))
 
-const USAGE = () => tr('cli-1.uso')
+const USAGE = () => `${tr('cli-1.uso')}\n\n${tr('mis-reglas.cli.ayuda')}\n${tr('mis-reglas.cli.ayuda_ciber')}`
 
 const mcpCommand = () => ['node', resolve(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'puzel.mjs'), 'mcp']
+
+/** La carpeta de tus apps: la misma del taller. */
+const carpetaTaller = async () => resolve(process.env.PUZEL_TALLER ?? join((await import('node:os')).homedir(), 'Puzel'))
 
 async function openAgent(wanted: string | undefined, dir: string) {
   const { AGENT_LABEL, AGENTS, detectAgents, launch, prepareProject, readConfig, writeConfig } = await import('./open')
@@ -69,7 +74,25 @@ async function openAgent(wanted: string | undefined, dir: string) {
   if (cfg.agent !== agent) writeConfig(dir, { agent })
   if (touched.length) console.log(tr('cli-1.open.preparado', { archivos: touched.join(', '), agente: AGENT_LABEL[agent] }))
   console.log(tr('cli-1.abrir.open', { agente: AGENT_LABEL[agent], dir }))
-  process.exitCode = await launch(agent, dir, mcpCommand(), flag('model'))
+  // si es una de tus apps, el asistente recibe también las reglas que escribiste para ella
+  const { appDe, archivoParaIA, misReglasPara } = await import('./mis-reglas/datos')
+  const raiz = await carpetaTaller()
+  const id = appDe(raiz, dir)
+  const reglas = id ? misReglasPara(raiz, id) : ''
+  if (!reglas) return void (process.exitCode = await launch(agent, dir, mcpCommand(), flag('model')))
+  const { launchArgs } = await import('./open')
+  const { spawn } = await import('node:child_process')
+  const suyas = agent === 'claude' ? ['--append-system-prompt', reglas] : agent === 'codex' ? ['-c', `developer_instructions=${JSON.stringify(reglas)}`] : []
+  // OpenCode las lee de un archivo; lo que la persona ya tenga en su configuración se conserva
+  let suya: Record<string, unknown> = {}
+  try {
+    suya = JSON.parse(process.env.OPENCODE_CONFIG_CONTENT ?? '{}') as Record<string, unknown>
+  } catch {}
+  const env = agent === 'opencode' ? { OPENCODE_CONFIG_CONTENT: JSON.stringify({ ...suya, instructions: [...(Array.isArray(suya.instructions) ? suya.instructions : []), archivoParaIA(raiz, id!, reglas)] }) } : {}
+  process.exitCode = await new Promise<number>((ok, no) => {
+    const h = spawn(agent, [...launchArgs(agent, dir, mcpCommand(), flag('model')), ...suyas], { cwd: dir, env: { ...process.env, ...env, PWD: dir }, stdio: 'inherit' })
+    h.on('error', no).on('exit', (c) => ok(c ?? 0))
+  })
 }
 
 async function mapa(pz: Puzel, dir: string, request: string | undefined) {
@@ -119,6 +142,189 @@ async function mapa(pz: Puzel, dir: string, request: string | undefined) {
   }
   process.stdout.on('resize', later)
   await new Promise(() => {})
+}
+
+/** `puzel reglas mias`: las reglas de la persona, con lo que da cada una ahora. */
+async function reglasMias(d: string) {
+  const [{ appDe }, { comprobarMias, verMias }, { abiertaDe }, raiz] = await Promise.all([import('./mis-reglas/datos'), import('./mis-reglas/correr'), import('./abiertas'), carpetaTaller()])
+  const id = appDe(raiz, d)
+  if (!id) throw new Error(tr('mis-reglas.cli.no_es_app', { dir: d }))
+  const abierta = !!abiertaDe(raiz, id)
+  let r = verMias(raiz, id, d, abierta)
+  if (!r.reglas.length && !flag('json')) return console.log(tr('mis-reglas.cli.vacio'))
+  if (r.reglas.some((x) => x.activa && x.modo === 'comprueba' && x.prueba?.aprobada)) {
+    if (!flag('json')) console.log(`${tr('mis-reglas.cli.comprobando')}\n`)
+    r = await comprobarMias(raiz, id, d, abierta)
+  }
+  if (r.resumen.falla) process.exitCode = 1
+  if (flag('json')) return console.log(JSON.stringify(r, null, 2))
+  const signo = { cumple: '✔', falla: '✖', persona: '·' }
+  for (const x of r.reglas) console.log(`${signo[x.resultado.estado]} ${x.texto}\n    ${tr(`mis-reglas.cli.${x.activa ? x.resultado.estado : 'apagada'}`)}. ${x.resultado.detalle}`)
+  console.log(`\n${tr('mis-reglas.cli.resumen', r.resumen)}`)
+}
+
+/** `puzel ciber atacar`: el plan, la confirmación por stdin y el ataque con avance en vivo (Ctrl+C para y guarda). */
+async function ciberAtacar(d: string) {
+  const { lanzarAtaque, MODELO_DEFECTO, MODELO_VALIDO, tarifaDe } = await import('./ciber/enjambre')
+  const { repetirAtaque } = await import('./ciber/repetir')
+  const { anotarAutorizacion, pedirParar, tokenDominio } = await import('./ciber/registro')
+  const { verificarDominio, mirarPublicado } = await import('./ciber/permiso-dominio')
+  const { tituloDe } = await import('./modelos')
+  const { huella } = await import('./comprobar/codigo')
+  const { randomBytes } = await import('node:crypto')
+
+  if (flag('repetir')) {
+    // solo las pruebas fijas, sin gastar en IA
+    const r = await repetirAtaque(d)
+    for (const l of r.lineas) console.log(l)
+    if (flag('json')) console.log(JSON.stringify({ resultados: r.resultados }, null, 2))
+    return
+  }
+
+  const publicado = flag('publicado')
+  if (publicado && publicado !== 'true') {
+    // un sitio publicado solo se mira, y solo si el dominio es de la persona
+    const ver = await verificarDominio(publicado, tokenDominio(d, publicado))
+    console.log(tr('cli-1.ciber.comprobar_dominio'))
+    if (!ver.ok || !ver.como) {
+      console.log(tr('cli-1.ciber.dominio_no', { detalle: ver.detalle }))
+      process.exitCode = 1
+      return
+    }
+    console.log(tr('cli-1.ciber.dominio_si', { detalle: ver.detalle }))
+    // queda anotado antes de la primera visita
+    anotarAutorizacion(d, { cuando: new Date().toISOString(), dominio: publicado.toLowerCase(), como: ver.como, version: huella(d) })
+    const m = await mirarPublicado(publicado)
+    for (const h of m.hallazgos) console.log(`${h.severidad === 'alta' ? '✗ Alta ' : '✗ Media'}  ${h.titulo}\n  ${h.evidencia}`)
+    if (!m.hallazgos.length) console.log(tr('cli-1.ciber.publicado_limpio'))
+    console.log(tr('cli-1.ciber.visitas', { n: m.visitas }))
+    return
+  }
+
+  const modelo = flag('modelo') ?? MODELO_DEFECTO
+  if (!MODELO_VALIDO.test(modelo)) throw new Error(tr('ciber.aviso.modelo'))
+  const agentes = Number(flag('agentes') ?? 8)
+  const gasto = Number(flag('gasto') ?? 2)
+  const minutos = Number(flag('minutos') ?? 30)
+  const foco = flag('foco')?.split(',').map((x) => x.trim()).filter(Boolean)
+  const gratis = modelo.endsWith('-free')
+  const porTipo = Math.ceil(agentes / 8)
+  console.log(tr('cli-1.ciber.plan'))
+  console.log(tr('cli-1.ciber.plan_que'))
+  console.log(tr('cli-1.ciber.plan_datos'))
+  console.log(tr('cli-1.ciber.plan_con', { agentes, porTipo }))
+  console.log(tr('cli-1.ciber.plan_modelo', { modelo: tituloDe(modelo) }))
+  console.log(tr('cli-1.ciber.plan_hasta', { gasto, minutos }))
+  if (gratis) console.log(tr('cli-1.ciber.gratis'))
+  console.log(tr('cli-1.ciber.corta_todo'))
+
+  if (!flag('sí')) {
+    if (!process.stdin.isTTY) throw new Error(tr('cli-1.ciber.sin_tty'))
+    const { createInterface } = await import('node:readline/promises')
+    const rl = createInterface({ input: process.stdin, output: process.stdout })
+    const r = (await rl.question(tr('cli-1.ciber.pregunta'))).trim().toLowerCase()
+    rl.close()
+    if (!/^s(i)?$/.test(r)) return console.log(tr('cli-1.ciber.no_parte'))
+  }
+
+  const { PERFILES } = await import('./ciber/perfiles')
+  if (foco?.length && !foco.some((f) => PERFILES.some((p) => p.foco.includes(f)))) throw new Error(tr('ciber.aviso.foco'))
+  const plan = {
+    id: randomBytes(4).toString('hex'),
+    creado: new Date().toISOString(),
+    destino: 'copia' as const,
+    modelo,
+    agentes: Math.max(1, Math.min(16, agentes)),
+    gastoUsd: Math.max(0, gasto),
+    minutos: Math.max(1, minutos),
+    ...(foco?.length ? { foco } : {}),
+    autorizada: { cuando: new Date().toISOString(), version: huella(d) },
+  }
+  const pintar = (r: import('./ciber/tipos').ResumenAtaque) => {
+    const num = (n: number) => n.toLocaleString(localeDe())
+    process.stdout.write(`\x1b[2J\x1b[H${tr('cli-1.ciber.vivo_titulo', { modelo: tituloDe(modelo) })}\n\n`)
+    for (const a of r.agentes) console.log(tr('cli-1.ciber.vivo_agente', { nombre: a.nombre, intentos: num(a.intentos), entraron: a.entraron, ahora: a.ahora }))
+    console.log(`\n${tr('cli-1.ciber.vivo_total', { intentos: num(r.intentos), frenados: num(r.frenados), entraron: r.entraron, minutos: Math.floor(r.transcurridoMin), gasto: r.gastoUsdAprox.toFixed(2), limite: plan.gastoUsd })}`)
+  }
+  const vivo = lanzarAtaque(d, plan, { alCambiar: pintar })
+  process.on('SIGINT', () => {
+    vivo.parar()
+    pedirParar(d)
+    console.log(tr('cli-1.ciber.parando'))
+    void vivo.hecho.finally(() => {
+      console.log(tr('cli-1.ciber.guardado'))
+      process.exit(0)
+    })
+  })
+  const final = await vivo.hecho
+  if (final.estado === 'sin_ia') return void console.log(tr('cli-1.ciber.sin_ia'))
+  const num = (n: number) => n.toLocaleString(localeDe())
+  console.log('')
+  console.log(tr('cli-1.ciber.vivo_total', { intentos: num(final.intentos), frenados: num(final.frenados), entraron: final.entraron, minutos: Math.floor(final.transcurridoMin), gasto: final.gastoUsdAprox.toFixed(2), limite: plan.gastoUsd }))
+  if (final.hallazgos.length) {
+    console.log('')
+    for (const h of final.hallazgos) console.log(`${h.severidad === 'alta' ? '✗ Alta ' : '✗ Media'}  ${h.titulo}`)
+    console.log(tr('cli-1.ciber.ver_informe'))
+  } else console.log(tr('cli-1.ciber.nada_entro'))
+  if (flag('json')) console.log(JSON.stringify(final, null, 2))
+}
+
+/** `puzel ciber informe|parar|arreglar`. */
+async function ciberOtros(d: string, sub: string | undefined) {
+  const { ultimoInforme, pedirParar, leerAtaque } = await import('./ciber/registro')
+  const { hallazgosFijos } = await import('./ciber/repetir')
+  const { correrAtaquesFijos } = await import('./comprobar/ataques-fijas')
+  const num = (n: number) => n.toLocaleString(localeDe())
+  if (sub === 'informe') {
+    const i = ultimoInforme(d)
+    if (!i) return console.log(tr('cli-1.ciber.sin_informe'))
+    if (flag('json')) return console.log(JSON.stringify(i, null, 2))
+    console.log(tr('cli-1.ciber.informe_titulo', { n: i.hallazgos.length, intentos: num(i.intentos) }))
+    for (const h of i.hallazgos) {
+      const estado = h.estado === 'arreglado' ? tr('cli-1.ciber.estado_arreglado') : h.estado === 'verificado' ? tr('cli-1.ciber.estado_verificado') : ''
+      console.log(tr(h.severidad === 'alta' ? 'cli-1.ciber.informe_alta' : 'cli-1.ciber.informe_media', { titulo: h.titulo, estado }))
+    }
+    for (const a of i.agentes) console.log(tr('cli-1.ciber.informe_agente', { nombre: a.nombre, intentos: num(a.intentos), entraron: a.entraron }))
+    // «?»: sin nombre legible; «…»: varios más
+    for (const c of i.cortes ?? []) console.log(tr('cli-1.ciber.informe_corte', { agente: c.agente, servidor: c.servidor === '?' ? tr('cli-1.ciber.corte_sin_nombre') : c.servidor === '…' ? tr('cli-1.ciber.corte_varios') : c.servidor, veces: c.veces }))
+    console.log(tr('cli-1.ciber.informe_sin_probar', { sinProbar: i.sinProbar }))
+    return
+  }
+  if (sub === 'parar') {
+    const vivo = leerAtaque(d)
+    if (!vivo || (vivo.estado !== 'corriendo' && vivo.estado !== 'preparando')) return console.log(tr('cli-1.ciber.sin_ataque'))
+    pedirParar(d)
+    return console.log(tr('cli-1.ciber.parar_pedido'))
+  }
+  if (sub === 'arreglar') {
+    const n = Number(positional[1])
+    if (!n) throw new Error(tr('cli-1.ciber.arreglar_uso'))
+    const h = ultimoInforme(d)?.hallazgos.find((x) => x.n === n) ?? hallazgosFijos(d).find((x) => x.n === n)
+    if (!h) throw new Error(tr('ciber.aviso.no_hallazgo'))
+    console.log(tr('cli-1.ciber.arreglar_titulo', { n, titulo: h.titulo }))
+    console.log(tr('cli-1.ciber.arreglar_que', { que: h.que }))
+    console.log(tr('cli-1.ciber.arreglar_evidencia', { evidencia: h.evidencia }))
+    console.log(tr('cli-1.ciber.arreglar_propuesto', { arreglo: h.arreglo ?? tr('ciber.arreglar.sin_propuesta') }))
+    // respaldo del archivo que la evidencia nombra, antes de tocar nada
+    const { existsSync, readFileSync, writeFileSync, mkdirSync, statSync } = await import('node:fs')
+    const { dirname, join } = await import('node:path')
+    const { safeTarget } = await import('./add')
+    // respaldo del archivo que la evidencia nombra, dentro de la app y sin seguir enlaces (safeTarget valida ambos)
+    try {
+      const origen = safeTarget(d, h.evidencia)
+      if (existsSync(origen) && statSync(origen).isFile()) {
+        const rel = join('.puzel', 'ataques', 'arreglos', `${n}-${h.evidencia.replaceAll('/', '_')}`)
+        const respaldo = safeTarget(d, rel)
+        mkdirSync(dirname(respaldo), { recursive: true })
+        writeFileSync(respaldo, readFileSync(origen))
+        console.log(tr('cli-1.ciber.arreglar_respaldo', { archivo: rel }))
+      }
+    } catch {}
+    const r = await correrAtaquesFijos(d, [h])
+    console.log(r[h.n]?.estado === 'cumple' ? tr('cli-1.ciber.arreglar_ya_no') : r[h.n]?.estado === 'falta' ? tr('cli-1.ciber.arreglar_sigue') : tr('cli-1.ciber.arreglar_mano', { detalle: r[h.n]?.detalle ?? '' }))
+    return
+  }
+  throw new Error(tr('cli-1.ciber.uso'))
 }
 
 async function main() {
@@ -191,8 +397,19 @@ async function main() {
       return console.log(pz.analyzeText(target, { typecheck, all: !!flag('all') }))
     }
     case 'reglas':
+      if (positional.length === 1 && positional[0] === 'mias') return void (await reglasMias(resolve(dir ?? '.')))
       if (flag('owasp')) return console.log((await import('./reglas')).tablaOwasp(dir ?? '.'))
       return console.log(await pz.reglasText(dir ?? '.', { request: positional.join(' ') || undefined, comprobar: !!flag('comprobar'), todas: !!flag('todas'), solo: flag('solo')?.split(',').map(Number) }))
+    case 'ciber': {
+      const d = resolve(dir ?? '.')
+      const sub = positional[0]
+      if (sub === 'atacar') return void (await ciberAtacar(d))
+      if (sub === 'reglas') {
+        const { fallasDe, formatResumenReglas, resumenReglas } = await import('./ciber/resumen-reglas')
+        return console.log(formatResumenReglas(await resumenReglas(d), { fallas: fallasDe(d) }))
+      }
+      return void (await ciberOtros(d, sub))
+    }
     case 'comparar': {
       const { comparar, escribirComparacion, formatComparacion } = await import('./comparar')
       const c = await comparar(dir ?? '.', positional.join(' ') || undefined)

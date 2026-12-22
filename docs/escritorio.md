@@ -38,6 +38,7 @@ Es un solo computador, así que sirve para comparar y no como promesa. La prueba
 | Íconos y letras | Se ven puestos en tu app al instante, sin IA |
 | Probar un cambio | Lo hace en una copia. Comparas el antes y el después, y decides |
 | Versiones | Volver a cualquier momento, sin perder pedidos ni cuentas |
+| Ciberseguridad | Comprueba las reglas de tu tipo de app y, si lo autorizas, prueba una copia con agentes de IA |
 | Mi computador | Qué falta instalar. «Arreglarlo» deja el comando escrito en la terminal, y tú lo envías |
 
 ## Cerrar la ventana
@@ -52,13 +53,13 @@ Si algo está trabajando, Puzel pregunta. Puedes detenerlo, o dejarlo seguir con
 
 ## Instalarlo
 
-Baja el archivo de tu sistema desde [Versiones](https://github.com/jtvvtj/puzel/releases). Al lado está `SHA256SUMS.txt`, con la huella de cada uno: si quieres comprobar que llegó entero, `sha256sum -c SHA256SUMS.txt --ignore-missing` (en Mac, `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`).
+Baja el archivo de tu sistema desde [puzelagent.com](https://puzelagent.com) o desde [Versiones](https://github.com/jtvvtj/puzel/releases/latest). Al lado está `SHA256SUMS.txt`, con la huella de cada uno: si quieres comprobar que llegó entero, `sha256sum -c SHA256SUMS.txt --ignore-missing` (en Mac, `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`).
 
 Puzel no está firmado con un certificado pagado, así que cada sistema avisa la primera vez. El código está aquí mismo para quien quiera revisarlo.
 
 ### Comprobar que la descarga es de Puzel (firma)
 
-La huella dice que el archivo llegó entero; la firma dice además que lo publicó Puzel y no alguien que entró a la cuenta de GitHub. Cada versión trae `SHA256SUMS.txt.sig` (la firma de la lista de huellas) y un `.sig` por instalador. Se comprueba con [cosign](https://github.com/sigstore/cosign/releases), gratis y abierto, y la llave pública de Puzel: el texto entre `-----BEGIN PUBLIC KEY-----` y `-----END PUBLIC KEY-----` de `apps/escritorio/src/firma.ts`, guardado en un archivo `puzel.pub`.
+La huella dice que el archivo llegó entero; la firma dice además que lo publicó Puzel y no alguien que entró a la cuenta de GitHub. **Todavía no está activada:** hasta que lo esté, las versiones salen solo con sus huellas. Cuando se active, cada versión traerá `SHA256SUMS.txt.sig` (la firma de la lista de huellas) y un `.sig` por instalador. Se comprueba con [cosign](https://github.com/sigstore/cosign/releases), gratis y abierto, y la llave pública de Puzel: el texto entre `-----BEGIN PUBLIC KEY-----` y `-----END PUBLIC KEY-----` de `apps/escritorio/src/firma.ts`, guardado en un archivo `puzel.pub`.
 
 1. Que la lista de huellas está firmada por Puzel:
 
@@ -66,12 +67,12 @@ La huella dice que el archivo llegó entero; la firma dice además que lo public
    cosign verify-blob --key puzel.pub --signature SHA256SUMS.txt.sig --insecure-ignore-tlog=true SHA256SUMS.txt
    ```
 
-   Debe decir `Verified OK`. (El aviso sobre «tlog» es normal: mientras el repositorio sea privado, las firmas no se anotan en el registro público de Sigstore.)
+   Debe decir `Verified OK`. (El aviso sobre «tlog» es normal: esta firma no se anota en el registro público de Sigstore.)
 2. Que tu archivo está en esa lista: `sha256sum -c SHA256SUMS.txt --ignore-missing` (en Mac, `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`). Debe decir `OK` al lado de tu archivo.
 
 Sin cosign, el paso 1 también sale con openssl: `base64 -d SHA256SUMS.txt.sig > firma.der && openssl dgst -sha256 -verify puzel.pub -signature firma.der SHA256SUMS.txt`.
 
-«Actualizar Puzel» hace lo mismo solo: baja la versión nueva, la lista y su firma, y no abre nada si la firma no es de Puzel, si la lista es de otra versión o si la huella del instalador no está en ella.
+«Actualizar Puzel» comprueba las huellas solo y, cuando la firma esté activada, también la firma: no abre nada si la firma no es de Puzel, si la lista es de otra versión o si la huella del instalador no está en ella.
 
 ### Windows
 
@@ -85,7 +86,7 @@ Al desinstalar, tus apps se quedan en la carpeta `Puzel`.
 
 Sirve en Ubuntu 22.04 o más nuevo, Debian 12 o más nuevo, y los que se basan en ellos (Mint, Pop!_OS…), en computadores x86-64.
 
-- **AppImage** (no se instala): haz clic derecho en `Puzel-x86_64.AppImage` › Propiedades › «Permitir ejecutar como programa», y ábrelo con doble clic. O en una terminal: `chmod +x Puzel-x86_64.AppImage && ./Puzel-x86_64.AppImage`. Si dice que falta FUSE: `sudo apt install libfuse2t64` (en Ubuntu 22.04, `libfuse2`).
+- **AppImage** (no se instala): haz clic derecho en `Puzel-x86_64.AppImage` › Propiedades › «Permitir ejecutar como programa», y ábrelo con doble clic. O en una terminal: `chmod +x Puzel-x86_64.AppImage && ./Puzel-x86_64.AppImage`. Si dice que falta FUSE: `sudo apt install fuse3`.
 - **.deb**: ábrelo con el instalador de programas, o `sudo apt install ./Puzel-amd64.deb`. Queda en el menú como Puzel.
 
 El motor corre directo en tu Linux, sin máquinas aparte. Sus archivos quedan en `~/.local/share/puzel` y tus apps en `~/Puzel`.
@@ -97,10 +98,9 @@ El motor corre directo en tu Linux, sin máquinas aparte. Sus archivos quedan en
 Sirve en macOS 13 o más nuevo. Baja `Puzel-Mac-AppleSilicon.dmg` si tu Mac tiene chip M1, M2, M3 o más nuevo (menú Apple › Acerca de este Mac › «Chip»), o `Puzel-Mac-Intel.dmg` si dice «Procesador Intel».
 
 1. Abre el `.dmg` y arrastra **Puzel** a **Aplicaciones**.
-2. La primera vez, macOS dice que no puede comprobar quién lo hizo. Tienes dos caminos:
-   - En Aplicaciones, haz **clic derecho (o Control + clic) en Puzel › Abrir**, y en el aviso, **Abrir**.
-   - O ábrelo con doble clic, cierra el aviso, ve a **Ajustes del Sistema › Privacidad y seguridad**, baja hasta el mensaje sobre Puzel y toca **Abrir igualmente**. Te pide tu clave del Mac una vez.
-3. Desde ahí se abre normal.
+2. Ábrelo con doble clic. La primera vez, macOS avisa que no puede comprobar quién lo hizo: cierra ese aviso.
+3. Ve a **Ajustes del Sistema › Privacidad y seguridad**, baja hasta el mensaje sobre Puzel y toca **Abrir igualmente**. Te pide tu clave del Mac.
+4. Desde ahí se abre normal.
 
 En Mac, Puzel trabaja dentro de un Linux pequeño y aparte (con [Lima](https://lima-vm.io), que viene dentro del programa): así la IA queda encerrada igual que en Windows y Linux. La primera vez lo prepara solo: baja unos 400 MB y ocupa unos 4 GB de tu disco. Mientras Puzel está abierto usa 4 GB de memoria; al cerrarlo se apaga.
 
@@ -132,6 +132,6 @@ Al publicar una etiqueta `v*`, GitHub Actions firma `SHA256SUMS.txt` y cada inst
 
 Mientras falte el secreto, la versión sale sin firma y el flujo lo avisa; si Puzel ya trae la llave pública y falta el secreto, el flujo se detiene. Si el secreto no es la pareja de la llave de `firma.ts`, también se detiene.
 
-Cuando el repositorio sea público: crea la variable `FIRMA_REGISTRO_PUBLICO` = `true` (Settings → Variables). Además de la firma con llave, cada versión llevará `SHA256SUMS.txt.sigstore.json`, una firma sin llave con la identidad de este flujo anotada en el registro público de Sigstore. Se comprueba con `cosign verify-blob --bundle SHA256SUMS.txt.sigstore.json --certificate-identity-regexp '^https://github.com/jtvvtj/puzel/.github/workflows/escritorio.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS.txt`. (No se activa antes porque ese registro deja a la vista el nombre del repositorio y del flujo.)
+Para sumar una firma en el registro público: crea la variable `FIRMA_REGISTRO_PUBLICO` = `true` (Settings → Variables). Además de la firma con llave, cada versión llevará `SHA256SUMS.txt.sigstore.json`, una firma sin llave con la identidad de este flujo anotada en el registro público de Sigstore. Se comprueba con `cosign verify-blob --bundle SHA256SUMS.txt.sigstore.json --certificate-identity-regexp '^https://github.com/jtvvtj/puzel/.github/workflows/escritorio.yml@refs/tags/v' --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS.txt`. (Ese registro deja a la vista el nombre del repositorio y del flujo.)
 
-En GitHub, el flujo **Escritorio** (`.github/workflows/escritorio.yml`) arma y prueba los cuatro instaladores. Corre solo a mano o al crear una etiqueta `v…`, porque en un repo privado los minutos de Mac cuentan diez veces.
+En GitHub, el flujo **Escritorio** (`.github/workflows/escritorio.yml`) arma y prueba los cuatro instaladores. Corre solo a mano o al crear una etiqueta `v…`, porque tarda bastante.

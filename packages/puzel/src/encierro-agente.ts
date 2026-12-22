@@ -1,7 +1,8 @@
 /**
  * El asistente que escribe la app en «Crear» corre encerrado (comprobar/encierro-agente.sh): ve la carpeta de la app,
  * Node, Puzel y su propio programa; nada más de la persona. De sus claves recibe solo la del servicio que eligió.
- * Su red es propia: sale a internet solo por https (salida-red.ts), nunca a este computador ni a la red local.
+ * Su red es propia: sale a internet solo por https (salida-red.ts), nunca a este computador ni a la red local. Con
+ * `solo`, además, únicamente a esos servidores; `alCortar` avisa de cada pedido a otro.
  */
 import { spawnSync } from 'node:child_process'
 import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -66,25 +67,28 @@ const casas = new Set<string>()
 process.on('exit', () => casas.forEach((c) => rmSync(c, { recursive: true, force: true })))
 
 export interface Encerrado {
+  /** su carpeta personal prestada, vista desde afuera */
+  casa?: string
   cmd: string
   args: string[]
   env: Record<string, string>
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void> } = {}): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(NO_AISLA)
   const cred = credencial(agente, modelo)
   const exe = programa(agente)
   const nodo = carpetaDeNode(dirname(dirname(realpathSync(process.execPath))))
-  const cache = join(homedir(), '.cache', 'puzel', 'npm')
-  mkdirSync(cache, { recursive: true })
   const navegadores = process.env.PLAYWRIGHT_BROWSERS_PATH ?? join(homedir(), '.cache', 'ms-playwright')
   // de Puzel, solo lo que Puzel lee: ni el historial de git ni otras carpetas
   const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(PUZEL_ROOT, f)), nodo, exe, navegadores].filter((f) => existsSync(f) && !f.startsWith('/usr'))
   const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
   casas.add(casa)
-  const red = await abrirSalida()
+  // la caché de npm la comparten los demás asistentes: a uno con la red cerrada le serviría para dejarles algo
+  const cache = o.solo ? join(casa, '.npm') : join(homedir(), '.cache', 'puzel', 'npm')
+  mkdirSync(cache, { recursive: true })
+  const red = await abrirSalida({ solo: o.solo, alCortar: o.alCortar })
   // otros sockets en su carpeta de red (el puente de servicios): adentro se ven en /tmp/red
   let cerrarExtra = () => {}
   const limpiar = () => {
@@ -121,6 +125,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       DISABLE_AUTOUPDATER: '1',
       ...cred.env,
     },
+    casa,
     limpiar,
   }
 }

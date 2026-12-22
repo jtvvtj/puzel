@@ -19,7 +19,7 @@
   "dependencies": [],
   "registryDependencies": [
     "watermelon/card",
-    "watermelon/tabs"
+    "shadcn/tabs"
   ],
   "props": {},
   "defaultProps": {},

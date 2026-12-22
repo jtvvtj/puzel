@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@reg/watermelon/sheet/sheet';
+} from '@reg/shadcn/sheet/sheet';
 
 const Sheet5 = () => {
   return (

@@ -8,7 +8,7 @@ import { CalendarIcon } from 'lucide-react'
 import { Calendar } from '@reg/watermelon/calendar/calendar'
 import { Input } from '@reg/watermelon/input/input'
 import { Label } from '@reg/watermelon/label/label'
-import { Popover, PopoverContent, PopoverTrigger } from '@reg/watermelon/popover/popover'
+import { Popover, PopoverContent, PopoverTrigger } from '@reg/shadcn/popover/popover'
 
 type CalendarClassNames = NonNullable<ComponentProps<typeof Calendar>['classNames']>
 

@@ -20,7 +20,7 @@
     "@aliimam/icons"
   ],
   "registryDependencies": [
-    "watermelon/alert-dialog",
+    "shadcn/alert-dialog",
     "watermelon/button"
   ],
   "props": {},

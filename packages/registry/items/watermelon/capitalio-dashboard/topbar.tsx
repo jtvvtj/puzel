@@ -10,7 +10,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@reg/watermelon/dropdown-menu/dropdown-menu'
+} from '@reg/shadcn/dropdown-menu/dropdown-menu'
 import { SidebarTrigger } from '@reg/shadcn/sidebar/sidebar'
 import {
   dashboardPeriods,
