@@ -17,7 +17,7 @@
 
 Puzel is a free desktop program that builds apps the way you do a jigsaw. It fits together pieces that already work, such as accounts, payments, emails and pages, and the AI you choose writes only what is missing. Then it tests the result and tells you, in plain words, what still needs fixing.
 
-It runs on your computer. There is no Puzel account and no server of ours in between. You bring the AI: [OpenCode](https://opencode.ai), which has free models, Claude Code or Codex.
+It runs on your computer. There is no Puzel account and no server of ours in between. You bring the AI: [OpenCode](https://opencode.ai), which has free models, [Claude Code](https://claude.com/product/claude-code) or [Codex](https://openai.com/codex/).
 
 <p align="center">
   <img src="assets/capturas/en/hechas.webp" alt="Puzel's Ready-made apps screen in the dark theme, with the same screen in the light theme behind it" width="100%">
