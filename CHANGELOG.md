@@ -11,6 +11,7 @@ La primera versión pública.
 - **Íconos por tipo de app.** Cada tipo (tienda, reservas, chat, juego…) tiene su propio ícono.
 - **Página del proyecto:** [puzelagent.com](https://puzelagent.com), en español, inglés y chino.
 - **Mac:** las guías explican cómo abrir Puzel la primera vez en las versiones nuevas de macOS (Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente).
+- **Arreglo:** cerrar Puzel mientras se instala por primera vez ya no muestra un error ni lo deja trabado.
 - **Para colaborar:** guía nueva, código de conducta y formularios para avisar de fallas y proponer ideas.
 
 ## 0.6.1
