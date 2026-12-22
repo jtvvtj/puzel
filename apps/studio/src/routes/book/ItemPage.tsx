@@ -89,7 +89,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
     document.title = `${item.title} · ${libTitle(item.library)} · Puzel`
     pushRecent(item.id)
     let alive = true
-    Promise.all(files.map(async (f) => [f, await loadSource(item, f).catch(() => '// no se pudo cargar')] as const)).then((e) => alive && setSources(Object.fromEntries(e)))
+    Promise.all(files.map(async (f) => [f, await loadSource(item, f).catch(() => `// ${tr('pantalla-barrido.pieza.no_carga')}`)] as const)).then((e) => alive && setSources(Object.fromEntries(e)))
     return () => {
       alive = false
     }

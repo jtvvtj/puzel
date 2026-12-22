@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { safeTarget } from './add'
+import { t as tr } from './idioma'
 
 const TOPE = 400_000
 const huella = (t: string | Buffer) => createHash('sha256').update(t).digest('hex').slice(0, 24)
@@ -21,11 +22,11 @@ export interface Leido { texto: string; huella: string; soloLectura: boolean; bi
 
 /** La ruta de verdad dentro de la app (sin «..», enlaces ni mayúsculas que engañen), o un error. */
 function adentro(dir: string, ruta: string): { f: string; r: string } {
-  if (ruta.length > 400 || ruta.includes('\0')) throw new Error('Ese archivo no se puede abrir aquí.')
+  if (ruta.length > 400 || ruta.includes('\0')) throw new Error(tr('motor-barrido.archivo.no_se_abre'))
   const raiz = realpathSync(dir)
   const f = ruta ? safeTarget(dir, ruta) : raiz
   const r = relative(raiz, f).split(sep).join('/')
-  if (ESCONDIDO.test(r)) throw new Error('Ese archivo no se puede abrir aquí.')
+  if (ESCONDIDO.test(r)) throw new Error(tr('motor-barrido.archivo.no_se_abre'))
   return { f, r }
 }
 const orden = (a: Entrada, b: Entrada) => Number(b.carpeta) - Number(a.carpeta) || a.nombre.localeCompare(b.nombre, 'es', { numeric: true, sensitivity: 'base' })
@@ -33,7 +34,7 @@ const orden = (a: Entrada, b: Entrada) => Number(b.carpeta) - Number(a.carpeta) 
 /** Lo que hay en una carpeta de la app («» es la de arriba). Sin enlaces ni lo escondido. */
 export function listar(dir: string, carpeta: string): { entradas: Entrada[]; mas: number } {
   const { f, r } = adentro(dir, carpeta)
-  if (!existsSync(f) || !lstatSync(f).isDirectory()) throw new Error('Esa carpeta ya no está.')
+  if (!existsSync(f) || !lstatSync(f).isDirectory()) throw new Error(tr('motor-barrido.archivo.carpeta_no_esta'))
   const entradas: Entrada[] = []
   let mas = 0
   for (const e of readdirSync(f, { withFileTypes: true })) {
@@ -82,11 +83,11 @@ export function portada(dir: string): string | null {
 }
 
 function donde(dir: string, ruta: string): { f: string; r: string; tam: number } {
-  if (!ruta) throw new Error('Ese archivo no se puede abrir aquí.')
+  if (!ruta) throw new Error(tr('motor-barrido.archivo.no_se_abre'))
   const { f, r } = adentro(dir, ruta)
-  if (!existsSync(f) || !lstatSync(f).isFile()) throw new Error('Ese archivo ya no está.')
+  if (!existsSync(f) || !lstatSync(f).isFile()) throw new Error(tr('motor-barrido.archivo.no_esta'))
   const tam = statSync(f).size
-  if (tam > (IMAGEN[ext(r)] ? TOPE_IMAGEN : TOPE)) throw new Error('Ese archivo es demasiado grande para verlo aquí.')
+  if (tam > (IMAGEN[ext(r)] ? TOPE_IMAGEN : TOPE)) throw new Error(tr('motor-barrido.archivo.muy_grande'))
   return { f, r, tam }
 }
 const ext = (r: string) => r.split('/').pop()!.split('.').slice(1).pop()?.toLowerCase() ?? ''
@@ -115,11 +116,11 @@ export const huellaDe = (dir: string, ruta: string) => huella(readFileSync(donde
 /** Si alguien (la IA, por ejemplo) lo cambió mientras estaba abierto, no se pisa. Devuelve la huella nueva. */
 export function escribir(dir: string, ruta: string, texto: string, eraHuella: string): string {
   const { f, r } = donde(dir, ruta)
-  if (PESADA.test(r)) throw new Error('Este archivo es solo para mirar: lo arma un programa.')
-  if (texto.length > TOPE) throw new Error('El texto es demasiado largo.')
+  if (PESADA.test(r)) throw new Error(tr('motor-barrido.archivo.solo_mirar'))
+  if (texto.length > TOPE) throw new Error(tr('motor-barrido.archivo.texto_largo'))
   const b = readFileSync(f)
-  if (comoTexto(b) === null) throw new Error('Este archivo no se puede cambiar aquí.')
-  if (huella(b) !== eraHuella) throw new Error('Este archivo cambió mientras lo tenías abierto. Ábrelo de nuevo para no perder lo otro.')
+  if (comoTexto(b) === null) throw new Error(tr('motor-barrido.archivo.no_se_cambia'))
+  if (huella(b) !== eraHuella) throw new Error(tr('motor-barrido.archivo.cambio'))
   writeFileSync(f, texto)
   return huella(texto)
 }

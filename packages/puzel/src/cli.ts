@@ -227,7 +227,7 @@ async function ciberAtacar(d: string) {
     if (!/^s(i)?$/.test(r)) return console.log(tr('cli-1.ciber.no_parte'))
   }
 
-  const { PERFILES } = await import('./ciber/perfiles')
+  const { nombreAtacante, PERFILES } = await import('./ciber/perfiles')
   if (foco?.length && !foco.some((f) => PERFILES.some((p) => p.foco.includes(f)))) throw new Error(tr('ciber.aviso.foco'))
   const plan = {
     id: randomBytes(4).toString('hex'),
@@ -243,7 +243,7 @@ async function ciberAtacar(d: string) {
   const pintar = (r: import('./ciber/tipos').ResumenAtaque) => {
     const num = (n: number) => n.toLocaleString(localeDe())
     process.stdout.write(`\x1b[2J\x1b[H${tr('cli-1.ciber.vivo_titulo', { modelo: tituloDe(modelo) })}\n\n`)
-    for (const a of r.agentes) console.log(tr('cli-1.ciber.vivo_agente', { nombre: a.nombre, intentos: num(a.intentos), entraron: a.entraron, ahora: a.ahora }))
+    for (const a of r.agentes) console.log(tr('cli-1.ciber.vivo_agente', { nombre: nombreAtacante(a.nombre), intentos: num(a.intentos), entraron: a.entraron, ahora: a.ahora }))
     console.log(`\n${tr('cli-1.ciber.vivo_total', { intentos: num(r.intentos), frenados: num(r.frenados), entraron: r.entraron, minutos: Math.floor(r.transcurridoMin), gasto: r.gastoUsdAprox.toFixed(2), limite: plan.gastoUsd })}`)
   }
   const vivo = lanzarAtaque(d, plan, { alCambiar: pintar })
@@ -273,6 +273,7 @@ async function ciberAtacar(d: string) {
 async function ciberOtros(d: string, sub: string | undefined) {
   const { ultimoInforme, pedirParar, leerAtaque } = await import('./ciber/registro')
   const { hallazgosFijos } = await import('./ciber/repetir')
+  const { nombreAtacante } = await import('./ciber/perfiles')
   const { correrAtaquesFijos } = await import('./comprobar/ataques-fijas')
   const num = (n: number) => n.toLocaleString(localeDe())
   if (sub === 'informe') {
@@ -284,9 +285,9 @@ async function ciberOtros(d: string, sub: string | undefined) {
       const estado = h.estado === 'arreglado' ? tr('cli-1.ciber.estado_arreglado') : h.estado === 'verificado' ? tr('cli-1.ciber.estado_verificado') : ''
       console.log(tr(h.severidad === 'alta' ? 'cli-1.ciber.informe_alta' : 'cli-1.ciber.informe_media', { titulo: h.titulo, estado }))
     }
-    for (const a of i.agentes) console.log(tr('cli-1.ciber.informe_agente', { nombre: a.nombre, intentos: num(a.intentos), entraron: a.entraron }))
+    for (const a of i.agentes) console.log(tr('cli-1.ciber.informe_agente', { nombre: nombreAtacante(a.nombre), intentos: num(a.intentos), entraron: a.entraron }))
     // «?»: sin nombre legible; «…»: varios más
-    for (const c of i.cortes ?? []) console.log(tr('cli-1.ciber.informe_corte', { agente: c.agente, servidor: c.servidor === '?' ? tr('cli-1.ciber.corte_sin_nombre') : c.servidor === '…' ? tr('cli-1.ciber.corte_varios') : c.servidor, veces: c.veces }))
+    for (const c of i.cortes ?? []) console.log(tr('cli-1.ciber.informe_corte', { agente: nombreAtacante(c.agente), servidor: c.servidor === '?' ? tr('cli-1.ciber.corte_sin_nombre') : c.servidor === '…' ? tr('cli-1.ciber.corte_varios') : c.servidor, veces: c.veces }))
     console.log(tr('cli-1.ciber.informe_sin_probar', { sinProbar: i.sinProbar }))
     return
   }

@@ -10,6 +10,7 @@
 import { rellenar, t as tr, TEXTOS, locale, type Idioma } from '@/lib/idioma'
 import type { PedidoDif } from './diferencias'
 import type { ElementoLinea, LineaDeTiempo } from './tipos'
+import { dichoVersion } from '@/lib/texto-version'
 
 export type Fuente = 'local' | 'git'
 /** Un elemento de la línea de tiempo, ya listo para pintar. */
@@ -72,7 +73,7 @@ export function conTiempos(xs: Elemento[], ahora = Date.now()): ConTiempo[] {
 /** Del contrato (`scm/linea-tiempo`). */
 export function desdeContrato(l: LineaDeTiempo): Elemento[] {
   return ordenar(l.elementos.map((e: ElementoLinea & { padre?: string; mas?: number; menos?: number; correo?: string }) => ({
-    fuente: e.fuente, id: e.id, titulo: e.titulo, autor: e.autor, cuando: Date.parse(e.cuando), ruta: e.ruta,
+    fuente: e.fuente, id: e.id, titulo: e.fuente === 'local' ? dichoVersion(e.titulo) : e.titulo, autor: e.autor, cuando: Date.parse(e.cuando), ruta: e.ruta,
     ...(e.corto ? { corto: e.corto } : {}), ...(e.correo ? { correo: e.correo } : {}), ...(e.mas != null ? { mas: e.mas, menos: e.menos ?? 0 } : {}),
   })))
 }

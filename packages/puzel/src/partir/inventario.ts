@@ -8,6 +8,7 @@ import type { Node } from 'typescript'
 import { safeTarget } from '../add'
 import { parse, ts } from '../ast'
 import { sha } from '../estado'
+import { t as tr } from '../idioma'
 import { HUECO, type Copia } from './copiar'
 import type { Lectura } from './leer'
 
@@ -81,7 +82,9 @@ export function guardarInventario(carpeta: string, i: Inventario) {
   writeFileSync(p, JSON.stringify(i, null, 1))
 }
 
-export interface Falta { donde: string; que: string }
+/** De qué clase es la falta, para reconocerla sin mirar el texto (que va en el idioma de la persona). */
+export type ClaseFalta = 'conectar' | 'idioma' | 'no_se_ve' | 'por_conectar'
+export interface Falta { donde: string; que: string; clase?: ClaseFalta }
 /** Lo que había y ya no está, leyendo el código (sin abrir la app). */
 export function loPerdido(dir: string, i: Inventario): Falta[] {
   const out: Falta[] = []
@@ -89,7 +92,7 @@ export function loPerdido(dir: string, i: Inventario): Falta[] {
   for (const [f, antes] of Object.entries(i.archivos)) {
     const t = texto(f)
     if (t === null) {
-      out.push({ donde: f, que: 'se borró este archivo de la original' })
+      out.push({ donde: f, que: tr('motor-barrido.perdido.borrado') })
       continue
     }
     if (sha(t) === antes.sha) continue
@@ -99,17 +102,17 @@ export function loPerdido(dir: string, i: Inventario): Falta[] {
     const etiquetas = menos.filter(([k]) => k.startsWith('<'))
     const acciones = menos.filter(([k]) => !k.startsWith('<'))
     const cuantas = etiquetas.reduce((a, [, n]) => a + n, 0)
-    if (acciones.length || cuantas > Math.max(2, total * 0.1)) out.push({ donde: f, que: `le quitaron ${[...(cuantas ? [`${cuantas} de ${total} elementos (${etiquetas.slice(0, 5).map(([k, n]) => (n > 1 ? `${n} ${k}` : k)).join(', ')})`] : []), ...(acciones.length ? [`lo que pasa al usar: ${acciones.map(([k]) => k).join(', ')}`] : [])].join(' y ')}` })
+    if (acciones.length || cuantas > Math.max(2, total * 0.1)) out.push({ donde: f, que: tr(`motor-barrido.perdido.quitaron${cuantas ? '_elementos' : ''}${acciones.length ? '_acciones' : ''}`, { n: cuantas, total, elementos: etiquetas.slice(0, 5).map(([k, n]) => (n > 1 ? `${n} ${k}` : k)).join(', '), acciones: acciones.map(([k]) => k).join(', ') }) })
     const ya = antes.salen.filter((s) => !ahora.salen.includes(s))
-    if (ya.length) out.push({ donde: f, que: `ya no entrega ${ya.join(', ')}` })
+    if (ya.length) out.push({ donde: f, que: tr('motor-barrido.perdido.no_entrega', { lista: ya.join(', ') }) })
   }
   for (const f of i.huecos) {
     const t = texto(f)
-    if (t === null) out.push({ donde: f, que: 'se borró este archivo, que las páginas necesitan' })
-    else if (t.includes(HUECO) || /\bfalta\("/.test(t)) out.push({ donde: f, que: 'sigue por conectar' })
+    if (t === null) out.push({ donde: f, que: tr('motor-barrido.perdido.borrado_necesario') })
+    else if (t.includes(HUECO) || /\bfalta\("/.test(t)) out.push({ donde: f, que: tr('motor-barrido.perdido.por_conectar'), clase: 'por_conectar' })
   }
   const raiz = texto('src/page.tsx') ?? ''
-  for (const p of i.paginas) if (!raiz.includes(`path=${JSON.stringify(p)}`) && !raiz.includes(`path="${p}"`)) out.push({ donde: p, que: 'esta página ya no tiene dirección en src/page.tsx' })
+  for (const p of i.paginas) if (!raiz.includes(`path=${JSON.stringify(p)}`) && !raiz.includes(`path="${p}"`)) out.push({ donde: p, que: tr('motor-barrido.perdido.sin_direccion') })
   return out
 }
 /** Un cambio pedido por la persona se aceptó: lo de ahora pasa a ser lo que hay que cuidar. */

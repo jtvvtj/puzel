@@ -10,6 +10,7 @@ import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { andando, pedir, textoDe, useBorrador, useDatos, useMia, type AppT, type Opciones } from '@/lib/taller'
+import { dichoVersion, esDeAntes } from '@/lib/texto-version'
 
 export function MiAppPage() {
   const tr = useT()
@@ -365,7 +366,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
         <div className="space-y-3 px-5 pt-5">
           <p className="text-muted-foreground">{tr('pantalla-tu-app.charla.vacio')}</p>
           <div className="flex flex-wrap gap-2">
-            {['Pon la foto más grande', 'Agrega mi teléfono al final', '¿Cómo cambio un precio?'].map((x) => (
+            {['foto', 'telefono', 'precio'].map((k) => tr(`pantalla-barrido.charla.${k}`)).map((x) => (
               <button key={x} type="button" onClick={() => setTexto(x)} className="cursor-pointer rounded-full bg-[var(--boton-gris)] px-3.5 py-1.5 text-sm hover:bg-[var(--boton-gris-encima)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                 {x}
               </button>
@@ -421,7 +422,7 @@ export const cuando = (x: string) => {
 export function Versiones({ a, ocupado, alVolver, todas }: { a: Pick<AppT, 'id' | 'versiones'>; ocupado: boolean; alVolver: (v: string) => void; todas?: boolean }) {
   const tr = useT()
   // las copias que se guardan justo antes de un cambio son iguales a la anterior: no aportan
-  const vs = a.versiones.filter((v, i) => i === 0 || !/^Antes de/.test(v.texto))
+  const vs = a.versiones.filter((v, i) => i === 0 || !esDeAntes(v.texto))
   if (!vs.length) return null
   return (
     <Caja>
@@ -431,7 +432,7 @@ export function Versiones({ a, ocupado, alVolver, todas }: { a: Pick<AppT, 'id' 
       </Cabeza>
       <Lista>
         {vs.slice(0, todas ? 30 : 4).map((v, i) => (
-          <Renglon key={v.id} antes={<Foto ruta={v.foto ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={tr('pantalla-tu-app.versiones.alt', { texto: v.texto })} sin={tr('pantalla-tu-app.versiones.sin_foto')} className={cn('h-14 !w-[90px] shrink-0 rounded-md text-[11px] [&_svg]:size-4', i === 0 && 'outline-2 outline-offset-1 outline-ring')} />} titulo={<span className="line-clamp-2 font-medium">{v.texto}</span>} detalle={cuando(v.cuando)}>
+          <Renglon key={v.id} antes={<Foto ruta={v.foto ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={tr('pantalla-tu-app.versiones.alt', { texto: dichoVersion(v.texto) })} sin={tr('pantalla-tu-app.versiones.sin_foto')} className={cn('h-14 !w-[90px] shrink-0 rounded-md text-[11px] [&_svg]:size-4', i === 0 && 'outline-2 outline-offset-1 outline-ring')} />} titulo={<span className="line-clamp-2 font-medium">{dichoVersion(v.texto)}</span>} detalle={cuando(v.cuando)}>
             {i === 0 ? (
               <Etiqueta azul>{tr('pantalla-tu-app.versiones.la_de_ahora')}</Etiqueta>
             ) : (

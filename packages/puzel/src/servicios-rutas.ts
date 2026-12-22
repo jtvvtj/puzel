@@ -15,17 +15,18 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { puenteDe } from './puente-servicios'
 import { cuentasDe } from './servicios-cuentas'
+import { t as tr } from './idioma'
 
 async function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
   const p: Buffer[] = []
   let n = 0
   for await (const c of req) {
     n += (c as Buffer).length
-    if (n > 10_000) throw new Error('Es demasiado grande.')
+    if (n > 10_000) throw new Error(tr('motor-barrido.pedido.grande'))
     p.push(c as Buffer)
   }
   const j = p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}
-  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('No entendí el pedido.')
+  if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error(tr('motor-barrido.pedido.no_entendi'))
   return j
 }
 const texto = (x: unknown) => (typeof x === 'string' ? x : '')
@@ -63,8 +64,8 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       return json(200, { hecho: p.decidir(texto(x.id), x.si === true) })
     }
     if (GET && ruta === '/servicios/registro') return json(200, { registro: /^[a-z0-9][a-z0-9-]{0,60}$/.test(q.get('app') ?? '') ? p.registro(q.get('app')!) : [] })
-    json(404, { error: 'No existe.' })
+    json(404, { error: tr('motor-barrido.pedido.no_existe') })
   } catch (e) {
-    json(400, { error: e instanceof Error ? e.message : 'Algo falló. Intenta de nuevo.' })
+    json(400, { error: e instanceof Error ? e.message : tr('motor-barrido.pedido.fallo') })
   }
 }

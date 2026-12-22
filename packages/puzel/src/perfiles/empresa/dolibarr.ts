@@ -6,6 +6,7 @@
  * corto que corre dentro del contenedor de la app (CONSOLA_PHP). Sin consola, «crear usuario» queda sin medir.
  * Multiempresa necesita el módulo Multicompany, que no viene con Dolibarr: WEB-10 queda sin medir.
  */
+import { t as tr } from '../../idioma'
 import { randomBytes } from 'node:crypto'
 import { corto, exigir, intento, NoSabe, ok, pedir, type Adaptador, type Factura, type Sesion } from './adaptador'
 
@@ -57,7 +58,7 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
   const leerF = async (s: Sesion, id: string): Promise<{ x: Awaited<ReturnType<typeof llamar>>; f: Factura }> => {
     const x = await llamar(s, 'GET', `/invoices/${id}`)
     if (x.estado === 404) return { x, f: { existe: false, numero: null, estado: 'otro', total: null } }
-    return { x, f: facturaDe(exigir(x, 'leer la factura').json as Record<string, unknown>) }
+    return { x, f: facturaDe(exigir(x, tr('motor-empresa.accion.leer_la_factura')).json as Record<string, unknown>) }
   }
   return {
     sistema: `Dolibarr${o.version ? ` ${o.version}` : ''}`,
@@ -68,33 +69,33 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
     privadas: ['/thirdparties', '/invoices', '/products', '/users', '/stockmovements', '/setup/company'].map((r) => `${API}${r}`),
     noAplica: {},
     noSabe: {
-      crearEmpresa: 'Dolibarr maneja varias empresas solo con el módulo Multicompany, que no viene incluido.',
-      ...(o.consola ? {} : { crearUsuario: 'La API de Dolibarr no permite dar permisos ni llaves a otro usuario, y no tengo cómo entrar al contenedor.' }),
-      ...(o.respaldo ? {} : { respaldar: 'No sé cómo respaldar esta instalación de Dolibarr.', restaurar: 'No sé cómo restaurar esta instalación de Dolibarr.' }),
+      crearEmpresa: tr('motor-empresa.dice.dolibarr_maneja_varias_empresas_solo_con_el_modulo_multicompany_que_no'),
+      ...(o.consola ? {} : { crearUsuario: tr('motor-empresa.dice.la_api_de_dolibarr_no_permite_dar_permisos_ni_llaves_a_otro_usuario_y') }),
+      ...(o.respaldo ? {} : { respaldar: tr('motor-empresa.dice.no_se_como_respaldar_esta_instalacion_de_dolibarr'), restaurar: tr('motor-empresa.dice.no_se_como_restaurar_esta_instalacion_de_dolibarr') }),
     },
     acciones: {
       async entrarAdmin() {
         const x = await pedir(o.base, 'POST', `${API}/login`, { cuerpo: { login: o.admin.login, password: o.admin.clave } })
         const t = (x.json as { success?: { token?: string } } | null)?.success?.token
-        if (!ok(x) || !t) throw new Error(`Dolibarr no me dejó entrar como administrador (${corto(x)}).`)
+        if (!ok(x) || !t) throw new Error(tr('motor-empresa.no_entra', { sistema: 'Dolibarr', error: corto(x) }))
         const info = await pedir(o.base, 'GET', `${API}/users/info`, { cabeceras: { DOLAPIKEY: t } })
         return sesion(o.admin.login, String((info.json as { id?: unknown } | null)?.id ?? ''), t, true)
       },
       ...(o.consola
         ? {
             async crearUsuario(admin, u) {
-              const x = exigir(await llamar(admin, 'POST', '/users', { login: u.login, lastname: u.login, pass: randomBytes(12).toString('hex') }), 'crear el usuario')
+              const x = exigir(await llamar(admin, 'POST', '/users', { login: u.login, lastname: u.login, pass: randomBytes(12).toString('hex') }), tr('motor-empresa.accion.crear_el_usuario'))
               const id = String(x.json)
               const permisos = [P.verTerceros, P.crearTerceros, P.borrarTerceros, ...(u.facturas ? [P.verFacturas, P.crearFacturas, P.emitirFacturas] : []), ...(u.gestionaUsuarios ? [P.verUsuarios, P.crearUsuarios] : [])]
-              if ((await o.consola!(['permisos', id, ...permisos.map(String)])).trim() !== 'ok') throw new Error('No pude darle permisos al usuario.')
+              if ((await o.consola!(['permisos', id, ...permisos.map(String)])).trim() !== 'ok') throw new Error(tr('motor-empresa.dice.no_pude_darle_permisos_al_usuario'))
               const llave = (await o.consola!(['llave', id])).trim()
-              if (!/^[0-9a-f]{40}$/.test(llave)) throw new Error('No pude darle una llave de API al usuario.')
+              if (!/^[0-9a-f]{40}$/.test(llave)) throw new Error(tr('motor-empresa.dice.no_pude_darle_una_llave_de_api_al_usuario'))
               return sesion(u.login, id, llave)
             },
           }
         : {}),
       async quitarAcceso(admin, u) {
-        exigir(await llamar(admin, 'PUT', `/users/${u.id}`, { statut: 0 }), 'desactivar al usuario')
+        exigir(await llamar(admin, 'PUT', `/users/${u.id}`, { statut: 0 }), tr('motor-empresa.accion.desactivar_al_usuario'))
       },
       async usar(s) {
         // «no hay clientes» (404) también cuenta: lo que importa es que la llave sigue sirviendo
@@ -110,7 +111,7 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
         return { ...intento(x), hecho: ok(x) && Number((yo.json as { admin?: unknown } | null)?.admin) === 1 }
       },
       async crearRegistro(s, r) {
-        const x = exigir(await llamar(s, 'POST', '/thirdparties', { name: r.nombre, client: 1 }), 'crear el cliente')
+        const x = exigir(await llamar(s, 'POST', '/thirdparties', { name: r.nombre, client: 1 }), tr('motor-empresa.accion.crear_el_cliente'))
         const id = String(x.json)
         // como en la pantalla: quien lo crea queda como su vendedor (si no, sin el permiso «ver todos» no lo vería)
         if (!s.datos.esAdmin) await llamar(s, 'POST', `/thirdparties/${id}/representative/${s.id}`)
@@ -134,7 +135,7 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
       },
       async crearFactura(s, f) {
         const lineas = f.mala ? [] : [{ desc: 'Servicio de prueba', subprice: f.monto, qty: 1, tva_tx: 0, product_type: 1 }]
-        const x = exigir(await llamar(s, 'POST', '/invoices', { socid: Number(f.cliente), type: 0, lines: lineas }), 'crear la factura')
+        const x = exigir(await llamar(s, 'POST', '/invoices', { socid: Number(f.cliente), type: 0, lines: lineas }), tr('motor-empresa.accion.crear_la_factura'))
         return String(x.json)
       },
       async emitirFactura(s, id) {
@@ -148,7 +149,7 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
       async editarFactura(s, id) {
         const { x } = await leerF(s, id)
         const linea = ((x.json as { lines?: { id?: unknown }[] } | null)?.lines ?? [])[0]
-        if (!linea) throw new NoSabe('editarFactura', 'La factura no tiene líneas que cambiar.')
+        if (!linea) throw new NoSabe('editarFactura', tr('motor-empresa.dice.la_factura_no_tiene_lineas_que_cambiar'))
         return intento(await llamar(s, 'PUT', `/invoices/${id}/lines/${linea.id}`, { subprice: 999_999, qty: 1, tva_tx: 0, desc: 'Cambiada' }))
       },
       async borrarFactura(s, id) {
@@ -163,10 +164,10 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
         return intento(await llamar(s, 'POST', `/invoices/${nc.json}/validate`, {}))
       },
       async crearProducto(s, p) {
-        if (!bodega) bodega = String(exigir(await llamar(s, 'POST', '/warehouses', { label: `Bodega Puzel ${randomBytes(2).toString('hex')}`, statut: 1 }), 'crear la bodega').json)
-        const x = exigir(await llamar(s, 'POST', '/products', { ref: `PZ-${randomBytes(4).toString('hex')}`, label: p.nombre, type: 0, status: 1, status_buy: 1 }), 'crear el producto')
+        if (!bodega) bodega = String(exigir(await llamar(s, 'POST', '/warehouses', { label: `Bodega Puzel ${randomBytes(2).toString('hex')}`, statut: 1 }), tr('motor-empresa.accion.crear_la_bodega')).json)
+        const x = exigir(await llamar(s, 'POST', '/products', { ref: `PZ-${randomBytes(4).toString('hex')}`, label: p.nombre, type: 0, status: 1, status_buy: 1 }), tr('motor-empresa.accion.crear_el_producto'))
         const id = String(x.json)
-        if (p.stock) exigir(await llamar(s, 'POST', '/stockmovements', { product_id: Number(id), warehouse_id: Number(bodega), qty: p.stock, movementlabel: 'Entrada inicial' }), 'cargar el stock')
+        if (p.stock) exigir(await llamar(s, 'POST', '/stockmovements', { product_id: Number(id), warehouse_id: Number(bodega), qty: p.stock, movementlabel: 'Entrada inicial' }), tr('motor-empresa.accion.cargar_el_stock'))
         return id
       },
       async sacarStock(s, producto, cantidad) {
@@ -175,12 +176,12 @@ export function adaptadorDolibarr(o: OpcDolibarr): Adaptador {
       async leerStock(s, producto) {
         const x = await llamar(s, 'GET', `/products/${producto}/stock`)
         if (x.estado === 404) return 0 // Dolibarr responde 404 cuando no queda stock en ninguna bodega
-        const b = (exigir(x, 'leer el stock').json as { stock_warehouses?: Record<string, { real?: unknown }> }).stock_warehouses ?? {}
+        const b = (exigir(x, tr('motor-empresa.accion.leer_el_stock')).json as { stock_warehouses?: Record<string, { real?: unknown }> }).stock_warehouses ?? {}
         return Object.values(b).reduce((t, w) => t + Number(w.real ?? 0), 0)
       },
       async historial(s, id) {
         // Dolibarr guarda en el cliente quién y cuándo lo cambió por última vez, no los valores de antes y después
-        const x = exigir(await llamar(s, 'GET', `/thirdparties/${id}`), 'leer el cliente')
+        const x = exigir(await llamar(s, 'GET', `/thirdparties/${id}`), tr('motor-empresa.accion.leer_el_cliente'))
         const j = x.json as { user_modification_id?: unknown; date_modification?: unknown }
         return j.user_modification_id && j.date_modification ? [{ usuario: String(j.user_modification_id), cuando: String(j.date_modification) }] : []
       },

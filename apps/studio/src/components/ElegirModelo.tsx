@@ -7,21 +7,16 @@
 import { useMemo } from 'react'
 import { logoDe } from '@/components/LogoDe'
 import { cn } from '@/lib/cn'
+import { useT } from '@/lib/idioma'
 import { Selector, type OpcionSelector } from '@/components/Selector'
 
 export interface OpcionIA { agente: string; modelo: string; titulo: string; programa?: string }
 type Grupo = 'gratis' | 'plan' | 'cuenta' | 'uso'
 /** Igual que cobroDe (packages/puzel/src/gasto.ts). */
 const grupoDe = (o: OpcionIA): Grupo => (o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' ? 'cuenta' : 'uso')
-const GRUPO: Record<Grupo, string> = {
-  gratis: 'Gratis',
-  plan: 'Con tu plan OpenCode Go',
-  cuenta: 'Con tu cuenta de Claude',
-  uso: 'Cobran por uso',
-}
 const ORDEN: Grupo[] = ['gratis', 'plan', 'cuenta', 'uso']
 /** «DeepSeek V4.1 Flash, gratis» → «DeepSeek V4.1 Flash»: dentro de la lista, el encabezado ya dice cómo se paga. */
-const nombre = (o: OpcionIA) => o.titulo.split(',')[0]!.trim()
+const nombre = (o: OpcionIA) => o.titulo.split(/[,，]/)[0]!.trim()
 
 /** El símbolo del programa: su logo (data/infra/logos: OpenCode el oficial; Claude Code y Codex el ícono público de su
  *  sitio, ver docs/permisos-logos.md). Si se quita el archivo, Claude Code vuelve al ✳ de su título y los demás a un punto. */
@@ -60,6 +55,7 @@ export function ElegirModelo({
   disabled?: boolean
   className?: string
 }) {
+  const t = useT()
   const clave = (o: OpcionIA) => `${o.agente}|${o.modelo}`
   // en el orden de los grupos, con el símbolo de cada programa
   const lista = useMemo<OpcionSelector[]>(
@@ -67,9 +63,9 @@ export function ElegirModelo({
       ORDEN.flatMap((g) =>
         opciones
           .filter((o) => grupoDe(o) === g)
-          .map((o) => ({ valor: clave(o), texto: nombre(o), grupo: GRUPO[g], icono: <LogoIA agente={o.agente} />, detalle: chico ? undefined : o.programa })),
+          .map((o) => ({ valor: clave(o), texto: nombre(o), grupo: t(`pantalla-barrido.ia.${g}`), icono: <LogoIA agente={o.agente} />, detalle: chico ? undefined : o.programa })),
       ),
-    [opciones, chico],
+    [opciones, chico, t],
   )
   const actual = opciones.find((o) => o.modelo === valor) ?? opciones[0]
   return (
@@ -85,7 +81,7 @@ export function ElegirModelo({
       tamano={chico ? 'compacto' : 'grande'}
       estilo={chico ? 'plano' : 'campo'}
       textoBoton={actual?.titulo}
-      vacio="Falta instalar una IA"
+      vacio={t('pantalla-barrido.ia.falta')}
       anchoMenu={300}
       buscador={false}
       disabled={disabled || !opciones.length}

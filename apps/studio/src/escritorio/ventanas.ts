@@ -4,10 +4,11 @@ import { useAjustes } from './ajustes'
 import { alTerminar, pedirTerminal } from './conexion'
 import type { Que } from './protocolo'
 import { tomar, Vista } from './vista'
+import { t } from '@/lib/idioma'
 
 export interface Caja { x: number; y: number; w: number; h: number }
 export type Lado = 'medio' | 'arriba' | 'abajo' | 'izquierda' | 'derecha'
-export const LADOS: [Lado, string][] = [['medio', 'Al medio'], ['arriba', 'Arriba'], ['abajo', 'Abajo'], ['izquierda', 'A la izquierda'], ['derecha', 'A la derecha']]
+export const LADOS: readonly Lado[] = ['medio', 'arriba', 'abajo', 'izquierda', 'derecha']
 export interface VentanaT extends Caja { clave: number; ids: string[]; activa: string | null; grande: boolean; anclada?: Lado | null; tam?: number }
 export const MIN = { w: 380, h: 240 }
 const DONDE = 'puzel-terminal'
@@ -114,7 +115,7 @@ export const useVentanas = create<Estado>((set, get) => ({
       return id
     } catch (e) {
       get().quitar(provisoria)
-      set({ error: e instanceof Error ? e.message : 'No pude abrir la terminal.' })
+      set({ error: e instanceof Error ? e.message : t('pantalla-barrido.terminal.no_abre') })
       return null
     }
   },

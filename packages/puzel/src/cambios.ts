@@ -6,7 +6,7 @@
  */
 import { existsSync, lstatSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
-import { CLAVES } from './copia'
+import { claves } from './copia'
 import { correr, esInterno, GitError, gitDirDe, identidad, SIN_INTERNOS, type Salida } from './git'
 import { t as tr } from './idioma'
 
@@ -132,13 +132,13 @@ export function leerDeLaCarpeta(dir: string, ruta: string, tope: number): string
   const real = realpathSync(dir)
   const rel = relative(real, realpathSync(f))
   if (st.isSymbolicLink() || !st.isFile() || rel.startsWith('..') || rel.split(sep).includes('..')) throw new GitError(tr('git-cambios.cambios.archivo_no_mostrable'))
-  if (st.size > tope) throw new GitError('Este archivo es muy grande para mostrarlo aquí.')
+  if (st.size > tope) throw new GitError(tr('motor-barrido.archivo.muy_grande_mostrar'))
   return readFileSync(f, 'utf8')
 }
 export const blob = (dir: string, spec: string, tope: number): string | null => {
   const s = g(dir, ['cat-file', '-s', spec], { aunqueFalle: true })
   if (!s.ok) return null
-  if (Number(s.out) > tope) throw new GitError('Este archivo es muy grande para mostrarlo aquí.')
+  if (Number(s.out) > tope) throw new GitError(tr('motor-barrido.archivo.muy_grande_mostrar'))
   return g(dir, ['cat-file', 'blob', spec]).out
 }
 
@@ -332,7 +332,7 @@ export function revisarSubida(dir: string, e: Estado) {
   const parche = g(dir, ['log', '-p', '--no-ext-diff', '--no-textconv', '--format=', '--no-color', ...rango]).out
   for (const linea of parche.split('\n')) {
     if (!linea.startsWith('+') || linea.startsWith('+++')) continue
-    for (const [re, que] of CLAVES) if (re.test(linea)) throw new GitError(tr('git-cambios.cambios.no_subi_clave_cambio', { que }))
+    for (const [re, que] of claves()) if (re.test(linea)) throw new GitError(tr('git-cambios.cambios.no_subi_clave_cambio', { que }))
   }
 }
 export const explicar = (err: string, que: string) => {

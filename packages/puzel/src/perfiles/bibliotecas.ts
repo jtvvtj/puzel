@@ -334,7 +334,7 @@ export function cambiosQueRompen(antes: Api, ahora: Api): string[] {
   const fuera: string[] = []
   for (const [n, f] of antes.nombres) {
     if (!ahora.nombres.has(n)) {
-      fuera.push(`se quitó «${n}»`)
+      fuera.push(t('motor-barrido.rompe.quito', { nombre: n }))
       continue
     }
     const g = ahora.nombres.get(n)!
@@ -344,8 +344,8 @@ export function cambiosQueRompen(antes: Api, ahora: Api): string[] {
       const pb = g.split(',').filter(Boolean)
       const quitados = pa.map((p) => p.replace(/\?$/, '')).filter((p) => !p.startsWith('*') && !pb.some((q) => q.replace(/\?$/, '') === p) && !pb.some((q) => q.startsWith('**')))
       const nuevos = pb.filter((p) => !p.endsWith('?') && !p.startsWith('*') && !pa.some((q) => q.replace(/\?$/, '') === p))
-      if (quitados.length) fuera.push(`«${n}» ya no acepta ${quitados.join(', ')}`)
-      if (nuevos.length) fuera.push(`«${n}» ahora exige ${nuevos.join(', ')}`)
+      if (quitados.length) fuera.push(t('motor-barrido.rompe.no_acepta', { nombre: n, lista: quitados.join(', ') }))
+      if (nuevos.length) fuera.push(t('motor-barrido.rompe.exige', { nombre: n, lista: nuevos.join(', ') }))
     }
   }
   return fuera
@@ -374,6 +374,8 @@ export interface Consumidor {
   carga: Record<string, { cjs?: string; esm?: string; py?: string }> | null
   contamina: string[] | null
   globales: string[] | null
+  /** El paquete se armó, pero no se pudo instalar en un proyecto limpio. */
+  noInstalo?: boolean
   motivo?: string
 }
 const SCRIPT_JS = `import { createRequire } from 'node:module'
@@ -422,7 +424,7 @@ async function consumidorNpm(copia: string, b: Biblioteca, correr: Correr): Prom
   writeFileSync(join(c, 'prueba.mjs'), SCRIPT_JS)
   const conDeps = Object.keys(b.pkg.dependencies ?? {}).length > 0
   const inst = await correr(c, ['npm', 'install', '--ignore-scripts', '--no-audit', '--no-fund', '--omit=dev', `./${info.filename.split('/').pop()}`], { prestada: 'node', env, red: conDeps, timeout: 300_000 })
-  if (inst.codigo !== 0) return { archivos, tamano: info.unpackedSize ?? null, carga: null, contamina: null, globales: null, motivo: `El paquete armado no se pudo instalar en un proyecto limpio${conDeps ? ' (¿hay internet?)' : ''}.` }
+  if (inst.codigo !== 0) return { archivos, tamano: info.unpackedSize ?? null, carga: null, contamina: null, globales: null, noInstalo: true, motivo: t(conDeps ? 'motor-barrido.paquete.no_instala_red' : 'motor-barrido.paquete.no_instala') }
   const subs = [...entradasJs(b.pkg).keys()]
   const x = await correr(c, ['node', 'prueba.mjs', JSON.stringify([b.nombre, ...subs])], { prestada: 'node', env, timeout: 90_000 })
   const linea = x.salida.split('\n').find((l) => l.startsWith('PUZEL'))
@@ -454,7 +456,7 @@ async function consumidorPy(copia: string, b: Biblioteca, correr: Correr): Promi
   const venv = await correr(c, [uv, 'venv', '.venv', '--python', 'python3', '--quiet'], { env, timeout: 120_000 })
   const inst = venv.codigo === 0 ? await correr(c, [uv, 'pip', 'install', '--python', '.venv/bin/python', `dist/${rueda}`, '--quiet'], { env, red: true, timeout: 300_000 }) : venv
   const tamano = archivos ? archivos.reduce((s, a) => s + a.tam, 0) : null
-  if (inst.codigo !== 0) return { ...vacio('El paquete armado no se pudo instalar en un entorno limpio (¿hay internet?).'), archivos, tamano }
+  if (inst.codigo !== 0) return { ...vacio(t('motor-barrido.paquete.no_instala_py')), noInstalo: true, archivos, tamano }
   const mod = (b.modulo ?? b.nombre).split('/').pop()!.replace(/-/g, '_')
   const x = await correr(c, ['.venv/bin/python', '-I', '-c', `import ${mod}`], { env, timeout: 60_000 })
   return { archivos, tamano, carga: { '.': { py: x.codigo === 0 ? 'ok' : (x.error.trim().split('\n').pop() ?? 'error').slice(0, 160) } }, contamina: null, globales: null }
@@ -632,7 +634,7 @@ async function bib18(d: Datos, osvSi: boolean): Promise<ReglaPerfil> {
 }
 function bib20(d: Datos): ReglaPerfil {
   if (!d.cons) return r('BIB-20', 'sin-medir', t('perfiles-bibliotecas.consumidor.no_arme'))
-  if (!d.cons.carga) return r('BIB-20', d.cons.motivo?.startsWith('El paquete armado no se pudo instalar') ? 'falta' : 'sin-medir', d.cons.motivo ?? t('perfiles-bibliotecas.consumidor.no_use'))
+  if (!d.cons.carga) return r('BIB-20', d.cons.noInstalo ? 'falta' : 'sin-medir', d.cons.motivo ?? t('perfiles-bibliotecas.consumidor.no_use'))
   const raiz = d.cons.carga['.']
   if (!raiz) return r('BIB-20', 'sin-medir', t('perfiles-bibliotecas.bib_20.sin_entrada'))
   if (d.b.eco === 'pypi') return raiz.py === 'ok' ? r('BIB-20', 'cumple', t('perfiles-bibliotecas.bib_20.pypi_cumple')) : r('BIB-20', 'falta', t('perfiles-bibliotecas.bib_20.pypi_falta', { error: String(raiz.py) }))

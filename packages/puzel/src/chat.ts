@@ -95,29 +95,35 @@ function relDe(dir: string, f: unknown): string {
   return !r || r.startsWith('..') || isAbsolute(r) ? '' : r.split(sep).join('/')
 }
 
-/** Una herramienta → frase para cualquiera. */
-export function frase(nombre: string, e: Record<string, unknown>, dir: string): string {
+/** Qué hace una herramienta, en palabras: la clave (chat-pasos.hizo.<que> y chat-pasos.puedo.<que>) y sobre qué. */
+function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { que: string; x: string } {
   const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
   const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
   // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
   const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
-  const archivo = esLaCarpeta ? 'la carpeta de tu app' : relDe(dir, crudo) || corto(crudo ?? '', 60)
-  if (n === 'read') return `Leí ${archivo || 'un archivo'}`
-  if (n === 'grep') return `Busqué «${corto(e.pattern, 50)}»`
-  if (n === 'glob' || n === 'list' || n === 'ls') return `Busqué archivos${e.pattern ? ` «${corto(e.pattern, 50)}»` : ''}`
-  if (n === 'bash') return `Corrí ${corto(e.command, 80)}`
-  if (n === 'write') return `Escribí ${archivo}`
-  if (/^(edit|multiedit|patch|apply_patch)$/.test(n)) return `Cambié ${archivo || 'archivos'}`
-  if (n === 'webfetch') return `Leí una página: ${corto(e.url, 60)}`
-  if (n === 'websearch') return `Busqué en internet «${corto(e.query, 50)}»`
-  if (n === 'task') return 'Le pedí ayuda a otro asistente'
-  if (n === 'todowrite' || n === 'todoread') return 'Anoté los pasos'
-  return `Usé ${nombre}`
+  const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
+  if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
+  if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
+  if (n === 'glob' || n === 'list' || n === 'ls') return e.pattern ? { que: 'buscar_archivos', x: corto(e.pattern, 50) } : { que: 'ver_archivos', x: '' }
+  if (n === 'bash') return { que: 'correr', x: corto(e.command, 80) }
+  if (n === 'write') return { que: 'escribir', x: archivo }
+  if (/^(edit|multiedit|patch|apply_patch)$/.test(n)) return { que: 'cambiar', x: archivo || tr('chat-pasos.archivos') }
+  if (n === 'webfetch') return { que: 'pagina', x: corto(e.url, 60) }
+  if (n === 'websearch') return { que: 'internet', x: corto(e.query, 50) }
+  if (n === 'task') return { que: 'ayuda', x: '' }
+  if (n === 'todowrite' || n === 'todoread') return { que: 'anotar', x: '' }
+  return { que: 'usar', x: nombre }
 }
-
-const VERBOS: [RegExp, string][] = [[/^Cambié /, 'cambiar '], [/^Escribí /, 'escribir '], [/^Corrí /, 'correr '], [/^Leí /, 'leer '], [/^Busqué /, 'buscar '], [/^Usé /, 'usar '], [/^Anoté /, 'anotar '], [/^Le pedí /, 'pedirle ']]
-/** «Cambié page.tsx» → «¿Puedo cambiar page.tsx?» */
-export const pregunta = (f: string) => `¿Puedo ${VERBOS.reduce((x, [a, b]) => x.replace(a, b), f).replace(/^[A-ZÁÉÍÓÚ]/, (l) => l.toLowerCase())}?`
+/** Una herramienta → frase para cualquiera: «Cambié page.tsx». */
+export function frase(nombre: string, e: Record<string, unknown>, dir: string): string {
+  const { que, x } = accionDe(nombre, e, dir)
+  return tr(`chat-pasos.hizo.${que}`, { x })
+}
+/** La misma, como permiso: «¿Puedo cambiar page.tsx?» */
+export function pregunta(nombre: string, e: Record<string, unknown>, dir: string): string {
+  const { que, x } = accionDe(nombre, e, dir)
+  return tr(`chat-pasos.puedo.${que}`, { x })
+}
 /** Hunks de un parche unificado (sin cabeceras) y cuántos renglones suma y quita. */
 export function hunks(patch: string): { diff: string; mas: number; menos: number } {
   const ls = patch.split('\n')
@@ -235,7 +241,7 @@ export class LectorClaude {
       const extra = Object.keys(resto).length ? `\n\n${JSON.stringify(resto, null, 2)}` : ''
       const detalle = (que === 'Bash' ? String(command ?? '') : que === 'Edit' ? `- ${String(old_string ?? '')}\n+ ${String(new_string ?? '')}` : que === 'Write' ? String(content ?? '') : JSON.stringify({ command, old_string, new_string, content }, null, 2)) + extra
       void description
-      r.push({ ev: { tipo: 'permiso', id: String(e.request_id), frase: pregunta(frase(que, entrada, this.dir)), detalle: muestra(String(e.request_id), detalle) } })
+      r.push({ ev: { tipo: 'permiso', id: String(e.request_id), frase: pregunta(que, entrada, this.dir), detalle: muestra(String(e.request_id), detalle) } })
     }
     if (e.type === 'result') {
       const total = Number(e.total_cost_usd) || 0
@@ -319,7 +325,7 @@ export class LectorOpencode {
       const m = p.metadata ?? {}
       const que = String(p.permission)
       const donde = (Array.isArray(p.patterns) ? p.patterns : []).join(' ')
-      const f = que === 'edit' ? `¿Puedo cambiar ${relDe(this.dir, m.filepath) || donde}?` : que === 'bash' ? `¿Puedo correr ${corto(m.command ?? donde, 80)}?` : que === 'webfetch' ? '¿Puedo leer una página de internet?' : `¿Puedo usar ${que}?`
+      const f = que === 'edit' ? tr('chat-pasos.puedo.cambiar', { x: relDe(this.dir, m.filepath) || donde }) : que === 'bash' ? tr('chat-pasos.puedo.correr', { x: corto(m.command ?? donde, 80) }) : que === 'webfetch' ? tr('chat-pasos.puedo.una_pagina') : tr('chat-pasos.puedo.usar', { x: que })
       r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, detalle: muestra(String(p.id), String(m.diff ?? m.command ?? donde)) } })
     }
     if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? tr('chat.error.ia_problema'), 300) })

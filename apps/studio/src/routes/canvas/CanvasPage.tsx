@@ -23,7 +23,7 @@ import { buildConfig, itemDefaultProps, sanitizeData } from '@/lib/canvas/config
 import { buildProject, downloadBlob, pageSource, useExcludeRestricted } from '@/lib/canvas/export'
 import { items, itemsById, librariesById } from '@/lib/registry-full'
 import { Button, Dialog, MenuItem, Popover, toast } from '@/components/ui'
-import { t as tr, useT } from '@/lib/idioma'
+import { t as tr, useIdioma, useT } from '@/lib/idioma'
 import { CodeView } from '@/components/CodeView'
 import { ExportExpoButton } from './ExportExpoButton'
 import { ExportDialog } from './ExportDialog'
@@ -33,9 +33,10 @@ import { ActionsContext, HeaderMenus, type Actions, type CanvasMode } from './he
 import { FreeEditor } from './free/FreeEditor'
 import { toPuck } from './free/convert'
 import { emptyDoc, sanitizeFree, type FreeDoc } from './free/model'
-import { PUCK_ES } from './dictionary'
+import { textosPuck } from './dictionary'
 import { TEMPLATES, type PageTemplate } from './templates'
 import { cleanName, createProject, getProject, openInitialProject, setCurrentProjectId, updateProject, type CanvasProject } from './projects'
+import { textoBloque } from '@/lib/canvas/textos-bloques'
 
 const EMPTY: Data = { root: { props: {} }, content: [] }
 const uid = (type: string) => `${type}-${Math.random().toString(36).slice(2, 10)}`
@@ -114,7 +115,7 @@ function DrawerOverride() {
     return list.slice(0, MAX_RESULTS)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q])
-  const prims = PRIMITIVES.filter((p) => !terms.length || terms.every((t) => norm(`${p.label} ${p.name} ${p.description}`).includes(t)))
+  const prims = PRIMITIVES.filter((p) => !terms.length || terms.every((t) => norm(`${p.label} ${p.name} ${p.description} ${textoBloque(p.label)} ${textoBloque(p.description)}`).includes(t)))
   const groups = (['layout', 'content', 'advanced'] as const).map((c) => [c, prims.filter((p) => p.category === c)] as const).filter(([, l]) => l.length)
 
   return (
@@ -126,11 +127,11 @@ function DrawerOverride() {
       <BlockHoverPreview />
       {groups.map(([cat, list], gi) => (
         <section key={cat} data-tour={gi === 0 ? 'primitives' : undefined}>
-          <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{PRIMITIVE_CATEGORY_LABELS[cat]}</h3>
+          <h3 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{textoBloque(PRIMITIVE_CATEGORY_LABELS[cat])}</h3>
           <Drawer>
             {list.map((p) => (
-              <Drawer.Item key={p.name} name={p.name} label={p.label}>
-                {() => <PrimitiveBlockCard label={p.label} description={p.description} />}
+              <Drawer.Item key={p.name} name={p.name} label={textoBloque(p.label)}>
+                {() => <PrimitiveBlockCard label={textoBloque(p.label)} description={textoBloque(p.description)} />}
               </Drawer.Item>
             ))}
           </Drawer>
@@ -199,7 +200,9 @@ type Session = { id: string; name: string; data: Data; viewport: number | '100%'
 
 export function CanvasPage() {
   const tr = useT()
-  const config = useMemo(() => buildConfig(), [])
+  const idioma = useIdioma((s) => s.idioma)
+  // los nombres de los bloques van en el idioma elegido
+  const config = useMemo(() => buildConfig(), [idioma])
   const search = useSearch({ from: '/canvas' })
   const navigate = useNavigate()
   const [session, setSession] = useState<Session | null>(null)
@@ -471,7 +474,7 @@ export function CanvasPage() {
           viewports={VIEWPORTS}
           ui={{ viewports: { current: { width: vp.width, height: vp.height }, controlsVisible: true, options: [] } }}
           iframe={IFRAME}
-          dictionary={PUCK_ES}
+          dictionary={textosPuck()}
           overrides={OVERRIDES}
         />
         )}

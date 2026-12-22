@@ -16,7 +16,7 @@ import { join } from 'node:path'
 import { sinEnlaces } from '../comprobar/codigo'
 import { t as tr } from '../idioma'
 import { problemasDeCirculos } from './ciclos'
-import { archivosDe, bibliotecasDe, extension, lenguajeDe, MOTIVOS, originalDe, type Motivo } from './cuales'
+import { archivosDe, bibliotecasDe, extension, lenguajeDe, motivoEnPalabras, originalDe, type Motivo } from './cuales'
 import { correr, prepararHerramientas, type Herramientas } from './herramientas'
 import { archivosGrandes, leerCopias, leerEslint, leerLizard, leerRuff, leerSinUsar, REGLAS_RUFF, sinRepetir } from './medir'
 import { reglasLimpias, type ReglaLimpia } from './reglas'
@@ -92,7 +92,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   }
   const revisar = new Set(arch.revisar)
   const lenguajes = new Set(arch.revisar.map((a) => lenguajeDe(a)!))
-  const fuera = (Object.entries(arch.saltados) as [Motivo, number][]).map(([m, cuantos]) => ({ motivo: MOTIVOS[m], cuantos }))
+  const fuera = (Object.entries(arch.saltados) as [Motivo, number][]).map(([m, cuantos]) => ({ motivo: motivoEnPalabras(m), cuantos }))
   tiempos.archivos = Date.now() - t0
   const base = { cuando: new Date().toISOString(), revisados: arch.revisar.length, fuera, lenguajes: [...lenguajes].sort(), tiempos }
   if (!arch.revisar.length) return { ...base, ...resumir([], reglas, lenguajes, new Set()), avisos: [tr('partir-limpio.limpio.aviso.sin_codigo')] }
@@ -101,6 +101,8 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   const hallazgos: Hallazgo[] = []
   const corrio = new Set<Fuente>(['puzel'])
   const porQueNo: Partial<Record<Fuente, string>> = {}
+  /** Las que partieron y no terminaron bien: se avisan (que falte la herramienta ya se dice aparte). */
+  const fallaron = new Set<Fuente>()
   let t = Date.now()
   hallazgos.push(...archivosGrandes(arch.revisar.map((a) => ({ archivo: a, texto: textos.get(a) ?? '' })), lim('archivos-medianos', 500)))
   hallazgos.push(...problemasDeCirculos(textos, revisar))
@@ -119,20 +121,21 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
         const t1 = Date.now()
         try {
           const r = await hacer()
-          if (typeof r === 'string') porQueNo[f] = r
+          if (typeof r === 'string') porQueNo[f] = r, fallaron.add(f)
           else hallazgos.push(...r), corrio.add(f)
         } catch {
-          porQueNo[f] = `No pude leer lo que dijo ${nombre}.`
+          porQueNo[f] = tr('motor-barrido.limpio.no_lei', { nombre })
+          fallaron.add(f)
         }
         tiempos[f] = Date.now() - t1
       })(),
     )
-  const vencido = (nombre: string) => `${nombre} tardó demasiado y lo detuve.`
+  const vencido = (que: 'funciones' | 'copias' | 'sin_usar' | 'javascript' | 'python') => tr(`motor-barrido.limpio.vencido.${que}`)
   const paraLizard = arch.revisar.filter((a) => LIZARD.has(extension(a)))
   if (h.python && paraLizard.length)
     paso('lizard', 'Lizard', async () => {
       const r = await correr(h.python!, ['-I', '-m', 'lizard', '--csv', ...rel(paraLizard)], { cwd: dir, timeout: 180_000, casa: h.casa })
-      if (r.vencido) return vencido('Medir las funciones')
+      if (r.vencido) return vencido('funciones')
       return leerLizard(r.salida, dir, revisar, { largo: lim('funciones-cortas', 60), largoPantallas: reglas.find((x) => x.id === 'funciones-cortas')?.limitePantallas ?? 100, caminos: lim('pocos-caminos', 15), datos: lim('pocos-datos-de-entrada', 5) })
     })
   else porQueNo.lizard = h.python ? tr('partir-limpio.limpio.razon.no_lenguaje') : tr('partir-limpio.limpio.razon.falta_python')
@@ -140,7 +143,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
     paso('copias', 'jscpd', async () => {
       const o = join(salida, 'copias')
       const r = await correr(h.node, [h.jscpd!, '-c', h.jscpdConfig!, '-k', '70', '-l', String(lim('sin-copiar-pegar', 8)), '-r', 'json', '-o', o, '--no-tips', '-s', '-a', ...rel(arch.revisar)], { cwd: dir, timeout: 180_000, casa: h.casa })
-      if (r.vencido) return vencido('Buscar copias')
+      if (r.vencido) return vencido('copias')
       return leerCopias(leerJsonDe(o), dir, revisar)
     })
     const conGrafo = arch.todos.filter((a) => ['javascript', 'typescript', 'python'].includes(lenguajeDe(a) ?? ''))
@@ -149,7 +152,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
         const o = join(salida, 'sin-usar')
         const entradas = ENTRADAS.filter((e) => existsSync(join(dir, e)))
         const r = await correr(h.node, [h.jscpd!, '-c', h.jscpdConfig!, '--dead-code', '-r', 'json', '-o', o, '--no-tips', '-s', '-a', ...rel([...conGrafo, ...entradas])], { cwd: dir, timeout: 180_000, casa: h.casa })
-        if (r.vencido) return vencido('Buscar código sin usar')
+        if (r.vencido) return vencido('sin_usar')
         return leerSinUsar(leerJsonDe(o), dir, revisar)
       })
   } else porQueNo.copias = porQueNo.sinUsar = tr('partir-limpio.limpio.razon.no_herramienta')
@@ -157,8 +160,8 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   if (h.eslint && js.length)
     paso('eslint', 'ESLint', async () => {
       const r = await correr(h.node, [h.eslint!, '-c', h.eslintConfig!, '--no-inline-config', '--no-warn-ignored', '--no-error-on-unmatched-pattern', '-f', 'json', ...rel(js)], { cwd: dir, timeout: 240_000, casa: h.casa })
-      if (r.vencido) return vencido('Revisar JavaScript')
-      if (r.codigo !== 0 && r.codigo !== 1) return 'La revisión de JavaScript falló.'
+      if (r.vencido) return vencido('javascript')
+      if (r.codigo !== 0 && r.codigo !== 1) return tr('motor-barrido.limpio.fallo_js')
       return leerEslint(r.salida, dir, revisar)
     })
   else if (js.length) porQueNo.eslint = tr('partir-limpio.limpio.razon.no_herramienta')
@@ -166,8 +169,8 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   if (h.ruff && py.length)
     paso('ruff', 'Ruff', async () => {
       const r = await correr(h.ruff!, ['check', '--isolated', '--preview', '--no-cache', '--exit-zero', '--select', REGLAS_RUFF.join(','), '--config', 'lint.pylint.max-nested-blocks=4', '--output-format', 'json', ...rel(py)], { cwd: dir, timeout: 120_000, casa: h.casa })
-      if (r.vencido) return vencido('Revisar Python')
-      if (r.codigo !== 0) return 'La revisión de Python falló.'
+      if (r.vencido) return vencido('python')
+      if (r.codigo !== 0) return tr('motor-barrido.limpio.fallo_py')
       return leerRuff(r.salida, dir, revisar)
     })
   else if (py.length) porQueNo.ruff = h.python ? tr('partir-limpio.limpio.razon.no_herramienta') : tr('partir-limpio.limpio.razon.falta_python')
@@ -176,7 +179,7 @@ export async function revisarLimpio(dirPedida: string, opc: OpcionesLimpio = {})
   } finally {
     rmSync(salida, { recursive: true, force: true })
   }
-  for (const f of Object.values(porQueNo)) if (f && /tardó|falló|leer/.test(f)) avisos.push(f)
+  for (const f of fallaron) avisos.push(porQueNo[f]!)
   tiempos.total = Date.now() - t0
   return { ...base, ...resumir(hallazgos, reglas, lenguajes, corrio, porQueNo), avisos: [...new Set(avisos)] }
 }

@@ -9,6 +9,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { sinEnlaces } from './comprobar/codigo'
+import { t as tr } from './idioma'
 
 export const ABIERTAS_DIR = () => join(homedir(), 'Puzel-abiertas')
 const REPO = /^[A-Za-z0-9][\w.-]{0,99}\/[\w.-]{1,100}$/
@@ -52,12 +53,12 @@ function peso(dir: string, tope: number): number {
 
 /** Baja el repo y devuelve la carpeta donde quedó (otra con número si ya había una con ese nombre). */
 export async function bajarParaAbrir(repo: string, o: { base?: string; git?: Git; tope?: number } = {}): Promise<string> {
-  if (!REPO.test(repo) || repo.includes('..')) throw new NoSePudo('Esa app no tiene una dirección de GitHub válida.')
+  if (!REPO.test(repo) || repo.includes('..')) throw new NoSePudo(tr('motor-barrido.bajar.sin_direccion'))
   const base = o.base ?? ABIERTAS_DIR()
   mkdirSync(base, { recursive: true })
   try {
     const s = statfsSync(base)
-    if (s.bavail * s.bsize < LIBRE_MINIMO) throw new NoSePudo('Queda poco espacio en tu disco. Libera un poco antes de bajar otra app.')
+    if (s.bavail * s.bsize < LIBRE_MINIMO) throw new NoSePudo(tr('motor-barrido.bajar.poco_espacio'))
   } catch (e) {
     if (e instanceof NoSePudo) throw e
   }
@@ -65,15 +66,15 @@ export async function bajarParaAbrir(repo: string, o: { base?: string; git?: Git
   const limpiar = () => rmSync(tmp, { recursive: true, force: true })
   try {
     const r = await (o.git ?? gitSeguro)(['clone', '--depth', '1', '--no-tags', '--single-branch', '--no-recurse-submodules', '--template=', '--', `https://github.com/${repo}.git`, tmp])
-    if (r.status !== 0) throw new NoSePudo(/not found|could not read Username/i.test(r.stderr) ? 'Esa app ya no está en GitHub.' : 'No pude bajar la app. Revisa tu internet e intenta de nuevo.')
+    if (r.status !== 0) throw new NoSePudo(/not found|could not read Username/i.test(r.stderr) ? tr('motor-barrido.bajar.no_esta') : tr('motor-barrido.bajar.sin_internet'))
     // nada de ganchos (programas que git corre solo) ni enlaces que lleven a otros archivos tuyos
     rmSync(join(tmp, '.git', 'hooks'), { recursive: true, force: true })
     try {
       sinEnlaces(tmp)
     } catch {
-      throw new NoSePudo('Esa app trae enlaces a otras carpetas, y Puzel no los abre por seguridad.')
+      throw new NoSePudo(tr('motor-barrido.bajar.enlaces'))
     }
-    if (peso(tmp, o.tope ?? TOPE_BYTES) > (o.tope ?? TOPE_BYTES)) throw new NoSePudo('Esa app es demasiado grande para bajarla entera.')
+    if (peso(tmp, o.tope ?? TOPE_BYTES) > (o.tope ?? TOPE_BYTES)) throw new NoSePudo(tr('motor-barrido.bajar.muy_grande'))
     const nombre = nombreCarpeta(repo)
     let dir = join(base, nombre)
     for (let i = 2; existsSync(dir); i++) dir = join(base, `${nombre}-${i}`)
@@ -81,6 +82,6 @@ export async function bajarParaAbrir(repo: string, o: { base?: string; git?: Git
     return dir
   } catch (e) {
     limpiar()
-    throw e instanceof NoSePudo ? e : new NoSePudo('No pude bajar la app. Intenta de nuevo.')
+    throw e instanceof NoSePudo ? e : new NoSePudo(tr('motor-barrido.bajar.no_pude'))
   }
 }

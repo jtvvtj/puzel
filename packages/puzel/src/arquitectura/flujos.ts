@@ -735,7 +735,7 @@ export function flujos(ctx: Ctx, m: Modelo, s: Servir, sv: Servicios): Flujo[] {
       if (!sube) continue
       const fn = funcionQueContiene(a, sube.p0)
       const es = fn ? efectos(a, fn.ini, fn.fin) : [sube]
-      empuja({ idBase: 'archivo:directo', tipo: 'archivo', nombre: tr('arquitectura.motor.flujo.archivo'), disparador: 'navegador', pasos: pasosDe(cliente, unicos(es.length ? es : [sube], 4), 6), confianza: 'media' })
+      empuja({ idBase: 'archivo:directo', tipo: 'archivo', nombre: tr('arquitectura.motor.flujo.archivo'), disparador: tr('motor-arquitectura.disparador.navegador'), pasos: pasosDe(cliente, unicos(es.length ? es : [sube], 4), 6), confianza: 'media' })
       break
     }
   }
@@ -763,7 +763,7 @@ export function flujos(ctx: Ctx, m: Modelo, s: Servir, sv: Servicios): Flujo[] {
             const es2 = efectos(a, cada.index, finBloque(a.texto, cada.index)).filter((e) => pagos(e.a))
             if (de) pasos.push({ de, a: es2[0]?.a ?? crea[0]!.a, accion: con(A('revisa_pagos', { s: cada[1]! }), `cada(${cada[1]}, '${cada[2]}')`), protocolo: 'https', evidencia: evidencia(a, cada.index) })
           }
-          if (pasos.length) empuja({ idBase: 'pagar:cobros', tipo: 'pagar', nombre: tr('arquitectura.motor.flujo.pagar'), disparador: `conectar ${cx[1]} /${ruta}`, pasos, confianza: 'alta' })
+          if (pasos.length) empuja({ idBase: 'pagar:cobros', tipo: 'pagar', nombre: tr('arquitectura.motor.flujo.pagar'), disparador: `${tr('motor-arquitectura.disparador.conectar')} ${cx[1]} /${ruta}`, pasos, confianza: 'alta' })
         }
       }
       const rc = /recibirCon\(\s*(\w+)\s*\)/.exec(a.texto)
@@ -880,7 +880,7 @@ export function flujos(ctx: Ctx, m: Modelo, s: Servir, sv: Servicios): Flujo[] {
     }
     if (mejor) {
       const { pasos, de, horario } = mejor
-      tareas.push({ id: `tarea:sqs:${mejor.ruta}`, tipo: 'tarea', nombre: tr('arquitectura.flujo.nombre.consumir', { servicio: 'SQS' }), disparador: `cola SQS${horario ? ` · @${horario[1]}(${horario[2]})` : ''}`, pasos: pasos.slice(0, 10).map((p, i) => ({ n: i + 1, ...p })), confianza: 'media' })
+      tareas.push({ id: `tarea:sqs:${mejor.ruta}`, tipo: 'tarea', nombre: tr('arquitectura.flujo.nombre.consumir', { servicio: 'SQS' }), disparador: `${tr('motor-arquitectura.cola_sola')} SQS${horario ? ` · @${horario[1]}(${horario[2]})` : ''}`, pasos: pasos.slice(0, 10).map((p, i) => ({ n: i + 1, ...p })), confianza: 'media' })
       conTarea.add(de)
     }
   }
@@ -900,7 +900,7 @@ export function flujos(ctx: Ctx, m: Modelo, s: Servir, sv: Servicios): Flujo[] {
     const es = c?.es ?? (d ? efectos(d.a, d.ini, d.fin) : [])
     const nombre = x[1]!.trim().replace(/^['"`]|['"`]$/g, '')
     const pasos: PasoSin[] = [{ de: cola, a: de, accion: con(A('toma'), `BullMQ Worker ${nombre}`), protocolo: 'cola', evidencia: evidencia(a, x.index) }, ...unicos(es, 6).map((e) => ({ de, a: e.a, accion: e.accion, protocolo: e.protocolo, evidencia: e.ev }))]
-    if (pasos.length >= 2) { tareas.push({ id: `tarea:worker:${a.ruta}`, tipo: 'tarea', nombre: tr('arquitectura.flujo.nombre.trabajo', { nombre }), disparador: `cola ${nombre}`, pasos: pasos.slice(0, 10).map((p, i) => ({ n: i + 1, ...p })), confianza: 'media' }); conTarea.add(de) }
+    if (pasos.length >= 2) { tareas.push({ id: `tarea:worker:${a.ruta}`, tipo: 'tarea', nombre: tr('arquitectura.flujo.nombre.trabajo', { nombre }), disparador: `${tr('motor-arquitectura.cola_sola')} ${nombre}`, pasos: pasos.slice(0, 10).map((p, i) => ({ n: i + 1, ...p })), confianza: 'media' }); conTarea.add(de) }
   }
   // cron de Cloudflare Workers: export default { async scheduled(event, env, ctx) { … } }
   for (const a of ctx.codigo) {
@@ -967,7 +967,7 @@ export function flujos(ctx: Ctx, m: Modelo, s: Servir, sv: Servicios): Flujo[] {
   // app sin servidor (SPA + BaaS): el navegador habla directo con Supabase/Firebase
   if (!s.servidor && cliente) {
     const directos = [...m.interacciones.values()].filter((i) => i.de === cliente && i.evidencia[0])
-    if (directos.length) salida.push({ id: 'pagina:directo', tipo: 'pagina', nombre: tr('arquitectura.motor.flujo.pagina'), disparador: 'navegador', pasos: directos.slice(0, 6).map((i, n) => ({ n: n + 1, de: i.de, a: i.a, accion: con(A(i.acceso === 'lectura' ? 'pide_datos' : 'envia_datos'), i.nota ?? i.protocolo), protocolo: i.protocolo, evidencia: i.evidencia[0]! })), confianza: 'media' })
+    if (directos.length) salida.push({ id: 'pagina:directo', tipo: 'pagina', nombre: tr('arquitectura.motor.flujo.pagina'), disparador: tr('motor-arquitectura.disparador.navegador'), pasos: directos.slice(0, 6).map((i, n) => ({ n: n + 1, de: i.de, a: i.a, accion: con(A(i.acceso === 'lectura' ? 'pide_datos' : 'envia_datos'), i.nota ?? i.protocolo), protocolo: i.protocolo, evidencia: i.evidencia[0]! })), confianza: 'media' })
   }
   // tope: uno de cada tipo primero (en este orden), después los repetidos
   const ORDEN: TipoFlujo[] = ['pagina', 'cuenta', 'pagar', 'webhook', 'guardar', 'archivo', 'ia', 'tarea', 'tiempo-real', 'otro']

@@ -17,6 +17,7 @@ import { BLUEPRINTS } from './lexicon'
 import type { PuzzleMap } from './map'
 import { PUZEL_ROOT } from './paths'
 import { RULE_LABEL, type RuleId } from './rules'
+import { t as tr } from './idioma'
 
 const HTML_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'mapa.html')
 const THUMBS_DIR = join(PUZEL_ROOT, 'apps', 'studio', 'public', 'thumbs')
@@ -105,7 +106,7 @@ export function vistaDeMapa(pz: Puzel, m: PuzzleMap): Vista {
     })
   }
   if (m.extras.length)
-    board('extras', 'Piezas encajadas fuera del pedido').fichas.push(
+    board('extras', tr('motor-barrido.mapa_web.fuera')).fichas.push(
       ...m.extras.map((e) => ({ id: e.pieza, label: pz.finder.byId.get(e.pieza)?.title ?? e.pieza, estado: e.state, pieza: piezaVista(pz, e.pieza), problemas: [], sugerencias: [] })),
     )
   return finish({ nombre: m.nombre, fuente: 'mapa', pedidos: m.pedidos, compila: m.compila, tableros: [...tableros.values()], avisos: m.avisos })
@@ -116,7 +117,7 @@ export function vistaDeAnalisis(pz: Puzel, a: Analisis): Vista {
   const board = (id: string, label: string) => tableros.get(id) ?? tableros.set(id, { id, label, fichas: [] }).get(id)!
   for (const c of a.componentes) {
     const plano = c.kind?.plano ?? (c.kind ? 'sueltas' : 'propias')
-    const label = c.kind?.plano ? (PLANO_LABEL.get(c.kind.plano) ?? c.kind.plano) : c.kind ? 'Piezas comunes' : 'Propias de tu app'
+    const label = c.kind?.plano ? (PLANO_LABEL.get(c.kind.plano) ?? c.kind.plano) : c.kind ? tr('motor-barrido.mapa_web.comunes') : tr('motor-barrido.mapa_web.propias')
     board(plano, label).fichas.push({
       id: c.archivo,
       label: c.kind?.label ?? c.nombres[0] ?? c.archivo,
@@ -128,17 +129,17 @@ export function vistaDeAnalisis(pz: Puzel, a: Analisis): Vista {
     })
   }
   for (const h of a.huecos)
-    board('huecos', 'Huecos: se importan pero no existen').fichas.push({
+    board('huecos', tr('motor-barrido.mapa_web.huecos')).fichas.push({
       id: `${h.modulo}#${h.componente}`,
       label: h.kind ? `${h.componente} (${h.kind.label})` : h.componente,
       estado: 'falta',
       pieza: null,
       archivo: h.usadoEn[0],
-      problemas: h.props.length ? [`recibe ${h.props.join(', ')}`] : [],
+      problemas: h.props.length ? [tr('motor-barrido.mapa_web.recibe', { lista: h.props.join(', ') })] : [],
       sugerencias: some(h.sugerencias.map((s) => piezaVista(pz, s.id))),
     })
   for (const m of a.mejoras)
-    board(`mejora-${m.plano}`, `${m.plano}: le falta`).fichas.push({ id: `mejora-${m.falta.id}`, label: m.falta.label, estado: 'falta', pieza: null, problemas: [], sugerencias: some([m.pieza ? piezaVista(pz, m.pieza) : null]) })
+    board(`mejora-${m.plano}`, tr('motor-barrido.mapa_web.le_falta', { plano: m.plano })).fichas.push({ id: `mejora-${m.falta.id}`, label: m.falta.label, estado: 'falta', pieza: null, problemas: [], sugerencias: some([m.pieza ? piezaVista(pz, m.pieza) : null]) })
   // las propias del dominio al final: son el «diseño» del usuario, no piezas de la caja
   const order = (t: Tablero) => (t.id === 'huecos' ? 0 : t.id === 'propias' ? 3 : t.id === 'sueltas' ? 2 : 1)
   return finish({ nombre: a.nombre, fuente: 'analisis', pedidos: [], compila: a.compila, tableros: [...tableros.values()].sort((x, y) => order(x) - order(y)), avisos: a.avisos })
@@ -183,7 +184,7 @@ export function serveMapa(pz: Puzel, dirIn: string, o: WebOptions = {}): Promise
     const host = String(req.headers.host ?? '').toLowerCase()
     if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) return void res.writeHead(421).end()
     const url = new URL(req.url ?? '/', `http://${host}`)
-    if (!sameSecret(url.searchParams.get('t') ?? '', token)) return void res.writeHead(401).end('Falta el token: abre la dirección que mostró «puzel mapa --web».')
+    if (!sameSecret(url.searchParams.get('t') ?? '', token)) return void res.writeHead(401).end(tr('motor-barrido.mapa_web.token'))
     const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' }
     if (url.pathname === '/') {
       return void res

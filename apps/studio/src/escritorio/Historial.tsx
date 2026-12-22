@@ -10,6 +10,7 @@ import { t as tr, useT, locale } from '@/lib/idioma'
 import type { PuntoMotor } from './scm/linea-tiempo'
 import { PuntosCompactos } from './scm/PuntosCompactos'
 import { pedirAbrirArchivo } from './scm/evento'
+import { dichoVersion } from '@/lib/texto-version'
 
 const hace = (x: string) => {
   const m = Math.round((Date.now() - new Date(x).getTime()) / 60_000)
@@ -19,7 +20,10 @@ const COLOR: [RegExp, string][] = [[/^Tú$/, 'bg-[#62b4d8]/15 text-[#8fd0ee]'], 
 function Quien({ q }: { q?: string }) {
   if (!q) return null
   const c = COLOR.find(([re]) => re.test(q))?.[1] ?? 'bg-white/10 text-muted-foreground'
-  return <span className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${c}`}>{q === 'Afuera' ? tr('pantalla-archivos.historial.programa_afuera') : q}</span>
+  // el motor lo guarda siempre en español: «Tú», «Chat», «OpenCode en la terminal», «Afuera»
+  const programa = / en la terminal$/.test(q) ? q.replace(/ en la terminal$/, '') : ''
+  const dicho = q === 'Afuera' ? tr('pantalla-archivos.historial.programa_afuera') : q === 'Tú' ? tr('pantalla-linea-tiempo.quien.tu') : programa ? tr('pantalla-linea-tiempo.quien.terminal', { programa }) : q
+  return <span className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${c}`}>{dicho}</span>
 }
 
 export function Historial({ id }: { id: string }) {
@@ -152,7 +156,7 @@ export function Puntos({ id, compacto = false }: { id: string; compacto?: boolea
               <div className="flex flex-wrap items-center gap-2">
                 {!compacto && <span aria-hidden className={`size-2 shrink-0 rounded-full ${i === 0 ? 'bg-ring' : 'bg-[var(--boton-gris)]'}`} />}
                 <Quien q={v.quien} />
-                <span className={compacto ? 'order-first w-full font-semibold' : 'min-w-0 flex-1 font-semibold'}>{v.texto}</span>
+                <span className={compacto ? 'order-first w-full font-semibold' : 'min-w-0 flex-1 font-semibold'}>{dichoVersion(v.texto)}</span>
                 {i === 0 && <Etiqueta azul>{t('pantalla-archivos.historial.asi_esta_ahora')}</Etiqueta>}
                 <span className="text-sm text-muted-foreground">{hace(v.cuando)}</span>
               </div>

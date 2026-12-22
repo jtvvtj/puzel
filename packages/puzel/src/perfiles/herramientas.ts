@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { carpetaDeNode, puedeEncerrar } from '../comprobar/arnes'
 import { carpetaHerramientas } from '../limpio/herramientas'
+import { t as tr } from '../idioma'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const ENCIERRO = join(AQUI, '..', '..', 'comprobar', 'encierro.sh')
@@ -82,7 +83,7 @@ export const RUST = {
 export type NombreHerramienta = keyof typeof DESCARGAS | 'rust'
 
 export class SinHerramienta extends Error {}
-const SIN_RED = (n: string) => `No pude bajar ${n}. Revisa que haya internet y vuelve a intentarlo.`
+const SIN_RED = (n: string) => tr('motor-barrido.herramienta.sin_red', { nombre: n })
 
 /** Corre un programa de confianza (tar, rustup) sin shell. */
 const correrSimple = (bin: string, args: string[], env: NodeJS.ProcessEnv, timeout: number) =>
@@ -94,7 +95,7 @@ async function bajarArchivo(url: string, sha: string, destino: string, nombre: s
   const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(600_000) }).catch(() => null)
   if (!r?.ok) throw new SinHerramienta(SIN_RED(nombre))
   const datos = Buffer.from(await r.arrayBuffer())
-  if (createHash('sha256').update(datos).digest('hex') !== sha) throw new SinHerramienta(`Lo que bajé de ${nombre} no es lo que esperaba (la suma no coincide). No lo uso.`)
+  if (createHash('sha256').update(datos).digest('hex') !== sha) throw new SinHerramienta(tr('motor-barrido.herramienta.suma', { nombre }))
   writeFileSync(destino, datos)
 }
 
@@ -129,7 +130,7 @@ export function herramienta(nombre: NombreHerramienta): Promise<string> {
 async function armarDescarga(nombre: keyof typeof DESCARGAS): Promise<string> {
   const d: Descarga = DESCARGAS[nombre]
   const u = d.url[PLATAFORMA]
-  if (!u) throw new SinHerramienta(`Todavía no tengo ${nombre} para este computador.`)
+  if (!u) throw new SinHerramienta(tr('motor-barrido.herramienta.no_tengo', { nombre }))
   const final = join(raizPerfiles(), nombre)
   await armar(final, `${d.version} ${u[1]}`, async (tmp) => {
     const archivo = join(tmp, d.tipo === 'tgz' ? 'bajado.tgz' : d.tipo === 'zip' ? 'bajado.zip' : d.bin)
@@ -140,10 +141,10 @@ async function armarDescarga(nombre: keyof typeof DESCARGAS): Promise<string> {
           ? await correrSimple('tar', ['-xzf', archivo, '-C', tmp, '--no-same-owner', '--no-same-permissions'], { PATH: '/usr/bin:/bin' }, 300_000)
           : await correrSimple('unzip', ['-q', '-o', archivo, '-d', tmp], { PATH: '/usr/bin:/bin' }, 300_000)
       rmSync(archivo, { force: true })
-      if (r.codigo !== 0) throw new SinHerramienta(`No pude abrir lo que bajé de ${nombre}.`)
+      if (r.codigo !== 0) throw new SinHerramienta(tr('motor-barrido.herramienta.no_abre', { nombre }))
       if ('aplanar' in d && d.aplanar) {
         const dentro = readdirSync(tmp, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.isSymbolicLink())
-        if (dentro.length !== 1) throw new SinHerramienta(`Lo que bajé de ${nombre} no trae lo que esperaba.`)
+        if (dentro.length !== 1) throw new SinHerramienta(tr('motor-barrido.herramienta.no_trae', { nombre }))
         const c = join(tmp, dentro[0]!.name)
         for (const x of readdirSync(c)) renameSync(join(c, x), join(tmp, x))
         rmSync(c, { recursive: true, force: true })
@@ -156,7 +157,7 @@ async function armarDescarga(nombre: keyof typeof DESCARGAS): Promise<string> {
 
 async function armarRust(): Promise<string> {
   const u = RUST.url[PLATAFORMA]
-  if (!u) throw new SinHerramienta('Todavía no tengo Rust para este computador.')
+  if (!u) throw new SinHerramienta(tr('motor-barrido.herramienta.no_tengo', { nombre: 'Rust' }))
   const final = join(raizPerfiles(), 'rust')
   await armar(final, `${RUST.rustup} ${RUST.toolchain}`, async (tmp) => {
     const init = join(tmp, 'rustup-init')
@@ -181,7 +182,7 @@ async function armarRust(): Promise<string> {
  * las herramientas. Devuelve la ruta del programa python.
  */
 export async function pythonPropio(version = '3.12'): Promise<string> {
-  if (!/^3\.\d{1,2}$/.test(version)) throw new SinHerramienta('Esa versión de Python no la conozco.')
+  if (!/^3\.\d{1,2}$/.test(version)) throw new SinHerramienta(tr('motor-barrido.herramienta.python_no'))
   const uv = await herramienta('uv')
   const final = join(raizPerfiles(), `python-${version}`)
   await armar(final, `uv ${DESCARGAS.uv.version} python ${version}`, async (tmp) => {
@@ -239,7 +240,7 @@ export async function buscar(dir: string, patron: string, lenguaje: string, o: {
 
 export class SinEncierro extends Error {}
 export const puedeUsarEncierro = () => puedeEncerrar()
-export const SIN_ENCIERRO = 'En este computador no puedo encerrar el programa (solo se puede en Linux o WSL), y sin encierro no lo corro.'
+export const sinEncierro = () => tr('motor-barrido.herramienta.sin_encierro')
 
 export interface Salida {
   codigo: number | null
@@ -279,7 +280,7 @@ export function caminoDentro(prestada: 'herramientas' | 'node' = 'herramientas')
  * con un entorno limpio (ninguna clave tuya llega) y tiempo máximo. Nunca rechaza salvo que no se pueda encerrar.
  */
 export function encerrado(dir: string, cmd: string[], o: OpcEncierro = {}): Promise<Salida> {
-  if (!puedeEncerrar()) return Promise.reject(new SinEncierro(SIN_ENCIERRO))
+  if (!puedeEncerrar()) return Promise.reject(new SinEncierro(sinEncierro()))
   const prestada = o.prestada ?? 'herramientas'
   const solo = prestada === 'node' ? carpetaNode() : raizPerfiles()
   mkdirSync(solo, { recursive: true })

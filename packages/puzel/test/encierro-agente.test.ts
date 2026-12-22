@@ -6,8 +6,8 @@ import { syncBuiltinESMExports } from 'node:module'
 import os, { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { carpetaDeNode, NODE_MEZCLADO, puedeEncerrar } from '../src/comprobar/arnes'
-import { CLAUDE_VENCIDA, credencial, encerrarAgente } from '../src/encierro-agente'
+import { carpetaDeNode, nodeMezclado, puedeEncerrar } from '../src/comprobar/arnes'
+import { claudeVencida, credencial, encerrarAgente } from '../src/encierro-agente'
 import { abrirSalida, esPublica } from '../src/salida-red'
 import { PUZEL_ROOT } from '../src/paths'
 
@@ -43,18 +43,18 @@ describe('credenciales del asistente', () => {
     poner(Date.now() + 3_600_000)
     expect(credencial('claude', 'haiku', { CLAUDE_CONFIG_DIR: conf })).toEqual({ archivos: {}, env: { CLAUDE_CODE_OAUTH_TOKEN: 'CORTO' } })
     poner(Date.now() - 1)
-    expect(() => credencial('claude', 'haiku', { CLAUDE_CONFIG_DIR: conf })).toThrow(CLAUDE_VENCIDA)
+    expect(() => credencial('claude', 'haiku', { CLAUDE_CONFIG_DIR: conf })).toThrow(claudeVencida())
   })
 })
 
 it('Node se presta solo si su carpeta es nada más que Node', () => {
   const n = join(tmp, 'nodo')
   mkdirSync(join(n, 'bin'), { recursive: true })
-  expect(() => carpetaDeNode(n)).toThrow(NODE_MEZCLADO)
+  expect(() => carpetaDeNode(n)).toThrow(nodeMezclado())
   for (const f of ['LICENSE', 'CHANGELOG.md']) writeFileSync(join(n, f), '')
   expect(carpetaDeNode(n)).toBe(n)
   mkdirSync(join(n, '.aws'))
-  expect(() => carpetaDeNode(n)).toThrow(NODE_MEZCLADO)
+  expect(() => carpetaDeNode(n)).toThrow(nodeMezclado())
 })
 it('la salida a internet no llega a este computador ni a la red local', async () => {
   for (const ip of ['127.0.0.1', '10.0.0.8', '172.20.0.1', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', '::', 'fe80::1', 'fd00::1', '::ffff:127.0.0.1', '::ffff:7f00:1', '64:ff9b::7f00:1', '2002:7f00:1::', 'nada']) expect(esPublica(ip), ip).toBe(false)

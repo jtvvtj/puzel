@@ -6,6 +6,8 @@
  * Esto es una guía práctica, no asesoría legal: ante la duda, lee la licencia original (campo `licenseUrl`).
  */
 
+import { nombres, t } from '@/lib/idioma'
+
 export type ResourceCategoryId =
   | 'iconos'
   | 'ilustraciones'
@@ -61,29 +63,20 @@ export type Resource = {
 
 export type ResourceCategory = { id: ResourceCategoryId; title: string; description: string }
 
-export const CATEGORIES: ResourceCategory[] = [
-  { id: 'iconos', title: 'Íconos y emojis', description: 'Sets de íconos SVG y emojis. Revisa la licencia de cada set antes de usarlo en un proyecto público.' },
-  { id: 'ilustraciones', title: 'Ilustraciones', description: 'Personas, escenas y estados vacíos listos para landings, onboarding y errores.' },
-  { id: 'animaciones', title: 'Animaciones', description: 'Animaciones Lottie (JSON) para loaders, estados de éxito y microinteracciones.' },
-  { id: 'fuentes', title: 'Fuentes', description: 'Tipografías libres y cómo autoalojarlas en tu proyecto.' },
-  { id: 'figma', title: 'Figma', description: 'UI kits de la comunidad y tutoriales recomendados en el enunciado de la Actividad 3.' },
-  { id: 'componentes', title: 'Librerías de UI', description: 'Todas las fuentes evaluadas para el libro, con su licencia y si están incluidas o excluidas.' },
-  { id: 'plantillas', title: 'Plantillas y galerías', description: 'Plantillas de sitios, dashboards y starters, y galerías de snippets de código. Solo enlaces: revisa la licencia antes de copiar.' },
-  { id: 'meta-listas', title: 'Meta-listas', description: 'Listas curadas por la comunidad para descubrir más librerías, plantillas y apps.' },
-  { id: 'diseno', title: 'Herramientas de diseño', description: 'Paletas, temas, combinaciones tipográficas, fondos y loaders.' },
-  { id: 'estudiantes', title: 'Para estudiantes', description: 'Beneficios gratuitos para cuentas de estudiante verificadas.' },
-]
+const tema = (id: ResourceCategoryId): ResourceCategory => ({ id, get title() { return t(`recursos-tema.${id}.titulo`) }, get description() { return t(`recursos-tema.${id}.descripcion`) } })
+export const CATEGORIES: ResourceCategory[] = (['iconos', 'ilustraciones', 'animaciones', 'fuentes', 'figma', 'componentes', 'plantillas', 'meta-listas', 'diseno', 'estudiantes'] as const).map(tema)
 
+const tipoLicencia = (k: LicenseKind) => ({ get label() { return t(`recursos-tema.licencia.${k}`) }, get hint() { return t(`recursos-tema.licencia.${k}.ayuda`) } })
 export const LICENSE_KIND_INFO: Record<LicenseKind, { label: string; hint: string }> = {
-  libre: { label: 'Libre', hint: 'MIT, ISC, Apache, CC0 u OFL: puedes usar, modificar y redistribuir conservando el aviso de licencia.' },
-  atribucion: { label: 'Atribución', hint: 'Uso libre, pero debes dar crédito visible al autor (ej. CC BY 4.0).' },
-  restringida: { label: 'Restringida', hint: 'Úsalo dentro de tus apps o sitios, pero no redistribuyas ni revendas el recurso en sí.' },
-  propietaria: { label: 'Propietaria', hint: 'Licencia comercial o de pago: solo bajo los términos de su cuenta o compra.' },
-  'sin-licencia': { label: 'Sin licencia', hint: 'No publica licencia (todos los derechos reservados): úsalo solo como inspiración.' },
-  varia: { label: 'Varía', hint: 'Cada set, archivo o fuente tiene su propia licencia: revísala caso a caso.' },
+  libre: tipoLicencia('libre'),
+  atribucion: tipoLicencia('atribucion'),
+  restringida: tipoLicencia('restringida'),
+  propietaria: tipoLicencia('propietaria'),
+  'sin-licencia': tipoLicencia('sin-licencia'),
+  varia: tipoLicencia('varia'),
 }
 
-export const PRICING_LABEL: Record<Pricing, string> = { gratis: 'Gratis', freemium: 'Freemium', pago: 'De pago' }
+export const PRICING_LABEL = nombres<Pricing>('recursos-tema.precio', ['gratis', 'freemium', 'pago'])
 
 /** Archivo LICENSE exacto de cada repo (verificado con la API de GitHub). */
 const LICENSE_FILES: Record<string, string> = {
@@ -125,7 +118,8 @@ const LICENSE_FILES: Record<string, string> = {
   'rn-paper': 'https://github.com/callstack/react-native-paper/blob/main/LICENSE.md',
 }
 
-export const RESOURCES: Resource[] = [
+/** Los textos en español van aquí y en data/idiomas/es/recursos.json (una prueba revisa que sean los mismos). */
+const EN_ESPANOL: Resource[] = [
   // ───────────────────────────── Íconos y emojis ─────────────────────────────
   {
     id: 'iconify',
@@ -140,7 +134,7 @@ export const RESOURCES: Resource[] = [
     note: 'Cada set tiene su propia licencia (MIT, Apache 2.0, CC BY 4.0, OFL, GPL…). Antes de usar un ícono, mira la licencia del set en su ficha: los CC BY exigen atribución y los GPL pueden contagiar tu proyecto. En el canvas solo usamos sets permisivos.',
     tags: ['svg', 'iconos', 'react', 'figma', 'tailwind'],
     links: [
-      { label: 'Licencia de cada set', url: 'https://iconify.design/docs/icons/all.html' },
+      { get label() { return t('pantalla-barrido.recursos.licencia_de_cada_set') }, url: 'https://iconify.design/docs/icons/all.html' },
       { label: 'Repo', url: 'https://github.com/iconify/iconify' },
     ],
     fromAssignment: true,
@@ -1234,7 +1228,25 @@ function lib(
     pricing: note ? 'freemium' : 'gratis',
     note,
     tags,
-    links: url === repo ? undefined : [{ label: 'Repo', url: repo }],
+    links: url === repo ? undefined : [{ get label() { return t('pantalla-recursos.libreria.repo') }, url: repo }],
     library,
   }
 }
+
+/** Nombre, descripción, nota, estado y licencia en el idioma elegido; si a una le falta la clave, queda la de aquí. */
+const enIdioma = (r: Resource): Resource => {
+  const texto = (que: string, original: string) => {
+    const clave = `recursos.${r.id}.${que}`
+    const x = t(clave)
+    return x === clave ? original : x
+  }
+  return {
+    ...r,
+    get name() { return texto('nombre', r.name) },
+    get description() { return texto('descripcion', r.description) },
+    get license() { return texto('licencia', r.license) },
+    get note() { return r.note && texto('nota', r.note) },
+    get status() { return r.status && texto('estado', r.status) },
+  }
+}
+export const RESOURCES: Resource[] = EN_ESPANOL.map(enIdioma)

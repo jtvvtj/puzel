@@ -1,6 +1,7 @@
 /** El rompecabezas de Puzel: partes de una app, avance y pruebas. Las piezas encajan de verdad entre vecinas. */
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { t } from '@/lib/idioma'
 
 export type Tono = 1 | 2 | 3 | 4 | 5 | 'falta' | 'espera'
 export interface PiezaT { nombre: ReactNode; tono: Tono; icono?: ReactNode; titulo?: string; alElegir?: () => void; activa?: boolean }
@@ -102,7 +103,7 @@ export function Muro({ hechas, total, className }: { hechas: number; total: numb
   const [w, h] = [40, 40]
   const d = trazos(filas, cols, w, h, 3, 0.8)
   return (
-    <svg viewBox={`0 0 ${cols * w} ${filas * h}`} className={cn('block w-full overflow-visible', className)} role="img" aria-label={`${hechas} de ${total} pruebas pasadas`}>
+    <svg viewBox={`0 0 ${cols * w} ${filas * h}`} className={cn('block w-full overflow-visible', className)} role="img" aria-label={t('pantalla-barrido.pruebas_pasadas', { n: hechas, total })}>
       {Array.from({ length: total }, (_, i) => {
         const [c, f] = [Math.floor(i / filas), i % filas]
         const on = i < hechas

@@ -33,6 +33,8 @@ export interface ProveedorPieza { id: string; nombre: string; conexion?: string;
 export interface PiezaMapa {
   id: string
   nombre: string
+  /** una idea: su nombre en español, para el pedido a la IA */
+  original?: string
   tipo: TipoPieza
   detalle: string
   icono: string
@@ -409,7 +411,7 @@ function Panel({ a, p, piezas, elegir, conexiones, notas, pedirle }: { a: Resume
         <p className="m-0 text-[13px] leading-[1.6]" style={{ color: 'var(--mp-t2)' }}>{p.detalle}</p>
         <div className="flex flex-wrap gap-1.5">
           {idea ? (
-            <button type="button" className={accion} onClick={() => pedirle(`Agrega esto a mi app: ${p.nombre}. Que se vea como el resto y no quites nada.`)}>{t('mapa-piezas.agregarla')}</button>
+            <button type="button" className={accion} onClick={() => pedirle(`Agrega esto a mi app: ${p.original ?? p.nombre}. Que se vea como el resto y no quites nada.`)}>{t('mapa-piezas.agregarla')}</button>
           ) : p.tipo === 'prueba' ? (
             <Link to="/mi/revisar" search={{ pestana: 'pruebas' }} className={cn(accion, 'no-underline')}>{t('mapa-piezas.ver_pruebas')}</Link>
           ) : (

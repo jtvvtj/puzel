@@ -113,7 +113,7 @@ it('se da cuenta de lo que se pierde, y de lo que se pidió sacar', () => {
   const d = carpeta({})
   const i = crearInventario(d, l, copiar(l, d), { repo: 'a/b', licencia: 'MIT', autor: '', commit: '' })
   guardarInventario(d, i)
-  expect(loPerdido(d, i)).toEqual([{ donde: 'src/lib/db/products.ts', que: 'sigue por conectar' }])
+  expect(loPerdido(d, i)).toEqual([{ donde: 'src/lib/db/products.ts', que: 'sigue por conectar', clase: 'por_conectar' }])
   writeFileSync(join(d, 'src/lib/db/products.ts'), 'export const getProducts = async () => []')
   // otro texto u otro dato no es una pérdida
   const f = join(d, 'src/components/heart.tsx')

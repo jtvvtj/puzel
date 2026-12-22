@@ -5,6 +5,7 @@
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve, sep } from 'node:path'
+import { t as tr } from './idioma'
 
 export interface Abierta { id: string; ruta: string; nombre: string; creado: string }
 const archivo = (raiz: string) => join(raiz, '.puzel', 'abiertas.json')
@@ -25,19 +26,19 @@ export const carpetaDe = (raiz: string, id: string): string => abiertaDe(raiz, i
 const dentroDe = (p: string, de: string) => p === de || p.startsWith(de.endsWith(sep) ? de : de + sep)
 /** Que no sea todo el disco, tu carpeta personal entera ni carpetas del sistema. */
 export function carpetaValida(pedida: string, raiz: string): string {
-  if (typeof pedida !== 'string' || !pedida.startsWith('/') || pedida.length > 500) throw new Error('Elige una carpeta.')
+  if (typeof pedida !== 'string' || !pedida.startsWith('/') || pedida.length > 500) throw new Error(tr('motor-barrido.carpeta.elige'))
   const p0 = resolve(pedida)
-  if (!existsSync(p0)) throw new Error('Esa carpeta no existe.')
-  if (lstatSync(p0).isSymbolicLink()) throw new Error('Esa carpeta es un enlace a otra. Abre la carpeta de verdad.')
+  if (!existsSync(p0)) throw new Error(tr('motor-barrido.carpeta.no_existe'))
+  if (lstatSync(p0).isSymbolicLink()) throw new Error(tr('motor-barrido.carpeta.enlace'))
   const p = realpathSync(p0)
-  if (!statSync(p).isDirectory()) throw new Error('Eso es un archivo, no una carpeta.')
+  if (!statSync(p).isDirectory()) throw new Error(tr('motor-barrido.carpeta.es_archivo'))
   const casa = realpathSync(homedir())
   const r = existsSync(raiz) ? realpathSync(raiz) : resolve(raiz)
-  if (dentroDe(p, r) || dentroDe(r, p)) throw new Error('Esa es la carpeta de Puzel. Tus apps de Puzel ya aparecen en la lista.')
+  if (dentroDe(p, r) || dentroDe(r, p)) throw new Error(tr('motor-barrido.carpeta.de_puzel'))
   const win = /^\/mnt\/[a-z]\/(.+)$/.exec(p)
   const enCasa = dentroDe(p, casa) && p !== casa && !/^\.[^/]*$/.test(p.slice(casa.length + 1).split('/')[0]!)
   const enWindows = !!win && !/^(windows|program files( \(x86\))?|programdata|\$recycle\.bin)(\/|$)/i.test(win[1]!) && !/^users(\/[^/]+)?$/i.test(win[1]!) && !/^users\/[^/]+\/appdata(\/|$)/i.test(win[1]!) && !/^users\/[^/]+\/\./i.test(win[1]!) && !/^users\/[^/]+\/(documents|desktop|downloads|onedrive[^/]*|escritorio|documentos|descargas)$/i.test(win[1]!)
-  if (!enCasa && !enWindows) throw new Error('Esa carpeta es muy grande o es del sistema. Elige la carpeta de una app.')
+  if (!enCasa && !enWindows) throw new Error(tr('motor-barrido.carpeta.muy_grande'))
   return p
 }
 

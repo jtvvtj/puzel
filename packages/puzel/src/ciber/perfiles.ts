@@ -4,6 +4,7 @@
  * `<cwd>/intentos.jsonl` y sus hallazgos en `<cwd>/hallazgos.json` (protocolo por archivos, no por stdout) y que al
  * terminar escriba `<cwd>/fin.json`. La red del agente está cortada: solo el socket de la copia y la API del modelo.
  */
+import { t } from '../idioma'
 
 export interface ContextoAtacante {
   /** URL base de la copia (solo en este computador) */
@@ -111,3 +112,9 @@ export const PERFILES: Perfil[] = [
 ]
 
 export const perfilDe = (foco: string): Perfil | undefined => PERFILES.find((p) => p.foco.includes(foco))
+
+/** Cómo se muestra un atacante en el idioma elegido. Su `nombre` es el que se guarda en los informes y no cambia. */
+export function nombreAtacante(nombre: string): string {
+  const p = PERFILES.find((x) => x.nombre === nombre)
+  return p ? t(`pantalla-ciber.preparar.atacante.${p.foco[0]}`) : nombre
+}

@@ -10,6 +10,7 @@ import { buscar, evArchivo, evidencia, tapar, todas, type Archivo } from './leer
 import type { Modelo } from './modelo'
 import type { Servir } from './servidor'
 import type { Capa, Componente, Evidencia, Proveedor, Protocolo, TipoComponente } from './tipos'
+import { t as tr } from '../idioma'
 
 export { logo }
 
@@ -73,8 +74,8 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   // ---------------------------------------------------------------- auth
   const AUTH_INTERNA: [RegExp, string, string][] = [
     [/^(next-auth|@auth\/core|@auth\/[\w-]+)$/, 'Auth.js', 'next-auth|@auth\\/[\\w-]+'], [/^better-auth$/, 'Better Auth', 'better-auth'], [/^(lucia|@lucia-auth\/[\w-]+)$/, 'Lucia', 'lucia'], [/^passport$/, 'Passport', 'passport'],
-    [/^(express-session|cookie-session|iron-session|@fastify\/session|@fastify\/secure-session|koa-session)$/, 'Sesiones', 'express-session|cookie-session|iron-session|@fastify\\/session'], [/^(jsonwebtoken|jose|@fastify\/jwt|hono\/jwt|python-jose|pyjwt|flask-jwt-extended|djangorestframework-simplejwt|github\.com\/golang-jwt\/jwt.*)$/, 'JWT', 'jsonwebtoken|jose|@fastify\\/jwt|jwt'],
-    [/^(devise)$/, 'Devise', 'devise'], [/^(laravel\/sanctum|laravel\/breeze|laravel\/fortify|laravel\/passport)$/, 'Laravel auth', 'laravel'], [/^(django-allauth|fastapi-users|flask-login)$/, 'Auth del framework', 'allauth|fastapi_users|flask_login'],
+    [/^(express-session|cookie-session|iron-session|@fastify\/session|@fastify\/secure-session|koa-session)$/, tr('motor-arquitectura.sesiones'), 'express-session|cookie-session|iron-session|@fastify\\/session'], [/^(jsonwebtoken|jose|@fastify\/jwt|hono\/jwt|python-jose|pyjwt|flask-jwt-extended|djangorestframework-simplejwt|github\.com\/golang-jwt\/jwt.*)$/, 'JWT', 'jsonwebtoken|jose|@fastify\\/jwt|jwt'],
+    [/^(devise)$/, 'Devise', 'devise'], [/^(laravel\/sanctum|laravel\/breeze|laravel\/fortify|laravel\/passport)$/, 'Laravel auth', 'laravel'], [/^(django-allauth|fastapi-users|flask-login)$/, tr('motor-arquitectura.auth_framework'), 'allauth|fastapi_users|flask_login'],
   ]
   const internas: { nombre: string; ev: Evidencia[] }[] = []
   for (const [re, nombre, imp] of AUTH_INTERNA) {
@@ -83,7 +84,7 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
     const imps = ctx.importan(new RegExp(imp))
     internas.push({ nombre, ev: [...imps.slice(0, 2).map((x) => x.ev), ds[0]!.ev] })
   }
-  if (ctx.porRuta.has('servidor/base/cuentas.ts')) internas.unshift({ nombre: 'Cuentas de Puzel', ev: [evidencia(ctx.porRuta.get('servidor/base/cuentas.ts')!, 0)] })
+  if (ctx.porRuta.has('servidor/base/cuentas.ts')) internas.unshift({ nombre: tr('motor-arquitectura.cuentas_puzel'), ev: [evidencia(ctx.porRuta.get('servidor/base/cuentas.ts')!, 0)] })
   const djangoAuth = ctx.codigo.find((a) => /['"]django\.contrib\.auth['"]/.test(a.texto))
   if (djangoAuth) internas.push({ nombre: 'Django auth', ev: [buscar(djangoAuth, /django\.contrib\.auth/)!] })
   const supaAuth = ctx.codigo.filter((a) => /\.auth\.(signIn\w*|signUp|getUser|getSession|exchangeCodeForSession|signOut|onAuthStateChange)\(/.test(a.texto) && /supabase/i.test(a.texto))
@@ -92,12 +93,12 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   if (supaAuth.length) m.comp({ id: 'terceros:supabase-auth', capa: 'terceros', tipo: 'auth', nombre: 'Supabase Auth', proveedor: { id: 'supabase', nombre: 'Supabase', servicio: 'Supabase Auth', logo: logo('supabase') }, evidencia: supaAuth.slice(0, 3).map((a) => buscar(a, /\.auth\.\w+\(/)!), confianza: 'alta', estado: 'desconocido' })
   if (fbAuth.length) m.comp({ id: 'terceros:firebase-auth', capa: 'terceros', tipo: 'auth', nombre: 'Firebase Auth', proveedor: { id: 'firebase', nombre: 'Firebase', servicio: 'Firebase Authentication', logo: null }, evidencia: fbAuth.slice(0, 3).map((a) => buscar(a, /firebase\/auth|getAuth\(/)!), confianza: 'alta', estado: 'desconocido' })
   if (cognito.length) m.comp({ id: 'aws:cognito', capa: 'terceros', tipo: 'auth', nombre: 'Cognito', proveedor: { id: 'aws', nombre: 'AWS', servicio: 'Amazon Cognito', logo: null, aws: { servicio: AWS.cognito!.servicio, archivo: AWS.cognito!.archivo } }, evidencia: cognito.slice(0, 3).map((x) => x.ev), confianza: 'alta', estado: 'desconocido' })
-  for (const [a, b] of [['terceros:supabase-auth', supaAuth], ['terceros:firebase-auth', fbAuth], ['aws:cognito', cognito.map((x) => x.a)]] as const) for (const f of b as Archivo[]) { const c = desde(f); if (c) m.unir({ de: c, a, protocolo: 'https', modo: 'sincrona', acceso: 'ambas', evidencia: [buscar(f, /\.auth\.\w+\(|getAuth\(|CognitoJwtVerifier\.create\(|\.verify\(|Cognito|Auth\./) ?? evArchivo(f.ruta)], confianza: 'alta', nota: 'sesión' }) }
+  for (const [a, b] of [['terceros:supabase-auth', supaAuth], ['terceros:firebase-auth', fbAuth], ['aws:cognito', cognito.map((x) => x.a)]] as const) for (const f of b as Archivo[]) { const c = desde(f); if (c) m.unir({ de: c, a, protocolo: 'https', modo: 'sincrona', acceso: 'ambas', evidencia: [buscar(f, /\.auth\.\w+\(|getAuth\(|CognitoJwtVerifier\.create\(|\.verify\(|Cognito|Auth\./) ?? evArchivo(f.ruta)], confianza: 'alta', nota: tr('motor-arquitectura.nota.sesion') }) }
   if (internas.length && s.servidor) {
     m.comp({ id: 'servidor:auth', capa: 'servidor', tipo: 'auth', nombre: internas[0]!.nombre, tecnologia: internas.map((x) => x.nombre).join(' + '), padre: s.servidor, evidencia: internas.flatMap((x) => x.ev), confianza: 'alta' })
     m.unir({ de: s.servidor, a: 'servidor:auth', protocolo: 'interno', modo: 'sincrona', acceso: 'ambas', evidencia: internas[0]!.ev, confianza: 'alta' })
   }
-  for (const id of ['terceros:clerk', 'terceros:auth0', 'terceros:kinde', 'terceros:workos', 'terceros:stack-auth']) if (m.hay(id) && m.hay('borde:middleware') && /clerk|auth0|kinde|withAuth|authMiddleware/i.test(m.get('borde:middleware')!.evidencia.map((e) => e.extracto).join(' ') + (ctx.codigo.find((a) => a.ruta.endsWith(m.get('borde:middleware')!.evidencia[0]!.archivo))?.texto ?? ''))) m.unir({ de: 'borde:middleware', a: id, protocolo: 'https', modo: 'sincrona', acceso: 'lectura', evidencia: m.get('borde:middleware')!.evidencia, confianza: 'media', nota: 'verifica la sesión' })
+  for (const id of ['terceros:clerk', 'terceros:auth0', 'terceros:kinde', 'terceros:workos', 'terceros:stack-auth']) if (m.hay(id) && m.hay('borde:middleware') && /clerk|auth0|kinde|withAuth|authMiddleware/i.test(m.get('borde:middleware')!.evidencia.map((e) => e.extracto).join(' ') + (ctx.codigo.find((a) => a.ruta.endsWith(m.get('borde:middleware')!.evidencia[0]!.archivo))?.texto ?? ''))) m.unir({ de: 'borde:middleware', a: id, protocolo: 'https', modo: 'sincrona', acceso: 'lectura', evidencia: m.get('borde:middleware')!.evidencia, confianza: 'media', nota: tr('motor-arquitectura.nota.verifica') })
 
   // ---------------------------------------------------------------- caché
   const redisDep = ctx.tieneDep(/^(redis|ioredis|@upstash\/redis|@vercel\/kv|redis-py|aioredis|github\.com\/redis\/go-redis.*|github\.com\/go-redis\/redis.*|predis\/predis|django-redis)$/)
@@ -112,7 +113,7 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   const nextCache = ctx.codigo.find((a) => /unstable_cache\(|['"]use cache['"]|export\s+const\s+revalidate\s*=|revalidateTag\(|next:\s*\{\s*revalidate/.test(a.texto))
   if (memoria || nextCache) {
     const ev = [...(memoria ? [memoria.ev] : []), ...(nextCache ? [buscar(nextCache, /unstable_cache\(|['"]use cache['"]|revalidate|revalidateTag\(/)!] : [])]
-    m.comp({ id: 'datos:cache-memoria', capa: 'datos', tipo: 'cache', nombre: nextCache && !memoria ? 'Caché de Next.js' : 'Caché en memoria', tecnologia: memoria?.nombre ?? 'Data Cache / ISR', padre: s.servidor ?? undefined, evidencia: ev, confianza: 'alta' })
+    m.comp({ id: 'datos:cache-memoria', capa: 'datos', tipo: 'cache', nombre: nextCache && !memoria ? tr('motor-arquitectura.cache_next') : tr('motor-arquitectura.cache_memoria'), tecnologia: memoria?.nombre ?? 'Data Cache / ISR', padre: s.servidor ?? undefined, evidencia: ev, confianza: 'alta' })
     if (s.servidor) m.unir({ de: s.servidor, a: 'datos:cache-memoria', protocolo: 'interno', modo: 'sincrona', acceso: 'ambas', evidencia: ev, confianza: 'alta' })
   }
 
@@ -136,10 +137,10 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   if (colaLib || colas.length || workers.length || rabbit || puzelCola) {
     const broker = /^(bullmq|bull|bee-queue|sidekiq|rq|arq|github\.com\/hibiken\/asynq)$/.test(colaLib?.nombre ?? '') ? 'datos:redis' : /celery|dramatiq|kombu/.test(colaLib?.nombre ?? '') ? (rabbit || ctx.envEjemplo.has('CELERY_BROKER_URL') && /amqp/.test(ctx.envEjemplo.get('CELERY_BROKER_URL')!.extracto) ? 'datos:rabbitmq' : 'datos:redis') : /pg-boss|graphile|good_job|solid_queue/.test(colaLib?.nombre ?? '') || puzelCola ? 'base' : rabbit ? (/kafka/.test(rabbit.nombre) ? 'datos:kafka' : /nats/.test(rabbit.nombre) ? 'datos:nats' : 'datos:rabbitmq') : null
     if (broker && broker.startsWith('datos:') && broker !== 'datos:redis') m.comp({ id: broker, capa: 'datos', tipo: 'cola', nombre: broker === 'datos:kafka' ? 'Kafka' : broker === 'datos:nats' ? 'NATS' : 'RabbitMQ', tecnologia: rabbit?.nombre, evidencia: rabbit ? [rabbit.ev] : [], confianza: rabbit ? 'alta' : 'media' })
-    if (broker === 'datos:redis' && !m.hay('datos:redis')) m.comp({ id: 'datos:redis', capa: 'datos', tipo: 'cola', nombre: 'Redis', tecnologia: `broker de ${colaLib?.nombre}`, evidencia: colaLib ? [colaLib.ev] : [], confianza: 'media' })
-    const nombre = puzelCola && !colaLib ? 'Cola de Puzel' : colaLib?.nombre ?? rabbit?.nombre ?? 'cola'
+    if (broker === 'datos:redis' && !m.hay('datos:redis')) m.comp({ id: 'datos:redis', capa: 'datos', tipo: 'cola', nombre: 'Redis', tecnologia: tr('motor-arquitectura.broker', { nombre: colaLib?.nombre }), evidencia: colaLib ? [colaLib.ev] : [], confianza: 'media' })
+    const nombre = puzelCola && !colaLib ? tr('motor-arquitectura.cola_puzel') : colaLib?.nombre ?? rabbit?.nombre ?? tr('motor-arquitectura.cola_sola')
     const idCola = 'datos:cola'
-    if (!(broker && broker.startsWith('datos:') && broker !== 'datos:redis' && !colaLib)) m.comp({ id: idCola, capa: 'datos', tipo: 'cola', nombre: 'Cola de trabajos', tecnologia: [nombre, broker === 'datos:redis' ? 'sobre Redis' : broker === 'base' ? 'sobre la base' : ''].filter(Boolean).join(' '), evidencia: [...colas.slice(0, 3).map((x) => x.ev), ...(colaLib ? [colaLib.ev] : []), ...(puzelCola ? [evidencia(puzelCola, 0)] : []), ...(!colas.length && !colaLib && !puzelCola ? workers.slice(0, 2).map((w) => w.ev) : [])], confianza: colas.length || colaLib || puzelCola ? 'alta' : 'media', detalle: { colas: [...new Set(colas.map((x) => x.nombre))] } })
+    if (!(broker && broker.startsWith('datos:') && broker !== 'datos:redis' && !colaLib)) m.comp({ id: idCola, capa: 'datos', tipo: 'cola', nombre: tr('motor-arquitectura.cola'), tecnologia: [nombre, broker === 'datos:redis' ? tr('motor-arquitectura.sobre_redis') : broker === 'base' ? tr('motor-arquitectura.sobre_base') : ''].filter(Boolean).join(' '), evidencia: [...colas.slice(0, 3).map((x) => x.ev), ...(colaLib ? [colaLib.ev] : []), ...(puzelCola ? [evidencia(puzelCola, 0)] : []), ...(!colas.length && !colaLib && !puzelCola ? workers.slice(0, 2).map((w) => w.ev) : [])], confianza: colas.length || colaLib || puzelCola ? 'alta' : 'media', detalle: { colas: [...new Set(colas.map((x) => x.nombre))] } })
     const destinoCola = m.hay(idCola) ? idCola : broker!
     if (broker && m.hay(broker) && destinoCola !== broker) m.unir({ de: idCola, a: broker, protocolo: broker === 'datos:redis' ? 'redis' : 'cola', modo: 'asincrona', acceso: 'ambas', evidencia: colaLib ? [colaLib.ev] : [], confianza: 'media' })
     // quién encola
@@ -156,12 +157,12 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
     if (procesoWorker || puzelCola) {
       const evW = [...workers.slice(0, 4).map((w) => w.ev), ...(puzelCola && !workers.length ? [buscar(puzelCola, /setInterval|setTimeout|export\s+(async\s+)?function/) ?? evidencia(puzelCola, 0)] : [])]
       const id = puzelCola && !workers.length ? 'servidor:worker' : 'servidor:worker'
-      m.comp({ id, capa: 'servidor', tipo: 'worker', nombre: puzelCola && !workers.length ? 'Trabajos de fondo' : 'Worker', tecnologia: colaLib?.nombre ?? (puzelCola ? 'Cola de Puzel (mismo proceso)' : undefined), ...(puzelCola && !workers.length ? { padre: s.servidor ?? undefined } : {}), evidencia: evW, confianza: 'alta', detalle: { tareas: workers.slice(0, 30).map((w) => ({ nombre: w.nombre })) } })
-      m.unir({ de: destinoCola, a: id, protocolo: 'cola', modo: 'asincrona', acceso: 'lectura', evidencia: evW.slice(0, 2), confianza: 'alta', nota: 'consume' })
+      m.comp({ id, capa: 'servidor', tipo: 'worker', nombre: puzelCola && !workers.length ? tr('motor-arquitectura.trabajos_fondo') : 'Worker', tecnologia: colaLib?.nombre ?? (puzelCola ? tr('motor-arquitectura.cola_puzel_mismo') : undefined), ...(puzelCola && !workers.length ? { padre: s.servidor ?? undefined } : {}), evidencia: evW, confianza: 'alta', detalle: { tareas: workers.slice(0, 30).map((w) => ({ nombre: w.nombre })) } })
+      m.unir({ de: destinoCola, a: id, protocolo: 'cola', modo: 'asincrona', acceso: 'lectura', evidencia: evW.slice(0, 2), confianza: 'alta', nota: tr('motor-arquitectura.nota.consume') })
       // el worker se conecta al broker (Redis de BullMQ/Sidekiq/RQ, RabbitMQ…) para sacar trabajos
       // (si un docker compose declara el worker, su depends_on ya dibuja esa línea con origen config)
       const composeWorker = ctx.archivos.some((f) => /(^|\/)(docker-)?compose[\w.-]*\.ya?ml$/.test(f.ruta) && /^\s{2,4}[\w-]*worker[\w-]*:\s*$/m.test(f.texto))
-      if (broker && broker.startsWith('datos:') && m.hay(broker) && workers.length && !composeWorker) m.unir({ de: id, a: broker, protocolo: broker === 'datos:redis' ? 'redis' : 'cola', modo: 'asincrona', acceso: 'lectura', evidencia: evW.slice(0, 2), confianza: 'alta', nota: 'saca trabajos' })
+      if (broker && broker.startsWith('datos:') && m.hay(broker) && workers.length && !composeWorker) m.unir({ de: id, a: broker, protocolo: broker === 'datos:redis' ? 'redis' : 'cola', modo: 'asincrona', acceso: 'lectura', evidencia: evW.slice(0, 2), confianza: 'alta', nota: tr('motor-arquitectura.nota.saca') })
     }
   }
   // cron: node-cron, croner, APScheduler, celery beat, whenever, Laravel schedule, setInterval de servidor, vercel crons y GitHub Actions (en despliegue.ts)
@@ -183,7 +184,7 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   const beat = ctx.codigo.find((a) => /beat_schedule\s*=|CELERY_BEAT_SCHEDULE/.test(a.texto))
   if (beat) tareas.push({ nombre: 'celery beat', ev: buscar(beat, /beat_schedule|CELERY_BEAT_SCHEDULE/)!, a: beat })
   if (tareas.length) {
-    m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: [...new Set(tareas.map((t) => (/setInterval/.test(t.nombre) ? 'setInterval' : t.ev.extracto.match(/cron|Cron|schedule|crontab|beat|add_job/)?.[0] ?? 'cron')))].join(' + '), ...(tareas.every((t) => /setInterval/.test(t.nombre)) && s.servidor ? { padre: s.servidor } : {}), evidencia: tareas.slice(0, 6).map((t) => t.ev), confianza: 'alta', detalle: { tareas: tareas.slice(0, 30).map((t) => ({ nombre: t.nombre, ...(t.cada ? { cada: t.cada } : {}) })) } })
+    m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: [...new Set(tareas.map((t) => (/setInterval/.test(t.nombre) ? 'setInterval' : t.ev.extracto.match(/cron|Cron|schedule|crontab|beat|add_job/)?.[0] ?? 'cron')))].join(' + '), ...(tareas.every((t) => /setInterval/.test(t.nombre)) && s.servidor ? { padre: s.servidor } : {}), evidencia: tareas.slice(0, 6).map((t) => t.ev), confianza: 'alta', detalle: { tareas: tareas.slice(0, 30).map((t) => ({ nombre: t.nombre, ...(t.cada ? { cada: t.cada } : {}) })) } })
   }
 
   // ---------------------------------------------------------------- terceros del catálogo
@@ -251,7 +252,7 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   if (ws || wsCod) {
     const sse = !!wsCod && /text\/event-stream|EventSourceResponse|event-stream/.test(wsCod.texto) && !ws
     const ev = [...(wsCod ? [buscar(wsCod, /new\s+WebSocketServer\(|io\.on\(|upgradeWebSocket\(|@app\.websocket\(|Upgrader|\.ws\(|WebSocketPair|text\/event-stream|EventSourceResponse|event-stream/)!] : []), ...(ws ? [ws.ev] : [])]
-    m.comp({ id: 'servidor:ws', capa: 'servidor', tipo: 'tiempo-real', nombre: sse ? 'Eventos (SSE)' : 'Tiempo real', tecnologia: sse ? 'Server-Sent Events' : ws?.nombre ?? 'WebSocket', padre: s.servidor ?? undefined, evidencia: ev, confianza: wsCod ? 'alta' : 'media' })
+    m.comp({ id: 'servidor:ws', capa: 'servidor', tipo: 'tiempo-real', nombre: sse ? tr('motor-arquitectura.eventos') : tr('motor-arquitectura.tiempo_real'), tecnologia: sse ? 'Server-Sent Events' : ws?.nombre ?? 'WebSocket', padre: s.servidor ?? undefined, evidencia: ev, confianza: wsCod ? 'alta' : 'media' })
     if (m.hay('cliente:navegador')) m.unir({ de: 'cliente:navegador', a: 'servidor:ws', protocolo: sse ? 'sse' : 'websocket', modo: 'asincrona', acceso: sse ? 'lectura' : 'ambas', evidencia: ev, confianza: 'alta' })
   }
   const realtimeSupa = ctx.codigo.find((a) => /\.channel\(\s*['"`][^'"`]+['"`]\s*\)[\s\S]{0,200}\.on\(\s*['"`](postgres_changes|broadcast|presence)/.test(a.texto))
@@ -266,7 +267,7 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   const disco = ctx.codigo.filter((a) => !esCliente(ctx, s, a) && (/multer\(\s*\{[^}]*dest|diskStorage\(|createWriteStream\([^)]*(uploads?|subidas|archivos|media|files)|writeFile(Sync)?\([^)]*(uploads?|subidas|archivos|media|files)|MEDIA_ROOT\s*=|FileSystemStorage|move_uploaded_file|->store\(|has_one_attached|has_many_attached|UploadFile\b[\s\S]{0,300}(open|write)\(/.test(a.texto)))
   if (disco.length) {
     const ev = disco.slice(0, 3).map((a) => buscar(a, /multer|diskStorage|createWriteStream|writeFile|MEDIA_ROOT|FileSystemStorage|move_uploaded_file|->store\(|has_\w+_attached|UploadFile/)!)
-    m.comp({ id: 'datos:disco', capa: 'datos', tipo: 'archivos', nombre: 'Disco del servidor', tecnologia: 'archivos subidos', evidencia: ev, confianza: 'alta' })
+    m.comp({ id: 'datos:disco', capa: 'datos', tipo: 'archivos', nombre: tr('motor-arquitectura.disco'), tecnologia: tr('motor-arquitectura.archivos_subidos'), evidencia: ev, confianza: 'alta' })
     for (const a of disco) { const c = desde(a); if (c) m.unir({ de: c, a: 'datos:disco', protocolo: 'archivo', modo: 'sincrona', acceso: 'ambas', evidencia: [buscar(a, /multer|diskStorage|createWriteStream|writeFile|MEDIA_ROOT|FileSystemStorage|move_uploaded_file|->store\(|has_\w+_attached|UploadFile/)!], confianza: 'alta' }) }
   }
   const supaStorage = ctx.codigo.filter((a) => /\.storage\s*\.\s*from\(\s*['"`]([\w-]+)['"`]\s*\)/.test(a.texto))
@@ -286,7 +287,7 @@ export function servicios(ctx: Ctx, m: Modelo, s: Servir, o: { deApp: boolean })
   const puzelMedir = ctx.porRuta.get('servidor/base/medir.ts') ?? ctx.porRuta.get('servidor/base/registro.ts')
   if ((logs || puzelMedir) && s.servidor) {
     const ev = [...(logs ? [logs.ev] : []), ...(puzelMedir ? [evidencia(puzelMedir, 0)] : [])]
-    m.comp({ id: 'obs:logs', capa: 'observabilidad', tipo: 'logs', nombre: 'Registros', tecnologia: logs?.nombre ?? 'registro de Puzel', evidencia: ev, confianza: 'alta' })
+    m.comp({ id: 'obs:logs', capa: 'observabilidad', tipo: 'logs', nombre: tr('motor-arquitectura.registros'), tecnologia: logs?.nombre ?? tr('motor-arquitectura.registro_puzel'), evidencia: ev, confianza: 'alta' })
     m.unir({ de: s.servidor, a: 'obs:logs', protocolo: 'interno', modo: 'asincrona', acceso: 'escritura', evidencia: ev, confianza: 'alta' })
   }
 
@@ -596,7 +597,7 @@ function s3Compatible(ctx: Ctx, m: Modelo, desde: (a: Archivo) => string | null)
     if (!firma && !sube) continue
     const k = lee[1]!
     const valor = ctx.envEjemplo.get(k)?.extracto ?? ''
-    const [, prov, nombre] = S3_COMPAT.find(([re]) => re.test(valor)) ?? [null, 's3-compatible', 'Almacenamiento S3-compatible']
+    const [, prov, nombre] = S3_COMPAT.find(([re]) => re.test(valor)) ?? [null, 's3-compatible', tr('motor-arquitectura.almacen_s3')]
     const id = `datos:${prov}`
     const ev = [evidencia(a, lee.index!), ...(sube ? [sube] : []), ...(firma ? [firma] : []), ...(ctx.envEjemplo.has(k) ? [ctx.envEjemplo.get(k)!] : [])]
     const bucket = todas(a, /\b(?:process\.env|env)\.([A-Z0-9_]*BUCKET[A-Z0-9_]*)/)[0]?.[1]
@@ -616,7 +617,7 @@ function discoPorVariable(ctx: Ctx, m: Modelo, s: Servir, desde: (a: Archivo) =>
     const k = RE.exec(a.texto)![1]!
     const fs = ctx.codigo.some((b) => /from\s+['"](?:node:)?fs(?:\/promises)?['"]|require\(\s*['"](?:node:)?fs['"]\)|\bopen\(|os\.makedirs|shutil\.|\bfopen\(|file_put_contents\(|->move\(|Storage::|File::/.test(b.texto))
     if (!fs) continue
-    m.comp({ id: 'datos:disco', capa: 'datos', tipo: 'archivos', nombre: 'Disco del servidor', tecnologia: `carpeta local (${k})`, evidencia: [x, ...evEnv(ctx, k).slice(0, 1).filter((e) => e.archivo !== x.archivo)], confianza: 'alta', secretos: [k] })
+    m.comp({ id: 'datos:disco', capa: 'datos', tipo: 'archivos', nombre: tr('motor-arquitectura.disco'), tecnologia: tr('motor-arquitectura.carpeta_local', { variable: k }), evidencia: [x, ...evEnv(ctx, k).slice(0, 1).filter((e) => e.archivo !== x.archivo)], confianza: 'alta', secretos: [k] })
     const c = desde(a)
     if (c) m.unir({ de: c, a: 'datos:disco', protocolo: 'archivo', modo: 'sincrona', acceso: 'ambas', evidencia: [x], confianza: 'alta' })
     break
@@ -648,7 +649,7 @@ function apisExternas(ctx: Ctx, m: Modelo, desde: (a: Archivo) => string | null)
       }
       const id = plataforma ? `terceros:${plataforma.proveedor}` : `terceros:api-${host.replace(/^(api|www)\./, '').replace(/[^a-z0-9.-]+/g, '-').slice(0, 50)}`
       const def = evidencia(a, u.i)
-      m.comp({ id, capa: 'terceros', tipo: 'api', nombre: plataforma ? `API en ${plataforma.nombre}` : `API externa · ${host}`, tecnologia: 'HTTP', ...(plataforma ? { proveedor: { id: plataforma.proveedor, nombre: plataforma.nombre, servicio: plataforma.servicio, logo: logo(plataforma.proveedor) } } : {}), evidencia: [def, ...(uso ? [uso] : [])], confianza: 'media', estado: 'desconocido', detalle: { recursos: [host] } })
+      m.comp({ id, capa: 'terceros', tipo: 'api', nombre: plataforma ? tr('motor-arquitectura.api_en', { nombre: plataforma.nombre }) : tr('motor-arquitectura.api_externa', { host }), tecnologia: 'HTTP', ...(plataforma ? { proveedor: { id: plataforma.proveedor, nombre: plataforma.nombre, servicio: plataforma.servicio, logo: logo(plataforma.proveedor) } } : {}), evidencia: [def, ...(uso ? [uso] : [])], confianza: 'media', estado: 'desconocido', detalle: { recursos: [host] } })
       const c = desde(a)
       const escribe = /\b(?:post|put|patch|del|delete)\s*\(|method\s*:\s*['"`](?:POST|PUT|PATCH|DELETE)['"`]|\{\s*method\s*[,}]/i.test(a.texto)
       if (c) m.unir({ de: c, a: id, protocolo: 'https', modo: 'sincrona', acceso: escribe ? 'ambas' : 'lectura', evidencia: [uso ?? def], confianza: 'media' })

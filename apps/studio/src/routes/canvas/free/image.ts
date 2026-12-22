@@ -2,12 +2,14 @@
  * Imágenes subidas, pegadas o soltadas: se achican en el navegador (máx. 1600 px, WebP) para que el proyecto no pese
  * megas por foto. Quedan como data URL dentro del proyecto (IndexedDB) y del código exportado.
  */
+import { t } from '@/lib/idioma'
+
 const MAX_SIDE = 1600
 const MAX_INPUT = 25 * 1024 * 1024
 
 export async function fileToImage(file: File): Promise<{ src: string; w: number; h: number }> {
-  if (!/^image\/(png|jpe?g|gif|webp|avif|svg\+xml)$/.test(file.type)) throw new Error('el archivo no es una imagen')
-  if (file.size > MAX_INPUT) throw new Error('la imagen pesa más de 25 MB')
+  if (!/^image\/(png|jpe?g|gif|webp|avif|svg\+xml)$/.test(file.type)) throw new Error(t('pantalla-barrido.imagen.no_es'))
+  if (file.size > MAX_INPUT) throw new Error(t('pantalla-barrido.imagen.pesa'))
   const url = URL.createObjectURL(file)
   try {
     const img = new Image()

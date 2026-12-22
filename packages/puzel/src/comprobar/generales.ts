@@ -770,15 +770,15 @@ const PAGINAS_G: Record<number, Sonda> = {
         await p.goto(url + r, { waitUntil: 'networkidle' })
         const mal = await p.evaluate(() => {
           const nombre = (e: Element) => (e.getAttribute('aria-label') || e.getAttribute('title') || (e as HTMLElement).innerText || e.querySelector('img')?.getAttribute('alt') || (e.getAttribute('aria-labelledby') && document.getElementById(e.getAttribute('aria-labelledby')!)?.textContent) || '').trim()
-          const m: string[] = []
-          for (const e of document.querySelectorAll('button, a[href]')) if (!nombre(e)) m.push(`un ${e.tagName === 'A' ? 'enlace' : 'botón'} sin nombre`)
-          for (const e of document.querySelectorAll<HTMLInputElement>('input:not([type=hidden]), select, textarea')) if (!e.labels?.length && !nombre(e)) m.push(`un campo sin etiqueta (${e.name || e.type})`)
-          for (const e of document.querySelectorAll('img:not([alt])')) m.push(`una imagen sin descripción (${e.getAttribute('src')?.slice(0, 30)})`)
-          for (const e of document.querySelectorAll('div[onclick], span[onclick]')) m.push(`un ${e.tagName} que solo funciona con mouse`)
-          if (!document.documentElement.lang) m.push('la página no dice su idioma')
+          const m: [string, string][] = []
+          for (const e of document.querySelectorAll('button, a[href]')) if (!nombre(e)) m.push([e.tagName === 'A' ? 'enlace' : 'boton', ''])
+          for (const e of document.querySelectorAll<HTMLInputElement>('input:not([type=hidden]), select, textarea')) if (!e.labels?.length && !nombre(e)) m.push(['campo', e.name || e.type])
+          for (const e of document.querySelectorAll('img:not([alt])')) m.push(['imagen', e.getAttribute('src')?.slice(0, 30) ?? ''])
+          for (const e of document.querySelectorAll('div[onclick], span[onclick]')) m.push(['mouse', e.tagName])
+          if (!document.documentElement.lang) m.push(['idioma', ''])
           return m
         })
-        exige(!mal.length, t('comprobar-generales.generales.regla_115_estorbo_lector', { ruta: r, lista: [...new Set(mal)].slice(0, 4).join('; ') }))
+        exige(!mal.length, t('comprobar-generales.generales.regla_115_estorbo_lector', { ruta: r, lista: [...new Set(mal.map(([que, dato]) => t(`motor-barrido.lector.${que}`, { dato })))].slice(0, 4).join('; ') }))
         await p.keyboard.press('Tab')
         exige(await p.evaluate(() => document.activeElement !== document.body), t('comprobar-generales.generales.regla_115_no_avanza_teclado', { ruta: r }))
       }

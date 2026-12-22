@@ -6,6 +6,7 @@
  * lo mío» por registro (WEB-08 «no aplica»). Cada «empresa» es un espacio de trabajo aparte (multiempresa de verdad).
  * Los usuarios nuevos entran al espacio con el enlace de invitación y quedan con el rol de siempre («Member»).
  */
+import { t as tr } from '../../idioma'
 import { randomBytes } from 'node:crypto'
 import { corto, intento, NoSabe, ok, pedir, type Adaptador, type Sesion } from './adaptador'
 
@@ -37,7 +38,7 @@ export function adaptadorTwenty(o: OpcTwenty): Adaptador {
   const miembro = async (s: Sesion, email: string) => {
     const x = await rest(s, 'GET', `/workspaceMembers?filter=${encodeURIComponent(`userEmail[eq]:"${email}"`)}`)
     const m = ((x.json as { data?: { workspaceMembers?: { id: string }[] } } | null)?.data?.workspaceMembers ?? [])[0]
-    if (!m) throw new Error(`No encontré a ${email} entre los miembros.`)
+    if (!m) throw new Error(tr('motor-empresa.twenty_miembro', { email }))
     return m.id
   }
   const entrar = async (email: string, clave: string, origen: string, espacio: string): Promise<Sesion> => {
@@ -47,7 +48,7 @@ export function adaptadorTwenty(o: OpcTwenty): Adaptador {
   }
   const unirse = async (espacio: string, email: string): Promise<Sesion> => {
     const e = espacios.get(espacio)
-    if (!e?.invitacion) throw new Error('No tengo el enlace de invitación del espacio de trabajo.')
+    if (!e?.invitacion) throw new Error(tr('motor-empresa.dice.no_tengo_el_enlace_de_invitacion_del_espacio_de_trabajo'))
     const clave = `Pz-${randomBytes(10).toString('hex')}`
     const d = await exigirGql('mutation($e: String!, $p: String!, $w: UUID!, $h: String!) { signUpInWorkspace(email: $e, password: $p, workspaceId: $w, workspaceInviteHash: $h) { loginToken { token } } }', { e: email, p: clave, w: espacio, h: e.invitacion })
     const llave = await tokensDeLogin((d.signUpInWorkspace as { loginToken: { token: string } }).loginToken.token, e.origen)
@@ -69,24 +70,24 @@ export function adaptadorTwenty(o: OpcTwenty): Adaptador {
     base: o.base,
     entrada: '/',
     salud: ['/healthz'],
-    accionAdmin: 'crear una llave de API de administrador',
+    accionAdmin: tr('motor-empresa.accion.crear_una_llave_de_api_de_administrador'),
     privadas: ['/rest/companies', '/rest/people', '/rest/opportunities', '/rest/workspaceMembers', { metodo: 'POST', ruta: '/graphql', cuerpo: { query: '{ companies { edges { node { id name } } } }' } }],
     noAplica: {
-      'WEB-08': 'Twenty da permisos por tipo de objeto (roles), no «solo lo mío» por registro.',
-      'WEB-20': 'Twenty es un CRM: no emite facturas.',
-      'WEB-21': 'Twenty es un CRM: no emite facturas.',
-      'WEB-29': 'Twenty es un CRM: no maneja stock.',
+      'WEB-08': tr('motor-empresa.dice.twenty_da_permisos_por_tipo_de_objeto_roles_no_solo_lo_mio_por_registr'),
+      'WEB-20': tr('motor-empresa.dice.twenty_es_un_crm_no_emite_facturas'),
+      'WEB-21': tr('motor-empresa.dice.twenty_es_un_crm_no_emite_facturas'),
+      'WEB-29': tr('motor-empresa.dice.twenty_es_un_crm_no_maneja_stock'),
     },
     noSabe: {
-      ...(o.respaldo ? {} : { respaldar: 'No sé cómo respaldar esta instalación de Twenty.', restaurar: 'No sé cómo restaurarla.' }),
+      ...(o.respaldo ? {} : { respaldar: tr('motor-empresa.dice.no_se_como_respaldar_esta_instalacion_de_twenty'), restaurar: tr('motor-empresa.dice.no_se_como_restaurarla') }),
     },
     acciones: {
       async entrarAdmin() {
         // el primer espacio de trabajo es del administrador; la dirección de entrada sale de la API
         const pre = await gql('mutation($e: String!, $p: String!) { signIn(email: $e, password: $p) { tokens { accessOrWorkspaceAgnosticToken { token } } availableWorkspaces { availableWorkspacesForSignIn { id workspaceUrls { subdomainUrl } } } } }', { e: o.admin.email, p: o.admin.clave })
-        if (pre.error || !pre.data) throw new Error(`Twenty no me dejó entrar como administrador (${pre.error}).`)
+        if (pre.error || !pre.data) throw new Error(tr('motor-empresa.no_entra', { sistema: 'Twenty', error: pre.error }))
         const ws = (pre.data.signIn as { availableWorkspaces: { availableWorkspacesForSignIn: { id: string; workspaceUrls: { subdomainUrl: string } }[] } }).availableWorkspaces.availableWorkspacesForSignIn[0]
-        if (!ws) throw new Error('El administrador no tiene espacio de trabajo.')
+        if (!ws) throw new Error(tr('motor-empresa.dice.el_administrador_no_tiene_espacio_de_trabajo'))
         const s = await entrar(o.admin.email, o.admin.clave, ws.workspaceUrls.subdomainUrl, ws.id)
         await conocer(s)
         s.id = await miembro(s, o.admin.email)
@@ -95,20 +96,20 @@ export function adaptadorTwenty(o: OpcTwenty): Adaptador {
         return s
       },
       async crearUsuario(admin, u) {
-        if (u.gestionaUsuarios) throw new NoSabe('crearUsuario', 'Todavía no sé crear en Twenty un usuario que gestione usuarios sin ser administrador (haría falta un rol propio).')
+        if (u.gestionaUsuarios) throw new NoSabe('crearUsuario', tr('motor-empresa.dice.todavia_no_se_crear_en_twenty_un_usuario_que_gestione_usuarios_sin_ser'))
         const espacio = u.empresa ?? String(admin.datos.espacio)
         return unirse(espacio, `${u.login}@example.com`)
       },
       async quitarAcceso(admin, u) {
         const r = await gql('mutation($m: String!) { deleteUserFromWorkspace(workspaceMemberIdToDelete: $m) { id } }', { m: u.id }, String(admin.datos.llave))
-        if (r.error) throw new Error(`No pude sacar al usuario del espacio (${r.error}).`)
+        if (r.error) throw new Error(tr('motor-empresa.twenty_sacar', { error: r.error }))
       },
       async usar(s) {
         return intento(await rest(s, 'GET', '/companies?limit=1'))
       },
       async accionDeAdmin(s) {
         // crear una llave de API es solo para quien administra el espacio
-        if (!rolAdmin) throw new Error('No encontré el rol de administrador de Twenty.')
+        if (!rolAdmin) throw new Error(tr('motor-empresa.dice.no_encontre_el_rol_de_administrador_de_twenty'))
         const r = await gql('mutation($i: CreateApiKeyInput!) { createApiKey(input: $i) { id } }', { i: { name: `intruso ${randomBytes(2).toString('hex')}`, expiresAt: new Date(Date.now() + 86_400_000).toISOString(), roleId: rolAdmin } }, String(s.datos.llave))
         return { hecho: !r.error && !!r.data?.createApiKey, estado: r.x.estado, detalle: r.error ?? undefined }
       },
@@ -129,7 +130,7 @@ export function adaptadorTwenty(o: OpcTwenty): Adaptador {
       async crearRegistro(s, r) {
         const x = await rest(s, 'POST', '/companies', { name: r.nombre })
         const c = empresa(x, 'createCompany')
-        if (!ok(x) || !c?.id) throw new Error(`No pude crear el cliente (${corto(x)}).`)
+        if (!ok(x) || !c?.id) throw new Error(tr('motor-empresa.no_pude', { que: tr('motor-empresa.accion.crear_el_cliente'), error: corto(x) }))
         return c.id
       },
       async leerRegistro(s, id) {

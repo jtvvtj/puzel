@@ -1,4 +1,6 @@
 /** Lo que encuentran las reglas para cualquier software (docs/reglas/universales.md y terminal.md). */
+import { t as tr } from '../idioma'
+
 export type EstadoPerfil = 'cumple' | 'falta' | 'sin-medir'
 
 export interface ReglaPerfil {
@@ -21,16 +23,7 @@ export interface ReglaPerfil {
 export type IdSeccion = 'universal' | 'terminal' | TipoSoftware
 /** Tipos de software que se reconocen (además de «programa de terminal» y «app web»). */
 export type TipoSoftware = 'agentes' | 'bibliotecas' | 'empresa' | 'electronica' | 'juegos' | 'inversa'
-export const TITULOS: Record<IdSeccion, string> = {
-  universal: 'Reglas para todo software',
-  terminal: 'Programa de terminal',
-  agentes: 'Agente de IA',
-  bibliotecas: 'Biblioteca para otros programas',
-  empresa: 'Sistema de empresa',
-  electronica: 'Electrónica',
-  juegos: 'Juego',
-  inversa: 'Ingeniería inversa',
-}
+export const tituloDeSeccion = (id: IdSeccion) => tr(id === 'universal' ? 'perfiles-universales.index.seccion.universal' : `motor-barrido.seccion.${id}`)
 export interface SeccionPerfil {
   id: IdSeccion
   titulo: string

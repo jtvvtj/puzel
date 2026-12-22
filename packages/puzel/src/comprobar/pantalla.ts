@@ -8,7 +8,7 @@ import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { join, normalize, sep } from 'node:path'
 import type { BrowserContextOptions, Page } from '@playwright/test'
-import type { Falta } from '../partir/inventario'
+import type { ClaseFalta, Falta } from '../partir/inventario'
 import { nombreDePagina } from '../diagnostico'
 import { t } from '../idioma'
 import { App, type Cliente, esperar, Servicios } from './arnes'
@@ -27,9 +27,13 @@ export function dondeEnSimple(donde: string): string {
 }
 const LUGAR = (lugar: string) => (lugar === 'el celular' ? t('comprobar-generales.pantalla.lugar_celular') : lugar === 'la tablet' ? t('comprobar-generales.pantalla.lugar_tablet') : t('comprobar-generales.pantalla.lugar_computador'))
 
-/** Corre dentro de la página. Devuelve frases ya escritas para la persona. */
-function mirar(): string[] {
-  const out: string[] = []
+/** Lo que se vio mal: la clave de la frase (motor-barrido.mirar.<que>) y sus datos. */
+type Visto = { que: string; datos?: Record<string, string | number> }
+const CLASE_VISTO: Record<string, ClaseFalta> = { sin_imagen: 'no_se_ve', en_ingles_uno: 'idioma', en_ingles_varios: 'idioma' }
+const decir = (vs: Visto[]) => [...new Map(vs.map((v) => [t(`motor-barrido.mirar.${v.que}`, v.datos?.texto === '' ? { texto: `«${t('motor-barrido.mirar.sin_nombre')}»` } : v.datos), CLASE_VISTO[v.que]] as const))]
+/** Corre dentro de la página: no puede usar t(), así que devuelve qué vio y `decir` lo escribe para la persona. */
+function mirar(): Visto[] {
+  const out: Visto[] = []
   const corto = (t: string) => `«${t.replace(/\s+/g, ' ').trim().slice(0, 40)}»`
   const visible = (e: Element) => {
     // lo que está dentro de un <details> cerrado mide, pero no se ve
@@ -46,7 +50,7 @@ function mirar(): string[] {
     return false
   }
   const ancho = document.documentElement.scrollWidth
-  if (ancho > innerWidth + 4) out.push(`la página se sale hacia el lado (${ancho} de ${innerWidth} puntos)`)
+  if (ancho > innerWidth + 4) out.push({ que: 'se_sale', datos: { ancho, cabe: innerWidth } })
   const cajas: { t: string; r: DOMRect; e: Element }[] = []
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   for (let n = w.nextNode() as Text | null; n; n = w.nextNode() as Text | null) {
@@ -62,7 +66,7 @@ function mirar(): string[] {
       g.setEnd(n, m.index + m[0].length)
       const rs = [...g.getClientRects()].filter((x) => x.width > 0.5)
       // dos alturas distintas = la palabra quedó en dos líneas
-      if (rs.length > 1 && Math.max(...rs.map((x) => x.top)) - Math.min(...rs.map((x) => x.top)) > rs[0]!.height * 0.5 && !/auto/.test(getComputedStyle(e).hyphens)) out.push(`la palabra ${corto(m[0])} queda partida en dos líneas`)
+      if (rs.length > 1 && Math.max(...rs.map((x) => x.top)) - Math.min(...rs.map((x) => x.top)) > rs[0]!.height * 0.5 && !/auto/.test(getComputedStyle(e).hyphens)) out.push({ que: 'palabra_partida', datos: { texto: corto(m[0]) } })
     }
   }
   // una app en español con pedazos en inglés: pasa al traducir una que venía de afuera
@@ -79,7 +83,7 @@ function mirar(): string[] {
       const en = x.match(/\b(?:the|and|your|with|for|you|to|of|is|are|from|this|just|we|our|it|will|not|when|here|by|an|on|already|have|account|sign|save|keep|later|back|next|item|items|page|order|please|enter|choose|select|take|usual|size|ships|shipping|free|estimate|calculated|at)\b/gi)?.length ?? 0
       if (solas.test(x) || (en >= 2 && !/\b(?:el|la|los|las|de|que|y|tu|con|para|una|en|es|por|del)\b|[áéíóúñ¿¡]/i.test(x))) raro.add(corto(t))
     }
-    if (raro.size) out.push(`${raro.size === 1 ? 'quedó un texto en inglés' : 'quedaron textos en inglés'}: ${[...raro].slice(0, 8).join(', ')}`)
+    if (raro.size) out.push({ que: raro.size === 1 ? 'en_ingles_uno' : 'en_ingles_varios', datos: { lista: [...raro].slice(0, 8).join(', ') } })
   }
   // textos uno encima de otro
   for (let i = 0; i < cajas.length && cajas.length < 900; i++)
@@ -93,10 +97,10 @@ function mirar(): string[] {
       const [cx, cy] = [Math.max(a.r.left, b.r.left) + x / 2, Math.max(a.r.top, b.r.top) + y / 2]
       const pila = document.elementsFromPoint(cx, cy)
       if (cy > 0 && cy < innerHeight && !(pila.includes(a.e) && pila.includes(b.e))) continue
-      out.push(`los textos ${corto(a.t)} y ${corto(b.t)} quedan encimados`)
+      out.push({ que: 'encimados', datos: { a: corto(a.t), b: corto(b.t) } })
     }
-  for (const e of document.querySelectorAll('h1,h2,h3,button,[role=button]')) if (visible(e) && e.scrollWidth > e.clientWidth + 4 && e.clientWidth > 0 && /hidden|clip/.test(getComputedStyle(e).overflowX) && getComputedStyle(e).textOverflow !== 'ellipsis' && (e.textContent ?? '').trim() && e.scrollWidth < e.clientWidth * 3) out.push(`el texto ${corto(e.textContent ?? '')} queda cortado`)
-  for (const im of document.images) if (visible(im) && im.complete && !im.naturalWidth && im.src.startsWith(location.origin)) out.push(`no carga la imagen ${corto(im.alt || im.src.split('/').pop() || 'sin nombre')}`)
+  for (const e of document.querySelectorAll('h1,h2,h3,button,[role=button]')) if (visible(e) && e.scrollWidth > e.clientWidth + 4 && e.clientWidth > 0 && /hidden|clip/.test(getComputedStyle(e).overflowX) && getComputedStyle(e).textOverflow !== 'ellipsis' && (e.textContent ?? '').trim() && e.scrollWidth < e.clientWidth * 3) out.push({ que: 'cortado', datos: { texto: corto(e.textContent ?? '') } })
+  for (const im of document.images) if (visible(im) && im.complete && !im.naturalWidth && im.src.startsWith(location.origin)) out.push({ que: 'sin_imagen', datos: { texto: im.alt || im.src.split('/').pop() ? corto(im.alt || im.src.split('/').pop()!) : '' } })
   // en React, lo que hace un botón está anotado en el propio elemento
   const props = (e: Element) => Object.entries(e).find(([k]) => k.startsWith('__reactProps$'))?.[1] as Record<string, unknown> | undefined
   for (const b of document.querySelectorAll('button,[role=button]')) {
@@ -105,9 +109,9 @@ function mirar(): string[] {
     if (b.tagName === 'BUTTON' && (b as HTMLButtonElement).type === 'submit' && b.closest('form')) continue
     let hace = false
     for (let x: Element | null = b, k = 0; x && k < 5 && !hace; x = x.parentElement, k++) hace = Object.keys(props(x) ?? {}).some((q) => /^on(Click|Pointer|Mouse|Key|Touch|Submit|Change)/.test(q))
-    if (!hace) out.push(`el botón ${corto(b.getAttribute('aria-label') || b.textContent || 'sin nombre')} no hace nada`)
+    if (!hace) out.push({ que: 'boton_nada', datos: { texto: b.getAttribute('aria-label') || b.textContent ? corto(b.getAttribute('aria-label') || b.textContent!) : '' } })
   }
-  return [...new Set(out)]
+  return out
 }
 
 export interface Revision { faltas: Falta[]; paginas: string[]; sinEjemplo: string[]; capturas: string[] }
@@ -158,10 +162,10 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
     const texto = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} ${t('comprobar-generales.pantalla.y')} ${nombres.at(-1)}` : nombres[0]!
     return (lugar ? `${texto}, ${t('comprobar-generales.pantalla.en_lugar', { lugar })}` : texto).replace(/^./, (c) => c.toUpperCase())
   }
-  const anota = (ruta: string, que: string, lugar = '') => {
+  const anota = (ruta: string, que: string, lugar = '', clase?: ClaseFalta) => {
     const ya = faltas.find((f) => f.que === que)
     if (!ya) {
-      const f = { donde: dondeDe([ruta], lugar), que }
+      const f: Falta = { donde: dondeDe([ruta], lugar), que, ...(clase ? { clase } : {}) }
       rutasDe.set(f, { rutas: [ruta], lugar })
       return void faltas.push(f)
     }
@@ -224,24 +228,24 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
           // una página de administración que no deja entrar a otra persona está bien
           if (como !== 'administración' && /\/(admin|dashboard|backoffice|panel)\b/.test(ruta)) errores.length = 0
           const falta = errores.map((e) => /Falta conectar ([\w.]+)/.exec(e)?.[1]).find(Boolean)
-          if (falta) anota(ruta, t('comprobar-generales.pantalla.se_cae_falta_conectar', { que: falta }))
+          if (falta) anota(ruta, t('comprobar-generales.pantalla.se_cae_falta_conectar', { que: falta }), '', 'conectar')
           else if (errores.length) anota(ruta, t('comprobar-generales.pantalla.da_un_error', { como: comoDe(como), error: errores[0]!.replace(/\s+/g, ' ').slice(0, 260) }))
-          if (/Esta parte no cargó/.test(texto)) anota(ruta, t('comprobar-generales.pantalla.una_parte_no_carga', { como: comoDe(como) }))
-          if (texto.trim().length < 2) anota(ruta, t('comprobar-generales.pantalla.queda_en_blanco', { como: comoDe(como) }))
+          if (/Esta parte no cargó/.test(texto)) anota(ruta, t('comprobar-generales.pantalla.una_parte_no_carga', { como: comoDe(como) }), '', 'no_se_ve')
+          if (texto.trim().length < 2) anota(ruta, t('comprobar-generales.pantalla.queda_en_blanco', { como: comoDe(como) }), '', 'no_se_ve')
           const enlaces = await p.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => (a as HTMLAnchorElement).href).filter((h) => h.startsWith(location.origin)).map((h) => h.slice(location.origin.length)))
           if (mira) {
-            let v = await p.evaluate(mirar)
+            let v = await p.evaluate(mirar).then(decir)
             if (v.length) {
               // algo que se estaba moviendo no es un problema: tiene que seguir así un momento después
               await esperar(900)
-              const otra = await p.evaluate(mirar)
-              v = v.filter((q) => otra.includes(q))
+              const otra = decir(await p.evaluate(mirar))
+              v = v.filter(([q]) => otra.some(([o]) => o === q))
             }
-            for (const q of v) anota(ruta, q, lugar ? LUGAR(lugar) : '')
+            for (const [q, clase] of v) anota(ruta, q, lugar ? LUGAR(lugar) : '', clase)
           }
           return enlaces
         } catch (e) {
-          anota(ruta, t('comprobar-generales.pantalla.no_abre', { como: comoDe(como), error: (e as Error).message.split('\n')[0]!.slice(0, 160) }))
+          anota(ruta, t('comprobar-generales.pantalla.no_abre', { como: comoDe(como), error: (e as Error).message.split('\n')[0]!.slice(0, 160) }), '', 'no_se_ve')
           return []
         } finally {
           p.off('pageerror', alError).off('console', alDecir)

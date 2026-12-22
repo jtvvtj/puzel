@@ -12,6 +12,7 @@ import { safeTarget } from './add'
 import { encerrarAgente } from './encierro-agente'
 import { misReglasPara } from './mis-reglas/datos'
 import { prepareProject } from './open'
+import { t as tr } from './idioma'
 
 /** Con esto en 1, un programa encerrado podría «teclear» en la terminal de afuera. WSL y los Linux de hoy lo traen en 0. */
 const teclaAfuera = () => {
@@ -24,12 +25,12 @@ const teclaAfuera = () => {
 /** Dónde guarda cada uno sus conversaciones, dentro de su carpeta personal. */
 const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode' } as const
 export async function dentro(agente: string, dirPedida: string, args: string[], mcp: string[], raiz = process.env.PUZEL_TALLER ?? join(homedir(), 'Puzel')): Promise<number> {
-  if (agente !== 'claude' && agente !== 'opencode') throw new Error('Puedo abrir así a claude u opencode.')
+  if (agente !== 'claude' && agente !== 'opencode') throw new Error(tr('motor-barrido.dentro.agentes'))
   const dir = realpathSync(resolve(dirPedida))
   // una de tus apps de Puzel, o una carpeta tuya que abriste en Puzel
   const abierta = abiertas(raiz).find((a) => a.ruta === dir)
-  if (!abierta && (dirname(dir) !== realpathSync(raiz) || basename(dir).startsWith('.'))) throw new Error('Esa carpeta no es una de tus apps.')
-  if (teclaAfuera()) throw new Error('Este Linux deja que un programa encerrado escriba en tu terminal. Se arregla con: sudo sysctl -w dev.tty.legacy_tiocsti=0')
+  if (!abierta && (dirname(dir) !== realpathSync(raiz) || basename(dir).startsWith('.'))) throw new Error(tr('motor-barrido.dentro.no_es_tuya'))
+  if (teclaAfuera()) throw new Error(tr('motor-barrido.dentro.tiocsti'))
   // lo que la app pudo dejar escrito para darle permisos o programas al asistente se hace de nuevo
   // en una carpeta tuya esos archivos son tuyos: no se borran ni se agregan; la IA igual queda encerrada en la carpeta
   if (!abierta) {

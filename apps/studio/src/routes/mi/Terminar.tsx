@@ -27,6 +27,7 @@ import {
   esDeCobrar, figuraDeIdea, figuraDePublicar, lugarDe, nombreCorto, obligatorio, serviciosDePublicar, serviciosPara,
   type ConexionCorta, type Estado, type Figura, type PasoFalta, type Servicios,
 } from './terminar-tareas'
+import { textoIdea } from '@/lib/textos-reglas'
 
 export type Tramo = 'obligatorio' | 'opcional' | 'internet'
 const TRAMOS: Tramo[] = ['obligatorio', 'opcional', 'internet']
@@ -353,10 +354,10 @@ function Opcional({ a, x, conPagos, conexiones, pais }: { a: Resumen; x: Agregar
             tramo="opcional"
             estado="falta"
             figura={figuraDeIdea(f.nombre)}
-            titulo={f.nombre}
+            titulo={textoIdea(t, f.nombre)}
             texto={f.pieza ? <>{f.pieza.titulo} · {t('pantalla-mi-3.agregar.pieza_partida')}</> : <>{t('pantalla-mi-3.agregar.a_tu_medida')} · {t('pantalla-mi-3.agregar.anteces_aceptes')}</>}
             der={f.pieza && !sinFoto.has(f.pieza.id) ? <img src={`${import.meta.env.BASE_URL}thumbs/${lib}/${nombre}.webp`} alt="" loading="lazy" className="h-9 w-14 shrink-0 rounded-[3px] object-cover" /> : undefined}
-            servicios={esDeCobrar(f.nombre) ? <Chips lista={serviciosPara({ tipo: 'cobrar' }, conexiones, pais)} etiqueta={t('pantalla-terminar.chip.lista', { titulo: f.nombre })} /> : undefined}
+            servicios={esDeCobrar(f.nombre) ? <Chips lista={serviciosPara({ tipo: 'cobrar' }, conexiones, pais)} etiqueta={t('pantalla-terminar.chip.lista', { titulo: textoIdea(t, f.nombre) })} /> : undefined}
           >
             <button type="button" className={GRIS} onClick={() => pedirle(`Agrega esto a mi app: ${f.nombre}.${f.pieza ? ` Puedes partir de la pieza ${f.pieza.id}.` : ''} Que se vea como el resto y no quites nada.`)}>{t('pantalla-mi-3.comun.pedirlo')}</button>
             {f.pieza && <Link to="/book/$lib/$name" params={{ lib: lib!, name: nombre! }} className={ENLACE}>{t('pantalla-mi-3.agregar.ver_la_pieza')}</Link>}
@@ -389,7 +390,7 @@ function Opcional({ a, x, conPagos, conexiones, pais }: { a: Resumen; x: Agregar
             </summary>
             <ul className="mt-2 flex flex-wrap gap-[5px]">
               {x.tienes.map((n) => (
-                <li key={n} className="flex h-[22px] items-center gap-1 rounded bg-black/[0.05] px-2 text-[11.5px] text-foreground/80 dark:bg-white/[0.07]"><Check className="size-3 text-[#2b8a4b] dark:text-[#5cc27f]" strokeWidth={2.6} />{n}</li>
+                <li key={n} className="flex h-[22px] items-center gap-1 rounded bg-black/[0.05] px-2 text-[11.5px] text-foreground/80 dark:bg-white/[0.07]"><Check className="size-3 text-[#2b8a4b] dark:text-[#5cc27f]" strokeWidth={2.6} />{textoIdea(t, n)}</li>
               ))}
             </ul>
           </details>

@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path'
 import YAML from 'yaml'
 import { detectar, leer, listar, mainsDeGo, seccion, toml } from './detectar'
 import type { FichaArranque, Paso, Perfil, TareaAgente } from './tipos'
+import { t as tr } from '../idioma'
 
 const VENV = '.puzel-venv'
 const PY = `${VENV}/bin/python`
@@ -48,7 +49,7 @@ export function deducirArranque(dir: string, lista = listar(dir), perfil?: Perfi
     f.compilar.push(p(['cargo', 'build', '--offline', '--quiet']))
     f.probar.push(p(['cargo', 'test', '--offline', '--quiet']))
     if (nombre && (t.has('bin') || hay('src/main.rs'))) f.programa = [`target/debug/${nombre}`]
-    if (!seccion(t, 'package') && seccion(t, 'workspace')) f.notas.push('Es un espacio de trabajo con varios paquetes: compilo y pruebo todos juntos.')
+    if (!seccion(t, 'package') && seccion(t, 'workspace')) f.notas.push(tr('motor-barrido.arranque.varios'))
   } else if (lenguaje === 'go') {
     anota('go.mod')
     const modulo = /^module\s+(\S+)/m.exec(leer(dir, 'go.mod') ?? '')?.[1] ?? 'programa'
@@ -100,7 +101,7 @@ export function deducirArranque(dir: string, lista = listar(dir), perfil?: Perfi
       pkg = JSON.parse(leer(dir, 'package.json') ?? '{}')
     } catch {}
     const npmCi = hay('package-lock.json') || hay('npm-shrinkwrap.json')
-    if (hay('pnpm-lock.yaml') || hay('yarn.lock') || hay('bun.lock') || hay('bun.lockb')) f.notas.push('La app usa otro instalador (pnpm, yarn o bun); por ahora instalo con npm.')
+    if (hay('pnpm-lock.yaml') || hay('yarn.lock') || hay('bun.lock') || hay('bun.lockb')) f.notas.push(tr('motor-barrido.arranque.otro_instalador'))
     f.instalar.push(p(['npm', npmCi ? 'ci' : 'install', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error'], true))
     const s = pkg.scripts ?? {}
     if (s.build) f.compilar.push(p(['npm', 'run', 'build']))
@@ -118,7 +119,7 @@ export function deducirArranque(dir: string, lista = listar(dir), perfil?: Perfi
       f.puerto = 8000
       anota('artisan')
     }
-    f.notas.push('Todavía no tengo PHP en la carpeta de herramientas de Puzel.')
+    f.notas.push(tr('motor-barrido.arranque.sin_php'))
   }
 
   // Makefile: si no hay nada mejor, sus objetivos de siempre
@@ -143,12 +144,12 @@ export function deducirArranque(dir: string, lista = listar(dir), perfil?: Perfi
       }
     } catch {}
     if (!f.encender.length) f.encender.push(p(['docker', 'compose', 'up']))
-    f.notas.push('Se enciende con Docker. Por ahora no la enciendo yo: solo anoto cómo se hace.')
+    f.notas.push(tr('motor-barrido.arranque.docker'))
   }
-  if (!f.desde.length) f.notas.push('No encontré cómo se instala ni cómo se prueba. Puedes escribirlo tú.')
+  if (!f.desde.length) f.notas.push(tr('motor-barrido.arranque.no_se'))
   if ((perfil ?? detectar(dir, lista)).tipos?.includes('agentes')) {
     f.agente = tareaDeAgente(dir, lista, f)
-    if (!f.agente) f.notas.push('Es un agente de IA, pero no encontré cómo se le da una tarea. Escríbelo para que pueda probarlo.')
+    if (!f.agente) f.notas.push(tr('motor-barrido.arranque.agente'))
   }
   return f
 }

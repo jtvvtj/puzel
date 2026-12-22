@@ -1,10 +1,7 @@
-/** Nombres en español de las categorías del registry (sin dependencias: lo usa también el build del HTML). */
-export const CATEGORY_LABELS: Record<string, string> = {
-  button: 'Botones', card: 'Tarjetas', 'text-animation': 'Texto animado', background: 'Fondos', effect: 'Efectos',
-  loader: 'Cargando…', input: 'Casillas', form: 'Formularios', toggle: 'Interruptores', navigation: 'Navegación', hero: 'Portadas',
-  feature: 'Qué ofreces', pricing: 'Precios', testimonial: 'Testimonios', footer: 'Pies de página', cta: 'Llamados a la acción', faq: 'Preguntas frecuentes',
-  dialog: 'Diálogos', menu: 'Menús', tabs: 'Pestañas', table: 'Tablas', chart: 'Gráficos', dashboard: 'Paneles',
-  auth: 'Entrar y cuentas', layout: 'Distribución', list: 'Listas', media: 'Fotos y video', carousel: 'Carruseles', badge: 'Etiquetas',
-  avatar: 'Avatares', feedback: 'Avisos', cursor: 'Cursores', scroll: 'Al bajar la página', '3d': '3D', icon: 'Íconos',
-  'mobile-screen': 'Pantallas móviles', misc: 'Otros',
-}
+/** Nombres de las categorías del registry en los tres idiomas (sin dependencias: lo usa también el build del HTML). */
+import en from '../../../../data/idiomas/en/piezas-categorias.json'
+import es from '../../../../data/idiomas/es/piezas-categorias.json'
+import zh from '../../../../data/idiomas/zh/piezas-categorias.json'
+
+const TEXTOS: Record<'es' | 'en' | 'zh', Record<string, string>> = { es, en, zh }
+export const categoryLabel = (c: string, idioma: 'es' | 'en' | 'zh'): string => TEXTOS[idioma][`piezas-categorias.${c}`] ?? c

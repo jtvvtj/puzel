@@ -1,6 +1,11 @@
 /** Habla con el chat de la IA (packages/puzel/src/chat.ts): conversaciones por app y sus novedades en vivo. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { pedir, textoDe } from '@/lib/taller'
+import { t as tr } from './idioma'
+
+/** El título con que el motor guarda una conversación hasta el primer mensaje (packages/puzel/src/chat.ts). */
+const SIN_TITULO = 'Conversación nueva'
+export const tituloDeChat = (titulo: string) => (titulo === SIN_TITULO ? tr('pantalla-chat.chat.conversacion_nueva') : titulo)
 
 export type Permisos = 'preguntar' | 'cambios' | 'todo'
 type Base = { n: number; turno: number }
@@ -62,7 +67,7 @@ export function useConversacion(app: string, conv: string | null) {
           const r = await fetch(`/__puzel/taller/apps/${app}/chat/${conv}/eventos`, { headers: { 'x-puzel-action': 'taller' }, signal: corta.signal })
           if (!r.ok || !r.body) {
             const j = await r.json().catch(() => null)
-            throw new Error(j?.error ?? 'No pude abrir la conversación.')
+            throw new Error(j?.error ?? tr('pantalla-barrido.chat.no_abre'))
           }
           setError('')
           const lector = r.body.pipeThrough(new TextDecoderStream()).getReader()
@@ -83,7 +88,7 @@ export function useConversacion(app: string, conv: string | null) {
                   if (!x) return x
                   const trabajando = e.tipo === 'usuario' ? true : e.tipo === 'fin' ? false : x.trabajando
                   // el primer mensaje le pone nombre a la conversación (el motor hace lo mismo al guardarla)
-                  const titulo = x.titulo === 'Conversación nueva' && e.tipo === 'usuario' ? (String(e.texto ?? '').trim().replace(/\s+/g, ' ').slice(0, 59) || 'Imagen') : x.titulo
+                  const titulo = x.titulo === SIN_TITULO && e.tipo === 'usuario' ? (String(e.texto ?? '').trim().replace(/\s+/g, ' ').slice(0, 59) || 'Imagen') : x.titulo
                   return { ...x, titulo, trabajando, costo: e.tipo === 'fin' ? x.costo + e.costo : x.costo, eventos: juntar(x.eventos, e) }
                 })
             }

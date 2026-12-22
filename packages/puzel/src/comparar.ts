@@ -9,10 +9,11 @@ import { join, resolve } from 'node:path'
 import { safeTarget } from './add'
 import { codigoDe } from './comprobar/codigo'
 import { readEstado } from './estado'
-import { t as tr } from './idioma'
+import { localeDe, t as tr } from './idioma'
 import { fold } from './lexicon'
 import { PUZEL_ROOT } from './paths'
 import { aplicables, rasgosDe, sondasDe, tipoDe } from './reglas'
+import { textoIdea, textoRegla } from './textos-reglas'
 
 interface Referencia {
   apps: [nombre: string, url: string][]
@@ -70,10 +71,10 @@ export function formatComparacion(c: Comparacion): string {
   reglas.push(tr('servicios-gasto.comparar.no_se_prueban_solas', { n: de('a_mano').length }))
   return [
     tr('servicios-gasto.comparar.titulo', { tipo: c.tipo, apps: c.referencia.apps.map(([n]) => n).join(', ') }),
-    tr('servicios-gasto.comparar.ya_tienes', { funcs: c.tienes.join(', ') || tr('servicios-gasto.comparar.ninguna_habitual') }),
-    tr('servicios-gasto.comparar.ellas_tienen', { funcs: c.faltan.join(', ') || tr('servicios-gasto.comparar.nada_lista') }),
+    tr('servicios-gasto.comparar.ya_tienes', { funcs: c.tienes.map((x) => textoIdea(x)).join(', ') || tr('servicios-gasto.comparar.ninguna_habitual') }),
+    tr('servicios-gasto.comparar.ellas_tienen', { funcs: c.faltan.map((x) => textoIdea(x)).join(', ') || tr('servicios-gasto.comparar.nada_lista') }),
     reglas.join(''),
-    ...faltan.slice(0, 8).map((r) => `  ✖ ${r.n}. ${r.regla}${r.ejemplo ? tr('servicios-gasto.comparar.ejemplo_regla', { repo: r.ejemplo.repo, url: r.ejemplo.url }) : ''}`),
+    ...faltan.slice(0, 8).map((r) => `  ✖ ${r.n}. ${textoRegla(r)}${r.ejemplo ? tr('servicios-gasto.comparar.ejemplo_regla', { repo: r.ejemplo.repo, url: r.ejemplo.url }) : ''}`),
     ...(faltan.length > 8 ? [tr('servicios-gasto.comparar.y_n_mas', { n: faltan.length - 8 })] : []),
   ].join('\n')
 }
@@ -123,15 +124,15 @@ export function paginaComparacion(c: Comparacion, fotos?: Awaited<ReturnType<typ
   const orden = { falta: 0, no_comprobada: 1, sin_probar: 2, a_mano: 3, cumple: 4 }
   const reglas = [...c.reglas].sort((a, b) => orden[a.estado] - orden[b.estado] || a.n - b.n)
   const n = (e: string) => c.reglas.filter((r) => r.estado === e).length
-  return `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${tr('servicios-gasto.comparar.pag_titulo')}</title>
+  return `<!doctype html><html lang="${localeDe()}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${tr('servicios-gasto.comparar.pag_titulo')}</title>
 <style>:root{color-scheme:light dark;--b:light-dark(#fbfaf7,#171614);--t:light-dark(#1d1b18,#eeebe4);--s:light-dark(#68635a,#a8a297);--l:light-dark(#ded9ce,#37342f);--v:light-dark(#1f7a4d,#62c795);--r:light-dark(#b3372b,#f08a7d)}
 *{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--t);font:17px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 20px 80px}h1{font-size:34px;line-height:1.15;margin:0 0 8px}h2{font-size:22px;margin:44px 0 12px}p{max-width:68ch}a{color:inherit}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}figure{margin:0}img{width:100%;border:1px solid var(--l);border-radius:6px;display:block}figure.cel img{max-width:230px}figcaption{color:var(--s);font-size:15px;margin-top:6px}
 ul{padding-left:20px;margin:0}.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--l)}th{color:var(--s);font-weight:500;font-size:15px}.cumple{color:var(--v)}.falta{color:var(--r);font-weight:600}.t{overflow-x:auto}small{color:var(--s);font-size:15px}</style>
 <main><h1>${tr('servicios-gasto.comparar.pag_titulo')}</h1><p>${tr('servicios-gasto.comparar.pag_resumen', { bien: n('cumple'), faltan: n('falta') ? tr('servicios-gasto.comparar.pag_te_faltan', { n: n('falta') }) : '', tienes: c.tienes.length, total: c.tienes.length + c.faltan.length })}</p>
 ${fotos ? `<h2>${tr('servicios-gasto.comparar.como_se_ven')}</h2><div class="f">${fotos.propias.map((f) => `<figure${f.includes('celular') ? ' class="cel"' : ''}><img src="comparar/${f}" alt="${tr('servicios-gasto.comparar.alt_tu_app')}"><figcaption>${f.includes('celular') ? tr('servicios-gasto.comparar.tu_app_celular') : tr('servicios-gasto.comparar.alt_tu_app')}</figcaption></figure>`).join('')}${fotos.ajenas.map((x) => `<figure>${x.archivo ? `<img src="comparar/${x.archivo}" alt="${tapar(x.nombre)}">` : ''}<figcaption><a href="${tapar(x.url)}">${tapar(x.nombre)}</a>${x.archivo ? '' : tr('servicios-gasto.comparar.no_permite_captura')}</figcaption></figure>`).join('')}</div>` : `<h2>${tr('servicios-gasto.comparar.para_mirar')}</h2><ul>${c.referencia.apps.map(([a, u]) => `<li><a href="${tapar(u)}">${tapar(a)}</a></li>`).join('')}</ul>`}
-<h2>${tr('servicios-gasto.comparar.funciones')}</h2><div class="dos"><div><strong class="falta">${tr('servicios-gasto.comparar.ellas_tienen_h2')}</strong><ul>${c.faltan.map((x) => `<li>${tapar(x)}</li>`).join('') || `<li>${tr('servicios-gasto.comparar.nada_lista_h2')}</li>`}</ul></div><div><strong class="cumple">${tr('servicios-gasto.comparar.ya_la_tienes')}</strong><ul>${c.tienes.map((x) => `<li>${tapar(x)}</li>`).join('') || `<li>${tr('servicios-gasto.comparar.ninguna_todavia')}</li>`}</ul></div></div><p><small>${tr('servicios-gasto.comparar.pista')}</small></p>
-<h2>${tr('servicios-gasto.comparar.reglas_calidad_h2')}</h2><div class="t"><table><tr><th>${tr('servicios-gasto.comparar.col_regla')}</th><th>${tr('servicios-gasto.comparar.col_tu_app')}</th><th>${tr('servicios-gasto.comparar.col_como')}</th></tr>${reglas.map((r) => `<tr><td>${tapar(r.regla)}${r.estado === 'falta' ? `<br><small>${tapar(r.detalle)}</small>` : ''}</td><td class="${tapar(r.estado)}">${ETIQUETA[r.estado]}</td><td>${r.ejemplo ? `<a href="${tapar(r.ejemplo.url)}">${tapar(r.ejemplo.repo)}</a>` : ''}</td></tr>`).join('')}</table></div></main></html>`
+<h2>${tr('servicios-gasto.comparar.funciones')}</h2><div class="dos"><div><strong class="falta">${tr('servicios-gasto.comparar.ellas_tienen_h2')}</strong><ul>${c.faltan.map((x) => `<li>${tapar(textoIdea(x))}</li>`).join('') || `<li>${tr('servicios-gasto.comparar.nada_lista_h2')}</li>`}</ul></div><div><strong class="cumple">${tr('servicios-gasto.comparar.ya_la_tienes')}</strong><ul>${c.tienes.map((x) => `<li>${tapar(textoIdea(x))}</li>`).join('') || `<li>${tr('servicios-gasto.comparar.ninguna_todavia')}</li>`}</ul></div></div><p><small>${tr('servicios-gasto.comparar.pista')}</small></p>
+<h2>${tr('servicios-gasto.comparar.reglas_calidad_h2')}</h2><div class="t"><table><tr><th>${tr('servicios-gasto.comparar.col_regla')}</th><th>${tr('servicios-gasto.comparar.col_tu_app')}</th><th>${tr('servicios-gasto.comparar.col_como')}</th></tr>${reglas.map((r) => `<tr><td>${tapar(textoRegla(r))}${r.estado === 'falta' ? `<br><small>${tapar(r.detalle)}</small>` : ''}</td><td class="${tapar(r.estado)}">${ETIQUETA[r.estado]}</td><td>${r.ejemplo ? `<a href="${tapar(r.ejemplo.url)}">${tapar(r.ejemplo.repo)}</a>` : ''}</td></tr>`).join('')}</table></div></main></html>`
 }
 export async function escribirComparacion(dir: string, c: Comparacion, pantallas: boolean): Promise<string> {
   const d = resolve(dir)

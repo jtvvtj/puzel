@@ -5,6 +5,7 @@
  *
  * Coordenadas en px de un escenario de 1280×720 (luego se escala para caber).
  */
+import { t } from '@/lib/idioma'
 
 export const STAGE = { w: 1280, h: 720 }
 
@@ -150,8 +151,8 @@ const LANDING: Block[] = [
 export const CHAPTERS: Chapter[] = [
   {
     id: 'intro',
-    title: 'El canvas de Puzel',
-    summary: 'Qué puedes hacer aquí',
+    get title() { return t('lienzo-ayuda.intro.titulo') },
+    get summary() { return t('lienzo-ayuda.intro.resumen') },
     duration: 4800,
     reset: { intro: true },
     beats: [set(4300, { intro: false })],
@@ -159,8 +160,8 @@ export const CHAPTERS: Chapter[] = [
   },
   {
     id: 'drag',
-    title: 'Arrastra bloques',
-    summary: 'Arma la estructura de la página',
+    get title() { return t('lienzo-ayuda.drag.titulo') },
+    get summary() { return t('lienzo-ayuda.drag.resumen') },
     duration: 10500,
     reset: { intro: false },
     beats: [
@@ -168,29 +169,29 @@ export const CHAPTERS: Chapter[] = [
       cam(300, 420, 330, 1.18),
       move(500, POS.primitive(0), 0.9),
       set(1500, { spot: null }),
-      click(1700, { ghost: { label: 'Sección' } }),
+      click(1700, { ghost: { get label() { return t('pantalla-lienzo.video_escena.seccion') } } }),
       move(1800, { x: 650, y: 250 }, 1.1),
       set(2300, { drop: 'root' }),
       cam(2300, 640, 360, 1),
       click(3200, { ghost: null, drop: null, blocks: [{ id: 's1', kind: 'section' }] }),
       move(3900, POS.primitive(3), 0.9),
-      click(5000, { ghost: { label: 'Texto' } }),
+      click(5000, { ghost: { get label() { return t('lienzo-bloques.texto') } } }),
       move(5100, { x: 640, y: 222 }, 1.1),
       set(5700, { drop: 'section' }),
-      click(6500, (s) => ({ ghost: null, drop: null, blocks: [...s.blocks, { id: 't1', kind: 'heading', in: 's1', label: 'Bienvenidos' }] })),
+      click(6500, (s) => ({ ghost: null, drop: null, blocks: [...s.blocks, { id: 't1', kind: 'heading', in: 's1', label: t('lienzo-ayuda.bienvenidos') }] })),
       set(7400, { saved: true }),
       move(7600, { x: 820, y: 520 }, 1.4),
     ],
     captions: [
-      { at: 0, text: 'Todo empieza en el panel **Bloques**: cajas, textos, botones, imágenes.' },
-      { at: 3500, text: 'Las cajas aceptan otros bloques: **suelta adentro** para anidar.' },
-      { at: 7200, text: 'Cada cambio **se guarda solo** en este navegador.' },
+      { at: 0, get text() { return t('lienzo-ayuda.drag.dice_1') } },
+      { at: 3500, get text() { return t('lienzo-ayuda.drag.dice_2') } },
+      { at: 7200, get text() { return t('lienzo-ayuda.drag.dice_3') } },
     ],
   },
   {
     id: 'find',
-    title: 'Encuentra componentes',
-    summary: 'Busca y míralos en vivo antes de usarlos',
+    get title() { return t('lienzo-ayuda.find.titulo') },
+    get summary() { return t('lienzo-ayuda.find.resumen') },
     duration: 12500,
     beats: [
       move(200, POS.search, 0.8),
@@ -210,16 +211,16 @@ export const CHAPTERS: Chapter[] = [
       move(9000, { x: 860, y: 610 }, 1.3),
     ],
     captions: [
-      { at: 0, text: 'Busca entre **9.644 componentes** por nombre, categoría o librería.' },
-      { at: 2400, text: 'Cada resultado trae su **miniatura**.' },
-      { at: 3500, text: 'Déjale el cursor encima y lo ves **funcionando en vivo**.' },
-      { at: 6600, text: 'Arrástralo al lienzo y **ya es parte** de tu página.' },
+      { at: 0, get text() { return t('lienzo-ayuda.find.dice_1') } },
+      { at: 2400, get text() { return t('lienzo-ayuda.find.dice_2') } },
+      { at: 3500, get text() { return t('lienzo-ayuda.find.dice_3') } },
+      { at: 6600, get text() { return t('lienzo-ayuda.find.dice_4') } },
     ],
   },
   {
     id: 'edit',
-    title: 'Edita sin código',
-    summary: 'Textos, colores y opciones en el panel derecho',
+    get title() { return t('lienzo-ayuda.edit.titulo') },
+    get summary() { return t('lienzo-ayuda.edit.resumen') },
     duration: 11500,
     beats: [
       move(300, { x: 600, y: 430 }, 0.9),
@@ -227,7 +228,7 @@ export const CHAPTERS: Chapter[] = [
       cam(2000, 1080, 300, 1.32),
       move(2300, POS.field.title, 0.8),
       click(3200),
-      set(3300, { heroTitle: { text: HERO_EDITED, at: 3300 } }),
+      set(3300, { heroTitle: { get text() { return t('lienzo-ayuda.titulo_editado') }, at: 3300 } }),
       move(5000, POS.field.swatch(1), 0.7),
       click(5800, { accent: ACCENTS[1]! }),
       move(6500, POS.field.toggle, 0.6),
@@ -236,16 +237,16 @@ export const CHAPTERS: Chapter[] = [
       move(8300, { x: 880, y: 600 }, 1.2),
     ],
     captions: [
-      { at: 0, text: 'Haz **clic en un bloque** para seleccionarlo.' },
-      { at: 2100, text: 'Sus **propiedades** aparecen a la derecha.' },
-      { at: 5000, text: 'Textos, colores, opciones: el cambio **se ve al instante**.' },
-      { at: 8000, text: '¿Te equivocaste? **Ctrl+Z** deshace y **Ctrl+Shift+Z** rehace.' },
+      { at: 0, get text() { return t('lienzo-ayuda.edit.dice_1') } },
+      { at: 2100, get text() { return t('lienzo-ayuda.edit.dice_2') } },
+      { at: 5000, get text() { return t('lienzo-ayuda.edit.dice_3') } },
+      { at: 8000, get text() { return t('lienzo-ayuda.edit.dice_4') } },
     ],
   },
   {
     id: 'outline',
-    title: 'Ordena con Estructura',
-    summary: 'El árbol de la página, para reordenar',
+    get title() { return t('lienzo-ayuda.outline.titulo') },
+    get summary() { return t('lienzo-ayuda.outline.resumen') },
     duration: 8800,
     reset: { selected: null },
     beats: [
@@ -260,14 +261,14 @@ export const CHAPTERS: Chapter[] = [
       move(6800, { x: 760, y: 560 }, 1.2),
     ],
     captions: [
-      { at: 0, text: 'En **Estructura** ves el árbol completo de la página.' },
-      { at: 2500, text: 'Arrastra para **reordenar**: el lienzo se actualiza solo.' },
+      { at: 0, get text() { return t('lienzo-ayuda.outline.dice_1') } },
+      { at: 2500, get text() { return t('lienzo-ayuda.outline.dice_2') } },
     ],
   },
   {
     id: 'devices',
-    title: 'Cada pantalla',
-    summary: 'Teléfono, tablet y escritorio',
+    get title() { return t('lienzo-ayuda.devices.titulo') },
+    get summary() { return t('lienzo-ayuda.devices.resumen') },
     duration: 9500,
     beats: [
       cam(200, 650, 120, 1.7),
@@ -281,14 +282,14 @@ export const CHAPTERS: Chapter[] = [
       move(7600, { x: 820, y: 560 }, 1.1),
     ],
     captions: [
-      { at: 0, text: 'Prueba tu página en **teléfono, tablet y escritorio**.' },
-      { at: 1800, text: 'El contenido **se acomoda** a cada ancho.' },
+      { at: 0, get text() { return t('lienzo-ayuda.devices.dice_1') } },
+      { at: 1800, get text() { return t('lienzo-ayuda.devices.dice_2') } },
     ],
   },
   {
     id: 'templates',
-    title: 'Parte de una plantilla',
-    summary: 'Landing, dashboard, login…',
+    get title() { return t('lienzo-ayuda.templates.titulo') },
+    get summary() { return t('lienzo-ayuda.templates.resumen') },
     duration: 9200,
     beats: [
       move(200, POS.header.templates, 0.9),
@@ -300,14 +301,14 @@ export const CHAPTERS: Chapter[] = [
       set(7000, { scroll: 0 }),
     ],
     captions: [
-      { at: 0, text: '¿Prefieres no partir de cero? Abre una **plantilla**.' },
-      { at: 2600, text: 'Una **landing completa**, armada con componentes reales y lista para editar.' },
+      { at: 0, get text() { return t('lienzo-ayuda.templates.dice_1') } },
+      { at: 2600, get text() { return t('lienzo-ayuda.templates.dice_2') } },
     ],
   },
   {
     id: 'export',
-    title: 'Llévala a código',
-    summary: 'Código, proyecto Vite o Expo',
+    get title() { return t('lienzo-ayuda.export.titulo') },
+    get summary() { return t('lienzo-ayuda.export.resumen') },
     duration: 14500,
     beats: [
       move(200, POS.header.code, 0.9),
@@ -322,15 +323,15 @@ export const CHAPTERS: Chapter[] = [
       move(10000, { x: 1040, y: 640 }, 1.2),
     ],
     captions: [
-      { at: 0, text: '**Código** muestra el page.tsx de tu página, listo para copiar.' },
-      { at: 5000, text: '**Exportar** descarga un proyecto Vite completo; **Exportar Expo**, uno para el teléfono.' },
-      { at: 9900, text: 'Descomprime, `npm install` y `npm run dev`: **tu página corriendo**.' },
+      { at: 0, get text() { return t('lienzo-ayuda.export.dice_1') } },
+      { at: 5000, get text() { return t('lienzo-ayuda.export.dice_2') } },
+      { at: 9900, get text() { return t('lienzo-ayuda.export.dice_3') } },
     ],
   },
   {
     id: 'outro',
-    title: '¡A construir!',
-    summary: 'Por dónde seguir',
+    get title() { return t('lienzo-ayuda.outro.titulo') },
+    get summary() { return t('lienzo-ayuda.outro.resumen') },
     duration: 6000,
     reset: { terminal: null, outro: true },
     beats: [],

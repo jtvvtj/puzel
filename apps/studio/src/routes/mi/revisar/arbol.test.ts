@@ -16,7 +16,7 @@ const datos = (x: Partial<Datos> = {}): Datos => ({
       cuando: '2026-12-22T00:00:00Z', perfil: { lenguajes: [], manifiestos: [], terminal: false, motivo: '', web: true }, arranque: { lenguaje: 'ts', instalar: [], compilar: [], probar: [], encender: [], programa: null, puerto: null, desde: [], confirmada: false, notas: [] }, avisos: [], tiempos: {},
       secciones: [{ id: 'universal', titulo: 'Para todo', puntaje: { cumple: 15, total: 24 }, reglas: [
         { id: 'UNI-03', regla: 'No hay claves en el código', porque: 'Se roban', estado: 'falta', detalle: 'Hay una clave', donde: ['src/api.ts:12', 'src/api.ts:30', 'texto suelto'], enlace: 'https://owasp.org/x' },
-        { id: 'UNI-09', regla: 'Tiene licencia', porque: 'Uso legal', estado: 'falta', detalle: 'Falta LICENSE', enlace: 'https://choosealicense.com/' },
+        { id: 'UNI-13', regla: 'Tiene licencia', porque: 'Uso legal', estado: 'falta', detalle: 'Falta LICENSE', enlace: 'https://choosealicense.com/' },
         { id: 'UNI-10', regla: 'Tiene README', porque: '', estado: 'cumple', detalle: '', enlace: '' },
       ] }],
     },
@@ -28,7 +28,7 @@ const datos = (x: Partial<Datos> = {}): Datos => ({
 describe('los hallazgos de Revisar', () => {
   it('junta lo de las cuatro revisiones, de lo más urgente a lo menos', () => {
     const h = hallazgos(datos(), t, grupo)
-    expect(h.map((x) => x.clave)).toEqual(['p7', 'runiversalUNI-03', 'p9', 'runiversalUNI-09', 'llargo', 'osrc/Menu.tsx', 'colores'])
+    expect(h.map((x) => x.clave)).toEqual(['p7', 'runiversalUNI-03', 'p9', 'runiversalUNI-13', 'llargo', 'osrc/Menu.tsx', 'colores'])
     expect(h.map((x) => x.peso)).toEqual([130, 120, 100, 90, 52, 40, 30])
     const clave = h.find((x) => x.regla === 'UNI-03')!
     expect(clave.lugares).toEqual([{ ruta: 'src/api.ts', linea: 12 }, { ruta: 'src/api.ts', linea: 30 }])
@@ -72,13 +72,13 @@ describe('agrupar', () => {
     const g = agrupar(h, 'archivo')
     expect(g.map((x) => x.ruta)).toEqual(['src/api.ts', 'src/b.ts', 'src/Menu.tsx', 'src/a.css', ''])
     expect(g[0]!.items.map((x) => x.clave)).toEqual(['runiversalUNI-03', 'llargo'])
-    expect(g.at(-1)!.items.map((x) => x.clave)).toEqual(['p7', 'p9', 'runiversalUNI-09'])
+    expect(g.at(-1)!.items.map((x) => x.clave)).toEqual(['p7', 'p9', 'runiversalUNI-13'])
     // todos los hallazgos están en algún archivo
     expect(new Set(g.flatMap((x) => x.items.map((i) => i.clave)))).toEqual(new Set(h.map((x) => x.clave)))
   })
   it('por urgencia: urgente, importante y puede esperar, sin grupos vacíos', () => {
     const g = agrupar(h, 'urgencia')
-    expect(g.map((x) => [x.urgencia, x.items.map((i) => i.clave)])).toEqual([['alta', ['p7', 'runiversalUNI-03']], ['media', ['p9', 'runiversalUNI-09']], ['baja', ['llargo', 'osrc/Menu.tsx', 'colores']]])
+    expect(g.map((x) => [x.urgencia, x.items.map((i) => i.clave)])).toEqual([['alta', ['p7', 'runiversalUNI-03']], ['media', ['p9', 'runiversalUNI-13']], ['baja', ['llargo', 'osrc/Menu.tsx', 'colores']]])
     expect([urgenciaDe({ peso: 120 }), urgenciaDe({ peso: 119 }), urgenciaDe({ peso: 90 }), urgenciaDe({ peso: 89 })]).toEqual(['alta', 'media', 'media', 'baja'])
   })
 })
@@ -87,7 +87,7 @@ describe('el árbol', () => {
   const g = agrupar(hallazgos(datos(), t, grupo), 'tipo')
   it('muestra los grupos abiertos (los vacíos y los cerrados, sin hijos)', () => {
     const f = filas(g, new Set(['t:estructura']))
-    expect(f.map((x) => x.nodo)).toEqual(['t:reglas', 't:reglas|runiversalUNI-03', 't:reglas|runiversalUNI-09', 't:estructura', 't:pruebas', 't:pruebas|p7', 't:pruebas|p9', 't:limpio', 't:limpio|llargo', 't:mias'])
+    expect(f.map((x) => x.nodo)).toEqual(['t:reglas', 't:reglas|runiversalUNI-03', 't:reglas|runiversalUNI-13', 't:estructura', 't:pruebas', 't:pruebas|p7', 't:pruebas|p9', 't:limpio', 't:limpio|llargo', 't:mias'])
     expect(filas(agrupar([], 'tipo'), new Set()).every((x) => x.nivel === 1 && !x.abierto)).toBe(true)
   })
   it('se recorre con el teclado como un árbol', () => {

@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { t as tr } from './idioma'
 
 export interface Modelo { id: string; titulo: string }
 
@@ -14,9 +15,9 @@ export interface Modelo { id: string; titulo: string }
 const PROBADOS = ['muse-ember-1.1', 'hy4-flash']
 export const OPENCODE_FIJOS: string[] = [...PROBADOS.map((m) => `opencode/${m}-free`), ...PROBADOS.map((m) => `opencode-go/${m}`)]
 export const CLAUDE: Modelo[] = [
-  { id: 'haiku', titulo: 'Haiku, con tu cuenta de Claude' },
-  { id: 'sonnet', titulo: 'Sonnet, con tu cuenta de Claude' },
-  { id: 'opus', titulo: 'Opus, con tu cuenta de Claude' },
+  { id: 'haiku', get titulo() { return tr('motor-barrido.modelo.cuenta', { nombre: 'Haiku' }) } },
+  { id: 'sonnet', get titulo() { return tr('motor-barrido.modelo.cuenta', { nombre: 'Sonnet' }) } },
+  { id: 'opus', get titulo() { return tr('motor-barrido.modelo.cuenta', { nombre: 'Opus' }) } },
 ]
 
 /** Solo dos formas: los gratis de OpenCode y los del plan Go. Letras, números, punto y guion: nada más. */
@@ -36,7 +37,7 @@ export function nombreBonito(id: string): string {
     })
     .join(' ')
 }
-export const tituloDe = (id: string) => `${nombreBonito(id)}, ${id.endsWith('-free') ? 'gratis' : 'con tu plan OpenCode Go'}`
+export const tituloDe = (id: string) => tr(id.endsWith('-free') ? 'motor-barrido.modelo.gratis' : 'motor-barrido.modelo.plan', { nombre: nombreBonito(id) })
 
 /** De lo que imprime `opencode models`: solo los ids válidos, gratis primero, los probados antes que el resto. */
 export function deLaLista(texto: string): string[] {

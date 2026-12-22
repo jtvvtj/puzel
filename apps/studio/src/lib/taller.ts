@@ -1,5 +1,5 @@
 /** Habla con el taller de Puzel (otro proceso de este computador, ver taller-plugin.ts). */
-import { useIdioma } from './idioma'
+import { nombres, t, useIdioma } from './idioma'
 import { useCallback, useEffect, useState } from 'react'
 import { create } from 'zustand'
 
@@ -66,7 +66,7 @@ const CABECERA = { 'x-puzel-action': 'taller' }
 export async function pedir<T>(ruta: string, cuerpo?: object): Promise<T> {
   const r = await fetch(`/__puzel/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
   const j = await r?.json().catch(() => null)
-  if (!r?.ok || !j) throw new ErrorTaller(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.', typeof j?.detalle === 'string' ? j.detalle : '')
+  if (!r?.ok || !j) throw new ErrorTaller(j?.error ?? t('pantalla-barrido.studio.no_responde'), typeof j?.detalle === 'string' ? j.detalle : '')
   return j as T
 }
 /** Un error del motor: lo que se le dice a la persona y, aparte, lo técnico (lo que dijo el programa) para mostrarlo plegado. */
@@ -75,9 +75,9 @@ export class ErrorTaller extends Error {
     super(mensaje)
   }
 }
-export const textoDe = (e: unknown) => (e instanceof Error ? e.message : 'Algo falló. Intenta de nuevo.')
+export const textoDe = (e: unknown) => (e instanceof Error ? e.message : t('motor-barrido.pedido.fallo'))
 export const detalleDe = (e: unknown) => (e instanceof ErrorTaller ? e.detalle : '')
-export const ESTADO: Record<Fase, string> = { trabajando: 'Trabajando', probando: 'Probándola', lista: 'Lista', con_pendientes: 'Le falta un poco', detenida: 'Detenida', fallo: 'No resultó' }
+export const ESTADO = nombres<Fase>('pantalla-barrido.fase', ['trabajando', 'probando', 'lista', 'con_pendientes', 'detenida', 'fallo'])
 export const andando = (f?: Fase) => f === 'trabajando' || f === 'probando'
 
 /** Algo que se pide una vez, con su error y cómo pedirlo de nuevo. */

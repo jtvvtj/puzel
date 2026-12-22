@@ -116,12 +116,13 @@ const normalize = (s: string) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
 
-const CATEGORY_TITLE = new Map(CATEGORIES.map((c) => [c.id, c.title]))
+const tituloDe = (id: ResourceCategoryId) => CATEGORIES.find((c) => c.id === id)?.title ?? ''
 
-const haystack = new Map(
+/** Dónde buscar, por recurso. Se arma de nuevo si cambia el idioma: los textos cambian con él. */
+const armarBuscador = () => new Map(
   RESOURCES.map((r) => [
     r.id,
-    normalize([r.name, r.description, r.license, r.note ?? '', r.tags.join(' '), CATEGORY_TITLE.get(r.category) ?? '', LICENSE_KIND_INFO[r.licenseKind].label, r.url].join(' ')),
+    normalize([r.name, r.description, r.license, r.note ?? '', r.tags.join(' '), tituloDe(r.category), LICENSE_KIND_INFO[r.licenseKind].label, r.url].join(' ')),
   ]),
 )
 
@@ -156,6 +157,8 @@ export function ResourcesPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const haystack = useMemo(armarBuscador, [tr])
+
   /** Filtra por todo menos la categoría (así los contadores de categoría reflejan el resto de filtros). */
   const baseFiltered = useMemo(() => {
     const tokens = normalize(query).split(/\s+/).filter(Boolean)
@@ -170,7 +173,7 @@ export function ResourcesPage() {
       }
       return true
     })
-  }, [query, licenses, onlyAssignment, onlyFree, onlyInBook])
+  }, [query, licenses, onlyAssignment, onlyFree, onlyInBook, haystack])
 
   const filtered = useMemo(() => (category ? baseFiltered.filter((r) => r.category === category) : baseFiltered), [baseFiltered, category])
 

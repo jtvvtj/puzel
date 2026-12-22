@@ -5,7 +5,7 @@
  * muestra solo si el libro se va a abrir sin búsqueda, filtros ni orden o vista distintos (si no, queda «Cargando…»).
  * Sin dependencias del índice ni de React: lo usa el plugin de Vite.
  */
-import { CATEGORY_LABELS } from './category-labels'
+import { categoryLabel } from './category-labels'
 import { relevanceCompare } from '../components/book/order'
 
 type HeadItem = { library: string; name: string; title: string; status: string; categories: string[]; hasDemo?: boolean; hasProps?: boolean; remote?: boolean }
@@ -27,7 +27,7 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
   const libs = new Map(index.libraries.map((l) => [l.library, l.title]))
   const { thumbH, metaH, minColumn, gap } = HEAD_CARD
   const cards = headItems(index, opts.count ?? 8).map((i, k) => {
-    const meta = `${libs.get(i.library) ?? i.library} · ${i.categories.slice(0, 2).map((c) => CATEGORY_LABELS[c] ?? c).join(', ')}`
+    const meta = (idioma: 'es' | 'en' | 'zh') => esc(`${libs.get(i.library) ?? i.library} · ${i.categories.slice(0, 2).map((c) => categoryLabel(c, idioma)).join(', ')}`)
     // solo los 'ok' tienen miniatura (igual que Thumb en ComponentCard)
     const img =
       i.status === 'ok'
@@ -38,7 +38,7 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
       `<div class="relative overflow-hidden rounded-t-2xl bg-muted/40" style="height:${thumbH}px">${img}</div>` +
       `<div class="flex min-w-0 flex-1 items-start gap-2 px-3.5 pt-3"><div class="min-w-0 flex-1">` +
       `<p class="truncate text-sm leading-5 font-medium">${esc(i.title)}</p>` +
-      `<p class="mt-0.5 truncate text-xs text-muted-foreground">${esc(meta)}</p>` +
+      `<p class="mt-0.5 truncate text-xs text-muted-foreground" data-en="${meta('en')}" data-zh="${meta('zh')}">${meta('es')}</p>` +
       `</div></div></article>`
     )
   })
@@ -75,5 +75,8 @@ var st=g('puzel-book-status');if(st&&JSON.parse(st).length)return;
 var v=sessionStorage.getItem('puzel-book-view');if(v&&JSON.parse(v).kind!=='all')return;
 var h=document.getElementById('puzel-book-head');if(!h)return;
 var sb=g('puzel-book-sidebar');if(sb&&JSON.parse(sb)===false){var s=h.querySelector('[data-head-sidebar]');s&&s.remove()}
+var i=g('puzel-idioma');if(i!=='es'&&i!=='en'&&i!=='zh'){i='es';var ls=navigator.languages||[navigator.language];
+for(var k=0;k<ls.length;k++){var m=/^(es|en|zh)/.exec(ls[k].toLowerCase());if(m){i=m[1];break}}}
+if(i!=='es')h.querySelectorAll('[data-'+i+']').forEach(function(e){e.textContent=e.getAttribute('data-'+i)});
 h.hidden=false;
 }catch(e){}})()`

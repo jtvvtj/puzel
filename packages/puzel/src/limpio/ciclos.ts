@@ -5,6 +5,7 @@
  */
 import { posix } from 'node:path'
 import type { Hallazgo } from './tipos'
+import { t as tr } from '../idioma'
 
 const JS = /\.(m|c)?(j|t)sx?$/
 const ESTATICO = /^(?:import|export)\s+(?!type\s)(?:[\w\s{},*$]*?\bfrom\s*)?["']([^"']+)["']/gm
@@ -119,7 +120,7 @@ export function problemasDeCirculos(textos: Map<string, string>, revisar: Set<st
   return circulos(grafo(textos)).flatMap((grupo) => {
     const archivo = grupo.find((a) => revisar.has(a))
     if (!archivo) return []
-    const lista = grupo.length > 4 ? `${grupo.slice(0, 4).join(', ')} y ${grupo.length - 4} más` : grupo.join(', ')
-    return [{ regla: 'sin-circulos', archivo, linea: 1, explicacion: `Estos ${grupo.length} archivos se necesitan en círculo: ${lista}.` }]
+    const lista = grupo.length > 4 ? tr('motor-barrido.limpio.y_mas', { lista: grupo.slice(0, 4).join(', '), n: grupo.length - 4 }) : grupo.join(', ')
+    return [{ regla: 'sin-circulos', archivo, linea: 1, explicacion: tr('motor-barrido.limpio.circulo', { n: grupo.length, lista }) }]
   })
 }
