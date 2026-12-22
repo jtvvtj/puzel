@@ -1,12 +1,12 @@
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa {
-  animation: pulsa-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 1.4s infinite;
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa {
+  animation: pulsa-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 1.4s infinite;
   min-width: 200px;
   width: fit-content;
   border-radius: 9999px;
   /* overflow: hidden; */
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .cta {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .cta {
   width: 100%;
   height: 100%;
   border: none;
@@ -22,84 +22,84 @@
   position: relative;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .cta:active {
-  animation: pulsa-active-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .4s infinite;
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .cta:active {
+  animation: pulsa-active-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .4s infinite;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star {
   width: 2px;
   height: 2px;
   background-color: white;
   border-radius: 50%;
   position: absolute;
-  animation: pulsa-stella-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 1.8s infinite;
+  animation: pulsa-stella-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 1.8s infinite;
   transition: all .8s ease-in-out;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.a {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.a {
   top: 8px;
   left: 6px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.b {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.b {
   top: 2px;
   left: 16px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.c {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.c {
   top: 18px;
   left: 8px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.d {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.d {
   top: 14px;
   left: 20px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.e {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.e {
   top: 30px;
   left: 8px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.f {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.f {
   top: 24px;
   left: 24px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .star.g {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .star.g {
   top: 10px;
   left: 32px;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.a {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.a {
   transform: translate3d(0px, 8px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.b {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.b {
   transform: translate3d(-4px, 6px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.c {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.c {
   transform: translate3d(14px, -8px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.d {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.d {
   transform: translate3d(16px, -2px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.e {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.e {
   transform: translate3d(58px, -20px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.f {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.f {
   transform: translate3d(34px, 2px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.g {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .star.g {
   transform: translate3d(10px, 16px, 0);
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .rocket {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .rocket {
   position: absolute;
   top: 8px;
   right: 16px;
@@ -108,13 +108,13 @@
   transition: all .3s ease-in-out;
 }
 
-.tgh-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .rocket {
+.puzel-uiverse-button-albertofanini-prog-hard-wasp-8 .pulsa:hover .rocket {
   z-index: auto;
-  animation: muovi-razzo-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 1.8s linear;
+  animation: muovi-razzo-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 1.8s linear;
   transform: rotate(0deg);
 }
 
-@keyframes pulsa-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 {
+@keyframes pulsa-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 {
   0% {
     box-shadow: 0 0 0 0 #9006A1;
   }
@@ -124,7 +124,7 @@
   }
 }
 
-@keyframes pulsa-stella-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 {
+@keyframes pulsa-stella-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 {
   0% {
     box-shadow: 0 0 0 0 #ffffff;
   }
@@ -134,7 +134,7 @@
   }
 }
 
-@keyframes muovi-razzo-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 {
+@keyframes muovi-razzo-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 {
   from {
     transform: rotate(180deg);
   }
@@ -156,7 +156,7 @@
   }
 }
 
-@keyframes pulsa-active-tgh-uiverse-button-albertofanini-prog-hard-wasp-8 {
+@keyframes pulsa-active-puzel-uiverse-button-albertofanini-prog-hard-wasp-8 {
   0% {
     box-shadow: 0 0 0 0 #9006A1;
   }

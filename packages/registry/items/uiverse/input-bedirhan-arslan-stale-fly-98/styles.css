@@ -1,9 +1,9 @@
-.tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField {
+.puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField {
   margin: 10px;
   position: relative;
 }
 
-.tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input {
+.puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input {
   padding: 10px 15px;
   outline: none;
   border: none;
@@ -16,11 +16,11 @@
   box-shadow: 0 0 0 5px transparent;
 }
 
-.tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:hover, .tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:focus {
+.puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:hover, .puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:focus {
   box-shadow: 0 0 0 2px #333;
 }
 
-.tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField span {
+.puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField span {
   position: absolute;
   left: 0;
   top: 0;
@@ -32,7 +32,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:focus + span, .tgh-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:valid + span {
+.puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:focus + span, .puzel-uiverse-input-bedirhan-arslan-stale-fly-98 .formField input:valid + span {
   transform: translateY(-32px) translateX(-5px) scale(0.95);
   transition: 0.3s ease-in-out;
 }

@@ -8,7 +8,7 @@ export interface RadioPeary74QuietPug68Props {
 export function RadioPeary74QuietPug68({ text = "Moon", className }: RadioPeary74QuietPug68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-peary74-quiet-pug-68 " + className : "tgh-uiverse-radio-peary74-quiet-pug-68"}
+      className={className ? "puzel-uiverse-radio-peary74-quiet-pug-68 " + className : "puzel-uiverse-radio-peary74-quiet-pug-68"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

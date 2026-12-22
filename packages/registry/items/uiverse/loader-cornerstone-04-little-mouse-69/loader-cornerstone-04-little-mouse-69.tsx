@@ -6,7 +6,7 @@ export interface LoaderCornerstone04LittleMouse69Props {
 export function LoaderCornerstone04LittleMouse69({ className }: LoaderCornerstone04LittleMouse69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-cornerstone-04-little-mouse-69 " + className : "tgh-uiverse-loader-cornerstone-04-little-mouse-69"}
+      className={className ? "puzel-uiverse-loader-cornerstone-04-little-mouse-69 " + className : "puzel-uiverse-loader-cornerstone-04-little-mouse-69"}
       style={{ display: "contents" }}
     >
       <div className="loader">

@@ -6,7 +6,7 @@ export interface SwitchWriesttavoCowardlyEel69Props {
 export function SwitchWriesttavoCowardlyEel69({ className }: SwitchWriesttavoCowardlyEel69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-wriesttavo-cowardly-eel-69 " + className : "tgh-uiverse-switch-wriesttavo-cowardly-eel-69"}
+      className={className ? "puzel-uiverse-switch-wriesttavo-cowardly-eel-69 " + className : "puzel-uiverse-switch-wriesttavo-cowardly-eel-69"}
       style={{ display: "contents" }}
     >
       <label className="switch modern-switch">

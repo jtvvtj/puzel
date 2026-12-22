@@ -1,10 +1,10 @@
-.tgh-uiverse-card-abhusha08-happy-cougar-51 .card {
+.puzel-uiverse-card-abhusha08-happy-cougar-51 .card {
   display: flex;
   flex-direction: column;
   background: lightgrey;
 }
 
-.tgh-uiverse-card-abhusha08-happy-cougar-51 .red-btn {
+.puzel-uiverse-card-abhusha08-happy-cougar-51 .red-btn {
   width: 300px;
   height: 150px;
   margin: 15px;
@@ -26,7 +26,7 @@
   z-index: 1;
   overflow: hidden;
 }
-.tgh-uiverse-card-abhusha08-happy-cougar-51 .blue-btn {
+.puzel-uiverse-card-abhusha08-happy-cougar-51 .blue-btn {
   width: 300px;
   height: 150px;
   margin: 15px;
@@ -48,11 +48,11 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-abhusha08-happy-cougar-51 button:hover {
+.puzel-uiverse-card-abhusha08-happy-cougar-51 button:hover {
   color: rgb(0, 0, 0);
 }
 
-.tgh-uiverse-card-abhusha08-happy-cougar-51 button:after {
+.puzel-uiverse-card-abhusha08-happy-cougar-51 button:after {
   content: "";
   background: white;
   position: absolute;
@@ -65,7 +65,7 @@
   transition: all 0.5s;
 }
 
-.tgh-uiverse-card-abhusha08-happy-cougar-51 button:hover:after {
+.puzel-uiverse-card-abhusha08-happy-cougar-51 button:hover:after {
   transform: skewX(-45deg) scale(1, 1);
   -webkit-transition: all 0.5s;
   transition: all 0.5s;

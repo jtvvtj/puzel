@@ -6,7 +6,7 @@ export interface CardTsd29142GrumpyChicken19Props {
 export function CardTsd29142GrumpyChicken19({ className }: CardTsd29142GrumpyChicken19Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-tsd29142-grumpy-chicken-19 " + className : "tgh-uiverse-card-tsd29142-grumpy-chicken-19"}
+      className={className ? "puzel-uiverse-card-tsd29142-grumpy-chicken-19 " + className : "puzel-uiverse-card-tsd29142-grumpy-chicken-19"}
       style={{ display: "contents" }}
     >
       <div className="container"><div className="card" /></div>

@@ -1,9 +1,9 @@
-.tgh-uiverse-loader-vinodjangid07-tall-termite-75 .loader {
+.puzel-uiverse-loader-vinodjangid07-tall-termite-75 .loader {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-loader-vinodjangid07-tall-termite-75 .book-wrapper {
+.puzel-uiverse-loader-vinodjangid07-tall-termite-75 .book-wrapper {
   width: 150px;
   height: fit-content;
   display: flex;
@@ -11,19 +11,19 @@
   justify-content: flex-end;
   position: relative;
 }
-.tgh-uiverse-loader-vinodjangid07-tall-termite-75 .book {
+.puzel-uiverse-loader-vinodjangid07-tall-termite-75 .book {
   width: 100%;
   height: auto;
   filter: drop-shadow(10px 10px 5px rgba(0, 0, 0, 0.137));
 }
-.tgh-uiverse-loader-vinodjangid07-tall-termite-75 .book-wrapper .book-page {
+.puzel-uiverse-loader-vinodjangid07-tall-termite-75 .book-wrapper .book-page {
   width: 50%;
   height: auto;
   position: absolute;
-  animation: paging-tgh-uiverse-loader-vinodjangid07-tall-termite-75 0.15s linear infinite;
+  animation: paging-puzel-uiverse-loader-vinodjangid07-tall-termite-75 0.15s linear infinite;
   transform-origin: left;
 }
-@keyframes paging-tgh-uiverse-loader-vinodjangid07-tall-termite-75 {
+@keyframes paging-puzel-uiverse-loader-vinodjangid07-tall-termite-75 {
   0% {
     transform: rotateY(0deg) skewY(0deg);
   }

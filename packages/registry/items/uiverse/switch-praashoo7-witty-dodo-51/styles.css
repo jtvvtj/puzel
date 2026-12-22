@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .switch {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .switch .chk {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .switch .chk {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .slider {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -27,7 +27,7 @@
   border-radius: 5px;
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .slider:before {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .slider:before {
   position: absolute;
   content: "";
   height: .5em;
@@ -40,12 +40,12 @@
   transition: .4s;
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .slider:before, .tgh-uiverse-switch-praashoo7-witty-dodo-51 .slider:after {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .slider:before, .puzel-uiverse-switch-praashoo7-witty-dodo-51 .slider:after {
   content: "";
   display: block;
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .slider:after {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .slider:after {
   background: linear-gradient(transparent 50%, rgba(255, 255, 255, 0.15) 0) 0 50% / 50% 100%,
 		repeating-linear-gradient(90deg,rgb(255, 255, 255) 0,rgb(255, 255, 255),rgb(255, 255, 255) 20%,rgb(255, 255, 255) 20%,rgb(255, 255, 255) 40%) 0 50% / 50% 100%,
 		radial-gradient(circle at 50% 50%,rgb(255, 255, 255) 25%, transparent 26%);
@@ -64,18 +64,18 @@
   box-sizing: border-box;
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .chk:checked + .slider {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .chk:checked + .slider {
   background-color: limegreen;
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .chk:focus + .slider {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .chk:focus + .slider {
   box-shadow: 0 0 1px limegreen;
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .chk:checked + .slider:before {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .chk:checked + .slider:before {
   transform: translateY(2.3em);
 }
 
-.tgh-uiverse-switch-praashoo7-witty-dodo-51 .chk:checked + .slider:after {
+.puzel-uiverse-switch-praashoo7-witty-dodo-51 .chk:checked + .slider:after {
   transform: rotateZ(90deg) rotateY(180deg) translateY(0.45em) translateX(-1.4em);
 }

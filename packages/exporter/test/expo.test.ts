@@ -90,7 +90,7 @@ const tree: PuckData = {
       },
     },
     { type: 'mob/card', props: { id: 'c' } },
-    { type: 'mob/hero', props: { id: 'he', title: 'Bienvenida', _tghHeight: 'sm' } },
+    { type: 'mob/hero', props: { id: 'he', title: 'Bienvenida', _puzelHeight: 'sm' } },
     { type: 'CustomJSX', props: { id: 'cj', componentName: 'MiBloque', code: '<div />' } },
   ],
 }
@@ -228,7 +228,7 @@ describe('Expo: items RN reales del registry', () => {
     const rn = real.items.filter((i) => i.runtime === 'react-native' && existsSync(join(root, i.dir)))
     expect(rn.length).toBeGreaterThan(0)
     const r = await exportExpoProject({
-      data: { content: rn.map((i, n) => ({ type: i.id, props: { id: `n${n}`, _tghView: i.demo ? 'demo' : 'component' } })) },
+      data: { content: rn.map((i, n) => ({ type: i.id, props: { id: `n${n}`, _puzelView: i.demo ? 'demo' : 'component' } })) },
       manifest: real,
       loadSource: async (item, file) => readFileSync(join(root, item.dir, file), 'utf8'),
       loadLibSource: async (p) => (existsSync(join(root, 'lib', p)) ? readFileSync(join(root, 'lib', p), 'utf8') : null),

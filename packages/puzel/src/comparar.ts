@@ -11,7 +11,7 @@ import { codigoDe } from './comprobar/codigo'
 import { readEstado } from './estado'
 import { t as tr } from './idioma'
 import { fold } from './lexicon'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 import { aplicables, rasgosDe, sondasDe, tipoDe } from './reglas'
 
 interface Referencia {
@@ -34,7 +34,7 @@ export interface Comparacion {
   faltan: string[]
   reglas: ComparacionRegla[]
 }
-const referencias = () => JSON.parse(readFileSync(join(TGH_ROOT, 'data', 'reglas', 'referencias.json'), 'utf8')) as Record<string, Referencia>
+const referencias = () => JSON.parse(readFileSync(join(PUZEL_ROOT, 'data', 'reglas', 'referencias.json'), 'utf8')) as Record<string, Referencia>
 
 export async function comparar(dirIn: string, pedidoIn?: string): Promise<Comparacion> {
   const dir = resolve(dirIn)

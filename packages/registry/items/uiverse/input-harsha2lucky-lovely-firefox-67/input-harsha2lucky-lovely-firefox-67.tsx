@@ -8,7 +8,7 @@ export interface InputHarsha2luckyLovelyFirefox67Props {
 export function InputHarsha2luckyLovelyFirefox67({ text = "Search", className }: InputHarsha2luckyLovelyFirefox67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-harsha2lucky-lovely-firefox-67 " + className : "tgh-uiverse-input-harsha2lucky-lovely-firefox-67"}
+      className={className ? "puzel-uiverse-input-harsha2lucky-lovely-firefox-67 " + className : "puzel-uiverse-input-harsha2lucky-lovely-firefox-67"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()}>

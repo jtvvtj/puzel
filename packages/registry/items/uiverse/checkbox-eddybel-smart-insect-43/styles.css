@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-eddybel-smart-insect-43 .container input {
+.puzel-uiverse-checkbox-eddybel-smart-insect-43 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -7,7 +7,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-eddybel-smart-insect-43 .container {
+.puzel-uiverse-checkbox-eddybel-smart-insect-43 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -15,7 +15,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-checkbox-eddybel-smart-insect-43 .container::before {
+.puzel-uiverse-checkbox-eddybel-smart-insect-43 .container::before {
   position: absolute;
   left: 0;
   top: 0;
@@ -31,7 +31,7 @@ radial-gradient(at 39% 16%, hsla(325,93%,79%,1) 0px, transparent 50%);
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-eddybel-smart-insect-43 .checkmark {
+.puzel-uiverse-checkbox-eddybel-smart-insect-43 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -42,14 +42,14 @@ radial-gradient(at 39% 16%, hsla(325,93%,79%,1) 0px, transparent 50%);
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-eddybel-smart-insect-43 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-eddybel-smart-insect-43 .container input:checked ~ .checkmark {
   height: 2em;
   width: 2em;
   border-radius: 50%;
   position: relative;
 }
 
-.tgh-uiverse-checkbox-eddybel-smart-insect-43 .container input:checked ~ .checkmark::before {
+.puzel-uiverse-checkbox-eddybel-smart-insect-43 .container input:checked ~ .checkmark::before {
   position: absolute;
   left: 0;
   top: 0;
@@ -64,10 +64,10 @@ radial-gradient(at 39% 16%, hsla(325,93%,79%,1) 0px, transparent 50%);
   background-image: radial-gradient(at 86% 29%, hsla(277,65%,76%,1) 0px, transparent 50%),
   radial-gradient(at 13% 20%, hsla(54,73%,71%,1) 0px, transparent 50%),
   radial-gradient(at 76% 0%, hsla(145,64%,69%,1) 0px, transparent 50%);
-  animation: animation__checked-tgh-uiverse-checkbox-eddybel-smart-insect-43 600ms normal;
+  animation: animation__checked-puzel-uiverse-checkbox-eddybel-smart-insect-43 600ms normal;
 }
 
-@keyframes animation__checked-tgh-uiverse-checkbox-eddybel-smart-insect-43 {
+@keyframes animation__checked-puzel-uiverse-checkbox-eddybel-smart-insect-43 {
   0% {
     opacity: 0;
     transform: scale(0.8);

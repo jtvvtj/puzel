@@ -8,7 +8,7 @@ export interface MenuPagedMenuWithNestedSubmenusProps {
 export function MenuPagedMenuWithNestedSubmenus({ text = "All products", className }: MenuPagedMenuWithNestedSubmenusProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="menu menu-paged menu-vertical bg-base-200 rounded-box w-56 lg:w-auto">

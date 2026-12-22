@@ -1,5 +1,5 @@
 /* Customize the label (the checkbox-btn) */
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn {
   display: block;
   position: relative;
   padding-left: 30px;
@@ -12,7 +12,7 @@
 }
 
 /* Hide the browser's default checkbox */
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -20,12 +20,12 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn label {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn label {
   cursor: pointer;
   font-size: 14px;
 }
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkmark {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkmark {
   position: absolute;
   top: 0;
   left: 0;
@@ -34,12 +34,12 @@
   border: 2.5px solid #ffffff;
   transition: .2s linear;
 }
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input:checked ~ .checkmark {
   background-color: transparent;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkmark:after {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkmark:after {
   content: "";
   position: absolute;
   visibility: hidden;
@@ -56,19 +56,19 @@
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input:checked ~ .checkmark:after {
   visibility: visible;
   opacity: 1;
   transform: translate(-50%, -50%) rotate(0deg) scale(1);
-  animation: pulse-tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 1s ease-in;
+  animation: pulse-puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 1s ease-in;
 }
 
-.tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 .checkbox-btn input:checked ~ .checkmark {
   transform: rotate(45deg);
   border: none;
 }
 
-@keyframes pulse-tgh-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 {
+@keyframes pulse-puzel-uiverse-checkbox-boryanakrasteva-calm-lionfish-10 {
   0%,
   100% {
     transform: translate(-50%, -50%) rotate(0deg) scale(1);

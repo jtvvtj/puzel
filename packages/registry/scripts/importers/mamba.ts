@@ -2,7 +2,7 @@
  * Importer de Mamba UI (github.com/Microwawe/mamba-ui, MIT) — plantillas Angular + Tailwind v3.
  *
  * Sin clonar: árbol vía `gh api` + cada `*.component.html` por raw. Cada plantilla Angular se
- * "aplana" a HTML estático antes de pasar por `@tgh/html2jsx`:
+ * "aplana" a HTML estático antes de pasar por `@puzel/html2jsx`:
  * - `[ngClass]="['bg' + default, 'hover:text' + primary]"` → clases del tema claro + `dark:` del
  *   tema oscuro (paleta de `ThemeService`, color primario violeta por defecto), así el item
  *   sigue el tema del libro.
@@ -14,7 +14,7 @@
  *
  * Uso: tsx scripts/importers/mamba.ts [--dry] [--force]
  */
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
 import {
   assertDisk,
   fetchText,
@@ -240,7 +240,7 @@ async function main() {
       license: 'MIT',
       licenseKind: 'permissive',
       notes:
-        'Componentes y plantillas de Mamba UI (Angular + Tailwind v3) aplanados a HTML estático y convertidos a JSX con @tgh/html2jsx. Tema claro/oscuro con la paleta original (primario violeta) vía clases dark:, clases portadas a Tailwind v4.',
+        'Componentes y plantillas de Mamba UI (Angular + Tailwind v3) aplanados a HTML estático y convertidos a JSX con @puzel/html2jsx. Tema claro/oscuro con la paleta original (primario violeta) vía clases dark:, clases portadas a Tailwind v4.',
     },
     RAW + 'LICENSE.md',
     /MIT License[\s\S]*Mamba UI/,
@@ -300,7 +300,7 @@ async function main() {
       builds.push(spanishDemo(fixAriaNumbers(build)))
     } catch (e) {
       bump('conversión')
-      if (process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
+      if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
     }
   })
 

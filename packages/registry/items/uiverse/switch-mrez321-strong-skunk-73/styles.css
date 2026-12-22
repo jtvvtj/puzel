@@ -1,15 +1,15 @@
-.tgh-uiverse-switch-mrez321-strong-skunk-73 .theme-switch {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 .theme-switch {
   position: relative;
   display: flex;
   justify-content: center;
   direction: rtl;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox {
   display: none;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label {
   /* change the font-size below to change the size of the switch button*/
   font-size: 2rem;
   height: 1em;
@@ -22,16 +22,16 @@
   position: relative;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox:checked + label {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox:checked + label {
   background-color: #3a3a3a;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label:active {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label:active {
   transform: scale(0.85);
   transition: transform 0.2s;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label div {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label div {
   width: 0.8em;
   height: 0.8em;
   border-radius: inherit;
@@ -43,17 +43,17 @@
   background-color: #f2f2f2;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox:checked + label div {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox:checked + label div {
   /* left: calc(2.5em - .8em - .1em); */
   left: 1.6em;
   background-color: #212121;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label span {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label span {
   display: flex;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label svg {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label svg {
   display: inline-block;
   height: 1em;
   width: 1em;
@@ -61,10 +61,10 @@
   box-sizing: border-box;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label span:first-of-type {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label span:first-of-type {
   color: #3a3a3a;
 }
 
-.tgh-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label span:last-of-type {
+.puzel-uiverse-switch-mrez321-strong-skunk-73 #theme-checkbox + label span:last-of-type {
   color: #cecece;
 }

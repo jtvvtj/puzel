@@ -1,10 +1,10 @@
-.tgh-uiverse-card-iwhat1-cold-frog-10 .container {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .container {
   width: 240px;
   height: 294px;
   perspective: 900px;
 }
 
-.tgh-uiverse-card-iwhat1-cold-frog-10 .card {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .card {
   height: 100%;
   width: 100%;
   background-color: aliceblue;
@@ -14,12 +14,12 @@
   border-radius: 2rem;
 }
 
-.tgh-uiverse-card-iwhat1-cold-frog-10 .container:hover > .card {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .container:hover > .card {
   cursor: pointer;
   transform: rotateY(180deg) rotateZ(180deg);
 }
 
-.tgh-uiverse-card-iwhat1-cold-frog-10 .front, .tgh-uiverse-card-iwhat1-cold-frog-10 .back {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .front, .puzel-uiverse-card-iwhat1-cold-frog-10 .back {
   height: 100%;
   width: 100%;
   border-radius: 2rem;
@@ -31,7 +31,7 @@
 #F80A4A, #0AA4F8);
 }
 
-.tgh-uiverse-card-iwhat1-cold-frog-10 .front, .tgh-uiverse-card-iwhat1-cold-frog-10 .back {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .front, .puzel-uiverse-card-iwhat1-cold-frog-10 .back {
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -39,11 +39,11 @@
   gap: 20px;
 }
 
-.tgh-uiverse-card-iwhat1-cold-frog-10 .back {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .back {
   transform: rotateY(180deg) rotateZ(180deg);
 }
 
-.tgh-uiverse-card-iwhat1-cold-frog-10 .back-heading, .tgh-uiverse-card-iwhat1-cold-frog-10 .front-heading {
+.puzel-uiverse-card-iwhat1-cold-frog-10 .back-heading, .puzel-uiverse-card-iwhat1-cold-frog-10 .front-heading {
   font-size: 28px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   font-weight: bold;

@@ -8,7 +8,7 @@ export interface CheckboxMilegeluGrumpyWombat18Props {
 export function CheckboxMilegeluGrumpyWombat18({ text = "ball", className }: CheckboxMilegeluGrumpyWombat18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 " + className : "tgh-uiverse-checkbox-milegelu-grumpy-wombat-18"}
+      className={className ? "puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 " + className : "puzel-uiverse-checkbox-milegelu-grumpy-wombat-18"}
       style={{ display: "contents" }}
     >
       <label className="container">

@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio-inputs {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio-inputs {
   display: flex;
   flex-wrap: wrap;
   border-radius: 0.5rem;
@@ -12,7 +12,7 @@
   box-size: border-box;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .obj1 {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .obj1 {
   content: '';
   position: absolute;
   width: 100px;
@@ -24,7 +24,7 @@
   overflow: hidden;
 } /* adjust position accordingly */
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .obj2 {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .obj2 {
   content: '';
   position: absolute;
   width: 80px;
@@ -35,7 +35,7 @@
   border-radius: 50%;
 } /* adjust position accordingly */
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .obj3 {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .obj3 {
   content: '';
   position: absolute;
   width: 60px;
@@ -46,13 +46,13 @@
   border-radius: 50%;
 } /* adjust position accordingly */
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 {
   flex: 1;
   width: 70px;
   height: 30px;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1 input, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2 input, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 input {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1 input, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2 input, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 input {
   width: 30px;
   height: 30px;
   appearance: none;
@@ -61,7 +61,7 @@
   margin-left: 22px;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1 .name, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2 .name, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 .name {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1 .name, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2 .name, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3 .name {
   display: flex;
   position: relative;
   cursor: pointer;
@@ -78,30 +78,30 @@
   z-index: -2;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1  input:checked ~ .name {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio1  input:checked ~ .name {
   color: white;
   background: linear-gradient(blue,green);
   font-weight: 600;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2  input:checked ~ .name {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio2  input:checked ~ .name {
   color: white;
   background: linear-gradient(red,orange);
   font-weight: 600;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3  input:checked ~ .name {
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 .radio3  input:checked ~ .name {
   color: white;
   background-color: grey;
   font-weight: 600;
 }
 
-.tgh-uiverse-radio-shadowfax29-nasty-octopus-47 #one input:checked ~ .obj1, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 #two input:checked ~ .obj2, .tgh-uiverse-radio-shadowfax29-nasty-octopus-47 #three input:checked ~ .obj3 {
-  animation: shake-tgh-uiverse-radio-shadowfax29-nasty-octopus-47 1s;
+.puzel-uiverse-radio-shadowfax29-nasty-octopus-47 #one input:checked ~ .obj1, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 #two input:checked ~ .obj2, .puzel-uiverse-radio-shadowfax29-nasty-octopus-47 #three input:checked ~ .obj3 {
+  animation: shake-puzel-uiverse-radio-shadowfax29-nasty-octopus-47 1s;
   animation-fill-mode: forwards;
 }
 
-@keyframes shake-tgh-uiverse-radio-shadowfax29-nasty-octopus-47 {
+@keyframes shake-puzel-uiverse-radio-shadowfax29-nasty-octopus-47 {
   0% {
     transform: translateX(0);
   }

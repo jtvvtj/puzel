@@ -6,7 +6,7 @@ export interface ButtonAdmin12121ColdDodo65Props {
 export function ButtonAdmin12121ColdDodo65({ className }: ButtonAdmin12121ColdDodo65Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-admin12121-cold-dodo-65 " + className : "tgh-uiverse-button-admin12121-cold-dodo-65"}
+      className={className ? "puzel-uiverse-button-admin12121-cold-dodo-65 " + className : "puzel-uiverse-button-admin12121-cold-dodo-65"}
       style={{ display: "contents" }}
     >
       <div className="printer">

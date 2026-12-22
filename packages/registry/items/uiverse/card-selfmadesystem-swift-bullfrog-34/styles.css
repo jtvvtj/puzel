@@ -1,4 +1,4 @@
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .card {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .card {
   position: relative;
   width: 190px;
   color: white;
@@ -7,7 +7,7 @@
   border-radius: 14px;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .bg {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .bg {
   position: absolute;
   z-index: -1;
   inset: -4px;
@@ -15,12 +15,12 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .uwu {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .uwu {
   filter: blur(8px);
   transition: filter 0.3s;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .bg::before {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .bg::before {
   content: '';
   position: absolute;
   aspect-ratio: 1/1;
@@ -43,12 +43,12 @@
     hsl(330, 100%, 50%),
     hsl(360, 100%, 50%)
   );
-  animation: speeen-tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 4s linear infinite;
+  animation: speeen-puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 4s linear infinite;
   transform-origin: 0% 0%;
   transform: rotate(0deg) translate(-50%, -50%);
 }
 
-@keyframes speeen-tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 {
+@keyframes speeen-puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 {
   from {
     transform: rotate(0deg) translate(-50%, -50%);
   }
@@ -58,12 +58,12 @@
   }
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .content {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .content {
   position: relative;
   padding: 14px 16px;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .img {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .img {
   height: 5em;
   width: 5em;
   margin: auto;
@@ -71,27 +71,27 @@
   border-radius: 1em;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .img svg {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .img svg {
   height: 100%;
   fill: white;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .content div {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .content div {
   text-align: center;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .h1 {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .h1 {
   margin-top: 1em;
   margin-bottom: 0.5em;
   font-size: 1em;
   font-weight: 600;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .p {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .p {
   font-size: 0.75em;
 }
 
-.tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 .p p {
+.puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 .p p {
   margin-top: 0.5em;
   padding: 0.5em;
   background-color: #0003;

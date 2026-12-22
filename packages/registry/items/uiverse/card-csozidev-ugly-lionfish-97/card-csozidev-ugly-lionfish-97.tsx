@@ -8,7 +8,7 @@ export interface CardCsozidevUglyLionfish97Props {
 export function CardCsozidevUglyLionfish97({ text = "creator on", className }: CardCsozidevUglyLionfish97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-csozidev-ugly-lionfish-97 " + className : "tgh-uiverse-card-csozidev-ugly-lionfish-97"}
+      className={className ? "puzel-uiverse-card-csozidev-ugly-lionfish-97 " + className : "puzel-uiverse-card-csozidev-ugly-lionfish-97"}
       style={{ display: "contents" }}
     >
       <div className="card">

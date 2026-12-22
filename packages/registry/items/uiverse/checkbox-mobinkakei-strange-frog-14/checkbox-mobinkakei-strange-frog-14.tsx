@@ -6,7 +6,7 @@ export interface CheckboxMobinkakeiStrangeFrog14Props {
 export function CheckboxMobinkakeiStrangeFrog14({ className }: CheckboxMobinkakeiStrangeFrog14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-mobinkakei-strange-frog-14 " + className : "tgh-uiverse-checkbox-mobinkakei-strange-frog-14"}
+      className={className ? "puzel-uiverse-checkbox-mobinkakei-strange-frog-14 " + className : "puzel-uiverse-checkbox-mobinkakei-strange-frog-14"}
       style={{ display: "contents" }}
     >
       <input id="inpLock" type="checkbox" />

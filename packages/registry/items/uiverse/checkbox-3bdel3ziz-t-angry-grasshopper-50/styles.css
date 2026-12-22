@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger {
   width: 40px;
   height: 40px;
   display: flex;
@@ -10,24 +10,24 @@
   transition: 300ms;
   border-radius: 10px;
 }
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger input[type="checkbox"] {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger input[type="checkbox"] {
   appearance: none;
   transition: 300ms;
 }
 
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::before, .tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::after {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::before, .puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::after {
   content: "";
   transition: 300ms;
   transform-origin: center center;
 }
 
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::before {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::before {
   transform: translateY(8px);
 }
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::after {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::after {
   transform: translateY(-8px);
 }
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger .line, .tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::before, .tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::after {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger .line, .puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::before, .puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger::after {
   width: 25px;
   height: 2.1px;
   display: block;
@@ -36,30 +36,30 @@
   position: absolute;
 }
 
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger .line:checked {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger .line:checked {
   width: 0;
   transition-delay: 100ms;
 }
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:has(.line:checked)::before {
-  animation: animation1-tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 400ms ease-out 0s 1 both;
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:has(.line:checked)::before {
+  animation: animation1-puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 400ms ease-out 0s 1 both;
 }
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:has(.line:checked)::after {
-  animation: animation2-tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 400ms ease-out 0s 1 both;
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:has(.line:checked)::after {
+  animation: animation2-puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 400ms ease-out 0s 1 both;
 }
 
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover {
   background: #aeaeae;
   border-radius: 50%;
 }
 
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover .line, .tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover::before, .tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover::after {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover .line, .puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover::before, .puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:hover::after {
   background: #e8e8e8;
 }
 
-.tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:active {
+.puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 .burger:active {
   scale: 0.95;
 }
-@keyframes animation1-tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 {
+@keyframes animation1-puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 {
   0% {
     transform: translateY(8px) rotate(0deg);
   }
@@ -70,7 +70,7 @@
     transform: translateY(0px) rotate(45deg);
   }
 }
-@keyframes animation2-tgh-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 {
+@keyframes animation2-puzel-uiverse-checkbox-3bdel3ziz-t-angry-grasshopper-50 {
   0% {
     transform: translateY(-8px) rotate(0deg);
   }

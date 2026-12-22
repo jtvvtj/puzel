@@ -8,7 +8,7 @@ export interface CardG4b413lPrettyFireant44Props {
 export function CardG4b413lPrettyFireant44({ text = "Social", className }: CardG4b413lPrettyFireant44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-g4b413l-pretty-fireant-44 " + className : "tgh-uiverse-card-g4b413l-pretty-fireant-44"}
+      className={className ? "puzel-uiverse-card-g4b413l-pretty-fireant-44 " + className : "puzel-uiverse-card-g4b413l-pretty-fireant-44"}
       style={{ display: "contents" }}
     >
       <div className="card">

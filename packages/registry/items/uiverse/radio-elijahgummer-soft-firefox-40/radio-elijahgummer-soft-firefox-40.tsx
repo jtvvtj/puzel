@@ -8,7 +8,7 @@ export interface RadioElijahgummerSoftFirefox40Props {
 export function RadioElijahgummerSoftFirefox40({ text = "Middle", className }: RadioElijahgummerSoftFirefox40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-elijahgummer-soft-firefox-40 " + className : "tgh-uiverse-radio-elijahgummer-soft-firefox-40"}
+      className={className ? "puzel-uiverse-radio-elijahgummer-soft-firefox-40 " + className : "puzel-uiverse-radio-elijahgummer-soft-firefox-40"}
       style={{ display: "contents" }}
     >
       <div className="btn-group">

@@ -8,7 +8,7 @@ export interface CardAryan81RareRattlesnake22Props {
 export function CardAryan81RareRattlesnake22({ text = "More Info", className }: CardAryan81RareRattlesnake22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-aryan-81-rare-rattlesnake-22 " + className : "tgh-uiverse-card-aryan-81-rare-rattlesnake-22"}
+      className={className ? "puzel-uiverse-card-aryan-81-rare-rattlesnake-22 " + className : "puzel-uiverse-card-aryan-81-rare-rattlesnake-22"}
       style={{ display: "contents" }}
     >
       <div className="card">

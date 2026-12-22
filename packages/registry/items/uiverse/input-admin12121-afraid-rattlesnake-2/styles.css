@@ -1,4 +1,4 @@
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div {
   --field-size: 50px;
   --field-border-color: #ccc;
   margin: 0 auto;
@@ -15,7 +15,7 @@
   background: white;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] {
   position: absolute;
   opacity: 0;
   width: var(--field-size);
@@ -25,37 +25,37 @@
   margin: 0;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:hover + span .svgi {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:hover + span .svgi {
   display: none;
   /* Remove the background image */
 }
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:hover + span .svgii {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:hover + span .svgii {
   display: block;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span .svgi {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span .svgi {
   display: none; /* Remove the background image */
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span .svgii {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span .svgii {
   display: block;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::before, .tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::after {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::before, .puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::after {
   pointer-events: none;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::after {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::after {
   transform: translateY(-100%);
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::before {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"]:checked + span::before {
   transform: translateY(100%);
 }
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span .svgii {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span .svgii {
   display: none;
 }
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span, .tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .svgi, .tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .svgii {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span, .puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .svgi, .puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .svgii {
   width: var(--field-size);
   height: var(--field-size);
   padding: 5px;
@@ -67,7 +67,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::after, .tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::before {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::after, .puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::before {
   content: "";
   position: absolute;
   right: 0;
@@ -79,15 +79,15 @@
   cursor: not-allowed;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::after {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::after {
   top: 0;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::before {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="checkbox"] + span::before {
   bottom: 0;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"] {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"] {
   padding: 1em;
   border: 0;
   flex: 1;
@@ -96,18 +96,18 @@
   font-family: inherit;
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]::-webkit-input-placeholder {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]::-webkit-input-placeholder {
   color: var(--placeholder-color);
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]:-ms-input-placeholder {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]:-ms-input-placeholder {
   color: var(--placeholder-color);
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]::-moz-placeholder {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]::-moz-placeholder {
   color: var(--placeholder-color);
 }
 
-.tgh-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]:-moz-placeholder {
+.puzel-uiverse-input-admin12121-afraid-rattlesnake-2 .div input[type="text"]:-moz-placeholder {
   color: var(--placeholder-color);
 }

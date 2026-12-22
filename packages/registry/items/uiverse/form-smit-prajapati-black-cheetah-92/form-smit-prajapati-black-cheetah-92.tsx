@@ -8,7 +8,7 @@ export interface FormSmitPrajapatiBlackCheetah92Props {
 export function FormSmitPrajapatiBlackCheetah92({ text = "Get in touch", className }: FormSmitPrajapatiBlackCheetah92Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-smit-prajapati-black-cheetah-92 " + className : "tgh-uiverse-form-smit-prajapati-black-cheetah-92"}
+      className={className ? "puzel-uiverse-form-smit-prajapati-black-cheetah-92 " + className : "puzel-uiverse-form-smit-prajapati-black-cheetah-92"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

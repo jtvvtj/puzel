@@ -1,4 +1,4 @@
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .card {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .card {
   scale: 1.5;
   font-family: sans-serif;
   width: 320px;
@@ -17,14 +17,14 @@
   gap: 1rem;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .border-light {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .border-light {
   position: relative;
   display: flex;
   border-radius: 8px;
   background: transparent;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .border-light::before {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .border-light::before {
   content: "";
   position: absolute;
   width: 40px;
@@ -34,10 +34,10 @@
   left: 0%;
   box-shadow: 0px 0px 30px 5px hsl(310, 90%, 65%, 0.5),
     0px 0px 30px 30px hsla(310, 91%, 25%, 0.5);
-  animation: border-light-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite;
+  animation: border-light-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .border-light::after {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .border-light::after {
   content: "";
   position: absolute;
   top: 0%;
@@ -47,10 +47,10 @@
   border-radius: 50%;
   box-shadow: 0px 0px 30px 5px hsl(247, 90%, 65%, 0.5),
     0px 0px 30px 30px hsl(247, 90%, 25%, 0.5);
-  animation: border-light-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite -8s;
+  animation: border-light-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite -8s;
 }
 
-@keyframes border-light-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 {
+@keyframes border-light-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 {
   0% {
     top: 0%;
     left: 0%;
@@ -75,7 +75,7 @@
   }
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: rgb(0, 0, 0);
@@ -88,7 +88,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content::before {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content::before {
   content: "";
   position: absolute;
   height: 300px;
@@ -105,10 +105,10 @@
     hsl(310, 90%, 25%) 98%,
     hsl(310, 90%, 75%) 100%
   );
-  animation: rotate-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite -8s;
+  animation: rotate-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite -8s;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content::after {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content::after {
   content: "";
   position: absolute;
   height: 300px;
@@ -125,10 +125,10 @@
     hsl(247, 90%, 25%) 98%,
     hsl(247, 90%, 75%) 100%
   );
-  animation: rotate-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite;
+  animation: rotate-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite;
 }
 
-@keyframes rotate-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 {
+@keyframes rotate-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 {
   0% {
     transform: rotate(0deg);
   }
@@ -137,14 +137,14 @@
   }
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .clip-container {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .clip-container {
   width: 100%;
   height: 100%;
   clip-path: inset(0 round 7px 7px 7px 7px);
   overflow: hidden;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .light {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .light {
   display: flex;
   position: absolute;
   inset: 1px;
@@ -153,28 +153,28 @@
   z-index: 1;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .light::after {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .light::after {
   content: "";
   position: absolute;
   right: 0%;
   bottom: -50%;
   box-shadow: 0px 0px 30px 5px hsl(247, 90%, 25%),
     0px 0px 30px 20px hsl(247, 90%, 55%);
-  animation: rotate-light-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite -8s;
+  animation: rotate-light-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite -8s;
   z-index: 4;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .light::before {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .light::before {
   content: "";
   position: absolute;
   right: 100%;
   bottom: 150%;
   box-shadow: 0px 0px 30px 5px hsl(310, 90%, 25%),
     0px 0px 30px 20px hsl(310, 90%, 55%);
-  animation: rotate-light-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite;
+  animation: rotate-light-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 16s linear infinite;
 }
 
-@keyframes rotate-light-tgh-uiverse-input-mijailvillegas-shaggy-husky-62 {
+@keyframes rotate-light-puzel-uiverse-input-mijailvillegas-shaggy-husky-62 {
   0% {
     right: 100%;
     bottom: 150%;
@@ -198,7 +198,7 @@
     bottom: 150%;
   }
 }
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input {
   all: unset;
   width: fit-content;
   background: none;
@@ -216,47 +216,47 @@
   z-index: 2;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon {
   display: grid;
   justify-content: center;
   align-items: center;
   z-index: 2;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon .span {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon .span {
   opacity: 0;
   position: absolute;
   transition: all 0.3s;
   z-index: 2;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon:hover .span:nth-child(1), .tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content:focus-within .span:nth-child(1) {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon:hover .span:nth-child(1), .puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content:focus-within .span:nth-child(1) {
   opacity: 0.6;
   transform: translate(5px, -2px);
   scale: 0.8;
   transition: all 0.1s;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon:hover .span:nth-child(2), .tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content:focus-within .span:nth-child(2) {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon:hover .span:nth-child(2), .puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content:focus-within .span:nth-child(2) {
   opacity: 0.4;
   transform: translate(20px, -10px);
   scale: 0.4;
   transition: all 0.2s;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon:hover .span:nth-child(3), .tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content:focus-within .span:nth-child(3) {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .search-icon:hover .span:nth-child(3), .puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .input-content:focus-within .span:nth-child(3) {
   opacity: 0.2;
   transform: translate(40px, -20px);
   scale: 0.2;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .svg {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .svg {
   width: 1.2rem;
   height: 1.2rem;
   color: rgba(255, 255, 255, 0.6);
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn {
   all: unset;
   display: grid;
   cursor: pointer;
@@ -277,7 +277,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn span {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn span {
   opacity: 0;
   width: 30px;
   height: 30px;
@@ -287,16 +287,16 @@
   box-shadow: inset -1px 7px 5px -2px rgb(255, 255, 255, 0.5);
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn:hover {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn:hover {
   border-radius: 50%;
   scale: 1.1;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn:active span:nth-child(1) {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn:active span:nth-child(1) {
   opacity: 0.2;
 }
 
-.tgh-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn:active span:nth-child(2) {
+.puzel-uiverse-input-mijailvillegas-shaggy-husky-62 .sort-btn:active span:nth-child(2) {
   opacity: 0.4;
   transform: rotate(180deg);
 }

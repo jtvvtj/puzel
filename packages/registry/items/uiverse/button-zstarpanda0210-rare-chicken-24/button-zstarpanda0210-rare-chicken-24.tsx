@@ -8,7 +8,7 @@ export interface ButtonZstarpanda0210RareChicken24Props {
 export function ButtonZstarpanda0210RareChicken24({ text = "Jessica Sanders", className }: ButtonZstarpanda0210RareChicken24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-zstarpanda0210-rare-chicken-24 " + className : "tgh-uiverse-button-zstarpanda0210-rare-chicken-24"}
+      className={className ? "puzel-uiverse-button-zstarpanda0210-rare-chicken-24 " + className : "puzel-uiverse-button-zstarpanda0210-rare-chicken-24"}
       style={{ display: "contents" }}
     >
       <button id="btn-message" className="button-message">

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo {
   --primary: #fff;
   --secondary: rgba(255, 255, 255, 0.3);
   --shadow-blur: 3px;
@@ -7,12 +7,12 @@
   --size: 1;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader * {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader * {
   -webkit-box-sizing: content-box;
   box-sizing: content-box;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -27,7 +27,7 @@
   scale: var(--size);
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-text {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-text {
   color: var(--primary);
   text-shadow: 0 0 var(--text-shadow-blur) var(--secondary);
   font-family: Menlo, sans-serif;
@@ -42,39 +42,39 @@
   column-gap: 3px;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot {
   content: "";
   display: block;
   width: 3px;
   height: 3px;
-  -webkit-animation: dots-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) infinite linear;
-  animation: dots-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) infinite linear;
+  -webkit-animation: dots-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) infinite linear;
+  animation: dots-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) infinite linear;
   -webkit-animation-delay: .4s;
   animation-delay: .4s;
   background-color: var(--primary);
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot:nth-child(2) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot:nth-child(2) {
   -webkit-animation-delay: .8s;
   animation-delay: .8s;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot:nth-child(3) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot:nth-child(3) {
   -webkit-animation-delay: 1.2s;
   animation-delay: 1.2s;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot+.ui-dot {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .ui-abstergo .ui-dot+.ui-dot {
   margin-left: 3px;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader {
   width: 103px;
   height: 90px;
   position: relative;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div {
   width: 50px;
   border-right: 12px solid transparent;
   border-left: 12px solid transparent;
@@ -84,49 +84,49 @@
   filter: drop-shadow(0 0 var(--shadow-blur) var(--secondary));
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div:nth-child(1) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div:nth-child(1) {
   top: 27px;
   left: 7px;
   rotate: -60deg;
-  -webkit-animation: line1-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
-  animation: line1-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
+  -webkit-animation: line1-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
+  animation: line1-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div:nth-child(2) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div:nth-child(2) {
   bottom: 2px;
   left: 0;
   rotate: 180deg;
-  -webkit-animation: line2-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
-  animation: line2-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
+  -webkit-animation: line2-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
+  animation: line2-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div:nth-child(3) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader div:nth-child(3) {
   bottom: 16px;
   right: -9px;
   rotate: 60deg;
-  -webkit-animation: line3-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
-  animation: line3-tgh-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
+  -webkit-animation: line3-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
+  animation: line3-puzel-uiverse-loader-galahhad-cold-yak-10 var(--animation-duration) linear infinite alternate;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader:hover div:nth-child(1) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader:hover div:nth-child(1) {
   top: 21px;
   left: 14px;
   rotate: 60deg;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader:hover div:nth-child(2) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader:hover div:nth-child(2) {
   bottom: 5px;
   left: -8px;
   rotate: 300deg;
 }
 
-.tgh-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader:hover div:nth-child(3) {
+.puzel-uiverse-loader-galahhad-cold-yak-10 .abstergo-loader:hover div:nth-child(3) {
   bottom: 7px;
   right: -11px;
   rotate: 180deg;
 }
 
-@-webkit-keyframes line1-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@-webkit-keyframes line1-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0%,
   40% {
     top: 27px;
@@ -142,7 +142,7 @@
   }
 }
 
-@keyframes line1-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@keyframes line1-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0%,
   40% {
     top: 27px;
@@ -158,7 +158,7 @@
   }
 }
 
-@-webkit-keyframes line2-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@-webkit-keyframes line2-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0%,
   40% {
     bottom: 2px;
@@ -174,7 +174,7 @@
   }
 }
 
-@keyframes line2-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@keyframes line2-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0%,
   40% {
     bottom: 2px;
@@ -190,7 +190,7 @@
   }
 }
 
-@-webkit-keyframes line3-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@-webkit-keyframes line3-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0%,
   40% {
     bottom: 16px;
@@ -206,7 +206,7 @@
   }
 }
 
-@keyframes line3-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@keyframes line3-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0%,
   40% {
     bottom: 16px;
@@ -222,7 +222,7 @@
   }
 }
 
-@-webkit-keyframes dots-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@-webkit-keyframes dots-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0% {
     background-color: var(--secondary);
   }
@@ -236,7 +236,7 @@
   }
 }
 
-@keyframes dots-tgh-uiverse-loader-galahhad-cold-yak-10 {
+@keyframes dots-puzel-uiverse-loader-galahhad-cold-yak-10 {
   0% {
     background-color: var(--secondary);
   }

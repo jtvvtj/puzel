@@ -38,7 +38,7 @@ export function realVerifyEnv(cloneOpts: CloneOpts = {}, log: (m: string) => voi
     readText: (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null),
     mkdir: (p) => void mkdirSync(p, { recursive: true }),
     writePrivateTemp: (name, text) => {
-      const tmp = mkdtempSync(join(tmpdir(), 'tgh-verify-'))
+      const tmp = mkdtempSync(join(tmpdir(), 'puzel-verify-'))
       const path = join(tmp, name)
       writeFileSync(path, text, { mode: 0o600, flag: 'wx' })
       return { path, cleanup: () => rmSync(tmp, { recursive: true, force: true }) }

@@ -8,7 +8,7 @@ export interface CardAkshatPatel28SmartTermite33Props {
 export function CardAkshatPatel28SmartTermite33({ text = "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Veniam inventore natus modi repellendus dolorem unde odio sequi! Porro, cum maiores tempore suscipit laudantium perspiciatis, illo sunt, reprehenderit quae est blanditiis.", className }: CardAkshatPatel28SmartTermite33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-akshat-patel28-smart-termite-33 " + className : "tgh-uiverse-card-akshat-patel28-smart-termite-33"}
+      className={className ? "puzel-uiverse-card-akshat-patel28-smart-termite-33 " + className : "puzel-uiverse-card-akshat-patel28-smart-termite-33"}
       style={{ display: "contents" }}
     >
       <div className="card">

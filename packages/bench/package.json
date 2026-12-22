@@ -1,5 +1,5 @@
 {
-  "name": "@tgh/bench",
+  "name": "@puzel/bench",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "@playwright/test": "^1.65.0",
-    "@tgh/puzel": "workspace:*"
+    "@puzel/puzel": "workspace:*"
   }
 }

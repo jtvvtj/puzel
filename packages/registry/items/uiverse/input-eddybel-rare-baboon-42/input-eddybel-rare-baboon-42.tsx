@@ -6,7 +6,7 @@ export interface InputEddybelRareBaboon42Props {
 export function InputEddybelRareBaboon42({ className }: InputEddybelRareBaboon42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-eddybel-rare-baboon-42 " + className : "tgh-uiverse-input-eddybel-rare-baboon-42"}
+      className={className ? "puzel-uiverse-input-eddybel-rare-baboon-42 " + className : "puzel-uiverse-input-eddybel-rare-baboon-42"}
       style={{ display: "contents" }}
     >
       <div className="input__container">

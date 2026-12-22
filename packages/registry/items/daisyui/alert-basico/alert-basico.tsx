@@ -8,7 +8,7 @@ export interface AlertBasicoProps {
 export function AlertBasico({ text = "12 unread messages. Tap to see.", className }: AlertBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="alert" className="alert">

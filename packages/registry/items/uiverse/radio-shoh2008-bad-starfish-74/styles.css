@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-shoh2008-bad-starfish-74 .input {
+.puzel-uiverse-radio-shoh2008-bad-starfish-74 .input {
   -webkit-appearance: none;
  /* remove default */
   display: block;
@@ -17,12 +17,12 @@
   outline: none;
 }
 
-.tgh-uiverse-radio-shoh2008-bad-starfish-74 .input:checked {
+.puzel-uiverse-radio-shoh2008-bad-starfish-74 .input:checked {
   -webkit-transition: background-position .2s .15s cubic-bezier(0, 0, .2, 1),
     -webkit-transform .25s cubic-bezier(0, 0, .2, 1);
 }
 
-.tgh-uiverse-radio-shoh2008-bad-starfish-74 .input:active {
+.puzel-uiverse-radio-shoh2008-bad-starfish-74 .input:active {
   -webkit-transform: scale(1.5);
   -webkit-transition: -webkit-transform .1s cubic-bezier(0, 0, .2, 1);
 }
@@ -31,14 +31,14 @@
 
 /* The up/down direction logic */
 
-.tgh-uiverse-radio-shoh2008-bad-starfish-74 .input, .tgh-uiverse-radio-shoh2008-bad-starfish-74 .input:active {
+.puzel-uiverse-radio-shoh2008-bad-starfish-74 .input, .puzel-uiverse-radio-shoh2008-bad-starfish-74 .input:active {
   background-position: 0 24px;
 }
 
-.tgh-uiverse-radio-shoh2008-bad-starfish-74 .input:checked {
+.puzel-uiverse-radio-shoh2008-bad-starfish-74 .input:checked {
   background-position: 0 0;
 }
 
-.tgh-uiverse-radio-shoh2008-bad-starfish-74 .input:checked ~ .input, .tgh-uiverse-radio-shoh2008-bad-starfish-74 .input:checked ~ .input:active {
+.puzel-uiverse-radio-shoh2008-bad-starfish-74 .input:checked ~ .input, .puzel-uiverse-radio-shoh2008-bad-starfish-74 .input:checked ~ .input:active {
   background-position: 0 -24px;
 }

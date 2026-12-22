@@ -8,7 +8,7 @@ export interface BadgeWithDashStyleProps {
 export function BadgeWithDashStyle({ text = "Secondary", className }: BadgeWithDashStyleProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="badge badge-dash badge-primary">Primary</div>

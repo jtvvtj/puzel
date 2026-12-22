@@ -1,4 +1,4 @@
-.tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover {
+.puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover {
   width: 220px;
   height: 50px;
   border: none;
@@ -12,7 +12,7 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:before {
+.puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:before {
   content: '';
   background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
   position: absolute;
@@ -23,25 +23,25 @@
   filter: blur(5px);
   width: calc(100% + 4px);
   height: calc(100% + 4px);
-  animation: glowing_54134-tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 20s linear infinite;
+  animation: glowing_54134-puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 20s linear infinite;
   opacity: 0;
   transition: opacity .3s ease-in-out;
   border-radius: 10px;
 }
 
-.tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:active {
+.puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:active {
   color: #000
 }
 
-.tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:active:after {
+.puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:active:after {
   background: transparent;
 }
 
-.tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:hover:before {
+.puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:hover:before {
   opacity: 1;
 }
 
-.tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:after {
+.puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 .glow-on-hover:after {
   z-index: -1;
   content: '';
   position: absolute;
@@ -53,7 +53,7 @@
   border-radius: 10px;
 }
 
-@keyframes glowing_54134-tgh-uiverse-button-getyourcode8605-ordinary-wombat-64 {
+@keyframes glowing_54134-puzel-uiverse-button-getyourcode8605-ordinary-wombat-64 {
   0% {
     background-position: 0 0;
   }

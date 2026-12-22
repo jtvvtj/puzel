@@ -1,4 +1,4 @@
-.tgh-uiverse-button-bocikond-tidy-panda-85 .button {
+.puzel-uiverse-button-bocikond-tidy-panda-85 .button {
   --clr: #DA5552;
   --clr-white: #e3e3e3;
   padding: .75rem 3rem;
@@ -11,7 +11,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-bocikond-tidy-panda-85 .tooltip {
+.puzel-uiverse-button-bocikond-tidy-panda-85 .tooltip {
   position: absolute;
   top: calc(-100% - .75rem);
   left: 50%;
@@ -21,11 +21,11 @@
   padding: .5rem 2rem;
   cursor: auto;
   display: none;
-  animation: showTooltip-tgh-uiverse-button-bocikond-tidy-panda-85 300ms ease-in-out;
+  animation: showTooltip-puzel-uiverse-button-bocikond-tidy-panda-85 300ms ease-in-out;
   transform-origin: bottom;
 }
 
-.tgh-uiverse-button-bocikond-tidy-panda-85 .tooltip::after {
+.puzel-uiverse-button-bocikond-tidy-panda-85 .tooltip::after {
   content: '';
   position: absolute;
   width: 0;
@@ -38,17 +38,17 @@
   transform: translate(-50%);
 }
 
-.tgh-uiverse-button-bocikond-tidy-panda-85 .button:hover {
+.puzel-uiverse-button-bocikond-tidy-panda-85 .button:hover {
   background-color: var(--clr);
   color: var(--clr-white);
   border-color: transparent;
 }
 
-.tgh-uiverse-button-bocikond-tidy-panda-85 .button:hover .tooltip {
+.puzel-uiverse-button-bocikond-tidy-panda-85 .button:hover .tooltip {
   display: block;
 }
 
-@keyframes showTooltip-tgh-uiverse-button-bocikond-tidy-panda-85 {
+@keyframes showTooltip-puzel-uiverse-button-bocikond-tidy-panda-85 {
   0% {
     opacity: 0;
     transform: scaleY(0) translateX(-50%);

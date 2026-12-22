@@ -8,7 +8,7 @@ export interface TooltipPiolho123LazyHusky91Props {
 export function TooltipPiolho123LazyHusky91({ text = "Uiverse.io", className }: TooltipPiolho123LazyHusky91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-piolho123-lazy-husky-91 " + className : "tgh-uiverse-tooltip-piolho123-lazy-husky-91"}
+      className={className ? "puzel-uiverse-tooltip-piolho123-lazy-husky-91 " + className : "puzel-uiverse-tooltip-piolho123-lazy-husky-91"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

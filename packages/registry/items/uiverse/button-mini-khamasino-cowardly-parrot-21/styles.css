@@ -1,4 +1,4 @@
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .button {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .button {
   background-color: rgb(236, 235, 235);
   width: 170px;
   height: 50px;
@@ -11,7 +11,7 @@
   box-shadow: 0px 3px 7px rgb(97, 97, 97);
   cursor: pointer;
 }
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .ellipse {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .ellipse {
   position: relative;
   padding-top: 10px;
   width: 160px;
@@ -23,20 +23,20 @@
   cursor: pointer;
   font-size: medium;
 }
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .icon {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .icon {
   position: absolute;
   width: 18px;
   left: 8%;
   transition-duration: 0.5s;
 }
 
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .button:hover .icon {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .button:hover .icon {
   left: 80%;
   transform: rotate(45deg);
   fill: rgb(22, 219, 101);
 }
 
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .text2 {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .text2 {
   position: absolute;
   left: 30%;
   top: 27%;
@@ -46,12 +46,12 @@
   transition: color 0.3s;
 }
 
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .button:hover .text1 {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .button:hover .text1 {
   color: rgb(255, 255, 255, 0);
   transition-duration: 0.3s;
 }
 
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .text1 {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .text1 {
   width: 70%;
   position: absolute;
   font-size: 15px;
@@ -59,7 +59,7 @@
   transition-duration: 1s;
 }
 
-.tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 .button:hover .text2 {
+.puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 .button:hover .text2 {
   color: rgb(22, 219, 101);
   letter-spacing: 3px;
   transition-duration: 0.5s;

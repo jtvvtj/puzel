@@ -6,7 +6,7 @@ export interface CarouselVerticalCarouselProps {
 export function CarouselVerticalCarousel({ className }: CarouselVerticalCarouselProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="carousel carousel-vertical rounded-box h-96">

@@ -6,7 +6,7 @@ export interface SwitchElijahgummerLightJellyfish4Props {
 export function SwitchElijahgummerLightJellyfish4({ className }: SwitchElijahgummerLightJellyfish4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-elijahgummer-light-jellyfish-4 " + className : "tgh-uiverse-switch-elijahgummer-light-jellyfish-4"}
+      className={className ? "puzel-uiverse-switch-elijahgummer-light-jellyfish-4 " + className : "puzel-uiverse-switch-elijahgummer-light-jellyfish-4"}
       style={{ display: "contents" }}
     >
       <div className="switch">

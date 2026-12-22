@@ -8,7 +8,7 @@ export interface TooltipJavierrocadevRudeSeahorse6Props {
 export function TooltipJavierrocadevRudeSeahorse6({ text = "uiverse", className }: TooltipJavierrocadevRudeSeahorse6Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 " + className : "tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6"}
+      className={className ? "puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 " + className : "puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

@@ -1,10 +1,10 @@
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l {
   display: block;
   margin-bottom: 1.5em;
   font-size: 1em;
 }
 
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l {
   background-color: rgba(0,0,0,0.7);
   border-radius: 0.75em;
   box-shadow: 0.125em 0.125em 0 0.125em rgba(0,0,0,0.3) inset;
@@ -21,12 +21,12 @@
   appearance: none;
 }
 
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:before, .tgh-uiverse-switch-jkhuger-warm-panther-53 .l:after {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:before, .puzel-uiverse-switch-jkhuger-warm-panther-53 .l:after {
   content: "";
   display: block;
 }
 
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:before {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:before {
   background-color: #d7d7d7;
   border-radius: 50%;
   width: 1.2em;
@@ -35,7 +35,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:after {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:after {
   background: linear-gradient(transparent 50%, rgba(0,0,0,0.15) 0) 0 50% / 50% 100%,
 		repeating-linear-gradient(90deg,#bbb 0,#bbb,#bbb 20%,#999 20%,#999 40%) 0 50% / 50% 100%,
 		radial-gradient(circle at 50% 50%,#888 25%, transparent 26%);
@@ -51,22 +51,22 @@
   box-sizing: border-box;
 }
 /* Checked */
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:checked {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:checked {
   background-color: rgba(0,0,0,0.45);
   box-shadow: 0.125em 0.125em 0 0.125em rgba(0,0,0,0.1) inset;
 }
 
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:checked:before {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:checked:before {
   background-color: currentColor;
   transform: translateX(125%)
 }
 
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:checked:after {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:checked:after {
   border-left-color: currentColor;
   transform: translateX(-2.5%) rotateY(180deg);
 }
 /* Other States */
-.tgh-uiverse-switch-jkhuger-warm-panther-53 .l:focus {
+.puzel-uiverse-switch-jkhuger-warm-panther-53 .l:focus {
 	/* Usually an anti-A11Y practice but set to remove an annoyance just for this demo */
   outline: 0;
 }

@@ -6,7 +6,7 @@ export interface CardSantiagobosWetFish33Props {
 export function CardSantiagobosWetFish33({ className }: CardSantiagobosWetFish33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-santiagobos-wet-fish-33 " + className : "tgh-uiverse-card-santiagobos-wet-fish-33"}
+      className={className ? "puzel-uiverse-card-santiagobos-wet-fish-33 " + className : "puzel-uiverse-card-santiagobos-wet-fish-33"}
       style={{ display: "contents" }}
     >
       <div className="firstAnimation">

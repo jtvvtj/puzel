@@ -1,4 +1,4 @@
-.tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 .card {
+.puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 .card {
   width: 254px;
   height: 300px;
   background: linear-gradient(180deg, #5b1577, #a52585);
@@ -7,10 +7,10 @@
   position: relative;
   overflow: hidden;
   transition: transform 0.3s ease;
-  animation: shadowAnimation-tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 5s infinite ease-in-out;
+  animation: shadowAnimation-puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 5s infinite ease-in-out;
 }
 
-@keyframes shadowAnimation-tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 {
+@keyframes shadowAnimation-puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 {
   0% {
     box-shadow: -35px 35px 70px #ca21ae, 10px -35px 70px #ca21ae;
   }
@@ -24,7 +24,7 @@
   }
 }
 
-.tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 .card::before {
+.puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 .card::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -38,7 +38,7 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 .card::after {
+.puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 .card::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -52,10 +52,10 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 .card:hover {
+.puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 .card:hover {
   transform: scale(1.1);
 }
 
-.tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 .card:hover::before, .tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 .card:hover::after {
+.puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 .card:hover::before, .puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 .card:hover::after {
   opacity: 1;
 }

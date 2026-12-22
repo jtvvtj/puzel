@@ -6,7 +6,7 @@ export interface CheckboxNeerajbaniwalRottenDingo46Props {
 export function CheckboxNeerajbaniwalRottenDingo46({ className }: CheckboxNeerajbaniwalRottenDingo46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-neerajbaniwal-rotten-dingo-46 " + className : "tgh-uiverse-checkbox-neerajbaniwal-rotten-dingo-46"}
+      className={className ? "puzel-uiverse-checkbox-neerajbaniwal-rotten-dingo-46 " + className : "puzel-uiverse-checkbox-neerajbaniwal-rotten-dingo-46"}
       style={{ display: "contents" }}
     >
       <label className="ui-bookmark">

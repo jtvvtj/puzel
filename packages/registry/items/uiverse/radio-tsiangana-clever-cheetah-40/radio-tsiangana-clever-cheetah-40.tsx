@@ -6,7 +6,7 @@ export interface RadioTsianganaCleverCheetah40Props {
 export function RadioTsianganaCleverCheetah40({ className }: RadioTsianganaCleverCheetah40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-tsiangana-clever-cheetah-40 " + className : "tgh-uiverse-radio-tsiangana-clever-cheetah-40"}
+      className={className ? "puzel-uiverse-radio-tsiangana-clever-cheetah-40 " + className : "puzel-uiverse-radio-tsiangana-clever-cheetah-40"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

@@ -1,5 +1,5 @@
 {
-  "name": "@tgh/html2jsx",
+  "name": "@puzel/html2jsx",
   "version": "0.1.0",
   "private": true,
   "type": "module",

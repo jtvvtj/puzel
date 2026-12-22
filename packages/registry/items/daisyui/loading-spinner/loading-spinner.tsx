@@ -6,7 +6,7 @@ export interface LoadingSpinnerProps {
 export function LoadingSpinner({ className }: LoadingSpinnerProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="loading loading-spinner loading-xs" />

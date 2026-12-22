@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch {
+.puzel-uiverse-switch-r7chardgh-cold-ape-34 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,13 +8,13 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch input {
+.puzel-uiverse-switch-r7chardgh-cold-ape-34 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-switch-r7chardgh-cold-ape-34 .toggle {
+.puzel-uiverse-switch-r7chardgh-cold-ape-34 .toggle {
   position: relative;
   display: flex;
   width: 2.8em;
@@ -23,7 +23,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-switch-r7chardgh-cold-ape-34 .toggle::before {
+.puzel-uiverse-switch-r7chardgh-cold-ape-34 .toggle::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -38,10 +38,10 @@
   transition: transform 150ms;
 }
 
-.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch input:checked + .toggle::before {
+.puzel-uiverse-switch-r7chardgh-cold-ape-34 .switch input:checked + .toggle::before {
   transform: rotateZ(30deg);
 }
 
-.tgh-uiverse-switch-r7chardgh-cold-ape-34 .switch input:checked + .toggle {
+.puzel-uiverse-switch-r7chardgh-cold-ape-34 .switch input:checked + .toggle {
   box-shadow: 0 -1em 2em 0 rgb(230, 111, 111);
 }

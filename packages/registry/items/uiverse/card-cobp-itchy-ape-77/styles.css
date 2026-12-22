@@ -1,4 +1,4 @@
-.tgh-uiverse-card-cobp-itchy-ape-77 .card {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -8,7 +8,7 @@
   gap: 0.5rem;
   height: max-content;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card_form {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card_form {
   position: relative;
   width: 15em;
   height: 15em;
@@ -17,7 +17,7 @@
   transition: 0.2s ease-in-out;
   overflow: hidden;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card_form span {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card_form span {
   font-size: 1.5em;
   position: absolute;
   inset: 0;
@@ -31,15 +31,15 @@
   opacity: 0;
   transition: all 0.2s ease-in-out;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card:hover .card_form span, .tgh-uiverse-card-cobp-itchy-ape-77 .card:hover .card_data span {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card:hover .card_form span, .puzel-uiverse-card-cobp-itchy-ape-77 .card:hover .card_data span {
   opacity: 1;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card_data {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card_data {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card_data span {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card_data span {
   color: #9147ff;
   display: flex;
   align-items: center;
@@ -48,32 +48,32 @@
   opacity: 0;
   cursor: pointer;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card_data span:hover {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card_data span:hover {
   text-decoration: underline;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .text {
+.puzel-uiverse-card-cobp-itchy-ape-77 .text {
   display: flex;
   justify-content: center;
   flex-direction: column;
   color: white;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .text_m {
+.puzel-uiverse-card-cobp-itchy-ape-77 .text_m {
   font-size: 0.9em;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .text_s {
+.puzel-uiverse-card-cobp-itchy-ape-77 .text_s {
   color: #9147ff;
   font-size: 0.6em;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .cube {
+.puzel-uiverse-card-cobp-itchy-ape-77 .cube {
   width: max-content;
   height: 10px;
   transition: all 0.2s;
   transform-style: preserve-3d;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .card:hover .cube {
+.puzel-uiverse-card-cobp-itchy-ape-77 .card:hover .cube {
   transform: rotateX(90deg);
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .side {
+.puzel-uiverse-card-cobp-itchy-ape-77 .side {
   width: max-content;
   height: 1em;
   display: flex;
@@ -83,9 +83,9 @@
   letter-spacing: 0.5px;
   font-weight: bold;
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .top {
+.puzel-uiverse-card-cobp-itchy-ape-77 .top {
   transform: rotateX(-90deg) translate3d(0, 0, 0em);
 }
-.tgh-uiverse-card-cobp-itchy-ape-77 .front {
+.puzel-uiverse-card-cobp-itchy-ape-77 .front {
   transform: translate3d(0, 0, 1em);
 }

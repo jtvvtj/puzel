@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .loader {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .loader {
   display: flex;
   position: relative;
   justify-items: center;
@@ -9,7 +9,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .container {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .container {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .carousel {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .carousel {
   display: flex;
   gap: 1rem;
   flex-direction: column;
@@ -28,28 +28,28 @@
   animation-delay: 2s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .loader .container:nth-child(3) {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .loader .container:nth-child(3) {
   justify-content: flex-start;
   justify-items: flex-start;
-  animation: scroll-up-tgh-uiverse-loader-stealthworm-chatty-zebra-11 4s infinite ease-in-out;
+  animation: scroll-up-puzel-uiverse-loader-stealthworm-chatty-zebra-11 4s infinite ease-in-out;
   animation-delay: 3s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .loader .container:nth-child(2) {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .loader .container:nth-child(2) {
   justify-content: flex-end;
   justify-items: flex-end;
-  animation: scroll-down-tgh-uiverse-loader-stealthworm-chatty-zebra-11 4s infinite ease-in-out;
+  animation: scroll-down-puzel-uiverse-loader-stealthworm-chatty-zebra-11 4s infinite ease-in-out;
   animation-delay: 3s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .loader .container:nth-child(1) {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .loader .container:nth-child(1) {
   justify-content: flex-end;
   justify-items: flex-end;
-  animation: scroll-down-tgh-uiverse-loader-stealthworm-chatty-zebra-11 3s infinite ease-in-out;
+  animation: scroll-down-puzel-uiverse-loader-stealthworm-chatty-zebra-11 3s infinite ease-in-out;
   animation-delay: 3s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .love {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .love {
   background: red;
   display: flex;
   width: 30px;
@@ -63,7 +63,7 @@
   animation-delay: 2s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .love::before, .tgh-uiverse-loader-stealthworm-chatty-zebra-11 .love::after {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .love::before, .puzel-uiverse-loader-stealthworm-chatty-zebra-11 .love::after {
   content: '';
   position: absolute;
   width: 30px;
@@ -72,26 +72,26 @@
   background: red;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .love::before {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .love::before {
   left: -16px;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .love::after {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .love::after {
   top: -16px;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .death {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .death {
   display: flex;
   width: 100%;
   height: 55px;
   position: relative;
   align-items: center;
   justify-content: center;
-  animation: rotation-tgh-uiverse-loader-stealthworm-chatty-zebra-11 3s infinite ease-in-out;
+  animation: rotation-puzel-uiverse-loader-stealthworm-chatty-zebra-11 3s infinite ease-in-out;
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .death:after {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .death:after {
   content: '';
   height: 63px;
   position: absolute;
@@ -101,7 +101,7 @@
   top: -4px;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .death:before {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .death:before {
   content: '';
   height: 60px;
   position: absolute;
@@ -109,11 +109,11 @@
   transform: rotate(-45deg);
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .loader:hover {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .loader:hover {
   animation: none;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .robots {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .robots {
   display: flex;
   width: 100%;
   height: 55px;
@@ -124,7 +124,7 @@
   animation-delay: 5s;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .robots::after {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .robots::after {
   content: '';
   width: 12px;
   height: 12px;
@@ -133,10 +133,10 @@
   background-color: #ffffff;
   border-radius: 50%;
   animation-delay: 2s;
-  animation: blink-tgh-uiverse-loader-stealthworm-chatty-zebra-11 0.5s 2 forwards;
+  animation: blink-puzel-uiverse-loader-stealthworm-chatty-zebra-11 0.5s 2 forwards;
 }
 
-.tgh-uiverse-loader-stealthworm-chatty-zebra-11 .robots::before {
+.puzel-uiverse-loader-stealthworm-chatty-zebra-11 .robots::before {
   content: '';
   width: 12px;
   height: 12px;
@@ -145,10 +145,10 @@
   background-color: #ffffff;
   border-radius: 50%;
   animation-delay: 2s;
-  animation: blink-tgh-uiverse-loader-stealthworm-chatty-zebra-11 0.5s 2 forwards;
+  animation: blink-puzel-uiverse-loader-stealthworm-chatty-zebra-11 0.5s 2 forwards;
 }
 
-@keyframes scroll-up-tgh-uiverse-loader-stealthworm-chatty-zebra-11 {
+@keyframes scroll-up-puzel-uiverse-loader-stealthworm-chatty-zebra-11 {
   0% {
     transform: translateY(0);
     filter: blur(0);
@@ -165,7 +165,7 @@
   }
 }
 
-@keyframes scroll-down-tgh-uiverse-loader-stealthworm-chatty-zebra-11 {
+@keyframes scroll-down-puzel-uiverse-loader-stealthworm-chatty-zebra-11 {
   0% {
     transform: translateY(0);
     filter: blur(0);
@@ -182,13 +182,13 @@
   }
 }
 
-@keyframes rotation-tgh-uiverse-loader-stealthworm-chatty-zebra-11 {
+@keyframes rotation-puzel-uiverse-loader-stealthworm-chatty-zebra-11 {
   20%, 100% {
     transform: rotate(180deg);
   }
 }
 
-@keyframes blink-tgh-uiverse-loader-stealthworm-chatty-zebra-11 {
+@keyframes blink-puzel-uiverse-loader-stealthworm-chatty-zebra-11 {
   0% {
     height: 0;
   }

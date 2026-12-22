@@ -8,7 +8,7 @@ export interface CardCatracoUnluckyBat4Props {
 export function CardCatracoUnluckyBat4({ text = "Action", className }: CardCatracoUnluckyBat4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-catraco-unlucky-bat-4 " + className : "tgh-uiverse-card-catraco-unlucky-bat-4"}
+      className={className ? "puzel-uiverse-card-catraco-unlucky-bat-4 " + className : "puzel-uiverse-card-catraco-unlucky-bat-4"}
       style={{ display: "contents" }}
     >
       <div className="card">

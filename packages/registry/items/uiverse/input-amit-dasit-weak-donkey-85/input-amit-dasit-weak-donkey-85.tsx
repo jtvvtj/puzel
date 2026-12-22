@@ -8,7 +8,7 @@ export interface InputAmitDasitWeakDonkey85Props {
 export function InputAmitDasitWeakDonkey85({ text = "Username", className }: InputAmitDasitWeakDonkey85Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-amit-dasit-weak-donkey-85 " + className : "tgh-uiverse-input-amit-dasit-weak-donkey-85"}
+      className={className ? "puzel-uiverse-input-amit-dasit-weak-donkey-85 " + className : "puzel-uiverse-input-amit-dasit-weak-donkey-85"}
       style={{ display: "contents" }}
     >
       <div className="container">

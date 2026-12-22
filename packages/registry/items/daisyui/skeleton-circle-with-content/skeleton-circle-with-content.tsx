@@ -6,7 +6,7 @@ export interface SkeletonCircleWithContentProps {
 export function SkeletonCircleWithContent({ className }: SkeletonCircleWithContentProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="flex w-52 flex-col gap-4">

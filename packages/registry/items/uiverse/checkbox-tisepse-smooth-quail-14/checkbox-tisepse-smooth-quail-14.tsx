@@ -8,7 +8,7 @@ export interface CheckboxTisepseSmoothQuail14Props {
 export function CheckboxTisepseSmoothQuail14({ text = "Three", className }: CheckboxTisepseSmoothQuail14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-tisepse-smooth-quail-14 " + className : "tgh-uiverse-checkbox-tisepse-smooth-quail-14"}
+      className={className ? "puzel-uiverse-checkbox-tisepse-smooth-quail-14 " + className : "puzel-uiverse-checkbox-tisepse-smooth-quail-14"}
       style={{ display: "contents" }}
     >
       <div>

@@ -8,7 +8,7 @@ export interface JoinWithExtraElementsInTheGroupProps {
 export function JoinWithExtraElementsInTheGroup({ buttonText = "Search", className }: JoinWithExtraElementsInTheGroupProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="join">

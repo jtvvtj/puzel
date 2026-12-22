@@ -8,7 +8,7 @@ export interface CardKennyotsuTastyFalcon38Props {
 export function CardKennyotsuTastyFalcon38({ text = "*at the expense of your sanity", className }: CardKennyotsuTastyFalcon38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-kennyotsu-tasty-falcon-38 " + className : "tgh-uiverse-card-kennyotsu-tasty-falcon-38"}
+      className={className ? "puzel-uiverse-card-kennyotsu-tasty-falcon-38 " + className : "puzel-uiverse-card-kennyotsu-tasty-falcon-38"}
       style={{ display: "contents" }}
     >
       <div className="card-id567">

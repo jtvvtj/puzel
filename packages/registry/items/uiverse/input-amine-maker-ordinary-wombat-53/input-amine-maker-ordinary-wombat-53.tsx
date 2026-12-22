@@ -8,7 +8,7 @@ export interface InputAmineMakerOrdinaryWombat53Props {
 export function InputAmineMakerOrdinaryWombat53({ text = "Name", className }: InputAmineMakerOrdinaryWombat53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-amine-maker-ordinary-wombat-53 " + className : "tgh-uiverse-input-amine-maker-ordinary-wombat-53"}
+      className={className ? "puzel-uiverse-input-amine-maker-ordinary-wombat-53 " + className : "puzel-uiverse-input-amine-maker-ordinary-wombat-53"}
       style={{ display: "contents" }}
     >
       <div className="relative">

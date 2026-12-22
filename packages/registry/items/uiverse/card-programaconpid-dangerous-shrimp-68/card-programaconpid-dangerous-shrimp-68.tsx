@@ -8,7 +8,7 @@ export interface CardProgramaconpidDangerousShrimp68Props {
 export function CardProgramaconpidDangerousShrimp68({ text = "Frontend Developer", className }: CardProgramaconpidDangerousShrimp68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-programaconpid-dangerous-shrimp-68 " + className : "tgh-uiverse-card-programaconpid-dangerous-shrimp-68"}
+      className={className ? "puzel-uiverse-card-programaconpid-dangerous-shrimp-68 " + className : "puzel-uiverse-card-programaconpid-dangerous-shrimp-68"}
       style={{ display: "contents" }}
     >
       <div className="card">

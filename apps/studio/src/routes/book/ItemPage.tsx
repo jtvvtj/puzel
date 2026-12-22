@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from '@tanstack/react-router'
 import { useMiApp } from '@/components/piezas-ui'
 import { usePedirle } from '@/lib/pedirle'
 import { AlertTriangle, BookmarkPlus, ChevronLeft, ChevronRight, Code2, ExternalLink, Eye, FlaskConical, Heart, LayoutTemplate, Loader2, Maximize2, Monitor, Moon, Puzzle, RotateCcw, Smartphone, Sun, SunMoon, Tablet } from '@/components/icons'
-import type { ManifestEntry, ManifestIndexEntry } from '@tgh/registry/schema'
+import type { ManifestEntry, ManifestIndexEntry } from '@puzel/registry/schema'
 import { indexById, librariesById } from '@/lib/registry-index'
 import { initialProps, loadSource, useItem } from '@/lib/registry-detail'
 import { toggleFavorite, useIsFavorite } from '@/lib/collections'
@@ -67,8 +67,8 @@ function ItemView({ item }: { item: ManifestEntry }) {
   const { prev, next, index, total } = neighbors(item.id)
 
   const [tab, setTab] = useState<Tab>('preview')
-  const [vp, setVp] = useState<VpKey>(() => readPref<VpKey>('tgh-item-vp', 'desktop'))
-  const [phoneW, setPhoneW] = useState<number>(() => readPref('tgh-item-phone', 390))
+  const [vp, setVp] = useState<VpKey>(() => readPref<VpKey>('puzel-item-vp', 'desktop'))
+  const [phoneW, setPhoneW] = useState<number>(() => readPref('puzel-item-phone', 390))
   const [pTheme, setPTheme] = useState<'auto' | 'light' | 'dark'>('auto')
   const [mode, setMode] = useState<'demo' | 'component'>(item.demo ? 'demo' : 'component')
   const [props, setProps] = useState<Record<string, unknown>>(() => initialProps(item))
@@ -233,7 +233,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                   <Segmented
                     label={tr('piezas.item.viewport')}
                     value={vp}
-                    onChange={(v) => (setVp(v), writePref('tgh-item-vp', v))}
+                    onChange={(v) => (setVp(v), writePref('puzel-item-vp', v))}
                     options={VIEWPORTS.map((v) => ({ value: v.key, label: tr(v.label), icon: <v.icon /> }))}
                   />
                   {vp === 'mobile' && (
@@ -243,7 +243,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                       estilo="campo"
                       className="h-8 rounded-lg"
                       valor={String(phoneW)}
-                      onCambio={(v) => (setPhoneW(Number(v)), writePref('tgh-item-phone', Number(v)))}
+                      onCambio={(v) => (setPhoneW(Number(v)), writePref('puzel-item-phone', Number(v)))}
                       opciones={PHONE_WIDTHS.map((w) => ({ valor: String(w), texto: `${w}px` }))}
                     />
                   )}
@@ -287,7 +287,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                     </a>
                   </div>
                 </div>
-                <div ref={stage} className={cn('tgh-dots overflow-x-auto bg-muted/30', width ? 'px-4 py-8' : 'p-0')}>
+                <div ref={stage} className={cn('puzel-dots overflow-x-auto bg-muted/30', width ? 'px-4 py-8' : 'p-0')}>
                   <div
                     className={cn(
                       'mx-auto transition-[width] duration-300 ease-out',

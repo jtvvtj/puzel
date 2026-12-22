@@ -8,7 +8,7 @@ export interface CardHtwarriors108OddTurtle69Props {
 export function CardHtwarriors108OddTurtle69({ text = "Incoming Call", className }: CardHtwarriors108OddTurtle69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-htwarriors108-odd-turtle-69 " + className : "tgh-uiverse-card-htwarriors108-odd-turtle-69"}
+      className={className ? "puzel-uiverse-card-htwarriors108-odd-turtle-69 " + className : "puzel-uiverse-card-htwarriors108-odd-turtle-69"}
       style={{ display: "contents" }}
     >
       <div className="card">

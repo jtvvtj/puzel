@@ -6,7 +6,7 @@ export interface SwitchMrez321StrongSkunk73Props {
 export function SwitchMrez321StrongSkunk73({ className }: SwitchMrez321StrongSkunk73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-mrez321-strong-skunk-73 " + className : "tgh-uiverse-switch-mrez321-strong-skunk-73"}
+      className={className ? "puzel-uiverse-switch-mrez321-strong-skunk-73 " + className : "puzel-uiverse-switch-mrez321-strong-skunk-73"}
       style={{ display: "contents" }}
     >
       <div className="theme-switch">

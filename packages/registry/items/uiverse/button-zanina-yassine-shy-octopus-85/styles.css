@@ -1,4 +1,4 @@
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn {
   width: 100%;
   height: 100%;
   position: relative;
@@ -11,14 +11,14 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container {
   width: 200px;
   height: 60px;
   position: relative;
   overflow: visible;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container::after {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container::after {
   content: "";
   width: 100%;
   height: 100%;
@@ -32,31 +32,31 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container:hover {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container:hover {
   transform: scale(1.1);
   transition: all 0.6s cubic-bezier(0.15, 0.83, 0.66, 1);
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container:hover:after {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 .btn-container:hover:after {
   transition: all 0.6s cubic-bezier(0.15, 0.83, 0.66, 1);
   opacity: 0.6;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button span {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button span {
   color: white;
   font-weight: 700;
   font-size: 16px;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.star {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.star {
   width: 1px;
   height: 1px;
   background-color: white;
   border-radius: 50%;
-  animation: blink-tgh-uiverse-button-zanina-yassine-shy-octopus-85 2s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
+  animation: blink-puzel-uiverse-button-zanina-yassine-shy-octopus-85 2s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star {
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star {
   width: 80px;
   height: 1px;
   position: absolute;
@@ -66,23 +66,23 @@
   opacity: 0
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-1 {
-  animation: fallingStar1-tgh-uiverse-button-zanina-yassine-shy-octopus-85 4s 6s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-1 {
+  animation: fallingStar1-puzel-uiverse-button-zanina-yassine-shy-octopus-85 4s 6s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-2 {
-  animation: fallingStar2-tgh-uiverse-button-zanina-yassine-shy-octopus-85 2s 10s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-2 {
+  animation: fallingStar2-puzel-uiverse-button-zanina-yassine-shy-octopus-85 2s 10s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-3 {
-  animation: fallingStar3-tgh-uiverse-button-zanina-yassine-shy-octopus-85 8s 20s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-3 {
+  animation: fallingStar3-puzel-uiverse-button-zanina-yassine-shy-octopus-85 8s 20s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
 }
 
-.tgh-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-4 {
-  animation: fallingStar4-tgh-uiverse-button-zanina-yassine-shy-octopus-85 4s 6s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
+.puzel-uiverse-button-zanina-yassine-shy-octopus-85 button#space-btn div.shooting-star-4 {
+  animation: fallingStar4-puzel-uiverse-button-zanina-yassine-shy-octopus-85 4s 6s cubic-bezier(0.15, 0.83, 0.66, 1) infinite;
 }
 
-@keyframes blink-tgh-uiverse-button-zanina-yassine-shy-octopus-85 {
+@keyframes blink-puzel-uiverse-button-zanina-yassine-shy-octopus-85 {
   0% {
     box-shadow: 0 0 10px 0 white;
   }
@@ -96,7 +96,7 @@
   }
 }
 
-@keyframes fallingStar1-tgh-uiverse-button-zanina-yassine-shy-octopus-85 {
+@keyframes fallingStar1-puzel-uiverse-button-zanina-yassine-shy-octopus-85 {
   0% {
     top: -10px;
     left: 220px;
@@ -110,7 +110,7 @@
   }
 }
 
-@keyframes fallingStar2-tgh-uiverse-button-zanina-yassine-shy-octopus-85 {
+@keyframes fallingStar2-puzel-uiverse-button-zanina-yassine-shy-octopus-85 {
   0% {
     top: -10px;
     left: 150px;
@@ -124,7 +124,7 @@
   }
 }
 
-@keyframes fallingStar3-tgh-uiverse-button-zanina-yassine-shy-octopus-85 {
+@keyframes fallingStar3-puzel-uiverse-button-zanina-yassine-shy-octopus-85 {
   0% {
     top: -10px;
     left: 80px;
@@ -138,7 +138,7 @@
   }
 }
 
-@keyframes fallingStar4-tgh-uiverse-button-zanina-yassine-shy-octopus-85 {
+@keyframes fallingStar4-puzel-uiverse-button-zanina-yassine-shy-octopus-85 {
   0% {
     top: -10px;
     left: 0px;

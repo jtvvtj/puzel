@@ -1,4 +1,4 @@
-.tgh-uiverse-input-amine-maker-ordinary-wombat-53 #label-input {
+.puzel-uiverse-input-amine-maker-ordinary-wombat-53 #label-input {
   transition: all 0.1s ease-in-out;
   color: #2c2c54;
   position: absolute;
@@ -9,11 +9,11 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-input-amine-maker-ordinary-wombat-53 .input-base {
+.puzel-uiverse-input-amine-maker-ordinary-wombat-53 .input-base {
   border-radius: 10px;
 }
 
-.tgh-uiverse-input-amine-maker-ordinary-wombat-53 #input:focus ~ label#label-input, .tgh-uiverse-input-amine-maker-ordinary-wombat-53 #input:not(:placeholder-shown) ~ #label-input {
+.puzel-uiverse-input-amine-maker-ordinary-wombat-53 #input:focus ~ label#label-input, .puzel-uiverse-input-amine-maker-ordinary-wombat-53 #input:not(:placeholder-shown) ~ #label-input {
   top: -20% !important;
   left: 2px !important;
   transform: scale(0.8);
@@ -23,7 +23,7 @@
   opacity: 1;
 }
 
-.tgh-uiverse-input-amine-maker-ordinary-wombat-53 #input {
+.puzel-uiverse-input-amine-maker-ordinary-wombat-53 #input {
   transition: outline 0.2s ease;
   font-size: 1rem;
   outline-color: var(--button-text);
@@ -33,10 +33,10 @@
   width: 100%;
 }
 
-.tgh-uiverse-input-amine-maker-ordinary-wombat-53 #input:focus {
+.puzel-uiverse-input-amine-maker-ordinary-wombat-53 #input:focus {
   box-shadow: 0 0 0 1px #e8e8e8, 0 0 0 3px rgb(92, 127, 202);
 }
 
-.tgh-uiverse-input-amine-maker-ordinary-wombat-53 .relative {
+.puzel-uiverse-input-amine-maker-ordinary-wombat-53 .relative {
   position: relative;
 }

@@ -8,7 +8,7 @@ export interface TooltipAndrewDemchenk0BadSloth57Props {
 export function TooltipAndrewDemchenk0BadSloth57({ text = "Show Tooltip", className }: TooltipAndrewDemchenk0BadSloth57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-andrew-demchenk0-bad-sloth-57 " + className : "tgh-uiverse-tooltip-andrew-demchenk0-bad-sloth-57"}
+      className={className ? "puzel-uiverse-tooltip-andrew-demchenk0-bad-sloth-57 " + className : "puzel-uiverse-tooltip-andrew-demchenk0-bad-sloth-57"}
       style={{ display: "contents" }}
     >
       <div className="container">

@@ -8,7 +8,7 @@ export interface CardVinciiatreusPurpleBird79Props {
 export function CardVinciiatreusPurpleBird79({ text = "Code to Infinity!", className }: CardVinciiatreusPurpleBird79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vinciiatreus-purple-bird-79 " + className : "tgh-uiverse-card-vinciiatreus-purple-bird-79"}
+      className={className ? "puzel-uiverse-card-vinciiatreus-purple-bird-79 " + className : "puzel-uiverse-card-vinciiatreus-purple-bird-79"}
       style={{ display: "contents" }}
     >
       <div className="card">

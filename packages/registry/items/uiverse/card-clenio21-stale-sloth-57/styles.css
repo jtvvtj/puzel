@@ -1,4 +1,4 @@
-.tgh-uiverse-card-clenio21-stale-sloth-57 .card {
+.puzel-uiverse-card-clenio21-stale-sloth-57 .card {
  width: 190px;
  height: 254px;
  --border-radius: 15px;
@@ -15,7 +15,7 @@
  border-radius: 15px;
 }
 
-.tgh-uiverse-card-clenio21-stale-sloth-57 .card::after {
+.puzel-uiverse-card-clenio21-stale-sloth-57 .card::after {
  --m-i: linear-gradient(#000, #000);
  --m-o: content-box, padding-box;
  content: "";
@@ -43,24 +43,24 @@
  mask-composite: exclude;
  -webkit-mask-composite: destination-out;
  filter: hue-rotate(0);
- animation: rotate-hue-tgh-uiverse-card-clenio21-stale-sloth-57 linear 500ms infinite;
+ animation: rotate-hue-puzel-uiverse-card-clenio21-stale-sloth-57 linear 500ms infinite;
  animation-play-state: paused;
 }
 
-.tgh-uiverse-card-clenio21-stale-sloth-57 .card:hover::after {
+.puzel-uiverse-card-clenio21-stale-sloth-57 .card:hover::after {
  animation-play-state: running;
 }
 
-@keyframes rotate-hue-tgh-uiverse-card-clenio21-stale-sloth-57 {
+@keyframes rotate-hue-puzel-uiverse-card-clenio21-stale-sloth-57 {
  to {
   filter: hue-rotate(1turn);
  }
 }
 
-.tgh-uiverse-card-clenio21-stale-sloth-57 .card, .tgh-uiverse-card-clenio21-stale-sloth-57 .card::after {
+.puzel-uiverse-card-clenio21-stale-sloth-57 .card, .puzel-uiverse-card-clenio21-stale-sloth-57 .card::after {
  box-sizing: border-box;
 }
 
-.tgh-uiverse-card-clenio21-stale-sloth-57 .card:active {
+.puzel-uiverse-card-clenio21-stale-sloth-57 .card:active {
  --border-width: 5px;
 }

@@ -1,10 +1,10 @@
-.tgh-uiverse-loader-temrevil-green-lion-91 loading {
+.puzel-uiverse-loader-temrevil-green-lion-91 loading {
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.tgh-uiverse-loader-temrevil-green-lion-91 .loading-box {
+.puzel-uiverse-loader-temrevil-green-lion-91 .loading-box {
   width: 250px;
   height: 100px;
   display: flex;
@@ -13,32 +13,32 @@
   position: relative;
 }
 
-.tgh-uiverse-loader-temrevil-green-lion-91 .color {
+.puzel-uiverse-loader-temrevil-green-lion-91 .color {
   background-color: #3395ff;
 }
-.tgh-uiverse-loader-temrevil-green-lion-91 .WH {
+.puzel-uiverse-loader-temrevil-green-lion-91 .WH {
   width: 10px;
   height: 70px;
   position: absolute;
 }
 
-.tgh-uiverse-loader-temrevil-green-lion-91 .l1 {
+.puzel-uiverse-loader-temrevil-green-lion-91 .l1 {
   left: 0;
-  animation: l1-tgh-uiverse-loader-temrevil-green-lion-91 4s infinite linear;
+  animation: l1-puzel-uiverse-loader-temrevil-green-lion-91 4s infinite linear;
 }
-.tgh-uiverse-loader-temrevil-green-lion-91 .l2 {
+.puzel-uiverse-loader-temrevil-green-lion-91 .l2 {
   right: 0;
-  animation: l2-tgh-uiverse-loader-temrevil-green-lion-91 4s infinite linear;
+  animation: l2-puzel-uiverse-loader-temrevil-green-lion-91 4s infinite linear;
 }
-.tgh-uiverse-loader-temrevil-green-lion-91 .ball {
+.puzel-uiverse-loader-temrevil-green-lion-91 .ball {
   width: 15px;
   height: 15px;
   border-radius: 50%;
   position: absolute;
-  animation: ball-tgh-uiverse-loader-temrevil-green-lion-91 4s infinite linear;
+  animation: ball-puzel-uiverse-loader-temrevil-green-lion-91 4s infinite linear;
 }
 
-@keyframes l1-tgh-uiverse-loader-temrevil-green-lion-91 {
+@keyframes l1-puzel-uiverse-loader-temrevil-green-lion-91 {
   0% {
     top: 0%;
   }
@@ -73,7 +73,7 @@
     top: 0%;
   }
 }
-@keyframes l2-tgh-uiverse-loader-temrevil-green-lion-91 {
+@keyframes l2-puzel-uiverse-loader-temrevil-green-lion-91 {
   0% {
     bottom: 0%;
   }
@@ -108,7 +108,7 @@
     bottom: 0%;
   }
 }
-@keyframes ball-tgh-uiverse-loader-temrevil-green-lion-91 {
+@keyframes ball-puzel-uiverse-loader-temrevil-green-lion-91 {
   0% {
     top: 80%;
     left: 96%;

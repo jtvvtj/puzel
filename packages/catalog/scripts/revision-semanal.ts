@@ -1,6 +1,6 @@
 /**
  * Revisión semanal del catálogo (la lógica y sus pruebas están en src/revision-semanal.ts).
- *   pnpm --filter @tgh/catalog revision [--escribir] [--informe salida.md] [--solo N] [--repos a/b,c/d] [--proporcion 0.03] [--lote 50]
+ *   pnpm --filter @puzel/catalog revision [--escribir] [--informe salida.md] [--solo N] [--repos a/b,c/d] [--proporcion 0.03] [--lote 50]
  *
  * Sin --escribir solo muestra lo que encontró. Con --escribir guarda data/apps/revision-semanal.json (nunca borra apps).
  * --informe escribe el texto del PR solo si hay algo que proponer.

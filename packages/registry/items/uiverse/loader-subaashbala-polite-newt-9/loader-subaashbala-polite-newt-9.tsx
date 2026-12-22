@@ -6,7 +6,7 @@ export interface LoaderSubaashbalaPoliteNewt9Props {
 export function LoaderSubaashbalaPoliteNewt9({ className }: LoaderSubaashbalaPoliteNewt9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-subaashbala-polite-newt-9 " + className : "tgh-uiverse-loader-subaashbala-polite-newt-9"}
+      className={className ? "puzel-uiverse-loader-subaashbala-polite-newt-9 " + className : "puzel-uiverse-loader-subaashbala-polite-newt-9"}
       style={{ display: "contents" }}
     >
       <div className="loader">

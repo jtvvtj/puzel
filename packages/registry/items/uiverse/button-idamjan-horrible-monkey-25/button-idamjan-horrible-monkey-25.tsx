@@ -8,7 +8,7 @@ export interface ButtonIdamjanHorribleMonkey25Props {
 export function ButtonIdamjanHorribleMonkey25({ text = "u", className }: ButtonIdamjanHorribleMonkey25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-idamjan-horrible-monkey-25 " + className : "tgh-uiverse-button-idamjan-horrible-monkey-25"}
+      className={className ? "puzel-uiverse-button-idamjan-horrible-monkey-25 " + className : "puzel-uiverse-button-idamjan-horrible-monkey-25"}
       style={{ display: "contents" }}
     >
       <div className="container">

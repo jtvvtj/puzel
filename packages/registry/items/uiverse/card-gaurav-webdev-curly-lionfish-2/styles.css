@@ -1,4 +1,4 @@
-.tgh-uiverse-card-gaurav-webdev-curly-lionfish-2 .card {
+.puzel-uiverse-card-gaurav-webdev-curly-lionfish-2 .card {
   width: 190px;
   height: 254px;
   background: lightgray;
@@ -15,7 +15,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-gaurav-webdev-curly-lionfish-2 .card::before {
+.puzel-uiverse-card-gaurav-webdev-curly-lionfish-2 .card::before {
   content: "";
   position: absolute;
   height: 40%;
@@ -28,15 +28,15 @@
   transition: all 0.7s ease-in-out;
 }
 
-.tgh-uiverse-card-gaurav-webdev-curly-lionfish-2 .c-txt {
+.puzel-uiverse-card-gaurav-webdev-curly-lionfish-2 .c-txt {
   z-index: 2;
 }
 
-.tgh-uiverse-card-gaurav-webdev-curly-lionfish-2 .card:hover::before {
+.puzel-uiverse-card-gaurav-webdev-curly-lionfish-2 .card:hover::before {
   transform: scale(7) translate(-20px);
 }
 
-.tgh-uiverse-card-gaurav-webdev-curly-lionfish-2 .card:hover {
+.puzel-uiverse-card-gaurav-webdev-curly-lionfish-2 .card:hover {
   box-shadow: 1px -10px 500px 500px #9fe4e44a;
   color: #f3f3f3;
 }

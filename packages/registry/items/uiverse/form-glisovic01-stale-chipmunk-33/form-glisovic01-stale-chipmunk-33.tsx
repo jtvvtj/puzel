@@ -8,7 +8,7 @@ export interface FormGlisovic01StaleChipmunk33Props {
 export function FormGlisovic01StaleChipmunk33({ text = "Sign up!", className }: FormGlisovic01StaleChipmunk33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-glisovic01-stale-chipmunk-33 " + className : "tgh-uiverse-form-glisovic01-stale-chipmunk-33"}
+      className={className ? "puzel-uiverse-form-glisovic01-stale-chipmunk-33 " + className : "puzel-uiverse-form-glisovic01-stale-chipmunk-33"}
       style={{ display: "contents" }}
     >
       <div className="login-box">

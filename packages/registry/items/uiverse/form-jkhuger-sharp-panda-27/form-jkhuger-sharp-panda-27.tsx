@@ -8,7 +8,7 @@ export interface FormJkhugerSharpPanda27Props {
 export function FormJkhugerSharpPanda27({ text = "Enter", className }: FormJkhugerSharpPanda27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-jkhuger-sharp-panda-27 " + className : "tgh-uiverse-form-jkhuger-sharp-panda-27"}
+      className={className ? "puzel-uiverse-form-jkhuger-sharp-panda-27 " + className : "puzel-uiverse-form-jkhuger-sharp-panda-27"}
       style={{ display: "contents" }}
     >
       <div className="container">

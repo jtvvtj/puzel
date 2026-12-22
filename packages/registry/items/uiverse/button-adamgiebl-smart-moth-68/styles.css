@@ -1,4 +1,4 @@
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button {
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button {
   font-family: inherit;
   font-size: 20px;
   background: royalblue;
@@ -13,35 +13,35 @@
   transition: all 0.2s;
 }
 
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button span {
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button span {
   display: block;
   margin-left: 0.3em;
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button svg {
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button svg {
   display: block;
   transform-origin: center center;
   transition: transform 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button:hover .svg-wrapper {
-  animation: fly-1-tgh-uiverse-button-adamgiebl-smart-moth-68 0.6s ease-in-out infinite alternate;
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button:hover .svg-wrapper {
+  animation: fly-1-puzel-uiverse-button-adamgiebl-smart-moth-68 0.6s ease-in-out infinite alternate;
 }
 
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button:hover svg {
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button:hover svg {
   transform: translateX(1.2em) rotate(45deg) scale(1.1);
 }
 
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button:hover span {
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button:hover span {
   transform: translateX(5em);
 }
 
-.tgh-uiverse-button-adamgiebl-smart-moth-68 button:active {
+.puzel-uiverse-button-adamgiebl-smart-moth-68 button:active {
   transform: scale(0.95);
 }
 
-@keyframes fly-1-tgh-uiverse-button-adamgiebl-smart-moth-68 {
+@keyframes fly-1-puzel-uiverse-button-adamgiebl-smart-moth-68 {
   from {
     transform: translateY(0.1em);
   }

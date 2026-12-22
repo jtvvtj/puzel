@@ -6,7 +6,7 @@ export interface StackedImagesProps {
 export function StackedImages({ className }: StackedImagesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stack w-48">

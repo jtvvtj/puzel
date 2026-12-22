@@ -1,4 +1,4 @@
-.tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card {
+.puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card {
   width: 190px;
   height: 254px;
   background: #07182E;
@@ -10,23 +10,23 @@
   border-radius: 20px;
 }
 
-.tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card h2 {
+.puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card h2 {
   z-index: 1;
   color: white;
   font-size: 2em;
 }
 
-.tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card::before {
+.puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card::before {
   content: '';
   position: absolute;
   width: 100px;
   background-image: linear-gradient(180deg, rgb(0, 183, 255), rgb(255, 48, 255));
   height: 130%;
-  animation: rotBGimg-tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 3s linear infinite;
+  animation: rotBGimg-puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 3s linear infinite;
   transition: all 0.2s linear;
 }
 
-@keyframes rotBGimg-tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 {
+@keyframes rotBGimg-puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 {
   from {
     transform: rotate(0deg);
   }
@@ -36,7 +36,7 @@
   }
 }
 
-.tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card::after {
+.puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 .card::after {
   content: '';
   position: absolute;
   background: #07182E;

@@ -8,7 +8,7 @@ export interface CardSpacious74SilentQuail90Props {
 export function CardSpacious74SilentQuail90({ text = "Hello MackBook", className }: CardSpacious74SilentQuail90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-spacious74-silent-quail-90 " + className : "tgh-uiverse-card-spacious74-silent-quail-90"}
+      className={className ? "puzel-uiverse-card-spacious74-silent-quail-90 " + className : "puzel-uiverse-card-spacious74-silent-quail-90"}
       style={{ display: "contents" }}
     >
       <div className="laptop">

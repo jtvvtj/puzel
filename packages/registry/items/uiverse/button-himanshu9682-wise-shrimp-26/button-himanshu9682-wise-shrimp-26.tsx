@@ -8,7 +8,7 @@ export interface ButtonHimanshu9682WiseShrimp26Props {
 export function ButtonHimanshu9682WiseShrimp26({ text = "ENTRY", className }: ButtonHimanshu9682WiseShrimp26Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-himanshu9682-wise-shrimp-26 " + className : "tgh-uiverse-button-himanshu9682-wise-shrimp-26"}
+      className={className ? "puzel-uiverse-button-himanshu9682-wise-shrimp-26 " + className : "puzel-uiverse-button-himanshu9682-wise-shrimp-26"}
       style={{ display: "contents" }}
     >
       <div className="container">

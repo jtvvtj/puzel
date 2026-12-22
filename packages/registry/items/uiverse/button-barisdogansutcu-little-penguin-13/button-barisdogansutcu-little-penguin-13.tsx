@@ -8,7 +8,7 @@ export interface ButtonBarisdogansutcuLittlePenguin13Props {
 export function ButtonBarisdogansutcuLittlePenguin13({ text = "Docs", className }: ButtonBarisdogansutcuLittlePenguin13Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-barisdogansutcu-little-penguin-13 " + className : "tgh-uiverse-button-barisdogansutcu-little-penguin-13"}
+      className={className ? "puzel-uiverse-button-barisdogansutcu-little-penguin-13 " + className : "puzel-uiverse-button-barisdogansutcu-little-penguin-13"}
       style={{ display: "contents" }}
     >
       <button className="download-button">

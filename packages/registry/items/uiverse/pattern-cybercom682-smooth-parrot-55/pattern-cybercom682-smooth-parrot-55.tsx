@@ -6,7 +6,7 @@ export interface PatternCybercom682SmoothParrot55Props {
 export function PatternCybercom682SmoothParrot55({ className }: PatternCybercom682SmoothParrot55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-cybercom682-smooth-parrot-55 " + className : "tgh-uiverse-pattern-cybercom682-smooth-parrot-55"}
+      className={className ? "puzel-uiverse-pattern-cybercom682-smooth-parrot-55 " + className : "puzel-uiverse-pattern-cybercom682-smooth-parrot-55"}
       style={{ display: "contents" }}
     >
       <div className="container" />

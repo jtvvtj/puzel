@@ -1,20 +1,20 @@
-.tgh-uiverse-loader-leonkohli-ordinary-rat-31 .loader {
+.puzel-uiverse-loader-leonkohli-ordinary-rat-31 .loader {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
 }
 
-.tgh-uiverse-loader-leonkohli-ordinary-rat-31 .bubble {
+.puzel-uiverse-loader-leonkohli-ordinary-rat-31 .bubble {
   width: 20px;
   height: 20px;
   border-radius: 50%;
   background-image: linear-gradient(to right, #ff6b81, #ff9a44);
   margin: 0 5px;
-  animation: bubbleAnimation-tgh-uiverse-loader-leonkohli-ordinary-rat-31 1.5s ease-in-out infinite;
+  animation: bubbleAnimation-puzel-uiverse-loader-leonkohli-ordinary-rat-31 1.5s ease-in-out infinite;
 }
 
-@keyframes bubbleAnimation-tgh-uiverse-loader-leonkohli-ordinary-rat-31 {
+@keyframes bubbleAnimation-puzel-uiverse-loader-leonkohli-ordinary-rat-31 {
   0%,
   100% {
     transform: scale(1);

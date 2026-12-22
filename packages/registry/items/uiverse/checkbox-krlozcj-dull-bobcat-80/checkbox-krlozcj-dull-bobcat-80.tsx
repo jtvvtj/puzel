@@ -6,7 +6,7 @@ export interface CheckboxKrlozcjDullBobcat80Props {
 export function CheckboxKrlozcjDullBobcat80({ className }: CheckboxKrlozcjDullBobcat80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-krlozcj-dull-bobcat-80 " + className : "tgh-uiverse-checkbox-krlozcj-dull-bobcat-80"}
+      className={className ? "puzel-uiverse-checkbox-krlozcj-dull-bobcat-80 " + className : "puzel-uiverse-checkbox-krlozcj-dull-bobcat-80"}
       style={{ display: "contents" }}
     >
       <label className="container">

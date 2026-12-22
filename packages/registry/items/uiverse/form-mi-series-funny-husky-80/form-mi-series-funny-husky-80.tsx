@@ -8,7 +8,7 @@ export interface FormMiSeriesFunnyHusky80Props {
 export function FormMiSeriesFunnyHusky80({ text = "Generate Password", className }: FormMiSeriesFunnyHusky80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-mi-series-funny-husky-80 " + className : "tgh-uiverse-form-mi-series-funny-husky-80"}
+      className={className ? "puzel-uiverse-form-mi-series-funny-husky-80 " + className : "puzel-uiverse-form-mi-series-funny-husky-80"}
       style={{ display: "contents" }}
     >
       <div className="container">

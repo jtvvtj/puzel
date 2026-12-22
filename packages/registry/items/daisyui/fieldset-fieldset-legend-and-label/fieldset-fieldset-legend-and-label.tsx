@@ -8,7 +8,7 @@ export interface FieldsetFieldsetLegendAndLabelProps {
 export function FieldsetFieldsetLegendAndLabel({ description = "You can edit page title later on from settings", className }: FieldsetFieldsetLegendAndLabelProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <fieldset className="fieldset">

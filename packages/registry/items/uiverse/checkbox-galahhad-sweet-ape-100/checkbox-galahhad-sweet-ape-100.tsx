@@ -6,7 +6,7 @@ export interface CheckboxGalahhadSweetApe100Props {
 export function CheckboxGalahhadSweetApe100({ className }: CheckboxGalahhadSweetApe100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-galahhad-sweet-ape-100 " + className : "tgh-uiverse-checkbox-galahhad-sweet-ape-100"}
+      className={className ? "puzel-uiverse-checkbox-galahhad-sweet-ape-100 " + className : "puzel-uiverse-checkbox-galahhad-sweet-ape-100"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" className="ui-checkbox" />

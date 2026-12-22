@@ -8,7 +8,7 @@ export interface TooltipTheleaderofenemyRottenLiger72Props {
 export function TooltipTheleaderofenemyRottenLiger72({ text = "Uiverse.io", className }: TooltipTheleaderofenemyRottenLiger72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72 " + className : "tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72"}
+      className={className ? "puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72 " + className : "puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

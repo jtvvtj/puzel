@@ -8,7 +8,7 @@ export interface InputBodyhcAfraidEel42Props {
 export function InputBodyhcAfraidEel42({ text = "Go", className }: InputBodyhcAfraidEel42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-bodyhc-afraid-eel-42 " + className : "tgh-uiverse-input-bodyhc-afraid-eel-42"}
+      className={className ? "puzel-uiverse-input-bodyhc-afraid-eel-42 " + className : "puzel-uiverse-input-bodyhc-afraid-eel-42"}
       style={{ display: "contents" }}
     >
       <div className="search">

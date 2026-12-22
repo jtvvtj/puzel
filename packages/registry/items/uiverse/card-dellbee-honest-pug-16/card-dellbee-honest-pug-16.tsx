@@ -8,7 +8,7 @@ export interface CardDellbeeHonestPug16Props {
 export function CardDellbeeHonestPug16({ text = "Code to Infinity!", className }: CardDellbeeHonestPug16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-dellbee-honest-pug-16 " + className : "tgh-uiverse-card-dellbee-honest-pug-16"}
+      className={className ? "puzel-uiverse-card-dellbee-honest-pug-16 " + className : "puzel-uiverse-card-dellbee-honest-pug-16"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -6,7 +6,7 @@ export interface InputGalahhadLovelyTermite57Props {
 export function InputGalahhadLovelyTermite57({ className }: InputGalahhadLovelyTermite57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-galahhad-lovely-termite-57 " + className : "tgh-uiverse-input-galahhad-lovely-termite-57"}
+      className={className ? "puzel-uiverse-input-galahhad-lovely-termite-57 " + className : "puzel-uiverse-input-galahhad-lovely-termite-57"}
       style={{ display: "contents" }}
     >
       <label className="password-label">

@@ -6,7 +6,7 @@ export interface SwitchCuzpqGentleGoat72Props {
 export function SwitchCuzpqGentleGoat72({ className }: SwitchCuzpqGentleGoat72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-cuzpq-gentle-goat-72 " + className : "tgh-uiverse-switch-cuzpq-gentle-goat-72"}
+      className={className ? "puzel-uiverse-switch-cuzpq-gentle-goat-72 " + className : "puzel-uiverse-switch-cuzpq-gentle-goat-72"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" className="theme-checkbox" />

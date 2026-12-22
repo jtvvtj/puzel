@@ -8,7 +8,7 @@ export interface CardMrpumps31232WonderfulMouse36Props {
 export function CardMrpumps31232WonderfulMouse36({ text = "Code to Infinity!", className }: CardMrpumps31232WonderfulMouse36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mrpumps31232-wonderful-mouse-36 " + className : "tgh-uiverse-card-mrpumps31232-wonderful-mouse-36"}
+      className={className ? "puzel-uiverse-card-mrpumps31232-wonderful-mouse-36 " + className : "puzel-uiverse-card-mrpumps31232-wonderful-mouse-36"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,0 +1,71 @@
+{
+  "name": "playlist",
+  "title": "Playlist",
+  "description": "Playlist con portada en mosaico, acciones, lista de canciones y mini reproductor.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "media",
+    "list"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "música",
+    "playlist",
+    "canciones"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Playlist",
+  "files": [
+    "playlist.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Domingo lento"
+    },
+    "owner": {
+      "type": "text",
+      "label": "Creador / detalle",
+      "default": "Creada por Antonia · 7 canciones, 27 min"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Indie chileno para una tarde de café y lluvia."
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#22c55e"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/playlist",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

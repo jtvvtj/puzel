@@ -8,7 +8,7 @@ export interface CardSahilxkhadkaHotOctopus44Props {
 export function CardSahilxkhadkaHotOctopus44({ text = "(HTML, CSS & JS)", className }: CardSahilxkhadkaHotOctopus44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sahilxkhadka-hot-octopus-44 " + className : "tgh-uiverse-card-sahilxkhadka-hot-octopus-44"}
+      className={className ? "puzel-uiverse-card-sahilxkhadka-hot-octopus-44 " + className : "puzel-uiverse-card-sahilxkhadka-hot-octopus-44"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -6,7 +6,7 @@ export interface InputBlackisplayBlackTiger82Props {
 export function InputBlackisplayBlackTiger82({ className }: InputBlackisplayBlackTiger82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-blackisplay-black-tiger-82 " + className : "tgh-uiverse-input-blackisplay-black-tiger-82"}
+      className={className ? "puzel-uiverse-input-blackisplay-black-tiger-82 " + className : "puzel-uiverse-input-blackisplay-black-tiger-82"}
       style={{ display: "contents" }}
     >
       <div id="dateDiv">

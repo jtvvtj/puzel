@@ -1,10 +1,10 @@
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .container {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .container {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window {
   position: absolute;
   height: 200px;
   width: 300px;
@@ -14,7 +14,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-title {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-title {
   height: 30px;
   background-color: #333;
   display: flex;
@@ -24,7 +24,7 @@
   box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-title p {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-title p {
   color: #fff;
   font-weight: bold;
   margin: 0;
@@ -32,12 +32,12 @@
   text-align: left;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-buttons {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-buttons {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button {
   width: 10px;
   height: 10px;
   border-radius: 5px;
@@ -45,38 +45,38 @@
   transition: background-color 0.2s ease;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.close {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.close {
   background-color: #f00;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.close:hover {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.close:hover {
   background-color: rgb(182, 2, 2);
   cursor: pointer;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.reduce {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.reduce {
   background-color: #ff0;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.reduce:hover {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.reduce:hover {
   background-color: rgb(172, 172, 4);
   cursor: pointer;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.fullscreen {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.fullscreen {
   background-color: #0f0;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.fullscreen:hover {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button.fullscreen:hover {
   background-color: rgb(7, 159, 7);
   cursor: pointer;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .window-button:focus {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .window-button:focus {
   outline: none;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console {
   width: 100%;
   height: calc(100% - 30px);
   background-color: #000;
@@ -84,31 +84,31 @@
   overflow: auto;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console pre {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console pre {
   margin: 0;
   padding: 5px;
   font-size: 15px;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console pre code {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console pre code {
   color: #0f0;
   outline: none;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar {
   width: 8px;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar-track {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar-track {
   background-color: #333;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar-thumb {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar-thumb {
   background-color: #666;
   border-radius: 10px;
   border: 2px solid #333;
 }
 
-.tgh-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar-thumb:hover {
+.puzel-uiverse-card-nlghtm4re-evil-warthog-61 .console::-webkit-scrollbar-thumb:hover {
   background-color: #999;
 }

@@ -1,29 +1,29 @@
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__container--variant {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__container--variant {
   background: linear-gradient(to bottom, #F3FFF9, #F3FFF9);
   border-radius: 30px;
   max-width: 13em;
   padding: 1em 1em;
 }
 
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .shadow__input--variant {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .shadow__input--variant {
   filter: blur(25px);
   border-radius: 30px;
   background-color: #F3FFF9;
   opacity: 0.5;
 }
 
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__button__shadow--variant {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__button__shadow--variant {
   border-radius: 15px;
   background-color: #07372C;
   padding: 10px;
   border: none;
 }
 
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__button__shadow--variant:hover {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__button__shadow--variant:hover {
   background-color: #3C6659;
 }
 
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__search--variant {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__search--variant {
   width: 13em;
   align-items: center;
   border-radius: 13em;
@@ -35,12 +35,12 @@
   background-color: transparent;
 }
 
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__search--variant::placeholder {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__search--variant::placeholder {
   color: #002019;
   opacity: 0.7;
 }
 
-.tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__container--variant {
+.puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 .input__container--variant {
   background: linear-gradient(to bottom, #F3FFF9, #F3FFF9);
   border-radius: 1.5em;
   max-width: 14em;

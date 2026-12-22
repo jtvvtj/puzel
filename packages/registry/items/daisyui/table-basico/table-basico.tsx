@@ -8,7 +8,7 @@ export interface TableBasicoProps {
 export function TableBasico({ text = "Quality Control Specialist", className }: TableBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="overflow-x-auto">

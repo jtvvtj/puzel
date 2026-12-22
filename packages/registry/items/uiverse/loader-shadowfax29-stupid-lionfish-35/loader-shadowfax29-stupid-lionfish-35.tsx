@@ -6,7 +6,7 @@ export interface LoaderShadowfax29StupidLionfish35Props {
 export function LoaderShadowfax29StupidLionfish35({ className }: LoaderShadowfax29StupidLionfish35Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-shadowfax29-stupid-lionfish-35 " + className : "tgh-uiverse-loader-shadowfax29-stupid-lionfish-35"}
+      className={className ? "puzel-uiverse-loader-shadowfax29-stupid-lionfish-35 " + className : "puzel-uiverse-loader-shadowfax29-stupid-lionfish-35"}
       style={{ display: "contents" }}
     >
       <div className="loading">

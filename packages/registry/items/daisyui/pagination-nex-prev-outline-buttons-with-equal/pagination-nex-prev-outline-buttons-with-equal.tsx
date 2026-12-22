@@ -8,7 +8,7 @@ export interface PaginationNexPrevOutlineButtonsWithEqualProps {
 export function PaginationNexPrevOutlineButtonsWithEqual({ buttonText = "Previous page", className }: PaginationNexPrevOutlineButtonsWithEqualProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="join grid grid-cols-2">

@@ -8,7 +8,7 @@ export interface CardZaninaYassineNeatStarfish50Props {
 export function CardZaninaYassineNeatStarfish50({ text = "Messadine, Susah", className }: CardZaninaYassineNeatStarfish50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-zanina-yassine-neat-starfish-50 " + className : "tgh-uiverse-card-zanina-yassine-neat-starfish-50"}
+      className={className ? "puzel-uiverse-card-zanina-yassine-neat-starfish-50 " + className : "puzel-uiverse-card-zanina-yassine-neat-starfish-50"}
       style={{ display: "contents" }}
     >
       <div className="card">

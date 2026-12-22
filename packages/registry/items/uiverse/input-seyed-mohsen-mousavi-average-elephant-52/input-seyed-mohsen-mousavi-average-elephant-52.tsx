@@ -6,7 +6,7 @@ export interface InputSeyedMohsenMousaviAverageElephant52Props {
 export function InputSeyedMohsenMousaviAverageElephant52({ className }: InputSeyedMohsenMousaviAverageElephant52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 " + className : "tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52"}
+      className={className ? "puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 " + className : "puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52"}
       style={{ display: "contents" }}
     >
       <div className="search-bar">

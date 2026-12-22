@@ -8,7 +8,7 @@ export interface LoaderGaganGvWetDolphin100Props {
 export function LoaderGaganGvWetDolphin100({ text = "L", className }: LoaderGaganGvWetDolphin100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-gagan-gv-wet-dolphin-100 " + className : "tgh-uiverse-loader-gagan-gv-wet-dolphin-100"}
+      className={className ? "puzel-uiverse-loader-gagan-gv-wet-dolphin-100 " + className : "puzel-uiverse-loader-gagan-gv-wet-dolphin-100"}
       style={{ display: "contents" }}
     >
       <div className="loader">

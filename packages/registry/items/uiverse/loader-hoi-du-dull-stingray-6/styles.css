@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-hoi-du-dull-stingray-6 <!DOCTYPE html>
+.puzel-uiverse-loader-hoi-du-dull-stingray-6 <!DOCTYPE html>
 <html>
 <head>
     <title>loading forever</title>
@@ -8,7 +8,7 @@
   background-color: black;
 }
 
-.tgh-uiverse-loader-hoi-du-dull-stingray-6 .loading {
+.puzel-uiverse-loader-hoi-du-dull-stingray-6 .loading {
   width: 50px;
   height: 50px;
   display: inline-block;
@@ -18,10 +18,10 @@
   animation-duration: 4s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  animation-name: loadingAnimation-tgh-uiverse-loader-hoi-du-dull-stingray-6;
+  animation-name: loadingAnimation-puzel-uiverse-loader-hoi-du-dull-stingray-6;
 }
 
-@keyframes loadingAnimation-tgh-uiverse-loader-hoi-du-dull-stingray-6 {
+@keyframes loadingAnimation-puzel-uiverse-loader-hoi-du-dull-stingray-6 {
   0% {
     border-radius: 50% 50% 50% 50%;
     transform: rotate(0deg);

@@ -8,7 +8,7 @@ export interface LoaderGalahhadColdYak10Props {
 export function LoaderGalahhadColdYak10({ text = "Synchronization", className }: LoaderGalahhadColdYak10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-galahhad-cold-yak-10 " + className : "tgh-uiverse-loader-galahhad-cold-yak-10"}
+      className={className ? "puzel-uiverse-loader-galahhad-cold-yak-10 " + className : "puzel-uiverse-loader-galahhad-cold-yak-10"}
       style={{ display: "contents" }}
     >
       <div className="ui-abstergo">

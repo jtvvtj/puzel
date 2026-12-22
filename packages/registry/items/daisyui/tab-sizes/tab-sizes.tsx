@@ -8,7 +8,7 @@ export interface TabSizesProps {
 export function TabSizes({ text = "Xsmall", className }: TabSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="tablist" className="tabs tabs-lift tabs-xs">

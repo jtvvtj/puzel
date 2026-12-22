@@ -1,8 +1,8 @@
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox {
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox {
   display: none;
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-button {
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,19 +23,19 @@
   white-space: nowrap;
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox:checked + .send-button .message {
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox:checked + .send-button .message {
   opacity: 0;
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox:checked + .send-button .message-sent {
-  animation: fadeIn-tgh-uiverse-button-kinghendrie-heavy-wombat-40 3s forwards;
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox:checked + .send-button .message-sent {
+  animation: fadeIn-puzel-uiverse-button-kinghendrie-heavy-wombat-40 3s forwards;
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox:checked + .send-button svg {
-  animation: send-tgh-uiverse-button-kinghendrie-heavy-wombat-40 1s forwards;
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-checkbox:checked + .send-button svg {
+  animation: send-puzel-uiverse-button-kinghendrie-heavy-wombat-40 1s forwards;
 }
 
-@keyframes rotate-hover-tgh-uiverse-button-kinghendrie-heavy-wombat-40 {
+@keyframes rotate-hover-puzel-uiverse-button-kinghendrie-heavy-wombat-40 {
   0% {
     transform: rotate(0);
   }
@@ -44,7 +44,7 @@
   }
 }
 
-@keyframes send-tgh-uiverse-button-kinghendrie-heavy-wombat-40 {
+@keyframes send-puzel-uiverse-button-kinghendrie-heavy-wombat-40 {
   0% {
     transform: translateX(0) rotate(40deg);
   }
@@ -53,7 +53,7 @@
   }
 }
 
-@keyframes fadeIn-tgh-uiverse-button-kinghendrie-heavy-wombat-40 {
+@keyframes fadeIn-puzel-uiverse-button-kinghendrie-heavy-wombat-40 {
   0% {
     opacity: 0;
   }
@@ -62,7 +62,7 @@
   }
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-button .message-sent {
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-button .message-sent {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -71,14 +71,14 @@
   color: #125b96;
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-button:hover {
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-button:hover {
   background-color: #e0e0e0;
   box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.1),
     3px 3px 7px rgba(0, 0, 0, 0.15);
   transform: translateY(-2px);
 }
 
-.tgh-uiverse-button-kinghendrie-heavy-wombat-40 .send-button:hover svg {
-  animation: rotate-hover-tgh-uiverse-button-kinghendrie-heavy-wombat-40 0.2s;
+.puzel-uiverse-button-kinghendrie-heavy-wombat-40 .send-button:hover svg {
+  animation: rotate-hover-puzel-uiverse-button-kinghendrie-heavy-wombat-40 0.2s;
   transform: rotate(40deg);
 }

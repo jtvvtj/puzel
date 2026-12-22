@@ -1,11 +1,11 @@
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .middle {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .middle {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   position: absolute;
 }
 
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar {
   width: 10px;
   height: 70px;
   display: inline-block;
@@ -13,35 +13,35 @@
   border-top-right-radius: 20px;
   border-top-left-radius: 20px;
   box-shadow: 5px 10px 20px inset rgba(255, 23, 25.2);
-  animation: loader-tgh-uiverse-loader-elijahgummer-sweet-earwig-47 1.2s linear infinite;
+  animation: loader-puzel-uiverse-loader-elijahgummer-sweet-earwig-47 1.2s linear infinite;
 }
 
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar1 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar1 {
   animation-delay: 0.1s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar2 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar2 {
   animation-delay: 0.2s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar3 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar3 {
   animation-delay: 0.3s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar4 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar4 {
   animation-delay: 0.4s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar5 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar5 {
   animation-delay: 0.5s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar6 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar6 {
   animation-delay: 0.6s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar7 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar7 {
   animation-delay: 0.7s;
 }
-.tgh-uiverse-loader-elijahgummer-sweet-earwig-47 .bar8 {
+.puzel-uiverse-loader-elijahgummer-sweet-earwig-47 .bar8 {
   animation-delay: 0.8s;
 }
 
-@keyframes loader-tgh-uiverse-loader-elijahgummer-sweet-earwig-47 {
+@keyframes loader-puzel-uiverse-loader-elijahgummer-sweet-earwig-47 {
   0% {
     transform: scaleY(0.1);
     background: transparent; /* Change background to transparent */

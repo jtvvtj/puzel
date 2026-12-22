@@ -1,4 +1,4 @@
-.tgh-uiverse-button-jhavelang-hard-penguin-52 .button {
+.puzel-uiverse-button-jhavelang-hard-penguin-52 .button {
   font-weight: 600;
   padding: 1em 4em 1em 4em;
   border-radius: 4em;
@@ -14,7 +14,7 @@
   box-shadow: 0em 0em 0em 0.3em rgb(251, 213, 213);
   transition: background 0.3s ease;
 }
-.tgh-uiverse-button-jhavelang-hard-penguin-52 .button:hover {
+.puzel-uiverse-button-jhavelang-hard-penguin-52 .button:hover {
   background: rgb(252, 233, 106);
   background: linear-gradient(
     115deg,
@@ -23,7 +23,7 @@
     rgba(248, 180, 180, 1) 100%
   );
 }
-.tgh-uiverse-button-jhavelang-hard-penguin-52 .button:hover {
+.puzel-uiverse-button-jhavelang-hard-penguin-52 .button:hover {
   background: rgb(252, 233, 106);
   background: linear-gradient(
     115deg,
@@ -33,7 +33,7 @@
   );
 }
 
-@keyframes bounce-tgh-uiverse-button-jhavelang-hard-penguin-52 {
+@keyframes bounce-puzel-uiverse-button-jhavelang-hard-penguin-52 {
   0%,
   20%,
   50%,

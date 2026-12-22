@@ -8,7 +8,7 @@ export interface TooltipElijahgummerSlimyBobcat84Props {
 export function TooltipElijahgummerSlimyBobcat84({ text = "Uiverse.io", className }: TooltipElijahgummerSlimyBobcat84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-elijahgummer-slimy-bobcat-84 " + className : "tgh-uiverse-tooltip-elijahgummer-slimy-bobcat-84"}
+      className={className ? "puzel-uiverse-tooltip-elijahgummer-slimy-bobcat-84 " + className : "puzel-uiverse-tooltip-elijahgummer-slimy-bobcat-84"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

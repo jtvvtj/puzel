@@ -8,7 +8,7 @@ export interface InputElijahgummerShortBaboon22Props {
 export function InputElijahgummerShortBaboon22({ text = "Enter your email", className }: InputElijahgummerShortBaboon22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-elijahgummer-short-baboon-22 " + className : "tgh-uiverse-input-elijahgummer-short-baboon-22"}
+      className={className ? "puzel-uiverse-input-elijahgummer-short-baboon-22 " + className : "puzel-uiverse-input-elijahgummer-short-baboon-22"}
       style={{ display: "contents" }}
     >
       <div className="input-field">

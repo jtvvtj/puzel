@@ -6,7 +6,7 @@ export interface InputBoryanakrastevaHardPig16Props {
 export function InputBoryanakrastevaHardPig16({ className }: InputBoryanakrastevaHardPig16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-boryanakrasteva-hard-pig-16 " + className : "tgh-uiverse-input-boryanakrasteva-hard-pig-16"}
+      className={className ? "puzel-uiverse-input-boryanakrasteva-hard-pig-16 " + className : "puzel-uiverse-input-boryanakrasteva-hard-pig-16"}
       style={{ display: "contents" }}
     >
       <div className="input-container">

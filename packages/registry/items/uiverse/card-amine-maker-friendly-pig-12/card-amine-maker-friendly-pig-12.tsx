@@ -8,7 +8,7 @@ export interface CardAmineMakerFriendlyPig12Props {
 export function CardAmineMakerFriendlyPig12({ text = "• Dashboards", className }: CardAmineMakerFriendlyPig12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-amine-maker-friendly-pig-12 " + className : "tgh-uiverse-card-amine-maker-friendly-pig-12"}
+      className={className ? "puzel-uiverse-card-amine-maker-friendly-pig-12 " + className : "puzel-uiverse-card-amine-maker-friendly-pig-12"}
       style={{ display: "contents" }}
     >
       <article className="article-wrapper">

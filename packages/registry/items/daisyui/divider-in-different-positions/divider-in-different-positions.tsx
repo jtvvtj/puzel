@@ -8,7 +8,7 @@ export interface DividerInDifferentPositionsProps {
 export function DividerInDifferentPositions({ text = "Default", className }: DividerInDifferentPositionsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="flex w-full flex-col">

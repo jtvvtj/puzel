@@ -8,7 +8,7 @@ export interface LoaderAndrewDemchenk0NewKangaroo60Props {
 export function LoaderAndrewDemchenk0NewKangaroo60({ className }: LoaderAndrewDemchenk0NewKangaroo60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 " + className : "tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60"}
+      className={className ? "puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 " + className : "puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60"}
       style={{ display: "contents" }}
     >
       <div className="cube-loader">

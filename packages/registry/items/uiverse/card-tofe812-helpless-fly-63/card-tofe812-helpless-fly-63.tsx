@@ -8,7 +8,7 @@ export interface CardTofe812HelplessFly63Props {
 export function CardTofe812HelplessFly63({ text = "Code to Infinity!", className }: CardTofe812HelplessFly63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-tofe812-helpless-fly-63 " + className : "tgh-uiverse-card-tofe812-helpless-fly-63"}
+      className={className ? "puzel-uiverse-card-tofe812-helpless-fly-63 " + className : "puzel-uiverse-card-tofe812-helpless-fly-63"}
       style={{ display: "contents" }}
     >
       <div className="card">

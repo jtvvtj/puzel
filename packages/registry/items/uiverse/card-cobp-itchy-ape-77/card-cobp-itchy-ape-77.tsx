@@ -8,7 +8,7 @@ export interface CardCobpItchyApe77Props {
 export function CardCobpItchyApe77({ text = "Access the list (Topic)", className }: CardCobpItchyApe77Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-cobp-itchy-ape-77 " + className : "tgh-uiverse-card-cobp-itchy-ape-77"}
+      className={className ? "puzel-uiverse-card-cobp-itchy-ape-77 " + className : "puzel-uiverse-card-cobp-itchy-ape-77"}
       style={{ display: "contents" }}
     >
       <div className="card">

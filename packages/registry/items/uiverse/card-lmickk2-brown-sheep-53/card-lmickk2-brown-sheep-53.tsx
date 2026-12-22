@@ -6,7 +6,7 @@ export interface CardLmickk2BrownSheep53Props {
 export function CardLmickk2BrownSheep53({ className }: CardLmickk2BrownSheep53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-lmickk2-brown-sheep-53 " + className : "tgh-uiverse-card-lmickk2-brown-sheep-53"}
+      className={className ? "puzel-uiverse-card-lmickk2-brown-sheep-53 " + className : "puzel-uiverse-card-lmickk2-brown-sheep-53"}
       style={{ display: "contents" }}
     >
       <div className="one-div" />

@@ -3,7 +3,7 @@
  * botón «Pedir a Puzel» le avisa al IDE (postMessage al panel que lo contiene) qué pieza encajar en el proyecto
  * abierto. Fuera del IDE no aparece nada de esto.
  */
-const KEY = 'tgh-host'
+const KEY = 'puzel-host'
 
 export function inIde(): boolean {
   if (typeof window === 'undefined' || window.parent === window) return false

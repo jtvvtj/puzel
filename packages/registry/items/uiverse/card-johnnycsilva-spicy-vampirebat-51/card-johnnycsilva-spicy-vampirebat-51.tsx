@@ -8,7 +8,7 @@ export interface CardJohnnycsilvaSpicyVampirebat51Props {
 export function CardJohnnycsilvaSpicyVampirebat51({ text = "Eliminate the stress of saving money with our innovative solution. We understand that saving is something hard.", className }: CardJohnnycsilvaSpicyVampirebat51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 " + className : "tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51"}
+      className={className ? "puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 " + className : "puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,28 +1,28 @@
-.tgh-uiverse-loader-mrhyddenn-tasty-crab-98 .progress-loader {
+.puzel-uiverse-loader-mrhyddenn-tasty-crab-98 .progress-loader {
   top: 50%;
   left: 50%;
   position: absolute;
   transform: translate(-50%, -50%);
 }
 
-.tgh-uiverse-loader-mrhyddenn-tasty-crab-98 .progress-loader {
+.puzel-uiverse-loader-mrhyddenn-tasty-crab-98 .progress-loader {
   width: 150px;
   background: rgba(236, 236, 238, 0.253);
   height: 3px;
   border-radius: 7px;
 }
 
-.tgh-uiverse-loader-mrhyddenn-tasty-crab-98 .progress {
+.puzel-uiverse-loader-mrhyddenn-tasty-crab-98 .progress {
   content: '';
   width: 1px;
   height: 3px;
   border-radius: 7px;
   background: rgb(255, 255, 255);
   transition: 0.5s;
-  animation: loading1274-tgh-uiverse-loader-mrhyddenn-tasty-crab-98 2s ease infinite;
+  animation: loading1274-puzel-uiverse-loader-mrhyddenn-tasty-crab-98 2s ease infinite;
 }
 
-@keyframes loading1274-tgh-uiverse-loader-mrhyddenn-tasty-crab-98 {
+@keyframes loading1274-puzel-uiverse-loader-mrhyddenn-tasty-crab-98 {
   0% {
     width: 0%;
   }

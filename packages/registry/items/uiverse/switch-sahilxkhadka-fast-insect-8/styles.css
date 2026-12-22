@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 .switch {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 .switch {
   position: relative;
   width: 48px;
   height: 48px;
@@ -12,7 +12,7 @@
   transition: all .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-on, .tgh-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-off {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-on, .puzel-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-off {
   width: 100%;
   height: 100%;
   display: flex;
@@ -21,33 +21,33 @@
   transition: all .3s ease-in-out;
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-on {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-on {
   z-index: 4;
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-off {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 .mic-off {
   position: absolute;
   inset: 0;
   z-index: 5;
   opacity: 0;
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 .switch:hover {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 .switch:hover {
   background-color: rgba(60,64,67, 0.8);
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox {
   display: none;
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox:checked + .switch {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox:checked + .switch {
   background-color: red
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox:checked + .switch .mic-off {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox:checked + .switch .mic-off {
   opacity: 1;
 }
 
-.tgh-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox:active + .switch {
+.puzel-uiverse-switch-sahilxkhadka-fast-insect-8 #checkbox:active + .switch {
   scale: 1.2;
 }

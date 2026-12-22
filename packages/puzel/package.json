@@ -1,9 +1,9 @@
 {
-  "name": "@tgh/puzel",
+  "name": "@puzel/puzel",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Puzel: ve tu app como un puzzle y la arma con piezas de la biblioteca de tgh para gastar menos tokens.",
+  "description": "Puzel: ve tu app como un puzzle y la arma con piezas de la biblioteca de Puzel para gastar menos tokens.",
   "exports": {
     ".": "./src/index.ts",
     "./agent": "./src/agent.ts"
@@ -20,8 +20,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@tgh/exporter": "workspace:*",
-    "@tgh/registry": "workspace:*",
+    "@puzel/exporter": "workspace:*",
+    "@puzel/registry": "workspace:*",
     "minisearch": "^7.2.0",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"

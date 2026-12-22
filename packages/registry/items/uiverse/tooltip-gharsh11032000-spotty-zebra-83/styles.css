@@ -1,5 +1,5 @@
 /* This is an example, feel free to delete this code */
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container {
   --background: #333333;
   --color: #e8e8e8;
   position: relative;
@@ -18,7 +18,7 @@
   border: 2px solid var(--color);
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .text {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .text {
   position: absolute;
   top: 0;
   left: 0;
@@ -31,7 +31,7 @@
   transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container span:last-child {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container span:last-child {
   position: absolute;
   top: 0%;
   left: 100%;
@@ -49,7 +49,7 @@
   place-items: center;
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip {
   position: absolute;
   top: 0;
   left: 50%;
@@ -69,7 +69,7 @@
   box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip::before {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.6em;
@@ -80,34 +80,34 @@
   background: var(--background);
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover .tooltip {
   top: -100%;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   scale: 1;
-  animation: shake-tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 0.5s ease-in-out both;
+  animation: shake-puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 0.5s ease-in-out both;
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover {
   box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px;
   color: white;
   border-color: transparent;
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover span:last-child {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover span:last-child {
   transform: scale(1);
   left: 0;
 }
 
-.tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover .text {
+.puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 .tooltip-container:hover .text {
   opacity: 0;
   top: 0%;
   left: 100%;
   transform: scale(0);
 }
 
-@keyframes shake-tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 {
+@keyframes shake-puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 {
   0% {
     rotate: 0;
   }

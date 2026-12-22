@@ -6,7 +6,7 @@ export interface LoaderZadrusSweetDragon8Props {
 export function LoaderZadrusSweetDragon8({ className }: LoaderZadrusSweetDragon8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-zadrus-sweet-dragon-8 " + className : "tgh-uiverse-loader-zadrus-sweet-dragon-8"}
+      className={className ? "puzel-uiverse-loader-zadrus-sweet-dragon-8 " + className : "puzel-uiverse-loader-zadrus-sweet-dragon-8"}
       style={{ display: "contents" }}
     >
       <div className="loading">

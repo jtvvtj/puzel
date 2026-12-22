@@ -1,4 +1,4 @@
-.tgh-uiverse-button-tsiangana-curly-rat-7 .botao {
+.puzel-uiverse-button-tsiangana-curly-rat-7 .botao {
   width: 125px;
   height: 45px;
   border-radius: 20px;
@@ -17,26 +17,26 @@
   transition: .5s linear;
 }
 
-.tgh-uiverse-button-tsiangana-curly-rat-7 .botao .mysvg {
+.puzel-uiverse-button-tsiangana-curly-rat-7 .botao .mysvg {
   display: none;
 }
 
-.tgh-uiverse-button-tsiangana-curly-rat-7 .botao:hover {
+.puzel-uiverse-button-tsiangana-curly-rat-7 .botao:hover {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   transition: .5s linear;
 }
 
-.tgh-uiverse-button-tsiangana-curly-rat-7 .botao:hover .texto {
+.puzel-uiverse-button-tsiangana-curly-rat-7 .botao:hover .texto {
   display: none;
 }
 
-.tgh-uiverse-button-tsiangana-curly-rat-7 .botao:hover .mysvg {
+.puzel-uiverse-button-tsiangana-curly-rat-7 .botao:hover .mysvg {
   display: inline;
 }
 
-.tgh-uiverse-button-tsiangana-curly-rat-7 .botao:hover::before {
+.puzel-uiverse-button-tsiangana-curly-rat-7 .botao:hover::before {
   content: '';
   position: absolute;
   top: -3px;
@@ -47,10 +47,10 @@
   border-top: 3.5px solid #fff;
   border-right: 3.5px solid #fff;
   border-radius: 50%;
-  animation: animateC-tgh-uiverse-button-tsiangana-curly-rat-7 2s linear infinite;
+  animation: animateC-puzel-uiverse-button-tsiangana-curly-rat-7 2s linear infinite;
 }
 
-@keyframes animateC-tgh-uiverse-button-tsiangana-curly-rat-7 {
+@keyframes animateC-puzel-uiverse-button-tsiangana-curly-rat-7 {
   0% {
     transform: rotate(0deg);
   }

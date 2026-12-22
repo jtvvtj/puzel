@@ -1,4 +1,4 @@
-.tgh-uiverse-card-vd232004-orange-cougar-84 .card {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .card {
   width: 190px;
   height: 254px;
   border-radius: 20px;
@@ -11,7 +11,7 @@
   overflow: visible;
 }
 
-.tgh-uiverse-card-vd232004-orange-cougar-84 .card-details {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .card-details {
   color: rgb(162, 0, 255);
   height: 100%;
   gap: .5em;
@@ -20,7 +20,7 @@
   font-family: 'Courier New', Courier, monospace;
 }
 
-.tgh-uiverse-card-vd232004-orange-cougar-84 .card-button {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .card-button {
   text-decoration: none;
   text-align: center;
   -webkit-transform: translate(-50%, 125%);
@@ -43,24 +43,24 @@
   font-family: 'Courier New', Courier, monospace;
 }
 
-.tgh-uiverse-card-vd232004-orange-cougar-84 .text-body {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .text-body {
   color: rgb(134, 134, 134);
 }
 
 /*Text*/
-.tgh-uiverse-card-vd232004-orange-cougar-84 .text-title {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .text-title {
   font-size: 1.5em;
   font-weight: bold;
 }
 
 /*Hover*/
-.tgh-uiverse-card-vd232004-orange-cougar-84 .card:hover {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .card:hover {
   border-color: #6c00f8;
   -webkit-box-shadow: 10px 5px 18px 0 rgba(255, 255, 255, 0.877);
   box-shadow: 10px 5px 18px 0 rgba(255, 255, 255, 0.877);
 }
 
-.tgh-uiverse-card-vd232004-orange-cougar-84 .card:hover .card-button {
+.puzel-uiverse-card-vd232004-orange-cougar-84 .card:hover .card-button {
   -webkit-transform: translate(-50%, 50%);
   -ms-transform: translate(-50%, 50%);
   transform: translate(-50%, 50%);

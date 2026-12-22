@@ -8,7 +8,7 @@ export interface ButtonZebra76966PoliteApe16Props {
 export function ButtonZebra76966PoliteApe16({ text = "Join now", className }: ButtonZebra76966PoliteApe16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-zebra76966-polite-ape-16 " + className : "tgh-uiverse-button-zebra76966-polite-ape-16"}
+      className={className ? "puzel-uiverse-button-zebra76966-polite-ape-16 " + className : "puzel-uiverse-button-zebra76966-polite-ape-16"}
       style={{ display: "contents" }}
     >
       <button className="rainbow-btn">

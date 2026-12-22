@@ -1,4 +1,4 @@
-.tgh-uiverse-card-benjimich-nervous-goose-2 .card {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,30 +9,30 @@
   transition: all 1s ease;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .card:hover {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .card:hover {
   box-shadow: 0 0 20px 8px rgb(218, 127, 242);
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .heading {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .heading {
   font-size: 28px;
   margin-bottom: 2em;
   text-align: center;
   color: #fffffe;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .heading span {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .heading span {
   color: rgb(218, 127, 242);
   font-weight: 700;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .content {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .item {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .item {
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -49,16 +49,16 @@
   transition: all .3s ease;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .item:hover {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .item:hover {
   transform: translateY(-4px);
   background-size: 100% 100%;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 .item svg {
+.puzel-uiverse-card-benjimich-nervous-goose-2 .item svg {
   margin-right: 1em;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 button {
+.puzel-uiverse-card-benjimich-nervous-goose-2 button {
   cursor: pointer;
   border: none;
   margin-top: 2em;
@@ -71,7 +71,7 @@
   transition: all .2s ease;
 }
 
-.tgh-uiverse-card-benjimich-nervous-goose-2 button:hover {
+.puzel-uiverse-card-benjimich-nervous-goose-2 button:hover {
   background: #fff;
   letter-spacing: .1em;
   box-shadow: 0 0 8px 4px #fff;

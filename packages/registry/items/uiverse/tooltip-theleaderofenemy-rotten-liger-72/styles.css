@@ -1,16 +1,16 @@
-.tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip-container {
+.puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip-container {
   position: relative;
   display: inline-block;
   margin: 20px;
 }
 
-.tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .text {
+.puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .text {
   color: #333;
   font-size: 18px;
   cursor: pointer;
 }
 
-.tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip {
+.puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip {
   position: absolute;
   top: 100%;
   left: 50%;
@@ -26,7 +26,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip::before {
+.puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip::before {
   content: "";
   position: absolute;
   bottom: 100%;
@@ -37,7 +37,7 @@
   transform: translateX(-50%);
 }
 
-.tgh-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-theleaderofenemy-rotten-liger-72 .tooltip-container:hover .tooltip {
   top: 120%;
   opacity: 1;
   visibility: visible;

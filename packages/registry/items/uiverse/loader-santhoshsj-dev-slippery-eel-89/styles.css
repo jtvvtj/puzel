@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 .loader {
+.puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 .loader {
   position: relative;
   width: 92px;
   height: 180px;
@@ -10,10 +10,10 @@
   background-repeat: no-repeat;
   background-size: 10px 10px , 84px 162px;
   background-position: center 2px, 4px 8px;
-  animation: lightUp-tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 6s linear infinite alternate;
+  animation: lightUp-puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 6s linear infinite alternate;
 }
 
-.tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 .loader:before {
+.puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 .loader:before {
   content: '';
   position: absolute;
   left: 50%;
@@ -27,10 +27,10 @@
   background-repeat: no-repeat;
   background-position: center 4px , center top, center 5px;
   background-size: 11px 11px , 7px 4px ,  2px 100%;
-  animation: plugin-tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 6s linear infinite alternate;
+  animation: plugin-puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 6s linear infinite alternate;
 }
 
-.tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 .loader:after {
+.puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 .loader:after {
   content: '';
   width: 30px;
   height: 60px;
@@ -45,10 +45,10 @@
   left: 50%;
   position: absolute;
   transform: translate(-50% , -50%);
-  animation: charging-tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 6s linear infinite alternate;
+  animation: charging-puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 6s linear infinite alternate;
 }
 
-@keyframes charging-tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 {
+@keyframes charging-puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 {
   0%  , 25% {
     opacity: 0;
     background-size: 12px 4px, 30px 52px , 30px 0px , 30px 56px;
@@ -65,7 +65,7 @@
   }
 }
 
-@keyframes lightUp-tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 {
+@keyframes lightUp-puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 {
   0%  , 25% {
     background-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 0%,rgba(0,0,0,1) 4%,rgba(81,81,81,1) 14%,rgba(44,44,44,1) 26%,rgba(2,2,2,1) 53%,rgba(2,2,2,1) 65%,rgba(2,2,2,0) 66%),
       linear-gradient(#111, #111);
@@ -77,7 +77,7 @@
   }
 }
 
-@keyframes plugin-tgh-uiverse-loader-santhoshsj-dev-slippery-eel-89 {
+@keyframes plugin-puzel-uiverse-loader-santhoshsj-dev-slippery-eel-89 {
   0% , 25% {
     top: 190px;
     background-position: center 4px , center top, center 5px;

@@ -8,7 +8,7 @@ export interface MegamenuWithoutArrowsProps {
 export function MegamenuWithoutArrows({ buttonText = "One", className }: MegamenuWithoutArrowsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="megamenu p-2 border border-base-300">

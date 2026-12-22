@@ -1,23 +1,23 @@
 /* Body */
-.tgh-uiverse-form-mi-series-blue-mule-76 .container {
+.puzel-uiverse-form-mi-series-blue-mule-76 .container {
   display: grid;
   grid-template-columns: auto;
   gap: 0px;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 hr {
+.puzel-uiverse-form-mi-series-blue-mule-76 hr {
   height: 1px;
   background-color: #E5C7C5;
   border: none;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .card {
+.puzel-uiverse-form-mi-series-blue-mule-76 .card {
   width: 400px;
   background: #F4E2DE;
   box-shadow: 0px 187px 75px rgba(0, 0, 0, 0.01), 0px 105px 63px rgba(0, 0, 0, 0.05), 0px 47px 47px rgba(0, 0, 0, 0.09), 0px 12px 26px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .title {
+.puzel-uiverse-form-mi-series-blue-mule-76 .title {
   width: 100%;
   height: 40px;
   position: relative;
@@ -31,22 +31,22 @@
 }
 
 /* Cart */
-.tgh-uiverse-form-mi-series-blue-mule-76 .cart {
+.puzel-uiverse-form-mi-series-blue-mule-76 .cart {
   border-radius: 19px 19px 0px 0px;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .cart .steps {
+.puzel-uiverse-form-mi-series-blue-mule-76 .cart .steps {
   display: flex;
   flex-direction: column;
   padding: 20px;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .cart .steps .step {
+.puzel-uiverse-form-mi-series-blue-mule-76 .cart .steps .step {
   display: grid;
   gap: 10px;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .cart .steps .step span {
+.puzel-uiverse-form-mi-series-blue-mule-76 .cart .steps .step span {
   font-size: 13px;
   font-weight: 600;
   color: #000000;
@@ -54,21 +54,21 @@
   display: block;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .cart .steps .step p {
+.puzel-uiverse-form-mi-series-blue-mule-76 .cart .steps .step p {
   font-size: 11px;
   font-weight: 600;
   color: #000000;
 }
 
 /* Promo */
-.tgh-uiverse-form-mi-series-blue-mule-76 .promo form {
+.puzel-uiverse-form-mi-series-blue-mule-76 .promo form {
   display: grid;
   grid-template-columns: 1fr 80px;
   gap: 10px;
   padding: 0px;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .input_field {
+.puzel-uiverse-form-mi-series-blue-mule-76 .input_field {
   width: auto;
   height: 36px;
   padding: 0 0 0 12px;
@@ -79,13 +79,13 @@
   transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .input_field:focus {
+.puzel-uiverse-form-mi-series-blue-mule-76 .input_field:focus {
   border: 1px solid transparent;
   box-shadow: 0px 0px 0px 2px #F3D2C9;
   background-color: #F4E2DE;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .promo form button {
+.puzel-uiverse-form-mi-series-blue-mule-76 .promo form button {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -106,28 +106,28 @@
 }
 
 /* Checkout */
-.tgh-uiverse-form-mi-series-blue-mule-76 .payments .details {
+.puzel-uiverse-form-mi-series-blue-mule-76 .payments .details {
   display: grid;
   grid-template-columns: 10fr 1fr;
   padding: 0px;
   gap: 5px;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .payments .details span:nth-child(odd) {
+.puzel-uiverse-form-mi-series-blue-mule-76 .payments .details span:nth-child(odd) {
   font-size: 12px;
   font-weight: 600;
   color: #000000;
   margin: auto auto auto 0;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .payments .details span:nth-child(even) {
+.puzel-uiverse-form-mi-series-blue-mule-76 .payments .details span:nth-child(even) {
   font-size: 13px;
   font-weight: 600;
   color: #000000;
   margin: auto 0 auto auto;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .checkout .footer {
+.puzel-uiverse-form-mi-series-blue-mule-76 .checkout .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -135,14 +135,14 @@
   background-color: #ECC2C0;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .price {
+.puzel-uiverse-form-mi-series-blue-mule-76 .price {
   position: relative;
   font-size: 22px;
   color: #2B2B2F;
   font-weight: 900;
 }
 
-.tgh-uiverse-form-mi-series-blue-mule-76 .checkout .checkout-btn {
+.puzel-uiverse-form-mi-series-blue-mule-76 .checkout .checkout-btn {
   display: flex;
   flex-direction: row;
   justify-content: center;

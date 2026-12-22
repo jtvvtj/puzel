@@ -6,7 +6,7 @@ export interface PatternPriyanshugupta28RareCow19Props {
 export function PatternPriyanshugupta28RareCow19({ className }: PatternPriyanshugupta28RareCow19Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-priyanshugupta28-rare-cow-19 " + className : "tgh-uiverse-pattern-priyanshugupta28-rare-cow-19"}
+      className={className ? "puzel-uiverse-pattern-priyanshugupta28-rare-cow-19 " + className : "puzel-uiverse-pattern-priyanshugupta28-rare-cow-19"}
       style={{ display: "contents" }}
     >
       <div className="container" />

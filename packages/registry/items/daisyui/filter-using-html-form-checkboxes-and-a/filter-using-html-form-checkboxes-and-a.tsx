@@ -6,7 +6,7 @@ export interface FilterUsingHtmlFormCheckboxesAndAProps {
 export function FilterUsingHtmlFormCheckboxesAndA({ className }: FilterUsingHtmlFormCheckboxesAndAProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <form className="filter">

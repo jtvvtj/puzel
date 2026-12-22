@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-andretellao-nasty-horse-50 .radio-input input {
+.puzel-uiverse-radio-andretellao-nasty-horse-50 .radio-input input {
   appearance: none;
   background-color: transparent;
   margin: 15px;
@@ -13,7 +13,7 @@
   place-content: center;
 }
 
-.tgh-uiverse-radio-andretellao-nasty-horse-50 .radio-input input::before {
+.puzel-uiverse-radio-andretellao-nasty-horse-50 .radio-input input::before {
   content: "";
   width: 1.65em;
   height: 1.65em;
@@ -25,6 +25,6 @@
   box-shadow: 0 0 20px #dd33ff;
 }
 
-.tgh-uiverse-radio-andretellao-nasty-horse-50 .radio-input input:checked::before {
+.puzel-uiverse-radio-andretellao-nasty-horse-50 .radio-input input:checked::before {
   transform: scale(1.02);
 }

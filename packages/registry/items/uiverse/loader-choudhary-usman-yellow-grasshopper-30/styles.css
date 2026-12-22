@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30 .loader {
+.puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30 .loader {
   width: 40px;
 
   aspect-ratio: 1;
@@ -7,9 +7,9 @@
   background: var(--c), var(--m), var(--c);
   background-size: 16px 8px, 10px 10px;
   background-repeat: no-repeat;
-  animation: l20-1-tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30 1s infinite linear, l20-2-tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30 4s infinite linear -0.4s;
+  animation: l20-1-puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30 1s infinite linear, l20-2-puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30 4s infinite linear -0.4s;
 }
-@keyframes l20-1-tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30 {
+@keyframes l20-1-puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30 {
   0%,
   10% {
     background-position: calc(50% - 8px) 50%, 50% -15px, calc(50% + 8px) 50%;
@@ -26,7 +26,7 @@
       calc(50% + 8px) 50%;
   }
 }
-@keyframes l20-2-tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30 {
+@keyframes l20-2-puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30 {
   0%,
   24.99% {
     transform: rotate(0);

@@ -8,7 +8,7 @@ export interface ButtonVd232004SilentPuma3Props {
 export function ButtonVd232004SilentPuma3({ text = "Hover Me", className }: ButtonVd232004SilentPuma3Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vd232004-silent-puma-3 " + className : "tgh-uiverse-button-vd232004-silent-puma-3"}
+      className={className ? "puzel-uiverse-button-vd232004-silent-puma-3 " + className : "puzel-uiverse-button-vd232004-silent-puma-3"}
       style={{ display: "contents" }}
     >
       <button className="unique-button">

@@ -6,7 +6,7 @@ export interface SwitchShoh2008CowardlyCatfish27Props {
 export function SwitchShoh2008CowardlyCatfish27({ className }: SwitchShoh2008CowardlyCatfish27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-shoh2008-cowardly-catfish-27 " + className : "tgh-uiverse-switch-shoh2008-cowardly-catfish-27"}
+      className={className ? "puzel-uiverse-switch-shoh2008-cowardly-catfish-27 " + className : "puzel-uiverse-switch-shoh2008-cowardly-catfish-27"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-25"><input type="checkbox" /></div>

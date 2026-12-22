@@ -8,7 +8,7 @@ export interface CardXantha01OddEagle16Props {
 export function CardXantha01OddEagle16({ text = "Picture 1", className }: CardXantha01OddEagle16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-xantha01-odd-eagle-16 " + className : "tgh-uiverse-card-xantha01-odd-eagle-16"}
+      className={className ? "puzel-uiverse-card-xantha01-odd-eagle-16 " + className : "puzel-uiverse-card-xantha01-odd-eagle-16"}
       style={{ display: "contents" }}
     >
       <div className="container">

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-sonex-icb-curvy-yak-84 .input, .tgh-uiverse-form-sonex-icb-curvy-yak-84 .btn {
+.puzel-uiverse-form-sonex-icb-curvy-yak-84 .input, .puzel-uiverse-form-sonex-icb-curvy-yak-84 .btn {
   border: 0;
   outline: 0;
   padding: 10px;
@@ -9,14 +9,14 @@
   font-size: 14px;
   border-radius: 18px 18px 0px 0px;
 }
-.tgh-uiverse-form-sonex-icb-curvy-yak-84 .btn {
+.puzel-uiverse-form-sonex-icb-curvy-yak-84 .btn {
   border-radius: 0px 0px 18px 18px;
   background-color: #c6cf9b;
   color: #f6eca9;
   cursor: pointer;
   transition: 0.5s;
 }
-.tgh-uiverse-form-sonex-icb-curvy-yak-84 .form {
+.puzel-uiverse-form-sonex-icb-curvy-yak-84 .form {
   padding: 4px;
   background-color: #f6eca9;
   display: flex;
@@ -24,10 +24,10 @@
   border-radius: 18px;
   box-shadow: 0px 0px 3px 1px #c6cf9b;
 }
-.tgh-uiverse-form-sonex-icb-curvy-yak-84 .form:hover {
+.puzel-uiverse-form-sonex-icb-curvy-yak-84 .form:hover {
   box-shadow: 0px 0px 3px 1px rgb(162, 157, 157);
 }
-.tgh-uiverse-form-sonex-icb-curvy-yak-84 .btn:hover {
+.puzel-uiverse-form-sonex-icb-curvy-yak-84 .btn:hover {
   background-color: #f6eca9;
   color: #c6cf9b;
 }

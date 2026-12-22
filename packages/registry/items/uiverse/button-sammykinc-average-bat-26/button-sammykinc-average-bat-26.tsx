@@ -6,7 +6,7 @@ export interface ButtonSammykincAverageBat26Props {
 export function ButtonSammykincAverageBat26({ className }: ButtonSammykincAverageBat26Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-sammykinc-average-bat-26 " + className : "tgh-uiverse-button-sammykinc-average-bat-26"}
+      className={className ? "puzel-uiverse-button-sammykinc-average-bat-26 " + className : "puzel-uiverse-button-sammykinc-average-bat-26"}
       style={{ display: "contents" }}
     >
       <button className="button">

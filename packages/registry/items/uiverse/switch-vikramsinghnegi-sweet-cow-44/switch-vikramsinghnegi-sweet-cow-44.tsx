@@ -6,7 +6,7 @@ export interface SwitchVikramsinghnegiSweetCow44Props {
 export function SwitchVikramsinghnegiSweetCow44({ className }: SwitchVikramsinghnegiSweetCow44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-vikramsinghnegi-sweet-cow-44 " + className : "tgh-uiverse-switch-vikramsinghnegi-sweet-cow-44"}
+      className={className ? "puzel-uiverse-switch-vikramsinghnegi-sweet-cow-44 " + className : "puzel-uiverse-switch-vikramsinghnegi-sweet-cow-44"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrap">

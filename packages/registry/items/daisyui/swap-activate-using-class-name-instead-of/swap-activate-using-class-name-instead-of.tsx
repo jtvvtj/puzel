@@ -6,7 +6,7 @@ export interface SwapActivateUsingClassNameInsteadOfProps {
 export function SwapActivateUsingClassNameInsteadOf({ className }: SwapActivateUsingClassNameInsteadOfProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="swap text-6xl">

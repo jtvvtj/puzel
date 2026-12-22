@@ -8,7 +8,7 @@ export interface FormAlexruixStupidLion99Props {
 export function FormAlexruixStupidLion99({ text = "Register", className }: FormAlexruixStupidLion99Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-alexruix-stupid-lion-99 " + className : "tgh-uiverse-form-alexruix-stupid-lion-99"}
+      className={className ? "puzel-uiverse-form-alexruix-stupid-lion-99 " + className : "puzel-uiverse-form-alexruix-stupid-lion-99"}
       style={{ display: "contents" }}
     >
       <div className="main">

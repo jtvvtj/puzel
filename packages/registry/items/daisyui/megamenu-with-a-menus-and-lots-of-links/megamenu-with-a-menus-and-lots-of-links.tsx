@@ -8,7 +8,7 @@ export interface MegamenuWithAMenusAndLotsOfLinksProps {
 export function MegamenuWithAMenusAndLotsOfLinks({ buttonText = "Menu", className }: MegamenuWithAMenusAndLotsOfLinksProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <button className="btn sm:hidden" popoverTarget="my-megamenu-3">{buttonText}</button>

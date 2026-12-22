@@ -6,7 +6,7 @@ export interface PatternAadiumSoftPanda93Props {
 export function PatternAadiumSoftPanda93({ className }: PatternAadiumSoftPanda93Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-aadium-soft-panda-93 " + className : "tgh-uiverse-pattern-aadium-soft-panda-93"}
+      className={className ? "puzel-uiverse-pattern-aadium-soft-panda-93 " + className : "puzel-uiverse-pattern-aadium-soft-panda-93"}
       style={{ display: "contents" }}
     >
       <div className="container" />

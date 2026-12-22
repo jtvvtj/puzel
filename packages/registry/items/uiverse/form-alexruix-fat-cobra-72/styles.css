@@ -1,4 +1,4 @@
-.tgh-uiverse-form-alexruix-fat-cobra-72 .card {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .card {
  width: 190px;
  padding: 1.9rem 1.2rem;
  text-align: center;
@@ -6,7 +6,7 @@
 }
 
 /*Inputs*/
-.tgh-uiverse-form-alexruix-fat-cobra-72 .field {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .field {
  margin-top: .5rem;
  display: flex;
  align-items: center;
@@ -17,13 +17,13 @@
  padding: .5em 1em;
 }
 
-.tgh-uiverse-form-alexruix-fat-cobra-72 .input-icon {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .input-icon {
  height: 1em;
  width: 1em;
  fill: #ffeba7;
 }
 
-.tgh-uiverse-form-alexruix-fat-cobra-72 .input-field {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .input-field {
  background: none;
  border: none;
  outline: none;
@@ -32,7 +32,7 @@
 }
 
 /*Text*/
-.tgh-uiverse-form-alexruix-fat-cobra-72 .title {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .title {
  margin-bottom: 1rem;
  font-size: 1.5em;
  font-weight: 500;
@@ -40,7 +40,7 @@
 }
 
 /*Buttons*/
-.tgh-uiverse-form-alexruix-fat-cobra-72 .btn {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .btn {
  margin: 1rem;
  border: none;
  border-radius: 4px;
@@ -54,7 +54,7 @@
  transition: all .3s ease-in-out;
 }
 
-.tgh-uiverse-form-alexruix-fat-cobra-72 .btn-link {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .btn-link {
  color: #f5f5f5;
  display: block;
  font-size: .75em;
@@ -62,17 +62,17 @@
 }
 
 /*Hover & focus*/
-.tgh-uiverse-form-alexruix-fat-cobra-72 .field input:focus::placeholder {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .field input:focus::placeholder {
  opacity: 0;
  transition: opacity .3s;
 }
 
-.tgh-uiverse-form-alexruix-fat-cobra-72 .btn:hover {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .btn:hover {
  background-color: #5e6681;
  color: #ffeba7;
  box-shadow: 0 8px 24px 0 rgb(16 39 112 / 20%);
 }
 
-.tgh-uiverse-form-alexruix-fat-cobra-72 .btn-link:hover {
+.puzel-uiverse-form-alexruix-fat-cobra-72 .btn-link:hover {
  color: #ffeba7;
 }

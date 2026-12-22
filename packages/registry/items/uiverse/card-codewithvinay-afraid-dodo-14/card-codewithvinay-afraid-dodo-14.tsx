@@ -8,7 +8,7 @@ export interface CardCodewithvinayAfraidDodo14Props {
 export function CardCodewithvinayAfraidDodo14({ text = "Hover me!", className }: CardCodewithvinayAfraidDodo14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-codewithvinay-afraid-dodo-14 " + className : "tgh-uiverse-card-codewithvinay-afraid-dodo-14"}
+      className={className ? "puzel-uiverse-card-codewithvinay-afraid-dodo-14 " + className : "puzel-uiverse-card-codewithvinay-afraid-dodo-14"}
       style={{ display: "contents" }}
     >
       <div className="box"><span /><div className="content"><h2>{text}</h2></div></div>

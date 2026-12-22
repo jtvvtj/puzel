@@ -8,7 +8,7 @@ export interface AccordionUsingDetailsProps {
 export function AccordionUsingDetails({ text = "I forgot my password. What should I do?", className }: AccordionUsingDetailsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <details className="collapse bg-base-100 border border-base-300" name="my-accordion-det-1" open>

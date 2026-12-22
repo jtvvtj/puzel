@@ -8,7 +8,7 @@ export interface CardKamehameHaChillySnake91Props {
 export function CardKamehameHaChillySnake91({ text = "Lorem Ipsum", className }: CardKamehameHaChillySnake91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-kamehame-ha-chilly-snake-91 " + className : "tgh-uiverse-card-kamehame-ha-chilly-snake-91"}
+      className={className ? "puzel-uiverse-card-kamehame-ha-chilly-snake-91 " + className : "puzel-uiverse-card-kamehame-ha-chilly-snake-91"}
       style={{ display: "contents" }}
     >
       <div className="cards">

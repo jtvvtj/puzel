@@ -6,7 +6,7 @@ export interface LoaderAbrahamcalsinHotLionfish16Props {
 export function LoaderAbrahamcalsinHotLionfish16({ className }: LoaderAbrahamcalsinHotLionfish16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-abrahamcalsin-hot-lionfish-16 " + className : "tgh-uiverse-loader-abrahamcalsin-hot-lionfish-16"}
+      className={className ? "puzel-uiverse-loader-abrahamcalsin-hot-lionfish-16 " + className : "puzel-uiverse-loader-abrahamcalsin-hot-lionfish-16"}
       style={{ display: "contents" }}
     >
       <div className="jelly-triangle">

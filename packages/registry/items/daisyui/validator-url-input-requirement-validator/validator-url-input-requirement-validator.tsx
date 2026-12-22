@@ -8,7 +8,7 @@ export interface ValidatorUrlInputRequirementValidatorProps {
 export function ValidatorUrlInputRequirementValidator({ text = "Must be valid URL", className }: ValidatorUrlInputRequirementValidatorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input

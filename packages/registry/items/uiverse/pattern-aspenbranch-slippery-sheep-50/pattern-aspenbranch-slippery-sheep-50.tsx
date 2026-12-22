@@ -6,7 +6,7 @@ export interface PatternAspenbranchSlipperySheep50Props {
 export function PatternAspenbranchSlipperySheep50({ className }: PatternAspenbranchSlipperySheep50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-aspenbranch-slippery-sheep-50 " + className : "tgh-uiverse-pattern-aspenbranch-slippery-sheep-50"}
+      className={className ? "puzel-uiverse-pattern-aspenbranch-slippery-sheep-50 " + className : "puzel-uiverse-pattern-aspenbranch-slippery-sheep-50"}
       style={{ display: "contents" }}
     >
       <div className="container" />

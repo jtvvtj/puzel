@@ -1,4 +1,4 @@
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge {
   position: relative;
   text-decoration: none;
   padding: 8px 16px;
@@ -15,7 +15,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge span {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge span {
   width: 25px;
   height: 25px;
   position: absolute;
@@ -25,12 +25,12 @@
   filter: blur(0.5px);
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge span:before, .tgh-uiverse-card-elijahgummer-kind-pig-24 .badge span:after {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge span:before, .puzel-uiverse-card-elijahgummer-kind-pig-24 .badge span:after {
   content: "";
   position: absolute;
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge span:before {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge span:before {
   width: 1px;
   height: 100%;
   left: 12px;
@@ -42,7 +42,7 @@
   );
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge span:after {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge span:after {
   width: 100%;
   height: 1px;
   top: 12px;
@@ -54,16 +54,16 @@
   );
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge:hover span:after {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge:hover span:after {
   display: block;
-  animation: rotate-tgh-uiverse-card-elijahgummer-kind-pig-24 3s ease-in-out; /* Adjust timing as needed */
+  animation: rotate-puzel-uiverse-card-elijahgummer-kind-pig-24 3s ease-in-out; /* Adjust timing as needed */
 }
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge:hover span::before {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge:hover span::before {
   display: block;
-  animation: rotate-tgh-uiverse-card-elijahgummer-kind-pig-24 3s ease-in-out; /* Adjust timing as needed */
+  animation: rotate-puzel-uiverse-card-elijahgummer-kind-pig-24 3s ease-in-out; /* Adjust timing as needed */
 }
 
-@keyframes rotate-tgh-uiverse-card-elijahgummer-kind-pig-24 {
+@keyframes rotate-puzel-uiverse-card-elijahgummer-kind-pig-24 {
   0% {
     transform: rotate(0deg) scale(1);
   }
@@ -75,7 +75,7 @@
   }
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .badge:before {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .badge:before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -91,7 +91,7 @@
   border-radius: 999px;
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .inspired {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .inspired {
   position: absolute;
   bottom: 8%;
   color: rgba(255, 255, 255, 0.5);
@@ -100,6 +100,6 @@
   transition: color 0.2s ease;
 }
 
-.tgh-uiverse-card-elijahgummer-kind-pig-24 .inspired:hover {
+.puzel-uiverse-card-elijahgummer-kind-pig-24 .inspired:hover {
   color: rgba(255, 255, 255, 0.8);
 }

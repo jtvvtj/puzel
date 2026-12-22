@@ -6,7 +6,7 @@ export interface InputJoeWatsonSbfShySnake4Props {
 export function InputJoeWatsonSbfShySnake4({ className }: InputJoeWatsonSbfShySnake4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-joe-watson-sbf-shy-snake-4 " + className : "tgh-uiverse-input-joe-watson-sbf-shy-snake-4"}
+      className={className ? "puzel-uiverse-input-joe-watson-sbf-shy-snake-4 " + className : "puzel-uiverse-input-joe-watson-sbf-shy-snake-4"}
       style={{ display: "contents" }}
     >
       <div className="search">

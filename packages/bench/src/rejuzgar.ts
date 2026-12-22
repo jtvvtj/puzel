@@ -18,7 +18,7 @@ for (const f of lista) {
   const d = JSON.parse(readFileSync(join(raiz!, f), 'utf8'))
   const task = TAREAS_REGLAS.find((t) => t.id === d.task)
   if (!task) continue
-  const dir = mkdtempSync(join(tmpdir(), 'tgh-rejuzgar-'))
+  const dir = mkdtempSync(join(tmpdir(), 'puzel-rejuzgar-'))
   try {
     cpSync(join(reg, 'codigo'), dir, { recursive: true })
     // el código lo escribió un modelo: su .npmrc podría ejecutar programas o leer claves. Se quita, y se instala

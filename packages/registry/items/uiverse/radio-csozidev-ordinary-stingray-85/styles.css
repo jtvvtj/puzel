@@ -1,6 +1,6 @@
 /* Gender selector made by: csozi | Website: www.csozi.hu*/
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .radio-input {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .radio-input {
   display: flex;
   flex-wrap: wrap;
   width: 320px;
@@ -9,7 +9,7 @@
   scale: 0.7;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .radio-input input {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .radio-input input {
   height: 100px;
   width: 100px;
   translate: 0px 55px;
@@ -17,7 +17,7 @@
   z-index: 10;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .card {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .card {
   height: 100px;
   width: 100px;
   border: solid darkgray;
@@ -30,14 +30,14 @@
   color: darkgray;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .logo {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .logo {
   position: absolute;
   top: 10px;
   left: 50%;
   translate: -50% 0px;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .card .title {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .card .title {
   width: 100%;
   position: absolute;
   text-align: center;
@@ -46,31 +46,31 @@
   font-weight: bold;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .i_female:hover ~ .female {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .i_female:hover ~ .female {
   filter: brightness(1.1);
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .i_male:hover ~ .male {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .i_male:hover ~ .male {
   filter: brightness(1.1);
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .i_no-gender:hover ~ .no-gender {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .i_no-gender:hover ~ .no-gender {
   filter: brightness(1.1);
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .i_female:checked ~ .female {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .i_female:checked ~ .female {
   border: solid #ff87bf;
   color: #ff87bf;
   background-color: #ffb8d9;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .i_male:checked ~ .male {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .i_male:checked ~ .male {
   border: solid #3d44ff;
   color: #3d44ff;
   background-color: #85a5ff;
 }
 
-.tgh-uiverse-radio-csozidev-ordinary-stingray-85 .i_no-gender:checked ~ .no-gender {
+.puzel-uiverse-radio-csozidev-ordinary-stingray-85 .i_no-gender:checked ~ .no-gender {
   border: solid #c9c600;
   color: #c9c600;
   background-color: #fffd82;

@@ -8,7 +8,7 @@ export interface ButtonKsaplayStrongPanther58Props {
 export function ButtonKsaplayStrongPanther58({ text = "Play", className }: ButtonKsaplayStrongPanther58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-ksaplay-strong-panther-58 " + className : "tgh-uiverse-button-ksaplay-strong-panther-58"}
+      className={className ? "puzel-uiverse-button-ksaplay-strong-panther-58 " + className : "puzel-uiverse-button-ksaplay-strong-panther-58"}
       style={{ display: "contents" }}
     >
       <button className="btn"><span className="text">{text}</span></button>

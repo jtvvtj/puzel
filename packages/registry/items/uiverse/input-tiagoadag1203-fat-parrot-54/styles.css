@@ -1,4 +1,4 @@
-.tgh-uiverse-input-tiagoadag1203-fat-parrot-54 .input {
+.puzel-uiverse-input-tiagoadag1203-fat-parrot-54 .input {
   max-width: 190px;
   background-color: #1a1a1a;
   border: none;
@@ -8,11 +8,11 @@
   color: white;
 }
 
-.tgh-uiverse-input-tiagoadag1203-fat-parrot-54 .input:focus {
-  animation: rotateShadow-tgh-uiverse-input-tiagoadag1203-fat-parrot-54 2s infinite linear;
+.puzel-uiverse-input-tiagoadag1203-fat-parrot-54 .input:focus {
+  animation: rotateShadow-puzel-uiverse-input-tiagoadag1203-fat-parrot-54 2s infinite linear;
 }
 
-@keyframes rotateShadow-tgh-uiverse-input-tiagoadag1203-fat-parrot-54 {
+@keyframes rotateShadow-puzel-uiverse-input-tiagoadag1203-fat-parrot-54 {
   0% {
     box-shadow: -2px -2px 8px 1px #aa00ff, 2px 2px 8px 1px #3700ff;
   }

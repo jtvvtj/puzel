@@ -8,7 +8,7 @@ export interface FormPhelix652SelfishPug28Props {
 export function FormPhelix652SelfishPug28({ text = "Forgot Password", className }: FormPhelix652SelfishPug28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-phelix652-selfish-pug-28 " + className : "tgh-uiverse-form-phelix652-selfish-pug-28"}
+      className={className ? "puzel-uiverse-form-phelix652-selfish-pug-28 " + className : "puzel-uiverse-form-phelix652-selfish-pug-28"}
       style={{ display: "contents" }}
     >
       <div className="card">

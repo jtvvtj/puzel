@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-sourcesketch-strange-catfish-68 .container {
+.puzel-uiverse-loader-sourcesketch-strange-catfish-68 .container {
   width: 200px;
   height: 200px;
   position: absolute;
@@ -7,10 +7,10 @@
   transform: translate(-50%, -50%);
   margin: auto;
   filter: url("#goo");
-  animation: rotate-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 2s ease-in-out infinite;
+  animation: rotate-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 2s ease-in-out infinite;
 }
 
-.tgh-uiverse-loader-sourcesketch-strange-catfish-68 .dot {
+.puzel-uiverse-loader-sourcesketch-strange-catfish-68 .dot {
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -23,22 +23,22 @@
   margin: auto;
 }
 
-.tgh-uiverse-loader-sourcesketch-strange-catfish-68 .dot-3 {
+.puzel-uiverse-loader-sourcesketch-strange-catfish-68 .dot-3 {
   background-color: #ff1717;
-  animation: dot-3-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 2s ease infinite, index-tgh-uiverse-loader-sourcesketch-strange-catfish-68 6s ease infinite;
+  animation: dot-3-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 2s ease infinite, index-puzel-uiverse-loader-sourcesketch-strange-catfish-68 6s ease infinite;
 }
 
-.tgh-uiverse-loader-sourcesketch-strange-catfish-68 .dot-2 {
+.puzel-uiverse-loader-sourcesketch-strange-catfish-68 .dot-2 {
   background-color: #0051ff;
-  animation: dot-2-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 2s ease infinite, index-tgh-uiverse-loader-sourcesketch-strange-catfish-68 6s -4s ease infinite;
+  animation: dot-2-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 2s ease infinite, index-puzel-uiverse-loader-sourcesketch-strange-catfish-68 6s -4s ease infinite;
 }
 
-.tgh-uiverse-loader-sourcesketch-strange-catfish-68 .dot-1 {
+.puzel-uiverse-loader-sourcesketch-strange-catfish-68 .dot-1 {
   background-color: #ffc400;
-  animation: dot-1-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 2s ease infinite, index-tgh-uiverse-loader-sourcesketch-strange-catfish-68 6s -2s ease infinite;
+  animation: dot-1-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 2s ease infinite, index-puzel-uiverse-loader-sourcesketch-strange-catfish-68 6s -2s ease infinite;
 }
 
-@keyframes dot-3-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 {
+@keyframes dot-3-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 {
   20% {
     transform: scale(1);
   }
@@ -56,7 +56,7 @@
   }
 }
 
-@keyframes dot-2-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 {
+@keyframes dot-2-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 {
   20% {
     transform: scale(1);
   }
@@ -74,7 +74,7 @@
   }
 }
 
-@keyframes dot-1-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 {
+@keyframes dot-1-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 {
   20% {
     transform: scale(1);
   }
@@ -92,7 +92,7 @@
   }
 }
 
-@keyframes rotate-move-tgh-uiverse-loader-sourcesketch-strange-catfish-68 {
+@keyframes rotate-move-puzel-uiverse-loader-sourcesketch-strange-catfish-68 {
   55% {
     transform: translate(-50%, -50%) rotate(0deg);
   }
@@ -104,7 +104,7 @@
   }
 }
 
-@keyframes index-tgh-uiverse-loader-sourcesketch-strange-catfish-68 {
+@keyframes index-puzel-uiverse-loader-sourcesketch-strange-catfish-68 {
   0%,
   100% {
     z-index: 3;

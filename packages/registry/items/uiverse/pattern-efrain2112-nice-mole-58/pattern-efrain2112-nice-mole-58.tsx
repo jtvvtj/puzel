@@ -6,7 +6,7 @@ export interface PatternEfrain2112NiceMole58Props {
 export function PatternEfrain2112NiceMole58({ className }: PatternEfrain2112NiceMole58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-efrain2112-nice-mole-58 " + className : "tgh-uiverse-pattern-efrain2112-nice-mole-58"}
+      className={className ? "puzel-uiverse-pattern-efrain2112-nice-mole-58 " + className : "puzel-uiverse-pattern-efrain2112-nice-mole-58"}
       style={{ display: "contents" }}
     >
       <div className="container" />

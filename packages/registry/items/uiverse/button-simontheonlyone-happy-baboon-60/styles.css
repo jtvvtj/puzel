@@ -1,4 +1,4 @@
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .button {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .button {
   position: relative;
   display: flex;
   align-items: center;
@@ -10,7 +10,7 @@
   background: rgba(235, 252, 254, 0.8);
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .container {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .container {
   position: relative;
   width: 3.5em;
   height: 3.1em;
@@ -18,13 +18,13 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .folder {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .folder {
   content: '';
   position: absolute;
   /* box-shadow: 0 0 5px rgba(0, 0, 0, .3); */
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .folder_one {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .folder_one {
   bottom: 0;
   width: 100%;
   height: 88%;
@@ -37,7 +37,7 @@
     rgb(255, 223, 118));
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .folder_two {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .folder_two {
   top: 5%;
   width: 38%;
   height: 19%;
@@ -48,7 +48,7 @@
   box-shadow: 0 1px 5px -2px rgba(0, 0, 0, .5);
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .folder_two::before {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .folder_two::before {
   content: '';
   position: absolute;
   display: inline;
@@ -61,7 +61,7 @@
   /* background-color: rgb(206, 167, 39); */
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .folder_three {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .folder_three {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,7 +77,7 @@
   box-shadow: 0 0 5px rgba(0, 0, 0, .4);
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .folder_four {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .folder_four {
   left: 1em;
   bottom: .3em;
   width: 1.5em;
@@ -87,7 +87,7 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, .1);
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .active_line {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .active_line {
   content: '';
   position: absolute;
   bottom: 0;
@@ -99,16 +99,16 @@
   transition: all .15s linear;
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .button:active .active_line, .tgh-uiverse-button-simontheonlyone-happy-baboon-60 .button:focus .active_line {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .button:active .active_line, .puzel-uiverse-button-simontheonlyone-happy-baboon-60 .button:focus .active_line {
   width: 2.3em;
   background-color: rgb(41, 126, 255);
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .button:focus .container {
-  animation: wow-tgh-uiverse-button-simontheonlyone-happy-baboon-60 1s forwards;
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .button:focus .container {
+  animation: wow-puzel-uiverse-button-simontheonlyone-happy-baboon-60 1s forwards;
 }
 
-@keyframes wow-tgh-uiverse-button-simontheonlyone-happy-baboon-60 {
+@keyframes wow-puzel-uiverse-button-simontheonlyone-happy-baboon-60 {
   20% {
     scale: .8;
   }
@@ -135,7 +135,7 @@
   }
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .text {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .text {
   content: '';
   position: absolute;
   top: -4.5em;
@@ -153,6 +153,6 @@
   transition: all .25s linear;
 }
 
-.tgh-uiverse-button-simontheonlyone-happy-baboon-60 .button:hover .text {
+.puzel-uiverse-button-simontheonlyone-happy-baboon-60 .button:hover .text {
   opacity: 1;
 }

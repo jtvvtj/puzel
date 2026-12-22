@@ -8,7 +8,7 @@ export interface ButtonDashrathSharmaThinMole87Props {
 export function ButtonDashrathSharmaThinMole87({ text = "Join Now", className }: ButtonDashrathSharmaThinMole87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-dashrath-sharma-thin-mole-87 " + className : "tgh-uiverse-button-dashrath-sharma-thin-mole-87"}
+      className={className ? "puzel-uiverse-button-dashrath-sharma-thin-mole-87 " + className : "puzel-uiverse-button-dashrath-sharma-thin-mole-87"}
       style={{ display: "contents" }}
     >
       <button className="button">

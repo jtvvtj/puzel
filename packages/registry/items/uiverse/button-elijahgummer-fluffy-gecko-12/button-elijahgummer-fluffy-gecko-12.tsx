@@ -10,7 +10,7 @@ export interface ButtonElijahgummerFluffyGecko12Props {
 export function ButtonElijahgummerFluffyGecko12({ text = "C", className }: ButtonElijahgummerFluffyGecko12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-elijahgummer-fluffy-gecko-12 " + className : "tgh-uiverse-button-elijahgummer-fluffy-gecko-12"}
+      className={className ? "puzel-uiverse-button-elijahgummer-fluffy-gecko-12 " + className : "puzel-uiverse-button-elijahgummer-fluffy-gecko-12"}
       style={{ display: "contents" }}
     >
       <input className="toggle-checkbox" id="toggle-checkbox" type="checkbox" />

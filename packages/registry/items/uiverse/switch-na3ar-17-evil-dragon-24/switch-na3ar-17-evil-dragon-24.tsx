@@ -8,7 +8,7 @@ export interface SwitchNa3ar17EvilDragon24Props {
 export function SwitchNa3ar17EvilDragon24({ text = "Download", className }: SwitchNa3ar17EvilDragon24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-na3ar-17-evil-dragon-24 " + className : "tgh-uiverse-switch-na3ar-17-evil-dragon-24"}
+      className={className ? "puzel-uiverse-switch-na3ar-17-evil-dragon-24 " + className : "puzel-uiverse-switch-na3ar-17-evil-dragon-24"}
       style={{ display: "contents" }}
     >
       <div className="container">

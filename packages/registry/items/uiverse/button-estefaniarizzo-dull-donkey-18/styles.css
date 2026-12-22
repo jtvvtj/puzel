@@ -1,4 +1,4 @@
-.tgh-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button {
+.puzel-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button {
   padding: 10px 20px;
   font-size: 18px;
   font-weight: bold;
@@ -16,23 +16,23 @@
   height: 40px;
 }
 
-.tgh-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button:hover {
+.puzel-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button:hover {
   transform: translateY(-2px) rotateX(20deg) rotateY(10deg);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), 0 0 0 4px rgba(0, 0, 0, 0.2) inset;
   background: linear-gradient(45deg, #02ff0e, #fc0000, #ae00ff);
 }
 
-.tgh-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button:focus {
+.puzel-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button:focus {
   outline: none;
 }
 
-.tgh-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button:active {
+.puzel-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button:active {
   transform: translateY(0) scale(1.1) rotate(45deg);
   box-shadow: none;
-  animation: pulse-tgh-uiverse-button-estefaniarizzo-dull-donkey-18 0.5s ease;
+  animation: pulse-puzel-uiverse-button-estefaniarizzo-dull-donkey-18 0.5s ease;
 }
 
-.tgh-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button::before {
+.puzel-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button::before {
   content: "";
   position: absolute;
   top: 4px;
@@ -44,7 +44,7 @@
   z-index: -1;
 }
 
-@keyframes pulse-tgh-uiverse-button-estefaniarizzo-dull-donkey-18 {
+@keyframes pulse-puzel-uiverse-button-estefaniarizzo-dull-donkey-18 {
   0% {
     transform: scale(1);
   }
@@ -56,7 +56,7 @@
   }
 }
 
-.tgh-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button span {
+.puzel-uiverse-button-estefaniarizzo-dull-donkey-18 .custom-button span {
   position: absolute;
   top: 50%;
   left: 50%;

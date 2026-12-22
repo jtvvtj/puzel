@@ -8,7 +8,7 @@ export interface FormJohnCfoSpicyHorse10Props {
 export function FormJohnCfoSpicyHorse10({ text = "Sign in", className }: FormJohnCfoSpicyHorse10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-john-cfo-spicy-horse-10 " + className : "tgh-uiverse-form-john-cfo-spicy-horse-10"}
+      className={className ? "puzel-uiverse-form-john-cfo-spicy-horse-10 " + className : "puzel-uiverse-form-john-cfo-spicy-horse-10"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

@@ -6,7 +6,7 @@ export interface LoaderJamikDevGiantDuck87Props {
 export function LoaderJamikDevGiantDuck87({ className }: LoaderJamikDevGiantDuck87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-jamik-dev-giant-duck-87 " + className : "tgh-uiverse-loader-jamik-dev-giant-duck-87"}
+      className={className ? "puzel-uiverse-loader-jamik-dev-giant-duck-87 " + className : "puzel-uiverse-loader-jamik-dev-giant-duck-87"}
       style={{ display: "contents" }}
     >
       <div className="cube">

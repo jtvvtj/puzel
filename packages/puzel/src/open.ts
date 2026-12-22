@@ -124,7 +124,7 @@ export function prepareProject(dir: string, agent: AgentName, mcpCommand: string
   } else {
     const p = join(dir, 'AGENTS.md')
     const cur = existsSync(p) ? readFileSync(p, 'utf8') : ''
-    const section = `${CODEX_START}\n## Puzel\n\nEste proyecto usa Puzel (servidor MCP «puzel») para armar la interfaz con piezas de la biblioteca de tgh.\n\n${AGENT_INSTRUCTIONS}\n${CODEX_END}`
+    const section = `${CODEX_START}\n## Puzel\n\nEste proyecto usa Puzel (servidor MCP «puzel») para armar la interfaz con piezas de la biblioteca de Puzel.\n\n${AGENT_INSTRUCTIONS}\n${CODEX_END}`
     const next = cur.includes(CODEX_START) ? cur.replace(new RegExp(`${CODEX_START}[\\s\\S]*?${CODEX_END}`), section) : `${cur ? cur.trimEnd() + '\n\n' : ''}${section}\n`
     write('AGENTS.md', next)
   }

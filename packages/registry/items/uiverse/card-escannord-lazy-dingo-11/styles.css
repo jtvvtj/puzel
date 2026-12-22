@@ -1,4 +1,4 @@
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card {
   background-color: black;
   box-shadow: 5px 5px 2px rgb(43, 44, 44);
   position: relative;
@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card button {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card button {
   width: 100%;
   background-color: blue;
   color: white;
@@ -21,35 +21,35 @@
   transition: box-shadow .5s;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card * {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card * {
   position: relative;
   z-index: 2;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card button:hover {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card button:hover {
   box-shadow: 7px 7px  lightblue;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card .heading {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card .heading {
   color: rgb(171, 171, 236);
   font-weight: bolder;
   text-transform: uppercase;
   font-size: 22px;
-  animation: lim-tgh-uiverse-card-escannord-lazy-dingo-11 5s infinite  alternate-reverse;
+  animation: lim-puzel-uiverse-card-escannord-lazy-dingo-11 5s infinite  alternate-reverse;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card button:active {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card button:active {
   box-shadow: 1px 1px lightblue;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card .item {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card .item {
   background-color: rgba(23, 19, 26,.8);
   margin: 10px 0;
   padding: 5px 15px;
   position: relative;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card .item::before {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card .item::before {
   content: " ";
   position: absolute;
   display: inline-block;
@@ -60,7 +60,7 @@
   top: -5px;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card .item::after {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card .item::after {
   content: " ";
   position: absolute;
   width: 0;
@@ -73,17 +73,17 @@
   bottom: 3px;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card .item:hover {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card .item:hover {
   transform: scale(1.01);
   background-color: grey;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card .item svg {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card .item svg {
   vertical-align: middle;
   margin-right: 10px;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card:active:before {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card:active:before {
   content: "";
   position: absolute;
   top: -10px;
@@ -93,15 +93,15 @@
   z-index: -1;
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.1);
-  animation: ripple-tgh-uiverse-card-escannord-lazy-dingo-11 5s linear;
+  animation: ripple-puzel-uiverse-card-escannord-lazy-dingo-11 5s linear;
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card:hover {
-  animation: shake-tgh-uiverse-card-escannord-lazy-dingo-11 0.5s linear;
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card:hover {
+  animation: shake-puzel-uiverse-card-escannord-lazy-dingo-11 0.5s linear;
   box-shadow: 0px 0px 20px rgb(168, 168, 168);
 }
 
-@keyframes ripple-tgh-uiverse-card-escannord-lazy-dingo-11 {
+@keyframes ripple-puzel-uiverse-card-escannord-lazy-dingo-11 {
   0% {
     transform: scale(1);
     opacity: 0.5;
@@ -113,7 +113,7 @@
   }
 }
 
-@keyframes shake-tgh-uiverse-card-escannord-lazy-dingo-11 {
+@keyframes shake-puzel-uiverse-card-escannord-lazy-dingo-11 {
   0% {
     transform: rotate(10deg) translate(20px);
   }
@@ -135,7 +135,7 @@
   }
 }
 
-.tgh-uiverse-card-escannord-lazy-dingo-11 .card::after {
+.puzel-uiverse-card-escannord-lazy-dingo-11 .card::after {
   content: " ";
   position: absolute;
   display: inline-block;
@@ -154,10 +154,10 @@
   radial-gradient(closest-side, #3f87a646, #ebf8e13d, #3cd1f654),
    linear-gradient(315deg, rgba(101, 0, 94, 0.308) 3%, rgba(60,132,206,1) 38%, rgba(48, 238, 225, 0.301) 68%, rgba(18, 21, 27, 0.37) 98%);
   background-size: 1% 1%;
-  animation: wavy-tgh-uiverse-card-escannord-lazy-dingo-11 20s linear infinite alternate-reverse;
+  animation: wavy-puzel-uiverse-card-escannord-lazy-dingo-11 20s linear infinite alternate-reverse;
 }
 
-@keyframes wavy-tgh-uiverse-card-escannord-lazy-dingo-11 {
+@keyframes wavy-puzel-uiverse-card-escannord-lazy-dingo-11 {
   0% {
     background-position-x: 0;
     transform: translate(-50%,-50%) rotate(0deg);
@@ -182,7 +182,7 @@
   }
 }
 
-@keyframes lim-tgh-uiverse-card-escannord-lazy-dingo-11 {
+@keyframes lim-puzel-uiverse-card-escannord-lazy-dingo-11 {
   0% {
     text-shadow: 2px 2px 10px white;
   }

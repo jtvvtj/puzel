@@ -6,7 +6,7 @@ export interface LoaderJkhugerSelfishBulldog36Props {
 export function LoaderJkhugerSelfishBulldog36({ className }: LoaderJkhugerSelfishBulldog36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-jkhuger-selfish-bulldog-36 " + className : "tgh-uiverse-loader-jkhuger-selfish-bulldog-36"}
+      className={className ? "puzel-uiverse-loader-jkhuger-selfish-bulldog-36 " + className : "puzel-uiverse-loader-jkhuger-selfish-bulldog-36"}
       style={{ display: "contents" }}
     >
       <div className="section-center">

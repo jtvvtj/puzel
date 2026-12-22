@@ -1,6 +1,6 @@
 # Auditoría de los arquetipos de infraestructura
 
-Generada el 2026-12-16 con `pnpm --filter @tgh/catalog exec tsx src/infra-audit.ts`. Sin red: usa la configuración ya leída de cada repo.
+Generada el 2026-12-16 con `pnpm --filter @puzel/catalog exec tsx src/infra-audit.ts`. Sin red: usa la configuración ya leída de cada repo.
 
 ## Resumen
 

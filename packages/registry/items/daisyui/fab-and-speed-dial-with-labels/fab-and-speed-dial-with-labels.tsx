@@ -8,7 +8,7 @@ export interface FabAndSpeedDialWithLabelsProps {
 export function FabAndSpeedDialWithLabels({ text = "A", className }: FabAndSpeedDialWithLabelsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="fab">

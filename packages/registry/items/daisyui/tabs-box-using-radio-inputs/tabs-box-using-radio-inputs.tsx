@@ -6,7 +6,7 @@ export interface TabsBoxUsingRadioInputsProps {
 export function TabsBoxUsingRadioInputs({ className }: TabsBoxUsingRadioInputsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* name of each tab group should be unique */}

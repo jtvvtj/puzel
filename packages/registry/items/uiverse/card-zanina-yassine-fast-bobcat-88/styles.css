@@ -1,11 +1,11 @@
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .container {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .container {
   height: fit-content;
   display: flex;
   box-shadow: 0px 187px 75px rgba(0, 0, 0, 0.01), 0px 105px 63px rgba(0, 0, 0, 0.05), 0px 47px 47px rgba(0, 0, 0, 0.09), 0px 12px 26px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
   border-radius: 9px;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .login-form {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .login-form {
   width: 350px;
   height: auto;
   display: flex;
@@ -16,14 +16,14 @@
   background-color: #fff;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .header {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .header {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: 15px 0;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .title {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .title {
   font-weight: 700;
   font-size: 15px;
   line-height: 21px;
@@ -32,7 +32,7 @@
   margin-bottom: 10px;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .description {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .description {
   max-width: 80%;
   margin: auto;
   font-weight: 600;
@@ -42,7 +42,7 @@
   color: #5F5D6B;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .input_container {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .input_container {
   width: 100%;
   height: fit-content;
   position: relative;
@@ -51,7 +51,7 @@
   gap: 5px;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .icon {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .icon {
   width: 20px;
   position: absolute;
   z-index: 99;
@@ -59,7 +59,7 @@
   bottom: 9px;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .input_field {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .input_field {
   width: auto;
   height: 40px;
   padding: 0 0 0 40px;
@@ -71,13 +71,13 @@
   transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .input_field:focus {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .input_field:focus {
   border: 1px solid transparent;
   box-shadow: 0px 0px 0px 2px #115DFC;
   background-color: transparent;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .sign-in_btn {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .sign-in_btn {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -97,12 +97,12 @@
   transition: all 0.6s cubic-bezier(0.15, 0.83, 0.66, 1);
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .sign-in_btn:hover {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .sign-in_btn:hover {
   transform: scale(1.01) translateY(-2px);
   box-shadow: 0 10px 20px 0#054eed6b;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .testimonial {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .testimonial {
   width: 250px;
   height: auto;
   display: flex;
@@ -115,21 +115,21 @@
   border-radius: 0 9px 9px 0;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .testimonial p {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .testimonial p {
   color: #4d4c6d;
   font-size: 11px;
   text-align: center;
   font-weight: 600;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .user-profile-picture {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .user-profile-picture {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   background-color: #00000011;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .user {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .user {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -137,14 +137,14 @@
   gap: 3px;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .username {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .username {
   color: #4d4c6d;
   font-size: 11px;
   text-align: center;
   font-weight: 600;
 }
 
-.tgh-uiverse-card-zanina-yassine-fast-bobcat-88 .occupation {
+.puzel-uiverse-card-zanina-yassine-fast-bobcat-88 .occupation {
   color: rgb(141, 140, 161);
   font-size: 10px;
   text-align: center;

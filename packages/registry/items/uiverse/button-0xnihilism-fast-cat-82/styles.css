@@ -1,4 +1,4 @@
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button {
   display: flex;
   align-items: center;
   width: 169px;
@@ -18,7 +18,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button::before {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -37,7 +37,7 @@
   opacity: 0;
 }
 
-@keyframes slide-tgh-uiverse-button-0xnihilism-fast-cat-82 {
+@keyframes slide-puzel-uiverse-button-0xnihilism-fast-cat-82 {
   0% {
     left: -100%;
   }
@@ -46,20 +46,20 @@
   }
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover::before {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover::before {
   /* Show the pseudo-element on hover */
   opacity: 1;
-  animation: slide-tgh-uiverse-button-0xnihilism-fast-cat-82 2s infinite;
+  animation: slide-puzel-uiverse-button-0xnihilism-fast-cat-82 2s infinite;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover {
   transform: translate(-4px, -4px);
   box-shadow: 10px 10px 0 #000;
   background-color: #000;
   color: #fff;
 }
 
-@keyframes slide-tgh-uiverse-button-0xnihilism-fast-cat-82 {
+@keyframes slide-puzel-uiverse-button-0xnihilism-fast-cat-82 {
   0% {
     left: -100%;
   }
@@ -68,7 +68,7 @@
   }
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:active {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:active {
   transform: translate(4px, 4px);
   box-shadow: 0px 0px 0 #00a4ef;
   background-color: #fff;
@@ -78,7 +78,7 @@
 
 /* Rest of the CSS remains the same */
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .ms-logo {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .ms-logo {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1px;
@@ -91,33 +91,33 @@
   z-index: 1;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover .ms-logo {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover .ms-logo {
   transform: rotate(-10deg) scale(1.1);
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:active .ms-logo {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:active .ms-logo {
   transform: rotate(10deg) scale(0.9);
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square {
   width: 100%;
   height: 100%;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(1) {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(1) {
   background-color: #f25022;
 }
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(2) {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(2) {
   background-color: #7fba00;
 }
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(3) {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(3) {
   background-color: #00a4ef;
 }
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(4) {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .ms-logo-square:nth-child(4) {
   background-color: #ffb900;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .button-text {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .button-text {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
@@ -126,20 +126,20 @@
   z-index: 1;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover .button-text {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:hover .button-text {
   transform: skew(-5deg);
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:active .button-text {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .brutalist-button:active .button-text {
   transform: skew(5deg);
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .button-text span:first-child {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .button-text span:first-child {
   font-size: 11px;
   text-transform: uppercase;
 }
 
-.tgh-uiverse-button-0xnihilism-fast-cat-82 .button-text span:last-child {
+.puzel-uiverse-button-0xnihilism-fast-cat-82 .button-text span:last-child {
   font-size: 16px;
   text-transform: uppercase;
 }

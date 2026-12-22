@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .button-menu {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .button-menu {
   cursor: pointer;
   position: absolute;
   z-index: 1;
@@ -19,7 +19,7 @@
   box-shadow: 0px 3px 10px 0px rgba(16, 16, 16, 0.5);
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox {
   width: 60px;
   height: 60px;
   opacity: 0;
@@ -27,7 +27,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .option {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .option {
   position: absolute;
   background-color: #1e1e1e;
   border: 2px solid #ffdd00;
@@ -44,42 +44,42 @@
   box-shadow: 3px 3px 10px 0px rgba(16, 16, 16, 0.5);
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:hover ~ .button-menu, .tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .button-menu {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:hover ~ .button-menu, .puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .button-menu {
   background-color: #eccd00;
   scale: 0.98;
   box-shadow: none;
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:not(:checked) ~ .button-menu::before {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:not(:checked) ~ .button-menu::before {
   content: "+";
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .button-menu::after {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .button-menu::after {
   content: "-";
   scale: 0.98;
   box-shadow: none;
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:not(:checked) ~ .option {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:not(:checked) ~ .option {
   box-shadow: none;
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .option:hover, .tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .option:active, .tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .option:focus {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .option:hover, .puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .option:active, .puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .option:focus {
   box-shadow: none;
   scale: 0.98;
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .option-a {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .option-a {
   transition-delay: 0.1s;
   transform: translateY(-70px);
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .option-b {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .option-b {
   transition-delay: 0.2s;
   transform: translateY(-140px);
 }
 
-.tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .option-c {
+.puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 .checkbox:checked ~ .option-c {
   transition-delay: 0.3s;
   transform: translateY(-210px);
 }

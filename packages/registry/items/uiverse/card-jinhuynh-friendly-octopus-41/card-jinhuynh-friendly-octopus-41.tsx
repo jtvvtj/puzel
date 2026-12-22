@@ -8,7 +8,7 @@ export interface CardJinhuynhFriendlyOctopus41Props {
 export function CardJinhuynhFriendlyOctopus41({ text = "Education", className }: CardJinhuynhFriendlyOctopus41Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-jinhuynh-friendly-octopus-41 " + className : "tgh-uiverse-card-jinhuynh-friendly-octopus-41"}
+      className={className ? "puzel-uiverse-card-jinhuynh-friendly-octopus-41 " + className : "puzel-uiverse-card-jinhuynh-friendly-octopus-41"}
       style={{ display: "contents" }}
     >
       <a className="card education" href="#">

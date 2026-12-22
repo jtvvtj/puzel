@@ -9,8 +9,20 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Puzel</title>
     <script>
+      // claves de antes de llamarse Puzel (tgh-…, tgh:…) → puzel-…, puzel:… (lo mismo que src/lib/claves-viejas.ts)
       try {
-        var t = localStorage.getItem('tgh-theme')
+        ;[localStorage, sessionStorage].forEach(function (s) {
+          for (var i = s.length - 1; i >= 0; i--) {
+            var k = s.key(i)
+            if (!k || !/^tgh[-:]/.test(k)) continue
+            var n = 'puzel' + k.slice(3)
+            if (s.getItem(n) === null) s.setItem(n, s.getItem(k))
+            s.removeItem(k)
+          }
+        })
+      } catch (e) {}
+      try {
+        var t = localStorage.getItem('puzel-theme')
         var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)
         var r = document.documentElement
         if (dark) r.classList.add('dark')
@@ -26,7 +38,7 @@
       <div class="hidden w-[232px] shrink-0 items-start gap-2.5 px-3 py-4 font-semibold lg:flex"><img src="/favicon.svg" alt="" class="size-6" />Puzel</div>
       <div class="grid min-h-0 flex-1 place-items-center rounded-[14px] border bg-background text-muted-foreground" role="status">Cargando…</div>
     </div></div>
-    <!--tgh-book-head-->
+    <!--puzel-book-head-->
     <noscript>Esta app necesita JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

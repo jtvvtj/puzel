@@ -8,7 +8,7 @@ export interface TableZebraProps {
 export function TableZebra({ text = "Quality Control Specialist", className }: TableZebraProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="overflow-x-auto">

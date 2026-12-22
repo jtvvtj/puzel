@@ -1,9 +1,9 @@
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .type--A {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .type--A {
   --line_color: #555555;
   --back_color: #ffecf6;
 }
 
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button {
   position: relative;
   z-index: 0;
   width: 240px;
@@ -15,17 +15,17 @@
   letter-spacing: 2px;
   transition: all 0.3s ease;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:not(:last-child) {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:not(:last-child) {
   margin-bottom: 64px;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__text {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__text {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
   height: 100%;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button::after, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__text::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__text::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button::after, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__text::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__text::after {
   content: "";
   position: absolute;
   height: 3px;
@@ -33,34 +33,34 @@
   background: var(--line_color);
   transition: all 0.5s ease;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button::before {
   top: 0;
   left: 54px;
   width: calc(100% - 56px * 2 - 16px);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button::after {
   top: 0;
   right: 54px;
   width: 8px;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__text::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__text::before {
   bottom: 0;
   right: 54px;
   width: calc(100% - 56px * 2 - 16px);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__text::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__text::after {
   bottom: 0;
   left: 54px;
   width: 8px;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__line {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__line {
   position: absolute;
   top: 0;
   width: 56px;
   height: 100%;
   overflow: hidden;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__line::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__line::before {
   content: "";
   position: absolute;
   top: 0;
@@ -70,46 +70,46 @@
   border-radius: 300px;
   border: solid 3px var(--line_color);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(1), .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(1)::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(1), .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(1)::before {
   left: 0;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(2), .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(2)::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(2), .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__line:nth-child(2)::before {
   right: 0;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover {
   letter-spacing: 6px;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__text::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__text::before {
   width: 8px;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover::after, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__text::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover::after, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__text::after {
   width: calc(100% - 56px * 2 - 16px);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2 {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2 {
   position: absolute;
   z-index: -1;
   border-radius: 16px;
   transform-origin: 16px 16px;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1 {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1 {
   top: -16px;
   left: 40px;
   width: 32px;
   height: 0;
   transform: rotate(30deg);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2 {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2 {
   top: 44px;
   left: 77px;
   width: 32px;
   height: 0;
   transform: rotate(-127deg);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::after, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::after, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::after {
   content: "";
   position: absolute;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::before {
   bottom: 0;
   left: 0;
   width: 0;
@@ -118,7 +118,7 @@
   transform-origin: 16px 16px;
   transform: rotate(-60deg);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::after {
   top: -10px;
   left: 45px;
   width: 0;
@@ -127,7 +127,7 @@
   transform-origin: 16px 16px;
   transform: rotate(69deg);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::before {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::before {
   bottom: 0;
   left: 0;
   width: 0;
@@ -136,7 +136,7 @@
   transform-origin: 16px 16px;
   transform: rotate(-146deg);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::after {
   bottom: 26px;
   left: -40px;
   width: 0;
@@ -145,34 +145,34 @@
   transform-origin: 16px 16px;
   transform: rotate(-262deg);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::after, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::before, .tgh-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::after {
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow1::after, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::before, .puzel-uiverse-button-philibert-jf-fresh-impala-20 .button__drow2::after {
   background: var(--back_color);
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow1 {
-  animation: drow1-tgh-uiverse-button-philibert-jf-fresh-impala-20 ease-in 0.06s;
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow1 {
+  animation: drow1-puzel-uiverse-button-philibert-jf-fresh-impala-20 ease-in 0.06s;
   animation-fill-mode: forwards;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow1::before {
-  animation: drow2-tgh-uiverse-button-philibert-jf-fresh-impala-20 linear 0.08s 0.06s;
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow1::before {
+  animation: drow2-puzel-uiverse-button-philibert-jf-fresh-impala-20 linear 0.08s 0.06s;
   animation-fill-mode: forwards;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow1::after {
-  animation: drow3-tgh-uiverse-button-philibert-jf-fresh-impala-20 linear 0.03s 0.14s;
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow1::after {
+  animation: drow3-puzel-uiverse-button-philibert-jf-fresh-impala-20 linear 0.03s 0.14s;
   animation-fill-mode: forwards;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow2 {
-  animation: drow4-tgh-uiverse-button-philibert-jf-fresh-impala-20 linear 0.06s 0.2s;
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow2 {
+  animation: drow4-puzel-uiverse-button-philibert-jf-fresh-impala-20 linear 0.06s 0.2s;
   animation-fill-mode: forwards;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow2::before {
-  animation: drow3-tgh-uiverse-button-philibert-jf-fresh-impala-20 linear 0.03s 0.26s;
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow2::before {
+  animation: drow3-puzel-uiverse-button-philibert-jf-fresh-impala-20 linear 0.03s 0.26s;
   animation-fill-mode: forwards;
 }
-.tgh-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow2::after {
-  animation: drow5-tgh-uiverse-button-philibert-jf-fresh-impala-20 linear 0.06s 0.32s;
+.puzel-uiverse-button-philibert-jf-fresh-impala-20 .button:hover .button__drow2::after {
+  animation: drow5-puzel-uiverse-button-philibert-jf-fresh-impala-20 linear 0.06s 0.32s;
   animation-fill-mode: forwards;
 }
-@keyframes drow1-tgh-uiverse-button-philibert-jf-fresh-impala-20 {
+@keyframes drow1-puzel-uiverse-button-philibert-jf-fresh-impala-20 {
   0% {
     height: 0;
   }
@@ -180,7 +180,7 @@
     height: 100px;
   }
 }
-@keyframes drow2-tgh-uiverse-button-philibert-jf-fresh-impala-20 {
+@keyframes drow2-puzel-uiverse-button-philibert-jf-fresh-impala-20 {
   0% {
     width: 0;
     opacity: 0;
@@ -195,7 +195,7 @@
     width: 120px;
   }
 }
-@keyframes drow3-tgh-uiverse-button-philibert-jf-fresh-impala-20 {
+@keyframes drow3-puzel-uiverse-button-philibert-jf-fresh-impala-20 {
   0% {
     width: 0;
   }
@@ -203,7 +203,7 @@
     width: 80px;
   }
 }
-@keyframes drow4-tgh-uiverse-button-philibert-jf-fresh-impala-20 {
+@keyframes drow4-puzel-uiverse-button-philibert-jf-fresh-impala-20 {
   0% {
     height: 0;
   }
@@ -211,7 +211,7 @@
     height: 120px;
   }
 }
-@keyframes drow5-tgh-uiverse-button-philibert-jf-fresh-impala-20 {
+@keyframes drow5-puzel-uiverse-button-philibert-jf-fresh-impala-20 {
   0% {
     width: 0;
   }

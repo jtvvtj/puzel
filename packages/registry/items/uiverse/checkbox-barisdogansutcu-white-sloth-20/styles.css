@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume {
   width: 60px;
   height: 60px;
   border-radius: 100%;
@@ -6,7 +6,7 @@
   overflow: hidden;
   position: relative;
 }
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-icon {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-icon {
   width: 100%;
   height: 100%;
   display: flex;
@@ -16,14 +16,14 @@
   overflow: hidden;
   position: relative;
 }
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-input {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-input {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
   z-index: 999;
 }
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-icon:before {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-icon:before {
   content: "";
   display: flex;
   width: 0px;
@@ -36,16 +36,16 @@
   transform: translate(-50%, -50%);
   background-color: rgb(32, 33, 36);
 }
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-input:checked + .volume-icon:before {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-input:checked + .volume-icon:before {
   width: calc(100% + 4px);
   height: calc(100% + 4px);
 }
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-svg {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-svg {
   z-index: 2;
   color: rgb(32, 33, 36);
   height: 30px;
   width: 30px;
 }
-.tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-input:checked + .volume-icon svg {
+.puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 .volume-input:checked + .volume-icon svg {
   color: rgb(255, 255, 255);
 }

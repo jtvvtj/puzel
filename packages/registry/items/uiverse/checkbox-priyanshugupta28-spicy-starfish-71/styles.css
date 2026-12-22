@@ -1,13 +1,13 @@
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper * {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper * {
   -webkit-tap-highlight-color: transparent;
   outline: none;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"] {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"] {
   display: none;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label {
   --size: 50px;
   --shadow: calc(var(--size) * .07) calc(var(--size) * .1);
   position: relative;
@@ -26,7 +26,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label:before {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label:before {
   content: "";
   position: absolute;
   top: 50%;
@@ -42,17 +42,17 @@
   transition: 0.2s ease width, 0.2s ease height;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label:hover:before {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label:hover:before {
   width: calc(var(--size) * .55);
   height: calc(var(--size) * .55);
   box-shadow: inset 0 var(--shadow) #ff9d96;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label:active {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper label:active {
   transform: scale(0.9);
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark {
   position: absolute;
   top: -1px;
   right: 0;
@@ -64,7 +64,7 @@
   transform: rotateZ(-40deg);
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:before, .tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:after {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:before, .puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:after {
   content: "";
   position: absolute;
   background-color: #fff;
@@ -73,7 +73,7 @@
   transition: 0.2s ease transform, 0.2s ease opacity;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:before {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:before {
   left: 0;
   bottom: 0;
   width: calc(var(--size) * .1);
@@ -82,7 +82,7 @@
   transform: translateY(calc(var(--size) * -.68));
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:after {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper .tick_mark:after {
   left: 0;
   bottom: 0;
   width: 100%;
@@ -91,18 +91,18 @@
   transform: translateX(calc(var(--size) * .78));
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label {
   background-color: #4158D0;
   background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
   box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label:before {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label:before {
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label .tick_mark:before, .tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label .tick_mark:after {
+.puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label .tick_mark:before, .puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 .checkbox-wrapper input[type="checkbox"]:checked + label .tick_mark:after {
   transform: translate(0);
   opacity: 1;
 }

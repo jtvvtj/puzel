@@ -1,9 +1,9 @@
-.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-control {
+.puzel-uiverse-input-cybercom682-witty-mouse-32 .number-control {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-left::before, .tgh-uiverse-input-cybercom682-witty-mouse-32 .number-right::after {
+.puzel-uiverse-input-cybercom682-witty-mouse-32 .number-left::before, .puzel-uiverse-input-cybercom682-witty-mouse-32 .number-right::after {
   content: attr(data-content);
   background-color: #333333;
   display: flex;
@@ -16,15 +16,15 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-left::before {
+.puzel-uiverse-input-cybercom682-witty-mouse-32 .number-left::before {
   content: "-";
 }
 
-.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-right::after {
+.puzel-uiverse-input-cybercom682-witty-mouse-32 .number-right::after {
   content: "+";
 }
 
-.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-quantity {
+.puzel-uiverse-input-cybercom682-witty-mouse-32 .number-quantity {
   padding: 0.25rem;
   border: 0;
   width: 50px;
@@ -33,6 +33,6 @@
   border-bottom: 1px solid black;
 }
 
-.tgh-uiverse-input-cybercom682-witty-mouse-32 .number-left:hover::before, .tgh-uiverse-input-cybercom682-witty-mouse-32 .number-right:hover::after {
+.puzel-uiverse-input-cybercom682-witty-mouse-32 .number-left:hover::before, .puzel-uiverse-input-cybercom682-witty-mouse-32 .number-right:hover::after {
   background-color: #666666;
 }

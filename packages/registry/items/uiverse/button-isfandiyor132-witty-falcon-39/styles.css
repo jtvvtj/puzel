@@ -1,4 +1,4 @@
-.tgh-uiverse-button-isfandiyor132-witty-falcon-39 .btn {
+.puzel-uiverse-button-isfandiyor132-witty-falcon-39 .btn {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -11,17 +11,17 @@
   background-image: linear-gradient(115deg,#4fcf70,#fad648,#a767e5,#12bcfe,#44ce7b);
 }
 
-.tgh-uiverse-button-isfandiyor132-witty-falcon-39 .btn:hover {
-  animation: rotate-tgh-uiverse-button-isfandiyor132-witty-falcon-39 0.4s linear infinite;
+.puzel-uiverse-button-isfandiyor132-witty-falcon-39 .btn:hover {
+  animation: rotate-puzel-uiverse-button-isfandiyor132-witty-falcon-39 0.4s linear infinite;
 }
 
-@keyframes rotate-tgh-uiverse-button-isfandiyor132-witty-falcon-39 {
+@keyframes rotate-puzel-uiverse-button-isfandiyor132-witty-falcon-39 {
   100% {
     filter: hue-rotate(-360deg)
   }
 }
 
-.tgh-uiverse-button-isfandiyor132-witty-falcon-39 .btn span {
+.puzel-uiverse-button-isfandiyor132-witty-falcon-39 .btn span {
   display: flex;
   justify-content: center;
   align-items: center;

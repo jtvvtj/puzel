@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-codecite-mean-puma-17 .spinner-container {
+.puzel-uiverse-loader-codecite-mean-puma-17 .spinner-container {
   width: 150px;
   height: 150px;
   position: relative;
@@ -6,17 +6,17 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-codecite-mean-puma-17 .spinner {
+.puzel-uiverse-loader-codecite-mean-puma-17 .spinner {
   position: absolute;
   width: calc(100% - 9.9px);
   height: calc(100% - 9.9px);
   border: 5px solid transparent;
   border-radius: 50%;
   border-top-color: #fff;
-  animation: spin-tgh-uiverse-loader-codecite-mean-puma-17 5s cubic-bezier(0.17, 0.49, 0.96, 0.79) infinite;
+  animation: spin-puzel-uiverse-loader-codecite-mean-puma-17 5s cubic-bezier(0.17, 0.49, 0.96, 0.79) infinite;
 }
 
-@keyframes spin-tgh-uiverse-loader-codecite-mean-puma-17 {
+@keyframes spin-puzel-uiverse-loader-codecite-mean-puma-17 {
   from {
     transform: rotate(0deg);
   }

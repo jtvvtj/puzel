@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle {
  --uib-size: 42px;
  --uib-speed: 1.25s;
  --uib-color: #512727;
@@ -8,7 +8,7 @@
  filter: url('#uib-jelly-triangle-ooze');
 }
 
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle__dot, .tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::before, .tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::after {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle__dot, .puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::before, .puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::after {
  content: '';
  position: absolute;
  width: 33%;
@@ -17,27 +17,27 @@
  border-radius: 100%;
 }
 
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle__dot {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle__dot {
  top: 6%;
  left: 30%;
- animation: grow0-tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease infinite;
+ animation: grow0-puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::before {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::before {
  bottom: 6%;
  right: 0;
- animation: grow0-tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease calc(var(--uib-speed) * -0.666)
+ animation: grow0-puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease calc(var(--uib-speed) * -0.666)
     infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::after {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle::after {
  bottom: 6%;
  left: 0;
- animation: grow0-tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease calc(var(--uib-speed) * -0.333)
+ animation: grow0-puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease calc(var(--uib-speed) * -0.333)
     infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle__traveler {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-triangle__traveler {
  position: absolute;
  top: 6%;
  left: 30%;
@@ -45,16 +45,16 @@
  height: 33%;
  background: var(--uib-color);
  border-radius: 100%;
- animation: triangulate-tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease infinite;
+ animation: triangulate-puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 var(--uib-speed) ease infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-maker {
+.puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 .jelly-maker {
  width: 0;
  height: 0;
  position: absolute;
 }
 
-@keyframes triangulate-tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 {
+@keyframes triangulate-puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 {
  0%,
   100% {
   transform: none;
@@ -69,7 +69,7 @@
  }
 }
 
-@keyframes grow0-tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 {
+@keyframes grow0-puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 {
  0%,
   100% {
   transform: scale(1.5);

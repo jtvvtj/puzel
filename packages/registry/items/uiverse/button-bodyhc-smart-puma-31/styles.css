@@ -1,4 +1,4 @@
-.tgh-uiverse-button-bodyhc-smart-puma-31 .send-button {
+.puzel-uiverse-button-bodyhc-smart-puma-31 .send-button {
   display: flex;
   height: 60px;
   width: 180px;
@@ -17,7 +17,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-button-bodyhc-smart-puma-31 .send {
+.puzel-uiverse-button-bodyhc-smart-puma-31 .send {
   display: flex;
   width: 180px;
   height: 100%;
@@ -30,13 +30,13 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-button-bodyhc-smart-puma-31 .send-button svg {
+.puzel-uiverse-button-bodyhc-smart-puma-31 .send-button svg {
   margin-right: 10px;
   width: 15px;
   height: 15px;
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-button-bodyhc-smart-puma-31 .send-button:hover svg {
+.puzel-uiverse-button-bodyhc-smart-puma-31 .send-button:hover svg {
   transform: rotate(50deg);
 }

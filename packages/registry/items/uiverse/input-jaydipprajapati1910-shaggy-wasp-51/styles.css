@@ -1,4 +1,4 @@
-.tgh-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input {
+.puzel-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input {
   max-width: 190px;
   border: none;
   outline: none;
@@ -11,11 +11,11 @@
   background-clip: padding-box;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input:focus {
+.puzel-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input:focus {
   padding-bottom: 10px;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input::placeholder {
+.puzel-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input::placeholder {
   color: #222;
   text-transform: uppercase;
   transition: all 0.3s ease;
@@ -24,6 +24,6 @@
   letter-spacing: .3px;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input:focus::placeholder {
+.puzel-uiverse-input-jaydipprajapati1910-shaggy-wasp-51 .input:focus::placeholder {
   color: #999;
 }

@@ -8,7 +8,7 @@ export interface LoaderChriskoziolBrightLadybug86Props {
 export function LoaderChriskoziolBrightLadybug86({ text = "loading", className }: LoaderChriskoziolBrightLadybug86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-chriskoziol-bright-ladybug-86 " + className : "tgh-uiverse-loader-chriskoziol-bright-ladybug-86"}
+      className={className ? "puzel-uiverse-loader-chriskoziol-bright-ladybug-86 " + className : "puzel-uiverse-loader-chriskoziol-bright-ladybug-86"}
       style={{ display: "contents" }}
     >
       <div className="spinnerContainer">

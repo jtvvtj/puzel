@@ -13,7 +13,7 @@
  *  2. Cada ejemplo adicional (`registry:example` que no es el demo principal) como item
  *     "variante" independiente: su archivo es el ejemplo, que importa al componente base.
  *
- * Componentes cuyas dependencias npm no están instaladas en @tgh/registry se omiten (y se listan).
+ * Componentes cuyas dependencias npm no están instaladas en @puzel/registry se omiten (y se listan).
  * Después de importar se aplican los overrides de `magicui.overrides.ts` (props, preview, títulos).
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'

@@ -1,27 +1,27 @@
-.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.stick {
+.puzel-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.stick {
   transform: translate(0);
-  animation: stick-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+  animation: stick-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
   /* Change wand color */
 }
 
-.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.star-1 {
+.puzel-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.star-1 {
   fill: #ff4500; /* OrangeRed color */
-  animation: sparkles-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite, scaleStars-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite,
-    colorChange-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+  animation: sparkles-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite, scaleStars-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite,
+    colorChange-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
   animation-delay: 150ms;
 }
 
-.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.star-2 {
+.puzel-uiverse-loader-elijahgummer-slippery-puma-80 .analyze svg path.star-2 {
   fill: #00ff00; /* Lime color */
-  animation: sparkles-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite, scaleStars-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite,
-    colorChange-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+  animation: sparkles-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite, scaleStars-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite,
+    colorChange-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
 }
 
-.tgh-uiverse-loader-elijahgummer-slippery-puma-80 .board {
-  animation: bounce-tgh-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
+.puzel-uiverse-loader-elijahgummer-slippery-puma-80 .board {
+  animation: bounce-puzel-uiverse-loader-elijahgummer-slippery-puma-80 2s ease infinite;
 }
 
-@keyframes sparkles-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+@keyframes sparkles-puzel-uiverse-loader-elijahgummer-slippery-puma-80 {
   0% {
     opacity: 1;
   }
@@ -39,7 +39,7 @@
   }
 }
 
-@keyframes stick-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+@keyframes stick-puzel-uiverse-loader-elijahgummer-slippery-puma-80 {
   0% {
     transform: translate3d(0, 0, 0) rotate(0);
   }
@@ -57,7 +57,7 @@
   }
 }
 
-@keyframes scaleStars-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+@keyframes scaleStars-puzel-uiverse-loader-elijahgummer-slippery-puma-80 {
   0% {
     transform: scale(1);
   }
@@ -69,7 +69,7 @@
   }
 }
 
-@keyframes bounce-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+@keyframes bounce-puzel-uiverse-loader-elijahgummer-slippery-puma-80 {
   0% {
     transform: translateY(0);
   }
@@ -87,7 +87,7 @@
   }
 }
 
-@keyframes colorChange-tgh-uiverse-loader-elijahgummer-slippery-puma-80 {
+@keyframes colorChange-puzel-uiverse-loader-elijahgummer-slippery-puma-80 {
   0% {
     fill: #ff4500; /* OrangeRed */
   }

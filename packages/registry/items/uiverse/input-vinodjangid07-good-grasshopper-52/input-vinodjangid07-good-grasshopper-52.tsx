@@ -6,7 +6,7 @@ export interface InputVinodjangid07GoodGrasshopper52Props {
 export function InputVinodjangid07GoodGrasshopper52({ className }: InputVinodjangid07GoodGrasshopper52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-vinodjangid07-good-grasshopper-52 " + className : "tgh-uiverse-input-vinodjangid07-good-grasshopper-52"}
+      className={className ? "puzel-uiverse-input-vinodjangid07-good-grasshopper-52 " + className : "puzel-uiverse-input-vinodjangid07-good-grasshopper-52"}
       style={{ display: "contents" }}
     >
       <div className="InputContainer">

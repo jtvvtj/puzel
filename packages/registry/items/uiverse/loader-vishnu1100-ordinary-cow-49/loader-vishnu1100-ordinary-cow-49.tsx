@@ -6,7 +6,7 @@ export interface LoaderVishnu1100OrdinaryCow49Props {
 export function LoaderVishnu1100OrdinaryCow49({ className }: LoaderVishnu1100OrdinaryCow49Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vishnu1100-ordinary-cow-49 " + className : "tgh-uiverse-loader-vishnu1100-ordinary-cow-49"}
+      className={className ? "puzel-uiverse-loader-vishnu1100-ordinary-cow-49 " + className : "puzel-uiverse-loader-vishnu1100-ordinary-cow-49"}
       style={{ display: "contents" }}
     >
       <div className="easter-animation">

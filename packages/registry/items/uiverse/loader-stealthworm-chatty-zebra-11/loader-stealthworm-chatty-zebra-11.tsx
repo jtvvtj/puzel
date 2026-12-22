@@ -6,7 +6,7 @@ export interface LoaderStealthwormChattyZebra11Props {
 export function LoaderStealthwormChattyZebra11({ className }: LoaderStealthwormChattyZebra11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-stealthworm-chatty-zebra-11 " + className : "tgh-uiverse-loader-stealthworm-chatty-zebra-11"}
+      className={className ? "puzel-uiverse-loader-stealthworm-chatty-zebra-11 " + className : "puzel-uiverse-loader-stealthworm-chatty-zebra-11"}
       style={{ display: "contents" }}
     >
       <div className="loader">

@@ -8,7 +8,7 @@ export interface NotificationSantavalMassiveDingo46Props {
 export function NotificationSantavalMassiveDingo46({ text = "Next Level", className }: NotificationSantavalMassiveDingo46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-santaval-massive-dingo-46 " + className : "tgh-uiverse-notification-santaval-massive-dingo-46"}
+      className={className ? "puzel-uiverse-notification-santaval-massive-dingo-46 " + className : "puzel-uiverse-notification-santaval-massive-dingo-46"}
       style={{ display: "contents" }}
     >
       <div className="bannerContainer">

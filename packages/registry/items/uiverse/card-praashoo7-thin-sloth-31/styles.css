@@ -1,4 +1,4 @@
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .main {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .main {
   background-color: white;
   padding: 1em;
   padding-bottom: 1.1em;
@@ -6,7 +6,7 @@
   margin: 1em;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .loader {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .loader {
   display: flex;
   flex-direction: row;
   height: 4em;
@@ -18,57 +18,57 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .loader:hover {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .loader:hover {
   cursor: pointer;
   background-color: lightgray;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .currentplaying {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .currentplaying {
   display: flex;
   margin: 1em;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .spotify {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .spotify {
   width: 50px;
   height: 50px;
   margin-right: 0.6em;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .heading {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .heading {
   color: black;
   font-size: 1.1em;
   font-weight: bold;
   align-self: center;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .loading {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .loading {
   display: flex;
   margin-top: 1em;
   margin-left: 0.3em;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .load {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .load {
   width: 2px;
   height: 33px;
   background-color: limegreen;
-  animation: 1s move6-tgh-uiverse-card-praashoo7-thin-sloth-31 infinite;
+  animation: 1s move6-puzel-uiverse-card-praashoo7-thin-sloth-31 infinite;
   border-radius: 5px;
   margin: 0.1em;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .load:nth-child(1) {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .load:nth-child(1) {
   animation-delay: 0.2s;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .load:nth-child(2) {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .load:nth-child(2) {
   animation-delay: 0.4s;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .load:nth-child(3) {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .load:nth-child(3) {
   animation-delay: 0.6s;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .play {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .play {
   position: relative;
   left: 0.35em;
   height: 1.6em;
@@ -81,7 +81,7 @@
   justify-self: center;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .albumcover {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .albumcover {
   position: relative;
   margin-right: 1em;
   height: 40px;
@@ -91,7 +91,7 @@
   border-radius: 5px;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .song {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .song {
   position: relative;
   transform: rotate(180deg);
   margin-right: 1em;
@@ -99,11 +99,11 @@
   align-self: center;
 }
 
-.tgh-uiverse-card-praashoo7-thin-sloth-31 .artist {
+.puzel-uiverse-card-praashoo7-thin-sloth-31 .artist {
   font-size: 0.6em;
 }
 
-@keyframes move6-tgh-uiverse-card-praashoo7-thin-sloth-31 {
+@keyframes move6-puzel-uiverse-card-praashoo7-thin-sloth-31 {
   0% {
     height: 0.2em;
   }

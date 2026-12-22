@@ -8,7 +8,7 @@ export interface TabsLiftProps {
 export function TabsLift({ text = "Tab 1", className }: TabsLiftProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="tablist" className="tabs tabs-lift">

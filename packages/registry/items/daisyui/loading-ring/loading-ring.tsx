@@ -6,7 +6,7 @@ export interface LoadingRingProps {
 export function LoadingRing({ className }: LoadingRingProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="loading loading-ring loading-xs" />

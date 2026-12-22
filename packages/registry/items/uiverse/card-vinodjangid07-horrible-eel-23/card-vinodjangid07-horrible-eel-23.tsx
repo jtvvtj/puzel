@@ -6,7 +6,7 @@ export interface CardVinodjangid07HorribleEel23Props {
 export function CardVinodjangid07HorribleEel23({ className }: CardVinodjangid07HorribleEel23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vinodjangid07-horrible-eel-23 " + className : "tgh-uiverse-card-vinodjangid07-horrible-eel-23"}
+      className={className ? "puzel-uiverse-card-vinodjangid07-horrible-eel-23 " + className : "puzel-uiverse-card-vinodjangid07-horrible-eel-23"}
       style={{ display: "contents" }}
     >
       <div className="card">

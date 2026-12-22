@@ -12,7 +12,7 @@ export interface CardSizesProps {
 export function CardSizes({ title = "Xsmall Card", description = "A card component has a figure, a body part, and inside body there are title and actions parts", buttonText = "Buy Now", className }: CardSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="card w-96 bg-base-100 card-xs shadow-sm">

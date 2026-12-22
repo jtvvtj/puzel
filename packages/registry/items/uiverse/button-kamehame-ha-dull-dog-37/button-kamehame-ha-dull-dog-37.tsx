@@ -8,7 +8,7 @@ export interface ButtonKamehameHaDullDog37Props {
 export function ButtonKamehameHaDullDog37({ text = "Discord", className }: ButtonKamehameHaDullDog37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-kamehame-ha-dull-dog-37 " + className : "tgh-uiverse-button-kamehame-ha-dull-dog-37"}
+      className={className ? "puzel-uiverse-button-kamehame-ha-dull-dog-37 " + className : "puzel-uiverse-button-kamehame-ha-dull-dog-37"}
       style={{ display: "contents" }}
     >
       <div className="light-button">

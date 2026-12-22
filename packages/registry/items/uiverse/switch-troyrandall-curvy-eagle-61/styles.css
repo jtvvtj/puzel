@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react {
   margin: 0;
   display: flex;
   justify-content: center;
@@ -10,7 +10,7 @@
   width: 100px;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button {
   width: 35px;
   height: 35px;
   position: relative;
@@ -22,7 +22,7 @@
   outline: none;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:after {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:after {
   content: "";
   width: 40px;
   height: 40px;
@@ -35,25 +35,25 @@
   transform: scale(0);
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button svg {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button svg {
   position: relative;
   z-index: 9;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:hover:after {
-  animation: ripple-tgh-uiverse-switch-troyrandall-curvy-eagle-61 0.6s ease-in-out forwards;
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:hover:after {
+  animation: ripple-puzel-uiverse-switch-troyrandall-curvy-eagle-61 0.6s ease-in-out forwards;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:hover svg {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:hover svg {
   fill: #f5356e;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:hover svg path {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react button:hover svg path {
   stroke: #f5356e;
   fill: #f5356e;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react hr {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react hr {
   width: 80%;
   height: 1px;
   background-color: #dfe1e6;
@@ -61,7 +61,7 @@
   border: 0;
 }
 
-.tgh-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react span {
+.puzel-uiverse-switch-troyrandall-curvy-eagle-61 .comment-react span {
   height: 35px;
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
   text-align: center;
 }
 
-@keyframes ripple-tgh-uiverse-switch-troyrandall-curvy-eagle-61 {
+@keyframes ripple-puzel-uiverse-switch-troyrandall-curvy-eagle-61 {
   0% {
     transform: scale(0);
     opacity: 0.6;

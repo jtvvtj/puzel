@@ -34,13 +34,13 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - name: Pruebas de la revisión (con respuestas de mentira)
-        run: pnpm --filter @tgh/catalog exec vitest run test/revision-semanal.test.ts
+        run: pnpm --filter @puzel/catalog exec vitest run test/revision-semanal.test.ts
       - id: revisar
         name: Revisar el catálogo
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          pnpm --filter @tgh/catalog revision --escribir --informe "$RUNNER_TEMP/informe.md"
+          pnpm --filter @puzel/catalog revision --escribir --informe "$RUNNER_TEMP/informe.md"
           if git diff --quiet -- data/apps/revision-semanal.json && [ -z "$(git ls-files --others -- data/apps/revision-semanal.json)" ]; then
             echo "Nada nuevo esta semana: todas las apps siguen como estaban." | tee -a "$GITHUB_STEP_SUMMARY"
             echo "cambios=false" >> "$GITHUB_OUTPUT"

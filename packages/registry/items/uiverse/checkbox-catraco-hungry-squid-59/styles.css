@@ -1,11 +1,11 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container input {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -18,7 +18,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .checkmark {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -30,29 +30,29 @@
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container input:checked ~ .checkmark {
   background-color: #20c580;
   transform: scale(1);
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .checkmark:after {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container input:checked ~ .checkmark:after {
   display: block;
 }
 
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container input:checked ~ .celebrate {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container input:checked ~ .celebrate {
   display: block;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container .checkmark:after {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container .checkmark:after {
   left: 0.45em;
   top: 0.25em;
   width: 0.30em;
@@ -62,16 +62,16 @@
   transform: rotate(45deg);
 }
 
-.tgh-uiverse-checkbox-catraco-hungry-squid-59 .container .celebrate {
+.puzel-uiverse-checkbox-catraco-hungry-squid-59 .container .celebrate {
   position: absolute;
   transform-origin: center;
-  animation: kfr-celebrate-tgh-uiverse-checkbox-catraco-hungry-squid-59 .4s;
+  animation: kfr-celebrate-puzel-uiverse-checkbox-catraco-hungry-squid-59 .4s;
   animation-fill-mode: forwards;
   display: none;
   stroke: #20c580;
 }
 
-@keyframes kfr-celebrate-tgh-uiverse-checkbox-catraco-hungry-squid-59 {
+@keyframes kfr-celebrate-puzel-uiverse-checkbox-catraco-hungry-squid-59 {
   0% {
     transform: scale(0);
   }

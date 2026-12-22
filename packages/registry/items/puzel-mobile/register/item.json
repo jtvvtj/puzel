@@ -1,0 +1,81 @@
+{
+  "name": "register",
+  "title": "Registro",
+  "description": "Crear cuenta con medidor de seguridad de contraseña, requisitos y aceptación de términos.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "registro",
+    "signup",
+    "auth"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Register",
+  "files": [
+    "register.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Crea tu cuenta"
+    },
+    "subtitle": {
+      "type": "textarea",
+      "label": "Subtítulo",
+      "default": "Solo te tomará un minuto. Sin tarjeta de crédito."
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#0d9488"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "buttonLabel": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Crear cuenta"
+    },
+    "termsText": {
+      "type": "textarea",
+      "label": "Texto de términos",
+      "default": "Acepto los Términos de servicio y la Política de privacidad"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/register",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

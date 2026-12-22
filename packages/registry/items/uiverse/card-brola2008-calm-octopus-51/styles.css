@@ -1,4 +1,4 @@
-.tgh-uiverse-card-brola2008-calm-octopus-51 .one-div {
+.puzel-uiverse-card-brola2008-calm-octopus-51 .one-div {
   width: 190px;
   height: 250px;
   background: linear-gradient(-45deg, rgb(9, 16, 109) ,  rgba(0,255,239,1));
@@ -7,7 +7,7 @@
   transition: 0.5s ease;
 }
 
-.tgh-uiverse-card-brola2008-calm-octopus-51 .one-div::after {
+.puzel-uiverse-card-brola2008-calm-octopus-51 .one-div::after {
   content: "HOVER ME";
   position: absolute;
   top: 50%;
@@ -18,13 +18,13 @@
   transition: .3s;
 }
 
-.tgh-uiverse-card-brola2008-calm-octopus-51 .one-div:hover {
+.puzel-uiverse-card-brola2008-calm-octopus-51 .one-div:hover {
   scale: 1.1;
   border-radius: 20px 80px;
   box-shadow: 11px 11px 25px rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-card-brola2008-calm-octopus-51 .one-div:hover::after {
+.puzel-uiverse-card-brola2008-calm-octopus-51 .one-div:hover::after {
   content: "THANKS";
   color: aqua;
 }

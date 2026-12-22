@@ -6,7 +6,7 @@ export interface FileInputDisabledProps {
 export function FileInputDisabled({ className }: FileInputDisabledProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="file" placeholder="You can't touch this" className="file-input" disabled />

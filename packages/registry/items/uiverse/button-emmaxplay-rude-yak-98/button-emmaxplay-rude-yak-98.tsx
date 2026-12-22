@@ -8,7 +8,7 @@ export interface ButtonEmmaxplayRudeYak98Props {
 export function ButtonEmmaxplayRudeYak98({ text = "Hover Me!", className }: ButtonEmmaxplayRudeYak98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-emmaxplay-rude-yak-98 " + className : "tgh-uiverse-button-emmaxplay-rude-yak-98"}
+      className={className ? "puzel-uiverse-button-emmaxplay-rude-yak-98 " + className : "puzel-uiverse-button-emmaxplay-rude-yak-98"}
       style={{ display: "contents" }}
     >
       <button className="btn">{text}</button>

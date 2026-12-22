@@ -6,7 +6,7 @@ export interface LoaderJeremyssocialGreatHorse35Props {
 export function LoaderJeremyssocialGreatHorse35({ className }: LoaderJeremyssocialGreatHorse35Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-jeremyssocial-great-horse-35 " + className : "tgh-uiverse-loader-jeremyssocial-great-horse-35"}
+      className={className ? "puzel-uiverse-loader-jeremyssocial-great-horse-35 " + className : "puzel-uiverse-loader-jeremyssocial-great-horse-35"}
       style={{ display: "contents" }}
     >
       <div className="loader-container">

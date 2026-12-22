@@ -8,7 +8,7 @@ export interface InputSelfmadesystemAncientGoat9Props {
 export function InputSelfmadesystemAncientGoat9({ text = "Cat Definition & Meaning", className }: InputSelfmadesystemAncientGoat9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-selfmadesystem-ancient-goat-9 " + className : "tgh-uiverse-input-selfmadesystem-ancient-goat-9"}
+      className={className ? "puzel-uiverse-input-selfmadesystem-ancient-goat-9 " + className : "puzel-uiverse-input-selfmadesystem-ancient-goat-9"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" style={{ display: "none" }} id="searched" />

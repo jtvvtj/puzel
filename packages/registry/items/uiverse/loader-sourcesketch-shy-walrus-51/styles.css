@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-sourcesketch-shy-walrus-51 .flower-loader {
+.puzel-uiverse-loader-sourcesketch-shy-walrus-51 .flower-loader {
   overflow: hidden;
   position: relative;
   text-indent: -9999px;
@@ -13,16 +13,16 @@
     #485 12px -12px 0 4px, #485 12px 12px 0 4px, #485 -12px 12px 0 4px;
   box-shadow: white 0 0 15px 0, #485 -12px -12px 0 4px, #485 12px -12px 0 4px,
     #485 12px 12px 0 4px, #485 -12px 12px 0 4px;
-  -moz-animation: flower-loader-tgh-uiverse-loader-sourcesketch-shy-walrus-51 5s infinite ease-in-out;
-  -webkit-animation: flower-loader-tgh-uiverse-loader-sourcesketch-shy-walrus-51 5s infinite ease-in-out;
-  animation: flower-loader-tgh-uiverse-loader-sourcesketch-shy-walrus-51 5s infinite ease-in-out;
+  -moz-animation: flower-loader-puzel-uiverse-loader-sourcesketch-shy-walrus-51 5s infinite ease-in-out;
+  -webkit-animation: flower-loader-puzel-uiverse-loader-sourcesketch-shy-walrus-51 5s infinite ease-in-out;
+  animation: flower-loader-puzel-uiverse-loader-sourcesketch-shy-walrus-51 5s infinite ease-in-out;
   -moz-transform-origin: 50% 50%;
   -ms-transform-origin: 50% 50%;
   -webkit-transform-origin: 50% 50%;
   transform-origin: 50% 50%;
 }
 
-@-moz-keyframes flower-loader-tgh-uiverse-loader-sourcesketch-shy-walrus-51 {
+@-moz-keyframes flower-loader-puzel-uiverse-loader-sourcesketch-shy-walrus-51 {
   0% {
     -moz-transform: rotate(0deg);
     transform: rotate(0deg);
@@ -40,7 +40,7 @@
       #485 -12px -12px 0 4px, #485 12px -12px 0 4px;
   }
 }
-@-webkit-keyframes flower-loader-tgh-uiverse-loader-sourcesketch-shy-walrus-51 {
+@-webkit-keyframes flower-loader-puzel-uiverse-loader-sourcesketch-shy-walrus-51 {
   0% {
     -webkit-transform: rotate(0deg);
     transform: rotate(0deg);
@@ -58,7 +58,7 @@
       #485 -12px -12px 0 4px, #485 12px -12px 0 4px;
   }
 }
-@keyframes flower-loader-tgh-uiverse-loader-sourcesketch-shy-walrus-51 {
+@keyframes flower-loader-puzel-uiverse-loader-sourcesketch-shy-walrus-51 {
   0% {
     -moz-transform: rotate(0deg);
     -ms-transform: rotate(0deg);

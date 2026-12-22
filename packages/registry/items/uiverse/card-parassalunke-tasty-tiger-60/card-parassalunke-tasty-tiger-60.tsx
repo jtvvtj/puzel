@@ -8,7 +8,7 @@ export interface CardParassalunkeTastyTiger60Props {
 export function CardParassalunkeTastyTiger60({ text = "Music Singer", className }: CardParassalunkeTastyTiger60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-parassalunke-tasty-tiger-60 " + className : "tgh-uiverse-card-parassalunke-tasty-tiger-60"}
+      className={className ? "puzel-uiverse-card-parassalunke-tasty-tiger-60 " + className : "puzel-uiverse-card-parassalunke-tasty-tiger-60"}
       style={{ display: "contents" }}
     >
       <div className="music-card">

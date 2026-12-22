@@ -1,5 +1,5 @@
 /**
- * @tgh/html2jsx — convierte snippets HTML/CSS (Uiverse, HyperUI, Flowbite…) en componentes React.
+ * @puzel/html2jsx — convierte snippets HTML/CSS (Uiverse, HyperUI, Flowbite…) en componentes React.
  *
  * - `htmlToJsx` / `convertHtml`: HTML → módulo TSX con export nombrado.
  * - `scopeCss`: aísla CSS bajo una clase.

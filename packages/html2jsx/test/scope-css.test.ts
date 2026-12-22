@@ -142,11 +142,11 @@ describe('scopeCss: renombrado de keyframes', () => {
 
   it('nombres entre comillas y función personalizada', () => {
     const r = scopeCssDetailed('@keyframes "pulse" { to { x: y } } .a { animation: pulse 1s }', 's', {
-      renameKeyframes: (n) => `tgh-${n}`,
+      renameKeyframes: (n) => `puzel-${n}`,
     })
-    expect(r.keyframes).toEqual({ pulse: 'tgh-pulse' })
-    expect(flat(r.css)).toContain('@keyframes tgh-pulse')
-    expect(flat(r.css)).toContain('animation: tgh-pulse 1s')
+    expect(r.keyframes).toEqual({ pulse: 'puzel-pulse' })
+    expect(flat(r.css)).toContain('@keyframes puzel-pulse')
+    expect(flat(r.css)).toContain('animation: puzel-pulse 1s')
   })
 
   it('no renombra palabras parecidas (spinner ≠ spin) ni valores dentro de funciones', () => {

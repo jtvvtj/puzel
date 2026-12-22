@@ -1,4 +1,4 @@
-.tgh-uiverse-button-aadium-smooth-cow-62 .cti {
+.puzel-uiverse-button-aadium-smooth-cow-62 .cti {
   background-color: #6019bd;
   padding: 17px 30px;
   border: 3px solid transparent;
@@ -6,13 +6,13 @@
   transition: 0.2s;
 }
 
-.tgh-uiverse-button-aadium-smooth-cow-62 .cti:hover {
+.puzel-uiverse-button-aadium-smooth-cow-62 .cti:hover {
   background-color: transparent;
   border: 3px solid #6019bd;
   box-shadow: 0px 0px 27px 5px #6019bd;
 }
 
-.tgh-uiverse-button-aadium-smooth-cow-62 .CTI {
+.puzel-uiverse-button-aadium-smooth-cow-62 .CTI {
   color: #fff;
   font-family: 'Courier New', Courier, monospace;
   font-size: 17px;
@@ -23,13 +23,13 @@
   margin: 0 auto;
 }
 
-.tgh-uiverse-button-aadium-smooth-cow-62 .cti:hover .CTI {
+.puzel-uiverse-button-aadium-smooth-cow-62 .cti:hover .CTI {
   border-right: 4px solid #6019bd;
-  animation: letters-tgh-uiverse-button-aadium-smooth-cow-62 1.75s steps(22, end),
-    cursor-tgh-uiverse-button-aadium-smooth-cow-62 .4s step-end infinite;
+  animation: letters-puzel-uiverse-button-aadium-smooth-cow-62 1.75s steps(22, end),
+    cursor-puzel-uiverse-button-aadium-smooth-cow-62 .4s step-end infinite;
 }
 
-@keyframes letters-tgh-uiverse-button-aadium-smooth-cow-62 {
+@keyframes letters-puzel-uiverse-button-aadium-smooth-cow-62 {
   from {
     width: 0;
   }
@@ -39,7 +39,7 @@
   }
 }
 
-@keyframes cursor-tgh-uiverse-button-aadium-smooth-cow-62 {
+@keyframes cursor-puzel-uiverse-button-aadium-smooth-cow-62 {
   from {
     border-color: transparent
   }

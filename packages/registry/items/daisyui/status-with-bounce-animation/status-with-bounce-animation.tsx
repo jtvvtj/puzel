@@ -8,7 +8,7 @@ export interface StatusWithBounceAnimationProps {
 export function StatusWithBounceAnimation({ text = "Unread messages", className }: StatusWithBounceAnimationProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="status status-info animate-bounce" />

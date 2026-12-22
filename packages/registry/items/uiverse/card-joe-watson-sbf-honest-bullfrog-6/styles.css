@@ -1,16 +1,16 @@
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container {
   color: white;
   position: relative;
   font-family: sans-serif;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::before, .tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::after {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::before, .puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::after {
   content: "";
   background-color: #fab5704c;
   position: absolute;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::before {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::before {
   border-radius: 50%;
   width: 6rem;
   height: 6rem;
@@ -18,7 +18,7 @@
   right: 7%;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::after {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container::after {
   content: "";
   position: absolute;
   height: 3rem;
@@ -27,7 +27,7 @@
   border: 1px solid;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box {
   width: 11.875em;
   height: 15.875em;
   padding: 1rem;
@@ -39,41 +39,41 @@
   transition: all ease 0.3s;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box .title {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box .title {
   font-size: 2rem;
   font-weight: 500;
   letter-spacing: 0.1em;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div strong {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div strong {
   display: block;
   margin-bottom: 0.5rem;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div p {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div p {
   margin: 0;
   font-size: 0.9em;
   font-weight: 300;
   letter-spacing: 0.1em;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div span {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div span {
   font-size: 0.7rem;
   font-weight: 300;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div span:nth-child(3) {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box div span:nth-child(3) {
   font-weight: 500;
   margin-right: 0.2rem;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box:hover {
+.puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 .container .box:hover {
   box-shadow: 0px 0px 20px 1px #ffbb763f;
   border: 1px solid rgba(255, 255, 255, 0.454);
 }

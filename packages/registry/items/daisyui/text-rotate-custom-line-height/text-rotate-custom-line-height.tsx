@@ -8,7 +8,7 @@ export interface TextRotateCustomLineHeightProps {
 export function TextRotateCustomLineHeight({ text = "🔧 MAINTAIN", className }: TextRotateCustomLineHeightProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="text-rotate text-7xl leading-[2]">

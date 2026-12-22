@@ -8,7 +8,7 @@ export interface CardBahnisikhadharSwiftRat55Props {
 export function CardBahnisikhadharSwiftRat55({ text = "Code to Infinity!", className }: CardBahnisikhadharSwiftRat55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-bahnisikhadhar-swift-rat-55 " + className : "tgh-uiverse-card-bahnisikhadhar-swift-rat-55"}
+      className={className ? "puzel-uiverse-card-bahnisikhadhar-swift-rat-55 " + className : "puzel-uiverse-card-bahnisikhadhar-swift-rat-55"}
       style={{ display: "contents" }}
     >
       <div className="card">

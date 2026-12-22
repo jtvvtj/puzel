@@ -8,7 +8,7 @@ export interface FabAndSpeedDialVerticalProps {
 export function FabAndSpeedDialVertical({ text = "A", className }: FabAndSpeedDialVerticalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="fab">

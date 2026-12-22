@@ -6,7 +6,7 @@ export interface CheckboxLeonkohliAverageImpala100Props {
 export function CheckboxLeonkohliAverageImpala100({ className }: CheckboxLeonkohliAverageImpala100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-leonkohli-average-impala-100 " + className : "tgh-uiverse-checkbox-leonkohli-average-impala-100"}
+      className={className ? "puzel-uiverse-checkbox-leonkohli-average-impala-100 " + className : "puzel-uiverse-checkbox-leonkohli-average-impala-100"}
       style={{ display: "contents" }}
     >
       <div className="bookmark-checkbox">

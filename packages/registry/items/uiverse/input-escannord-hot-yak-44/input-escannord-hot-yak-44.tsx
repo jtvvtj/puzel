@@ -6,7 +6,7 @@ export interface InputEscannordHotYak44Props {
 export function InputEscannordHotYak44({ className }: InputEscannordHotYak44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-escannord-hot-yak-44 " + className : "tgh-uiverse-input-escannord-hot-yak-44"}
+      className={className ? "puzel-uiverse-input-escannord-hot-yak-44 " + className : "puzel-uiverse-input-escannord-hot-yak-44"}
       style={{ display: "contents" }}
     >
       <div className="custom_input">

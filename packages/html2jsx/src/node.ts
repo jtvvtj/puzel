@@ -1,7 +1,7 @@
 /**
  * Parte de Node (usa `node:fs`): escribe un item construido con `buildHtmlItem` en
  * `<registryRoot>/items/<lib>/<name>` sin pisar items existentes.
- * Importar como `@tgh/html2jsx/node` (no desde el navegador).
+ * Importar como `@puzel/html2jsx/node` (no desde el navegador).
  */
 import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn {
   --btn-gradient: var(--btn-gradient-from),var(--btn-gradient-to);
   border: 0 none;
   appearance: none;
@@ -8,11 +8,11 @@
   box-shadow: 0 0 2px 2px var(--btn-shadow), 0 0 4px 4px var(--btn-shadow), 0 0 8px 8px var(--btn-shadow);
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn, .tgh-uiverse-button-phelix652-perfect-hound-11 .btn * {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn, .puzel-uiverse-button-phelix652-perfect-hound-11 .btn * {
   box-sizing: border-box;
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn-inner {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn-inner {
   position: relative;
   border-radius: inherit;
   border: 1px solid transparent;
@@ -25,7 +25,7 @@
   color: var(--btn-text-color);
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn-label {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn-label {
   position: absolute;
   bottom: 1px;
   left: 1px;
@@ -40,13 +40,13 @@
   background-image: linear-gradient(to bottom,var(--btn-gradient));
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn:hover {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn:hover {
   transform: translateY(-5px);
   letter-spacing: 3px;
   box-shadow: rgba(0, 131, 253, 0.596) 0px 1px 80px 40px;
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn:active {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn:active {
   border-radius: 40px;
   transform: translateY(4px);
   transition: 0.1s;
@@ -54,11 +54,11 @@
   box-shadow: rgb(0, 131, 253) 0px 1px 80px 40px;
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn:active .btn-blur:before {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn:active .btn-blur:before {
   --transition: 0.5s;
 }
 
-.tgh-uiverse-button-phelix652-perfect-hound-11 .btn--primary {
+.puzel-uiverse-button-phelix652-perfect-hound-11 .btn--primary {
   --btn-bg: #111111;
   --btn-gradient-from: #111111;
   --btn-gradient-to: rgba(29, 6, 240, 0.5);
@@ -66,7 +66,7 @@
   --btn-shadow: #9b14c438;
 }
 
-@keyframes turn-tgh-uiverse-button-phelix652-perfect-hound-11 {
+@keyframes turn-puzel-uiverse-button-phelix652-perfect-hound-11 {
   0% {
     transform: translateY(-50%) rotate(0deg)
   }

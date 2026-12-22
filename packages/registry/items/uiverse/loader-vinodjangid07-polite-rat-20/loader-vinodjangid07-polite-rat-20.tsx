@@ -6,7 +6,7 @@ export interface LoaderVinodjangid07PoliteRat20Props {
 export function LoaderVinodjangid07PoliteRat20({ className }: LoaderVinodjangid07PoliteRat20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vinodjangid07-polite-rat-20 " + className : "tgh-uiverse-loader-vinodjangid07-polite-rat-20"}
+      className={className ? "puzel-uiverse-loader-vinodjangid07-polite-rat-20 " + className : "puzel-uiverse-loader-vinodjangid07-polite-rat-20"}
       style={{ display: "contents" }}
     >
       <div className="loader">

@@ -6,7 +6,7 @@ export interface SwitchCodingMasalaSlimyCow34Props {
 export function SwitchCodingMasalaSlimyCow34({ className }: SwitchCodingMasalaSlimyCow34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-coding-masala-slimy-cow-34 " + className : "tgh-uiverse-switch-coding-masala-slimy-cow-34"}
+      className={className ? "puzel-uiverse-switch-coding-masala-slimy-cow-34 " + className : "puzel-uiverse-switch-coding-masala-slimy-cow-34"}
       style={{ display: "contents" }}
     >
       <div className="toggle-switcher">

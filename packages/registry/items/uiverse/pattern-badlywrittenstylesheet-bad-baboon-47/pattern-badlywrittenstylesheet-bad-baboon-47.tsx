@@ -6,7 +6,7 @@ export interface PatternBadlywrittenstylesheetBadBaboon47Props {
 export function PatternBadlywrittenstylesheetBadBaboon47({ className }: PatternBadlywrittenstylesheetBadBaboon47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-badlywrittenstylesheet-bad-baboon-47 " + className : "tgh-uiverse-pattern-badlywrittenstylesheet-bad-baboon-47"}
+      className={className ? "puzel-uiverse-pattern-badlywrittenstylesheet-bad-baboon-47 " + className : "puzel-uiverse-pattern-badlywrittenstylesheet-bad-baboon-47"}
       style={{ display: "contents" }}
     >
       <div className="container" />

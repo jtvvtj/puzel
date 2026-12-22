@@ -20,10 +20,10 @@ import { safeTarget } from './add'
 import { t as tr } from './idioma'
 import { clip } from './format'
 import { mergeJson } from './open'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 import { scan, walk } from './scan'
 
-const INFRA_DIR = join(TGH_ROOT, 'data', 'infra')
+const INFRA_DIR = join(PUZEL_ROOT, 'data', 'infra')
 
 export interface Receta {
   id: string
@@ -283,7 +283,7 @@ export function formatInfra(dir: string, data: InfraData, res: ReturnType<typeof
   const needs = p.features.filter((f) => f.startsWith('svc:') || f.startsWith('cf:'))
   const unused = Object.entries(p.sinUsar)
   const lines = [tr('mapa.infra.titulo', { dir }), ...(unused.length ? [tr('mapa.infra.sin_usar', { lista: unused.map(([f, ks]) => `${label(f)} (${ks.slice(0, 2).join(', ')})`).join('; ') })] : []), needs.length ? tr('mapa.infra.usa', { lista: needs.map((f) => `${label(f)} (${p.evidence[f]})`).join('; ') }) : tr('mapa.infra.sin_servicios')]
-  if (!res.picks.length) lines.push(tr('mapa.infra.sin_arquetipos', { comando: 'pnpm --filter @tgh/catalog exec tsx src/infra-cluster.ts' }))
+  if (!res.picks.length) lines.push(tr('mapa.infra.sin_arquetipos', { comando: 'pnpm --filter @puzel/catalog exec tsx src/infra-cluster.ts' }))
   res.picks.forEach((pk, k) => {
     const a = pk.arquetipo
     lines.push('', tr('mapa.infra.arquetipo', { k: k + 1, nombre: a.nombre, n: a.apps, ejemplos: a.ejemplos.slice(0, 3).map((e) => e.repo).join(', ') }))

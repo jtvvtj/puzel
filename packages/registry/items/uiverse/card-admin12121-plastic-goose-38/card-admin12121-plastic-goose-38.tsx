@@ -8,7 +8,7 @@ export interface CardAdmin12121PlasticGoose38Props {
 export function CardAdmin12121PlasticGoose38({ text = "New Transaction", className }: CardAdmin12121PlasticGoose38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-admin12121-plastic-goose-38 " + className : "tgh-uiverse-card-admin12121-plastic-goose-38"}
+      className={className ? "puzel-uiverse-card-admin12121-plastic-goose-38 " + className : "puzel-uiverse-card-admin12121-plastic-goose-38"}
       style={{ display: "contents" }}
     >
       <div className="container">

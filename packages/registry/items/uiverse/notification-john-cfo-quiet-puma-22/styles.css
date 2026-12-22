@@ -1,4 +1,4 @@
-.tgh-uiverse-notification-john-cfo-quiet-puma-22 .card {
+.puzel-uiverse-notification-john-cfo-quiet-puma-22 .card {
   color: #090909;
   height: 12rem;
   width: 20rem;
@@ -16,7 +16,7 @@
   justify-content: flex-end;
 }
 
-.tgh-uiverse-notification-john-cfo-quiet-puma-22 .text-1 {
+.puzel-uiverse-notification-john-cfo-quiet-puma-22 .text-1 {
   margin: 0;
   font-family: fantasy;
   font-size: 35px;
@@ -25,7 +25,7 @@
   -webkit-text-stroke: 1px #fff;
 }
 
-.tgh-uiverse-notification-john-cfo-quiet-puma-22 .text-2 {
+.puzel-uiverse-notification-john-cfo-quiet-puma-22 .text-2 {
   margin: 0;
   padding-bottom: 2rem;
   font-family: fantasy;
@@ -33,11 +33,11 @@
   color: #fff;
 }
 
-.tgh-uiverse-notification-john-cfo-quiet-puma-22 .text-1, .tgh-uiverse-notification-john-cfo-quiet-puma-22 .text-2 {
-  animation: scaling-tgh-uiverse-notification-john-cfo-quiet-puma-22 5s infinite;
+.puzel-uiverse-notification-john-cfo-quiet-puma-22 .text-1, .puzel-uiverse-notification-john-cfo-quiet-puma-22 .text-2 {
+  animation: scaling-puzel-uiverse-notification-john-cfo-quiet-puma-22 5s infinite;
 }
 
-@keyframes scaling-tgh-uiverse-notification-john-cfo-quiet-puma-22 {
+@keyframes scaling-puzel-uiverse-notification-john-cfo-quiet-puma-22 {
   0% {
     transform: scale(1);
     opacity: 1.8;
@@ -49,13 +49,13 @@
   }
 }
 
-.tgh-uiverse-notification-john-cfo-quiet-puma-22 .metal {
+.puzel-uiverse-notification-john-cfo-quiet-puma-22 .metal {
   margin-top: 10px;
   width: 60px;
-  animation: spin-tgh-uiverse-notification-john-cfo-quiet-puma-22 5.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  animation: spin-puzel-uiverse-notification-john-cfo-quiet-puma-22 5.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
 }
 
-@keyframes spin-tgh-uiverse-notification-john-cfo-quiet-puma-22 {
+@keyframes spin-puzel-uiverse-notification-john-cfo-quiet-puma-22 {
   0% {
     transform: rotateY(0deg);
   }

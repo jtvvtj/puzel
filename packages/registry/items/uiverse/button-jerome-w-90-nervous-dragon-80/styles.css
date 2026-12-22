@@ -1,4 +1,4 @@
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -6,7 +6,7 @@
   width: 250px;
   height: 250px;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container {
   width: 250px;
   height: 250px;
   background: #2f0000;
@@ -16,7 +16,7 @@
   flex-wrap: wrap;
   gap: 0.5px;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button {
   position: relative;
   flex-basis: calc(50% - 0.5px);
   background: #ca0a0b;
@@ -27,7 +27,7 @@
   cursor: pointer;
   transition: all 0.5s ease;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button::before {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button::before {
   content: "";
   position: absolute;
   width: 94px;
@@ -46,7 +46,7 @@
     rgba(97, 4, 3, 1) 100%
   );
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button::after {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button::after {
   content: "";
   position: absolute;
   width: 100%;
@@ -65,19 +65,19 @@
   z-index: -4;
   transition: all 0.5s ease;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button:hover::after {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button:hover::after {
   height: 13px;
   bottom: -12px;
   left: -7px;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button span {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button span {
   position: absolute;
   z-index: 1;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button:hover {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container .button:hover {
   transform: translate(12px, -12px);
   box-shadow: -30px 10px 26px -5px black, -12px 12px 0 0 #ca0a0b,
     -11px 11px 0 0 #ca0a0b, -10px 10px 0 0 #ca0a0b, -9px 9px 0 0 #ca0a0b,
@@ -86,7 +86,7 @@
     -2px 2px 0 0 #ca0a0b, -1px 1px 0 0 #ca0a0b;
   z-index: 999;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box::before {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box::before {
   content: "";
   width: calc(100% + 25px);
   height: calc(100% + 10px);
@@ -104,7 +104,7 @@
   z-index: -1;
   border-radius: 15px;
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box::after {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box::after {
   content: "";
   width: 30px;
   height: 45px;
@@ -115,7 +115,7 @@
   z-index: -1;
   transform: rotate(215deg);
 }
-.tgh-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container::before {
+.puzel-uiverse-button-jerome-w-90-nervous-dragon-80 .box .container::before {
   content: "";
   width: 30px;
   height: 45px;

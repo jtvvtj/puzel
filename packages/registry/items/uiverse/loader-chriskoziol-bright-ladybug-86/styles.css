@@ -1,40 +1,40 @@
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .spinnerContainer {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .spinnerContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner {
   width: 56px;
   height: 56px;
   display: grid;
   border: 4px solid #0000;
   border-radius: 50%;
   border-right-color: #299fff;
-  animation: tri-spinner-tgh-uiverse-loader-chriskoziol-bright-ladybug-86 1s infinite linear;
+  animation: tri-spinner-puzel-uiverse-loader-chriskoziol-bright-ladybug-86 1s infinite linear;
 }
 
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner::before, .tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner::after {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner::before, .puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner::after {
   content: "";
   grid-area: 1/1;
   margin: 2px;
   border: inherit;
   border-radius: 50%;
-  animation: tri-spinner-tgh-uiverse-loader-chriskoziol-bright-ladybug-86 2s infinite;
+  animation: tri-spinner-puzel-uiverse-loader-chriskoziol-bright-ladybug-86 2s infinite;
 }
 
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner::after {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .spinner::after {
   margin: 8px;
   animation-duration: 3s;
 }
 
-@keyframes tri-spinner-tgh-uiverse-loader-chriskoziol-bright-ladybug-86 {
+@keyframes tri-spinner-puzel-uiverse-loader-chriskoziol-bright-ladybug-86 {
   100% {
     transform: rotate(1turn);
   }
 }
 
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .loader {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .loader {
   color: #4a4a4a;
   font-family: "Poppins",sans-serif;
   font-weight: 500;
@@ -49,19 +49,19 @@
   border-radius: 8px;
 }
 
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .words {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .words {
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-chriskoziol-bright-ladybug-86 .word {
+.puzel-uiverse-loader-chriskoziol-bright-ladybug-86 .word {
   display: block;
   height: 100%;
   padding-left: 6px;
   color: #299fff;
-  animation: cycle-words-tgh-uiverse-loader-chriskoziol-bright-ladybug-86 5s infinite;
+  animation: cycle-words-puzel-uiverse-loader-chriskoziol-bright-ladybug-86 5s infinite;
 }
 
-@keyframes cycle-words-tgh-uiverse-loader-chriskoziol-bright-ladybug-86 {
+@keyframes cycle-words-puzel-uiverse-loader-chriskoziol-bright-ladybug-86 {
   10% {
     -webkit-transform: translateY(-105%);
     transform: translateY(-105%);

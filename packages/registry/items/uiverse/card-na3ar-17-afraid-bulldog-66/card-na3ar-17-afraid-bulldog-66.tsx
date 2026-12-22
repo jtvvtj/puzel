@@ -8,7 +8,7 @@ export interface CardNa3ar17AfraidBulldog66Props {
 export function CardNa3ar17AfraidBulldog66({ text = "Monday,22 October Saigon", className }: CardNa3ar17AfraidBulldog66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-na3ar-17-afraid-bulldog-66 " + className : "tgh-uiverse-card-na3ar-17-afraid-bulldog-66"}
+      className={className ? "puzel-uiverse-card-na3ar-17-afraid-bulldog-66 " + className : "puzel-uiverse-card-na3ar-17-afraid-bulldog-66"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface RadioYaya12085WonderfulOwl52Props {
 export function RadioYaya12085WonderfulOwl52({ text = "Value 1", className }: RadioYaya12085WonderfulOwl52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-yaya12085-wonderful-owl-52 " + className : "tgh-uiverse-radio-yaya12085-wonderful-owl-52"}
+      className={className ? "puzel-uiverse-radio-yaya12085-wonderful-owl-52 " + className : "puzel-uiverse-radio-yaya12085-wonderful-owl-52"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

@@ -1,10 +1,10 @@
-.tgh-uiverse-loader-mobinkakei-tricky-duck-12 .loader {
+.puzel-uiverse-loader-mobinkakei-tricky-duck-12 .loader {
   position: relative;
   width: 108px;
   display: flex;
   justify-content: space-between;
 }
-.tgh-uiverse-loader-mobinkakei-tricky-duck-12 .loader::after, .tgh-uiverse-loader-mobinkakei-tricky-duck-12 .loader::before {
+.puzel-uiverse-loader-mobinkakei-tricky-duck-12 .loader::after, .puzel-uiverse-loader-mobinkakei-tricky-duck-12 .loader::before {
   content: "";
   display: inline-block;
   width: 48px;
@@ -13,9 +13,9 @@
   background-image: radial-gradient(circle 14px, #0d161b 100%, transparent 0);
   background-repeat: no-repeat;
   border-radius: 50%;
-  animation: eyeMove-tgh-uiverse-loader-mobinkakei-tricky-duck-12 10s infinite, blink-tgh-uiverse-loader-mobinkakei-tricky-duck-12 10s infinite;
+  animation: eyeMove-puzel-uiverse-loader-mobinkakei-tricky-duck-12 10s infinite, blink-puzel-uiverse-loader-mobinkakei-tricky-duck-12 10s infinite;
 }
-@keyframes eyeMove-tgh-uiverse-loader-mobinkakei-tricky-duck-12 {
+@keyframes eyeMove-puzel-uiverse-loader-mobinkakei-tricky-duck-12 {
   0%,
   10% {
     background-position: 0px 0px;
@@ -37,7 +37,7 @@
     background-position: 0px 0px;
   }
 }
-@keyframes blink-tgh-uiverse-loader-mobinkakei-tricky-duck-12 {
+@keyframes blink-puzel-uiverse-loader-mobinkakei-tricky-duck-12 {
   0%,
   10%,
   12%,

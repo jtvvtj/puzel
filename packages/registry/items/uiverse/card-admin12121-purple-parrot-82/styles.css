@@ -1,11 +1,11 @@
-.tgh-uiverse-card-admin12121-purple-parrot-82 .education {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .education {
   --bg-color: #ffd861;
   --bg-color-light: #ffeeba;
   --text-color-hover: #4C5656;
   --box-shadow-color: rgba(255, 215, 97, 0.48);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card {
   width: 220px;
   height: 321px;
   background: #fff;
@@ -21,36 +21,36 @@
   text-decoration: none;
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card:hover {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card:hover {
   transform: translateY(-5px) scale(1.005) translateZ(0);
   box-shadow: 0 24px 36px rgba(0,0,0,0.11),
     0 24px 46px var(--box-shadow-color);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card:hover .overlay {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card:hover .overlay {
   transform: scale(4) translateZ(0);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card:hover .circle {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card:hover .circle {
   border-color: var(--bg-color-light);
   background: var(--bg-color);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card:hover .circle:after {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card:hover .circle:after {
   background: var(--bg-color-light);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card:hover p {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card:hover p {
   color: var(--text-color-hover);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card:active {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card:active {
   transform: scale(1) translateZ(0);
   box-shadow: 0 15px 24px rgba(0,0,0,0.11),
     0 15px 24px var(--box-shadow-color);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .card p {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .card p {
   font-size: 17px;
   color: #4C5656;
   margin-top: 30px;
@@ -58,7 +58,7 @@
   transition: color 0.3s ease-out;
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .circle {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .circle {
   width: 131px;
   height: 131px;
   border-radius: 50%;
@@ -72,7 +72,7 @@
   transition: all 0.3s ease-out;
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .circle:after {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .circle:after {
   content: "";
   width: 118px;
   height: 118px;
@@ -83,12 +83,12 @@
   transition: opacity 0.3s ease-out;
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .circle svg {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .circle svg {
   z-index: 10000;
   transform: translateZ(0);
 }
 
-.tgh-uiverse-card-admin12121-purple-parrot-82 .overlay {
+.puzel-uiverse-card-admin12121-purple-parrot-82 .overlay {
   width: 118px;
   position: absolute;
   height: 118px;

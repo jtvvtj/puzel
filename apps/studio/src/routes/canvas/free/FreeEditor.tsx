@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { LayoutTemplate, Monitor, Redo2, Smartphone, Tablet, Undo2, WandSparkles, ZoomIn, ZoomOut } from '@/components/icons'
-import { tidy } from '@tgh/layout-infer'
+import { tidy } from '@puzel/layout-infer'
 import { itemDefaultProps } from '@/lib/canvas/config'
 import { itemsById } from '@/lib/registry-full'
 import { Pestanas } from '@/components/piezas-ui'

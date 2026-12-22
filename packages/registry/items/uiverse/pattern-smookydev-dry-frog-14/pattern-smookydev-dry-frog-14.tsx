@@ -6,7 +6,7 @@ export interface PatternSmookydevDryFrog14Props {
 export function PatternSmookydevDryFrog14({ className }: PatternSmookydevDryFrog14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-smookydev-dry-frog-14 " + className : "tgh-uiverse-pattern-smookydev-dry-frog-14"}
+      className={className ? "puzel-uiverse-pattern-smookydev-dry-frog-14 " + className : "puzel-uiverse-pattern-smookydev-dry-frog-14"}
       style={{ display: "contents" }}
     >
       <div className="container" />

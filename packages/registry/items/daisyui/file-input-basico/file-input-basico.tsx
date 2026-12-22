@@ -6,7 +6,7 @@ export interface FileInputBasicoProps {
 export function FileInputBasico({ className }: FileInputBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="file" className="file-input" />

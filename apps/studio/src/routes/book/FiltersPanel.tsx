@@ -214,7 +214,7 @@ function Facet({
                   o.count === 0 && !on && 'opacity-50',
                 )}
               >
-                <input type="checkbox" checked={on} onChange={() => onToggle(o.value)} className="tgh-check" />
+                <input type="checkbox" checked={on} onChange={() => onToggle(o.value)} className="puzel-check" />
                 {icon && <span className="text-muted-foreground">{icon(o.value)}</span>}
                 <span className="min-w-0 flex-1 truncate">{render ? render(o) : o.label}</span>
                 <span className="text-xs text-muted-foreground tabular-nums">{o.count}</span>

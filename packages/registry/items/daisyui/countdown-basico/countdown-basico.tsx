@@ -10,7 +10,7 @@ export interface CountdownBasicoProps {
 export function CountdownBasico({ text = "59", className }: CountdownBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="countdown">

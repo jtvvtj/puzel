@@ -1,4 +1,4 @@
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card {
   position: relative;
   width: 400px;
   height: 300px;
@@ -8,11 +8,11 @@
   transition: transform 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card:hover {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card:hover {
   transform: scale(1.05);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .heading {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .heading {
   padding: 20px;
   border-radius: 20px;
   background-color: rgb(22, 21, 21);
@@ -21,11 +21,11 @@
   font-weight: bold;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .heading span {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .heading span {
   color: rgba(157,71,255,1);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .content {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .content {
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -34,7 +34,7 @@
   background-color: #000000;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .item {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .item {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -42,11 +42,11 @@
   transition: transform 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .item:hover {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .item:hover {
   transform: translateY(-10px);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .item svg {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .item svg {
   width: 48px;
   height: 48px;
   margin-bottom: 16px;
@@ -55,50 +55,50 @@
   color: #333;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .item span {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .item span {
   font-size: 16px;
   font-weight: bold;
   text-align: center;
   color: #333;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item:hover {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item:hover {
   background-color: #000000;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--create:hover span {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--create:hover span {
   color: rgb(51, 255, 0);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--create:hover svg {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--create:hover svg {
   color: rgb(94, 255, 0);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--create:hover svg {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--create:hover svg {
   transform: rotate(45deg);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--post:hover span {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--post:hover span {
   color: rgba(157,71,255,1);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--post:hover svg {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--post:hover svg {
   color: rgba(157,71,255,1);
   transform: scale(1.2);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--inspire:hover svg {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--inspire:hover svg {
   color: yellow;
   transform: scale(1.2);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 .card .item--inspire:hover span {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 .card .item--inspire:hover span {
   color: yellow;
   transform: scale(1.2);
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 button {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 button {
   background: rgba(157,71,255,1);
   width: 100%;
   padding: 12px 20px;
@@ -111,7 +111,7 @@
   font-weight: bold;
 }
 
-.tgh-uiverse-card-ahmed150up-clever-panda-88 button:hover {
+.puzel-uiverse-card-ahmed150up-clever-panda-88 button:hover {
   background: rgba(145,71,255,1);
   color: #fff;
   transform: scale(1.01);

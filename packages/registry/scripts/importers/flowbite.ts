@@ -7,7 +7,7 @@
  *
  * No clona: lista el árbol con `gh api`, baja cada `content/{components,forms,typography}/*.md`
  * por raw y extrae los bloques `{{< example >}}…{{< /example >}}` en memoria. Cada ejemplo pasa
- * por `@tgh/html2jsx` (`buildHtmlItem`). Los ejemplos con atributos `data-*` interactivos se
+ * por `@puzel/html2jsx` (`buildHtmlItem`). Los ejemplos con atributos `data-*` interactivos se
  * envuelven en `FlowbiteScope` (items/flowbite/flowbite-scope), que reimplementa el JS de
  * Flowbite con React + DOM (sin el paquete flowbite).
  *
@@ -15,8 +15,8 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
-import { writeRegistryItem } from '@tgh/html2jsx/node'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
+import { writeRegistryItem } from '@puzel/html2jsx/node'
 import { REG_ROOT, fetchText, kebab, listTree, makeTypechecker, pool, replaceWrapper } from './html-kits-common'
 
 const LIB = 'flowbite'

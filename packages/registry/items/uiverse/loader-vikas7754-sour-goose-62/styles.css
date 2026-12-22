@@ -1,12 +1,12 @@
-.tgh-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube {
+.puzel-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube {
   position: relative;
   width: 150px;
   height: 150px;
   transform-style: preserve-3d;
-  animation: cube-rotate-tgh-uiverse-loader-vikas7754-sour-goose-62 4s linear infinite;
+  animation: cube-rotate-puzel-uiverse-loader-vikas7754-sour-goose-62 4s linear infinite;
 }
 
-@keyframes cube-rotate-tgh-uiverse-loader-vikas7754-sour-goose-62 {
+@keyframes cube-rotate-puzel-uiverse-loader-vikas7754-sour-goose-62 {
   0% {
     transform: rotatex(-30deg) rotatey(0deg);
   }
@@ -16,20 +16,20 @@
   }
 }
 
-.tgh-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube div {
+.puzel-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube div {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
 }
 
-.tgh-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube div span {
+.puzel-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube div span {
   position: absolute;
   inset: 0;
   background: linear-gradient(#151515, #3aff5e);
   transform: rotatey(calc(90deg * var(--i))) translatez(calc(150px / 2));
 }
 
-.tgh-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube .top {
+.puzel-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube .top {
   position: absolute;
   inset: 0;
   background: #222;
@@ -41,7 +41,7 @@
   font-size: 7rem;
 }
 
-.tgh-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube .top::before {
+.puzel-uiverse-loader-vikas7754-sour-goose-62 .glowing-cube .top::before {
   content: '';
   position: absolute;
   background: #3aff5e;

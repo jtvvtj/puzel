@@ -1,6 +1,6 @@
 /**
  * DISCOVER — junta candidatos (owner/repo) desde varias fuentes y los guarda en .cache/discovered.json.
- *   pnpm --filter @tgh/catalog discover [--limit N] [--only selfhosted,search,lists,curated,examples] [--merge]
+ *   pnpm --filter @puzel/catalog discover [--limit N] [--only selfhosted,search,lists,curated,examples] [--merge]
  * --merge: parte de los candidatos de la corrida anterior (útil con --only para sumar una fuente sin perder el resto).
  * Los ejemplos oficiales de monorepos (next.js, expo, supabase) van a data/apps/examples.json, no al índice de repos.
  * Nada se descarga a disco salvo la caché compacta (.cache/discovered.json).

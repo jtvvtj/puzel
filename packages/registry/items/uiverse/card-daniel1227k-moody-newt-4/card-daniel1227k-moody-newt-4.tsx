@@ -8,7 +8,7 @@ export interface CardDaniel1227kMoodyNewt4Props {
 export function CardDaniel1227kMoodyNewt4({ text = "Creative Designer", className }: CardDaniel1227kMoodyNewt4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-daniel1227k-moody-newt-4 " + className : "tgh-uiverse-card-daniel1227k-moody-newt-4"}
+      className={className ? "puzel-uiverse-card-daniel1227k-moody-newt-4 " + className : "puzel-uiverse-card-daniel1227k-moody-newt-4"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,16 +1,16 @@
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox {
   position: relative;
   display: inline-block;
   vertical-align: middle;
   margin-right: 20px;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"] {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"] {
   position: absolute;
   opacity: 0;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox-circle {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox-circle {
   position: relative;
   display: inline-block;
   width: 30px;
@@ -20,12 +20,12 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle {
   background: #4CAF50;
   border-color: #4CAF50;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkmark {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkmark {
   position: absolute;
   top: 0;
   left: 0;
@@ -38,26 +38,26 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle .checkmark {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle .checkmark {
   opacity: 1;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkmark-circle {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkmark-circle {
   stroke-dasharray: 166;
   stroke-dashoffset: 166;
   transition: stroke-dashoffset 0.3s;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle .checkmark-circle {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle .checkmark-circle {
   stroke-dashoffset: 0;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkmark-kick {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkmark-kick {
   stroke-dasharray: 50;
   stroke-dashoffset: 50;
   transition: stroke-dashoffset 0.3s;
 }
 
-.tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle .checkmark-kick {
+.puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 .checkbox input[type="checkbox"]:checked ~ .checkbox-circle .checkmark-kick {
   stroke-dashoffset: 0;
 }

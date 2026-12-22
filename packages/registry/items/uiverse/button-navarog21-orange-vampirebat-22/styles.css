@@ -1,4 +1,4 @@
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button {
   --sunGradient: linear-gradient(60deg, #3d3393 0%, #2b76b9 37%, #2cacd1 65%, #35eb93 100%);
   --moonGradient: linear-gradient(to top, #cc208e 0%, #6713d2 100%);
   display: flex;
@@ -18,16 +18,16 @@
   border: 4px solid black;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover {
   box-shadow: -15px -15px 500px white;
   transition: 0.2s;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover span {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover span {
   background: var(--sunGradient);
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 .state {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 .state {
   position: absolute;
   display: flex;
   justify-content: center;
@@ -39,42 +39,42 @@
   border: 4px solid black;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 #sun {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 #sun {
   display: none;
   background-color: #212121;
   opacity: 0.85;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 #moon {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 #moon {
   background-color: #212121;
   opacity: 0.85;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover #sun {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover #sun {
   display: flex;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover #moon {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover #moon {
   display: none;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation {
   animation: 1s linear reverse infinite rotation413;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation2 {
-  animation: 2s linear infinite rotation_413-tgh-uiverse-button-navarog21-orange-vampirebat-22;
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation2 {
+  animation: 2s linear infinite rotation_413-puzel-uiverse-button-navarog21-orange-vampirebat-22;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation3 {
-  animation: 10s linear reverse infinite rotation_413-tgh-uiverse-button-navarog21-orange-vampirebat-22;
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation3 {
+  animation: 10s linear reverse infinite rotation_413-puzel-uiverse-button-navarog21-orange-vampirebat-22;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation4 {
-  animation: 3s linear infinite rotation_413-tgh-uiverse-button-navarog21-orange-vampirebat-22;
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 button:hover .lightRotation4 {
+  animation: 3s linear infinite rotation_413-puzel-uiverse-button-navarog21-orange-vampirebat-22;
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation {
   position: absolute;
   transition: 0.4s;
   z-index: -1;
@@ -85,7 +85,7 @@
   background: var(--moonGradient);
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation2 {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation2 {
   position: absolute;
   transition: 0.4s;
   z-index: -1;
@@ -96,7 +96,7 @@
   background: var(--moonGradient);
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation3 {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation3 {
   position: absolute;
   transition: 0.4s;
   z-index: -1;
@@ -106,7 +106,7 @@
   background: var(--moonGradient);
 }
 
-.tgh-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation4 {
+.puzel-uiverse-button-navarog21-orange-vampirebat-22 .lightRotation4 {
   position: absolute;
   transition: 0.4s;
   z-index: -1;
@@ -117,7 +117,7 @@
   background: var(--moonGradient);
 }
 
-@keyframes rotation_413-tgh-uiverse-button-navarog21-orange-vampirebat-22 {
+@keyframes rotation_413-puzel-uiverse-button-navarog21-orange-vampirebat-22 {
   from {
     transform: rotate(0deg)
   }

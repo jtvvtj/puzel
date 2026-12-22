@@ -3,7 +3,7 @@
  *
  * Sin clonar: árbol vía `gh api` + cada `src/blocks/<grupo>/<light|dark>/<x>.js` por raw.
  * El JSX original se pasa a HTML (className → class, `${props.theme}` → indigo, atributos
- * camelCase de SVG → kebab-case, `{2}` → "2") y luego por `@tgh/html2jsx`, que genera el TSX
+ * camelCase de SVG → kebab-case, `{2}` → "2") y luego por `@puzel/html2jsx`, que genera el TSX
  * tipado con props de texto. Las clases de Tailwind v1 se portan a v4
  * (`upgradeTailwindClasses`: bg-opacity-* → /N, flex-shrink-0 → shrink-0, rounded → rounded-sm,
  * borde gris por defecto…). Los mapas embebidos (iframe de Google Maps) se sustituyen por un
@@ -11,7 +11,7 @@
  *
  * Uso: tsx scripts/importers/tailblocks.ts [--dry] [--force]
  */
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
 import {
   assertDisk,
   fetchText,
@@ -89,7 +89,7 @@ async function main() {
       license: 'MIT',
       licenseKind: 'permissive',
       notes:
-        'Bloques de página de Tailblocks (versiones clara y oscura) portados de Tailwind v1 a v4 y convertidos con @tgh/html2jsx. Color de acento fijo: indigo.',
+        'Bloques de página de Tailblocks (versiones clara y oscura) portados de Tailwind v1 a v4 y convertidos con @puzel/html2jsx. Color de acento fijo: indigo.',
     },
     RAW + 'LICENSE',
     /MIT License[\s\S]*Mert Cukuren/,
@@ -119,7 +119,7 @@ async function main() {
     const dark = mode === 'dark'
     const conv = jsxToHtml(src)
     if (!conv.html) {
-      if (process.env.TGH_DEBUG) console.warn(path, conv.why)
+      if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(path, conv.why)
       return bump(conv.why!)
     }
     const html = upgradeTailwindClasses(conv.html, { container: true, defaultBorder: dark ? 'border-gray-800' : 'border-gray-200' })
@@ -152,7 +152,7 @@ async function main() {
       builds.push(spanishDemo(fixAriaNumbers(build)))
     } catch (e) {
       bump('conversión')
-      if (process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
+      if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
     }
   })
 

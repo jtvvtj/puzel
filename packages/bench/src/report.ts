@@ -2,7 +2,7 @@
  * Resumen del benchmark: por tarea y modo, mediana y rango de tokens, costo y turnos de las corridas que pasaron;
  * tasa de éxito; y el ahorro de Puzel frente al agente solo. Escribe <archivo>.summary.json y .md.
  *
- *   pnpm --filter @tgh/bench report results/<archivo>.jsonl [más archivos…]
+ *   pnpm --filter @puzel/bench report results/<archivo>.jsonl [más archivos…]
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import type { Mode, RunRecord } from './run'

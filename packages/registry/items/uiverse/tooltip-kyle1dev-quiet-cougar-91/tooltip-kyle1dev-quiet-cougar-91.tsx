@@ -8,7 +8,7 @@ export interface TooltipKyle1devQuietCougar91Props {
 export function TooltipKyle1devQuietCougar91({ text = "Hover me", className }: TooltipKyle1devQuietCougar91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 " + className : "tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91"}
+      className={className ? "puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 " + className : "puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-wrapper">

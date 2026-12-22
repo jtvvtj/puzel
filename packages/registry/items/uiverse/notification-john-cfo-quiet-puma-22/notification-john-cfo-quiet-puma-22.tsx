@@ -8,7 +8,7 @@ export interface NotificationJohnCfoQuietPuma22Props {
 export function NotificationJohnCfoQuietPuma22({ text = "you've leveled up", className }: NotificationJohnCfoQuietPuma22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-john-cfo-quiet-puma-22 " + className : "tgh-uiverse-notification-john-cfo-quiet-puma-22"}
+      className={className ? "puzel-uiverse-notification-john-cfo-quiet-puma-22 " + className : "puzel-uiverse-notification-john-cfo-quiet-puma-22"}
       style={{ display: "contents" }}
     >
       <div className="card">

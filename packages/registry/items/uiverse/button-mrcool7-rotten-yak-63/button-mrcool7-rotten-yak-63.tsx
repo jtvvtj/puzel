@@ -8,7 +8,7 @@ export interface ButtonMrcool7RottenYak63Props {
 export function ButtonMrcool7RottenYak63({ text = "Send Message", className }: ButtonMrcool7RottenYak63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-mrcool7-rotten-yak-63 " + className : "tgh-uiverse-button-mrcool7-rotten-yak-63"}
+      className={className ? "puzel-uiverse-button-mrcool7-rotten-yak-63 " + className : "puzel-uiverse-button-mrcool7-rotten-yak-63"}
       style={{ display: "contents" }}
     >
       <button

@@ -8,7 +8,7 @@ export interface TooltipCsemszeppOrdinaryOwl54Props {
 export function TooltipCsemszeppOrdinaryOwl54({ text = "Notifications", className }: TooltipCsemszeppOrdinaryOwl54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 " + className : "tgh-uiverse-tooltip-csemszepp-ordinary-owl-54"}
+      className={className ? "puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 " + className : "puzel-uiverse-tooltip-csemszepp-ordinary-owl-54"}
       style={{ display: "contents" }}
     >
       <div className="container">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-wendell47-gentle-cheetah-21 .button {
+.puzel-uiverse-button-wendell47-gentle-cheetah-21 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14,16 +14,16 @@
   box-shadow: 0 0px 7px -5px rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-button-wendell47-gentle-cheetah-21 .button:hover {
+.puzel-uiverse-button-wendell47-gentle-cheetah-21 .button:hover {
   background: rgb(193, 228, 248);
   color: rgb(33, 0, 85);
 }
 
-.tgh-uiverse-button-wendell47-gentle-cheetah-21 .button:active {
+.puzel-uiverse-button-wendell47-gentle-cheetah-21 .button:active {
   transform: scale(0.97);
 }
 
-.tgh-uiverse-button-wendell47-gentle-cheetah-21 .hoverEffect {
+.puzel-uiverse-button-wendell47-gentle-cheetah-21 .hoverEffect {
   position: absolute;
   bottom: 0;
   top: 0;
@@ -35,7 +35,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-button-wendell47-gentle-cheetah-21 .hoverEffect div {
+.puzel-uiverse-button-wendell47-gentle-cheetah-21 .hoverEffect div {
   background: rgb(222,0,75);
   background: linear-gradient(90deg, rgba(222,0,75,1) 0%, rgba(191,70,255,1) 49%, rgba(0,212,255,1) 100%);
   border-radius: 40rem;
@@ -43,16 +43,16 @@
   height: 10rem;
   transition: 0.4s;
   filter: blur(20px);
-  animation: effect-tgh-uiverse-button-wendell47-gentle-cheetah-21 infinite 3s linear;
+  animation: effect-puzel-uiverse-button-wendell47-gentle-cheetah-21 infinite 3s linear;
   opacity: 0.5;
 }
 
-.tgh-uiverse-button-wendell47-gentle-cheetah-21 .button:hover .hoverEffect div {
+.puzel-uiverse-button-wendell47-gentle-cheetah-21 .button:hover .hoverEffect div {
   width: 8rem;
   height: 8rem;
 }
 
-@keyframes effect-tgh-uiverse-button-wendell47-gentle-cheetah-21 {
+@keyframes effect-puzel-uiverse-button-wendell47-gentle-cheetah-21 {
 
   0% {
     transform: rotate(0deg);

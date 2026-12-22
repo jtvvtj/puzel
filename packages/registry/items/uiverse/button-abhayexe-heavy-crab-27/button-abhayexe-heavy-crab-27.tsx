@@ -8,7 +8,7 @@ export interface ButtonAbhayexeHeavyCrab27Props {
 export function ButtonAbhayexeHeavyCrab27({ text = "Join Today", className }: ButtonAbhayexeHeavyCrab27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-abhayexe-heavy-crab-27 " + className : "tgh-uiverse-button-abhayexe-heavy-crab-27"}
+      className={className ? "puzel-uiverse-button-abhayexe-heavy-crab-27 " + className : "puzel-uiverse-button-abhayexe-heavy-crab-27"}
       style={{ display: "contents" }}
     >
       <button className="join-button">

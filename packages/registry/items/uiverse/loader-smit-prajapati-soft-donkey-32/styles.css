@@ -1,11 +1,11 @@
-.tgh-uiverse-loader-smit-prajapati-soft-donkey-32 .loader {
+.puzel-uiverse-loader-smit-prajapati-soft-donkey-32 .loader {
   height: 2px;
   width: 300px;
   background: rgb(44, 44, 44);
   position: relative;
   overflow: hidden;
 }
-.tgh-uiverse-loader-smit-prajapati-soft-donkey-32 .loader .black_overlay {
+.puzel-uiverse-loader-smit-prajapati-soft-donkey-32 .loader .black_overlay {
   background: linear-gradient(
     87deg,
     rgb(0, 0, 0) 0%,
@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0px;
 }
-.tgh-uiverse-loader-smit-prajapati-soft-donkey-32 .loader .light {
+.puzel-uiverse-loader-smit-prajapati-soft-donkey-32 .loader .light {
   width: 70px;
   height: 100%;
   position: absolute;
@@ -29,10 +29,10 @@
     rgb(0, 204, 255) 60%,
     rgba(0, 0, 0, 0) 100%
   );
-  animation: light-tgh-uiverse-loader-smit-prajapati-soft-donkey-32 2s infinite ease-in-out;
+  animation: light-puzel-uiverse-loader-smit-prajapati-soft-donkey-32 2s infinite ease-in-out;
 }
 
-@keyframes light-tgh-uiverse-loader-smit-prajapati-soft-donkey-32 {
+@keyframes light-puzel-uiverse-loader-smit-prajapati-soft-donkey-32 {
   from {
     left: -30%;
   }

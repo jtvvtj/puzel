@@ -67,27 +67,27 @@ export function PreviewFrame({
       if (e.source !== ref.current?.contentWindow || e.origin !== PIEZAS) return
       const m = e.data
       if (!m || typeof m !== 'object') return
-      if (m.type === 'tgh:ready') {
+      if (m.type === 'puzel:ready') {
         ready.current = true
         // el tema pudo cambiar mientras el iframe cargaba
-        send({ type: 'tgh:theme', theme: latest.current.theme })
-      } else if (m.type === 'tgh:error') {
+        send({ type: 'puzel:theme', theme: latest.current.theme })
+      } else if (m.type === 'puzel:error') {
         setRendered(true)
         latest.current.onError?.(m.message)
-      } else if (m.type === 'tgh:rendered') {
+      } else if (m.type === 'puzel:rendered') {
         setRendered(true)
         latest.current.onRendered?.()
-      } else if (m.type === 'tgh:size' && height === 'auto') setAutoH(Math.min(Math.max(m.height, 120), 1600))
+      } else if (m.type === 'puzel:size' && height === 'auto') setAutoH(Math.min(Math.max(m.height, 120), 1600))
     }
     window.addEventListener('message', onMsg)
     return () => window.removeEventListener('message', onMsg)
   }, [height])
 
   useEffect(() => {
-    if (ready.current) send({ type: 'tgh:theme', theme })
+    if (ready.current) send({ type: 'puzel:theme', theme })
   }, [theme])
   useEffect(() => {
-    if (ready.current && props) send({ type: 'tgh:props', props })
+    if (ready.current && props) send({ type: 'puzel:props', props })
   }, [props])
 
   const h = height === 'auto' ? autoH : height

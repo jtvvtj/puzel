@@ -4,7 +4,7 @@
  *
  * - Si IndexedDB no está disponible (modo privado estricto, sandbox) se usa localStorage como
  *   respaldo; si tampoco hay, todo queda en memoria (se pierde al recargar, pero no rompe).
- * - Migra el proyecto único de la versión anterior (`tgh:canvas:v1` en localStorage).
+ * - Migra el proyecto único de la versión anterior (`puzel:canvas:v1` en localStorage).
  * - Lo guardado NO es confiable (otra pestaña, extensiones, import): quien carga un proyecto
  *   debe pasarlo por `sanitizeData` antes de dárselo a Puck.
  */
@@ -28,14 +28,15 @@ export interface CanvasProject {
 
 export type ProjectSummary = Omit<CanvasProject, 'data' | 'free'> & { blocks: number }
 
-const LEGACY_KEY = 'tgh:canvas:v1'
-const CURRENT_KEY = 'tgh:canvas:current'
-const FALLBACK_KEY = 'tgh:canvas:projects:v1'
+const LEGACY_KEY = 'puzel:canvas:v1'
+const CURRENT_KEY = 'puzel:canvas:current'
+const FALLBACK_KEY = 'puzel:canvas:projects:v1'
 export const MAX_NAME = 80
 
 class CanvasDb extends Dexie {
   projects!: Table<CanvasProject, string>
   constructor() {
+    // nombre de antes de llamarse Puzel: cambiarlo dejaría sin datos a quien ya los tiene guardados
     super('tgh-canvas')
     this.version(1).stores({ projects: 'id, updatedAt, name' })
   }

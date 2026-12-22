@@ -87,7 +87,7 @@ for (const lib of readdirSync(itemsDir).sort()) {
   }
 }
 
-// imports: @reg/* deben existir y los paquetes npm deben estar instalados en @tgh/registry
+// imports: @reg/* deben existir y los paquetes npm deben estar instalados en @puzel/registry
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const installed = new Set([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})])
 const BUILTIN = new Set(['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client'])
@@ -119,7 +119,7 @@ for (const it of items) {
   }
 }
 for (const [name, users] of missingPkgs)
-  errors.push(`paquete npm no instalado en @tgh/registry: "${name}" (usado por ${[...new Set(users)].slice(0, 5).join(', ')})`)
+  errors.push(`paquete npm no instalado en @puzel/registry: "${name}" (usado por ${[...new Set(users)].slice(0, 5).join(', ')})`)
 
 const ids = new Set(items.map((i) => i.id))
 for (const it of items)

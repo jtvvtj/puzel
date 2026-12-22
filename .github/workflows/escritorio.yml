@@ -72,7 +72,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: pnpm install --frozen-lockfile --filter @puzel/escritorio
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb fuse3 libgtk-3-0t64 libnss3 libgbm1 libasound2t64 libxss1 libxtst6
       # el mismo permiso que pide la guía de instalación en Ubuntu 23.10 o más nuevo: sin él, Puzel no encierra a la IA
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -106,7 +106,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: pnpm install --frozen-lockfile --filter @puzel/escritorio
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: motor, path: apps/escritorio/dist }
       - name: NSIS (viene en la máquina de GitHub; si no, la versión fija de Chocolatey)
@@ -144,7 +144,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: pnpm install --frozen-lockfile --filter @puzel/escritorio
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: motor, path: apps/escritorio/dist }
       - working-directory: apps/escritorio

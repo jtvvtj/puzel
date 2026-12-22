@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .switch {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .switch input {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .slider {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .slider {
   position: absolute;
   cursor: pointer;
   inset: 0;
@@ -24,7 +24,7 @@
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .slider:before {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .slider:before {
   position: absolute;
   content: "";
   display: flex;
@@ -39,14 +39,14 @@
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .switch input:checked + .slider {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .switch input:checked + .slider {
   background: #0974f1;
 }
 
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .switch input:focus + .slider {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .switch input:focus + .slider {
   box-shadow: 0 0 1px #0974f1;
 }
 
-.tgh-uiverse-switch-gharsh11032000-green-liger-89 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-gharsh11032000-green-liger-89 .switch input:checked + .slider:before {
   transform: translateX(1.6em);
 }

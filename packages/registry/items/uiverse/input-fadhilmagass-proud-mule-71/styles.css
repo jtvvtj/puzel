@@ -1,4 +1,4 @@
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-container {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,15 +9,15 @@
   transition: background-color 0.3s;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-container.dark-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-container.dark-mode {
   background-color: black;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-container.light-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-container.light-mode {
   background-color: white;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-bar {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-bar {
   width: 100%;
   max-width: 600px;
   border-radius: 50px;
@@ -25,11 +25,11 @@
   display: flex;
   align-items: center;
   border: 2px solid;
-  animation: rgb-outline-tgh-uiverse-input-fadhilmagass-proud-mule-71 5s linear infinite;
+  animation: rgb-outline-puzel-uiverse-input-fadhilmagass-proud-mule-71 5s linear infinite;
   transition: background 0.3s, box-shadow 0.3s;
 }
 
-@keyframes rgb-outline-tgh-uiverse-input-fadhilmagass-proud-mule-71 {
+@keyframes rgb-outline-puzel-uiverse-input-fadhilmagass-proud-mule-71 {
   0% {
     border-color: rgb(255, 0, 0);
   }
@@ -47,17 +47,17 @@
   }
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-bar.dark-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-bar.dark-mode {
   background: linear-gradient(145deg, #333, #000);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-bar.light-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-bar.light-mode {
   background: linear-gradient(145deg, #ddd, #fff);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input {
   background: transparent;
   border: none;
   outline: none;
@@ -67,40 +67,40 @@
   transition: color 0.3s;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input.dark-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input.dark-mode {
   color: white;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input.light-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input.light-mode {
   color: black;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input::placeholder {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input::placeholder {
   transition: color 0.3s;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input::placeholder.dark-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input::placeholder.dark-mode {
   color: #888;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input::placeholder.light-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-input::placeholder.light-mode {
   color: #aaa;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-icon, .tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-filter-icon {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-icon, .puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-filter-icon {
   margin: 0 10px;
   transition: color 0.3s;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-icon.dark-mode, .tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-filter-icon.dark-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-icon.dark-mode, .puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-filter-icon.dark-mode {
   color: white;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-icon.light-mode, .tgh-uiverse-input-fadhilmagass-proud-mule-71 .custom-filter-icon.light-mode {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-search-icon.light-mode, .puzel-uiverse-input-fadhilmagass-proud-mule-71 .custom-filter-icon.light-mode {
   color: black;
 }
 
-.tgh-uiverse-input-fadhilmagass-proud-mule-71 .toggle-theme {
+.puzel-uiverse-input-fadhilmagass-proud-mule-71 .toggle-theme {
   position: absolute;
   top: 20px;
   right: 20px;

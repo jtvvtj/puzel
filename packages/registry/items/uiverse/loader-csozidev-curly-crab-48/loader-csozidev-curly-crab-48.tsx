@@ -8,7 +8,7 @@ export interface LoaderCsozidevCurlyCrab48Props {
 export function LoaderCsozidevCurlyCrab48({ text = "Works with any svg logo", className }: LoaderCsozidevCurlyCrab48Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-csozidev-curly-crab-48 " + className : "tgh-uiverse-loader-csozidev-curly-crab-48"}
+      className={className ? "puzel-uiverse-loader-csozidev-curly-crab-48 " + className : "puzel-uiverse-loader-csozidev-curly-crab-48"}
       style={{ display: "contents" }}
     >
       <p className="text">{text}</p>

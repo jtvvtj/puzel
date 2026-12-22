@@ -8,7 +8,7 @@ export interface FormZaninaYassineBadCat10Props {
 export function FormZaninaYassineBadCat10({ text = "Upgrade to PRO", className }: FormZaninaYassineBadCat10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-zanina-yassine-bad-cat-10 " + className : "tgh-uiverse-form-zanina-yassine-bad-cat-10"}
+      className={className ? "puzel-uiverse-form-zanina-yassine-bad-cat-10 " + className : "puzel-uiverse-form-zanina-yassine-bad-cat-10"}
       style={{ display: "contents" }}
     >
       <div className="modal">

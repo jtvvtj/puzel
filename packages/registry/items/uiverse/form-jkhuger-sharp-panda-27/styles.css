@@ -1,4 +1,4 @@
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .login {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .login {
   color: #000;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -7,7 +7,7 @@
   font-size: x-large;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .card {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .card {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -21,12 +21,12 @@
   border-radius: 8px;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox {
   position: relative;
   width: 250px;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox input {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox input {
   width: 100%;
   padding: 10px;
   outline: none;
@@ -40,7 +40,7 @@
   border-bottom-left-radius: 8px;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox span {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox span {
   margin-top: 5px;
   position: absolute;
   left: 0;
@@ -56,7 +56,7 @@
   border-radius: 8px;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:valid~span, .tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:focus~span {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:valid~span, .puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:focus~span {
   transform: translateX(113px) translateY(-15px);
   font-size: 0.8em;
   padding: 5px 10px;
@@ -66,12 +66,12 @@
   border: 2px;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:valid, .tgh-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:focus {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:valid, .puzel-uiverse-form-jkhuger-sharp-panda-27 .inputBox input:focus {
   border: 2px solid #000;
   border-radius: 8px;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .enter {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .enter {
   height: 45px;
   width: 100px;
   border-radius: 5px;
@@ -85,7 +85,7 @@
   margin-bottom: 1em;
 }
 
-.tgh-uiverse-form-jkhuger-sharp-panda-27 .enter:hover {
+.puzel-uiverse-form-jkhuger-sharp-panda-27 .enter:hover {
   background-color: rgb(0, 0, 0);
   color: white;
 }

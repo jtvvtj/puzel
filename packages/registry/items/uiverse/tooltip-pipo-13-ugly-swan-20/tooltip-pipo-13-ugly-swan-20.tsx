@@ -8,7 +8,7 @@ export interface TooltipPipo13UglySwan20Props {
 export function TooltipPipo13UglySwan20({ text = "Tooltip", className }: TooltipPipo13UglySwan20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-pipo-13-ugly-swan-20 " + className : "tgh-uiverse-tooltip-pipo-13-ugly-swan-20"}
+      className={className ? "puzel-uiverse-tooltip-pipo-13-ugly-swan-20 " + className : "puzel-uiverse-tooltip-pipo-13-ugly-swan-20"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

@@ -8,7 +8,7 @@ export interface ButtonMuhammadUsman911HeavyMoose44Props {
 export function ButtonMuhammadUsman911HeavyMoose44({ text = "Shop", className }: ButtonMuhammadUsman911HeavyMoose44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 " + className : "tgh-uiverse-button-muhammad-usman-911-heavy-moose-44"}
+      className={className ? "puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 " + className : "puzel-uiverse-button-muhammad-usman-911-heavy-moose-44"}
       style={{ display: "contents" }}
     >
       <a className="codepen-button">

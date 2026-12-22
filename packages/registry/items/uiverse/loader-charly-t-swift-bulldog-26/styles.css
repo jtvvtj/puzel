@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-charly-t-swift-bulldog-26 .loader {
+.puzel-uiverse-loader-charly-t-swift-bulldog-26 .loader {
   --moon-r: 0.7em;
   --planet-r: 1.75em;
   --planet-stroke-width: 4;
@@ -12,7 +12,7 @@
   width: 7em;
 }
 
-.tgh-uiverse-loader-charly-t-swift-bulldog-26 .planet {
+.puzel-uiverse-loader-charly-t-swift-bulldog-26 .planet {
   cx: var(--center);
   cy: var(--center);
   r: var(--planet-r);
@@ -21,21 +21,21 @@
   stroke-width: var(--planet-stroke-width);
 }
 
-.tgh-uiverse-loader-charly-t-swift-bulldog-26 .moon {
+.puzel-uiverse-loader-charly-t-swift-bulldog-26 .moon {
   fill: var(--moon-fill);
   r: var(--moon-r);
 }
 
-.tgh-uiverse-loader-charly-t-swift-bulldog-26 .moon-front {
-  animation: orbit0234-tgh-uiverse-loader-charly-t-swift-bulldog-26 var(--animation-duration) ease-in-out infinite,
-    orbit-front-tgh-uiverse-loader-charly-t-swift-bulldog-26 var(--animation-duration) linear infinite;
+.puzel-uiverse-loader-charly-t-swift-bulldog-26 .moon-front {
+  animation: orbit0234-puzel-uiverse-loader-charly-t-swift-bulldog-26 var(--animation-duration) ease-in-out infinite,
+    orbit-front-puzel-uiverse-loader-charly-t-swift-bulldog-26 var(--animation-duration) linear infinite;
 }
 
-.tgh-uiverse-loader-charly-t-swift-bulldog-26 .moon-back {
-  animation: orbit0234-tgh-uiverse-loader-charly-t-swift-bulldog-26 var(--animation-duration) ease-in-out infinite;
+.puzel-uiverse-loader-charly-t-swift-bulldog-26 .moon-back {
+  animation: orbit0234-puzel-uiverse-loader-charly-t-swift-bulldog-26 var(--animation-duration) ease-in-out infinite;
 }
 
-@keyframes orbit0234-tgh-uiverse-loader-charly-t-swift-bulldog-26 {
+@keyframes orbit0234-puzel-uiverse-loader-charly-t-swift-bulldog-26 {
   0% {
     cx: var(--moon-max);
     cy: var(--moon-min);
@@ -52,7 +52,7 @@
   }
 }
 
-@keyframes orbit-front-tgh-uiverse-loader-charly-t-swift-bulldog-26 {
+@keyframes orbit-front-puzel-uiverse-loader-charly-t-swift-bulldog-26 {
   0% {
     opacity: 0;
   }

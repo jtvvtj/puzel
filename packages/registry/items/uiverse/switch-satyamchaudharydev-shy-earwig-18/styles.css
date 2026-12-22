@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-satyamchaudharydev-shy-earwig-18 .switch {
+.puzel-uiverse-switch-satyamchaudharydev-shy-earwig-18 .switch {
   display: block;
   --width-of-switch: 3.5em;
   --height-of-switch: 2em;
@@ -13,14 +13,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-satyamchaudharydev-shy-earwig-18 .switch input {
+.puzel-uiverse-switch-satyamchaudharydev-shy-earwig-18 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-satyamchaudharydev-shy-earwig-18 .slider {
+.puzel-uiverse-switch-satyamchaudharydev-shy-earwig-18 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -32,7 +32,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-satyamchaudharydev-shy-earwig-18 .slider:before {
+.puzel-uiverse-switch-satyamchaudharydev-shy-earwig-18 .slider:before {
   position: absolute;
   content: "";
   height: var(--size-of-icon,1.4em);
@@ -46,11 +46,11 @@
  transition: .4s;
 }
 
-.tgh-uiverse-switch-satyamchaudharydev-shy-earwig-18 input:checked + .slider {
+.puzel-uiverse-switch-satyamchaudharydev-shy-earwig-18 input:checked + .slider {
   background-color: #303136;
 }
 
-.tgh-uiverse-switch-satyamchaudharydev-shy-earwig-18 input:checked + .slider:before {
+.puzel-uiverse-switch-satyamchaudharydev-shy-earwig-18 input:checked + .slider:before {
   left: calc(100% - (var(--size-of-icon,1.4em) + var(--slider-offset,0.3em)));
   background: #303136;
   /* change the value of second inset in box-shadow to change the angle and direction of the moon  */

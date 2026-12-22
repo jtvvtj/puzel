@@ -8,7 +8,7 @@ export interface ButtonReshadesPurpleOtter7Props {
 export function ButtonReshadesPurpleOtter7({ text = "Button", className }: ButtonReshadesPurpleOtter7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-reshades-purple-otter-7 " + className : "tgh-uiverse-button-reshades-purple-otter-7"}
+      className={className ? "puzel-uiverse-button-reshades-purple-otter-7 " + className : "puzel-uiverse-button-reshades-purple-otter-7"}
       style={{ display: "contents" }}
     >
       <button className="button">

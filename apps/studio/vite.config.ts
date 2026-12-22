@@ -15,15 +15,15 @@ const reg = fileURLToPath(new URL('../../packages/registry', import.meta.url))
 function bookHead(): Plugin {
   let base = '/'
   return {
-    name: 'tgh-book-head',
+    name: 'puzel-book-head',
     configResolved: (c) => void (base = c.base),
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        if (!html.includes('<!--tgh-book-head-->') || ctx.path.includes('preview')) return html
+        if (!html.includes('<!--puzel-book-head-->') || ctx.path.includes('preview')) return html
         const file = `${reg}/dist/manifest-index.json`
         const head = existsSync(file) ? bookHeadHtml(JSON.parse(readFileSync(file, 'utf8')), { base }) + `<script>${BOOK_HEAD_GATE}</script>` : ''
-        return html.replace('<!--tgh-book-head-->', head)
+        return html.replace('<!--puzel-book-head-->', head)
       },
     },
   }
@@ -61,10 +61,10 @@ export default defineConfig({
       'react-native-web',
       // librerías RN del registry (rn-paper, tamagui): se pre-empaquetan al arrancar para no
       // forzar una re-optimización (y recarga) la primera vez que se abre uno de sus items
-      '@tgh/registry > react-native-paper',
-      '@tgh/registry > tamagui',
-      '@tgh/registry > @tamagui/config/v6',
-      '@tgh/registry > @tamagui/config/animations-css',
+      '@puzel/registry > react-native-paper',
+      '@puzel/registry > tamagui',
+      '@puzel/registry > @tamagui/config/v6',
+      '@puzel/registry > @tamagui/config/animations-css',
     ],
   },
   // vitest: los specs de Playwright (e2e/) no son tests unitarios

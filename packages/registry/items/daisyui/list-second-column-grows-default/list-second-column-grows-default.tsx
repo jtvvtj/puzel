@@ -8,7 +8,7 @@ export interface ListSecondColumnGrowsDefaultProps {
 export function ListSecondColumnGrowsDefault({ text = "Most played songs this week", className }: ListSecondColumnGrowsDefaultProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="list bg-base-100 rounded-box shadow-md">

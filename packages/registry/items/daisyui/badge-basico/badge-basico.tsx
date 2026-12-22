@@ -8,7 +8,7 @@ export interface BadgeBasicoProps {
 export function BadgeBasico({ text = "Badge", className }: BadgeBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="badge">{text}</span>

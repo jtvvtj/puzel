@@ -6,7 +6,7 @@ export interface LoaderFelipesntrOddWasp90Props {
 export function LoaderFelipesntrOddWasp90({ className }: LoaderFelipesntrOddWasp90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-felipesntr-odd-wasp-90 " + className : "tgh-uiverse-loader-felipesntr-odd-wasp-90"}
+      className={className ? "puzel-uiverse-loader-felipesntr-odd-wasp-90 " + className : "puzel-uiverse-loader-felipesntr-odd-wasp-90"}
       style={{ display: "contents" }}
     >
       <div className="loader">

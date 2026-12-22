@@ -1,4 +1,4 @@
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form {
   background-color: white;
   padding: 3.125em;
   border-radius: 10px;
@@ -8,7 +8,7 @@
   box-shadow: 5px 5px 15px -1px rgba(0,0,0,0.75);
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .signup {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .signup {
   color: rgb(77, 75, 75);
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -18,7 +18,7 @@
   margin-bottom: 0.5em;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--input {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--input {
   width: 100%;
   margin-bottom: 1.25em;
   height: 40px;
@@ -29,30 +29,30 @@
   outline: none;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--input:focus {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--input:focus {
   border: 1px solid #639;
   outline: none;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--marketing {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--marketing {
   display: flex;
   margin-bottom: 1.25em;
   align-items: center;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--marketing > input {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--marketing > input {
   margin-right: 0.625em;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--marketing > label {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--marketing > label {
   color: grey;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .checkbox, .tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 input[type="checkbox"] {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .checkbox, .puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 input[type="checkbox"] {
   accent-color: #639;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--submit {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--submit {
   width: 50%;
   padding: 0.625em;
   border-radius: 5px;
@@ -62,7 +62,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--submit:hover {
+.puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 .form--submit:hover {
   color: #639;
   background-color: white;
   border: 1px dashed #639;

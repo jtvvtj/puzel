@@ -8,7 +8,7 @@ export interface TextRotateRotating6WordsProps {
 export function TextRotateRotating6Words({ text = "MAINTAIN", className }: TextRotateRotating6WordsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="text-rotate text-7xl">

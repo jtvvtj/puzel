@@ -8,7 +8,7 @@ export interface IndicatorForTabProps {
 export function IndicatorForTab({ text = "Notifications", className }: IndicatorForTabProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tabs tabs-lift">

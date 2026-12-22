@@ -1,4 +1,4 @@
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin {
   --black: #000000;
   --binbg: #e6e6e6;
   --width: 40px;
@@ -18,7 +18,7 @@
   border-radius: 0 0 6px 6px;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin::after, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin::before {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin::after, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin::before {
   content: "";
   position: absolute;
   transform-origin: left bottom;
@@ -29,7 +29,7 @@
   right: 0;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin::after {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin::after {
   left: -4px;
   top: -5px;
   height: 7px;
@@ -39,7 +39,7 @@
   border-radius: 5px 5px 0 0;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin::before {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin::before {
   top: -8px;
   height: 2px;
   width: 10px;
@@ -47,48 +47,48 @@
   left: 0;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active {
   outline: none;
   cursor: none;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus::before, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus::after, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active::before, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active::after {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus::before, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus::after, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active::before, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active::after {
   transform-origin: left bottom;
   transform: rotate(-45deg);
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus::before, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active::before {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus::before, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active::before {
   top: -18px;
   left: -23px;
   right: 3px;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .div, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .div {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .div, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .div {
   cursor: none;
   z-index: 1;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .div:hover, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .div:hover {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .div:hover, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .div:hover {
   cursor: none;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .overlay, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .overlay {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .overlay, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .overlay {
   pointer-events: inherit;
   z-index: 2;
   cursor: none;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .div > small, .tgh-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .div > small {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .bin:focus ~ .div > small, .puzel-uiverse-button-admin12121-lovely-cat-86 .bin:active ~ .div > small {
   opacity: 1;
-  animation: throw-tgh-uiverse-button-admin12121-lovely-cat-86 300ms 30ms cubic-bezier(0.215, 0.61, 0.355, 0.3) forwards;
+  animation: throw-puzel-uiverse-button-admin12121-lovely-cat-86 300ms 30ms cubic-bezier(0.215, 0.61, 0.355, 0.3) forwards;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div:focus, .tgh-uiverse-button-admin12121-lovely-cat-86 .div:active, .tgh-uiverse-button-admin12121-lovely-cat-86 .div:hover {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div:focus, .puzel-uiverse-button-admin12121-lovely-cat-86 .div:active, .puzel-uiverse-button-admin12121-lovely-cat-86 .div:hover {
   z-index: 1;
   cursor: none;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small {
   position: absolute;
   width: 20px;
   height: 16px;
@@ -101,34 +101,34 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small::before, .tgh-uiverse-button-admin12121-lovely-cat-86 .div > small::after {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small::before, .puzel-uiverse-button-admin12121-lovely-cat-86 .div > small::after {
   content: "";
   position: absolute;
   width: 1px;
   border-right: 1px solid black;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small::before {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small::before {
   height: 17px;
   transform: rotate(-42deg);
   top: -3px;
   right: 13px;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small::after {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small::after {
   height: 4px;
   transform: rotate(-112deg);
   top: 18px;
   right: 11px;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small > i::before, .tgh-uiverse-button-admin12121-lovely-cat-86 .div > small > i::after {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small > i::before, .puzel-uiverse-button-admin12121-lovely-cat-86 .div > small > i::after {
   content: "";
   position: absolute;
   border-top: 1px solid black;
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small > i::before {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small > i::before {
   border-left: 1px solid black;
   width: 4px;
   bottom: -4px;
@@ -136,7 +136,7 @@
   transform: rotate(66deg);
 }
 
-.tgh-uiverse-button-admin12121-lovely-cat-86 .div > small > i::after {
+.puzel-uiverse-button-admin12121-lovely-cat-86 .div > small > i::after {
   border-right: 1px solid black;
   width: 5px;
   bottom: -2px;
@@ -145,7 +145,7 @@
   right: 6px;
 }
 
-@keyframes throw-tgh-uiverse-button-admin12121-lovely-cat-86 {
+@keyframes throw-puzel-uiverse-button-admin12121-lovely-cat-86 {
   0% {
     transform: translate(0, 0);
   }

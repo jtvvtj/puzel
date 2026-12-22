@@ -8,7 +8,7 @@ export interface SwitchMuhammadhasannNastyMoth15Props {
 export function SwitchMuhammadhasannNastyMoth15({ className }: SwitchMuhammadhasannNastyMoth15Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-muhammadhasann-nasty-moth-15 " + className : "tgh-uiverse-switch-muhammadhasann-nasty-moth-15"}
+      className={className ? "puzel-uiverse-switch-muhammadhasann-nasty-moth-15 " + className : "puzel-uiverse-switch-muhammadhasann-nasty-moth-15"}
       style={{ display: "contents" }}
     >
       <div className="toggle-cont">

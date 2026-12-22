@@ -8,7 +8,7 @@ export interface CheckboxBodyhcAfraidOctopus70Props {
 export function CheckboxBodyhcAfraidOctopus70({ text = "Sketch", className }: CheckboxBodyhcAfraidOctopus70Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 " + className : "tgh-uiverse-checkbox-bodyhc-afraid-octopus-70"}
+      className={className ? "puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 " + className : "puzel-uiverse-checkbox-bodyhc-afraid-octopus-70"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-16">

@@ -1,12 +1,12 @@
-.tgh-uiverse-loader-saiyed-tanvir-blue-tiger-12 .box {
+.puzel-uiverse-loader-saiyed-tanvir-blue-tiger-12 .box {
   height: 5cm;
   width: 5cm;
   border: 5px solid #ffa600;
   box-shadow: inset 0 0 0 #ffa600;
-  animation: load-tgh-uiverse-loader-saiyed-tanvir-blue-tiger-12 2s ease-in-out infinite;
+  animation: load-puzel-uiverse-loader-saiyed-tanvir-blue-tiger-12 2s ease-in-out infinite;
 }
 
-@keyframes load-tgh-uiverse-loader-saiyed-tanvir-blue-tiger-12 {
+@keyframes load-puzel-uiverse-loader-saiyed-tanvir-blue-tiger-12 {
   0% {
     box-shadow: inset -2.5cm -2.5cm 0 #ffa600;
   }

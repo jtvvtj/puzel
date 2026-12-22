@@ -6,7 +6,7 @@ export interface LoaderAqfoxTinyWolverine88Props {
 export function LoaderAqfoxTinyWolverine88({ className }: LoaderAqfoxTinyWolverine88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-aqfox-tiny-wolverine-88 " + className : "tgh-uiverse-loader-aqfox-tiny-wolverine-88"}
+      className={className ? "puzel-uiverse-loader-aqfox-tiny-wolverine-88 " + className : "puzel-uiverse-loader-aqfox-tiny-wolverine-88"}
       style={{ display: "contents" }}
     >
       <div className="spinner" />

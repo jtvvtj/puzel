@@ -6,7 +6,7 @@ export interface PatternVnunyToughDog52Props {
 export function PatternVnunyToughDog52({ className }: PatternVnunyToughDog52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-vnuny-tough-dog-52 " + className : "tgh-uiverse-pattern-vnuny-tough-dog-52"}
+      className={className ? "puzel-uiverse-pattern-vnuny-tough-dog-52 " + className : "puzel-uiverse-pattern-vnuny-tough-dog-52"}
       style={{ display: "contents" }}
     >
       <div className="container" />

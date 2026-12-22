@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-ahmed-mit-serious-mule-65 .spinner {
+.puzel-uiverse-loader-ahmed-mit-serious-mule-65 .spinner {
   --d: 24.6px;
   width: 4.5px;
   height: 4.5px;
@@ -11,10 +11,10 @@
           calc(-1*var(--d))     calc(0*var(--d))     0 4.5px,
           calc(-0.707*var(--d)) calc(-0.707*var(--d))0 5.6px,
           calc(0*var(--d))      calc(-1*var(--d))    0 6.7px;
-  animation: spinner-a90wxe-tgh-uiverse-loader-ahmed-mit-serious-mule-65 1s infinite steps(8);
+  animation: spinner-a90wxe-puzel-uiverse-loader-ahmed-mit-serious-mule-65 1s infinite steps(8);
 }
 
-@keyframes spinner-a90wxe-tgh-uiverse-loader-ahmed-mit-serious-mule-65 {
+@keyframes spinner-a90wxe-puzel-uiverse-loader-ahmed-mit-serious-mule-65 {
   100% {
     transform: rotate(1turn);
   }

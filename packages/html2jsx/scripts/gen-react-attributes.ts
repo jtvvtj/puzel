@@ -3,7 +3,7 @@
  *
  * Así el conversor sabe, por elemento, qué atributos acepta React (y con qué tipo),
  * y el TSX generado compila en modo estricto. Se ejecuta a mano cuando se actualiza
- * `@types/react`:  `pnpm --filter @tgh/html2jsx gen:attrs`
+ * `@types/react`:  `pnpm --filter @puzel/html2jsx gen:attrs`
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'

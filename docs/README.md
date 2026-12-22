@@ -14,4 +14,3 @@
 | [catalog.md](catalog.md) | El catálogo de apps: de dónde sale y cómo se puntúa |
 | [canvas-export.md](canvas-export.md) | El lienzo y cómo exporta a Vite o Expo |
 
-En el código verás el nombre **tgh**: es la biblioteca de piezas y el Studio, de donde nació Puzel. Es el mismo proyecto.

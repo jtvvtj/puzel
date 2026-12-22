@@ -6,7 +6,7 @@ export interface StatusWithColorsProps {
 export function StatusWithColors({ className }: StatusWithColorsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div aria-label="status" className="status status-primary" />

@@ -6,7 +6,7 @@ export interface InputCybercom682WittyMouse32Props {
 export function InputCybercom682WittyMouse32({ className }: InputCybercom682WittyMouse32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-cybercom682-witty-mouse-32 " + className : "tgh-uiverse-input-cybercom682-witty-mouse-32"}
+      className={className ? "puzel-uiverse-input-cybercom682-witty-mouse-32 " + className : "puzel-uiverse-input-cybercom682-witty-mouse-32"}
       style={{ display: "contents" }}
     >
       <div className="number-control">

@@ -8,7 +8,7 @@ export interface LoaderNawsomeBreezyApe20Props {
 export function LoaderNawsomeBreezyApe20({ text = "Loading…", className }: LoaderNawsomeBreezyApe20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-nawsome-breezy-ape-20 " + className : "tgh-uiverse-loader-nawsome-breezy-ape-20"}
+      className={className ? "puzel-uiverse-loader-nawsome-breezy-ape-20 " + className : "puzel-uiverse-loader-nawsome-breezy-ape-20"}
       style={{ display: "contents" }}
     >
       <div className="pl">

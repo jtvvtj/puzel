@@ -8,7 +8,7 @@ export interface DrawerNavbarMenuForDesktopSidebarDrawerProps {
 export function DrawerNavbarMenuForDesktopSidebarDrawer({ text = "Sidebar Item 1", className }: DrawerNavbarMenuForDesktopSidebarDrawerProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="drawer">

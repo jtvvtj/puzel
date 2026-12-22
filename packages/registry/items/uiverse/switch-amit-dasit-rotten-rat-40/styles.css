@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-amit-dasit-rotten-rat-40 .switch {
+.puzel-uiverse-switch-amit-dasit-rotten-rat-40 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-amit-dasit-rotten-rat-40 .switch input {
+.puzel-uiverse-switch-amit-dasit-rotten-rat-40 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-amit-dasit-rotten-rat-40 .slider {
+.puzel-uiverse-switch-amit-dasit-rotten-rat-40 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -27,7 +27,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-amit-dasit-rotten-rat-40 .slider:before {
+.puzel-uiverse-switch-amit-dasit-rotten-rat-40 .slider:before {
   position: absolute;
   content: "";
   height: 1.4em;
@@ -38,10 +38,10 @@
   background-color: #223243;
   box-shadow: inset 2px -2px 0 1.8px #fff;
   transition: .4s;
-  animation: anima1-tgh-uiverse-switch-amit-dasit-rotten-rat-40 0.3s linear;
+  animation: anima1-puzel-uiverse-switch-amit-dasit-rotten-rat-40 0.3s linear;
 }
 
-@keyframes anima1-tgh-uiverse-switch-amit-dasit-rotten-rat-40 {
+@keyframes anima1-puzel-uiverse-switch-amit-dasit-rotten-rat-40 {
   0% {
     transform: translateX(1.5em);
   }
@@ -55,14 +55,14 @@
   }
 }
 
-.tgh-uiverse-switch-amit-dasit-rotten-rat-40 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-amit-dasit-rotten-rat-40 .switch input:checked + .slider:before {
   background-color: yellow;
   box-shadow: none;
   transform: translateX(1.5em);
-  animation: anima-tgh-uiverse-switch-amit-dasit-rotten-rat-40 0.3s linear;
+  animation: anima-puzel-uiverse-switch-amit-dasit-rotten-rat-40 0.3s linear;
 }
 
-@keyframes anima-tgh-uiverse-switch-amit-dasit-rotten-rat-40 {
+@keyframes anima-puzel-uiverse-switch-amit-dasit-rotten-rat-40 {
   0% {
     transform: translateX(0px)
   }

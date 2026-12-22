@@ -7,7 +7,7 @@
  *  - tareas por herramienta: si con Puzel se llamó la que corresponde.
  * Escribe ~/comparaciones/benchmarks/etapa-N-analisis.md y lo muestra.
  *
- *   pnpm --filter @tgh/bench exec tsx src/analizar-etapa.ts --etapa 1
+ *   pnpm --filter @puzel/bench exec tsx src/analizar-etapa.ts --etapa 1
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -26,7 +26,7 @@ const resumen = (r: Record<string, string>): Res | null => {
   return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Res) : null
 }
 
-// las que salieron de su carpeta (leyeron la copia de tgh o el benchmark) no son comparables: se listan y se excluyen
+// las que salieron de su carpeta (leyeron la copia de Puzel o el benchmark) no son comparables: se listan y se excluyen
 const fuera = enEtapa.filter((r) => salioDeCarpeta(resumen(r)?.stats.steps))
 const all = enEtapa.filter((r) => !fuera.includes(r))
 const out: string[] = [`# Etapa ${etapa}: análisis (${all.length} corridas)`, '']

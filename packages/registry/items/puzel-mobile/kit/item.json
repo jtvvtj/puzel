@@ -1,0 +1,87 @@
+{
+  "name": "kit",
+  "title": "Kit de pantallas móviles",
+  "description": "Primitivas compartidas por las pantallas de Puzel Mobile: marco de teléfono con barra de estado, encabezado, tab bar, botones, campos, chips, tarjetas, filas de lista, toggles, mapa ilustrado y más.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "layout"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "kit",
+    "primitivas",
+    "phone-frame"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "PhoneScreen",
+  "files": [
+    "kit.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [],
+  "props": {
+    "bg": {
+      "type": "color",
+      "label": "Fondo",
+      "default": "#ffffff"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Barra de estado clara (fondo oscuro)",
+      "default": false
+    },
+    "scroll": {
+      "type": "boolean",
+      "label": "Contenido con scroll",
+      "default": true
+    },
+    "frame": {
+      "type": "boolean",
+      "label": "Mostrar marco de teléfono",
+      "default": true
+    },
+    "width": {
+      "type": "number",
+      "label": "Ancho",
+      "default": 390,
+      "min": 320,
+      "max": 480,
+      "step": 1
+    },
+    "height": {
+      "type": "number",
+      "label": "Alto",
+      "default": 800,
+      "min": 560,
+      "max": 960,
+      "step": 1
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/kit",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

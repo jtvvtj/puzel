@@ -8,7 +8,7 @@ export interface InputMinka1902NeatBear54Props {
 export function InputMinka1902NeatBear54({ text = "Input title", className }: InputMinka1902NeatBear54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-minka1902-neat-bear-54 " + className : "tgh-uiverse-input-minka1902-neat-bear-54"}
+      className={className ? "puzel-uiverse-input-minka1902-neat-bear-54 " + className : "puzel-uiverse-input-minka1902-neat-bear-54"}
       style={{ display: "contents" }}
     >
       <div className="input-container">

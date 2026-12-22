@@ -8,7 +8,7 @@ export interface CardPraashoo7ThinSloth31Props {
 export function CardPraashoo7ThinSloth31({ text = "Currently Playing", className }: CardPraashoo7ThinSloth31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-praashoo7-thin-sloth-31 " + className : "tgh-uiverse-card-praashoo7-thin-sloth-31"}
+      className={className ? "puzel-uiverse-card-praashoo7-thin-sloth-31 " + className : "puzel-uiverse-card-praashoo7-thin-sloth-31"}
       style={{ display: "contents" }}
     >
       <div className="main">

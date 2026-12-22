@@ -6,7 +6,7 @@ export interface LoaderCodeciteMeanPuma17Props {
 export function LoaderCodeciteMeanPuma17({ className }: LoaderCodeciteMeanPuma17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-codecite-mean-puma-17 " + className : "tgh-uiverse-loader-codecite-mean-puma-17"}
+      className={className ? "puzel-uiverse-loader-codecite-mean-puma-17 " + className : "puzel-uiverse-loader-codecite-mean-puma-17"}
       style={{ display: "contents" }}
     >
       <div className="spinner-container">

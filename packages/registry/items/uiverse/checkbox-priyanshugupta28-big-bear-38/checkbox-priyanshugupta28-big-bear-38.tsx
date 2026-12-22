@@ -8,7 +8,7 @@ export interface CheckboxPriyanshugupta28BigBear38Props {
 export function CheckboxPriyanshugupta28BigBear38({ text = "Checkbox", className }: CheckboxPriyanshugupta28BigBear38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 " + className : "tgh-uiverse-checkbox-priyanshugupta28-big-bear-38"}
+      className={className ? "puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 " + className : "puzel-uiverse-checkbox-priyanshugupta28-big-bear-38"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-65">

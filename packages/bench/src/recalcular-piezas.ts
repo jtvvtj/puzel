@@ -3,7 +3,7 @@
  * llamar al modelo: `piecesUsed` miraba solo src/ y en Expo (app/, raíz) daba siempre 0 usadas. Actualiza `piezas` en
  * resumen.json y las columnas piezas_encajadas / piezas_usadas de corridas.csv.
  *
- *   pnpm --filter @tgh/bench exec tsx src/recalcular-piezas.ts [--dry-run]
+ *   pnpm --filter @puzel/bench exec tsx src/recalcular-piezas.ts [--dry-run]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

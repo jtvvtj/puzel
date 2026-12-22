@@ -6,7 +6,7 @@ export interface RatingMaskHeartWithMultipleColorsProps {
 export function RatingMaskHeartWithMultipleColors({ className }: RatingMaskHeartWithMultipleColorsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="rating gap-1">

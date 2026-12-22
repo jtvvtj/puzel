@@ -25,6 +25,7 @@ class LibraryDb extends Dexie {
   favorites!: Table<Favorite, string>
   collections!: Table<ItemCollection, string>
   constructor() {
+    // nombre de antes de llamarse Puzel: cambiarlo dejaría sin datos a quien ya los tiene guardados
     super('tgh-book')
     this.version(1).stores({ favorites: 'id, addedAt', collections: 'id, name, updatedAt' })
   }

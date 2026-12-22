@@ -1,6 +1,6 @@
 /* Butterfly loader created by WerlynDev in Uiverse.io*/
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader {
   --sizeLoader: 60px;
   --sizeLoaderHalf: calc(var(--sizeLoader) / 2);
   --stepBtf: calc(var(--sizeLoader) / 10);
@@ -13,45 +13,45 @@
   height: var(--sizeLoader);
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader:hover {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader:hover {
   cursor: progress;
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader[anim1] {
-  animation: anim1-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 0.3s alternate ease-in-out infinite;
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader[anim1] {
+  animation: anim1-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 0.3s alternate ease-in-out infinite;
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader:not([anim1]) {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader:not([anim1]) {
   right: var(--sizeLoaderHalf);
   transform-origin: center right;
-  animation: moveAround-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 2s linear infinite;
+  animation: moveAround-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 2s linear infinite;
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader[showShadow] {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader[showShadow] {
   filter: drop-shadow(0 10px 10px #060606de);
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader svg:nth-child(1) {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader svg:nth-child(1) {
   position: relative;
   height: 100%;
   left: 2%;
   transform-origin: center right;
-  animation: wing-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 0.5s ease-in-out infinite;
+  animation: wing-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 0.5s ease-in-out infinite;
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader svg:nth-child(2) {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader svg:nth-child(2) {
   height: 50%;
 }
 
-.tgh-uiverse-loader-werlynrodriguez-hard-fox-45 .loader svg:nth-child(3) {
+.puzel-uiverse-loader-werlynrodriguez-hard-fox-45 .loader svg:nth-child(3) {
   position: relative;
   height: 100%;
   left: -2%;
   transform-origin: center left;
-  animation: wing-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 0.5s ease-in-out infinite;
+  animation: wing-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 0.5s ease-in-out infinite;
 }
 
-@keyframes wing-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 {
+@keyframes wing-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 {
   0% {
     transform: rotateY(0deg);
   }
@@ -65,7 +65,7 @@
   }
 }
 
-@keyframes moveAround-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 {
+@keyframes moveAround-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 {
   0% {
     transform: rotate(0deg);
   }
@@ -75,7 +75,7 @@
   }
 }
 
-@keyframes anim1-tgh-uiverse-loader-werlynrodriguez-hard-fox-45 {
+@keyframes anim1-puzel-uiverse-loader-werlynrodriguez-hard-fox-45 {
   from {
     transform: translateY(0px);
   }

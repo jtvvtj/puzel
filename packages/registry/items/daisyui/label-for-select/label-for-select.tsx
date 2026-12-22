@@ -8,7 +8,7 @@ export interface LabelForSelectProps {
 export function LabelForSelect({ text = "Type", className }: LabelForSelectProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="select">

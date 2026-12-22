@@ -8,7 +8,7 @@ export interface FormPraashoo7ShortHorse99Props {
 export function FormPraashoo7ShortHorse99({ text = "Submit", className }: FormPraashoo7ShortHorse99Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-praashoo7-short-horse-99 " + className : "tgh-uiverse-form-praashoo7-short-horse-99"}
+      className={className ? "puzel-uiverse-form-praashoo7-short-horse-99 " + className : "puzel-uiverse-form-praashoo7-short-horse-99"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

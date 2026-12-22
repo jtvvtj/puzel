@@ -8,7 +8,7 @@ export interface FormSonexIcbCurvyYak84Props {
 export function FormSonexIcbCurvyYak84({ text = "SUBSCRIBE", className }: FormSonexIcbCurvyYak84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-sonex-icb-curvy-yak-84 " + className : "tgh-uiverse-form-sonex-icb-curvy-yak-84"}
+      className={className ? "puzel-uiverse-form-sonex-icb-curvy-yak-84 " + className : "puzel-uiverse-form-sonex-icb-curvy-yak-84"}
       style={{ display: "contents" }}
     >
       <div className="form">

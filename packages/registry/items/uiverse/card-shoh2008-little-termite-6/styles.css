@@ -1,4 +1,4 @@
-.tgh-uiverse-card-shoh2008-little-termite-6 .card {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card {
   margin: 20px;
   padding: 20px;
   width: 300px;
@@ -10,18 +10,18 @@
   transition: all 0.2s;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card:hover {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card:hover {
   box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.4);
   transform: scale(1.01);
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__link, .tgh-uiverse-card-shoh2008-little-termite-6 .card__exit, .tgh-uiverse-card-shoh2008-little-termite-6 .card__icon {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__link, .puzel-uiverse-card-shoh2008-little-termite-6 .card__exit, .puzel-uiverse-card-shoh2008-little-termite-6 .card__icon {
   position: relative;
   text-decoration: none;
   color: rgba(255, 255, 255, 0.9);
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__link::after {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__link::after {
   position: absolute;
   top: 25px;
   left: 0;
@@ -32,41 +32,41 @@
   transition: all 0.5s;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__link:hover::after {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__link:hover::after {
   width: 100%;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .text {
+.puzel-uiverse-card-shoh2008-little-termite-6 .text {
   color: white;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__exit {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__exit {
   grid-row: 1/2;
   justify-self: end;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__icon {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__icon {
   grid-row: 2/3;
   font-size: 30px;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__title {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__title {
   grid-row: 3/4;
   font-weight: 400;
   color: #ffffff;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card__apply {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card__apply {
   grid-row: 4/5;
   align-self: center;
 }
 
-.tgh-uiverse-card-shoh2008-little-termite-6 .card-5 {
+.puzel-uiverse-card-shoh2008-little-termite-6 .card-5 {
   background: radial-gradient(#f588d8, #c0a3e5);
 }
 
 @media (max-width: 1600px) {
-  .tgh-uiverse-card-shoh2008-little-termite-6 .cards {
+  .puzel-uiverse-card-shoh2008-little-termite-6 .cards {
     justify-content: center;
   }
 }

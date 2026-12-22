@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .cbx {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .cbx {
  position: relative;
  top: 1px;
  width: 27px;
@@ -11,7 +11,7 @@
  display: block;
 }
 
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .cbx:after {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .cbx:after {
  content: '';
  position: absolute;
  top: 2px;
@@ -26,28 +26,28 @@
  transition-delay: 0.15s;
 }
 
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .lbl {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .lbl {
  margin-left: 5px;
  vertical-align: middle;
  cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 #cbx:checked ~ .cbx {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 #cbx:checked ~ .cbx {
  border-color: transparent;
  background: #6871f1;
- animation: jelly-tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 0.6s ease;
+ animation: jelly-puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 0.6s ease;
 }
 
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 #cbx:checked ~ .cbx:after {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 #cbx:checked ~ .cbx:after {
  opacity: 1;
  transform: rotate(45deg) scale(1);
 }
 
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .cntr {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .cntr {
  position: relative;
 }
 
-@keyframes jelly-tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 {
+@keyframes jelly-puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 {
  from {
   transform: scale(1, 1);
  }
@@ -77,6 +77,6 @@
  }
 }
 
-.tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .hidden-xs-up {
+.puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 .hidden-xs-up {
  display: none!important;
 }

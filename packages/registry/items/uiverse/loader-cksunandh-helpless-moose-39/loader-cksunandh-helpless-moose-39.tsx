@@ -6,7 +6,7 @@ export interface LoaderCksunandhHelplessMoose39Props {
 export function LoaderCksunandhHelplessMoose39({ className }: LoaderCksunandhHelplessMoose39Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-cksunandh-helpless-moose-39 " + className : "tgh-uiverse-loader-cksunandh-helpless-moose-39"}
+      className={className ? "puzel-uiverse-loader-cksunandh-helpless-moose-39 " + className : "puzel-uiverse-loader-cksunandh-helpless-moose-39"}
       style={{ display: "contents" }}
     >
       <div className="orbital">

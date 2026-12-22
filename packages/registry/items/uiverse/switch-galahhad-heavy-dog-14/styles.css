@@ -1,6 +1,6 @@
 /* switch settings 👇 */
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .ui-switch {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .ui-switch {
   /* switch */
   --switch-bg: rgb(135, 150, 165);
   --switch-width: 48px;
@@ -11,11 +11,11 @@
   --circle-inset: calc((var(--circle-diameter) - var(--switch-height)) / 2);
 }
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .ui-switch input {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .ui-switch input {
   display: none;
 }
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .slider {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .slider {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -27,7 +27,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .slider .circle {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .slider .circle {
   top: calc(var(--circle-inset) * -1);
   left: 0;
   width: var(--circle-diameter);
@@ -54,7 +54,7 @@
   ;
 }
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .slider .circle::before {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .slider .circle::before {
   content: "";
   position: absolute;
   width: 100%;
@@ -69,12 +69,12 @@
 
 /* actions */
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .ui-switch input:checked+.slider .circle {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .ui-switch input:checked+.slider .circle {
   left: calc(100% - var(--circle-diameter));
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTQuMiAyLjVsLS43IDEuOC0xLjguNyAxLjguNy43IDEuOC42LTEuOEw2LjcgNWwtMS45LS43LS42LTEuOHptMTUgOC4zYTYuNyA2LjcgMCAxMS02LjYtNi42IDUuOCA1LjggMCAwMDYuNiA2LjZ6IiAvPgo8L3N2Zz4=");
 }
 
-.tgh-uiverse-switch-galahhad-heavy-dog-14 .ui-switch input:active+.slider .circle::before {
+.puzel-uiverse-switch-galahhad-heavy-dog-14 .ui-switch input:active+.slider .circle::before {
   -webkit-transition: 0s;
   -o-transition: 0s;
   transition: 0s;

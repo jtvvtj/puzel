@@ -6,7 +6,7 @@ export interface TextareaGhostNoBackgroundProps {
 export function TextareaGhostNoBackground({ className }: TextareaGhostNoBackgroundProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <textarea className="textarea textarea-ghost" placeholder="Bio" />

@@ -8,7 +8,7 @@ export interface ButtonLinkb15FunnyRobin11Props {
 export function ButtonLinkb15FunnyRobin11({ text = "Button", className }: ButtonLinkb15FunnyRobin11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-linkb15-funny-robin-11 " + className : "tgh-uiverse-button-linkb15-funny-robin-11"}
+      className={className ? "puzel-uiverse-button-linkb15-funny-robin-11 " + className : "puzel-uiverse-button-linkb15-funny-robin-11"}
       style={{ display: "contents" }}
     >
       <button>{text}</button>

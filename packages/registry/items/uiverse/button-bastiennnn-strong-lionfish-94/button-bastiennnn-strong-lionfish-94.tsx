@@ -8,7 +8,7 @@ export interface ButtonBastiennnnStrongLionfish94Props {
 export function ButtonBastiennnnStrongLionfish94({ text = "Send Message", className }: ButtonBastiennnnStrongLionfish94Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-bastiennnn-strong-lionfish-94 " + className : "tgh-uiverse-button-bastiennnn-strong-lionfish-94"}
+      className={className ? "puzel-uiverse-button-bastiennnn-strong-lionfish-94 " + className : "puzel-uiverse-button-bastiennnn-strong-lionfish-94"}
       style={{ display: "contents" }}
     >
       <button className="button">

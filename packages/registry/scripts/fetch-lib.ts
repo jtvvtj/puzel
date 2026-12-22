@@ -49,7 +49,7 @@ async function main() {
   const libDir = join(root, 'items', lib)
   if (!existsSync(join(libDir, 'library.json'))) throw new Error(`No existe la librería «${lib}».`)
   const info = libraryLicenseSchema.parse(JSON.parse(readFileSync(join(libDir, 'library.json'), 'utf8')))
-  if (info.distribution !== 'download' || !info.download) throw new Error(`«${lib}» ya viene incluida en tgh: no hace falta descargarla.`)
+  if (info.distribution !== 'download' || !info.download) throw new Error(`«${lib}» ya viene incluida en puzel: no hace falta descargarla.`)
 
   // fichas a completar: sin código (o todas con --all), filtradas por --only
   const names = readdirSync(libDir).filter((n) => existsSync(join(libDir, n, 'item.json')))
@@ -64,12 +64,12 @@ async function main() {
   if (!fichas.size) return emit({ type: 'done', message: `${info.title}: ya está descargada.`, total: 0, fetched: 0 })
   emit({ type: 'start', message: `${info.title}: descargando ${fichas.size} piezas desde ${new URL(info.download.registry).host} (licencia ${info.license}: úsalas en tu app; no redistribuyas su código).`, total: fichas.size })
 
-  const work = mkdtempSync(join(tmpdir(), 'tgh-fetch-'))
+  const work = mkdtempSync(join(tmpdir(), 'puzel-fetch-'))
   const changes = join(work, 'changes.json')
   const code = await run(
     process.execPath,
     ['--import', 'tsx', '--import', join(root, 'scripts', 'fetch-lock-hook.ts'), join(root, 'scripts', 'importers', `${info.download.importer}.ts`), '--force', '--only', [...fichas.keys()].join(',')],
-    { TGH_FETCH_LOCK: join(libDir, 'fetch-lock.json'), TGH_FETCH_HOSTS: [new URL(info.download.registry).host, new URL(info.url).host].join(','), TGH_FETCH_CHANGES: changes },
+    { PUZEL_FETCH_LOCK: join(libDir, 'fetch-lock.json'), PUZEL_FETCH_HOSTS: [new URL(info.download.registry).host, new URL(info.url).host].join(','), PUZEL_FETCH_CHANGES: changes },
   )
 
   // la ficha manda en lo descriptivo; del autor vienen el código y sus dependencias
@@ -86,7 +86,7 @@ async function main() {
       fetched++
       ids.push(`${lib}/${n}`)
     } else missing.push(n)
-    // demo propia (de tgh) que el importer pudo pisar: se restaura
+    // demo propia (de Puzel) que el importer pudo pisar: se restaura
     if (demo && item.demo) writeFileSync(join(libDir, n, item.demo), demo)
     else if (ok && fresh.demo) merged.demo = fresh.demo
     writeFileSync(p, JSON.stringify(merged, null, 2) + '\n')

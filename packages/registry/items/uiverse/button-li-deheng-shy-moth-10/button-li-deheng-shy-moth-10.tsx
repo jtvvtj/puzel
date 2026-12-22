@@ -8,7 +8,7 @@ export interface ButtonLiDehengShyMoth10Props {
 export function ButtonLiDehengShyMoth10({ text = "NEXT", className }: ButtonLiDehengShyMoth10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-li-deheng-shy-moth-10 " + className : "tgh-uiverse-button-li-deheng-shy-moth-10"}
+      className={className ? "puzel-uiverse-button-li-deheng-shy-moth-10 " + className : "puzel-uiverse-button-li-deheng-shy-moth-10"}
       style={{ display: "contents" }}
     >
       <div className="btn-conteiner">

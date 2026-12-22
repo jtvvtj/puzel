@@ -1,4 +1,4 @@
-@keyframes load-loop-tgh-uiverse-loader-flowelife-slippery-catfish-7 {
+@keyframes load-loop-puzel-uiverse-loader-flowelife-slippery-catfish-7 {
   0% {
     background-position: 100%;
   }
@@ -20,7 +20,7 @@
   }
 }
 
-.tgh-uiverse-loader-flowelife-slippery-catfish-7 .loader {
+.puzel-uiverse-loader-flowelife-slippery-catfish-7 .loader {
   position: relative;
   font-family: sans-serif;
   display: flex;
@@ -37,10 +37,10 @@
   background-position: 100%;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: infinite 1.4s load-loop-tgh-uiverse-loader-flowelife-slippery-catfish-7 ease;
+  animation: infinite 1.4s load-loop-puzel-uiverse-loader-flowelife-slippery-catfish-7 ease;
 }
 
-.tgh-uiverse-loader-flowelife-slippery-catfish-7 .loader::after {
+.puzel-uiverse-loader-flowelife-slippery-catfish-7 .loader::after {
   content: '';
   width: 100%;
   height: 100%;
@@ -52,5 +52,5 @@
   top: 0;
   left: 0;
   z-index: -1;
-  animation: infinite 1.4s load-loop-tgh-uiverse-loader-flowelife-slippery-catfish-7 ease;
+  animation: infinite 1.4s load-loop-puzel-uiverse-loader-flowelife-slippery-catfish-7 ease;
 }

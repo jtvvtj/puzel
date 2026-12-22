@@ -1,4 +1,4 @@
-.tgh-uiverse-form-piyush831-rare-dragon-75 .form {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -7,19 +7,19 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .login {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .login {
   font-size: 25px;
   font-weight: bold;
   text-align: center;
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .flex {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .flex {
   display: flex;
   flex-direction: column;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .form button {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .form button {
   margin-top: 25px;
   margin-bottom: 6px;
   border-radius: 10px;
@@ -31,16 +31,16 @@
   color: grey;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .form label {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .form label {
   margin-top: 20px;
   margin-bottom: 5px;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .form button:hover {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .form button:hover {
   box-shadow: 2px 2px 12px white;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .input {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .input {
   height: 30px;
   outline: none;
   padding: 15px;
@@ -51,14 +51,14 @@
   box-shadow: 2px 2px 12px inset black;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .span:hover {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .span:hover {
   font-weight: bold;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .color {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .color {
   color: white;
 }
 
-.tgh-uiverse-form-piyush831-rare-dragon-75 .align {
+.puzel-uiverse-form-piyush831-rare-dragon-75 .align {
   text-align: center;
 }

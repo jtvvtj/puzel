@@ -6,7 +6,7 @@ export interface SwitchForzdzKindMule56Props {
 export function SwitchForzdzKindMule56({ className }: SwitchForzdzKindMule56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-forzdz-kind-mule-56 " + className : "tgh-uiverse-switch-forzdz-kind-mule-56"}
+      className={className ? "puzel-uiverse-switch-forzdz-kind-mule-56 " + className : "puzel-uiverse-switch-forzdz-kind-mule-56"}
       style={{ display: "contents" }}
     >
       <div className="rating">

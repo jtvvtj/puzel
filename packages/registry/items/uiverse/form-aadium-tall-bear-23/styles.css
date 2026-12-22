@@ -1,4 +1,4 @@
-.tgh-uiverse-form-aadium-tall-bear-23 .form {
+.puzel-uiverse-form-aadium-tall-bear-23 .form {
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -11,7 +11,7 @@
   height: 350px;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .form::before {
+.puzel-uiverse-form-aadium-tall-bear-23 .form::before {
   content: '';
   background-image: linear-gradient(45deg, #ff0000, 
   #ffb700);
@@ -24,7 +24,7 @@
   border-radius: 2.7em;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .button {
+.puzel-uiverse-form-aadium-tall-bear-23 .button {
   margin-top: 10px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 17px;
@@ -40,19 +40,19 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .button:hover {
+.puzel-uiverse-form-aadium-tall-bear-23 .button:hover {
   border: 2px solid #ff5900;
   background: #00000000;
   color: #ff5900;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .button:active {
+.puzel-uiverse-form-aadium-tall-bear-23 .button:active {
   border: 2px solid #66da4300;
   background: #ff5900;
   color: black;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .input {
+.puzel-uiverse-form-aadium-tall-bear-23 .input {
   width: calc(100% - 10px);
   padding: 8px;
   margin-bottom: 20px;
@@ -65,18 +65,18 @@
   transition: 0.2s;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .input:focus {
+.puzel-uiverse-form-aadium-tall-bear-23 .input:focus {
   border: 1px solid #66da4300;
   border-bottom: 1px solid #ff5900;
   background-color: transparent;
   color: white;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .input::placeholder {
+.puzel-uiverse-form-aadium-tall-bear-23 .input::placeholder {
   color: #9b725b;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .textarea {
+.puzel-uiverse-form-aadium-tall-bear-23 .textarea {
   font-family: Arial, Helvetica, sans-serif;
   width: calc(100% - 10px);
   padding: 8px;
@@ -89,11 +89,11 @@
   color: #ff5900;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .textarea::placeholder {
+.puzel-uiverse-form-aadium-tall-bear-23 .textarea::placeholder {
   color: #9b725b;
 }
 
-.tgh-uiverse-form-aadium-tall-bear-23 .textarea:focus {
+.puzel-uiverse-form-aadium-tall-bear-23 .textarea:focus {
   border: 1px solid #66da4300;
   border-bottom: 1px solid #ff5900;
   background-color: transparent;

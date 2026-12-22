@@ -2,9 +2,9 @@
  * Runner del benchmark: corre cada tarea con un agente solo («base») y con Puzel («puzel»), en carpetas limpias,
  * mide tokens/costo/turnos/herramientas, corre las pruebas de aceptación y guarda una línea JSON por corrida.
  *
- *   pnpm --filter @tgh/bench exec tsx src/run.ts --task saas --mode both --runs 3
- *   pnpm --filter @tgh/bench exec tsx src/run.ts --task all --mode base --runs 1 --model sonnet
- *   pnpm --filter @tgh/bench list
+ *   pnpm --filter @puzel/bench exec tsx src/run.ts --task saas --mode both --runs 3
+ *   pnpm --filter @puzel/bench exec tsx src/run.ts --task all --mode base --runs 1 --model sonnet
+ *   pnpm --filter @puzel/bench list
  *
  * Aislamiento (Claude Code): carpeta temporal nueva, sin sesión guardada, sin skills, solo la configuración del
  * proyecto (vacía) y MCP estricto: en «base» ningún servidor MCP; en «puzel» solo Puzel + sus instrucciones.
@@ -18,7 +18,7 @@ import { homedir, tmpdir } from 'node:os'
 import { gzipSync } from 'node:zlib'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AGENT_INSTRUCTIONS } from '@tgh/puzel/agent'
+import { AGENT_INSTRUCTIONS } from '@puzel/puzel/agent'
 import { acceptance, finalChecks, type CheckResult } from './accept'
 import { countLoc, parseClaudeStream, parseOpencodeJson, totalTokens, type AgentStats } from './metrics'
 import { parseCsv } from './tablas'
@@ -57,7 +57,7 @@ export interface RunRecord {
   juicio?: Juicio
   /** carpeta con el registro completo (eventos, resumen, código, capturas) */
   registro?: string
-  /** etapa de la fase escalonada y commit de tgh con que se corrió */
+  /** etapa de la fase escalonada y commit de Puzel con que se corrió */
   etapa?: number
   version?: string
 }
@@ -127,14 +127,14 @@ function opencodeEnv(cfgDir: string, mode: Mode, dir: string): Record<string, st
   mkdirSync(data, { recursive: true })
   const auth = join(homedir(), '.local', 'share', 'opencode', 'auth.json')
   if (existsSync(auth)) symlinkSync(auth, join(data, 'auth.json'))
-  // sin salir de la carpeta del proyecto: algunas corridas leían la copia de tgh (el código de Puzel y hasta las tareas
+  // sin salir de la carpeta del proyecto: algunas corridas leían la copia de Puzel (el código de Puzel y hasta las tareas
   // del benchmark). OpenCode lo hace cumplir en sus herramientas de archivos; en bash es solo un aviso, por eso además
   // `salioDeCarpeta` marca esas corridas para dejarlas fuera de las comparaciones.
   const cfg: Record<string, unknown> = { $schema: 'https://opencode.ai/config.json', permission: { external_directory: 'deny' } }
   if (mode === 'puzel') {
     // la carpeta del proyecto va explícita: OpenCode no lanza el MCP desde ella, y Puzel no escribe fuera
     cfg.mcp = { puzel: { type: 'local', command: ['node', PUZEL_BIN, 'mcp'], enabled: true, timeout: 600_000, environment: { PUZEL_ROOT: dir } } }
-    writeFileSync(join(conf, 'agent', 'puzel.md'), `---\ndescription: Arma apps con piezas de la biblioteca de tgh (Puzel)\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`)
+    writeFileSync(join(conf, 'agent', 'puzel.md'), `---\ndescription: Arma apps con piezas de la biblioteca de Puzel\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`)
   }
   writeFileSync(join(conf, 'opencode.json'), JSON.stringify(cfg, null, 2))
   return {
@@ -290,8 +290,8 @@ export function runAgent(cmd: string, args: string[], cwd: string, timeoutMin: n
 }
 
 async function runOne(task: Task, mode: Mode, model: string, n: number, port: number, agent: Agent = 'claude', saveDir?: string, etapa?: { n: number; version: string }): Promise<RunRecord> {
-  const dir = mkdtempSync(join(tmpdir(), `tgh-bench-${task.id}-${mode}-`))
-  const cfgDir = mkdtempSync(join(tmpdir(), 'tgh-bench-cfg-'))
+  const dir = mkdtempSync(join(tmpdir(), `puzel-bench-${task.id}-${mode}-`))
+  const cfgDir = mkdtempSync(join(tmpdir(), 'puzel-bench-cfg-'))
   try {
     if (task.fixture !== 'empty') cpSync(join(ROOT, 'fixtures', task.fixture), dir, { recursive: true })
     const baseline = task.fixture === 'empty' ? 0 : countLoc(dir).total
@@ -408,7 +408,7 @@ async function main() {
       }
     }
   }
-  console.log(`\nResumen: pnpm --filter @tgh/bench report ${file}`)
+  console.log(`\nResumen: pnpm --filter @puzel/bench report ${file}`)
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e: unknown) => ((process.exitCode = 1), console.error(`✖ ${(e as Error).message}`)))

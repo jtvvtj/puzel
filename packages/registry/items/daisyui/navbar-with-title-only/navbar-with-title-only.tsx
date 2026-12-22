@@ -8,7 +8,7 @@ export interface NavbarWithTitleOnlyProps {
 export function NavbarWithTitleOnly({ text = "daisyUI", className }: NavbarWithTitleOnlyProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="navbar bg-base-100 shadow-sm">

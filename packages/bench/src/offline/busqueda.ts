@@ -2,7 +2,7 @@
  * Benchmark sin agente: búsqueda. Para cada pieza, se busca por su título y por su descripción: ¿sale ella (o una
  * casi igual, de su grupo) entre las 5 primeras? Mide si una pieza que existe se puede encontrar.
  *
- *   pnpm --filter @tgh/bench exec tsx src/offline/busqueda.ts
+ *   pnpm --filter @puzel/bench exec tsx src/offline/busqueda.ts
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 .colorful-form {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 .colorful-form {
   max-width: 400px;
   margin: 0 auto;
   padding: 20px;
@@ -6,18 +6,18 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 .form-group {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 .form-group {
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 .form-label {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 .form-label {
   display: block;
   font-weight: bold;
   margin-bottom: 5px;
   color: #333;
 }
 
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 .form-input {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 .form-input {
   width: 100%;
   padding: 10px;
   border: none;
@@ -26,11 +26,11 @@
   border-radius: 5px;
 }
 
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 textarea.form-input {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 textarea.form-input {
   height: 100px;
 }
 
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 .form-button {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 .form-button {
   display: block;
   width: 100%;
   padding: 10px;
@@ -42,6 +42,6 @@
   transition: background-color 0.3s ease;
 }
 
-.tgh-uiverse-form-stefanr1901-ancient-cobra-42 .form-button:hover {
+.puzel-uiverse-form-stefanr1901-ancient-cobra-42 .form-button:hover {
   background-color: #ff5f59;
 }

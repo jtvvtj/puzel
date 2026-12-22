@@ -6,7 +6,7 @@ import { create } from 'zustand'
 
 export type LibraryView = { kind: 'all' } | { kind: 'favorites' } | { kind: 'collection'; id: string }
 
-const KEY = 'tgh-book-view'
+const KEY = 'puzel-book-view'
 const read = (): LibraryView => {
   try {
     const v = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as LibraryView | null

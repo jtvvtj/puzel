@@ -6,7 +6,7 @@ export interface CheckboxAndrewDemchenk0HappyVampirebat41Props {
 export function CheckboxAndrewDemchenk0HappyVampirebat41({ className }: CheckboxAndrewDemchenk0HappyVampirebat41Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-andrew-demchenk0-happy-vampirebat-41 " + className : "tgh-uiverse-checkbox-andrew-demchenk0-happy-vampirebat-41"}
+      className={className ? "puzel-uiverse-checkbox-andrew-demchenk0-happy-vampirebat-41 " + className : "puzel-uiverse-checkbox-andrew-demchenk0-happy-vampirebat-41"}
       style={{ display: "contents" }}
     >
       <label className="container">

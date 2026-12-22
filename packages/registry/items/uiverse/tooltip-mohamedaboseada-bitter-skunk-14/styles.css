@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip-container {
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip-container {
   position: relative;
   height: 50px;
   display: flex;
@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip {
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip {
   position: absolute;
   top: -110px;
   left: 50%;
@@ -30,7 +30,7 @@
   animation: opacity;
   transform: translateX(-50%);
 }
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip button {
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip button {
   outline: none;
   border: 1px solid #fff;
   background-color: transparent;
@@ -43,7 +43,7 @@
   align-self: flex-end;
   cursor: pointer;
 }
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .line {
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .line {
   position: absolute;
   width: 3px;
   height: 25px;
@@ -55,7 +55,7 @@
   justify-content: center;
   transform: translateX(-50%);
 }
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .line::before {
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .line::before {
   content: "";
   position: absolute;
   bottom: -5px;
@@ -64,13 +64,13 @@
   background-color: #000;
   border-radius: 50%;
 }
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip-container:hover > .tooltip {
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip-container:hover > .tooltip {
   opacity: 1;
 }
-.tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip-container:hover > .tooltip > .line {
-  animation: HeightUP-tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 400ms ease;
+.puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 .tooltip-container:hover > .tooltip > .line {
+  animation: HeightUP-puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 400ms ease;
 }
-@keyframes HeightUP-tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 {
+@keyframes HeightUP-puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 {
   0% {
     height: 0;
   }
@@ -78,7 +78,7 @@
     height: 25px;
   }
 }
-@keyframes opcaityUp-tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 {
+@keyframes opcaityUp-puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 {
   0% {
     opacity: 0;
   }

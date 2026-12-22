@@ -8,7 +8,7 @@ export interface ButtonAryansagar2405BitterBaboon4Props {
 export function ButtonAryansagar2405BitterBaboon4({ text = "Share", className }: ButtonAryansagar2405BitterBaboon4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-aryansagar2405-bitter-baboon-4 " + className : "tgh-uiverse-button-aryansagar2405-bitter-baboon-4"}
+      className={className ? "puzel-uiverse-button-aryansagar2405-bitter-baboon-4 " + className : "puzel-uiverse-button-aryansagar2405-bitter-baboon-4"}
       style={{ display: "contents" }}
     >
       <div className="share-wrapper">

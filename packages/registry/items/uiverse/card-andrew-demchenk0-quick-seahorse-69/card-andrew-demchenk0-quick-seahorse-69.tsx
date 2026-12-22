@@ -8,7 +8,7 @@ export interface CardAndrewDemchenk0QuickSeahorse69Props {
 export function CardAndrewDemchenk0QuickSeahorse69({ text = "Product description. Lorem ipsum dolor sit amet, consectetur adipisicing elit.", className }: CardAndrewDemchenk0QuickSeahorse69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-andrew-demchenk0-quick-seahorse-69 " + className : "tgh-uiverse-card-andrew-demchenk0-quick-seahorse-69"}
+      className={className ? "puzel-uiverse-card-andrew-demchenk0-quick-seahorse-69 " + className : "puzel-uiverse-card-andrew-demchenk0-quick-seahorse-69"}
       style={{ display: "contents" }}
     >
       <div className="card">

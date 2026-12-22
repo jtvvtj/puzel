@@ -8,7 +8,7 @@ export interface CardZerokaarmaWetGoat13Props {
 export function CardZerokaarmaWetGoat13({ text = "Tel:(+00) 000 99999-0000", className }: CardZerokaarmaWetGoat13Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-zerokaarma-wet-goat-13 " + className : "tgh-uiverse-card-zerokaarma-wet-goat-13"}
+      className={className ? "puzel-uiverse-card-zerokaarma-wet-goat-13 " + className : "puzel-uiverse-card-zerokaarma-wet-goat-13"}
       style={{ display: "contents" }}
     >
       <div className="main">

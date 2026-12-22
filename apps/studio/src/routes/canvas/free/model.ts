@@ -2,7 +2,8 @@
  * Modelo del canvas libre: una mesa de trabajo (ancho del dispositivo) con elementos en posición absoluta.
  * Lo guardado no es confiable (IndexedDB, JSON importado): `sanitizeFree` lo reconstruye campo por campo.
  */
-import { safeColor, safeUrl } from '@tgh/exporter/primitives'
+import { safeColor, safeUrl } from '@puzel/exporter/primitives'
+import { idNuevo, propsNuevas } from '@puzel/exporter/registry-node'
 
 export type FreeDevice = 'phone' | 'tablet' | 'desktop'
 export const DEVICES: Record<FreeDevice, { label: string; width: number; height: number }> = {
@@ -95,10 +96,10 @@ export function cleanProps(type: ElType, p: Record<string, unknown>, isItem: (id
     case 'button':
       return { label: str(p.label, 120), href: safeUrl(str(p.href, 500)), background: safeColor(p.background) || '#18181b', color: safeColor(p.color) || '#ffffff', size: num(p.size, 15, 8, 64), radius: num(p.radius, 12, 0, 999), ...fuente(p.font) }
     case 'component': {
-      const item = str(p.item, 200)
+      const item = idNuevo(str(p.item, 200)) // tgh-mobile/… de antes de llamarse Puzel
       if (!isItem(item)) return null
       const props: Record<string, unknown> = {}
-      const raw = p.props && typeof p.props === 'object' ? (p.props as Record<string, unknown>) : {}
+      const raw = p.props && typeof p.props === 'object' ? propsNuevas(p.props as Record<string, unknown>) : {}
       for (const [k, v] of Object.entries(raw)) if (/^[a-zA-Z_][\w]*$/.test(k) && ['string', 'number', 'boolean'].includes(typeof v)) props[k] = typeof v === 'string' ? v.slice(0, 2000) : v
       return { item, props }
     }

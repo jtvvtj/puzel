@@ -8,7 +8,7 @@ export interface TooltipSiyu1017GiantCatfish51Props {
 export function TooltipSiyu1017GiantCatfish51({ text = "Uiverse.io", className }: TooltipSiyu1017GiantCatfish51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-siyu1017-giant-catfish-51 " + className : "tgh-uiverse-tooltip-siyu1017-giant-catfish-51"}
+      className={className ? "puzel-uiverse-tooltip-siyu1017-giant-catfish-51 " + className : "puzel-uiverse-tooltip-siyu1017-giant-catfish-51"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

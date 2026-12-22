@@ -8,7 +8,7 @@ export interface ButtonCsozidevSpottyLion8Props {
 export function ButtonCsozidevSpottyLion8({ text = "Continue with Google", className }: ButtonCsozidevSpottyLion8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-csozidev-spotty-lion-8 " + className : "tgh-uiverse-button-csozidev-spotty-lion-8"}
+      className={className ? "puzel-uiverse-button-csozidev-spotty-lion-8 " + className : "puzel-uiverse-button-csozidev-spotty-lion-8"}
       style={{ display: "contents" }}
     >
       <button className="button">

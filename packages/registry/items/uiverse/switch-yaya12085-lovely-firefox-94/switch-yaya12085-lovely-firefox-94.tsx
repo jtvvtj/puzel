@@ -6,7 +6,7 @@ export interface SwitchYaya12085LovelyFirefox94Props {
 export function SwitchYaya12085LovelyFirefox94({ className }: SwitchYaya12085LovelyFirefox94Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-yaya12085-lovely-firefox-94 " + className : "tgh-uiverse-switch-yaya12085-lovely-firefox-94"}
+      className={className ? "puzel-uiverse-switch-yaya12085-lovely-firefox-94 " + className : "puzel-uiverse-switch-yaya12085-lovely-firefox-94"}
       style={{ display: "contents" }}
     >
       <div className="container">

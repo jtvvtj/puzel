@@ -8,7 +8,7 @@ export interface ButtonLiDehengDangerousBulldog28Props {
 export function ButtonLiDehengDangerousBulldog28({ text = "Jessica Sanders", className }: ButtonLiDehengDangerousBulldog28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-li-deheng-dangerous-bulldog-28 " + className : "tgh-uiverse-button-li-deheng-dangerous-bulldog-28"}
+      className={className ? "puzel-uiverse-button-li-deheng-dangerous-bulldog-28 " + className : "puzel-uiverse-button-li-deheng-dangerous-bulldog-28"}
       style={{ display: "contents" }}
     >
       <button id="btn-message" className="button-message">

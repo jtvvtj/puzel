@@ -8,7 +8,7 @@ export interface InputVinodjangid07HotWarthog7Props {
 export function InputVinodjangid07HotWarthog7({ text = "Username", className }: InputVinodjangid07HotWarthog7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-vinodjangid07-hot-warthog-7 " + className : "tgh-uiverse-input-vinodjangid07-hot-warthog-7"}
+      className={className ? "puzel-uiverse-input-vinodjangid07-hot-warthog-7 " + className : "puzel-uiverse-input-vinodjangid07-hot-warthog-7"}
       style={{ display: "contents" }}
     >
       <div className="inputContainer">

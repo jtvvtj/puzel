@@ -6,7 +6,7 @@ export interface CardAdrwaanDryBullfrog78Props {
 export function CardAdrwaanDryBullfrog78({ className }: CardAdrwaanDryBullfrog78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-adrwaan-dry-bullfrog-78 " + className : "tgh-uiverse-card-adrwaan-dry-bullfrog-78"}
+      className={className ? "puzel-uiverse-card-adrwaan-dry-bullfrog-78 " + className : "puzel-uiverse-card-adrwaan-dry-bullfrog-78"}
       style={{ display: "contents" }}
     >
       <div className="card">

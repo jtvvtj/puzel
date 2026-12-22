@@ -6,7 +6,7 @@ export interface RadioSelfmadesystemSelfishStarfish40Props {
 export function RadioSelfmadesystemSelfishStarfish40({ className }: RadioSelfmadesystemSelfishStarfish40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 " + className : "tgh-uiverse-radio-selfmadesystem-selfish-starfish-40"}
+      className={className ? "puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 " + className : "puzel-uiverse-radio-selfmadesystem-selfish-starfish-40"}
       style={{ display: "contents" }}
     >
       <div className="rating">

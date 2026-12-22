@@ -3,7 +3,7 @@
  * registro), sin llamar al modelo: para cuando la falla era del benchmark (una prueba mal escrita, un puerto ocupado)
  * y no del agente. Actualiza resumen.json y la fila de corridas.csv. Instala dependencias en /dev/shm.
  *
- *   pnpm --filter @tgh/bench exec tsx src/reevaluar.ts [--tarea admin] [--prueba tabla] [--dry-run]
+ *   pnpm --filter @puzel/bench exec tsx src/reevaluar.ts [--tarea admin] [--prueba tabla] [--dry-run]
  */
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

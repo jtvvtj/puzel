@@ -6,7 +6,7 @@ export interface LoaderCharlyTSwiftBulldog26Props {
 export function LoaderCharlyTSwiftBulldog26({ className }: LoaderCharlyTSwiftBulldog26Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-charly-t-swift-bulldog-26 " + className : "tgh-uiverse-loader-charly-t-swift-bulldog-26"}
+      className={className ? "puzel-uiverse-loader-charly-t-swift-bulldog-26 " + className : "puzel-uiverse-loader-charly-t-swift-bulldog-26"}
       style={{ display: "contents" }}
     >
       <svg className="loader" viewBox="0 0 100 100">

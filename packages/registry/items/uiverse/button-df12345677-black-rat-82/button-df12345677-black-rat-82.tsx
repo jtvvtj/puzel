@@ -8,7 +8,7 @@ export interface ButtonDf12345677BlackRat82Props {
 export function ButtonDf12345677BlackRat82({ text = "Add to cart", className }: ButtonDf12345677BlackRat82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-df12345677-black-rat-82 " + className : "tgh-uiverse-button-df12345677-black-rat-82"}
+      className={className ? "puzel-uiverse-button-df12345677-black-rat-82 " + className : "puzel-uiverse-button-df12345677-black-rat-82"}
       style={{ display: "contents" }}
     >
       <button className="button">

@@ -8,7 +8,7 @@ export interface CardArshshaikh06DullNewt33Props {
 export function CardArshshaikh06DullNewt33({ text = "#CECE5A", className }: CardArshshaikh06DullNewt33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-arshshaikh06-dull-newt-33 " + className : "tgh-uiverse-card-arshshaikh06-dull-newt-33"}
+      className={className ? "puzel-uiverse-card-arshshaikh06-dull-newt-33 " + className : "puzel-uiverse-card-arshshaikh06-dull-newt-33"}
       style={{ display: "contents" }}
     >
       <div className="container">

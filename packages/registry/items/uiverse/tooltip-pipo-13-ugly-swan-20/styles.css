@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-pipo-13-ugly-swan-20 .tooltip-container {
+.puzel-uiverse-tooltip-pipo-13-ugly-swan-20 .tooltip-container {
   --background: #d87639;
   position: relative;
   background: var(--background);
@@ -9,7 +9,7 @@
   border-radius: 0.2rem;
 }
 
-.tgh-uiverse-tooltip-pipo-13-ugly-swan-20 .tooltip {
+.puzel-uiverse-tooltip-pipo-13-ugly-swan-20 .tooltip {
   position: absolute;
   top: 90%;
   left: 50%;
@@ -22,7 +22,7 @@
   cursor: default;
 }
 
-.tgh-uiverse-tooltip-pipo-13-ugly-swan-20 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-pipo-13-ugly-swan-20 .tooltip-container:hover .tooltip {
   opacity: 1;
   pointer-events: auto;
   background: none;

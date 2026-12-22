@@ -62,9 +62,9 @@ export interface AppT extends Resumen {
   vista?: { url: string; admin: { email: string; clave: string } | null; correos: { para: string; asunto: string; texto: string }[] }
 }
 
-const CABECERA = { 'x-tgh-action': 'taller' }
+const CABECERA = { 'x-puzel-action': 'taller' }
 export async function pedir<T>(ruta: string, cuerpo?: object): Promise<T> {
-  const r = await fetch(`/__tgh/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
+  const r = await fetch(`/__puzel/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
   const j = await r?.json().catch(() => null)
   if (!r?.ok || !j) throw new Error(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.')
   return j as T
@@ -90,7 +90,7 @@ const fotos = new Map<string, string | null>()
 /** undefined: todavía se está sacando. */
 const traer = async (ruta: string): Promise<string | null | undefined> => {
   if (fotos.has(ruta)) return fotos.get(ruta)
-  const r = await fetch(`/__tgh/taller${ruta}`, { headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma } }).catch(() => null)
+  const r = await fetch(`/__puzel/taller${ruta}`, { headers: { ...CABECERA, 'x-puzel-idioma': useIdioma.getState().idioma } }).catch(() => null)
   if (r?.status === 202) return undefined
   // 204: no hay foto (es normal; se muestra el respaldo)
   const u = r?.ok && r.status !== 204 ? URL.createObjectURL(await r.blob()) : null

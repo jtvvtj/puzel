@@ -8,7 +8,7 @@ export interface ButtonBoryanakrastevaSplendidGoose38Props {
 export function ButtonBoryanakrastevaSplendidGoose38({ text = "See more", className }: ButtonBoryanakrastevaSplendidGoose38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-boryanakrasteva-splendid-goose-38 " + className : "tgh-uiverse-button-boryanakrasteva-splendid-goose-38"}
+      className={className ? "puzel-uiverse-button-boryanakrasteva-splendid-goose-38 " + className : "puzel-uiverse-button-boryanakrasteva-splendid-goose-38"}
       style={{ display: "contents" }}
     >
       <button className="btn">

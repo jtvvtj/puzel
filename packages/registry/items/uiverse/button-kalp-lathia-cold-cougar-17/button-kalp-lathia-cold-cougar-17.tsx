@@ -8,7 +8,7 @@ export interface ButtonKalpLathiaColdCougar17Props {
 export function ButtonKalpLathiaColdCougar17({ text = "Hover Me", className }: ButtonKalpLathiaColdCougar17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-kalp-lathia-cold-cougar-17 " + className : "tgh-uiverse-button-kalp-lathia-cold-cougar-17"}
+      className={className ? "puzel-uiverse-button-kalp-lathia-cold-cougar-17 " + className : "puzel-uiverse-button-kalp-lathia-cold-cougar-17"}
       style={{ display: "contents" }}
     >
       <button className="button">

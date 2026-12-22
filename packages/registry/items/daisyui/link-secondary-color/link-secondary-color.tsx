@@ -8,7 +8,7 @@ export interface LinkSecondaryColorProps {
 export function LinkSecondaryColor({ text = "Click me", className }: LinkSecondaryColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <a className="link link-secondary">{text}</a>

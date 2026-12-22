@@ -1,4 +1,4 @@
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .card {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .card {
   height: 350px;
   width: 300px;
   overflow: hidden;
@@ -11,10 +11,10 @@
   align-items: center;
   flex-direction: column;
   transition: all 1s linear;
-  animation: fly-tgh-uiverse-card-nayzerftn-mighty-goat-69 4s linear infinite alternate;
+  animation: fly-puzel-uiverse-card-nayzerftn-mighty-goat-69 4s linear infinite alternate;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .card::before {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .card::before {
   content: '';
   position: absolute;
   height: 100%;
@@ -22,11 +22,11 @@
   top: 0;
   z-index: -1;
   background-image: linear-gradient(180deg, rgb(0, 183, 255), rgb(255, 48, 255));
-  animation: rotate-tgh-uiverse-card-nayzerftn-mighty-goat-69 5s linear infinite;
+  animation: rotate-puzel-uiverse-card-nayzerftn-mighty-goat-69 5s linear infinite;
   transition: all 0.2s linear;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .card::after {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .card::after {
   content: '';
   position: absolute;
   inset: 6px;
@@ -35,7 +35,7 @@
   background-image: linear-gradient(to bottom right,darkblue, 180px,purple);
 }
 
-@keyframes rotate-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+@keyframes rotate-puzel-uiverse-card-nayzerftn-mighty-goat-69 {
   from {
     transform: rotate(0deg);
   }
@@ -45,7 +45,7 @@
   }
 }
 
-@keyframes fly-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+@keyframes fly-puzel-uiverse-card-nayzerftn-mighty-goat-69 {
   0% {
   }
 
@@ -58,7 +58,7 @@
   }
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .heading {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .heading {
   margin-top: 30px;
   font-size: 20px;
   font-family: Arial, Helvetica, sans-serif;
@@ -69,7 +69,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .content {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .content {
   height: 150px;
   width: auto;
   font-size: 20px;
@@ -83,7 +83,7 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item {
   border-radius: 10px;
   height: 100px;
   width: 100px;
@@ -96,25 +96,25 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--create:hover {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item--create:hover {
   transition: all 0.3s linear;
   transform: translateY(-10px);
   background-color: rgb(48, 48, 48);
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--inspire:hover {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item--inspire:hover {
   transition: all 0.3s linear;
   transform: translateY(-10px);
   background-color: grey;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--post:hover {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item--post:hover {
   transition: all 0.3s linear;
   transform: translateY(-10px);
   background-color: purple;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item svg {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item svg {
   fill: #ffffff;
   height: 26px;
   margin-bottom: 10px;
@@ -124,23 +124,23 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item .item--create {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item .item--create {
   border: 1px solid white;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--create svg {
-  animation: spin-tgh-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite;
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item--create svg {
+  animation: spin-puzel-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--post svg {
-  animation: flying-tgh-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite alternate;
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item--post svg {
+  animation: flying-puzel-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite alternate;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 .item--inspire svg {
-  animation: flash-tgh-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite;
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 .item--inspire svg {
+  animation: flash-puzel-uiverse-card-nayzerftn-mighty-goat-69 2s linear infinite;
 }
 
-@keyframes flash-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+@keyframes flash-puzel-uiverse-card-nayzerftn-mighty-goat-69 {
   0% {
     opacity: 1;
   }
@@ -154,7 +154,7 @@
   }
 }
 
-@keyframes flying-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+@keyframes flying-puzel-uiverse-card-nayzerftn-mighty-goat-69 {
   0% {
     transform: translateY(0px);
   }
@@ -168,7 +168,7 @@
   }
 }
 
-@keyframes spin-tgh-uiverse-card-nayzerftn-mighty-goat-69 {
+@keyframes spin-puzel-uiverse-card-nayzerftn-mighty-goat-69 {
   from {
   }
 
@@ -177,7 +177,7 @@
   }
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 button {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 button {
   height: 40px;
   width: auto;
   background: transparent;
@@ -198,7 +198,7 @@
   letter-spacing: 1px;
 }
 
-.tgh-uiverse-card-nayzerftn-mighty-goat-69 button:hover {
+.puzel-uiverse-card-nayzerftn-mighty-goat-69 button:hover {
   filter: blur(1px);
   transform: scale(1.1);
 }

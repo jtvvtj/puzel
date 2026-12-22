@@ -6,7 +6,7 @@ export interface MockupCodeLongLineWillScrollProps {
 export function MockupCodeLongLineWillScroll({ className }: MockupCodeLongLineWillScrollProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-code w-full">

@@ -6,7 +6,7 @@ export interface LoaderChoudharyUsmanYellowGrasshopper30Props {
 export function LoaderChoudharyUsmanYellowGrasshopper30({ className }: LoaderChoudharyUsmanYellowGrasshopper30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30 " + className : "tgh-uiverse-loader-choudhary-usman-yellow-grasshopper-30"}
+      className={className ? "puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30 " + className : "puzel-uiverse-loader-choudhary-usman-yellow-grasshopper-30"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

@@ -8,7 +8,7 @@ export interface LabelFloatingLabelWithDifferentSizesProps {
 export function LabelFloatingLabelWithDifferentSizes({ text = "Extra Small", className }: LabelFloatingLabelWithDifferentSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="floating-label">

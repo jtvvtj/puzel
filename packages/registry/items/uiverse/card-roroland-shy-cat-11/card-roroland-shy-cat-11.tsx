@@ -6,7 +6,7 @@ export interface CardRorolandShyCat11Props {
 export function CardRorolandShyCat11({ className }: CardRorolandShyCat11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-roroland-shy-cat-11 " + className : "tgh-uiverse-card-roroland-shy-cat-11"}
+      className={className ? "puzel-uiverse-card-roroland-shy-cat-11 " + className : "puzel-uiverse-card-roroland-shy-cat-11"}
       style={{ display: "contents" }}
     >
       <div className="one-div" />

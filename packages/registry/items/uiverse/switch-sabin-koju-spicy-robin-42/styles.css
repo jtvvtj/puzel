@@ -1,15 +1,15 @@
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch {
   display: -ms-inline-flexbox;
   display: inline-flex;
   -ms-flex-align: center;
   align-items: center;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-label {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-label {
   cursor: pointer;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input {
   appearance: none;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -25,7 +25,7 @@
   transition: background-color 0.75s ease, box-shadow 0.35s ease-in;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:before {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:before {
   position: relative;
   content: "";
   display: inline-block;
@@ -38,51 +38,51 @@
   transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.175);
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:active:not(:disabled):before {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:active:not(:disabled):before {
   width: 1.75rem;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:hover:not(:disabled) {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:hover:not(:disabled) {
   box-shadow: inset 0 0 0 1rem #c9c9c9;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus, .tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus-within {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus, .puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus-within {
   box-shadow: 0 0 0 0.125rem #4caf30;
   outline: none;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus:before, .tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus-within:before {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus:before, .puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:focus-within:before {
   box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.4);
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked {
   background-color: #5dca3e;
   box-shadow: inset 0 0 0 1px #5dca3e;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:before {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:before {
   transform: translate3d(calc(100% - 0.5rem), 0, 0);
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:active:not(:disabled):before {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:active:not(:disabled):before {
   margin-left: -0.5rem;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:hover:not(:disabled) {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:hover:not(:disabled) {
   box-shadow: inset 0 0 0 1rem #459f2c;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:focus, .tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:focus-within {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:focus, .puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:checked:focus-within {
   box-shadow: 0 0 0 0.125rem #4caf30;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:disabled {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:disabled {
   pointer-events: none;
   cursor: not-allowed;
   opacity: 0.5;
   user-select: none;
 }
 
-.tgh-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:disabled:before {
+.puzel-uiverse-switch-sabin-koju-spicy-robin-42 .switch .switch-input:disabled:before {
   background-color: #f8f8f8;
 }

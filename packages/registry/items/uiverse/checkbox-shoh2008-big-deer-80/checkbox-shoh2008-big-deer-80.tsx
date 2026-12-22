@@ -6,7 +6,7 @@ export interface CheckboxShoh2008BigDeer80Props {
 export function CheckboxShoh2008BigDeer80({ className }: CheckboxShoh2008BigDeer80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-shoh2008-big-deer-80 " + className : "tgh-uiverse-checkbox-shoh2008-big-deer-80"}
+      className={className ? "puzel-uiverse-checkbox-shoh2008-big-deer-80 " + className : "puzel-uiverse-checkbox-shoh2008-big-deer-80"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-12">

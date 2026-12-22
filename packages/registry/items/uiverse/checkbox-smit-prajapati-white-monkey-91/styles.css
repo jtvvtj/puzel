@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-smit-prajapati-white-monkey-91 .checkbox {
+.puzel-uiverse-checkbox-smit-prajapati-white-monkey-91 .checkbox {
   appearance: none;
   width: 30px;
   aspect-ratio: 1;
@@ -8,7 +8,7 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-smit-prajapati-white-monkey-91 .checkbox::before {
+.puzel-uiverse-checkbox-smit-prajapati-white-monkey-91 .checkbox::before {
   font-family: "Quicksand", sans-serif;
   position: absolute;
   bottom: -4px;
@@ -20,12 +20,12 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-smit-prajapati-white-monkey-91 .checkbox:checked::before {
-  animation: zoom-tgh-uiverse-checkbox-smit-prajapati-white-monkey-91 0.5s ease-in-out;
+.puzel-uiverse-checkbox-smit-prajapati-white-monkey-91 .checkbox:checked::before {
+  animation: zoom-puzel-uiverse-checkbox-smit-prajapati-white-monkey-91 0.5s ease-in-out;
   transform: scale(1);
 }
 
-@keyframes zoom-tgh-uiverse-checkbox-smit-prajapati-white-monkey-91 {
+@keyframes zoom-puzel-uiverse-checkbox-smit-prajapati-white-monkey-91 {
   0% {
     transform: scale(0);
   }

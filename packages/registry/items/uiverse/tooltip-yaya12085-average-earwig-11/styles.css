@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container {
   height: 70px;
   width: 110px;
   border-radius: 5px;
@@ -21,7 +21,7 @@
   transition: transform 0.3s ease;
 }
 
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container::before {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container::before {
   position: absolute;
   content: "";
   top: -50%;
@@ -43,13 +43,13 @@
   transition: transform 0.3s ease;
 }
 
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container .text {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container .text {
   color: rgb(32, 30, 30);
   font-weight: bold;
   font-size: 40px;
 }
 
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip {
   position: absolute;
   top: -20px;
   opacity: 0;
@@ -79,18 +79,18 @@
   font-weight: 600;
   text-shadow: 10px salmon;
 }
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container:hover {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container:hover {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
 
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container:hover::before {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container:hover::before {
   transform: rotateY(0);
   background-image: none;
   background-color: white;
 }
 
-.tgh-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-yaya12085-average-earwig-11 .tooltip-container:hover .tooltip {
   top: -90px;
   opacity: 1;
   transition-duration: 0.3s;

@@ -8,7 +8,7 @@ export interface ButtonShoh2008BrownGecko29Props {
 export function ButtonShoh2008BrownGecko29({ text = "Space", className }: ButtonShoh2008BrownGecko29Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-shoh2008-brown-gecko-29 " + className : "tgh-uiverse-button-shoh2008-brown-gecko-29"}
+      className={className ? "puzel-uiverse-button-shoh2008-brown-gecko-29 " + className : "puzel-uiverse-button-shoh2008-brown-gecko-29"}
       style={{ display: "contents" }}
     >
       <button><div>{text}</div><div className="liquid" /></button>

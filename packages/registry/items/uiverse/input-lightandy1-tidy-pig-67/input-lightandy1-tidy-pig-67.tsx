@@ -6,7 +6,7 @@ export interface InputLightandy1TidyPig67Props {
 export function InputLightandy1TidyPig67({ className }: InputLightandy1TidyPig67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-lightandy1-tidy-pig-67 " + className : "tgh-uiverse-input-lightandy1-tidy-pig-67"}
+      className={className ? "puzel-uiverse-input-lightandy1-tidy-pig-67 " + className : "puzel-uiverse-input-lightandy1-tidy-pig-67"}
       style={{ display: "contents" }}
     >
       <div className="group">

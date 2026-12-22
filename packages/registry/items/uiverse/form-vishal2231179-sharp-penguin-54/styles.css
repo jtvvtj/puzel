@@ -1,4 +1,4 @@
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .form {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -10,14 +10,14 @@
   font-family: cursive;
 }
 
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .heading {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .heading {
   font-size: 25px;
   text-align: center;
   font-weight: 600;
   font-family: cursive;
 }
 
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .form button {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .form button {
   /* align-self: flex-end; */
   padding: 10px;
   border-radius: 10px;
@@ -32,13 +32,13 @@
   font-family: cursive;
 }
 
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .form button:hover {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .form button:hover {
   background-color: rgb(235, 255, 59);
   transition: 400ms;
   cursor: pointer;
 }
 
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .input {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .input {
   padding: 10px;
   width: 280px;
   border-radius: 10px;
@@ -50,7 +50,7 @@
   font-family: cursive;
 }
 
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .forgot, .tgh-uiverse-form-vishal2231179-sharp-penguin-54 a {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .forgot, .puzel-uiverse-form-vishal2231179-sharp-penguin-54 a {
   padding-top: 10px;
   /* font-weight: 600; */
   color: rgba(0, 0, 0, 0.994);
@@ -58,12 +58,12 @@
   text-decoration: none;
   transition: 400ms;
 }
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .forgot, .tgh-uiverse-form-vishal2231179-sharp-penguin-54 a:hover {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .forgot, .puzel-uiverse-form-vishal2231179-sharp-penguin-54 a:hover {
   color: rgba(0, 0, 0, 0.703);
   transition: 400ms;
 }
 
-.tgh-uiverse-form-vishal2231179-sharp-penguin-54 .Mail, .tgh-uiverse-form-vishal2231179-sharp-penguin-54 .Password {
+.puzel-uiverse-form-vishal2231179-sharp-penguin-54 .Mail, .puzel-uiverse-form-vishal2231179-sharp-penguin-54 .Password {
   font-size: 16px;
   /* font-weight: 600; */
   font-family: cursive;

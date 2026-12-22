@@ -8,7 +8,7 @@ export interface ButtonNjesenbergerThinOwl11Props {
 export function ButtonNjesenbergerThinOwl11({ text = "3D Button", className }: ButtonNjesenbergerThinOwl11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-njesenberger-thin-owl-11 " + className : "tgh-uiverse-button-njesenberger-thin-owl-11"}
+      className={className ? "puzel-uiverse-button-njesenberger-thin-owl-11 " + className : "puzel-uiverse-button-njesenberger-thin-owl-11"}
       style={{ display: "contents" }}
     >
       <button type="button" className="button">

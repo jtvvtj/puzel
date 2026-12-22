@@ -8,7 +8,7 @@ export interface CardElsombrero2TrickyRobin67Props {
 export function CardElsombrero2TrickyRobin67({ text = "30 Mins   |   1 Serving", className }: CardElsombrero2TrickyRobin67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-elsombrero2-tricky-robin-67 " + className : "tgh-uiverse-card-elsombrero2-tricky-robin-67"}
+      className={className ? "puzel-uiverse-card-elsombrero2-tricky-robin-67 " + className : "puzel-uiverse-card-elsombrero2-tricky-robin-67"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface FormRorolandBraveKangaroo30Props {
 export function FormRorolandBraveKangaroo30({ text = "Complete payment", className }: FormRorolandBraveKangaroo30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-roroland-brave-kangaroo-30 " + className : "tgh-uiverse-form-roroland-brave-kangaroo-30"}
+      className={className ? "puzel-uiverse-form-roroland-brave-kangaroo-30 " + className : "puzel-uiverse-form-roroland-brave-kangaroo-30"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

@@ -1,0 +1,75 @@
+{
+  "name": "restaurant-reservation",
+  "title": "Reserva de mesa",
+  "description": "Reserva en restaurante con día, horas disponibles, comensales y zona.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "restaurante",
+    "reservas",
+    "mesa"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "RestaurantReservation",
+  "files": [
+    "restaurant-reservation.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "restaurant": {
+      "type": "text",
+      "label": "Restaurante",
+      "default": "Bistró Lastarria"
+    },
+    "cuisine": {
+      "type": "text",
+      "label": "Tipo de cocina",
+      "default": "Cocina de autor · $$$"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#b91c1c"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "ctaLabel": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Confirmar reserva"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/restaurant-reservation",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

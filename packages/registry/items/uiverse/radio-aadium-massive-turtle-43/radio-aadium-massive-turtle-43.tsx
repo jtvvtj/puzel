@@ -6,7 +6,7 @@ export interface RadioAadiumMassiveTurtle43Props {
 export function RadioAadiumMassiveTurtle43({ className }: RadioAadiumMassiveTurtle43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-aadium-massive-turtle-43 " + className : "tgh-uiverse-radio-aadium-massive-turtle-43"}
+      className={className ? "puzel-uiverse-radio-aadium-massive-turtle-43 " + className : "puzel-uiverse-radio-aadium-massive-turtle-43"}
       style={{ display: "contents" }}
     >
       <label className="container" id="left">

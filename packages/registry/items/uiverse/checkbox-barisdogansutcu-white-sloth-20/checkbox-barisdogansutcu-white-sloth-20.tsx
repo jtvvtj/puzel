@@ -6,7 +6,7 @@ export interface CheckboxBarisdogansutcuWhiteSloth20Props {
 export function CheckboxBarisdogansutcuWhiteSloth20({ className }: CheckboxBarisdogansutcuWhiteSloth20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20 " + className : "tgh-uiverse-checkbox-barisdogansutcu-white-sloth-20"}
+      className={className ? "puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20 " + className : "puzel-uiverse-checkbox-barisdogansutcu-white-sloth-20"}
       style={{ display: "contents" }}
     >
       <div className="volume">

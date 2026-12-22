@@ -1,4 +1,4 @@
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .container {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .container {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   font-style: italic;
   font-weight: bold;
@@ -13,12 +13,12 @@
   gap: 1em;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-container {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-container {
   filter: drop-shadow(46px 36px 24px #4090b5) drop-shadow(-55px -40px 25px #9e30a9);
-  animation: blinkShadowsFilter-tgh-uiverse-card-mijailvillegas-empty-otter-85 8s ease-in infinite;
+  animation: blinkShadowsFilter-puzel-uiverse-card-mijailvillegas-empty-otter-85 8s ease-in infinite;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-content {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-content {
   display: grid;
   align-content: center;
   justify-items: center;
@@ -33,17 +33,17 @@
   clip-path: polygon(0 0, 85% 0, 100% 14%, 100% 60%, 92% 65%, 93% 77%, 99% 80%, 99% 90%, 89% 100%, 0 100%);
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-content::before {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-content::before {
   content: "";
   position: absolute;
   width: 250%;
   aspect-ratio: 1/1;
   transform-origin: center;
   background: linear-gradient(to bottom, transparent, transparent, #66e0ff, #66e0ff, #e366ff, #e366ff, transparent, transparent), linear-gradient(to left, transparent, transparent, #66e0ff, #66e0ff, #e366ff, #e366ff, transparent, transparent);
-  animation: rotate-tgh-uiverse-card-mijailvillegas-empty-otter-85 5s infinite linear;
+  animation: rotate-puzel-uiverse-card-mijailvillegas-empty-otter-85 5s infinite linear;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-content::after {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-content::after {
   content: "";
   position: absolute;
   top: 1%;
@@ -54,10 +54,10 @@
   box-shadow: inset 0px 0px 30px 40px hsl(296, 59%, 10%);
   -webkit-clip-path: polygon(0 0, 85% 0, 100% 14%, 100% 60%, 92% 65%, 93% 77%, 99% 80%, 99% 90%, 89% 100%, 0 100%);
   clip-path: polygon(0 0, 85% 0, 100% 14%, 100% 60%, 92% 65%, 93% 77%, 99% 80%, 99% 90%, 89% 100%, 0 100%);
-  animation: backglitch-tgh-uiverse-card-mijailvillegas-empty-otter-85 94ms linear infinite;
+  animation: backglitch-puzel-uiverse-card-mijailvillegas-empty-otter-85 94ms linear infinite;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-title {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-title {
   z-index: 80;
   -webkit-clip-path: polygon(90% 0, 100% 100%, 0% 100%, 0% 0%);
   clip-path: polygon(90% 0, 100% 100%, 0% 100%, 0% 0%);
@@ -66,7 +66,7 @@
   font-size: 1.2em;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .title {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .title {
   width: 100%;
   height: 100%;
   text-align: right;
@@ -77,7 +77,7 @@
   transition: all ease-in-out 2s linear;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-body {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-body {
   padding-block: 1.5em;
   padding-inline: 1em;
   z-index: 80;
@@ -89,7 +89,7 @@
   align-content: center;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .svg-card {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .svg-card {
   text-decoration: none;
   color: hsl(192, 100%, 88%);
   background: linear-gradient(90deg, transparent 0%, rgba(102, 224, 255, 0.2) 27%, rgba(102, 224, 255, 0.2) 63%, transparent 100%);
@@ -102,32 +102,32 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .face {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .face {
   width: 0.7em;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .twit {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .twit {
   width: 1em;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .insta {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .insta {
   width: 1em;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .whats {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .svg-card .whats {
   width: 1.1em;
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .svg-card:hover {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .svg-card:hover {
   cursor: pointer;
   color: hsl(192, 100%, 100%);
 }
 
-.tgh-uiverse-card-mijailvillegas-empty-otter-85 .card-footer {
+.puzel-uiverse-card-mijailvillegas-empty-otter-85 .card-footer {
   padding-inline: 1em;
 }
 
-@keyframes backglitch-tgh-uiverse-card-mijailvillegas-empty-otter-85 {
+@keyframes backglitch-puzel-uiverse-card-mijailvillegas-empty-otter-85 {
   0% {
     box-shadow: inset 0px 20px 30px 40px hsl(296, 59%, 10%);
   }
@@ -141,7 +141,7 @@
   }
 }
 
-@keyframes rotate-tgh-uiverse-card-mijailvillegas-empty-otter-85 {
+@keyframes rotate-puzel-uiverse-card-mijailvillegas-empty-otter-85 {
   0% {
     transform: rotate(0deg) translate(-50%, 20%);
   }
@@ -155,7 +155,7 @@
   }
 }
 
-@keyframes blinkShadowsFilter-tgh-uiverse-card-mijailvillegas-empty-otter-85 {
+@keyframes blinkShadowsFilter-puzel-uiverse-card-mijailvillegas-empty-otter-85 {
   0% {
     filter: drop-shadow(46px 36px 28px rgba(64, 144, 181, 0.3411764706)) drop-shadow(-55px -40px 28px #9e30a9);
   }

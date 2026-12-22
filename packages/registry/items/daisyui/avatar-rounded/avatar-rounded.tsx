@@ -6,7 +6,7 @@ export interface AvatarRoundedProps {
 export function AvatarRounded({ className }: AvatarRoundedProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="avatar">

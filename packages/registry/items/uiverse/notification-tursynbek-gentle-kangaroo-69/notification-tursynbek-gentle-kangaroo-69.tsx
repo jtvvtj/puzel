@@ -8,7 +8,7 @@ export interface NotificationTursynbekGentleKangaroo69Props {
 export function NotificationTursynbekGentleKangaroo69({ text = "LEVEL UP!", className }: NotificationTursynbekGentleKangaroo69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-tursynbek-gentle-kangaroo-69 " + className : "tgh-uiverse-notification-tursynbek-gentle-kangaroo-69"}
+      className={className ? "puzel-uiverse-notification-tursynbek-gentle-kangaroo-69 " + className : "puzel-uiverse-notification-tursynbek-gentle-kangaroo-69"}
       style={{ display: "contents" }}
     >
       <div className="level-up"><span className="text">{text}</span></div>

@@ -8,7 +8,7 @@ export interface ButtonVikas7754HonestFalcon30Props {
 export function ButtonVikas7754HonestFalcon30({ text = "command", className }: ButtonVikas7754HonestFalcon30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vikas7754-honest-falcon-30 " + className : "tgh-uiverse-button-vikas7754-honest-falcon-30"}
+      className={className ? "puzel-uiverse-button-vikas7754-honest-falcon-30 " + className : "puzel-uiverse-button-vikas7754-honest-falcon-30"}
       style={{ display: "contents" }}
     >
       <div className="container">

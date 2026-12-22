@@ -8,7 +8,7 @@ export interface CardSatwinder04SourPanda50Props {
 export function CardSatwinder04SourPanda50({ text = "Card description goes here.", className }: CardSatwinder04SourPanda50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-satwinder04-sour-panda-50 " + className : "tgh-uiverse-card-satwinder04-sour-panda-50"}
+      className={className ? "puzel-uiverse-card-satwinder04-sour-panda-50 " + className : "puzel-uiverse-card-satwinder04-sour-panda-50"}
       style={{ display: "contents" }}
     >
       <div className="card5">

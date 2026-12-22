@@ -75,7 +75,7 @@ async function main() {
   const lines: string[] = [
     '# Auditoría de los arquetipos de infraestructura',
     '',
-    `Generada el ${new Date().toISOString().slice(0, 10)} con \`pnpm --filter @tgh/catalog exec tsx src/infra-audit.ts\`. Sin red: usa la configuración ya leída de cada repo.`,
+    `Generada el ${new Date().toISOString().slice(0, 10)} con \`pnpm --filter @puzel/catalog exec tsx src/infra-audit.ts\`. Sin red: usa la configuración ya leída de cada repo.`,
     '',
     '## Resumen',
     '',

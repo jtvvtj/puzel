@@ -28,7 +28,7 @@ export function readTop(): TopFile {
 }
 
 export function writeTop(t: TopFile): void {
-  const header = '# Top curado del catálogo: apps de producción y plantillas de referencia.\n# SHA fijado al HEAD al momento de `pnpm --filter @tgh/catalog pin`. `reviewed` (T3) solo a mano.\n'
+  const header = '# Top curado del catálogo: apps de producción y plantillas de referencia.\n# SHA fijado al HEAD al momento de `pnpm --filter @puzel/catalog pin`. `reviewed` (T3) solo a mano.\n'
   writeText(P.top, header + stringifyYaml(TopFile.parse(t), { lineWidth: 0 }))
 }
 

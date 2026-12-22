@@ -8,7 +8,7 @@ export interface FormAmitDasitStaleSnail53Props {
 export function FormAmitDasitStaleSnail53({ text = "Signup", className }: FormAmitDasitStaleSnail53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-amit-dasit-stale-snail-53 " + className : "tgh-uiverse-form-amit-dasit-stale-snail-53"}
+      className={className ? "puzel-uiverse-form-amit-dasit-stale-snail-53 " + className : "puzel-uiverse-form-amit-dasit-stale-snail-53"}
       style={{ display: "contents" }}
     >
       <div className="container">

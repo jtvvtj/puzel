@@ -6,7 +6,7 @@ export interface LoaderLightandy1HelplessFireant0Props {
 export function LoaderLightandy1HelplessFireant0({ className }: LoaderLightandy1HelplessFireant0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-lightandy1-helpless-fireant-0 " + className : "tgh-uiverse-loader-lightandy1-helpless-fireant-0"}
+      className={className ? "puzel-uiverse-loader-lightandy1-helpless-fireant-0 " + className : "puzel-uiverse-loader-lightandy1-helpless-fireant-0"}
       style={{ display: "contents" }}
     >
       <div className="loader">

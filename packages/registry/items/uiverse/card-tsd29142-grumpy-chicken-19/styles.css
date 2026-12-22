@@ -1,4 +1,4 @@
-.tgh-uiverse-card-tsd29142-grumpy-chicken-19 .card {
+.puzel-uiverse-card-tsd29142-grumpy-chicken-19 .card {
   height: 250px;
   width: 190px;
   background-image: linear-gradient(to top,   #210c93, #0d117a, #011160, #010e47, #07052e);
@@ -11,6 +11,6 @@
   transition: transform 2s;
 }
 
-.tgh-uiverse-card-tsd29142-grumpy-chicken-19 .card:hover {
+.puzel-uiverse-card-tsd29142-grumpy-chicken-19 .card:hover {
   transform: rotateY(19deg);
 }

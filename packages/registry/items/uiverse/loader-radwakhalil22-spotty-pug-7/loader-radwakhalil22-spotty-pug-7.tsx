@@ -10,7 +10,7 @@ export interface LoaderRadwakhalil22SpottyPug7Props {
 export function LoaderRadwakhalil22SpottyPug7({ text = "loading..", className }: LoaderRadwakhalil22SpottyPug7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-radwakhalil22-spotty-pug-7 " + className : "tgh-uiverse-loader-radwakhalil22-spotty-pug-7"}
+      className={className ? "puzel-uiverse-loader-radwakhalil22-spotty-pug-7 " + className : "puzel-uiverse-loader-radwakhalil22-spotty-pug-7"}
       style={{ display: "contents" }}
     >
       <div className="cube div">

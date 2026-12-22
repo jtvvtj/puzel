@@ -1,4 +1,4 @@
-.tgh-uiverse-form-praashoo7-bitter-pig-24 .form {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -13,12 +13,12 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-form-praashoo7-bitter-pig-24 ::placeholder {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 ::placeholder {
   color: #DAA06D;
   text-align: center;
 }
 
-.tgh-uiverse-form-praashoo7-bitter-pig-24 .form .heading {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 .form .heading {
   padding-left: 0.8em;
   color: #DAA06D;
   background-color: transparent;
@@ -29,7 +29,7 @@
   text-shadow: inset -1px -1px 1px #DAA06D;
 }
 
-.tgh-uiverse-form-praashoo7-bitter-pig-24 .form .input {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 .form .input {
   outline: none;
   padding: 0.5em;
   border: 1px solid #DAA06D;
@@ -41,7 +41,7 @@
   text-align: center;
 }
 
-.tgh-uiverse-form-praashoo7-bitter-pig-24 .form .btn {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 .form .btn {
   align-self: center;
   margin-top: 2em;
   border-radius: 10px;
@@ -56,11 +56,11 @@
   box-shadow: 0.5px 0.5px 0.5px 0.5px rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-form-praashoo7-bitter-pig-24 .form .btn:hover {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 .form .btn:hover {
   opacity: 0.8;
 }
 
-.tgh-uiverse-form-praashoo7-bitter-pig-24 .form .btn:active {
+.puzel-uiverse-form-praashoo7-bitter-pig-24 .form .btn:active {
   transform: translateX(0.1em) translateY(0.1em);
   box-shadow: none;
 }

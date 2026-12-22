@@ -21,12 +21,14 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
+import { baseCacheElegida, carpetaCache } from './cache-privada'
 import { fileURLToPath } from 'node:url'
 import type { Category, ItemInput } from '../../src/schema'
 import { ITEMS_DIR, detectExportName, detectProps, fetchJson } from './shadcn-registry'
 import { finalizeLibrary, guessCategories, postProcessItem, readItem, writeItem } from './more-libs-common'
 
-const SCRATCH = process.env.TGH_IMPORT_CACHE // opcional: cache local de JSON descargados
+// opcional (solo si se pide con PUZEL_IMPORT_CACHE): cache local de JSON descargados, en carpeta privada
+const SCRATCH = baseCacheElegida() ? carpetaCache('shadcn-directory') : undefined
 
 type RFile = { path: string; content?: string; type?: string; target?: string }
 type RItem = {

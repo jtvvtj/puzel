@@ -1,4 +1,4 @@
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer {
   --border: #00104b;
   --background: #fff;
   cursor: pointer;
@@ -7,14 +7,14 @@
   position: relative;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer:before, .tgh-uiverse-button-admin12121-cold-dodo-65 .printer:after {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer:before, .puzel-uiverse-button-admin12121-cold-dodo-65 .printer:after {
   content: "";
   position: absolute;
   box-shadow: inset 0 0 0 2px var(--border);
   background: var(--background);
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer:before {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer:before {
   left: 0;
   right: 0;
   bottom: 0;
@@ -23,7 +23,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer:after {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer:after {
   width: 26px;
   height: 6px;
   top: 0;
@@ -31,7 +31,7 @@
   border-radius: 3px 3px 0 0;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .dot {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .dot {
   width: 24px;
   height: 2px;
   border-radius: 1px;
@@ -42,7 +42,7 @@
   background: var(--border);
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .dot:before, .tgh-uiverse-button-admin12121-cold-dodo-65 .printer .dot:after {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .dot:before, .puzel-uiverse-button-admin12121-cold-dodo-65 .printer .dot:after {
   content: "";
   position: absolute;
   background: var(--border);
@@ -50,19 +50,19 @@
   height: 2px;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .dot:before {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .dot:before {
   width: 2px;
   right: 0;
   top: -5px;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .dot:after {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .dot:after {
   width: 4px;
   right: 3px;
   top: -5px;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .paper {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .paper {
   position: absolute;
   z-index: 1;
   width: 18px;
@@ -75,20 +75,20 @@
   display: flex;
   justify-content: center;
   transform: perspective(40px) translateY(0) rotateX(4deg) translateZ(0);
-  -webkit-animation: paper-tgh-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
-  animation: paper-tgh-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
+  -webkit-animation: paper-puzel-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
+  animation: paper-puzel-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
   -webkit-animation-play-state: var(--state, running);
   animation-play-state: var(--state, running);
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .paper .svg {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .paper .svg {
   display: block;
   width: 8px;
   height: 8px;
   margin-top: 4px;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .output {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .output {
   width: 32px;
   height: 24px;
   pointer-events: none;
@@ -99,7 +99,7 @@
   position: absolute;
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .output .paper-out {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .output .paper-out {
   position: absolute;
   z-index: 1;
   width: 18px;
@@ -110,13 +110,13 @@
   left: 7px;
   bottom: 0;
   transform: perspective(40px) rotateX(40deg) translateY(-12px) translateZ(6px);
-  -webkit-animation: paper-out-tgh-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
-  animation: paper-out-tgh-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
+  -webkit-animation: paper-out-puzel-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
+  animation: paper-out-puzel-uiverse-button-admin12121-cold-dodo-65 1.2s ease infinite;
   -webkit-animation-play-state: var(--state, running);
   animation-play-state: var(--state, running);
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer .output .paper-out:before {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer .output .paper-out:before {
   content: "";
   position: absolute;
   left: 3px;
@@ -129,29 +129,29 @@
   box-shadow: 0 3px 0 var(--border), 0 6px 0 var(--border);
 }
 
-.tgh-uiverse-button-admin12121-cold-dodo-65 .printer:not(:hover) {
+.puzel-uiverse-button-admin12121-cold-dodo-65 .printer:not(:hover) {
   --state: paused;
 }
 
-@-webkit-keyframes paper-tgh-uiverse-button-admin12121-cold-dodo-65 {
+@-webkit-keyframes paper-puzel-uiverse-button-admin12121-cold-dodo-65 {
   50% {
     transform: translateY(10px) translateZ(0);
   }
 }
 
-@keyframes paper-tgh-uiverse-button-admin12121-cold-dodo-65 {
+@keyframes paper-puzel-uiverse-button-admin12121-cold-dodo-65 {
   50% {
     transform: translateY(10px) translateZ(0);
   }
 }
 
-@-webkit-keyframes paper-out-tgh-uiverse-button-admin12121-cold-dodo-65 {
+@-webkit-keyframes paper-out-puzel-uiverse-button-admin12121-cold-dodo-65 {
   50% {
     transform: perspective(40px) rotateX(30deg) translateY(-4px) translateZ(6px);
   }
 }
 
-@keyframes paper-out-tgh-uiverse-button-admin12121-cold-dodo-65 {
+@keyframes paper-out-puzel-uiverse-button-admin12121-cold-dodo-65 {
   50% {
     transform: perspective(40px) rotateX(30deg) translateY(-4px) translateZ(6px);
   }

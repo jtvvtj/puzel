@@ -1,5 +1,5 @@
 {
-  "name": "@tgh/registry",
+  "name": "@puzel/registry",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -115,7 +115,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@tgh/html2jsx": "workspace:*",
+    "@puzel/html2jsx": "workspace:*",
     "@types/canvas-confetti": "^1.9.0",
     "@types/culori": "4.0.1",
     "@types/matter-js": "^0.20.2",

@@ -1,5 +1,5 @@
 /* CSS code */
-.tgh-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button {
+.puzel-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button {
   display: inline-flex;
   align-items: center;
   padding: 10px 20px;
@@ -15,13 +15,13 @@
  /* Change font to Poppins */
 }
 
-.tgh-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button:hover {
+.puzel-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button:hover {
   background-color: #6d21f2;
   transform: translateX(-5px);
  /* Move button to the left */
 }
 
-.tgh-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button .arrow {
+.puzel-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button .arrow {
   display: none;
   width: 20px;
   height: 20px;
@@ -34,14 +34,14 @@
  /* Smooth transitions */
 }
 
-.tgh-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button:hover .arrow {
+.puzel-uiverse-button-nkhlrjrs-hungry-pig-21 .schedule-button:hover .arrow {
   display: inline-block;
   opacity: 1;
  /* Fade in on hover */
-  animation: slide-in-tgh-uiverse-button-nkhlrjrs-hungry-pig-21 0.4s forwards;
+  animation: slide-in-puzel-uiverse-button-nkhlrjrs-hungry-pig-21 0.4s forwards;
 }
 
-@keyframes slide-in-tgh-uiverse-button-nkhlrjrs-hungry-pig-21 {
+@keyframes slide-in-puzel-uiverse-button-nkhlrjrs-hungry-pig-21 {
   from {
     transform: translateX(-50px) rotate(-45deg);
     opacity: 0.1;

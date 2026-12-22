@@ -8,7 +8,7 @@ export interface NotificationJyefu013UnluckyBird53Props {
 export function NotificationJyefu013UnluckyBird53({ text = "New Level Unlocked!", className }: NotificationJyefu013UnluckyBird53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-jyefu013-unlucky-bird-53 " + className : "tgh-uiverse-notification-jyefu013-unlucky-bird-53"}
+      className={className ? "puzel-uiverse-notification-jyefu013-unlucky-bird-53 " + className : "puzel-uiverse-notification-jyefu013-unlucky-bird-53"}
       style={{ display: "contents" }}
     >
       <button className="btn">

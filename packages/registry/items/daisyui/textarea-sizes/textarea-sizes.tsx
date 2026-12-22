@@ -6,7 +6,7 @@ export interface TextareaSizesProps {
 export function TextareaSizes({ className }: TextareaSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <textarea placeholder="Bio" className="textarea textarea-xs" />

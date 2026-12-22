@@ -1,10 +1,10 @@
-.tgh-uiverse-loader-tsiangana-purple-fly-11 .light {
+.puzel-uiverse-loader-tsiangana-purple-fly-11 .light {
   position: absolute;
   left: 22px;
   fill: rgba(37, 37, 37, 0.774);
 }
 
-.tgh-uiverse-loader-tsiangana-purple-fly-11 .loader {
+.puzel-uiverse-loader-tsiangana-purple-fly-11 .loader {
   width: 80px;
   height: 40px;
   border: 2px solid #22f49e;
@@ -13,9 +13,9 @@
   background: repeating-linear-gradient(90deg, #22f49e 0 10px, #0000 0 15px)
     left/0% 100% no-repeat content-box content-box;
   position: relative;
-  animation: p5-tgh-uiverse-loader-tsiangana-purple-fly-11 2s infinite steps(6);
+  animation: p5-puzel-uiverse-loader-tsiangana-purple-fly-11 2s infinite steps(6);
 }
-.tgh-uiverse-loader-tsiangana-purple-fly-11 .loader::before {
+.puzel-uiverse-loader-tsiangana-purple-fly-11 .loader::before {
   content: "";
   position: absolute;
   top: -2px;
@@ -36,7 +36,7 @@
       right/2px 100%;
   background-repeat: no-repeat;
 }
-@keyframes p5-tgh-uiverse-loader-tsiangana-purple-fly-11 {
+@keyframes p5-puzel-uiverse-loader-tsiangana-purple-fly-11 {
   100% {
     background-size: 120% 100%;
   }

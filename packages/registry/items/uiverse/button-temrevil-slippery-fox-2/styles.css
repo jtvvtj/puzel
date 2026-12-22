@@ -1,4 +1,4 @@
-.tgh-uiverse-button-temrevil-slippery-fox-2 .button {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .button {
   position: relative;
   z-index: 1;
   padding: 10px 20px;
@@ -11,21 +11,21 @@
   cursor: pointer;
   overflow: hidden;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .button:hover {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .button:hover {
   color: #fff;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .button:active {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .button:active {
   scale: 0.98;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .b-hover {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .b-hover {
   position: relative;
   bottom: -45px;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .button:hover .b-hover {
-  animation: b-a-tgh-uiverse-button-temrevil-slippery-fox-2 0.2s linear forwards;
+.puzel-uiverse-button-temrevil-slippery-fox-2 .button:hover .b-hover {
+  animation: b-a-puzel-uiverse-button-temrevil-slippery-fox-2 0.2s linear forwards;
 }
 
-.tgh-uiverse-button-temrevil-slippery-fox-2 .cir-1 {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .cir-1 {
   width: 100px;
   height: 100px;
   position: absolute;
@@ -35,10 +35,10 @@
   background-color: #3395ffa1;
   border-radius: 50%;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .button:hover .cir-1 {
-  animation: cir-1-border-tgh-uiverse-button-temrevil-slippery-fox-2 0.5s 0.3s linear forwards;
+.puzel-uiverse-button-temrevil-slippery-fox-2 .button:hover .cir-1 {
+  animation: cir-1-border-puzel-uiverse-button-temrevil-slippery-fox-2 0.5s 0.3s linear forwards;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .cir-2 {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .cir-2 {
   width: 100px;
   height: 100px;
   position: absolute;
@@ -48,7 +48,7 @@
   background-color: #3358ffa1;
   border-radius: 50%;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .cir-3 {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .cir-3 {
   width: 100px;
   height: 100px;
   position: absolute;
@@ -58,7 +58,7 @@
   background-color: #6333ffa1;
   border-radius: 50%;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .cir-4 {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .cir-4 {
   width: 100px;
   height: 100px;
   position: absolute;
@@ -68,7 +68,7 @@
   background-color: #e433ffa1;
   border-radius: 50%;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .cir-5 {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .cir-5 {
   width: 100px;
   height: 100px;
   position: absolute;
@@ -78,7 +78,7 @@
   background-color: #ff33aab2;
   border-radius: 50%;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .cir-6 {
+.puzel-uiverse-button-temrevil-slippery-fox-2 .cir-6 {
   width: 100px;
   height: 100px;
   position: absolute;
@@ -88,13 +88,13 @@
   background-color: #ff0084;
   border-radius: 50%;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .button:hover .cir-6 {
-  animation: cir-6-border-tgh-uiverse-button-temrevil-slippery-fox-2 0.5s 0.3s linear forwards;
+.puzel-uiverse-button-temrevil-slippery-fox-2 .button:hover .cir-6 {
+  animation: cir-6-border-puzel-uiverse-button-temrevil-slippery-fox-2 0.5s 0.3s linear forwards;
 }
-.tgh-uiverse-button-temrevil-slippery-fox-2 .filter {
-  animation: blur-tgh-uiverse-button-temrevil-slippery-fox-2 0.6s 1s infinite linear alternate;
+.puzel-uiverse-button-temrevil-slippery-fox-2 .filter {
+  animation: blur-puzel-uiverse-button-temrevil-slippery-fox-2 0.6s 1s infinite linear alternate;
 }
-@keyframes b-a-tgh-uiverse-button-temrevil-slippery-fox-2 {
+@keyframes b-a-puzel-uiverse-button-temrevil-slippery-fox-2 {
   0% {
     left: 0;
   }
@@ -103,7 +103,7 @@
   }
 }
 
-@keyframes cir-1-border-tgh-uiverse-button-temrevil-slippery-fox-2 {
+@keyframes cir-1-border-puzel-uiverse-button-temrevil-slippery-fox-2 {
   0% {
     border-top-right-radius: 50%;
     border-bottom-right-radius: 50%;
@@ -113,7 +113,7 @@
     border-bottom-right-radius: 0px;
   }
 }
-@keyframes cir-6-border-tgh-uiverse-button-temrevil-slippery-fox-2 {
+@keyframes cir-6-border-puzel-uiverse-button-temrevil-slippery-fox-2 {
   0% {
     border-top-left-radius: 50%;
     border-bottom-left-radius: 50%;
@@ -124,7 +124,7 @@
   }
 }
 
-@keyframes blur-tgh-uiverse-button-temrevil-slippery-fox-2 {
+@keyframes blur-puzel-uiverse-button-temrevil-slippery-fox-2 {
   0% {
     filter: none;
   }

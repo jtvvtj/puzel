@@ -1,4 +1,4 @@
-.tgh-uiverse-button-boryanakrasteva-splendid-goose-38 .btn {
+.puzel-uiverse-button-boryanakrasteva-splendid-goose-38 .btn {
   width: 140px;
   height: 40px;
   display: flex;
@@ -13,7 +13,7 @@
   opacity: 0.6;
 }
 
-.tgh-uiverse-button-boryanakrasteva-splendid-goose-38 .btn::after {
+.puzel-uiverse-button-boryanakrasteva-splendid-goose-38 .btn::after {
   content: '';
   border-bottom: 3px double rgb(214, 207, 113);
   width: 0;
@@ -27,29 +27,29 @@
   transition: .2s linear;
 }
 
-.tgh-uiverse-button-boryanakrasteva-splendid-goose-38 .btn .icon {
+.puzel-uiverse-button-boryanakrasteva-splendid-goose-38 .btn .icon {
   transform: translateX(0%);
   transition: .2s linear;
-  animation: attention-tgh-uiverse-button-boryanakrasteva-splendid-goose-38 1.2s linear infinite;
+  animation: attention-puzel-uiverse-button-boryanakrasteva-splendid-goose-38 1.2s linear infinite;
 }
 
-.tgh-uiverse-button-boryanakrasteva-splendid-goose-38 .btn:hover::after {
+.puzel-uiverse-button-boryanakrasteva-splendid-goose-38 .btn:hover::after {
   visibility: visible;
   opacity: 0.7;
   width: 90%;
 }
 
-.tgh-uiverse-button-boryanakrasteva-splendid-goose-38 .btn:hover {
+.puzel-uiverse-button-boryanakrasteva-splendid-goose-38 .btn:hover {
   letter-spacing: 2px;
   opacity: 1;
 }
 
-.tgh-uiverse-button-boryanakrasteva-splendid-goose-38 .btn:hover > .icon {
+.puzel-uiverse-button-boryanakrasteva-splendid-goose-38 .btn:hover > .icon {
   transform: translateX(30%);
   animation: none;
 }
 
-@keyframes attention-tgh-uiverse-button-boryanakrasteva-splendid-goose-38 {
+@keyframes attention-puzel-uiverse-button-boryanakrasteva-splendid-goose-38 {
   0% {
     transform: translateX(0%);
   }

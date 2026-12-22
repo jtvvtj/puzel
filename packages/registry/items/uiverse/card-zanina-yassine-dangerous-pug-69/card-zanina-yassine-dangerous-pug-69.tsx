@@ -8,7 +8,7 @@ export interface CardZaninaYassineDangerousPug69Props {
 export function CardZaninaYassineDangerousPug69({ text = "Load more", className }: CardZaninaYassineDangerousPug69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-zanina-yassine-dangerous-pug-69 " + className : "tgh-uiverse-card-zanina-yassine-dangerous-pug-69"}
+      className={className ? "puzel-uiverse-card-zanina-yassine-dangerous-pug-69 " + className : "puzel-uiverse-card-zanina-yassine-dangerous-pug-69"}
       style={{ display: "contents" }}
     >
       <div className="card">

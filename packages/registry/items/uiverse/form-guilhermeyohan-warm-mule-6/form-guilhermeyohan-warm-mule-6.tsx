@@ -8,7 +8,7 @@ export interface FormGuilhermeyohanWarmMule6Props {
 export function FormGuilhermeyohanWarmMule6({ text = "SEND", className }: FormGuilhermeyohanWarmMule6Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-guilhermeyohan-warm-mule-6 " + className : "tgh-uiverse-form-guilhermeyohan-warm-mule-6"}
+      className={className ? "puzel-uiverse-form-guilhermeyohan-warm-mule-6 " + className : "puzel-uiverse-form-guilhermeyohan-warm-mule-6"}
       style={{ display: "contents" }}
     >
       <div className="login-box">

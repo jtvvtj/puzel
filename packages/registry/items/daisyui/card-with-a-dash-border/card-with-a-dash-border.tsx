@@ -12,7 +12,7 @@ export interface CardWithADashBorderProps {
 export function CardWithADashBorder({ title = "Card Title", description = "A card component has a figure, a body part, and inside body there are title and actions parts", buttonText = "Buy Now", className }: CardWithADashBorderProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="card card-dash bg-base-100 w-96">

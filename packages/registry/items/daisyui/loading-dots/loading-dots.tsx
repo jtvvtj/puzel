@@ -6,7 +6,7 @@ export interface LoadingDotsProps {
 export function LoadingDots({ className }: LoadingDotsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="loading loading-dots loading-xs" />

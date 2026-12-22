@@ -8,7 +8,7 @@ export interface ListThirdColumnGrowsProps {
 export function ListThirdColumnGrows({ text = "Most played songs this week", className }: ListThirdColumnGrowsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="list bg-base-100 rounded-box shadow-md">

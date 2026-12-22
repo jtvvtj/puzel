@@ -6,7 +6,7 @@ export interface LoaderWztdOldBullfrog32Props {
 export function LoaderWztdOldBullfrog32({ className }: LoaderWztdOldBullfrog32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-wztd-old-bullfrog-32 " + className : "tgh-uiverse-loader-wztd-old-bullfrog-32"}
+      className={className ? "puzel-uiverse-loader-wztd-old-bullfrog-32 " + className : "puzel-uiverse-loader-wztd-old-bullfrog-32"}
       style={{ display: "contents" }}
     >
       <div className="loader">

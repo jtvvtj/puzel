@@ -1,6 +1,6 @@
 /**
  * Qué apps del catálogo puede copiar Puzel («Usar esta como base»), mirando sus archivos en GitHub sin bajarlas ni ejecutarlas.
- * Escribe data/apps/bases.json: repo → forma y carpeta.   pnpm --filter @tgh/catalog bases [--solo a/b,c/d]
+ * Escribe data/apps/bases.json: repo → forma y carpeta.   pnpm --filter @puzel/catalog bases [--solo a/b,c/d]
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

@@ -6,7 +6,7 @@ export interface LoaderFwdjcStrongMayfly8Props {
 export function LoaderFwdjcStrongMayfly8({ className }: LoaderFwdjcStrongMayfly8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-fwdjc-strong-mayfly-8 " + className : "tgh-uiverse-loader-fwdjc-strong-mayfly-8"}
+      className={className ? "puzel-uiverse-loader-fwdjc-strong-mayfly-8 " + className : "puzel-uiverse-loader-fwdjc-strong-mayfly-8"}
       style={{ display: "contents" }}
     >
       <div className="eye-lid">

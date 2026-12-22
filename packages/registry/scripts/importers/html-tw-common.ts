@@ -3,7 +3,7 @@
  * (HyperUI, Mamba UI, Tailblocks).
  *
  * - Bajada de archivos individuales (raw.githubusercontent.com) con caché temporal en
- *   $TGH_IMPORT_CACHE/html o <carpeta temporal del sistema>/tgh-html-cache (sin clonar repos).
+ *   $PUZEL_IMPORT_CACHE/html o ~/.cache/puzel-import/html (privada: ver cache-privada.ts) (sin clonar repos).
  * - `upgradeTailwindClasses`: porta clases de Tailwind v1–v3 a v4 (renombres, opacidades,
  *   color de borde por defecto, container centrado).
  * - Typecheck en memoria del TSX generado y escritura con `writeRegistryItem`.
@@ -12,16 +12,15 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
-import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { carpetaCache } from './cache-privada'
 import { fileURLToPath } from 'node:url'
-import type { HtmlItemBuild, PropBinding } from '@tgh/html2jsx'
-import { writeRegistryItem } from '@tgh/html2jsx/node'
+import type { HtmlItemBuild, PropBinding } from '@puzel/html2jsx'
+import { writeRegistryItem } from '@puzel/html2jsx/node'
 import type ts from 'typescript'
 
 const require = createRequire(import.meta.url)
 export const REG_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const CACHE_DIR = process.env.TGH_IMPORT_CACHE ? join(process.env.TGH_IMPORT_CACHE, 'html') : join(tmpdir(), 'tgh-html-cache')
 
 export const kebab = (s: string) =>
   s
@@ -41,7 +40,8 @@ export function ghTree(repo: string, branch: string): string[] {
 
 /** Baja un archivo de texto (con caché temporal opcional para re-ejecuciones). */
 export async function fetchText(url: string, opts: { cache?: boolean; tries?: number } = {}): Promise<string | null> {
-  const cacheFile = join(CACHE_DIR, hash(url))
+  const cacheDir = opts.cache !== false ? carpetaCache('html') : ''
+  const cacheFile = join(cacheDir, hash(url))
   if (opts.cache !== false && existsSync(cacheFile)) return readFileSync(cacheFile, 'utf8')
   const tries = opts.tries ?? 3
   for (let i = 0; i < tries; i++) {
@@ -51,7 +51,6 @@ export async function fetchText(url: string, opts: { cache?: boolean; tries?: nu
       if (r.ok) {
         const t = await r.text()
         if (opts.cache !== false && t.length < 200_000) {
-          mkdirSync(CACHE_DIR, { recursive: true })
           writeFileSync(cacheFile, t)
         }
         return t
@@ -238,7 +237,7 @@ export function makeTypechecker(): Typechecker | null {
     for (const d of tsm.getPreEmitDiagnostics(program)) {
       if (d.file && files.has(d.file.fileName)) {
         bad.add(d.file.fileName)
-        if (process.env.TGH_DEBUG) console.warn(d.file.fileName, tsm.flattenDiagnosticMessageText(d.messageText, '\n'))
+        if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(d.file.fileName, tsm.flattenDiagnosticMessageText(d.messageText, '\n'))
       }
     }
     return bad

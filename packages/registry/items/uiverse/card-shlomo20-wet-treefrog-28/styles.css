@@ -1,8 +1,8 @@
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .cards {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .cards {
   position: relative;
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .card {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .card {
   z-index: 1;
   position: absolute;
   width: 254px;
@@ -13,31 +13,31 @@
   transform: translateX(0px) translateY(0px) perspective(905px) rotateX(0deg) rotateY(0deg) rotateZ(-8deg);
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .card.one {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .card.one {
   top: -120px;
   left: -150px;
   background: linear-gradient(180deg, #FF0055 0%, #000066 100%);
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .card.two {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .card.two {
   top: -95px;
   left: -125px;
   background: linear-gradient(180deg, #fa00ff 0%, #01f998 99%);
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .card.three {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .card.three {
   top: -70px;
   left: -100px;
   background: linear-gradient(180deg, #c0f901 0%, #fa00ff 100%);
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .card:hover {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .card:hover {
   z-index: 4;
   transform: perspective(1000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
   transition: all .5s ease-out;
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .cardDetails {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .cardDetails {
   width: 55%;
   height: 100%;
   padding: 20px;
@@ -51,16 +51,16 @@
   transform: perspective(2000px) rotateY(-90deg);
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .card:hover .cardDetails {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .card:hover .cardDetails {
   transform: perspective(2000px) rotateY(0deg);
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .cardDetailsHaeder {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .cardDetailsHaeder {
   font-weight: 600;
   color: #edb899;
 }
 
-.tgh-uiverse-card-shlomo20-wet-treefrog-28 .cardDetailsButton {
+.puzel-uiverse-card-shlomo20-wet-treefrog-28 .cardDetailsButton {
   padding: 3px 6px;
   border-radius: 25px;
   background-color: #edb899;

@@ -6,7 +6,7 @@ export interface LoaderOmprabhu8125NiceSheep25Props {
 export function LoaderOmprabhu8125NiceSheep25({ className }: LoaderOmprabhu8125NiceSheep25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-omprabhu8125-nice-sheep-25 " + className : "tgh-uiverse-loader-omprabhu8125-nice-sheep-25"}
+      className={className ? "puzel-uiverse-loader-omprabhu8125-nice-sheep-25 " + className : "puzel-uiverse-loader-omprabhu8125-nice-sheep-25"}
       style={{ display: "contents" }}
     >
       <div className="loader">

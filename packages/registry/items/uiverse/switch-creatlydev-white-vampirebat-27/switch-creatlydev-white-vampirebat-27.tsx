@@ -6,7 +6,7 @@ export interface SwitchCreatlydevWhiteVampirebat27Props {
 export function SwitchCreatlydevWhiteVampirebat27({ className }: SwitchCreatlydevWhiteVampirebat27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-creatlydev-white-vampirebat-27 " + className : "tgh-uiverse-switch-creatlydev-white-vampirebat-27"}
+      className={className ? "puzel-uiverse-switch-creatlydev-white-vampirebat-27 " + className : "puzel-uiverse-switch-creatlydev-white-vampirebat-27"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" name="check-toggle" id="checkbox" hidden />

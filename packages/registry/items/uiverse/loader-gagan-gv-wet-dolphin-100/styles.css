@@ -1,14 +1,14 @@
-.tgh-uiverse-loader-gagan-gv-wet-dolphin-100 .loader span {
+.puzel-uiverse-loader-gagan-gv-wet-dolphin-100 .loader span {
  font-size: 22px;
  font-family: 'Courier New', Courier, monospace;
  font-weight: 600;
- animation: blur-tgh-uiverse-loader-gagan-gv-wet-dolphin-100 3s linear infinite;
+ animation: blur-puzel-uiverse-loader-gagan-gv-wet-dolphin-100 3s linear infinite;
  line-height: 20px;
  transition: all 0.5s;
  letter-spacing: 0.2em;
 }
 
-@keyframes blur-tgh-uiverse-loader-gagan-gv-wet-dolphin-100 {
+@keyframes blur-puzel-uiverse-loader-gagan-gv-wet-dolphin-100 {
  0%, 90% {
   filter: blur(0);
  }

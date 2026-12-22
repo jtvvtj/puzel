@@ -1,6 +1,6 @@
 # Puzel — instrucciones para asistentes de código
 
-Convenciones del repo para quien programe en él (personas o asistentes como Claude Code u OpenCode). En el código verás el nombre **tgh**: es la biblioteca de piezas y el Studio, de donde nació Puzel.
+Convenciones del repo para quien programe en él (personas o asistentes como Claude Code u OpenCode).
 
 Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **español**.
 
@@ -27,11 +27,11 @@ Monorepo pnpm + Turborepo, TypeScript estricto. Idioma de la UI y docs: **españ
 - `preview.layout`: `fill` para backgrounds/heros/efectos de pantalla completa, `centered` para el resto.
 - `source.licenseKind`: `permissive` (MIT/ISC/Apache/BSD), `attribution` (requiere crédito), `restricted` (Commons Clause / "no redistribuir"). Nunca vendorizar contenido Pro/pago ni sin licencia.
 - Componentes Next.js: quitar `"use client"` no es necesario, pero reemplazar `next/image`→`<img>`, `next/link`→`<a>`, `next/navigation` hooks → props/estado local.
-- Antes de terminar: `pnpm --filter @tgh/registry validate` (0 errores) y `pnpm --filter @tgh/studio smoke -- --lib <librería>` (marca ok/broken). Los `broken` que no puedas arreglar se quedan `broken` (se ocultan del libro).
+- Antes de terminar: `pnpm --filter @puzel/registry validate` (0 errores) y `pnpm --filter @puzel/studio smoke -- --lib <librería>` (marca ok/broken). Los `broken` que no puedas arreglar se quedan `broken` (se ocultan del libro).
 
 ## Comandos
 - `pnpm dev` — Studio en :5173 (regenera el manifest antes).
-- `pnpm registry:validate` · `pnpm registry:build` · `pnpm --filter @tgh/studio smoke -- --lib x`
+- `pnpm registry:validate` · `pnpm registry:build` · `pnpm --filter @puzel/studio smoke -- --lib x`
 - `pnpm typecheck` · `pnpm test` · `pnpm build`
 
 ## Git

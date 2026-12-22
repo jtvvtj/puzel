@@ -1,4 +1,4 @@
-.tgh-uiverse-form-khelvers-spicy-impala-38 .form {
+.puzel-uiverse-form-khelvers-spicy-impala-38 .form {
   height: 18em;
   width: 16em;
   padding: 4%;
@@ -12,7 +12,7 @@
   justify-content: space-evenly;
 }
 
-.tgh-uiverse-form-khelvers-spicy-impala-38 #login-lable {
+.puzel-uiverse-form-khelvers-spicy-impala-38 #login-lable {
   height: 15%;
   text-align: center;
   font-size: 34px;
@@ -24,7 +24,7 @@
   top: -14px;
 }
 
-.tgh-uiverse-form-khelvers-spicy-impala-38 .input {
+.puzel-uiverse-form-khelvers-spicy-impala-38 .input {
   height: 16%;
   padding: 1px 8px;
   border: none;
@@ -37,15 +37,15 @@
   text-decoration: none;
   background: linear-gradient(to right,white, #80808010, white);
   background-size: 200% 200%;
-  animation: input-tgh-uiverse-form-khelvers-spicy-impala-38 4s infinite;
+  animation: input-puzel-uiverse-form-khelvers-spicy-impala-38 4s infinite;
 }
 
-.tgh-uiverse-form-khelvers-spicy-impala-38 .input:focus-visible {
+.puzel-uiverse-form-khelvers-spicy-impala-38 .input:focus-visible {
   outline: none;
   background: rgb(241, 241, 241);
 }
 
-.tgh-uiverse-form-khelvers-spicy-impala-38 #btn {
+.puzel-uiverse-form-khelvers-spicy-impala-38 #btn {
   font-size: x-large;
   letter-spacing: 3px;
   color: white;
@@ -58,18 +58,18 @@
   box-shadow: inset 1px 3px 3px #ffffffbd,
                inset -4px -4px 3px #00000046;
   background-size: 150% 150%;
-  animation: input-tgh-uiverse-form-khelvers-spicy-impala-38 5s infinite;
+  animation: input-puzel-uiverse-form-khelvers-spicy-impala-38 5s infinite;
   transition: all 900ms ease-in;
 }
 
-.tgh-uiverse-form-khelvers-spicy-impala-38 #btn:hover {
+.puzel-uiverse-form-khelvers-spicy-impala-38 #btn:hover {
   position: relative;
   bottom: 3px;
   background: linear-gradient(144deg,#9706ff,
               #2f0fff 50%,#18f0ff);
 }
 
-@keyframes input-tgh-uiverse-form-khelvers-spicy-impala-38 {
+@keyframes input-puzel-uiverse-form-khelvers-spicy-impala-38 {
   0% {
     background-position: 0% 50%;
   }

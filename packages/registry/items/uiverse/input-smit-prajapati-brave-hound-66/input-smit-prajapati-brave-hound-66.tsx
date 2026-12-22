@@ -6,7 +6,7 @@ export interface InputSmitPrajapatiBraveHound66Props {
 export function InputSmitPrajapatiBraveHound66({ className }: InputSmitPrajapatiBraveHound66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-smit-prajapati-brave-hound-66 " + className : "tgh-uiverse-input-smit-prajapati-brave-hound-66"}
+      className={className ? "puzel-uiverse-input-smit-prajapati-brave-hound-66 " + className : "puzel-uiverse-input-smit-prajapati-brave-hound-66"}
       style={{ display: "contents" }}
     >
       <div className="container">

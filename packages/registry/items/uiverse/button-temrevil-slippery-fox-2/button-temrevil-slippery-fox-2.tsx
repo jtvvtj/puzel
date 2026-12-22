@@ -8,7 +8,7 @@ export interface ButtonTemrevilSlipperyFox2Props {
 export function ButtonTemrevilSlipperyFox2({ text = "Charge & Go", className }: ButtonTemrevilSlipperyFox2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-temrevil-slippery-fox-2 " + className : "tgh-uiverse-button-temrevil-slippery-fox-2"}
+      className={className ? "puzel-uiverse-button-temrevil-slippery-fox-2 " + className : "puzel-uiverse-button-temrevil-slippery-fox-2"}
       style={{ display: "contents" }}
     >
       <button className="button">

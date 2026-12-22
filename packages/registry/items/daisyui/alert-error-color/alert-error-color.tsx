@@ -8,7 +8,7 @@ export interface AlertErrorColorProps {
 export function AlertErrorColor({ text = "Error! Task failed successfully.", className }: AlertErrorColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="alert" className="alert alert-error">

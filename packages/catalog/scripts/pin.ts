@@ -1,7 +1,7 @@
 /**
  * PIN — resuelve la semilla del Top contra GitHub y escribe data/apps/top.yml con el SHA del HEAD actual.
  * Conserva `reviewed` y notas de entradas existentes. Descarta archivados / inexistentes / sin licencia.
- *   pnpm --filter @tgh/catalog pin [--keep]   (--keep: no cambia SHAs ya fijados)
+ *   pnpm --filter @puzel/catalog pin [--keep]   (--keep: no cambia SHAs ya fijados)
  */
 import { ghGraphql, githubToken, repoId } from '../src/github'
 import { readTop, writeTop } from '../src/entry'

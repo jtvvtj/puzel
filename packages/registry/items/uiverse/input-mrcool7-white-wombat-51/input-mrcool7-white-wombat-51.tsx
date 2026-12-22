@@ -6,7 +6,7 @@ export interface InputMrcool7WhiteWombat51Props {
 export function InputMrcool7WhiteWombat51({ className }: InputMrcool7WhiteWombat51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-mrcool7-white-wombat-51 " + className : "tgh-uiverse-input-mrcool7-white-wombat-51"}
+      className={className ? "puzel-uiverse-input-mrcool7-white-wombat-51 " + className : "puzel-uiverse-input-mrcool7-white-wombat-51"}
       style={{ display: "contents" }}
     >
       <input type="text" className="search-input" placeholder="Search..." />

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn {
   border: 2px;
   border-radius: 35px;
   width: 18em;
@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn::before {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn::before {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -40,7 +40,7 @@
     radial-gradient(at 51% 14%, hsla(28, 100%, 74%, 1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn .content {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn .content {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,7 +50,7 @@
   border-radius: 25px;
   box-shadow: inset 0 0 1px 2px rgba(255, 255, 255, 0.712);
 }
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn .content::before {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn .content::before {
   content: " ";
   border: 10px double rgba(247, 201, 232, 0.5);
   border-radius: 35px;
@@ -64,13 +64,13 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn .content svg {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn .content svg {
   margin-right: 10px;
 }
 
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn:hover {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn:hover {
   scale: 1.1;
 }
-.tgh-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn:focus {
+.puzel-uiverse-button-zebra76966-polite-ape-16 .rainbow-btn:focus {
   scale: 0.9;
 }

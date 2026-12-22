@@ -6,7 +6,7 @@ export interface InputGautammsharmaShaggyCheetah41Props {
 export function InputGautammsharmaShaggyCheetah41({ className }: InputGautammsharmaShaggyCheetah41Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-gautammsharma-shaggy-cheetah-41 " + className : "tgh-uiverse-input-gautammsharma-shaggy-cheetah-41"}
+      className={className ? "puzel-uiverse-input-gautammsharma-shaggy-cheetah-41 " + className : "puzel-uiverse-input-gautammsharma-shaggy-cheetah-41"}
       style={{ display: "contents" }}
     >
       <div className="input__container input__container--variant">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button {
   display: flex;
   position: relative;
   width: 200px;
@@ -9,7 +9,7 @@
   box-shadow: 0 0 32px #000000;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::before, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::after {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::before, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::after {
   content: '';
   position: absolute;
   top: 0;
@@ -20,21 +20,21 @@
   height: 100%;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::before {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::before {
   top: 0;
   transform-origin: top center;
   transform: rotateX(70deg);
   background: linear-gradient(135deg, #ffffff4d 10%, #ffffff00 60%);
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::after {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button::after {
   bottom: 0;
   transform-origin: bottom center;
   transform: rotateX(-110deg);
   background: radial-gradient(#ffffff00 40%, #ffffff1a);
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -44,7 +44,7 @@
   perspective: 600px;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__text {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__text {
   position: relative;
   display: flex;
   justify-content: center;
@@ -57,7 +57,7 @@
   transition: all ease-in-out 1s;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__text::before {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__text::before {
   content: '';
   position: absolute;
   z-index: 1;
@@ -69,7 +69,7 @@
   clip-path: path('M230,0H0V80H146.96c0-35.33,33.95-65.83,83.04-80Z');
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__text::after {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__text::after {
   content: '';
   position: absolute;
   z-index: 2;
@@ -81,7 +81,7 @@
   clip-path: path('M272,9.22V0H0V40H.32C48.19,22.59,151.14,10.26,272,9.22Z');
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::before, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::after {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::before, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::after {
   content: '';
   position: absolute;
   top: 0;
@@ -91,19 +91,19 @@
   background: radial-gradient(#ffffff00 40%, #ffffff1a);
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::before {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::before {
   left: 0;
   transform-origin: left center;
   transform: rotateY(90deg) skewY(-20deg);
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::after {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__wrapper::after {
   right: 0;
   transform-origin: right center;
   transform: rotateY(-90deg) skewY(20deg);
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__box {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button__box {
   position: absolute;
   top: 0;
   left: 8px;
@@ -115,11 +115,11 @@
   perspective: 600px;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner {
   transition: all ease-in-out 1s;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__back {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__back {
   position: absolute;
   top: 0;
   left: 0;
@@ -129,7 +129,7 @@
   perspective: 600px;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__top {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__top {
   position: absolute;
   z-index: 3;
   top: 0;
@@ -141,7 +141,7 @@
   background: #646464cc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__front {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__front {
   position: absolute;
   z-index: 3;
   top: 0;
@@ -153,7 +153,7 @@
   background: #646464cc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__bottom {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__bottom {
   position: absolute;
   z-index: 2;
   top: 0;
@@ -165,7 +165,7 @@
   background: #64646433;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__left {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__left {
   position: absolute;
   z-index: 2;
   top: 0;
@@ -178,7 +178,7 @@
   transition: all linear .01s;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .inner__right {
   position: absolute;
   z-index: 2;
   top: 0;
@@ -190,24 +190,24 @@
   background: rgba(255, 0, 0, 0);
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__top, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__front, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__bottom, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__back {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__top, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__front, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__bottom, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__back {
   width: 100%;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__left {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__left {
   background: #64646480;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .inner__right {
   left: 100%;
   background: #64646480;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .button__text {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .button__text {
   color: #ffffff;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate {
   position: absolute;
   z-index: 10;
   top: 0;
@@ -218,91 +218,91 @@
   animation-iteration-count: infinite;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1) {
-  animation-name: plate_1-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1) {
+  animation-name: plate_1-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2) {
-  animation-name: plate_2-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2) {
+  animation-name: plate_2-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3) {
-  animation-name: plate_3-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3) {
+  animation-name: plate_3-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4) {
-  animation-name: plate_4-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4) {
+  animation-name: plate_4-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5) {
-  animation-name: plate_5-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5) {
+  animation-name: plate_5-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .plate {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .button:hover .plate {
   animation-play-state: paused;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__top, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__front {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__top, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__front {
   background: #d8003ccc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__left, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__left, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__right {
   background: #d8003c80;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__back, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__bottom {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__back, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(1):hover~.button__box .inner__bottom {
   background: #d8003c33;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__top, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__front {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__top, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__front {
   background: #0064becc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__left, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__left, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__right {
   background: #0064be80;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__back, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__bottom {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__back, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(2):hover~.button__box .inner__bottom {
   background: #0064be33;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__top, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__front {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__top, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__front {
   background: #00aa64cc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__left, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__left, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__right {
   background: #00aa6480;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__back, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__bottom {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__back, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(3):hover~.button__box .inner__bottom {
   background: #00aa6433;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__top, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__front {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__top, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__front {
   background: #ffe614cc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__left, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__left, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__right {
   background: #ffe61480;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__back, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__bottom {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__back, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(4):hover~.button__box .inner__bottom {
   background: #ffe61433;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__top, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__front {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__top, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__front {
   background: #9b32ffcc;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__left, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__right {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__left, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__right {
   background: #9b32ff80;
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__back, .tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__bottom {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__back, .puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .plate:nth-child(5):hover~.button__box .inner__bottom {
   background: #9b32ff33;
 }
 
-@keyframes plate_1-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
+@keyframes plate_1-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
   0% {
     transform: scale(1);
   }
@@ -320,7 +320,7 @@
   }
 }
 
-@keyframes plate_2-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
+@keyframes plate_2-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
   0% {
     transform: scale(0);
   }
@@ -346,7 +346,7 @@
   }
 }
 
-@keyframes plate_3-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
+@keyframes plate_3-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
   0% {
     transform: scale(0);
   }
@@ -372,7 +372,7 @@
   }
 }
 
-@keyframes plate_4-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
+@keyframes plate_4-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
   0% {
     transform: scale(0);
   }
@@ -398,7 +398,7 @@
   }
 }
 
-@keyframes plate_5-tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
+@keyframes plate_5-puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 {
   0% {
     transform: scale(0);
   }
@@ -416,7 +416,7 @@
   }
 }
 
-.tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .container {
+.puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 .container {
   width: 100%;
   height: 100%;
   display: flex;

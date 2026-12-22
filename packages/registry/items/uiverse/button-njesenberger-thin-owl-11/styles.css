@@ -1,4 +1,4 @@
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button {
   -webkit-appearance: none;
   appearance: none;
   position: relative;
@@ -11,7 +11,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button-top {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button-top {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -28,11 +28,11 @@
   user-select: none;
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button:active .button-top {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button:active .button-top {
   transform: translateY(6px);
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button-top::after {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button-top::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -48,12 +48,12 @@
   transition-duration: .2s;
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button:active .button-top::after {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button:active .button-top::after {
   border-radius: 6px;
   padding: 0 2px;
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button-bottom {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button-bottom {
   position: absolute;
   z-index: -1;
   bottom: 4px;
@@ -70,12 +70,12 @@
   transition-duration: .2s;
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button:active .button-bottom {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button:active .button-bottom {
   border-radius: 10px 10px 8px 8px / 8px;
   padding-top: 0;
 }
 
-.tgh-uiverse-button-njesenberger-thin-owl-11 .button-base {
+.puzel-uiverse-button-njesenberger-thin-owl-11 .button-base {
   position: absolute;
   z-index: -2;
   top: 4px;

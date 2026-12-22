@@ -1,14 +1,14 @@
-.tgh-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch {
+.puzel-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch {
   position: relative;
   width: 80px;
   height: 40px;
 }
 
-.tgh-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch input {
+.puzel-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch input {
   display: none;
 }
 
-.tgh-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch label {
+.puzel-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch label {
   position: absolute;
   top: 0;
   left: 0;
@@ -20,11 +20,11 @@
   transition: background 0.3s;
 }
 
-.tgh-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch input:checked + label {
+.puzel-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch input:checked + label {
   background: linear-gradient(to right, #66bb6a, #43a047);
 }
 
-.tgh-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch label:before {
+.puzel-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch label:before {
   content: "";
   position: absolute;
   height: 36px;
@@ -37,7 +37,7 @@
   transition: transform 0.3s, background 0.3s;
 }
 
-.tgh-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch input:checked + label:before {
+.puzel-uiverse-switch-cosnametv-polite-turtle-80 .toggle-switch input:checked + label:before {
   transform: translateX(40px);
   background-color: #66bb6a;
 }

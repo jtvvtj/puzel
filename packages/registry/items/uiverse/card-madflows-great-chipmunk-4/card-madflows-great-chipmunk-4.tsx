@@ -8,7 +8,7 @@ export interface CardMadflowsGreatChipmunk4Props {
 export function CardMadflowsGreatChipmunk4({ text = "web-dev", className }: CardMadflowsGreatChipmunk4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-madflows-great-chipmunk-4 " + className : "tgh-uiverse-card-madflows-great-chipmunk-4"}
+      className={className ? "puzel-uiverse-card-madflows-great-chipmunk-4 " + className : "puzel-uiverse-card-madflows-great-chipmunk-4"}
       style={{ display: "contents" }}
     >
       <div className="card">

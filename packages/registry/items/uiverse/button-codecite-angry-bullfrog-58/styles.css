@@ -1,4 +1,4 @@
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn {
   --fancy-button-gradient-0: #8d49fd;
   --fancy-button-gradient-50: #7f56f3;
   --fancy-button-gradient-100: #5691f3;
@@ -27,14 +27,14 @@
   box-shadow: 0px 4px 12px rgba(9, 12, 60, 0.15), 0px 2px 8px rgba(9, 12, 60, 0.15), 0px 1px 3px var(--fancy-button-inner-shadow-top-lg), inset 0px 1px 1px var(--fancy-button-inner-shadow-top), inset 0px -1px 3px var(--fancy-button-inner-shadow-bottom);
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:before, .tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:after {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:before, .puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:after {
   content: '';
   position: absolute;
   border-radius: inherit;
   will-change: transform;
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:before {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:before {
   left: 50%;
   transform: translateX(-50%);
   background-color: var(--fancy-button-shine-top);
@@ -46,7 +46,7 @@
   transition: opacity 0.25s;
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:after {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:after {
   inset: 0;
   background-size: cover;
   z-index: 2;
@@ -55,7 +55,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn span {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn span {
   display: block;
   padding: 12px 24px;
   border-radius: inherit;
@@ -67,7 +67,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn span:before, .tgh-uiverse-button-codecite-angry-bullfrog-58 .btn span:after {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn span:before, .puzel-uiverse-button-codecite-angry-bullfrog-58 .btn span:after {
   content: '';
   position: absolute;
   left: 50%;
@@ -78,7 +78,7 @@
   will-change: transform;
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn span:before {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn span:before {
   width: 92px;
   height: 8px;
   bottom: -4px;
@@ -86,7 +86,7 @@
   filter: blur(6px);
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn span:after {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn span:after {
   width: 112px;
   height: 1px;
   bottom: 0;
@@ -94,14 +94,14 @@
   filter: blur(1px);
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:hover span:before {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:hover span:before {
   opacity: 0.8;
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:hover span:before {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:hover span:before {
   transform: translateX(-50%) scale(1.25);
 }
 
-.tgh-uiverse-button-codecite-angry-bullfrog-58 .btn:hover span:after {
+.puzel-uiverse-button-codecite-angry-bullfrog-58 .btn:hover span:after {
   opacity: 1;
 }

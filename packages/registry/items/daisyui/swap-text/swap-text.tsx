@@ -8,7 +8,7 @@ export interface SwapTextProps {
 export function SwapText({ text = "OFF", className }: SwapTextProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="swap">

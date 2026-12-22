@@ -1,0 +1,76 @@
+{
+  "name": "chat",
+  "title": "Chat",
+  "description": "Conversación 1 a 1 con burbujas, imagen adjunta, indicador de escritura y envío funcional.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "list",
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "chat",
+    "mensajes",
+    "whatsapp"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Chat",
+  "files": [
+    "chat.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "contactName": {
+      "type": "text",
+      "label": "Contacto",
+      "default": "Catalina Fuentes"
+    },
+    "status": {
+      "type": "text",
+      "label": "Estado",
+      "default": "en línea"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#2563eb"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "placeholder": {
+      "type": "text",
+      "label": "Placeholder",
+      "default": "Escribe un mensaje…"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/chat",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

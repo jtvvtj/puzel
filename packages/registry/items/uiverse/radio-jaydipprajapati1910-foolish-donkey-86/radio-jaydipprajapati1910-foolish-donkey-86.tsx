@@ -6,7 +6,7 @@ export interface RadioJaydipprajapati1910FoolishDonkey86Props {
 export function RadioJaydipprajapati1910FoolishDonkey86({ className }: RadioJaydipprajapati1910FoolishDonkey86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-jaydipprajapati1910-foolish-donkey-86 " + className : "tgh-uiverse-radio-jaydipprajapati1910-foolish-donkey-86"}
+      className={className ? "puzel-uiverse-radio-jaydipprajapati1910-foolish-donkey-86 " + className : "puzel-uiverse-radio-jaydipprajapati1910-foolish-donkey-86"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

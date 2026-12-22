@@ -6,7 +6,7 @@ export interface RadioNavarog21GoodNewt78Props {
 export function RadioNavarog21GoodNewt78({ className }: RadioNavarog21GoodNewt78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-navarog21-good-newt-78 " + className : "tgh-uiverse-radio-navarog21-good-newt-78"}
+      className={className ? "puzel-uiverse-radio-navarog21-good-newt-78 " + className : "puzel-uiverse-radio-navarog21-good-newt-78"}
       style={{ display: "contents" }}
     >
       <div className="radioContainer">

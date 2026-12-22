@@ -6,7 +6,7 @@ export interface FilterWithoutHtmlFormProps {
 export function FilterWithoutHtmlForm({ className }: FilterWithoutHtmlFormProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="filter">

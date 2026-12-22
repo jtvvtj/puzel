@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container {
   --heart-color: rgb(255, 91, 137);
   position: relative;
   width: 50px;
@@ -6,7 +6,7 @@
   transition: .3s;
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .checkbox {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .checkbox {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-container {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-container {
   width: 100%;
   height: 100%;
   display: flex;
@@ -23,19 +23,19 @@
   align-items: center;
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-outline, .tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-filled {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-outline, .puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-filled {
   fill: var(--heart-color);
   position: absolute;
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-filled {
-  animation: keyframes-svg-filled-tgh-uiverse-checkbox-catraco-plastic-moth-91 1s;
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-filled {
+  animation: keyframes-svg-filled-puzel-uiverse-checkbox-catraco-plastic-moth-91 1s;
   display: none;
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-celebrate {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .svg-celebrate {
   position: absolute;
-  animation: keyframes-svg-celebrate-tgh-uiverse-checkbox-catraco-plastic-moth-91 .5s;
+  animation: keyframes-svg-celebrate-puzel-uiverse-checkbox-catraco-plastic-moth-91 .5s;
   animation-fill-mode: forwards;
   display: none;
   stroke: var(--heart-color);
@@ -43,15 +43,15 @@
   stroke-width: 2px;
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .checkbox:checked~.svg-container .svg-filled {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .checkbox:checked~.svg-container .svg-filled {
   display: block
 }
 
-.tgh-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .checkbox:checked~.svg-container .svg-celebrate {
+.puzel-uiverse-checkbox-catraco-plastic-moth-91 .heart-container .checkbox:checked~.svg-container .svg-celebrate {
   display: block
 }
 
-@keyframes keyframes-svg-filled-tgh-uiverse-checkbox-catraco-plastic-moth-91 {
+@keyframes keyframes-svg-filled-puzel-uiverse-checkbox-catraco-plastic-moth-91 {
   0% {
     transform: scale(0);
   }
@@ -66,7 +66,7 @@
   }
 }
 
-@keyframes keyframes-svg-celebrate-tgh-uiverse-checkbox-catraco-plastic-moth-91 {
+@keyframes keyframes-svg-celebrate-puzel-uiverse-checkbox-catraco-plastic-moth-91 {
   0% {
     transform: scale(0);
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .card {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .card {
   width: 190px;
   height: 254px;
   background: #171717;
@@ -9,7 +9,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .card .content {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .card .content {
   border-radius: 5px;
   background: #171717;
   width: 186px;
@@ -22,7 +22,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .content::before {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .content::before {
   opacity: 0;
   transition: opacity 300ms;
   content: ' ';
@@ -34,11 +34,11 @@
   filter: blur(50px);
 }
 
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .card:hover .content::before {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .card:hover .content::before {
   opacity: 1;
 }
 
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .card::before {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .card::before {
   opacity: 0;
   content: ' ';
   position: absolute;
@@ -47,16 +47,16 @@
   height: 360px;
   background: linear-gradient(90deg, transparent, #ff2288, #387EF0, transparent);
   transition: opacity 300ms;
-  animation: rotation_9018-tgh-uiverse-card-elsombrero2-fresh-wombat-97 3000ms infinite linear;
+  animation: rotation_9018-puzel-uiverse-card-elsombrero2-fresh-wombat-97 3000ms infinite linear;
   animation-play-state: paused;
 }
 
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .card:hover::before {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .card:hover::before {
   opacity: 1;
   animation-play-state: running;
 }
 
-.tgh-uiverse-card-elsombrero2-fresh-wombat-97 .card::after {
+.puzel-uiverse-card-elsombrero2-fresh-wombat-97 .card::after {
   position: absolute;
   content: ' ';
   display: block;
@@ -66,7 +66,7 @@
   backdrop-filter: blur(50px);
 }
 
-@keyframes rotation_9018-tgh-uiverse-card-elsombrero2-fresh-wombat-97 {
+@keyframes rotation_9018-puzel-uiverse-card-elsombrero2-fresh-wombat-97 {
   0% {
     transform: rotate(0deg);
   }

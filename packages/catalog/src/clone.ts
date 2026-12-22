@@ -36,7 +36,7 @@ export function resolveTarget(idOrRepo: string, lookup: CatalogLookup = defaultL
   if (!repo) throw new Error(`«${idOrRepo}» no está en el catálogo (ni en top.yml ni en data/apps/${id}.yml)`)
   if (!SAFE_REPO_RE.test(repo) || repo.includes('..')) throw new Error(`repo inválido «${repo}»`)
   const sha = top?.sha ?? entry?.metrics.headSha
-  if (!sha) throw new Error(`«${id}» no tiene SHA fijado; corre \`pnpm --filter @tgh/catalog pin\` o \`refresh\``)
+  if (!sha) throw new Error(`«${id}» no tiene SHA fijado; corre \`pnpm --filter @puzel/catalog pin\` o \`refresh\``)
   if (!SHA_RE.test(sha)) throw new Error(`«${id}»: SHA inválido «${sha}» (se exige el SHA completo de 40 caracteres)`)
   return { id, repo, url: `https://github.com/${repo}.git`, sha, pinned: !!top?.sha }
 }
@@ -73,11 +73,12 @@ export function freeBytesAt(p: string): number | null {
 
 /**
  * Disco del anfitrión que de verdad se llena. En WSL2 el ext4.vhdx de Linux (y el de Docker Desktop) viven en C: y
- * crecen sin achicarse: `statfs` de /home puede decir cientos de GB libres con C: casi lleno. `TGH_HOST_DISK`
- * lo fija a mano; vacío ("") lo desactiva. Por defecto, /mnt/c si existe.
+ * crecen sin achicarse: `statfs` de /home puede decir cientos de GB libres con C: casi lleno. `PUZEL_HOST_DISK`
+ * lo fija a mano (vale también `TGH_HOST_DISK`, el nombre de antes); vacío ("") lo desactiva. Por defecto, /mnt/c si existe.
  */
 export function hostDiskPath(env: NodeJS.ProcessEnv = process.env, exists: (p: string) => boolean = existsSync): string | null {
-  if (env.TGH_HOST_DISK !== undefined) return env.TGH_HOST_DISK || null
+  const fijo = env.PUZEL_HOST_DISK ?? env.TGH_HOST_DISK
+  if (fijo !== undefined) return fijo || null
   return exists('/mnt/c') ? '/mnt/c' : null
 }
 

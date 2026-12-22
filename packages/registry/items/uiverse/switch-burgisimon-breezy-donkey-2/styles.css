@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch input {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .slider {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -28,7 +28,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .slider:before {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .slider:before {
   position: absolute;
   content: "";
   height: 1.4em;
@@ -41,24 +41,24 @@
   transition: 0.1s;
 }
 
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:checked + .slider {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:checked + .slider {
   transition-delay: 0.2s;
   background-color: #00c763;
 }
 
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:focus + .slider {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:focus + .slider {
   transition-delay: 0.2s;
   box-shadow: 0 0 1px #00c763;
 }
 
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:checked + .slider:before {
   transform: translateX(2.5em);
   transition-delay: 0.2s;
   transition-duration: 0.1s;
 }
 
 /* Animation Right */
-@keyframes slideRight-tgh-uiverse-switch-burgisimon-breezy-donkey-2 {
+@keyframes slideRight-puzel-uiverse-switch-burgisimon-breezy-donkey-2 {
   0% {
     transform: translateX(0) translateY(0);
   }
@@ -80,7 +80,7 @@
 }
 
 /* Slide Animation Left */
-@keyframes slideLeft-tgh-uiverse-switch-burgisimon-breezy-donkey-2 {
+@keyframes slideLeft-puzel-uiverse-switch-burgisimon-breezy-donkey-2 {
   0% {
     transform: translateX(2.5em) translateY(0);
   }
@@ -101,10 +101,10 @@
   }
 }
 
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:checked + .slider:before {
-  animation: slideRight-tgh-uiverse-switch-burgisimon-breezy-donkey-2 0.15s forwards;
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:checked + .slider:before {
+  animation: slideRight-puzel-uiverse-switch-burgisimon-breezy-donkey-2 0.15s forwards;
 }
 
-.tgh-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:not(:checked) + .slider:before {
-  animation: slideLeft-tgh-uiverse-switch-burgisimon-breezy-donkey-2 0.15s forwards;
+.puzel-uiverse-switch-burgisimon-breezy-donkey-2 .switch input:not(:checked) + .slider:before {
+  animation: slideLeft-puzel-uiverse-switch-burgisimon-breezy-donkey-2 0.15s forwards;
 }

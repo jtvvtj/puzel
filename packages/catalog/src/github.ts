@@ -17,7 +17,7 @@ export function githubToken(): string | null {
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-const UA = 'tgh-catalog/0.1 (+https://github.com)'
+const UA = 'puzel-catalog/0.1 (+https://github.com)'
 
 function headers(extra: Record<string, string> = {}): Record<string, string> {
   const h: Record<string, string> = { 'User-Agent': UA, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...extra }

@@ -6,7 +6,7 @@ export interface SwitchSimontheonlyoneBadMole99Props {
 export function SwitchSimontheonlyoneBadMole99({ className }: SwitchSimontheonlyoneBadMole99Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-simontheonlyone-bad-mole-99 " + className : "tgh-uiverse-switch-simontheonlyone-bad-mole-99"}
+      className={className ? "puzel-uiverse-switch-simontheonlyone-bad-mole-99 " + className : "puzel-uiverse-switch-simontheonlyone-bad-mole-99"}
       style={{ display: "contents" }}
     >
       <label className="switch">

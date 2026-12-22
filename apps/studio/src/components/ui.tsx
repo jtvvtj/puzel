@@ -88,12 +88,12 @@ export function Dialog({ open, onClose, title, description, children, footer, si
       }}
       onClick={(e) => e.target === ref.current && onClose()}
       className={cn(
-        'tgh-dialog m-0 max-h-none max-w-none bg-transparent p-0 text-foreground backdrop:bg-black/40 backdrop:backdrop-blur-[2px]',
-        side === 'center' && 'tgh-dialog-center',
-        side === 'top' && 'tgh-dialog-top',
-        (side === 'left' || side === 'right') && 'tgh-dialog-drawer h-dvh max-h-dvh',
-        side === 'left' && 'tgh-dialog-left mr-auto',
-        side === 'right' && 'tgh-dialog-right ml-auto',
+        'puzel-dialog m-0 max-h-none max-w-none bg-transparent p-0 text-foreground backdrop:bg-black/40 backdrop:backdrop-blur-[2px]',
+        side === 'center' && 'puzel-dialog-center',
+        side === 'top' && 'puzel-dialog-top',
+        (side === 'left' || side === 'right') && 'puzel-dialog-drawer h-dvh max-h-dvh',
+        side === 'left' && 'puzel-dialog-left mr-auto',
+        side === 'right' && 'puzel-dialog-right ml-auto',
       )}
     >
       {open && (
@@ -184,7 +184,7 @@ export function Popover({
             els[(k + (e.key === 'ArrowDown' ? 1 : -1) + els.length) % els.length]?.focus()
           }}
           className={cn(
-            'tgh-pop absolute top-full z-50 mt-1.5 min-w-52 rounded-xl border bg-popover p-1 text-popover-foreground shadow-xl',
+            'puzel-pop absolute top-full z-50 mt-1.5 min-w-52 rounded-xl border bg-popover p-1 text-popover-foreground shadow-xl',
             align === 'end' ? 'right-0' : 'left-0',
             className,
           )}
@@ -275,7 +275,7 @@ export function Toaster() {
   return (
     <div aria-live="polite" role="status" aria-label={tr('pantalla-resto-2.ui.notificaciones')} className="pointer-events-none fixed inset-x-0 bottom-12 z-[100] flex flex-col items-center gap-2 px-4">
       {list.map((t) => (
-        <div key={t.id} className="tgh-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
+        <div key={t.id} className="puzel-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
           <span className="min-w-0 flex-1">{t.message}</span>
           {t.action && (
             <button type="button" onClick={t.action.onClick} className="shrink-0 text-xs font-semibold text-enlace hover:underline">

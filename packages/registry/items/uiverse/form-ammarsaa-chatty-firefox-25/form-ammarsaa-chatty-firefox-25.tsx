@@ -8,7 +8,7 @@ export interface FormAmmarsaaChattyFirefox25Props {
 export function FormAmmarsaaChattyFirefox25({ text = "Submit", className }: FormAmmarsaaChattyFirefox25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-ammarsaa-chatty-firefox-25 " + className : "tgh-uiverse-form-ammarsaa-chatty-firefox-25"}
+      className={className ? "puzel-uiverse-form-ammarsaa-chatty-firefox-25 " + className : "puzel-uiverse-form-ammarsaa-chatty-firefox-25"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

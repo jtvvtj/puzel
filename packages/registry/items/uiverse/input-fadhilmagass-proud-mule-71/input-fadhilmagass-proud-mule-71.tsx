@@ -6,7 +6,7 @@ export interface InputFadhilmagassProudMule71Props {
 export function InputFadhilmagassProudMule71({ className }: InputFadhilmagassProudMule71Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-fadhilmagass-proud-mule-71 " + className : "tgh-uiverse-input-fadhilmagass-proud-mule-71"}
+      className={className ? "puzel-uiverse-input-fadhilmagass-proud-mule-71 " + className : "puzel-uiverse-input-fadhilmagass-proud-mule-71"}
       style={{ display: "contents" }}
     >
       <div id="container" className="custom-container">

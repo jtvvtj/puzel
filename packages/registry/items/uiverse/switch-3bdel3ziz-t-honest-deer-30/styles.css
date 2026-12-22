@@ -1,5 +1,5 @@
 /* The switch container */
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch {
   --transition: 300ms;
   --transition500: 500ms;
   --color-dark: #0c0f14;
@@ -22,18 +22,18 @@
 }
 
 /* Svg styles */
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .svg {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .svg {
   transition: var(--transition);
   position: absolute;
   left: 5px;
 }
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .moon {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .moon {
   width: 18px;
   fill: var(--color-gray);
   opacity: 1;
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .sun {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .sun {
   transform: translateY(-50%);
   width: 12px;
   height: 12px;
@@ -47,7 +47,7 @@
   opacity: 0;
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .sun .dot {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .sun .dot {
   positon: relative;
   display: block;
   width: 3px;
@@ -67,7 +67,7 @@
     -7.3px 7.3px 0px var(--shadow-color);
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .sun .dot::before {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .sun .dot::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -81,7 +81,7 @@
 }
 
 /*checkbox styles */
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle {
   appearance: none;
   position: relative;
   width: 25px;
@@ -94,28 +94,28 @@
   box-shadow: 1px 1px 20px 3px var(--color-darkGray);
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch:has(.circle:checked) {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch:has(.circle:checked) {
   background: var(--color-offwhite);
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle:hover {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle:hover {
   margin-left: 3px;
 }
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle:checked:hover {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle:checked:hover {
   margin-left: -3px;
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle:checked {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch .circle:checked {
   left: calc(100% - 24px);
   background: white;
   border-color: white;
   box-shadow: 1px 1px 30px 12px white;
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch:has(.circle:checked) > .sun {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch:has(.circle:checked) > .sun {
   opacity: 1;
 }
 
-.tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch:has(.circle:checked) > .moon {
+.puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 .switch:has(.circle:checked) > .moon {
   opacity: 0;
 }

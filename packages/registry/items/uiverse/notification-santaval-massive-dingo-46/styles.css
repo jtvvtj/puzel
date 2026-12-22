@@ -1,6 +1,6 @@
 /*Container*/
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer {
   position: relative;
   box-sizing: border-box;
   padding: 0;
@@ -14,7 +14,7 @@
 
 /*Banner */
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner {
   background-color: #e7e5df;
   height: 70px;
   width: 250px;
@@ -25,31 +25,31 @@
 
 /*Loaders */
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader {
   height: 100%;
   width: 100%;
   border-radius: 10px;
   position: absolute;
 }
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader1 {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader1 {
   background-color: #393e41;
-  animation: loader-tgh-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0s;
+  animation: loader-puzel-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0s;
 }
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader2 {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader2 {
   background-color: #44bba4;
-  animation: loader-tgh-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0.2s;
+  animation: loader-puzel-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0.2s;
 }
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader3 {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .loader3 {
   background-color: #e7bb41;
-  animation: loader-tgh-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0.3s;
+  animation: loader-puzel-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0.3s;
 }
 
 /*Main card*/
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .mainCard {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .mainCard {
   width: 100%;
   background-color: #e7e5df;
   display: flex;
@@ -57,31 +57,31 @@
   align-items: center;
   color: #393e41;
   font-weight: bolder;
-  animation: loader-tgh-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0.4s;
+  animation: loader-puzel-uiverse-notification-santaval-massive-dingo-46 0.5s linear 0.4s;
   border-radius: 10px;
 }
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner span {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner span {
   font-size: 29px;
   font-weight: 900;
   transform: translateY(-120px);
-  animation: appear-tgh-uiverse-notification-santaval-massive-dingo-46 0.1s ease-in 0.9s forwards;
+  animation: appear-puzel-uiverse-notification-santaval-massive-dingo-46 0.1s ease-in 0.9s forwards;
 }
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner svg {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner svg {
   width: 30px;
   transform: translateY(-100px);
-  animation: appear-tgh-uiverse-notification-santaval-massive-dingo-46 0.1s ease-in 0.9s forwards;
+  animation: appear-puzel-uiverse-notification-santaval-massive-dingo-46 0.1s ease-in 0.9s forwards;
 }
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .mainCard:hover > .secondCard {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .mainCard:hover > .secondCard {
   height: 100%;
   color: #e7e5df;
 }
 
 /* Second card */
 
-.tgh-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .secondCard {
+.puzel-uiverse-notification-santaval-massive-dingo-46 .bannerContainer .banner .secondCard {
   background-color: #393e41;
   display: flex;
   justify-content: space-around;
@@ -94,7 +94,7 @@
 
 /* Animations */
 
-@keyframes loader-tgh-uiverse-notification-santaval-massive-dingo-46 {
+@keyframes loader-puzel-uiverse-notification-santaval-massive-dingo-46 {
   from {
     width: 0%;
   }
@@ -104,7 +104,7 @@
   }
 }
 
-@keyframes appear-tgh-uiverse-notification-santaval-massive-dingo-46 {
+@keyframes appear-puzel-uiverse-notification-santaval-massive-dingo-46 {
   from {
     transform: translateY(-100px);
   }

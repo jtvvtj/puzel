@@ -31,7 +31,7 @@ let mal = 0
 const di = (x, bien, extra = '') => (bien || mal++, console.log(bien ? 'bien' : 'MAL ', x, extra))
 const titulo = () => p.locator('#h').textContent({ timeout: 2000 }).catch(() => '')
 const motor = (ruta, cuerpo) => p.evaluate(async ([r, c]) => {
-  const q = await fetch(`/__tgh/taller${r}`, { method: c ? 'POST' : 'GET', headers: { 'x-tgh-action': 'taller', 'content-type': 'application/json' }, ...(c ? { body: JSON.stringify(c) } : {}) })
+  const q = await fetch(`/__puzel/taller${r}`, { method: c ? 'POST' : 'GET', headers: { 'x-puzel-action': 'taller', 'content-type': 'application/json' }, ...(c ? { body: JSON.stringify(c) } : {}) })
   return { s: q.status, j: await q.json().catch(() => null) }
 }, [ruta, cuerpo])
 
@@ -80,7 +80,7 @@ try {
     if (s.completa) {
       await hastaPuzel()
       // Ajustes: idioma inglés y tema oscuro, como los guarda la pantalla
-      await p.evaluate(() => (localStorage.setItem('puzel-idioma', 'en'), localStorage.setItem('tgh-theme', 'dark')))
+      await p.evaluate(() => (localStorage.setItem('puzel-idioma', 'en'), localStorage.setItem('puzel-theme', 'dark')))
       s.ajustes = { idioma: 'en', tema: 'dark' }
       const carpeta = process.env.PUZEL_PRUEBA_APP
       if (carpeta) {
@@ -112,7 +112,7 @@ try {
       const r = await p.evaluate(async () => (await fetch('/')).status)
       di('el motor responde', r === 200, `HTTP ${r}`)
       if (r === 200) console.log('MOTOR_RESPONDE')
-      const aj = await p.evaluate(() => ({ idioma: localStorage.getItem('puzel-idioma'), tema: localStorage.getItem('tgh-theme'), lang: document.documentElement.lang, oscuro: document.documentElement.classList.contains('dark') }))
+      const aj = await p.evaluate(() => ({ idioma: localStorage.getItem('puzel-idioma'), tema: localStorage.getItem('puzel-theme'), lang: document.documentElement.lang, oscuro: document.documentElement.classList.contains('dark') }))
       di('el idioma elegido sigue (inglés)', aj.idioma === s.ajustes.idioma && aj.lang.startsWith('en'), JSON.stringify(aj))
       di('el tema elegido sigue (oscuro)', aj.tema === s.ajustes.tema && aj.oscuro)
       const apps = await motor('/apps')

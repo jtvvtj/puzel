@@ -6,7 +6,7 @@ export interface LoaderEddybelJollyMonkey87Props {
 export function LoaderEddybelJollyMonkey87({ className }: LoaderEddybelJollyMonkey87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-eddybel-jolly-monkey-87 " + className : "tgh-uiverse-loader-eddybel-jolly-monkey-87"}
+      className={className ? "puzel-uiverse-loader-eddybel-jolly-monkey-87 " + className : "puzel-uiverse-loader-eddybel-jolly-monkey-87"}
       style={{ display: "contents" }}
     >
       <div className="loader">

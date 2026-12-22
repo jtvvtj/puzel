@@ -1,4 +1,4 @@
-.tgh-uiverse-card-elektroraks-sour-otter-25 .card {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .card {
   width: 11.875em;
   height: 15.875em;
   background: linear-gradient(135deg, #1afbf0, #da00ff);
@@ -7,7 +7,7 @@
   background-repeat: no-repeat;
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .box {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .box {
   width: 100%;
   height: 100%;
   background-color: rgba(255, 255, 255, 0.074);
@@ -15,7 +15,7 @@
   backdrop-filter: blur(20px);
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .content {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .content {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -30,7 +30,7 @@
   line-height: 1.2;
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .card-title {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .card-title {
   width: 100%;
   font-weight: bold;
   color: white;
@@ -42,22 +42,22 @@
   margin-left: 25%;
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .text {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .text {
   color: white;
   opacity: 0;
   transition: 0.5s;
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .card:hover .content {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .card:hover .content {
   clip-path: polygon(100% 0, 100% 50%, 100% 100%, 0% 100%, 0 50%, 0% 0%);
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .card:hover .card-title {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .card:hover .card-title {
   padding-top: 1em;
   margin-left: 0%;
   transform: rotate(0deg);
 }
 
-.tgh-uiverse-card-elektroraks-sour-otter-25 .card:hover .text {
+.puzel-uiverse-card-elektroraks-sour-otter-25 .card:hover .text {
   opacity: 1;
 }

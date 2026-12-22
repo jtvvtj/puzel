@@ -6,7 +6,7 @@ export interface LoaderVashongSourBat79Props {
 export function LoaderVashongSourBat79({ className }: LoaderVashongSourBat79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vashong-sour-bat-79 " + className : "tgh-uiverse-loader-vashong-sour-bat-79"}
+      className={className ? "puzel-uiverse-loader-vashong-sour-bat-79 " + className : "puzel-uiverse-loader-vashong-sour-bat-79"}
       style={{ display: "contents" }}
     >
       <svg viewBox="0 0 128 128" height="128" width="128" className="star">

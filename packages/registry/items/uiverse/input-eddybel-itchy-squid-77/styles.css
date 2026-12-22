@@ -1,4 +1,4 @@
-.tgh-uiverse-input-eddybel-itchy-squid-77 .input__container {
+.puzel-uiverse-input-eddybel-itchy-squid-77 .input__container {
   max-width: 200px;
   display: flex;
   flex-direction: column;
@@ -9,7 +9,7 @@
   position: relative;
 }
 
-.tgh-uiverse-input-eddybel-itchy-squid-77 .input__container::before {
+.puzel-uiverse-input-eddybel-itchy-squid-77 .input__container::before {
   content: "";
   position: absolute;
   width: 100%;
@@ -24,7 +24,7 @@
 radial-gradient(at 9% 32%, hsla(222,75%,60%,1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-input-eddybel-itchy-squid-77 .input__label {
+.puzel-uiverse-input-eddybel-itchy-squid-77 .input__label {
   display: block;
   margin-left: 0.4em;
   color: #000;
@@ -33,14 +33,14 @@ radial-gradient(at 9% 32%, hsla(222,75%,60%,1) 0px, transparent 50%);
   font-weight: bold;
 }
 
-.tgh-uiverse-input-eddybel-itchy-squid-77 .input__description {
+.puzel-uiverse-input-eddybel-itchy-squid-77 .input__description {
   font-size: 0.6em;
   font-weight: bold;
   text-align: center;
   color: rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-input-eddybel-itchy-squid-77 .input {
+.puzel-uiverse-input-eddybel-itchy-squid-77 .input {
   border: none;
   outline: none;
   width: 100%;
@@ -51,7 +51,7 @@ radial-gradient(at 9% 32%, hsla(222,75%,60%,1) 0px, transparent 50%);
   transition: background 300ms, color 300ms;
 }
 
-.tgh-uiverse-input-eddybel-itchy-squid-77 .input:hover, .tgh-uiverse-input-eddybel-itchy-squid-77 .input:focus {
+.puzel-uiverse-input-eddybel-itchy-squid-77 .input:hover, .puzel-uiverse-input-eddybel-itchy-squid-77 .input:focus {
   background: rgb(0, 0, 0);
   color: #fff;
 }

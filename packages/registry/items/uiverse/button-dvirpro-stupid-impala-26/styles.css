@@ -1,4 +1,4 @@
-.tgh-uiverse-button-dvirpro-stupid-impala-26 .like-button {
+.puzel-uiverse-button-dvirpro-stupid-impala-26 .like-button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -18,7 +18,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-dvirpro-stupid-impala-26 .like-button:before {
+.puzel-uiverse-button-dvirpro-stupid-impala-26 .like-button:before {
   content: "\2764"; /* Heart Icon */
   font-size: 50px;
   color: #fff;
@@ -29,20 +29,20 @@
   transition: transform 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-dvirpro-stupid-impala-26 .like-button:hover {
-  animation: heartBeat-tgh-uiverse-button-dvirpro-stupid-impala-26 0.6s infinite;
+.puzel-uiverse-button-dvirpro-stupid-impala-26 .like-button:hover {
+  animation: heartBeat-puzel-uiverse-button-dvirpro-stupid-impala-26 0.6s infinite;
 }
 
-.tgh-uiverse-button-dvirpro-stupid-impala-26 .like-button:hover:before {
+.puzel-uiverse-button-dvirpro-stupid-impala-26 .like-button:hover:before {
   transform: translate(-50%, -50%) scale(1);
 }
 
-.tgh-uiverse-button-dvirpro-stupid-impala-26 .like-button:active:after {
+.puzel-uiverse-button-dvirpro-stupid-impala-26 .like-button:active:after {
   transform: translate(-50%, -50%) scale(1);
   opacity: 1;
 }
 
-@keyframes heartBeat-tgh-uiverse-button-dvirpro-stupid-impala-26 {
+@keyframes heartBeat-puzel-uiverse-button-dvirpro-stupid-impala-26 {
   from {
     transform: scale(1);
   }

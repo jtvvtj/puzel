@@ -8,7 +8,7 @@ export interface CardCsemszeppTinyFirefox14Props {
 export function CardCsemszeppTinyFirefox14({ className }: CardCsemszeppTinyFirefox14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-csemszepp-tiny-firefox-14 " + className : "tgh-uiverse-card-csemszepp-tiny-firefox-14"}
+      className={className ? "puzel-uiverse-card-csemszepp-tiny-firefox-14 " + className : "puzel-uiverse-card-csemszepp-tiny-firefox-14"}
       style={{ display: "contents" }}
     >
       <div className="container">

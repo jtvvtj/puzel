@@ -9,7 +9,7 @@ import { homedir, tmpdir } from 'node:os'
 import { delimiter, dirname, join } from 'node:path'
 import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
 
 const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
@@ -80,8 +80,8 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const cache = join(homedir(), '.cache', 'puzel', 'npm')
   mkdirSync(cache, { recursive: true })
   const navegadores = process.env.PLAYWRIGHT_BROWSERS_PATH ?? join(homedir(), '.cache', 'ms-playwright')
-  // de tgh, solo lo que Puzel lee: ni el historial de git ni otras carpetas
-  const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(TGH_ROOT, f)), nodo, exe, navegadores].filter((f) => existsSync(f) && !f.startsWith('/usr'))
+  // de Puzel, solo lo que Puzel lee: ni el historial de git ni otras carpetas
+  const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(PUZEL_ROOT, f)), nodo, exe, navegadores].filter((f) => existsSync(f) && !f.startsWith('/usr'))
   const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
   casas.add(casa)
   const red = await abrirSalida()

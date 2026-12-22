@@ -8,7 +8,7 @@ export interface ButtonYaya12085QuickHusky74Props {
 export function ButtonYaya12085QuickHusky74({ text = "command", className }: ButtonYaya12085QuickHusky74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-yaya12085-quick-husky-74 " + className : "tgh-uiverse-button-yaya12085-quick-husky-74"}
+      className={className ? "puzel-uiverse-button-yaya12085-quick-husky-74 " + className : "puzel-uiverse-button-yaya12085-quick-husky-74"}
       style={{ display: "contents" }}
     >
       <button className="button">

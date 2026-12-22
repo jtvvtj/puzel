@@ -6,7 +6,7 @@ export interface InputErzenxzCurvyFly31Props {
 export function InputErzenxzCurvyFly31({ className }: InputErzenxzCurvyFly31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-erzenxz-curvy-fly-31 " + className : "tgh-uiverse-input-erzenxz-curvy-fly-31"}
+      className={className ? "puzel-uiverse-input-erzenxz-curvy-fly-31 " + className : "puzel-uiverse-input-erzenxz-curvy-fly-31"}
       style={{ display: "contents" }}
     >
       <input type="text" name="text" className="input" placeholder="Search the web..." />

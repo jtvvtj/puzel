@@ -8,7 +8,7 @@ export interface CardJavierrocadevStupidBaboon34Props {
 export function CardJavierrocadevStupidBaboon34({ text = "To the moon!", className }: CardJavierrocadevStupidBaboon34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-javierrocadev-stupid-baboon-34 " + className : "tgh-uiverse-card-javierrocadev-stupid-baboon-34"}
+      className={className ? "puzel-uiverse-card-javierrocadev-stupid-baboon-34 " + className : "puzel-uiverse-card-javierrocadev-stupid-baboon-34"}
       style={{ display: "contents" }}
     >
       <div className="card">

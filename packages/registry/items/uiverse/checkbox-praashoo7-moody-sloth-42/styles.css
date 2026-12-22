@@ -1,12 +1,12 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .container input {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .container input {
   opacity: 0;
   cursor: pointer;
   height: 0;
   width: 0;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .container {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -15,7 +15,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -27,7 +27,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .like {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .like {
   position: relative;
   font-size: 0.8em;
   top: -3.5em;
@@ -35,57 +35,57 @@
   z-index: -1;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .icon {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .icon {
   margin: 0.2em;
   fill: white;
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark:hover {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark:hover {
   background-color: white;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark:hover .icon {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark:hover .icon {
   fill: black;
   transform: rotate(-8deg);
   transform-origin: bottom left;
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .checkmark {
   background-color: limegreen;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .like {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .like {
   color: white;
-  animation: 0.6s up_3951-tgh-uiverse-checkbox-praashoo7-moody-sloth-42;
+  animation: 0.6s up_3951-puzel-uiverse-checkbox-praashoo7-moody-sloth-42;
 }
 
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .checkmark .icon {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .checkmark .icon {
   fill: white;
   transform: none;
-  animation: 0.5s jump_3951-tgh-uiverse-checkbox-praashoo7-moody-sloth-42;
+  animation: 0.5s jump_3951-puzel-uiverse-checkbox-praashoo7-moody-sloth-42;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark:after {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-praashoo7-moody-sloth-42 .container input:checked ~ .checkmark:after {
   display: block;
 }
 
-@keyframes up_3951-tgh-uiverse-checkbox-praashoo7-moody-sloth-42 {
+@keyframes up_3951-puzel-uiverse-checkbox-praashoo7-moody-sloth-42 {
   100% {
     transform: translateY(-2em);
   }
 }
 
-@keyframes jump_3951-tgh-uiverse-checkbox-praashoo7-moody-sloth-42 {
+@keyframes jump_3951-puzel-uiverse-checkbox-praashoo7-moody-sloth-42 {
   50% {
     transform-origin: center;
     transform: translateY(-0.5em) rotate(-8deg);

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-g4b413l-kind-cougar-54 .jelly {
+.puzel-uiverse-loader-g4b413l-kind-cougar-54 .jelly {
  --uib-size: 40px;
  --uib-speed: .8s;
  --uib-color: #2c2b2b;
@@ -6,10 +6,10 @@
  height: calc(var(--uib-size) / 2);
  width: var(--uib-size);
  filter: url('#uib-jelly-ooze');
- animation: rotate72317-tgh-uiverse-loader-g4b413l-kind-cougar-54 calc(var(--uib-speed) * 2) linear infinite;
+ animation: rotate72317-puzel-uiverse-loader-g4b413l-kind-cougar-54 calc(var(--uib-speed) * 2) linear infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-kind-cougar-54 .jelly::before, .tgh-uiverse-loader-g4b413l-kind-cougar-54 .jelly::after {
+.puzel-uiverse-loader-g4b413l-kind-cougar-54 .jelly::before, .puzel-uiverse-loader-g4b413l-kind-cougar-54 .jelly::after {
  content: '';
  position: absolute;
  top: 0%;
@@ -20,21 +20,21 @@
  border-radius: 100%;
 }
 
-.tgh-uiverse-loader-g4b413l-kind-cougar-54 .jelly::before {
- animation: shift-left-tgh-uiverse-loader-g4b413l-kind-cougar-54 var(--uib-speed) ease infinite;
+.puzel-uiverse-loader-g4b413l-kind-cougar-54 .jelly::before {
+ animation: shift-left-puzel-uiverse-loader-g4b413l-kind-cougar-54 var(--uib-speed) ease infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-kind-cougar-54 .jelly::after {
- animation: shift-right-tgh-uiverse-loader-g4b413l-kind-cougar-54 var(--uib-speed) ease infinite;
+.puzel-uiverse-loader-g4b413l-kind-cougar-54 .jelly::after {
+ animation: shift-right-puzel-uiverse-loader-g4b413l-kind-cougar-54 var(--uib-speed) ease infinite;
 }
 
-.tgh-uiverse-loader-g4b413l-kind-cougar-54 .jelly-maker {
+.puzel-uiverse-loader-g4b413l-kind-cougar-54 .jelly-maker {
  width: 0;
  height: 0;
  position: absolute;
 }
 
-@keyframes rotate72317-tgh-uiverse-loader-g4b413l-kind-cougar-54 {
+@keyframes rotate72317-puzel-uiverse-loader-g4b413l-kind-cougar-54 {
  0%,
   49.999%,
   100% {
@@ -47,7 +47,7 @@
  }
 }
 
-@keyframes shift-left-tgh-uiverse-loader-g4b413l-kind-cougar-54 {
+@keyframes shift-left-puzel-uiverse-loader-g4b413l-kind-cougar-54 {
  0%,
   100% {
   transform: translateX(0%);
@@ -58,7 +58,7 @@
  }
 }
 
-@keyframes shift-right-tgh-uiverse-loader-g4b413l-kind-cougar-54 {
+@keyframes shift-right-puzel-uiverse-loader-g4b413l-kind-cougar-54 {
  0%,
   100% {
   transform: translateX(0%);

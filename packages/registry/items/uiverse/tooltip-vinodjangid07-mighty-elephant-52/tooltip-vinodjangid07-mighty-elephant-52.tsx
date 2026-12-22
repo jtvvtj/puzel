@@ -8,7 +8,7 @@ export interface TooltipVinodjangid07MightyElephant52Props {
 export function TooltipVinodjangid07MightyElephant52({ text = "Follow", className }: TooltipVinodjangid07MightyElephant52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 " + className : "tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52"}
+      className={className ? "puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 " + className : "puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

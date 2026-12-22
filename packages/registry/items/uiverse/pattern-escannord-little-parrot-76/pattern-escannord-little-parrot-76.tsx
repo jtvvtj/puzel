@@ -6,7 +6,7 @@ export interface PatternEscannordLittleParrot76Props {
 export function PatternEscannordLittleParrot76({ className }: PatternEscannordLittleParrot76Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-escannord-little-parrot-76 " + className : "tgh-uiverse-pattern-escannord-little-parrot-76"}
+      className={className ? "puzel-uiverse-pattern-escannord-little-parrot-76 " + className : "puzel-uiverse-pattern-escannord-little-parrot-76"}
       style={{ display: "contents" }}
     >
       <div className="container" />

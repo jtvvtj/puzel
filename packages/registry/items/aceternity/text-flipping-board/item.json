@@ -26,7 +26,7 @@
   "props": {
     "text": {
       "type": "text",
-      "default": "Bienvenidos a tgh — componentes que se mueven",
+      "default": "Bienvenidos a Puzel — componentes que se mueven",
       "label": "Texto"
     },
     "duration": {

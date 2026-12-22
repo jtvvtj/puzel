@@ -6,7 +6,7 @@ export interface HoverGalleryBasicoProps {
 export function HoverGalleryBasico({ className }: HoverGalleryBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <figure className="hover-gallery max-w-60">

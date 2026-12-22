@@ -1,4 +1,4 @@
-.tgh-uiverse-input-spacious74-cold-goose-63 .container {
+.puzel-uiverse-input-spacious74-cold-goose-63 .container {
   width: 100%;
   height: 100%;
   background-size: 16px 16px;
@@ -6,7 +6,7 @@
     linear-gradient(to bottom, #0d0d0c 2px, transparent 1px);
   background-color: #000000;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .radial-cont {
+.puzel-uiverse-input-spacious74-cold-goose-63 .radial-cont {
   width: 100%;
   height: 100%;
   background-image: radial-gradient(ellipse, transparent, #000);
@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .input {
+.puzel-uiverse-input-spacious74-cold-goose-63 .input {
   background-color: transparent;
   border: none;
   font-size: 1.4rem;
@@ -24,16 +24,16 @@
   letter-spacing: 1px;
   z-index: 10;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .outer {
+.puzel-uiverse-input-spacious74-cold-goose-63 .outer {
   position: relative;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .blob {
+.puzel-uiverse-input-spacious74-cold-goose-63 .blob {
   position: absolute;
   width: 130px;
   height: 70px;
-  animation: blob-tgh-uiverse-input-spacious74-cold-goose-63 5s ease-in-out infinite alternate;
+  animation: blob-puzel-uiverse-input-spacious74-cold-goose-63 5s ease-in-out infinite alternate;
 }
-@keyframes blob-tgh-uiverse-input-spacious74-cold-goose-63 {
+@keyframes blob-puzel-uiverse-input-spacious74-cold-goose-63 {
   0% {
     width: 130px;
   }
@@ -41,7 +41,7 @@
     width: 100.2%;
   }
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .pink {
+.puzel-uiverse-input-spacious74-cold-goose-63 .pink {
   background-color: #ff98e4;
   left: -1px;
   top: 0px;
@@ -51,7 +51,7 @@
     -10px -10px 70px #e240e29c;
   filter: blur(1px);
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .blue {
+.puzel-uiverse-input-spacious74-cold-goose-63 .blue {
   background-color: #ffbfee;
   right: -1px;
   bottom: -1px;
@@ -62,7 +62,7 @@
   filter: blur(3px);
 }
 
-.tgh-uiverse-input-spacious74-cold-goose-63 .inner-cont {
+.puzel-uiverse-input-spacious74-cold-goose-63 .inner-cont {
   width: 430px;
   height: 75px;
   background-color: #202121;
@@ -74,14 +74,14 @@
   justify-content: center;
   z-index: 1;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .inner-cont::before, .tgh-uiverse-input-spacious74-cold-goose-63 .inner-cont::after {
+.puzel-uiverse-input-spacious74-cold-goose-63 .inner-cont::before, .puzel-uiverse-input-spacious74-cold-goose-63 .inner-cont::after {
   content: "";
   position: absolute;
   width: 150px;
   height: 75px;
   border-radius: 16px;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .inner-cont::before {
+.puzel-uiverse-input-spacious74-cold-goose-63 .inner-cont::before {
   left: 0;
   background-image: radial-gradient(
     circle 150px at 10% -60%,
@@ -89,7 +89,7 @@
     transparent
   );
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .inner-cont::after {
+.puzel-uiverse-input-spacious74-cold-goose-63 .inner-cont::after {
   right: 0;
   background-image: radial-gradient(
     circle 150px at 100% 160%,
@@ -98,7 +98,7 @@
   );
 }
 
-.tgh-uiverse-input-spacious74-cold-goose-63 .main-block {
+.puzel-uiverse-input-spacious74-cold-goose-63 .main-block {
   background-color: #000000;
   border-radius: 16px;
   width: 100%;
@@ -111,21 +111,21 @@
   position: relative;
   z-index: 2;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .elements-cont {
+.puzel-uiverse-input-spacious74-cold-goose-63 .elements-cont {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
 }
 
-.tgh-uiverse-input-spacious74-cold-goose-63 .main-block::before, .tgh-uiverse-input-spacious74-cold-goose-63 .main-block::after {
+.puzel-uiverse-input-spacious74-cold-goose-63 .main-block::before, .puzel-uiverse-input-spacious74-cold-goose-63 .main-block::after {
   content: "";
   position: absolute;
   width: 150px;
   height: 71px;
   border-radius: 18px;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .main-block::before {
+.puzel-uiverse-input-spacious74-cold-goose-63 .main-block::before {
   left: 0px;
   background-image: radial-gradient(
     circle 150px at 0 -10%,
@@ -133,7 +133,7 @@
     transparent
   );
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .main-block::after {
+.puzel-uiverse-input-spacious74-cold-goose-63 .main-block::after {
   right: 0px;
   background-image: radial-gradient(
     circle 150px at 100% 150%,
@@ -142,11 +142,11 @@
   );
 }
 
-.tgh-uiverse-input-spacious74-cold-goose-63 .svg {
+.puzel-uiverse-input-spacious74-cold-goose-63 .svg {
   color: #fff;
   font-size: 2.3rem;
 }
-.tgh-uiverse-input-spacious74-cold-goose-63 .funnel {
+.puzel-uiverse-input-spacious74-cold-goose-63 .funnel {
   font-size: 2.3rem;
   color: #fff;
   width: 55px;

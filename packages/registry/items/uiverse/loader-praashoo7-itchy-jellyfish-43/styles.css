@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .main {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .main {
   display: flex;
   flex-wrap: wrap;
   width: 15em;
@@ -6,7 +6,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card {
   width: 40px;
   height: 40px;
   border-top-left-radius: 10px;
@@ -18,38 +18,38 @@
   border-radius: 5px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  animation: 2s loading90-tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 infinite;
+  animation: 2s loading90-puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 infinite;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(2) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(2) {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(4) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(4) {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(6) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(6) {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(8) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(8) {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(10) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(10) {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(12) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(12) {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(14) {
+.puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 .card:nth-child(14) {
   animation-delay: 1s;
 }
 
-@keyframes loading90-tgh-uiverse-loader-praashoo7-itchy-jellyfish-43 {
+@keyframes loading90-puzel-uiverse-loader-praashoo7-itchy-jellyfish-43 {
   0% {
     background: rgba(255, 255, 255, 0.2);
   }

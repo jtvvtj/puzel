@@ -1,12 +1,12 @@
 /**
  * Vigía de disco DURANTE la verificación. La guardia de `runVerifyBatch` mide solo antes de cada app, y un build
  * grande (openstatus) llenó C: en pleno build. Este vigía corre aparte (el proceso principal queda bloqueado en
- * `spawnSync`) y, si el disco baja del límite, mata solo los contenedores de la verificación (`tgh-verify-*`):
+ * `spawnSync`) y, si el disco baja del límite, mata solo los contenedores de la verificación (`puzel-verify-*`):
  * el build falla, el clon se borra y la guardia de la siguiente app detiene la tanda. Nunca toca otros contenedores.
  */
 import { spawn } from 'node:child_process'
 
-export const WATCHDOG_PREFIX = 'tgh-verify-'
+export const WATCHDOG_PREFIX = 'puzel-verify-'
 
 /** Límite del vigía: la mitad del mínimo de la tanda, pero nunca menos de 2 GiB. */
 export function watchdogLimit(minFreeBytes: number): number {

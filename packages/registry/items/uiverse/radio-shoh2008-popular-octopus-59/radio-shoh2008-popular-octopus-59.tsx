@@ -6,7 +6,7 @@ export interface RadioShoh2008PopularOctopus59Props {
 export function RadioShoh2008PopularOctopus59({ className }: RadioShoh2008PopularOctopus59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-shoh2008-popular-octopus-59 " + className : "tgh-uiverse-radio-shoh2008-popular-octopus-59"}
+      className={className ? "puzel-uiverse-radio-shoh2008-popular-octopus-59 " + className : "puzel-uiverse-radio-shoh2008-popular-octopus-59"}
       style={{ display: "contents" }}
     >
       <div className="radio">

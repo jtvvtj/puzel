@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-amit-dasit-white-termite-91 .card {
+.puzel-uiverse-loader-amit-dasit-white-termite-91 .card {
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -8,17 +8,17 @@
   overflow: hidden;
   position: relative;
   transition: 1s;
-  animation: rotate-tgh-uiverse-loader-amit-dasit-white-termite-91 1s linear infinite;
+  animation: rotate-puzel-uiverse-loader-amit-dasit-white-termite-91 1s linear infinite;
 }
 
-.tgh-uiverse-loader-amit-dasit-white-termite-91 .card .conic_back1 {
+.puzel-uiverse-loader-amit-dasit-white-termite-91 .card .conic_back1 {
   width: 150px;
   height: 150px;
   position: absolute;
   background: conic-gradient(transparent, transparent, transparent, crimson);
 }
 
-.tgh-uiverse-loader-amit-dasit-white-termite-91 .card .conic_back2 {
+.puzel-uiverse-loader-amit-dasit-white-termite-91 .card .conic_back2 {
   width: 150px;
   height: 150px;
   position: absolute;
@@ -26,7 +26,7 @@
   background: conic-gradient(transparent, transparent, transparent, orange);
 }
 
-@keyframes rotate-tgh-uiverse-loader-amit-dasit-white-termite-91 {
+@keyframes rotate-puzel-uiverse-loader-amit-dasit-white-termite-91 {
   0% {
     width: 0px;
     height: 0px;

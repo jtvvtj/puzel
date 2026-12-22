@@ -1,26 +1,26 @@
-.tgh-uiverse-loader-lightandy1-helpless-fireant-0 .loader {
+.puzel-uiverse-loader-lightandy1-helpless-fireant-0 .loader {
   user-select: none;
 }
 
-.tgh-uiverse-loader-lightandy1-helpless-fireant-0 .star {
+.puzel-uiverse-loader-lightandy1-helpless-fireant-0 .star {
   opacity: 0;
   fill: #f8de7e;
-  animation: loader-tgh-uiverse-loader-lightandy1-helpless-fireant-0 2s infinite alternate;
+  animation: loader-puzel-uiverse-loader-lightandy1-helpless-fireant-0 2s infinite alternate;
 }
 
-.tgh-uiverse-loader-lightandy1-helpless-fireant-0 .star2 {
+.puzel-uiverse-loader-lightandy1-helpless-fireant-0 .star2 {
   height: 20px;
   margin-left: -10px;
   animation-delay: 0.25s;
 }
 
-.tgh-uiverse-loader-lightandy1-helpless-fireant-0 .star3 {
+.puzel-uiverse-loader-lightandy1-helpless-fireant-0 .star3 {
   height: 16px;
   margin-left: -15px;
   animation-delay: 0.5s;
 }
 
-@keyframes loader-tgh-uiverse-loader-lightandy1-helpless-fireant-0 {
+@keyframes loader-puzel-uiverse-loader-lightandy1-helpless-fireant-0 {
   0% {
     opacity: 0;
     transform: translateY(0) translateX(50px) rotate (0deg);

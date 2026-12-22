@@ -6,7 +6,7 @@ export interface CheckboxAadiumNervousBaboon15Props {
 export function CheckboxAadiumNervousBaboon15({ className }: CheckboxAadiumNervousBaboon15Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-aadium-nervous-baboon-15 " + className : "tgh-uiverse-checkbox-aadium-nervous-baboon-15"}
+      className={className ? "puzel-uiverse-checkbox-aadium-nervous-baboon-15 " + className : "puzel-uiverse-checkbox-aadium-nervous-baboon-15"}
       style={{ display: "contents" }}
     >
       <label className="container">

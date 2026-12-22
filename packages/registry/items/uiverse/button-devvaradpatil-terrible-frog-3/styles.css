@@ -1,4 +1,4 @@
-.tgh-uiverse-button-devvaradpatil-terrible-frog-3 button {
+.puzel-uiverse-button-devvaradpatil-terrible-frog-3 button {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -21,11 +21,11 @@
   outline: none;
 }
 
-.tgh-uiverse-button-devvaradpatil-terrible-frog-3 button:hover {
-  animation: animate-tgh-uiverse-button-devvaradpatil-terrible-frog-3 6s linear infinite;
+.puzel-uiverse-button-devvaradpatil-terrible-frog-3 button:hover {
+  animation: animate-puzel-uiverse-button-devvaradpatil-terrible-frog-3 6s linear infinite;
 }
 
-@keyframes animate-tgh-uiverse-button-devvaradpatil-terrible-frog-3 {
+@keyframes animate-puzel-uiverse-button-devvaradpatil-terrible-frog-3 {
   0% {
     background-position: 0%;
   }
@@ -35,7 +35,7 @@
   }
 }
 
-.tgh-uiverse-button-devvaradpatil-terrible-frog-3 button::before {
+.puzel-uiverse-button-devvaradpatil-terrible-frog-3 button::before {
   content: '';
   position: absolute;
   top: -5px;
@@ -50,8 +50,8 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-button-devvaradpatil-terrible-frog-3 button:hover::before {
+.puzel-uiverse-button-devvaradpatil-terrible-frog-3 button:hover::before {
   filter: blur(20px);
   opacity: 1;
-  animation: animate-tgh-uiverse-button-devvaradpatil-terrible-frog-3 6s linear infinite;
+  animation: animate-puzel-uiverse-button-devvaradpatil-terrible-frog-3 6s linear infinite;
 }

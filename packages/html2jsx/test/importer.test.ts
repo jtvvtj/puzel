@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync, readdirSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-// Esquema real del registry (solo en tests; @tgh/registry depende de este paquete, no al revés).
+// Esquema real del registry (solo en tests; @puzel/registry depende de este paquete, no al revés).
 import { itemSchema } from '../../registry/src/schema'
 import { buildHtmlItem, cssTargetsRoot, type HtmlItemInput } from '../src/index'
 import { writeRegistryItem } from '../src/node'
@@ -34,16 +34,16 @@ describe('buildHtmlItem — Uiverse (CSS propio)', () => {
     expect(b.item.runtime).toBe('html-css')
     expect(b.item.css).toBe('styles.css')
     const css = b.files['styles.css']!
-    expect(css).toContain('.tgh-demo-lib-boton-brillo .btn')
-    expect(css).toContain('@keyframes glow-tgh-demo-lib-boton-brillo')
-    expect(css).toMatch(/animation: glow-tgh-demo-lib-boton-brillo 2s/)
+    expect(css).toContain('.puzel-demo-lib-boton-brillo .btn')
+    expect(css).toContain('@keyframes glow-puzel-demo-lib-boton-brillo')
+    expect(css).toMatch(/animation: glow-puzel-demo-lib-boton-brillo 2s/)
     expect(css).not.toMatch(/(^|\n)body\s*\{/)
   })
 
   it('el componente envuelve con la clase de scope y caja propia si el CSS toca body', () => {
     const code = b.files['component.tsx']!
     expect(code).toContain('export function BotonBrillo(')
-    expect(code).toContain('tgh-demo-lib-boton-brillo')
+    expect(code).toContain('puzel-demo-lib-boton-brillo')
     expect(code).not.toContain('display: "contents"')
     expect(code).not.toContain('onclick')
     expect(code).not.toContain('onClick')
@@ -72,7 +72,7 @@ describe('buildHtmlItem — Uiverse (CSS propio)', () => {
 describe('buildHtmlItem — otros casos', () => {
   it(':root en el CSS → envoltorio con caja (block)', () => {
     const b = buildHtmlItem(base({ name: 'loader', html: uiverseLoader.html, css: uiverseLoader.css, categories: ['loader'] }))
-    expect(b.files['styles.css']).toContain('.tgh-demo-lib-loader {')
+    expect(b.files['styles.css']).toContain('.puzel-demo-lib-loader {')
     expect(b.files['styles.css']).toContain('@media (prefers-reduced-motion: reduce)')
     expect(b.files['component.tsx']).not.toContain('display: "contents"')
   })
@@ -87,7 +87,7 @@ describe('buildHtmlItem — otros casos', () => {
     expect(b.item.runtime).toBe('react')
     expect(b.item.css).toBeUndefined()
     expect(b.files['styles.css']).toBeUndefined()
-    expect(b.files['component.tsx']).not.toContain('tgh-demo-lib')
+    expect(b.files['component.tsx']).not.toContain('puzel-demo-lib')
     expect(b.item.props.text?.default).toBe('Descargar')
     expect(itemSchema.safeParse(b.item).success).toBe(true)
   })
@@ -97,7 +97,7 @@ describe('buildHtmlItem — otros casos', () => {
       base({ name: 'embebido', css: undefined, html: '<style>.x{color:red}</style><div class="x">Hola</div>' }),
     )
     expect(b.item.runtime).toBe('html-css')
-    expect(b.files['styles.css']).toContain('.tgh-demo-lib-embebido .x')
+    expect(b.files['styles.css']).toContain('.puzel-demo-lib-embebido .x')
     expect(b.files['component.tsx']).not.toContain('<style')
   })
 

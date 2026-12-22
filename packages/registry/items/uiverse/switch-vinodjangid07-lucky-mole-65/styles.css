@@ -1,9 +1,9 @@
 /* To hide the checkbox */
-.tgh-uiverse-switch-vinodjangid07-lucky-mole-65 #checkboxInput {
+.puzel-uiverse-switch-vinodjangid07-lucky-mole-65 #checkboxInput {
   display: none;
 }
 
-.tgh-uiverse-switch-vinodjangid07-lucky-mole-65 .toggleSwitch {
+.puzel-uiverse-switch-vinodjangid07-lucky-mole-65 .toggleSwitch {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,7 +16,7 @@
   transition-duration: .3s;
 }
 
-.tgh-uiverse-switch-vinodjangid07-lucky-mole-65 .toggleSwitch::after {
+.puzel-uiverse-switch-vinodjangid07-lucky-mole-65 .toggleSwitch::after {
   content: "";
   position: absolute;
   height: 40px;
@@ -28,12 +28,12 @@
   box-shadow: 5px 2px 7px rgba(8, 8, 8, 0.308);
 }
 
-.tgh-uiverse-switch-vinodjangid07-lucky-mole-65 #checkboxInput:checked+.toggleSwitch::after {
+.puzel-uiverse-switch-vinodjangid07-lucky-mole-65 #checkboxInput:checked+.toggleSwitch::after {
   transform: translateX(100%);
   transition-duration: .3s;
 }
 /* Switch background change */
-.tgh-uiverse-switch-vinodjangid07-lucky-mole-65 #checkboxInput:checked+.toggleSwitch {
+.puzel-uiverse-switch-vinodjangid07-lucky-mole-65 #checkboxInput:checked+.toggleSwitch {
   background-color: rgb(153, 197, 151);
   transition-duration: .3s;
 }

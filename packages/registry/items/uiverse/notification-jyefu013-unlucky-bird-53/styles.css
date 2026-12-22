@@ -1,4 +1,4 @@
-.tgh-uiverse-notification-jyefu013-unlucky-bird-53 .btn {
+.puzel-uiverse-notification-jyefu013-unlucky-bird-53 .btn {
   padding: 10px;
   border-radius: 5px;
   font-size: 15px;
@@ -8,11 +8,11 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-notification-jyefu013-unlucky-bird-53 .default-text {
+.puzel-uiverse-notification-jyefu013-unlucky-bird-53 .default-text {
   z-index: 1;
 }
 
-.tgh-uiverse-notification-jyefu013-unlucky-bird-53 .hover-text {
+.puzel-uiverse-notification-jyefu013-unlucky-bird-53 .hover-text {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -21,16 +21,16 @@
   transition: opacity 0.5s ease-in-out;
 }
 
-.tgh-uiverse-notification-jyefu013-unlucky-bird-53 .btn:hover .default-text {
+.puzel-uiverse-notification-jyefu013-unlucky-bird-53 .btn:hover .default-text {
   opacity: 0;
 }
 
-.tgh-uiverse-notification-jyefu013-unlucky-bird-53 .btn:hover .hover-text {
+.puzel-uiverse-notification-jyefu013-unlucky-bird-53 .btn:hover .hover-text {
   opacity: 1;
-  animation: bounce-tgh-uiverse-notification-jyefu013-unlucky-bird-53 0.5s ease-in-out;
+  animation: bounce-puzel-uiverse-notification-jyefu013-unlucky-bird-53 0.5s ease-in-out;
 }
 
-@keyframes bounce-tgh-uiverse-notification-jyefu013-unlucky-bird-53 {
+@keyframes bounce-puzel-uiverse-notification-jyefu013-unlucky-bird-53 {
   0% {
     transform: scale(1);
   }
@@ -48,7 +48,7 @@
   }
 }
 
-.tgh-uiverse-notification-jyefu013-unlucky-bird-53 .btn:hover::after {
+.puzel-uiverse-notification-jyefu013-unlucky-bird-53 .btn:hover::after {
   content: '';
   position: absolute;
   top: -10px;
@@ -58,10 +58,10 @@
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.5);
   opacity: 0;
-  animation: fireworks-tgh-uiverse-notification-jyefu013-unlucky-bird-53 1s linear forwards;
+  animation: fireworks-puzel-uiverse-notification-jyefu013-unlucky-bird-53 1s linear forwards;
 }
 
-@keyframes fireworks-tgh-uiverse-notification-jyefu013-unlucky-bird-53 {
+@keyframes fireworks-puzel-uiverse-notification-jyefu013-unlucky-bird-53 {
   0% {
     transform: scale(1);
     opacity: 1;

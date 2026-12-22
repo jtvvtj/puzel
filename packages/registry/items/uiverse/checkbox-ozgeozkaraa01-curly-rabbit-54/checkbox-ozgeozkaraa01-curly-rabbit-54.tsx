@@ -6,7 +6,7 @@ export interface CheckboxOzgeozkaraa01CurlyRabbit54Props {
 export function CheckboxOzgeozkaraa01CurlyRabbit54({ className }: CheckboxOzgeozkaraa01CurlyRabbit54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 " + className : "tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54"}
+      className={className ? "puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 " + className : "puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54"}
       style={{ display: "contents" }}
     >
       <div className="cntr">

@@ -6,7 +6,7 @@ export interface SwitchNjesenbergerRudeStingray22Props {
 export function SwitchNjesenbergerRudeStingray22({ className }: SwitchNjesenbergerRudeStingray22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-njesenberger-rude-stingray-22 " + className : "tgh-uiverse-switch-njesenberger-rude-stingray-22"}
+      className={className ? "puzel-uiverse-switch-njesenberger-rude-stingray-22 " + className : "puzel-uiverse-switch-njesenberger-rude-stingray-22"}
       style={{ display: "contents" }}
     >
       <div className="toggle-wrapper">

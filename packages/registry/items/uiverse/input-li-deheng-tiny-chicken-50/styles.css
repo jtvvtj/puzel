@@ -1,4 +1,4 @@
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .info-panels {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .info-panels {
   --color-icon: #fff;
   --color-input: #ccc;
   --color-border: #9e9e9e;
@@ -7,11 +7,11 @@
   --input-focus-opacity: .3;
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color-group-one {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color-group-one {
   position: relative;
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color {
   max-width: 230px;
   min-width: 150px;
   border: 1.5px solid var(--color-border);
@@ -22,42 +22,42 @@
   transition: var(--all-transition);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus {
   color: var(--color-input);
   outline: none;
   border: 1.5px solid var(--color-border-hover);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:valid {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:valid {
   color: var(--color-input);
   outline: none;
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color::-webkit-input-placeholder {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color::-webkit-input-placeholder {
   color: var(--color-input);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color::-moz-input-placeholder {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color::-moz-input-placeholder {
   color: var(--color-input);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color::-ms-input-placeholder {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color::-ms-input-placeholder {
   color: var(--color-input);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus::-webkit-input-placeholder, .tgh-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid::-webkit-input-placeholder {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus::-webkit-input-placeholder, .puzel-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid::-webkit-input-placeholder {
   opacity: var(--input-focus-opacity);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus::-moz-input-placeholder, .tgh-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid::-moz-input-placeholder {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus::-moz-input-placeholder, .puzel-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid::-moz-input-placeholder {
   opacity: var(--input-focus-opacity);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus::-ms-input-placeholder, .tgh-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid::-ms-input-placeholder {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus::-ms-input-placeholder, .puzel-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid::-ms-input-placeholder {
   opacity: var(--input-focus-opacity);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .color-label {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .color-label {
   position: absolute;
   display: flex;
   justify-content: center;
@@ -75,12 +75,12 @@
   transition: var(--all-transition);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .color-label, .tgh-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid ~ .color-label {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .color-label, .puzel-uiverse-input-li-deheng-tiny-chicken-50 input-color:valid ~ .color-label {
   color: var(--color-border-hover);
   border: 1.5px solid var(--color-border-hover);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy {
   position: absolute;
   display: flex;
   justify-content: center;
@@ -97,39 +97,39 @@
   transition: var(--all-transition);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy:hover {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy:hover {
   background-color: var(--color-border);
   transform: scale(1.2);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy:active {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy:active {
   transform: scale(1.1);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy {
   border: 1.5px solid var(--color-border-hover);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:valid .input-color:focus ~ .btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:valid .input-color:focus ~ .btn-copy {
   border: 1.5px solid var(--color-border);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy:hover {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy:hover {
   background-color: var(--color-border-hover);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 #icon-btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 #icon-btn-copy {
   fill: var(--color-border);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy:hover #icon-btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .btn-copy:hover #icon-btn-copy {
   fill: var(--color-icon);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy #icon-btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy #icon-btn-copy {
   fill: var(--color-border-hover);
 }
 
-.tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy:hover #icon-btn-copy, .tgh-uiverse-input-li-deheng-tiny-chicken-50 .input-color:valid ~ .btn-copy:hover #icon-btn-copy {
+.puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:focus ~ .btn-copy:hover #icon-btn-copy, .puzel-uiverse-input-li-deheng-tiny-chicken-50 .input-color:valid ~ .btn-copy:hover #icon-btn-copy {
   fill: var(--color-icon);
 }

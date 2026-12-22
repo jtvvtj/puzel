@@ -8,7 +8,7 @@ export interface TooltipWithTooltipContentProps {
 export function TooltipWithTooltipContent({ buttonText = "Hover me", className }: TooltipWithTooltipContentProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tooltip">

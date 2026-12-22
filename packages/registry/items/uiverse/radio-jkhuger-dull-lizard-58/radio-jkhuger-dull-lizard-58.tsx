@@ -8,7 +8,7 @@ export interface RadioJkhugerDullLizard58Props {
 export function RadioJkhugerDullLizard58({ text = "Female", className }: RadioJkhugerDullLizard58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-jkhuger-dull-lizard-58 " + className : "tgh-uiverse-radio-jkhuger-dull-lizard-58"}
+      className={className ? "puzel-uiverse-radio-jkhuger-dull-lizard-58 " + className : "puzel-uiverse-radio-jkhuger-dull-lizard-58"}
       style={{ display: "contents" }}
     >
       <div className="radio-container">

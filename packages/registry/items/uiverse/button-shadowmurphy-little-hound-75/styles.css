@@ -1,4 +1,4 @@
-.tgh-uiverse-button-shadowmurphy-little-hound-75 .button {
+.puzel-uiverse-button-shadowmurphy-little-hound-75 .button {
   overflow: hidden;
   position: relative;
   border: 1px solid #D1D1D1;
@@ -17,19 +17,19 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-button-shadowmurphy-little-hound-75 .button:hover {
+.puzel-uiverse-button-shadowmurphy-little-hound-75 .button:hover {
   transform: scale(1.1);
   background-color: #E8E8E8;
   border-color: #BDBDBD;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-button-shadowmurphy-little-hound-75 .button:active {
+.puzel-uiverse-button-shadowmurphy-little-hound-75 .button:active {
   transform: scale(0.95);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-button-shadowmurphy-little-hound-75 .button::before {
+.puzel-uiverse-button-shadowmurphy-little-hound-75 .button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -40,11 +40,11 @@
               transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%,
               transparent 75%, transparent);
   opacity: 0;
-  animation: buttonGlow-tgh-uiverse-button-shadowmurphy-little-hound-75 2s linear infinite;
+  animation: buttonGlow-puzel-uiverse-button-shadowmurphy-little-hound-75 2s linear infinite;
   z-index: -1;
 }
 
-@keyframes buttonGlow-tgh-uiverse-button-shadowmurphy-little-hound-75 {
+@keyframes buttonGlow-puzel-uiverse-button-shadowmurphy-little-hound-75 {
   0% {
     background-position: 0 0;
   }

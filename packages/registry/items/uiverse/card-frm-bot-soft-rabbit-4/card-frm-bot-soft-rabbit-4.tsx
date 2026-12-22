@@ -8,7 +8,7 @@ export interface CardFrmBotSoftRabbit4Props {
 export function CardFrmBotSoftRabbit4({ text = "Card", className }: CardFrmBotSoftRabbit4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-frm-bot-soft-rabbit-4 " + className : "tgh-uiverse-card-frm-bot-soft-rabbit-4"}
+      className={className ? "puzel-uiverse-card-frm-bot-soft-rabbit-4 " + className : "puzel-uiverse-card-frm-bot-soft-rabbit-4"}
       style={{ display: "contents" }}
     >
       <div className="card">

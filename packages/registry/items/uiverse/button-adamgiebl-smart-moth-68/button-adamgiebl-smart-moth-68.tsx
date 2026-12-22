@@ -8,7 +8,7 @@ export interface ButtonAdamgieblSmartMoth68Props {
 export function ButtonAdamgieblSmartMoth68({ text = "Send", className }: ButtonAdamgieblSmartMoth68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-adamgiebl-smart-moth-68 " + className : "tgh-uiverse-button-adamgiebl-smart-moth-68"}
+      className={className ? "puzel-uiverse-button-adamgiebl-smart-moth-68 " + className : "puzel-uiverse-button-adamgiebl-smart-moth-68"}
       style={{ display: "contents" }}
     >
       <button>

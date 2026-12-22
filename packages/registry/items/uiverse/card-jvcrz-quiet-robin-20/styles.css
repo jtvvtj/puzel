@@ -1,4 +1,4 @@
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card {
   font-family: "Poppins", sans-serif;
   width: 562px;
   height: 289px;
@@ -14,18 +14,18 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .cls-1 {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .cls-1 {
   fill: #fff;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .title {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .title {
   font-size: 36px;
   font-weight: 600;
   color: #ffffff;
   margin-bottom: 12px;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .label {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .label {
   font-size: 18px;
   color: #ffffff;
   opacity: 0.8;
@@ -33,7 +33,7 @@
   font-weight: 300;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .ico {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .ico {
   position: absolute;
   bottom: 16px;
   left: 92px;
@@ -43,7 +43,7 @@
   transition: left 0.3s ease, opacity 0.3s ease;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card::before {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card::before {
   content: "";
   position: absolute;
   left: 0;
@@ -55,28 +55,28 @@
   transition: width 0.3s ease;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card:hover::before {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card:hover::before {
   width: 10px;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card:hover {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card:hover {
   border-left-width: 10px;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .title, .tgh-uiverse-card-jvcrz-quiet-robin-20 .label {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .title, .puzel-uiverse-card-jvcrz-quiet-robin-20 .label {
   transition: transform 0.3s ease;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card:hover .title, .tgh-uiverse-card-jvcrz-quiet-robin-20 .card:hover .label {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card:hover .title, .puzel-uiverse-card-jvcrz-quiet-robin-20 .card:hover .label {
   transform: translateX(20px);
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card:hover .ico {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card:hover .ico {
   left: 52px;
   opacity: 0.3;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .gradient {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .gradient {
   position: absolute;
   top: -200px;
   left: -200px;
@@ -89,6 +89,6 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-card-jvcrz-quiet-robin-20 .card:hover .gradient {
+.puzel-uiverse-card-jvcrz-quiet-robin-20 .card:hover .gradient {
   opacity: 0.04;
 }

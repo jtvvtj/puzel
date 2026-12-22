@@ -1,9 +1,9 @@
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button {
   box-shadow: -5px -5px 15px #444, 5px 5px 15px #222, inset 5px 5px 15px #444,
     inset -5px -5px 15px #222;
 }
 
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button {
   cursor: pointer;
   position: relative;
   font-size: 17px;
@@ -17,20 +17,20 @@
   transition: 0.5s;
   z-index: 1;
 }
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button:active {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button:active {
   transform: scale(0.8);
 }
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button:active::before {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button:active::before {
   transform: translateY(-10px);
 }
 
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button > svg {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button > svg {
   width: 15px;
   height: 15px;
   margin-right: 5px;
 }
 
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button::before, .tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button::after {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button::before, .puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button::after {
   content: "";
   position: absolute;
   transition: 0.2s;
@@ -43,12 +43,12 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button::after {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button::after {
   width: 90%;
   height: 68%;
 }
 
-.tgh-uiverse-button-dashrath-sharma-thin-mole-87 .button::before {
+.puzel-uiverse-button-dashrath-sharma-thin-mole-87 .button::before {
   width: 99%;
   height: 90%;
 }

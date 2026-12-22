@@ -6,7 +6,7 @@ export interface LoaderZadrusBadPenguin12Props {
 export function LoaderZadrusBadPenguin12({ className }: LoaderZadrusBadPenguin12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-zadrus-bad-penguin-12 " + className : "tgh-uiverse-loader-zadrus-bad-penguin-12"}
+      className={className ? "puzel-uiverse-loader-zadrus-bad-penguin-12 " + className : "puzel-uiverse-loader-zadrus-bad-penguin-12"}
       style={{ display: "contents" }}
     >
       <div className="container">

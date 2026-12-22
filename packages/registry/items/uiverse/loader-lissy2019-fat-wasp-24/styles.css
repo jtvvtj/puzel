@@ -1,31 +1,31 @@
-.tgh-uiverse-loader-lissy2019-fat-wasp-24 .absolute {
+.puzel-uiverse-loader-lissy2019-fat-wasp-24 .absolute {
   position: absolute;
 }
 
-.tgh-uiverse-loader-lissy2019-fat-wasp-24 .inline-block {
+.puzel-uiverse-loader-lissy2019-fat-wasp-24 .inline-block {
   display: inline-block;
 }
 
-.tgh-uiverse-loader-lissy2019-fat-wasp-24 .loader {
+.puzel-uiverse-loader-lissy2019-fat-wasp-24 .loader {
   display: flex;
   margin: 0.25em 0;
 }
 
-.tgh-uiverse-loader-lissy2019-fat-wasp-24 .w-2 {
+.puzel-uiverse-loader-lissy2019-fat-wasp-24 .w-2 {
   width: 0.5em;
 }
 
-.tgh-uiverse-loader-lissy2019-fat-wasp-24 .dash {
-  animation: dashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s ease-in-out infinite, dashOffset-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s linear infinite;
+.puzel-uiverse-loader-lissy2019-fat-wasp-24 .dash {
+  animation: dashArray-puzel-uiverse-loader-lissy2019-fat-wasp-24 2s ease-in-out infinite, dashOffset-puzel-uiverse-loader-lissy2019-fat-wasp-24 2s linear infinite;
 }
 
-.tgh-uiverse-loader-lissy2019-fat-wasp-24 .spin {
-  animation: spinDashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s ease-in-out infinite, spin-tgh-uiverse-loader-lissy2019-fat-wasp-24 8s ease-in-out infinite,
-    dashOffset-tgh-uiverse-loader-lissy2019-fat-wasp-24 2s linear infinite;
+.puzel-uiverse-loader-lissy2019-fat-wasp-24 .spin {
+  animation: spinDashArray-puzel-uiverse-loader-lissy2019-fat-wasp-24 2s ease-in-out infinite, spin-puzel-uiverse-loader-lissy2019-fat-wasp-24 8s ease-in-out infinite,
+    dashOffset-puzel-uiverse-loader-lissy2019-fat-wasp-24 2s linear infinite;
   transform-origin: center;
 }
 
-@keyframes dashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+@keyframes dashArray-puzel-uiverse-loader-lissy2019-fat-wasp-24 {
   0% {
     stroke-dasharray: 0 1 359 0;
   }
@@ -39,7 +39,7 @@
   }
 }
 
-@keyframes spinDashArray-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+@keyframes spinDashArray-puzel-uiverse-loader-lissy2019-fat-wasp-24 {
   0% {
     stroke-dasharray: 270 90;
   }
@@ -53,7 +53,7 @@
   }
 }
 
-@keyframes dashOffset-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+@keyframes dashOffset-puzel-uiverse-loader-lissy2019-fat-wasp-24 {
   0% {
     stroke-dashoffset: 385;
   }
@@ -63,7 +63,7 @@
   }
 }
 
-@keyframes spin-tgh-uiverse-loader-lissy2019-fat-wasp-24 {
+@keyframes spin-puzel-uiverse-loader-lissy2019-fat-wasp-24 {
   0% {
     rotate: 0deg;
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .form-container {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .form-container {
   width: 400px;
   height: 254px;
   background: #fff;
@@ -9,11 +9,11 @@
   position: relative;
   overflow: hidden;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .lock-icon {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .lock-icon {
   font-size: 20px;
   color: #0e2954;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .form {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .form {
   width: 100%;
   height: 100%;
   padding: 20px 15px;
@@ -23,13 +23,13 @@
   color: #0e2954;
   position: relative;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .toggle-input {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .toggle-input {
   position: absolute;
   top: 0;
   left: 0;
   opacity: 0;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .form-title {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .form-title {
   margin-top: 10px;
   margin-bottom: 5px;
   font-size: 25px;
@@ -37,14 +37,14 @@
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
     "Lucida Sans", Arial, sans-serif;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .form-sub-title {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .form-sub-title {
   margin: 0;
   font-size: 15px;
   font-weight: 500;
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
     "Lucida Sans", Arial, sans-serif;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .login-card, .tgh-uiverse-form-akshat-patel28-empty-pug-43 .password-card {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .login-card, .puzel-uiverse-form-akshat-patel28-empty-pug-43 .password-card {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -56,13 +56,13 @@
   transition: all 0.3s ease-in-out;
   bottom: 20px;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .login-card {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .login-card {
   left: 15px;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .password-card {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .password-card {
   left: 100%;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .field-container {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .field-container {
   border: 1px solid #a7a7a7;
   border-radius: 8px;
   width: 100%;
@@ -75,7 +75,7 @@
   justify-content: flex-start;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .input {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .input {
   width: 100%;
   height: 100%;
   padding: 5px 10px;
@@ -86,7 +86,7 @@
   position: relative;
   z-index: 11;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .placeholder {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .placeholder {
   position: absolute;
   top: 50%;
   left: 10px;
@@ -95,15 +95,15 @@
   transition: all 0.3s ease;
   font-size: 16px;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .input:focus ~ .placeholder, .tgh-uiverse-form-akshat-patel28-empty-pug-43 .input:not(:placeholder-shown) ~ .placeholder {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .input:focus ~ .placeholder, .puzel-uiverse-form-akshat-patel28-empty-pug-43 .input:not(:placeholder-shown) ~ .placeholder {
   top: 5px;
   transform: none;
   font-size: 12px;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .input:focus, .tgh-uiverse-form-akshat-patel28-empty-pug-43 .input:not(:placeholder-shown) {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .input:focus, .puzel-uiverse-form-akshat-patel28-empty-pug-43 .input:not(:placeholder-shown) {
   height: 68%;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .btn {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .btn {
   width: 100px;
   height: 40px;
   border-radius: 8px;
@@ -112,19 +112,19 @@
   border: none;
   outline: none;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .btn:focus {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .btn:focus {
   box-shadow: none;
 }
 
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .btn-label {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .btn-label {
   font-size: 15px;
   font-weight: 600;
   color: #fff;
   cursor: pointer;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .toggle-input:checked ~ .login-card {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .toggle-input:checked ~ .login-card {
   left: -100%;
 }
-.tgh-uiverse-form-akshat-patel28-empty-pug-43 .toggle-input:checked ~ .password-card {
+.puzel-uiverse-form-akshat-patel28-empty-pug-43 .toggle-input:checked ~ .password-card {
   left: 15px;
 }

@@ -6,7 +6,7 @@ export interface SwitchAdmin12121MassiveDodo67Props {
 export function SwitchAdmin12121MassiveDodo67({ className }: SwitchAdmin12121MassiveDodo67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-admin12121-massive-dodo-67 " + className : "tgh-uiverse-switch-admin12121-massive-dodo-67"}
+      className={className ? "puzel-uiverse-switch-admin12121-massive-dodo-67 " + className : "puzel-uiverse-switch-admin12121-massive-dodo-67"}
       style={{ display: "contents" }}
     >
       <label className="switch-button" htmlFor="switch">

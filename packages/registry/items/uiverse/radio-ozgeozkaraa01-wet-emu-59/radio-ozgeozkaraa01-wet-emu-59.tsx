@@ -8,7 +8,7 @@ export interface RadioOzgeozkaraa01WetEmu59Props {
 export function RadioOzgeozkaraa01WetEmu59({ text = "Option 1", className }: RadioOzgeozkaraa01WetEmu59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 " + className : "tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59"}
+      className={className ? "puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 " + className : "puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59"}
       style={{ display: "contents" }}
     >
       <div className="container">

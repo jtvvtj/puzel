@@ -1,4 +1,4 @@
-.tgh-uiverse-card-roroland-heavy-horse-27 .card {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card {
   --cardbg: 245, 245, 245;
   --cardBase: 235, 16, 206;
   --cardText: 100, 100, 100;
@@ -21,13 +21,13 @@
   transition: all 1s ease-out;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover {
   filter: grayscale(0%);
   scale: 1.025;
   box-shadow: 0 0 5em rgba(var(--cardBase), .5);
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card::after, .tgh-uiverse-card-roroland-heavy-horse-27 .card::before {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card::after, .puzel-uiverse-card-roroland-heavy-horse-27 .card::before {
   content: '';
   width: 200px;
   height: 50%;
@@ -40,20 +40,20 @@
   z-index: 0;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover::after, .tgh-uiverse-card-roroland-heavy-horse-27 .card:hover::before {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover::after, .puzel-uiverse-card-roroland-heavy-horse-27 .card:hover::before {
   opacity: .5;
   rotate: 60deg;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover::after {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover::after {
   translate: 100% 0;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover::before {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover::before {
   translate: -100% 0;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card .card-title {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card .card-title {
   color: rgba(var(--cardText), .75);
   font-size: 1.1em;
   font-weight: 600;
@@ -64,28 +64,28 @@
   text-shadow: 0px 0px 0px rgba(var(--cardText), .25);
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover h3 {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover h3 {
   color: rgba(var(--cardText), 1);
   text-shadow: 0px 8px 5px rgba(var(--cardText), .35);
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover span {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover span {
   filter: grayscale(0%);
 }
 
 /* Inner card */
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info::after {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info::after {
   left: -6rem;
   bottom: 0;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info::before {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info::before {
   right: -6rem;
   top: 1rem;
 }
 
 /* Avatar container */
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info span {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info span {
   color: rgba(var(--cardBase), 1);
   display: flex;
   place-items: center;
@@ -103,17 +103,17 @@
   z-index: 0;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info span:hover .avatar {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info span:hover .avatar {
   scale: 1.5;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .avatar {
+.puzel-uiverse-card-roroland-heavy-horse-27 .avatar {
   transition: all .3s ease-out;
   position: relative;
 }
 
 /* Inner card container and UI */
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info {
   --angle: 0deg;
   display: flex;
   flex-flow: column nowrap;
@@ -123,14 +123,14 @@
   color: rgba(var(--cardText), 1);
   background-color: rgba(250, 246, 246, 1);
   transition: all .5s ease-out;
-  animation: animateBorder-tgh-uiverse-card-roroland-heavy-horse-27 10s linear infinite reverse;
+  animation: animateBorder-puzel-uiverse-card-roroland-heavy-horse-27 10s linear infinite reverse;
   border: .15em solid;
   position: relative;
   z-index: 10;
   border-image: linear-gradient(var(--angle), rgba(var(--cardbg), 1), rgba(var(--cardBase), .5), rgba(var(--cardbg), 1)) 1;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info p {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info p {
   color: rgba(var(--cardText), 1);
   line-height: 1.25em;
   display: -webkit-box;
@@ -143,7 +143,7 @@
   transition: all .3s ease-out .3s;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info .btn {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info .btn {
   display: block;
   padding: 8px 16px;
   background-color: rgba(var(--cardBase), .35);
@@ -154,17 +154,17 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info .btn:hover {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info .btn:hover {
   cursor: pointer;
   background-color: rgba(var(--cardsquares), .35);
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-info .btn:active {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-info .btn:active {
   box-shadow: inset 0px -2px 3px rgba(var(--cardBase), .25);
 }
 
 /* Card links container */
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-links {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-links {
   transition: all .3s linear;
   opacity: 0;
   display: flex;
@@ -177,33 +177,33 @@
   font-size: .75em
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-links a {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-links a {
   transition: color .3s ease-out;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card-links a:hover {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card-links a:hover {
   color: rgba(var(--cardBase), .75);
 }
 
 /* Card chckbox active state */
-.tgh-uiverse-card-roroland-heavy-horse-27 .card input[type="checkbox"] {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card input[type="checkbox"] {
   visibility: hidden;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:hover:has(#toggle:checked) .card-title {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:hover:has(#toggle:checked) .card-title {
   text-shadow: 0px 2px 5px rgba(var(--cardText), .35);
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) {
   border-radius: 10px;
   height: 295px;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info > *:not(.btn):not(span) {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info > *:not(.btn):not(span) {
   opacity: 0;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info {
   translate: 0 -20%;
   border-width: 1px;
   border: none;
@@ -213,24 +213,24 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info span {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info span {
   translate: 0 75%;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info p {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-info p {
   transition: all .1s ease-out;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-links {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card:has(#toggle:checked) .card-links {
   opacity: 1;
   top: -2rem;
 }
 
-.tgh-uiverse-card-roroland-heavy-horse-27 .card #toggle {
+.puzel-uiverse-card-roroland-heavy-horse-27 .card #toggle {
   visibility: hidden;
 }
 
-@keyframes animateBorder-tgh-uiverse-card-roroland-heavy-horse-27 {
+@keyframes animateBorder-puzel-uiverse-card-roroland-heavy-horse-27 {
   to {
     --angle: 360deg;
   }

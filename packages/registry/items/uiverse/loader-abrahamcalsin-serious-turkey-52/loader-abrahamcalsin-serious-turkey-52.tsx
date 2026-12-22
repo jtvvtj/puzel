@@ -6,7 +6,7 @@ export interface LoaderAbrahamcalsinSeriousTurkey52Props {
 export function LoaderAbrahamcalsinSeriousTurkey52({ className }: LoaderAbrahamcalsinSeriousTurkey52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-abrahamcalsin-serious-turkey-52 " + className : "tgh-uiverse-loader-abrahamcalsin-serious-turkey-52"}
+      className={className ? "puzel-uiverse-loader-abrahamcalsin-serious-turkey-52 " + className : "puzel-uiverse-loader-abrahamcalsin-serious-turkey-52"}
       style={{ display: "contents" }}
     >
       <div className="dot-spinner">

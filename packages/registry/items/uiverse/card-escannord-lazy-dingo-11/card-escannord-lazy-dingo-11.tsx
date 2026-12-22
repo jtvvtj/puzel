@@ -8,7 +8,7 @@ export interface CardEscannordLazyDingo11Props {
 export function CardEscannordLazyDingo11({ text = "Code to Infinity!", className }: CardEscannordLazyDingo11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-escannord-lazy-dingo-11 " + className : "tgh-uiverse-card-escannord-lazy-dingo-11"}
+      className={className ? "puzel-uiverse-card-escannord-lazy-dingo-11 " + className : "puzel-uiverse-card-escannord-lazy-dingo-11"}
       style={{ display: "contents" }}
     >
       <div className="card">

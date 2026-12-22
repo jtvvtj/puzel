@@ -1,9 +1,9 @@
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 *, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 :after, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 :before, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:after, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:before {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 *, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 :after, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 :before, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:after, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:before {
   border: 0 solid;
   box-sizing: border-box;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 {
   -webkit-tap-highlight-color: transparent;
   -webkit-appearance: button;
   background-color: #000;
@@ -22,51 +22,51 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:disabled {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:disabled {
   cursor: default;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:-moz-focusring {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:-moz-focusring {
   outline: auto;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 svg {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 svg {
   display: block;
   vertical-align: middle;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 [hidden] {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 [hidden] {
   display: none;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 {
   border-radius: 99rem;
   border-width: 2px;
   padding: 0.8rem 3rem;
   z-index: 0;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 .text-container {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 .text-container {
   overflow: hidden;
   position: relative;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 .text-container {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 .text-container {
   display: block;
   mix-blend-mode: difference;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 .text {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17 .text {
   display: block;
   position: relative;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:hover .text {
-  -webkit-animation: move-up-alternate-tgh-uiverse-button-doniaskima-wicked-eagle-30 0.3s forwards;
-  animation: move-up-alternate-tgh-uiverse-button-doniaskima-wicked-eagle-30 0.3s forwards;
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:hover .text {
+  -webkit-animation: move-up-alternate-puzel-uiverse-button-doniaskima-wicked-eagle-30 0.3s forwards;
+  animation: move-up-alternate-puzel-uiverse-button-doniaskima-wicked-eagle-30 0.3s forwards;
 }
 
-@-webkit-keyframes move-up-alternate-tgh-uiverse-button-doniaskima-wicked-eagle-30 {
+@-webkit-keyframes move-up-alternate-puzel-uiverse-button-doniaskima-wicked-eagle-30 {
   0% {
     transform: translateY(0);
   }
@@ -84,7 +84,7 @@
   }
 }
 
-@keyframes move-up-alternate-tgh-uiverse-button-doniaskima-wicked-eagle-30 {
+@keyframes move-up-alternate-puzel-uiverse-button-doniaskima-wicked-eagle-30 {
   0% {
     transform: translateY(0);
   }
@@ -102,7 +102,7 @@
   }
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:after, .tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:before {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:after, .puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:before {
   --skew: 0.2;
   background: #fff;
   content: "";
@@ -117,17 +117,17 @@
   width: 100%;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:after {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:after {
   --progress: 0%;
   left: calc(50% + 50% * var(--skew));
   top: 102%;
   z-index: -1;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:hover:before {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:hover:before {
   --progress: 100%;
 }
 
-.tgh-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:hover:after {
+.puzel-uiverse-button-doniaskima-wicked-eagle-30 .btn-17:hover:after {
   --progress: -102%;
 }

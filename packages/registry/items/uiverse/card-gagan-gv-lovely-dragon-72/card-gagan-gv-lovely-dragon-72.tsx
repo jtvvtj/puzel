@@ -8,7 +8,7 @@ export interface CardGaganGvLovelyDragon72Props {
 export function CardGaganGvLovelyDragon72({ text = "John", className }: CardGaganGvLovelyDragon72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-gagan-gv-lovely-dragon-72 " + className : "tgh-uiverse-card-gagan-gv-lovely-dragon-72"}
+      className={className ? "puzel-uiverse-card-gagan-gv-lovely-dragon-72 " + className : "puzel-uiverse-card-gagan-gv-lovely-dragon-72"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,8 +1,8 @@
-.tgh-uiverse-input-garerim-rare-moth-56 .container-input {
+.puzel-uiverse-input-garerim-rare-moth-56 .container-input {
   position: relative;
 }
 
-.tgh-uiverse-input-garerim-rare-moth-56 .input {
+.puzel-uiverse-input-garerim-rare-moth-56 .input {
   width: 150px;
   padding: 10px 0px 10px 40px;
   border-radius: 9999px;
@@ -12,14 +12,14 @@
   opacity: 0.8;
 }
 
-.tgh-uiverse-input-garerim-rare-moth-56 .container-input svg {
+.puzel-uiverse-input-garerim-rare-moth-56 .container-input svg {
   position: absolute;
   top: 50%;
   left: 10px;
   transform: translate(0, -50%);
 }
 
-.tgh-uiverse-input-garerim-rare-moth-56 .input:focus {
+.puzel-uiverse-input-garerim-rare-moth-56 .input:focus {
   opacity: 1;
   width: 250px;
 }

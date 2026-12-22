@@ -1,4 +1,4 @@
-.tgh-uiverse-button-bastiennnn-strong-lionfish-94 .button {
+.puzel-uiverse-button-bastiennnn-strong-lionfish-94 .button {
   cursor: pointer;
   width: 200px;
   height: 60px;
@@ -15,28 +15,28 @@
   justify-content: center;
 }
 
-.tgh-uiverse-button-bastiennnn-strong-lionfish-94 .button:hover {
+.puzel-uiverse-button-bastiennnn-strong-lionfish-94 .button:hover {
   box-shadow: 0 5px 10px rgb(58, 58, 58);
   transform: translateY(-10px);
 }
 
-.tgh-uiverse-button-bastiennnn-strong-lionfish-94 .button:active {
+.puzel-uiverse-button-bastiennnn-strong-lionfish-94 .button:active {
   transform: scale(0.95);
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-button-bastiennnn-strong-lionfish-94 .svg {
+.puzel-uiverse-button-bastiennnn-strong-lionfish-94 .svg {
   padding-right: 8px;
   fill: none;
   height: 25px;
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.tgh-uiverse-button-bastiennnn-strong-lionfish-94 .button:hover .svg {
-  animation: flyAround-tgh-uiverse-button-bastiennnn-strong-lionfish-94 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.puzel-uiverse-button-bastiennnn-strong-lionfish-94 .button:hover .svg {
+  animation: flyAround-puzel-uiverse-button-bastiennnn-strong-lionfish-94 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-@keyframes flyAround-tgh-uiverse-button-bastiennnn-strong-lionfish-94 {
+@keyframes flyAround-puzel-uiverse-button-bastiennnn-strong-lionfish-94 {
   0% {
     transform: translate(0, 0) rotate(0deg) scale(1);
   }

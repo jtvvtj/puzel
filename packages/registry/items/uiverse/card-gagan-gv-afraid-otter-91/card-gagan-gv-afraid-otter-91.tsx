@@ -8,7 +8,7 @@ export interface CardGaganGvAfraidOtter91Props {
 export function CardGaganGvAfraidOtter91({ text = "John Doe", className }: CardGaganGvAfraidOtter91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-gagan-gv-afraid-otter-91 " + className : "tgh-uiverse-card-gagan-gv-afraid-otter-91"}
+      className={className ? "puzel-uiverse-card-gagan-gv-afraid-otter-91 " + className : "puzel-uiverse-card-gagan-gv-afraid-otter-91"}
       style={{ display: "contents" }}
     >
       <div className="card">

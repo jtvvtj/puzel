@@ -8,7 +8,7 @@ export interface RadioSpacious74LovelyGoose53Props {
 export function RadioSpacious74LovelyGoose53({ text = "React", className }: RadioSpacious74LovelyGoose53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-spacious74-lovely-goose-53 " + className : "tgh-uiverse-radio-spacious74-lovely-goose-53"}
+      className={className ? "puzel-uiverse-radio-spacious74-lovely-goose-53 " + className : "puzel-uiverse-radio-spacious74-lovely-goose-53"}
       style={{ display: "contents" }}
     >
       <div className="radio-inputs">

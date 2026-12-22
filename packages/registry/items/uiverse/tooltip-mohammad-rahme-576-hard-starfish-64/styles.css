@@ -1,5 +1,5 @@
 /* Container Styles */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-container {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-container {
   position: relative;
   display: inline-block;
   font-family: "Arial", sans-serif;
@@ -7,7 +7,7 @@
 }
 
 /* Button Styles */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +26,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content::before {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -42,7 +42,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content::after {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content::after {
   content: "";
   position: absolute;
   top: -50%;
@@ -59,26 +59,26 @@
   z-index: -1;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover::before {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover::before {
   opacity: 1;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover::after {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover::after {
   transform: scale(1);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover {
   background: linear-gradient(135deg, #a777e3, #6e8efb);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
   transform: translateY(-4px) scale(1.03);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:active {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:active {
   transform: translateY(-2px) scale(0.98);
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .text {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .text {
   font-size: 18px;
   font-weight: 600;
   margin-right: 12px;
@@ -87,11 +87,11 @@
   transition: letter-spacing 0.3s ease;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover .text {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover .text {
   letter-spacing: 1px;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .share-icon {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .share-icon {
   fill: white;
   transition:
     transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
@@ -99,13 +99,13 @@
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover .share-icon {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:hover .share-icon {
   transform: rotate(180deg) scale(1.1);
   fill: #ffffff;
 }
 
 /* Tooltip Styles */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
   position: absolute;
   top: 102%;
   left: 50%;
@@ -126,7 +126,7 @@
   background: rgba(255, 255, 255, 0.9);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-container:hover .tooltip-content {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-container:hover .tooltip-content {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) scale(1);
@@ -134,13 +134,13 @@
 }
 
 /* Social Icons Styles */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icons {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icons {
   display: flex;
   justify-content: space-between;
   gap: 12px;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -157,7 +157,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon::before {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -170,11 +170,11 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:hover::before {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:hover::before {
   opacity: 1;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
   width: 24px;
   height: 24px;
   fill: #333;
@@ -184,35 +184,35 @@
   z-index: 1;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:hover {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:hover {
   transform: translateY(-5px) scale(1.1);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:active {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:active {
   transform: translateY(-2px) scale(1.05);
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:hover svg {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon:hover svg {
   transform: scale(1.2);
   fill: white;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon.twitter:hover {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon.twitter:hover {
   background: linear-gradient(135deg, #1da1f2, #1a91da);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon.facebook:hover {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon.facebook:hover {
   background: linear-gradient(135deg, #1877f2, #165ed0);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon.linkedin:hover {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon.linkedin:hover {
   background: linear-gradient(135deg, #0077b5, #005e94);
 }
 
 /* Animation for Pulse Effect */
-@keyframes pulse-tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 {
+@keyframes pulse-puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 {
   0% {
     box-shadow: 0 0 0 0 rgba(110, 142, 251, 0.4);
   }
@@ -224,12 +224,12 @@
   }
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
-  animation: pulse-tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 3s infinite;
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
+  animation: pulse-puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 3s infinite;
 }
 
 /* Hover Ripple Effect */
-@keyframes ripple-tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 {
+@keyframes ripple-puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 {
   0% {
     transform: scale(0);
     opacity: 1;
@@ -240,7 +240,7 @@
   }
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content::before {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -250,12 +250,12 @@
   opacity: 0;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:active::before {
-  animation: ripple-tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 0.6s linear;
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:active::before {
+  animation: ripple-puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 0.6s linear;
 }
 
 /* Tooltip Arrow */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::before {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::before {
   content: "";
   position: absolute;
   top: -10px;
@@ -268,64 +268,64 @@
 }
 
 /* Accessibility */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:focus {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:focus {
   outline: none;
   box-shadow:
     0 0 0 3px rgba(110, 142, 251, 0.5),
     0 8px 15px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:focus:not(:focus-visible) {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content:focus:not(:focus-visible) {
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
     padding: 12px 24px;
     border-radius: 40px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .text {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .text {
     font-size: 16px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
     width: 240px;
     padding: 18px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
     width: 44px;
     height: 44px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
     width: 20px;
     height: 20px;
   }
 }
 
 @media (max-width: 480px) {
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
     padding: 10px 20px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .text {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .text {
     font-size: 14px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
     width: 200px;
     padding: 15px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
     width: 40px;
     height: 40px;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
     width: 18px;
     height: 18px;
   }
@@ -333,57 +333,57 @@
 
 /* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
     background: rgba(30, 30, 30, 0.9);
     color: white;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::before {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::before {
     border-color: transparent transparent rgba(30, 30, 30, 0.9) transparent;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon {
     background: #2a2a2a;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon svg {
     fill: #e0e0e0;
   }
 }
 
 /* Print Styles */
 @media print {
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-container {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-container {
     display: none;
   }
 }
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content, .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .share-icon, .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon, .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content, .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .share-icon, .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .social-icon, .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content {
     transition: none;
   }
 
-  .tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
+  .puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .button-content {
     animation: none;
   }
 }
 
 /* Custom Scrollbar for Tooltip Content */
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar {
   width: 6px;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar-track {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar-track {
   background: #f1f1f1;
   border-radius: 3px;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar-thumb {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar-thumb {
   background: #888;
   border-radius: 3px;
 }
 
-.tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar-thumb:hover {
+.puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 .tooltip-content::-webkit-scrollbar-thumb:hover {
   background: #555;
 }

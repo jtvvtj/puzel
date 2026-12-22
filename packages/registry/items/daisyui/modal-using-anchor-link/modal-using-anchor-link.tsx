@@ -8,7 +8,7 @@ export interface ModalUsingAnchorLinkProps {
 export function ModalUsingAnchorLink({ title = "Hello!", className }: ModalUsingAnchorLinkProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* The button to open modal */}

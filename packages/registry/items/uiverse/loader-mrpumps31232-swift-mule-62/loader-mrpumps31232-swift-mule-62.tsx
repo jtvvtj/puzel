@@ -6,7 +6,7 @@ export interface LoaderMrpumps31232SwiftMule62Props {
 export function LoaderMrpumps31232SwiftMule62({ className }: LoaderMrpumps31232SwiftMule62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-mrpumps31232-swift-mule-62 " + className : "tgh-uiverse-loader-mrpumps31232-swift-mule-62"}
+      className={className ? "puzel-uiverse-loader-mrpumps31232-swift-mule-62 " + className : "puzel-uiverse-loader-mrpumps31232-swift-mule-62"}
       style={{ display: "contents" }}
     >
       <div className="loading">

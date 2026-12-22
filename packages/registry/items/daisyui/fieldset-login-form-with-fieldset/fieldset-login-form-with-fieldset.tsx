@@ -8,7 +8,7 @@ export interface FieldsetLoginFormWithFieldsetProps {
 export function FieldsetLoginFormWithFieldset({ buttonText = "Login", className }: FieldsetLoginFormWithFieldsetProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">

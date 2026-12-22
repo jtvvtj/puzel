@@ -13,7 +13,7 @@ Estado actual (`data/apps/stats.json`): 9.212 candidatos descubiertos → **7.38
 pnpm catalog:refresh [--limit N] [--no-scorecard] [--skip discover,enrich]
 ```
 
-`refresh` encadena (cada paso también se corre solo con `pnpm --filter @tgh/catalog <paso>`):
+`refresh` encadena (cada paso también se corre solo con `pnpm --filter @puzel/catalog <paso>`):
 
 1. **discover** — junta candidatos `owner/repo` desde awesome-selfhosted-data, búsquedas en GitHub, listas
    awesome (Next.js, SvelteKit, Vue, Electron, Tauri, Flutter, React Native, SaaS boilerplates, iOS), RealWorld,
@@ -26,7 +26,7 @@ pnpm catalog:refresh [--limit N] [--no-scorecard] [--skip discover,enrich]
 
 Pasos aparte, explícitos y más costosos:
 
-- `pnpm --filter @tgh/catalog pin` — fija el SHA de cada repo de `data/apps/top.yml`.
+- `pnpm --filter @puzel/catalog pin` — fija el SHA de cada repo de `data/apps/top.yml`.
 - `pnpm apps:clone <id>` — clona un repo del catálogo en `vendor-apps/` en su SHA fijado.
 - `pnpm apps:verify <id> | --rotate N` — verificación T2 (ver abajo).
 

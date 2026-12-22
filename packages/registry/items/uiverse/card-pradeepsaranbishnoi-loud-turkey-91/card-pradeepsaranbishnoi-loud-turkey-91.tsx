@@ -8,7 +8,7 @@ export interface CardPradeepsaranbishnoiLoudTurkey91Props {
 export function CardPradeepsaranbishnoiLoudTurkey91({ text = "This is Pradeep Saran, your tech mate!!! I love you all. Lets make this world a better place for all of us. Keep prospering...Keep learning!!!", className }: CardPradeepsaranbishnoiLoudTurkey91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-pradeepsaranbishnoi-loud-turkey-91 " + className : "tgh-uiverse-card-pradeepsaranbishnoi-loud-turkey-91"}
+      className={className ? "puzel-uiverse-card-pradeepsaranbishnoi-loud-turkey-91 " + className : "puzel-uiverse-card-pradeepsaranbishnoi-loud-turkey-91"}
       style={{ display: "contents" }}
     >
       <div className="cardBox">

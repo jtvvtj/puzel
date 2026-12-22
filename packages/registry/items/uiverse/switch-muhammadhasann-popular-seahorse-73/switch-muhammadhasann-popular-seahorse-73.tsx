@@ -6,7 +6,7 @@ export interface SwitchMuhammadhasannPopularSeahorse73Props {
 export function SwitchMuhammadhasannPopularSeahorse73({ className }: SwitchMuhammadhasannPopularSeahorse73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 " + className : "tgh-uiverse-switch-muhammadhasann-popular-seahorse-73"}
+      className={className ? "puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 " + className : "puzel-uiverse-switch-muhammadhasann-popular-seahorse-73"}
       style={{ display: "contents" }}
     >
       <div className="toggle-cont">

@@ -9,7 +9,7 @@ import { Button } from "@/components/mob/button/button"
 import CardDemo from "@/components/mob/card/demo"
 import { Hero } from "@/components/mob/hero/hero"
 
-/** Perfil móvil — pantalla generada con el Canvas de tgh (Expo / React Native). */
+/** Perfil móvil — pantalla generada con el Canvas de Puzel (Expo / React Native). */
 export default function App() {
   return (
     <SafeAreaProvider>

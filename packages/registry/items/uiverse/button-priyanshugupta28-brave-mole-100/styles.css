@@ -1,4 +1,4 @@
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable {
   position: relative;
   background: transparent;
   padding: 0px;
@@ -10,7 +10,7 @@
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .shadow {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .shadow {
   position: absolute;
   top: 0;
   left: 0;
@@ -24,7 +24,7 @@
   transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .edge {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .edge {
   position: absolute;
   top: 0;
   left: 0;
@@ -40,7 +40,7 @@
   );
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .front {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .front {
   display: block;
   position: relative;
   border-radius: 8px;
@@ -57,30 +57,30 @@
   transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:hover {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:hover {
   filter: brightness(110%);
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:hover .front {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:hover .front {
   transform: translateY(-6px);
   transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:active .front {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:active .front {
   transform: translateY(-2px);
   transition: transform 34ms;
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:hover .shadow {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:hover .shadow {
   transform: translateY(4px);
   transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:active .shadow {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:active .shadow {
   transform: translateY(1px);
   transition: transform 34ms;
 }
 
-.tgh-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:focus:not(:focus-visible) {
+.puzel-uiverse-button-priyanshugupta28-brave-mole-100 .pushable:focus:not(:focus-visible) {
   outline: none;
 }

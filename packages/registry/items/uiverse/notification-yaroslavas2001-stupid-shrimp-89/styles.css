@@ -1,51 +1,51 @@
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .notification {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .notification {
   height: 12em;
   width: 19em;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow {
   height: 12em;
   width: 19em;
   position: relative;
   background: linear-gradient(45deg, #6720D9, #0062FF, #0085FF, #009CFF, #00AED3, #00BD9B);
   background-size: 400% 400%;
-  animation: gradient-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s ease infinite;
+  animation: gradient-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s ease infinite;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment {
   position: absolute;
   filter: blur(5px);
   fill: rgba(252, 252, 252, 0.7);
   transition: all 2s ease-in-out;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment {
   height: 0em;
   width: 0em;
   filter: blur(10px);
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment1 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment1 {
   width: 9.5em;
   height: 7.5em;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment1 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment1 {
   transform: translate(-15px, -15px);
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment2 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment2 {
   width: 8em;
   height: 6.5em;
   bottom: 0px;
   left: 0px;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment2 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment2 {
   transform: translate(-15px, 15px);
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment3 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment3 {
   width: 7em;
   height: 7em;
   top: 0px;
@@ -53,33 +53,33 @@
   left: 40%;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment3 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment3 {
   transform: translate(0px, -15px);
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment4 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment4 {
   width: 8em;
   height: 7em;
   top: 0px;
   right: 0px
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment4 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment4 {
   transform: translate(15px, -15px);
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment5 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .fragment5 {
   width: 12em;
   height: 6em;
   bottom: 0px;
   right: 0px;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment5 {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .mirrow:hover .fragment5 {
   transform: translate(15px, 15px);
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -87,24 +87,24 @@
   height: 100%;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn_block {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn_block {
   display: flex;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level_text {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level_text {
   font-weight: bold;
   font-size: 22px;
   color: #fff;
   margin: 0px 0px 5px 0px;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level_sub_text {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .level_sub_text {
   font-size: 13px;
   color: #fff;
   margin: 0px 0px 10px 0px;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn {
   background: transparent;
   border: 1px solid #fff;
   border-radius: 14px;
@@ -116,12 +116,12 @@
   padding: 2px 6px;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn:hover {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .btn:hover {
   background: #fff;
   color: #000;
 }
 
-@keyframes gradient-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes gradient-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   0% {
     background-position: 0% 50%;
   }
@@ -135,18 +135,18 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star {
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star {
   position: absolute;
   height: 28px;
   width: 28px;
   fill: yellow;
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star1 {
-  animation: Orbita1-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star1 {
+  animation: Orbita1-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita1-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita1-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(0deg) translateX(80px) rotate(0deg);
   }
@@ -156,11 +156,11 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star2 {
-  animation: Orbita2-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star2 {
+  animation: Orbita2-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita2-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita2-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(50deg) translateX(80px) rotate(50deg);
   }
@@ -170,11 +170,11 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star3 {
-  animation: Orbita3-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star3 {
+  animation: Orbita3-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita3-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita3-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(100deg) translateX(80px) rotate(100deg);
   }
@@ -184,11 +184,11 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star4 {
-  animation: Orbita4-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star4 {
+  animation: Orbita4-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita4-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita4-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(150deg) translateX(80px) rotate(150deg);
   }
@@ -198,11 +198,11 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star5 {
-  animation: Orbita5-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star5 {
+  animation: Orbita5-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita5-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita5-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(200deg) translateX(80px) rotate(200deg);
   }
@@ -212,11 +212,11 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star6 {
-  animation: Orbita6-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star6 {
+  animation: Orbita6-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita6-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita6-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(250deg) translateX(80px) rotate(250deg);
   }
@@ -226,11 +226,11 @@
   }
 }
 
-.tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star7 {
-  animation: Orbita7-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
+.puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 .star7 {
+  animation: Orbita7-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 15s linear infinite;
 }
 
-@keyframes Orbita7-tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
+@keyframes Orbita7-puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 {
   from {
     transform: rotate(310deg) translateX(80px) rotate(310deg);
   }

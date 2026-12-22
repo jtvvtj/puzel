@@ -42,8 +42,8 @@ código como colección. Por eso:
 `THIRD_PARTY_NOTICES.md` (raíz) se genera con un script reproducible y determinista:
 
 ```bash
-pnpm --filter @tgh/registry notices            # escribe THIRD_PARTY_NOTICES.md y la tabla de abajo
-pnpm --filter @tgh/registry notices -- --check # falla si no están al día (lo corre CI)
+pnpm --filter @puzel/registry notices            # escribe THIRD_PARTY_NOTICES.md y la tabla de abajo
+pnpm --filter @puzel/registry notices -- --check # falla si no están al día (lo corre CI)
 ```
 
 Fuente: `packages/registry/scripts/notices.ts`, que lee `items/*/library.json`, `items/*/LICENSE`, el `source` de cada
@@ -104,6 +104,8 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Magic UI | `magicui` | 172 | MIT | Permisiva | Sí | <https://github.com/magicuidesign/magicui> |
 | Mamba UI | `mamba` | 141 | MIT | Permisiva | Sí | <https://github.com/Microwawe/mamba-ui> |
 | Motion Primitives | `motion-primitives` | 33 | MIT | Permisiva | Sí | <https://github.com/ibelick/motion-primitives> |
+| Puzel Lottie | `puzel-lottie` | 8 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
+| Puzel Mobile | `puzel-mobile` | 35 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
 | React Bits | `reactbits` | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | No (uso privado) | <https://github.com/DavidHDev/react-bits> |
 | RetroUI | `retroui` | 53 | MIT | Permisiva | Sí | <https://github.com/Logging-Studio/RetroUI> |
 | ReUI | `reui` | 27 | MIT | Permisiva | Sí | <https://github.com/keenthemes/reui> |
@@ -117,8 +119,6 @@ La tabla siguiente la regenera el script; no la edites a mano.
 | Tailblocks | `tailblocks` | 126 | MIT | Permisiva | Sí | <https://github.com/mertJF/tailblocks> |
 | TailGrids | `tailgrids` | 102 | MIT | Permisiva | Sí | <https://github.com/TailGrids/tailgrids> |
 | Tamagui | `tamagui` | 17 | MIT | Permisiva | Sí | <https://github.com/tamagui/tamagui> |
-| tgh Lottie | `tgh-lottie` | 8 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
-| tgh Mobile | `tgh-mobile` | 35 | MIT | Permisiva | Sí | <https://github.com/jtvvtj/puzel> |
 | Tremor | `tremor` | 37 | Apache-2.0 | Permisiva | Sí | <https://github.com/tremorlabs/tremor> |
 | UI Layouts | `ui-layouts` | 267 | MIT | Permisiva | Sí | <https://github.com/ui-layouts/uilayouts> |
 | Uiable | `uiable` | 127 | MIT | Permisiva | Sí | <https://github.com/codedthemes/uiable> |

@@ -1,7 +1,7 @@
 /*Mijail Villegas - Bear
 Me gusta  la estética retro de los level ups*/
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content {
   display: grid;
   width: 200px;
   height: 70px;
@@ -14,7 +14,7 @@ Me gusta  la estética retro de los level ups*/
   margin: auto;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .progress-bar {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .progress-bar {
   background-color: #ddd;
   height: 20px;
   margin: 10px 0;
@@ -25,24 +25,24 @@ Me gusta  la estética retro de los level ups*/
   font-size: 1em;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .progress {
-  animation: progress-animation-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 2s ease-out forwards;
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .progress {
+  animation: progress-animation-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 2s ease-out forwards;
   background-color: #000000;
   height: 100%;
   width: 0%;
   z-index: 1;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .progress::before {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .progress::before {
   content: "";
   display: block;
   color: #ddd;
   padding-top: 3px;
   height: 20px;
-  animation: progress-xp-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 2.1s ease-out forwards;
+  animation: progress-xp-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 2.1s ease-out forwards;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .progress::after {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .progress::after {
   content: "+220xp";
   display: block;
   color: rgb(0, 255, 0);
@@ -50,17 +50,17 @@ Me gusta  la estética retro de los level ups*/
   padding-top: 3px;
   z-index: 999;
   opacity: 0;
-  animation: add-xp-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 2s cubic-bezier(0, 0.92, 0.05, 1.07) forwards;
+  animation: add-xp-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 2s cubic-bezier(0, 0.92, 0.05, 1.07) forwards;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .span-content::before {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .span-content::before {
   display: block;
   color: #ddd;
   margin-left: auto;
   height: 20px;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up {
   color: white;
   display: flex;
   align-items: center;
@@ -69,26 +69,26 @@ Me gusta  la estética retro de los level ups*/
   height: 100%;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up .leyend {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up .leyend {
   font-size: 1.2em;
-  animation: level-up-animation-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 1s cubic-bezier(0, 0.62, 0, 0.97) forwards 2s;
+  animation: level-up-animation-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 1s cubic-bezier(0, 0.62, 0, 0.97) forwards 2s;
   opacity: 0;
   transform: translateY(100%);
   filter: drop-shadow(4px 4px 0px black);
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content:hover {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content:hover {
   cursor: pointer;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content:hover .leyend {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content:hover .leyend {
   opacity: 1;
   transform: translateY(100%);
   background: #a11a1a;
-  animation: grow-up-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 1s ease-in-out forwards infinite;
+  animation: grow-up-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 1s ease-in-out forwards infinite;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .leyend::before {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .leyend::before {
   content: "lvl 5";
   display: block;
   color: #ddd;
@@ -97,12 +97,12 @@ Me gusta  la estética retro de los level ups*/
   height: 10px;
 }
 
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content .world {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .level-up-content .world {
   font-weight: 900;
-  animation: blink-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+  animation: blink-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
 }
 
-@keyframes add-xp-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 {
+@keyframes add-xp-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 {
   0% {
     opacity: 0;
     transform: translateY(-20%);
@@ -118,7 +118,7 @@ Me gusta  la estética retro de los level ups*/
   }
 }
 
-@keyframes blink-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 {
+@keyframes blink-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 {
   0% {
     color: black;
   }
@@ -128,7 +128,7 @@ Me gusta  la estética retro de los level ups*/
   }
 }
 
-@keyframes progress-animation-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 {
+@keyframes progress-animation-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 {
   0% {
     width: 0%;
   }
@@ -142,7 +142,7 @@ Me gusta  la estética retro de los level ups*/
   }
 }
 
-@keyframes progress-xp-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 {
+@keyframes progress-xp-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 {
   0% {
     content: "0xp";
   }
@@ -200,7 +200,7 @@ Me gusta  la estética retro de los level ups*/
   }
 }
 
-@keyframes level-up-animation-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 {
+@keyframes level-up-animation-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 {
   0% {
     opacity: 0;
     transform: translateY(100%);
@@ -213,7 +213,7 @@ Me gusta  la estética retro de los level ups*/
   }
 }
 
-@keyframes grow-up-tgh-uiverse-notification-mijailvillegas-swift-fireant-79 {
+@keyframes grow-up-puzel-uiverse-notification-mijailvillegas-swift-fireant-79 {
   0% {
     transform: scale(110%);
   }
@@ -244,7 +244,7 @@ Me gusta  la estética retro de los level ups*/
 }
 
 /* you can delete this part */
-.tgh-uiverse-notification-mijailvillegas-swift-fireant-79 .suggestion {
+.puzel-uiverse-notification-mijailvillegas-swift-fireant-79 .suggestion {
   font-size: 0.7em;
   position: absolute;
   color: #9b9b9b;

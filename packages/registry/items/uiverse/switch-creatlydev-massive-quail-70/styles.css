@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-creatlydev-massive-quail-70 .toggle {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 .toggle {
   background-color: #fff;
   width: 56px;
   height: 56px;
@@ -10,29 +10,29 @@
   line-height: 1;
 }
 
-.tgh-uiverse-switch-creatlydev-massive-quail-70 .input {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 .input {
   display: none;
 }
 
-.tgh-uiverse-switch-creatlydev-massive-quail-70 .icon {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 .icon {
   grid-column: 1 / 1;
   grid-row: 1 / 1;
   transition: transform 500ms;
 }
 
-.tgh-uiverse-switch-creatlydev-massive-quail-70 .icon--moon {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 .icon--moon {
   transition-delay: 200ms;
 }
 
-.tgh-uiverse-switch-creatlydev-massive-quail-70 .icon--sun {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 .icon--sun {
   transform: scale(0);
 }
 
-.tgh-uiverse-switch-creatlydev-massive-quail-70 #switch:checked + .icon--moon {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 #switch:checked + .icon--moon {
   transform: rotate(360deg) scale(0);
 }
 
-.tgh-uiverse-switch-creatlydev-massive-quail-70 #switch:checked ~ .icon--sun {
+.puzel-uiverse-switch-creatlydev-massive-quail-70 #switch:checked ~ .icon--sun {
   transition-delay: 200ms;
   transform: scale(1) rotate(360deg);
 }

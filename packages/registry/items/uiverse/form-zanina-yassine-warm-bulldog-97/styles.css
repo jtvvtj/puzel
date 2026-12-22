@@ -1,16 +1,16 @@
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .master-container {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .master-container {
   display: grid;
   grid-template-columns: auto;
   gap: 5px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .card {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .card {
   width: 400px;
   background: #FFFFFF;
   box-shadow: 0px 187px 75px rgba(0, 0, 0, 0.01), 0px 105px 63px rgba(0, 0, 0, 0.05), 0px 47px 47px rgba(0, 0, 0, 0.09), 0px 12px 26px rgba(0, 0, 0, 0.1), 0px 0px 0px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .title {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .title {
   width: 100%;
   height: 40px;
   position: relative;
@@ -24,23 +24,23 @@
 }
 
 /* cart */
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart {
   border-radius: 19px 19px 7px 7px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products {
   display: flex;
   flex-direction: column;
   padding: 10px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products .product {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products .product {
   display: grid;
   grid-template-columns: 60px 1fr 80px 1fr;
   gap: 10px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products .product span {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products .product span {
   font-size: 13px;
   font-weight: 600;
   color: #47484b;
@@ -48,13 +48,13 @@
   display: block;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products .product p {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .products .product p {
   font-size: 11px;
   font-weight: 600;
   color: #7a7c81;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .quantity {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .quantity {
   height: 30px;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -66,7 +66,7 @@
     drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .quantity label {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .quantity label {
   width: 20px;
   height: 30px;
   display: flex;
@@ -78,7 +78,7 @@
   color: #47484b;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .quantity button {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .cart .quantity button {
   width: 30px;
   height: 30px;
   display: flex;
@@ -90,28 +90,28 @@
   padding-bottom: 2px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .card .small {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .card .small {
   font-size: 15px;
   margin: 0 0 auto auto;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .card .small sup {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .card .small sup {
   font-size: px;
 }
 
 /* coupons */
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .coupons {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .coupons {
   border-radius: 7px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .coupons form {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .coupons form {
   display: grid;
   grid-template-columns: 1fr 80px;
   gap: 10px;
   padding: 10px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .input_field {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .input_field {
   width: auto;
   height: 36px;
   padding: 0 0 0 12px;
@@ -123,13 +123,13 @@
   transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .input_field:focus {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .input_field:focus {
   border: 1px solid transparent;
   box-shadow: 0px 0px 0px 2px #242424;
   background-color: transparent;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .coupons form button {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .coupons form button {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -150,37 +150,37 @@
 }
 
 /* Checkout */
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout {
   border-radius: 9px 9px 19px 19px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details {
   display: grid;
   grid-template-columns: 3fr 1fr;
   padding: 10px;
   gap: 5px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details span {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details span {
   font-size: 13px;
   font-weight: 600;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details span:nth-child(odd) {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details span:nth-child(odd) {
   font-size: 11px;
   font-weight: 700;
   color: #707175;
   margin: auto auto auto 0;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details span:nth-child(even) {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .details span:nth-child(even) {
   font-size: 13px;
   font-weight: 600;
   color: #47484b;
   margin: auto 0 auto auto;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .checkout--footer {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .checkout--footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -188,18 +188,18 @@
   background-color: #efeff3;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .price {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .price {
   position: relative;
   font-size: 22px;
   color: #2B2B2F;
   font-weight: 900;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .price sup {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .price sup {
   font-size: 13px;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .price sub {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .price sub {
   width: fit-content;
   position: absolute;
   font-size: 11px;
@@ -208,7 +208,7 @@
   display: inline-block;
 }
 
-.tgh-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .checkout-btn {
+.puzel-uiverse-form-zanina-yassine-warm-bulldog-97 .checkout .checkout-btn {
   display: flex;
   flex-direction: row;
   justify-content: center;

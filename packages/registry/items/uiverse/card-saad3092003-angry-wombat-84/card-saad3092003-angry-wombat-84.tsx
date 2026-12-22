@@ -6,7 +6,7 @@ export interface CardSaad3092003AngryWombat84Props {
 export function CardSaad3092003AngryWombat84({ className }: CardSaad3092003AngryWombat84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-saad3092003-angry-wombat-84 " + className : "tgh-uiverse-card-saad3092003-angry-wombat-84"}
+      className={className ? "puzel-uiverse-card-saad3092003-angry-wombat-84 " + className : "puzel-uiverse-card-saad3092003-angry-wombat-84"}
       style={{ display: "contents" }}
     >
       <div className="bg-black py-5 d-flex justify-content-center align-items-center">

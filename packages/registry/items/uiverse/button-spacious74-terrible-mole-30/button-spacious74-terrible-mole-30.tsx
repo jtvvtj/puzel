@@ -8,7 +8,7 @@ export interface ButtonSpacious74TerribleMole30Props {
 export function ButtonSpacious74TerribleMole30({ text = "Generate", className }: ButtonSpacious74TerribleMole30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-spacious74-terrible-mole-30 " + className : "tgh-uiverse-button-spacious74-terrible-mole-30"}
+      className={className ? "puzel-uiverse-button-spacious74-terrible-mole-30 " + className : "puzel-uiverse-button-spacious74-terrible-mole-30"}
       style={{ display: "contents" }}
     >
       <button className="button">

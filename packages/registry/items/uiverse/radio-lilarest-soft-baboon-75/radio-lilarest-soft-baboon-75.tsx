@@ -8,7 +8,7 @@ export interface RadioLilarestSoftBaboon75Props {
 export function RadioLilarestSoftBaboon75({ text = "1", className }: RadioLilarestSoftBaboon75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-lilarest-soft-baboon-75 " + className : "tgh-uiverse-radio-lilarest-soft-baboon-75"}
+      className={className ? "puzel-uiverse-radio-lilarest-soft-baboon-75 " + className : "puzel-uiverse-radio-lilarest-soft-baboon-75"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

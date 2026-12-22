@@ -8,7 +8,7 @@ export interface CardChethan025LovelyWarthog68Props {
 export function CardChethan025LovelyWarthog68({ text = "League of legends", className }: CardChethan025LovelyWarthog68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-chethan025-lovely-warthog-68 " + className : "tgh-uiverse-card-chethan025-lovely-warthog-68"}
+      className={className ? "puzel-uiverse-card-chethan025-lovely-warthog-68 " + className : "puzel-uiverse-card-chethan025-lovely-warthog-68"}
       style={{ display: "contents" }}
     >
       <div className="card">

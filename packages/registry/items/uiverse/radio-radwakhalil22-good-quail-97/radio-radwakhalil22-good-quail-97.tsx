@@ -6,7 +6,7 @@ export interface RadioRadwakhalil22GoodQuail97Props {
 export function RadioRadwakhalil22GoodQuail97({ className }: RadioRadwakhalil22GoodQuail97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-radwakhalil22-good-quail-97 " + className : "tgh-uiverse-radio-radwakhalil22-good-quail-97"}
+      className={className ? "puzel-uiverse-radio-radwakhalil22-good-quail-97 " + className : "puzel-uiverse-radio-radwakhalil22-good-quail-97"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

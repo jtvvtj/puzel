@@ -8,7 +8,7 @@ export interface CardVashongChattyBear22Props {
 export function CardVashongChattyBear22({ text = "TITLE", className }: CardVashongChattyBear22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vashong-chatty-bear-22 " + className : "tgh-uiverse-card-vashong-chatty-bear-22"}
+      className={className ? "puzel-uiverse-card-vashong-chatty-bear-22 " + className : "puzel-uiverse-card-vashong-chatty-bear-22"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface ButtonChanduofflItchyVampirebat74Props {
 export function ButtonChanduofflItchyVampirebat74({ text = "Send Message", className }: ButtonChanduofflItchyVampirebat74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-chanduoffl-itchy-vampirebat-74 " + className : "tgh-uiverse-button-chanduoffl-itchy-vampirebat-74"}
+      className={className ? "puzel-uiverse-button-chanduoffl-itchy-vampirebat-74 " + className : "puzel-uiverse-button-chanduoffl-itchy-vampirebat-74"}
       style={{ display: "contents" }}
     >
       <button className="button">

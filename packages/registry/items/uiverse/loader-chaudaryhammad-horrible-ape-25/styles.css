@@ -1,53 +1,53 @@
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .loader {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .loader {
   perspective: 800px;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .cube {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .cube {
   width: 40px;
   height: 40px;
   position: relative;
   transform-style: preserve-3d;
-  animation: spin-tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 3s linear infinite;
+  animation: spin-puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 3s linear infinite;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .face {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .face {
   width: 40px;
   height: 40px;
   position: absolute;
   opacity: 0.8;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .front {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .front {
   transform: translateZ(20px);
   background-color: #3498db;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .back {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .back {
   transform: translateZ(-20px);
   background-color: #e74c3c;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .left {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .left {
   transform: rotateY(90deg) translateZ(20px);
   background-color: #2ecc71;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .right {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .right {
   transform: rotateY(-90deg) translateZ(20px);
   background-color: #f39c12;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .top {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .top {
   transform: rotateX(90deg) translateZ(20px);
   background-color: #9b59b6;
 }
 
-.tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 .bottom {
+.puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 .bottom {
   transform: rotateX(-90deg) translateZ(20px);
   background-color: #e67e22;
 }
 
-@keyframes spin-tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 {
+@keyframes spin-puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 {
   0% {
     transform: rotateX(0) rotateY(0) rotateZ(0);
   }

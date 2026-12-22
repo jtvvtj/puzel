@@ -19,7 +19,7 @@ export function acquireStyle(doc: Document, key: string, css: string | (() => Pr
     cur.count++
   } else {
     const el = doc.createElement('style')
-    el.dataset.tgh = key
+    el.dataset.puzel = key
     doc.head.appendChild(el)
     map.set(key, { el, count: 1 })
     if (typeof css === 'string') el.textContent = css

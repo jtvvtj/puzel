@@ -1,4 +1,4 @@
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 form {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 form {
   background-color: #444444;
   border-radius: 10px;
   padding: 20px;
@@ -6,14 +6,14 @@
   margin: 50px auto;
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 .lb {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 .lb {
   display: block;
   margin-bottom: 10px;
   font-size: 18px;
   font-weight: bold;
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 .infos[type="text"], .tgh-uiverse-form-guilhermeyohan-yellow-badger-63 input[type="email"], .tgh-uiverse-form-guilhermeyohan-yellow-badger-63 input[type="date"] {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 .infos[type="text"], .puzel-uiverse-form-guilhermeyohan-yellow-badger-63 input[type="email"], .puzel-uiverse-form-guilhermeyohan-yellow-badger-63 input[type="date"] {
   width: 100%;
   padding: 10px;
   font-size: 16px;
@@ -24,7 +24,7 @@
   color: white;
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #send {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #send {
   --glow-color: rgb(176, 255, 189);
   --glow-spread-color: rgba(123, 255, 160, 0.781);
   --enhanced-glow-color: rgb(182, 175, 71);
@@ -45,7 +45,7 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #send::after {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #send::after {
   pointer-events: none;
   content: "";
   position: absolute;
@@ -59,7 +59,7 @@
   transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #send:hover {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #send:hover {
   color: var(--btn-color);
   background-color: var(--glow-color);
   box-shadow: 0 0 1em .25em var(--glow-color),
@@ -67,13 +67,13 @@
         inset 0 0 .75em .25em var(--glow-color);
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #send:active {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #send:active {
   box-shadow: 0 0 0.6em .25em var(--glow-color),
         0 0 2.5em 2em var(--glow-spread-color),
         inset 0 0 .5em .25em var(--glow-color);
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar {
   --glow-color: rgb(255, 176, 176);
   --glow-spread-color: rgba(255, 123, 123, 0.781);
   --enhanced-glow-color: rgb(182, 175, 71);
@@ -94,7 +94,7 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar::after {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar::after {
   pointer-events: none;
   content: "";
   position: absolute;
@@ -108,7 +108,7 @@
   transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar:hover {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar:hover {
   color: var(--btn-color);
   background-color: var(--glow-color);
   box-shadow: 0 0 1em .25em var(--glow-color),
@@ -116,7 +116,7 @@
         inset 0 0 .75em .25em var(--glow-color);
 }
 
-.tgh-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar:active {
+.puzel-uiverse-form-guilhermeyohan-yellow-badger-63 #limpar:active {
   box-shadow: 0 0 0.6em .25em var(--glow-color),
         0 0 2.5em 2em var(--glow-spread-color),
         inset 0 0 .5em .25em var(--glow-color);

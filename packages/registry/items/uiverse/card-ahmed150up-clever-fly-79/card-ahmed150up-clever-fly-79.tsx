@@ -8,7 +8,7 @@ export interface CardAhmed150upCleverFly79Props {
 export function CardAhmed150upCleverFly79({ text = "Send", className }: CardAhmed150upCleverFly79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-ahmed150up-clever-fly-79 " + className : "tgh-uiverse-card-ahmed150up-clever-fly-79"}
+      className={className ? "puzel-uiverse-card-ahmed150up-clever-fly-79 " + className : "puzel-uiverse-card-ahmed150up-clever-fly-79"}
       style={{ display: "contents" }}
     >
       <div className="chat-card">

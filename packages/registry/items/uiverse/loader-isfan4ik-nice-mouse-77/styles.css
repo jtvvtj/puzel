@@ -1,29 +1,29 @@
-.tgh-uiverse-loader-isfan4ik-nice-mouse-77 .body {
+.puzel-uiverse-loader-isfan4ik-nice-mouse-77 .body {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tgh-uiverse-loader-isfan4ik-nice-mouse-77 .svg {
+.puzel-uiverse-loader-isfan4ik-nice-mouse-77 .svg {
   position: absolute;
   width: 400px;
   fill: none;
 }
 
-.tgh-uiverse-loader-isfan4ik-nice-mouse-77 .svg:nth-child(2) {
+.puzel-uiverse-loader-isfan4ik-nice-mouse-77 .svg:nth-child(2) {
   filter: blur(40px);
 }
 
-.tgh-uiverse-loader-isfan4ik-nice-mouse-77 .svg path {
+.puzel-uiverse-loader-isfan4ik-nice-mouse-77 .svg path {
   d: path("M0,25 C150,110 150, -60 300,25");
   stroke: #ff0092;
   stroke-width: 50;
   stroke-linecap: round;
   transform: translate(50px,50%);
-  animation: animate-tgh-uiverse-loader-isfan4ik-nice-mouse-77 2s ease-in-out infinite;
+  animation: animate-puzel-uiverse-loader-isfan4ik-nice-mouse-77 2s ease-in-out infinite;
 }
 
-@keyframes animate-tgh-uiverse-loader-isfan4ik-nice-mouse-77 {
+@keyframes animate-puzel-uiverse-loader-isfan4ik-nice-mouse-77 {
   0% {
     stroke: greenyellow;
     stroke: #ff0092;

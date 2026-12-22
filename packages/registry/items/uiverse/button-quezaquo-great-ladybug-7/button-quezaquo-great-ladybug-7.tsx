@@ -8,7 +8,7 @@ export interface ButtonQuezaquoGreatLadybug7Props {
 export function ButtonQuezaquoGreatLadybug7({ text = "EXPLORE..", className }: ButtonQuezaquoGreatLadybug7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-quezaquo-great-ladybug-7 " + className : "tgh-uiverse-button-quezaquo-great-ladybug-7"}
+      className={className ? "puzel-uiverse-button-quezaquo-great-ladybug-7 " + className : "puzel-uiverse-button-quezaquo-great-ladybug-7"}
       style={{ display: "contents" }}
     >
       <div className="container">

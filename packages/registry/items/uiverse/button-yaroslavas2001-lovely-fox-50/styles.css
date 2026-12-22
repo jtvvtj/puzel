@@ -1,4 +1,4 @@
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn {
   height: 4em;
   width: 12em;
   display: flex;
@@ -8,7 +8,7 @@
   border: 0px solid black;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .wrapper {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .wrapper {
   height: 2em;
   width: 8em;
   position: relative;
@@ -18,7 +18,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .text {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .text {
   font-size: 17px;
   z-index: 1;
   color: #000;
@@ -28,48 +28,48 @@
   transition: all 0.5s ease;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower {
   display: grid;
   grid-template-columns: 1em 1em;
   position: absolute;
   transition: grid-template-columns 0.8s ease;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower1 {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower1 {
   top: -12px;
   left: -13px;
   transform: rotate(5deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower2 {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower2 {
   bottom: -5px;
   left: 8px;
   transform: rotate(35deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower3 {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower3 {
   bottom: -15px;
   transform: rotate(0deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower4 {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower4 {
   top: -14px;
   transform: rotate(15deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower5 {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower5 {
   right: 11px;
   top: -3px;
   transform: rotate(25deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .flower6 {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .flower6 {
   right: -15px;
   bottom: -15px;
   transform: rotate(30deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .petal {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .petal {
   height: 1em;
   width: 1em;
   border-radius: 40% 70% / 7% 90%;
@@ -79,41 +79,41 @@
   transition: width 0.8s ease, height 0.8s ease;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .two {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .two {
   transform: rotate(90deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .three {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .three {
   transform: rotate(270deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .four {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .four {
   transform: rotate(180deg);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .petal {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .petal {
   background: linear-gradient(#0761d7, #93bdee);
   border: 0.5px solid #96b4ec;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .flower {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .flower {
   grid-template-columns: 1.5em 1.5em;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .flower .petal {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .flower .petal {
   width: 1.5em;
   height: 1.5em;
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .text {
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover .text {
   background: rgba(255, 255, 255, 0.4);
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower1 {
-  animation: 15s linear 0s normal none infinite running flower1-tgh-uiverse-button-yaroslavas2001-lovely-fox-50;
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower1 {
+  animation: 15s linear 0s normal none infinite running flower1-puzel-uiverse-button-yaroslavas2001-lovely-fox-50;
 }
 
-@keyframes flower1-tgh-uiverse-button-yaroslavas2001-lovely-fox-50 {
+@keyframes flower1-puzel-uiverse-button-yaroslavas2001-lovely-fox-50 {
   0% {
     transform: rotate(5deg);
   }
@@ -123,11 +123,11 @@
   }
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower2 {
-  animation: 13s linear 1s normal none infinite running flower2-tgh-uiverse-button-yaroslavas2001-lovely-fox-50;
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower2 {
+  animation: 13s linear 1s normal none infinite running flower2-puzel-uiverse-button-yaroslavas2001-lovely-fox-50;
 }
 
-@keyframes flower2-tgh-uiverse-button-yaroslavas2001-lovely-fox-50 {
+@keyframes flower2-puzel-uiverse-button-yaroslavas2001-lovely-fox-50 {
   0% {
     transform: rotate(35deg);
   }
@@ -137,11 +137,11 @@
   }
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower3 {
-  animation: 16s linear 1s normal none infinite running flower3-tgh-uiverse-button-yaroslavas2001-lovely-fox-50;
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower3 {
+  animation: 16s linear 1s normal none infinite running flower3-puzel-uiverse-button-yaroslavas2001-lovely-fox-50;
 }
 
-@keyframes flower3-tgh-uiverse-button-yaroslavas2001-lovely-fox-50 {
+@keyframes flower3-puzel-uiverse-button-yaroslavas2001-lovely-fox-50 {
   0% {
     transform: rotate(0deg);
   }
@@ -151,11 +151,11 @@
   }
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower4 {
-  animation: 17s linear 1s normal none infinite running flower4-tgh-uiverse-button-yaroslavas2001-lovely-fox-50;
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower4 {
+  animation: 17s linear 1s normal none infinite running flower4-puzel-uiverse-button-yaroslavas2001-lovely-fox-50;
 }
 
-@keyframes flower4-tgh-uiverse-button-yaroslavas2001-lovely-fox-50 {
+@keyframes flower4-puzel-uiverse-button-yaroslavas2001-lovely-fox-50 {
   0% {
     transform: rotate(15deg);
   }
@@ -165,11 +165,11 @@
   }
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower5 {
-  animation: 20s linear 1s normal none infinite running flower5-tgh-uiverse-button-yaroslavas2001-lovely-fox-50;
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower5 {
+  animation: 20s linear 1s normal none infinite running flower5-puzel-uiverse-button-yaroslavas2001-lovely-fox-50;
 }
 
-@keyframes flower5-tgh-uiverse-button-yaroslavas2001-lovely-fox-50 {
+@keyframes flower5-puzel-uiverse-button-yaroslavas2001-lovely-fox-50 {
   0% {
     transform: rotate(25deg);
   }
@@ -179,11 +179,11 @@
   }
 }
 
-.tgh-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower6 {
-  animation: 15s linear 1s normal none infinite running flower6-tgh-uiverse-button-yaroslavas2001-lovely-fox-50;
+.puzel-uiverse-button-yaroslavas2001-lovely-fox-50 .btn:hover div.flower6 {
+  animation: 15s linear 1s normal none infinite running flower6-puzel-uiverse-button-yaroslavas2001-lovely-fox-50;
 }
 
-@keyframes flower6-tgh-uiverse-button-yaroslavas2001-lovely-fox-50 {
+@keyframes flower6-puzel-uiverse-button-yaroslavas2001-lovely-fox-50 {
   0% {
     transform: rotate(30deg);
   }

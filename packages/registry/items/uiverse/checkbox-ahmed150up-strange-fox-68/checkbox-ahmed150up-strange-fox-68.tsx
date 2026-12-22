@@ -6,7 +6,7 @@ export interface CheckboxAhmed150upStrangeFox68Props {
 export function CheckboxAhmed150upStrangeFox68({ className }: CheckboxAhmed150upStrangeFox68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-ahmed150up-strange-fox-68 " + className : "tgh-uiverse-checkbox-ahmed150up-strange-fox-68"}
+      className={className ? "puzel-uiverse-checkbox-ahmed150up-strange-fox-68 " + className : "puzel-uiverse-checkbox-ahmed150up-strange-fox-68"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" id="star" />

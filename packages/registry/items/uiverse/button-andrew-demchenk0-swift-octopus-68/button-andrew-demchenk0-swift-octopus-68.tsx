@@ -8,7 +8,7 @@ export interface ButtonAndrewDemchenk0SwiftOctopus68Props {
 export function ButtonAndrewDemchenk0SwiftOctopus68({ text = "Archive", className }: ButtonAndrewDemchenk0SwiftOctopus68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-andrew-demchenk0-swift-octopus-68 " + className : "tgh-uiverse-button-andrew-demchenk0-swift-octopus-68"}
+      className={className ? "puzel-uiverse-button-andrew-demchenk0-swift-octopus-68 " + className : "puzel-uiverse-button-andrew-demchenk0-swift-octopus-68"}
       style={{ display: "contents" }}
     >
       <button className="button">

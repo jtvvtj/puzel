@@ -1,4 +1,4 @@
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div {
   --color1: #db41a5;
   --color2: pink;
   --color3: #fff;
@@ -19,34 +19,34 @@
   z-index: 0;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div:hover {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div:hover {
   cursor: pointer;
   filter: drop-shadow(0px 0px 100px var(--color2));
   scale: 1.2;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div:hover::after {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div:hover::after {
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div:hover::before {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div:hover::before {
   color: var(--color4);
   box-shadow: 0px 0px 20px 5px rgba(0,0,0, .5), 0px 3px 50px rgba(0,0,0, .15), inset 0 0 1px 1px #000;
   text-shadow: 0 1px 5px #000;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div:active {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div:active {
   transition: all .1s ease-out;
   scale: .99;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div:active::before {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div:active::before {
   transition: all .1s ease-out;
   color: white;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div::after, .tgh-uiverse-card-roroland-shy-cat-11 .one-div::before {
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div::after, .puzel-uiverse-card-roroland-shy-cat-11 .one-div::before {
   padding: 1em;
   grid-column: 1/-1;
   grid-row: 1 / 1;
@@ -54,15 +54,15 @@
   transition: all 1s ease-out .3s;
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div::before {
-  animation: fade-tgh-uiverse-card-roroland-shy-cat-11 calc(var(--time) * 1s) ease-out infinite calc(var(--time) * .5s);
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div::before {
+  animation: fade-puzel-uiverse-card-roroland-shy-cat-11 calc(var(--time) * 1s) ease-out infinite calc(var(--time) * .5s);
   content: 'Single div button';
   border-radius: 4px;
   background-image: linear-gradient(to bottom, var(--color1) 30%, var(--color2) 95%, var(--color3) 99%);
 }
 
-.tgh-uiverse-card-roroland-shy-cat-11 .one-div::after {
-  animation: rotate-tgh-uiverse-card-roroland-shy-cat-11 calc(var(--time) * 1s) ease-out infinite;
+.puzel-uiverse-card-roroland-shy-cat-11 .one-div::after {
+  animation: rotate-puzel-uiverse-card-roroland-shy-cat-11 calc(var(--time) * 1s) ease-out infinite;
   display: block;
   width: calc(100% - 2rem);
   outline-color: var(--color4);
@@ -73,7 +73,7 @@
   z-index: -1;
 }
 
-@keyframes rotate-tgh-uiverse-card-roroland-shy-cat-11 {
+@keyframes rotate-puzel-uiverse-card-roroland-shy-cat-11 {
   0% {
     rotate: x -90deg;
   }
@@ -88,7 +88,7 @@
   }
 }
 
-@keyframes fade-tgh-uiverse-card-roroland-shy-cat-11 {
+@keyframes fade-puzel-uiverse-card-roroland-shy-cat-11 {
   0%, 100% {
     opacity: 1;
   }

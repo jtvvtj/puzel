@@ -1,10 +1,10 @@
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .container {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .container {
   background-color: black;
   color: rgb(132, 170, 218);
   font-family: "Inter", sans-serif;
   font-size: 14px;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .container::before {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .container::before {
   content: "Hover or tap the icons.";
   font-size: 14px;
   position: absolute;
@@ -12,26 +12,26 @@
   top: calc(50% - 100px);
   transform: translate(-50%, -50%);
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .container::after {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .container::after {
   position: absolute;
   bottom: 36px;
   right: 36px;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 #wrapper {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 #wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   position: absolute;
   inset: 0;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 header {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 header {
   width: 340px;
   padding: 0 16px;
   display: flex;
   border: 1px solid rgb(83, 100, 124);
   border-radius: 16px;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv {
   height: 36px;
   width: 36px;
   margin-top: 20px;
@@ -46,38 +46,38 @@
   cursor: pointer;
   transition: width 300ms ease-in-out 0s, background-color 300ms linear 200ms;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconSVG {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconSVG {
   height: 36px;
   aspect-ratio: 1 / 1;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:hover, .tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:focus-visible {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:hover, .puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:focus-visible {
   width: 142px;
   background-color: rgb(34, 52, 77);
   transition: width 300ms ease-in-out 0s, background-color 100ms linear 0s;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:focus-visible {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:focus-visible {
   outline: 1px solid rgb(34, 52, 77);
   outline-offset: 4px;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:active {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv:active {
   opacity: 0.9;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv::after {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .iconDiv::after {
   content: attr(tooltip);
   margin-left: 12px;
-  animation: fadeIn-tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 600ms linear forwards;
+  animation: fadeIn-puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 600ms linear forwards;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .spacer {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .spacer {
   flex-grow: 1;
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .divider {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .divider {
   height: 36px;
   width: 1px;
   margin: 24px 18px;
   background-color: rgb(83, 100, 124);
 }
 
-@keyframes fadeIn-tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 {
+@keyframes fadeIn-puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 {
   0% {
     opacity: 0;
   }
@@ -88,6 +88,6 @@
     opacity: 1;
   }
 }
-.tgh-uiverse-tooltip-csemszepp-ordinary-owl-54 .text {
+.puzel-uiverse-tooltip-csemszepp-ordinary-owl-54 .text {
   padding-left: 10px;
 }

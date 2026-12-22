@@ -8,7 +8,7 @@ export interface ButtonMartinval9NervousOwl11Props {
 export function ButtonMartinval9NervousOwl11({ text = "Button", className }: ButtonMartinval9NervousOwl11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-martinval9-nervous-owl-11 " + className : "tgh-uiverse-button-martinval9-nervous-owl-11"}
+      className={className ? "puzel-uiverse-button-martinval9-nervous-owl-11 " + className : "puzel-uiverse-button-martinval9-nervous-owl-11"}
       style={{ display: "contents" }}
     >
       <button className="btn">{text}</button>

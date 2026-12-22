@@ -8,7 +8,7 @@ export interface ButtonUncannypotato69CuddlyCougar90Props {
 export function ButtonUncannypotato69CuddlyCougar90({ text = "Send Message", className }: ButtonUncannypotato69CuddlyCougar90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 " + className : "tgh-uiverse-button-uncannypotato69-cuddly-cougar-90"}
+      className={className ? "puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 " + className : "puzel-uiverse-button-uncannypotato69-cuddly-cougar-90"}
       style={{ display: "contents" }}
     >
       <label htmlFor="button" className="label">

@@ -1,43 +1,43 @@
-.tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 .loader {
+.puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 .loader {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
 }
 
-.tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 .loader-bar {
+.puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 .loader-bar {
   height: 25px;
   width: 6px;
   margin: 0 3px;
   border-radius: 20px;
-  animation: loader-tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 2s ease-in-out infinite;
+  animation: loader-puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 2s ease-in-out infinite;
 }
 
-.tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-1 {
+.puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-1 {
   background: linear-gradient(to right, #00e6e6, #00ccff, #0099ff, #0066ff);
   animation-delay: 0s;
   box-shadow: 0px 0px 15px 3px #00e6e6;
 }
 
-.tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-2 {
+.puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-2 {
   background: linear-gradient(to right, #00ccff, #0099ff, #0066ff, #00e6e6);
   animation-delay: 0.1s;
   box-shadow: 0px 0px 15px 3px #00ccff;
 }
 
-.tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-3 {
+.puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-3 {
   background: linear-gradient(to right, #0099ff, #0066ff, #00e6e6, #00ccff);
   animation-delay: 0.2s;
   box-shadow: 0px 0px 15px 3px #0099ff;
 }
 
-.tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-4 {
+.puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 .bar-4 {
   background: linear-gradient(to right, #0066ff, #00e6e6, #00ccff, #0099ff);
   animation-delay: 0.3s;
   box-shadow: 0px 0px 15px 3px #0066ff;
 }
 
-@keyframes loader-tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 {
+@keyframes loader-puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 {
   0% {
     transform: scaleY(1);
   }

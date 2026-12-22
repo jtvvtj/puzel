@@ -8,7 +8,7 @@ export interface FormPiyush831RareDragon75Props {
 export function FormPiyush831RareDragon75({ text = "Log-in", className }: FormPiyush831RareDragon75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-piyush831-rare-dragon-75 " + className : "tgh-uiverse-form-piyush831-rare-dragon-75"}
+      className={className ? "puzel-uiverse-form-piyush831-rare-dragon-75 " + className : "puzel-uiverse-form-piyush831-rare-dragon-75"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

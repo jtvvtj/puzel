@@ -307,7 +307,7 @@ function AntesDespues({ a, ocupado, alAceptar, alVolver }: { a: AppT; ocupado: b
   return (
     <Caja className="overflow-hidden">
       <Cabeza der={<Pestanas etiqueta={tr('pantalla-tu-app.antes_despues.tamano')} valor={en} alCambiar={setEn} opciones={[['computador', <><Monitor /> {tr('pantalla-tu-app.antes_despues.computador')}</>], ['celular', <><Smartphone /> {tr('pantalla-tu-app.antes_despues.celular')}</>]]} />}>{tr('pantalla-tu-app.antes_despues.titulo')}</Cabeza>
-      <div className="tgh-dots flex flex-wrap justify-center gap-8 bg-fondo px-5 py-7 sm:px-8">
+      <div className="puzel-dots flex flex-wrap justify-center gap-8 bg-fondo px-5 py-7 sm:px-8">
         {marco(tr('pantalla-tu-app.antes_despues.antes'), p.antes, false)}
         {marco(tr('pantalla-tu-app.antes_despues.despues'), p.ahora, true)}
       </div>

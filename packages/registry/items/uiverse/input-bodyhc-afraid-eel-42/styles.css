@@ -1,9 +1,9 @@
-.tgh-uiverse-input-bodyhc-afraid-eel-42 .search {
+.puzel-uiverse-input-bodyhc-afraid-eel-42 .search {
   display: inline-block;
   position: relative;
 }
 
-.tgh-uiverse-input-bodyhc-afraid-eel-42 .search input[type="text"] {
+.puzel-uiverse-input-bodyhc-afraid-eel-42 .search input[type="text"] {
   width: 200px;
   padding: 10px;
   border: none;
@@ -11,7 +11,7 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-input-bodyhc-afraid-eel-42 .search button[type="submit"] {
+.puzel-uiverse-input-bodyhc-afraid-eel-42 .search button[type="submit"] {
   background-color: #4e99e9;
   border: none;
   color: #fff;
@@ -25,7 +25,7 @@
   transition: .9s ease;
 }
 
-.tgh-uiverse-input-bodyhc-afraid-eel-42 .search button[type="submit"]:hover {
+.puzel-uiverse-input-bodyhc-afraid-eel-42 .search button[type="submit"]:hover {
   transform: scale(1.1);
   color: rgb(255, 255, 255);
   background-color: blue;

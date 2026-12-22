@@ -8,7 +8,7 @@ export interface FormGuilhermeyohanYellowBadger63Props {
 export function FormGuilhermeyohanYellowBadger63({ text = "Clear", className }: FormGuilhermeyohanYellowBadger63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-guilhermeyohan-yellow-badger-63 " + className : "tgh-uiverse-form-guilhermeyohan-yellow-badger-63"}
+      className={className ? "puzel-uiverse-form-guilhermeyohan-yellow-badger-63 " + className : "puzel-uiverse-form-guilhermeyohan-yellow-badger-63"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

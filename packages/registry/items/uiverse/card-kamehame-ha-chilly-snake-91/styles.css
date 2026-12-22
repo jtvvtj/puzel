@@ -1,22 +1,22 @@
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .red {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .red {
   background-color: #f43f5e;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .blue {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .blue {
   background-color: #3b82f6;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .green {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .green {
   background-color: #22c55e;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -30,20 +30,20 @@
   transition: 400ms;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card p.tip {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card p.tip {
   font-size: 1em;
   font-weight: 700;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card p.second-text {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card p.second-text {
   font-size: .7em;
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card:hover {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards .card:hover {
   transform: scale(1.1, 1.1);
 }
 
-.tgh-uiverse-card-kamehame-ha-chilly-snake-91 .cards:hover > .card:not(:hover) {
+.puzel-uiverse-card-kamehame-ha-chilly-snake-91 .cards:hover > .card:not(:hover) {
   filter: blur(10px);
   transform: scale(0.9, 0.9);
 }

@@ -2,7 +2,7 @@
  * Helper para importers HTML/CSS → item del registry (`items/<lib>/<name>`).
  *
  * Es TS puro (sin `node:fs`): construye el contenido de `item.json`, el `.tsx` y el
- * `styles.css`. Para escribirlo a disco usa `writeRegistryItem` de `@tgh/html2jsx/node`.
+ * `styles.css`. Para escribirlo a disco usa `writeRegistryItem` de `@puzel/html2jsx/node`.
  */
 import { convertHtml, type GeneratedProp, type PropBinding } from './html-to-jsx'
 import { toRegistryProps } from './registry'
@@ -30,7 +30,7 @@ export interface HtmlItemInput {
   name: string
   title: string
   description?: string
-  /** Debe ser una categoría válida de `@tgh/registry` (`CATEGORIES`). */
+  /** Debe ser una categoría válida de `@puzel/registry` (`CATEGORIES`). */
   categories: string[]
   tags?: string[]
   html: string
@@ -47,7 +47,7 @@ export interface HtmlItemInput {
   props?: PropBinding[]
   /** Añadir prop `className` (por defecto `true`). No se expone en `item.json`. */
   classNameProp?: boolean
-  /** Clase de aislamiento; por defecto `tgh-<library>-<name>`. Solo se usa si hay CSS propio. */
+  /** Clase de aislamiento; por defecto `puzel-<library>-<name>`. Solo se usa si hay CSS propio. */
   scopeClass?: string
   /** Forzar runtime; si no, se decide con `isPureTailwind`. */
   runtime?: 'react' | 'html-css'
@@ -63,7 +63,7 @@ export interface HtmlItemInput {
   addedAt?: string
 }
 
-/** Forma (subconjunto) de `itemSchema` de @tgh/registry. */
+/** Forma (subconjunto) de `itemSchema` de @puzel/registry. */
 export interface HtmlRegistryItemJson {
   name: string
   title: string
@@ -119,7 +119,7 @@ export function buildHtmlItem(input: HtmlItemInput): HtmlItemBuild {
   const rawCss = [externalCss.trim(), probe.css.trim()].filter(Boolean).join('\n\n')
   const runtime = input.runtime ?? (rawCss.trim() ? 'html-css' : isPureTailwind(input.html) ? 'react' : 'html-css')
 
-  const scopeClass = rawCss.trim() ? (input.scopeClass ?? `tgh-${input.library}-${input.name}`).replace(/^\./, '') : undefined
+  const scopeClass = rawCss.trim() ? (input.scopeClass ?? `puzel-${input.library}-${input.name}`).replace(/^\./, '') : undefined
   const result = convertHtml(input.html, {
     componentName,
     styleTags: 'extract',

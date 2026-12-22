@@ -1,36 +1,36 @@
 /* //codelessly loader style */
-.tgh-uiverse-loader-lenin55-sour-chipmunk-96 .ui-loader {
+.puzel-uiverse-loader-lenin55-sour-chipmunk-96 .ui-loader {
   display: inline-block;
   width: 50px;
   height: 50px;
 }
 
-.tgh-uiverse-loader-lenin55-sour-chipmunk-96 .loader-blk {
+.puzel-uiverse-loader-lenin55-sour-chipmunk-96 .loader-blk {
   color: #3f51b5;
-  animation: rotate-outer08-tgh-uiverse-loader-lenin55-sour-chipmunk-96 1.4s linear infinite;
+  animation: rotate-outer08-puzel-uiverse-loader-lenin55-sour-chipmunk-96 1.4s linear infinite;
 }
 
-.tgh-uiverse-loader-lenin55-sour-chipmunk-96 .multiColor-loader {
+.puzel-uiverse-loader-lenin55-sour-chipmunk-96 .multiColor-loader {
   display: block;
-  animation: color-anim08-tgh-uiverse-loader-lenin55-sour-chipmunk-96 1.4s infinite;
+  animation: color-anim08-puzel-uiverse-loader-lenin55-sour-chipmunk-96 1.4s infinite;
 }
 
-.tgh-uiverse-loader-lenin55-sour-chipmunk-96 .loader-circle {
+.puzel-uiverse-loader-lenin55-sour-chipmunk-96 .loader-circle {
   stroke: currentColor;
 }
 
-.tgh-uiverse-loader-lenin55-sour-chipmunk-96 .MuiCircularProgress-circleStatic {
+.puzel-uiverse-loader-lenin55-sour-chipmunk-96 .MuiCircularProgress-circleStatic {
   transition: stroke-dashoffset 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s;
 }
 
-.tgh-uiverse-loader-lenin55-sour-chipmunk-96 .loader-circle-animation {
-  animation: rotate-inner08-tgh-uiverse-loader-lenin55-sour-chipmunk-96 1.4s ease-in-out
+.puzel-uiverse-loader-lenin55-sour-chipmunk-96 .loader-circle-animation {
+  animation: rotate-inner08-puzel-uiverse-loader-lenin55-sour-chipmunk-96 1.4s ease-in-out
     infinite;
   stroke-dasharray: 80px, 200px;
   stroke-dashoffset: 0;
 }
 
-@keyframes rotate-outer08-tgh-uiverse-loader-lenin55-sour-chipmunk-96 {
+@keyframes rotate-outer08-puzel-uiverse-loader-lenin55-sour-chipmunk-96 {
   0% {
     transform-origin: 50% 50%;
   }
@@ -40,7 +40,7 @@
   }
 }
 
-@keyframes rotate-inner08-tgh-uiverse-loader-lenin55-sour-chipmunk-96 {
+@keyframes rotate-inner08-puzel-uiverse-loader-lenin55-sour-chipmunk-96 {
   0% {
     stroke-dasharray: 1px, 200px;
     stroke-dashoffset: 0;
@@ -57,7 +57,7 @@
   }
 }
 
-@keyframes color-anim08-tgh-uiverse-loader-lenin55-sour-chipmunk-96 {
+@keyframes color-anim08-puzel-uiverse-loader-lenin55-sour-chipmunk-96 {
   0% {
     color: #4285f4;
   }

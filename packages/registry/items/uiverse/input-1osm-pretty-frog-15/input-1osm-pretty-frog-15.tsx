@@ -6,7 +6,7 @@ export interface Input1osmPrettyFrog15Props {
 export function Input1osmPrettyFrog15({ className }: Input1osmPrettyFrog15Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-1osm-pretty-frog-15 " + className : "tgh-uiverse-input-1osm-pretty-frog-15"}
+      className={className ? "puzel-uiverse-input-1osm-pretty-frog-15 " + className : "puzel-uiverse-input-1osm-pretty-frog-15"}
       style={{ display: "contents" }}
     >
       <div className="Message">

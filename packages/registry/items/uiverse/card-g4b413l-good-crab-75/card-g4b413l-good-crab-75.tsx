@@ -6,7 +6,7 @@ export interface CardG4b413lGoodCrab75Props {
 export function CardG4b413lGoodCrab75({ className }: CardG4b413lGoodCrab75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-g4b413l-good-crab-75 " + className : "tgh-uiverse-card-g4b413l-good-crab-75"}
+      className={className ? "puzel-uiverse-card-g4b413l-good-crab-75 " + className : "puzel-uiverse-card-g4b413l-good-crab-75"}
       style={{ display: "contents" }}
     >
       <div className="card">

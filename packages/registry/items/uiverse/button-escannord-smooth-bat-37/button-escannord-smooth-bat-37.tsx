@@ -6,7 +6,7 @@ export interface ButtonEscannordSmoothBat37Props {
 export function ButtonEscannordSmoothBat37({ className }: ButtonEscannordSmoothBat37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-escannord-smooth-bat-37 " + className : "tgh-uiverse-button-escannord-smooth-bat-37"}
+      className={className ? "puzel-uiverse-button-escannord-smooth-bat-37 " + className : "puzel-uiverse-button-escannord-smooth-bat-37"}
       style={{ display: "contents" }}
     >
       <button className="button">

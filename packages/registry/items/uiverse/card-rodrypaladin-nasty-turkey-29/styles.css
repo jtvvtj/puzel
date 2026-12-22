@@ -1,4 +1,4 @@
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .card {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .card {
   width: 300px;
   padding: 10px;
   background-image: linear-gradient(to right bottom, #5d0391, #7b05ae, #9b05cb, #bd00e7, #bd00e7);
@@ -6,7 +6,7 @@
   border-radius: 12px;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .card-int {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .card-int {
   position: relative;
   height: 100%;
   overflow: hidden;
@@ -15,24 +15,24 @@
   background-color: white;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .img {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .img {
   width: 100%;
   height: 175px;
   background-color: pink;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .title {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .title {
   font-weight: bold;
   font-size: 16px;
   margin-bottom: 10px;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .card-data {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .card-data {
   padding: 20px;
   font-size: 14px;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .card__span {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .card__span {
   font-family: 'Lucida Sans' sans-serif;
   font-size: 11px;
   position: absolute;
@@ -43,7 +43,7 @@
   border-radius: 15px;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 button {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 button {
   width: 100%;
   margin-top: 15px;
   background-image: linear-gradient(to right bottom, #5d0391, #7b05ae, #9b05cb, #bd00e7, #bd00e7);
@@ -57,15 +57,15 @@
   transition: transform 0.1s ease-in;
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 button:active {
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 button:active {
   transform: translateY(3px);
 }
 
-.tgh-uiverse-card-rodrypaladin-nasty-turkey-29 .card:hover, .tgh-uiverse-card-rodrypaladin-nasty-turkey-29 button:hover {
-  animation: gradient-tgh-uiverse-card-rodrypaladin-nasty-turkey-29 0.8s ease-in 1;
+.puzel-uiverse-card-rodrypaladin-nasty-turkey-29 .card:hover, .puzel-uiverse-card-rodrypaladin-nasty-turkey-29 button:hover {
+  animation: gradient-puzel-uiverse-card-rodrypaladin-nasty-turkey-29 0.8s ease-in 1;
 }
 
-@keyframes gradient-tgh-uiverse-card-rodrypaladin-nasty-turkey-29 {
+@keyframes gradient-puzel-uiverse-card-rodrypaladin-nasty-turkey-29 {
   0% {
     background-position: 200% 200%;
   }

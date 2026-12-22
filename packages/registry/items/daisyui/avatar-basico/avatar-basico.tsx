@@ -6,7 +6,7 @@ export interface AvatarBasicoProps {
 export function AvatarBasico({ className }: AvatarBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="avatar">

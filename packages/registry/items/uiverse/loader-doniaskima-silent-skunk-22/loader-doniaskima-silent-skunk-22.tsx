@@ -6,7 +6,7 @@ export interface LoaderDoniaskimaSilentSkunk22Props {
 export function LoaderDoniaskimaSilentSkunk22({ className }: LoaderDoniaskimaSilentSkunk22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-doniaskima-silent-skunk-22 " + className : "tgh-uiverse-loader-doniaskima-silent-skunk-22"}
+      className={className ? "puzel-uiverse-loader-doniaskima-silent-skunk-22 " + className : "puzel-uiverse-loader-doniaskima-silent-skunk-22"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

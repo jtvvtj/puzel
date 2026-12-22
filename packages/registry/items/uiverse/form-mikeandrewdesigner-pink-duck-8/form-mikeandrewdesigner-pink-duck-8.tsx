@@ -8,7 +8,7 @@ export interface FormMikeandrewdesignerPinkDuck8Props {
 export function FormMikeandrewdesignerPinkDuck8({ text = "Login", className }: FormMikeandrewdesignerPinkDuck8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 " + className : "tgh-uiverse-form-mikeandrewdesigner-pink-duck-8"}
+      className={className ? "puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 " + className : "puzel-uiverse-form-mikeandrewdesigner-pink-duck-8"}
       style={{ display: "contents" }}
     >
       <div className="login wrap">

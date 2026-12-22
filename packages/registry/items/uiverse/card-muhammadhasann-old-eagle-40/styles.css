@@ -1,4 +1,4 @@
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .card {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .card {
   --bg-card: #27272a;
   --primary: #6d28d9;
   --primary-800: #4c1d95;
@@ -20,7 +20,7 @@
   border-radius: 1rem;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .image_container {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .image_container {
   overflow: hidden;
   cursor: pointer;
 
@@ -34,7 +34,7 @@
   border-radius: 0.5rem;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .image_container .image {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .image_container .image {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -44,7 +44,7 @@
   fill: var(--light);
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .title {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .title {
   overflow: clip;
 
   width: 100%;
@@ -57,12 +57,12 @@
   text-overflow: ellipsis;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .size {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .size {
   font-size: 0.75rem;
   color: var(--light);
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .list-size {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .list-size {
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -70,11 +70,11 @@
   margin-top: 0.25rem;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .list-size .item-list {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .list-size .item-list {
   list-style: none;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .list-size .item-list-button {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .list-size .item-list-button {
   cursor: pointer;
 
   padding: 0.5rem;
@@ -89,10 +89,10 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .item-list-button:hover {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .item-list-button:hover {
   border: 2px solid var(--light);
 }
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .item-list-button:focus {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .item-list-button:focus {
   background-color: var(--primary);
 
   border: 2px solid var(--primary-shadow);
@@ -100,19 +100,19 @@
   box-shadow: inset 0px 1px 4px var(--primary-shadow);
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .action {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .action {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .price {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .price {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--light);
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .cart-button {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .cart-button {
   cursor: pointer;
 
   display: flex;
@@ -134,6 +134,6 @@
   box-shadow: inset 0 0 0.25rem 1px var(--light);
 }
 
-.tgh-uiverse-card-muhammadhasann-old-eagle-40 .cart-button .cart-icon {
+.puzel-uiverse-card-muhammadhasann-old-eagle-40 .cart-button .cart-icon {
   width: 1rem;
 }

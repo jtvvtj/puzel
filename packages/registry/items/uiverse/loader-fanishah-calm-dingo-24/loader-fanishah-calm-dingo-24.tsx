@@ -5,7 +5,7 @@ export interface LoaderFanishahCalmDingo24Props {
 
 export function LoaderFanishahCalmDingo24({ className }: LoaderFanishahCalmDingo24Props) {
   return (
-    <div className={className ? "tgh-uiverse-loader-fanishah-calm-dingo-24 " + className : "tgh-uiverse-loader-fanishah-calm-dingo-24"}>
+    <div className={className ? "puzel-uiverse-loader-fanishah-calm-dingo-24 " + className : "puzel-uiverse-loader-fanishah-calm-dingo-24"}>
       <div>
         <svg className="loader" viewBox="0 0 48 30" width="48px" height="30px">
           <g

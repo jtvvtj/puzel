@@ -8,7 +8,7 @@ export interface RadioShadowfax29NastyOctopus47Props {
 export function RadioShadowfax29NastyOctopus47({ text = "EARTH", className }: RadioShadowfax29NastyOctopus47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-shadowfax29-nasty-octopus-47 " + className : "tgh-uiverse-radio-shadowfax29-nasty-octopus-47"}
+      className={className ? "puzel-uiverse-radio-shadowfax29-nasty-octopus-47 " + className : "puzel-uiverse-radio-shadowfax29-nasty-octopus-47"}
       style={{ display: "contents" }}
     >
       <div className="radio-inputs">

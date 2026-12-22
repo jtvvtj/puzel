@@ -8,7 +8,7 @@ export interface InputVijinvMeanGoose92Props {
 export function InputVijinvMeanGoose92({ text = "Username", className }: InputVijinvMeanGoose92Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-vijinv-mean-goose-92 " + className : "tgh-uiverse-input-vijinv-mean-goose-92"}
+      className={className ? "puzel-uiverse-input-vijinv-mean-goose-92 " + className : "puzel-uiverse-input-vijinv-mean-goose-92"}
       style={{ display: "contents" }}
     >
       <div className="inputbox"><input required type="text" /> <span>{text}</span> <i /></div>

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card {
   width: 190px;
   height: 254px;
   position: relative;
@@ -11,7 +11,7 @@
   transition: box-shadow .3s ease-in-out;
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card-info {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card-info {
   position: absolute;
   bottom: 1em;
   width: 100%;
@@ -19,7 +19,7 @@
 }
 
 /* Image */
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card-img {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card-img {
   background: #00ff88;
   background: linear-gradient(to top, #00ff88, #61efff);
   height: 100%;
@@ -30,7 +30,7 @@
 }
 
 /* Buttons */
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .social-media {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .social-media {
   position: absolute;
   bottom: 0;
   display: flex;
@@ -41,7 +41,7 @@
   z-index: 3;
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .social-media li {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .social-media li {
   background: #f5f5f5;
   display: inline-flex;
   padding: 10px;
@@ -51,7 +51,7 @@
   transition: all .3s ease-in;
 }
 /* Icons */
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .social-media li svg {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .social-media li svg {
   --size: 24px;
   width: var(--size);
   height: var(--size);
@@ -59,39 +59,39 @@
 }
 
 /* Texts */
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .title {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .title {
   font-size: 1.5em;
   font-weight: bold;
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .subtitle {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .subtitle {
   letter-spacing: 1px;
   font-size: 0.9em;
 }
 
 
 /* Hovers */
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card:hover {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card:hover {
   box-shadow: 0px 15px 30px rgba(80, 80, 80, 0.3);
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .card-img {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .card-img {
   transform: translateY(-5em);
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li {
   transform: translateY(-5%);
   opacity: 1;
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li:nth-child(1) {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li:nth-child(1) {
   transition-delay: 0s;
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li:nth-child(2) {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li:nth-child(2) {
   transition-delay: .1s;
 }
 
-.tgh-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li:nth-child(3) {
+.puzel-uiverse-card-alexruix-bright-grasshopper-50 .card:hover .social-media li:nth-child(3) {
   transition-delay: .2s;
 }

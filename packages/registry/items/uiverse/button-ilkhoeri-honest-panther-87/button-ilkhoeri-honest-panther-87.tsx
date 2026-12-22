@@ -6,7 +6,7 @@ export interface ButtonIlkhoeriHonestPanther87Props {
 export function ButtonIlkhoeriHonestPanther87({ className }: ButtonIlkhoeriHonestPanther87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-ilkhoeri-honest-panther-87 " + className : "tgh-uiverse-button-ilkhoeri-honest-panther-87"}
+      className={className ? "puzel-uiverse-button-ilkhoeri-honest-panther-87 " + className : "puzel-uiverse-button-ilkhoeri-honest-panther-87"}
       style={{ display: "contents" }}
     >
       <button className="action_has has_liked" aria-label="like" type="button">

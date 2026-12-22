@@ -8,7 +8,7 @@ export interface CardKhaledmatalkahFuzzyBullfrog8Props {
 export function CardKhaledmatalkahFuzzyBullfrog8({ text = "Bottom", className }: CardKhaledmatalkahFuzzyBullfrog8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 " + className : "tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8"}
+      className={className ? "puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 " + className : "puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8"}
       style={{ display: "contents" }}
     >
       <div className="cube-container">

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-reshades-pink-bobcat-64 .form {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -12,7 +12,7 @@
   height: 14em;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .content {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .content {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -20,34 +20,34 @@
   margin-bottom: auto;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .form p {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .form p {
   color: #fff;
   font-weight: bolder;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .path {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .path {
   fill: #369eff
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .svg {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .svg {
   filter: blur(20px);
   z-index: -1;
   position: absolute;
   opacity: 50%;
-  animation: anim-tgh-uiverse-form-reshades-pink-bobcat-64 3s infinite;
+  animation: anim-puzel-uiverse-form-reshades-pink-bobcat-64 3s infinite;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .inp {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .inp {
   margin-left: auto;
   margin-right: auto;
   white-space: 4px;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .input + .input {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .input + .input {
   margin-left: 0.3em
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .input {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .input {
   color: #fff;
   height: 2em;
   width: 2em;
@@ -60,16 +60,16 @@
   transition: all 0.6s ease;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .input:focus {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .input:focus {
   outline: none;
   border: 1px #fff solid;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .input:not(:placeholder-shown) {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .input:not(:placeholder-shown) {
   opacity: 40%
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .form button {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .form button {
   margin-left: auto;
   margin-right: auto;
   background-color: #00000000;
@@ -81,11 +81,11 @@
   transition: all 0.5s ease;
 }
 
-.tgh-uiverse-form-reshades-pink-bobcat-64 .form button:hover {
+.puzel-uiverse-form-reshades-pink-bobcat-64 .form button:hover {
   background-color: #369eff;
 }
 
-@keyframes anim-tgh-uiverse-form-reshades-pink-bobcat-64 {
+@keyframes anim-puzel-uiverse-form-reshades-pink-bobcat-64 {
   0% {
     transform: translateY(-70px);
   }

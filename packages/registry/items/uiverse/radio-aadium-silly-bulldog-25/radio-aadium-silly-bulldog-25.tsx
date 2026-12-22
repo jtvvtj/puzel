@@ -8,7 +8,7 @@ export interface RadioAadiumSillyBulldog25Props {
 export function RadioAadiumSillyBulldog25({ text = "Bottom", className }: RadioAadiumSillyBulldog25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-aadium-silly-bulldog-25 " + className : "tgh-uiverse-radio-aadium-silly-bulldog-25"}
+      className={className ? "puzel-uiverse-radio-aadium-silly-bulldog-25 " + className : "puzel-uiverse-radio-aadium-silly-bulldog-25"}
       style={{ display: "contents" }}
     >
       <label id="topleft" className="container">

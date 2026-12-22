@@ -12,7 +12,7 @@ export interface HeroWithFigureProps {
 export function HeroWithFigure({ title = "Box Office News!", description = "Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem quasi. In deleniti eaque aut repudiandae et a id nisi.", buttonText = "Get Started", className }: HeroWithFigureProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="hero bg-base-200 min-h-screen">

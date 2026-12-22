@@ -8,7 +8,7 @@ export interface CardAlexruixItchyMole56Props {
 export function CardAlexruixItchyMole56({ text = "John Doe", className }: CardAlexruixItchyMole56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-alexruix-itchy-mole-56 " + className : "tgh-uiverse-card-alexruix-itchy-mole-56"}
+      className={className ? "puzel-uiverse-card-alexruix-itchy-mole-56 " + className : "puzel-uiverse-card-alexruix-itchy-mole-56"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface RadioGharsh11032000CurvyVampirebat60Props {
 export function RadioGharsh11032000CurvyVampirebat60({ text = "Svelte", className }: RadioGharsh11032000CurvyVampirebat60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-gharsh11032000-curvy-vampirebat-60 " + className : "tgh-uiverse-radio-gharsh11032000-curvy-vampirebat-60"}
+      className={className ? "puzel-uiverse-radio-gharsh11032000-curvy-vampirebat-60 " + className : "puzel-uiverse-radio-gharsh11032000-curvy-vampirebat-60"}
       style={{ display: "contents" }}
     >
       <div className="radio-buttons-container">

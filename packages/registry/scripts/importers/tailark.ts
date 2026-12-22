@@ -4,7 +4,7 @@
  *   tsx scripts/importers/tailark.ts [--only dusk-hero-section-2,...] [--kit dusk]
  *
  * Fuente: el árbol del repo vía `gh api` (sin clonar) + archivos sueltos por raw.githubusercontent.com,
- * con cache en $TGH_IMPORT_CACHE o <carpeta temporal del sistema>/tailark-cache. Se usa la base **Radix** (la misma de
+ * con cache en $PUZEL_IMPORT_CACHE/tailark o ~/.cache/puzel-import/tailark (privada: ver cache-privada.ts). Se usa la base **Radix** (la misma de
  * nuestro shadcn new-york-v4); la base "Base UI" es idéntica en diseño y se omite para no duplicar.
  *
  * Qué se importa (solo el registry open source; Tailark Pro no se toca):
@@ -25,8 +25,8 @@
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { dirname, join, posix } from 'node:path'
+import { carpetaCache } from './cache-privada'
 import type { Category, ItemInput } from '../../src/schema'
 import { ITEMS_DIR } from './shadcn-registry'
 import { finalizeLibrary, postProcessItem } from './more-libs-common'
@@ -36,7 +36,7 @@ const LIB = 'tailark'
 const REPO = 'tailark/blocks'
 const REF = 'main'
 const RAW = `https://raw.githubusercontent.com/${REPO}/${REF}`
-const CACHE = process.env.TGH_IMPORT_CACHE ? join(process.env.TGH_IMPORT_CACHE, 'tailark') : join(tmpdir(), 'tailark-cache')
+const CACHE = carpetaCache('tailark')
 const LIB_DIR = join(ITEMS_DIR, LIB)
 const TODAY = new Date().toISOString().slice(0, 10)
 

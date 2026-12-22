@@ -8,7 +8,7 @@ export interface CardYaroslavas2001SeriousLion49Props {
 export function CardYaroslavas2001SeriousLion49({ text = "Code to Infinity!", className }: CardYaroslavas2001SeriousLion49Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-yaroslavas2001-serious-lion-49 " + className : "tgh-uiverse-card-yaroslavas2001-serious-lion-49"}
+      className={className ? "puzel-uiverse-card-yaroslavas2001-serious-lion-49 " + className : "puzel-uiverse-card-yaroslavas2001-serious-lion-49"}
       style={{ display: "contents" }}
     >
       <div className="card">

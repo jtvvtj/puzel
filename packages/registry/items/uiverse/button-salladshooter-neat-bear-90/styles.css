@@ -1,4 +1,4 @@
-.tgh-uiverse-button-salladshooter-neat-bear-90 .button {
+.puzel-uiverse-button-salladshooter-neat-bear-90 .button {
   cursor: pointer;
   padding: 1em;
   font-size: 1em;
@@ -16,7 +16,7 @@
   position: relative;
 }
 
-.tgh-uiverse-button-salladshooter-neat-bear-90 .button:hover {
+.puzel-uiverse-button-salladshooter-neat-bear-90 .button:hover {
   transform: scale(1.1);
   box-shadow: 0 0 1em 0.45em rgba(0, 0, 0, 0.1);
   background: linear-gradient(45deg, #212121, #252525);
@@ -28,7 +28,7 @@
   outline: 0;
 }
 
-.tgh-uiverse-button-salladshooter-neat-bear-90 .icon {
+.puzel-uiverse-button-salladshooter-neat-bear-90 .icon {
   fill: white;
   width: 1em;
   aspect-ratio: 1;

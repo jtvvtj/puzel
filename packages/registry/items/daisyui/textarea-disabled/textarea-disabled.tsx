@@ -6,7 +6,7 @@ export interface TextareaDisabledProps {
 export function TextareaDisabled({ className }: TextareaDisabledProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <textarea className="textarea" placeholder="Bio" disabled />

@@ -6,7 +6,7 @@ export interface LoaderCsozidevWeakBulldog22Props {
 export function LoaderCsozidevWeakBulldog22({ className }: LoaderCsozidevWeakBulldog22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-csozidev-weak-bulldog-22 " + className : "tgh-uiverse-loader-csozidev-weak-bulldog-22"}
+      className={className ? "puzel-uiverse-loader-csozidev-weak-bulldog-22 " + className : "puzel-uiverse-loader-csozidev-weak-bulldog-22"}
       style={{ display: "contents" }}
     >
       <div className="loader">

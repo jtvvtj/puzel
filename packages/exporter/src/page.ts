@@ -7,7 +7,7 @@
  */
 import { jsxAttr, jsxElement, jsxText, isVoidTag } from './jsx'
 import { PRIMITIVES_BY_NAME, pascalCase, type ElementSpec, type SpecChild } from './primitives'
-import { exclusionMessage, type ExclusionInfo, fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from './registry-node'
+import { exclusionMessage, type ExclusionInfo, fillWrapperClass, INTERNAL_PROPS, migrarPuckData, resolveView, slotKeys } from './registry-node'
 import type { ManifestEntry, ManifestLike, PuckData, PuckNode } from './types'
 
 export interface CustomComponentFile {
@@ -87,6 +87,7 @@ export interface PageOptions {
 }
 
 export function generatePageSource(data: PuckData, manifest: ManifestLike, opts: PageOptions = {}): PageSource {
+  data = migrarPuckData(data)
   const itemsById = new Map(manifest.items.map((i) => [i.id, i]))
   const imports = new Imports()
   const warnings: string[] = []

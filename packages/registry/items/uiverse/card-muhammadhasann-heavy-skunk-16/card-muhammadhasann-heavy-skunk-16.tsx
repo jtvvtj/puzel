@@ -8,7 +8,7 @@ export interface CardMuhammadhasannHeavySkunk16Props {
 export function CardMuhammadhasannHeavySkunk16({ text = "Get pro now", className }: CardMuhammadhasannHeavySkunk16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-muhammadhasann-heavy-skunk-16 " + className : "tgh-uiverse-card-muhammadhasann-heavy-skunk-16"}
+      className={className ? "puzel-uiverse-card-muhammadhasann-heavy-skunk-16 " + className : "puzel-uiverse-card-muhammadhasann-heavy-skunk-16"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface FormSteeveegNeatFly82Props {
 export function FormSteeveegNeatFly82({ text = "Forgot password?", className }: FormSteeveegNeatFly82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-steeveeg-neat-fly-82 " + className : "tgh-uiverse-form-steeveeg-neat-fly-82"}
+      className={className ? "puzel-uiverse-form-steeveeg-neat-fly-82 " + className : "puzel-uiverse-form-steeveeg-neat-fly-82"}
       style={{ display: "contents" }}
     >
       <div className="container">

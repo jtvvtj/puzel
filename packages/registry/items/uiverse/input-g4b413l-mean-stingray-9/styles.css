@@ -1,8 +1,8 @@
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .group {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .group {
  position: relative;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .input {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .input {
  font-size: 16px;
  padding: 10px 10px 10px 5px;
  display: block;
@@ -12,11 +12,11 @@
  background: transparent;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .input:focus {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .input:focus {
  outline: none;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 label {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 label {
  color: #999;
  font-size: 18px;
  font-weight: normal;
@@ -29,19 +29,19 @@
  -webkit-transition: 0.2s ease all;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ label, .tgh-uiverse-input-g4b413l-mean-stingray-9 .input:valid ~ label {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ label, .puzel-uiverse-input-g4b413l-mean-stingray-9 .input:valid ~ label {
  top: -20px;
  font-size: 14px;
  color: #5264AE;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .bar {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .bar {
  position: relative;
  display: block;
  width: 200px;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .bar:before, .tgh-uiverse-input-g4b413l-mean-stingray-9 .bar:after {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .bar:before, .puzel-uiverse-input-g4b413l-mean-stingray-9 .bar:after {
  content: '';
  height: 2px;
  width: 0;
@@ -53,19 +53,19 @@
  -webkit-transition: 0.2s ease all;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .bar:before {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .bar:before {
  left: 50%;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .bar:after {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .bar:after {
  right: 50%;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ .bar:before, .tgh-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ .bar:after {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ .bar:before, .puzel-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ .bar:after {
  width: 50%;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .highlight {
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .highlight {
  position: absolute;
  height: 60%;
  width: 100px;
@@ -75,11 +75,11 @@
  opacity: 0.5;
 }
 
-.tgh-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ .highlight {
- animation: inputHighlighter-tgh-uiverse-input-g4b413l-mean-stingray-9 0.3s ease;
+.puzel-uiverse-input-g4b413l-mean-stingray-9 .input:focus ~ .highlight {
+ animation: inputHighlighter-puzel-uiverse-input-g4b413l-mean-stingray-9 0.3s ease;
 }
 
-@keyframes inputHighlighter-tgh-uiverse-input-g4b413l-mean-stingray-9 {
+@keyframes inputHighlighter-puzel-uiverse-input-g4b413l-mean-stingray-9 {
  from {
   background: #5264AE;
  }

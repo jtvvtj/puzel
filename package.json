@@ -7,21 +7,21 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @tgh/studio dev",
+    "dev": "pnpm --filter @puzel/studio dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "lint": "turbo run lint",
     "format": "prettier --write .",
-    "registry:validate": "pnpm --filter @tgh/registry validate",
-    "registry:build": "pnpm --filter @tgh/registry build:manifest",
-    "registry:smoke": "pnpm --filter @tgh/studio smoke",
-    "catalog:refresh": "pnpm --filter @tgh/catalog refresh",
-    "apps:clone": "pnpm --filter @tgh/catalog clone",
-    "apps:verify": "pnpm --filter @tgh/catalog verify",
-    "apps:review": "pnpm --filter @tgh/catalog review",
+    "registry:validate": "pnpm --filter @puzel/registry validate",
+    "registry:build": "pnpm --filter @puzel/registry build:manifest",
+    "registry:smoke": "pnpm --filter @puzel/studio smoke",
+    "catalog:refresh": "pnpm --filter @puzel/catalog refresh",
+    "apps:clone": "pnpm --filter @puzel/catalog clone",
+    "apps:verify": "pnpm --filter @puzel/catalog verify",
+    "apps:review": "pnpm --filter @puzel/catalog review",
     "puzel": "node packages/puzel/bin/puzel.mjs",
-    "registry:fetch": "pnpm --filter @tgh/registry fetch"
+    "registry:fetch": "pnpm --filter @puzel/registry fetch"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

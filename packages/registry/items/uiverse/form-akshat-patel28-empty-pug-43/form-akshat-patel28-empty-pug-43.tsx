@@ -8,7 +8,7 @@ export interface FormAkshatPatel28EmptyPug43Props {
 export function FormAkshatPatel28EmptyPug43({ text = "Continue", className }: FormAkshatPatel28EmptyPug43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-akshat-patel28-empty-pug-43 " + className : "tgh-uiverse-form-akshat-patel28-empty-pug-43"}
+      className={className ? "puzel-uiverse-form-akshat-patel28-empty-pug-43 " + className : "puzel-uiverse-form-akshat-patel28-empty-pug-43"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

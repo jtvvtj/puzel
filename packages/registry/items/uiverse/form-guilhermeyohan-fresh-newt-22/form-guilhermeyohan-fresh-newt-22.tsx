@@ -8,7 +8,7 @@ export interface FormGuilhermeyohanFreshNewt22Props {
 export function FormGuilhermeyohanFreshNewt22({ text = "SUBSCRIBE", className }: FormGuilhermeyohanFreshNewt22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-guilhermeyohan-fresh-newt-22 " + className : "tgh-uiverse-form-guilhermeyohan-fresh-newt-22"}
+      className={className ? "puzel-uiverse-form-guilhermeyohan-fresh-newt-22 " + className : "puzel-uiverse-form-guilhermeyohan-fresh-newt-22"}
       style={{ display: "contents" }}
     >
       <div className="subscribe">

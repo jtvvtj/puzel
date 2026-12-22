@@ -8,7 +8,7 @@ export interface FormVinodjangid07DullDragonfly5Props {
 export function FormVinodjangid07DullDragonfly5({ text = "Drag and Drop", className }: FormVinodjangid07DullDragonfly5Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-vinodjangid07-dull-dragonfly-5 " + className : "tgh-uiverse-form-vinodjangid07-dull-dragonfly-5"}
+      className={className ? "puzel-uiverse-form-vinodjangid07-dull-dragonfly-5 " + className : "puzel-uiverse-form-vinodjangid07-dull-dragonfly-5"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="file-upload-form">

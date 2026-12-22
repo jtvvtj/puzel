@@ -10,7 +10,7 @@ export interface ModalUsingCheckboxProps {
 export function ModalUsingCheckbox({ title = "Hello!", description = "This modal works with a hidden checkbox!", className }: ModalUsingCheckboxProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* The button to open modal */}

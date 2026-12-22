@@ -8,7 +8,7 @@ export interface FormJeromeW90ShyJellyfish2Props {
 export function FormJeromeW90ShyJellyfish2({ text = "Alternatively, you can select a file by", className }: FormJeromeW90ShyJellyfish2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 " + className : "tgh-uiverse-form-jerome-w-90-shy-jellyfish-2"}
+      className={className ? "puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 " + className : "puzel-uiverse-form-jerome-w-90-shy-jellyfish-2"}
       style={{ display: "contents" }}
     >
       <div className="modal">

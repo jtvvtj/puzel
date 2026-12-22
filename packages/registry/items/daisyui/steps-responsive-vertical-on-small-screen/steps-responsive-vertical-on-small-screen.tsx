@@ -8,7 +8,7 @@ export interface StepsResponsiveVerticalOnSmallScreenProps {
 export function StepsResponsiveVerticalOnSmallScreen({ text = "Receive Product", className }: StepsResponsiveVerticalOnSmallScreenProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="steps steps-vertical lg:steps-horizontal">

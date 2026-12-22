@@ -1,4 +1,4 @@
-.tgh-uiverse-button-abhayexe-heavy-crab-27 .join-button {
+.puzel-uiverse-button-abhayexe-heavy-crab-27 .join-button {
   background: rgb(226, 136, 243);
   background: linear-gradient(
     180deg,
@@ -26,13 +26,13 @@
     -5px 5px 2px rgb(91, 1, 126),
     -15px 15px 10px rgba(116, 1, 126, 0.555);
 }
-.tgh-uiverse-button-abhayexe-heavy-crab-27 .join-button svg {
+.puzel-uiverse-button-abhayexe-heavy-crab-27 .join-button svg {
   height: 30px;
   margin-bottom: -9px;
   margin-left: 5px;
   filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.256));
 }
-.tgh-uiverse-button-abhayexe-heavy-crab-27 .join-button:hover {
+.puzel-uiverse-button-abhayexe-heavy-crab-27 .join-button:hover {
   transform: translateY(5px);
   box-shadow: -5px 5px 5px rgb(66, 1, 94);
   background: rgb(91, 37, 193);
@@ -43,7 +43,7 @@
     rgba(226, 136, 243, 1) 100%
   );
 }
-.tgh-uiverse-button-abhayexe-heavy-crab-27 .join-button:active {
+.puzel-uiverse-button-abhayexe-heavy-crab-27 .join-button:active {
   transition: transform 50ms ease-out;
   box-shadow: -3px 3px 0px rgb(21, 0, 30);
   transform: translateY(19px);

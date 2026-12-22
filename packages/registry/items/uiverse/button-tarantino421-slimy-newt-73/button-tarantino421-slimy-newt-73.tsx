@@ -10,7 +10,7 @@ export interface ButtonTarantino421SlimyNewt73Props {
 export function ButtonTarantino421SlimyNewt73({ text = "SNOW", className }: ButtonTarantino421SlimyNewt73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-tarantino421-slimy-newt-73 " + className : "tgh-uiverse-button-tarantino421-slimy-newt-73"}
+      className={className ? "puzel-uiverse-button-tarantino421-slimy-newt-73 " + className : "puzel-uiverse-button-tarantino421-slimy-newt-73"}
       style={{ display: "contents" }}
     >
       <div className="box">

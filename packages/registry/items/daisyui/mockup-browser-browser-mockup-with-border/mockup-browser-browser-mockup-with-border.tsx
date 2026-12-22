@@ -8,7 +8,7 @@ export interface MockupBrowserBrowserMockupWithBorderProps {
 export function MockupBrowserBrowserMockupWithBorder({ text = "https://daisyui.com", className }: MockupBrowserBrowserMockupWithBorderProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-browser border border-base-300 w-full">

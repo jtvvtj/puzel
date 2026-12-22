@@ -8,7 +8,7 @@ export interface CheckboxLucaasbreStrongStingray2Props {
 export function CheckboxLucaasbreStrongStingray2({ text = "A", className }: CheckboxLucaasbreStrongStingray2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-lucaasbre-strong-stingray-2 " + className : "tgh-uiverse-checkbox-lucaasbre-strong-stingray-2"}
+      className={className ? "puzel-uiverse-checkbox-lucaasbre-strong-stingray-2 " + className : "puzel-uiverse-checkbox-lucaasbre-strong-stingray-2"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" className="checkbox" />

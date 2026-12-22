@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container input {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container input {
  position: absolute;
  opacity: 0;
  cursor: pointer;
@@ -7,7 +7,7 @@
  width: 0;
 }
 
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container {
  display: block;
  position: relative;
  cursor: pointer;
@@ -16,7 +16,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .checkmark {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .checkmark {
  position: relative;
  top: 0;
  left: 0;
@@ -28,13 +28,13 @@
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container input:checked ~ .checkmark {
  background-color: #f0f0f0;
  border: 2px solid #343434;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .checkmark:after {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .checkmark:after {
  content: "";
  position: absolute;
  display: none;
@@ -42,12 +42,12 @@
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container input:checked ~ .checkmark:after {
  display: block;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container .checkmark:after {
+.puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 .container .checkmark:after {
  left: 0.3em;
  top: 0.05em;
  width: 0.3em;
@@ -56,10 +56,10 @@
  border-width: 0 0.2em 0.2em 0;
  border-radius: 4px;
  transform: rotate(45deg);
- animation: bounceFadeIn-tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+ animation: bounceFadeIn-puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-@keyframes bounceFadeIn-tgh-uiverse-checkbox-gagan-gv-wonderful-monkey-77 {
+@keyframes bounceFadeIn-puzel-uiverse-checkbox-gagan-gv-wonderful-monkey-77 {
  from {
   transform: translate(0, -10px) rotate(45deg);
   opacity: 0;

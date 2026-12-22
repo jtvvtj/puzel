@@ -8,7 +8,7 @@ export interface LinkAccentColorProps {
 export function LinkAccentColor({ text = "Click me", className }: LinkAccentColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <a className="link link-accent">{text}</a>

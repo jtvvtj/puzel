@@ -1,9 +1,9 @@
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11, .tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 *, .tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 :after, .tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 :before, .tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:after, .tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:before {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11, .puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 *, .puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 :after, .puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 :before, .puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:after, .puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:before {
   border: 0 solid;
   box-sizing: border-box;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 {
   -webkit-tap-highlight-color: transparent;
   -webkit-appearance: button;
   background-color: #000;
@@ -22,24 +22,24 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:disabled {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:disabled {
   cursor: default;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:-moz-focusring {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:-moz-focusring {
   outline: auto;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 svg {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 svg {
   display: block;
   vertical-align: middle;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 [hidden] {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 [hidden] {
   display: none;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 {
   border-radius: 99rem;
   border-width: 2px;
   overflow: hidden;
@@ -47,13 +47,13 @@
   position: relative;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11 span {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11 span {
   mix-blend-mode: difference;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:before {
-  -webkit-animation: bg-scroll-tgh-uiverse-button-doniaskima-smart-bear-14 3s linear infinite;
-  animation: bg-scroll-tgh-uiverse-button-doniaskima-smart-bear-14 3s linear infinite;
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:before {
+  -webkit-animation: bg-scroll-puzel-uiverse-button-doniaskima-smart-bear-14 3s linear infinite;
+  animation: bg-scroll-puzel-uiverse-button-doniaskima-smart-bear-14 3s linear infinite;
   -webkit-animation-play-state: paused;
   animation-play-state: paused;
   background: repeating-linear-gradient(
@@ -74,17 +74,17 @@
   width: 300%;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:hover:before {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:hover:before {
   -webkit-animation-play-state: running;
   animation-play-state: running;
   opacity: 1;
 }
 
-.tgh-uiverse-button-doniaskima-smart-bear-14 .btn-11:active:before {
+.puzel-uiverse-button-doniaskima-smart-bear-14 .btn-11:active:before {
   background-color: #fff;
 }
 
-@-webkit-keyframes bg-scroll-tgh-uiverse-button-doniaskima-smart-bear-14 {
+@-webkit-keyframes bg-scroll-puzel-uiverse-button-doniaskima-smart-bear-14 {
   0% {
     transform: translateX(0);
   }
@@ -94,7 +94,7 @@
   }
 }
 
-@keyframes bg-scroll-tgh-uiverse-button-doniaskima-smart-bear-14 {
+@keyframes bg-scroll-puzel-uiverse-button-doniaskima-smart-bear-14 {
   0% {
     transform: translateX(0);
   }

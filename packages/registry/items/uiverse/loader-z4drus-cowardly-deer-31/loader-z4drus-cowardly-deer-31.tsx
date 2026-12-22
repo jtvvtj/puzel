@@ -6,7 +6,7 @@ export interface LoaderZ4drusCowardlyDeer31Props {
 export function LoaderZ4drusCowardlyDeer31({ className }: LoaderZ4drusCowardlyDeer31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-z4drus-cowardly-deer-31 " + className : "tgh-uiverse-loader-z4drus-cowardly-deer-31"}
+      className={className ? "puzel-uiverse-loader-z4drus-cowardly-deer-31 " + className : "puzel-uiverse-loader-z4drus-cowardly-deer-31"}
       style={{ display: "contents" }}
     >
       <div className="loader">

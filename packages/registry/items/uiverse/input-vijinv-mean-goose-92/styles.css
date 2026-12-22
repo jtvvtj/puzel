@@ -1,9 +1,9 @@
-.tgh-uiverse-input-vijinv-mean-goose-92 .inputbox {
+.puzel-uiverse-input-vijinv-mean-goose-92 .inputbox {
   position: relative;
   width: 196px;
 }
 
-.tgh-uiverse-input-vijinv-mean-goose-92 .inputbox input {
+.puzel-uiverse-input-vijinv-mean-goose-92 .inputbox input {
   position: relative;
   width: 100%;
   padding: 20px 10px 10px;
@@ -18,7 +18,7 @@
   z-index: 10;
 }
 
-.tgh-uiverse-input-vijinv-mean-goose-92 .inputbox span {
+.puzel-uiverse-input-vijinv-mean-goose-92 .inputbox span {
   position: absolute;
   left: 0;
   padding: 20px 10px 10px;
@@ -29,13 +29,13 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-input-vijinv-mean-goose-92 .inputbox input:valid ~span, .tgh-uiverse-input-vijinv-mean-goose-92 .inputbox input:focus ~span {
+.puzel-uiverse-input-vijinv-mean-goose-92 .inputbox input:valid ~span, .puzel-uiverse-input-vijinv-mean-goose-92 .inputbox input:focus ~span {
   color: #45f3ff;
   transform: translateX(-10px) translateY(-34px);
   font-size: 0,75em;
 }
 
-.tgh-uiverse-input-vijinv-mean-goose-92 .inputbox i {
+.puzel-uiverse-input-vijinv-mean-goose-92 .inputbox i {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -48,6 +48,6 @@
   z-index: 9;
 }
 
-.tgh-uiverse-input-vijinv-mean-goose-92 .inputbox input:valid ~i, .tgh-uiverse-input-vijinv-mean-goose-92 .inputbox input:focus ~i {
+.puzel-uiverse-input-vijinv-mean-goose-92 .inputbox input:valid ~i, .puzel-uiverse-input-vijinv-mean-goose-92 .inputbox input:focus ~i {
   height: 44px;
 }

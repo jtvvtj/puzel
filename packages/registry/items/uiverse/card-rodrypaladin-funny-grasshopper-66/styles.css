@@ -1,11 +1,11 @@
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card {
   width: 275px;
   position: relative;
   background: rgb(255, 255, 255);
   padding: 20px;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card::after {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card::after {
   z-index: -1;
   content: "";
   position: absolute;
@@ -18,7 +18,7 @@
   transition: all 0.1s ease-in;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card::before {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card::before {
   z-index: -1;
   content: "";
   position: absolute;
@@ -31,19 +31,19 @@
   transition: all 0.1s ease-in;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:before, .tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:after {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:before, .puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:after {
   box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.6);
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:before {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:before {
   transform: rotate(-8deg);
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:after {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card:hover:after {
   transform: rotate(8deg);
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card__img {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card__img {
   position: relative;
   background: #FFFFFF;
   background: linear-gradient(315deg, #68aeff, #0032a6);
@@ -51,7 +51,7 @@
   height: 175px;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card__span {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card__span {
   cursor: pointer;
   font-size: 11px;
   position: absolute;
@@ -64,22 +64,22 @@
   user-select: none;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card__span:hover {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card__span:hover {
   transform: translateX(5px);
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int {
   padding: 20px 0 0 0;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__title {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__title {
   font-weight: bold;
   font-size: 1.2rem;
   font-family: Arial, Helvetica, sans-serif;
   margin-bottom: 10px;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button {
   cursor: pointer;
   margin: 20px 0 0 0;
   padding: 7px 20px;
@@ -94,15 +94,15 @@
   user-select: none;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button:active {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button:active {
   box-shadow: 0px 0px 15px rgba(0, 119, 255, 0.5);
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button:hover::before {
-  animation: effect_two-tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 0.4s 1;
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button:hover::before {
+  animation: effect_two-puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 0.4s 1;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button::before {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button::before {
   content: 'More for this article';
   color: white;
   display: flex;
@@ -117,18 +117,18 @@
   left: 0;
   transform: translateX(-99%);
   z-index: 1;
-  animation: effect_one-tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 10s infinite;
+  animation: effect_one-puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 10s infinite;
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button:hover::before {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .card-int__button:hover::before {
   transform: translateX(0%);
 }
 
-.tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 .excerpt {
+.puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 .excerpt {
   font-size: 14px;
 }
 
-@keyframes effect_one-tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 {
+@keyframes effect_one-puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 {
   0% {
     transform: translateX(-99%);
   }
@@ -150,7 +150,7 @@
   }
 }
 
-@keyframes effect_two-tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 {
+@keyframes effect_two-puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 {
   to {
     transform: translateX(-1%);
   }

@@ -6,7 +6,7 @@ export interface PatternMobinkakeiGrumpyBaboon32Props {
 export function PatternMobinkakeiGrumpyBaboon32({ className }: PatternMobinkakeiGrumpyBaboon32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-mobinkakei-grumpy-baboon-32 " + className : "tgh-uiverse-pattern-mobinkakei-grumpy-baboon-32"}
+      className={className ? "puzel-uiverse-pattern-mobinkakei-grumpy-baboon-32 " + className : "puzel-uiverse-pattern-mobinkakei-grumpy-baboon-32"}
       style={{ display: "contents" }}
     >
       <div className="container" />

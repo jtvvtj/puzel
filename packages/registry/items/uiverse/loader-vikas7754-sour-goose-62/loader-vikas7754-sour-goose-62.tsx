@@ -8,7 +8,7 @@ export interface LoaderVikas7754SourGoose62Props {
 export function LoaderVikas7754SourGoose62({ className }: LoaderVikas7754SourGoose62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vikas7754-sour-goose-62 " + className : "tgh-uiverse-loader-vikas7754-sour-goose-62"}
+      className={className ? "puzel-uiverse-loader-vikas7754-sour-goose-62 " + className : "puzel-uiverse-loader-vikas7754-sour-goose-62"}
       style={{ display: "contents" }}
     >
       <div className="glowing-cube">

@@ -8,7 +8,7 @@ export interface CardJoeWatsonSbfHonestBullfrog6Props {
 export function CardJoeWatsonSbfHonestBullfrog6({ text = "0000 000 000 0000", className }: CardJoeWatsonSbfHonestBullfrog6Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6 " + className : "tgh-uiverse-card-joe-watson-sbf-honest-bullfrog-6"}
+      className={className ? "puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6 " + className : "puzel-uiverse-card-joe-watson-sbf-honest-bullfrog-6"}
       style={{ display: "contents" }}
     >
       <div className="container">

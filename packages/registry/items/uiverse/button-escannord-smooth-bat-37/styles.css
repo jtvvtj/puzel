@@ -1,4 +1,4 @@
-.tgh-uiverse-button-escannord-smooth-bat-37 .button {
+.puzel-uiverse-button-escannord-smooth-bat-37 .button {
   cursor: pointer;
   position: relative;
   display: inline-block;
@@ -8,7 +8,7 @@
   border: none;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .lid {
+.puzel-uiverse-button-escannord-smooth-bat-37 .lid {
   position: absolute;
   transform-style: preserve-3d;
   transition: all 1s ease-in-out;
@@ -21,11 +21,11 @@
   transform: translate(-50%, -50%);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .lid:hover, .tgh-uiverse-button-escannord-smooth-bat-37 .button:hover .lid {
+.puzel-uiverse-button-escannord-smooth-bat-37 .lid:hover, .puzel-uiverse-button-escannord-smooth-bat-37 .button:hover .lid {
   transform: translate(-50%, -50%) rotateX(60deg);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .lid .side {
+.puzel-uiverse-button-escannord-smooth-bat-37 .lid .side {
   display: inline-block;
   width: 250px;
   height: 250px;
@@ -35,31 +35,31 @@
   left: 50%;
   border: solid 1px rgba(0, 132, 255, 0.226);
 }
-.tgh-uiverse-button-escannord-smooth-bat-37 .front {
+.puzel-uiverse-button-escannord-smooth-bat-37 .front {
   transform: translate(-50%, -50%) translateZ(125px);
   height: 80px !important;
 }
-.tgh-uiverse-button-escannord-smooth-bat-37 .top {
+.puzel-uiverse-button-escannord-smooth-bat-37 .top {
   transform: translate(-50%, -50%) rotateX(90deg) translateZ(40px);
   background-color: rgba(167, 47, 10, 0.438);
 }
-.tgh-uiverse-button-escannord-smooth-bat-37 .left {
+.puzel-uiverse-button-escannord-smooth-bat-37 .left {
   transform: translate(-50%, -50%) rotateY(90deg) translateZ(125px);
   height: 80px !important;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .right {
+.puzel-uiverse-button-escannord-smooth-bat-37 .right {
   transform: translate(-50%, -50%) rotateY(-90deg) translateZ(125px);
   height: 80px !important;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .back {
+.puzel-uiverse-button-escannord-smooth-bat-37 .back {
   transform: translate(-50%, -50%) rotateY(180deg) translateZ(125px);
   background-color: rgba(250, 234, 18, 0.418);
   height: 80px !important;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .back::before {
+.puzel-uiverse-button-escannord-smooth-bat-37 .back::before {
   content: "";
   display: inline-block;
   position: absolute;
@@ -70,7 +70,7 @@
   left: 10px;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .back::after {
+.puzel-uiverse-button-escannord-smooth-bat-37 .back::after {
   content: "";
   display: inline-block;
   position: absolute;
@@ -81,14 +81,14 @@
   right: 10px;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .panels {
+.puzel-uiverse-button-escannord-smooth-bat-37 .panels {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotateX(90deg) translateZ(-40px);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .panel-1 {
+.puzel-uiverse-button-escannord-smooth-bat-37 .panel-1 {
   display: inline-block;
   position: absolute;
   top: 50%;
@@ -105,7 +105,7 @@
   box-shadow: 0px 0px 0px 20px red;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .panel-2 {
+.puzel-uiverse-button-escannord-smooth-bat-37 .panel-2 {
   display: inline-block;
   position: absolute;
   top: 50%;
@@ -118,7 +118,7 @@
   border: solid 5px rgb(247, 243, 33);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .panel-1::after {
+.puzel-uiverse-button-escannord-smooth-bat-37 .panel-1::after {
   content: "SELF-DESTRUCT";
   display: inline-block;
   position: absolute;
@@ -133,7 +133,7 @@
   background-color: red;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .panel-1::before {
+.puzel-uiverse-button-escannord-smooth-bat-37 .panel-1::before {
   content: "WARNING: DANGER";
   display: inline-block;
   position: absolute;
@@ -148,14 +148,14 @@
   background-color: red;
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .btn-trigger {
+.puzel-uiverse-button-escannord-smooth-bat-37 .btn-trigger {
   position: absolute;
   top: 50%;
   right: 50%;
   transform: translate(-50%, -50%);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .btn-trigger-1 {
+.puzel-uiverse-button-escannord-smooth-bat-37 .btn-trigger-1 {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -179,7 +179,7 @@
   transform: translate(-50%, -50%) translateZ(50px);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .btn-trigger-2 {
+.puzel-uiverse-button-escannord-smooth-bat-37 .btn-trigger-2 {
   position: absolute;
   width: 80px;
   height: 80px;
@@ -197,12 +197,12 @@
   transform: translate(-40%, -70%) translateZ(100px);
 }
 
-.tgh-uiverse-button-escannord-smooth-bat-37 .btn-trigger-2:active {
+.puzel-uiverse-button-escannord-smooth-bat-37 .btn-trigger-2:active {
   transform: translate(-50%, -50%) translateZ(100px);
   box-shadow: none;
 }
 
-@keyframes rotate-tgh-uiverse-button-escannord-smooth-bat-37 {
+@keyframes rotate-puzel-uiverse-button-escannord-smooth-bat-37 {
   100% {
     transform: rotateX(360deg);
   }

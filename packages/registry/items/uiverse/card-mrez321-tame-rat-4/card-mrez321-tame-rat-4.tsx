@@ -8,7 +8,7 @@ export interface CardMrez321TameRat4Props {
 export function CardMrez321TameRat4({ text = "Code to Infinity!", className }: CardMrez321TameRat4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mrez321-tame-rat-4 " + className : "tgh-uiverse-card-mrez321-tame-rat-4"}
+      className={className ? "puzel-uiverse-card-mrez321-tame-rat-4 " + className : "puzel-uiverse-card-mrez321-tame-rat-4"}
       style={{ display: "contents" }}
     >
       <div className="card">

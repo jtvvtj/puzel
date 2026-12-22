@@ -6,7 +6,7 @@ export interface InputOnlycodechannelUglyPenguin43Props {
 export function InputOnlycodechannelUglyPenguin43({ className }: InputOnlycodechannelUglyPenguin43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-onlycodechannel-ugly-penguin-43 " + className : "tgh-uiverse-input-onlycodechannel-ugly-penguin-43"}
+      className={className ? "puzel-uiverse-input-onlycodechannel-ugly-penguin-43 " + className : "puzel-uiverse-input-onlycodechannel-ugly-penguin-43"}
       style={{ display: "contents" }}
     >
       <div className="searchBox">

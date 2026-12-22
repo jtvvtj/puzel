@@ -8,7 +8,7 @@ export interface BreadcrumbsWithMaxWidthProps {
 export function BreadcrumbsWithMaxWidth({ text = "Long text 1", className }: BreadcrumbsWithMaxWidthProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="breadcrumbs max-w-xs text-sm">

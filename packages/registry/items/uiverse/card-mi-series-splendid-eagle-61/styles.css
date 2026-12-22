@@ -1,4 +1,4 @@
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .container {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .container {
   width: 300px;
   padding: 15px;
   background: #ffffff;
@@ -10,37 +10,37 @@
   position: relative;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .container .title {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .container .title {
   font-size: 2rem;
   font-weight: 500;
   color: #333;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .container .price {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .container .price {
   color: #40B3A2;
   font-weight: 700;
   font-size: 2.2rem;
   margin: 10px 0;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .container span {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .container span {
   font-size: 1.2rem;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .container .description {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .container .description {
   color: #3b3b3b;
   font-size: 1.1rem;
   margin: 10px 0 10px;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .container .offer {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .container .offer {
   display: block;
   color: #555;
   font-size: 1rem;
   margin-top: 10px;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .subscribe-button {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .subscribe-button {
   display: inline-block;
   padding: 5px 0;
   background-color: #40B3A2;
@@ -55,11 +55,11 @@
   transition: 0.2s ease;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .subscribe-button:hover {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .subscribe-button:hover {
   opacity: .85;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .ribbon-wrap {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .ribbon-wrap {
   width: 80px;
   height: 80px;
   position: absolute;
@@ -68,7 +68,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-card-mi-series-splendid-eagle-61 .ribbon {
+.puzel-uiverse-card-mi-series-splendid-eagle-61 .ribbon {
   width: 200px;
   font-size: 0.8rem;
   text-align: center;

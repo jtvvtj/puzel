@@ -1,4 +1,4 @@
-.tgh-uiverse-button-abrahamcalsin-sour-donkey-65 button {
+.puzel-uiverse-button-abrahamcalsin-sour-donkey-65 button {
  position: relative;
  display: flex;
  justify-content: center;
@@ -11,7 +11,7 @@
  border: none;
 }
 
-.tgh-uiverse-button-abrahamcalsin-sour-donkey-65 button:after {
+.puzel-uiverse-button-abrahamcalsin-sour-donkey-65 button:after {
  content: " ";
  width: 0%;
  height: 100%;
@@ -21,13 +21,13 @@
  right: 0;
 }
 
-.tgh-uiverse-button-abrahamcalsin-sour-donkey-65 button:hover::after {
+.puzel-uiverse-button-abrahamcalsin-sour-donkey-65 button:hover::after {
  right: auto;
  left: 0;
  width: 100%;
 }
 
-.tgh-uiverse-button-abrahamcalsin-sour-donkey-65 button span {
+.puzel-uiverse-button-abrahamcalsin-sour-donkey-65 button span {
  text-align: center;
  text-decoration: none;
  width: 100%;
@@ -40,12 +40,12 @@
  transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-abrahamcalsin-sour-donkey-65 button:hover span {
+.puzel-uiverse-button-abrahamcalsin-sour-donkey-65 button:hover span {
  color: #183153;
- animation: scaleUp-tgh-uiverse-button-abrahamcalsin-sour-donkey-65 0.3s ease-in-out;
+ animation: scaleUp-puzel-uiverse-button-abrahamcalsin-sour-donkey-65 0.3s ease-in-out;
 }
 
-@keyframes scaleUp-tgh-uiverse-button-abrahamcalsin-sour-donkey-65 {
+@keyframes scaleUp-puzel-uiverse-button-abrahamcalsin-sour-donkey-65 {
  0% {
   transform: scale(1);
  }

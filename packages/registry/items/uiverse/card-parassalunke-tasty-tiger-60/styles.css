@@ -1,4 +1,4 @@
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .music-card {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .music-card {
   cursor: pointer;
   width: 100%;
   max-width: 340px;
@@ -10,11 +10,11 @@
   transition: transform 0.3s ease;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .music-card:hover {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .music-card:hover {
   transform: translateY(-5px);
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .card-header {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,45 +22,45 @@
   background-color: #fff;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .track-info {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .track-info {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .track-icon {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .track-icon {
   height: 24px;
   width: 24px;
   color: #f59e0b;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .track-details {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .track-details {
   margin-left: 12px;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .track-title {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .track-title {
   font-size: 1.2rem;
   font-weight: 600;
   color: #333;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .track-artist {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .track-artist {
   font-size: 0.9rem;
   color: #666;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .card-icons {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .card-icons {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .icon-heart {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .icon-heart {
   height: 24px;
   width: 24px;
   color: #ef4444;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .icon-star {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .icon-star {
   height: 24px;
   width: 24px;
   color: #9ca3af;
@@ -68,11 +68,11 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .icon-star:hover {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .icon-star:hover {
   color: #fbbf24;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .progress-container {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .progress-container {
   position: relative;
   margin: 16px 16px 8px 16px;
   height: 6px;
@@ -81,7 +81,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .progress-bar {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .progress-bar {
   position: absolute;
   top: 0;
   left: 0;
@@ -91,7 +91,7 @@
   border-radius: 3px;
 }
 
-.tgh-uiverse-card-parassalunke-tasty-tiger-60 .progress-time {
+.puzel-uiverse-card-parassalunke-tasty-tiger-60 .progress-time {
   display: flex;
   justify-content: space-between;
   padding: 0 16px 16px 16px;

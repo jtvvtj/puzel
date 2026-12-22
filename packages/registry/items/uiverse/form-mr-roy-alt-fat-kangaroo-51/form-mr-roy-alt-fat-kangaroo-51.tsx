@@ -8,7 +8,7 @@ export interface FormMrRoyAltFatKangaroo51Props {
 export function FormMrRoyAltFatKangaroo51({ text = "Sign up", className }: FormMrRoyAltFatKangaroo51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51 " + className : "tgh-uiverse-form-mr-roy-alt-fat-kangaroo-51"}
+      className={className ? "puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51 " + className : "puzel-uiverse-form-mr-roy-alt-fat-kangaroo-51"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

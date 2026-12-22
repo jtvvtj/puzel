@@ -8,7 +8,7 @@ export interface CardMijailvillegasKindGecko74Props {
 export function CardMijailvillegasKindGecko74({ text = "Instagram", className }: CardMijailvillegasKindGecko74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mijailvillegas-kind-gecko-74 " + className : "tgh-uiverse-card-mijailvillegas-kind-gecko-74"}
+      className={className ? "puzel-uiverse-card-mijailvillegas-kind-gecko-74 " + className : "puzel-uiverse-card-mijailvillegas-kind-gecko-74"}
       style={{ display: "contents" }}
     >
       <div className="card">

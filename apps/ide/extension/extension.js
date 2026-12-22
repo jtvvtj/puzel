@@ -29,22 +29,23 @@ function userSetting(key) {
   return i?.globalValue ?? i?.defaultValue
 }
 
-function tghRoot() {
-  const cfg = userSetting('tghRoot')
-  if (typeof cfg === 'string' && cfg) return cfg
-  if (process.env.TGH_ROOT) return process.env.TGH_ROOT
+function puzelRoot() {
+  // «puzel.tghRoot» y TGH_ROOT son los nombres de antes: siguen valiendo para quien ya los tenía puestos
+  for (const cfg of [userSetting('root'), userSetting('tghRoot')]) if (typeof cfg === 'string' && cfg) return cfg
+  const env = process.env.PUZEL_ROOT || process.env.TGH_ROOT
+  if (env) return env
   // el script de compilación del IDE deja aquí la carpeta del repo con el que se armó
-  const baked = join(__dirname, 'tgh-root.json')
+  const baked = join(__dirname, 'puzel-root.json')
   if (existsSync(baked)) return JSON.parse(readFileSync(baked, 'utf8')).root
   return ''
 }
 
 function puzelBin() {
-  const root = tghRoot()
+  const root = puzelRoot()
   const bin = root && join(root, 'packages', 'puzel', 'bin', 'puzel.mjs')
   if (!bin || !existsSync(bin)) {
-    vscode.window.showErrorMessage('No encuentro Puzel. Indica la carpeta del repo de tgh en el ajuste «puzel.tghRoot».', 'Abrir ajuste').then((a) => {
-      if (a) vscode.commands.executeCommand('workbench.action.openSettings', 'puzel.tghRoot')
+    vscode.window.showErrorMessage('No encuentro Puzel. Indica la carpeta del repo de Puzel en el ajuste «puzel.root».', 'Abrir ajuste').then((a) => {
+      if (a) vscode.commands.executeCommand('workbench.action.openSettings', 'puzel.root')
     })
     return null
   }
@@ -86,7 +87,7 @@ function studioUrl() {
 let knownIds = null
 function isKnownId(id) {
   if (!knownIds) {
-    const p = join(tghRoot(), 'packages', 'puzel', 'dist', 'index.json')
+    const p = join(puzelRoot(), 'packages', 'puzel', 'dist', 'index.json')
     try {
       knownIds = new Set(JSON.parse(readFileSync(p, 'utf8')).pieces.map((x) => x.id))
     } catch {
@@ -109,7 +110,7 @@ async function isUp(url) {
 async function ensureStudio() {
   const url = studioUrl()
   if (await isUp(url)) return true
-  const root = tghRoot()
+  const root = puzelRoot()
   if (!root || !existsSync(join(root, 'package.json'))) {
     puzelBin()
     return false

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-spacious74-terrible-mole-30 .button {
+.puzel-uiverse-button-spacious74-terrible-mole-30 .button {
   cursor: pointer;
   border: solid 4px #161616;
   border-top: none;
@@ -8,7 +8,7 @@
     0px 12px 45px -15px #00000071;
   transition: all 0.3s ease;
 }
-.tgh-uiverse-button-spacious74-terrible-mole-30 .inner {
+.puzel-uiverse-button-spacious74-terrible-mole-30 .inner {
   padding: 12px 30px;
   font-size: 1.5rem;
   display: flex;
@@ -22,20 +22,20 @@
   color: #fff;
   text-shadow: 1px 1px #000, 0 0 9px #fff;
 }
-.tgh-uiverse-button-spacious74-terrible-mole-30 .svgs {
+.puzel-uiverse-button-spacious74-terrible-mole-30 .svgs {
   position: relative;
   margin-top: 9px;
   z-index: 10;
 }
-.tgh-uiverse-button-spacious74-terrible-mole-30 .svgs > * {
+.puzel-uiverse-button-spacious74-terrible-mole-30 .svgs > * {
   filter: drop-shadow(0 0 6px #fff) drop-shadow(1px 1px 0px #000);
 }
-.tgh-uiverse-button-spacious74-terrible-mole-30 .svgs .svg-s {
+.puzel-uiverse-button-spacious74-terrible-mole-30 .svgs .svg-s {
   position: absolute;
   font-size: 0.8rem;
   left: 20px;
   top: -4px;
 }
-.tgh-uiverse-button-spacious74-terrible-mole-30 .button:active {
+.puzel-uiverse-button-spacious74-terrible-mole-30 .button:active {
   box-shadow: none;
 }

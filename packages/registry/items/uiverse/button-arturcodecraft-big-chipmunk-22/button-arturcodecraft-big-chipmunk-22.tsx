@@ -6,7 +6,7 @@ export interface ButtonArturcodecraftBigChipmunk22Props {
 export function ButtonArturcodecraftBigChipmunk22({ className }: ButtonArturcodecraftBigChipmunk22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-arturcodecraft-big-chipmunk-22 " + className : "tgh-uiverse-button-arturcodecraft-big-chipmunk-22"}
+      className={className ? "puzel-uiverse-button-arturcodecraft-big-chipmunk-22 " + className : "puzel-uiverse-button-arturcodecraft-big-chipmunk-22"}
       style={{ display: "contents" }}
     >
       <div className="background">

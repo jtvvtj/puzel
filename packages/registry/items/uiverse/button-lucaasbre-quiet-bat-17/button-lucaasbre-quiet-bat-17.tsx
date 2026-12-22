@@ -6,7 +6,7 @@ export interface ButtonLucaasbreQuietBat17Props {
 export function ButtonLucaasbreQuietBat17({ className }: ButtonLucaasbreQuietBat17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-lucaasbre-quiet-bat-17 " + className : "tgh-uiverse-button-lucaasbre-quiet-bat-17"}
+      className={className ? "puzel-uiverse-button-lucaasbre-quiet-bat-17 " + className : "puzel-uiverse-button-lucaasbre-quiet-bat-17"}
       style={{ display: "contents" }}
     >
       <button>

@@ -6,7 +6,7 @@ export interface InputMarcos700xHotDragonfly100Props {
 export function InputMarcos700xHotDragonfly100({ className }: InputMarcos700xHotDragonfly100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-marcos700x-hot-dragonfly-100 " + className : "tgh-uiverse-input-marcos700x-hot-dragonfly-100"}
+      className={className ? "puzel-uiverse-input-marcos700x-hot-dragonfly-100 " + className : "puzel-uiverse-input-marcos700x-hot-dragonfly-100"}
       style={{ display: "contents" }}
     >
       <div className="containerInput"><input placeholder="Type for validate" type="text" /></div>

@@ -8,7 +8,7 @@ export interface ValidatorPasswordRequirementValidatorProps {
 export function ValidatorPasswordRequirementValidator({ text = "Must be more than 8 characters, including", className }: ValidatorPasswordRequirementValidatorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input

@@ -1,4 +1,4 @@
-.tgh-uiverse-input-blackisplay-black-tiger-82 .dateInput {
+.puzel-uiverse-input-blackisplay-black-tiger-82 .dateInput {
   margin-left: auto;
   margin-right: auto;
   height: 2.5em;
@@ -17,7 +17,7 @@
     height 0.5s ease, width 0.5s ease, filter 0.5s ease;
 }
 
-.tgh-uiverse-input-blackisplay-black-tiger-82 .dateInput:focus {
+.puzel-uiverse-input-blackisplay-black-tiger-82 .dateInput:focus {
   outline-offset: 0.5em;
   outline-color: rgba(0, 0, 0, 0.228);
   transition: 0.2s;
@@ -27,7 +27,7 @@
   filter: drop-shadow(-7px 7px 10px #00000059);
 }
 
-.tgh-uiverse-input-blackisplay-black-tiger-82 .dateInput::placeholder {
+.puzel-uiverse-input-blackisplay-black-tiger-82 .dateInput::placeholder {
   padding-left: 0.8em;
   font-family: Arial, Helvetica, sans-serif;
   font-weight: 500;
@@ -36,7 +36,7 @@
   transition: transform 0.5s ease;
 }
 
-.tgh-uiverse-input-blackisplay-black-tiger-82 .dateInput:focus::placeholder {
+.puzel-uiverse-input-blackisplay-black-tiger-82 .dateInput:focus::placeholder {
   transform: translateX(-85px);
   transition: 0.5s;
 }

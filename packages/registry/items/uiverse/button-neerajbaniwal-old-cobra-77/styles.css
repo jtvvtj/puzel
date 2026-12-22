@@ -1,16 +1,16 @@
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 .container {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 .container {
   width: 150px;
   height: 130px;
   padding-top: 20px;
   margin: 50px auto;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 #power {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 #power {
   position: absolute;
   left: -9999px;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 label {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 label {
   display: block;
   width: 100px;
   height: 100px;
@@ -50,13 +50,13 @@
   transition: all 0.1s ease-in-out;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 label:after, .tgh-uiverse-button-neerajbaniwal-old-cobra-77 label:before {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 label:after, .puzel-uiverse-button-neerajbaniwal-old-cobra-77 label:before {
   display: block;
   content: "";
   position: absolute;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 label:before {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 label:before {
   width: 150px;
   height: 150px;
   border-radius: 20px;
@@ -81,7 +81,7 @@
   z-index: -2;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 label:after {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 label:after {
   width: 130px;
   height: 130px;
   border-radius: 50%;
@@ -108,7 +108,7 @@
   background: linear-gradient(top, #ddd 0%, #ddd 30%, #eee 82%, #efefef 100%);
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 .light {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 .light {
   display: block;
   width: 12px;
   height: 12px;
@@ -142,7 +142,7 @@
   transition: all 0.1s ease-in-out;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 .icon-off {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 .icon-off {
   position: absolute;
   top: 0;
   left: 0;
@@ -157,7 +157,7 @@
   transition: all 0.1s ease-in-out;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 .icon-off:after {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 .icon-off:after {
   display: block;
   content: "";
   position: absolute;
@@ -174,7 +174,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 .icon-off:before {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 .icon-off:before {
   display: block;
   content: "";
   position: absolute;
@@ -194,7 +194,7 @@
   transition: all 0.1s ease-in-out;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label {
   background: -webkit-radial-gradient(
     center,
     ellipse cover,
@@ -220,7 +220,7 @@
   transition: all 0.1s linear;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .light {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .light {
   background: -webkit-radial-gradient(
     center,
     ellipse cover,
@@ -246,18 +246,18 @@
   transition: all 0.1s linear;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .icon-off {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .icon-off {
   background: transparent;
   box-shadow: inset 0 0 5px 0 #777;
   transition: all 0.1s linear;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .icon-off:after {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .icon-off:after {
   background: inherit;
   box-shadow: 0 0 5px 0 #777;
 }
 
-.tgh-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .icon-off:before {
+.puzel-uiverse-button-neerajbaniwal-old-cobra-77 #power:checked + label .icon-off:before {
   background: #ddd;
   border-color: #dfdfdf;
   box-shadow: inherit;

@@ -1,0 +1,94 @@
+{
+  "name": "product-detail",
+  "title": "Detalle de producto",
+  "description": "Producto con galería, colores, tallas, cantidad, envío y agregar al carrito (usa Button de rn-reusables).",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "producto",
+    "ecommerce",
+    "tienda"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "ProductDetail",
+  "files": [
+    "product-detail.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit",
+    "rn-reusables/button"
+  ],
+  "props": {
+    "name": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Zapatillas Trail Andes"
+    },
+    "brand": {
+      "type": "text",
+      "label": "Marca",
+      "default": "Cordillera Outdoor"
+    },
+    "price": {
+      "type": "text",
+      "label": "Precio",
+      "default": "$64.990"
+    },
+    "oldPrice": {
+      "type": "text",
+      "label": "Precio anterior",
+      "default": "$79.990"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Suela de alto agarre para senderos húmedos, membrana impermeable y plantilla de espuma reciclada. Pensadas para el sur de Chile."
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#0f766e"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "rating": {
+      "type": "number",
+      "label": "Calificación",
+      "default": 4.8,
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/product-detail",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

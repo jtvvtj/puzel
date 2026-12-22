@@ -1,4 +1,4 @@
-.tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 .one-div {
+.puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 .one-div {
   margin-top: 40px;
   width: 300px;
   height: 300px;
@@ -11,7 +11,7 @@
   flex-direction: row;
 }
 
-.tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 .one-div::before {
+.puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 .one-div::before {
   content: '';
   height: 90px;
   width: 90px;
@@ -24,7 +24,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 .one-div::after {
+.puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 .one-div::after {
   content: '😋';
   filter: hue-rotate(130deg);
   font-size: 10em;
@@ -33,10 +33,10 @@
   text-align: center;
   top: 33%;
   left: 37%;
-  animation: txt-tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 1s infinite alternate;
+  animation: txt-puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 1s infinite alternate;
 }
 
-@keyframes txt-tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 {
+@keyframes txt-puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 {
   0% {
     opacity: 0.1;
   }
@@ -46,7 +46,7 @@
   }
 }
 
-@keyframes intro-tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 {
+@keyframes intro-puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 {
   0% {
     top: -100px;
   }

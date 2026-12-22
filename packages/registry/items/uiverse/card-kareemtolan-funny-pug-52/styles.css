@@ -1,4 +1,4 @@
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .card {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .card {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -11,7 +11,7 @@
   font-size: 1.2rem;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .heading {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .heading {
   font-size: 2rem;
   font-weight: bold;
   margin-bottom: 20px;
@@ -19,11 +19,11 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .heading span {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .heading span {
   color: #03DAC6;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .content {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .content {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -31,7 +31,7 @@
   margin-bottom: 30px;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .item {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .item {
   display: flex;
   align-items: center;
   margin: 0 20px;
@@ -42,31 +42,31 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .item:hover {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .item:hover {
   transform: scale(1.05);
   color: #03DAC6;
   text-shadow: 0px 0px 20px #03DAC6;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .item svg {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .item svg {
   width: 30px;
   height: 30px;
   margin-right: 10px;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .item--create svg path {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .item--create svg path {
   fill: #03DAC6;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .item--post svg path {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .item--post svg path {
   fill: #BB86FC;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 .item--inspire svg path {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 .item--inspire svg path {
   fill: #FF9800;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 button {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 button {
   background-color: #03DAC6;
   border: none;
   border-radius: 5px;
@@ -78,7 +78,7 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-card-kareemtolan-funny-pug-52 button:hover {
+.puzel-uiverse-card-kareemtolan-funny-pug-52 button:hover {
   background-color: #BB86FC;
   box-shadow: 0px 0px 20px #BB86FC, 0px 0px 40px #BB86FC, 0px 0px 60px #BB86FC;
 }

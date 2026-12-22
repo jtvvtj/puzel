@@ -1,4 +1,4 @@
-.tgh-uiverse-button-andibumann-wet-robin-100 .join-now-button {
+.puzel-uiverse-button-andibumann-wet-robin-100 .join-now-button {
   background-color: #ff69b4; /* Grundfarbe (Pink) */
   background-image: linear-gradient(
     to right,
@@ -23,6 +23,6 @@
   display: inline-block;
 }
 
-.tgh-uiverse-button-andibumann-wet-robin-100 .join-now-button:hover {
+.puzel-uiverse-button-andibumann-wet-robin-100 .join-now-button:hover {
   background-position: right; /* Animation des Farbverlaufs */
 }

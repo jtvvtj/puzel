@@ -1,4 +1,4 @@
-.tgh-uiverse-input-akshat-patel28-tender-dolphin-38 .input-div {
+.puzel-uiverse-input-akshat-patel28-tender-dolphin-38 .input-div {
   position: relative;
   width: 100px;
   height: 100px;
@@ -9,17 +9,17 @@
   align-items: center;
   overflow: hidden;
   box-shadow: 0px 0px 100px rgb(1, 235, 252) , inset 0px 0px 10px rgb(1, 235, 252),0px 0px 5px rgb(255, 255, 255);
-  animation: flicker-tgh-uiverse-input-akshat-patel28-tender-dolphin-38 2s linear infinite;
+  animation: flicker-puzel-uiverse-input-akshat-patel28-tender-dolphin-38 2s linear infinite;
 }
 
-.tgh-uiverse-input-akshat-patel28-tender-dolphin-38 .icon {
+.puzel-uiverse-input-akshat-patel28-tender-dolphin-38 .icon {
   color: rgb(1, 235, 252);
   font-size: 2rem;
   cursor: pointer;
-  animation: iconflicker-tgh-uiverse-input-akshat-patel28-tender-dolphin-38 2s linear infinite;
+  animation: iconflicker-puzel-uiverse-input-akshat-patel28-tender-dolphin-38 2s linear infinite;
 }
 
-.tgh-uiverse-input-akshat-patel28-tender-dolphin-38 .input {
+.puzel-uiverse-input-akshat-patel28-tender-dolphin-38 .input {
   position: absolute;
   opacity: 0;
   width: 100%;
@@ -27,7 +27,7 @@
   cursor: pointer !important;
 }
 
-@keyframes flicker-tgh-uiverse-input-akshat-patel28-tender-dolphin-38 {
+@keyframes flicker-puzel-uiverse-input-akshat-patel28-tender-dolphin-38 {
   0% {
     border: 2px solid rgb(1, 235, 252);
     box-shadow: 0px 0px 100px rgb(1, 235, 252) , inset 0px 0px 10px rgb(1, 235, 252),0px 0px 5px rgb(255, 255, 255);
@@ -59,7 +59,7 @@
   }
 }
 
-@keyframes iconflicker-tgh-uiverse-input-akshat-patel28-tender-dolphin-38 {
+@keyframes iconflicker-puzel-uiverse-input-akshat-patel28-tender-dolphin-38 {
   0% {
     opacity: 1;
   }

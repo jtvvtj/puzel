@@ -14,7 +14,7 @@ type Rect = { x: number; y: number; w: number; h: number }
 type Guides = { v: number[]; h: number[] }
 type Next = FreeDoc | ((d: FreeDoc) => FreeDoc)
 
-export const ITEM_MIME = 'application/x-tgh-item'
+export const ITEM_MIME = 'application/x-puzel-item'
 
 /** Ajuste a guías: el borde/centro más cercano dentro de `tol` px. */
 export function snapRect(r: Rect, others: Rect[], W: number, tol: number, edges: { x: number[]; y: number[] } = { x: [r.x, r.x + r.w / 2, r.x + r.w], y: [r.y, r.y + r.h / 2, r.y + r.h] }) {
@@ -333,7 +333,7 @@ const ElView = memo(function ElView({ el, selected, editing, onPointerDown, onDo
           type="button"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={onPickImage}
-          className="tgh-dots grid size-full place-items-center rounded-[inherit] border-2 border-dashed border-zinc-300 text-zinc-500 hover:border-primary hover:text-enlace"
+          className="puzel-dots grid size-full place-items-center rounded-[inherit] border-2 border-dashed border-zinc-300 text-zinc-500 hover:border-primary hover:text-enlace"
           style={{ borderRadius: Number(p.radius) }}
         >
           <span className="flex flex-col items-center gap-2 text-sm font-medium">

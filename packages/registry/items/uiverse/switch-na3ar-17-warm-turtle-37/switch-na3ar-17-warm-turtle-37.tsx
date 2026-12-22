@@ -8,7 +8,7 @@ export interface SwitchNa3ar17WarmTurtle37Props {
 export function SwitchNa3ar17WarmTurtle37({ text = "Play", className }: SwitchNa3ar17WarmTurtle37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-na3ar-17-warm-turtle-37 " + className : "tgh-uiverse-switch-na3ar-17-warm-turtle-37"}
+      className={className ? "puzel-uiverse-switch-na3ar-17-warm-turtle-37 " + className : "puzel-uiverse-switch-na3ar-17-warm-turtle-37"}
       style={{ display: "contents" }}
     >
       <div className="container">

@@ -1,4 +1,4 @@
-@keyframes glowing-pulse-tgh-uiverse-button-khaledmatalkah-odd-gecko-75 {
+@keyframes glowing-pulse-puzel-uiverse-button-khaledmatalkah-odd-gecko-75 {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
   }
@@ -12,7 +12,7 @@
   }
 }
 
-.tgh-uiverse-button-khaledmatalkah-odd-gecko-75 .button {
+.puzel-uiverse-button-khaledmatalkah-odd-gecko-75 .button {
   position: relative;
   display: inline-block;
   background: linear-gradient(to right, #FFB900, #FF7730);
@@ -23,10 +23,10 @@
   font-size: 18px;
   text-transform: uppercase;
   box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-  animation: glowing-pulse-tgh-uiverse-button-khaledmatalkah-odd-gecko-75 2s infinite;
+  animation: glowing-pulse-puzel-uiverse-button-khaledmatalkah-odd-gecko-75 2s infinite;
 }
 
-.tgh-uiverse-button-khaledmatalkah-odd-gecko-75 .button::before {
+.puzel-uiverse-button-khaledmatalkah-odd-gecko-75 .button::before {
   content: "";
   position: absolute;
   top: -5px;
@@ -40,6 +40,6 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-button-khaledmatalkah-odd-gecko-75 .button:hover::before {
+.puzel-uiverse-button-khaledmatalkah-odd-gecko-75 .button:hover::before {
   opacity: 1;
 }

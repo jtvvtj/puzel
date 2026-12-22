@@ -6,7 +6,7 @@ export interface ButtonCarlosVargsPinkLadybug22Props {
 export function ButtonCarlosVargsPinkLadybug22({ className }: ButtonCarlosVargsPinkLadybug22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-carlos-vargs-pink-ladybug-22 " + className : "tgh-uiverse-button-carlos-vargs-pink-ladybug-22"}
+      className={className ? "puzel-uiverse-button-carlos-vargs-pink-ladybug-22 " + className : "puzel-uiverse-button-carlos-vargs-pink-ladybug-22"}
       style={{ display: "contents" }}
     >
       <button className="button">

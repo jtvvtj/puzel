@@ -6,7 +6,7 @@ export interface InputLiDehengRottenBullfrog77Props {
 export function InputLiDehengRottenBullfrog77({ className }: InputLiDehengRottenBullfrog77Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-li-deheng-rotten-bullfrog-77 " + className : "tgh-uiverse-input-li-deheng-rotten-bullfrog-77"}
+      className={className ? "puzel-uiverse-input-li-deheng-rotten-bullfrog-77 " + className : "puzel-uiverse-input-li-deheng-rotten-bullfrog-77"}
       style={{ display: "contents" }}
     >
       <div className="search">

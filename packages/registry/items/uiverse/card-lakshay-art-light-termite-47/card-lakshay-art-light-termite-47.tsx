@@ -6,7 +6,7 @@ export interface CardLakshayArtLightTermite47Props {
 export function CardLakshayArtLightTermite47({ className }: CardLakshayArtLightTermite47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-lakshay-art-light-termite-47 " + className : "tgh-uiverse-card-lakshay-art-light-termite-47"}
+      className={className ? "puzel-uiverse-card-lakshay-art-light-termite-47 " + className : "puzel-uiverse-card-lakshay-art-light-termite-47"}
       style={{ display: "contents" }}
     >
       <div className="bo">

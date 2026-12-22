@@ -5,7 +5,7 @@
  *    en que se agregaron y el texto completo de la licencia (MIT y similares exigen conservarlo).
  * Los datos salen de `source` (item.json) y de library.json; no se le pide nada al modelo.
  */
-import type { ManifestEntry, ManifestLike } from '@tgh/exporter'
+import type { ManifestEntry, ManifestLike } from '@puzel/exporter'
 import { t as tr } from './idioma'
 
 export const CREDITS_FILE = 'CREDITS.md'

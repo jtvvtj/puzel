@@ -8,7 +8,7 @@ export interface ButtonHtwarriors108LazyOwl9Props {
 export function ButtonHtwarriors108LazyOwl9({ text = "Click Me", className }: ButtonHtwarriors108LazyOwl9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-htwarriors108-lazy-owl-9 " + className : "tgh-uiverse-button-htwarriors108-lazy-owl-9"}
+      className={className ? "puzel-uiverse-button-htwarriors108-lazy-owl-9 " + className : "puzel-uiverse-button-htwarriors108-lazy-owl-9"}
       style={{ display: "contents" }}
     >
       <button className="button">

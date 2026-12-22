@@ -8,7 +8,7 @@ export interface LoaderEscannordFastBear97Props {
 export function LoaderEscannordFastBear97({ className }: LoaderEscannordFastBear97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-escannord-fast-bear-97 " + className : "tgh-uiverse-loader-escannord-fast-bear-97"}
+      className={className ? "puzel-uiverse-loader-escannord-fast-bear-97 " + className : "puzel-uiverse-loader-escannord-fast-bear-97"}
       style={{ display: "contents" }}
     >
       <div className="loader">

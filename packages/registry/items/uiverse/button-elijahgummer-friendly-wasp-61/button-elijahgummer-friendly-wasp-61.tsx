@@ -8,7 +8,7 @@ export interface ButtonElijahgummerFriendlyWasp61Props {
 export function ButtonElijahgummerFriendlyWasp61({ text = "Send Message", className }: ButtonElijahgummerFriendlyWasp61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-elijahgummer-friendly-wasp-61 " + className : "tgh-uiverse-button-elijahgummer-friendly-wasp-61"}
+      className={className ? "puzel-uiverse-button-elijahgummer-friendly-wasp-61 " + className : "puzel-uiverse-button-elijahgummer-friendly-wasp-61"}
       style={{ display: "contents" }}
     >
       <div className="container">

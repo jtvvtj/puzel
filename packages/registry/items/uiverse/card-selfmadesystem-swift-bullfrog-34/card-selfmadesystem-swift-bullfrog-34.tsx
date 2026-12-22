@@ -8,7 +8,7 @@ export interface CardSelfmadesystemSwiftBullfrog34Props {
 export function CardSelfmadesystemSwiftBullfrog34({ text = "I do human things such as exist, eat foot, and work.", className }: CardSelfmadesystemSwiftBullfrog34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-selfmadesystem-swift-bullfrog-34 " + className : "tgh-uiverse-card-selfmadesystem-swift-bullfrog-34"}
+      className={className ? "puzel-uiverse-card-selfmadesystem-swift-bullfrog-34 " + className : "puzel-uiverse-card-selfmadesystem-swift-bullfrog-34"}
       style={{ display: "contents" }}
     >
       <div className="card">

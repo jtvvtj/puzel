@@ -66,20 +66,20 @@ export interface FetchJob {
 
 /**
  * Rutas:
- *   GET  /__tgh/libs                   librerías descargables
- *   POST /__tgh/libs/<lib>/fetch       inicia la descarga (+ miniaturas con ?thumbs=1); responde 202
- *   GET  /__tgh/libs/job               estado del trabajo (progreso, fin)
+ *   GET  /__puzel/libs                   librerías descargables
+ *   POST /__puzel/libs/<lib>/fetch       inicia la descarga (+ miniaturas con ?thumbs=1); responde 202
+ *   GET  /__puzel/libs/job               estado del trabajo (progreso, fin)
  * La descarga corre en el servidor: al regenerarse el manifest, Vite recarga la página, y el trabajo sigue.
  */
 export function libFetch(reg: string, studio: string): Plugin {
   let job: FetchJob | null = null
   return {
-    name: 'tgh-lib-fetch',
+    name: 'puzel-lib-fetch',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url ?? '/', 'http://x')
-        if (!url.pathname.startsWith('/__tgh/libs')) return next()
+        if (!url.pathname.startsWith('/__puzel/libs')) return next()
         // mismo origen: Vite acepta CORS desde otros puertos de localhost
         const origen = req.headers.origin
         if (!LOCAL.test(req.headers.host ?? '') || (origen !== undefined && origen !== `http://${req.headers.host}`)) {
@@ -92,10 +92,10 @@ export function libFetch(reg: string, studio: string): Plugin {
           res.setHeader('cache-control', 'no-store')
           res.end(JSON.stringify(body))
         }
-        if (req.method === 'GET' && url.pathname === '/__tgh/libs') return json(200, downloadableLibs(reg))
-        if (req.method === 'GET' && url.pathname === '/__tgh/libs/job') return json(200, job)
-        const m = /^\/__tgh\/libs\/([a-z0-9-]+)\/fetch$/.exec(url.pathname)
-        if (req.method !== 'POST' || !m || req.headers['x-tgh-action'] !== 'fetch-lib') return json(400, null)
+        if (req.method === 'GET' && url.pathname === '/__puzel/libs') return json(200, downloadableLibs(reg))
+        if (req.method === 'GET' && url.pathname === '/__puzel/libs/job') return json(200, job)
+        const m = /^\/__puzel\/libs\/([a-z0-9-]+)\/fetch$/.exec(url.pathname)
+        if (req.method !== 'POST' || !m || req.headers['x-puzel-action'] !== 'fetch-lib') return json(400, null)
         const lib = m[1]!
         if (!downloadableLibs(reg).some((l) => l.library === lib)) return json(404, null)
         if (job?.running) return json(409, { message: 'Ya hay una descarga en curso.' })
@@ -137,7 +137,7 @@ export function libFetch(reg: string, studio: string): Plugin {
             if (ok && thumbs && fetchedIds.length) {
               // miniaturas y estado ok/broken solo de las piezas recién descargadas
               push({ phase: 'thumbs', type: 'start', message: `Generando ${fetchedIds.length} miniaturas en tu máquina…` })
-              const dir = mkdtempSync(join(tmpdir(), 'tgh-thumbs-'))
+              const dir = mkdtempSync(join(tmpdir(), 'puzel-thumbs-'))
               writeFileSync(join(dir, 'ids.txt'), fetchedIds.join('\n'))
               await step(process.execPath, ['--import', 'tsx', join(studio, 'scripts', 'smoke.ts'), '--ids-file', join(dir, 'ids.txt'), '--url', origin, '--concurrency', '2'], studio, 'thumbs')
               rmSync(dir, { recursive: true, force: true })

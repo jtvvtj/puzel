@@ -1,4 +1,4 @@
-.tgh-uiverse-button-mrhyddenn-stale-cheetah-42 button {
+.puzel-uiverse-button-mrhyddenn-stale-cheetah-42 button {
   position: relative;
   padding: 10px 20px;
   border-radius: 7px;
@@ -16,7 +16,7 @@
   transition: all 0.2s ease-in;
 }
 
-.tgh-uiverse-button-mrhyddenn-stale-cheetah-42 button:hover {
+.puzel-uiverse-button-mrhyddenn-stale-cheetah-42 button:hover {
   background: rgb(61, 106, 255);
   box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
   -webkit-transition: all 0.2s ease-out;
@@ -24,13 +24,13 @@
   transition: all 0.2s ease-out;
 }
 
-.tgh-uiverse-button-mrhyddenn-stale-cheetah-42 button:hover::before {
-  -webkit-animation: sh02-tgh-uiverse-button-mrhyddenn-stale-cheetah-42 0.5s 0s linear;
-  -moz-animation: sh02-tgh-uiverse-button-mrhyddenn-stale-cheetah-42 0.5s 0s linear;
-  animation: sh02-tgh-uiverse-button-mrhyddenn-stale-cheetah-42 0.5s 0s linear;
+.puzel-uiverse-button-mrhyddenn-stale-cheetah-42 button:hover::before {
+  -webkit-animation: sh02-puzel-uiverse-button-mrhyddenn-stale-cheetah-42 0.5s 0s linear;
+  -moz-animation: sh02-puzel-uiverse-button-mrhyddenn-stale-cheetah-42 0.5s 0s linear;
+  animation: sh02-puzel-uiverse-button-mrhyddenn-stale-cheetah-42 0.5s 0s linear;
 }
 
-.tgh-uiverse-button-mrhyddenn-stale-cheetah-42 button::before {
+.puzel-uiverse-button-mrhyddenn-stale-cheetah-42 button::before {
   content: '';
   display: block;
   width: 0px;
@@ -48,7 +48,7 @@
   transform: skewX(-20deg);
 }
 
-@keyframes sh02-tgh-uiverse-button-mrhyddenn-stale-cheetah-42 {
+@keyframes sh02-puzel-uiverse-button-mrhyddenn-stale-cheetah-42 {
   from {
     opacity: 0;
     left: 0%;
@@ -64,7 +64,7 @@
   }
 }
 
-.tgh-uiverse-button-mrhyddenn-stale-cheetah-42 button:active {
+.puzel-uiverse-button-mrhyddenn-stale-cheetah-42 button:active {
   box-shadow: 0 0 0 0 transparent;
   -webkit-transition: box-shadow 0.2s ease-in;
   -moz-transition: box-shadow 0.2s ease-in;

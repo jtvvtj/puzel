@@ -6,7 +6,7 @@
  *
  * No clona el repo: lista el árbol con `gh api …/git/trees/main?recursive=1` y baja cada
  * `.html` por raw.githubusercontent.com, todo en memoria. Cada snippet pasa por
- * `@tgh/html2jsx` (`buildHtmlItem`): HTML → TSX, `<style>` → `styles.css` aislado con
+ * `@puzel/html2jsx` (`buildHtmlItem`): HTML → TSX, `<style>` → `styles.css` aislado con
  * `scopeCss` (o Tailwind puro sin styles.css).
  *
  * Filtros de calidad: sin <script>, sin manejadores inline, sin recursos externos
@@ -22,8 +22,8 @@ import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
-import { writeRegistryItem } from '@tgh/html2jsx/node'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
+import { writeRegistryItem } from '@puzel/html2jsx/node'
 import type ts from 'typescript'
 
 const require = createRequire(import.meta.url)
@@ -254,7 +254,7 @@ function writeLibraryFiles() {
         license: 'MIT',
         licenseKind: 'permissive',
         notes:
-          'Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @tgh/html2jsx. Cada item acredita a su autor original.',
+          'Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @puzel/html2jsx. Cada item acredita a su autor original.',
       },
       null,
       2,

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button {
   background-color: #c47dfb;
   background-image: linear-gradient(to bottom, #d992ff, #c47dfb);
   border: none;
@@ -22,25 +22,25 @@
   transform: perspective(500px) rotateX(0deg);
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button:hover {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button:hover {
   background-color: #b46cea;
   transform: perspective(500px) rotateX(5deg);
-  animation: glow-tgh-uiverse-button-hssqrshi-light-rattlesnake-90 1.5s infinite alternate;
+  animation: glow-puzel-uiverse-button-hssqrshi-light-rattlesnake-90 1.5s infinite alternate;
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button:focus {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button:focus {
   outline: none;
   box-shadow: 0 0 0 4px rgba(196, 125, 251, 0.5);
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button:active {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button:active {
   transform: perspective(500px) rotateX(-5deg) translateY(2px);
   box-shadow:
     0 4px 8px rgba(0, 0, 0, 0.2),
     0 10px 15px rgba(0, 0, 0, 0.2);
 }
 
-@keyframes glow-tgh-uiverse-button-hssqrshi-light-rattlesnake-90 {
+@keyframes glow-puzel-uiverse-button-hssqrshi-light-rattlesnake-90 {
   0% {
     box-shadow:
       0 0 10px rgba(196, 125, 251, 0.5),
@@ -55,26 +55,26 @@
   }
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button .text {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button .text {
   transition:
     transform 0.3s ease,
     color 0.3s ease,
     font-size 0.3s ease;
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button:hover .text {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button:hover .text {
   transform: scale(1.2);
   font-size: 18px;
   color: #e0bbff;
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .arrow {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .arrow {
   display: inline-block;
   margin-left: 8px;
   transition: transform 0.3s ease;
   font-size: 16px;
 }
 
-.tgh-uiverse-button-hssqrshi-light-rattlesnake-90 .button:hover .arrow {
+.puzel-uiverse-button-hssqrshi-light-rattlesnake-90 .button:hover .arrow {
   transform: translateX(5px);
 }

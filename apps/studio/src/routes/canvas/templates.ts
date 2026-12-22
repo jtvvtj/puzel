@@ -5,7 +5,7 @@
  * renderizan igual en el canvas y en el código exportado, y no dependen de que un item del
  * registry esté probado. Cada llamada a `build()` crea ids nuevos.
  */
-import { PRIMITIVES_BY_NAME } from '@tgh/exporter'
+import { PRIMITIVES_BY_NAME } from '@puzel/exporter'
 
 type Props = Record<string, unknown>
 export type TemplateNode = { type: string; props: Props }

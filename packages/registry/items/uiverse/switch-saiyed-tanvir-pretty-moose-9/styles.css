@@ -1,15 +1,15 @@
-.tgh-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl {
+.puzel-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl {
   position: relative;
   display: inline-block;
   width: 5em;
   height: 1em;
 }
 
-.tgh-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl input {
+.puzel-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl input {
   display: none;
 }
 
-.tgh-uiverse-switch-saiyed-tanvir-pretty-moose-9 .slider {
+.puzel-uiverse-switch-saiyed-tanvir-pretty-moose-9 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -21,7 +21,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-saiyed-tanvir-pretty-moose-9 .slider:before {
+.puzel-uiverse-switch-saiyed-tanvir-pretty-moose-9 .slider:before {
   position: absolute;
   content: "";
   height: 3.4em;
@@ -34,10 +34,10 @@
   transition: 1s cubic-bezier(0.49, -1.3, 0.45, 2.44);
 }
 
-.tgh-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl input:checked + .slider {
+.puzel-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl input:checked + .slider {
   background-color: #2196F3;
 }
 
-.tgh-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl input:checked + .slider:before {
+.puzel-uiverse-switch-saiyed-tanvir-pretty-moose-9 .tgl input:checked + .slider:before {
   transform: translateX(2.5em) rotateZ(-180deg);
 }

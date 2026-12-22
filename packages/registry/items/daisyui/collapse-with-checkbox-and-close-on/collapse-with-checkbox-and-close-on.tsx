@@ -8,7 +8,7 @@ export interface CollapseWithCheckboxAndCloseOnProps {
 export function CollapseWithCheckboxAndCloseOn({ text = "Click the \"Sign Up\" button in the top right corner and follow the registration process.", className }: CollapseWithCheckboxAndCloseOnProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="collapse bg-base-100 border border-base-300">

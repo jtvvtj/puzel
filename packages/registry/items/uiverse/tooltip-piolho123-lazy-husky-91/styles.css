@@ -1,5 +1,5 @@
 /* This is an example, feel free to delete this code */
-.tgh-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip-container {
+.puzel-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip-container {
   border-radius: 20px;
   --background: #f1f;
   position: relative;
@@ -15,7 +15,7 @@
     rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
 }
 
-.tgh-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip {
+.puzel-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip {
   border: 1px solid #f1f;
   border-radius: 20px;
   position: absolute;
@@ -35,7 +35,7 @@
     rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
 }
 
-.tgh-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip::before {
+.puzel-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.6em;
@@ -46,7 +46,7 @@
   background: var(--background);
 }
 
-.tgh-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-piolho123-lazy-husky-91 .tooltip-container:hover .tooltip {
   top: -100%;
   opacity: 1;
   visibility: visible;

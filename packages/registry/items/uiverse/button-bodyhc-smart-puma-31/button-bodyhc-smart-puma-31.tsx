@@ -8,7 +8,7 @@ export interface ButtonBodyhcSmartPuma31Props {
 export function ButtonBodyhcSmartPuma31({ text = "Send Message", className }: ButtonBodyhcSmartPuma31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-bodyhc-smart-puma-31 " + className : "tgh-uiverse-button-bodyhc-smart-puma-31"}
+      className={className ? "puzel-uiverse-button-bodyhc-smart-puma-31 " + className : "puzel-uiverse-button-bodyhc-smart-puma-31"}
       style={{ display: "contents" }}
     >
       <button className="send-button">

@@ -6,7 +6,7 @@ export interface InputYaya12085NewRabbit37Props {
 export function InputYaya12085NewRabbit37({ className }: InputYaya12085NewRabbit37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-yaya12085-new-rabbit-37 " + className : "tgh-uiverse-input-yaya12085-new-rabbit-37"}
+      className={className ? "puzel-uiverse-input-yaya12085-new-rabbit-37 " + className : "puzel-uiverse-input-yaya12085-new-rabbit-37"}
       style={{ display: "contents" }}
     >
       <div className="wrapper">

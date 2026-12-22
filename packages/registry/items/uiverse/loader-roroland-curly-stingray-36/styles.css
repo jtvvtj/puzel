@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-roroland-curly-stingray-36 .loader {
+.puzel-uiverse-loader-roroland-curly-stingray-36 .loader {
   --col1: rgba(228, 19, 141, 0.925);
   --col2: rgb(255, 179, 80);
   font-size: 2em;
@@ -7,9 +7,9 @@
   position: relative;
 }
 
-.tgh-uiverse-loader-roroland-curly-stingray-36 .loader::after, .tgh-uiverse-loader-roroland-curly-stingray-36 .loader::before, .tgh-uiverse-loader-roroland-curly-stingray-36 .loader .text::after, .tgh-uiverse-loader-roroland-curly-stingray-36 .loader .text::before {
+.puzel-uiverse-loader-roroland-curly-stingray-36 .loader::after, .puzel-uiverse-loader-roroland-curly-stingray-36 .loader::before, .puzel-uiverse-loader-roroland-curly-stingray-36 .loader .text::after, .puzel-uiverse-loader-roroland-curly-stingray-36 .loader .text::before {
   perspective: 800px;
-  animation: anim-tgh-uiverse-loader-roroland-curly-stingray-36 2s ease-in-out infinite, dotMove-tgh-uiverse-loader-roroland-curly-stingray-36 10s ease-out alternate infinite, move-tgh-uiverse-loader-roroland-curly-stingray-36 10s linear infinite 1s;
+  animation: anim-puzel-uiverse-loader-roroland-curly-stingray-36 2s ease-in-out infinite, dotMove-puzel-uiverse-loader-roroland-curly-stingray-36 10s ease-out alternate infinite, move-puzel-uiverse-loader-roroland-curly-stingray-36 10s linear infinite 1s;
   ;
   content: '●';
   color: var(--col1);
@@ -19,22 +19,22 @@
   height: 5px;
 }
 
-.tgh-uiverse-loader-roroland-curly-stingray-36 .loader::before {
+.puzel-uiverse-loader-roroland-curly-stingray-36 .loader::before {
   animation-delay: 3s;
   color: var(--col1);
 }
 
-.tgh-uiverse-loader-roroland-curly-stingray-36 .loader .text::before {
+.puzel-uiverse-loader-roroland-curly-stingray-36 .loader .text::before {
   color: var(--col2);
   animation-delay: 2s;
 }
 
-.tgh-uiverse-loader-roroland-curly-stingray-36 .loader .text::after {
+.puzel-uiverse-loader-roroland-curly-stingray-36 .loader .text::after {
   color: var(--col2);
 }
 
-.tgh-uiverse-loader-roroland-curly-stingray-36 .loader .text {
-  animation: anim-tgh-uiverse-loader-roroland-curly-stingray-36 20s linear infinite, move-tgh-uiverse-loader-roroland-curly-stingray-36 10s linear infinite 1s;
+.puzel-uiverse-loader-roroland-curly-stingray-36 .loader .text {
+  animation: anim-puzel-uiverse-loader-roroland-curly-stingray-36 20s linear infinite, move-puzel-uiverse-loader-roroland-curly-stingray-36 10s linear infinite 1s;
   color: transparent;
   background-image: linear-gradient(90deg, 
   var(--col1) 0%,
@@ -47,7 +47,7 @@
   position: relative;
 }
 
-@keyframes anim-tgh-uiverse-loader-roroland-curly-stingray-36 {
+@keyframes anim-puzel-uiverse-loader-roroland-curly-stingray-36 {
   0%, 100% {
     text-shadow: 2px 0px 2px rgba(179, 158, 158, .5);
   }
@@ -59,7 +59,7 @@
   }
 }
 
-@keyframes move-tgh-uiverse-loader-roroland-curly-stingray-36 {
+@keyframes move-puzel-uiverse-loader-roroland-curly-stingray-36 {
   50% {
     translate: 0px 0px;
     rotate: x 60deg;
@@ -67,7 +67,7 @@
   }
 }
 
-@keyframes dotMove-tgh-uiverse-loader-roroland-curly-stingray-36 {
+@keyframes dotMove-puzel-uiverse-loader-roroland-curly-stingray-36 {
   0%, 100% {
     translate: -60px 300px;
   }

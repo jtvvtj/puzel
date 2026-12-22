@@ -6,7 +6,7 @@ export interface InputKrlozcjSplendidStarfish73Props {
 export function InputKrlozcjSplendidStarfish73({ className }: InputKrlozcjSplendidStarfish73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-krlozcj-splendid-starfish-73 " + className : "tgh-uiverse-input-krlozcj-splendid-starfish-73"}
+      className={className ? "puzel-uiverse-input-krlozcj-splendid-starfish-73 " + className : "puzel-uiverse-input-krlozcj-splendid-starfish-73"}
       style={{ display: "contents" }}
     >
       <div className="container">

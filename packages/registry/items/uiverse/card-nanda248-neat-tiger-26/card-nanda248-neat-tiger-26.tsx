@@ -8,7 +8,7 @@ export interface CardNanda248NeatTiger26Props {
 export function CardNanda248NeatTiger26({ text = "A", className }: CardNanda248NeatTiger26Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-nanda248-neat-tiger-26 " + className : "tgh-uiverse-card-nanda248-neat-tiger-26"}
+      className={className ? "puzel-uiverse-card-nanda248-neat-tiger-26 " + className : "puzel-uiverse-card-nanda248-neat-tiger-26"}
       style={{ display: "contents" }}
     >
       <div className="main">

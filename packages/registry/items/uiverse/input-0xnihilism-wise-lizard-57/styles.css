@@ -1,4 +1,4 @@
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__container {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__container {
   position: relative;
   background: #f0f0f0;
   padding: 20px;
@@ -15,12 +15,12 @@
   box-shadow: 10px 10px 0 #000;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__container:hover {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__container:hover {
   transform: rotateX(5deg) rotateY(1 deg) scale(1.05);
   box-shadow: 25px 25px 0 -5px #e9b50b, 25px 25px 0 0 #000;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .shadow__input {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .shadow__input {
   content: "";
   position: absolute;
   width: 100%;
@@ -37,7 +37,7 @@
   filter: blur(20px);
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__button__shadow {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__button__shadow {
   cursor: pointer;
   border: 3px solid #000;
   background: #e9b50b;
@@ -53,19 +53,19 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__button__shadow:hover {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__button__shadow:hover {
   background: #e9b50b;
   transform: translateZ(10px) translateX(-5px) translateY(-5px);
   box-shadow: 5px 5px 0 0 #000;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__button__shadow svg {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__button__shadow svg {
   fill: #000;
   width: 25px;
   height: 25px;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__search {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__search {
   width: 100%;
   outline: none;
   border: 3px solid #000;
@@ -81,19 +81,19 @@
   letter-spacing: -0.5px;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__search::placeholder {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__search::placeholder {
   color: #666;
   font-weight: bold;
   text-transform: uppercase;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__search:hover, .tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__search:focus {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__search:hover, .puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__search:focus {
   background: #f0f0f0;
   transform: translateZ(20px) translateX(-5px) translateY(-5px);
   box-shadow: 5px 5px 0 0 #000;
 }
 
-.tgh-uiverse-input-0xnihilism-wise-lizard-57 .input__container::before {
+.puzel-uiverse-input-0xnihilism-wise-lizard-57 .input__container::before {
   content: "USERNAME";
   position: absolute;
   top: -15px;

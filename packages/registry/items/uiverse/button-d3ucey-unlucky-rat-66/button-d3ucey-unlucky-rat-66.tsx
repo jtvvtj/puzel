@@ -8,7 +8,7 @@ export interface ButtonD3uceyUnluckyRat66Props {
 export function ButtonD3uceyUnluckyRat66({ text = "Download", className }: ButtonD3uceyUnluckyRat66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-d3ucey-unlucky-rat-66 " + className : "tgh-uiverse-button-d3ucey-unlucky-rat-66"}
+      className={className ? "puzel-uiverse-button-d3ucey-unlucky-rat-66 " + className : "puzel-uiverse-button-d3ucey-unlucky-rat-66"}
       style={{ display: "contents" }}
     >
       <button className="download-btn pixel-corners">

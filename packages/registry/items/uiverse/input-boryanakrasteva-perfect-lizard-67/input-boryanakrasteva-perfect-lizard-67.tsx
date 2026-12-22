@@ -6,7 +6,7 @@ export interface InputBoryanakrastevaPerfectLizard67Props {
 export function InputBoryanakrastevaPerfectLizard67({ className }: InputBoryanakrastevaPerfectLizard67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 " + className : "tgh-uiverse-input-boryanakrasteva-perfect-lizard-67"}
+      className={className ? "puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 " + className : "puzel-uiverse-input-boryanakrasteva-perfect-lizard-67"}
       style={{ display: "contents" }}
     >
       <div className="input-wrapper">

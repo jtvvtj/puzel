@@ -8,7 +8,7 @@ export interface ToggleWithFieldsetAndLabelProps {
 export function ToggleWithFieldsetAndLabel({ text = "Login options", className }: ToggleWithFieldsetAndLabelProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <fieldset className="fieldset bg-base-100 border-base-300 rounded-box w-64 border p-4">

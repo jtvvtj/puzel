@@ -1,4 +1,4 @@
-.tgh-uiverse-button-aqfox-fat-ladybug-84 button {
+.puzel-uiverse-button-aqfox-fat-ladybug-84 button {
   --c: #fff;
  /* text color */
   background: linear-gradient(90deg, #0000 33%, #fff5, #0000 67%) var(--_p,100%)/300% no-repeat,
@@ -13,19 +13,19 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-button-aqfox-fat-ladybug-84 button:hover, .tgh-uiverse-button-aqfox-fat-ladybug-84 button:focus-visible {
+.puzel-uiverse-button-aqfox-fat-ladybug-84 button:hover, .puzel-uiverse-button-aqfox-fat-ladybug-84 button:focus-visible {
   --_p: 0%;
   --_i: 1;
 }
 
-.tgh-uiverse-button-aqfox-fat-ladybug-84 button:active {
+.puzel-uiverse-button-aqfox-fat-ladybug-84 button:active {
   text-shadow: none;
   color: var(--c);
   box-shadow: inset 0 0 9e9q #0005;
   transition: 0s;
 }
 
-.tgh-uiverse-button-aqfox-fat-ladybug-84 button {
+.puzel-uiverse-button-aqfox-fat-ladybug-84 button {
   font-family: system-ui, sans-serif;
   font-weight: bold;
   font-size: 2rem;

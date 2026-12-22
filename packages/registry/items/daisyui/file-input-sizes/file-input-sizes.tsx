@@ -6,7 +6,7 @@ export interface FileInputSizesProps {
 export function FileInputSizes({ className }: FileInputSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="file" className="file-input file-input-xs" />

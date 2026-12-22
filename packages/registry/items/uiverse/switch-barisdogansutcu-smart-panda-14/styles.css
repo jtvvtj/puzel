@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 label {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 label {
  background-color: white;
  display: flex;
  align-items: center;
@@ -11,17 +11,17 @@
  color: black;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input {
  display: none;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input:checked + label svg {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input:checked + label svg {
  fill: hsl(0deg 100% 50%);
  stroke: hsl(0deg 100% 50%);
- animation: heartButton-tgh-uiverse-switch-barisdogansutcu-smart-panda-14 1s;
+ animation: heartButton-puzel-uiverse-switch-barisdogansutcu-smart-panda-14 1s;
 }
 
-@keyframes heartButton-tgh-uiverse-switch-barisdogansutcu-smart-panda-14 {
+@keyframes heartButton-puzel-uiverse-switch-barisdogansutcu-smart-panda-14 {
  0% {
   transform: scale(1);
  }
@@ -43,13 +43,13 @@
  }
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action {
  position: relative;
  overflow: hidden;
  display: grid;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action span {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action span {
  grid-column-start: 1;
  grid-column-end: 1;
  grid-row-start: 1;
@@ -57,22 +57,22 @@
  transition: all .5s;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action span.option-1 {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action span.option-1 {
  transform: translate(0px,0%);
  opacity: 1;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input:checked + label .action span.option-1 {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input:checked + label .action span.option-1 {
  transform: translate(0px,-100%);
  opacity: 0;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action span.option-2 {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input + label .action span.option-2 {
  transform: translate(0px,100%);
  opacity: 0;
 }
 
-.tgh-uiverse-switch-barisdogansutcu-smart-panda-14 input:checked + label .action span.option-2 {
+.puzel-uiverse-switch-barisdogansutcu-smart-panda-14 input:checked + label .action span.option-2 {
  transform: translate(0px,0%);
  opacity: 1;
 }

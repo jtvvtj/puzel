@@ -9,7 +9,7 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { BookmarkPlus, Heart, Radio } from '@/components/icons'
 import { create } from 'zustand'
-import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestIndexEntry as ManifestEntry } from '@puzel/registry/schema'
 import { toggleFavorite, useIsFavorite } from '@/lib/collections'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
@@ -222,7 +222,7 @@ function Thumb({ item, theme, priority = false }: { item: ManifestEntry; theme: 
 function ThumbFallback({ item, loading }: { item: ManifestEntry; loading: boolean }) {
   const t = useT()
   return (
-    <div className="tgh-dots absolute inset-0 grid place-items-center">
+    <div className="puzel-dots absolute inset-0 grid place-items-center">
       <div className={cn('flex flex-col items-center gap-2 text-muted-foreground', loading && 'animate-pulse')}>
         <span className="grid size-11 place-items-center rounded-xl border bg-card shadow-xs">
           <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-5" />

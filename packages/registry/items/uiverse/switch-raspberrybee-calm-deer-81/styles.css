@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .switch {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .switch input {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .slider {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -27,7 +27,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .slider:before {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .slider:before {
   position: absolute;
   content: "";
   height: 1.4em;
@@ -40,14 +40,14 @@
   transition: .4s;
 }
 
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .switch input:checked + .slider {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .switch input:checked + .slider {
   background-color: #21cc4c;
 }
 
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .switch input:focus + .slider {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .switch input:focus + .slider {
   box-shadow: 0 0 1px #2196F3;
 }
 
-.tgh-uiverse-switch-raspberrybee-calm-deer-81 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-raspberrybee-calm-deer-81 .switch input:checked + .slider:before {
   transform: translateX(1.5em);
 }

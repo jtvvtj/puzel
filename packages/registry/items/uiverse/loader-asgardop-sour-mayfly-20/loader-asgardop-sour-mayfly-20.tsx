@@ -6,7 +6,7 @@ export interface LoaderAsgardopSourMayfly20Props {
 export function LoaderAsgardopSourMayfly20({ className }: LoaderAsgardopSourMayfly20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-asgardop-sour-mayfly-20 " + className : "tgh-uiverse-loader-asgardop-sour-mayfly-20"}
+      className={className ? "puzel-uiverse-loader-asgardop-sour-mayfly-20 " + className : "puzel-uiverse-loader-asgardop-sour-mayfly-20"}
       style={{ display: "contents" }}
     >
       <div className="loader">

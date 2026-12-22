@@ -1,4 +1,4 @@
-.tgh-uiverse-button-hecktorviegas-green-cow-45 .button {
+.puzel-uiverse-button-hecktorviegas-green-cow-45 .button {
   cursor: pointer;
   display: flex;
   text-wrap: nowrap;
@@ -19,7 +19,7 @@
   transition: all 0.2s;
 }
 
-.tgh-uiverse-button-hecktorviegas-green-cow-45 .button:before {
+.puzel-uiverse-button-hecktorviegas-green-cow-45 .button:before {
   content: "";
   width: 97%;
   position: absolute;
@@ -32,24 +32,24 @@
   background: linear-gradient(to bottom, #d591ff, #7f2dc2);
 }
 
-.tgh-uiverse-button-hecktorviegas-green-cow-45 .button:hover {
+.puzel-uiverse-button-hecktorviegas-green-cow-45 .button:hover {
   transition: all 0.2s;
   transform: scale(1.2);
   box-shadow: inset -0.5px -3px 3px 1px #7926bc;
 }
 
-.tgh-uiverse-button-hecktorviegas-green-cow-45 .button:active {
+.puzel-uiverse-button-hecktorviegas-green-cow-45 .button:active {
   transition: all 0.1s;
   box-shadow: inset 2px 2px 3px #5a2982ba;
   transform: scale(1.15);
 }
 
-.tgh-uiverse-button-hecktorviegas-green-cow-45 .icon {
+.puzel-uiverse-button-hecktorviegas-green-cow-45 .icon {
   width: 1.8rem;
   height: 1.8rem;
 }
 
-.tgh-uiverse-button-hecktorviegas-green-cow-45 .button span {
+.puzel-uiverse-button-hecktorviegas-green-cow-45 .button span {
   background: -webkit-linear-gradient(#ffe4fe, #ffcaf7);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

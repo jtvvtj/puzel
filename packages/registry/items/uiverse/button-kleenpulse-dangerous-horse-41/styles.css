@@ -1,4 +1,4 @@
-.tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn {
+.puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn {
   --border-color: linear-gradient(-45deg, #ffae00, #7e03aa, #00fffb);
   --border-width: .125em;
   --curve-size: .5em;
@@ -32,20 +32,20 @@
   transition: color 250ms;
 }
 
-.tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn::after, .tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn::before {
+.puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn::after, .puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn::before {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn::before {
+.puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn::before {
   background: var(--border-color);
   background-size: 300% 300%;
-  animation: move-bg7234-tgh-uiverse-button-kleenpulse-dangerous-horse-41 5s ease infinite;
+  animation: move-bg7234-puzel-uiverse-button-kleenpulse-dangerous-horse-41 5s ease infinite;
   z-index: -2;
 }
 
-@keyframes move-bg7234-tgh-uiverse-button-kleenpulse-dangerous-horse-41 {
+@keyframes move-bg7234-puzel-uiverse-button-kleenpulse-dangerous-horse-41 {
   0% {
     background-position: 31% 0%
   }
@@ -59,7 +59,7 @@
   }
 }
 
-.tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn::after {
+.puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn::after {
   background: var(--bg);
   z-index: -1;
   clip-path: polygon(
@@ -83,7 +83,7 @@
   transition: clip-path 500ms;
 }
 
-.tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn:where(:hover, :focus)::after {
+.puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn:where(:hover, :focus)::after {
   clip-path: polygon(
                 /* Top-left */
                 calc(100% - var(--border-width)) 
@@ -113,6 +113,6 @@
   transition: 200ms;
 }
 
-.tgh-uiverse-button-kleenpulse-dangerous-horse-41 .btn:where(:hover, :focus) {
+.puzel-uiverse-button-kleenpulse-dangerous-horse-41 .btn:where(:hover, :focus) {
   color: #fff;
 }

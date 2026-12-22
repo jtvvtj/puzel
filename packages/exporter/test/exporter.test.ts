@@ -145,11 +145,11 @@ describe('items "fill"', () => {
   })
 
   it('respeta la altura elegida, la vista demo y "auto" sin contenedor', async () => {
-    const screen = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', _tghHeight: 'screen', _tghView: 'demo' } }] }, m)
+    const screen = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', _puzelHeight: 'screen', _puzelView: 'demo' } }] }, m)
     expect(screen.code).toContain('className="relative w-full overflow-hidden h-screen"')
     expect(screen.code).toContain('<AuroraDemo />')
-    expect(screen.code).not.toContain('_tgh')
-    const auto = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', _tghHeight: 'auto' } }] }, m)
+    expect(screen.code).not.toContain('_puzel')
+    const auto = await generatePage({ content: [{ type: 'acme/aurora', props: { id: 'a', _puzelHeight: 'auto' } }] }, m)
     expect(auto.code).not.toContain('overflow-hidden')
   })
 })

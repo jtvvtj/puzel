@@ -6,7 +6,7 @@ export interface CheckboxJaydipprajapati1910OddRat12Props {
 export function CheckboxJaydipprajapati1910OddRat12({ className }: CheckboxJaydipprajapati1910OddRat12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 " + className : "tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12"}
+      className={className ? "puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 " + className : "puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12"}
       style={{ display: "contents" }}
     >
       <label className="theme">

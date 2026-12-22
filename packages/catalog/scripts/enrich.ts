@@ -1,6 +1,6 @@
 /**
  * ENRICH — metadatos vía GitHub GraphQL por lotes (alias) + OpenSSF Scorecard para candidatos T1.
- *   pnpm --filter @tgh/catalog enrich [--limit N] [--batch 20] [--concurrency 2] [--stale-hours 0] [--no-scorecard]
+ *   pnpm --filter @puzel/catalog enrich [--limit N] [--batch 20] [--concurrency 2] [--stale-hours 0] [--no-scorecard]
  * --stale-hours H: reutiliza lo consultado hace menos de H horas (corridas incrementales).
  * Luego: OpenSSF Scorecard y OSV (SBOM → querybatch) para candidatos T1 (--no-scorecard / --no-osv).
  */

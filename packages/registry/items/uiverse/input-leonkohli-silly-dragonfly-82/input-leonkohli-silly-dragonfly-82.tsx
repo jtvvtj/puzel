@@ -6,7 +6,7 @@ export interface InputLeonkohliSillyDragonfly82Props {
 export function InputLeonkohliSillyDragonfly82({ className }: InputLeonkohliSillyDragonfly82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-leonkohli-silly-dragonfly-82 " + className : "tgh-uiverse-input-leonkohli-silly-dragonfly-82"}
+      className={className ? "puzel-uiverse-input-leonkohli-silly-dragonfly-82 " + className : "puzel-uiverse-input-leonkohli-silly-dragonfly-82"}
       style={{ display: "contents" }}
     >
       <div className="neon-search-container">

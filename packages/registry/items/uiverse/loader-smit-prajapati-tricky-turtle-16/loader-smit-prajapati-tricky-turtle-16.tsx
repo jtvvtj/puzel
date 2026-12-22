@@ -6,7 +6,7 @@ export interface LoaderSmitPrajapatiTrickyTurtle16Props {
 export function LoaderSmitPrajapatiTrickyTurtle16({ className }: LoaderSmitPrajapatiTrickyTurtle16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-smit-prajapati-tricky-turtle-16 " + className : "tgh-uiverse-loader-smit-prajapati-tricky-turtle-16"}
+      className={className ? "puzel-uiverse-loader-smit-prajapati-tricky-turtle-16 " + className : "puzel-uiverse-loader-smit-prajapati-tricky-turtle-16"}
       style={{ display: "contents" }}
     >
       <div className="loader">

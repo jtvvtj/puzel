@@ -1,10 +1,10 @@
-.tgh-uiverse-card-mrhyddenn-massive-earwig-94 .container {
+.puzel-uiverse-card-mrhyddenn-massive-earwig-94 .container {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.tgh-uiverse-card-mrhyddenn-massive-earwig-94 .card_box {
+.puzel-uiverse-card-mrhyddenn-massive-earwig-94 .card_box {
   width: 200px;
   height: 250px;
   border-radius: 20px;
@@ -15,11 +15,11 @@
   transition: all .3s;
 }
 
-.tgh-uiverse-card-mrhyddenn-massive-earwig-94 .card_box:hover {
+.puzel-uiverse-card-mrhyddenn-massive-earwig-94 .card_box:hover {
   transform: scale(0.9);
 }
 
-.tgh-uiverse-card-mrhyddenn-massive-earwig-94 .card_box span {
+.puzel-uiverse-card-mrhyddenn-massive-earwig-94 .card_box span {
   position: absolute;
   overflow: hidden;
   width: 150px;
@@ -31,7 +31,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-mrhyddenn-massive-earwig-94 .card_box span::before {
+.puzel-uiverse-card-mrhyddenn-massive-earwig-94 .card_box span::before {
   content: 'Premium';
   position: absolute;
   width: 150%;
@@ -48,7 +48,7 @@
   box-shadow: 0 5px 10px rgba(0,0,0,0.23);
 }
 
-.tgh-uiverse-card-mrhyddenn-massive-earwig-94 .card_box span::after {
+.puzel-uiverse-card-mrhyddenn-massive-earwig-94 .card_box span::after {
   content: '';
   position: absolute;
   width: 10px;

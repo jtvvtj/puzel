@@ -8,7 +8,7 @@ export interface CardMuhammadhasannHotLiger0Props {
 export function CardMuhammadhasannHotLiger0({ text = "Passionate about creating, beautiful and functional websites", className }: CardMuhammadhasannHotLiger0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-muhammadhasann-hot-liger-0 " + className : "tgh-uiverse-card-muhammadhasann-hot-liger-0"}
+      className={className ? "puzel-uiverse-card-muhammadhasann-hot-liger-0 " + className : "puzel-uiverse-card-muhammadhasann-hot-liger-0"}
       style={{ display: "contents" }}
     >
       <div className="card_container">

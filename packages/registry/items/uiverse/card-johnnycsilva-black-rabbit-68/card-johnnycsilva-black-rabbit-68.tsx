@@ -6,7 +6,7 @@ export interface CardJohnnycsilvaBlackRabbit68Props {
 export function CardJohnnycsilvaBlackRabbit68({ className }: CardJohnnycsilvaBlackRabbit68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-johnnycsilva-black-rabbit-68 " + className : "tgh-uiverse-card-johnnycsilva-black-rabbit-68"}
+      className={className ? "puzel-uiverse-card-johnnycsilva-black-rabbit-68 " + className : "puzel-uiverse-card-johnnycsilva-black-rabbit-68"}
       style={{ display: "contents" }}
     >
       <div className="coin">

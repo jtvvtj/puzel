@@ -1,0 +1,79 @@
+{
+  "name": "workout-detail",
+  "title": "Detalle de rutina",
+  "description": "Rutina con resumen, ejercicios marcables y temporizador de descanso.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "list"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "fitness",
+    "rutina",
+    "ejercicios",
+    "entrenamiento"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "WorkoutDetail",
+  "files": [
+    "workout-detail.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Cuerpo completo en casa"
+    },
+    "level": {
+      "type": "text",
+      "label": "Nivel",
+      "default": "Intermedio"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#f97316"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "restSeconds": {
+      "type": "number",
+      "label": "Descanso (s)",
+      "default": 45,
+      "min": 10,
+      "max": 59,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/workout-detail",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

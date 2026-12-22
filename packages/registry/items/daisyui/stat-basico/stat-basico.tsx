@@ -8,7 +8,7 @@ export interface StatBasicoProps {
 export function StatBasico({ text = "21% more than last month", className }: StatBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stats shadow">

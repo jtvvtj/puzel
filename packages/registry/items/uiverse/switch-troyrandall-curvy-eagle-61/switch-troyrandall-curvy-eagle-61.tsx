@@ -8,7 +8,7 @@ export interface SwitchTroyrandallCurvyEagle61Props {
 export function SwitchTroyrandallCurvyEagle61({ text = "14", className }: SwitchTroyrandallCurvyEagle61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-troyrandall-curvy-eagle-61 " + className : "tgh-uiverse-switch-troyrandall-curvy-eagle-61"}
+      className={className ? "puzel-uiverse-switch-troyrandall-curvy-eagle-61 " + className : "puzel-uiverse-switch-troyrandall-curvy-eagle-61"}
       style={{ display: "contents" }}
     >
       <div className="comment-react">

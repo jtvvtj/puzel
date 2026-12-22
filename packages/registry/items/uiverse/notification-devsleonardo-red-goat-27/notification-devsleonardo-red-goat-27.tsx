@@ -8,7 +8,7 @@ export interface NotificationDevsleonardoRedGoat27Props {
 export function NotificationDevsleonardoRedGoat27({ text = "You reached level 10!", className }: NotificationDevsleonardoRedGoat27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-devsleonardo-red-goat-27 " + className : "tgh-uiverse-notification-devsleonardo-red-goat-27"}
+      className={className ? "puzel-uiverse-notification-devsleonardo-red-goat-27 " + className : "puzel-uiverse-notification-devsleonardo-red-goat-27"}
       style={{ display: "contents" }}
     >
       <div className="notification">

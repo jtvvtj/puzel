@@ -10,7 +10,7 @@ export interface CardPricingCardProps {
 export function CardPricingCard({ title = "Premium", buttonText = "Subscribe", className }: CardPricingCardProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="card w-96 bg-base-100 shadow-sm">

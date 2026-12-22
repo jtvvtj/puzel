@@ -6,7 +6,7 @@ export interface CheckboxCatracoHungrySquid59Props {
 export function CheckboxCatracoHungrySquid59({ className }: CheckboxCatracoHungrySquid59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-catraco-hungry-squid-59 " + className : "tgh-uiverse-checkbox-catraco-hungry-squid-59"}
+      className={className ? "puzel-uiverse-checkbox-catraco-hungry-squid-59 " + className : "puzel-uiverse-checkbox-catraco-hungry-squid-59"}
       style={{ display: "contents" }}
     >
       <label className="container">

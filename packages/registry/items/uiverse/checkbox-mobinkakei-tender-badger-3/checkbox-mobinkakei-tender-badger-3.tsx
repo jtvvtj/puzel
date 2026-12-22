@@ -6,7 +6,7 @@ export interface CheckboxMobinkakeiTenderBadger3Props {
 export function CheckboxMobinkakeiTenderBadger3({ className }: CheckboxMobinkakeiTenderBadger3Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-mobinkakei-tender-badger-3 " + className : "tgh-uiverse-checkbox-mobinkakei-tender-badger-3"}
+      className={className ? "puzel-uiverse-checkbox-mobinkakei-tender-badger-3 " + className : "puzel-uiverse-checkbox-mobinkakei-tender-badger-3"}
       style={{ display: "contents" }}
     >
       <div className="container">

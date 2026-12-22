@@ -45,7 +45,7 @@ test('exportar un proyecto del canvas a ZIP', async ({ page }) => {
 
   /* 5. viewport móvil (botón de Puck traducido: "Cambiar a {label}") */
   await page.getByTitle('Cambiar a iPhone 15 (390)').click()
-  await expect(page.locator('.tgh-canvas')).toHaveAttribute('data-device', 'phone')
+  await expect(page.locator('.puzel-canvas')).toHaveAttribute('data-device', 'phone')
 
   /* 6. exportar ZIP */
   await page.getByTestId('canvas-export').click()
@@ -60,7 +60,8 @@ test('exportar un proyecto del canvas a ZIP', async ({ page }) => {
   const bytes = await readFile(path)
   expect(bytes.byteLength).toBeGreaterThan(0)
   // opcional: guardar el ZIP para compilarlo fuera del test (pnpm i && pnpm build)
-  if (process.env.TGH_E2E_ZIP_OUT) await writeFile(process.env.TGH_E2E_ZIP_OUT, bytes)
+  const zipOut = process.env.PUZEL_E2E_ZIP_OUT || process.env.TGH_E2E_ZIP_OUT
+  if (zipOut) await writeFile(zipOut, bytes)
 
   /* 7. contenido del ZIP */
   const zip = await JSZip.loadAsync(bytes)

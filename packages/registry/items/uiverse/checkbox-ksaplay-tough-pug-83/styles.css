@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-ksaplay-tough-pug-83 .container input {
+.puzel-uiverse-checkbox-ksaplay-tough-pug-83 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -6,7 +6,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-ksaplay-tough-pug-83 .container {
+.puzel-uiverse-checkbox-ksaplay-tough-pug-83 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -15,31 +15,31 @@
   transition: 100ms;
 }
 
-.tgh-uiverse-checkbox-ksaplay-tough-pug-83 .checkmark {
+.puzel-uiverse-checkbox-ksaplay-tough-pug-83 .checkmark {
   top: 0;
   left: 0;
   height: 2em;
   width: 2em;
   transition: 100ms;
-  animation: dislike_401-tgh-uiverse-checkbox-ksaplay-tough-pug-83 400ms ease;
+  animation: dislike_401-puzel-uiverse-checkbox-ksaplay-tough-pug-83 400ms ease;
 }
 
-.tgh-uiverse-checkbox-ksaplay-tough-pug-83 .container input:checked ~ .checkmark path {
+.puzel-uiverse-checkbox-ksaplay-tough-pug-83 .container input:checked ~ .checkmark path {
   fill: #1C7DFF;
   stroke-width: 1.2;
   stroke: #212121;
  /*same background color*/
 }
 
-.tgh-uiverse-checkbox-ksaplay-tough-pug-83 .container input:checked ~ .checkmark {
-  animation: like_401-tgh-uiverse-checkbox-ksaplay-tough-pug-83 400ms ease;
+.puzel-uiverse-checkbox-ksaplay-tough-pug-83 .container input:checked ~ .checkmark {
+  animation: like_401-puzel-uiverse-checkbox-ksaplay-tough-pug-83 400ms ease;
 }
 
-.tgh-uiverse-checkbox-ksaplay-tough-pug-83 .container:hover {
+.puzel-uiverse-checkbox-ksaplay-tough-pug-83 .container:hover {
   transform: scale(1.1);
 }
 
-@keyframes like_401-tgh-uiverse-checkbox-ksaplay-tough-pug-83 {
+@keyframes like_401-puzel-uiverse-checkbox-ksaplay-tough-pug-83 {
   0% {
     transform: scale(0);
   }
@@ -53,7 +53,7 @@
   }
 }
 
-@keyframes dislike_401-tgh-uiverse-checkbox-ksaplay-tough-pug-83 {
+@keyframes dislike_401-puzel-uiverse-checkbox-ksaplay-tough-pug-83 {
   0% {
     transform: scale(0);
   }

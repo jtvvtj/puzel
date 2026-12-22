@@ -8,7 +8,7 @@ export interface TooltipOriginalLotfyJollyTurkey16Props {
 export function TooltipOriginalLotfyJollyTurkey16({ text = "this is a test", className }: TooltipOriginalLotfyJollyTurkey16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-original-lotfy-jolly-turkey-16 " + className : "tgh-uiverse-tooltip-original-lotfy-jolly-turkey-16"}
+      className={className ? "puzel-uiverse-tooltip-original-lotfy-jolly-turkey-16 " + className : "puzel-uiverse-tooltip-original-lotfy-jolly-turkey-16"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

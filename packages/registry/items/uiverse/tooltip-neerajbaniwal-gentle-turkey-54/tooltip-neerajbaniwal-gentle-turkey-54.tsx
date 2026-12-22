@@ -8,7 +8,7 @@ export interface TooltipNeerajbaniwalGentleTurkey54Props {
 export function TooltipNeerajbaniwalGentleTurkey54({ text = "Uiverse.io", className }: TooltipNeerajbaniwalGentleTurkey54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-neerajbaniwal-gentle-turkey-54 " + className : "tgh-uiverse-tooltip-neerajbaniwal-gentle-turkey-54"}
+      className={className ? "puzel-uiverse-tooltip-neerajbaniwal-gentle-turkey-54 " + className : "puzel-uiverse-tooltip-neerajbaniwal-gentle-turkey-54"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

@@ -8,7 +8,7 @@ export interface ButtonZaninaYassineShyOctopus85Props {
 export function ButtonZaninaYassineShyOctopus85({ text = "Let's Go to Space", className }: ButtonZaninaYassineShyOctopus85Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-zanina-yassine-shy-octopus-85 " + className : "tgh-uiverse-button-zanina-yassine-shy-octopus-85"}
+      className={className ? "puzel-uiverse-button-zanina-yassine-shy-octopus-85 " + className : "puzel-uiverse-button-zanina-yassine-shy-octopus-85"}
       style={{ display: "contents" }}
     >
       <div className="btn-container">

@@ -8,7 +8,7 @@ export interface BadgeWithSoftStyleProps {
 export function BadgeWithSoftStyle({ text = "Secondary", className }: BadgeWithSoftStyleProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="badge badge-soft badge-primary">Primary</div>

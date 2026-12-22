@@ -1,8 +1,8 @@
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 *, .tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 *:after, .tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 *:before {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 *, .puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 *:after, .puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 *:before {
   box-sizing: border-box;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input {
   clip: rect(0 0 0 0);
   -webkit-clip-path: inset(100%);
   clip-path: inset(100%);
@@ -13,34 +13,34 @@
   width: 1px;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile {
   border-color: #2260ff;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
   color: #2260ff;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile:before {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile:before {
   transform: scale(1);
   opacity: 1;
   background-color: #2260ff;
   border-color: #2260ff;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile .checkbox-icon, .tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile .checkbox-label {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile .checkbox-icon, .puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:checked + .checkbox-tile .checkbox-label {
   color: #2260ff;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:focus + .checkbox-tile {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:focus + .checkbox-tile {
   border-color: #2260ff;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1), 0 0 0 4px #b5c9fc;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:focus + .checkbox-tile:before {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-input:focus + .checkbox-tile:before {
   transform: scale(1);
   opacity: 1;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -56,7 +56,7 @@
   position: relative;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile:before {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile:before {
   content: "";
   position: absolute;
   display: block;
@@ -76,26 +76,26 @@
   background-position: 50% 50%;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile:hover {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile:hover {
   border-color: #2260ff;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile:hover:before {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-tile:hover:before {
   transform: scale(1);
   opacity: 1;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-icon {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-icon {
   transition: 0.375s ease;
   color: #494949;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-icon svg {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-icon svg {
   width: 3rem;
   height: 3rem;
 }
 
-.tgh-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-label {
+.puzel-uiverse-checkbox-bodyhc-afraid-octopus-70 .checkbox-wrapper-16 .checkbox-label {
   color: #707070;
   transition: 0.375s ease;
   text-align: center;

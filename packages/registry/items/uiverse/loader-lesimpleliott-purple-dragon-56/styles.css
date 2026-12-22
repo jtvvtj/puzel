@@ -1,11 +1,11 @@
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   gap: 15px;
 }
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -14,7 +14,7 @@
   height: 100px;
   width: 40px;
 }
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .ball {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .ball {
   height: 30px;
   width: 30px;
   border-radius: 15px;
@@ -23,13 +23,13 @@
 }
 
 /* ANIMATION BALL 1*/
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group :nth-child(1) {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group :nth-child(1) {
   background-color: #99e2d0;
-  animation-name: jumpinBallAnimation1-tgh-uiverse-loader-lesimpleliott-purple-dragon-56;
+  animation-name: jumpinBallAnimation1-puzel-uiverse-loader-lesimpleliott-purple-dragon-56;
   animation-duration: 1000ms;
   animation-iteration-count: infinite;
 }
-@keyframes jumpinBallAnimation1-tgh-uiverse-loader-lesimpleliott-purple-dragon-56 {
+@keyframes jumpinBallAnimation1-puzel-uiverse-loader-lesimpleliott-purple-dragon-56 {
   0% {
     transform: translateY(0) scale(1, 1);
   }
@@ -70,13 +70,13 @@
 }
 
 /* ANIMATION BALL 2*/
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group :nth-child(2) {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group :nth-child(2) {
   background-color: #ff79da;
-  animation-name: jumpinBallAnimation2-tgh-uiverse-loader-lesimpleliott-purple-dragon-56;
+  animation-name: jumpinBallAnimation2-puzel-uiverse-loader-lesimpleliott-purple-dragon-56;
   animation-duration: 1000ms;
   animation-iteration-count: infinite;
 }
-@keyframes jumpinBallAnimation2-tgh-uiverse-loader-lesimpleliott-purple-dragon-56 {
+@keyframes jumpinBallAnimation2-puzel-uiverse-loader-lesimpleliott-purple-dragon-56 {
   0% {
     transform: translateY(0) scale(1, 1);
   }
@@ -117,13 +117,13 @@
 }
 
 /* ANIMATION BALL 3*/
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group :nth-child(3) {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group :nth-child(3) {
   background-color: #9356dc;
-  animation-name: jumpinBallAnimation3-tgh-uiverse-loader-lesimpleliott-purple-dragon-56;
+  animation-name: jumpinBallAnimation3-puzel-uiverse-loader-lesimpleliott-purple-dragon-56;
   animation-duration: 1000ms;
   animation-iteration-count: infinite;
 }
-@keyframes jumpinBallAnimation3-tgh-uiverse-loader-lesimpleliott-purple-dragon-56 {
+@keyframes jumpinBallAnimation3-puzel-uiverse-loader-lesimpleliott-purple-dragon-56 {
   0% {
     transform: translateY(0) scale(1, 1);
   }
@@ -162,12 +162,12 @@
     transform: translateY(0) scale(1, 1);
   }
 }
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group .item1 {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group .item1 {
   animation-delay: 0ms;
 }
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group .item2 {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group .item2 {
   animation-delay: 100ms;
 }
-.tgh-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group .item3 {
+.puzel-uiverse-loader-lesimpleliott-purple-dragon-56 .loader__balls__group .item3 {
   animation-delay: 200ms;
 }

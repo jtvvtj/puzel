@@ -1,20 +1,20 @@
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 input[type="checkbox"] {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 input[type="checkbox"] {
   display: none;
   visibility: hidden;
 }
 
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx {
   margin: auto;
   -webkit-user-select: none;
   user-select: none;
   cursor: pointer;
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span {
   display: inline-block;
   vertical-align: middle;
   transform: translate3d(0, 0, 0);
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:first-child {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:first-child {
   position: relative;
   width: 18px;
   height: 18px;
@@ -24,7 +24,7 @@
   border: 1px solid #9098a9;
   transition: all 0.2s ease;
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:first-child svg {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:first-child svg {
   position: absolute;
   top: 3px;
   left: 2px;
@@ -39,7 +39,7 @@
   transition-delay: 0.1s;
   transform: translate3d(0, 0, 0);
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:first-child:before {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:first-child:before {
   content: "";
   width: 100%;
   height: 100%;
@@ -49,28 +49,28 @@
   opacity: 1;
   border-radius: 50%;
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:last-child {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx span:last-child {
   padding-left: 8px;
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx:hover span:first-child {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .cbx:hover span:first-child {
   border-color: #506eec;
 }
 
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .inp-cbx:checked + .cbx span:first-child {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .inp-cbx:checked + .cbx span:first-child {
   background: #506eec;
   border-color: #506eec;
-  animation: wave-46-tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 0.4s ease;
+  animation: wave-46-puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 0.4s ease;
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .inp-cbx:checked + .cbx span:first-child svg {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .inp-cbx:checked + .cbx span:first-child svg {
   stroke-dashoffset: 0;
 }
-.tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .inp-cbx:checked + .cbx span:first-child:before {
+.puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 .checkbox-wrapper-46 .inp-cbx:checked + .cbx span:first-child:before {
   transform: scale(3.5);
   opacity: 0;
   transition: all 0.6s ease;
 }
 
-@keyframes wave-46-tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 {
+@keyframes wave-46-puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 {
   50% {
     transform: scale(0.9);
   }

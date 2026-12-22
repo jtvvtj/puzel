@@ -6,7 +6,7 @@ export interface SwitchOzgeozkaraa01EvilCheetah7Props {
 export function SwitchOzgeozkaraa01EvilCheetah7({ className }: SwitchOzgeozkaraa01EvilCheetah7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 " + className : "tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7"}
+      className={className ? "puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 " + className : "puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7"}
       style={{ display: "contents" }}
     >
       <div className="toggle-switch">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-kirzin-selfish-kangaroo-64 button {
+.puzel-uiverse-button-kirzin-selfish-kangaroo-64 button {
   text-decoration: none;
   position: relative;
   border: none;
@@ -15,12 +15,12 @@
   z-index: 1;
 }
 
-.tgh-uiverse-button-kirzin-selfish-kangaroo-64 button:hover {
-  animation: ani-tgh-uiverse-button-kirzin-selfish-kangaroo-64 8s linear infinite;
+.puzel-uiverse-button-kirzin-selfish-kangaroo-64 button:hover {
+  animation: ani-puzel-uiverse-button-kirzin-selfish-kangaroo-64 8s linear infinite;
   border: none;
 }
 
-@keyframes ani-tgh-uiverse-button-kirzin-selfish-kangaroo-64 {
+@keyframes ani-puzel-uiverse-button-kirzin-selfish-kangaroo-64 {
   0% {
     background-position: 0%;
   }
@@ -30,7 +30,7 @@
   }
 }
 
-.tgh-uiverse-button-kirzin-selfish-kangaroo-64 button:before {
+.puzel-uiverse-button-kirzin-selfish-kangaroo-64 button:before {
   content: '';
   position: absolute;
   top: -5px;
@@ -44,10 +44,10 @@
   transition: 1s;
 }
 
-.tgh-uiverse-button-kirzin-selfish-kangaroo-64 button:hover::before {
+.puzel-uiverse-button-kirzin-selfish-kangaroo-64 button:hover::before {
   filter: blur(20px);
 }
 
-.tgh-uiverse-button-kirzin-selfish-kangaroo-64 button:active {
+.puzel-uiverse-button-kirzin-selfish-kangaroo-64 button:active {
   background: linear-gradient(32deg,#03a9f4,#f441a5,#ffeb3b,#03a9f4);
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button {
+.puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button {
   position: relative;
   transition: all 0.3s ease-in-out;
   box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
@@ -18,26 +18,26 @@
   font-size: 15px;
 }
 
-.tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 .icon {
+.puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 .icon {
   width: 24px;
   height: 24px;
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button:hover {
+.puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button:hover {
   transform: scale(1.05);
   border-color: #fff9;
 }
 
-.tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button:hover .icon {
+.puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button:hover .icon {
   transform: translate(4px);
 }
 
-.tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button:hover::before {
-  animation: shine-tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 1.5s ease-out infinite;
+.puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button:hover::before {
+  animation: shine-puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 1.5s ease-out infinite;
 }
 
-.tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button::before {
+.puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 .button::before {
   content: "";
   position: absolute;
   width: 100px;
@@ -53,7 +53,7 @@
   opacity: 0.6;
 }
 
-@keyframes shine-tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 {
+@keyframes shine-puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 {
   0% {
     left: -100px;
   }

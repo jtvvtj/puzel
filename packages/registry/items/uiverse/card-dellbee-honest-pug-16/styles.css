@@ -1,4 +1,4 @@
-.tgh-uiverse-card-dellbee-honest-pug-16 .card {
+.puzel-uiverse-card-dellbee-honest-pug-16 .card {
   border: 3px solid rgb(20, 228, 255);
   height: 250px;
   width: 300px;
@@ -8,21 +8,21 @@
   transition: all 0.2s;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .card:hover {
+.puzel-uiverse-card-dellbee-honest-pug-16 .card:hover {
   opacity: 2;
   filter: drop-shadow( 0 0 10px rgb(20, 228, 255)) drop-shadow(0 0 60px rgb(20, 228, 255));
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .card:hover ~ .heading {
+.puzel-uiverse-card-dellbee-honest-pug-16 .card:hover ~ .heading {
   filter: drop-shadow( 0 0 10px rgb(248, 125, 146)) drop-shadow(0 0 60px rgb(248, 125, 146));
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .card:hover ~ button {
+.puzel-uiverse-card-dellbee-honest-pug-16 .card:hover ~ button {
   filter: drop-shadow( 0 0 10px rgb(248, 125, 146)) drop-shadow(0 0 60px rgb(248, 125, 146));
   box-shadow: inset 0 0 0 0 rgb(248, 125, 146);
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .heading {
+.puzel-uiverse-card-dellbee-honest-pug-16 .heading {
   color: rgb(248, 125, 146);
   display: flex;
   justify-content: center;
@@ -31,7 +31,7 @@
   top: 10px;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .content {
+.puzel-uiverse-card-dellbee-honest-pug-16 .content {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -40,29 +40,29 @@
   top: 20px;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .item {
+.puzel-uiverse-card-dellbee-honest-pug-16 .item {
   display: flex;
   margin-top: 20px;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .item svg {
+.puzel-uiverse-card-dellbee-honest-pug-16 .item svg {
   display: flex;
   position: relative;
   right: 5px;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .item:hover {
+.puzel-uiverse-card-dellbee-honest-pug-16 .item:hover {
   color: rgb(248, 125, 146);
   filter: drop-shadow( 0 0 10px rgb(248, 125, 146)) drop-shadow(0 0 60px rgb(248, 125, 146));
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 .item:hover svg {
+.puzel-uiverse-card-dellbee-honest-pug-16 .item:hover svg {
   right: 15px;
   transition: all 0.3s;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 button {
+.puzel-uiverse-card-dellbee-honest-pug-16 button {
   background-color: transparent;
   color: white;
   border: 2px solid rgb(248, 125, 146);
@@ -75,12 +75,12 @@
   transition: ease-out 0.3s;
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 button:hover {
+.puzel-uiverse-card-dellbee-honest-pug-16 button:hover {
   color: white;
   box-shadow: inset -110px 0 0 0 rgb(248, 125, 146);
   filter: drop-shadow( 0 0 10px rgb(248, 125, 146)) drop-shadow(0 0 60px rgb(248, 125, 146));
 }
 
-.tgh-uiverse-card-dellbee-honest-pug-16 button:active {
+.puzel-uiverse-card-dellbee-honest-pug-16 button:active {
   transform: scale(0.8) translate(-50%)
 }

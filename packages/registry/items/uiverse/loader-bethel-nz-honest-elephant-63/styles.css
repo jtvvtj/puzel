@@ -1,27 +1,27 @@
-.tgh-uiverse-loader-bethel-nz-honest-elephant-63 .pl, .tgh-uiverse-loader-bethel-nz-honest-elephant-63 .pl__worm {
+.puzel-uiverse-loader-bethel-nz-honest-elephant-63 .pl, .puzel-uiverse-loader-bethel-nz-honest-elephant-63 .pl__worm {
   animation-duration: 3s;
   animation-iteration-count: infinite;
 }
 
-.tgh-uiverse-loader-bethel-nz-honest-elephant-63 .pl {
-  animation-name: bump9-tgh-uiverse-loader-bethel-nz-honest-elephant-63;
+.puzel-uiverse-loader-bethel-nz-honest-elephant-63 .pl {
+  animation-name: bump9-puzel-uiverse-loader-bethel-nz-honest-elephant-63;
   animation-timing-function: linear;
   width: 8em;
   height: 8em;
 }
 
-.tgh-uiverse-loader-bethel-nz-honest-elephant-63 .pl__ring {
+.puzel-uiverse-loader-bethel-nz-honest-elephant-63 .pl__ring {
   stroke: hsla(var(--hue),10%,10%,0.1);
   transition: stroke 0.3s;
 }
 
-.tgh-uiverse-loader-bethel-nz-honest-elephant-63 .pl__worm {
-  animation-name: worm9-tgh-uiverse-loader-bethel-nz-honest-elephant-63;
+.puzel-uiverse-loader-bethel-nz-honest-elephant-63 .pl__worm {
+  animation-name: worm9-puzel-uiverse-loader-bethel-nz-honest-elephant-63;
   animation-timing-function: cubic-bezier(0.42,0.17,0.75,0.83);
 }
 
 /* Animations */
-@keyframes bump9-tgh-uiverse-loader-bethel-nz-honest-elephant-63 {
+@keyframes bump9-puzel-uiverse-loader-bethel-nz-honest-elephant-63 {
   from,
   42%,
   46%,
@@ -70,7 +70,7 @@
   }
 }
 
-@keyframes worm9-tgh-uiverse-loader-bethel-nz-honest-elephant-63 {
+@keyframes worm9-puzel-uiverse-loader-bethel-nz-honest-elephant-63 {
   from {
     stroke-dashoffset: 10;
   }

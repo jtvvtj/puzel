@@ -8,7 +8,7 @@ export interface FormBocikondDullMole77Props {
 export function FormBocikondDullMole77({ text = "Forgot password?", className }: FormBocikondDullMole77Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-bocikond-dull-mole-77 " + className : "tgh-uiverse-form-bocikond-dull-mole-77"}
+      className={className ? "puzel-uiverse-form-bocikond-dull-mole-77 " + className : "puzel-uiverse-form-bocikond-dull-mole-77"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

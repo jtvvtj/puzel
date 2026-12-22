@@ -8,7 +8,7 @@ export interface CardJoboyaChillySheep21Props {
 export function CardJoboyaChillySheep21({ text = "Code to Infinity!", className }: CardJoboyaChillySheep21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-joboya-chilly-sheep-21 " + className : "tgh-uiverse-card-joboya-chilly-sheep-21"}
+      className={className ? "puzel-uiverse-card-joboya-chilly-sheep-21 " + className : "puzel-uiverse-card-joboya-chilly-sheep-21"}
       style={{ display: "contents" }}
     >
       <div className="card">

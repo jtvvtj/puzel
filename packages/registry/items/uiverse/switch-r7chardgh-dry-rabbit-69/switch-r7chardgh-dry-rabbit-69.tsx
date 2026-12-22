@@ -8,7 +8,7 @@ export interface SwitchR7chardghDryRabbit69Props {
 export function SwitchR7chardghDryRabbit69({ text = "off", className }: SwitchR7chardghDryRabbit69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-r7chardgh-dry-rabbit-69 " + className : "tgh-uiverse-switch-r7chardgh-dry-rabbit-69"}
+      className={className ? "puzel-uiverse-switch-r7chardgh-dry-rabbit-69 " + className : "puzel-uiverse-switch-r7chardgh-dry-rabbit-69"}
       style={{ display: "contents" }}
     >
       <label className="switch">

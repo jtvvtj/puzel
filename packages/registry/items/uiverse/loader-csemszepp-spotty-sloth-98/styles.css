@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-csemszepp-spotty-sloth-98 .loader {
+.puzel-uiverse-loader-csemszepp-spotty-sloth-98 .loader {
   width: 50px;
   aspect-ratio: 1;
   display: flex;
@@ -6,18 +6,18 @@
   background: linear-gradient(currentColor 0 0) right / 51% 100%,
     linear-gradient(currentColor 0 0) bottom / 100% 51%;
   background-repeat: no-repeat;
-  animation: l16-0-tgh-uiverse-loader-csemszepp-spotty-sloth-98 2s infinite linear 0.25s;
+  animation: l16-0-puzel-uiverse-loader-csemszepp-spotty-sloth-98 2s infinite linear 0.25s;
 }
 
-.tgh-uiverse-loader-csemszepp-spotty-sloth-98 .loader::before {
+.puzel-uiverse-loader-csemszepp-spotty-sloth-98 .loader::before {
   content: "";
   width: 50%;
   height: 50%;
   background: currentColor;
-  animation: l16-1-tgh-uiverse-loader-csemszepp-spotty-sloth-98 0.5s infinite linear;
+  animation: l16-1-puzel-uiverse-loader-csemszepp-spotty-sloth-98 0.5s infinite linear;
 }
 
-@keyframes l16-0-tgh-uiverse-loader-csemszepp-spotty-sloth-98 {
+@keyframes l16-0-puzel-uiverse-loader-csemszepp-spotty-sloth-98 {
   0%,
   12.49% {
     transform: rotate(0deg);
@@ -44,7 +44,7 @@
   }
 }
 
-@keyframes l16-1-tgh-uiverse-loader-csemszepp-spotty-sloth-98 {
+@keyframes l16-1-puzel-uiverse-loader-csemszepp-spotty-sloth-98 {
   0% {
     transform: perspective(80px) rotate3d(-1, -1, 0, 0);
   }

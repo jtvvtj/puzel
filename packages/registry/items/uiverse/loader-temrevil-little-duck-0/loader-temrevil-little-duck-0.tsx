@@ -8,7 +8,7 @@ export interface LoaderTemrevilLittleDuck0Props {
 export function LoaderTemrevilLittleDuck0({ text = "X", className }: LoaderTemrevilLittleDuck0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-temrevil-little-duck-0 " + className : "tgh-uiverse-loader-temrevil-little-duck-0"}
+      className={className ? "puzel-uiverse-loader-temrevil-little-duck-0 " + className : "puzel-uiverse-loader-temrevil-little-duck-0"}
       style={{ display: "contents" }}
     >
       <div className="loading">

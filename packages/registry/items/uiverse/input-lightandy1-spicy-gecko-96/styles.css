@@ -1,4 +1,4 @@
-.tgh-uiverse-input-lightandy1-spicy-gecko-96 .input {
+.puzel-uiverse-input-lightandy1-spicy-gecko-96 .input {
   margin-top: 1rem;
   border-radius: 10px;
   outline: 2px solid #00a6fb;
@@ -11,11 +11,11 @@
   width: 250px;
 }
 
-.tgh-uiverse-input-lightandy1-spicy-gecko-96 .input:hover {
+.puzel-uiverse-input-lightandy1-spicy-gecko-96 .input:hover {
   background-color: #fff;
 }
 
-.tgh-uiverse-input-lightandy1-spicy-gecko-96 .input:focus {
+.puzel-uiverse-input-lightandy1-spicy-gecko-96 .input:focus {
   outline-offset: -6px;
   background-color: #d6f1ff;
 }

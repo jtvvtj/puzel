@@ -1,12 +1,12 @@
 /* HTML: <div class="loader"></div> */
-.tgh-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 .loader {
+.puzel-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 .loader {
   width: 90px;
   height: 14px;
   box-shadow: 0 3px 0 #c74d4d;
   position: relative;
   clip-path: inset(-40px 0 -5px);
 }
-.tgh-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 .loader:before {
+.puzel-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 .loader:before {
   content: "";
   position: absolute;
   inset: auto calc(50% - 17px) 0;
@@ -14,9 +14,9 @@
   --g: no-repeat linear-gradient(#d2d3e0 0 0);
   background: var(--g), var(--g), var(--g), var(--g);
   background-size: 16px 14px;
-  animation: l7-1-tgh-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 2s infinite linear, l7-2-tgh-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 2s infinite linear;
+  animation: l7-1-puzel-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 2s infinite linear, l7-2-puzel-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 2s infinite linear;
 }
-@keyframes l7-1-tgh-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 {
+@keyframes l7-1-puzel-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 {
   0%,
   100% {
     background-position: 0 -50px, 100% -50px;
@@ -36,7 +36,7 @@
       100% calc(100% - 16px);
   }
 }
-@keyframes l7-2-tgh-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 {
+@keyframes l7-2-puzel-uiverse-loader-vikramsinghnegi-smooth-lionfish-6 {
   0%,
   70% {
     transform: translate(0);

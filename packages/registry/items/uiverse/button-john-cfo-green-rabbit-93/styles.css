@@ -1,11 +1,11 @@
-.tgh-uiverse-button-john-cfo-green-rabbit-93 .btn {
+.puzel-uiverse-button-john-cfo-green-rabbit-93 .btn {
   height: 3.5rem;
   width: 13.2rem;
   border-radius: 5px;
   border: 5px solid rgb(255, 255, 255);
   cursor: pointer;
   filter: drop-shadow(0px 0px 10px rgb(255, 255, 255));
-  animation: flickering-tgh-uiverse-button-john-cfo-green-rabbit-93 2s linear infinite both;
+  animation: flickering-puzel-uiverse-button-john-cfo-green-rabbit-93 2s linear infinite both;
   text-transform: uppercase;
   background-color: rgb(83, 82, 82);
   color: rgb(234, 234, 234);
@@ -15,7 +15,7 @@
   -webkit-box-reflect: below 10px linear-gradient(to bottom, rgba(0,0,0,0.0), rgba(0,0,0,0.4));
 }
 
-@keyframes flickering-tgh-uiverse-button-john-cfo-green-rabbit-93 {
+@keyframes flickering-puzel-uiverse-button-john-cfo-green-rabbit-93 {
   0%,
   100% {
     opacity: 1;
@@ -54,12 +54,12 @@
   }
 }
 
-.tgh-uiverse-button-john-cfo-green-rabbit-93 .text {
+.puzel-uiverse-button-john-cfo-green-rabbit-93 .text {
   font-size: 1.8rem;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.tgh-uiverse-button-john-cfo-green-rabbit-93 .btn:hover {
+.puzel-uiverse-button-john-cfo-green-rabbit-93 .btn:hover {
   background-color: black;
   border-radius: 0;
 }

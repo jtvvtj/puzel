@@ -6,7 +6,7 @@ export interface LoaderCatracoGreenCrab61Props {
 export function LoaderCatracoGreenCrab61({ className }: LoaderCatracoGreenCrab61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-catraco-green-crab-61 " + className : "tgh-uiverse-loader-catraco-green-crab-61"}
+      className={className ? "puzel-uiverse-loader-catraco-green-crab-61 " + className : "puzel-uiverse-loader-catraco-green-crab-61"}
       style={{ display: "contents" }}
     >
       <div className="loader">

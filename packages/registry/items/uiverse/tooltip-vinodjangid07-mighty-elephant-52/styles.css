@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip-container {
+.puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip-container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,7 +11,7 @@
   border: 1px solid rgb(211, 211, 211);
 }
 
-.tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .text {
+.puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .text {
   width: 100%;
   height: 100%;
   display: flex;
@@ -22,11 +22,11 @@
   font-weight: 600;
   color: rgb(0, 0, 0);
 }
-.tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .svgIcon {
+.puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .svgIcon {
   width: 16px;
   height: auto;
 }
-.tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip {
+.puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip {
   position: absolute;
   top: 0;
   left: 50%;
@@ -40,7 +40,7 @@
   color: rgb(34, 34, 34);
 }
 
-.tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip::before {
+.puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.6em;
@@ -51,7 +51,7 @@
   background-color: rgb(255, 255, 255);
 }
 
-.tgh-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-vinodjangid07-mighty-elephant-52 .tooltip-container:hover .tooltip {
   top: -100%;
   opacity: 1;
   visibility: visible;

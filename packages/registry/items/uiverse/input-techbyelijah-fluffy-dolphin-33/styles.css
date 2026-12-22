@@ -1,8 +1,8 @@
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input-container {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input-container {
   position: relative;
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input {
   font-size: 1em;
   padding: 0.6em 1em;
   border: none;
@@ -14,21 +14,21 @@
   color: #333;
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:hover {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:hover {
   background-color: #f2f2f2;
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:focus {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:focus {
   outline: none;
   background-color: #fff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input::placeholder {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input::placeholder {
   color: #999;
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .highlight {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .highlight {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -38,12 +38,12 @@
   transition: width 0.3s ease;
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:focus + .highlight {
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:focus + .highlight {
   width: 100%;
 }
 
 /* Optional: Animation on focus */
-@keyframes input-focus-tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 {
+@keyframes input-focus-puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 {
   from {
     transform: scale(1);
     box-shadow: 0 0 0 rgba(0, 0, 0, 0.1);
@@ -55,6 +55,6 @@
   }
 }
 
-.tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:focus {
-  animation: input-focus-tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 0.3s ease;
+.puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 .input:focus {
+  animation: input-focus-puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 0.3s ease;
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 .loader__btn {
+.puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 .loader__btn {
   border: none;
   background-color: white;
   padding: 10px 20px 10px 20px;
@@ -17,21 +17,21 @@
   cursor: wait;
 }
 
-.tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 .loader {
+.puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 .loader {
   border: 4px solid rgba(0, 0, 0, 0.1);
   border-left-color: transparent;
   border-radius: 50%;
 }
 
-.tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 .loader {
+.puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 .loader {
   border: 4px solid rgba(0, 0, 0, 0.1);
   border-left-color: transparent;
   width: 23px;
   height: 23px;
-  animation: spin89345-tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 1s linear infinite;
+  animation: spin89345-puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 1s linear infinite;
 }
 
-@keyframes spin89345-tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 {
+@keyframes spin89345-puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 {
   0% {
     transform: rotate(0deg);
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .modelViewPort {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .modelViewPort {
   /* The black circle background around the model*/
   perspective: 1000px;
   width: 20rem;
@@ -10,19 +10,19 @@
   background: #000;
   overflow: hidden;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .eva {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .eva {
   --EVA-ROTATION-DURATION: 4s;
   transform-style: preserve-3d;
-  animation: rotateRight-tgh-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite alternate;
+  animation: rotateRight-puzel-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite alternate;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .head {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .head {
   position: relative;
   width: 6rem;
   height: 4rem;
   border-radius: 48% 53% 45% 55% / 79% 79% 20% 22%;
   background: linear-gradient(to right, white 45%, gray);
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .eyeChamber {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .eyeChamber {
   width: 4.5rem;
   height: 2.75rem;
   position: relative;
@@ -32,15 +32,15 @@
   background-color: #0c203c;
   box-shadow: 0px 0px 2px 2px white, inset 0px 0px 0px 2px black;
   transform: translate(-50%, -50%);
-  animation: moveRight-tgh-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite alternate;
+  animation: moveRight-puzel-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite alternate;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .eye {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .eye {
   width: 1.2rem;
   height: 1.5rem;
   position: absolute;
   border-radius: 50%;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .eye:first-child {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .eye:first-child {
   left: 12px;
   top: 50%;
   background: repeating-linear-gradient(
@@ -52,7 +52,7 @@
   box-shadow: inset 0px 0px 5px #04b8d5, 0px 0px 15px 1px #0bdaeb;
   transform: translate(0, -50%) rotate(-65deg);
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .eye:nth-child(2) {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .eye:nth-child(2) {
   right: 12px;
   top: 50%;
   background: repeating-linear-gradient(
@@ -64,7 +64,7 @@
   box-shadow: inset 0px 0px 5px #04b8d5, 0px 0px 15px 1px #0bdaeb;
   transform: translate(0, -50%) rotate(65deg);
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .body {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .body {
   width: 6rem;
   height: 8rem;
   position: relative;
@@ -72,7 +72,7 @@
   border-radius: 47% 53% 45% 55% / 12% 9% 90% 88%;
   background: linear-gradient(to right, white 35%, gray);
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .hand {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .hand {
   position: absolute;
   left: -1.5rem;
   top: 0.75rem;
@@ -83,18 +83,18 @@
   box-shadow: 5px 0px 5px rgba(0, 0, 0, 0.25);
   transform: rotateY(55deg) rotateZ(10deg);
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .hand:first-child {
-  animation: compensateRotation-tgh-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .hand:first-child {
+  animation: compensateRotation-puzel-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite
     alternate;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .hand:nth-child(2) {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .hand:nth-child(2) {
   left: 92%;
   background: linear-gradient(to right, white 15%, gray);
   transform: rotateY(55deg) rotateZ(-10deg);
-  animation: compensateRotationRight-tgh-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear
+  animation: compensateRotationRight-puzel-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear
     infinite alternate;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .scannerThing {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .scannerThing {
   width: 0;
   height: 0;
   position: absolute;
@@ -105,9 +105,9 @@
   border-right: 250px solid transparent;
   transform-origin: top left;
   mask: linear-gradient(to right, white, transparent 35%);
-  animation: glow-tgh-uiverse-loader-subaashbala-polite-newt-9 2s cubic-bezier(0.86, 0, 0.07, 1) infinite;
+  animation: glow-puzel-uiverse-loader-subaashbala-polite-newt-9 2s cubic-bezier(0.86, 0, 0.07, 1) infinite;
 }
-.tgh-uiverse-loader-subaashbala-polite-newt-9 .scannerOrigin {
+.puzel-uiverse-loader-subaashbala-polite-newt-9 .scannerOrigin {
   position: absolute;
   width: 8px;
   aspect-ratio: 1;
@@ -116,9 +116,9 @@
   top: 10%;
   background: #9bdaeb;
   box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.5);
-  animation: moveRight-tgh-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite;
+  animation: moveRight-puzel-uiverse-loader-subaashbala-polite-newt-9 var(--EVA-ROTATION-DURATION) linear infinite;
 }
-@keyframes rotateRight-tgh-uiverse-loader-subaashbala-polite-newt-9 {
+@keyframes rotateRight-puzel-uiverse-loader-subaashbala-polite-newt-9 {
   from {
     transform: rotateY(0deg);
   }
@@ -126,7 +126,7 @@
     transform: rotateY(25deg);
   }
 }
-@keyframes moveRight-tgh-uiverse-loader-subaashbala-polite-newt-9 {
+@keyframes moveRight-puzel-uiverse-loader-subaashbala-polite-newt-9 {
   from {
     transform: translate(-50%, -50%);
   }
@@ -134,7 +134,7 @@
     transform: translate(-40%, -50%);
   }
 }
-@keyframes compensateRotation-tgh-uiverse-loader-subaashbala-polite-newt-9 {
+@keyframes compensateRotation-puzel-uiverse-loader-subaashbala-polite-newt-9 {
   from {
     transform: rotateY(55deg) rotateZ(10deg);
   }
@@ -142,7 +142,7 @@
     transform: rotatey(30deg) rotateZ(10deg);
   }
 }
-@keyframes compensateRotationRight-tgh-uiverse-loader-subaashbala-polite-newt-9 {
+@keyframes compensateRotationRight-puzel-uiverse-loader-subaashbala-polite-newt-9 {
   from {
     transform: rotateY(55deg) rotateZ(-10deg);
   }
@@ -150,7 +150,7 @@
     transform: rotateY(70deg) rotateZ(-10deg);
   }
 }
-@keyframes glow-tgh-uiverse-loader-subaashbala-polite-newt-9 {
+@keyframes glow-puzel-uiverse-loader-subaashbala-polite-newt-9 {
   from {
     opacity: 0;
   }

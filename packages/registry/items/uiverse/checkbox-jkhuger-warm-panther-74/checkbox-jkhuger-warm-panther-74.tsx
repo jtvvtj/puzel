@@ -8,7 +8,7 @@ export interface CheckboxJkhugerWarmPanther74Props {
 export function CheckboxJkhugerWarmPanther74({ text = "Cheese", className }: CheckboxJkhugerWarmPanther74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-jkhuger-warm-panther-74 " + className : "tgh-uiverse-checkbox-jkhuger-warm-panther-74"}
+      className={className ? "puzel-uiverse-checkbox-jkhuger-warm-panther-74 " + className : "puzel-uiverse-checkbox-jkhuger-warm-panther-74"}
       style={{ display: "contents" }}
     >
       <div id="checklist">

@@ -1,7 +1,7 @@
 /**
  * Runtime del modo "playground" (editor en vivo del libro). Corre dentro del iframe de preview.
  *
- * El Studio transpila el código con sucrase (Web Worker) y envía `tgh:code` con los archivos ya en
+ * El Studio transpila el código con sucrase (Web Worker) y envía `puzel:code` con los archivos ya en
  * CommonJS. Aquí se evalúan con un `require` propio que resuelve:
  *   1. archivos editados del mismo item (./foo)
  *   2. archivos originales del item / de otros items (@reg/<lib>/<name>/<file>) y @reg/lib/*
@@ -17,7 +17,7 @@ import * as React from 'react'
 import { Component, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import * as ReactDOM from 'react-dom'
 import * as JsxRuntime from 'react/jsx-runtime'
-import type { ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestEntry } from '@puzel/registry/schema'
 import { getItem, initialProps, loadModule, loadSource } from '../lib/registry-detail'
 import type { FromPreview, ToPreview } from './protocol'
 
@@ -149,7 +149,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: number }, { er
     return { error }
   }
   componentDidCatch(error: Error) {
-    post({ type: 'tgh:error', id, message: error.message })
+    post({ type: 'puzel:error', id, message: error.message })
   }
   componentDidUpdate(prev: { resetKey: number }) {
     if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null })
@@ -192,8 +192,8 @@ export default function PlaygroundRoot() {
       if (e.origin !== PUZEL || e.source !== window.parent) return
       const m = e.data
       if (!m || typeof m !== 'object') return
-      if (m.type === 'tgh:theme') document.documentElement.classList.toggle('dark', m.theme === 'dark')
-      if (m.type !== 'tgh:code') return
+      if (m.type === 'puzel:theme') document.documentElement.classList.toggle('dark', m.theme === 'dark')
+      if (m.type !== 'puzel:code') return
       const my = ++seq
       try {
         const mod = await evaluate(item, m.files, m.entry)
@@ -205,17 +205,17 @@ export default function PlaygroundRoot() {
         setError(null)
         setNode({ C: C as ComponentType<Record<string, unknown>>, withProps: !isDemo })
         setVersion((v) => v + 1)
-        post({ type: 'tgh:rendered', id })
+        post({ type: 'puzel:rendered', id })
       } catch (err) {
         if (my !== seq) return
         const msg = err instanceof Error ? err.message : String(err)
         setError(msg)
-        post({ type: 'tgh:error', id, message: msg })
+        post({ type: 'puzel:error', id, message: msg })
       }
     }
     const handler = (e: MessageEvent<ToPreview>) => void onMsg(e)
     window.addEventListener('message', handler)
-    post({ type: 'tgh:ready', id })
+    post({ type: 'puzel:ready', id })
     return () => window.removeEventListener('message', handler)
   }, [])
 

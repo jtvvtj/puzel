@@ -6,7 +6,7 @@ export interface CheckboxKsaplaySmartBobcat50Props {
 export function CheckboxKsaplaySmartBobcat50({ className }: CheckboxKsaplaySmartBobcat50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 " + className : "tgh-uiverse-checkbox-ksaplay-smart-bobcat-50"}
+      className={className ? "puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 " + className : "puzel-uiverse-checkbox-ksaplay-smart-bobcat-50"}
       style={{ display: "contents" }}
     >
       <label className="container">

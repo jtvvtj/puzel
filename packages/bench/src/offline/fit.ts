@@ -5,7 +5,7 @@
  *  - paquete: un archivo importa un paquete no instalado → ¿fit lo detecta para instalarlo?
  *  - control (tipos, ruta inexistente): fit no debe «arreglar» nada ni romper más.
  *
- *   pnpm --filter @tgh/bench exec tsx src/offline/fit.ts
+ *   pnpm --filter @puzel/bench exec tsx src/offline/fit.ts
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

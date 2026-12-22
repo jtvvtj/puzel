@@ -6,7 +6,7 @@ export interface LoaderRatinaxWonderfulDingo30Props {
 export function LoaderRatinaxWonderfulDingo30({ className }: LoaderRatinaxWonderfulDingo30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-ratinax-wonderful-dingo-30 " + className : "tgh-uiverse-loader-ratinax-wonderful-dingo-30"}
+      className={className ? "puzel-uiverse-loader-ratinax-wonderful-dingo-30 " + className : "puzel-uiverse-loader-ratinax-wonderful-dingo-30"}
       style={{ display: "contents" }}
     >
       <div className="sun">

@@ -3,7 +3,7 @@
  * mete UNA falla conocida al comienzo del componente principal y se mira si la regla correspondiente la detecta
  * (sensibilidad). También guarda una muestra de fallas reales para revisar a mano (precisión).
  *
- *   pnpm --filter @tgh/bench exec tsx src/offline/reglas.ts [--sample 300]
+ *   pnpm --filter @puzel/bench exec tsx src/offline/reglas.ts [--sample 300]
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

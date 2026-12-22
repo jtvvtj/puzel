@@ -1,4 +1,4 @@
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card {
   width: 290px;
   height: 350px;
   background: linear-gradient(135deg, rgba(48,48,48,1) 48%, rgba(0,0,0,1) 100%);
@@ -13,7 +13,7 @@
   transition: all 1s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .moon {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .moon {
   width: 70px;
   height: 70px;
   top: 15%;
@@ -24,7 +24,7 @@
   transition: all 1s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .rocket {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .rocket {
   width: 70px;
   height: 70px;
   bottom: -2%;
@@ -34,13 +34,13 @@
   transition: all 1.9s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star {
   position: absolute;
   background: radial-gradient(circle, rgba(251,239,63,1) 0%, rgba(255,253,212,1) 100%);
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-1 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-1 {
   width: 100px;
   height: 100px;
   bottom: 90px;
@@ -48,7 +48,7 @@
   transition: all 1s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-2 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-2 {
   width: 150px;
   height: 150px;
   top: -10%;
@@ -56,7 +56,7 @@
   transition: all .5s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-3 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-3 {
   width: 100px;
   height: 100px;
   bottom: 5%;
@@ -64,7 +64,7 @@
   transition: all .3s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-4 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-4 {
   width: 20px;
   height: 20px;
   top: 4%;
@@ -72,31 +72,31 @@
   transition: all 1.4s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-5 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-5 {
   width: 20px;
   height: 20px;
   bottom: 24%;
   right: 45%;
-  animation: rotate-tgh-uiverse-card-javierrocadev-stupid-baboon-34 3s normal linear infinite;
+  animation: rotate-puzel-uiverse-card-javierrocadev-stupid-baboon-34 3s normal linear infinite;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-6 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-6 {
   width: 20px;
   height: 20px;
   top: 14%;
   right: 25%;
-  animation: rotate-tgh-uiverse-card-javierrocadev-stupid-baboon-34 5s normal linear infinite;
+  animation: rotate-puzel-uiverse-card-javierrocadev-stupid-baboon-34 5s normal linear infinite;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .star-7 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .star-7 {
   width: 40px;
   height: 40px;
   top: 34%;
   right: 65%;
-  animation: rotate-tgh-uiverse-card-javierrocadev-stupid-baboon-34 5s normal linear infinite;
+  animation: rotate-puzel-uiverse-card-javierrocadev-stupid-baboon-34 5s normal linear infinite;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card-info span {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card-info span {
   font-size: 1.2em;
   color: white;
   font-weight: 600;
@@ -104,36 +104,36 @@
   transition: all 1s ease;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover {
   background: rgb(48,48,48);
   background: linear-gradient(135deg, rgba(48,48,48,1) 10%, rgba(0,0,0,1) 90%);
   background-size: 100%,100%;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-1, .tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-3 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-1, .puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-3 {
   background: linear-gradient(90deg, rgba(255,241,0,1) 0%, rgba(246,249,93,1) 77%, rgba(238,255,0,1) 100%);
   transform: scale(1.2) rotate(10deg);
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-2, .tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-4, .tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-5 {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-2, .puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-4, .puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .star-5 {
   background: linear-gradient(90deg, rgba(255,241,0,1) 0%, rgba(246,249,93,1) 77%, rgba(238,255,0,1) 100%);
   transform: scale(1.2) rotate(-150deg);
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .rocket {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .rocket {
   transform: scale(.3) translate(450px,-730px) rotate(-260deg);
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .moon {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover .moon {
   width: 50px;
   height: 50px;
 }
 
-.tgh-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover span {
+.puzel-uiverse-card-javierrocadev-stupid-baboon-34 .card:hover span {
   font-size: 1.5em;
 }
 
-@keyframes rotate-tgh-uiverse-card-javierrocadev-stupid-baboon-34 {
+@keyframes rotate-puzel-uiverse-card-javierrocadev-stupid-baboon-34 {
   0% {
     -webkit-transform: rotate3d(0, 0, 1, 0deg);
     transform: rotate3d(0, 0, 1, 0deg);

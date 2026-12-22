@@ -8,7 +8,7 @@ export interface CardAlexmaracinaruTenderFly40Props {
 export function CardAlexmaracinaruTenderFly40({ text = "(Latin poet)", className }: CardAlexmaracinaruTenderFly40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-alexmaracinaru-tender-fly-40 " + className : "tgh-uiverse-card-alexmaracinaru-tender-fly-40"}
+      className={className ? "puzel-uiverse-card-alexmaracinaru-tender-fly-40 " + className : "puzel-uiverse-card-alexmaracinaru-tender-fly-40"}
       style={{ display: "contents" }}
     >
       <div className="card">

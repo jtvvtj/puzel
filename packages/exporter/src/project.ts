@@ -303,7 +303,7 @@ export function codeOnlyFiles(result: ExportResult): FileMap {
   for (const [path, content] of Object.entries(result.files)) {
     if (path.startsWith('src/components/') || path.startsWith('src/lib/') || path === 'src/page.tsx' || path === 'THIRD_PARTY_NOTICES.md') out[path] = content
   }
-  out['src/tgh-styles.css'] = result.files['src/index.css'] ?? ''
+  out['src/puzel-styles.css'] = result.files['src/index.css'] ?? ''
   out['LEEME.md'] = [
     `# ${result.name} — solo código`,
     '',
@@ -318,8 +318,8 @@ export function codeOnlyFiles(result: ExportResult): FileMap {
     result.installCommand,
     '```',
     '',
-    '3. Importa `src/tgh-styles.css` en tu CSS principal (o copia su contenido): trae los tokens del tema shadcn y el CSS de los componentes.',
-    '   Si tu CSS ya tiene `@import "tailwindcss";`, quita esa línea de `tgh-styles.css` para no importarlo dos veces.',
+    '3. Importa `src/puzel-styles.css` en tu CSS principal (o copia su contenido): trae los tokens del tema shadcn y el CSS de los componentes.',
+    '   Si tu CSS ya tiene `@import "tailwindcss";`, quita esa línea de `puzel-styles.css` para no importarlo dos veces.',
     '4. Renderiza `src/page.tsx` (export default) donde quieras.',
     '',
     ...(result.shadcnCommands.length
@@ -480,7 +480,7 @@ function readmeMd(o: {
   return [
     `# ${o.title}`,
     '',
-    'Proyecto generado con el **Canvas de tgh**: Vite + React 19 + TypeScript + Tailwind CSS v4 (tema shadcn/ui).',
+    'Proyecto generado con el **Canvas de Puzel**: Vite + React 19 + TypeScript + Tailwind CSS v4 (tema shadcn/ui).',
     '',
     '## Empezar',
     '',

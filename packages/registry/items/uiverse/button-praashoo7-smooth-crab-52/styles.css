@@ -1,4 +1,4 @@
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main_back {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main_back {
   position: absolute;
   border-radius: 10px;
   transform: rotate(90deg);
@@ -9,7 +9,7 @@
   box-shadow: inset 0px 0px 180px 5px #ffffff;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main {
   display: flex;
   flex-wrap: wrap;
   width: 14em;
@@ -18,7 +18,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,48 +34,48 @@
   -webkit-backdrop-filter: blur(5px);
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card .instagram {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card .instagram {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: #cc39a4;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2) {
   border-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2) .twitter {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2) .twitter {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: #03a9f4;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3) {
   border-top-right-radius: 10px;
   border-top-left-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3) .dribble {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3) .dribble {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: #ffb5d2;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4) {
   border-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4) .codepen {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4) .codepen {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: black;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5) {
   border-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5) .uiverse {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5) .uiverse {
   position: absolute;
   margin-left: 0.2em;
   margin-top: 0.2em;
@@ -83,57 +83,57 @@
   transition: 0.2s ease-in-out;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6) {
   border-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6) .discord {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6) .discord {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: #8c9eff;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7) {
   border-bottom-left-radius: 10px;
   border-top-left-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7) .github {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7) .github {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: black;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8) {
   border-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8) .telegram {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8) .telegram {
   opacity: 0;
   transition: 0.2s ease-in-out;
   fill: #29b6f6;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) {
   border-bottom-right-radius: 10px;
   border-top-left-radius: 0px;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) .reddit {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) .reddit {
   opacity: 0;
   transition: 0.2s ease-in-out;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover {
   width: 14em;
   cursor: pointer;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .main_back {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .main_back {
   opacity: 0;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .card {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .card {
   margin: 0.2em;
   border-radius: 10px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -141,151 +141,151 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .card:nth-child(5) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .card:nth-child(5) {
   border: transparent;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .text {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .text {
   opacity: 0;
   z-index: -3;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .instagram {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .instagram {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .twitter {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .twitter {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .dribble {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .dribble {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .codepen {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .codepen {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .uiverse {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .uiverse {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .discord {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .discord {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .github {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .github {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .telegram {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .telegram {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .main:hover .reddit {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .main:hover .reddit {
   opacity: 1;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(1):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(1):hover {
   background-color: #cc39a4;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(1):hover .instagram {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(1):hover .instagram {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2):hover {
   background-color: #03a9f4;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2):hover .twitter {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(2):hover .twitter {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3):hover {
   background-color: #ffb5d2;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3):hover .dribble {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(3):hover .dribble {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4):hover {
   background-color: #1e1f26;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4):hover .codepen {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(4):hover .codepen {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover {
-  animation: backgroundIMG-tgh-uiverse-button-praashoo7-smooth-crab-52 0.1s;
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover {
+  animation: backgroundIMG-puzel-uiverse-button-praashoo7-smooth-crab-52 0.1s;
   animation-fill-mode: forwards;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover .uiverse #paint0_linear_501_142 stop {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover .uiverse #paint0_linear_501_142 stop {
   stop-color: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover .uiverse #paint1_linear_501_142 stop {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover .uiverse #paint1_linear_501_142 stop {
   stop-color: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover .uiverse #paint2_linear_501_142 stop {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(5):hover .uiverse #paint2_linear_501_142 stop {
   stop-color: white;
 }
 
-@keyframes backgroundIMG-tgh-uiverse-button-praashoo7-smooth-crab-52 {
+@keyframes backgroundIMG-puzel-uiverse-button-praashoo7-smooth-crab-52 {
   100% {
     background-image: linear-gradient(#bf66ff, #6248ff, #00ddeb);
   }
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6):hover {
   background-color: #8c9eff;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6):hover .discord {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(6):hover .discord {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7):hover {
   background-color: black;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7):hover .github {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(7):hover .github {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover {
   background-color: #29b6f6;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover .telegram > path:nth-of-type(1) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover .telegram > path:nth-of-type(1) {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover .telegram > path:nth-of-type(2) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover .telegram > path:nth-of-type(2) {
   fill: #29b6f6;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover .telegram > path:nth-of-type(3) {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(8):hover .telegram > path:nth-of-type(3) {
   fill: #29b6f6;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9):hover {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9):hover {
   background-color: rgb(255, 69, 0);
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) .reddit > g circle {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) .reddit > g circle {
   fill: rgb(255, 69, 0);
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) .reddit > g path {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .card:nth-child(9) .reddit > g path {
   fill: white;
 }
 
-.tgh-uiverse-button-praashoo7-smooth-crab-52 .text {
+.puzel-uiverse-button-praashoo7-smooth-crab-52 .text {
   position: absolute;
   font-size: 0.7em;
   transition: 0.4s ease-in-out;

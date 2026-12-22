@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-vk-uiux-neat-goat-26 .card {
+.puzel-uiverse-loader-vk-uiux-neat-goat-26 .card {
   width: 18rem;
   padding: 1rem;
   text-align: center;
@@ -6,7 +6,7 @@
   background-color: white;
 }
 
-.tgh-uiverse-loader-vk-uiux-neat-goat-26 .card__skeleton {
+.puzel-uiverse-loader-vk-uiux-neat-goat-26 .card__skeleton {
   background-image: linear-gradient(
 		90deg,
 		#ccc 0px,
@@ -16,19 +16,19 @@
   background-size: 300%;
   background-position: 100% 0;
   border-radius: inherit;
-  animation: shimmer-tgh-uiverse-loader-vk-uiux-neat-goat-26 1.5s infinite;
+  animation: shimmer-puzel-uiverse-loader-vk-uiux-neat-goat-26 1.5s infinite;
 }
 
-.tgh-uiverse-loader-vk-uiux-neat-goat-26 .card__title {
+.puzel-uiverse-loader-vk-uiux-neat-goat-26 .card__title {
   height: 15px;
   margin-bottom: 15px;
 }
 
-.tgh-uiverse-loader-vk-uiux-neat-goat-26 .card__description {
+.puzel-uiverse-loader-vk-uiux-neat-goat-26 .card__description {
   height: 100px;
 }
 
-@keyframes shimmer-tgh-uiverse-loader-vk-uiux-neat-goat-26 {
+@keyframes shimmer-puzel-uiverse-loader-vk-uiux-neat-goat-26 {
   to {
     background-position: -100% 0;
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-praashoo7-short-horse-99 .form {
+.puzel-uiverse-form-praashoo7-short-horse-99 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -9,20 +9,20 @@
   box-shadow: rgba(0, 0, 0, 0.4) 1px 2px 2px;
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .form:hover {
+.puzel-uiverse-form-praashoo7-short-horse-99 .form:hover {
   transform: translateX(-0.5em) translateY(-0.5em);
   border: 1px solid #171717;
   box-shadow: 10px 10px 0px #666666;
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .heading {
+.puzel-uiverse-form-praashoo7-short-horse-99 .heading {
   color: black;
   padding-bottom: 2em;
   text-align: center;
   font-weight: bold;
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .input {
+.puzel-uiverse-form-praashoo7-short-horse-99 .input {
   border-radius: 5px;
   border: 1px solid whitesmoke;
   background-color: whitesmoke;
@@ -31,17 +31,17 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .input:hover {
+.puzel-uiverse-form-praashoo7-short-horse-99 .input:hover {
   box-shadow: 6px 6px 0px #969696,
              -3px -3px 10px #ffffff;
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .input:focus {
+.puzel-uiverse-form-praashoo7-short-horse-99 .input:focus {
   background: #ffffff;
   box-shadow: inset 2px 5px 10px rgba(0,0,0,0.3);
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .form .btn {
+.puzel-uiverse-form-praashoo7-short-horse-99 .form .btn {
   margin-top: 2em;
   align-self: center;
   padding: 0.7em;
@@ -54,13 +54,13 @@
   box-shadow: rgba(0, 0, 0, 0.4) 1px 1px 1px;
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .form .btn:hover {
+.puzel-uiverse-form-praashoo7-short-horse-99 .form .btn:hover {
   box-shadow: 6px 6px 0px #969696,
              -3px -3px 10px #ffffff;
   transform: translateX(-0.5em) translateY(-0.5em);
 }
 
-.tgh-uiverse-form-praashoo7-short-horse-99 .form .btn:active {
+.puzel-uiverse-form-praashoo7-short-horse-99 .form .btn:active {
   transition: .2s;
   transform: translateX(0em) translateY(0em);
   box-shadow: none;

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-wang3616359git-bright-turkey-74 .bt {
+.puzel-uiverse-button-wang3616359git-bright-turkey-74 .bt {
   border: none;
   user-select: none;
   font-size: 18px;
@@ -14,7 +14,7 @@
   position: relative;
 }
 
-.tgh-uiverse-button-wang3616359git-bright-turkey-74 .msg {
+.puzel-uiverse-button-wang3616359git-bright-turkey-74 .msg {
   height: 0;
   width: 0;
   border-radius: 2px;
@@ -23,18 +23,18 @@
   top: 25%;
 }
 
-.tgh-uiverse-button-wang3616359git-bright-turkey-74 .bt:active {
+.puzel-uiverse-button-wang3616359git-bright-turkey-74 .bt:active {
   transition: all 0.001s ease;
   background-color: #5d9fcd;
   box-shadow: #97989a 0 0 0 0;
   transform: translateX(1px) translateY(1px);
 }
 
-.tgh-uiverse-button-wang3616359git-bright-turkey-74 .bt:hover .msg {
-  animation: msgRun-tgh-uiverse-button-wang3616359git-bright-turkey-74 2s forwards;
+.puzel-uiverse-button-wang3616359git-bright-turkey-74 .bt:hover .msg {
+  animation: msgRun-puzel-uiverse-button-wang3616359git-bright-turkey-74 2s forwards;
 }
 
-@keyframes msgRun-tgh-uiverse-button-wang3616359git-bright-turkey-74 {
+@keyframes msgRun-puzel-uiverse-button-wang3616359git-bright-turkey-74 {
   0% {
     border-top: #d6d6d9 0 solid;
     border-bottom: #f2f2f5 0 solid;

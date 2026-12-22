@@ -1,4 +1,4 @@
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 button {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 button {
   width: 180px;
   height: 55px;
   border-radius: 50px;
@@ -14,7 +14,7 @@
   color: white;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .loading {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 .loading {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -28,30 +28,30 @@
   z-index: 0;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .loading i {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 .loading i {
   width: 5px;
   height: 5px;
   background-color: white;
   display: inline-flex;
   border-radius: 100%;
-  animation-name: loading5234-tgh-uiverse-button-barisdogansutcu-yellow-husky-22;
+  animation-name: loading5234-puzel-uiverse-button-barisdogansutcu-yellow-husky-22;
   animation-iteration-count: infinite;
   animation-duration: 1s;
 }
 
-@keyframes loading5234-tgh-uiverse-button-barisdogansutcu-yellow-husky-22 {
+@keyframes loading5234-puzel-uiverse-button-barisdogansutcu-yellow-husky-22 {
   100% {
     opacity: 0;
   }
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button {
   transition-delay: 4s;
   background-color: #31cb20;
   box-shadow: 0 4px 20px -2px rgb(49 203 32);
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .title, .tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .approved {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 .title, .puzel-uiverse-button-barisdogansutcu-yellow-husky-22 .approved {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -61,12 +61,12 @@
   font-size: 15px;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 button .title {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 button .title {
   background-color: hsl(241deg 44% 49%);
   width: 90%;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .approved {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .approved {
   transition-delay: 4s;
   visibility: visible;
   opacity: 1;
@@ -74,18 +74,18 @@
   width: 90%;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .title {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .title {
   visibility: hidden;
   opacity: 0;
   transition: all .5s ease;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:not(:checked) + button .approved {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 input:not(:checked) + button .approved {
   visibility: hidden;
   opacity: 1;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 input {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -100,7 +100,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .plane {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 .plane {
   width: 55px;
   height: 55px;
   border-radius: 100%;
@@ -113,7 +113,7 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 .plane svg {
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 .plane svg {
   width: 45px;
   height: 45px;
   position: absolute;
@@ -124,12 +124,12 @@
   fill: #3c4a57;
 }
 
-.tgh-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .plane {
-  animation: airplane-route-tgh-uiverse-button-barisdogansutcu-yellow-husky-22 4s forwards;
+.puzel-uiverse-button-barisdogansutcu-yellow-husky-22 input:checked + button .plane {
+  animation: airplane-route-puzel-uiverse-button-barisdogansutcu-yellow-husky-22 4s forwards;
   animation-timing-function: cubic-bezier(0, 0, 0, 0);
 }
 
-@keyframes airplane-route-tgh-uiverse-button-barisdogansutcu-yellow-husky-22 {
+@keyframes airplane-route-puzel-uiverse-button-barisdogansutcu-yellow-husky-22 {
   0% {
     left: -300px;
     opacity: 1;

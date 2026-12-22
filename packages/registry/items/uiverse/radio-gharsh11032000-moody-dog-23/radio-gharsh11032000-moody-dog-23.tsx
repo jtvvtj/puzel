@@ -8,7 +8,7 @@ export interface RadioGharsh11032000MoodyDog23Props {
 export function RadioGharsh11032000MoodyDog23({ text = "Angular", className }: RadioGharsh11032000MoodyDog23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-gharsh11032000-moody-dog-23 " + className : "tgh-uiverse-radio-gharsh11032000-moody-dog-23"}
+      className={className ? "puzel-uiverse-radio-gharsh11032000-moody-dog-23 " + className : "puzel-uiverse-radio-gharsh11032000-moody-dog-23"}
       style={{ display: "contents" }}
     >
       <div className="radio-button-container">

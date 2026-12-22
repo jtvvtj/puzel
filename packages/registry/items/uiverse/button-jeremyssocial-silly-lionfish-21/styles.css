@@ -1,4 +1,4 @@
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -16,7 +16,7 @@
   transform-style: preserve-3d; /* Preserve 3D transformations */
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button::before {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -30,20 +30,20 @@
   border-radius: 50px;
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover::before {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover::before {
   transform: translateZ(-40px); /* Enhance depth on hover */
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover {
   transform: rotateX(15deg) rotateY(15deg); /* Rotate on hover for 3D effect */
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:focus {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:focus {
   outline: none;
   box-shadow: 0 0 0 4px rgba(255, 75, 43, 0.5);
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .button-icon {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .button-icon {
   width: 1.5em;
   height: 1.5em;
   margin-right: 0.5em;
@@ -52,16 +52,16 @@
   transform: translateZ(10px); /* Bring SVG out for 3D effect */
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover .button-icon {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover .button-icon {
   transform: rotate(360deg) translateZ(10px); /* Rotate SVG on hover */
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .button-text {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .button-text {
   z-index: 2;
   transform: translateZ(10px); /* Bring text out for 3D effect */
   transition: transform 0.6s ease-in-out;
 }
 
-.tgh-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover .button-text {
+.puzel-uiverse-button-jeremyssocial-silly-lionfish-21 .fancy-3d-button:hover .button-text {
   transform: translateZ(20px); /* Enhance depth on hover */
 }

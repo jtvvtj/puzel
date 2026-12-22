@@ -8,7 +8,7 @@ export interface HoverGalleryInACardProps {
 export function HoverGalleryInACard({ description = "High Quality classic cap hat with stitch logo", className }: HoverGalleryInACardProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="card card-sm bg-base-200 max-w-60 shadow">

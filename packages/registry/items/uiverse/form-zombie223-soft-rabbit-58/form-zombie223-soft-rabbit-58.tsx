@@ -8,7 +8,7 @@ export interface FormZombie223SoftRabbit58Props {
 export function FormZombie223SoftRabbit58({ text = "submit", className }: FormZombie223SoftRabbit58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-zombie223-soft-rabbit-58 " + className : "tgh-uiverse-form-zombie223-soft-rabbit-58"}
+      className={className ? "puzel-uiverse-form-zombie223-soft-rabbit-58 " + className : "puzel-uiverse-form-zombie223-soft-rabbit-58"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

@@ -1,9 +1,9 @@
-.tgh-uiverse-input-minka1902-neat-bear-54 .input-container {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input-container {
   position: relative;
   width: clamp(100px, 100%, 200px);
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input {
   padding: 10px;
   height: 40px;
   width: clamp(100px, 100%, 200px);
@@ -16,12 +16,12 @@
   transition: all 0.5s;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input:focus {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input:focus {
   box-shadow: none;
   transition: all 0.5s;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .label {
+.puzel-uiverse-input-minka1902-neat-bear-54 .label {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -31,7 +31,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input-container .top-line {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input-container .top-line {
   position: absolute;
   content: "";
   background-color: #0B2447;
@@ -42,12 +42,12 @@
   transition: all 0.5s;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input-container input[type="text"]:focus~.top-line {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input-container input[type="text"]:focus~.top-line {
   width: 35%;
   transition: all 0.5s;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input-container .under-line {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input-container .under-line {
   position: absolute;
   content: "";
   background-color: #0B2447;
@@ -58,12 +58,12 @@
   transition: all 0.5s;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input-container input[type="text"]:focus~.under-line {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input-container input[type="text"]:focus~.under-line {
   width: 100%;
   transition: all 0.5s;
 }
 
-.tgh-uiverse-input-minka1902-neat-bear-54 .input-container input[type="text"]:focus~.label {
+.puzel-uiverse-input-minka1902-neat-bear-54 .input-container input[type="text"]:focus~.label {
   top: -10px;
   transform: scale(1);
   transition: all 0.5s;

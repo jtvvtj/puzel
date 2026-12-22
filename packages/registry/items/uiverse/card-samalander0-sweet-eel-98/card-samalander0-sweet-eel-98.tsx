@@ -8,7 +8,7 @@ export interface CardSamalander0SweetEel98Props {
 export function CardSamalander0SweetEel98({ text = "Lightning.", className }: CardSamalander0SweetEel98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-samalander0-sweet-eel-98 " + className : "tgh-uiverse-card-samalander0-sweet-eel-98"}
+      className={className ? "puzel-uiverse-card-samalander0-sweet-eel-98 " + className : "puzel-uiverse-card-samalander0-sweet-eel-98"}
       style={{ display: "contents" }}
     >
       <div className="card">

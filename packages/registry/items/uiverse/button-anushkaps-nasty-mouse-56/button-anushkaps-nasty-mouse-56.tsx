@@ -8,7 +8,7 @@ export interface ButtonAnushkapsNastyMouse56Props {
 export function ButtonAnushkapsNastyMouse56({ text = "Send Message", className }: ButtonAnushkapsNastyMouse56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-anushkaps-nasty-mouse-56 " + className : "tgh-uiverse-button-anushkaps-nasty-mouse-56"}
+      className={className ? "puzel-uiverse-button-anushkaps-nasty-mouse-56 " + className : "puzel-uiverse-button-anushkaps-nasty-mouse-56"}
       style={{ display: "contents" }}
     >
       <button className="button">

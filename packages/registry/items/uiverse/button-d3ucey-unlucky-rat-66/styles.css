@@ -1,4 +1,4 @@
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .download-btn {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .download-btn {
   height: 45px;
   width: 95px;
   cursor: pointer;
@@ -9,12 +9,12 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .button-content {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .button-content {
   transform: translateY(-45px);
   transition: all 250ms ease-in-out;
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .svg-container, .tgh-uiverse-button-d3ucey-unlucky-rat-66 .text-container {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .svg-container, .puzel-uiverse-button-d3ucey-unlucky-rat-66 .text-container {
   height: 45px;
   width: 100%;
   display: flex;
@@ -22,7 +22,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .text-container .text {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .text-container .text {
   font-size: 13px;
   color: #fff;
   font-weight: 600;
@@ -30,7 +30,7 @@
   transition: opacity ease-in-out 250ms;
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .download-icon {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .download-icon {
   height: 25px;
   width: 25px;
   fill: #fff;
@@ -39,24 +39,24 @@
 }
 
 /* hover state for the button */
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:hover .button-content {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:hover .button-content {
   transform: translateY(0px);
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:hover .text {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:hover .text {
   opacity: 0;
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:hover .download-icon {
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:hover .download-icon {
   opacity: 1;
 }
 
-.tgh-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:focus .download-icon {
-  -webkit-animation: heartbeat-tgh-uiverse-button-d3ucey-unlucky-rat-66 1.5s ease-in-out infinite both;
-  animation: heartbeat-tgh-uiverse-button-d3ucey-unlucky-rat-66 1.5s ease-in-out infinite both;
+.puzel-uiverse-button-d3ucey-unlucky-rat-66 .download-btn:focus .download-icon {
+  -webkit-animation: heartbeat-puzel-uiverse-button-d3ucey-unlucky-rat-66 1.5s ease-in-out infinite both;
+  animation: heartbeat-puzel-uiverse-button-d3ucey-unlucky-rat-66 1.5s ease-in-out infinite both;
 }
 
-@-webkit-keyframes heartbeat-tgh-uiverse-button-d3ucey-unlucky-rat-66 {
+@-webkit-keyframes heartbeat-puzel-uiverse-button-d3ucey-unlucky-rat-66 {
   from {
     -webkit-transform: scale(1);
     transform: scale(1);
@@ -90,7 +90,7 @@
     animation-timing-function: ease-out;
   }
 }
-@keyframes heartbeat-tgh-uiverse-button-d3ucey-unlucky-rat-66 {
+@keyframes heartbeat-puzel-uiverse-button-d3ucey-unlucky-rat-66 {
   from {
     -webkit-transform: scale(1);
     transform: scale(1);

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-shohjahon3807-thin-falcon-19 .one-div {
+.puzel-uiverse-card-shohjahon3807-thin-falcon-19 .one-div {
   width: 300px;
   height: 200px;
   background-color: #f0f5f9;
@@ -15,7 +15,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-shohjahon3807-thin-falcon-19 .one-div::before {
+.puzel-uiverse-card-shohjahon3807-thin-falcon-19 .one-div::before {
   content: "";
   position: absolute;
   top: -10px;
@@ -30,17 +30,17 @@
   filter: blur(10px);
 }
 
-.tgh-uiverse-card-shohjahon3807-thin-falcon-19 .one-div:hover {
+.puzel-uiverse-card-shohjahon3807-thin-falcon-19 .one-div:hover {
   transform: scale(1.05);
   transition: transform 0.3s ease;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-card-shohjahon3807-thin-falcon-19 .one-div:hover::before {
-  animation: gradient-animation-tgh-uiverse-card-shohjahon3807-thin-falcon-19 5s linear infinite;
+.puzel-uiverse-card-shohjahon3807-thin-falcon-19 .one-div:hover::before {
+  animation: gradient-animation-puzel-uiverse-card-shohjahon3807-thin-falcon-19 5s linear infinite;
 }
 
-@keyframes gradient-animation-tgh-uiverse-card-shohjahon3807-thin-falcon-19 {
+@keyframes gradient-animation-puzel-uiverse-card-shohjahon3807-thin-falcon-19 {
   0% {
     background-position: 0% 50%;
   }

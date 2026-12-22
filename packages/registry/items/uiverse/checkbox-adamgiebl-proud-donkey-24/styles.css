@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .container input {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .container input {
  position: absolute;
  opacity: 0;
  cursor: pointer;
@@ -7,7 +7,7 @@
  width: 0;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .container {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .container {
  display: block;
  position: relative;
  cursor: pointer;
@@ -16,7 +16,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .checkmark {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .checkmark {
  position: relative;
  top: 0;
  left: 0;
@@ -28,26 +28,26 @@
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .container input:checked ~ .checkmark {
  background-color: #47da99;
- animation: pop-tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 0.5s;
+ animation: pop-puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 0.5s;
  animation-direction: alternate;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .checkmark:after {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .checkmark:after {
  content: "";
  position: absolute;
  display: none;
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .container input:checked ~ .checkmark:after {
  display: block;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 .container .checkmark:after {
+.puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 .container .checkmark:after {
  left: 0.45em;
  top: 0.25em;
  width: 0.25em;
@@ -57,7 +57,7 @@
  transform: rotate(45deg);
 }
 
-@keyframes pop-tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 {
+@keyframes pop-puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 {
  0% {
   transform: scale(1);
  }

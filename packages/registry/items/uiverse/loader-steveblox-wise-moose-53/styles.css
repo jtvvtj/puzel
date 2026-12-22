@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-steveblox-wise-moose-53 .progress-loader {
+.puzel-uiverse-loader-steveblox-wise-moose-53 .progress-loader {
   top: 50%;
   left: 50%;
   position: absolute;
@@ -10,16 +10,16 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-steveblox-wise-moose-53 .progress {
+.puzel-uiverse-loader-steveblox-wise-moose-53 .progress {
   width: 1px;
   height: 10px;
   border-radius: 7px;
   background: rgb(255, 255, 255);
   transition: 0.5s;
-  animation: loading_44-tgh-uiverse-loader-steveblox-wise-moose-53 5s cubic-bezier(0.4, 1.01, 1, 1) infinite;
+  animation: loading_44-puzel-uiverse-loader-steveblox-wise-moose-53 5s cubic-bezier(0.4, 1.01, 1, 1) infinite;
 }
 
-@keyframes loading_44-tgh-uiverse-loader-steveblox-wise-moose-53 {
+@keyframes loading_44-puzel-uiverse-loader-steveblox-wise-moose-53 {
   0% {
     width: 0%;
   }

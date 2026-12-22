@@ -1,8 +1,8 @@
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c {
   display: none;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #upload_app {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #upload_app {
   display: block;
   position: absolute;
   top: 50%;
@@ -16,7 +16,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #app {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #app {
   position: absolute;
   top: 0;
   right: 0;
@@ -28,7 +28,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #app:before {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #app:before {
   content: "Upload";
   position: absolute;
   top: 0;
@@ -42,7 +42,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow {
   position: absolute;
   top: 0;
   right: 0;
@@ -52,7 +52,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:before, .tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:after {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:before, .puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:after {
   content: "";
   position: absolute;
   top: 18px;
@@ -61,17 +61,17 @@
   background-color: #143240;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:before {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:before {
   right: 17px;
   transform: rotateZ(-45deg);
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:after {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #arrow:after {
   right: 11px;
   transform: rotateZ(45deg);
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #success {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #success {
   position: absolute;
   top: 0;
   right: 0;
@@ -84,7 +84,7 @@
   z-index: 3;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #success i {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #success i {
   font-size: 20px;
   color: #fff;
   display: block;
@@ -94,27 +94,27 @@
   transform: scale(0);
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app {
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app {
   width: 42px;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #arrow:before {
-  animation: _a-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.4s ease 0.4s forwards, _incHeight-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 4s ease 1s forwards;
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #arrow:before {
+  animation: _a-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.4s ease 0.4s forwards, _incHeight-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 4s ease 1s forwards;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #arrow:after {
-  animation: _b-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.4s ease 0.4s forwards, _incHeight-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 4s ease 1s forwards;
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #arrow:after {
+  animation: _b-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.4s ease 0.4s forwards, _incHeight-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 4s ease 1s forwards;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #success {
-  animation: _success-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.4s cubic-bezier(0, 0.74, 0.32, 1.21) 5s forwards;
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #success {
+  animation: _success-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.4s cubic-bezier(0, 0.74, 0.32, 1.21) 5s forwards;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #success i {
-  animation: _success-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.3s cubic-bezier(0, 0.74, 0.32, 1.21) 5.2s forwards;
+.puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 #c:checked + #upload_app #success i {
+  animation: _success-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 0.3s cubic-bezier(0, 0.74, 0.32, 1.21) 5.2s forwards;
 }
 
-@keyframes _a-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
+@keyframes _a-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
   0% {
     top: 18px;
     right: 17px;
@@ -132,7 +132,7 @@
   }
 }
 
-@keyframes _b-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
+@keyframes _b-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
   0% {
     top: 18px;
     right: 11px;
@@ -150,7 +150,7 @@
   }
 }
 
-@keyframes _incHeight-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
+@keyframes _incHeight-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
   0% {
     top: 36px;
     height: 2px;
@@ -177,7 +177,7 @@
   }
 }
 
-@keyframes _success-tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
+@keyframes _success-puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 {
   0% {
     transform: scale(0);
   }

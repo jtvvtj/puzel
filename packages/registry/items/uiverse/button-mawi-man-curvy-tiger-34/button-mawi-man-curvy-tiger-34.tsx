@@ -8,7 +8,7 @@ export interface ButtonMawiManCurvyTiger34Props {
 export function ButtonMawiManCurvyTiger34({ text = "Click Me", className }: ButtonMawiManCurvyTiger34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-mawi-man-curvy-tiger-34 " + className : "tgh-uiverse-button-mawi-man-curvy-tiger-34"}
+      className={className ? "puzel-uiverse-button-mawi-man-curvy-tiger-34 " + className : "puzel-uiverse-button-mawi-man-curvy-tiger-34"}
       style={{ display: "contents" }}
     >
       <button className="custom-button">{text}</button>

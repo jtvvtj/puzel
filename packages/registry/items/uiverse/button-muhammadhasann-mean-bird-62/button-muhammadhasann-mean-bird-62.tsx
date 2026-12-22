@@ -8,7 +8,7 @@ export interface ButtonMuhammadhasannMeanBird62Props {
 export function ButtonMuhammadhasannMeanBird62({ text = "Generate Site", className }: ButtonMuhammadhasannMeanBird62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-muhammadhasann-mean-bird-62 " + className : "tgh-uiverse-button-muhammadhasann-mean-bird-62"}
+      className={className ? "puzel-uiverse-button-muhammadhasann-mean-bird-62 " + className : "puzel-uiverse-button-muhammadhasann-mean-bird-62"}
       style={{ display: "contents" }}
     >
       <button className="button">

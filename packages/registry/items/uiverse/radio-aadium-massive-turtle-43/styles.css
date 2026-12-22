@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-aadium-massive-turtle-43 .container input[type="radio"] {
+.puzel-uiverse-radio-aadium-massive-turtle-43 .container input[type="radio"] {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -6,7 +6,7 @@
   width: 0;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 .container {
+.puzel-uiverse-radio-aadium-massive-turtle-43 .container {
   display: inline-block;
   position: relative;
   cursor: pointer;
@@ -17,7 +17,7 @@
   border: none;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 .selected {
+.puzel-uiverse-radio-aadium-massive-turtle-43 .selected {
   position: absolute;
   top: 0;
   left: 0;
@@ -25,7 +25,7 @@
   height: 100%;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #leftradio {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #leftradio {
   border-bottom-left-radius: 2.5em;
   border-top-left-radius: 2.5em;
   border-bottom-right-radius: 0;
@@ -35,7 +35,7 @@
   transition: 0.2s ease-in;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #rightradio {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #rightradio {
   border-bottom-right-radius: 2.5em;
   border-top-right-radius: 2.5em;
   border-bottom-left-radius: 0;
@@ -45,13 +45,13 @@
   transition: 0.2s linear;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #middleradio {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #middleradio {
   border: 3px solid #f887ff;
   background-color: transparent;
   transition: 0.2s linear;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 .selected:after {
+.puzel-uiverse-radio-aadium-massive-turtle-43 .selected:after {
   content: '';
   position: absolute;
   background-color: 78cce2;
@@ -61,7 +61,7 @@
   transition: 0.2s ease-out;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #leftradio:hover {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #leftradio:hover {
   border-bottom-left-radius: 2.5em;
   border-top-left-radius: 2.5em;
   border-bottom-right-radius: 0;
@@ -70,7 +70,7 @@
   background-color: #78cce2;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #leftradio::after {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #leftradio::after {
   top: 0%;
   height: 100%;
   border-bottom-left-radius: 2.5em;
@@ -82,7 +82,7 @@
   box-shadow: 0em 0em 4em 0.1em #78cce2;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #rightradio:hover {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #rightradio:hover {
   border-bottom-right-radius: 2.5em;
   border-top-right-radius: 2.5em;
   border-bottom-left-radius: 0;
@@ -91,7 +91,7 @@
   background-color: #defe47;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #rightradio::after {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #rightradio::after {
   left: -3%;
   top: -1%;
   border-bottom-right-radius: 2.5em;
@@ -103,12 +103,12 @@
   box-shadow: 0em 0em 4em 0.1em #defe47;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #middleradio:hover {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #middleradio:hover {
   border: 3px solid #f887ff;
   background-color: #f887ff;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 #middleradio::after {
+.puzel-uiverse-radio-aadium-massive-turtle-43 #middleradio::after {
   left: -3%;
   top: -3%;
   border: 3px solid #f887ff;
@@ -116,6 +116,6 @@
   box-shadow: 0em 0em 4em 0.1em #f887ff;
 }
 
-.tgh-uiverse-radio-aadium-massive-turtle-43 .container input[type="radio"]:checked ~ .selected:after {
+.puzel-uiverse-radio-aadium-massive-turtle-43 .container input[type="radio"]:checked ~ .selected:after {
   transform: scale(1);
 }

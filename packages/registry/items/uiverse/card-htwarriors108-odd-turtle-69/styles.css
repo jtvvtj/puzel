@@ -1,4 +1,4 @@
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .card {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .card {
   width: 190px;
   height: 254px;
   border-radius: 1em;
@@ -12,17 +12,17 @@
   color: #fff;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .card:hover {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .card:hover {
   rotate: 1deg;
   scale: 1.05;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .card, .tgh-uiverse-card-htwarriors108-odd-turtle-69 .imgBox, .tgh-uiverse-card-htwarriors108-odd-turtle-69 .caller {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .card, .puzel-uiverse-card-htwarriors108-odd-turtle-69 .imgBox, .puzel-uiverse-card-htwarriors108-odd-turtle-69 .caller {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .imgBox {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .imgBox {
   width: 6em;
   height: 6em;
   box-shadow: 0px 0.25em 1rem rgba(255, 255, 255, 0.5);
@@ -30,34 +30,34 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .imgBox svg {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .imgBox svg {
   width: 100%;
   height: 100%;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .name {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .name {
   width: 100%;
   text-align: center;
   font-weight: 900;
   transition: 1s ease-in-out;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .name .p1 {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .name .p1 {
   font-size: 1.2em;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .name .p2 {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .name .p2 {
   font-size: 0.8em;
   color: rgb(50, 146, 255);
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .caller {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .caller {
   width: 100%;
   flex-direction: row;
   justify-content: space-evenly;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .callerBtn {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .callerBtn {
   width: 2em;
   height: 2em;
   border-radius: 50%;
@@ -68,28 +68,28 @@
   font-size: 1.5rem;
   cursor: pointer;
   transition: 0.1s ease-in-out;
-  animation: animate-tgh-uiverse-card-htwarriors108-odd-turtle-69 linear infinite 2s;
+  animation: animate-puzel-uiverse-card-htwarriors108-odd-turtle-69 linear infinite 2s;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 .callerBtn:hover {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 .callerBtn:hover {
   scale: 1.1;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 #pick {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 #pick {
   background-color: #28ff28;
   box-shadow: 0px 3px 10px #28ff28;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 #end {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 #end {
   background-color: #ff2828;
   box-shadow: 0px 3px 10px #ff2828;
 }
 
-.tgh-uiverse-card-htwarriors108-odd-turtle-69 #end svg {
+.puzel-uiverse-card-htwarriors108-odd-turtle-69 #end svg {
   rotate: 135deg;
 }
 
-@keyframes animate-tgh-uiverse-card-htwarriors108-odd-turtle-69 {
+@keyframes animate-puzel-uiverse-card-htwarriors108-odd-turtle-69 {
   0% {
     transform: translateY(0px);
   }

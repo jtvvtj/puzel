@@ -8,7 +8,7 @@ export interface CardSujitadrojaBigTreefrog20Props {
 export function CardSujitadrojaBigTreefrog20({ text = "RED FLAG", className }: CardSujitadrojaBigTreefrog20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sujitadroja-big-treefrog-20 " + className : "tgh-uiverse-card-sujitadroja-big-treefrog-20"}
+      className={className ? "puzel-uiverse-card-sujitadroja-big-treefrog-20 " + className : "puzel-uiverse-card-sujitadroja-big-treefrog-20"}
       style={{ display: "contents" }}
     >
       <div className="card columns">

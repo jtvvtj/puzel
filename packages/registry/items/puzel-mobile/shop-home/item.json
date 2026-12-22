@@ -1,0 +1,81 @@
+{
+  "name": "shop-home",
+  "title": "Inicio de tienda",
+  "description": "Home de e-commerce con saludo, buscador, banner, categorías y grilla de productos.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "tienda",
+    "ecommerce",
+    "home"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "ShopHome",
+  "files": [
+    "shop-home.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "greeting": {
+      "type": "text",
+      "label": "Saludo",
+      "default": "Buenos días"
+    },
+    "userName": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Ignacia"
+    },
+    "bannerTitle": {
+      "type": "text",
+      "label": "Título del banner",
+      "default": "Temporada de trekking"
+    },
+    "bannerText": {
+      "type": "text",
+      "label": "Texto del banner",
+      "default": "Hasta 40% en equipamiento outdoor"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#f97316"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/shop-home",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

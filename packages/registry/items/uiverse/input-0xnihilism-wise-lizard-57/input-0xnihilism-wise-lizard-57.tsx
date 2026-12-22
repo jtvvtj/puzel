@@ -6,7 +6,7 @@ export interface Input0xnihilismWiseLizard57Props {
 export function Input0xnihilismWiseLizard57({ className }: Input0xnihilismWiseLizard57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-0xnihilism-wise-lizard-57 " + className : "tgh-uiverse-input-0xnihilism-wise-lizard-57"}
+      className={className ? "puzel-uiverse-input-0xnihilism-wise-lizard-57 " + className : "puzel-uiverse-input-0xnihilism-wise-lizard-57"}
       style={{ display: "contents" }}
     >
       <div className="input__container">

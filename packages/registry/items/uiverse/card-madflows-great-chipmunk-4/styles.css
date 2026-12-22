@@ -1,4 +1,4 @@
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card {
   display: flex;
   position: relative;
   flex-direction: column;
@@ -13,11 +13,11 @@
   font-family: 'Inter', sans-serif;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card:hover {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card:hover {
   transform: translateY(-0.4rem);
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card-author {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card-author {
   position: relative;
   display: grid;
   grid-template-columns: 75px 1fr;
@@ -25,16 +25,16 @@
   margin: 3rem 0 0;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .author-name {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .author-name {
   color: #7a7a8c;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .author-name-prefix {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .author-name-prefix {
   color: #e52e71;
   font-weight: 600;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .author-avatar span {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .author-avatar span {
   display: block;
   width: 40px;
   height: 40px;
@@ -43,7 +43,7 @@
   margin: 16px 10px;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .half-circle {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .half-circle {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -55,25 +55,25 @@
   stroke-linecap: round;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card-header {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card-header {
   margin-bottom: auto;
   color: #7a7a8c;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card-header p {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card-header p {
   font-size: 14px;
   margin: 0 0 1rem;
   color: #7a7a8c;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card-header .title {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card-header .title {
   font-size: 25px;
   margin: .25rem 0 auto;
   cursor: pointer;
   font-family: 'Arial Black', sans-serif;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .card-header .title:hover {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .card-header .title:hover {
   background: linear-gradient(90deg,#ff8a00,#e52e71);
   text-shadow: none;
   background-clip: text;
@@ -81,14 +81,14 @@
   -webkit-text-fill-color: transparent;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .tags {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .tags {
   margin: 1rem 0 2rem;
   padding: .5rem 0 1rem;
   line-height: 2;
   margin-bottom: 0;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .tags a {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .tags a {
   font-style: normal;
   font-weight: 700;
   color: #7a7a8c;
@@ -100,7 +100,7 @@
   position: relative;
 }
 
-.tgh-uiverse-card-madflows-great-chipmunk-4 .tags a:hover {
+.puzel-uiverse-card-madflows-great-chipmunk-4 .tags a:hover {
   background: linear-gradient(90deg,#ff8a00,#e52e71);
   text-shadow: none;
   -webkit-text-fill-color: transparent;

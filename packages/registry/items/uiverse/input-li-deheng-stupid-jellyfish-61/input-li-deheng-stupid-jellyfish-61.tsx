@@ -8,7 +8,7 @@ export interface InputLiDehengStupidJellyfish61Props {
 export function InputLiDehengStupidJellyfish61({ text = "Search", className }: InputLiDehengStupidJellyfish61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-li-deheng-stupid-jellyfish-61 " + className : "tgh-uiverse-input-li-deheng-stupid-jellyfish-61"}
+      className={className ? "puzel-uiverse-input-li-deheng-stupid-jellyfish-61 " + className : "puzel-uiverse-input-li-deheng-stupid-jellyfish-61"}
       style={{ display: "contents" }}
     >
       <div className="search-panels">

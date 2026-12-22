@@ -8,7 +8,7 @@ export interface Card0xnihilismAverageMole62Props {
 export function Card0xnihilismAverageMole62({ text = "Sign up", className }: Card0xnihilismAverageMole62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-0xnihilism-average-mole-62 " + className : "tgh-uiverse-card-0xnihilism-average-mole-62"}
+      className={className ? "puzel-uiverse-card-0xnihilism-average-mole-62 " + className : "puzel-uiverse-card-0xnihilism-average-mole-62"}
       style={{ display: "contents" }}
     >
       <div className="card">

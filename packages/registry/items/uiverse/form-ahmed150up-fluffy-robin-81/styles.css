@@ -1,4 +1,4 @@
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .audio-player {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .audio-player {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,29 +10,29 @@
   box-sizing: border-box;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .player-controls {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .player-controls {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .song-info {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .song-info {
   margin-bottom: 4px;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .song-title {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .song-title {
   font-size: 16px;
   color: #333;
   margin: 0;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .artist {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .artist {
   font-size: 12px;
   color: #666;
   margin: 0;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .progress-bar {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .progress-bar {
   width: 100%;
   height: 4px;
   background-color: #ddd;
@@ -40,38 +40,38 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .progress {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .progress {
   width: 0;
   height: 100%;
   background-color: #ff5500;
-  animation: progress-animation-tgh-uiverse-form-ahmed150up-fluffy-robin-81 10s linear infinite;
+  animation: progress-animation-puzel-uiverse-form-ahmed150up-fluffy-robin-81 10s linear infinite;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .buttons {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .buttons {
   display: flex;
   align-items: center;
   margin-top: 4px;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 button {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 button {
   background: none;
   border: none;
   cursor: pointer;
   outline: none;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .play-btn, .tgh-uiverse-form-ahmed150up-fluffy-robin-81 .pause-btn, .tgh-uiverse-form-ahmed150up-fluffy-robin-81 .skip-btn, .tgh-uiverse-form-ahmed150up-fluffy-robin-81 .volume-btn {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .play-btn, .puzel-uiverse-form-ahmed150up-fluffy-robin-81 .pause-btn, .puzel-uiverse-form-ahmed150up-fluffy-robin-81 .skip-btn, .puzel-uiverse-form-ahmed150up-fluffy-robin-81 .volume-btn {
   font-size: 16px;
   color: #666;
   margin-right: 8px;
   transition: transform 0.2s ease-in-out;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .play-btn:hover, .tgh-uiverse-form-ahmed150up-fluffy-robin-81 .pause-btn:hover, .tgh-uiverse-form-ahmed150up-fluffy-robin-81 .skip-btn:hover, .tgh-uiverse-form-ahmed150up-fluffy-robin-81 .volume-btn:hover {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .play-btn:hover, .puzel-uiverse-form-ahmed150up-fluffy-robin-81 .pause-btn:hover, .puzel-uiverse-form-ahmed150up-fluffy-robin-81 .skip-btn:hover, .puzel-uiverse-form-ahmed150up-fluffy-robin-81 .volume-btn:hover {
   transform: scale(1.2);
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .volume-slider {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .volume-slider {
   width: 100px;
   height: 5px;
   background-color: #ccc;
@@ -79,12 +79,12 @@
   margin-left: 10px;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .volume-slider-bar {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .volume-slider-bar {
   height: 100%;
   background-color: #666;
 }
 
-.tgh-uiverse-form-ahmed150up-fluffy-robin-81 .volume-slider-handle {
+.puzel-uiverse-form-ahmed150up-fluffy-robin-81 .volume-slider-handle {
   width: 16px;
   height: 16px;
   background-color: #666;
@@ -95,7 +95,7 @@
   cursor: pointer;
 }
 
-@keyframes progress-animation-tgh-uiverse-form-ahmed150up-fluffy-robin-81 {
+@keyframes progress-animation-puzel-uiverse-form-ahmed150up-fluffy-robin-81 {
   0% {
     width: 0;
   }

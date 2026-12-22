@@ -8,7 +8,7 @@ export interface InputSmitPrajapatiSeriousGoose17Props {
 export function InputSmitPrajapatiSeriousGoose17({ text = "Add", className }: InputSmitPrajapatiSeriousGoose17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-smit-prajapati-serious-goose-17 " + className : "tgh-uiverse-input-smit-prajapati-serious-goose-17"}
+      className={className ? "puzel-uiverse-input-smit-prajapati-serious-goose-17 " + className : "puzel-uiverse-input-smit-prajapati-serious-goose-17"}
       style={{ display: "contents" }}
     >
       <div className="input-container">

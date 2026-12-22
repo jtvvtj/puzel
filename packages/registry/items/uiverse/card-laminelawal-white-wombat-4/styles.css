@@ -1,4 +1,4 @@
-.tgh-uiverse-card-laminelawal-white-wombat-4 .phoneContainer {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .phoneContainer {
   width: 185px;
   height: 350px;
   background-color: black;
@@ -6,7 +6,7 @@
   position: relative;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .screen {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .screen {
   width: 180px;
   height: 340px;
   background: rgb(255,196,196);
@@ -20,7 +20,7 @@
   box-sizing: border-box;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .camera {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .camera {
   width: 80px;
   background-color: black;
   position: absolute;
@@ -30,14 +30,14 @@
   transform: translate(50%, -50%);
   border-radius: 25px;
   transition: 0.3s;
-  animation-name: callTransition-tgh-uiverse-card-laminelawal-white-wombat-4;
+  animation-name: callTransition-puzel-uiverse-card-laminelawal-white-wombat-4;
   animation-duration: 1.9s;
   animation-direction: alternate;
   animation-iteration-count: infinite;
   animation-timing-function: ease;
 }
 
-@keyframes callTransition-tgh-uiverse-card-laminelawal-white-wombat-4 {
+@keyframes callTransition-puzel-uiverse-card-laminelawal-white-wombat-4 {
   15% {
     width: 40px;
   }
@@ -48,7 +48,7 @@
   }
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .camera:before {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .camera:before {
   content: "";
   width: 15px;
   height: 15px;
@@ -59,7 +59,7 @@
   top: 2px;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .camera:after {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .camera:after {
   content: "";
   width: 5px;
   height: 5px;
@@ -70,7 +70,7 @@
   top: 6px;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .appsContainer {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .appsContainer {
   margin-top: 10px;
   position: absolute;
   right: 50%;
@@ -78,14 +78,14 @@
   transform: translate(50%, -50%);
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .widgets {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .widgets {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   box-sizing: border-box;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .one, .tgh-uiverse-card-laminelawal-white-wombat-4 .two {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .one, .puzel-uiverse-card-laminelawal-white-wombat-4 .two {
   height: 80px;
   width: 80px;
   background-color: blue;
@@ -93,11 +93,11 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .two {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .two {
   background-color: lightblue;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .oneApp, .tgh-uiverse-card-laminelawal-white-wombat-4 .twoApp {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .oneApp, .puzel-uiverse-card-laminelawal-white-wombat-4 .twoApp {
   width: 35px;
   height: 35px;
   background-color: white;
@@ -105,25 +105,25 @@
   margin-top: 10px;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .apps {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .apps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-top: 15px;
   margin-left: 5px;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .menuBar {
   display: flex;
   border-radius: 20px;
   position: absolute;
   bottom: -70px;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar .twoApp:not(:last-child) {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .menuBar .twoApp:not(:last-child) {
   margin-right: 10px;
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar::before {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .menuBar::before {
   content: "";
   position: absolute;
   width: 50px;
@@ -136,7 +136,7 @@
   transform: translate(50%, -50%);
 }
 
-.tgh-uiverse-card-laminelawal-white-wombat-4 .menuBar::before {
+.puzel-uiverse-card-laminelawal-white-wombat-4 .menuBar::before {
   content: "°°°°°°";
   position: absolute;
   display: flex;

@@ -6,7 +6,7 @@ export interface CardStevebloxPurplePanther21Props {
 export function CardStevebloxPurplePanther21({ className }: CardStevebloxPurplePanther21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-steveblox-purple-panther-21 " + className : "tgh-uiverse-card-steveblox-purple-panther-21"}
+      className={className ? "puzel-uiverse-card-steveblox-purple-panther-21 " + className : "puzel-uiverse-card-steveblox-purple-panther-21"}
       style={{ display: "contents" }}
     >
       <div className="card" />

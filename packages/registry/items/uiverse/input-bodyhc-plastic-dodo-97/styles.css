@@ -1,4 +1,4 @@
-.tgh-uiverse-input-bodyhc-plastic-dodo-97 .input[type=text] {
+.puzel-uiverse-input-bodyhc-plastic-dodo-97 .input[type=text] {
   max-width: 180px;
   height: 20px;
   background-color: #fff;
@@ -13,12 +13,12 @@
   transition: .10s ease;
 }
 
-.tgh-uiverse-input-bodyhc-plastic-dodo-97 .input[type=text]:hover {
+.puzel-uiverse-input-bodyhc-plastic-dodo-97 .input[type=text]:hover {
   outline: 2px solid #0d14e9;
   max-width: 200px;
 }
 
-.tgh-uiverse-input-bodyhc-plastic-dodo-97 .input[type=text]:focus {
+.puzel-uiverse-input-bodyhc-plastic-dodo-97 .input[type=text]:focus {
   border-bottom: 3px solid #0d14e9;
   border-radius: 5px 5px 2px 2px;
   transform: scale(1.1);

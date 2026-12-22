@@ -6,7 +6,7 @@ export interface LoaderHashirAhmed123SpottyMouse64Props {
 export function LoaderHashirAhmed123SpottyMouse64({ className }: LoaderHashirAhmed123SpottyMouse64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 " + className : "tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64"}
+      className={className ? "puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 " + className : "puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64"}
       style={{ display: "contents" }}
     >
       <div className="lava-lamp">

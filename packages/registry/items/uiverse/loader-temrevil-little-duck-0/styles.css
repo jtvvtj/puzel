@@ -1,9 +1,9 @@
-.tgh-uiverse-loader-temrevil-little-duck-0 .loading {
+.puzel-uiverse-loader-temrevil-little-duck-0 .loading {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .loading-wide {
+.puzel-uiverse-loader-temrevil-little-duck-0 .loading-wide {
   width: 150px;
   height: 150px;
   display: flex;
@@ -11,26 +11,26 @@
   align-items: center;
   position: relative;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .color {
+.puzel-uiverse-loader-temrevil-little-duck-0 .color {
   background-color: #3395ff;
 }
 
-.tgh-uiverse-loader-temrevil-little-duck-0 .l1 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .l1 {
   width: 15px;
   height: 65px;
   position: absolute;
-  animation: move-h-tgh-uiverse-loader-temrevil-little-duck-0 1.2s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+  animation: move-h-puzel-uiverse-loader-temrevil-little-duck-0 1.2s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
 }
 
-.tgh-uiverse-loader-temrevil-little-duck-0 .l2 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .l2 {
   width: 15px;
   height: 60px;
   position: absolute;
   transform: rotate(90deg);
-  animation: move-v-tgh-uiverse-loader-temrevil-little-duck-0 1.2s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+  animation: move-v-puzel-uiverse-loader-temrevil-little-duck-0 1.2s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
 }
 
-@keyframes move-h-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes move-h-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     top: 0;
     opacity: 0;
@@ -50,7 +50,7 @@
     opacity: 0;
   }
 }
-@keyframes move-v-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes move-v-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     left: 0;
     opacity: 0;
@@ -71,20 +71,20 @@
   }
 }
 
-.tgh-uiverse-loader-temrevil-little-duck-0 .animation-effect-light {
-  animation: effect-tgh-uiverse-loader-temrevil-little-duck-0 0.2s 0.1s infinite linear;
+.puzel-uiverse-loader-temrevil-little-duck-0 .animation-effect-light {
+  animation: effect-puzel-uiverse-loader-temrevil-little-duck-0 0.2s 0.1s infinite linear;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .animation-effect-light-d {
-  animation: effect-tgh-uiverse-loader-temrevil-little-duck-0 0.3s 0.2s infinite linear;
+.puzel-uiverse-loader-temrevil-little-duck-0 .animation-effect-light-d {
+  animation: effect-puzel-uiverse-loader-temrevil-little-duck-0 0.3s 0.2s infinite linear;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .animation-effect-rot {
-  animation: rot-tgh-uiverse-loader-temrevil-little-duck-0 0.8s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+.puzel-uiverse-loader-temrevil-little-duck-0 .animation-effect-rot {
+  animation: rot-puzel-uiverse-loader-temrevil-little-duck-0 0.8s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .animation-effect-scale {
-  animation: scale-tgh-uiverse-loader-temrevil-little-duck-0 0.8s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+.puzel-uiverse-loader-temrevil-little-duck-0 .animation-effect-scale {
+  animation: scale-puzel-uiverse-loader-temrevil-little-duck-0 0.8s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
 }
 
-@keyframes effect-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes effect-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     opacity: 0;
   }
@@ -95,7 +95,7 @@
     opacity: 0;
   }
 }
-@keyframes rot-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes rot-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     transform: rotate(0deg);
   }
@@ -106,7 +106,7 @@
     transform: rotate(360deg);
   }
 }
-@keyframes scale-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes scale-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     scale: 1;
   }
@@ -117,7 +117,7 @@
     scale: 1;
   }
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e1 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e1 {
   width: 1px;
   height: 40px;
   opacity: 0.3;
@@ -125,7 +125,7 @@
   top: 0;
   left: 8%;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e2 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e2 {
   width: 60px;
   height: 1px;
   opacity: 0.8;
@@ -133,7 +133,7 @@
   top: 8%;
   left: 0;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e3 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e3 {
   position: absolute;
   top: 10%;
   left: 12%;
@@ -142,7 +142,7 @@
   font-size: 18px;
   color: #3395ff;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e4 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e4 {
   width: 1px;
   height: 40px;
   opacity: 0.3;
@@ -150,7 +150,7 @@
   top: 90%;
   right: 10%;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e5 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e5 {
   width: 40px;
   height: 1px;
   opacity: 0.3;
@@ -158,7 +158,7 @@
   top: 100%;
   right: 0;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e6 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e6 {
   position: absolute;
   top: 100%;
   right: 0;
@@ -166,16 +166,16 @@
   font-size: 32px;
   color: #3395ff;
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e7 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e7 {
   width: 1px;
   height: 20px;
   position: absolute;
   bottom: 0;
   left: 0;
   transform: rotate(45deg);
-  animation: height-tgh-uiverse-loader-temrevil-little-duck-0 1s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+  animation: height-puzel-uiverse-loader-temrevil-little-duck-0 1s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
 }
-@keyframes height-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes height-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     bottom: 0%;
     left: 0%;
@@ -198,15 +198,15 @@
     height: 0px;
   }
 }
-.tgh-uiverse-loader-temrevil-little-duck-0 .e8 {
+.puzel-uiverse-loader-temrevil-little-duck-0 .e8 {
   width: 20px;
   height: 1px;
   position: absolute;
   bottom: 50%;
   left: 0;
-  animation: width-tgh-uiverse-loader-temrevil-little-duck-0 1.5s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+  animation: width-puzel-uiverse-loader-temrevil-little-duck-0 1.5s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
 }
-@keyframes width-tgh-uiverse-loader-temrevil-little-duck-0 {
+@keyframes width-puzel-uiverse-loader-temrevil-little-duck-0 {
   0% {
     left: 0%;
     width: 0px;

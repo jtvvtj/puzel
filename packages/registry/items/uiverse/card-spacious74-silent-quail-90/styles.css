@@ -1,7 +1,7 @@
-.tgh-uiverse-card-spacious74-silent-quail-90 .laptop {
+.puzel-uiverse-card-spacious74-silent-quail-90 .laptop {
   transform: scale(0.8);
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .screen {
+.puzel-uiverse-card-spacious74-silent-quail-90 .screen {
   border-radius: 20px;
   box-shadow: inset 0 0 0 2px #c8cacb, inset 0 0 0 10px #000;
   height: 318px;
@@ -27,9 +27,9 @@
   transform-style: preserve-3d;
   transform: perspective(1900px) rotateX(-88.5deg);
   transform-origin: 50% 100%;
-  animation: open-tgh-uiverse-card-spacious74-silent-quail-90 4s infinite alternate;
+  animation: open-puzel-uiverse-card-spacious74-silent-quail-90 4s infinite alternate;
 }
-@keyframes open-tgh-uiverse-card-spacious74-silent-quail-90 {
+@keyframes open-puzel-uiverse-card-spacious74-silent-quail-90 {
   0% {
     transform: perspective(1900px) rotateX(-88.5deg);
   }
@@ -37,7 +37,7 @@
     transform: perspective(1000px) rotateX(0deg);
   }
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .screen::before {
+.puzel-uiverse-card-spacious74-silent-quail-90 .screen::before {
   content: "";
   width: 518px;
   height: 12px;
@@ -48,14 +48,14 @@
   border-radius: 5px 5px;
 }
 
-.tgh-uiverse-card-spacious74-silent-quail-90 .text {
+.puzel-uiverse-card-spacious74-silent-quail-90 .text {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
     Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   color: #fff;
   letter-spacing: 1px;
   text-shadow: 0 0 5px #fff;
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .header {
+.puzel-uiverse-card-spacious74-silent-quail-90 .header {
   width: 100px;
   height: 12px;
   position: absolute;
@@ -65,7 +65,7 @@
   transform: translate(-50%, -0%);
   border-radius: 0 0 6px 6px;
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .screen::after {
+.puzel-uiverse-card-spacious74-silent-quail-90 .screen::after {
   background: linear-gradient(to bottom, #272727, #0d0d0d);
   border-radius: 0 0 20px 20px;
   bottom: 2px;
@@ -75,7 +75,7 @@
   position: absolute;
   width: 514px;
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .keyboard {
+.puzel-uiverse-card-spacious74-silent-quail-90 .keyboard {
   background: radial-gradient(circle at center, #e2e3e4 85%, #a9abac 100%);
   border: solid #a0a3a7;
   border-radius: 2px 2px 12px 12px;
@@ -87,7 +87,7 @@
   width: 620px;
   z-index: 9;
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .keyboard::after {
+.puzel-uiverse-card-spacious74-silent-quail-90 .keyboard::after {
   background: #e2e3e4;
   border-radius: 0 0 10px 10px;
   box-shadow: inset 0 0 4px 2px #babdbf;
@@ -99,7 +99,7 @@
   top: 0;
   width: 120px;
 }
-.tgh-uiverse-card-spacious74-silent-quail-90 .keyboard::before {
+.puzel-uiverse-card-spacious74-silent-quail-90 .keyboard::before {
   background: 0 0;
   border-radius: 0 0 3px 3px;
   bottom: -2px;

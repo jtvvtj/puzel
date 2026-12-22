@@ -6,7 +6,7 @@ export interface SelectSecondaryColorProps {
 export function SelectSecondaryColor({ className }: SelectSecondaryColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <select className="select select-secondary" defaultValue="Pick a language">

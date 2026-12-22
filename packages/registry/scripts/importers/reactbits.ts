@@ -204,7 +204,7 @@ async function getRepoCategories(): Promise<Map<string, string>> {
 }
 
 // ---------- shims ----------
-const USE_GSAP_SHIM = `// Shim local de \`useGSAP\` (@gsap/react no está instalado en @tgh/registry).
+const USE_GSAP_SHIM = `// Shim local de \`useGSAP\` (@gsap/react no está instalado en @puzel/registry).
 // Misma semántica básica: crea un gsap.context ligado a \`scope\` y lo revierte al desmontar.
 import { useLayoutEffect, useRef, type DependencyList, type RefObject } from 'react';
 import { gsap } from 'gsap';
@@ -260,7 +260,7 @@ export const HUGE_TO_LUCIDE: Record<string, string> = {
 
 function hugeiconsShim(icons: string[]): string {
   const lucide = [...new Set(icons.map((i) => HUGE_TO_LUCIDE[i] ?? 'Circle'))].sort()
-  return `// Shim local de @hugeicons/react + @hugeicons/core-free-icons (no instalados en @tgh/registry).
+  return `// Shim local de @hugeicons/react + @hugeicons/core-free-icons (no instalados en @puzel/registry).
 // Cada ícono de Hugeicons se mapea a su equivalente de lucide-react.
 import type { ComponentType, SVGProps } from 'react';
 import { ${lucide.join(', ')} } from 'lucide-react';

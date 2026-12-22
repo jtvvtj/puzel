@@ -6,7 +6,7 @@ export interface ButtonAsgardopSmartSkunk78Props {
 export function ButtonAsgardopSmartSkunk78({ className }: ButtonAsgardopSmartSkunk78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-asgardop-smart-skunk-78 " + className : "tgh-uiverse-button-asgardop-smart-skunk-78"}
+      className={className ? "puzel-uiverse-button-asgardop-smart-skunk-78 " + className : "puzel-uiverse-button-asgardop-smart-skunk-78"}
       style={{ display: "contents" }}
     >
       <button className="button">

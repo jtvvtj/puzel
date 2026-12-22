@@ -1,0 +1,72 @@
+{
+  "name": "home-feed",
+  "title": "Feed social",
+  "description": "Inicio de red social con historias, publicaciones con me gusta y guardar, y tab bar.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "list",
+    "media"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "feed",
+    "social",
+    "historias",
+    "instagram"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "HomeFeed",
+  "files": [
+    "home-feed.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "appName": {
+      "type": "text",
+      "label": "Nombre de la app",
+      "default": "Momentos"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#e11d48"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "showStories": {
+      "type": "boolean",
+      "label": "Mostrar historias",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/home-feed",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

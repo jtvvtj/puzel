@@ -8,7 +8,7 @@ export interface ButtonHnguyentrung20SlimyDingo46Props {
 export function ButtonHnguyentrung20SlimyDingo46({ text = "No aliens found", className }: ButtonHnguyentrung20SlimyDingo46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 " + className : "tgh-uiverse-button-hnguyentrung20-slimy-dingo-46"}
+      className={className ? "puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 " + className : "puzel-uiverse-button-hnguyentrung20-slimy-dingo-46"}
       style={{ display: "contents" }}
     >
       <button>

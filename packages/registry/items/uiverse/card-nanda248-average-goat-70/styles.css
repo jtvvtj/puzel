@@ -1,4 +1,4 @@
-.tgh-uiverse-card-nanda248-average-goat-70 .card {
+.puzel-uiverse-card-nanda248-average-goat-70 .card {
   width: 11em;
   height: 14.8em;
   position: relative;
@@ -12,7 +12,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle {
   width: 8em;
   height: 14em;
   border-radius: 50%;
@@ -22,75 +22,75 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle.small {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle.small {
   position: absolute;
   width: 1.5em;
   height: 3em;
   border: 1px solid white;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle.top-left {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle.top-left {
   top: 0.3em;
   left: 0.6em;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle.bottom-right {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle.bottom-right {
   bottom: 0.3em;
   right: 0.6em;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card:hover {
+.puzel-uiverse-card-nanda248-average-goat-70 .card:hover {
   cursor: pointer;
   transform: translate(0, -5px);
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card:hover:after, .tgh-uiverse-card-nanda248-average-goat-70 .card:hover:before {
+.puzel-uiverse-card-nanda248-average-goat-70 .card:hover:after, .puzel-uiverse-card-nanda248-average-goat-70 .card:hover:before {
   visibility: hidden;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(1) {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(1) {
   background-color: #FF2400;
   border-top-left-radius: 100%;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(2) {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(2) {
   background-color: #1F51FF;
   border-top-right-radius: 100%;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(3) {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(3) {
   background-color: #FFEA00;
   border-bottom-left-radius: 100%;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(4) {
+.puzel-uiverse-card-nanda248-average-goat-70 .card .circle span:nth-child(4) {
   background-color: #50C878;
   border-bottom-right-radius: 100%;
 }
 
 /* glider animation */
-.tgh-uiverse-card-nanda248-average-goat-70 .card:before {
+.puzel-uiverse-card-nanda248-average-goat-70 .card:before {
   content: '';
   position: absolute;
   height: 130%;
   width: 1em;
   background-color: aliceblue;
   opacity: 0.14;
-  animation: glider-tgh-uiverse-card-nanda248-average-goat-70 1.8s infinite linear;
+  animation: glider-puzel-uiverse-card-nanda248-average-goat-70 1.8s infinite linear;
   animation-delay: 0.05s;
 }
 
-.tgh-uiverse-card-nanda248-average-goat-70 .card:after {
+.puzel-uiverse-card-nanda248-average-goat-70 .card:after {
   content: '';
   position: absolute;
   height: 120%;
   width: 0.8em;
   background-color: aliceblue;
   opacity: 0.1;
-  animation: glider-tgh-uiverse-card-nanda248-average-goat-70 1.8s infinite linear;
+  animation: glider-puzel-uiverse-card-nanda248-average-goat-70 1.8s infinite linear;
 }
 
-@keyframes glider-tgh-uiverse-card-nanda248-average-goat-70 {
+@keyframes glider-puzel-uiverse-card-nanda248-average-goat-70 {
   0% {
     transform: rotate(45deg) translate(-12em, 1.2em);
   }

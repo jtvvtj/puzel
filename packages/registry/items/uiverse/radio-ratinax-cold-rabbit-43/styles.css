@@ -1,10 +1,10 @@
-.tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input {
+.puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input {
   display: flex;
   scale: 0.15;
   transform: rotate(180deg);
 }
 
-.tgh-uiverse-radio-ratinax-cold-rabbit-43 .star {
+.puzel-uiverse-radio-ratinax-cold-rabbit-43 .star {
   margin: 1em;
   appearance: none;
   --color: white;
@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-ratinax-cold-rabbit-43 .star:before {
+.puzel-uiverse-radio-ratinax-cold-rabbit-43 .star:before {
   content: "";
   border-left: 6.4721359549996em solid transparent;
   border-right: 6.4721359549996em solid transparent;
@@ -25,7 +25,7 @@
   transform: rotate(108deg);
 }
 
-.tgh-uiverse-radio-ratinax-cold-rabbit-43 .star:after {
+.puzel-uiverse-radio-ratinax-cold-rabbit-43 .star:after {
   content: "";
   border-left: 6.4721359549996em solid transparent;
   border-right: 6.4721359549996em solid transparent;
@@ -35,17 +35,17 @@
   transform: rotate(253deg);
 }
 
-.tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:hover ~ .star, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:hover, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked ~ .star, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked {
+.puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:hover ~ .star, .puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:hover, .puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked ~ .star, .puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked {
   --color: yellow;
 }
 
-.tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked ~ .star, .tgh-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked {
-  animation: rotate-tgh-uiverse-radio-ratinax-cold-rabbit-43 0.5s linear forwards;
+.puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked ~ .star, .puzel-uiverse-radio-ratinax-cold-rabbit-43 .radio-input > .star:checked {
+  animation: rotate-puzel-uiverse-radio-ratinax-cold-rabbit-43 0.5s linear forwards;
   transform: rotate(360deg);
   transition: transform 0.3s;
 }
 
-@keyframes rotate-tgh-uiverse-radio-ratinax-cold-rabbit-43 {
+@keyframes rotate-puzel-uiverse-radio-ratinax-cold-rabbit-43 {
   0% {
     transform: rotate(0deg);
   }

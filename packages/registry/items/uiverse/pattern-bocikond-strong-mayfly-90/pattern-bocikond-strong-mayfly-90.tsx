@@ -6,7 +6,7 @@ export interface PatternBocikondStrongMayfly90Props {
 export function PatternBocikondStrongMayfly90({ className }: PatternBocikondStrongMayfly90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-bocikond-strong-mayfly-90 " + className : "tgh-uiverse-pattern-bocikond-strong-mayfly-90"}
+      className={className ? "puzel-uiverse-pattern-bocikond-strong-mayfly-90 " + className : "puzel-uiverse-pattern-bocikond-strong-mayfly-90"}
       style={{ display: "contents" }}
     >
       <div className="container" />

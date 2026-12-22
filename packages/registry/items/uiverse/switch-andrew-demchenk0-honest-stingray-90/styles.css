@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .switch {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -6,13 +6,13 @@
   height: 34px;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .switch input {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .slider {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -24,7 +24,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .slider:before {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .slider:before {
   position: absolute;
   content: "";
   height: 30px;
@@ -37,7 +37,7 @@
   transition: .4s;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .sun svg {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .sun svg {
   position: absolute;
   top: 6px;
   left: 36px;
@@ -46,7 +46,7 @@
   height: 24px;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .moon svg {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .moon svg {
   fill: #73C0FC;
   position: absolute;
   top: 5px;
@@ -56,11 +56,11 @@
   height: 24px;
 }
 
-/* .switch:hover */.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .sun svg {
-  animation: rotate-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 15s linear infinite;
+/* .switch:hover */.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .sun svg {
+  animation: rotate-puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 15s linear infinite;
 }
 
-@keyframes rotate-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 {
+@keyframes rotate-puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 {
  
   0% {
     transform: rotate(0);
@@ -71,11 +71,11 @@
   }
 }
 
-/* .switch:hover */.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .moon svg {
-  animation: tilt-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 5s linear infinite;
+/* .switch:hover */.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .moon svg {
+  animation: tilt-puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 5s linear infinite;
 }
 
-@keyframes tilt-tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 {
+@keyframes tilt-puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 {
  
   0% {
     transform: rotate(0deg);
@@ -94,14 +94,14 @@
   }
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:checked + .slider {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:checked + .slider {
   background-color: #183153;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:focus + .slider {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:focus + .slider {
   box-shadow: 0 0 1px #183153;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:checked + .slider:before {
+.puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 .input:checked + .slider:before {
   transform: translateX(30px);
 }

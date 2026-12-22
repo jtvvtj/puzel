@@ -6,7 +6,7 @@ export interface LoaderG4b413lKindCougar54Props {
 export function LoaderG4b413lKindCougar54({ className }: LoaderG4b413lKindCougar54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-g4b413l-kind-cougar-54 " + className : "tgh-uiverse-loader-g4b413l-kind-cougar-54"}
+      className={className ? "puzel-uiverse-loader-g4b413l-kind-cougar-54 " + className : "puzel-uiverse-loader-g4b413l-kind-cougar-54"}
       style={{ display: "contents" }}
     >
       <div className="jelly" />

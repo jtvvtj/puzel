@@ -1,4 +1,4 @@
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .card {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .card {
   --bg-col: #010101;
   --space-col: #2d093a;
   --galaxy-col: #460a42;
@@ -42,16 +42,16 @@
   background-repeat: no-repeat;
   box-shadow: 5px 7px 20px var(--bg-col);
   overflow: clip;
-  animation: space-drift-tgh-uiverse-card-krokettenkoal-blue-wombat-33 180s ease-in-out infinite;
+  animation: space-drift-puzel-uiverse-card-krokettenkoal-blue-wombat-33 180s ease-in-out infinite;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .heading {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .heading {
   font-size: .9rem;
   text-align: center;
   color: rgb(189, 188, 141);
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .heading span {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .heading span {
   font-size: 2.2rem;
   font-weight: bold;
   display: block;
@@ -66,21 +66,21 @@
   text-transform: uppercase;
   letter-spacing: 1rem;
   z-index: 99;
-  animation: heading-stretch-tgh-uiverse-card-krokettenkoal-blue-wombat-33 .7s forwards ease-out;
+  animation: heading-stretch-puzel-uiverse-card-krokettenkoal-blue-wombat-33 .7s forwards ease-out;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .heading span::before, .tgh-uiverse-card-krokettenkoal-blue-wombat-33 .heading span::after {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .heading span::before, .puzel-uiverse-card-krokettenkoal-blue-wombat-33 .heading span::after {
   content: '—';
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .content {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .content {
   display: grid;
   place-items: center;
   padding: 2rem;
   z-index: 1;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .item {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .item {
   --item-duration: 8s;
   --idx: 0;
   display: flex;
@@ -93,28 +93,28 @@
   text-transform: lowercase;
   font-style: italic;
   opacity: 0;
-  animation: item-fade-tgh-uiverse-card-krokettenkoal-blue-wombat-33 var(--item-duration) infinite ease-in-out;
+  animation: item-fade-puzel-uiverse-card-krokettenkoal-blue-wombat-33 var(--item-duration) infinite ease-in-out;
   animation-delay: calc(var(--idx) * var(--item-duration) / 3);
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .item svg {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .item svg {
   width: 3rem;
   height: 3rem;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .item--create {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .item--create {
   --idx: 0;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .item--post {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .item--post {
   --idx: 1;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 .item--inspire {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 .item--inspire {
   --idx: 2;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button {
   --flight-duration: 3s;
   position: relative;
   width: 100%;
@@ -137,39 +137,39 @@
   backdrop-filter: blur(20px);
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button::before, .tgh-uiverse-card-krokettenkoal-blue-wombat-33 button::after {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button::before, .puzel-uiverse-card-krokettenkoal-blue-wombat-33 button::after {
   offset-path: path('m 0 10 c 8 -25 0 -45 400 -400');
   position: absolute;
   left: -30px;
   opacity: 0;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button::before {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button::before {
   content: '🚀';
   transform: rotate(60deg);
   z-index: 1;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button::after {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button::after {
   content: '💨';
   z-index: 0;
   transform: scale(0) rotate(180deg);
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button:hover {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button:hover {
   color: var(--space-col);
   border-color: transparent;
   background-color: rgba(229, 202, 69, 0.637);
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button:hover::before {
-  animation: rocket-flight-tgh-uiverse-card-krokettenkoal-blue-wombat-33 var(--flight-duration) infinite ease-in-out;
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button:hover::before {
+  animation: rocket-flight-puzel-uiverse-card-krokettenkoal-blue-wombat-33 var(--flight-duration) infinite ease-in-out;
 }
 
-.tgh-uiverse-card-krokettenkoal-blue-wombat-33 button:hover::after {
+.puzel-uiverse-card-krokettenkoal-blue-wombat-33 button:hover::after {
   z-index: 0;
   transform: rotate(180deg);
-  animation: rocket-start-tgh-uiverse-card-krokettenkoal-blue-wombat-33 var(--flight-duration) infinite ease-in-out;
+  animation: rocket-start-puzel-uiverse-card-krokettenkoal-blue-wombat-33 var(--flight-duration) infinite ease-in-out;
 }
 
 
@@ -177,7 +177,7 @@
     ANIMATION: HEADING
 */
 
-@-webkit-keyframes heading-stretch-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-webkit-keyframes heading-stretch-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   from {
     opacity: .8;
     transform: scale(.8);
@@ -194,7 +194,7 @@
   }
 }
 
-@-moz-keyframes heading-stretch-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-moz-keyframes heading-stretch-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   from {
     opacity: .8;
     transform: scale(.8);
@@ -211,7 +211,7 @@
   }
 }
 
-@keyframes heading-stretch-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@keyframes heading-stretch-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   from {
     opacity: .8;
     transform: scale(.8);
@@ -232,7 +232,7 @@
     ANIMATION: SPACE
 */
 
-@-webkit-keyframes space-drift-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-webkit-keyframes space-drift-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     background-position: 0% 50%;
   }
@@ -250,7 +250,7 @@
   }
 }
 
-@-moz-keyframes space-drift-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-moz-keyframes space-drift-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     background-position: 0% 50%;
   }
@@ -268,7 +268,7 @@
   }
 }
 
-@keyframes space-drift-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@keyframes space-drift-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     background-position: 0% 50%;
   }
@@ -290,7 +290,7 @@
     ANIMATION: ROCKET FLIGHT
 */
 
-@-webkit-keyframes rocket-flight-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-webkit-keyframes rocket-flight-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     opacity: 0;
     offset-distance: 0%;
@@ -307,7 +307,7 @@
   }
 }
 
-@-moz-keyframes rocket-flight-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-moz-keyframes rocket-flight-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     opacity: 0;
     offset-distance: 0%;
@@ -324,7 +324,7 @@
   }
 }
 
-@keyframes rocket-flight-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@keyframes rocket-flight-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     opacity: 0;
     offset-distance: 0%;
@@ -345,7 +345,7 @@
     ANIMATION: ITEM FADE
 */
 
-@-webkit-keyframes item-fade-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-webkit-keyframes item-fade-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0%, 20% {
     opacity: 0;
     transform: translateX(10px);
@@ -365,7 +365,7 @@
   }
 }
 
-@-moz-keyframes item-fade-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-moz-keyframes item-fade-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0%, 20% {
     opacity: 0;
     transform: translateX(10px);
@@ -385,7 +385,7 @@
   }
 }
 
-@keyframes item-fade-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@keyframes item-fade-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0%, 20% {
     opacity: 0;
     transform: translateX(10px);
@@ -409,7 +409,7 @@
     ANIMATION: ROCKET START (SMOKE)
 */
 
-@-webkit-keyframes rocket-start-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-webkit-keyframes rocket-start-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     transform: scale(0) rotate(180deg) translateX(0);
   }
@@ -425,7 +425,7 @@
   }
 }
 
-@-moz-keyframes rocket-start-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@-moz-keyframes rocket-start-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     transform: scale(0) rotate(180deg) translateX(0);
   }
@@ -441,7 +441,7 @@
   }
 }
 
-@keyframes rocket-start-tgh-uiverse-card-krokettenkoal-blue-wombat-33 {
+@keyframes rocket-start-puzel-uiverse-card-krokettenkoal-blue-wombat-33 {
   0% {
     transform: scale(0) rotate(180deg) translateX(0);
   }

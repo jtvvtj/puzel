@@ -8,7 +8,7 @@ export interface FormBoryanakrastevaAverageBear68Props {
 export function FormBoryanakrastevaAverageBear68({ text = "Submit", className }: FormBoryanakrastevaAverageBear68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-boryanakrasteva-average-bear-68 " + className : "tgh-uiverse-form-boryanakrasteva-average-bear-68"}
+      className={className ? "puzel-uiverse-form-boryanakrasteva-average-bear-68 " + className : "puzel-uiverse-form-boryanakrasteva-average-bear-68"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

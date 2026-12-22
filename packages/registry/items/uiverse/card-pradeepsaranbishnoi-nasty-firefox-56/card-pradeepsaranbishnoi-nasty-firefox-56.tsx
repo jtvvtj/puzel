@@ -8,7 +8,7 @@ export interface CardPradeepsaranbishnoiNastyFirefox56Props {
 export function CardPradeepsaranbishnoiNastyFirefox56({ text = "**** **** **** 1320", className }: CardPradeepsaranbishnoiNastyFirefox56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-pradeepsaranbishnoi-nasty-firefox-56 " + className : "tgh-uiverse-card-pradeepsaranbishnoi-nasty-firefox-56"}
+      className={className ? "puzel-uiverse-card-pradeepsaranbishnoi-nasty-firefox-56 " + className : "puzel-uiverse-card-pradeepsaranbishnoi-nasty-firefox-56"}
       style={{ display: "contents" }}
     >
       <div className="container">

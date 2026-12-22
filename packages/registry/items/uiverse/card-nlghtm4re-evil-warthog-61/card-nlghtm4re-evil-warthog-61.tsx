@@ -8,7 +8,7 @@ export interface CardNlghtm4reEvilWarthog61Props {
 export function CardNlghtm4reEvilWarthog61({ text = "Console Window", className }: CardNlghtm4reEvilWarthog61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-nlghtm4re-evil-warthog-61 " + className : "tgh-uiverse-card-nlghtm4re-evil-warthog-61"}
+      className={className ? "puzel-uiverse-card-nlghtm4re-evil-warthog-61 " + className : "puzel-uiverse-card-nlghtm4re-evil-warthog-61"}
       style={{ display: "contents" }}
     >
       <div className="container">

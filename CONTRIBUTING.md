@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-¡Gracias por querer mejorar tgh y Puzel! Todo corre en tu máquina: no hay servidor ni página web que mantener. Lo
+¡Gracias por querer mejorar Puzel! Todo corre en tu máquina: no hay servidor ni página web que mantener. Lo
 que agregas al repo lo usa cada persona en su propio equipo.
 
 ## Preparar el entorno
@@ -53,7 +53,7 @@ Antes del PR:
 
 ```bash
 pnpm registry:validate                                # 0 errores
-pnpm --filter @tgh/studio smoke -- --lib <librería>   # monta cada componente, captura miniatura, marca ok/broken
+pnpm --filter @puzel/studio smoke -- --lib <librería>   # monta cada componente, captura miniatura, marca ok/broken
 ```
 
 Los que quedan `broken` y no puedas arreglar se quedan así: el libro los oculta.
@@ -61,7 +61,7 @@ Los que quedan `broken` y no puedas arreglar se quedan así: el libro los oculta
 ## Pruebas
 
 - `pnpm test`: unitarias de todos los paquetes (Vitest).
-- `pnpm --filter @tgh/studio e2e`: Playwright sobre el Studio (canvas, exportación, accesibilidad, descargas).
+- `pnpm --filter @puzel/studio e2e`: Playwright sobre el Studio (canvas, exportación, accesibilidad, descargas).
 - Benchmark de Puzel: gasta tokens reales; corre una tanda chica y adjunta el reporte si tu cambio afecta a Puzel.
 
 ## Commits y PRs

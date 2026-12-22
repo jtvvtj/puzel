@@ -1,4 +1,4 @@
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container .card {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container .card {
   background-color: white;
   border-radius: 10px;
   border: 1px solid black;
@@ -11,7 +11,7 @@
   box-shadow: 0px;
 }
 
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .card-header {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .card-header {
   padding: 10px;
   background-color: #000;
   color: white;
@@ -21,7 +21,7 @@
   border-top-right-radius: 10px;
 }
 
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container .card .border {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container .card .border {
   transition: all 300ms ease-out;
   transform-origin: center center;
   position: absolute;
@@ -33,7 +33,7 @@
   border-radius: 9px;
 }
 
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container {
   perspective: 1000px;
   position: relative;
   /* you don't need width and height if your card already has a lot of content */
@@ -42,53 +42,53 @@
   height: 150px;
   border-radius: 10px;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a {
   opacity: 0;
   position: absolute;
   z-index: 1;
   width: 50%;
   height: 50%;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:hover, .tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:focus {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:hover, .puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:focus {
   transform: translateZ(50px);
 }
 
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:hover ~ .card .card-header, .tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:focus ~ .card .card-header {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:hover ~ .card .card-header, .puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:focus ~ .card .card-header {
   transform: translateZ(24px);
 }
 
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(1) {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(1) {
   top: 0;
   left: 0;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(1):hover ~ .card, .tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(1):focus ~ .card {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(1):hover ~ .card, .puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(1):focus ~ .card {
   transform: rotateX(10deg) rotateY(-10deg) translateZ(0);
   transform-origin: right bottom;
   box-shadow: 10px 20px;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(2) {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(2) {
   top: 0;
   right: 0;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(2):hover ~ .card, .tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(2):focus ~ .card {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(2):hover ~ .card, .puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(2):focus ~ .card {
   transform: rotateX(10deg) rotateY(10deg) translateZ(0);
   transform-origin: left bottom;
   box-shadow: -10px 20px;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(3) {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(3) {
   bottom: 0;
   right: 0;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(3):hover ~ .card, .tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(3):focus ~ .card {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(3):hover ~ .card, .puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(3):focus ~ .card {
   transform-origin: left top;
   transform: rotateX(-10deg) rotateY(10deg) translateZ(0);
   box-shadow: -10px -20px;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(4) {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(4) {
   bottom: 0;
   left: 0;
 }
-.tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(4):hover ~ .card, .tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(4):focus ~ .card {
+.puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(4):hover ~ .card, .puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 .container a:nth-child(4):focus ~ .card {
   transform-origin: right top;
   transform: rotateX(-10deg) rotateY(-10deg) translateZ(0);
   box-shadow: 10px -20px;

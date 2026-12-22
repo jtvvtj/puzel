@@ -6,7 +6,7 @@ export interface LoaderSelfmadesystemJollyPig52Props {
 export function LoaderSelfmadesystemJollyPig52({ className }: LoaderSelfmadesystemJollyPig52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-selfmadesystem-jolly-pig-52 " + className : "tgh-uiverse-loader-selfmadesystem-jolly-pig-52"}
+      className={className ? "puzel-uiverse-loader-selfmadesystem-jolly-pig-52 " + className : "puzel-uiverse-loader-selfmadesystem-jolly-pig-52"}
       style={{ display: "contents" }}
     >
       <svg className="loader" viewBox="0 0 384 384" xmlns="http://www.w3.org/2000/svg">

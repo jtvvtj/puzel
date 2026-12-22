@@ -8,7 +8,7 @@ export interface InputJamaldineHubCowardlyJellyfish52Props {
 export function InputJamaldineHubCowardlyJellyfish52({ text = "Content", className }: InputJamaldineHubCowardlyJellyfish52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 " + className : "tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52"}
+      className={className ? "puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 " + className : "puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52"}
       style={{ display: "contents" }}
     >
       <div className="container">

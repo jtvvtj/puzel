@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { generatePage, PRIMITIVES_BY_NAME, safeIconName, safeUrl, type PuckData } from '@tgh/exporter'
+import { generatePage, PRIMITIVES_BY_NAME, safeIconName, safeUrl, type PuckData } from '@puzel/exporter'
 import { TEMPLATES, type TemplateNode } from './templates'
 
 const walk = (nodes: TemplateNode[], fn: (n: TemplateNode) => void) => {

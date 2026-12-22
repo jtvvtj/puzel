@@ -1,4 +1,4 @@
-import type { LibraryInfo, ManifestEntry, PropField } from '@tgh/registry/schema'
+import type { LibraryInfo, ManifestEntry, PropField } from '@puzel/registry/schema'
 
 export type { LibraryInfo, ManifestEntry, PropField }
 

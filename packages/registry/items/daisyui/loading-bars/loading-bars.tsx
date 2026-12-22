@@ -6,7 +6,7 @@ export interface LoadingBarsProps {
 export function LoadingBars({ className }: LoadingBarsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="loading loading-bars loading-xs" />

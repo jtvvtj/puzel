@@ -10,7 +10,7 @@ export interface ButtonTarantino421FastGoose21Props {
 export function ButtonTarantino421FastGoose21({ text = "LISTEN", className }: ButtonTarantino421FastGoose21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-tarantino421-fast-goose-21 " + className : "tgh-uiverse-button-tarantino421-fast-goose-21"}
+      className={className ? "puzel-uiverse-button-tarantino421-fast-goose-21 " + className : "puzel-uiverse-button-tarantino421-fast-goose-21"}
       style={{ display: "contents" }}
     >
       <div className="box">

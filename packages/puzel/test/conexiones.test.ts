@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { cargarConexiones, resumenConexiones, validarConexiones } from '../src/conexiones'
-import { TGH_ROOT } from '../src/paths'
+import { PUZEL_ROOT } from '../src/paths'
 
 const base = {
   id: 'ejemplo', nombre: 'Ejemplo', categoria: 'pagos', paises: ['CL'], que_hace: 'Cobra con tarjeta en Chile.',
@@ -77,7 +77,7 @@ describe('catálogo de conexiones', () => {
   })
 
   it('si hay traducción de los requisitos, la versión en español es la misma del catálogo', () => {
-    const es = JSON.parse(readFileSync(join(TGH_ROOT, 'data', 'idiomas', 'es', 'conexiones-catalogo.json'), 'utf8')) as Record<string, string>
+    const es = JSON.parse(readFileSync(join(PUZEL_ROOT, 'data', 'idiomas', 'es', 'conexiones-catalogo.json'), 'utf8')) as Record<string, string>
     for (const c of cargarConexiones().conexiones) {
       const k = (campo: string) => `conexiones.cat.${c.id.replace(/-/g, '_')}.${campo}`
       if (es[k('requisitos')]) expect([c.id, es[k('requisitos')]]).toEqual([c.id, c.requisitos])

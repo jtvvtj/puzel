@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .switch {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .switch .cb {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .switch .cb {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .toggle {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .toggle {
   position: absolute;
   cursor: pointer;
   width: 100%;
@@ -29,7 +29,7 @@
   box-shadow: -.3em 0 0 0 #373737,-.3em .3em 0 0 #373737,.3em 0 0 0 #373737,.3em .3em 0 0 #373737,0 .3em 0 0 #373737;
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .toggle > .left {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .toggle > .left {
   position: absolute;
   display: flex;
   width: 50%;
@@ -46,7 +46,7 @@
   transition: all 150ms;
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .left::before {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .left::before {
   position: absolute;
   content: "";
   width: 100%;
@@ -56,7 +56,7 @@
   transform: rotateY(90deg);
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .left::after {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .left::after {
   position: absolute;
   content: "";
   width: 100%;
@@ -66,7 +66,7 @@
   transform: rotateX(90deg);
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .toggle > .right {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .toggle > .right {
   position: absolute;
   display: flex;
   width: 50%;
@@ -83,7 +83,7 @@
   transition: all 150ms;
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .right::before {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .right::before {
   position: absolute;
   content: "";
   width: 100%;
@@ -93,7 +93,7 @@
   transform: rotateY(-90deg);
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .right::after {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .right::after {
   position: absolute;
   content: "";
   width: 100%;
@@ -103,12 +103,12 @@
   transform: rotateX(90deg);
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .switch input:checked + .toggle > .left {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .switch input:checked + .toggle > .left {
   transform: rotateX(10deg) rotateY(45deg);
   color: rgb(206, 206, 206);
 }
 
-.tgh-uiverse-switch-r7chardgh-dry-rabbit-69 .switch input:checked + .toggle > .right {
+.puzel-uiverse-switch-r7chardgh-dry-rabbit-69 .switch input:checked + .toggle > .right {
   transform: rotateX(10deg) rotateY(0deg);
   color: #487bdb;
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
   position: relative;
   padding: 15px 30px; /* Button padding */
   font-size: 18px; /* Button font size */
@@ -21,12 +21,12 @@
   -moz-osx-font-smoothing: grayscale;
   background-size: 200% 200%;
   animation:
-    gradientShift-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 5s ease infinite,
-    pulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite;
+    gradientShift-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 5s ease infinite,
+    pulse-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite;
   isolation: isolate;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::before, .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::after {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::before, .puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::after {
   content: "";
   position: absolute;
   top: -50%;
@@ -41,7 +41,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::before {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::before {
   background: linear-gradient(
     45deg,
     transparent,
@@ -53,7 +53,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::after {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button::after {
   background: linear-gradient(
     45deg,
     transparent 0%,
@@ -66,7 +66,7 @@
   transform: translateX(-100%) rotate(45deg);
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover {
   background: linear-gradient(
     135deg,
     #8a2be2,
@@ -81,42 +81,42 @@
   border-color: rgba(218, 112, 214, 0.5);
   filter: brightness(1.1) contrast(1.1);
   animation:
-    gradientShift-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 5s ease infinite,
-    pulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite,
-    gradientBorder-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s linear infinite;
+    gradientShift-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 5s ease infinite,
+    pulse-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite,
+    gradientBorder-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s linear infinite;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover::before {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover::before {
   opacity: 0.3;
   transform: translateX(100%);
-  animation: pulseGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite;
+  animation: pulseGlow-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 2s infinite;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover::after {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover::after {
   opacity: 0.5;
-  animation: shineEffect-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite;
+  animation: shineEffect-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active {
   transform: scale(0.98) translateY(2px);
   box-shadow:
     0 0 10px rgba(138, 43, 226, 0.6),
     0 0 20px rgba(138, 43, 226, 0.4) inset;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button span {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button span {
   position: relative;
   z-index: 1;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover span {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:hover span {
   animation:
-    textGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite alternate,
-    textFloat-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 0.3s ease-out;
+    textGlow-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite alternate,
+    textFloat-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 0.3s ease-out;
 }
 
-@keyframes pulseGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes pulseGlow-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0%,
   100% {
     transform: scale(1);
@@ -128,7 +128,7 @@
   }
 }
 
-@keyframes shineEffect-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes shineEffect-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0% {
     transform: translateX(-100%) rotate(45deg);
   }
@@ -137,7 +137,7 @@
   }
 }
 
-@keyframes ripple-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes ripple-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0% {
     transform: scale(0.8);
   }
@@ -150,7 +150,7 @@
   }
 }
 
-@keyframes textGlow-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes textGlow-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0% {
     text-shadow: 0 0 5px #e6e6fa;
   }
@@ -161,7 +161,7 @@
   }
 }
 
-@keyframes gradientShift-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes gradientShift-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0% {
     background-position: 0% 50%;
   }
@@ -173,7 +173,7 @@
   }
 }
 
-@keyframes focusPulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes focusPulse-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0%,
   100% {
     box-shadow:
@@ -187,7 +187,7 @@
   }
 }
 
-@keyframes textFloat-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes textFloat-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0%,
   100% {
     transform: translateY(0);
@@ -197,7 +197,7 @@
   }
 }
 
-@keyframes particleBurst-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes particleBurst-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0% {
     transform: translate(-50%, -50%) scale(0);
     opacity: 1;
@@ -208,7 +208,7 @@
   }
 }
 
-@keyframes gradientBorder-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes gradientBorder-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0% {
     border-color: rgba(218, 112, 214, 0.5);
   }
@@ -220,7 +220,7 @@
   }
 }
 
-@keyframes pulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
+@keyframes pulse-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 {
   0%,
   100% {
     transform: scale(1);
@@ -230,50 +230,50 @@
   }
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:focus {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:focus {
   outline: none;
   box-shadow:
     0 0 0 4px rgba(138, 43, 226, 0.4),
     0 0 30px rgba(218, 112, 214, 0.6);
-  animation: focusPulse-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite;
+  animation: focusPulse-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 1.5s infinite;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:focus-visible {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:focus-visible {
   outline: 2px solid #da70d6;
   outline-offset: 2px;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active::before {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active::before {
   opacity: 1;
   transform: translateX(0) rotate(45deg);
   transition: transform 0.2s;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active::before {
-  animation: particleBurst-tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 0.5s ease-out;
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button:active::before {
+  animation: particleBurst-puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 0.5s ease-out;
 }
 
-.tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+.puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 @media (max-width: 768px) {
-  .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+  .puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
     padding: 12px 24px;
     font-size: 16px;
   }
 }
 
 @media (max-width: 480px) {
-  .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+  .puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
     padding: 10px 20px;
     font-size: 14px;
   }
 }
 
 @media (min-width: 1200px) {
-  .tgh-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
+  .puzel-uiverse-button-mohammad-rahme-576-spicy-grasshopper-17 .button {
     padding: 18px 36px;
     font-size: 20px;
   }

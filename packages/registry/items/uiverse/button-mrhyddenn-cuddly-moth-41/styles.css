@@ -1,4 +1,4 @@
-.tgh-uiverse-button-mrhyddenn-cuddly-moth-41 button {
+.puzel-uiverse-button-mrhyddenn-cuddly-moth-41 button {
   background: transparent;
   color: #fff;
   font-size: 17px;
@@ -11,7 +11,7 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.308);
 }
 
-.tgh-uiverse-button-mrhyddenn-cuddly-moth-41 button::before {
+.puzel-uiverse-button-mrhyddenn-cuddly-moth-41 button::before {
   content: '';
   display: block;
   position: absolute;
@@ -25,12 +25,12 @@
   transition: background 3s;
 }
 
-.tgh-uiverse-button-mrhyddenn-cuddly-moth-41 button:hover::before {
-  animation: rotate-tgh-uiverse-button-mrhyddenn-cuddly-moth-41 1s;
+.puzel-uiverse-button-mrhyddenn-cuddly-moth-41 button:hover::before {
+  animation: rotate-puzel-uiverse-button-mrhyddenn-cuddly-moth-41 1s;
   transition: all .5s;
 }
 
-@keyframes rotate-tgh-uiverse-button-mrhyddenn-cuddly-moth-41 {
+@keyframes rotate-puzel-uiverse-button-mrhyddenn-cuddly-moth-41 {
   0% {
     transform: rotateY(180deg);
   }

@@ -8,7 +8,7 @@ export interface CardMrhyddennTameMouse76Props {
 export function CardMrhyddennTameMouse76({ text = "johndoe@admin: ~", className }: CardMrhyddennTameMouse76Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mrhyddenn-tame-mouse-76 " + className : "tgh-uiverse-card-mrhyddenn-tame-mouse-76"}
+      className={className ? "puzel-uiverse-card-mrhyddenn-tame-mouse-76 " + className : "puzel-uiverse-card-mrhyddenn-tame-mouse-76"}
       style={{ display: "contents" }}
     >
       <div className="container">

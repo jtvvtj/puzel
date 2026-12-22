@@ -8,7 +8,7 @@ export interface RadioSanjanasogimattShortChipmunk97Props {
 export function RadioSanjanasogimattShortChipmunk97({ text = "STANDARD", className }: RadioSanjanasogimattShortChipmunk97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97 " + className : "tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97"}
+      className={className ? "puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97 " + className : "puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

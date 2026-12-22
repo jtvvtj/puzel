@@ -6,7 +6,7 @@ export interface SwitchAnthonypreiteNeatBat64Props {
 export function SwitchAnthonypreiteNeatBat64({ className }: SwitchAnthonypreiteNeatBat64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-anthonypreite-neat-bat-64 " + className : "tgh-uiverse-switch-anthonypreite-neat-bat-64"}
+      className={className ? "puzel-uiverse-switch-anthonypreite-neat-bat-64 " + className : "puzel-uiverse-switch-anthonypreite-neat-bat-64"}
       style={{ display: "contents" }}
     >
       <label className="switch">

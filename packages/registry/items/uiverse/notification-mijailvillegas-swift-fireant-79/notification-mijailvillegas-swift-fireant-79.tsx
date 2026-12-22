@@ -8,7 +8,7 @@ export interface NotificationMijailvillegasSwiftFireant79Props {
 export function NotificationMijailvillegasSwiftFireant79({ text = "Reload or click ↓", className }: NotificationMijailvillegasSwiftFireant79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-mijailvillegas-swift-fireant-79 " + className : "tgh-uiverse-notification-mijailvillegas-swift-fireant-79"}
+      className={className ? "puzel-uiverse-notification-mijailvillegas-swift-fireant-79 " + className : "puzel-uiverse-notification-mijailvillegas-swift-fireant-79"}
       style={{ display: "contents" }}
     >
       <div className="level-up-content">

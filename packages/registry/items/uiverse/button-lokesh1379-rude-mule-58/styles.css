@@ -1,4 +1,4 @@
-.tgh-uiverse-button-lokesh1379-rude-mule-58 .parent {
+.puzel-uiverse-button-lokesh1379-rude-mule-58 .parent {
   width: 100%;
   height: 100%;
   display: flex;
@@ -6,7 +6,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-button-lokesh1379-rude-mule-58 .child {
+.puzel-uiverse-button-lokesh1379-rude-mule-58 .child {
   width: 50px;
   height: 50px;
   display: flex;
@@ -18,7 +18,7 @@
   margin: 0 5px;
 }
 
-.tgh-uiverse-button-lokesh1379-rude-mule-58 .child:hover {
+.puzel-uiverse-button-lokesh1379-rude-mule-58 .child:hover {
   background-color: white;
   background-position: -100px 100px, -100px 100px;
   transform: rotate3d(0.5, 1, 0, 30deg);
@@ -26,13 +26,13 @@
   box-shadow: 0px 10px 10px rgb(1, 49, 182);
 }
 
-.tgh-uiverse-button-lokesh1379-rude-mule-58 button {
+.puzel-uiverse-button-lokesh1379-rude-mule-58 button {
   border: none;
   background-color: transparent;
   font-size: 20px;
 }
 
-.tgh-uiverse-button-lokesh1379-rude-mule-58 .button:hover {
+.puzel-uiverse-button-lokesh1379-rude-mule-58 .button:hover {
   width: inherit;
   height: inherit;
   display: flex;

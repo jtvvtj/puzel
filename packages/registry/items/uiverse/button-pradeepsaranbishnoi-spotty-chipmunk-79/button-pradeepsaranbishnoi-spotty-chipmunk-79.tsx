@@ -6,7 +6,7 @@ export interface ButtonPradeepsaranbishnoiSpottyChipmunk79Props {
 export function ButtonPradeepsaranbishnoiSpottyChipmunk79({ className }: ButtonPradeepsaranbishnoiSpottyChipmunk79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 " + className : "tgh-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79"}
+      className={className ? "puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79 " + className : "puzel-uiverse-button-pradeepsaranbishnoi-spotty-chipmunk-79"}
       style={{ display: "contents" }}
     >
       <input id="c" type="checkbox" />

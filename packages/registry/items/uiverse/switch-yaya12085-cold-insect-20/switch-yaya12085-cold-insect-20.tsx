@@ -6,7 +6,7 @@ export interface SwitchYaya12085ColdInsect20Props {
 export function SwitchYaya12085ColdInsect20({ className }: SwitchYaya12085ColdInsect20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-yaya12085-cold-insect-20 " + className : "tgh-uiverse-switch-yaya12085-cold-insect-20"}
+      className={className ? "puzel-uiverse-switch-yaya12085-cold-insect-20 " + className : "puzel-uiverse-switch-yaya12085-cold-insect-20"}
       style={{ display: "contents" }}
     >
       <label className="switch">

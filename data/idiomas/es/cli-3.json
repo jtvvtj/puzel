@@ -72,7 +72,7 @@
   "cli-3.formato.nada_encajar": "Nada que encajar.",
   "cli-3.formato.ninguna_pieza": " (ninguna pieza recibe {campos})",
   "cli-3.formato.no_reconozco": "No reconocí piezas en «{request}». Nombra las partes (p. ej. «landing con precios y FAQ», «dashboard con tabla y gráfico») o usa puzel_find.",
-  "cli-3.formato.piezas_instaladas": "Piezas de tgh ya instaladas:",
+  "cli-3.formato.piezas_instaladas": "Piezas de Puzel ya instaladas:",
   "cli-3.formato.piezas_para": "Piezas para «{query}» (una por grupo de casi-iguales; instala con puzel_add):",
   "cli-3.formato.props": "Props:",
   "cli-3.formato.proyecto": "Proyecto: {dir}",

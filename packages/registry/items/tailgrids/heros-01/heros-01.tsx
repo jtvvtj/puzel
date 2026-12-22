@@ -10,7 +10,7 @@ export interface Heros01Props {
 export function Heros01({ text = "Journey Of Online", className }: Heros01Props) {
   return (
     <div
-      className={className ? "tgh-tailgrids-heros-01 " + className : "tgh-tailgrids-heros-01"}
+      className={className ? "puzel-tailgrids-heros-01 " + className : "puzel-tailgrids-heros-01"}
       style={{ display: "contents" }}
     >
       <AlpineScope className="contents">

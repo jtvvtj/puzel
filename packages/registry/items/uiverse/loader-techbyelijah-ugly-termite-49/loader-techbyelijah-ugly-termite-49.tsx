@@ -6,7 +6,7 @@ export interface LoaderTechbyelijahUglyTermite49Props {
 export function LoaderTechbyelijahUglyTermite49({ className }: LoaderTechbyelijahUglyTermite49Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-techbyelijah-ugly-termite-49 " + className : "tgh-uiverse-loader-techbyelijah-ugly-termite-49"}
+      className={className ? "puzel-uiverse-loader-techbyelijah-ugly-termite-49 " + className : "puzel-uiverse-loader-techbyelijah-ugly-termite-49"}
       style={{ display: "contents" }}
     >
       <div className="container center">

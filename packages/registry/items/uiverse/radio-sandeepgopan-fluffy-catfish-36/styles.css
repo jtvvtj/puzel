@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radio-compont {
+.puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radio-compont {
   display: flex;
   font-family: 'Courier New', Courier, monospace;
   padding: 10px;
@@ -6,7 +6,7 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radio-text {
+.puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radio-text {
   padding: 0px 10px;
   color: hsl(0, 0%, 50%);
   font-size: 20px;
@@ -14,16 +14,16 @@
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
-.tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radio-compont:hover {
+.puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radio-compont:hover {
   box-shadow: inset 4px 4px 12px #afaeae,inset -4px -4px 12px #ffffffc9;
   border-radius: 100px;
 }
 
-.tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radiostyle:checked~.radio-text {
+.puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radiostyle:checked~.radio-text {
   color: #E41C23;
 }
 
-.tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radiostyle {
+.puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36 .radiostyle {
   width: 20px;
   height: 20px;
 }

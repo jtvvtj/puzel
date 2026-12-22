@@ -6,7 +6,7 @@ export interface LoaderTsianganaPurpleFly11Props {
 export function LoaderTsianganaPurpleFly11({ className }: LoaderTsianganaPurpleFly11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-tsiangana-purple-fly-11 " + className : "tgh-uiverse-loader-tsiangana-purple-fly-11"}
+      className={className ? "puzel-uiverse-loader-tsiangana-purple-fly-11 " + className : "puzel-uiverse-loader-tsiangana-purple-fly-11"}
       style={{ display: "contents" }}
     >
       <div className="loader">

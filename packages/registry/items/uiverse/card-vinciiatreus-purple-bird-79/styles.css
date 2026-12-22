@@ -1,4 +1,4 @@
-@keyframes rainbow-tgh-uiverse-card-vinciiatreus-purple-bird-79 {
+@keyframes rainbow-puzel-uiverse-card-vinciiatreus-purple-bird-79 {
   0% {
     color: #ff0000;
   }
@@ -32,7 +32,7 @@
   }
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .card {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .card {
   background-color: #ffffff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   width: 400px;
@@ -41,25 +41,25 @@
   box-sizing: border-box;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .heading {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .heading {
   font-size: 24px;
   font-weight: bold;
   color: #333;
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .heading span {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .heading span {
   color: #8198b3;
-  animation: rainbow-tgh-uiverse-card-vinciiatreus-purple-bird-79 5s linear infinite;
+  animation: rainbow-puzel-uiverse-card-vinciiatreus-purple-bird-79 5s linear infinite;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .content {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .content {
   display: flex;
   justify-content: space-between;
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .item {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .item {
   display: flex;
   align-items: center;
   color: #999;
@@ -67,15 +67,15 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .item:hover {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .item:hover {
   color: #9360e4;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .item svg {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .item svg {
   margin-right: 8px;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 button {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 button {
   background-color: #9360e4;
   color: #ffffff;
   font-size: 18px;
@@ -90,26 +90,26 @@
   transition: all 0.3s, transform 0.5s;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 button:hover {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 button:hover {
   background-color: rgb(181, 81, 221);
   transform: translateY(-3px);
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 button:active {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 button:active {
   transform: translateY(0);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .item:hover {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .item:hover {
   color: #9360e4;
   transform: translateY(-5px);
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .item svg {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .item svg {
   margin-right: 8px;
   transition: transform 0.3s;
 }
 
-.tgh-uiverse-card-vinciiatreus-purple-bird-79 .item:hover svg {
+.puzel-uiverse-card-vinciiatreus-purple-bird-79 .item:hover svg {
   transform: scale(1.1);
 }

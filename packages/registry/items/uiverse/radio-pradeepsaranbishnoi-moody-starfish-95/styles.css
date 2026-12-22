@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio {
+.puzel-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio {
   background: #454857;
   padding: 4px;
   border-radius: 3px;
@@ -7,7 +7,7 @@
   position: relative;
 }
 
-.tgh-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio input {
+.puzel-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio input {
   width: auto;
   height: 100%;
   -webkit-appearance: none;
@@ -26,14 +26,14 @@
   transition: all 100ms linear;
 }
 
-.tgh-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio input:checked {
+.puzel-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio input:checked {
   background-image: linear-gradient(180deg, #95d891, #74bbad);
   color: #fff;
   box-shadow: 0 1px 1px #0000002e;
   text-shadow: 0 1px 0px #79485f7a;
 }
 
-.tgh-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio input:before {
+.puzel-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 .radio input:before {
   content: attr(label);
   display: inline-block;
   text-align: center;

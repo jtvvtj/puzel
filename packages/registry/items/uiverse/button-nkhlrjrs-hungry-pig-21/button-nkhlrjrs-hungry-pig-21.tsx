@@ -8,7 +8,7 @@ export interface ButtonNkhlrjrsHungryPig21Props {
 export function ButtonNkhlrjrsHungryPig21({ text = "Schedule a Call", className }: ButtonNkhlrjrsHungryPig21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-nkhlrjrs-hungry-pig-21 " + className : "tgh-uiverse-button-nkhlrjrs-hungry-pig-21"}
+      className={className ? "puzel-uiverse-button-nkhlrjrs-hungry-pig-21 " + className : "puzel-uiverse-button-nkhlrjrs-hungry-pig-21"}
       style={{ display: "contents" }}
     >
       <a className="schedule-button" href="https://www.linkedin.com/in/nkhlrjrs/">

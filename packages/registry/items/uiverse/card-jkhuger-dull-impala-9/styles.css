@@ -1,4 +1,4 @@
-.tgh-uiverse-card-jkhuger-dull-impala-9 .cardBox {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .cardBox {
   width: 270px;
   height: 300px;
   position: relative;
@@ -10,7 +10,7 @@
     rgba(0, 0, 0, 0.5) 0px 2px 25px 0px;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .card {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .card {
   position: absolute;
   width: 95%;
   height: 95%;
@@ -30,7 +30,7 @@
     rgba(0, 0, 0, 0.5) 0px 18px 36px -18px inset;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .card h3, .tgh-uiverse-card-jkhuger-dull-impala-9 span {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .card h3, .puzel-uiverse-card-jkhuger-dull-impala-9 span {
   position: absolute;
   top: 30%;
   left: 50%;
@@ -41,32 +41,32 @@
   opacity: 0.1;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .text {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .text {
   top: 50%;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .card .content h3 {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .card .content h3 {
   font-size: 3rem;
   padding-bottom: 10px;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .card .content p {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .card .content p {
   font-size: 1.6rem;
   line-height: 25px;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .card .content {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .card .content {
   transform: translateY(100%);
   opacity: 0;
   transition: 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .card:hover .content {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .card:hover .content {
   transform: translateY(0);
   opacity: 1;
 }
 
-.tgh-uiverse-card-jkhuger-dull-impala-9 .cardBox::before {
+.puzel-uiverse-card-jkhuger-dull-impala-9 .cardBox::before {
   content: "";
   position: absolute;
   width: 40%;
@@ -76,10 +76,10 @@
   background: linear-gradient(to right, #FF0080, #FF8C00, #40E0D0);
   animation: glowing01 5s linear infinite;
   transform-origin: center;
-  animation: glowing-tgh-uiverse-card-jkhuger-dull-impala-9 5s linear infinite;
+  animation: glowing-puzel-uiverse-card-jkhuger-dull-impala-9 5s linear infinite;
 }
 
-@keyframes glowing-tgh-uiverse-card-jkhuger-dull-impala-9 {
+@keyframes glowing-puzel-uiverse-card-jkhuger-dull-impala-9 {
   0% {
     transform: rotate(0);
   }

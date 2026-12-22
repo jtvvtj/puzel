@@ -12,7 +12,7 @@ export interface CardBasicoProps {
 export function CardBasico({ title = "Card Title", description = "A card component has a figure, a body part, and inside body there are title and actions parts", buttonText = "Buy Now", className }: CardBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="card bg-base-100 w-96 shadow-sm">

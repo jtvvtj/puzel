@@ -8,7 +8,7 @@ export interface SwitchBernardocuevasOldGrasshopper54Props {
 export function SwitchBernardocuevasOldGrasshopper54({ text = "OFF", className }: SwitchBernardocuevasOldGrasshopper54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 " + className : "tgh-uiverse-switch-bernardocuevas-old-grasshopper-54"}
+      className={className ? "puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 " + className : "puzel-uiverse-switch-bernardocuevas-old-grasshopper-54"}
       style={{ display: "contents" }}
     >
       <label className="switch">

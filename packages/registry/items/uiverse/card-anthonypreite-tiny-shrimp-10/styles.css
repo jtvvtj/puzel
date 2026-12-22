@@ -1,4 +1,4 @@
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .main__heading {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .main__heading {
   font-weight: 600;
   font-size: 2.25em;
   margin-bottom: 0.75em;
@@ -6,11 +6,11 @@
   color: #eceff1;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .cards {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .cards {
   position: relative;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card {
   --flow-space: 0.5em;
   --hsl: var(--hue), var(--saturation), var(--lightness);
   flex: 1 1 14rem;
@@ -25,31 +25,31 @@
   border-radius: 15px;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card:nth-child(1) {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card:nth-child(1) {
   --hue: 165;
   --saturation: 82.26%;
   --lightness: 51.37%;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card__bullets {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card__bullets {
   line-height: 1.4;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card__heading {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card__heading {
   font-size: 1.05em;
   font-weight: 600;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card__price {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card__price {
   font-size: 1.75em;
   font-weight: 700;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .flow > * + * {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .flow > * + * {
   margin-top: var(--flow-space, 1.25em);
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .cta {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .cta {
   display: block;
   align-self: end;
   margin: 1em 0 0.5em 0;
@@ -64,7 +64,7 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card:hover {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card:hover {
   --lightness: 80%;
   background: #ffffff80;
   color: #000;
@@ -75,7 +75,7 @@
   transition: all ease-in-out 0.3s;
 }
 
-.tgh-uiverse-card-anthonypreite-tiny-shrimp-10 .card:hover > .cta {
+.puzel-uiverse-card-anthonypreite-tiny-shrimp-10 .card:hover > .cta {
   outline: none;
   background-color: #0d0d0d;
 }

@@ -6,7 +6,7 @@ export interface SwitchNjesenbergerBraveFirefox90Props {
 export function SwitchNjesenbergerBraveFirefox90({ className }: SwitchNjesenbergerBraveFirefox90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-njesenberger-brave-firefox-90 " + className : "tgh-uiverse-switch-njesenberger-brave-firefox-90"}
+      className={className ? "puzel-uiverse-switch-njesenberger-brave-firefox-90 " + className : "puzel-uiverse-switch-njesenberger-brave-firefox-90"}
       style={{ display: "contents" }}
     >
       <div className="toggle-container">

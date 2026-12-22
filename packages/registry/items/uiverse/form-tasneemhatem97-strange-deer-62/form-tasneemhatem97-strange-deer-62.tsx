@@ -8,7 +8,7 @@ export interface FormTasneemhatem97StrangeDeer62Props {
 export function FormTasneemhatem97StrangeDeer62({ text = "Sign up", className }: FormTasneemhatem97StrangeDeer62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-tasneemhatem97-strange-deer-62 " + className : "tgh-uiverse-form-tasneemhatem97-strange-deer-62"}
+      className={className ? "puzel-uiverse-form-tasneemhatem97-strange-deer-62 " + className : "puzel-uiverse-form-tasneemhatem97-strange-deer-62"}
       style={{ display: "contents" }}
     >
       <div className="body">

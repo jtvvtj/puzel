@@ -6,7 +6,7 @@ export interface RadioShoh2008BadStarfish74Props {
 export function RadioShoh2008BadStarfish74({ className }: RadioShoh2008BadStarfish74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-shoh2008-bad-starfish-74 " + className : "tgh-uiverse-radio-shoh2008-bad-starfish-74"}
+      className={className ? "puzel-uiverse-radio-shoh2008-bad-starfish-74 " + className : "puzel-uiverse-radio-shoh2008-bad-starfish-74"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

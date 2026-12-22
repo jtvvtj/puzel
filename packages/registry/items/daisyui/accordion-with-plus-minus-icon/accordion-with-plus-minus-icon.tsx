@@ -8,7 +8,7 @@ export interface AccordionWithPlusMinusIconProps {
 export function AccordionWithPlusMinusIcon({ text = "Click on \"Forgot Password\" on the login page and follow the instructions sent to your email.", className }: AccordionWithPlusMinusIconProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="collapse collapse-plus bg-base-100 border border-base-300">

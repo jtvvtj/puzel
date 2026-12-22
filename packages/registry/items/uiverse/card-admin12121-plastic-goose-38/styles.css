@@ -1,4 +1,4 @@
-.tgh-uiverse-card-admin12121-plastic-goose-38 .container {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .container {
   background-color: #ffffff;
   display: flex;
   width: 460px;
@@ -8,16 +8,16 @@
   transition: 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .container:hover {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .container:hover {
   transform: scale(1.03);
   width: 220px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .container:hover .left-side {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .container:hover .left-side {
   width: 100%;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .left-side {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .left-side {
   background-color: #5de2a3;
   width: 130px;
   height: 120px;
@@ -32,7 +32,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .right-side {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .right-side {
   width: calc(100% - 130px);
   display: flex;
   align-items: center;
@@ -43,23 +43,23 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .right-side:hover {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .right-side:hover {
   background-color: #f9f7f9;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .arrow {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .arrow {
   width: 20px;
   height: 20px;
   margin-right: 20px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .new {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .new {
   font-size: 23px;
   font-family: "Lexend Deca", sans-serif;
   margin-left: 20px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .card {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .card {
   width: 70px;
   height: 46px;
   background-color: #c7ffbc;
@@ -74,7 +74,7 @@
   -webkit-box-shadow: 9px 9px 9px -2px rgba(77, 200, 143, 0.72);
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .card-line {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .card-line {
   width: 65px;
   height: 13px;
   background-color: #80ea69;
@@ -83,20 +83,20 @@
 }
 
 @media only screen and (max-width: 480px) {
-  .tgh-uiverse-card-admin12121-plastic-goose-38 .container {
+  .puzel-uiverse-card-admin12121-plastic-goose-38 .container {
     transform: scale(0.7);
   }
 
-  .tgh-uiverse-card-admin12121-plastic-goose-38 .container:hover {
+  .puzel-uiverse-card-admin12121-plastic-goose-38 .container:hover {
     transform: scale(0.74);
   }
 
-  .tgh-uiverse-card-admin12121-plastic-goose-38 .new {
+  .puzel-uiverse-card-admin12121-plastic-goose-38 .new {
     font-size: 18px;
   }
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .buttons {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .buttons {
   width: 8px;
   height: 8px;
   background-color: #379e1f;
@@ -107,15 +107,15 @@
   margin: 10px 0 0 -30px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .container:hover .card {
-  animation: slide-top-tgh-uiverse-card-admin12121-plastic-goose-38 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+.puzel-uiverse-card-admin12121-plastic-goose-38 .container:hover .card {
+  animation: slide-top-puzel-uiverse-card-admin12121-plastic-goose-38 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) both;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .container:hover .post {
-  animation: slide-post-tgh-uiverse-card-admin12121-plastic-goose-38 1s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+.puzel-uiverse-card-admin12121-plastic-goose-38 .container:hover .post {
+  animation: slide-post-puzel-uiverse-card-admin12121-plastic-goose-38 1s cubic-bezier(0.165, 0.84, 0.44, 1) both;
 }
 
-@keyframes slide-top-tgh-uiverse-card-admin12121-plastic-goose-38 {
+@keyframes slide-top-puzel-uiverse-card-admin12121-plastic-goose-38 {
   0% {
     -webkit-transform: translateY(0);
     transform: translateY(0);
@@ -137,7 +137,7 @@
   }
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .post {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .post {
   width: 63px;
   height: 75px;
   background-color: #dddde0;
@@ -149,7 +149,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .post-line {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .post-line {
   width: 47px;
   height: 9px;
   background-color: #545354;
@@ -159,7 +159,7 @@
   top: 8px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .post-line:before {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .post-line:before {
   content: "";
   position: absolute;
   width: 47px;
@@ -168,7 +168,7 @@
   top: -8px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .screen {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .screen {
   width: 47px;
   height: 23px;
   background-color: #ffffff;
@@ -178,7 +178,7 @@
   border-radius: 3px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .numbers {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .numbers {
   width: 12px;
   height: 12px;
   background-color: #838183;
@@ -190,7 +190,7 @@
   top: 52px;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .numbers-line2 {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .numbers-line2 {
   width: 12px;
   height: 12px;
   background-color: #aaa9ab;
@@ -202,7 +202,7 @@
   top: 68px;
 }
 
-@keyframes slide-post-tgh-uiverse-card-admin12121-plastic-goose-38 {
+@keyframes slide-post-puzel-uiverse-card-admin12121-plastic-goose-38 {
   50% {
     -webkit-transform: translateY(0);
     transform: translateY(0);
@@ -214,7 +214,7 @@
   }
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .dollar {
+.puzel-uiverse-card-admin12121-plastic-goose-38 .dollar {
   position: absolute;
   font-size: 16px;
   font-family: "Lexend Deca", sans-serif;
@@ -225,11 +225,11 @@
   text-align: center;
 }
 
-.tgh-uiverse-card-admin12121-plastic-goose-38 .container:hover .dollar {
-  animation: fade-in-fwd-tgh-uiverse-card-admin12121-plastic-goose-38 0.3s 1s backwards;
+.puzel-uiverse-card-admin12121-plastic-goose-38 .container:hover .dollar {
+  animation: fade-in-fwd-puzel-uiverse-card-admin12121-plastic-goose-38 0.3s 1s backwards;
 }
 
-@keyframes fade-in-fwd-tgh-uiverse-card-admin12121-plastic-goose-38 {
+@keyframes fade-in-fwd-puzel-uiverse-card-admin12121-plastic-goose-38 {
   0% {
     opacity: 0;
     transform: translateY(-5px);

@@ -8,7 +8,7 @@ export interface CardAlexruixWeakLionfish37Props {
 export function CardAlexruixWeakLionfish37({ text = "CEO & Co-Founder", className }: CardAlexruixWeakLionfish37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-alexruix-weak-lionfish-37 " + className : "tgh-uiverse-card-alexruix-weak-lionfish-37"}
+      className={className ? "puzel-uiverse-card-alexruix-weak-lionfish-37 " + className : "puzel-uiverse-card-alexruix-weak-lionfish-37"}
       style={{ display: "contents" }}
     >
       <div className="card">

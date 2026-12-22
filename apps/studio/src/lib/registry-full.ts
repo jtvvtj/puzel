@@ -3,7 +3,7 @@
  * props de todos los items. Usa top-level await: solo lo importan módulos de rutas lazy, así el
  * libro no paga su costo.
  */
-import type { Manifest, ManifestEntry } from '@tgh/registry/schema'
+import type { Manifest, ManifestEntry } from '@puzel/registry/schema'
 import { index, librariesById } from './registry-index'
 import { libraryNames, loadLibrary } from './registry-detail'
 

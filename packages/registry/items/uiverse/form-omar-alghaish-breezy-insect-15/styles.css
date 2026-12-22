@@ -1,4 +1,4 @@
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .form {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .form {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,14 +11,14 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .inputContainer {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .inputContainer {
   background-color: rgba(255, 0, 0, 0);
   position: relative;
   width: 100%;
   height: 50px;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .fInput {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .fInput {
   width: 100%;
   height: 50px;
   border-radius: 3px;
@@ -30,24 +30,24 @@
   position: absolute;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .fInput:focus {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .fInput:focus {
   border: 1px rgb(0, 136, 255) solid;
   outline: none;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .fInput:focus::placeholder {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .fInput:focus::placeholder {
   color: rgb(0, 136, 255);
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .fInput.email {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .fInput.email {
   z-index: 1;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .fInput.pass:focus {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .fInput.pass:focus {
   z-index: 2;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .submit {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .submit {
   width: 100%;
   top: 60px;
   padding: 7px 0;
@@ -57,11 +57,11 @@
   position: absolute;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .submit:focus + .email {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .submit:focus + .email {
   display: none;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .login {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .login {
   width: 100%;
   color: white;
   font-family: sans-serif;
@@ -73,11 +73,11 @@
   left: 55px
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .submit:hover {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .submit:hover {
   opacity: .9;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .forget {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .forget {
   width: 100%;
   background-color: transparent;
   color: white;
@@ -90,11 +90,11 @@
   margin-top: 50px;
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .forget:hover {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .forget:hover {
   background-color: rgba(255, 255, 255, 0.151);
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .con {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .con {
   display: flex;
   justify-content: flex-start;
   width: 100%;
@@ -105,6 +105,6 @@
   background-color: rgba(255, 0, 0, 0);
 }
 
-.tgh-uiverse-form-omar-alghaish-breezy-insect-15 .con a {
+.puzel-uiverse-form-omar-alghaish-breezy-insect-15 .con a {
   color: rgb(0, 136, 255);
 }

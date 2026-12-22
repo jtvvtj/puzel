@@ -6,7 +6,7 @@ export interface LoaderVishnu1100PopularDingo38Props {
 export function LoaderVishnu1100PopularDingo38({ className }: LoaderVishnu1100PopularDingo38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vishnu1100-popular-dingo-38 " + className : "tgh-uiverse-loader-vishnu1100-popular-dingo-38"}
+      className={className ? "puzel-uiverse-loader-vishnu1100-popular-dingo-38 " + className : "puzel-uiverse-loader-vishnu1100-popular-dingo-38"}
       style={{ display: "contents" }}
     >
       <section>

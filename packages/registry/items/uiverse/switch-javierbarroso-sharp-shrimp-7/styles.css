@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -7,7 +7,7 @@
   height: 2em;
 }
 
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .container {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -19,14 +19,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .slider {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -39,7 +39,7 @@
   transform: rotate(-90deg);
 }
 
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .slider:before {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .slider:before {
   position: absolute;
   content: "";
   height: 1.4em;
@@ -52,16 +52,16 @@
   transition-delay: .2s;
 }
 
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input:checked + .slider {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input:checked + .slider {
   background-color: #2196F3;
   transform: rotate(90deg);
 }
 
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input:focus + .slider {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input:focus + .slider {
   box-shadow: 0 0 1px #2196F3;
 }
 
-.tgh-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-javierbarroso-sharp-shrimp-7 .switch input:checked + .slider:before {
   transition-delay: .2s;
   transform: translateX(1.5em);
 }

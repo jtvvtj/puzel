@@ -6,7 +6,7 @@ export interface RadioAdamgieblHardVampirebat36Props {
 export function RadioAdamgieblHardVampirebat36({ className }: RadioAdamgieblHardVampirebat36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-adamgiebl-hard-vampirebat-36 " + className : "tgh-uiverse-radio-adamgiebl-hard-vampirebat-36"}
+      className={className ? "puzel-uiverse-radio-adamgiebl-hard-vampirebat-36 " + className : "puzel-uiverse-radio-adamgiebl-hard-vampirebat-36"}
       style={{ display: "contents" }}
     >
       <div className="container">

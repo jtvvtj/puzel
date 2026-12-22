@@ -8,7 +8,7 @@ export interface TooltipForceOpenProps {
 export function TooltipForceOpen({ buttonText = "Force open", className }: TooltipForceOpenProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tooltip tooltip-open" data-tip="hello">

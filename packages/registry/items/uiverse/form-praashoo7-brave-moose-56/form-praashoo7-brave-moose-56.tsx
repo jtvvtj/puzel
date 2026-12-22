@@ -8,7 +8,7 @@ export interface FormPraashoo7BraveMoose56Props {
 export function FormPraashoo7BraveMoose56({ text = "Forgot Password", className }: FormPraashoo7BraveMoose56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-praashoo7-brave-moose-56 " + className : "tgh-uiverse-form-praashoo7-brave-moose-56"}
+      className={className ? "puzel-uiverse-form-praashoo7-brave-moose-56 " + className : "puzel-uiverse-form-praashoo7-brave-moose-56"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

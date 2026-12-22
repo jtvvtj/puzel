@@ -1,4 +1,4 @@
-.tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button {
+.puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button {
   width: 140px;
   height: 40px;
   display: flex;
@@ -16,11 +16,11 @@
   transition-duration: .2s;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .game path {
+.puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .game path {
   color: white;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button .arrow {
+.puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button .arrow {
   position: absolute;
   right: 0;
   padding: 0px 5px;
@@ -32,16 +32,16 @@
   justify-content: center;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:hover, .tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:focus {
+.puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:hover, .puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:focus {
   background-color: black;
   transition-duration: .2s;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:hover .arrow {
-  animation: slide-right-tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .6s ease-out both;
+.puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:hover .arrow {
+  animation: slide-right-puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .6s ease-out both;
 }
 /* arrow animation */
-@keyframes slide-right-tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 {
+@keyframes slide-right-puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 {
   0% {
     transform: translateX(-10px);
     opacity: 0;
@@ -53,7 +53,7 @@
   }
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:active {
+.puzel-uiverse-button-jaydipprajapati1910-giant-mouse-100 .button:active {
   transform: translate(1px , 1px);
   transition-duration: .2s;
 }

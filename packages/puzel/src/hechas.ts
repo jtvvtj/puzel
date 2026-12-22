@@ -8,7 +8,7 @@ import { AppFinder, PERMISSIVE, wantedCategories, type AppRow } from './base'
 import { idiomaActual, t } from './idioma'
 import { fold } from './lexicon'
 import { bajarImagen, revisarImagen, type TipoImagen } from './hechas-imagen'
-import { APPS_INDEX_PATH, BASES_PATH, TGH_ROOT } from './paths'
+import { APPS_INDEX_PATH, BASES_PATH, PUZEL_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
 import { leerMarcas, type AvisoMarca } from '../../catalog/src/revision-semanal'
 
@@ -33,7 +33,7 @@ const seAbre = (a: Fila) => !!a.l && /^[\w.-]+\/[\w.-]+$/.test(a.r)
 let conectan: Set<string> | undefined
 /** Marcas de la revisión semanal (data/apps/revision-semanal.json, packages/catalog/src/revision-semanal.ts): las que ya no
  *  responden en GitHub (borradas o privadas) no se ofrecen; las archivadas o con otra licencia dicen por qué. No se borra nada. */
-const MARCAS_PATH = join(TGH_ROOT, 'data', 'apps', 'revision-semanal.json')
+const MARCAS_PATH = join(PUZEL_ROOT, 'data', 'apps', 'revision-semanal.json')
 let marcaDe: ((f: { id: string; r: string }) => AvisoMarca | null) | undefined
 const marcas = () =>
   (marcaDe ??= leerMarcas(existsSync(MARCAS_PATH) ? (() => { try { return JSON.parse(readFileSync(MARCAS_PATH, 'utf8')) as unknown } catch { return null } })() : null))
@@ -111,12 +111,12 @@ export type Camino = 'conecta' | 'abre'
 /** Lo que el catálogo anotó del README (packages/catalog/scripts/vistas.ts): capturas y ejemplo de terminal. */
 interface Vista { i?: string[]; e?: string }
 let vistas: Record<string, Vista> | undefined
-const VISTAS_PATH = join(TGH_ROOT, 'data', 'apps', 'vistas.json')
+const VISTAS_PATH = join(PUZEL_ROOT, 'data', 'apps', 'vistas.json')
 const vistaDe = (repo: string): Vista => (vistas ??= existsSync(VISTAS_PATH) ? (JSON.parse(readFileSync(VISTAS_PATH, 'utf8')) as { apps: Record<string, Vista> }).apps : {})[repo] ?? {}
 /** De dónde sale la imagen cuando no hay foto: `imagen` (del README), `ejemplo` (de uso, en programas de terminal) y `cat` (su tipo, para la tarjeta dibujada). */
 export interface Hecha { imagen: boolean; ejemplo: string | null; cat: string | null; repo: string; nombre: string; autor: string; que: string; tipos: string[]; confianza: 'Alta' | 'Media' | 'Baja'; puntos: number; licencia: string; sitio: string | null; estrellas: number; camino: Camino; lenguaje: string | null; avisos: string[]; notas: string[]; permiso: 'libre' | 'compartir' | 'revisar'; terminal: boolean; queEs: boolean; /** de la revisión semanal: archivada o con otra licencia */ marcas: string[] }
 /** Las descripciones traducidas (data/apps/descripciones/<idioma>/*.json), una vez por idioma. */
-const DESCRIPCIONES = [join(TGH_ROOT, 'data', 'apps', 'descripciones'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'apps', 'descripciones')].find((d) => existsSync(d)) ?? join(TGH_ROOT, 'data', 'apps', 'descripciones')
+const DESCRIPCIONES = [join(PUZEL_ROOT, 'data', 'apps', 'descripciones'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'apps', 'descripciones')].find((d) => existsSync(d)) ?? join(PUZEL_ROOT, 'data', 'apps', 'descripciones')
 const traducidas = new Map<string, Record<string, string>>()
 function descripciones(i: string): Record<string, string> {
   let x = traducidas.get(i)

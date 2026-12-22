@@ -3,7 +3,7 @@
 La misma batería de tareas se corre con un agente solo («base») y con Puzel («puzel»), en carpetas limpias, y se
 comparan tokens, costo, turnos y líneas escritas. **Solo cuentan las corridas que pasan sus pruebas de aceptación.**
 
-## Tareas (`pnpm --filter @tgh/bench list`)
+## Tareas (`pnpm --filter @puzel/bench list`)
 
 | Tipo | Tareas |
 |---|---|
@@ -18,9 +18,9 @@ Las pruebas de aceptación compilan el proyecto, lo levantan con `vite preview` 
 ## Correr
 
 ```bash
-pnpm --filter @tgh/bench exec tsx src/run.ts --task saas --mode both --runs 3          # una tarea, ambos modos, 3 veces
-pnpm --filter @tgh/bench exec tsx src/run.ts --task micro --mode both --runs 3 --model sonnet
-pnpm --filter @tgh/bench exec tsx src/report.ts packages/bench/results/<archivo>.jsonl
+pnpm --filter @puzel/bench exec tsx src/run.ts --task saas --mode both --runs 3          # una tarea, ambos modos, 3 veces
+pnpm --filter @puzel/bench exec tsx src/run.ts --task micro --mode both --runs 3 --model sonnet
+pnpm --filter @puzel/bench exec tsx src/report.ts packages/bench/results/<archivo>.jsonl
 ```
 
 - Cada corrida gasta tokens reales del agente (Claude Code con tu sesión, o `ANTHROPIC_API_KEY`).

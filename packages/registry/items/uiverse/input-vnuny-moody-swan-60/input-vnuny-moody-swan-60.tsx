@@ -6,7 +6,7 @@ export interface InputVnunyMoodySwan60Props {
 export function InputVnunyMoodySwan60({ className }: InputVnunyMoodySwan60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-vnuny-moody-swan-60 " + className : "tgh-uiverse-input-vnuny-moody-swan-60"}
+      className={className ? "puzel-uiverse-input-vnuny-moody-swan-60 " + className : "puzel-uiverse-input-vnuny-moody-swan-60"}
       style={{ display: "contents" }}
     >
       <div className="container">

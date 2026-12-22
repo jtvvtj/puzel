@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader {
   width: 70px;
   height: 190px;
   background-image: linear-gradient(to right bottom, #000000, #141414, #202020, #2d2d2d, #3a3a3a);
@@ -12,7 +12,7 @@
   padding: 5px 0;
 }
 
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader:after {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader:after {
   content: "";
   position: absolute;
   top: 100%;
@@ -25,14 +25,14 @@
   border: 5px solid black;
 }
 
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle {
   width: 50px;
   height: 50px;
   border-radius: 50%;
   position: relative;
 }
 
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle::after {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle::after {
   position: absolute;
   content: "";
   top: 50%;
@@ -52,25 +52,25 @@
   border-radius: 50%;
 }
 
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle:nth-child(1) {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle:nth-child(1) {
   background-color: red;
-  animation: changeGrayscale-tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 1s linear infinite;
+  animation: changeGrayscale-puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 1s linear infinite;
   animation-delay: 0.15s;
 }
 
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle:nth-child(2) {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle:nth-child(2) {
   background-color: rgb(255, 200, 0);
-  animation: changeGrayscale-tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 1s linear infinite;
+  animation: changeGrayscale-puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 1s linear infinite;
   animation-delay: 0.3s;
 }
 
-.tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle:nth-child(3) {
+.puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 .loader-circle:nth-child(3) {
   background-color: rgb(36, 182, 0);
-  animation: changeGrayscale-tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 1s linear infinite;
+  animation: changeGrayscale-puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 1s linear infinite;
   animation-delay: 0.45s;
 }
 
-@keyframes changeGrayscale-tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 {
+@keyframes changeGrayscale-puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 {
   0%, 100% {
     filter: brightness(0);
  /* En grayscale al principio y al final */

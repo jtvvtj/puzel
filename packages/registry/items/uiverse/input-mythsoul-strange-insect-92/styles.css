@@ -1,4 +1,4 @@
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-container {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,7 +12,7 @@
   background-size: cover, 10px 10px;
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar {
   display: flex;
   align-items: center;
   background-color: #111;
@@ -25,14 +25,14 @@
   transition: width 0.3s;
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-icon {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-icon {
   color: #fff;
   margin: 0 10px;
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-input {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-input {
   border: none;
   outline: none;
   background: transparent;
@@ -41,11 +41,11 @@
   width: 100%;
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-input::placeholder {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-input::placeholder {
   color: #aaa;
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar:before {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar:before {
   content: "";
   position: absolute;
   top: 0;
@@ -60,10 +60,10 @@
   );
   z-index: -1;
   filter: blur(10px);
-  animation: glow-tgh-uiverse-input-mythsoul-strange-insect-92 4s infinite alternate;
+  animation: glow-puzel-uiverse-input-mythsoul-strange-insect-92 4s infinite alternate;
 }
 
-@keyframes glow-tgh-uiverse-input-mythsoul-strange-insect-92 {
+@keyframes glow-puzel-uiverse-input-mythsoul-strange-insect-92 {
   0% {
     filter: blur(10px);
     opacity: 0.7;
@@ -81,14 +81,14 @@
   }
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-icon svg {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-icon svg {
   width: 24px;
   height: 24px;
   stroke: currentColor;
   transition: color 0.3s, transform 0.3s;
 }
 
-.tgh-uiverse-input-mythsoul-strange-insect-92 .custom-icon:hover svg {
+.puzel-uiverse-input-mythsoul-strange-insect-92 .custom-icon:hover svg {
   color: #ff00ff;
   cursor: pointer;
   transform: scale(1.1);
@@ -96,25 +96,25 @@
 
 /* Media queries for better responsiveness */
 @media (max-width: 600px) {
-  .tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar {
+  .puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar {
     width: 90%;
   }
 }
 
 @media (max-width: 400px) {
-  .tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar {
+  .puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-bar {
     width: 100%;
   }
 
-  .tgh-uiverse-input-mythsoul-strange-insect-92 .custom-search-input {
+  .puzel-uiverse-input-mythsoul-strange-insect-92 .custom-search-input {
     font-size: 14px;
   }
 
-  .tgh-uiverse-input-mythsoul-strange-insect-92 .custom-icon {
+  .puzel-uiverse-input-mythsoul-strange-insect-92 .custom-icon {
     margin: 0 5px;
   }
 
-  .tgh-uiverse-input-mythsoul-strange-insect-92 .custom-icon svg {
+  .puzel-uiverse-input-mythsoul-strange-insect-92 .custom-icon svg {
     width: 20px;
     height: 20px;
   }

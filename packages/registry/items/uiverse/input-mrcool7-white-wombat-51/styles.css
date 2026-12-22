@@ -1,4 +1,4 @@
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-container {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-container {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -10,7 +10,7 @@
   perspective: 1000px;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .label {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .label {
   position: absolute;
   top: 50%;
   left: 20px;
@@ -21,7 +21,7 @@
     text-shadow 0.3s ease;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input {
   position: relative;
   width: 230px;
   height: 40px;
@@ -38,27 +38,27 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1), 0 0 5px rgba(0, 0, 0, 0.2) inset; /* Improved box-shadow for a realistic feel */
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:focus, .tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:not(:placeholder-shown) {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:focus, .puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:not(:placeholder-shown) {
   border-color: #4caf50;
   background: linear-gradient(to right, #c2f0c2, #f0f0f0);
   transform: rotateX(20deg);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1), 0 0 10px rgba(0, 0, 0, 0.2) inset; /* Improved box-shadow on focus */
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:focus + .label, .tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:not(:placeholder-shown) + .label {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:focus + .label, .puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:not(:placeholder-shown) + .label {
   transform: translateY(-120%) scale(0.8);
   font-size: 12px;
   color: #4caf50;
   text-shadow: 0 0 5px rgba(76, 175, 80, 0.6);
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:hover {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:hover {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1), 0 0 10px rgba(0, 0, 0, 0.2) inset; /* Improved box-shadow on hover */
   background: linear-gradient(to right, #e6e6e6, #f9f9f9);
   border-color: #999;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .clear-button {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .clear-button {
   position: absolute;
   top: 50%;
   right: 20px;
@@ -69,16 +69,16 @@
   transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .clear-button:hover {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .clear-button:hover {
   color: #4caf50;
   transform: scale(1.1);
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:not(:focus):not(:placeholder-shown) + .clear-button {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:not(:focus):not(:placeholder-shown) + .clear-button {
   opacity: 1;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .shine {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .shine {
   position: absolute;
   top: 0;
   left: 0;
@@ -95,11 +95,11 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:focus + .shine {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:focus + .shine {
   opacity: 1;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-icon {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-icon {
   position: absolute;
   top: 50%;
   right: 20px;
@@ -110,13 +110,13 @@
   border-radius: 50%;
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:focus + .search-icon {
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:focus + .search-icon {
   color: #4caf50;
   transform: translateY(-50%) scale(1.1);
   filter: drop-shadow(0 0 5px rgba(76, 175, 80, 0.6));
 }
 
-@keyframes inputPulse-tgh-uiverse-input-mrcool7-white-wombat-51 {
+@keyframes inputPulse-puzel-uiverse-input-mrcool7-white-wombat-51 {
   0%,
   100% {
     transform: scale(1);
@@ -126,6 +126,6 @@
   }
 }
 
-.tgh-uiverse-input-mrcool7-white-wombat-51 .search-input:focus {
-  animation: inputPulse-tgh-uiverse-input-mrcool7-white-wombat-51 0.5s ease;
+.puzel-uiverse-input-mrcool7-white-wombat-51 .search-input:focus {
+  animation: inputPulse-puzel-uiverse-input-mrcool7-white-wombat-51 0.5s ease;
 }

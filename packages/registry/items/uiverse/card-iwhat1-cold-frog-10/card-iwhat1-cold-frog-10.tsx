@@ -8,7 +8,7 @@ export interface CardIwhat1ColdFrog10Props {
 export function CardIwhat1ColdFrog10({ text = "Follow Me For More", className }: CardIwhat1ColdFrog10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-iwhat1-cold-frog-10 " + className : "tgh-uiverse-card-iwhat1-cold-frog-10"}
+      className={className ? "puzel-uiverse-card-iwhat1-cold-frog-10 " + className : "puzel-uiverse-card-iwhat1-cold-frog-10"}
       style={{ display: "contents" }}
     >
       <div className="container">

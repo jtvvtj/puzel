@@ -1,0 +1,100 @@
+{
+  "name": "onboarding",
+  "title": "Onboarding",
+  "description": "Onboarding de 3 pasos con ilustración, indicadores de página y botones Saltar/Siguiente.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "hero"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "onboarding",
+    "bienvenida",
+    "carrusel"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Onboarding",
+  "files": [
+    "onboarding.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "appName": {
+      "type": "text",
+      "label": "Nombre de la app",
+      "default": "Rumbo"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#4f46e5"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "slide1Title": {
+      "type": "text",
+      "label": "Título paso 1",
+      "default": "Planifica tus viajes en minutos"
+    },
+    "slide1Text": {
+      "type": "textarea",
+      "label": "Texto paso 1",
+      "default": "Itinerarios, reservas y mapas en un solo lugar, incluso sin conexión."
+    },
+    "slide2Title": {
+      "type": "text",
+      "label": "Título paso 2",
+      "default": "Comparte gastos sin enredos"
+    },
+    "slide2Text": {
+      "type": "textarea",
+      "label": "Texto paso 2",
+      "default": "Divide cuentas con tu grupo y sabe al instante quién le debe a quién."
+    },
+    "slide3Title": {
+      "type": "text",
+      "label": "Título paso 3",
+      "default": "Descubre lugares únicos"
+    },
+    "slide3Text": {
+      "type": "textarea",
+      "label": "Texto paso 3",
+      "default": "Recomendaciones de viajeros reales según tus gustos y tu presupuesto."
+    },
+    "ctaLabel": {
+      "type": "text",
+      "label": "Botón final",
+      "default": "Comenzar"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/onboarding",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

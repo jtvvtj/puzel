@@ -8,7 +8,7 @@ export interface StatResponsiveVerticalOnSmallScreenProps {
 export function StatResponsiveVerticalOnSmallScreen({ text = "Jan 1st - Feb 1st", className }: StatResponsiveVerticalOnSmallScreenProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stats stats-vertical lg:stats-horizontal shadow">

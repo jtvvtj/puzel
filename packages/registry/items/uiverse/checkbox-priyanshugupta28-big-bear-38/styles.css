@@ -1,8 +1,8 @@
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 *, .tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 ::after, .tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 ::before {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 *, .puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 ::after, .puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 ::before {
   box-sizing: border-box;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 .cbx {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 .cbx {
   position: relative;
   display: block;
   float: left;
@@ -15,7 +15,7 @@
   transition: all 0.15s ease;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 .cbx svg {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 .cbx svg {
   position: absolute;
   top: 3px;
   left: 3px;
@@ -29,31 +29,31 @@
   transform: translate3d(0, 0, 0);
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 .cbx + span {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 .cbx + span {
   float: left;
   margin-left: 6px;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 {
   user-select: none;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 label {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 label {
   display: inline-block;
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 input[type="checkbox"] {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 input[type="checkbox"] {
   display: none;
   visibility: hidden;
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 input[type="checkbox"]:checked + .cbx {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 input[type="checkbox"]:checked + .cbx {
   background-color: #606062;
   background-image: linear-gradient(#2584d2, #1d52c1);
 }
 
-.tgh-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 input[type="checkbox"]:checked + .cbx svg {
+.puzel-uiverse-checkbox-priyanshugupta28-big-bear-38 .checkbox-wrapper-65 input[type="checkbox"]:checked + .cbx svg {
   stroke-dashoffset: 0;
   transition: all 0.15s ease;
 }

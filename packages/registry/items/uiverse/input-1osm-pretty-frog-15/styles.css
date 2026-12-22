@@ -1,4 +1,4 @@
-.tgh-uiverse-input-1osm-pretty-frog-15 .Message {
+.puzel-uiverse-input-1osm-pretty-frog-15 .Message {
   width: 310px;
   height: 40px;
   border-radius: 10px;
@@ -7,7 +7,7 @@
   box-shadow: 5px 5px #34343f;
 }
 
-.tgh-uiverse-input-1osm-pretty-frog-15 .MsgInput {
+.puzel-uiverse-input-1osm-pretty-frog-15 .MsgInput {
   font-size: 18px;
   border-radius: 5px;
   background-color: #40414f;
@@ -21,7 +21,7 @@
   font-weight: bold;
 }
 
-.tgh-uiverse-input-1osm-pretty-frog-15 .SendSVG {
+.puzel-uiverse-input-1osm-pretty-frog-15 .SendSVG {
   width: 30px;
   height: 30px;
   border-width: 50px;
@@ -31,11 +31,11 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-input-1osm-pretty-frog-15 .SendSVG:hover {
+.puzel-uiverse-input-1osm-pretty-frog-15 .SendSVG:hover {
   background-color: #2b2b35;
 }
 
-.tgh-uiverse-input-1osm-pretty-frog-15 .l {
+.puzel-uiverse-input-1osm-pretty-frog-15 .l {
   position: absolute;
   width: 1%;
   height: 30px;

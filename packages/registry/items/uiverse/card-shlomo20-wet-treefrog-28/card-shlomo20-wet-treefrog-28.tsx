@@ -8,7 +8,7 @@ export interface CardShlomo20WetTreefrog28Props {
 export function CardShlomo20WetTreefrog28({ text = "Card Header", className }: CardShlomo20WetTreefrog28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-shlomo20-wet-treefrog-28 " + className : "tgh-uiverse-card-shlomo20-wet-treefrog-28"}
+      className={className ? "puzel-uiverse-card-shlomo20-wet-treefrog-28 " + className : "puzel-uiverse-card-shlomo20-wet-treefrog-28"}
       style={{ display: "contents" }}
     >
       <div className="cards">

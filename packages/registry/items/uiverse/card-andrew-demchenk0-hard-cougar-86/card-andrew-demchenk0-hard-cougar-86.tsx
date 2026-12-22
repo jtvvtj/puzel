@@ -8,7 +8,7 @@ export interface CardAndrewDemchenk0HardCougar86Props {
 export function CardAndrewDemchenk0HardCougar86({ text = "Type of work", className }: CardAndrewDemchenk0HardCougar86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-andrew-demchenk0-hard-cougar-86 " + className : "tgh-uiverse-card-andrew-demchenk0-hard-cougar-86"}
+      className={className ? "puzel-uiverse-card-andrew-demchenk0-hard-cougar-86 " + className : "puzel-uiverse-card-andrew-demchenk0-hard-cougar-86"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,19 +1,19 @@
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube-container {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube-container {
   width: 200px;
   height: 200px;
   perspective: 800px;
   margin: 50px auto;
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube {
   position: relative;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  animation: rotate-tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 8s infinite linear;
+  animation: rotate-puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 8s infinite linear;
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .face {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .face {
   position: absolute;
   width: 200px;
   height: 200px;
@@ -28,35 +28,35 @@
   box-shadow: 0 0 100px rgba(245, 8, 8, 0.8);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .front {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .front {
   transform: translateZ(100px);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .back {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .back {
   transform: rotateY(180deg) translateZ(100px);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .right {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .right {
   transform: rotateY(90deg) translateZ(100px);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .left {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .left {
   transform: rotateY(-90deg) translateZ(100px);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .top {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .top {
   transform: rotateX(90deg) translateZ(100px);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .bottom {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .bottom {
   transform: rotateX(-90deg) translateZ(100px);
 }
 
-.tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube-container:hover .cube {
+.puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 .cube-container:hover .cube {
   animation-play-state: paused;
 }
 
-@keyframes rotate-tgh-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 {
+@keyframes rotate-puzel-uiverse-card-khaledmatalkah-fuzzy-bullfrog-8 {
   0% {
     transform: rotateX(0) rotateY(0) rotateZ(0);
   }

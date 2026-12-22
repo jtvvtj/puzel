@@ -8,7 +8,7 @@ export interface CardVd232004OrangeCougar84Props {
 export function CardVd232004OrangeCougar84({ text = "More info", className }: CardVd232004OrangeCougar84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vd232004-orange-cougar-84 " + className : "tgh-uiverse-card-vd232004-orange-cougar-84"}
+      className={className ? "puzel-uiverse-card-vd232004-orange-cougar-84 " + className : "puzel-uiverse-card-vd232004-orange-cougar-84"}
       style={{ display: "contents" }}
     >
       <div className="card">

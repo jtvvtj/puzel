@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .switch {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .switch {
   /* Variables */
   --switch_width: 2em;
   --switch_height: 1em;
@@ -15,14 +15,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .switch .input {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .switch .input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .slider {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .slider {
   box-sizing: border-box;
   border: 2px solid var(--outline_color);
   position: absolute;
@@ -35,7 +35,7 @@
   border-radius: var(--switch_height);
 }
 
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .slider:before {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .slider:before {
   box-sizing: border-box;
   position: absolute;
   content: "";
@@ -51,27 +51,27 @@
   transition: .15s;
 }
 
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .input:checked + .slider {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .input:checked + .slider {
   background-color: var(--track_active_color);
 }
 
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .input:focus-visible + .slider {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .input:focus-visible + .slider {
   box-shadow: 0 0 0 2px var(--track_active_color);
 }
 
 /* Raise thumb when hovered */
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .input:hover + .slider:before {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .input:hover + .slider:before {
   transform: translateY(-0.3em);
   box-shadow: 0 0.3em 0 var(--outline_color);
 }
 
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .input:checked + .slider:before {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .input:checked + .slider:before {
   transform: translateX(calc(var(--switch_width) - var(--switch_height))) translateY(-0.2em);
   background-color: red;
 }
 
 /* Raise thumb when hovered & checked */
-.tgh-uiverse-switch-ratinax-lucky-puma-4 .input:hover:checked + .slider:before {
+.puzel-uiverse-switch-ratinax-lucky-puma-4 .input:hover:checked + .slider:before {
   transform: translateX(calc(var(--switch_width) - var(--switch_height))) translateY(-0.3em);
   box-shadow: 0 0.3em 0 var(--outline_color);
 }

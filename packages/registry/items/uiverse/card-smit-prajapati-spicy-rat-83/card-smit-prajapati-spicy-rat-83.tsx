@@ -8,7 +8,7 @@ export interface CardSmitPrajapatiSpicyRat83Props {
 export function CardSmitPrajapatiSpicyRat83({ text = "universe of ui", className }: CardSmitPrajapatiSpicyRat83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-smit-prajapati-spicy-rat-83 " + className : "tgh-uiverse-card-smit-prajapati-spicy-rat-83"}
+      className={className ? "puzel-uiverse-card-smit-prajapati-spicy-rat-83 " + className : "puzel-uiverse-card-smit-prajapati-spicy-rat-83"}
       style={{ display: "contents" }}
     >
       <div className="card">

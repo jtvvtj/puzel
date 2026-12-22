@@ -8,7 +8,7 @@ export interface CardSssynkProudEmu10Props {
 export function CardSssynkProudEmu10({ text = "Select This Plan", className }: CardSssynkProudEmu10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sssynk-proud-emu-10 " + className : "tgh-uiverse-card-sssynk-proud-emu-10"}
+      className={className ? "puzel-uiverse-card-sssynk-proud-emu-10 " + className : "puzel-uiverse-card-sssynk-proud-emu-10"}
       style={{ display: "contents" }}
     >
       <div className="card">

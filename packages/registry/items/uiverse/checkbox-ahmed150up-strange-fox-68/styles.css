@@ -1,8 +1,8 @@
-.tgh-uiverse-checkbox-ahmed150up-strange-fox-68 input[type="checkbox"] {
+.puzel-uiverse-checkbox-ahmed150up-strange-fox-68 input[type="checkbox"] {
   display: none;
 }
 
-.tgh-uiverse-checkbox-ahmed150up-strange-fox-68 label svg {
+.puzel-uiverse-checkbox-ahmed150up-strange-fox-68 label svg {
   width: 44px;
   height: 44px;
   fill: none;
@@ -10,12 +10,12 @@
   stroke-width: 2px;
 }
 
-.tgh-uiverse-checkbox-ahmed150up-strange-fox-68 input[type="checkbox"]:checked + label svg {
+.puzel-uiverse-checkbox-ahmed150up-strange-fox-68 input[type="checkbox"]:checked + label svg {
   fill: #FFC107;
-  animation: pop_42-tgh-uiverse-checkbox-ahmed150up-strange-fox-68 0.5s ease-out;
+  animation: pop_42-puzel-uiverse-checkbox-ahmed150up-strange-fox-68 0.5s ease-out;
 }
 
-@keyframes pop_42-tgh-uiverse-checkbox-ahmed150up-strange-fox-68 {
+@keyframes pop_42-puzel-uiverse-checkbox-ahmed150up-strange-fox-68 {
   0% {
     transform: scale(1);
   }

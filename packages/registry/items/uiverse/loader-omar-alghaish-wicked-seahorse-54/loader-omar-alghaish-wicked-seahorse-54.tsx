@@ -8,7 +8,7 @@ export interface LoaderOmarAlghaishWickedSeahorse54Props {
 export function LoaderOmarAlghaishWickedSeahorse54({ text = "loading...", className }: LoaderOmarAlghaishWickedSeahorse54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-omar-alghaish-wicked-seahorse-54 " + className : "tgh-uiverse-loader-omar-alghaish-wicked-seahorse-54"}
+      className={className ? "puzel-uiverse-loader-omar-alghaish-wicked-seahorse-54 " + className : "puzel-uiverse-loader-omar-alghaish-wicked-seahorse-54"}
       style={{ display: "contents" }}
     >
       <div className="loader">{text}</div>

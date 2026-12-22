@@ -1,8 +1,8 @@
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .loader {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .loader {
   position: relative;
   --duration: 1500ms; /* minute hand's rotation time duration */
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .clockLoader {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .clockLoader {
   width: 15em;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -11,9 +11,9 @@
   box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.171);
   backdrop-filter: blur(10px);
   z-index: 100;
-  animation: floatEffect-tgh-uiverse-loader-subaashbala-ugly-lizard-47 15s linear infinite alternate;
+  animation: floatEffect-puzel-uiverse-loader-subaashbala-ugly-lizard-47 15s linear infinite alternate;
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .clockLoader::after {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .clockLoader::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -24,7 +24,7 @@
   border-radius: 50%;
   background-color: black;
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .clockHand {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .clockHand {
   position: absolute;
   background-color: black;
   border-radius: 5em;
@@ -34,50 +34,50 @@
   top: 50%;
   transform: translate(-50%, -100%);
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .hourHand {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .hourHand {
   height: 20%;
-  animation: rotateHand-tgh-uiverse-loader-subaashbala-ugly-lizard-47 calc(12 * var(--duration)) linear infinite;
+  animation: rotateHand-puzel-uiverse-loader-subaashbala-ugly-lizard-47 calc(12 * var(--duration)) linear infinite;
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .minuteHand {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .minuteHand {
   height: 30%;
-  animation: rotateHand-tgh-uiverse-loader-subaashbala-ugly-lizard-47 var(--duration) linear infinite;
+  animation: rotateHand-puzel-uiverse-loader-subaashbala-ugly-lizard-47 var(--duration) linear infinite;
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElementContainer {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElementContainer {
   position: absolute;
   top: 50%;
   left: 50%;
   transform-origin: center center;
-  animation: rotate-tgh-uiverse-loader-subaashbala-ugly-lizard-47 calc(50 * var(--duration)) linear infinite;
+  animation: rotate-puzel-uiverse-loader-subaashbala-ugly-lizard-47 calc(50 * var(--duration)) linear infinite;
   z-index: -1;
   transform: translate(-50%, -50%);
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElement {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElement {
   position: relative;
   width: 7em;
   aspect-ratio: 1;
   border-radius: 50%;
   z-index: -1;
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElement1 {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElement1 {
   left: 50% !important;
   background: orangered;
-  animation: floatEffect-tgh-uiverse-loader-subaashbala-ugly-lizard-47 16ss linear infinite;
+  animation: floatEffect-puzel-uiverse-loader-subaashbala-ugly-lizard-47 16ss linear infinite;
 }
-.tgh-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElement2 {
+.puzel-uiverse-loader-subaashbala-ugly-lizard-47 .decorativeElement2 {
   right: 55%;
   background: hotpink;
 }
-@keyframes rotateHand-tgh-uiverse-loader-subaashbala-ugly-lizard-47 {
+@keyframes rotateHand-puzel-uiverse-loader-subaashbala-ugly-lizard-47 {
   to {
     transform: translate(-50%, -100%) rotate(360deg);
   }
 }
-@keyframes rotate-tgh-uiverse-loader-subaashbala-ugly-lizard-47 {
+@keyframes rotate-puzel-uiverse-loader-subaashbala-ugly-lizard-47 {
   to {
     transform: translate(-50%, -50%) rotateZ(360deg);
   }
 }
-@keyframes floatEffect-tgh-uiverse-loader-subaashbala-ugly-lizard-47 {
+@keyframes floatEffect-puzel-uiverse-loader-subaashbala-ugly-lizard-47 {
   0% {
     transform: translate(0);
   }

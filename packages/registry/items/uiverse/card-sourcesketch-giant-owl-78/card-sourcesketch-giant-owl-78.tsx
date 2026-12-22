@@ -8,7 +8,7 @@ export interface CardSourcesketchGiantOwl78Props {
 export function CardSourcesketchGiantOwl78({ text = "Learn more", className }: CardSourcesketchGiantOwl78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sourcesketch-giant-owl-78 " + className : "tgh-uiverse-card-sourcesketch-giant-owl-78"}
+      className={className ? "puzel-uiverse-card-sourcesketch-giant-owl-78 " + className : "puzel-uiverse-card-sourcesketch-giant-owl-78"}
       style={{ display: "contents" }}
     >
       <div className="card">

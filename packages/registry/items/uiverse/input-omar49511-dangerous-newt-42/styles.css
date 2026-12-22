@@ -1,4 +1,4 @@
-.tgh-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file {
+.puzel-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file {
   display: flex;
   position: relative;
   justify-content: center;
@@ -13,17 +13,17 @@
   box-shadow: 4px 8px 10px -3px rgba(0, 0, 0, 0.356);
   transition: all 250ms;
 }
-.tgh-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file input[type="file"] {
+.puzel-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file input[type="file"] {
   position: absolute;
   width: 100%;
   height: 100%;
   opacity: 0;
   cursor: pointer;
 }
-.tgh-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file > svg {
+.puzel-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file > svg {
   margin-right: 1em;
 }
-.tgh-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file::before {
+.puzel-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file::before {
   content: "";
   position: absolute;
   height: 100%;
@@ -33,6 +33,6 @@
   z-index: -1;
   transition: all 350ms;
 }
-.tgh-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file:hover::before {
+.puzel-uiverse-input-omar49511-dangerous-newt-42 .container-btn-file:hover::before {
   width: 100%;
 }

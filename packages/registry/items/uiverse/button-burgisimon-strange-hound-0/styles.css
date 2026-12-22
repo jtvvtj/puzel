@@ -1,4 +1,4 @@
-.tgh-uiverse-button-burgisimon-strange-hound-0 .button {
+.puzel-uiverse-button-burgisimon-strange-hound-0 .button {
   cursor: pointer;
   padding: 10px 20px;
   border-radius: 20px;
@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-burgisimon-strange-hound-0 .button::before {
+.puzel-uiverse-button-burgisimon-strange-hound-0 .button::before {
   content: "";
   position: absolute;
   top: -4px;
@@ -25,14 +25,14 @@
   transition: opacity 0.5s, filter 0.5s;
 }
 
-.tgh-uiverse-button-burgisimon-strange-hound-0 .button:hover::before {
+.puzel-uiverse-button-burgisimon-strange-hound-0 .button:hover::before {
   filter: blur(10px);
   opacity: 1;
-  animation: animateBorder-tgh-uiverse-button-burgisimon-strange-hound-0 8s linear infinite;
+  animation: animateBorder-puzel-uiverse-button-burgisimon-strange-hound-0 8s linear infinite;
   border: 4px solid rgb(255, 255, 255);
 }
 
-@keyframes animateBorder-tgh-uiverse-button-burgisimon-strange-hound-0 {
+@keyframes animateBorder-puzel-uiverse-button-burgisimon-strange-hound-0 {
   0% {
     background-position: 0%;
   }
@@ -41,12 +41,12 @@
   }
 }
 
-.tgh-uiverse-button-burgisimon-strange-hound-0 .span {
+.puzel-uiverse-button-burgisimon-strange-hound-0 .span {
   color: black;
   letter-spacing: 3px;
   font-size: 18px;
 }
 
-.tgh-uiverse-button-burgisimon-strange-hound-0 .button:active {
+.puzel-uiverse-button-burgisimon-strange-hound-0 .button:active {
   box-shadow: 5px 5px 12px #cfcece, -4px -4px 12px #fcfcfc;
 }

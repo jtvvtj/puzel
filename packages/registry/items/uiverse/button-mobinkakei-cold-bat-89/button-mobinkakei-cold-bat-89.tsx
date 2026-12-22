@@ -8,7 +8,7 @@ export interface ButtonMobinkakeiColdBat89Props {
 export function ButtonMobinkakeiColdBat89({ text = "NEXT", className }: ButtonMobinkakeiColdBat89Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-mobinkakei-cold-bat-89 " + className : "tgh-uiverse-button-mobinkakei-cold-bat-89"}
+      className={className ? "puzel-uiverse-button-mobinkakei-cold-bat-89 " + className : "puzel-uiverse-button-mobinkakei-cold-bat-89"}
       style={{ display: "contents" }}
     >
       <button className="cta">

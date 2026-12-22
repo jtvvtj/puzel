@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch, .tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__input {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch, .puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__input {
   --hue: 223;
   --bg: hsl(var(--hue), 90%, 60%);
   --fg: hsl(var(--hue), 90%, 10%);
@@ -9,7 +9,7 @@
   position: relative;
   -webkit-tap-highlight-color: transparent;
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch {
   display: block;
   filter: grayscale(0.9);
   margin: auto;
@@ -17,10 +17,10 @@
   width: 6em;
   height: 2.75em;
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:has(:checked) {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:has(:checked) {
   filter: grayscale(0);
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__input {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__input {
   cursor: pointer;
   outline: transparent;
   width: 100%;
@@ -29,7 +29,7 @@
   appearance: none;
   z-index: 2;
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__bg {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__bg {
   background: radial-gradient(
     7.75em 7.75em at 50% 4.0625em,
     hsla(var(--hue), 90%, 90%, 0) 29.9%,
@@ -50,14 +50,14 @@
   inset: 0;
   z-index: 1;
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:before, .tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:after, .tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__input:before {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:before, .puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:after, .puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__input:before {
   content: "";
   display: block;
   position: absolute;
   top: 0;
   left: 0;
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:before, .tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:after {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:before, .puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:after {
   background: radial-gradient(
       60% 60% at 50% 50%,
       hsla(var(--hue), 50%, 80%, 0) 34%,
@@ -98,15 +98,15 @@
   width: 1.5625em;
   height: 1.5625em;
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:before {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:before {
   transform: rotate(-45deg);
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch:after {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch:after {
   right: 0;
   left: auto;
   transform: rotate(45deg);
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__input:before {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__input:before {
   background-color: hsl(0, 0%, 100%);
   border-radius: 50%;
   box-shadow: 0 0 0 0.5em hsla(var(--hue), 90%, 40%, 0),
@@ -120,15 +120,15 @@
     box-shadow 0.15s var(--trans-timing),
     transform var(--trans-dur) var(--trans-timing);
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__input:checked:before {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__input:checked:before {
   background-color: hsl(var(--hue), 90%, 70%);
   transform: rotate(45deg) translateY(-3.125em) rotate(-45deg);
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__input:focus-visible:before {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__input:focus-visible:before {
   box-shadow: 0 0 0 0.5em hsla(var(--hue), 90%, 40%, 0.5),
     0 0.25em 0.5em 0.125em hsl(var(--hue), 90%, 50%);
 }
-.tgh-uiverse-switch-admin12121-strong-penguin-65 .switch__label {
+.puzel-uiverse-switch-admin12121-strong-penguin-65 .switch__label {
   overflow: hidden;
   position: absolute;
   width: 1px;

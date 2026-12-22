@@ -1,4 +1,4 @@
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .container-button {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .container-button {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr;
@@ -12,86 +12,86 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .container-button:active {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .container-button:active {
   transform: scale(0.95);
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .hover {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .hover {
   position: absolute;
   width: 100%;
   height: 100%;
   z-index: 200;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-1 {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-1 {
   grid-area: bt-1;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-2 {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-2 {
   grid-area: bt-2;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-3 {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-3 {
   grid-area: bt-3;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-4 {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-4 {
   grid-area: bt-4;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-5 {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-5 {
   grid-area: bt-5;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-6 {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-6 {
   grid-area: bt-6;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-1:hover ~ button {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-1:hover ~ button {
   transform: rotateX(15deg) rotateY(-15deg) rotateZ(0deg);
   box-shadow: -2px -2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-1:hover ~ button::after {
-  animation: shake-tgh-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-1:hover ~ button::after {
+  animation: shake-puzel-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
   text-shadow: -2px -2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-3:hover ~ button {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-3:hover ~ button {
   transform: rotateX(15deg) rotateY(15deg) rotateZ(0deg);
   box-shadow: 2px -2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-3:hover ~ button::after {
-  animation: shake-tgh-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-3:hover ~ button::after {
+  animation: shake-puzel-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
   text-shadow: 2px -2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-4:hover ~ button {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-4:hover ~ button {
   transform: rotateX(-15deg) rotateY(-15deg) rotateZ(0deg);
   box-shadow: -2px 2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-4:hover ~ button::after {
-  animation: shake-tgh-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-4:hover ~ button::after {
+  animation: shake-puzel-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
   text-shadow: -2px 2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-6:hover ~ button {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-6:hover ~ button {
   transform: rotateX(-15deg) rotateY(15deg) rotateZ(0deg);
   box-shadow: 2px 2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .bt-6:hover ~ button::after {
-  animation: shake-tgh-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .bt-6:hover ~ button::after {
+  animation: shake-puzel-uiverse-button-muhammadhasann-quick-goose-5 0.5s ease-in-out 0.3s;
   text-shadow: 2px 2px #18181888;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .hover:hover ~ button::before {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .hover:hover ~ button::before {
   background: transparent;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 .hover:hover ~ button::after {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 .hover:hover ~ button::after {
   content: "Click";
   top: -150%;
   transform: translate(-50%, 0);
@@ -99,7 +99,7 @@
   color: #f19c2b;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 button {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 button {
   position: absolute;
   padding: 0;
   width: 135px;
@@ -112,7 +112,7 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 button::before {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 button::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -126,7 +126,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-muhammadhasann-quick-goose-5 button::after {
+.puzel-uiverse-button-muhammadhasann-quick-goose-5 button::after {
   content: "Hover";
   position: absolute;
   top: 50%;
@@ -145,7 +145,7 @@
   z-index: 2;
 }
 
-@keyframes shake-tgh-uiverse-button-muhammadhasann-quick-goose-5 {
+@keyframes shake-puzel-uiverse-button-muhammadhasann-quick-goose-5 {
   0% {
     left: 45%;
   }

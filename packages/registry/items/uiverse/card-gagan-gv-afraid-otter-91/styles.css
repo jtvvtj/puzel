@@ -1,4 +1,4 @@
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 .card {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 .card {
   width: 200px;
   height: 250px;
   background: #07182E;
@@ -10,7 +10,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 .img {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 .img {
   display: flex;
   margin: 60px auto 10px auto;
   width: 75px;
@@ -25,27 +25,27 @@
   background-color: #152f50;
 }
 
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 p {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 p {
   opacity: 0;
   transition: all 0.5s;
 }
 
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 .heading {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 .heading {
   padding: 10px;
   font-weight: 500;
   font-size: 18px;
 }
 
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 svg {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 svg {
   padding: 0 5px;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 .card:hover .img {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 .card:hover .img {
   transform: scale(1.1);
   border: 1px solid #f0f0f0;
 }
 
-.tgh-uiverse-card-gagan-gv-afraid-otter-91 .card:hover h1, .tgh-uiverse-card-gagan-gv-afraid-otter-91 .card:hover p {
+.puzel-uiverse-card-gagan-gv-afraid-otter-91 .card:hover h1, .puzel-uiverse-card-gagan-gv-afraid-otter-91 .card:hover p {
   opacity: 1;
 }

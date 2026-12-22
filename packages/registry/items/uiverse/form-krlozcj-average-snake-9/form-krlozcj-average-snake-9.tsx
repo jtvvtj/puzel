@@ -8,7 +8,7 @@ export interface FormKrlozcjAverageSnake9Props {
 export function FormKrlozcjAverageSnake9({ text = "Sign Up", className }: FormKrlozcjAverageSnake9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-krlozcj-average-snake-9 " + className : "tgh-uiverse-form-krlozcj-average-snake-9"}
+      className={className ? "puzel-uiverse-form-krlozcj-average-snake-9 " + className : "puzel-uiverse-form-krlozcj-average-snake-9"}
       style={{ display: "contents" }}
     >
       <div className="container">

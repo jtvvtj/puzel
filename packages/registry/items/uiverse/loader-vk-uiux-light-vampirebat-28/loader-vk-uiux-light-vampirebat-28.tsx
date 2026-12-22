@@ -6,7 +6,7 @@ export interface LoaderVkUiuxLightVampirebat28Props {
 export function LoaderVkUiuxLightVampirebat28({ className }: LoaderVkUiuxLightVampirebat28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vk-uiux-light-vampirebat-28 " + className : "tgh-uiverse-loader-vk-uiux-light-vampirebat-28"}
+      className={className ? "puzel-uiverse-loader-vk-uiux-light-vampirebat-28 " + className : "puzel-uiverse-loader-vk-uiux-light-vampirebat-28"}
       style={{ display: "contents" }}
     >
       <div className="loader">

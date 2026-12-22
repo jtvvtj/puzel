@@ -2,7 +2,7 @@
  * Tablas del informe desde el índice de corridas (corridas.csv): por modelo y modo, por tarea y por herramienta de
  * Puzel. Markdown listo para pegar en ~/comparaciones/README.md.
  *
- *   pnpm --filter @tgh/bench exec tsx src/tablas.ts [~/comparaciones/benchmarks/corridas.csv]
+ *   pnpm --filter @puzel/bench exec tsx src/tablas.ts [~/comparaciones/benchmarks/corridas.csv]
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -59,7 +59,7 @@ function group<T>(xs: T[], key: (x: T) => string): Map<string, T[]> {
 
 export function tablas(csvText: string, o: { porEtapa?: boolean; fuera?: (r: Record<string, string>) => boolean } = {}): string {
   // se descartan las corridas de 0 tokens que no pasaron: el modelo no respondió (error del proveedor); y las que
-  // salieron de su carpeta (leyeron la copia de tgh o el benchmark): no son comparables
+  // salieron de su carpeta (leyeron la copia de Puzel o el benchmark): no son comparables
   const todas = parseCsv(csvText).filter((r) => r.tokens !== '0' || r.paso === 'si')
   const fuera = todas.filter((r) => o.fuera?.(r))
   const R = todas.filter((r) => !fuera.includes(r))

@@ -8,7 +8,7 @@ export interface RadioCsozidevOrdinaryStingray85Props {
 export function RadioCsozidevOrdinaryStingray85({ text = "Female", className }: RadioCsozidevOrdinaryStingray85Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-csozidev-ordinary-stingray-85 " + className : "tgh-uiverse-radio-csozidev-ordinary-stingray-85"}
+      className={className ? "puzel-uiverse-radio-csozidev-ordinary-stingray-85 " + className : "puzel-uiverse-radio-csozidev-ordinary-stingray-85"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

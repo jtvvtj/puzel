@@ -6,7 +6,7 @@ export interface InputJavierbarrosoBreezyFireant74Props {
 export function InputJavierbarrosoBreezyFireant74({ className }: InputJavierbarrosoBreezyFireant74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-javierbarroso-breezy-fireant-74 " + className : "tgh-uiverse-input-javierbarroso-breezy-fireant-74"}
+      className={className ? "puzel-uiverse-input-javierbarroso-breezy-fireant-74 " + className : "puzel-uiverse-input-javierbarroso-breezy-fireant-74"}
       style={{ display: "contents" }}
     >
       <div className="page">

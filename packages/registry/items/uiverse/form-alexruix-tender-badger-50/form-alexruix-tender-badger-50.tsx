@@ -8,7 +8,7 @@ export interface FormAlexruixTenderBadger50Props {
 export function FormAlexruixTenderBadger50({ text = "Sign up", className }: FormAlexruixTenderBadger50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-alexruix-tender-badger-50 " + className : "tgh-uiverse-form-alexruix-tender-badger-50"}
+      className={className ? "puzel-uiverse-form-alexruix-tender-badger-50 " + className : "puzel-uiverse-form-alexruix-tender-badger-50"}
       style={{ display: "contents" }}
     >
       <div className="form-box">

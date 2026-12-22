@@ -1,4 +1,4 @@
-.tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card {
+.puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card {
   width: 275px;
   height: auto;
   display: flex;
@@ -14,17 +14,17 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card:hover {
+.puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card:hover {
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .image {
+.puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .image {
   width: 70px;
   height: 70px;
   transition: all 0.1s ease-in-out;
 }
 
-.tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .number-h1 {
+.puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .number-h1 {
   font-size: 15px;
   font-weight: bold;
   padding: 5px 7px;
@@ -33,13 +33,13 @@
   background-color: #e57e25;
 }
 
-.tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .h1 {
+.puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .h1 {
   font-size: 17px;
   font-weight: bold;
   text-align: center;
 }
 
-.tgh-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .p {
+.puzel-uiverse-card-johnnycsilva-spicy-vampirebat-51 .card > .p {
   color: #9e9da1;
   font-size: 14px;
   text-align: center;

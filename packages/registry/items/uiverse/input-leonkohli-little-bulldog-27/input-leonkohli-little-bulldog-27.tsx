@@ -6,7 +6,7 @@ export interface InputLeonkohliLittleBulldog27Props {
 export function InputLeonkohliLittleBulldog27({ className }: InputLeonkohliLittleBulldog27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-leonkohli-little-bulldog-27 " + className : "tgh-uiverse-input-leonkohli-little-bulldog-27"}
+      className={className ? "puzel-uiverse-input-leonkohli-little-bulldog-27 " + className : "puzel-uiverse-input-leonkohli-little-bulldog-27"}
       style={{ display: "contents" }}
     >
       <div className="ui-input-container">

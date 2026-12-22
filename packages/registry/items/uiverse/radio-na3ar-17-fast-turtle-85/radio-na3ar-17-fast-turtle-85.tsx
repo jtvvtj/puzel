@@ -8,7 +8,7 @@ export interface RadioNa3ar17FastTurtle85Props {
 export function RadioNa3ar17FastTurtle85({ text = "Designer", className }: RadioNa3ar17FastTurtle85Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-na3ar-17-fast-turtle-85 " + className : "tgh-uiverse-radio-na3ar-17-fast-turtle-85"}
+      className={className ? "puzel-uiverse-radio-na3ar-17-fast-turtle-85 " + className : "puzel-uiverse-radio-na3ar-17-fast-turtle-85"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

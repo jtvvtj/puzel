@@ -6,7 +6,7 @@ export interface LoaderFunkyjuice213ChillyFireant79Props {
 export function LoaderFunkyjuice213ChillyFireant79({ className }: LoaderFunkyjuice213ChillyFireant79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-funkyjuice213-chilly-fireant-79 " + className : "tgh-uiverse-loader-funkyjuice213-chilly-fireant-79"}
+      className={className ? "puzel-uiverse-loader-funkyjuice213-chilly-fireant-79 " + className : "puzel-uiverse-loader-funkyjuice213-chilly-fireant-79"}
       style={{ display: "contents" }}
     >
       <div className="loader">

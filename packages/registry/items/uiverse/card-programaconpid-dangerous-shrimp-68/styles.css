@@ -1,5 +1,5 @@
 /* Card Styles */
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card {
   width: 300px;
   height: 400px;
   padding: 15px;
@@ -22,7 +22,7 @@
   --bg-linkedin: rgb(30, 48, 131);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card::before {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card::before {
   content: '';
   height: 110%;
   width: 110%;
@@ -39,7 +39,7 @@
   filter: blur(30px);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__hover {
   color: #fff;
   width: 100%;
   margin: 0;
@@ -56,11 +56,11 @@
   transition: transform 500ms;
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card:hover .card__hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card:hover .card__hover {
   transform: scale(0);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__figure {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__figure {
   width: 100%;
   height: 65%;
   border-radius: 10px;
@@ -69,37 +69,37 @@
   transition: transform 600ms ease 100ms;
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card:hover .card__figure {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card:hover .card__figure {
   --rotate-animation: rotate(0);
   --scale-animation: scale(1);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__figure svg {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__figure svg {
   height: 100%;
   width: 100%;
   object-fit: cover;
   filter: drop-shadow(0 0 2px #0f0c29);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__info {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__info {
   display: flex;
   flex-direction: column;
   transform: var(--scale-animation);
   transition: transform 600ms ease 100ms;
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card:hover .card__info {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card:hover .card__info {
   --scale-animation: scale(1);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__name {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__name {
   color: #fff;
   font-size: 28px;
   letter-spacing: 1px;
   font-family: var(--font-AR-One-Sans);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__ocupation {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__ocupation {
   color: aliceblue;
   font-family: var(--font-mulish);
   text-transform: uppercase;
@@ -107,7 +107,7 @@
   letter-spacing: 2px;
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links {
   width: 100%;
   display: flex;
   align-items: center;
@@ -117,7 +117,7 @@
   --transform-animation: translateY(-10px);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg {
   height: 55px;
   width: 55px;
   padding: 10px;
@@ -128,24 +128,24 @@
               transform .2s ease;
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:hover {
   transform: var(--transform-animation);
   box-shadow: 0 0 10px 0 rgba(0, 0, 0, .5);
 }
 
 /* Hover Colors */
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(1):hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(1):hover {
   background: var(--bg-facebook);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(2):hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(2):hover {
   background: var(--bg-instagram);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(3):hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(3):hover {
   background: var(--bg-twitter);
 }
 
-.tgh-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(4):hover {
+.puzel-uiverse-card-programaconpid-dangerous-shrimp-68 .card__links svg:nth-child(4):hover {
   background: var(--bg-linkedin);
 }

@@ -3,7 +3,7 @@
  *   data/apps/index.json   (compacto, lo consume la UI /apps)
  *   data/apps/index.sqlite (tabla `repos` para consultas ad-hoc)
  *   data/apps/stats.json   (conteos)
- *   pnpm --filter @tgh/catalog build [--check]
+ *   pnpm --filter @puzel/catalog build [--check]
  */
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'

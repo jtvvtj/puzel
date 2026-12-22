@@ -8,7 +8,7 @@ export interface RadioVkUiuxSourStingray86Props {
 export function RadioVkUiuxSourStingray86({ text = "Clouds", className }: RadioVkUiuxSourStingray86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-vk-uiux-sour-stingray-86 " + className : "tgh-uiverse-radio-vk-uiux-sour-stingray-86"}
+      className={className ? "puzel-uiverse-radio-vk-uiux-sour-stingray-86 " + className : "puzel-uiverse-radio-vk-uiux-sour-stingray-86"}
       style={{ display: "contents" }}
     >
       <div className="radio-input-wrapper">

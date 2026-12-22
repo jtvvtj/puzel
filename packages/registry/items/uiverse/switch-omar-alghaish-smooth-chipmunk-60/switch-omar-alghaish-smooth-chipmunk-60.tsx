@@ -6,7 +6,7 @@ export interface SwitchOmarAlghaishSmoothChipmunk60Props {
 export function SwitchOmarAlghaishSmoothChipmunk60({ className }: SwitchOmarAlghaishSmoothChipmunk60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-omar-alghaish-smooth-chipmunk-60 " + className : "tgh-uiverse-switch-omar-alghaish-smooth-chipmunk-60"}
+      className={className ? "puzel-uiverse-switch-omar-alghaish-smooth-chipmunk-60 " + className : "puzel-uiverse-switch-omar-alghaish-smooth-chipmunk-60"}
       style={{ display: "contents" }}
     >
       <div className="switch">

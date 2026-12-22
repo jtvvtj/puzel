@@ -1,4 +1,4 @@
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .card {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .card {
   height: 350px;
   width: 300px;
   overflow: hidden;
@@ -14,7 +14,7 @@
   animation: fly 6s linear;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .card::before {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .card::before {
   content: '';
   position: absolute;
   height: 100%;
@@ -26,7 +26,7 @@
   transition: all 0.2s linear;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .card::after {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .card::after {
   content: '';
   position: absolute;
   inset: 1px;
@@ -35,7 +35,7 @@
   background-image: linear-gradient(to bottom right,#00076f, #44008b,180px,#9f45b0,#e54ed0,#ffe4f2);
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .heading {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .heading {
   margin-top: 20px;
   font-size: 20px;
   font-family: Arial, Helvetica, sans-serif;
@@ -45,7 +45,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .content {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .content {
   height: 150px;
   width: auto;
   font-size: 20px;
@@ -59,7 +59,7 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item {
   border-radius: 6px;
   color: #ffffff;
   height: 100px;
@@ -73,25 +73,25 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--create:hover {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--create:hover {
   transition: all 0.3s linear;
   transform: translateX(-10px);
   background-color: #e600ff;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--inspire:hover {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--inspire:hover {
   transition: all 0.3s linear;
   transform: translateX(-10px);
   background-color: #44008b;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--post:hover {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--post:hover {
   transition: all 0.3s linear;
   transform: translateX(10px);
   background-color: #ae04d1;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item svg {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item svg {
   fill: #ffffff;
   height: 26px;
   margin-bottom: 10px;
@@ -101,23 +101,23 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item .item--create {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item .item--create {
   border: 1px solid rgb(255, 255, 255);
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--create svg {
-  animation: spin-tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 1s linear infinite;
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--create svg {
+  animation: spin-puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 1s linear infinite;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--post svg {
-  animation: flying-tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 2s linear infinite;
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--post svg {
+  animation: flying-puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 2s linear infinite;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--inspire svg {
-  animation: flash-tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 1s linear infinite;
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 .item--inspire svg {
+  animation: flash-puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 1s linear infinite;
 }
 
-@keyframes flash-tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 {
+@keyframes flash-puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 {
   0% {
     opacity: 1;
   }
@@ -131,7 +131,7 @@
   }
 }
 
-@keyframes flying-tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 {
+@keyframes flying-puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 {
   0% {
     transform: translateY(10px);
   }
@@ -145,7 +145,7 @@
   }
 }
 
-@keyframes spin-tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 {
+@keyframes spin-puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 {
   from {
   }
 
@@ -154,7 +154,7 @@
   }
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 button {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 button {
   height: 50px;
   width: auto;
   background: transparent;
@@ -175,7 +175,7 @@
   letter-spacing: 1px;
 }
 
-.tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 button:hover {
+.puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 button:hover {
   filter: blur(1px);
   transform: scale(1.1);
   color: #2a0058;

@@ -8,7 +8,7 @@ export interface ChatWithImageHeaderAndFooterProps {
 export function ChatWithImageHeaderAndFooter({ text = "You were the Chosen One!", className }: ChatWithImageHeaderAndFooterProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="chat chat-start">

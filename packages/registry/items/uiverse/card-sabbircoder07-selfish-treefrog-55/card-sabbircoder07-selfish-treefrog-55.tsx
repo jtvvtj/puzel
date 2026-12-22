@@ -8,7 +8,7 @@ export interface CardSabbircoder07SelfishTreefrog55Props {
 export function CardSabbircoder07SelfishTreefrog55({ text = "A D V I S E # 140", className }: CardSabbircoder07SelfishTreefrog55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 " + className : "tgh-uiverse-card-sabbircoder07-selfish-treefrog-55"}
+      className={className ? "puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 " + className : "puzel-uiverse-card-sabbircoder07-selfish-treefrog-55"}
       style={{ display: "contents" }}
     >
       <div className="advice-container">

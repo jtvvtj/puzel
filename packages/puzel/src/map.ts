@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, join, relative } from 'node:path'
+import { idNuevo } from '@puzel/exporter/registry-node'
 import { originalOf, readEstado, sha, type Ranura } from './estado'
 import { BLUEPRINTS, fold } from './lexicon'
 import { scan, walk } from './scan'
@@ -61,7 +62,7 @@ const PLANO_LABEL = new Map(BLUEPRINTS.map((b) => [b.id, b.label]))
 
 function readPieces(dir: string): string[] {
   try {
-    return (JSON.parse(readFileSync(join(dir, 'puzel.json'), 'utf8')) as { pieces?: string[] }).pieces ?? []
+    return ((JSON.parse(readFileSync(join(dir, 'puzel.json'), 'utf8')) as { pieces?: string[] }).pieces ?? []).map(idNuevo)
   } catch {
     return []
   }

@@ -1,5 +1,5 @@
 /* Main style for the search bar */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .search-bar {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .search-bar {
   cursor: text;
   font-size: 1.6rem;
   border-radius: 16px;
@@ -19,7 +19,7 @@
 }
 
 /* Style for the ::after pseudo-element of the search bar */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .search-bar::after {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .search-bar::after {
   cursor: text;
   content: "";
   position: absolute;
@@ -35,7 +35,7 @@
 }
 
 /* Style for the decorative blob */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .blob {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .blob {
   position: absolute;
   width: 70px;
   height: 100%;
@@ -66,7 +66,7 @@
 }
 
 /* Style for the inner content */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .inner {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .inner {
   padding: 14px 25px;
   border-radius: 14px;
   color: #fff;
@@ -88,13 +88,13 @@
 }
 
 /* Style for placeholder text */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .inner::placeholder {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .inner::placeholder {
   font-weight: 100;
   padding-left: 2px;
 }
 
 /* Style for the icon */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .icon {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .icon {
   width: 1.5rem;
   position: absolute;
   color: gray;
@@ -104,7 +104,7 @@
 }
 
 /* Style when the search bar is focused */
-.tgh-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .search-bar:focus-within {
+.puzel-uiverse-input-seyed-mohsen-mousavi-average-elephant-52 .search-bar:focus-within {
   background-position: 290px;
   -webkit-transform: skew(10deg, 0deg);
   -moz-transform: skew(10deg, 0deg);

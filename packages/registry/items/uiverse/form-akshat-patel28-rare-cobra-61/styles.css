@@ -1,4 +1,4 @@
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .form-container {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .form-container {
   width: 350px;
   height: 500px;
   background-color: #fff;
@@ -8,7 +8,7 @@
   padding: 20px 30px;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .title {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .title {
   text-align: center;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
@@ -17,7 +17,7 @@
   font-weight: 800;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .form {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .form {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -25,7 +25,7 @@
   margin-bottom: 15px;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .input {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .input {
   border-radius: 20px;
   border: 1px solid #c0c0c0;
   outline: 0 !important;
@@ -33,7 +33,7 @@
   padding: 12px 15px;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .page-link {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .page-link {
   text-decoration: underline;
   margin: 0;
   text-align: end;
@@ -41,7 +41,7 @@
   text-decoration-color: #747474;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .page-link-label {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .page-link-label {
   cursor: pointer;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
@@ -49,11 +49,11 @@
   font-weight: 700;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .page-link-label:hover {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .page-link-label:hover {
   color: #000;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .form-btn {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .form-btn {
   padding: 10px 15px;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
@@ -66,11 +66,11 @@
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .form-btn:active {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .form-btn:active {
   box-shadow: none;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .sign-up-label {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .sign-up-label {
   margin: 0;
   font-size: 10px;
   color: #747474;
@@ -78,7 +78,7 @@
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .sign-up-link {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .sign-up-link {
   margin-left: 1px;
   font-size: 11px;
   text-decoration: underline;
@@ -90,7 +90,7 @@
         "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .buttons-container {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .buttons-container {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -99,7 +99,7 @@
   gap: 15px;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .apple-login-button, .tgh-uiverse-form-akshat-patel28-rare-cobra-61 .google-login-button {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .apple-login-button, .puzel-uiverse-form-akshat-patel28-rare-cobra-61 .google-login-button {
   border-radius: 20px;
   box-sizing: border-box;
   padding: 10px 15px;
@@ -115,17 +115,17 @@
   gap: 5px;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .apple-login-button {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .apple-login-button {
   background-color: #000;
   color: #fff;
   border: 2px solid #000;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .google-login-button {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .google-login-button {
   border: 2px solid #747474;
 }
 
-.tgh-uiverse-form-akshat-patel28-rare-cobra-61 .apple-icon, .tgh-uiverse-form-akshat-patel28-rare-cobra-61 .google-icon {
+.puzel-uiverse-form-akshat-patel28-rare-cobra-61 .apple-icon, .puzel-uiverse-form-akshat-patel28-rare-cobra-61 .google-icon {
   font-size: 18px;
   margin-bottom: 1px;
 }

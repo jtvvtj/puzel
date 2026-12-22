@@ -8,7 +8,7 @@ export interface CardWithBadgeProps {
 export function CardWithBadge({ description = "A card component has a figure, a body part, and inside body there are title and actions parts", className }: CardWithBadgeProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="card bg-base-100 w-96 shadow-sm">

@@ -1,11 +1,11 @@
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .container {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .container {
   width: 80px;
   height: 80px;
   position: relative;
   border-radius: 50%;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn {
   position: absolute;
   appearance: none;
   width: 100%;
@@ -16,7 +16,7 @@
   outline: none;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn::before {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn::before {
   content: "";
   position: absolute;
   width: 93%;
@@ -28,12 +28,12 @@
   transform: translate(-50%, -50%);
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked {
-  animation: borderAnimate-tgh-uiverse-checkbox-mobinkakei-tender-badger-3 700ms ease-in-out 1;
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked {
+  animation: borderAnimate-puzel-uiverse-checkbox-mobinkakei-tender-badger-3 700ms ease-in-out 1;
   animation-fill-mode: forwards;
 }
 
-@keyframes borderAnimate-tgh-uiverse-checkbox-mobinkakei-tender-badger-3 {
+@keyframes borderAnimate-puzel-uiverse-checkbox-mobinkakei-tender-badger-3 {
   0% {
     transform: rotate(0);
     background: conic-gradient(#ff6347, transparent 20%);
@@ -49,7 +49,7 @@
   }
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-icon {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-icon {
   position: absolute;
   width: 30px;
   height: 30px;
@@ -62,11 +62,11 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked + .play-icon {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked + .play-icon {
   clip-path: polygon(0 100%, 0% 100%, 100% 100%);
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .pause-icon {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .pause-icon {
   position: absolute;
   width: 30px;
   height: 30px;
@@ -76,7 +76,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .pause-icon::before {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .pause-icon::before {
   content: "";
   position: absolute;
   width: 0%;
@@ -85,7 +85,7 @@
   left: 0;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .pause-icon::after {
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .pause-icon::after {
   content: "";
   position: absolute;
   width: 0;
@@ -94,17 +94,17 @@
   right: 0;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked ~ .pause-icon::before {
-  animation: reveal-tgh-uiverse-checkbox-mobinkakei-tender-badger-3 300ms ease-in-out 350ms 1;
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked ~ .pause-icon::before {
+  animation: reveal-puzel-uiverse-checkbox-mobinkakei-tender-badger-3 300ms ease-in-out 350ms 1;
   animation-fill-mode: forwards;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked ~ .pause-icon::after {
-  animation: reveal-tgh-uiverse-checkbox-mobinkakei-tender-badger-3 300ms ease-in-out 600ms 1;
+.puzel-uiverse-checkbox-mobinkakei-tender-badger-3 .play-btn:checked ~ .pause-icon::after {
+  animation: reveal-puzel-uiverse-checkbox-mobinkakei-tender-badger-3 300ms ease-in-out 600ms 1;
   animation-fill-mode: forwards;
 }
 
-@keyframes reveal-tgh-uiverse-checkbox-mobinkakei-tender-badger-3 {
+@keyframes reveal-puzel-uiverse-checkbox-mobinkakei-tender-badger-3 {
   0% {
     width: 0;
   }

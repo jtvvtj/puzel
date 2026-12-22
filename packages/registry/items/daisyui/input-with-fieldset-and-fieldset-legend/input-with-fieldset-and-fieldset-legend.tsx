@@ -8,7 +8,7 @@ export interface InputWithFieldsetAndFieldsetLegendProps {
 export function InputWithFieldsetAndFieldsetLegend({ text = "What is your name?", className }: InputWithFieldsetAndFieldsetLegendProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <fieldset className="fieldset">

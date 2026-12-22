@@ -8,7 +8,7 @@ export interface StackedCardsTopDirectionProps {
 export function StackedCardsTopDirection({ text = "A", className }: StackedCardsTopDirectionProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stack stack-top size-28">

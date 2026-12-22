@@ -6,7 +6,7 @@ export interface RadioPraashoo7ColdMayfly100Props {
 export function RadioPraashoo7ColdMayfly100({ className }: RadioPraashoo7ColdMayfly100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-praashoo7-cold-mayfly-100 " + className : "tgh-uiverse-radio-praashoo7-cold-mayfly-100"}
+      className={className ? "puzel-uiverse-radio-praashoo7-cold-mayfly-100 " + className : "puzel-uiverse-radio-praashoo7-cold-mayfly-100"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

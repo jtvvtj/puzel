@@ -8,7 +8,7 @@ export interface RadioSandeepgopanFluffyCatfish36Props {
 export function RadioSandeepgopanFluffyCatfish36({ text = "Option 1", className }: RadioSandeepgopanFluffyCatfish36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36 " + className : "tgh-uiverse-radio-sandeepgopan-fluffy-catfish-36"}
+      className={className ? "puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36 " + className : "puzel-uiverse-radio-sandeepgopan-fluffy-catfish-36"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

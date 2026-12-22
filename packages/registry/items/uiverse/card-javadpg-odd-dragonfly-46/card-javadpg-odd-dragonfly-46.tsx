@@ -8,7 +8,7 @@ export interface CardJavadpgOddDragonfly46Props {
 export function CardJavadpgOddDragonfly46({ text = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque hic soluta amet, ipsum quia numquam excepturi veritatis deleniti similique ipsam obcaecati nulla dolor, sapiente earum blanditiis pariatur minima iure repudiandae.", className }: CardJavadpgOddDragonfly46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-javadpg-odd-dragonfly-46 " + className : "tgh-uiverse-card-javadpg-odd-dragonfly-46"}
+      className={className ? "puzel-uiverse-card-javadpg-odd-dragonfly-46 " + className : "puzel-uiverse-card-javadpg-odd-dragonfly-46"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface TooltipTopProps {
 export function TooltipTop({ buttonText = "Top start", className }: TooltipTopProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tooltip tooltip-open tooltip-top tooltip-start" data-tip="hello">

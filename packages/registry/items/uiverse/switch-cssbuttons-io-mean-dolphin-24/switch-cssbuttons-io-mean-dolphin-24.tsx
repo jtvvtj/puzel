@@ -6,7 +6,7 @@ export interface SwitchCssbuttonsIoMeanDolphin24Props {
 export function SwitchCssbuttonsIoMeanDolphin24({ className }: SwitchCssbuttonsIoMeanDolphin24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 " + className : "tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24"}
+      className={className ? "puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 " + className : "puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24"}
       style={{ display: "contents" }}
     >
       <div className="toggle-border">

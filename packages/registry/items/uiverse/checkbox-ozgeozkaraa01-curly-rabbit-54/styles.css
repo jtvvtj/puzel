@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .cbx {
+.puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .cbx {
   position: relative;
   top: 1px;
   width: 27px;
@@ -11,7 +11,7 @@
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .cbx:after {
+.puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .cbx:after {
   content: '';
   position: absolute;
   top: 2px;
@@ -26,22 +26,22 @@
   transition-delay: 0.15s;
 }
 
-.tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 #cbx:checked ~ .cbx {
+.puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 #cbx:checked ~ .cbx {
   border-color: transparent;
   background: #ec4899;
-  animation: jelly-tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 0.4s ease;
+  animation: jelly-puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 0.4s ease;
 }
 
-.tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 #cbx:checked ~ .cbx:after {
+.puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 #cbx:checked ~ .cbx:after {
   opacity: 1;
   transform: rotate(45deg) scale(1);
 }
 
-.tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .cntr {
+.puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .cntr {
   position: relative;
 }
 
-@keyframes jelly-tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 {
+@keyframes jelly-puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 {
   from {
     transform: scale(1, 1);
   }
@@ -67,6 +67,6 @@
   }
 }
 
-.tgh-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .hidden-xs-up {
+.puzel-uiverse-checkbox-ozgeozkaraa01-curly-rabbit-54 .hidden-xs-up {
   display: none!important;
 }

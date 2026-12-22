@@ -1,15 +1,15 @@
-.tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-switch {
+.puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-switch {
   position: relative;
   display: inline-block;
   width: 60px;
   height: 34px;
 }
 
-.tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-input {
+.puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-input {
   display: none;
 }
 
-.tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-label {
+.puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-label {
   position: absolute;
   top: 0;
   left: 0;
@@ -21,7 +21,7 @@
   transition: background-color 0.4s ease;
 }
 
-.tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-label:before {
+.puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-label:before {
   content: '';
   position: absolute;
   top: 3px;
@@ -34,10 +34,10 @@
   transition: transform 0.4s ease;
 }
 
-.tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-input:checked + .toggle-label {
+.puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-input:checked + .toggle-label {
   background-color: #86d993;
 }
 
-.tgh-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-input:checked + .toggle-label:before {
+.puzel-uiverse-switch-ozgeozkaraa01-evil-cheetah-7 .toggle-input:checked + .toggle-label:before {
   transform: translateX(26px);
 }

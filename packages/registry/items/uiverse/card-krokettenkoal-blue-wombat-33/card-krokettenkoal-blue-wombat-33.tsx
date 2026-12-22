@@ -8,7 +8,7 @@ export interface CardKrokettenkoalBlueWombat33Props {
 export function CardKrokettenkoalBlueWombat33({ text = "Code to Infinity!", className }: CardKrokettenkoalBlueWombat33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-krokettenkoal-blue-wombat-33 " + className : "tgh-uiverse-card-krokettenkoal-blue-wombat-33"}
+      className={className ? "puzel-uiverse-card-krokettenkoal-blue-wombat-33 " + className : "puzel-uiverse-card-krokettenkoal-blue-wombat-33"}
       style={{ display: "contents" }}
     >
       <div className="card">

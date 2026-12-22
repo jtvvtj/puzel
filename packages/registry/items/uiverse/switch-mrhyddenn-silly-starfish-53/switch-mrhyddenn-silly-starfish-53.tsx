@@ -8,7 +8,7 @@ export interface SwitchMrhyddennSillyStarfish53Props {
 export function SwitchMrhyddennSillyStarfish53({ text = "0", className }: SwitchMrhyddennSillyStarfish53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-mrhyddenn-silly-starfish-53 " + className : "tgh-uiverse-switch-mrhyddenn-silly-starfish-53"}
+      className={className ? "puzel-uiverse-switch-mrhyddenn-silly-starfish-53 " + className : "puzel-uiverse-switch-mrhyddenn-silly-starfish-53"}
       style={{ display: "contents" }}
     >
       <label className="switch">

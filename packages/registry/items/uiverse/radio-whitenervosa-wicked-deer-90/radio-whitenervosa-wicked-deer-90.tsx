@@ -8,7 +8,7 @@ export interface RadioWhitenervosaWickedDeer90Props {
 export function RadioWhitenervosaWickedDeer90({ text = "Option", className }: RadioWhitenervosaWickedDeer90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-whitenervosa-wicked-deer-90 " + className : "tgh-uiverse-radio-whitenervosa-wicked-deer-90"}
+      className={className ? "puzel-uiverse-radio-whitenervosa-wicked-deer-90 " + className : "puzel-uiverse-radio-whitenervosa-wicked-deer-90"}
       style={{ display: "contents" }}
     >
       <div className="customCheckBoxHolder">

@@ -8,7 +8,7 @@ export interface CollapseUsingDetailsAndSummaryTagProps {
 export function CollapseUsingDetailsAndSummaryTag({ text = "How do I create an account?", className }: CollapseUsingDetailsAndSummaryTagProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <details className="collapse bg-base-100 border-base-300 border">

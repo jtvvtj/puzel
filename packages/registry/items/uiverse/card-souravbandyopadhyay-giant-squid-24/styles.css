@@ -1,4 +1,4 @@
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .card-title {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .card-title {
   color: #262626;
   font-size: 1.5em;
   line-height: normal;
@@ -6,18 +6,18 @@
   margin-bottom: 0.5em;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .small-desc {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .small-desc {
   font-size: 1em;
   font-weight: 400;
   line-height: 1.5em;
   color: #452c2c;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .small-desc {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .small-desc {
   font-size: 1em;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .go-corner {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .go-corner {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,14 +31,14 @@
   border-radius: 0 4px 0 32px;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .go-arrow {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .go-arrow {
   margin-top: -4px;
   margin-right: -4px;
   color: white;
   font-family: courier, sans;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .card {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .card {
   display: block;
   position: relative;
   max-width: 300px;
@@ -54,7 +54,7 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:before {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -69,16 +69,16 @@
   transition: transform 0.35s ease-out;
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:hover:before {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:hover:before {
   transform: scale(28);
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:hover .small-desc {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:hover .small-desc {
   transition: all 0.5s ease-out;
   color: rgba(255, 255, 255, 0.8);
 }
 
-.tgh-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:hover .card-title {
+.puzel-uiverse-card-souravbandyopadhyay-giant-squid-24 .card:hover .card-title {
   transition: all 0.5s ease-out;
   color: #ffffff;
 }

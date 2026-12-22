@@ -6,7 +6,7 @@ export interface MockupCodeWithoutPrefixProps {
 export function MockupCodeWithoutPrefix({ className }: MockupCodeWithoutPrefixProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-code w-full"><pre><code>{"without prefix"}</code></pre></div>

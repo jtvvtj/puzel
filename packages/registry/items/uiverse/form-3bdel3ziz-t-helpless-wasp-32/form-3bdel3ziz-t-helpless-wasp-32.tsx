@@ -8,7 +8,7 @@ export interface Form3bdel3zizTHelplessWasp32Props {
 export function Form3bdel3zizTHelplessWasp32({ text = "Card holder full name", className }: Form3bdel3zizTHelplessWasp32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-3bdel3ziz-t-helpless-wasp-32 " + className : "tgh-uiverse-form-3bdel3ziz-t-helpless-wasp-32"}
+      className={className ? "puzel-uiverse-form-3bdel3ziz-t-helpless-wasp-32 " + className : "puzel-uiverse-form-3bdel3ziz-t-helpless-wasp-32"}
       style={{ display: "contents" }}
     >
       <section className="add-card page">

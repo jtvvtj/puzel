@@ -8,7 +8,7 @@ export interface AccordionWithArrowIconProps {
 export function AccordionWithArrowIcon({ text = "Click on \"Forgot Password\" on the login page and follow the instructions sent to your email.", className }: AccordionWithArrowIconProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="collapse collapse-arrow bg-base-100 border border-base-300">

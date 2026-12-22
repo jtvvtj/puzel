@@ -8,7 +8,7 @@ export interface FormVishal2231179SharpPenguin54Props {
 export function FormVishal2231179SharpPenguin54({ text = "Submit", className }: FormVishal2231179SharpPenguin54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-vishal2231179-sharp-penguin-54 " + className : "tgh-uiverse-form-vishal2231179-sharp-penguin-54"}
+      className={className ? "puzel-uiverse-form-vishal2231179-sharp-penguin-54 " + className : "puzel-uiverse-form-vishal2231179-sharp-penguin-54"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

@@ -8,7 +8,7 @@ export interface SwitchesSwitchProps {
 export function SwitchesSwitch({ text = "Switch Version", className }: SwitchesSwitchProps) {
   return (
     <div
-      className={className ? "tgh-tailgrids-switches-switch " + className : "tgh-tailgrids-switches-switch"}
+      className={className ? "puzel-tailgrids-switches-switch " + className : "puzel-tailgrids-switches-switch"}
       style={{ display: "contents" }}
     >
       <section className="relative z-10 overflow-hidden bg-white py-20 lg:py-[100px] dark:bg-[#111928]">

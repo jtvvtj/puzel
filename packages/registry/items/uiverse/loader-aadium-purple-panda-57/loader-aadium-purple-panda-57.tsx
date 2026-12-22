@@ -6,7 +6,7 @@ export interface LoaderAadiumPurplePanda57Props {
 export function LoaderAadiumPurplePanda57({ className }: LoaderAadiumPurplePanda57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-aadium-purple-panda-57 " + className : "tgh-uiverse-loader-aadium-purple-panda-57"}
+      className={className ? "puzel-uiverse-loader-aadium-purple-panda-57 " + className : "puzel-uiverse-loader-aadium-purple-panda-57"}
       style={{ display: "contents" }}
     >
       <div className="loader">

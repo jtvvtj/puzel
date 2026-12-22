@@ -115,8 +115,8 @@ Desde una copia del repo, con Node 24 y pnpm:
 ```bash
 pnpm install
 pnpm registry:build && pnpm puzel build-index
-pnpm --filter @tgh/escritorio instalador -- --para linux       # AppImage y .deb (en Linux; necesita mksquashfs y dpkg-deb)
-pnpm --filter @tgh/escritorio instalador -- --para windows     # en Linux o WSL, con NSIS
+pnpm --filter @puzel/escritorio instalador -- --para linux       # AppImage y .deb (en Linux; necesita mksquashfs y dpkg-deb)
+pnpm --filter @puzel/escritorio instalador -- --para windows     # en Linux o WSL, con NSIS
 ```
 
 Quedan en `apps/escritorio/dist`, con `SHA256SUMS.txt`. Electron, el arranque del AppImage y Lima se bajan en versiones fijas y se comprueba su huella antes de usarlos. El motor (lo que corre dentro de Linux) se arma en Linux: para Mac, `node --import tsx instalador/motor.mts dist --arch arm64` lo arma para Apple Silicon, y luego en un Mac `--para mac --arch arm64 --mismo-motor`.

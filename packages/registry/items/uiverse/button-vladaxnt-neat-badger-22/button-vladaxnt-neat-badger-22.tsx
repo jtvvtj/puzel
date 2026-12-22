@@ -8,7 +8,7 @@ export interface ButtonVladaxntNeatBadger22Props {
 export function ButtonVladaxntNeatBadger22({ text = "Send Message", className }: ButtonVladaxntNeatBadger22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vladaxnt-neat-badger-22 " + className : "tgh-uiverse-button-vladaxnt-neat-badger-22"}
+      className={className ? "puzel-uiverse-button-vladaxnt-neat-badger-22 " + className : "puzel-uiverse-button-vladaxnt-neat-badger-22"}
       style={{ display: "contents" }}
     >
       <button className="button">

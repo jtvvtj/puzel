@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock {
   position: absolute;
   top: calc(50% - 32px);
   left: calc(50% - 32px);
@@ -13,12 +13,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg {
   fill: none;
   transform: translate3d(0, 0, 0);
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg .bling {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg .bling {
   stroke: #fff;
   stroke-width: 2.5;
   stroke-linecap: round;
@@ -27,7 +27,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg .lock {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg .lock {
   stroke: #fff;
   stroke-width: 4;
   stroke-linejoin: round;
@@ -36,7 +36,7 @@
   transition: all 0.4s ease;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg .lockb {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 .btn-lock svg .lockb {
   fill: #fff;
   fill-rule: evenodd;
   clip-rule: evenodd;
@@ -45,34 +45,34 @@
   transition: all 0.2s ease;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock {
   display: none;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label {
   background: #20cca5;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg {
   opacity: 1;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg .bling {
-  animation: bling6132-tgh-uiverse-checkbox-mobinkakei-strange-frog-14 0.3s linear forwards;
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg .bling {
+  animation: bling6132-puzel-uiverse-checkbox-mobinkakei-strange-frog-14 0.3s linear forwards;
   animation-delay: 0.2s;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg .lock {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg .lock {
   stroke-dasharray: 48;
-  animation: locked-tgh-uiverse-checkbox-mobinkakei-strange-frog-14 0.3s linear forwards;
+  animation: locked-puzel-uiverse-checkbox-mobinkakei-strange-frog-14 0.3s linear forwards;
 }
 
-.tgh-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg .lockb {
+.puzel-uiverse-checkbox-mobinkakei-strange-frog-14 #inpLock:checked + label svg .lockb {
   transform: rotate(0);
   transform-origin: 14px 22px;
 }
 
-@keyframes bling6132-tgh-uiverse-checkbox-mobinkakei-strange-frog-14 {
+@keyframes bling6132-puzel-uiverse-checkbox-mobinkakei-strange-frog-14 {
   50% {
     stroke-dasharray: 3;
     stroke-dashoffset: 12;
@@ -84,7 +84,7 @@
   }
 }
 
-@keyframes locked-tgh-uiverse-checkbox-mobinkakei-strange-frog-14 {
+@keyframes locked-puzel-uiverse-checkbox-mobinkakei-strange-frog-14 {
   50% {
     transform: translateY(1px);
   }

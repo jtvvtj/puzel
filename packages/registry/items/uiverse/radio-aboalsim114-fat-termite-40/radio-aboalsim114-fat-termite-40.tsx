@@ -6,7 +6,7 @@ export interface RadioAboalsim114FatTermite40Props {
 export function RadioAboalsim114FatTermite40({ className }: RadioAboalsim114FatTermite40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-aboalsim114-fat-termite-40 " + className : "tgh-uiverse-radio-aboalsim114-fat-termite-40"}
+      className={className ? "puzel-uiverse-radio-aboalsim114-fat-termite-40 " + className : "puzel-uiverse-radio-aboalsim114-fat-termite-40"}
       style={{ display: "contents" }}
     >
       <div className="container">

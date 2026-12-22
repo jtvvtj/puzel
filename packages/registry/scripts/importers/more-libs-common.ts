@@ -6,7 +6,7 @@
  *     · next/image, next/link, next/navigation → shims locales sin dependencias de Next
  *     · `export default X` → agrega export nombrado y ajusta `exportName`
  *     · imports @reg/shadcn/<x>/<x> faltantes → importa el componente base de shadcn (sin pisar)
- *     · paquetes npm no instalados en @tgh/registry → el item se elimina y se reporta
+ *     · paquetes npm no instalados en @puzel/registry → el item se elimina y se reporta
  * - guessCategories(): nombre/descripción → categorías del enum CATEGORIES.
  */
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -152,8 +152,8 @@ const shadcnTried = new Map<string, boolean>()
 export async function ensureShadcn(name: string): Promise<boolean> {
   if (existsSync(join(ITEMS_DIR, 'shadcn', name, 'item.json'))) return true
   if (shadcnTried.has(name)) return shadcnTried.get(name)!
-  // TGH_NO_SHADCN_WRITE=1: no importar bases nuevas en items/shadcn (agentes en paralelo que no son dueños de esa carpeta)
-  if (process.env.TGH_NO_SHADCN_WRITE) return false
+  // PUZEL_NO_SHADCN_WRITE=1: no importar bases nuevas en items/shadcn (agentes en paralelo que no son dueños de esa carpeta)
+  if (process.env.PUZEL_NO_SHADCN_WRITE || process.env.TGH_NO_SHADCN_WRITE) return false
   shadcnTried.set(name, false)
   try {
     const url = `https://ui.shadcn.com/r/styles/new-york-v4/${name}.json`

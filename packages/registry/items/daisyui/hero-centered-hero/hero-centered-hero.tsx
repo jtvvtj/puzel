@@ -12,7 +12,7 @@ export interface HeroCenteredHeroProps {
 export function HeroCenteredHero({ title = "Hello there", description = "Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem quasi. In deleniti eaque aut repudiandae et a id nisi.", buttonText = "Get Started", className }: HeroCenteredHeroProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="hero bg-base-200 min-h-screen">

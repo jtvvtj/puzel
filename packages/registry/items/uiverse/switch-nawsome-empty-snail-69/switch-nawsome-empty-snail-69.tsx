@@ -6,7 +6,7 @@ export interface SwitchNawsomeEmptySnail69Props {
 export function SwitchNawsomeEmptySnail69({ className }: SwitchNawsomeEmptySnail69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-nawsome-empty-snail-69 " + className : "tgh-uiverse-switch-nawsome-empty-snail-69"}
+      className={className ? "puzel-uiverse-switch-nawsome-empty-snail-69 " + className : "puzel-uiverse-switch-nawsome-empty-snail-69"}
       style={{ display: "contents" }}
     >
       <label className="switch">

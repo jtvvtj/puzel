@@ -6,7 +6,7 @@ export interface ButtonJkhugerHeavyLion95Props {
 export function ButtonJkhugerHeavyLion95({ className }: ButtonJkhugerHeavyLion95Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-jkhuger-heavy-lion-95 " + className : "tgh-uiverse-button-jkhuger-heavy-lion-95"}
+      className={className ? "puzel-uiverse-button-jkhuger-heavy-lion-95 " + className : "puzel-uiverse-button-jkhuger-heavy-lion-95"}
       style={{ display: "contents" }}
     >
       <button className="btn">

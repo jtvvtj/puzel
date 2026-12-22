@@ -8,7 +8,7 @@ export interface StepsHorizontalProps {
 export function StepsHorizontal({ text = "Receive Product", className }: StepsHorizontalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="steps">

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-satwinder04-sour-panda-50 .card5 {
+.puzel-uiverse-card-satwinder04-sour-panda-50 .card5 {
   width: 270px;
   height: 350px;
   background-color: rgb(255, 255, 255);
@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-satwinder04-sour-panda-50 .card5:before {
+.puzel-uiverse-card-satwinder04-sour-panda-50 .card5:before {
   content: "";
   position: absolute;
   top: 0;
@@ -20,11 +20,11 @@
   transition: opacity 0.5s ease-in-out;
 }
 
-.tgh-uiverse-card-satwinder04-sour-panda-50 .card5:hover:before {
+.puzel-uiverse-card-satwinder04-sour-panda-50 .card5:hover:before {
   opacity: 0.5;
 }
 
-.tgh-uiverse-card-satwinder04-sour-panda-50 .card5-content {
+.puzel-uiverse-card-satwinder04-sour-panda-50 .card5-content {
   width: 170px;
   height: 200px;
   padding: 0 10px;
@@ -43,11 +43,11 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-satwinder04-sour-panda-50 .card5-content span {
+.puzel-uiverse-card-satwinder04-sour-panda-50 .card5-content span {
   font-size: 1.7rem;
   font-weight: 700;
 }
 
-.tgh-uiverse-card-satwinder04-sour-panda-50 .card5:hover .card5-content {
+.puzel-uiverse-card-satwinder04-sour-panda-50 .card5:hover .card5-content {
   transform: translate(-50%, -50%);
 }

@@ -8,7 +8,7 @@ export interface StackedCardsProps {
 export function StackedCards({ text = "A", className }: StackedCardsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stack size-28">

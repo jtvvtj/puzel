@@ -8,7 +8,7 @@ export interface LoaderNlghtm4reJollyNewt35Props {
 export function LoaderNlghtm4reJollyNewt35({ className }: LoaderNlghtm4reJollyNewt35Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-nlghtm4re-jolly-newt-35 " + className : "tgh-uiverse-loader-nlghtm4re-jolly-newt-35"}
+      className={className ? "puzel-uiverse-loader-nlghtm4re-jolly-newt-35 " + className : "puzel-uiverse-loader-nlghtm4re-jolly-newt-35"}
       style={{ display: "contents" }}
     >
       <div className="container">

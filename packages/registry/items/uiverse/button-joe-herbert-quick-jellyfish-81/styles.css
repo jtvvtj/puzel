@@ -1,4 +1,4 @@
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button {
   cursor: pointer;
   padding: 20px 15px;
   font-weight: 600;
@@ -13,11 +13,11 @@
   box-shadow: 5px 5px 20px -5px #aaa;
   transition: transform 0.3s;
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button span {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button span {
   transition: opacity 0.3s 0.3s;
   margin-left: 5px;
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:before {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:before {
   content: "";
   position: absolute;
   top: 0;
@@ -29,7 +29,7 @@
   border-radius: inherit;
   background: linear-gradient(to bottom, #ccc, #666);
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:after {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:after {
   content: "";
   position: absolute;
   top: 0;
@@ -39,7 +39,7 @@
   background: linear-gradient(to bottom, #eee, #ddd);
   border-radius: 15px;
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button-content {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button-content {
   position: absolute;
   top: 50%;
   left: 0;
@@ -47,7 +47,7 @@
   z-index: 1;
   transform: translateY(-50%);
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button-content:before {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button-content:before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -61,7 +61,7 @@
   transition: opacity 0.3s 0.3s;
   filter: blur(1px);
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button svg {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button svg {
   position: relative;
   left: 0;
   width: 20px;
@@ -69,23 +69,23 @@
   transition: left 0.3s 0s, transform 0.3s 0s;
 }
 
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:hover .button-content:before, .tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:hover span {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:hover .button-content:before, .puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:hover span {
   opacity: 0;
   transition: opacity 0.3s;
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:hover svg {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:hover svg {
   transition: left 0.6s 0.3s, transform 0.6s 0.3s;
   left: calc(50% - 17.5px);
   transform: translate(-50%, 2px) rotate(270deg) scale(1.5);
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:active {
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:active {
   transform: scale(0.9);
 }
-.tgh-uiverse-button-joe-herbert-quick-jellyfish-81 .button:active svg {
-  animation: spin-tgh-uiverse-button-joe-herbert-quick-jellyfish-81 0.4s ease-in-out 0.3s 1;
+.puzel-uiverse-button-joe-herbert-quick-jellyfish-81 .button:active svg {
+  animation: spin-puzel-uiverse-button-joe-herbert-quick-jellyfish-81 0.4s ease-in-out 0.3s 1;
 }
 
-@keyframes spin-tgh-uiverse-button-joe-herbert-quick-jellyfish-81 {
+@keyframes spin-puzel-uiverse-button-joe-herbert-quick-jellyfish-81 {
   from {
     transform: translate(-50%, 2px) rotate(270deg) scale(1.5);
   }

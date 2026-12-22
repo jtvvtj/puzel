@@ -8,7 +8,7 @@ export interface BadgeWithColorsProps {
 export function BadgeWithColors({ text = "Secondary", className }: BadgeWithColorsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="badge badge-primary">Primary</div>

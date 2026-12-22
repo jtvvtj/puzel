@@ -16,8 +16,8 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
-import { writeRegistryItem } from '@tgh/html2jsx/node'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
+import { writeRegistryItem } from '@puzel/html2jsx/node'
 import { REG_ROOT, fetchText, kebab, listTree, makeTypechecker, mapColorTokens, pool, replaceWrapper } from './html-kits-common'
 
 const LIB = 'tailgrids'

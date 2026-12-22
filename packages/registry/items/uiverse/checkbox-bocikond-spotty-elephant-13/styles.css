@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .container input {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -7,7 +7,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .container {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -16,7 +16,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .checkmark {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .checkmark {
   --clr: #0B6E4F;
   position: relative;
   top: 0;
@@ -29,26 +29,26 @@
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .container input:checked ~ .checkmark {
   background-color: var(--clr);
   border-radius: .5rem;
-  animation: pulse-tgh-uiverse-checkbox-bocikond-spotty-elephant-13 500ms ease-in-out;
+  animation: pulse-puzel-uiverse-checkbox-bocikond-spotty-elephant-13 500ms ease-in-out;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .checkmark:after {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .container input:checked ~ .checkmark:after {
   display: block;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-bocikond-spotty-elephant-13 .container .checkmark:after {
+.puzel-uiverse-checkbox-bocikond-spotty-elephant-13 .container .checkmark:after {
   left: 0.45em;
   top: 0.25em;
   width: 0.25em;
@@ -58,7 +58,7 @@
   transform: rotate(45deg);
 }
 
-@keyframes pulse-tgh-uiverse-checkbox-bocikond-spotty-elephant-13 {
+@keyframes pulse-puzel-uiverse-checkbox-bocikond-spotty-elephant-13 {
   0% {
     box-shadow: 0 0 0 #0B6E4F90;
     rotate: 20deg;

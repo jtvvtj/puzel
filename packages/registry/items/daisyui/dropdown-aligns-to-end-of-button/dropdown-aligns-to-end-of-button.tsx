@@ -8,7 +8,7 @@ export interface DropdownAlignsToEndOfButtonProps {
 export function DropdownAlignsToEndOfButton({ text = "Item 1", className }: DropdownAlignsToEndOfButtonProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="dropdown dropdown-end">

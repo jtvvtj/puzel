@@ -1,4 +1,4 @@
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .card {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .card {
   width: fit-content;
   height: fit-content;
   background-color: rgb(238, 238, 238);
@@ -11,7 +11,7 @@
 }
 
 /* for all social containers*/
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .socialContainer {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .socialContainer {
   width: 52px;
   height: 52px;
   background-color: rgb(44, 44, 44);
@@ -22,44 +22,44 @@
   transition-duration: .3s;
 }
 /* instagram*/
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .containerOne:hover {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .containerOne:hover {
   background-color: #d62976;
   transition-duration: .3s;
 }
 /* twitter*/
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .containerTwo:hover {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .containerTwo:hover {
   background-color: #00acee;
   transition-duration: .3s;
 }
 /* linkdin*/
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .containerThree:hover {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .containerThree:hover {
   background-color: #0072b1;
   transition-duration: .3s;
 }
 /* Whatsapp*/
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .containerFour:hover {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .containerFour:hover {
   background-color: #128C7E;
   transition-duration: .3s;
 }
 
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .socialContainer:active {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .socialContainer:active {
   transform: scale(0.9);
   transition-duration: .3s;
 }
 
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .socialSvg {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .socialSvg {
   width: 17px;
 }
 
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .socialSvg path {
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .socialSvg path {
   fill: rgb(255, 255, 255);
 }
 
-.tgh-uiverse-card-vinodjangid07-horrible-eel-23 .socialContainer:hover .socialSvg {
-  animation: slide-in-top-tgh-uiverse-card-vinodjangid07-horrible-eel-23 0.3s both;
+.puzel-uiverse-card-vinodjangid07-horrible-eel-23 .socialContainer:hover .socialSvg {
+  animation: slide-in-top-puzel-uiverse-card-vinodjangid07-horrible-eel-23 0.3s both;
 }
 
-@keyframes slide-in-top-tgh-uiverse-card-vinodjangid07-horrible-eel-23 {
+@keyframes slide-in-top-puzel-uiverse-card-vinodjangid07-horrible-eel-23 {
   0% {
     transform: translateY(-50px);
     opacity: 0;

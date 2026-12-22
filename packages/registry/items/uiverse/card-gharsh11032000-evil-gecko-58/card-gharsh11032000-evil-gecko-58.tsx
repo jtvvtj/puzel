@@ -8,7 +8,7 @@ export interface CardGharsh11032000EvilGecko58Props {
 export function CardGharsh11032000EvilGecko58({ text = "Lorem ipsum dolor sit amet, consectetur adipii voluptas ten mollitia pariatur odit, ab minus ratione adipisci accusamus vel est excepturi laboriosam magnam necessitatibus dignissimos molestias.", className }: CardGharsh11032000EvilGecko58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-gharsh11032000-evil-gecko-58 " + className : "tgh-uiverse-card-gharsh11032000-evil-gecko-58"}
+      className={className ? "puzel-uiverse-card-gharsh11032000-evil-gecko-58 " + className : "puzel-uiverse-card-gharsh11032000-evil-gecko-58"}
       style={{ display: "contents" }}
     >
       <div className="card-container">

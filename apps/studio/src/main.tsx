@@ -1,3 +1,4 @@
+import './lib/migrar-al-arrancar'
 import './styles/app.css'
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'

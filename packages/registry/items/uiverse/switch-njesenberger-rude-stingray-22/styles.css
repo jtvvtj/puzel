@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-wrapper {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -11,7 +11,7 @@
   font-size: 1.5em;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-checkbox {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-checkbox {
   appearance: none;
   position: absolute;
   z-index: 1;
@@ -24,7 +24,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-container {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-container {
   display: flex;
   align-items: center;
   position: relative;
@@ -36,11 +36,11 @@
   transition: background-color .4s linear;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-checkbox:checked + .toggle-container {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-checkbox:checked + .toggle-container {
   background-color: #f3b519;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-button {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -54,11 +54,11 @@
   transition: left .4s;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-checkbox:checked + .toggle-container > .toggle-button {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-checkbox:checked + .toggle-container > .toggle-button {
   left: 1.5625em;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-button-circles-container {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-button-circles-container {
   display: grid;
   grid-template-columns: repeat(3, min-content);
   gap: .125em;
@@ -66,7 +66,7 @@
   margin: 0 auto;
 }
 
-.tgh-uiverse-switch-njesenberger-rude-stingray-22 .toggle-button-circle {
+.puzel-uiverse-switch-njesenberger-rude-stingray-22 .toggle-button-circle {
   border-radius: 50%;
   width: .125em;
   height: .125em;

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-escannord-fast-bear-97 .loader {
+.puzel-uiverse-loader-escannord-fast-bear-97 .loader {
   width: 220px;
   height: 220px;
   border-radius: 50%;
@@ -9,7 +9,7 @@
     -1px -1px 10px rgba(0, 0, 0, 0.281);
 }
 
-.tgh-uiverse-loader-escannord-fast-bear-97 .loader::before {
+.puzel-uiverse-loader-escannord-fast-bear-97 .loader::before {
   content: "";
   display: inline-block;
   position: absolute;
@@ -27,7 +27,7 @@
   );
 }
 
-.tgh-uiverse-loader-escannord-fast-bear-97 .ball {
+.puzel-uiverse-loader-escannord-fast-bear-97 .ball {
   width: 15px;
   height: 15px;
   display: inline-block;
@@ -41,10 +41,10 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) translateX(97.5px);
-  animation: rotate-tgh-uiverse-loader-escannord-fast-bear-97 5s calc(var(--delay) * 0.2s) infinite linear;
+  animation: rotate-puzel-uiverse-loader-escannord-fast-bear-97 5s calc(var(--delay) * 0.2s) infinite linear;
 }
 
-@keyframes rotate-tgh-uiverse-loader-escannord-fast-bear-97 {
+@keyframes rotate-puzel-uiverse-loader-escannord-fast-bear-97 {
   0% {
     transform: translate(-50%, -50%) rotate(0deg) translateX(97.5px);
   }

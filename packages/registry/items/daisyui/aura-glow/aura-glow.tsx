@@ -8,7 +8,7 @@ export interface AuraGlowProps {
 export function AuraGlow({ text = "This card has glow aura", className }: AuraGlowProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="aura aura-glow">

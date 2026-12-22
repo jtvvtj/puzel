@@ -1,18 +1,18 @@
 /* 3D tower loader made by: csozi | Website: www.csozi.hu*/
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .loader {
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .loader {
   scale: 3;
   height: 50px;
   width: 40px;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .box {
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .box {
   position: relative;
   opacity: 0;
   left: 10px;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .side-left {
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .side-left {
   position: absolute;
   background-color: #286cb5;
   width: 19px;
@@ -22,7 +22,7 @@
   left: 10px;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .side-right {
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .side-right {
   position: absolute;
   background-color: #2f85e0;
   width: 19px;
@@ -32,7 +32,7 @@
   left: -9px;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .side-top {
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .side-top {
   position: absolute;
   background-color: #5fa8f5;
   width: 20px;
@@ -41,26 +41,26 @@
   transform: skew(-20deg, -20deg);
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .box-1 {
-  animation: from-left-tgh-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .box-1 {
+  animation: from-left-puzel-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .box-2 {
-  animation: from-right-tgh-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .box-2 {
+  animation: from-right-puzel-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .box-3 {
-  animation: from-left-tgh-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .box-3 {
+  animation: from-left-puzel-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
   animation-delay: 2s;
 }
 
-.tgh-uiverse-loader-csozidev-weak-bulldog-22 .box-4 {
-  animation: from-right-tgh-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
+.puzel-uiverse-loader-csozidev-weak-bulldog-22 .box-4 {
+  animation: from-right-puzel-uiverse-loader-csozidev-weak-bulldog-22 4s infinite;
   animation-delay: 3s;
 }
 
-@keyframes from-left-tgh-uiverse-loader-csozidev-weak-bulldog-22 {
+@keyframes from-left-puzel-uiverse-loader-csozidev-weak-bulldog-22 {
   0% {
     z-index: 20;
     opacity: 0;
@@ -96,7 +96,7 @@
   }
 }
 
-@keyframes from-right-tgh-uiverse-loader-csozidev-weak-bulldog-22 {
+@keyframes from-right-puzel-uiverse-loader-csozidev-weak-bulldog-22 {
   0% {
     z-index: 20;
     opacity: 0;

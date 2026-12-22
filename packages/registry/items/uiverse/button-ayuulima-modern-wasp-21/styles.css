@@ -1,4 +1,4 @@
-.tgh-uiverse-button-ayuulima-modern-wasp-21 .button {
+.puzel-uiverse-button-ayuulima-modern-wasp-21 .button {
   position: relative;
   width: 120px;
   height: 40px;
@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-ayuulima-modern-wasp-21 .button::before {
+.puzel-uiverse-button-ayuulima-modern-wasp-21 .button::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -31,7 +31,7 @@
   transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.tgh-uiverse-button-ayuulima-modern-wasp-21 .button::after {
+.puzel-uiverse-button-ayuulima-modern-wasp-21 .button::after {
   content: "";
   z-index: -1;
   position: absolute;
@@ -41,14 +41,14 @@
   filter: blur(15px);
 }
 
-.tgh-uiverse-button-ayuulima-modern-wasp-21 .button:hover::after {
+.puzel-uiverse-button-ayuulima-modern-wasp-21 .button:hover::after {
   filter: blur(40px);
 }
 
-.tgh-uiverse-button-ayuulima-modern-wasp-21 .button:hover::before {
+.puzel-uiverse-button-ayuulima-modern-wasp-21 .button:hover::before {
   transform: rotate(-180deg);
 }
 
-.tgh-uiverse-button-ayuulima-modern-wasp-21 .button:active::before {
+.puzel-uiverse-button-ayuulima-modern-wasp-21 .button:active::before {
   scale: 0.7;
 }

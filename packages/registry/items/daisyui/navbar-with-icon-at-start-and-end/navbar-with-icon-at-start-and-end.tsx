@@ -8,7 +8,7 @@ export interface NavbarWithIconAtStartAndEndProps {
 export function NavbarWithIconAtStartAndEnd({ text = "daisyUI", className }: NavbarWithIconAtStartAndEndProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="navbar bg-base-100 shadow-sm">

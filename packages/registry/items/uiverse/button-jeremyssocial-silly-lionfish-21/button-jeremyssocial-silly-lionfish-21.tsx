@@ -8,7 +8,7 @@ export interface ButtonJeremyssocialSillyLionfish21Props {
 export function ButtonJeremyssocialSillyLionfish21({ text = "3D Hover", className }: ButtonJeremyssocialSillyLionfish21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-jeremyssocial-silly-lionfish-21 " + className : "tgh-uiverse-button-jeremyssocial-silly-lionfish-21"}
+      className={className ? "puzel-uiverse-button-jeremyssocial-silly-lionfish-21 " + className : "puzel-uiverse-button-jeremyssocial-silly-lionfish-21"}
       style={{ display: "contents" }}
     >
       <button className="fancy-3d-button">

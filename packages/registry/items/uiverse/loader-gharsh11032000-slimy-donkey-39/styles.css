@@ -1,11 +1,11 @@
-.tgh-uiverse-loader-gharsh11032000-slimy-donkey-39 .loader {
+.puzel-uiverse-loader-gharsh11032000-slimy-donkey-39 .loader {
   width: 5em;
   height: 5em;
   background: linear-gradient(-45deg, #fc00ff 0%, #00dbde 100% );
-  animation: spin-tgh-uiverse-loader-gharsh11032000-slimy-donkey-39 3s infinite;
+  animation: spin-puzel-uiverse-loader-gharsh11032000-slimy-donkey-39 3s infinite;
 }
 
-.tgh-uiverse-loader-gharsh11032000-slimy-donkey-39 .loader::before {
+.puzel-uiverse-loader-gharsh11032000-slimy-donkey-39 .loader::before {
   content: "";
   z-index: -1;
   position: absolute;
@@ -15,7 +15,7 @@
   filter: blur(20px);
 }
 
-@keyframes spin-tgh-uiverse-loader-gharsh11032000-slimy-donkey-39 {
+@keyframes spin-puzel-uiverse-loader-gharsh11032000-slimy-donkey-39 {
   0% {
     transform: rotate(-45deg);
   }

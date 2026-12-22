@@ -6,7 +6,7 @@ export interface LoaderBethelNzHonestElephant63Props {
 export function LoaderBethelNzHonestElephant63({ className }: LoaderBethelNzHonestElephant63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-bethel-nz-honest-elephant-63 " + className : "tgh-uiverse-loader-bethel-nz-honest-elephant-63"}
+      className={className ? "puzel-uiverse-loader-bethel-nz-honest-elephant-63 " + className : "puzel-uiverse-loader-bethel-nz-honest-elephant-63"}
       style={{ display: "contents" }}
     >
       <svg

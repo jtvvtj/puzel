@@ -1,4 +1,4 @@
-.tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62 .group {
+.puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62 .group {
   display: flex;
   line-height: 28px;
   align-items: center;
@@ -6,7 +6,7 @@
   max-width: 190px;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62 .input {
+.puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62 .input {
   height: 40px;
   line-height: 28px;
   padding: 0 1rem;
@@ -20,15 +20,15 @@
   border-image: conic-gradient( #00F260, #0575E6,#64f38c) 1;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62 .input::placeholder {
+.puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62 .input::placeholder {
   color: #fff;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62 .input:focus::placeholder {
+.puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62 .input:focus::placeholder {
   color: #999;
 }
 
-.tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62 .icon {
+.puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62 .icon {
   position: absolute;
   left: 1rem;
   fill: #fff;

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .card {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .card {
   width: 310px;
   padding: 1.2rem;
   border-radius: 20px;
@@ -6,10 +6,10 @@
   transition: .5s;
   background: linear-gradient(45deg,rgb(102, 34, 102), rgb(24, 12, 77),rgba(255, 119, 0, 0.564));
   background-size: 200% 200%;
-  animation: backgroundChange-tgh-uiverse-card-bahnisikhadhar-swift-rat-55 6s ease-in-out infinite;
+  animation: backgroundChange-puzel-uiverse-card-bahnisikhadhar-swift-rat-55 6s ease-in-out infinite;
 }
 
-@keyframes backgroundChange-tgh-uiverse-card-bahnisikhadhar-swift-rat-55 {
+@keyframes backgroundChange-puzel-uiverse-card-bahnisikhadhar-swift-rat-55 {
   0% {
     background-position: 0 50%;
   }
@@ -23,21 +23,21 @@
   }
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .card:hover {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .card:hover {
   box-shadow: 2px 2px 10px rgb(158, 158, 196);
   transform: scale(1.03);
   transition: .5s;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .heading {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .heading {
   font-size: 1.3rem;
   font-weight: bold;
   color: white;
   padding: 1rem;
-  animation: blink-tgh-uiverse-card-bahnisikhadhar-swift-rat-55 1.8s linear infinite;
+  animation: blink-puzel-uiverse-card-bahnisikhadhar-swift-rat-55 1.8s linear infinite;
 }
 
-@keyframes blink-tgh-uiverse-card-bahnisikhadhar-swift-rat-55 {
+@keyframes blink-puzel-uiverse-card-bahnisikhadhar-swift-rat-55 {
   0% {
     opacity: 0;
   }
@@ -51,14 +51,14 @@
   }
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .heading span {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .heading span {
   background: linear-gradient(to right, rgb(212, 78, 212),orange,rgb(77, 77, 241));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-size: 1.5rem;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .content {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .content {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -67,7 +67,7 @@
   gap: 20px;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item {
   position: relative;
   width: 150px;
   height: 60px;
@@ -82,39 +82,39 @@
   box-shadow: 0px 0px 5px white;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item:nth-child(1) {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item:nth-child(1) {
   transform: translateX(-60px);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item:nth-child(3) {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item:nth-child(3) {
   transform: translateX(60px);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .content:hover .item:nth-child(1) {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .content:hover .item:nth-child(1) {
   transform: translateX(0px);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .content:hover .item:nth-child(3) {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .content:hover .item:nth-child(3) {
   transform: translateX(0px);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--create {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--create {
   color: steelblue;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--post {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--post {
   color: rgb(179, 35, 35);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--inspire {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--inspire {
   color: rgb(177, 59, 177);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--create:hover {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--create:hover {
   color: white;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item::before {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item::before {
   content: "";
   position: absolute;
   left: 0;
@@ -125,42 +125,42 @@
   border-bottom-left-radius: 5px;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item:hover::before {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item:hover::before {
   width: 100%;
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--create::before {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--create::before {
   background-color: rgb(14, 45, 129);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--post::before {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--post::before {
   background-color: rgb(105, 2, 2);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item--inspire::before {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item--inspire::before {
   background-color: rgb(87, 9, 87);
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item:hover svg {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item:hover svg {
   color: white;
   transform: rotate(360deg);
   transition: all 2.0s;
   z-index: 1;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item span {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item span {
   z-index: 1;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 .item:hover span {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 .item:hover span {
   color: white;
   transform: scale(1.2);
   transition: all 2.0s;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 button {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 button {
   margin-top: 1rem;
   border: none;
   outline: none;
@@ -175,6 +175,6 @@
   transition: all 0.5s ease-in-out;
 }
 
-.tgh-uiverse-card-bahnisikhadhar-swift-rat-55 button:hover {
+.puzel-uiverse-card-bahnisikhadhar-swift-rat-55 button:hover {
   background-position: 100% 0;
 }

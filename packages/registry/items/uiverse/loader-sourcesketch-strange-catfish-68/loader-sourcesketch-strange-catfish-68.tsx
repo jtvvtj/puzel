@@ -6,7 +6,7 @@ export interface LoaderSourcesketchStrangeCatfish68Props {
 export function LoaderSourcesketchStrangeCatfish68({ className }: LoaderSourcesketchStrangeCatfish68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-sourcesketch-strange-catfish-68 " + className : "tgh-uiverse-loader-sourcesketch-strange-catfish-68"}
+      className={className ? "puzel-uiverse-loader-sourcesketch-strange-catfish-68 " + className : "puzel-uiverse-loader-sourcesketch-strange-catfish-68"}
       style={{ display: "contents" }}
     >
       <div className="container">

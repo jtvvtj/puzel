@@ -6,7 +6,7 @@ export interface InputColorsProps {
 export function InputColors({ className }: InputColorsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="text" placeholder="neutral" className="input input-neutral" />

@@ -6,7 +6,7 @@ export interface LoaderShadowfax29SillyOctopus9Props {
 export function LoaderShadowfax29SillyOctopus9({ className }: LoaderShadowfax29SillyOctopus9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-shadowfax29-silly-octopus-9 " + className : "tgh-uiverse-loader-shadowfax29-silly-octopus-9"}
+      className={className ? "puzel-uiverse-loader-shadowfax29-silly-octopus-9 " + className : "puzel-uiverse-loader-shadowfax29-silly-octopus-9"}
       style={{ display: "contents" }}
     >
       <div className="container">

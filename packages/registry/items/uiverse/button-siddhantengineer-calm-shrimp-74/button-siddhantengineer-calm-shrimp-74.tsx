@@ -8,7 +8,7 @@ export interface ButtonSiddhantengineerCalmShrimp74Props {
 export function ButtonSiddhantengineerCalmShrimp74({ text = "Send Message", className }: ButtonSiddhantengineerCalmShrimp74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-siddhantengineer-calm-shrimp-74 " + className : "tgh-uiverse-button-siddhantengineer-calm-shrimp-74"}
+      className={className ? "puzel-uiverse-button-siddhantengineer-calm-shrimp-74 " + className : "puzel-uiverse-button-siddhantengineer-calm-shrimp-74"}
       style={{ display: "contents" }}
     >
       <button className="button">

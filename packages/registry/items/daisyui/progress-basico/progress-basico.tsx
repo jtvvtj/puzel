@@ -6,7 +6,7 @@ export interface ProgressBasicoProps {
 export function ProgressBasico({ className }: ProgressBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <progress className="progress w-56" value="0" max="100" />

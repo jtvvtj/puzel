@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-carhtube-happy-puma-68 .loader {
+.puzel-uiverse-loader-carhtube-happy-puma-68 .loader {
   background: linear-gradient(
     90deg,
     #6f22ff,
@@ -14,26 +14,26 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: neonRotate-tgh-uiverse-loader-carhtube-happy-puma-68 10s linear infinite;
+  animation: neonRotate-puzel-uiverse-loader-carhtube-happy-puma-68 10s linear infinite;
   position: relative;
 }
-.tgh-uiverse-loader-carhtube-happy-puma-68 .circleMiddle {
+.puzel-uiverse-loader-carhtube-happy-puma-68 .circleMiddle {
   background-color: rgb(255, 255, 255);
   width: 80px;
   height: 80px;
   border-radius: 50%;
   z-index: 99;
 }
-.tgh-uiverse-loader-carhtube-happy-puma-68 .worm {
+.puzel-uiverse-loader-carhtube-happy-puma-68 .worm {
   position: absolute;
   width: 20px;
   height: 105px;
   background-color: hsl(0, 0%, 100%);
   border-radius: 5px;
-  animation: rotateWorm-tgh-uiverse-loader-carhtube-happy-puma-68 4s linear infinite;
+  animation: rotateWorm-puzel-uiverse-loader-carhtube-happy-puma-68 4s linear infinite;
   z-index: 80;
 }
-@keyframes neonRotate-tgh-uiverse-loader-carhtube-happy-puma-68 {
+@keyframes neonRotate-puzel-uiverse-loader-carhtube-happy-puma-68 {
   0%,
   100% {
     background-position: 0% 0%;
@@ -46,7 +46,7 @@
     background-position: 0% 100%;
   }
 }
-@keyframes rotateWorm-tgh-uiverse-loader-carhtube-happy-puma-68 {
+@keyframes rotateWorm-puzel-uiverse-loader-carhtube-happy-puma-68 {
   from {
     transform: rotate(0deg);
   }

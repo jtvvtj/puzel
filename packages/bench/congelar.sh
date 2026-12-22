@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copia congelada de tgh para una etapa del benchmark: un git worktree en RAM (/dev/shm, no toca C:) en el commit
+# Copia congelada de Puzel para una etapa del benchmark: un git worktree en RAM (/dev/shm, no toca C:) en el commit
 # indicado, con las dependencias (node_modules) enlazadas y los índices compilados (dist/) copiados desde el repo.
 # Así la etapa corre con una versión fija de Puzel mientras se sigue mejorando el repo.
 #
@@ -11,7 +11,7 @@
 set -euo pipefail
 for d in ~/.nvm/versions/node/v24*/bin; do PATH="$d:$PATH"; done; export PATH
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-BASE="/dev/shm/tgh-etapas-$(id -u)"
+BASE="/dev/shm/puzel-etapas-$(id -u)"
 if [[ -L "$BASE" ]] || { [[ -e "$BASE" ]] && [[ ! -O "$BASE" ]]; }; then
   echo "✖ $BASE no es una carpeta propia (enlace o de otro usuario): no la uso" >&2
   exit 3
@@ -45,7 +45,7 @@ done < <(find "$REPO" -maxdepth 3 -name node_modules -type d -not -path '*/node_
 # índices compilados (no están en git): se generan DENTRO de la copia, desde su propio commit (copiarlos del repo
 # metería en una etapa vieja las piezas transformadas después)
 if [[ ! -e "$DEST/packages/puzel/dist/index.json" ]]; then
-  (cd "$DEST" && pnpm --filter @tgh/registry build >/dev/null && pnpm --filter @tgh/puzel build-index >/dev/null) || { echo "✖ no pude generar los índices en $DEST" >&2; exit 4; }
+  (cd "$DEST" && pnpm --filter @puzel/registry build >/dev/null && pnpm --filter @puzel/puzel build-index >/dev/null) || { echo "✖ no pude generar los índices en $DEST" >&2; exit 4; }
 fi
 # una copia sin los índices deja al agente sin Puzel y la corrida «con Puzel» no vale: se comprueba que arranque
 node "$DEST/packages/puzel/bin/puzel.mjs" find "botón" --limit 1 >/dev/null || { echo "✖ Puzel no arranca en $DEST" >&2; exit 5; }

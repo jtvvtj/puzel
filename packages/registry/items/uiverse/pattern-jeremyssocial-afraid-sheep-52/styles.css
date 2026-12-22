@@ -1,4 +1,4 @@
-.tgh-uiverse-pattern-jeremyssocial-afraid-sheep-52 .container {
+.puzel-uiverse-pattern-jeremyssocial-afraid-sheep-52 .container {
   /* Basic dimensions and centering */
   width: 100%;
   height: 100%;
@@ -21,10 +21,10 @@
   background-size: 40px 40px;
 
   /* Animation */
-  animation: move-tgh-uiverse-pattern-jeremyssocial-afraid-sheep-52 4s linear infinite;
+  animation: move-puzel-uiverse-pattern-jeremyssocial-afraid-sheep-52 4s linear infinite;
 }
 
-@keyframes move-tgh-uiverse-pattern-jeremyssocial-afraid-sheep-52 {
+@keyframes move-puzel-uiverse-pattern-jeremyssocial-afraid-sheep-52 {
   0% {
     background-position: 0 0;
   }

@@ -10,7 +10,7 @@ export interface ButtonCreatlydevFreshGoose83Props {
 export function ButtonCreatlydevFreshGoose83({ text = "A", className }: ButtonCreatlydevFreshGoose83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-creatlydev-fresh-goose-83 " + className : "tgh-uiverse-button-creatlydev-fresh-goose-83"}
+      className={className ? "puzel-uiverse-button-creatlydev-fresh-goose-83 " + className : "puzel-uiverse-button-creatlydev-fresh-goose-83"}
       style={{ display: "contents" }}
     >
       <button className="button">

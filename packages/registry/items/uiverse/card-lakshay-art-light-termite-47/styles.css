@@ -1,4 +1,4 @@
-.tgh-uiverse-card-lakshay-art-light-termite-47 .face {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .face {
   position: relative;
   width: 300px;
   height: 350px;
@@ -12,7 +12,7 @@
   border: 5px solid black;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .hairs {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .hairs {
   height: 180px;
   background-color: #f2bbad;
   position: absolute;
@@ -22,12 +22,12 @@
   top: 25px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .snow {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .snow {
   transform: translateX(150px);
   transform-origin: right;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-1, .tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-2, .tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-3, .tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-4 {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-1, .puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-2, .puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-3, .puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-4 {
   position: absolute;
   top: 20px;
   border-left: 20px solid transparent;
@@ -35,23 +35,23 @@
   border-top: 40px solid #452824;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-1 {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-1 {
   left: -65px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-2 {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-2 {
   left: -35px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-3 {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-3 {
   left: -5px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-4 {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .mountain-cap-4 {
   left: 25px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .earL {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .earL {
   border-top-right-radius: 250px 350px;
   border-top-left-radius: 250px 350px;
   border-bottom-left-radius: 250px 250px;
@@ -66,7 +66,7 @@
   border: 5px solid black;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .earR {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .earR {
   border-top-right-radius: 250px 350px;
   border-top-left-radius: 250px 350px;
   border-bottom-left-radius: 250px 250px;
@@ -81,7 +81,7 @@
   border: 5px solid black;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .eyeR {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .eyeR {
   border-top-right-radius: 250px 350px;
   border-top-left-radius: 250px 350px;
   border-bottom-left-radius: 250px 250px;
@@ -93,10 +93,10 @@
   left: 128px;
   top: 120px;
   z-index: 2;
-  animation: blinkR-tgh-uiverse-card-lakshay-art-light-termite-47 5s infinite linear;
+  animation: blinkR-puzel-uiverse-card-lakshay-art-light-termite-47 5s infinite linear;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .eyeL {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .eyeL {
   border-top-right-radius: 250px 350px;
   border-top-left-radius: 250px 350px;
   border-bottom-left-radius: 250px 250px;
@@ -108,10 +108,10 @@
   right: 128px;
   top: 120px;
   z-index: 2;
-  animation: blinkL-tgh-uiverse-card-lakshay-art-light-termite-47 5s infinite linear;
+  animation: blinkL-puzel-uiverse-card-lakshay-art-light-termite-47 5s infinite linear;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .nose {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .nose {
   background: #fefefe;
   width: 20px;
   height: 20px;
@@ -125,26 +125,26 @@
   z-index: 100;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .nose:hover {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .nose:hover {
   scale: 1 1.25;
   top: 236px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .nose:active {
-  animation: propeller-tgh-uiverse-card-lakshay-art-light-termite-47 .5s infinite linear;
+.puzel-uiverse-card-lakshay-art-light-termite-47 .nose:active {
+  animation: propeller-puzel-uiverse-card-lakshay-art-light-termite-47 .5s infinite linear;
   transform-origin: 50% -55px;
   scale: 1 1.25;
   top: 220px;
   animation-delay: .5s;
 }
 
-@keyframes propeller-tgh-uiverse-card-lakshay-art-light-termite-47 {
+@keyframes propeller-puzel-uiverse-card-lakshay-art-light-termite-47 {
   to {
     transform: rotateZ(360deg);
   }
 }
 
-@keyframes blinkL-tgh-uiverse-card-lakshay-art-light-termite-47 {
+@keyframes blinkL-puzel-uiverse-card-lakshay-art-light-termite-47 {
   98% {
     height: 10px;
     width: 10px;
@@ -160,7 +160,7 @@
   }
 }
 
-@keyframes blinkR-tgh-uiverse-card-lakshay-art-light-termite-47 {
+@keyframes blinkR-puzel-uiverse-card-lakshay-art-light-termite-47 {
   98% {
     height: 10px;
     width: 10px;
@@ -176,7 +176,7 @@
   }
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .nose:before {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .nose:before {
   content: "";
   position: absolute;
   top: -64px;
@@ -186,7 +186,7 @@
   transform: translateX(-50%);
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .mouth {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .mouth {
   position: absolute;
   top: 300px;
   left: 140px;
@@ -198,7 +198,7 @@
   transition: all .3s linear;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .face:active .mouth {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .face:active .mouth {
   top: 290px;
   width: 60px;
   height: 25px;
@@ -206,22 +206,22 @@
   border-radius: 7px 7px 130px 130px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .face:active .smileL {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .face:active .smileL {
   height: 30px;
   width: 30px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .face:active .smileR {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .face:active .smileR {
   height: 30px;
   width: 30px;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .bo {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .bo {
   z-index: 10;
   zoom: 0.8;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .smileL {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .smileL {
   position: absolute;
   height: 0px;
   width: 0px;
@@ -231,7 +231,7 @@
   transition: all .1s linear;
 }
 
-.tgh-uiverse-card-lakshay-art-light-termite-47 .smileR {
+.puzel-uiverse-card-lakshay-art-light-termite-47 .smileR {
   position: absolute;
   height: 0px;
   width: 0px;

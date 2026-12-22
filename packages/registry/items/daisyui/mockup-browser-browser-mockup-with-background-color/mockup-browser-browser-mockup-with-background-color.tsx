@@ -8,7 +8,7 @@ export interface MockupBrowserBrowserMockupWithBackgroundColorProps {
 export function MockupBrowserBrowserMockupWithBackgroundColor({ text = "https://daisyui.com", className }: MockupBrowserBrowserMockupWithBackgroundColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-browser bg-base-100 w-full border border-base-300">

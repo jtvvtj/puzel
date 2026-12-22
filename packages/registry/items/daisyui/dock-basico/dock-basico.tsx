@@ -8,7 +8,7 @@ export interface DockBasicoProps {
 export function DockBasico({ text = "Settings", className }: DockBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="dock">

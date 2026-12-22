@@ -1,4 +1,4 @@
-.tgh-uiverse-card-spacious74-moody-owl-18 .outer {
+.puzel-uiverse-card-spacious74-moody-owl-18 .outer {
   width: 300px;
   height: 250px;
   border-radius: 10px;
@@ -7,7 +7,7 @@
   position: relative;
 }
 
-.tgh-uiverse-card-spacious74-moody-owl-18 .dot {
+.puzel-uiverse-card-spacious74-moody-owl-18 .dot {
   width: 5px;
   aspect-ratio: 1;
   position: absolute;
@@ -17,10 +17,10 @@
   z-index: 2;
   right: 10%;
   top: 10%;
-  animation: moveDot-tgh-uiverse-card-spacious74-moody-owl-18 6s linear infinite;
+  animation: moveDot-puzel-uiverse-card-spacious74-moody-owl-18 6s linear infinite;
 }
 
-@keyframes moveDot-tgh-uiverse-card-spacious74-moody-owl-18 {
+@keyframes moveDot-puzel-uiverse-card-spacious74-moody-owl-18 {
   0%,
   100% {
     top: 10%;
@@ -40,7 +40,7 @@
   }
 }
 
-.tgh-uiverse-card-spacious74-moody-owl-18 .card {
+.puzel-uiverse-card-spacious74-moody-owl-18 .card {
   z-index: 1;
   width: 100%;
   height: 100%;
@@ -55,7 +55,7 @@
   flex-direction: column;
   color: #fff;
 }
-.tgh-uiverse-card-spacious74-moody-owl-18 .ray {
+.puzel-uiverse-card-spacious74-moody-owl-18 .ray {
   width: 220px;
   height: 45px;
   border-radius: 100px;
@@ -70,7 +70,7 @@
   transform: rotate(40deg);
 }
 
-.tgh-uiverse-card-spacious74-moody-owl-18 .card .text {
+.puzel-uiverse-card-spacious74-moody-owl-18 .card .text {
   font-weight: bolder;
   font-size: 4rem;
   background: linear-gradient(45deg, #000000 4%, #fff, #000);
@@ -78,26 +78,26 @@
   color: transparent;
 }
 
-.tgh-uiverse-card-spacious74-moody-owl-18 .line {
+.puzel-uiverse-card-spacious74-moody-owl-18 .line {
   width: 100%;
   height: 1px;
   position: absolute;
   background-color: #2c2c2c;
 }
-.tgh-uiverse-card-spacious74-moody-owl-18 .topl {
+.puzel-uiverse-card-spacious74-moody-owl-18 .topl {
   top: 10%;
   background: linear-gradient(90deg, #888888 30%, #1d1f1f 70%);
 }
-.tgh-uiverse-card-spacious74-moody-owl-18 .bottoml {
+.puzel-uiverse-card-spacious74-moody-owl-18 .bottoml {
   bottom: 10%;
 }
-.tgh-uiverse-card-spacious74-moody-owl-18 .leftl {
+.puzel-uiverse-card-spacious74-moody-owl-18 .leftl {
   left: 10%;
   width: 1px;
   height: 100%;
   background: linear-gradient(180deg, #747474 30%, #222424 70%);
 }
-.tgh-uiverse-card-spacious74-moody-owl-18 .rightl {
+.puzel-uiverse-card-spacious74-moody-owl-18 .rightl {
   right: 10%;
   width: 1px;
   height: 100%;

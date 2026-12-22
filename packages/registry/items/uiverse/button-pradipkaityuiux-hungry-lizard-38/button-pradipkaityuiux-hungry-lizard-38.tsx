@@ -8,7 +8,7 @@ export interface ButtonPradipkaityuiuxHungryLizard38Props {
 export function ButtonPradipkaityuiuxHungryLizard38({ text = "Subscribe", className }: ButtonPradipkaityuiuxHungryLizard38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 " + className : "tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38"}
+      className={className ? "puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 " + className : "puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38"}
       style={{ display: "contents" }}
     >
       <button className="button"><span>{text}</span></button>

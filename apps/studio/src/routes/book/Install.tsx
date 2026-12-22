@@ -8,7 +8,7 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { FileCode2, Package, Puzzle, Terminal, Wand2 } from '@/components/icons'
-import type { ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestEntry } from '@puzel/registry/schema'
 import { indexById as itemsById } from '@/lib/registry-index'
 import { cn } from '@/lib/cn'
 import { CopyButton } from '@/components/CodeView'
@@ -25,10 +25,10 @@ export function cn(...inputs: ClassValue[]) {
 export function InstallSteps({ item }: { item: ManifestEntry }) {
   const t = useT()
   const [pm, setPmState] = useState<PackageManager>(() => {
-    const v = readPref<PackageManager>('tgh-pm', 'pnpm')
+    const v = readPref<PackageManager>('puzel-pm', 'pnpm')
     return PMS.includes(v) ? v : 'pnpm'
   })
-  const setPm = (v: PackageManager) => (setPmState(v), writePref('tgh-pm', v))
+  const setPm = (v: PackageManager) => (setPmState(v), writePref('puzel-pm', v))
 
   const usesCn = item.dependencies.includes('clsx') || item.dependencies.includes('tailwind-merge')
   const deps = [...new Set([...item.dependencies, ...(usesCn ? ['clsx', 'tailwind-merge'] : [])])].filter((d) => d !== 'react' && d !== 'react-dom')

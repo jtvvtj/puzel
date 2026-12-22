@@ -6,7 +6,7 @@ export interface LoaderChaudaryhammadHorribleApe25Props {
 export function LoaderChaudaryhammadHorribleApe25({ className }: LoaderChaudaryhammadHorribleApe25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-chaudaryhammad-horrible-ape-25 " + className : "tgh-uiverse-loader-chaudaryhammad-horrible-ape-25"}
+      className={className ? "puzel-uiverse-loader-chaudaryhammad-horrible-ape-25 " + className : "puzel-uiverse-loader-chaudaryhammad-horrible-ape-25"}
       style={{ display: "contents" }}
     >
       <div className="loader">

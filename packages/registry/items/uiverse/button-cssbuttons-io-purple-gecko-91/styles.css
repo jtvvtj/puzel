@@ -1,12 +1,12 @@
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 .wrapper {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 .wrapper {
  perspective: 500px;
  transform: rotatex(10deg);
- animation: rotateAngle-tgh-uiverse-button-cssbuttons-io-purple-gecko-91 6s linear infinite;
+ animation: rotateAngle-puzel-uiverse-button-cssbuttons-io-purple-gecko-91 6s linear infinite;
  margin: auto;
  width: auto;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button {
  display: block;
  position: relative;
  margin: 0.5em 0;
@@ -25,7 +25,7 @@
  transform-style: preserve-3d;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:before, .tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:after {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:before, .puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:after {
  --z: 0px;
  position: absolute;
  top: 0;
@@ -41,35 +41,35 @@
  transform: translate3d(calc(var(--z) * 0px), calc(var(--z) * 0px), calc(var(--z) * 0px));
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button span {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button span {
  mix-blend-mode: none;
  display: block;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:after {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:after {
  background-color: #5D00FF;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:before {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:before {
  background-color: #FF1731;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:hover {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:hover {
  background-color: #FFF65B;
  transition: background 0.3s 0.1s;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:hover:before {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:hover:before {
  --z: 0.04;
- animation: translateWobble-tgh-uiverse-button-cssbuttons-io-purple-gecko-91 2.2s ease forwards;
+ animation: translateWobble-puzel-uiverse-button-cssbuttons-io-purple-gecko-91 2.2s ease forwards;
 }
 
-.tgh-uiverse-button-cssbuttons-io-purple-gecko-91 button:hover:after {
+.puzel-uiverse-button-cssbuttons-io-purple-gecko-91 button:hover:after {
  --z: -0.06;
- animation: translateWobble-tgh-uiverse-button-cssbuttons-io-purple-gecko-91 2.2s ease forwards;
+ animation: translateWobble-puzel-uiverse-button-cssbuttons-io-purple-gecko-91 2.2s ease forwards;
 }
 
-@keyframes rotateAngle-tgh-uiverse-button-cssbuttons-io-purple-gecko-91 {
+@keyframes rotateAngle-puzel-uiverse-button-cssbuttons-io-purple-gecko-91 {
  0% {
   transform: rotateY(0deg) rotateX(10deg);
   -webkit-animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
@@ -95,7 +95,7 @@
  }
 }
 
-@keyframes translateWobble-tgh-uiverse-button-cssbuttons-io-purple-gecko-91 {
+@keyframes translateWobble-puzel-uiverse-button-cssbuttons-io-purple-gecko-91 {
  0% {
   opacity: 0;
   transform: translate3d(calc(var(--z) * 0px), calc(var(--z) * 0px), calc(var(--z) * 0px));

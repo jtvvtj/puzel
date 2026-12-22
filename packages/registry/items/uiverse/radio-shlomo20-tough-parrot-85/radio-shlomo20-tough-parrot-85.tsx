@@ -6,7 +6,7 @@ export interface RadioShlomo20ToughParrot85Props {
 export function RadioShlomo20ToughParrot85({ className }: RadioShlomo20ToughParrot85Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-shlomo20-tough-parrot-85 " + className : "tgh-uiverse-radio-shlomo20-tough-parrot-85"}
+      className={className ? "puzel-uiverse-radio-shlomo20-tough-parrot-85 " + className : "puzel-uiverse-radio-shlomo20-tough-parrot-85"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

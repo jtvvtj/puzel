@@ -8,7 +8,7 @@ export interface InputWithFieldsetAndLabelProps {
 export function InputWithFieldsetAndLabel({ text = "Name", className }: InputWithFieldsetAndLabelProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <fieldset className="fieldset">

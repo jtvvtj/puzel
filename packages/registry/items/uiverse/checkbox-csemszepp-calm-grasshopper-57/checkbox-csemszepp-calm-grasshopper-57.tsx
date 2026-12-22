@@ -6,7 +6,7 @@ export interface CheckboxCsemszeppCalmGrasshopper57Props {
 export function CheckboxCsemszeppCalmGrasshopper57({ className }: CheckboxCsemszeppCalmGrasshopper57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-csemszepp-calm-grasshopper-57 " + className : "tgh-uiverse-checkbox-csemszepp-calm-grasshopper-57"}
+      className={className ? "puzel-uiverse-checkbox-csemszepp-calm-grasshopper-57 " + className : "puzel-uiverse-checkbox-csemszepp-calm-grasshopper-57"}
       style={{ display: "contents" }}
     >
       <div className="container">

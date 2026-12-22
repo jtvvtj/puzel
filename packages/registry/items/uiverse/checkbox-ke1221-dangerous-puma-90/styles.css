@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-ke1221-dangerous-puma-90 .check {
+.puzel-uiverse-checkbox-ke1221-dangerous-puma-90 .check {
  position: relative;
  width: 20px;
  height: 20px;
@@ -8,7 +8,7 @@
  transition: all .3s;
 }
 
-.tgh-uiverse-checkbox-ke1221-dangerous-puma-90 .check::before {
+.puzel-uiverse-checkbox-ke1221-dangerous-puma-90 .check::before {
  content: '';
  position: absolute;
  border: solid #fff;
@@ -25,17 +25,17 @@
  transform-origin: center center;
 }
 
-.tgh-uiverse-checkbox-ke1221-dangerous-puma-90 .check:checked {
- animation: a-tgh-uiverse-checkbox-ke1221-dangerous-puma-90 .3s ease-in forwards;
+.puzel-uiverse-checkbox-ke1221-dangerous-puma-90 .check:checked {
+ animation: a-puzel-uiverse-checkbox-ke1221-dangerous-puma-90 .3s ease-in forwards;
  background-color: rgb(120, 190, 120);
 }
 
-.tgh-uiverse-checkbox-ke1221-dangerous-puma-90 .check:checked::before {
+.puzel-uiverse-checkbox-ke1221-dangerous-puma-90 .check:checked::before {
  opacity: 1;
  transform: rotate(405deg);
 }
 
-@keyframes a-tgh-uiverse-checkbox-ke1221-dangerous-puma-90 {
+@keyframes a-puzel-uiverse-checkbox-ke1221-dangerous-puma-90 {
  0% {
   opacity: 1;
   transform: scale(1) rotateY(0deg);

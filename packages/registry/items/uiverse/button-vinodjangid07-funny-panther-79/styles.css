@@ -1,4 +1,4 @@
-.tgh-uiverse-button-vinodjangid07-funny-panther-79 .faq-button {
+.puzel-uiverse-button-vinodjangid07-funny-panther-79 .faq-button {
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -12,14 +12,14 @@
   box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.151);
   position: relative;
 }
-.tgh-uiverse-button-vinodjangid07-funny-panther-79 .faq-button svg {
+.puzel-uiverse-button-vinodjangid07-funny-panther-79 .faq-button svg {
   height: 1.5em;
   fill: white;
 }
-.tgh-uiverse-button-vinodjangid07-funny-panther-79 .faq-button:hover svg {
-  animation: jello-vertical-tgh-uiverse-button-vinodjangid07-funny-panther-79 0.7s both;
+.puzel-uiverse-button-vinodjangid07-funny-panther-79 .faq-button:hover svg {
+  animation: jello-vertical-puzel-uiverse-button-vinodjangid07-funny-panther-79 0.7s both;
 }
-@keyframes jello-vertical-tgh-uiverse-button-vinodjangid07-funny-panther-79 {
+@keyframes jello-vertical-puzel-uiverse-button-vinodjangid07-funny-panther-79 {
   0% {
     transform: scale3d(1, 1, 1);
   }
@@ -43,7 +43,7 @@
   }
 }
 
-.tgh-uiverse-button-vinodjangid07-funny-panther-79 .tooltip {
+.puzel-uiverse-button-vinodjangid07-funny-panther-79 .tooltip {
   position: absolute;
   top: -20px;
   opacity: 0;
@@ -60,7 +60,7 @@
   letter-spacing: 0.5px;
 }
 
-.tgh-uiverse-button-vinodjangid07-funny-panther-79 .tooltip::before {
+.puzel-uiverse-button-vinodjangid07-funny-panther-79 .tooltip::before {
   position: absolute;
   content: "";
   width: 10px;
@@ -73,7 +73,7 @@
   transition-duration: 0.3s;
 }
 
-.tgh-uiverse-button-vinodjangid07-funny-panther-79 .faq-button:hover .tooltip {
+.puzel-uiverse-button-vinodjangid07-funny-panther-79 .faq-button:hover .tooltip {
   top: -40px;
   opacity: 1;
   transition-duration: 0.3s;

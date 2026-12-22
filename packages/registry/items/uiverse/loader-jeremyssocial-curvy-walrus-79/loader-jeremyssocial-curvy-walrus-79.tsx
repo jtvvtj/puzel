@@ -8,7 +8,7 @@ export interface LoaderJeremyssocialCurvyWalrus79Props {
 export function LoaderJeremyssocialCurvyWalrus79({ text = "Initializing...", className }: LoaderJeremyssocialCurvyWalrus79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 " + className : "tgh-uiverse-loader-jeremyssocial-curvy-walrus-79"}
+      className={className ? "puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 " + className : "puzel-uiverse-loader-jeremyssocial-curvy-walrus-79"}
       style={{ display: "contents" }}
     >
       <div className="hacker-loader">

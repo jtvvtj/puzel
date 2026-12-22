@@ -8,7 +8,7 @@ export interface InputGuilhermeyohanHotTermite89Props {
 export function InputGuilhermeyohanHotTermite89({ text = "Click Here", className }: InputGuilhermeyohanHotTermite89Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-guilhermeyohan-hot-termite-89 " + className : "tgh-uiverse-input-guilhermeyohan-hot-termite-89"}
+      className={className ? "puzel-uiverse-input-guilhermeyohan-hot-termite-89 " + className : "puzel-uiverse-input-guilhermeyohan-hot-termite-89"}
       style={{ display: "contents" }}
     >
       <div className="input-form">

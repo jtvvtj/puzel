@@ -1,4 +1,4 @@
-.tgh-uiverse-button-rodrypaladin-helpless-ladybug-43 .button {
+.puzel-uiverse-button-rodrypaladin-helpless-ladybug-43 .button {
   background-image: linear-gradient(to right bottom, #e300ff, #ff00aa, #ff5956, #ffb900, #fffe00);
   border: none;
   font-size: 1.2em;
@@ -12,7 +12,7 @@
   position: relative;
 }
 
-.tgh-uiverse-button-rodrypaladin-helpless-ladybug-43 .button__int {
+.puzel-uiverse-button-rodrypaladin-helpless-ladybug-43 .button__int {
   background-color: #212121;
   color: white;
   border-radius: 0;
@@ -31,19 +31,19 @@
     -25px 10px 30px -5px rgba(255, 230, 0, 0.7);
 }
 
-.tgh-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:active .button__int {
+.puzel-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:active .button__int {
   padding: 10px 30px;
 }
 
-.tgh-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:hover {
+.puzel-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:hover {
   border-radius: 1.5em;
 }
 
-.tgh-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:hover .button__int {
+.puzel-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:hover .button__int {
   border-radius: 1.3em;
 }
 
-.tgh-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:hover .button__int {
+.puzel-uiverse-button-rodrypaladin-helpless-ladybug-43 .button:hover .button__int {
   box-shadow: -15px -10px 30px -5px rgba(225, 0, 255, 0.8),
     15px -10px 30px -5px rgba(255, 0, 212, 0.8),
     15px 10px 30px -5px rgba(255, 174, 0, 0.8),

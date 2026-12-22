@@ -2,7 +2,7 @@ import type { Platform } from './schema'
 
 /**
  * Semilla curada del Top (~100 apps de producción + plantillas de referencia, web y mobile).
- * `pnpm --filter @tgh/catalog pin` la resuelve contra GitHub (nombre canónico, archivado, HEAD)
+ * `pnpm --filter @puzel/catalog pin` la resuelve contra GitHub (nombre canónico, archivado, HEAD)
  * y escribe data/apps/top.yml con el SHA fijado. Las entradas archivadas o inexistentes se descartan.
  */
 export const TOP_SEED: { repo: string; platforms?: Platform[]; note?: string }[] = [

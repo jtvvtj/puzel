@@ -1,4 +1,4 @@
-.tgh-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn {
+.puzel-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn {
   position: relative;
   padding: 1rem 2.5rem;
   color: #ffd739;
@@ -14,12 +14,12 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn:hover {
+.puzel-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn:hover {
   background-color: #6807f9;
   box-shadow: 0px 14px 56px -11px #6807f9;
 }
 
-.tgh-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn::before {
+.puzel-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn::before {
   content: "";
   position: absolute;
   height: 5px;
@@ -31,12 +31,12 @@
   animation: 0.5s both ease-in-out infinite;
 }
 
-.tgh-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn:hover::before {
-  animation-name: bounce_591-tgh-uiverse-button-deepanshukant-dry-rattlesnake-75;
+.puzel-uiverse-button-deepanshukant-dry-rattlesnake-75 .btn:hover::before {
+  animation-name: bounce_591-puzel-uiverse-button-deepanshukant-dry-rattlesnake-75;
   transition: all 0.3s ease;
 }
 
-@keyframes bounce_591-tgh-uiverse-button-deepanshukant-dry-rattlesnake-75 {
+@keyframes bounce_591-puzel-uiverse-button-deepanshukant-dry-rattlesnake-75 {
   0% {
     bottom: 37%;
   }

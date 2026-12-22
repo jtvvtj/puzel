@@ -1,4 +1,4 @@
-.tgh-uiverse-button-emmaxplay-rude-yak-98 .btn {
+.puzel-uiverse-button-emmaxplay-rude-yak-98 .btn {
  padding: 0.9em 1.6em;
  border: none;
  outline: none;
@@ -12,7 +12,7 @@
  border-radius: 12px;
 }
 
-.tgh-uiverse-button-emmaxplay-rude-yak-98 .btn::after {
+.puzel-uiverse-button-emmaxplay-rude-yak-98 .btn::after {
  content: "";
  z-index: -1;
  position: absolute;
@@ -24,7 +24,7 @@
  border-radius: 10px;
 }
 /* glow */
-.tgh-uiverse-button-emmaxplay-rude-yak-98 .btn::before {
+.puzel-uiverse-button-emmaxplay-rude-yak-98 .btn::before {
  content: "";
  background: linear-gradient(
     45deg,
@@ -39,13 +39,13 @@
  width: calc(100% + 4px);
  height: calc(100% + 4px);
  filter: blur(8px);
- animation: glowing-tgh-uiverse-button-emmaxplay-rude-yak-98 20s linear infinite;
+ animation: glowing-puzel-uiverse-button-emmaxplay-rude-yak-98 20s linear infinite;
  transition: opacity .3s ease-in-out;
  border-radius: 10px;
  opacity: 0;
 }
 
-@keyframes glowing-tgh-uiverse-button-emmaxplay-rude-yak-98 {
+@keyframes glowing-puzel-uiverse-button-emmaxplay-rude-yak-98 {
  0% {
   background-position: 0 0;
  }
@@ -60,15 +60,15 @@
 }
 
 /* hover */
-.tgh-uiverse-button-emmaxplay-rude-yak-98 .btn:hover::before {
+.puzel-uiverse-button-emmaxplay-rude-yak-98 .btn:hover::before {
  opacity: 1;
 }
 
-.tgh-uiverse-button-emmaxplay-rude-yak-98 .btn:active:after {
+.puzel-uiverse-button-emmaxplay-rude-yak-98 .btn:active:after {
  background: transparent;
 }
 
-.tgh-uiverse-button-emmaxplay-rude-yak-98 .btn:active {
+.puzel-uiverse-button-emmaxplay-rude-yak-98 .btn:active {
  color: #000;
  font-weight: bold;
 }

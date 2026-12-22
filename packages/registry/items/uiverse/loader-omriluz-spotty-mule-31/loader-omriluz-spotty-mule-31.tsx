@@ -6,7 +6,7 @@ export interface LoaderOmriluzSpottyMule31Props {
 export function LoaderOmriluzSpottyMule31({ className }: LoaderOmriluzSpottyMule31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-omriluz-spotty-mule-31 " + className : "tgh-uiverse-loader-omriluz-spotty-mule-31"}
+      className={className ? "puzel-uiverse-loader-omriluz-spotty-mule-31 " + className : "puzel-uiverse-loader-omriluz-spotty-mule-31"}
       style={{ display: "contents" }}
     >
       <div className="container">

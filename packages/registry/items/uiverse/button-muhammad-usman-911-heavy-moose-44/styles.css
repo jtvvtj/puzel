@@ -1,4 +1,4 @@
-.tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button {
+.puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button {
   font-family: monospace;
   font-weight: bolder;
   display: block;
@@ -16,7 +16,7 @@
   transform: scale(0.85);
 }
 
-.tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button::before {
+.puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -32,25 +32,25 @@
     #f032a7
   );
   background-size: 25% 100%;
-  animation: border-animation-tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 0.75s linear infinite;
+  animation: border-animation-puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 0.75s linear infinite;
   animation-play-state: paused;
   translate: -5% 0%;
   transition: translate 0.25s ease-out;
 }
 
-.tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button:hover::before {
+.puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button:hover::before {
   animation-play-state: running;
   transition-duration: 0.75s;
   translate: 0% 0%;
 }
 
-@keyframes border-animation-tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 {
+@keyframes border-animation-puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 {
   to {
     transform: translateX(-25%);
   }
 }
 
-.tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button span {
+.puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button span {
   position: relative;
   display: block;
   padding: 1rem 1.5rem;
@@ -60,7 +60,7 @@
   height: 100%;
 }
 
-.tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button .span {
+.puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button .span {
   display: flex;
   flex-direction: row;
   justify-content: start;
@@ -68,6 +68,6 @@
   gap: 10px;
 }
 
-.tgh-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button .p {
+.puzel-uiverse-button-muhammad-usman-911-heavy-moose-44 .codepen-button .p {
   margin: 0;
 }

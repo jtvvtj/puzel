@@ -8,7 +8,7 @@ export interface MockupPhoneIphoneMockupProps {
 export function MockupPhoneIphoneMockup({ text = "It's Glowtime.", className }: MockupPhoneIphoneMockupProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-phone">

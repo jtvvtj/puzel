@@ -1,6 +1,6 @@
 import type { GeneratedProp } from './html-to-jsx'
 
-/** Forma compatible con `propFieldSchema` (tipo `text`) de @tgh/registry. */
+/** Forma compatible con `propFieldSchema` (tipo `text`) de @puzel/registry. */
 export interface RegistryTextProp {
   type: 'text'
   label: string

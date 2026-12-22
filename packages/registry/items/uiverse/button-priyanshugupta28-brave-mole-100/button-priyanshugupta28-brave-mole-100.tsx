@@ -8,7 +8,7 @@ export interface ButtonPriyanshugupta28BraveMole100Props {
 export function ButtonPriyanshugupta28BraveMole100({ text = "Push Me", className }: ButtonPriyanshugupta28BraveMole100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-priyanshugupta28-brave-mole-100 " + className : "tgh-uiverse-button-priyanshugupta28-brave-mole-100"}
+      className={className ? "puzel-uiverse-button-priyanshugupta28-brave-mole-100 " + className : "puzel-uiverse-button-priyanshugupta28-brave-mole-100"}
       style={{ display: "contents" }}
     >
       <button className="pushable">

@@ -1,14 +1,14 @@
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .card {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .card {
   width: 190px;
   height: 254px;
   background: #8749D5;
   box-shadow: 7px 5px 10px rgba(0, 0, 0, 0.333);
   border-radius: 10px;
   background-image: linear-gradient(#8A65B9,#8957C7,#8749D5,#863BE3,#852DF1);
-  animation: gradient-tgh-uiverse-card-zerokaarma-angry-ladybug-41 5s ease infinite;
+  animation: gradient-puzel-uiverse-card-zerokaarma-angry-ladybug-41 5s ease infinite;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .heading {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .heading {
   padding-top: 6px;
   font-weight: bold;
   display: flex;
@@ -17,26 +17,26 @@
   align-items: center;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .heading span {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .heading span {
   font-size: 2em;
   font-weight: 800;
   text-decoration: underline;
-  animation: light-tgh-uiverse-card-zerokaarma-angry-ladybug-41 2s infinite ease-out;
+  animation: light-puzel-uiverse-card-zerokaarma-angry-ladybug-41 2s infinite ease-out;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .item--create:hover {
-  animation: rotate-tgh-uiverse-card-zerokaarma-angry-ladybug-41 1s;
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .item--create:hover {
+  animation: rotate-puzel-uiverse-card-zerokaarma-angry-ladybug-41 1s;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .item--post:hover {
-  animation: rotate-tgh-uiverse-card-zerokaarma-angry-ladybug-41 1s;
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .item--post:hover {
+  animation: rotate-puzel-uiverse-card-zerokaarma-angry-ladybug-41 1s;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .item--inspire:hover {
-  animation: rotate-tgh-uiverse-card-zerokaarma-angry-ladybug-41 1s;
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .item--inspire:hover {
+  animation: rotate-puzel-uiverse-card-zerokaarma-angry-ladybug-41 1s;
 }
 
-@keyframes rotate-tgh-uiverse-card-zerokaarma-angry-ladybug-41 {
+@keyframes rotate-puzel-uiverse-card-zerokaarma-angry-ladybug-41 {
   0% {
     transform: rotateY(180deg);
   }
@@ -46,7 +46,7 @@
   }
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .content {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .content {
   width: 189px;
   height: 130px;
   border-radius: 10px;
@@ -56,15 +56,15 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .content span {
-  animation: light-tgh-uiverse-card-zerokaarma-angry-ladybug-41 2s infinite ease-out;
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .content span {
+  animation: light-puzel-uiverse-card-zerokaarma-angry-ladybug-41 2s infinite ease-out;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 .item {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 .item {
   padding-bottom: 6px;
 }
 
-@keyframes light-tgh-uiverse-card-zerokaarma-angry-ladybug-41 {
+@keyframes light-puzel-uiverse-card-zerokaarma-angry-ladybug-41 {
   0% {
     transform: translateY(0px);
     opacity: 1;
@@ -81,7 +81,7 @@
   }
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 button {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 button {
   margin-left: 5px;
   width: 13em1;
   height: 4.2em;
@@ -104,17 +104,17 @@
   box-shadow: 0 0.4em 0.2em 0.022em #B597DB;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 button:hover {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 button:hover {
   transition: all 0.5s;
   transform: translate(0, 0.4em);
   box-shadow: 0 0 0 0 #fff;
 }
 
-.tgh-uiverse-card-zerokaarma-angry-ladybug-41 button:not(hover) {
+.puzel-uiverse-card-zerokaarma-angry-ladybug-41 button:not(hover) {
   transition: all 1s;
 }
 
-@keyframes gradient-tgh-uiverse-card-zerokaarma-angry-ladybug-41 {
+@keyframes gradient-puzel-uiverse-card-zerokaarma-angry-ladybug-41 {
   0% {
     background-position: 0 50%;
     box-shadow: 0px 0px 2px #C4ACE2,

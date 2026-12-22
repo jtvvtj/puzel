@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .radio-input {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .radio-input {
   display: flex;
   max-width: 300px;
   justify-content: space-around;
@@ -6,7 +6,7 @@
   flex: 1;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .radio-input > .radio {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .radio-input > .radio {
   position: relative;
   display: flex;
   align-items: center;
@@ -14,7 +14,7 @@
   width: 40px;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input {
   z-index: 1;
   appearance: none;
   width: 28px;
@@ -25,22 +25,22 @@
   transition: all 0.4s ease-in-out;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:hover:not(.input:checked) {
-  animation: light-tgh-uiverse-radio-xuyeean-angry-donkey-87 8s ease-in-out forwards infinite alternate;
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:hover:not(.input:checked) {
+  animation: light-puzel-uiverse-radio-xuyeean-angry-donkey-87 8s ease-in-out forwards infinite alternate;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked {
   animation: Scale 2.8s ease-in-out forwards infinite alternate;
   box-shadow: 0 0 40px #48e9ff, inset 0 0 4px #48e9ff;
 }
 
-@keyframes light-tgh-uiverse-radio-xuyeean-angry-donkey-87 {
+@keyframes light-puzel-uiverse-radio-xuyeean-angry-donkey-87 {
   50% {
     box-shadow: 0 0 40px #48e9ff, inset 0 0 8px #48e9ff;
   }
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 label {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 label {
   position: absolute;
   top: 0;
   left: 0;
@@ -55,54 +55,54 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 label .center > div {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 label .center > div {
   position: absolute;
   width: 8px;
   height: 8px;
   opacity: 0;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked + label .center > div {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked + label .center > div {
   opacity: 1;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(1) {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(1) {
   bottom: 0;
   right: 0;
   border-right: 1px solid #48e9ff;
   border-bottom: 1px solid #48e9ff;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(2) {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(2) {
   right: 0;
   border-right: 1px solid #48e9ff;
   border-top: 1px solid #48e9ff;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(3) {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(3) {
   bottom: 0;
   border-left: 1px solid #48e9ff;
   border-bottom: 1px solid #48e9ff;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(4) {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 label .center > div:nth-child(4) {
   left: 0;
   border-left: 1px solid #48e9ff;
   border-top: 1px solid #48e9ff;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked + label {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked + label {
   opacity: 1;
   width: 40px;
   height: 40px;
   transform: rotateX(120deg) rotateZ(45deg);
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .top {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .top {
   transform: rotateX(120deg) rotateZ(45deg) translateZ(12px) !important;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .top, .tgh-uiverse-radio-xuyeean-angry-donkey-87 .bottom {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .top, .puzel-uiverse-radio-xuyeean-angry-donkey-87 .bottom {
   position: absolute;
   top: 0;
   left: 0;
@@ -115,13 +115,13 @@
   transform: rotateX(120deg) rotateZ(45deg) translateZ(0px);
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .top, .tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .bottom {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .top, .puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .bottom {
   background: #48e9ff;
   transition: all 0.4s ease-in-out;
   opacity: 1;
 }
 
-.tgh-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .bottom {
+.puzel-uiverse-radio-xuyeean-angry-donkey-87 .input:checked ~ .bottom {
   transform: rotateX(120deg) rotateZ(45deg) translateZ(-24px);
   z-index: -1;
 }

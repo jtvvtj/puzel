@@ -6,7 +6,7 @@ export interface LoaderElijahgummerSweetEarwig47Props {
 export function LoaderElijahgummerSweetEarwig47({ className }: LoaderElijahgummerSweetEarwig47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-elijahgummer-sweet-earwig-47 " + className : "tgh-uiverse-loader-elijahgummer-sweet-earwig-47"}
+      className={className ? "puzel-uiverse-loader-elijahgummer-sweet-earwig-47 " + className : "puzel-uiverse-loader-elijahgummer-sweet-earwig-47"}
       style={{ display: "contents" }}
     >
       <div className="middle">

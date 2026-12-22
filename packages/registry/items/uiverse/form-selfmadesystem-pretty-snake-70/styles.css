@@ -1,21 +1,21 @@
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .form-container {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .form-container {
   position: relative;
   perspective: 50rem;
   width: 50rem;
   height: 50rem;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 #switch {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 #switch {
   display: none;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .sign-up-form, .tgh-uiverse-form-selfmadesystem-pretty-snake-70 .log-in-form {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .sign-up-form, .puzel-uiverse-form-selfmadesystem-pretty-snake-70 .log-in-form {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .sign-up-container, .tgh-uiverse-form-selfmadesystem-pretty-snake-70 .log-in-container {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .sign-up-container, .puzel-uiverse-form-selfmadesystem-pretty-snake-70 .log-in-container {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -29,24 +29,24 @@
   border-radius: 0.5rem;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .switch-label {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .switch-label {
   font-size: x-small;
   text-decoration: underline;
   cursor: pointer;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .form-title {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .form-title {
   font-size: x-large;
   font-weight: bold;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) label {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) label {
   font-size: x-small;
   padding-top: 0.5rem;
   padding-left: 0.25rem;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) input {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) input {
   background-color: #fff2;
   box-sizing: border-box;
   color: white;
@@ -57,13 +57,13 @@
   border-top-right-radius: 0.25rem;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) input:focus-visible {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) input:focus-visible {
   outline: none;
   border: 1px solid white;
   border-bottom: 2px solid #cfb2ff;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) button {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 :where(.sign-up-form, .log-in-form) button {
   margin-top: auto;
   background-color: #ffffff4b;
   color: white;
@@ -73,7 +73,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .forgot-pwd {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .forgot-pwd {
   font-size: x-small;
   text-decoration: underline;
   margin-left: auto;
@@ -82,19 +82,19 @@
 
 /* Social yoinked from uiverse.io/Yaya12085/short-panda-24 */
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .social-message {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .social-message {
   display: flex;
   align-items: center;
   padding-top: 1rem;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .line {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .line {
   height: 1px;
   flex: 1 1 0%;
   background-color: #cfb2ff;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .social-message .message {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .social-message .message {
   padding-left: 0.75rem;
   padding-right: 0.75rem;
   font-size: 0.875rem;
@@ -102,12 +102,12 @@
   color: #fff;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .social-icons {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .social-icons {
   display: flex;
   justify-content: center;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .social-icons .icon {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .social-icons .icon {
   border-radius: 0.125rem;
   padding: 0.75rem;
   padding-bottom: 0.25rem;
@@ -117,29 +117,29 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .social-icons .icon svg {
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .social-icons .icon svg {
   height: 1.25rem;
   width: 1.25rem;
   fill: #fff;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .sign-up-container {
-  animation: hello-tgh-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .sign-up-container {
+  animation: hello-puzel-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 .log-in-container {
-  animation: unhello-tgh-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 .log-in-container {
+  animation: unhello-puzel-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 #switch:checked ~ .sign-up-container {
-  animation: unhello-tgh-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 #switch:checked ~ .sign-up-container {
+  animation: unhello-puzel-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
 }
 
-.tgh-uiverse-form-selfmadesystem-pretty-snake-70 #switch:checked ~ .log-in-container {
-  animation: hello-tgh-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
+.puzel-uiverse-form-selfmadesystem-pretty-snake-70 #switch:checked ~ .log-in-container {
+  animation: hello-puzel-uiverse-form-selfmadesystem-pretty-snake-70 0.5s linear forwards;
 }
 
-@keyframes hello-tgh-uiverse-form-selfmadesystem-pretty-snake-70 {
+@keyframes hello-puzel-uiverse-form-selfmadesystem-pretty-snake-70 {
   0% {
     transform: rotateY(-90deg);
     display: none;
@@ -154,7 +154,7 @@
   }
 }
 
-@keyframes unhello-tgh-uiverse-form-selfmadesystem-pretty-snake-70 {
+@keyframes unhello-puzel-uiverse-form-selfmadesystem-pretty-snake-70 {
   0% {
     transform: rotateY(0deg);
     display: flex;

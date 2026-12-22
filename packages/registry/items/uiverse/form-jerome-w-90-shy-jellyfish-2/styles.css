@@ -1,4 +1,4 @@
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal {
   width: 90%;
   max-width: 500px;
   margin-left: auto;
@@ -10,14 +10,14 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-header {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   padding: 1.5rem 1.5rem 1rem;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .logo-circle {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .logo-circle {
   width: 3.5rem;
   height: 3.5rem;
   display: flex;
@@ -28,7 +28,7 @@
   fill: #1cc972;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-close {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-close {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,23 +40,23 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-close:hover, .tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-close:focus {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-close:hover, .puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-close:focus {
   background-color: #e9e5ff;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-body {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-body {
   padding: 1rem 1.5rem;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-title {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-title {
   font-weight: 700;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-description {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-description {
   color: #6a6b76;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area {
   margin-top: 1.25rem;
   background-color: transparent;
   padding: 3rem;
@@ -67,51 +67,51 @@
   border: 1px dashed #6a6b76;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:hover, .tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:focus {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:hover, .puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:focus {
   cursor: pointer;
   border: 1px solid #6a6b76;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:hover .upload-area-icon, .tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:focus .upload-area-icon {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:hover .upload-area-icon, .puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area:focus .upload-area-icon {
   transform: scale(1.3);
   transition-duration: 0.3s;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-icon {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-icon {
   display: block;
   width: 2.25rem;
   height: 2.25rem;
   fill: #1cc972;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-title {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-title {
   margin-top: 1rem;
   display: block;
   font-weight: 700;
   color: #0d0f21;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-description {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-description {
   display: block;
   color: #6a6b76;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-description strong {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .upload-area-description strong {
   color: #1cc972;
   font-weight: 700;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-footer {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-footer {
   padding: 1rem 1.5rem 1.5rem;
   display: flex;
   justify-content: flex-end;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-footer [class*="btn-"] {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .modal-footer [class*="btn-"] {
   margin-left: 0.75rem;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-secondary, .tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-primary {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-secondary, .puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-primary {
   padding: 0.5rem 1rem;
   font-weight: 500;
   border: 2px solid #e5e5e5;
@@ -120,7 +120,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-primary {
+.puzel-uiverse-form-jerome-w-90-shy-jellyfish-2 .btn-primary {
   color: #fff;
   background-color: #1cc972;
   border-color: #1cc972;

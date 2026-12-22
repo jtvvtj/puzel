@@ -6,7 +6,7 @@ export interface RadioPraashoo7MeanDodo99Props {
 export function RadioPraashoo7MeanDodo99({ className }: RadioPraashoo7MeanDodo99Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-praashoo7-mean-dodo-99 " + className : "tgh-uiverse-radio-praashoo7-mean-dodo-99"}
+      className={className ? "puzel-uiverse-radio-praashoo7-mean-dodo-99 " + className : "puzel-uiverse-radio-praashoo7-mean-dodo-99"}
       style={{ display: "contents" }}
     >
       <div className="main">

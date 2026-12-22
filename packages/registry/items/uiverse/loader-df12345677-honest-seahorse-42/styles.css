@@ -1,33 +1,33 @@
-.tgh-uiverse-loader-df12345677-honest-seahorse-42 .loader {
+.puzel-uiverse-loader-df12345677-honest-seahorse-42 .loader {
   display: flex;
   gap: 10px;
 }
 
-.tgh-uiverse-loader-df12345677-honest-seahorse-42 .loader span {
+.puzel-uiverse-loader-df12345677-honest-seahorse-42 .loader span {
   height: 20px;
   width: 20px;
   background-image: linear-gradient(to right , #333 , #233,#222,#122,#112,#111,#011,#001,#000);
   border-radius: 50%;
-  animation-name: animar-tgh-uiverse-loader-df12345677-honest-seahorse-42;
+  animation-name: animar-puzel-uiverse-loader-df12345677-honest-seahorse-42;
   animation-duration: 3s;
   animation-iteration-count: infinite;
   box-shadow: 20px 20px 18px #666666,
              -20px -20px 18px #ffffff;
 }
 
-.tgh-uiverse-loader-df12345677-honest-seahorse-42 #one {
+.puzel-uiverse-loader-df12345677-honest-seahorse-42 #one {
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-df12345677-honest-seahorse-42 #two {
+.puzel-uiverse-loader-df12345677-honest-seahorse-42 #two {
   animation-delay: 2s;
 }
 
-.tgh-uiverse-loader-df12345677-honest-seahorse-42 #three {
+.puzel-uiverse-loader-df12345677-honest-seahorse-42 #three {
   animation-delay: 3s;
 }
 
-@keyframes animar-tgh-uiverse-loader-df12345677-honest-seahorse-42 {
+@keyframes animar-puzel-uiverse-loader-df12345677-honest-seahorse-42 {
   0% {
     transform: scale(1);
   }

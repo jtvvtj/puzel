@@ -8,7 +8,7 @@ export interface ButtonHecktorviegasGreenCow45Props {
 export function ButtonHecktorviegasGreenCow45({ text = "Join Today", className }: ButtonHecktorviegasGreenCow45Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-hecktorviegas-green-cow-45 " + className : "tgh-uiverse-button-hecktorviegas-green-cow-45"}
+      className={className ? "puzel-uiverse-button-hecktorviegas-green-cow-45 " + className : "puzel-uiverse-button-hecktorviegas-green-cow-45"}
       style={{ display: "contents" }}
     >
       <button className="button">

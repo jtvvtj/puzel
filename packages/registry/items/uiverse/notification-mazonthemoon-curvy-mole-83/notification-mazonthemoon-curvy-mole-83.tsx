@@ -8,7 +8,7 @@ export interface NotificationMazonthemoonCurvyMole83Props {
 export function NotificationMazonthemoonCurvyMole83({ text = "New level", className }: NotificationMazonthemoonCurvyMole83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-mazonthemoon-curvy-mole-83 " + className : "tgh-uiverse-notification-mazonthemoon-curvy-mole-83"}
+      className={className ? "puzel-uiverse-notification-mazonthemoon-curvy-mole-83 " + className : "puzel-uiverse-notification-mazonthemoon-curvy-mole-83"}
       style={{ display: "contents" }}
     >
       <div className="notification">

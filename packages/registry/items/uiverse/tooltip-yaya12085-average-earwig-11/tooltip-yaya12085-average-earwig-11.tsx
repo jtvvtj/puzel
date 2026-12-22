@@ -8,7 +8,7 @@ export interface TooltipYaya12085AverageEarwig11Props {
 export function TooltipYaya12085AverageEarwig11({ text = "Uiverse.io", className }: TooltipYaya12085AverageEarwig11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-yaya12085-average-earwig-11 " + className : "tgh-uiverse-tooltip-yaya12085-average-earwig-11"}
+      className={className ? "puzel-uiverse-tooltip-yaya12085-average-earwig-11 " + className : "puzel-uiverse-tooltip-yaya12085-average-earwig-11"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

@@ -8,7 +8,7 @@ export interface CardPeary74NeatCobra65Props {
 export function CardPeary74NeatCobra65({ text = "Code to Infinity!", className }: CardPeary74NeatCobra65Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-peary74-neat-cobra-65 " + className : "tgh-uiverse-card-peary74-neat-cobra-65"}
+      className={className ? "puzel-uiverse-card-peary74-neat-cobra-65 " + className : "puzel-uiverse-card-peary74-neat-cobra-65"}
       style={{ display: "contents" }}
     >
       <div className="card">

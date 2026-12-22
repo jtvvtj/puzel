@@ -8,7 +8,7 @@ export interface TabsBorderProps {
 export function TabsBorder({ text = "Tab 1", className }: TabsBorderProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="tablist" className="tabs tabs-border">

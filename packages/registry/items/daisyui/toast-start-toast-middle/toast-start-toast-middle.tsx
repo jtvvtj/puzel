@@ -8,7 +8,7 @@ export interface ToastStartToastMiddleProps {
 export function ToastStartToastMiddle({ text = "Message sent successfully.", className }: ToastStartToastMiddleProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="toast toast-start toast-middle">

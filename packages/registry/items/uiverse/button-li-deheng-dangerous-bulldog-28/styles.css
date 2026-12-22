@@ -1,4 +1,4 @@
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 #btn-message {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 #btn-message {
   --text-color: #000;
   --bg-color-sup: #d2d2d2;
   --bg-color: #f4f4f4;
@@ -8,7 +8,7 @@
   --btn-transition: all 0.2s ease-out;
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -26,18 +26,18 @@
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover {
   height: 56px;
   padding: 8px 20px 8px 8px;
   background-color: var(--bg-hover-color);
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:active {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:active {
   transform: scale(0.99);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .content-avatar {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .content-avatar {
   width: 30px;
   height: 30px;
   margin: 0;
@@ -45,12 +45,12 @@
   position: relative;
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .content-avatar {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .content-avatar {
   width: 40px;
   height: 40px;
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .avatar {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .avatar {
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -58,13 +58,13 @@
   background-color: var(--bg-color-sup);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .user-img {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .user-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .status-user {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .status-user {
   position: absolute;
   width: 6px;
   height: 6px;
@@ -74,10 +74,10 @@
   outline: solid 2px var(--bg-color);
   background-color: var(--online-status);
   transition: var(--btn-transition);
-  animation: active-status-tgh-uiverse-button-li-deheng-dangerous-bulldog-28 2s ease-in-out infinite;
+  animation: active-status-puzel-uiverse-button-li-deheng-dangerous-bulldog-28 2s ease-in-out infinite;
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .status-user {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .status-user {
   width: 10px;
   height: 10px;
   right: 1px;
@@ -85,7 +85,7 @@
   outline: solid 3px var(--bg-hover-color);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .notice-content {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .notice-content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -95,7 +95,7 @@
   color: var(--text-color);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .username {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .username {
   letter-spacing: -6px;
   height: 0;
   opacity: 0;
@@ -103,7 +103,7 @@
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .user-id {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .user-id {
   font-size: 12px;
   letter-spacing: -6px;
   height: 0;
@@ -112,7 +112,7 @@
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .lable-message {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .lable-message {
   display: flex;
   align-items: center;
   opacity: 1;
@@ -120,7 +120,7 @@
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .username {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .username {
   height: auto;
   letter-spacing: normal;
   opacity: 1;
@@ -128,7 +128,7 @@
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .user-id {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .user-id {
   height: auto;
   letter-spacing: normal;
   opacity: 1;
@@ -136,17 +136,17 @@
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .lable-message {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .button-message:hover .lable-message {
   height: 0;
   transform: scaleY(0);
   transition: var(--btn-transition);
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .lable-message, .tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .username {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .lable-message, .puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .username {
   font-weight: 600;
 }
 
-.tgh-uiverse-button-li-deheng-dangerous-bulldog-28 .number-message {
+.puzel-uiverse-button-li-deheng-dangerous-bulldog-28 .number-message {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -160,7 +160,7 @@
 }
 
 /*==============================================*/
-@keyframes active-status-tgh-uiverse-button-li-deheng-dangerous-bulldog-28 {
+@keyframes active-status-puzel-uiverse-button-li-deheng-dangerous-bulldog-28 {
   0% {
     background-color: var(--online-status);
   }

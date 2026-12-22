@@ -8,7 +8,7 @@ export interface ButtonSelfmadesystemQuietPanda44Props {
 export function ButtonSelfmadesystemQuietPanda44({ text = "Upload", className }: ButtonSelfmadesystemQuietPanda44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-selfmadesystem-quiet-panda-44 " + className : "tgh-uiverse-button-selfmadesystem-quiet-panda-44"}
+      className={className ? "puzel-uiverse-button-selfmadesystem-quiet-panda-44 " + className : "puzel-uiverse-button-selfmadesystem-quiet-panda-44"}
       style={{ display: "contents" }}
     >
       <button className="button">

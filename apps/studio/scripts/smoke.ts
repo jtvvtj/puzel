@@ -29,8 +29,8 @@ const write = !argv.includes('--no-write')
 const concurrency = Number(one('--concurrency') ?? 3)
 
 // Guardia de disco: en WSL el disco virtual vive en C: y crece con cada escritura.
-// Si C: (o / fuera de WSL) tiene menos de TGH_MIN_FREE_GB libres, no corremos.
-const MIN_FREE_GB = Number(process.env.TGH_MIN_FREE_GB ?? 6)
+// Si C: (o / fuera de WSL) tiene menos de PUZEL_MIN_FREE_GB libres, no corremos.
+const MIN_FREE_GB = Number(process.env.PUZEL_MIN_FREE_GB ?? process.env.TGH_MIN_FREE_GB ?? 6)
 for (const mount of ['/mnt/c', '/']) {
   try {
     const s = statfsSync(mount)
@@ -119,10 +119,10 @@ async function test(browser: Browser, url: string, item: Entry) {
   page.on('pageerror', (e) => !IGNORE.some((r) => r.test(e.message)) && errors.push(e.message.slice(0, 300)))
   try {
     await page.addInitScript(() => {
-      ;(window as unknown as { __tgh: string[] }).__tgh = []
+      ;(window as unknown as { __puzel: string[] }).__puzel = []
       const orig = window.parent.postMessage.bind(window.parent)
       // en top-level parent === window, así que interceptamos los mensajes que el runtime emitiría
-      window.addEventListener('message', (e) => (window as unknown as { __tgh: unknown[] }).__tgh.push(e.data))
+      window.addEventListener('message', (e) => (window as unknown as { __puzel: unknown[] }).__puzel.push(e.data))
       void orig
     })
     await page.goto(`${url}/preview.html?id=${encodeURIComponent(item.id)}&mode=demo&theme=light`, { waitUntil: 'load', timeout: 45000 })
@@ -192,7 +192,7 @@ async function test(browser: Browser, url: string, item: Entry) {
 
 // semáforo global: máx 3 smoke simultáneos en la máquina (varios agentes en paralelo, RAM limitada)
 const SLOTS = 3
-const slotDir = (i: number) => join(tmpdir(), `tgh-smoke-slot-${i}`)
+const slotDir = (i: number) => join(tmpdir(), `puzel-smoke-slot-${i}`)
 async function acquire(): Promise<number> {
   for (;;) {
     for (let i = 0; i < SLOTS; i++) {

@@ -8,7 +8,7 @@ export interface CheckboxSalladshooterHotRattlesnake30Props {
 export function CheckboxSalladshooterHotRattlesnake30({ text = "Like", className }: CheckboxSalladshooterHotRattlesnake30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-salladshooter-hot-rattlesnake-30 " + className : "tgh-uiverse-checkbox-salladshooter-hot-rattlesnake-30"}
+      className={className ? "puzel-uiverse-checkbox-salladshooter-hot-rattlesnake-30 " + className : "puzel-uiverse-checkbox-salladshooter-hot-rattlesnake-30"}
       style={{ display: "contents" }}
     >
       <div className="like-wrapper">

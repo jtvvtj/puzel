@@ -6,7 +6,7 @@ export interface MaskHexagon2HorizontalHexagonProps {
 export function MaskHexagon2HorizontalHexagon({ className }: MaskHexagon2HorizontalHexagonProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <img

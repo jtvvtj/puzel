@@ -8,7 +8,7 @@ export interface ButtonAlessandrodesignEmptyRabbit96Props {
 export function ButtonAlessandrodesignEmptyRabbit96({ text = "Button", className }: ButtonAlessandrodesignEmptyRabbit96Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-alessandrodesign-empty-rabbit-96 " + className : "tgh-uiverse-button-alessandrodesign-empty-rabbit-96"}
+      className={className ? "puzel-uiverse-button-alessandrodesign-empty-rabbit-96 " + className : "puzel-uiverse-button-alessandrodesign-empty-rabbit-96"}
       style={{ display: "contents" }}
     >
       <div className="container"><button>{text}</button></div>

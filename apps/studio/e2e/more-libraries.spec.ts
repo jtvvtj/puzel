@@ -20,11 +20,11 @@ const lib = (library: string, title: string, missing: number) => ({
 test('invitación a descargar librerías: franja, diálogo y progreso', async ({ page }) => {
   let missing = 3
   let job: unknown = null
-  await page.route('**/__tgh/libs', (r) => r.fulfill({ json: [lib('fx', 'FX UI', missing), lib('motionx', 'Motion X', 0)] }))
-  await page.route('**/__tgh/libs/job', (r) => r.fulfill({ json: job }))
-  await page.route('**/__tgh/libs/fx/fetch?thumbs=1', async (r) => {
+  await page.route('**/__puzel/libs', (r) => r.fulfill({ json: [lib('fx', 'FX UI', missing), lib('motionx', 'Motion X', 0)] }))
+  await page.route('**/__puzel/libs/job', (r) => r.fulfill({ json: job }))
+  await page.route('**/__puzel/libs/fx/fetch?thumbs=1', async (r) => {
     expect(r.request().method()).toBe('POST')
-    expect(r.request().headers()['x-tgh-action']).toBe('fetch-lib')
+    expect(r.request().headers()['x-puzel-action']).toBe('fetch-lib')
     job = { lib: 'fx', running: true, ok: null, events: [{ phase: 'fetch', type: 'start', message: 'FX UI: descargando 3 piezas…', total: 3 }] }
     setTimeout(() => {
       missing = 0

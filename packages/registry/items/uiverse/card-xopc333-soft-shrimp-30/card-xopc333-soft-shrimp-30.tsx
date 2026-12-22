@@ -6,7 +6,7 @@ export interface CardXopc333SoftShrimp30Props {
 export function CardXopc333SoftShrimp30({ className }: CardXopc333SoftShrimp30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-xopc333-soft-shrimp-30 " + className : "tgh-uiverse-card-xopc333-soft-shrimp-30"}
+      className={className ? "puzel-uiverse-card-xopc333-soft-shrimp-30 " + className : "puzel-uiverse-card-xopc333-soft-shrimp-30"}
       style={{ display: "contents" }}
     >
       <div className="card">

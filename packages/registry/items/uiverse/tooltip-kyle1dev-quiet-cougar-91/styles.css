@@ -1,8 +1,8 @@
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper {
   position: relative;
   display: inline-block;
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper .tooltip-content {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper .tooltip-content {
   visibility: hidden;
   background: linear-gradient(to right, #000, #333);
   color: #fff;
@@ -27,17 +27,17 @@
   justify-content: center;
   gap: 8px;
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper:hover .tooltip-content {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper:hover .tooltip-content {
   visibility: visible;
   opacity: 1;
   transform: translateX(-50%) translateY(0);
   transition-delay: 0s;
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper:not(:hover) .tooltip-content {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-wrapper:not(:hover) .tooltip-content {
   visibility: visible;
   transition-delay: 0s, 0.4s;
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button {
   background: linear-gradient(to right, #333, #000);
   border: none;
   color: white;
@@ -56,24 +56,24 @@
     box-shadow 0.3s ease;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button:hover {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button:hover {
   background: linear-gradient(to right, #000, #333);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button:active {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button:active {
   background: #222;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   transform: scale(0.95);
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button .tooltip-text {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button .tooltip-text {
   position: relative;
   display: inline-block;
   transition: transform 0.4s ease;
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button:hover .tooltip-text {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-button:hover .tooltip-text {
   transform: translateY(-10px);
 }
-.tgh-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-content svg {
+.puzel-uiverse-tooltip-kyle1dev-quiet-cougar-91 .tooltip-content svg {
   fill: #fff;
   width: 16px;
   height: 16px;

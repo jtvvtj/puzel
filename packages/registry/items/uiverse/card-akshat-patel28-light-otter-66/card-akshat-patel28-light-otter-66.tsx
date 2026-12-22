@@ -8,7 +8,7 @@ export interface CardAkshatPatel28LightOtter66Props {
 export function CardAkshatPatel28LightOtter66({ text = "Wednesday, June 15th", className }: CardAkshatPatel28LightOtter66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-akshat-patel28-light-otter-66 " + className : "tgh-uiverse-card-akshat-patel28-light-otter-66"}
+      className={className ? "puzel-uiverse-card-akshat-patel28-light-otter-66 " + className : "puzel-uiverse-card-akshat-patel28-light-otter-66"}
       style={{ display: "contents" }}
     >
       <div className="card">

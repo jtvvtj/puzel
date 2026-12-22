@@ -1,4 +1,4 @@
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .input {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .input {
   min-width: 50px;
   width: 50px;
   transition-duration: 0.8s;
@@ -16,7 +16,7 @@
   background: linear-gradient(0deg, #141414ec, #00000cea, #00000cea, #141414ec);
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .page {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .page {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -30,13 +30,13 @@
   background-size: 10px 10px;
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .input:focus {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .input:focus {
   color: #999;
   width: 300px;
   outline-style: none;
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .search {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .search {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -45,7 +45,7 @@
   position: relative;
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .search .i {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .search .i {
   position: absolute;
   inset: -1px;
   display: block;
@@ -61,7 +61,7 @@
   );
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .search .span {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .search .span {
   width: 100%;
   height: 100%;
   background-color: #222;
@@ -70,7 +70,7 @@
   border-radius: 50px;
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .search .i:nth-child(3) {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .search .i:nth-child(3) {
   filter: blur(10px);
   background: linear-gradient(
     -35deg,
@@ -82,7 +82,7 @@
   inset: -2px;
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .search .i:nth-child(5) {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .search .i:nth-child(5) {
   background: linear-gradient(
     -35deg,
     #118cff 0%,
@@ -93,7 +93,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-input-javierbarroso-breezy-fireant-74 .search .icon {
+.puzel-uiverse-input-javierbarroso-breezy-fireant-74 .search .icon {
   position: absolute;
   pointer-events: none;
   transition-duration: 0.8s;
