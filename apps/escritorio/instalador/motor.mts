@@ -52,7 +52,8 @@ const nodo = cruzado ? await nodeDe(arch) : dirname(dirname(process.execPath))
 for (const f of ['bin/node', 'LICENSE', 'README.md', 'CHANGELOG.md', 'lib/node_modules/npm']) cpSync(join(nodo, f), join(t, 'node', f), { recursive: true, verbatimSymlinks: true, filter: (x) => !/(^|\/)__pycache__(\/|$)|\.pyc$/.test(x) })
 for (const x of ['npm', 'npx']) symlinkSync(`../lib/node_modules/npm/bin/${x}-cli.js`, join(t, 'node/bin', x))
 // lo que el código pide de su carpeta tiene que estar: si no, se vería recién en el computador de otra persona
-const NO_AQUI = /^(\.git|apps\/studio\/public\/thumbs)$/ // solo los usa la versión instalada con git
+// .git y las fotos solo los usa la versión instalada con git; las marcas de la revisión semanal existen recién cuando corre (sin ellas no hay avisos)
+const NO_AQUI = /^(\.git|apps\/studio\/public\/thumbs|data\/apps\/revision-semanal\.json)$/
 const pide = ['puzel', 'exporter', 'catalog'].flatMap((p) => readdirSync(join(t, 'packages', p, 'src'), { recursive: true }).filter((f) => /\.ts$/.test(String(f))).map((f) => readFileSync(join(t, 'packages', p, 'src', String(f)), 'utf8')))
 const falta = [...new Set(pide.flatMap((c) => [...c.matchAll(/join\(PUZEL_ROOT,\s*((?:'[^']+'(?:,\s*)?)+)\)/g)].map((m) => m[1]!.match(/[^',\s]+/g)!.join('/'))))].filter((f) => !NO_AQUI.test(f) && !existsSync(join(t, f)))
 if (falta.length) throw new Error(`Al motor le falta ${falta.join(', ')}.`)
