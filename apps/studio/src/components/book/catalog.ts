@@ -4,7 +4,8 @@
  */
 import MiniSearch, { type SearchResult } from 'minisearch'
 import type { ManifestEntry as FullEntry, ManifestIndexEntry as ManifestEntry } from '@puzel/registry/schema'
-import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry-index'
+import { categoryLabel, items as registryItems, librariesById } from '@/lib/registry-index'
+import { nombres, useIdioma } from '@/lib/idioma'
 import { normalize } from './text'
 import SIN_FOTO from '@/lib/sin-foto.json'
 import { collator, relevanceCompare } from './order'
@@ -30,7 +31,7 @@ export const bookItems: ManifestEntry[] = (() => {
 })()
 
 export const libTitle = (lib: string) => librariesById.get(lib)?.title ?? lib
-export const catLabel = (c: string) => CATEGORY_LABELS[c] ?? c
+export const catLabel = (c: string) => categoryLabel(c, useIdioma.getState().idioma)
 
 /** id real del registry (quita el sufijo del modo stress) */
 export const realId = (id: string) => id.split('#')[0]!
@@ -52,8 +53,12 @@ export const missingThumbs = new Set<string>(SIN_FOTO.map((i) => `${BASE}thumbs/
 export { normalize }
 
 let index: MiniSearch<ManifestEntry> | null = null
+let indexIdioma = ''
+/** Se arma de nuevo si cambia el idioma: las categorías se buscan por su nombre en español y en el idioma elegido. */
 function getIndex() {
-  if (index) return index
+  const idioma = useIdioma.getState().idioma
+  if (index && indexIdioma === idioma) return index
+  indexIdioma = idioma
   index = new MiniSearch<ManifestEntry>({
     idField: 'id',
     fields: ['title', 'name', 'tags', 'categories', 'libraryTitle', 'description'],
@@ -61,7 +66,7 @@ function getIndex() {
     processTerm: (t) => normalize(t),
     extractField: (doc, f) => {
       if (f === 'libraryTitle') return `${doc.library} ${libTitle(doc.library)}`
-      if (f === 'categories') return doc.categories.map((c) => `${c} ${catLabel(c)}`).join(' ')
+      if (f === 'categories') return doc.categories.map((c) => `${c} ${categoryLabel(c, 'es')}${idioma === 'es' ? '' : ` ${categoryLabel(c, idioma)}`}`).join(' ')
       if (f === 'name') return doc.name.replace(/-/g, ' ')
       const v = (doc as unknown as Record<string, unknown>)[f]
       return Array.isArray(v) ? v.join(' ') : String(v ?? '')
@@ -112,13 +117,7 @@ export function highlightTerms(q: string, hit?: SearchHit): string[] {
 // ---------------------------------------------------------------- orden
 
 export type SortKey = 'relevance' | 'name' | 'library' | 'recent'
-export const SORT_LABELS: Record<SortKey, string> = {
-  relevance: 'Relevancia',
-  name: 'Nombre (A–Z)',
-  library: 'Librería',
-  recent: 'Recientes',
-}
-
+export const SORT_LABELS = nombres<SortKey>('pantalla-barrido.orden', ['relevance', 'name', 'library', 'recent'])
 
 export function sortItems(list: ManifestEntry[], key: SortKey, hits?: Map<string, SearchHit>): ManifestEntry[] {
   const arr = [...list]

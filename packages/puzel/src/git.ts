@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { isAbsolute, join, resolve } from 'node:path'
+import { t as tr } from './idioma'
 
 export class GitError extends Error {}
 
@@ -28,7 +29,7 @@ export function gitDirDe(dir: string): { gitDir: string; comun: string } | null 
   } catch {
     return null
   }
-  if (st.isSymbolicLink()) throw new GitError('El .git de la app es un enlace: Puzel no lo sigue.')
+  if (st.isSymbolicLink()) throw new GitError(tr('motor-barrido.git.enlace'))
   let gitDir = g
   if (st.isFile()) {
     const m = /^gitdir:\s*(.+?)\s*$/m.exec(readFileSync(g, 'utf8'))
@@ -73,18 +74,18 @@ const LFS = /^git-lfs (clean|smudge|filter-process)( -- %f)?$/
 export function revisarConfig(gitDir: string, comun = gitDir) {
   for (const f of new Set([join(comun, 'config'), join(gitDir, 'config.worktree'), join(comun, 'config.worktree')])) {
     if (!existsSync(f)) continue
-    if (lstatSync(f).isSymbolicLink()) throw new GitError('La configuración de Git de esta carpeta es un enlace: por seguridad no la uso.')
+    if (lstatSync(f).isSymbolicLink()) throw new GitError(tr('motor-barrido.git.config_enlace'))
     const r = spawnSync('git', ['config', '--file', f, '--no-includes', '--list', '-z'], { encoding: 'utf8', env: { PATH: process.env.PATH, HOME: '/nonexistent', GIT_CONFIG_NOSYSTEM: '1', LC_ALL: 'C' } as NodeJS.ProcessEnv })
-    if (r.status !== 0) throw new GitError('No pude leer la configuración de Git de esta carpeta.')
+    if (r.status !== 0) throw new GitError(tr('motor-barrido.git.config_ilegible'))
     for (const par of r.stdout.split('\0').filter(Boolean)) {
       const [k, ...v] = par.split('\n')
       const clave = k!.toLowerCase()
       const valor = v.join('\n')
       // un remoto o rama llamado «--upload-pack=./x» llega a `git fetch <remoto>` como opción y corre ese programa
-      if (/^[^.]+\.-/.test(clave) || (/^branch\..+\.(remote|pushremote)$/.test(clave) && valor.startsWith('-'))) throw new GitError(`La configuración de Git de esta carpeta (.git/config) tiene «${k!.slice(0, 60)}», con un nombre que Git tomaría como una orden. Por seguridad no la uso: quítala de ahí, o pídele a alguien que la revise.`)
+      if (/^[^.]+\.-/.test(clave) || (/^branch\..+\.(remote|pushremote)$/.test(clave) && valor.startsWith('-'))) throw new GitError(tr('motor-barrido.git.config_orden', { clave: k!.slice(0, 60) }))
       if (/^filter\.lfs\.(clean|smudge|process)$/.test(clave) && LFS.test(valor)) continue
       if (clave === 'filter.lfs.required') continue
-      if (!PERMITIDAS.some((re) => re.test(clave))) throw new GitError(`La configuración de Git de esta carpeta (.git/config) tiene «${k!.slice(0, 60)}», que puede hacer que se ejecuten programas. Por seguridad no la uso: quítala de ahí, o pídele a alguien que la revise.`)
+      if (!PERMITIDAS.some((re) => re.test(clave))) throw new GitError(tr('motor-barrido.git.config_programas', { clave: k!.slice(0, 60) }))
     }
   }
 }
@@ -105,7 +106,7 @@ export interface Salida { ok: boolean; out: string; err: string; bytes?: Buffer 
 /** Corre git en la carpeta de la app, sin shell, con su `.git` revisado. */
 export function correr(dir: string, args: string[], o: Opciones = {}): Salida {
   const g = gitDirDe(dir)
-  if (!g) throw new GitError('Esta carpeta todavía no tiene Git.')
+  if (!g) throw new GitError(tr('motor-barrido.git.sin_git'))
   revisarConfig(g.gitDir, g.comun)
   return correrEn(dir, g.gitDir, args, o)
 }
@@ -121,7 +122,7 @@ export function correrEn(dir: string, gitDir: string, args: string[], o: Opcione
   Object.assign(env, o.env)
   const r = spawnSync('git', [...base, ...(o.persona ? [] : sinPersona), ...args], { cwd: dir, input: o.entrada === undefined ? undefined : Buffer.from(o.entrada, 'utf8'), encoding: 'buffer', maxBuffer: 256 * 1024 * 1024, timeout: o.timeout ?? 120_000, env: env as NodeJS.ProcessEnv })
   const s: Salida = { ok: r.status === 0, out: o.bytes ? '' : (r.stdout?.toString('utf8') ?? ''), err: (r.stderr?.toString('utf8') || r.error?.message || '').trim(), ...(o.bytes ? { bytes: r.stdout ?? Buffer.alloc(0) } : {}) }
-  if (!s.ok && !o.aunqueFalle) throw new GitError(`Git no pudo: ${s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? ''}`)
+  if (!s.ok && !o.aunqueFalle) throw new GitError(tr('motor-barrido.git.no_pudo', { error: s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? '' }))
   return s
 }
 

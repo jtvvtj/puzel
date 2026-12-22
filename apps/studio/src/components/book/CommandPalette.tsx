@@ -91,18 +91,18 @@ export function CommandPalette() {
           },
         })),
       ),
-      { key: 'n:fav', text: 'Favoritos', icon: <Heart />, label: t('piezas.paleta.ver_favoritos'), run: () => (setLibraryView({ kind: 'favorites' }), navigate({ to: '/book' })) },
+      { key: 'n:fav', text: `Favoritos ${t('piezas.paleta.ver_favoritos')}`, icon: <Heart />, label: t('piezas.paleta.ver_favoritos'), run: () => (setLibraryView({ kind: 'favorites' }), navigate({ to: '/book' })) },
       ...collections.map((c) => ({
         key: 'c:' + c.id,
-        text: `Colección ${c.name}`,
+        text: `Colección ${t('piezas.paleta.coleccion_label', { nombre: c.name })}`,
         icon: <FolderOpen />,
         label: t('piezas.paleta.coleccion_label', { nombre: c.name }),
         hint: `${c.itemIds.length}`,
         run: () => (setLibraryView({ kind: 'collection', id: c.id }), navigate({ to: '/book' })),
       })),
-      { key: 'n:apps', text: 'Apps catálogo', icon: <Boxes />, label: t('piezas.paleta.catalogo_apps'), run: () => navigate({ to: '/apps' }) },
-      { key: 'n:res', text: 'Más letras íconos dibujos recursos', icon: <Library />, label: t('piezas.paleta.mas_recursos'), run: () => navigate({ to: '/resources' }) },
-      { key: 'n:theme', text: 'Tema oscuro claro', icon: theme === 'dark' ? <Sun /> : <Moon />, label: theme === 'dark' ? t('piezas.paleta.tema_claro') : t('piezas.paleta.tema_oscuro'), run: toggle },
+      { key: 'n:apps', text: `Apps catálogo ${t('piezas.paleta.catalogo_apps')}`, icon: <Boxes />, label: t('piezas.paleta.catalogo_apps'), run: () => navigate({ to: '/apps' }) },
+      { key: 'n:res', text: `Más letras íconos dibujos recursos ${t('piezas.paleta.mas_recursos')}`, icon: <Library />, label: t('piezas.paleta.mas_recursos'), run: () => navigate({ to: '/resources' }) },
+      { key: 'n:theme', text: `Tema oscuro claro ${t('piezas.paleta.tema_oscuro')} ${t('piezas.paleta.tema_claro')}`, icon: theme === 'dark' ? <Sun /> : <Moon />, label: theme === 'dark' ? t('piezas.paleta.tema_claro') : t('piezas.paleta.tema_oscuro'), run: toggle },
     ]
     const nq = normalize(q.trim())
     const van = nav.filter((n) => !nq || normalize(n.text).includes(nq)).map((n) => ({ ...n, group: t('piezas.paleta.ir_a') }))

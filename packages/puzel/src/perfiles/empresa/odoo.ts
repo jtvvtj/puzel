@@ -5,6 +5,7 @@
  * En Odoo los contactos los ven todos los empleados de la empresa (así está hecho); «solo lo mío» existe en ventas y
  * CRM, que no se instalan: WEB-08 queda «no aplica». Multiempresa sí (res.company y company_ids del usuario).
  */
+import { t as tr } from '../../idioma'
 import { randomBytes } from 'node:crypto'
 import { pedir, type Adaptador, type Factura, type Intento, type Sesion } from './adaptador'
 
@@ -29,7 +30,7 @@ export function adaptadorOdoo(o: OpcOdoo): Adaptador {
   const rpc = async (service: string, method: string, args: unknown[]): Promise<unknown> => {
     const x = await pedir(o.base, 'POST', '/jsonrpc', { cuerpo: { jsonrpc: '2.0', method: 'call', params: { service, method, args } }, timeout: 120_000 })
     const j = x.json as { result?: unknown; error?: { message?: string; data?: { message?: string; name?: string } } } | null
-    if (x.estado !== 200 || !j) throw new ErrorOdoo(`Odoo respondió ${x.estado}`, x.estado)
+    if (x.estado !== 200 || !j) throw new ErrorOdoo(tr('motor-empresa.odoo_respondio', { estado: x.estado }), x.estado)
     if (j.error) throw new ErrorOdoo(`${(j.error.data?.name ?? '').split('.').pop()}: ${j.error.data?.message ?? j.error.message ?? 'error'}`.replace(/\s+/g, ' ').slice(0, 200), 200)
     return j.result
   }
@@ -48,7 +49,7 @@ export function adaptadorOdoo(o: OpcOdoo): Adaptador {
     if (ids.has(xmlid)) return ids.get(xmlid)!
     const [modulo, nombre] = xmlid.split('.')
     const r = (await ejecutar(s, 'ir.model.data', 'search_read', [[['module', '=', modulo], ['name', '=', nombre]]], { fields: ['res_id'], limit: 1 })) as { res_id: number }[]
-    if (!r[0]) throw new Error(`No encontré ${xmlid} en Odoo.`)
+    if (!r[0]) throw new Error(tr('motor-empresa.odoo_no_encontre', { que: xmlid }))
     ids.set(xmlid, r[0].res_id)
     return r[0].res_id
   }
@@ -57,7 +58,7 @@ export function adaptadorOdoo(o: OpcOdoo): Adaptador {
   const prepararBodega = async (s: Sesion) => {
     if (bodega.stock) return
     const [w] = (await ejecutar(s, 'stock.warehouse', 'search_read', [[]], { fields: ['lot_stock_id', 'out_type_id'], limit: 1 })) as { lot_stock_id: [number]; out_type_id: [number] }[]
-    if (!w) throw new Error('Odoo no tiene bodega (¿está el módulo de inventario?).')
+    if (!w) throw new Error(tr('motor-empresa.dice.odoo_no_tiene_bodega_esta_el_modulo_de_inventario'))
     bodega.stock = w.lot_stock_id[0]
     bodega.salida = w.out_type_id[0]
     bodega.clientes = await ref(s, 'stock.stock_location_customers')
@@ -81,12 +82,12 @@ export function adaptadorOdoo(o: OpcOdoo): Adaptador {
       { metodo: 'POST', ruta: '/jsonrpc', cuerpo: { jsonrpc: '2.0', method: 'call', params: { service: 'object', method: 'execute_kw', args: [o.db, 2, 'clave-inventada', 'res.partner', 'search_read', [[]], { fields: ['name'] }] } } },
       '/web/image/res.partner/3/avatar_128',
     ],
-    noAplica: { 'WEB-08': 'En Odoo los contactos los ven todos los empleados de la empresa (así está hecho); «solo lo mío» existe en ventas y CRM, que no instalé.' },
-    noSabe: o.respaldo ? {} : { respaldar: 'No sé cómo respaldar esta instalación de Odoo.', restaurar: 'No sé cómo restaurarla.' },
+    noAplica: { 'WEB-08': tr('motor-empresa.dice.en_odoo_los_contactos_los_ven_todos_los_empleados_de_la_empresa_asi_es') },
+    noSabe: o.respaldo ? {} : { respaldar: tr('motor-empresa.dice.no_se_como_respaldar_esta_instalacion_de_odoo'), restaurar: tr('motor-empresa.dice.no_se_como_restaurarla') },
     acciones: {
       async entrarAdmin() {
         const uid = await rpc('common', 'login', [o.db, o.admin.login, o.admin.clave]).catch(() => false)
-        if (!uid) throw new Error('Odoo no me dejó entrar como administrador.')
+        if (!uid) throw new Error(tr('motor-empresa.dice.odoo_no_me_dejo_entrar_como_administrador'))
         adminSesion = { usuario: o.admin.login, id: String(uid), datos: { clave: o.admin.clave } }
         return adminSesion
       },
@@ -190,9 +191,9 @@ export function adaptadorOdoo(o: OpcOdoo): Adaptador {
           const [p] = (await ejecutar(s, 'stock.picking', 'read', [[pk], ['move_ids']])) as { move_ids: number[] }[]
           await ejecutar(s, 'stock.move', 'write', [p!.move_ids, { quantity: cantidad, picked: true }])
           const r = await ejecutar(s, 'stock.picking', 'button_validate', [[pk]])
-          if (r && typeof r === 'object') throw new ErrorOdoo('Odoo pidió confirmar en un asistente (no validó)', 200)
+          if (r && typeof r === 'object') throw new ErrorOdoo(tr('motor-empresa.dice.odoo_pidio_confirmar_en_un_asistente_no_valido'), 200)
           const [d] = (await ejecutar(s, 'stock.picking', 'read', [[pk], ['state']])) as { state: string }[]
-          if (d?.state !== 'done') throw new ErrorOdoo(`el despacho quedó «${d?.state}»`, 200)
+          if (d?.state !== 'done') throw new ErrorOdoo(tr('motor-empresa.odoo_despacho', { estado: d?.state }), 200)
         })
       },
       async leerStock(s, producto) {

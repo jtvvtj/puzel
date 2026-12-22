@@ -12,10 +12,11 @@ import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
 import { PUZEL_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
+import { t as tr } from './idioma'
 
 const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
-export const NO_AISLA = 'En este computador no puedo aislar al asistente del resto de tus archivos, así que no lo abro. Funciona en Linux y en Windows con WSL. Escribe «puzel doctor» en la terminal: dice si se puede arreglar.'
-export const CLAUDE_VENCIDA = 'Tu sesión de Claude Code venció. Ábrelo una vez en la terminal para renovarla y vuelve a intentar.'
+export const noAisla = () => tr('motor-barrido.encierro.no_aisla')
+export const claudeVencida = () => tr('motor-barrido.encierro.claude_vencida')
 
 /** PUZEL_SIN_ENCIERRO=1 es la única forma de correrlo sin aislar, y la elige quien abre el Studio. */
 export const sePuedeAislar = () => puedeEncerrar() || !!process.env.PUZEL_SIN_ENCIERRO
@@ -34,7 +35,7 @@ export function credencial(agente: AgentName, modelo: string, env: NodeJS.Proces
     if (env.CLAUDE_CODE_OAUTH_TOKEN) return { archivos: {}, env: { CLAUDE_CODE_OAUTH_TOKEN: env.CLAUDE_CODE_OAUTH_TOKEN } }
     // solo el pase de corta duración: el que sirve para renovar la sesión se queda fuera
     const o = leerJson(join(env.CLAUDE_CONFIG_DIR ?? join(env.HOME ?? homedir(), '.claude'), '.credentials.json'))?.claudeAiOauth
-    if (typeof o?.accessToken !== 'string' || (o.expiresAt && Number(o.expiresAt) < Date.now() + 10 * 60_000)) throw new Error(CLAUDE_VENCIDA)
+    if (typeof o?.accessToken !== 'string' || (o.expiresAt && Number(o.expiresAt) < Date.now() + 10 * 60_000)) throw new Error(claudeVencida())
     return { archivos: {}, env: { CLAUDE_CODE_OAUTH_TOKEN: o.accessToken } }
   }
   const todas = leerJson(join(env.XDG_DATA_HOME ?? join(env.HOME ?? homedir(), '.local', 'share'), 'opencode', 'auth.json'))
@@ -59,7 +60,7 @@ function programa(nombre: string, path = process.env.PATH ?? ''): string {
       if (statSync(f).isFile()) return realpathSync(f)
     } catch {}
   }
-  throw new Error(`No encuentro el programa ${nombre}.`)
+  throw new Error(tr('motor-barrido.encierro.sin_programa', { nombre }))
 }
 
 /** Carpetas prestadas en uso: si el Studio se cierra a mitad de camino, la clave no queda en el disco. */
@@ -76,7 +77,7 @@ export interface Encerrado {
   limpiar: () => void
 }
 export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
-  if (!puedeEncerrar()) throw new Error(NO_AISLA)
+  if (!puedeEncerrar()) throw new Error(noAisla())
   const cred = credencial(agente, modelo)
   const exe = programa(agente)
   const nodo = carpetaDeNode(dirname(dirname(realpathSync(process.execPath))))

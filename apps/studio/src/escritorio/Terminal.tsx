@@ -229,7 +229,7 @@ function Anclar({ actual, alElegir }: { actual?: Lado; alElegir: (l: Lado) => vo
       <Bot n={t('pantalla-chat.terminal.anclar_menu')} alPulsar={() => setAbierto((x) => !x)}><I d={D.anclaAbajo} /></Bot>
       {abierto && (
         <div role="menu" aria-label={t('pantalla-chat.terminal.anclar')} className="absolute top-11 right-0 z-30 w-48 rounded-xl bg-[#202224] p-1.5 text-[15px] shadow-[0_8px_28px_rgb(0_0_0/0.5)]">
-          {LADOS.map(([l]) => <button key={l} type="button" role="menuitem" disabled={l === actual} onClick={() => (setAbierto(false), alElegir(l))} className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 disabled:opacity-50">{t(LADO_CLAVE[l])}</button>)}
+          {LADOS.map((l) => <button key={l} type="button" role="menuitem" disabled={l === actual} onClick={() => (setAbierto(false), alElegir(l))} className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-white hover:bg-white/10 disabled:opacity-50">{t(LADO_CLAVE[l])}</button>)}
         </div>
       )}
     </div>

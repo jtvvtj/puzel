@@ -7,6 +7,7 @@ import { evArchivo, evidencia, lineaDe, todas, type Archivo } from './leer'
 import type { Ctx } from './contexto'
 import type { Modelo } from './modelo'
 import type { Evidencia, Ruta } from './tipos'
+import { t as tr } from '../idioma'
 
 export interface Cuerpo { ruta: Ruta; comp: string; a: Archivo; ini: number; fin: number }
 export interface Servir {
@@ -175,7 +176,7 @@ export function servir(ctx: Ctx, m: Modelo): Servir {
   const astro = dep(/^astro$/)
   if (astro) {
     const adapter = ctx.tieneDep(/^@astrojs\/(node|vercel|netlify|cloudflare|deno)$/)
-    fw('Astro', adapter ? `SSR (${adapter.nombre.replace('@astrojs/', '')})` : 'estático', [astro.ev, ...(adapter ? [adapter.ev] : [])])
+    fw('Astro', adapter ? `SSR (${adapter.nombre.replace('@astrojs/', '')})` : tr('motor-arquitectura.estatico'), [astro.ev, ...(adapter ? [adapter.ev] : [])])
     if (adapter) {
       ssr = true
       m.comp({ id: 'servidor:web', capa: 'servidor', tipo: 'web', nombre: 'Astro', tecnologia: `Astro · ${adapter.nombre.replace('@astrojs/', '')}`, evidencia: [astro.ev, adapter.ev], confianza: 'alta' })
@@ -258,7 +259,7 @@ export function servir(ctx: Ctx, m: Modelo): Servir {
     if (nombre === 'NestJS') for (const a of codigo.filter((x) => /@(Cron|Interval|Timeout)\(/.test(x.texto))) {
       const xs = todas(a, /@(Cron|Interval)\(\s*([^)]*)\)/)
       if (!xs.length) continue
-      m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: '@nestjs/schedule', padre: 'servidor:api', evidencia: xs.slice(0, 3).map((x) => evidencia(a, x.index!)), confianza: 'alta', detalle: { tareas: xs.slice(0, 20).map((x) => ({ nombre: /(?:async\s+)?(\w+)\s*\(/.exec(a.texto.slice(x.index! + x[0].length, x.index! + x[0].length + 200))?.[1] ?? a.ruta.split('/').pop()!, cada: x[2]!.replace(/CronExpression\./, '').slice(0, 40) })) } })
+      m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: '@nestjs/schedule', padre: 'servidor:api', evidencia: xs.slice(0, 3).map((x) => evidencia(a, x.index!)), confianza: 'alta', detalle: { tareas: xs.slice(0, 20).map((x) => ({ nombre: /(?:async\s+)?(\w+)\s*\(/.exec(a.texto.slice(x.index! + x[0].length, x.index! + x[0].length + 200))?.[1] ?? a.ruta.split('/').pop()!, cada: x[2]!.replace(/CronExpression\./, '').slice(0, 40) })) } })
     }
     const usados = archivosFw.filter((a) => new RegExp(`['"]${d.nombre.replace(/[/@]/g, (c) => `\\${c}`)}['"]`).test(a.texto))
     if (cuerpos.some((c) => c.comp === 'servidor:api') || usados.length) {
@@ -452,17 +453,17 @@ export function servir(ctx: Ctx, m: Modelo): Servir {
     const forma = ssr || renderiza ? 'SSR' : vite || spaLib ? 'SPA' : 'HTML'
     const lib = spaLib ? ({ react: 'React', vue: 'Vue', svelte: 'Svelte', 'solid-js': 'Solid', preact: 'Preact', '@angular/core': 'Angular' } as Record<string, string>)[spaLib.nombre] : undefined
     if (vite && !ssr) fw('Vite', `SPA${lib ? ` · ${lib}` : ''}`, [vite.ev])
-    m.comp({ id: 'cliente:navegador', capa: 'cliente', tipo: 'navegador', nombre: 'Navegador', tecnologia: [(renderiza || estatico) && (!lib || !paginas) ? 'HTML' : lib, (renderiza || estatico) && !paginas && !ssr && !vite ? 'SSR' : forma].filter(Boolean).join(' · '), evidencia: [...(spaLib ? [spaLib.ev] : []), ...(vite ? [vite.ev] : []), ...(renderiza ? [buscarEn(renderiza, /res\.render\(|view engine|render_template\(|TemplateResponse\(|c\.HTML\(|ExecuteTemplate\(|reply\.view\(|@fastify\/view|c\.html\(/)] : []), ...(estatico && !renderiza ? [buscarEn(estatico, /express\.static\(|serveStatic\(|@fastify\/static|StaticFiles\(|http\.FileServer|send_from_directory|sendFile\(/)] : [])].concat(!spaLib && !vite && !renderiza && !estatico ? frameworks.flatMap((f) => f.evidencia).slice(0, 1) : []), confianza: 'alta' })
+    m.comp({ id: 'cliente:navegador', capa: 'cliente', tipo: 'navegador', nombre: tr('motor-arquitectura.navegador'), tecnologia: [(renderiza || estatico) && (!lib || !paginas) ? 'HTML' : lib, (renderiza || estatico) && !paginas && !ssr && !vite ? 'SSR' : forma].filter(Boolean).join(' · '), evidencia: [...(spaLib ? [spaLib.ev] : []), ...(vite ? [vite.ev] : []), ...(renderiza ? [buscarEn(renderiza, /res\.render\(|view engine|render_template\(|TemplateResponse\(|c\.HTML\(|ExecuteTemplate\(|reply\.view\(|@fastify\/view|c\.html\(/)] : []), ...(estatico && !renderiza ? [buscarEn(estatico, /express\.static\(|serveStatic\(|@fastify\/static|StaticFiles\(|http\.FileServer|send_from_directory|sendFile\(/)] : [])].concat(!spaLib && !vite && !renderiza && !estatico ? frameworks.flatMap((f) => f.evidencia).slice(0, 1) : []), confianza: 'alta' })
   }
   // una API HTTP sin cliente en el repo (backend de una SPA o app de otro repo): «Clientes de la API», como con API Gateway
   if (!m.hay('cliente:navegador') && !movil && m.hay('servidor:api') && m.get('servidor:api')!.tipo === 'api' && cuerpos.filter((c) => c.comp === 'servidor:api').length >= 2) {
     const c0 = cuerpos.find((c) => c.comp === 'servidor:api')!
-    m.comp({ id: 'cliente:navegador', capa: 'cliente', tipo: 'navegador', nombre: 'Clientes de la API', tecnologia: 'HTTP', evidencia: [evidencia(c0.a, c0.ini)], origen: 'config', confianza: 'media' })
+    m.comp({ id: 'cliente:navegador', capa: 'cliente', tipo: 'navegador', nombre: tr('motor-arquitectura.clientes_api'), tecnologia: 'HTTP', evidencia: [evidencia(c0.a, c0.ini)], origen: 'config', confianza: 'media' })
   }
-  if (movil) m.comp({ id: 'cliente:movil', capa: 'cliente', tipo: 'movil', nombre: 'App móvil', tecnologia: ({ expo: 'Expo · React Native', 'react-native': 'React Native', '@capacitor/core': 'Capacitor', '@ionic/react': 'Ionic', '@ionic/angular': 'Ionic', nativescript: 'NativeScript' } as Record<string, string>)[movil.nombre], evidencia: [movil.ev], confianza: 'alta' })
+  if (movil) m.comp({ id: 'cliente:movil', capa: 'cliente', tipo: 'movil', nombre: tr('motor-arquitectura.app_movil'), tecnologia: ({ expo: 'Expo · React Native', 'react-native': 'React Native', '@capacitor/core': 'Capacitor', '@ionic/react': 'Ionic', '@ionic/angular': 'Ionic', nativescript: 'NativeScript' } as Record<string, string>)[movil.nombre], evidencia: [movil.ev], confianza: 'alta' })
   const admin = cuerpos.filter((c) => /(^|\/)admin(\/|$)/.test(c.ruta.ruta))
   const adminPag = codigo.find((a) => /(^|\/)(admin|dashboard\/admin)\//i.test(a.ruta) && /\.(tsx|jsx|vue|svelte|astro)$/.test(a.ruta))
-  if (admin.length || adminPag) m.comp({ id: 'cliente:admin', capa: 'cliente', tipo: 'admin', nombre: 'Administración', tecnologia: admin.length ? `${admin.length} ${admin.length === 1 ? 'ruta' : 'rutas'} /admin` : undefined, evidencia: [...(adminPag ? [evArchivo(adminPag.ruta)] : []), ...admin.slice(0, 2).map((c) => evidencia(c.a, c.ini))], confianza: 'media' })
+  if (admin.length || adminPag) m.comp({ id: 'cliente:admin', capa: 'cliente', tipo: 'admin', nombre: tr('motor-arquitectura.administracion'), tecnologia: admin.length ? tr('motor-arquitectura.rutas_admin', { n: admin.length }) : undefined, evidencia: [...(adminPag ? [evArchivo(adminPag.ruta)] : []), ...admin.slice(0, 2).map((c) => evidencia(c.a, c.ini))], confianza: 'media' })
 
   // funciones Lambda escritas como handlers (lambda.Start en Go, lambda_handler en Python, handler(event) en JS)
   if (!m.hay('servidor:web') && !m.hay('servidor:api')) {
@@ -482,7 +483,7 @@ export function servir(ctx: Ctx, m: Modelo): Servir {
       const ev = evFetch(/\b(fetch|axios(?:\.\w+)?|ky(?:\.\w+)?|\$fetch|useFetch|ofetch|api\.\w+)\(\s*[`'"](?:\$\{[^}]+\})?\/(api|graphql|trpc)?/)
       const trpcCli = ctx.tieneDep(/^@trpc\/(client|react-query|next)$/)
       const gql = ctx.tieneDep(/^(@apollo\/client|urql|graphql-request|@urql\/\w+)$/)
-      m.unir({ de: 'cliente:navegador', a: 'servidor:api', protocolo: trpcCli ? 'trpc' : gql ? 'graphql' : (renderiza || django || rails || laravel) && !ev.length ? 'https' : 'rest', modo: 'sincrona', acceso: 'ambas', evidencia: [...ev, ...(trpcCli ? [trpcCli.ev] : gql ? [gql.ev] : []), ...m.get('cliente:navegador')!.evidencia.filter(() => !ev.length).slice(0, 1)], confianza: ev.length || trpcCli || gql || renderiza || estatico ? 'alta' : 'media', nota: renderiza ? 'HTML (plantillas del servidor)' : sirveEstatico ? 'la API también entrega la página' : undefined })
+      m.unir({ de: 'cliente:navegador', a: 'servidor:api', protocolo: trpcCli ? 'trpc' : gql ? 'graphql' : (renderiza || django || rails || laravel) && !ev.length ? 'https' : 'rest', modo: 'sincrona', acceso: 'ambas', evidencia: [...ev, ...(trpcCli ? [trpcCli.ev] : gql ? [gql.ev] : []), ...m.get('cliente:navegador')!.evidencia.filter(() => !ev.length).slice(0, 1)], confianza: ev.length || trpcCli || gql || renderiza || estatico ? 'alta' : 'media', nota: renderiza ? tr('motor-arquitectura.nota.plantillas') : sirveEstatico ? tr('motor-arquitectura.nota.entrega_pagina') : undefined })
     }
   }
   if (m.hay('cliente:movil') && servidor) m.unir({ de: 'cliente:movil', a: servidor, protocolo: 'rest', modo: 'sincrona', acceso: 'ambas', evidencia: evFetch(/\bfetch\(\s*[`'"]https?:\/\//), confianza: 'media' })

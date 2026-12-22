@@ -9,6 +9,7 @@ import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { t as tr } from '@/lib/idioma'
 import { pedir, textoDe, useDatos, useMia, type Opciones, type Resumen } from '@/lib/taller'
+import { textoIdea } from '@/lib/textos-reglas'
 
 export function CrearPage() {
   const { app, tipo, desc, nombre } = useSearch({ from: '/crear' })
@@ -157,12 +158,12 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
           </Caja>
           {!!t.funciones.length && (
             <Caja>
-              <Cabeza nota={t.grandes.length ? tr('pantalla-crear.formulario.funciones.nota', { nombres: t.grandes.slice(0, 2).join(' y ') }) : undefined}>{tr('pantalla-crear.formulario.funciones.titulo')}</Cabeza>
+              <Cabeza nota={t.grandes.length ? tr('pantalla-crear.formulario.funciones.nota', { nombres: t.grandes.slice(0, 2).join(tr('servicios-gasto.gasto.join_y')) }) : undefined}>{tr('pantalla-crear.formulario.funciones.titulo')}</Cabeza>
               <div className="grid gap-x-6 gap-y-1 px-5 py-3.5 sm:grid-cols-2">
                 {t.funciones.map((f) => (
                   <label key={f} className="flex min-h-9 cursor-pointer items-center gap-3">
                     <input type="checkbox" className="puzel-check !size-5" checked={d.funciones.includes(f)} onChange={(e) => setD({ ...d, funciones: e.target.checked ? [...d.funciones, f] : d.funciones.filter((x) => x !== f) })} />
-                    {f}
+                    {textoIdea(tr, f)}
                   </label>
                 ))}
               </div>

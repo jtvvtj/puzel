@@ -30,10 +30,12 @@ function tokenDe(usuario: string): string {
   return r.stdout.trim()
 }
 
-export const CLAVES: [RegExp, string][] = [
-  [/gh[opsu]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/, 'una clave de GitHub'], [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'una llave privada'], [/sk_live_[A-Za-z0-9]{16,}|rk_live_[A-Za-z0-9]{16,}/, 'una clave de Stripe'],
-  [/APP_USR-\d{10,}-/, 'una clave de Mercado Pago'], [/\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{16,}/, 'una clave de Resend'], [/sk-(ant|proj|or)-[A-Za-z0-9_-]{20,}/, 'una clave de una IA'], [/(AKIA|ASIA)[0-9A-Z]{16}/, 'una clave de Amazon'], [/AIza[0-9A-Za-z_-]{35}/, 'una clave de Google'], [/xox[abprs]-\d{6,}/, 'una clave de Slack'],
+/** Qué claves se reconocen y cómo se nombra cada una (motor-barrido.clave.<nombre>). */
+const PATRONES: [RegExp, string][] = [
+  [/gh[opsu]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/, 'github'], [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'privada'], [/sk_live_[A-Za-z0-9]{16,}|rk_live_[A-Za-z0-9]{16,}/, 'stripe'],
+  [/APP_USR-\d{10,}-/, 'mercado_pago'], [/\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{16,}/, 'resend'], [/sk-(ant|proj|or)-[A-Za-z0-9_-]{20,}/, 'ia'], [/(AKIA|ASIA)[0-9A-Z]{16}/, 'amazon'], [/AIza[0-9A-Za-z_-]{35}/, 'google'], [/xox[abprs]-\d{6,}/, 'slack'],
 ]
+export const claves = (): [RegExp, string][] => PATRONES.map(([re, k]) => [re, tr(`motor-barrido.clave.${k}`)])
 
 export function nombreLibre(x: string): string {
   return x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 80) || 'mi-app'
@@ -59,7 +61,7 @@ export function copiarAGitHub(raiz: string, id: string, o: { usuario: string; no
     git(['read-tree', v.id])
     git(['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', '.puzel', '.opencode', '.claude', '.mcp.json', 'opencode.json'])
     const arbol = git(['write-tree'])
-    for (const [re, que] of CLAVES) {
+    for (const [re, que] of claves()) {
       const r = spawnSync('git', ['grep', '-a', '-l', '-E', '-e', re.source.replace(/\\d/g, '[0-9]').replace(/\\b/g, ''), arbol], { env, cwd: tmp, encoding: 'utf8' })
       if (r.status === 0) throw new NoCopia(tr('git-cambios.copia.no_subi_clave_app', { que, archivo: r.stdout.trim().split('\n')[0]!.split(':').pop() }))
       if (r.status !== 1) throw new NoCopia(tr('git-cambios.copia.no_revisar_claves'))

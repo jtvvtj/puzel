@@ -10,6 +10,7 @@ import type { Tool } from '@modelcontextprotocol/sdk/types.js'
 import { frena } from '../puente-servicios'
 import { escribirEnApp, tapar, uno } from './leer'
 import type { ProveedorCuenta, TipoComponente } from './tipos'
+import { t as tr } from '../idioma'
 
 export interface RecursoCuenta {
   tipo: TipoComponente
@@ -69,7 +70,7 @@ async function leerCon(c: Conexion, nombres: (string | RegExp)[], args: Record<s
   if (!h) return null
   const motivo = frena(h, args)
   if (motivo) {
-    errores.push(`${h.name}: no se llamó (${motivo})`)
+    errores.push(tr('motor-arquitectura.no_llamo', { nombre: h.name, motivo }))
     return null
   }
   try {
@@ -190,7 +191,7 @@ const aws: FuenteDescubrimiento = {
     const recursos: RecursoCuenta[] = []
     const hs = await c.herramientas()
     const h = hs.find((x) => /^(call_aws|aws_cli|run_aws_cli|use_aws)$/.test(x.name))
-    if (!h) return { proveedor: 'aws', fecha: ahora(), recursos, errores: ['La cuenta de AWS no ofrece una herramienta para leer (call_aws).'] }
+    if (!h) return { proveedor: 'aws', fecha: ahora(), recursos, errores: [tr('motor-arquitectura.aws_sin_leer')] }
     const regiones = [...new Set(o.regiones.length ? o.regiones : ['us-east-1'])].slice(0, 4)
     for (const region of regiones) {
       for (const [sub, tipo, servicio, clave] of COMANDOS_AWS) {

@@ -10,7 +10,7 @@ import { ElegirModelo } from '@/components/ElegirModelo'
 import { Selector } from '@/components/Selector'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { chat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
+import { chat, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
@@ -178,7 +178,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         <div className="relative min-w-0 flex-1">
           <button type="button" className="flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left hover:bg-accent" aria-expanded={verLista} onClick={() => setVerLista((v) => !v)}>
             <L.History className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-            <span className="truncate font-medium">{c?.titulo ?? t('pantalla-chat.chat.conversacion_nueva')}</span>
+            <span className="truncate font-medium">{c ? tituloDeChat(c.titulo) : t('pantalla-chat.chat.conversacion_nueva')}</span>
             <L.ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
           </button>
           {verLista && (
@@ -187,13 +187,13 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
               {l?.conversaciones.map((x) => (
                 <div key={x.id} className={cn('group flex items-center rounded-md', x.id === conv && 'bg-accent')}>
                   <button type="button" role="menuitem" className="min-w-0 flex-1 px-3 py-2 text-left" onClick={() => elegir(x.id)}>
-                    <span className="block truncate">{x.titulo}</span>
+                    <span className="block truncate">{tituloDeChat(x.titulo)}</span>
                     <span className="block text-xs text-muted-foreground">{new Date(x.cambiado).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' })}{l.trabajando === x.id ? t('pantalla-chat.chat.respondiendo') : ''}</span>
                   </button>
                   <button
                     type="button"
                     className="mr-1 rounded p-1.5 text-muted-foreground opacity-0 group-hover:opacity-100 hover:bg-background focus-visible:opacity-100"
-                    aria-label={t('pantalla-chat.chat.borrar', { titulo: x.titulo })}
+                    aria-label={t('pantalla-chat.chat.borrar', { titulo: tituloDeChat(x.titulo) })}
                     onClick={() => void chat.borrar(app, x.id).then(() => (x.id === conv && elegir(null), cargar()), (e) => setError(textoDe(e)))}
                   >
                     <L.Trash2 className="size-3.5" />

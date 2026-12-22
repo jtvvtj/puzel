@@ -9,6 +9,7 @@ import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { t as tr } from '../idioma'
 
 export const VERSIONES = {
   npm: { eslint: '10.17.0', 'typescript-eslint': '8.76.0', typescript: '6.0.3', jscpd: '5.4.4' },
@@ -90,14 +91,14 @@ async function armar(final: string, versiones: object, hacer: (tmp: string) => P
     rmSync(tmp, { recursive: true, force: true })
   }
 }
-const SIN_RED = 'No pude bajar las herramientas que miden el código. Revisa que haya internet y vuelve a intentarlo.'
+const sinRed = () => tr('motor-barrido.limpio.sin_red')
 
 async function armarNpm(c: string): Promise<string | null> {
   return armar(join(c, 'npm'), VERSIONES.npm, async (tmp) => {
     writeFileSync(join(tmp, 'package.json'), JSON.stringify({ name: 'puzel-herramientas', private: true, dependencies: VERSIONES.npm }, null, 2))
     const npm = npmCli()
     const r = await correr(npm.bin, [...npm.pre, 'install', '--prefix', tmp, '--no-audit', '--no-fund', '--ignore-scripts', '--omit=dev', '--loglevel=error', '--update-notifier=false'], { cwd: tmp, timeout: 300_000, casa: process.env.HOME })
-    return r.codigo === 0 ? null : r.codigo == null && /ENOENT/.test(r.error) ? 'Para revisar el código necesito npm y no lo encontré.' : SIN_RED
+    return r.codigo === 0 ? null : r.codigo == null && /ENOENT/.test(r.error) ? tr('motor-barrido.limpio.sin_npm') : sinRed()
   })
 }
 
@@ -108,12 +109,12 @@ async function armarPy(c: string): Promise<string | null> {
     const uv = await correr('uv', ['venv', '--quiet', tmp], { cwd: tmp, timeout: 120_000, casa })
     if (uv.codigo === 0) {
       const r = await correr('uv', ['pip', 'install', '--quiet', '--python', join(tmp, 'bin', 'python'), ...paquetes], { cwd: tmp, timeout: 300_000, casa })
-      return r.codigo === 0 ? null : SIN_RED
+      return r.codigo === 0 ? null : sinRed()
     }
     const v = await correr('python3', ['-m', 'venv', tmp], { cwd: tmp, timeout: 120_000, casa })
-    if (v.codigo !== 0) return v.codigo == null && /ENOENT/.test(v.error) ? 'Para medir el largo de las funciones necesito Python 3, y no está en este computador. Lo demás se revisó igual.' : 'Para medir el largo de las funciones necesito Python 3 con «venv», y no pude prepararlo. Lo demás se revisó igual.'
+    if (v.codigo !== 0) return v.codigo == null && /ENOENT/.test(v.error) ? tr('motor-barrido.limpio.sin_python') : tr('motor-barrido.limpio.sin_venv')
     const r = await correr(join(tmp, 'bin', 'python'), ['-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', ...paquetes], { cwd: tmp, timeout: 300_000, casa })
-    return r.codigo === 0 ? null : SIN_RED
+    return r.codigo === 0 ? null : sinRed()
   })
 }
 

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { pedir, textoDe, useDatos, type Resumen } from '@/lib/taller'
+import { textoLimpio } from '@/lib/textos-reglas'
 
 export type ModoLimpio = 'apagado' | 'avisar' | 'arreglar'
 export interface Problema { regla: string; archivo: string; linea: number; explicacion: string; enlace: string }
@@ -97,7 +98,7 @@ function Resultado({ r }: { r: ResultadoLimpio }) {
         <Avance hechas={r.puntaje.cumple} total={Math.max(r.puntaje.total, 1)} />
         <p className="text-sm text-muted-foreground">
           {t('pantalla-revisar.limpio.revisados', { n: r.revisados })}{r.lenguajes.length ? t('pantalla-revisar.limpio.revisados_lenguajes', { lenguajes: r.lenguajes.map((l) => LENGUAJE[l] ?? l).join(', ') }) : ''}{t('pantalla-revisar.limpio.el_fecha', { fecha: cuando(r.cuando) })}
-          {r.fuera.length > 0 && ` ${t('pantalla-revisar.limpio.no_revisados', { lista: r.fuera.map((f) => `${f.cuantos} de ${f.motivo}`).join(', ') })}`}
+          {r.fuera.length > 0 && ` ${t('pantalla-revisar.limpio.no_revisados', { lista: r.fuera.map((f) => t('pantalla-barrido.limpio.cuantos_de', { n: f.cuantos, que: f.motivo })).join(', ') })}`}
         </p>
       </section>
       {!r.reglas.length ? (
@@ -111,7 +112,7 @@ function Resultado({ r }: { r: ResultadoLimpio }) {
                 {reglas.map((x) => (
                   <li key={x.id}>
                     <button type="button" onClick={() => setElegida(x.id)} aria-pressed={x === actual} className={cn('flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', x === actual && 'bg-accent')}>
-                      <span className="min-w-0 flex-1 truncate">{x.regla}</span>
+                      <span className="min-w-0 flex-1 truncate">{textoLimpio(t, x)}</span>
                       {x.estado === 'cumple' ? <Check className="size-4 text-enlace" aria-label={t('pantalla-revisar.comun.cumplida')} /> : x.estado === 'sin-medir' ? <span className="text-sm text-muted-foreground">{t('pantalla-revisar.comun.sin_medir')}</span> : <span className="text-sm text-muted-foreground tabular-nums">{x.problemas}</span>}
                     </button>
                   </li>
@@ -123,7 +124,7 @@ function Resultado({ r }: { r: ResultadoLimpio }) {
           </Caja>
           {actual && (
             <Caja className="flex-[3_1_440px]">
-              <Cabeza der={<a href={actual.enlace} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-enlace hover:underline">{t('pantalla-revisar.comun.para_saber_mas')} <ArrowUpRight className="size-3.5" /></a>}>{actual.regla}</Cabeza>
+              <Cabeza der={<a href={actual.enlace} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-enlace hover:underline">{t('pantalla-revisar.comun.para_saber_mas')} <ArrowUpRight className="size-3.5" /></a>}>{textoLimpio(t, actual)}</Cabeza>
               {actual.estado === 'sin-medir' ? (
                 <p className="px-5 py-6 text-muted-foreground">{actual.nota ?? t('pantalla-revisar.limpio.esta_vez_no_pude')}</p>
               ) : problemas.length ? (

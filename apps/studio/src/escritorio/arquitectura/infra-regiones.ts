@@ -6,6 +6,7 @@
  * Latencia estimada (ida y vuelta): la luz en fibra recorre ~200 km por milisegundo y los cables no van en línea recta
  * (se multiplica la distancia por 1,5); se suman ~5 ms de equipos de red. Es un orden de magnitud, no una medición.
  */
+import { t } from '@/lib/idioma'
 
 export type Zona = 'na-este' | 'na-centro' | 'na-oeste' | 'mexico' | 'sudamerica' | 'europa' | 'asia' | 'oceania' | 'africa' | 'medio-oriente'
 export interface Lugar { ciudad: string; zona: Zona; lat: number; lon: number }
@@ -67,12 +68,15 @@ const REGIONES: Record<string, Lugar> = {
   'europe-west3': FRANKFURT, 'northamerica-northeast1': MONTREAL, 'asia-northeast1': TOKIO,
 }
 
+/** La ciudad en el idioma elegido: «Londres» → «London». */
+const enIdioma = (ciudad: string) => t(`pantalla-barrido.ciudad.${ciudad.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '_')}`)
+
 /** 'aws-us-east-1' (Neon), 'US East (N. Virginia)'… → la región conocida, o null. */
 export function lugarDeRegion(region?: string | null): (Lugar & { id: string }) | null {
   if (!region) return null
   const r = region.trim().toLowerCase().replace(/^(aws|gcp|azure)-/, '')
   const x = REGIONES[r] ?? REGIONES[r.replace(/[a-z]$/, '')] // 'us-east-1a' (zona) → 'us-east-1'
-  return x ? { ...x, id: region } : null
+  return x ? { ...x, ciudad: enIdioma(x.ciudad), id: region } : null
 }
 
 /** El borde (CDN) no está en una región: tiene nodos en casi todos los países. */

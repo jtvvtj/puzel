@@ -6,6 +6,7 @@ import { sistemaDe } from './empresa/sistema'
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Perfil, TipoSoftware } from './tipos'
+import { t as tr } from '../idioma'
 
 /** Carpetas que no son código propio (paquetes bajados, compilados, cachés). */
 export const SALTAR = new Set(['node_modules', '.git', 'target', 'vendor', 'dist', 'build', '.venv', 'venv', '__pycache__', '.puzel', '.next', '.tox', '.mypy_cache', '.pytest_cache', '.ruff_cache', '.puzel-venv', '.puzel-cache', '.puzel-bin', '.gradle', '.idea', 'coverage'])
@@ -124,12 +125,12 @@ export function detectar(dir: string, lista = listar(dir)): Perfil {
     WEB_JS.test(pkg) || WEB_PY.test(`${py}\n${reqs}`) || WEB_GO.test(gomod) || WEB_RS.test(cargo) || hay('manage.py') || hay('artisan') || hay('docker-compose.yml') || hay('compose.yaml') || hay('docker-compose.yaml') || hay('compose.yml')
   let terminal = false
   let motivo = ''
-  if (pkgJson.bin) [terminal, motivo] = [true, 'package.json declara un programa («bin»)']
-  else if (/^\[(project|tool\.poetry)\.scripts\]/m.test(py) || /console_scripts/.test(py)) [terminal, motivo] = [true, 'declara un programa para la terminal (scripts / console_scripts)']
-  else if (cargo && (/^\[\[bin\]\]/m.test(cargo) || hay('src/main.rs')) && !WEB_RS.test(cargo)) [terminal, motivo] = [true, 'es un programa de Rust (src/main.rs) sin partes web ni de ventanas']
-  else if (gomod && !WEB_GO.test(gomod) && (CLI_GO.test(gomod) || mainsDeGo(dir, lista).length > 0)) [terminal, motivo] = [true, 'es un programa de Go (package main) sin partes web']
-  else if (!web && lenguajes[0] === 'python' && lista.some((f) => /(^|\/)__main__\.py$/.test(f))) [terminal, motivo] = [true, 'es un programa de Python que se corre con «python -m»']
-  if (!motivo) motivo = web ? 'parece una app web o un servidor' : 'no encontré un programa para la terminal'
+  if (pkgJson.bin) [terminal, motivo] = [true, tr('motor-barrido.terminal.bin')]
+  else if (/^\[(project|tool\.poetry)\.scripts\]/m.test(py) || /console_scripts/.test(py)) [terminal, motivo] = [true, tr('motor-barrido.terminal.scripts')]
+  else if (cargo && (/^\[\[bin\]\]/m.test(cargo) || hay('src/main.rs')) && !WEB_RS.test(cargo)) [terminal, motivo] = [true, tr('motor-barrido.terminal.rust')]
+  else if (gomod && !WEB_GO.test(gomod) && (CLI_GO.test(gomod) || mainsDeGo(dir, lista).length > 0)) [terminal, motivo] = [true, tr('motor-barrido.terminal.go')]
+  else if (!web && lenguajes[0] === 'python' && lista.some((f) => /(^|\/)__main__\.py$/.test(f))) [terminal, motivo] = [true, tr('motor-barrido.terminal.python')]
+  if (!motivo) motivo = web ? tr('motor-barrido.terminal.web') : tr('motor-barrido.terminal.nada')
   const motivos = tiposDe(dir, lista, { pkg, py: `${py}\n${reqs}`, cargo, web: web && !terminal, terminal, lenguajes })
   return { lenguajes, manifiestos, terminal, motivo, web: web && !terminal, tipos: Object.keys(motivos) as TipoSoftware[], motivos }
 }

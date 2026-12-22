@@ -4,12 +4,13 @@
  */
 import { safeColor, safeUrl } from '@puzel/exporter/primitives'
 import { idNuevo, propsNuevas } from '@puzel/exporter/registry-node'
+import { t } from '@/lib/idioma'
 
 export type FreeDevice = 'phone' | 'tablet' | 'desktop'
 export const DEVICES: Record<FreeDevice, { label: string; width: number; height: number }> = {
-  phone: { label: 'Teléfono', width: 390, height: 844 },
-  tablet: { label: 'Tablet', width: 768, height: 1024 },
-  desktop: { label: 'Escritorio', width: 1280, height: 800 },
+  phone: { get label() { return t('pantalla-barrido.dispositivo.phone') }, width: 390, height: 844 },
+  tablet: { get label() { return t('pantalla-barrido.dispositivo.tablet') }, width: 768, height: 1024 },
+  desktop: { get label() { return t('pantalla-barrido.dispositivo.desktop') }, width: 1280, height: 800 },
 }
 
 export type ElType = 'text' | 'image' | 'shape' | 'button' | 'component'
@@ -39,17 +40,17 @@ export const emptyDoc = (device: FreeDevice = 'desktop'): FreeDoc => ({ v: 1, de
 export const newId = (type: string) => `${type}-${Math.random().toString(36).slice(2, 9)}`
 
 export const DEFAULTS: Record<Exclude<ElType, 'component'>, { w: number; h: number; props: Record<string, unknown> }> = {
-  text: { w: 420, h: 64, props: { text: 'Escribe aquí', size: 40, weight: '700', color: '#18181b', align: 'left' } },
+  text: { w: 420, h: 64, props: { get text() { return t('pantalla-barrido.mesa.escribe') }, size: 40, weight: '700', color: '#18181b', align: 'left' } },
   image: { w: 480, h: 300, props: { src: '', alt: '', radius: 16, fit: 'cover' } },
   shape: { w: 220, h: 220, props: { fill: '#f97316', radius: 24 } },
-  button: { w: 160, h: 48, props: { label: 'Comenzar', href: '', background: '#18181b', color: '#ffffff', size: 15, radius: 12 } },
+  button: { w: 160, h: 48, props: { get label() { return t('pantalla-barrido.mesa.comenzar') }, href: '', background: '#18181b', color: '#ffffff', size: 15, radius: 12 } },
 }
 
 /** Presets de texto del panel «Agregar». */
 export const TEXT_PRESETS = {
-  title: { w: 560, h: 64, props: { text: 'Un título que se lea de lejos', size: 48, weight: '800', color: '#18181b', align: 'left' } },
-  subtitle: { w: 520, h: 40, props: { text: 'Un subtítulo que explique la idea', size: 24, weight: '600', color: '#3f3f46', align: 'left' } },
-  body: { w: 460, h: 80, props: { text: 'Un párrafo con el detalle. Doble clic para editar el texto.', size: 17, weight: '400', color: '#52525b', align: 'left' } },
+  title: { w: 560, h: 64, props: { get text() { return t('pantalla-barrido.mesa.titulo') }, size: 48, weight: '800', color: '#18181b', align: 'left' } },
+  subtitle: { w: 520, h: 40, props: { get text() { return t('pantalla-barrido.mesa.subtitulo') }, size: 24, weight: '600', color: '#3f3f46', align: 'left' } },
+  body: { w: 460, h: 80, props: { get text() { return t('pantalla-barrido.mesa.parrafo') }, size: 17, weight: '400', color: '#52525b', align: 'left' } },
 } as const
 
 /**

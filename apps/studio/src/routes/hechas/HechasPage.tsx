@@ -30,8 +30,6 @@ const PERMISO: Record<Hecha['permiso'], (l: string) => string> = {
   revisar: (l) => tr('pantalla-conectar-hechas.permiso.revisar', { l }),
 }
 interface Pagina { total: number; apps: Hecha[]; tipos: string[] }
-/** El tipo «Programas de terminal»: en la tarjeta va como etiqueta aparte. */
-const TERMINAL = 'Programas de terminal'
 /** Se guardan al llegar la primera vez: al buscar otra cosa, la lista no se vacía. */
 let TIPOS: string[] = []
 
@@ -112,7 +110,7 @@ function Todas() {
             <div className="flex flex-1 flex-col gap-3 p-4">
               <div>
                 <h2 className="font-semibold break-words">{a.nombre}</h2>
-                <p className="text-sm text-muted-foreground">{a.tipos.filter((t) => !a.terminal || t !== TERMINAL).slice(0, 2).join(' · ') || (a.camino === 'conecta' ? tr('pantalla-conectar-hechas.hechas.app_web') : tr('pantalla-conectar-hechas.hechas.programa'))}{a.lenguaje ? ` · ${a.lenguaje}` : ''}</p>
+                <p className="text-sm text-muted-foreground">{a.tipos.filter((t) => !a.terminal || t !== tr('servicios-gasto.hechas.categoria.terminal')).slice(0, 2).join(' · ') || (a.camino === 'conecta' ? tr('pantalla-conectar-hechas.hechas.app_web') : tr('pantalla-conectar-hechas.hechas.programa'))}{a.lenguaje ? ` · ${a.lenguaje}` : ''}</p>
               </div>
               {a.terminal && <p className="flex items-center gap-1.5 self-start rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-sm font-medium"><Terminal className="size-4" aria-hidden /> {tr('pantalla-conectar-hechas.hechas.programa_terminal')}</p>}
               {a.marcas?.map((x) => <p key={x} className="flex gap-1.5 rounded-md bg-amber-500/10 px-2 py-1 text-sm text-amber-900 dark:text-amber-100"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden /> {x}</p>)}
@@ -176,7 +174,7 @@ function Una({ repo }: { repo: string }) {
               <Caja>
                 <Lista>
                   {[
-                    [tr('pantalla-conectar-hechas.hecha.que_es'), `${a.terminal ? tr('pantalla-conectar-hechas.hecha.programa_terminal_intro') : ''}${a.tipos.length ? `${a.tipos.filter((t) => !a.terminal || t !== TERMINAL).slice(0, 3).join(', ')}.` : tr('pantalla-conectar-hechas.hecha.un_programa')}`, a.que, a.queEs],
+                    [tr('pantalla-conectar-hechas.hecha.que_es'), `${a.terminal ? tr('pantalla-conectar-hechas.hecha.programa_terminal_intro') : ''}${a.tipos.length ? `${a.tipos.filter((t) => !a.terminal || t !== tr('servicios-gasto.hechas.categoria.terminal')).slice(0, 3).join(', ')}.` : tr('pantalla-conectar-hechas.hecha.un_programa')}`, a.que, a.queEs],
                     [tr('pantalla-conectar-hechas.hecha.en_que_esta_hecha'), a.lenguaje ? tr('pantalla-conectar-hechas.hecha.en_lenguaje', { lenguaje: a.lenguaje }) : tr('pantalla-conectar-hechas.hecha.no_cambia')],
                     [tr('pantalla-conectar-hechas.hecha.la_puedo_usar'), PERMISO[a.permiso](a.licencia)],
                     [tr('pantalla-conectar-hechas.hecha.es_confiar', { confianza: nivel(a.confianza) }), tr('pantalla-conectar-hechas.hecha.baja_sin_ejecutar', { detalle: CONFIANZA[a.confianza] })],

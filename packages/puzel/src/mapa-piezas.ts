@@ -19,6 +19,8 @@ export interface OrigenPieza { tipo: 'base' | 'app' | 'pieza' | 'pruebas' | 'ide
 export interface PiezaMapa {
   id: string
   nombre: string
+  /** una idea: su nombre en español, para el pedido a la IA */
+  original?: string
   tipo: TipoPieza
   detalle: string
   icono: string
@@ -150,12 +152,12 @@ export function completarPiezas(dir: string, fs: Archivo[], semillas: Semilla[])
     const archivos = archivosDe.get(s.id)!
     const texto = archivos.map((f) => textoDe.get(f) ?? '').join('\n')
     const vistos = PROVEEDORES.filter((p) => p.re.test(texto)).map((p) => ({ id: p.id, nombre: p.nombre, ...(p.conexion ? { conexion: p.conexion } : {}), ...(p.clave ? { listo: puesta(p.clave) } : {}) }))
-    const sugeridos = s.tipo === 'falta' ? (SUGERIDOS.find(([re]) => re.test(s.nombre))?.[1] ?? []).map((p) => ({ ...p, sugerido: true })) : []
+    const sugeridos = s.tipo === 'falta' ? (SUGERIDOS.find(([re]) => re.test(s.original ?? s.nombre))?.[1] ?? []).map((p) => ({ ...p, sugerido: true })) : []
     const proveedores = unicos([...(s.proveedores ?? []), ...vistos, ...sugeridos])
     const piezas = s.tipo === 'pagina' ? instaladas.filter((p) => archivos.some((f) => f.startsWith(`src/components/${p}/`))) : []
     const origen: OrigenPieza = s.origen ?? (piezas.length ? { tipo: 'pieza', piezas } : { tipo: 'app' })
     const vs = [...vecinos.get(s.id)!].map(([id, por]) => ({ id, por }))
-    return { id: s.id, nombre: s.nombre, tipo: s.tipo, detalle: s.detalle, icono: s.icono, archivos, proveedores, vecinos: vs, origen }
+    return { id: s.id, nombre: s.nombre, ...(s.original ? { original: s.original } : {}), tipo: s.tipo, detalle: s.detalle, icono: s.icono, archivos, proveedores, vecinos: vs, origen }
   })
 }
 

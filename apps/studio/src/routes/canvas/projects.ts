@@ -9,6 +9,7 @@
  *   debe pasarlo por `sanitizeData` antes de dárselo a Puck.
  */
 import Dexie, { type Table } from 'dexie'
+import { t } from '@/lib/idioma'
 
 export interface CanvasProject {
   id: string
@@ -137,7 +138,7 @@ const isProject = (v: unknown): v is CanvasProject => {
   return typeof p.id === 'string' && typeof p.name === 'string' && typeof p.updatedAt === 'number'
 }
 
-export const cleanName = (s: unknown, fallback = 'Sin título') => (typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, MAX_NAME) : '') || fallback
+export const cleanName = (s: unknown, fallback = t('pantalla-lienzo.proyecto.sin_titulo')) => (typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, MAX_NAME) : '') || fallback
 
 const countBlocks = (v: unknown): number => {
   if (Array.isArray(v)) return v.reduce<number>((n, x) => n + countBlocks(x), 0)

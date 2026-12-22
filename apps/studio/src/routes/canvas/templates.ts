@@ -6,6 +6,7 @@
  * registry esté probado. Cada llamada a `build()` crea ids nuevos.
  */
 import { PRIMITIVES_BY_NAME } from '@puzel/exporter'
+import { t } from '@/lib/idioma'
 
 type Props = Record<string, unknown>
 export type TemplateNode = { type: string; props: Props }
@@ -340,8 +341,8 @@ function mobileProfile(): TemplateData {
 }
 
 export const TEMPLATES: PageTemplate[] = [
-  { id: 'landing', name: 'Landing', description: 'Navbar, hero, funciones, precios, CTA y footer.', icon: 'layout-template', viewport: 'desktop', build: landing },
-  { id: 'dashboard', name: 'Dashboard', description: 'KPIs, gráfico de barras (JSX) y ventas recientes.', icon: 'layout-dashboard', viewport: 'desktop', build: dashboard },
-  { id: 'login', name: 'Login', description: 'Tarjeta de inicio de sesión con email, contraseña y redes.', icon: 'log-in', viewport: 'desktop', build: login },
-  { id: 'mobile-profile', name: 'Perfil móvil', description: 'Pantalla de perfil para teléfono: avatar, stats y galería.', icon: 'smartphone', viewport: 'phone', build: mobileProfile },
+  { id: 'landing', get name() { return t('lienzo-ayuda.plantilla.landing') }, get description() { return t('lienzo-ayuda.plantilla.landing.detalle') }, icon: 'layout-template', viewport: 'desktop', build: landing },
+  { id: 'dashboard', get name() { return t('lienzo-ayuda.plantilla.dashboard') }, get description() { return t('lienzo-ayuda.plantilla.dashboard.detalle') }, icon: 'layout-dashboard', viewport: 'desktop', build: dashboard },
+  { id: 'login', get name() { return t('lienzo-ayuda.plantilla.login') }, get description() { return t('lienzo-ayuda.plantilla.login.detalle') }, icon: 'log-in', viewport: 'desktop', build: login },
+  { id: 'mobile-profile', get name() { return t('lienzo-ayuda.plantilla.mobile-profile') }, get description() { return t('lienzo-ayuda.plantilla.mobile-profile.detalle') }, icon: 'smartphone', viewport: 'phone', build: mobileProfile },
 ]

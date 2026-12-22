@@ -15,6 +15,7 @@ import { t } from './idioma'
 import type { Falta, Inventario } from './partir/inventario'
 import { INDEX_PATH } from './paths'
 import { reglas } from './reglas'
+import { textoIdea } from './textos-reglas'
 
 const NOMBRE = (): [RegExp, string][] => [[/(^|\/)page\.tsx$|portada|inicio|home/i, t('mapa.pantalla.archivo.portada')], [/carrito|cart|bag/i, t('mapa.pantalla.archivo.carrito')], [/finalizar|checkout/i, t('mapa.pantalla.archivo.comprar')], [/admin/i, t('mapa.pantalla.archivo.administracion')], [/pedido|order/i, t('mapa.pantalla.archivo.pedidos')], [/producto|product/i, t('mapa.pantalla.archivo.productos')], [/catalog/i, t('mapa.pantalla.archivo.catalogo')], [/cuenta|perfil|auth|login|entrar/i, t('mapa.pantalla.archivo.cuentas')], [/favorit|wishlist/i, t('mapa.pantalla.archivo.favoritos')], [/buscar|search/i, t('mapa.pantalla.archivo.buscador')], [/header|navbar|menu|encabezado/i, t('mapa.pantalla.archivo.menu_arriba')], [/footer|pie/i, t('mapa.pantalla.archivo.pie_pagina')], [/form/i, t('mapa.pantalla.archivo.formularios')], [/compartido|common|ui\b/i, t('mapa.pantalla.archivo.partes_repetidas')]]
 /** Un nombre que entiende cualquiera para un archivo. */
@@ -94,7 +95,7 @@ export async function mapaDe(dir: string, pedido?: string): Promise<PiezaMapa[]>
   const apps = c?.referencia.apps.slice(0, 2).map(([n]) => n) ?? []
   for (const f of c?.faltan ?? []) {
     const nombre = f.replace(/\s*\(.*\)$/, '')
-    ps.push({ id: `idea:${nombre.toLowerCase()}`, nombre, tipo: 'falta', icono: 'idea', detalle: t('mapa.pantalla.pieza.lo_tienen', { apps: apps.join(' y ') }), origen: { tipo: 'idea', apps } })
+    ps.push({ id: `idea:${nombre.toLowerCase()}`, nombre: textoIdea(f).replace(/\s*[(（].*[)）]$/, ''), original: nombre, tipo: 'falta', icono: 'idea', detalle: t('mapa.pantalla.pieza.lo_tienen', { apps: apps.join(t('servicios-gasto.gasto.join_y')) }), origen: { tipo: 'idea', apps } })
   }
   return completarPiezas(dir, fs, ps.filter((p): p is Semilla => !!p))
 }

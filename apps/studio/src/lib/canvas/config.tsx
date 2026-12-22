@@ -16,6 +16,7 @@ import { t as tr, useT } from '@/lib/idioma'
 import { renderSpec } from './primitives-render'
 import { RegistryNode } from './registry-node'
 import { IconPickerField } from './IconPickerField'
+import { textoBloque } from './textos-bloques'
 
 type AnyProps = Record<string, unknown>
 type PuckCtx = { dragRef?: ((el: Element | null) => void) | null; isEditing?: boolean }
@@ -54,26 +55,27 @@ function CodeField({ value, onChange, label }: { value: unknown; onChange: (v: s
 const colorField = (label: string): Field => ({ type: 'custom', label, render: ({ value, onChange }) => <ColorField value={value} onChange={onChange} label={label} /> })
 
 function primitiveField(f: PrimitiveField): Field {
+  const label = textoBloque(f.label)
   switch (f.type) {
     case 'text':
     case 'textarea':
-      return { type: f.type, label: f.label }
+      return { type: f.type, label }
     case 'number':
-      return { type: 'number', label: f.label, min: f.min, max: f.max, step: f.step }
+      return { type: 'number', label, min: f.min, max: f.max, step: f.step }
     case 'select':
     case 'radio':
-      return { type: f.type, label: f.label, options: f.options.map((o) => ({ label: o.label, value: o.value })) } as Field
+      return { type: f.type, label, options: f.options.map((o) => ({ label: textoBloque(o.label), value: o.value })) } as Field
     case 'slot':
       return { type: 'slot', disallow: f.disallow } as Field
     case 'color':
-      return colorField(f.label)
+      return colorField(label)
     case 'code':
-      return { type: 'custom', label: f.label, render: ({ value, onChange }) => <CodeField value={value} onChange={onChange} label={f.label} /> }
+      return { type: 'custom', label, render: ({ value, onChange }) => <CodeField value={value} onChange={onChange} label={label} /> }
     case 'icon':
       return {
         type: 'custom',
-        label: f.label,
-        render: ({ value, onChange }) => <IconPickerField value={value} onChange={onChange} label={f.label} optional={/opcional/i.test(f.label)} />,
+        label,
+        render: ({ value, onChange }) => <IconPickerField value={value} onChange={onChange} label={label} optional={/opcional/i.test(f.label)} />,
       }
   }
 }
@@ -161,14 +163,14 @@ function primitiveConfig(p: PrimitiveDef): ComponentConfig<AnyProps> {
   for (const [k, f] of Object.entries(p.fields)) fields[k] = primitiveField(f)
   if (p.name === 'CustomJSX') {
     return {
-      label: p.label,
+      label: textoBloque(p.label),
       fields,
       defaultProps: p.defaultProps,
       render: (props) => <CustomJsxNode code={String(props.code ?? '')} componentName={String(props.componentName ?? '')} />,
     }
   }
   return {
-    label: p.label,
+    label: textoBloque(p.label),
     fields,
     defaultProps: p.defaultProps,
     inline: true,
@@ -193,7 +195,7 @@ function itemConfig(item: ManifestEntry): ComponentConfig<AnyProps> {
     fields[VIEW_PROP] = { type: 'radio', label: tr('pantalla-lienzo-2.config.vista'), options: [{ label: tr('pantalla-lienzo-2.config.vista_componente'), value: 'component' }, { label: tr('pantalla-lienzo-2.config.vista_demo'), value: 'demo' }] }
   }
   if (isFillItem(item)) {
-    fields[HEIGHT_PROP] = { type: 'select', label: tr('pantalla-lienzo-2.config.alto_contenedor'), options: Object.entries(FILL_HEIGHT_LABELS).map(([value, label]) => ({ value, label })) }
+    fields[HEIGHT_PROP] = { type: 'select', label: tr('pantalla-lienzo-2.config.alto_contenedor'), options: Object.entries(FILL_HEIGHT_LABELS).map(([value, label]) => ({ value, label: textoBloque(label) })) }
   }
   for (const [k, f] of Object.entries(item.props) as [string, PropField][]) fields[k] = registryField(f, k)
   return {

@@ -14,6 +14,7 @@ import { BOTON_AZUL, BOTON_GRIS, CabezaSe, Encabezado, Falla, SECCION, SEVERIDAD
 import { Escudo, Palomita } from './dibujos'
 import { enMarcha, numero, repartir } from './formato'
 import type { Hallazgo, Informe as InformeT, ResumenAtaque } from './tipos'
+import { nombreAtacante } from './opciones'
 
 const VERDE = 'text-[#23794a] dark:text-[#86cf9a]'
 const ROJO = 'text-[#b3261e] dark:text-[#f0857c]'
@@ -165,7 +166,7 @@ export function Informe({ a, alIr }: { a: Resumen; alIr: (p: PestanaCiber) => vo
               {x.resistio.map((r, i) => (
                 <li key={i} className="flex min-h-9 items-center gap-3">
                   {r.intentos ? <Escudo tono={r.entraron ? 'mal' : 'ok'} size={18} /> : <span aria-hidden className="size-[18px] shrink-0" />}
-                  <span className="min-w-0 flex-1">{r.nombre}</span>
+                  <span className="min-w-0 flex-1">{nombreAtacante(t, r.nombre)}</span>
                   <span className={cn('text-sm', !r.intentos ? 'text-muted-foreground' : r.entraron ? ROJO : VERDE)}>
                     {!r.intentos ? t('pantalla-ciber.informe.resistio.sin_probar') : r.entraron ? t('pantalla-ciber.informe.resistio.entraron', { n: r.entraron }) : t('pantalla-ciber.informe.resistio.resistio')}
                   </span>
@@ -183,7 +184,7 @@ export function Informe({ a, alIr }: { a: Resumen; alIr: (p: PestanaCiber) => vo
                   <li key={i} className="flex items-baseline gap-3 text-sm">
                     <span className="min-w-0 flex-1">
                       {c.servidor === '?' || c.servidor === '…' ? t(c.servidor === '?' ? 'pantalla-ciber.informe.cortes.sin_nombre' : 'pantalla-ciber.informe.cortes.otros') : <span className="font-mono text-[13px] break-all">{c.servidor}</span>}
-                      <span className="block text-muted-foreground">{c.agente}</span>
+                      <span className="block text-muted-foreground">{nombreAtacante(t, c.agente)}</span>
                     </span>
                     <span className="text-right text-muted-foreground tabular-nums">{numero(c.veces, locale())}</span>
                   </li>

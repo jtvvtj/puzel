@@ -20,6 +20,7 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from '@modelcontextprotocol/sdk/types.js'
 import { carpetaSegura, cuentasDe, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
+import { t as tr } from './idioma'
 
 /** Lo que hace el programa de adentro del encierro: une su entrada y salida con el socket del relevo. */
 export const UNIR = join(import.meta.dirname, '..', 'comprobar', 'servicios.mjs')
@@ -60,7 +61,7 @@ const soloSelect = (q: string) => {
  */
 export function frena(t: Pick<Tool, 'name' | 'annotations'>, args: Record<string, unknown> = {}): string | null {
   const a = t.annotations ?? {}
-  if (a.destructiveHint === true) return 'puede borrar o cambiar algo para siempre'
+  if (a.destructiveHint === true) return tr('motor-barrido.permiso.para_siempre')
   const n = `${t.name} ${a.title ?? ''}`
   const base = t.name.replace(/^[a-z0-9-]+_[a-z0-9-]+__/i, '')
   // las consultas SQL se miran siempre por lo que traen, aunque digan que solo leen
@@ -68,14 +69,14 @@ export function frena(t: Pick<Tool, 'name' | 'annotations'>, args: Record<string
     const valores = Object.values(args)
     const consultas = valores.filter((v): v is string => typeof v === 'string')
     // lo que no es texto (un objeto con otra consulta adentro) no se puede revisar: espera permiso
-    if (/migration/i.test(n) || !consultas.length || consultas.length !== valores.length || !consultas.every(soloSelect)) return 'cambia o borra datos'
+    if (/migration/i.test(n) || !consultas.length || consultas.length !== valores.length || !consultas.every(soloSelect)) return tr('motor-barrido.permiso.datos')
     return null
   }
-  if (BORRA.test(n)) return 'borra o deshace algo'
-  if (PAGA.test(n)) return 'puede costar plata'
-  if (PUBLICA.test(n)) return 'publica en internet'
+  if (BORRA.test(n)) return tr('motor-barrido.permiso.borra')
+  if (PAGA.test(n)) return tr('motor-barrido.permiso.plata')
+  if (PUBLICA.test(n)) return tr('motor-barrido.permiso.publica')
   if (a.readOnlyHint === true || LEE.test(base)) return null
-  return 'cambia algo en el servicio'
+  return tr('motor-barrido.permiso.cambia')
 }
 
 export interface Pendiente {

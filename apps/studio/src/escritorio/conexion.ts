@@ -1,6 +1,7 @@
 /** La unión con el programa de escritorio. En el navegador no existe: ahí Puzel funciona sin terminal. */
 import { create } from 'zustand'
 import type { DelProceso, EstadoT, Escritorio, Que } from './protocolo'
+import { t } from '@/lib/idioma'
 
 export const hayEscritorio = () => typeof window !== 'undefined' && !!window.puzelEscritorio
 export const pe = (): Escritorio => window.puzelEscritorio!
@@ -32,7 +33,7 @@ export function conectar() {
 export function pedirTerminal(que: Que, medida: { cols: number; filas: number }, o: { carpeta?: string; conversacion?: string; libre?: boolean } = {}): Promise<string> {
   const pide = ++n
   return new Promise((ok, mal) => {
-    pedidas.set(pide, (r) => (r.id ? ok(r.id) : mal(new Error(r.error ?? 'No pude abrir la terminal.'))))
+    pedidas.set(pide, (r) => (r.id ? ok(r.id) : mal(new Error(r.error ?? t('pantalla-barrido.terminal.no_abre')))))
     pe().enviar({ t: 'abrir', pide, que, ...medida, ...o })
   })
 }

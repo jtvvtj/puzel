@@ -3,7 +3,7 @@
  * Mientras el motor no tenga una ruta nueva (404), se usa la vieja equivalente (`/apps/<id>/cambios`, `commit`, …) y se
  * convierte a `EstadoScm`, para que la vista funcione igual; cuando el motor la tenga, se usa sola.
  */
-import { useIdioma } from '@/lib/idioma'
+import { t, useIdioma } from '@/lib/idioma'
 import type { Cambio, EstadoArchivo, EstadoScm, Grupo, Letra, Rama, Stash } from './tipos'
 
 export class ErrorScm extends Error {
@@ -14,7 +14,7 @@ export class ErrorScm extends Error {
 async function llamar<T>(ruta: string, cuerpo?: object): Promise<T> {
   const r = await fetch(`/__puzel/taller${ruta}`, { method: cuerpo ? 'POST' : 'GET', headers: { 'x-puzel-action': 'taller', 'x-puzel-idioma': useIdioma.getState().idioma, 'content-type': 'application/json' }, body: cuerpo && JSON.stringify(cuerpo) }).catch(() => null)
   const j = (await r?.json().catch(() => null)) as (T & { error?: string }) | null
-  if (!r?.ok || !j) throw new ErrorScm(j?.error ?? 'El Studio no responde. Revisa que siga abierto en tu computador.', r?.status ?? 0)
+  if (!r?.ok || !j) throw new ErrorScm(j?.error ?? t('pantalla-barrido.studio.no_responde'), r?.status ?? 0)
   return j
 }
 const qs = (q: Record<string, string | number | undefined>) => {

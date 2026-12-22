@@ -9,6 +9,7 @@
 import Dexie, { liveQuery, type Table } from 'dexie'
 import { create } from 'zustand'
 import { locale } from '@/lib/idioma'
+import { t } from '@/lib/idioma'
 
 export type Favorite = { id: string; addedAt: number }
 export type ItemCollection = {
@@ -132,7 +133,7 @@ const newId = () =>
 
 export async function createCollection(name: string, itemIds: string[] = []): Promise<string | undefined> {
   const now = Date.now()
-  const col: ItemCollection = { id: newId(), name: name.trim() || 'Sin nombre', itemIds: [...new Set(itemIds)], createdAt: now, updatedAt: now }
+  const col: ItemCollection = { id: newId(), name: name.trim() || t('pantalla-barrido.coleccion.sin_nombre'), itemIds: [...new Set(itemIds)], createdAt: now, updatedAt: now }
   return safe(async (d) => {
     await d.collections.put(col)
     return col.id

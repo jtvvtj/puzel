@@ -12,6 +12,7 @@ import type { PestanaCiber } from './CiberseguridadPage'
 import { BOTON_AZUL, BOTON_GRIS, BOTON_ROJO, Encabezado, Falla, KPI_GRID, Vacio } from './comunes'
 import { celdas24, dinero, enMarcha, mmsS, numero, type Celda } from './formato'
 import type { ResumenAtaque } from './tipos'
+import { nombreAtacante } from './opciones'
 
 const TONO_KPI = {
   total: 'text-foreground',
@@ -38,7 +39,7 @@ function Agente({ a, t }: { a: ResumenAtaque['agentes'][number]; t: ReturnType<t
   return (
     <li className="flex min-w-0 flex-col gap-2.5 rounded-[10px] bg-card p-4">
       <div className="flex justify-between gap-2">
-        <strong>{a.nombre}</strong>
+        <strong>{nombreAtacante(t, a.nombre)}</strong>
         <span className={cn('text-sm', a.estado === 'atacando' ? 'text-enlace' : 'text-muted-foreground')}>{t(`pantalla-ciber.envivo.estado.${a.estado}`)}</span>
       </div>
       <div aria-hidden className="grid gap-[3px] [grid-template-columns:repeat(24,minmax(0,1fr))]">

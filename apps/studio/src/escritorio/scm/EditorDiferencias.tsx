@@ -630,7 +630,7 @@ export function EditorDiferencias({ app, clave, activo = true, barra, onSucio, a
   const botones = (
     <div role="toolbar" aria-label={t('pantalla-diferencias.barra.aria')} className="relative flex shrink-0 items-center gap-0.5 border-l bg-fondo px-1.5">
       {existe && <BotonVs icono="go-to-file" titulo={ayuda('abrir')} etiqueta={t('pantalla-diferencias.barra.abrir')} onClick={() => alAbrir(q.ruta)} />}
-      <BotonVs icono="arrow-up" titulo={ayuda('anterior', 'Mayús+Alt+F5')} etiqueta={t('pantalla-diferencias.barra.anterior')} onClick={() => visor.current?.ir(-1)} />
+      <BotonVs icono="arrow-up" titulo={ayuda('anterior', `${t('pantalla-ajustes-2.ajustes.mayus')}+Alt+F5`)} etiqueta={t('pantalla-diferencias.barra.anterior')} onClick={() => visor.current?.ir(-1)} />
       <BotonVs icono="arrow-down" titulo={ayuda('siguiente', 'Alt+F5')} etiqueta={t('pantalla-diferencias.barra.siguiente')} onClick={() => visor.current?.ir(1)} />
       <BotonVs icono={plegar ? 'map-filled' : 'map'} titulo={ayuda('plegar')} etiqueta={t('pantalla-diferencias.barra.plegar')} activo={plegar} onClick={() => setPlegar(!plegar)} />
       <BotonVs icono={vista === 'lado' ? 'diff-single' : 'diff'} titulo={ayuda('vista')} etiqueta={t('pantalla-diferencias.barra.vista')} activo={vista === 'linea'} onClick={() => {

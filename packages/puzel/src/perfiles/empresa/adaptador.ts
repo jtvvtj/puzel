@@ -8,6 +8,7 @@
  *
  * Las sesiones (tokens, cookies) viven solo en memoria y nunca se escriben en los resultados.
  */
+import { t as tr } from '../../idioma'
 
 /** Lo que pasó al intentar algo: `hecho` = la app lo aceptó (y, al leer, devolvió el dato). */
 export interface Intento {
@@ -120,37 +121,38 @@ export class NoSabe extends Error {
 /** La acción del adaptador o un error NoSabe con el motivo. */
 export function quiere<K extends Accion>(a: Adaptador, k: K): NonNullable<Acciones[K]> {
   const f = a.acciones[k]
-  if (!f) throw new NoSabe(k, a.noSabe?.[k] ?? `El adaptador de ${a.sistema} todavía no sabe «${NOMBRE_ACCION[k]}».`)
+  if (!f) throw new NoSabe(k, a.noSabe?.[k] ?? tr('motor-empresa.no_sabe', { sistema: a.sistema, que: nombreAccion(k) }))
   return f.bind(a.acciones) as NonNullable<Acciones[K]>
 }
 export const sabe = (a: Adaptador, ...ks: Accion[]) => ks.every((k) => !!a.acciones[k])
 
-export const NOMBRE_ACCION: Record<Accion, string> = {
-  entrarAdmin: 'entrar como administrador',
-  crearUsuario: 'crear un usuario con permisos limitados',
-  quitarAcceso: 'quitarle el acceso a un usuario',
-  usar: 'usar la app con un usuario',
-  accionDeAdmin: 'intentar algo de administrador',
-  hacerseAdmin: 'intentar hacerse administrador',
-  crearEmpresa: 'crear una segunda empresa',
-  crearRegistro: 'crear un cliente',
-  leerRegistro: 'leer un cliente por su número',
-  editarRegistro: 'cambiar un cliente',
-  borrarRegistro: 'borrar un cliente',
-  listarRegistros: 'listar o buscar clientes',
-  crearFactura: 'crear una factura en borrador',
-  emitirFactura: 'emitir una factura',
-  leerFactura: 'leer una factura',
-  editarFactura: 'cambiar el monto de una factura',
-  borrarFactura: 'borrar una factura',
-  cancelarFactura: 'anular una factura',
-  crearProducto: 'crear un producto con stock',
-  sacarStock: 'sacar stock',
-  leerStock: 'leer el stock',
-  historial: 'leer el historial de cambios',
-  respaldar: 'respaldar',
-  restaurar: 'restaurar un respaldo',
+const ACCIONES: Record<Accion, string> = {
+  entrarAdmin: 'motor-empresa.accion.entrar_como_administrador',
+  crearUsuario: 'motor-empresa.accion.crear_un_usuario_con_permisos_limitados',
+  quitarAcceso: 'motor-empresa.accion.quitarle_el_acceso_a_un_usuario',
+  usar: 'motor-empresa.accion.usar_la_app_con_un_usuario',
+  accionDeAdmin: 'motor-empresa.accion.intentar_algo_de_administrador',
+  hacerseAdmin: 'motor-empresa.accion.intentar_hacerse_administrador',
+  crearEmpresa: 'motor-empresa.accion.crear_una_segunda_empresa',
+  crearRegistro: 'motor-empresa.accion.crear_un_cliente',
+  leerRegistro: 'motor-empresa.accion.leer_un_cliente_por_su_numero',
+  editarRegistro: 'motor-empresa.accion.cambiar_un_cliente',
+  borrarRegistro: 'motor-empresa.accion.borrar_un_cliente',
+  listarRegistros: 'motor-empresa.accion.listar_o_buscar_clientes',
+  crearFactura: 'motor-empresa.accion.crear_una_factura_en_borrador',
+  emitirFactura: 'motor-empresa.accion.emitir_una_factura',
+  leerFactura: 'motor-empresa.accion.leer_una_factura',
+  editarFactura: 'motor-empresa.accion.cambiar_el_monto_de_una_factura',
+  borrarFactura: 'motor-empresa.accion.borrar_una_factura',
+  cancelarFactura: 'motor-empresa.accion.anular_una_factura',
+  crearProducto: 'motor-empresa.accion.crear_un_producto_con_stock',
+  sacarStock: 'motor-empresa.accion.sacar_stock',
+  leerStock: 'motor-empresa.accion.leer_el_stock',
+  historial: 'motor-empresa.accion.leer_el_historial_de_cambios',
+  respaldar: 'motor-empresa.accion.respaldar',
+  restaurar: 'motor-empresa.accion.restaurar_un_respaldo',
 }
+const nombreAccion = (k: Accion) => tr(ACCIONES[k])
 
 // ---------------------------------------------------------------- HTTP para los adaptadores
 
@@ -212,6 +214,6 @@ function pick(o: unknown, camino: (string | number)[]): unknown {
 }
 /** Lanza un error claro si la app no aceptó algo que la regla necesitaba para preparar la prueba. */
 export function exigir(r: Respuesta, que: string): Respuesta {
-  if (!ok(r)) throw new Error(`No pude ${que} (${corto(r)}).`)
+  if (!ok(r)) throw new Error(tr('motor-empresa.no_pude', { que, error: corto(r) }))
   return r
 }

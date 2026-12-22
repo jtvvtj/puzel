@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { usePedirle } from '@/lib/pedirle'
 import { andando, pedir, textoDe, useDatos, useMia, type Detalle, type Resumen } from '@/lib/taller'
+import { textoRegla } from '@/lib/textos-reglas'
 
 type Pagina = { titulo: (a: Resumen) => ReactNode; bajada: ReactNode; ancho?: string; acciones?: (a: Resumen) => ReactNode; sinHacer?: boolean }
 /** Lo que se repite: cuál app, si ya está hecha, y la carga de sus datos. */
@@ -214,7 +215,7 @@ export function Pruebas({ a, d: dado }: { a: Resumen; d?: Cargable<DatosPruebas>
                 {ver.length ? (
                   <Lista>
                     {ver.map((p) => (
-                      <Renglon key={p.n} antes={<Punto estado={p.estado === 'cumple' ? 'listo' : mal(p) ? 'mal' : 'falta'} />} titulo={<span className="font-medium">{p.regla}</span>} detalle={p.detalle}>
+                      <Renglon key={p.n} antes={<Punto estado={p.estado === 'cumple' ? 'listo' : mal(p) ? 'mal' : 'falta'} />} titulo={<span className="font-medium">{textoRegla(tr, p)}</span>} detalle={p.detalle}>
                         {p.ejemplo && <a href={p.ejemplo.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-enlace hover:underline">{tr('pantalla-mi-3.pruebas.asi_lo_hace', { repo: p.ejemplo.repo.split('/')[1] })} <ArrowUpRight className="size-3.5" /></a>}
                       </Renglon>
                     ))}

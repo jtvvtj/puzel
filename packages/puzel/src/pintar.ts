@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { safeTarget } from './add'
+import { t as tr } from './idioma'
 
 const BLOQUE = /\n*\/\* puzel:letra \*\/[\s\S]*?\/\* fin puzel:letra \*\/\n?/
 export const letraCss = (nombre: string, url: string) =>
@@ -19,12 +20,12 @@ function estilos(dir: string): string {
   }
   if (existsSync(join(dir, 'src'))) ver('src')
   const de = hay.find((f) => /@tailwind\s+base|@import\s+["']tailwindcss/.test(readFileSync(join(dir, f), 'utf8'))) ?? hay.find((f) => /(index|global|app|main)s?\.css$/i.test(f))
-  if (!de) throw new Error('No encontré los estilos de tu app. Pídelo en la terminal.')
+  if (!de) throw new Error(tr('motor-barrido.letra.sin_estilos'))
   return de
 }
 export function ponerLetra(dir: string, x: { nombre: string; woff2: Buffer; licencia: string }) {
-  if (!/^[A-Z][\w ]{1,39}$/.test(x.nombre)) throw new Error('No conozco esa letra.')
-  if (x.woff2.subarray(0, 4).toString('latin1') !== 'wOF2' || x.woff2.length > 600_000) throw new Error('El archivo de la letra no sirve.')
+  if (!/^[A-Z][\w ]{1,39}$/.test(x.nombre)) throw new Error(tr('motor-barrido.letra.no_conozco'))
+  if (x.woff2.subarray(0, 4).toString('latin1') !== 'wOF2' || x.woff2.length > 600_000) throw new Error(tr('motor-barrido.letra.no_sirve'))
   const n = x.nombre.toLowerCase().replace(/\W+/g, '-')
   const va = safeTarget(dir, `public/letras/${n}.woff2`)
   const css = safeTarget(dir, estilos(dir))

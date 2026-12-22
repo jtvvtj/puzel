@@ -81,6 +81,16 @@ export const useIdioma = create<{ idioma: Idioma; poner: (i: Idioma) => void }>(
 /** Fuera de componentes (no se actualiza solo al cambiar de idioma). */
 export const t = (clave: string, v?: Variables) => traducir(useIdioma.getState().idioma, clave, v)
 
+/**
+ * Nombres fijos por clave (los de un filtro, un orden…): cada uno se busca en los textos al leerlo, así sigue al idioma
+ * elegido. `nombres('x.orden', ['a', 'b'])` → { a: t('x.orden.a'), b: t('x.orden.b') }.
+ */
+export function nombres<K extends string>(prefijo: string, claves: readonly K[]): Readonly<Record<K, string>> {
+  const x = {} as Record<K, string>
+  for (const k of claves) Object.defineProperty(x, k, { enumerable: true, get: () => t(`${prefijo}.${k}`) })
+  return x
+}
+
 /** El código de idioma para fechas y números (Intl, toLocaleString, localeCompare): es → 'es', en → 'en', zh → 'zh-Hans'. */
 export const LOCALES: Record<Idioma, string> = { es: 'es', en: 'en', zh: 'zh-Hans' }
 export const localeDe = (i: Idioma) => LOCALES[i] ?? 'es'

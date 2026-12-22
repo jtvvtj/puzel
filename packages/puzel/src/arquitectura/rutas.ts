@@ -10,6 +10,7 @@ import { cuentasDe } from '../servicios-cuentas'
 import { agregarPersona, arquitectura, descubrir, olvidar, quitarPersona } from './index'
 import { FUENTES, type Conexion } from './fuentes'
 import type { Arquitectura, ProveedorCuenta } from './tipos'
+import { t as tr } from '../idioma'
 
 export class AvisoArquitectura extends Error {}
 
@@ -31,7 +32,7 @@ export function verArquitectura(app: App, o: { fresco?: boolean } = {}): Arquite
 async function conexionDeCuenta(raiz: string, servicio: string): Promise<{ c: Conexion; cerrar: () => Promise<void> }> {
   const cs = cuentasDe(raiz)
   const v = cs.lista().find((x) => x.servicio === servicio && !x.falta)
-  if (!v) throw new AvisoArquitectura(`Primero conecta tu cuenta de ${servicio} en Conectar.`)
+  if (!v) throw new AvisoArquitectura(tr('motor-arquitectura.aviso.conecta', { servicio }))
   const k = await cs.vigente(v.id)
   const cliente = new Client({ name: 'puzel-arquitectura', version: '1.0.0' })
   await cliente.connect(new StreamableHTTPClientTransport(new URL(k.url), { authProvider: cs.proveedor(k) }))
@@ -61,16 +62,16 @@ export async function cambiarArquitectura(app: App, x: Record<string, unknown>):
     try {
       agregarPersona(app.carpeta, x.elemento)
     } catch {
-      throw new AvisoArquitectura('Revisa los datos: falta el nombre o el tipo, o hay algo que no se puede guardar.')
+      throw new AvisoArquitectura(tr('motor-arquitectura.aviso.datos'))
     }
   } else if (accion === 'quitar') {
-    if (typeof x.id !== 'string' || !quitarPersona(app.carpeta, x.id)) throw new AvisoArquitectura('Solo se puede quitar lo que agregaste tú.')
+    if (typeof x.id !== 'string' || !quitarPersona(app.carpeta, x.id)) throw new AvisoArquitectura(tr('motor-arquitectura.aviso.quitar'))
   } else if (accion === 'descubrir' || accion === 'olvidar') {
     const p = x.proveedor as ProveedorCuenta
-    if (typeof p !== 'string' || !Object.hasOwn(FUENTES, p)) throw new AvisoArquitectura('No conozco ese proveedor.')
+    if (typeof p !== 'string' || !Object.hasOwn(FUENTES, p)) throw new AvisoArquitectura(tr('motor-arquitectura.aviso.proveedor'))
     if (accion === 'olvidar') olvidar(app.carpeta, p)
     else {
-      if (x.permiso !== true) throw new AvisoArquitectura('Para leer tu cuenta necesito tu permiso.')
+      if (x.permiso !== true) throw new AvisoArquitectura(tr('motor-arquitectura.aviso.permiso'))
       const { c, cerrar } = await conexionDeCuenta(app.raiz, FUENTES[p].servicio)
       try {
         await descubrir(app.carpeta, p, c)
@@ -78,6 +79,6 @@ export async function cambiarArquitectura(app: App, x: Record<string, unknown>):
         await cerrar()
       }
     }
-  } else throw new AvisoArquitectura('No entendí qué hacer.')
+  } else throw new AvisoArquitectura(tr('motor-arquitectura.aviso.no_entendi'))
   return verArquitectura(app, { fresco: true })
 }

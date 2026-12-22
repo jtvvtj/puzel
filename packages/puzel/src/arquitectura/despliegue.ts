@@ -41,7 +41,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     const from = todas(a, /^\s*FROM\s+(\S+)/im).map((x) => x[1]!)
     const expose = todas(a, /^\s*EXPOSE\s+(\d+)/im).map((x) => Number(x[1]))
     const cmd = /^\s*(CMD|ENTRYPOINT)\s+(.+)$/im.exec(a.texto)
-    dec({ tipo: 'docker', archivo: a.ruta, resumen: [from.length ? `FROM ${from[from.length - 1]}${from.length > 1 ? ` (${from.length} etapas)` : ''}` : '', expose.length ? `EXPOSE ${expose.join(', ')}` : '', cmd ? `${cmd[1]} ${cmd[2]!.slice(0, 60)}` : ''].filter(Boolean).join(' · '), evidencia: [buscar(a, /^\s*FROM\s/im) ?? evArchivo(a.ruta, 'config'), ...(cmd ? [evidencia(a, cmd.index, 'config')] : [])] })
+    dec({ tipo: 'docker', archivo: a.ruta, resumen: [from.length ? `FROM ${from[from.length - 1]}${from.length > 1 ? tr('motor-arquitectura.etapas', { n: from.length }) : ''}` : '', expose.length ? `EXPOSE ${expose.join(', ')}` : '', cmd ? `${cmd[1]} ${cmd[2]!.slice(0, 60)}` : ''].filter(Boolean).join(' · '), evidencia: [buscar(a, /^\s*FROM\s/im) ?? evArchivo(a.ruta, 'config'), ...(cmd ? [evidencia(a, cmd.index, 'config')] : [])] })
     if (s.servidor && expose.length) m.comp({ ...base(m, s.servidor), detalle: { puertos: expose }, evidencia: [buscar(a, /^\s*EXPOSE/im)!], origen: 'config' })
   }
 
@@ -54,7 +54,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     }
     const idDe = new Map<string, string>()
     const nombres = Object.keys(y.services)
-    dec({ tipo: 'compose', archivo: a.ruta, resumen: `${nombres.length} ${nombres.length === 1 ? 'servicio' : 'servicios'}: ${nombres.join(', ')}`.slice(0, 160), evidencia: [buscar(a, /^services\s*:/m) ?? evArchivo(a.ruta, 'config')] })
+    dec({ tipo: 'compose', archivo: a.ruta, resumen: tr('motor-arquitectura.servicios', { n: nombres.length, lista: nombres.join(', ') }).slice(0, 160), evidencia: [buscar(a, /^services\s*:/m) ?? evArchivo(a.ruta, 'config')] })
     let primeraApp = true
     for (const [n, sv] of Object.entries(y.services)) {
       const img = String(sv?.image ?? '').toLowerCase()
@@ -84,10 +84,10 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
           if (w.padre) delete w.padre
         } else if (rol === 'cron') {
           id = 'servidor:cron'
-          m.comp({ id, capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: cmd.slice(0, 60) || n, evidencia: ev, origen: 'config', confianza: 'alta' })
+          m.comp({ id, capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: cmd.slice(0, 60) || n, evidencia: ev, origen: 'config', confianza: 'alta' })
         } else if (rol === 'ws') {
           id = 'servidor:ws'
-          m.comp({ id, capa: 'servidor', tipo: 'tiempo-real', nombre: 'Tiempo real', tecnologia: cmd.slice(0, 60) || n, evidencia: ev, origen: 'config', confianza: 'alta' })
+          m.comp({ id, capa: 'servidor', tipo: 'tiempo-real', nombre: tr('motor-arquitectura.tiempo_real'), tecnologia: cmd.slice(0, 60) || n, evidencia: ev, origen: 'config', confianza: 'alta' })
           const w = m.get(id)!
           if (w.padre) delete w.padre
           // el navegador se conecta por WebSocket (Action Cable: ApplicationCable::Connection / createConsumer)
@@ -121,7 +121,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
         const io = /\bio\.(sockets\.)?emit\(|socket\.emit\(|io\.on\(\s*['"]connection/.exec(f.texto)
         if (io && de.startsWith('compose:') && m.get(de)!.capa === 'servidor') m.get(de)!.tipo = 'tiempo-real'
         else if (de.startsWith('compose:') && m.get(de)!.tipo === 'api' && (/express\.static\(|sendFile\(|res\.render\(|render_template\(|View\(/.test(f.texto))) m.get(de)!.tipo = 'web'
-        if (io && m.hay('cliente:navegador')) m.unir({ de, a: 'cliente:navegador', protocolo: 'websocket', modo: 'asincrona', acceso: 'escritura', evidencia: [evidencia(f, io.index)], confianza: 'alta', nota: 'empuja resultados' })
+        if (io && m.hay('cliente:navegador')) m.unir({ de, a: 'cliente:navegador', protocolo: 'websocket', modo: 'asincrona', acceso: 'escritura', evidencia: [evidencia(f, io.index)], confianza: 'alta', nota: tr('motor-arquitectura.nota.empuja') })
       }
     }
     for (const [n, sv] of Object.entries(y.services)) {
@@ -150,19 +150,19 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
   // NuxtHub no fija proveedor en el repo (puede ir a Cloudflare u otro): no cuenta como declarado
   const adapterOtro = ctx.tieneDep(/^(@sveltejs\/adapter-(netlify|cloudflare|node)|@astrojs\/(netlify|cloudflare|node))$/)
   if (adapterVercel && !vercel) {
-    dec({ tipo: 'vercel', archivo: adapterVercel.ev.archivo, resumen: `adaptador ${adapterVercel.nombre}`, evidencia: [{ ...adapterVercel.ev, origen: 'config' }] })
+    dec({ tipo: 'vercel', archivo: adapterVercel.ev.archivo, resumen: tr('motor-arquitectura.adaptador', { nombre: adapterVercel.nombre }), evidencia: [{ ...adapterVercel.ev, origen: 'config' }] })
     hostDe('vercel')
   }
-  if (adapterOtro && /netlify/.test(adapterOtro.nombre)) { dec({ tipo: 'netlify', archivo: adapterOtro.ev.archivo, resumen: `adaptador ${adapterOtro.nombre}`, evidencia: [{ ...adapterOtro.ev, origen: 'config' }] }); hostDe('netlify') }
-  if (adapterOtro && /cloudflare/.test(adapterOtro.nombre)) { dec({ tipo: 'cloudflare', archivo: adapterOtro.ev.archivo, resumen: `adaptador ${adapterOtro.nombre}`, evidencia: [{ ...adapterOtro.ev, origen: 'config' }] }); hostDe('cloudflare') }
+  if (adapterOtro && /netlify/.test(adapterOtro.nombre)) { dec({ tipo: 'netlify', archivo: adapterOtro.ev.archivo, resumen: tr('motor-arquitectura.adaptador', { nombre: adapterOtro.nombre }), evidencia: [{ ...adapterOtro.ev, origen: 'config' }] }); hostDe('netlify') }
+  if (adapterOtro && /cloudflare/.test(adapterOtro.nombre)) { dec({ tipo: 'cloudflare', archivo: adapterOtro.ev.archivo, resumen: tr('motor-arquitectura.adaptador', { nombre: adapterOtro.nombre }), evidencia: [{ ...adapterOtro.ev, origen: 'config' }] }); hostDe('cloudflare') }
   if (vercel) {
     const j = json(vercel) ?? {}
     const crons = (j.crons as { path: string; schedule: string }[] | undefined) ?? []
     const reg = (j.regions as string[] | undefined)?.[0]
     if (reg) regiones.set('vercel', reg)
-    dec({ tipo: 'vercel', archivo: vercel.ruta, resumen: [crons.length ? `${crons.length} cron` : '', reg ? `región ${reg}` : '', j.functions ? 'functions' : '', j.rewrites ? 'rewrites' : ''].filter(Boolean).join(' · ') || 'vercel.json', evidencia: [evArchivo(vercel.ruta, 'config')] })
+    dec({ tipo: 'vercel', archivo: vercel.ruta, resumen: [crons.length ? `${crons.length} cron` : '', reg ? tr('motor-arquitectura.region', { region: reg }) : '', j.functions ? 'functions' : '', j.rewrites ? 'rewrites' : ''].filter(Boolean).join(' · ') || 'vercel.json', evidencia: [evArchivo(vercel.ruta, 'config')] })
     if (crons.length) {
-      m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: 'Vercel Cron', evidencia: crons.slice(0, 4).map((c) => buscar(vercel, new RegExp(c.path.replace(/[/.*+?^${}()|[\]\\]/g, '\\$&')), 'config') ?? evArchivo('vercel.json', 'config')), origen: 'config', confianza: 'alta', detalle: { tareas: crons.map((c) => ({ nombre: c.path, cada: c.schedule })) } })
+      m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: 'Vercel Cron', evidencia: crons.slice(0, 4).map((c) => buscar(vercel, new RegExp(c.path.replace(/[/.*+?^${}()|[\]\\]/g, '\\$&')), 'config') ?? evArchivo('vercel.json', 'config')), origen: 'config', confianza: 'alta', detalle: { tareas: crons.map((c) => ({ nombre: c.path, cada: c.schedule })) } })
       const serv = s.servidor
       if (serv) m.unir({ de: 'servidor:cron', a: serv, protocolo: 'https', modo: 'asincrona', acceso: 'escritura', evidencia: [evArchivo('vercel.json', 'config')], origen: 'config', confianza: 'alta', nota: crons.map((c) => `GET ${c.path}`).join(', ').slice(0, 80) })
     }
@@ -180,7 +180,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     if (reg) regiones.set('fly', reg)
     const proc = /\[processes\]([\s\S]*?)(\n\[|$)/.exec(fly.texto)?.[1]
     const procesos = proc ? [...proc.matchAll(/^\s*(\w+)\s*=/gm)].map((x) => x[1]!) : []
-    dec({ tipo: 'fly', archivo: 'fly.toml', resumen: [`app ${/^app\s*=\s*['"]([\w-]+)/m.exec(fly.texto)?.[1] ?? ''}`, reg ? `región ${reg}` : '', procesos.length ? `procesos: ${procesos.join(', ')}` : ''].filter(Boolean).join(' · '), evidencia: [buscar(fly, /^app\s*=/m, 'config') ?? evArchivo('fly.toml', 'config')] })
+    dec({ tipo: 'fly', archivo: 'fly.toml', resumen: [`app ${/^app\s*=\s*['"]([\w-]+)/m.exec(fly.texto)?.[1] ?? ''}`, reg ? tr('motor-arquitectura.region', { region: reg }) : '', procesos.length ? tr('motor-arquitectura.procesos', { lista: procesos.join(', ') }) : ''].filter(Boolean).join(' · '), evidencia: [buscar(fly, /^app\s*=/m, 'config') ?? evArchivo('fly.toml', 'config')] })
     if (procesos.some((p) => /worker/.test(p))) m.comp({ id: 'servidor:worker', capa: 'servidor', tipo: 'worker', nombre: 'Worker', evidencia: [buscar(fly, /worker\s*=/, 'config')!], origen: 'config', confianza: 'alta' })
     hostDe('fly')
   }
@@ -226,7 +226,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
       if (s.servidor) m.unir({ de: s.servidor, a: id, protocolo: 'interno', modo: tipo === 'cola' ? 'asincrona' : 'sincrona', acceso: 'ambas', evidencia: [ev], origen: 'config', confianza: 'alta', nota: 'binding' })
     }
     const crons = /crons\s*[=:]\s*\[([^\]]*)\]/.exec(a.texto)
-    if (crons) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: 'Workers Cron Triggers', evidencia: [evidencia(a, crons.index, 'config')], origen: 'config', confianza: 'alta', detalle: { tareas: [...crons[1]!.matchAll(/['"]([^'"]+)['"]/g)].map((x) => ({ nombre: 'scheduled', cada: x[1] })) } })
+    if (crons) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: 'Workers Cron Triggers', evidencia: [evidencia(a, crons.index, 'config')], origen: 'config', confianza: 'alta', detalle: { tareas: [...crons[1]!.matchAll(/['"]([^'"]+)['"]/g)].map((x) => ({ nombre: 'scheduled', cada: x[1] })) } })
     if (!s.servidor) m.comp({ id: 'servidor:api', capa: 'servidor', tipo: 'funcion', nombre: 'Worker', tecnologia: 'Cloudflare Workers', proveedor: { id: 'cloudflare', nombre: 'Cloudflare', servicio: 'Workers', logo: null }, evidencia: [evArchivo(f, 'config')], origen: 'config', confianza: 'alta' })
     dec({ tipo: 'cloudflare', archivo: f, resumen: [`worker ${/name\s*[=:]\s*['"]([\w-]+)/.exec(a.texto)?.[1] ?? ''}`, ...partes, crons ? 'cron' : ''].filter(Boolean).join(' · '), evidencia: [evArchivo(f, 'config')] })
     hostDe('cloudflare')
@@ -237,7 +237,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     dec({ tipo: 'procfile', archivo: 'Procfile', resumen: lineas.map((x) => x[1]).join(', '), evidencia: lineas.slice(0, 3).map((x) => evidencia(proc, x.index!, 'config')) })
     for (const x of lineas) {
       if (x[1] === 'worker') m.comp({ id: 'servidor:worker', capa: 'servidor', tipo: 'worker', nombre: 'Worker', tecnologia: x[2]!.slice(0, 60), evidencia: [evidencia(proc, x.index!, 'config')], origen: 'config', confianza: 'alta' })
-      if (/^(clock|beat|scheduler)$/.test(x[1]!)) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: x[2]!.slice(0, 60), evidencia: [evidencia(proc, x.index!, 'config')], origen: 'config', confianza: 'alta' })
+      if (/^(clock|beat|scheduler)$/.test(x[1]!)) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: x[2]!.slice(0, 60), evidencia: [evidencia(proc, x.index!, 'config')], origen: 'config', confianza: 'alta' })
     }
     hostDe('heroku')
   }
@@ -246,7 +246,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     const deploy: [RegExp, string][] = [[/amondnet\/vercel-action|vercel\s+deploy|vercel\s+--prod/, 'vercel'], [/superfly\/flyctl-actions|flyctl\s+deploy|fly\s+deploy/, 'fly'], [/aws-actions\/|aws\s+(s3|ecs|lambda|cloudformation|deploy)|cdk\s+deploy|sam\s+deploy|serverless\s+deploy|sls\s+deploy/, 'aws'], [/cloudflare\/wrangler-action|wrangler\s+(deploy|publish)|pages\s+deploy/, 'cloudflare'], [/railway\s+up|railwayapp\//, 'railway'], [/render\.com\/deploy|RENDER_DEPLOY_HOOK/, 'render'], [/netlify\s+deploy|nwtgck\/actions-netlify/, 'netlify'], [/docker\/build-push-action|docker\s+push/, 'docker'], [/appleboy\/ssh-action|ssh\s+.*@/, 'vps'], [/google-github-actions\/deploy-cloudrun|gcloud\s+run\s+deploy/, 'gcp'], [/azure\/webapps-deploy/, 'azure']]
     const d = deploy.find(([re]) => re.test(a.texto))
     if (d) {
-      dec({ tipo: 'github-actions', archivo: a.ruta, resumen: `despliega a ${d[1]}`, evidencia: [buscar(a, d[0], 'config')!] })
+      dec({ tipo: 'github-actions', archivo: a.ruta, resumen: tr('motor-arquitectura.despliega_a', { destino: d[1] }), evidencia: [buscar(a, d[0], 'config')!] })
       if (d[1] !== 'docker') hostDe(d[1])
     }
     // un «schedule» de GitHub Actions es del CI (revisar dependencias, publicar…), no una tarea de la app
@@ -267,7 +267,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     const rs = todas(a, /^\s*resource\s+"([\w]+)"\s+"([\w-]+)"/m)
     if (!rs.length) continue
     iac = true
-    dec({ tipo: 'terraform', archivo: a.ruta, resumen: `${rs.length} recursos: ${[...new Set(rs.map((x) => x[1]!.replace(/^(aws|google|azurerm|cloudflare|vercel|digitalocean)_/, '$1:')))].slice(0, 6).join(', ')}`.slice(0, 160), evidencia: [evidencia(a, rs[0]!.index!, 'config')] })
+    dec({ tipo: 'terraform', archivo: a.ruta, resumen: `${tr('motor-arquitectura.recursos', { n: rs.length })}: ${[...new Set(rs.map((x) => x[1]!.replace(/^(aws|google|azurerm|cloudflare|vercel|digitalocean)_/, '$1:')))].slice(0, 6).join(', ')}`.slice(0, 160), evidencia: [evidencia(a, rs[0]!.index!, 'config')] })
     rs.forEach((x, k) => tfBloques.push({ tipo: x[1]!, label: x[2]!, cuerpo: a.texto.slice(x.index!, rs[k + 1]?.index ?? a.texto.length), a, i: x.index! }))
     for (const x of rs) {
       const svc = TF.find(([re]) => re.test(x[1]!))?.[1]
@@ -280,7 +280,7 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     for (const x of rs.filter((y) => /^cloudflare_(workers?_script|d1_database|workers_cron_trigger|r2_bucket|workers_kv_namespace)$/.test(y[1]!))) {
       const ev = evidencia(a, x.index!, 'config')
       if (/d1/.test(x[1]!)) m.comp({ id: 'datos:d1', capa: 'datos', tipo: 'base', nombre: 'Cloudflare D1', proveedor: { id: 'cloudflare', nombre: 'Cloudflare', servicio: 'D1', logo: null }, evidencia: [ev], origen: 'config', confianza: 'alta' })
-      else if (/cron/.test(x[1]!)) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: 'Workers Cron Triggers', evidencia: [ev], origen: 'config', confianza: 'alta', detalle: { tareas: [...a.texto.slice(x.index!, x.index! + 600).matchAll(/["']([*\d/,\- ]+ [*\d/,\- ]+ [*\d/,\- ]+ [*\d/,\- ]+ [*\d/,\- ]+)["']/g)].map((y) => ({ nombre: 'scheduled', cada: y[1] })) } })
+      else if (/cron/.test(x[1]!)) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: 'Workers Cron Triggers', evidencia: [ev], origen: 'config', confianza: 'alta', detalle: { tareas: [...a.texto.slice(x.index!, x.index! + 600).matchAll(/["']([*\d/,\- ]+ [*\d/,\- ]+ [*\d/,\- ]+ [*\d/,\- ]+ [*\d/,\- ]+)["']/g)].map((y) => ({ nombre: 'scheduled', cada: y[1] })) } })
       else if (/r2/.test(x[1]!)) m.comp({ id: 'datos:r2', capa: 'datos', tipo: 'archivos', nombre: 'Cloudflare R2', proveedor: { id: 'cloudflare', nombre: 'Cloudflare', servicio: 'R2', logo: null }, evidencia: [ev], origen: 'config', confianza: 'alta' })
       else if (/kv/.test(x[1]!)) m.comp({ id: 'datos:kv', capa: 'datos', tipo: 'cache', nombre: 'Workers KV', proveedor: { id: 'cloudflare', nombre: 'Cloudflare', servicio: 'KV', logo: null }, evidencia: [ev], origen: 'config', confianza: 'alta' })
       hostDe('cloudflare')
@@ -292,10 +292,10 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
   const une = (de: string | undefined, a: string | undefined, protocolo: 'https' | 'interno' | 'cola' | 'sdk', modo: 'sincrona' | 'asincrona', ev: Evidencia, nota?: string) => de && a && m.unir({ de, a, protocolo, modo, acceso: 'escritura', evidencia: [ev], origen: 'config', confianza: 'alta', ...(nota ? { nota } : {}) })
   const apiGw = [...m.componentes.keys()].find((k) => k.startsWith('aws:apigateway'))
   for (const b of tfBloques) {
-    if (/^aws_apigatewayv2_integration$|^aws_api_gateway_integration$/.test(b.tipo)) for (const r of refs(b.cuerpo).filter((x) => x.startsWith('aws:lambda'))) une(apiGw, r, 'https', 'sincrona', ev0(b), 'integración')
+    if (/^aws_apigatewayv2_integration$|^aws_api_gateway_integration$/.test(b.tipo)) for (const r of refs(b.cuerpo).filter((x) => x.startsWith('aws:lambda'))) une(apiGw, r, 'https', 'sincrona', ev0(b), tr('motor-arquitectura.nota.integracion'))
     if (/^aws_ses_receipt_rule$/.test(b.tipo)) {
       const ses = tfId.get(`${b.tipo}.${b.label}`)
-      for (const r of refs(b.cuerpo)) une(ses, r, r.startsWith('aws:lambda') ? 'interno' : 'sdk', 'asincrona', ev0(b), r.startsWith('aws:s3') ? 'guarda el correo' : 'invoca')
+      for (const r of refs(b.cuerpo)) une(ses, r, r.startsWith('aws:lambda') ? 'interno' : 'sdk', 'asincrona', ev0(b), r.startsWith('aws:s3') ? tr('motor-arquitectura.nota.guarda_correo') : tr('motor-arquitectura.nota.invoca'))
     }
     if (/^aws_lambda_function_event_invoke_config$/.test(b.tipo)) {
       const [fn, ...dest] = refs(b.cuerpo)
@@ -303,21 +303,21 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     }
     if (/^aws_lambda_event_source_mapping$/.test(b.tipo)) {
       const rr = refs(b.cuerpo)
-      une(rr.find((x) => !x.startsWith('aws:lambda')), rr.find((x) => x.startsWith('aws:lambda')), 'cola', 'asincrona', ev0(b), 'dispara')
+      une(rr.find((x) => !x.startsWith('aws:lambda')), rr.find((x) => x.startsWith('aws:lambda')), 'cola', 'asincrona', ev0(b), tr('motor-arquitectura.nota.dispara'))
     }
     if (/^aws_s3_bucket_notification$/.test(b.tipo)) {
       const rr = refs(b.cuerpo)
-      for (const d of rr.filter((x) => !x.startsWith('aws:s3'))) une(rr.find((x) => x.startsWith('aws:s3')), d, 'interno', 'asincrona', ev0(b), 'notificación')
+      for (const d of rr.filter((x) => !x.startsWith('aws:s3'))) une(rr.find((x) => x.startsWith('aws:s3')), d, 'interno', 'asincrona', ev0(b), tr('motor-arquitectura.nota.notificacion'))
     }
   }
   // una API pública siempre tiene quien la llame
   if (apiGw && !m.hay('cliente:navegador') && !m.hay('cliente:movil')) {
-    m.comp({ id: 'cliente:navegador', capa: 'cliente', tipo: 'navegador', nombre: 'Clientes de la API', tecnologia: 'HTTP', evidencia: m.get(apiGw)!.evidencia.slice(0, 1), origen: 'config', confianza: 'media' })
+    m.comp({ id: 'cliente:navegador', capa: 'cliente', tipo: 'navegador', nombre: tr('motor-arquitectura.clientes_api'), tecnologia: 'HTTP', evidencia: m.get(apiGw)!.evidencia.slice(0, 1), origen: 'config', confianza: 'media' })
   }
   if (apiGw && m.hay('cliente:navegador')) m.unir({ de: 'cliente:navegador', a: apiGw, protocolo: 'https', modo: 'sincrona', acceso: 'ambas', evidencia: m.get(apiGw)!.evidencia.slice(0, 1), origen: 'config', confianza: 'alta' })
   if (tfVariables.length) m.consolaIaC = tfVariables
   const programado = ctx.codigo.find((a) => /\basync\s+scheduled\s*\(|addEventListener\(\s*['"]scheduled['"]/.test(a.texto))
-  if (programado && (m.hay('servidor:cron') || ctx.archivos.some((x) => /crons\s*=/.test(x.texto) && /wrangler/.test(x.ruta)))) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: 'Workers Cron Triggers', evidencia: [buscar(programado, /scheduled/)!], confianza: 'alta' })
+  if (programado && (m.hay('servidor:cron') || ctx.archivos.some((x) => /crons\s*=/.test(x.texto) && /wrangler/.test(x.ruta)))) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: 'Workers Cron Triggers', evidencia: [buscar(programado, /scheduled/)!], confianza: 'alta' })
   for (const a of ctx.codigo.filter((x) => /['"]aws-cdk-lib(\/[\w-]+)?['"]|['"]@aws-cdk\//.test(x.texto))) {
     iac = true
     dec({ tipo: 'cdk', archivo: a.ruta, resumen: 'AWS CDK', evidencia: [buscar(a, /aws-cdk/, 'config')!] })
@@ -328,13 +328,13 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
     const y = ctx.yaml(a) as { provider?: { name?: string; region?: string; runtime?: string }; functions?: Record<string, { handler?: string; events?: Record<string, unknown>[] }> } | null
     if (y?.provider?.region) regiones.set('aws', y.provider.region)
     const fns = Object.entries(y?.functions ?? {})
-    dec({ tipo: 'serverless', archivo: a.ruta, resumen: `${y?.provider?.name ?? 'aws'} · ${fns.length} funciones${y?.provider?.runtime ? ` · ${y.provider.runtime}` : ''}`, evidencia: [evArchivo(a.ruta, 'config')] })
+    dec({ tipo: 'serverless', archivo: a.ruta, resumen: `${y?.provider?.name ?? 'aws'} · ${tr('motor-arquitectura.funciones', { n: fns.length })}${y?.provider?.runtime ? ` · ${y.provider.runtime}` : ''}`, evidencia: [evArchivo(a.ruta, 'config')] })
     for (const [n, f] of fns) {
       const ev = buscar(a, new RegExp(`^\\s{2}${n}\\s*:`, 'm'), 'config') ?? evArchivo(a.ruta, 'config')
       awsIac(m, 'lambda', n, ev)
       for (const e of f?.events ?? []) {
         if ('http' in e || 'httpApi' in e) { awsIac(m, 'apigateway', null, ev); m.unir({ de: 'aws:apigateway', a: `aws:lambda:${n.toLowerCase()}`, protocolo: 'https', modo: 'sincrona', acceso: 'ambas', evidencia: [ev], origen: 'config', confianza: 'alta' }) }
-        if ('schedule' in e) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: 'Tareas programadas', tecnologia: 'EventBridge schedule', evidencia: [ev], origen: 'config', confianza: 'alta', detalle: { tareas: [{ nombre: n, cada: String((e as { schedule: unknown }).schedule).slice(0, 40) }] } })
+        if ('schedule' in e) m.comp({ id: 'servidor:cron', capa: 'servidor', tipo: 'cron', nombre: tr('motor-arquitectura.tareas'), tecnologia: 'EventBridge schedule', evidencia: [ev], origen: 'config', confianza: 'alta', detalle: { tareas: [{ nombre: n, cada: String((e as { schedule: unknown }).schedule).slice(0, 40) }] } })
         if ('sqs' in e) { awsIac(m, 'sqs', null, ev); m.unir({ de: 'aws:sqs', a: `aws:lambda:${n.toLowerCase()}`, protocolo: 'cola', modo: 'asincrona', acceso: 'lectura', evidencia: [ev], origen: 'config', confianza: 'alta' }) }
       }
     }
@@ -352,14 +352,14 @@ export function despliegue(ctx: Ctx, m: Modelo, s: Servir, o: { precios?: Precio
   for (const a of ctx.archivos.filter((x) => /(^|\/)(template|samconfig)\.ya?ml$|\.template\.(json|ya?ml)$/.test(x.ruta) && /AWSTemplateFormatVersion|AWS::Serverless/.test(x.texto))) {
     iac = true
     const rs = todas(a, /Type\s*:\s*['"]?AWS::([\w:]+)/)
-    dec({ tipo: 'cdk', archivo: a.ruta, resumen: `CloudFormation/SAM: ${rs.length} recursos`, evidencia: [evArchivo(a.ruta, 'config')] })
+    dec({ tipo: 'cdk', archivo: a.ruta, resumen: `CloudFormation/SAM: ${tr('motor-arquitectura.recursos', { n: rs.length })}`, evidencia: [evArchivo(a.ruta, 'config')] })
     const MAP: Record<string, string> = { 'S3::Bucket': 's3', 'SQS::Queue': 'sqs', 'Serverless::Function': 'lambda', 'Lambda::Function': 'lambda', 'DynamoDB::Table': 'dynamodb', 'Serverless::SimpleTable': 'dynamodb', 'Serverless::Api': 'apigateway', 'Serverless::HttpApi': 'apigateway', 'SNS::Topic': 'sns', 'Cognito::UserPool': 'cognito', 'Events::Rule': 'eventbridge', 'RDS::DBInstance': 'rds' }
     for (const x of rs) if (MAP[x[1]!]) awsIac(m, MAP[x[1]!]!, /^\s{2}(\w+)\s*:\s*$/m.exec(a.texto.slice(Math.max(0, x.index! - 200), x.index!).split('\n').slice(-2).join('\n'))?.[1] ?? null, evidencia(a, x.index!, 'config'))
     hostDe('aws')
   }
   const k8s = ctx.archivos.filter((x) => /\.ya?ml$/.test(x.ruta) && /^apiVersion:\s*\S+\s*\n(?:[\s\S]*\n)?kind:\s*(Deployment|StatefulSet|CronJob|Ingress)\b/m.test(x.texto))
   if (k8s.length) {
-    dec({ tipo: 'k8s', archivo: k8s[0]!.ruta, resumen: `${k8s.length} manifiestos de Kubernetes`, evidencia: k8s.slice(0, 3).map((a) => buscar(a, /^kind:/m, 'config')!) })
+    dec({ tipo: 'k8s', archivo: k8s[0]!.ruta, resumen: tr('motor-arquitectura.k8s', { n: k8s.length }), evidencia: k8s.slice(0, 3).map((a) => buscar(a, /^kind:/m, 'config')!) })
     hostDe('k8s')
   }
   const amplify = ctx.porRuta.get('amplify.yml') ?? ctx.archivos.find((a) => /(^|\/)amplify\/backend\.(t|j)s$/.test(a.ruta))
@@ -477,7 +477,7 @@ const PLANES_RENDER: Record<string, number> = { free: 0, starter: 7, standard: 2
 function costoRender(plan: string | undefined, tipo: string | undefined): Costo {
   const p = plan?.toLowerCase()
   if (p && p in PLANES_RENDER) return { mes: PLANES_RENDER[p]!, estimado: false, fuente: 'https://render.com/pricing' }
-  return { mes: tipo === 'postgres' ? 0 : 7, estimado: true, fuente: 'https://render.com/pricing', nota: 'plan no declarado' }
+  return { mes: tipo === 'postgres' ? 0 : 7, estimado: true, fuente: 'https://render.com/pricing', nota: tr('motor-arquitectura.nota.plan') }
 }
 let cache: Precios | null = null
 export function cargarPrecios(): Precios {

@@ -2,6 +2,12 @@
 
 /** Los 8 atacantes, con la clave que entiende el motor en `foco` (packages/puzel/src/ciber/perfiles.ts). */
 export const ATACANTES = ['inyeccion', 'cuentas', 'permisos', 'pagos', 'cache', 'copia', 'archivos', 'secretos'] as const
+/** El nombre con que el motor guarda a cada atacante (siempre en español, también en los informes viejos) → su clave. */
+const NOMBRE_GUARDADO: Record<string, (typeof ATACANTES)[number]> = {
+  Inyección: 'inyeccion', Cuentas: 'cuentas', Permisos: 'permisos', Pagos: 'pagos', Caché: 'cache', 'Copia masiva': 'copia', 'Archivos y red': 'archivos', 'Secretos y cifrado': 'secretos',
+}
+/** Cómo se muestra un atacante en el idioma elegido. Uno que no se conoce se ve tal como está guardado. */
+export const nombreAtacante = (t: (clave: string) => string, guardado: string) => (Object.hasOwn(NOMBRE_GUARDADO, guardado) ? t(`pantalla-ciber.preparar.atacante.${NOMBRE_GUARDADO[guardado]}`) : guardado)
 
 export const MODELOS: { id: string; etiqueta: string }[] = [
   { id: 'opencode-go/hy4-flash', etiqueta: 'pantalla-ciber.preparar.modelo.hy4_go' },

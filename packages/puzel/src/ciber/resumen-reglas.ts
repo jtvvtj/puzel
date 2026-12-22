@@ -12,6 +12,7 @@ import { GUIAS } from '../comprobar/guias'
 import { huella } from '../comprobar/codigo'
 import { aplicables, comprobar, rasgosDe, reglas, sondasDe, tipoDe, TIPOS, type Regla } from '../reglas'
 import type { GrupoReglas, ReglaPropia, ResumenReglas } from './tipos'
+import { textoPrueba, textoRegla } from '../textos-reglas'
 
 /** El grupo de la pantalla para cada grupo real de data/reglas/reglas.json. */
 export const GRUPO_UI: Record<string, string> = {
@@ -114,7 +115,7 @@ export async function resumenReglas(dirIn: string, o: { idioma?: Idioma; refresc
   const orden: Record<'mal' | 'mano' | 'ok', number> = { mal: 0, mano: 1, ok: 2 }
   const conPrueba = propiasTodas.filter((r) => sondas[r.n] || GUIAS[r.n])
   const ordenadas = [...conPrueba].sort((a, b) => orden[tonoDe(guardadas[a.n])] - orden[tonoDe(guardadas[b.n])] || a.n - b.n)
-  const propias: ReglaPropia[] = ordenadas.slice(0, 8).map((r) => ({ n: r.n, regla: r.regla, prueba: GUIAS[r.n] ?? r.prueba, tono: tonoDe(guardadas[r.n]) }))
+  const propias: ReglaPropia[] = ordenadas.slice(0, 8).map((r) => ({ n: r.n, regla: textoRegla(r, o.idioma), prueba: GUIAS[r.n] ?? textoPrueba(r, o.idioma), tono: tonoDe(guardadas[r.n]) }))
 
   const f = join(dir, '.puzel', 'estado.json')
   return {
@@ -142,7 +143,7 @@ export function fallasDe(dirIn: string): { regla: string; detalle: string; grupo
     .filter(([, e]) => e.estado === 'falta')
     .map(([n, e]) => {
       const r: Regla | undefined = textos.get(Number(n))
-      return { regla: r?.regla ?? `regla ${n}`, detalle: e.detalle, grupo: r?.grupo ?? '' }
+      return { regla: r ? textoRegla(r) : `regla ${n}`, detalle: e.detalle, grupo: r?.grupo ?? '' }
     })
     .sort((a, b) => a.regla.localeCompare(b.regla))
 }

@@ -20,7 +20,7 @@ import { safeTarget } from './add'
 import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
 import { codigoDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
-import { encerrarAgente, NO_AISLA, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
+import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
 import { fold } from './lexicon'
 import { CLAUDE, modelosOpencode, type Modelo } from './modelos'
@@ -231,7 +231,7 @@ const terminarCambio = (texto: string) => `La app de esta carpeta ya existía y 
 export const limiteAgotado = (linea: string): boolean =>
   !/\bsmall=true\b/.test(linea) && /usage limit (has been )?(reached|exceeded)|(hit|reached) your (\w+[ -]){0,2}limit|insufficient (balance|credits?|quota)|out of credits|credit balance is too low|exceeded your current quota/i.test(linea)
 function avisoLimite(agente: AgentName, modelo: string): string {
-  const nombre = MODELOS[agente]?.find((m) => m.id === modelo)?.titulo.split(',')[0] ?? modelo
+  const nombre = MODELOS[agente]?.find((m) => m.id === modelo)?.titulo.split(/[,，]/)[0] ?? modelo
   const que = agente === 'claude' ? tr('taller.aviso_limite.claude') : modelo.endsWith('-free') ? tr('taller.aviso_limite.gratis', { nombre }) : tr('taller.aviso_limite.plan')
   return tr('taller.aviso_limite.final', { que, extra: modelo.endsWith('-free') ? tr('taller.aviso_limite.comparten') : '' })
 }
@@ -314,7 +314,7 @@ export class Taller {
       pasos: PASOS,
       carpeta: this.raiz,
       // sin aislar no se lanza: la página lo dice antes de que la persona responda todo
-      impedimento: sePuedeAislar() ? '' : NO_AISLA,
+      impedimento: sePuedeAislar() ? '' : noAisla(),
     }
   }
 
@@ -913,7 +913,7 @@ export class Taller {
     const repo = String(datos.base ?? '')
     if (!/^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(repo) || repo.includes('..')) throw new Aviso(tr('taller.aviso.elige_app_lista'))
     const n = validar({ ...datos, tipo: 'tienda' })
-    if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
+    if (!sePuedeAislar()) throw new Aviso(noAisla())
     if (!detectAgents().includes(n.agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[n.agente] }))
     const p = this.nueva(n, 'otra')
     this.guardar(p.id, { origen: { repo, pista: limpio(datos.pista, 200), idioma: datos.idioma === 'es' ? 'es' : 'suyo' } })
@@ -1072,7 +1072,7 @@ export class Taller {
   crear(datos: Record<string, unknown>): Proyecto {
     if (datos.base) return this.partir(datos)
     const n = validar(datos)
-    if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
+    if (!sePuedeAislar()) throw new Aviso(noAisla())
     if (!detectAgents().includes(n.agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[n.agente] }))
     const p = this.nueva(n, n.tipo)
     const pedido = armarPedido(n)
@@ -1148,7 +1148,7 @@ export class Taller {
     if (inv && !aMedias) {
       sinEnlaces(this.dir(id))
       if (etapa === 'textos' && base?.traducir) void this.lanzar(id, pedidoTextos(this.leer(id).nombre), 'textos')
-      else if (!hecha || loPerdido(this.dir(id), inv).some((x) => x.que === 'sigue por conectar')) this.conectar(id, etapa === 'conectar')
+      else if (!hecha || loPerdido(this.dir(id), inv).some((x) => x.clase === 'por_conectar')) this.conectar(id, etapa === 'conectar')
       else void this.revisar(id)
       return this.leer(id)
     }
@@ -1486,7 +1486,7 @@ export class Taller {
   /** La IA de esa app, si está instalada, encendida en Ajustes y le queda gasto. */
   iaPara(id: string): { agente: AgentName; modelo: string } {
     const { agente, modelo, costo, tope } = this.leer(id)
-    if (!sePuedeAislar()) throw new Aviso(NO_AISLA)
+    if (!sePuedeAislar()) throw new Aviso(noAisla())
     if (!detectAgents().includes(agente) || this.ajustes().apagadas.includes(agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[agente] }))
     if (costo >= tope && cobroDe(agente, modelo) !== 'gratis') throw new Aviso(tr('mis-reglas.proponer.tope'))
     return { agente, modelo }
@@ -1673,7 +1673,7 @@ export class Taller {
         // la persona dijo «Arreglarla» a una copia que no arma: lo que no deja armarla también es parte del arreglo
         const q0 = this.leer(id)
         if (!fallo && q0.arregloDesde && q0.vueltas < 3 && q0.pausa !== 'gasto') {
-          const errores = b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 25).map((l) => ({ donde: 'al armarla (npm run build)', que: limpio(l, 300) }))
+          const errores = b.salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 25).map((l) => ({ donde: tr('motor-barrido.armar.donde'), que: limpio(l, 300) }))
           this.guardar(id, { vueltas: q0.vueltas + 1, fase: 'trabajando', ahora: tr('taller.ahora.arreglo_armarla'), detalles: errores })
           this.ocupados.delete(id)
           sigue = true
@@ -1701,7 +1701,7 @@ export class Taller {
       this.guardar(id, { reglas: reglasP, paso: 3, ahora: tr('taller.ahora.abro_paginas') })
       const { revisarPantalla } = await import('./comprobar/pantalla')
       const fotos = mkdtempSync(join(tmpdir(), 'puzel-fotos-'))
-      const pantalla = !existsSync(join(d, 'servidor')) && !existsSync(join(d, 'dist', 'index.html')) ? { faltas: [] } : await revisarPantalla(d, { fotos, ...(inv ? { paginas: inv.paginas } : {}) }).catch((e: unknown) => ({ faltas: [{ donde: 'la app', que: `no pude abrirla para mirarla: ${limpio(e instanceof Error ? e.message : e, 200)}` }] }))
+      const pantalla = !existsSync(join(d, 'servidor')) && !existsSync(join(d, 'dist', 'index.html')) ? { faltas: [] } : await revisarPantalla(d, { fotos, ...(inv ? { paginas: inv.paginas } : {}) }).catch((e: unknown) => ({ faltas: [{ donde: tr('motor-barrido.mirar.la_app'), que: tr('motor-barrido.mirar.no_abre', { error: limpio(e instanceof Error ? e.message : e, 200) }) }] }))
       const detalles = [...perdido, ...pantalla.faltas]
       const q = this.guardar(id, { detalles })
       if (!fallo && (detalles.length || faltanReglas) && q.vueltas < (q.base ? 3 : 1) && q.pausa !== 'gasto') {
@@ -1766,7 +1766,7 @@ export class Taller {
   /** Los paquetes de una app que escribió un asistente se instalan encerrados y sin ejecutar sus instaladores (antes, paquetesSanos). */
   protected async instalarPaquetes(d: string): Promise<{ codigo: number; salida: string }> {
     rmSync(safeTarget(d, '.npmrc'), { force: true })
-    if (!puedeEncerrar() && !process.env.PUZEL_SIN_ENCIERRO) throw new Aviso(NO_AISLA)
+    if (!puedeEncerrar() && !process.env.PUZEL_SIN_ENCIERRO) throw new Aviso(noAisla())
     const [ci, ai] = comando(d, ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', '--registry=https://registry.npmjs.org/'])
     return correr(ci, ai, d)
   }
@@ -2184,7 +2184,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         if (Object.hasOwn(hacer, m[2])) return json(200, await hacer[m[2]]!())
       }
       json(404, { error: tr('taller.aviso.no_existe') })
-    })().catch((e) => json(e instanceof Aviso || e instanceof SyntaxError ? 400 : 500, { error: e instanceof Aviso ? e.message : 'Algo falló. Intenta de nuevo.', ...(e instanceof Aviso ? (e.detalle ? { detalle: e.detalle.slice(0, 4000) } : {}) : { detalle: String(e).slice(0, 300) }) }))
+    })().catch((e) => json(e instanceof Aviso || e instanceof SyntaxError ? 400 : 500, { error: e instanceof Aviso ? e.message : tr('motor-barrido.pedido.fallo'), ...(e instanceof Aviso ? (e.detalle ? { detalle: e.detalle.slice(0, 4000) } : {}) : { detalle: String(e).slice(0, 300) }) }))
   })
   return new Promise((ok, no) => {
     server.once('error', no)

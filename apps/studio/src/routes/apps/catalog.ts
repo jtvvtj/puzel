@@ -5,30 +5,19 @@
 import type { IndexRow, Kind, Platform, ScoreKey, Tier } from '../../../../../packages/catalog/src/index-format'
 import { SCORE_KEYS, SCORE_MAX } from '../../../../../packages/catalog/src/index-format'
 import type { AvisoMarca } from '../../../../../packages/catalog/src/revision-semanal'
-import { locale } from '@/lib/idioma'
+import { locale, nombres, t } from '@/lib/idioma'
 
-export const KIND_LABELS: Record<Kind, string> = { app: 'App', template: 'Template', boilerplate: 'Boilerplate', example: 'Ejemplo' }
+export const KIND_LABELS = nombres<Kind>('pantalla-barrido.apps.clase', ['app', 'template', 'boilerplate', 'example'])
 
 export const TIER_INFO: Record<Tier, { label: string; short: string; hint: string }> = {
-  T0: { label: 'Indexado', short: 'T0', hint: 'Encontrado y medido, pero no pasa el filtro automático (score < 60). Revísalo tú antes de usarlo.' },
-  T1: { label: 'Auto-filtrado', short: 'T1', hint: 'Score ≥ 60: activo, con licencia y sin señales graves. NO se ha compilado ni auditado.' },
-  T2: { label: 'Verificado', short: 'T2', hint: 'Compilado de verdad (install/build) y sin hallazgos en osv-scanner/gitleaks en el SHA fijado.' },
-  T3: { label: 'Verificado · revisado a mano', short: 'T3', hint: 'Verificado automáticamente y además revisado manualmente.' },
+  T0: { get label() { return t('pantalla-barrido.apps.nivel.T0') }, short: 'T0', get hint() { return t('pantalla-barrido.apps.nivel.T0.ayuda') } },
+  T1: { get label() { return t('pantalla-barrido.apps.nivel.T1') }, short: 'T1', get hint() { return t('pantalla-barrido.apps.nivel.T1.ayuda') } },
+  T2: { get label() { return t('pantalla-barrido.apps.nivel.T2') }, short: 'T2', get hint() { return t('pantalla-barrido.apps.nivel.T2.ayuda') } },
+  T3: { get label() { return t('pantalla-barrido.apps.nivel.T3') }, short: 'T3', get hint() { return t('pantalla-barrido.apps.nivel.T3.ayuda') } },
 }
 export const isVerified = (t: Tier) => t === 'T2' || t === 'T3'
 
-export const SCORE_LABELS: Record<ScoreKey, string> = {
-  stars: 'Estrellas',
-  recency: 'Actividad reciente',
-  scorecard: 'OpenSSF Scorecard',
-  ci: 'CI en verde',
-  license: 'Licencia OSI',
-  forks: 'Forks',
-  releases: 'Releases',
-  securityPolicy: 'Política de seguridad',
-  dependencyBot: 'Bot de dependencias',
-  vulns: 'Vulnerabilidades',
-}
+export const SCORE_LABELS = nombres<ScoreKey>('pantalla-barrido.apps.puntaje', ['stars', 'recency', 'scorecard', 'ci', 'license', 'forks', 'releases', 'securityPolicy', 'dependencyBot', 'vulns'])
 
 /** Desglose del score en el orden de SCORE_KEYS (vulns es penalización ≤ 0). */
 export function scoreBreakdown(r: Pick<IndexRow, 'sb'>): { key: ScoreKey; label: string; value: number; max: number }[] {
@@ -39,10 +28,10 @@ export function scoreBreakdown(r: Pick<IndexRow, 'sb'>): { key: ScoreKey; label:
 
 export type PlatformGroup = 'web' | 'mobile' | 'desktop' | 'server' | 'cli'
 export const PLATFORM_GROUPS: Record<PlatformGroup, { label: string; match: Platform[] }> = {
-  web: { label: 'Web', match: ['web'] },
-  mobile: { label: 'Móvil', match: ['ios', 'android'] },
-  desktop: { label: 'Escritorio', match: ['desktop'] },
-  server: { label: 'Servidor', match: ['server'] },
+  web: { get label() { return t('pantalla-barrido.apps.plataforma.web') }, match: ['web'] },
+  mobile: { get label() { return t('pantalla-barrido.apps.plataforma.mobile') }, match: ['ios', 'android'] },
+  desktop: { get label() { return t('pantalla-barrido.apps.plataforma.desktop') }, match: ['desktop'] },
+  server: { get label() { return t('pantalla-barrido.apps.plataforma.server') }, match: ['server'] },
   cli: { label: 'CLI', match: ['cli'] },
 }
 export const platformGroupsOf = (p: Platform[]): PlatformGroup[] =>
@@ -52,11 +41,11 @@ export const platformGroupsOf = (p: Platform[]): PlatformGroup[] =>
 
 export type LicenseFamily = 'permissive' | 'weak' | 'copyleft' | 'network' | 'other'
 export const LICENSE_FAMILIES: Record<LicenseFamily, { label: string; hint: string }> = {
-  permissive: { label: 'Permisiva', hint: 'MIT, Apache, BSD, ISC, Unlicense, CC0…: uso comercial libre con atribución.' },
-  weak: { label: 'Copyleft débil', hint: 'MPL, LGPL, EPL: los cambios a esos archivos se comparten.' },
-  copyleft: { label: 'Copyleft (GPL)', hint: 'GPL: si distribuyes, tu código derivado también es GPL.' },
-  network: { label: 'Copyleft de red (AGPL)', hint: 'AGPL/SSPL: también obliga si lo ofreces como servicio web.' },
-  other: { label: 'Otra / sin aserción', hint: 'NOASSERTION o licencia no estándar: lee el LICENSE del repo.' },
+  permissive: { get label() { return t('pantalla-barrido.apps.licencia.permissive') }, get hint() { return t('pantalla-barrido.apps.licencia.permissive.ayuda') } },
+  weak: { get label() { return t('pantalla-barrido.apps.licencia.weak') }, get hint() { return t('pantalla-barrido.apps.licencia.weak.ayuda') } },
+  copyleft: { get label() { return t('pantalla-barrido.apps.licencia.copyleft') }, get hint() { return t('pantalla-barrido.apps.licencia.copyleft.ayuda') } },
+  network: { get label() { return t('pantalla-barrido.apps.licencia.network') }, get hint() { return t('pantalla-barrido.apps.licencia.network.ayuda') } },
+  other: { get label() { return t('pantalla-barrido.apps.licencia.other') }, get hint() { return t('pantalla-barrido.apps.licencia.other.ayuda') } },
 }
 const PERMISSIVE = /^(MIT|MIT-0|Apache-2\.0|BSD-[234]-Clause.*|0BSD|ISC|Unlicense|CC0-1\.0|Zlib|WTFPL|BSL-1\.0|PostgreSQL|Artistic-2\.0|UPL-1\.0|NCSA|X11)$/i
 export function licenseFamily(spdx: string | null): LicenseFamily {
@@ -88,21 +77,21 @@ export const cloneCommand = (id: string): string | null => (/^[A-Za-z0-9._-]+$/.
 
 // ---------------------------------------------------------------- formato
 
-export const fmtNum = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', ',')}k` : String(n))
+export const fmtNum = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.', locale() === 'es' ? ',' : '.')}k` : String(n))
 
 /** "hace 3 días", "hace 2 meses"… a partir de YYYY-MM-DD. */
 export function relativeDate(iso: string | null, now = Date.now()): string {
   if (!iso) return '—'
-  const t = Date.parse(iso)
-  if (Number.isNaN(t)) return iso
-  const days = Math.max(0, Math.floor((now - t) / 86_400_000))
-  if (days === 0) return 'hoy'
-  if (days === 1) return 'ayer'
-  if (days < 30) return `hace ${days} días`
+  const dia = Date.parse(iso)
+  if (Number.isNaN(dia)) return iso
+  const days = Math.max(0, Math.floor((now - dia) / 86_400_000))
+  if (days === 0) return t('pantalla-barrido.hace.hoy')
+  if (days === 1) return t('pantalla-barrido.hace.ayer')
+  if (days < 30) return t('pantalla-barrido.hace.dias', { n: days })
   const months = Math.floor(days / 30.44)
-  if (months < 12) return months === 1 ? 'hace 1 mes' : `hace ${months} meses`
+  if (months < 12) return t('pantalla-barrido.hace.meses', { n: months })
   const years = Math.floor(days / 365.25)
-  return years === 1 ? 'hace 1 año' : `hace ${years} años`
+  return t('pantalla-barrido.hace.anos', { n: years })
 }
 export type Activity = 'active' | 'recent' | 'slow' | 'stale'
 export function activityOf(pu: string, now = Date.now()): Activity {
@@ -110,7 +99,7 @@ export function activityOf(pu: string, now = Date.now()): Activity {
   if (Number.isNaN(days)) return 'stale'
   return days <= 30 ? 'active' : days <= 120 ? 'recent' : days <= 365 ? 'slow' : 'stale'
 }
-export const ACTIVITY_LABELS: Record<Activity, string> = { active: 'Muy activo', recent: 'Activo', slow: 'Poco activo', stale: 'Sin actividad reciente' }
+export const ACTIVITY_LABELS = nombres<Activity>('pantalla-barrido.apps.actividad', ['active', 'recent', 'slow', 'stale'])
 
 // ---------------------------------------------------------------- filtros y orden
 
@@ -118,14 +107,7 @@ export const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').to
 export const haystackOf = (r: IndexRow) => norm(`${r.r} ${r.d} ${r.s.join(' ')} ${r.c.join(' ')} ${r.lang ?? ''} ${r.l ?? ''} ${r.n ?? ''}`)
 
 export type Sort = 'score' | 'stars' | 'recent' | 'forks' | 'newest' | 'name'
-export const SORT_LABELS: Record<Sort, string> = {
-  score: 'Mejor puntaje',
-  stars: 'Más estrellas',
-  recent: 'Actividad más reciente',
-  forks: 'Más forks',
-  newest: 'Más nuevos',
-  name: 'Nombre (A–Z)',
-}
+export const SORT_LABELS = nombres<Sort>('pantalla-barrido.apps.orden', ['score', 'stars', 'recent', 'forks', 'newest', 'name'])
 const SORTERS: Record<Sort, (a: IndexRow, b: IndexRow) => number> = {
   score: (a, b) => b.sc - a.sc || b.st - a.st,
   stars: (a, b) => b.st - a.st,

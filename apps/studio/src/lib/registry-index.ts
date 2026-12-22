@@ -12,4 +12,4 @@ export const items: ManifestIndexEntry[] = index.items.filter((i) => i.status !=
 export const indexById = new Map(index.items.map((i) => [i.id, i]))
 export const librariesById = new Map(index.libraries.map((l) => [l.library, l]))
 
-export { CATEGORY_LABELS } from './category-labels'
+export { categoryLabel } from './category-labels'

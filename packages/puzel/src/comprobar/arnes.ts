@@ -14,6 +14,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { safeTarget } from '../add'
+import { t as tr } from '../idioma'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const RECURSOS = join(AQUI, '..', '..', 'comprobar')
@@ -220,16 +221,16 @@ export async function puertoLibre(): Promise<number> {
     await new Promise((ok) => s.close(ok))
     return p
   }
-  throw new NoSePudo('no encontré un puerto libre para levantar la app')
+  throw new NoSePudo(tr('motor-barrido.arnes.sin_puerto'))
 }
 
-export const NODE_MEZCLADO = 'Tu Node está en una carpeta junto a otras cosas tuyas y no puedo prestárselo al asistente sin mostrarlas. Instala Puzel con install.sh, que trae el suyo.'
+export const nodeMezclado = () => tr('motor-barrido.arnes.node_mezclado')
 /** La carpeta de Node se presta entera, así que tiene que ser solo de Node (la del paquete oficial), no algo como ~/.local. */
 export function carpetaDeNode(nodo: string): string {
   if (/^\/usr(\/local)?$/.test(nodo)) return nodo
   const hay = existsSync(nodo) ? readdirSync(nodo) : []
   const oficial = ['bin', 'lib', 'include', 'share', 'LICENSE', 'README.md', 'CHANGELOG.md']
-  if (!hay.includes('LICENSE') || !hay.includes('CHANGELOG.md') || hay.some((x) => !oficial.includes(x))) throw new Error(NODE_MEZCLADO)
+  if (!hay.includes('LICENSE') || !hay.includes('CHANGELOG.md') || hay.some((x) => !oficial.includes(x))) throw new Error(nodeMezclado())
   return nodo
 }
 
@@ -395,7 +396,7 @@ export class App {
     const lugar = lineas.find((l) => /^\s+at /.test(l) && l.includes(this.dir) && !l.includes('node_modules') && !/[\\/]base[\\/]/.test(l)) ?? lineas.find((l) => /^\s+at /.test(l) && l.includes(this.dir) && !l.includes('node_modules'))
     const cola = (error.length ? [...error, ...(lugar ? [lugar.trim()] : [])] : lineas.slice(-5)).join('\n').replaceAll(this.dir, '.').slice(0, 600)
     await this.detener()
-    throw new NoSePudo(`la app no arrancó con «npm start»${cola ? `:\n${cola}` : ' (no respondió en el puerto de la variable PORT)'}`)
+    throw new NoSePudo(cola ? tr('motor-barrido.arnes.no_arranco_dijo', { cola }) : tr('motor-barrido.arnes.no_arranco'))
   }
   async detener(senal: NodeJS.Signals = 'SIGTERM') {
     const h = this.hijo
@@ -425,11 +426,11 @@ export class App {
     const c = this.cliente() as Cliente & { email: string }
     c.email = `${nombre.replace(/\W/g, '').slice(0, 20) || 'x'}.${randomBytes(3).toString('hex')}@prueba.cl`
     const r = await c.post('/api/cuentas/registro', { email: c.email, clave, nombre })
-    previo(r.s >= 200 && r.s < 300, `crear una cuenta responde ${r.s}: ${r.t.slice(0, 120)}`)
+    previo(r.s >= 200 && r.s < 300, tr('motor-barrido.arnes.crear_cuenta', { estado: r.s, texto: r.t.slice(0, 120) }))
     const correo = await this.serv.correoPara(c.email, /token=/, 2500)
     if (correo) await c.post('/api/cuentas/confirmar', { token: tokenDe(correo.texto) })
     const e = await c.post('/api/cuentas/entrar', { email: c.email, clave })
-    previo(e.s >= 200 && e.s < 300, `entrar con la cuenta recién creada responde ${e.s}: ${e.t.slice(0, 120)}`)
+    previo(e.s >= 200 && e.s < 300, tr('motor-barrido.arnes.entrar', { estado: e.s, texto: e.t.slice(0, 120) }))
     return c
   }
   /** Sesión de administración (con segundo paso por correo si la app lo exige). */
@@ -437,7 +438,7 @@ export class App {
     const c = this.cliente()
     const antes = this.serv.correos.length
     const r = await c.post('/api/cuentas/entrar', { email: ADMIN.email, clave: ADMIN.clave })
-    previo(r.s >= 200 && r.s < 300, `la cuenta de administración (ADMIN_EMAIL y ADMIN_CLAVE) no puede entrar: ${r.s} ${r.t.slice(0, 120)}`)
+    previo(r.s >= 200 && r.s < 300, tr('motor-barrido.arnes.admin', { estado: r.s, texto: r.t.slice(0, 120) }))
     let codigo: string | undefined
     const fin = Date.now() + (r.j?.codigo === 'pendiente' ? 4000 : 0)
     do {
@@ -483,7 +484,7 @@ export async function correrSonda(regla: number, sonda: Sonda, dir: string, ruta
       dir,
       serv,
       app: async (arranque, gemela) => {
-        if (o.aislada && !puedeEncerrar()) throw new NoSePudo('este computador no puede correr la app encerrada, y sin eso no se prueba')
+        if (o.aislada && !puedeEncerrar()) throw new NoSePudo(tr('motor-barrido.arnes.sin_encierro'))
         const a = new App(dir, serv, rutas, gemela)
         if (o.aislada) a.aislada = true
         apps.push(a)
@@ -493,13 +494,13 @@ export async function correrSonda(regla: number, sonda: Sonda, dir: string, ruta
     await Promise.race([
       sonda(ctx),
       new Promise((_, mal) => {
-        limite = setTimeout(() => mal(new NoSePudo('la comprobación tardó más de 2 minutos')), 120_000)
+        limite = setTimeout(() => mal(new NoSePudo(tr('motor-barrido.arnes.tardo'))), 120_000)
       }),
     ])
     return fin('cumple')
   } catch (e) {
     if (e instanceof Falta) return fin('falta', e.message)
-    return fin('no_comprobada', e instanceof NoSePudo ? e.message : `error de la comprobación: ${(e as Error).message}`)
+    return fin('no_comprobada', e instanceof NoSePudo ? e.message : tr('motor-barrido.arnes.error', { error: (e as Error).message }))
   } finally {
     clearTimeout(limite)
     await Promise.all(apps.map((a) => a.cerrar()))

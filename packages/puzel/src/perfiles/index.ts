@@ -17,12 +17,12 @@ import { sinEnlaces } from '../comprobar/codigo'
 import { t } from '../idioma'
 import { arranqueDe, deducirArranque, guardarArranque, leerArranque, validarArranque } from './arranque'
 import { detectar, leer, listar } from './detectar'
-import { borrarTrabajo, carpetaDeTrabajo, encerrado, herramienta, puedeUsarEncierro, raizPerfiles, SIN_ENCIERRO, SinHerramienta, type OpcEncierro, type Salida } from './herramientas'
+import { borrarTrabajo, carpetaDeTrabajo, encerrado, herramienta, puedeUsarEncierro, raizPerfiles, sinEncierro, SinHerramienta, type OpcEncierro, type Salida } from './herramientas'
 import { reglasAgentes } from './agentes'
 import { correrAgente } from './falsos/correr'
 import { buscar } from './herramientas'
 import { reglasTerminal, type Correr, type CorrerBash, type Muestras } from './terminal'
-import { TITULOS, type FichaArranque, type Paso, type ResultadoPerfil, type ReglaPerfil, type SeccionPerfil, type TipoSoftware } from './tipos'
+import { tituloDeSeccion, type FichaArranque, type Paso, type ResultadoPerfil, type ReglaPerfil, type SeccionPerfil, type TipoSoftware } from './tipos'
 import { ES_EJEMPLO, SECRETO_ARCHIVO, leerGitleaks, leerOsv, reglasUniversales, type Medidas, type PasoCorrido } from './universales'
 
 export type { FichaArranque, ResultadoPerfil, ReglaPerfil, SeccionPerfil } from './tipos'
@@ -120,8 +120,8 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
     }
   }
   if (!encierro) {
-    avisos.push(SIN_ENCIERRO)
-    sinPoder(['claves', 'historial', 'paquetes', 'enGit', 'ultimoCambio', 'instalar', 'compilar', 'probar', 'ayuda'], SIN_ENCIERRO)
+    avisos.push(sinEncierro())
+    sinPoder(['claves', 'historial', 'paquetes', 'enGit', 'ultimoCambio', 'instalar', 'compilar', 'probar', 'ayuda'], sinEncierro())
   }
   const git = existsSync(join(dir, '.git')) && !lstatSync(join(dir, '.git')).isSymbolicLink()
   const trabajo = encierro ? carpetaDeTrabajo() : ''
@@ -266,7 +266,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
       const tiempo = Date.now()
       const prestada = ficha.lenguaje === 'javascript' || ficha.lenguaje === 'typescript' ? 'node' : 'herramientas'
       const puede = encierro && !!ficha.agente && compilado
-      const sinCorrer = !encierro ? SIN_ENCIERRO : !ficha.agente ? t('perfiles-universales.index.sincorrer.agente') : saltar.has('ficha') ? t('perfiles-universales.index.porque.no_corrido') : t('perfiles-universales.index.sincorrer.no_compilo')
+      const sinCorrer = !encierro ? sinEncierro() : !ficha.agente ? t('perfiles-universales.index.sincorrer.agente') : saltar.has('ficha') ? t('perfiles-universales.index.porque.no_corrido') : t('perfiles-universales.index.sincorrer.no_compilo')
       porTipo.agentes = await reglasAgentes({
         dir, lista, probar: m.probar ?? null, sinCorrer,
         correr: puede ? (g, x) => correrAgente(copia, ficha.agente!, g, { ...x, env: entornoDe(copia), prestada }) : undefined,
@@ -316,8 +316,8 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
     primeros: (rel) => primerosBytes(join(dir, rel)),
   })
   const secciones = [seccion('universal', t('perfiles-universales.index.seccion.universal'), universales)]
-  if (terminal) secciones.push(seccion('terminal', TITULOS.terminal, terminal))
-  else if (perfil.terminal) secciones.push(seccion('terminal', TITULOS.terminal, []))
+  if (terminal) secciones.push(seccion('terminal', tituloDeSeccion('terminal'), terminal))
+  else if (perfil.terminal) secciones.push(seccion('terminal', tituloDeSeccion('terminal'), []))
   // una sección por tipo detectado (los que todavía no tienen reglas, sin sección)
   for (const tipo of perfil.tipos) {
     let rs = porTipo[tipo] ?? (await reglasEstaticas(tipo, dir, lista))
@@ -327,7 +327,7 @@ export async function revisarPerfil(dir: string, o: OpcPerfil = {}): Promise<Res
       rs = await empresaEnVivo(dir, lista, rs, { saltar: saltar.has('empresa'), sinInternet: o.sinInternet, avisos })
       marca('empresa', tiempo)
     }
-    if (rs) secciones.push(seccion(tipo, TITULOS[tipo], rs))
+    if (rs) secciones.push(seccion(tipo, tituloDeSeccion(tipo), rs))
   }
   marca('total', t0)
   return { cuando: new Date().toISOString(), perfil, arranque: ficha, secciones, avisos: [...new Set(avisos)], tiempos }

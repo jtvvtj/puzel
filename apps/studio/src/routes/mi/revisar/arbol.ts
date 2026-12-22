@@ -8,6 +8,7 @@ import type { DatosPerfil } from '@/escritorio/Perfil'
 import type { DatosPruebas, Revision } from '../paginas'
 import type { MisReglas } from './mis-reglas-tipos'
 import { avanceMias, pedidoDe, queFallan } from './mis-reglas'
+import { temaLimpio, textoLimpio, textoRegla } from '@/lib/textos-reglas'
 
 export type Tipo = 'estructura' | 'pruebas' | 'reglas' | 'limpio' | 'mias'
 export const TIPOS: readonly Tipo[] = ['reglas', 'estructura', 'pruebas', 'limpio', 'mias']
@@ -58,6 +59,17 @@ type T = (clave: string, vars?: Record<string, string | number>) => string
 /** Las que importan más: ataques, claves, permisos, plata y datos de la gente. */
 const DELICADO = new Set(['ataques', 'secretos', 'permisos', 'pagos', 'privacidad', 'cuentas', 'contabilidad', 'suscripciones'])
 
+/**
+ * Las reglas generales que van en «urgente»: las de claves, secretos y fallas. Por su id y no por su título, que viene en
+ * el idioma en que se revisó. Al agregar una regla de esas en packages/puzel/src/perfiles, se suma aquí (lo vigila
+ * arbol-urgencia.test.ts).
+ */
+export const URGENTES: ReadonlySet<string> = new Set([
+  'UNI-01', 'UNI-02', 'UNI-03', 'UNI-08', 'UNI-09', 'UNI-30', 'TER-08',
+  'AG06', 'AG23', 'AG27', 'AG38', 'BIB-26', 'BIB-37',
+  'EL-CLAVE-1', 'EL-OTA-1', 'EL-OTA-4', 'EL-OTA-5', 'EL-RED-3',
+])
+
 /** «src/a.ts:12» → { ruta, linea }; un texto que no parece ruta → null. */
 export function lugarDe(x: string): Lugar | null {
   const s = x.trim()
@@ -91,7 +103,7 @@ export function hallazgos(d: Datos, t: T, grupoPrueba: (g: string) => string): H
     for (const g of d.pru.grupos)
       for (const p of g.lista)
         if (p.estado === 'falta')
-          u.push({ clave: `p${p.n}`, tipo: 'pruebas', peso: 100 + (DELICADO.has(g.grupo) ? 30 : 0), titulo: p.regla, detalle: p.detalle, tema: grupoPrueba(g.grupo), lugares: [], regla: `${g.grupo} ${p.n}`, ...(p.ejemplo ? { ejemplo: p.ejemplo, fuente: { url: p.ejemplo.url, nombre: p.ejemplo.repo } } : {}), pedido: `Arregla esto en mi app: ${p.regla}. ${p.detalle} Que no cambie nada más.` })
+          u.push({ clave: `p${p.n}`, tipo: 'pruebas', peso: 100 + (DELICADO.has(g.grupo) ? 30 : 0), titulo: textoRegla(t, p), detalle: p.detalle, tema: grupoPrueba(g.grupo), lugares: [], regla: `${g.grupo} ${p.n}`, ...(p.ejemplo ? { ejemplo: p.ejemplo, fuente: { url: p.ejemplo.url, nombre: p.ejemplo.repo } } : {}), pedido: `Arregla esto en mi app: ${p.regla}. ${p.detalle} Que no cambie nada más.` })
     if (!d.pagina && !d.pru.reglas?.total)
       u.push({ clave: 'p-sin-probar', tipo: 'pruebas', peso: 95, titulo: t('pantalla-mi-3.pruebas.todavia_no_pruebo'), detalle: t('pantalla-revisar.revisar.en_uso_descripcion'), tema: t('pantalla-revisar.arbol.toda_la_app'), lugares: [], accion: 'probar' })
   }
@@ -102,7 +114,7 @@ export function hallazgos(d: Datos, t: T, grupoPrueba: (g: string) => string): H
       for (const x of s.reglas)
         if (x.estado === 'falta') {
           const lugares = (x.donde ?? []).map(lugarDe).filter((l): l is Lugar => !!l)
-          u.push({ clave: `r${s.id}${x.id}`, tipo: 'reglas', peso: 90 + (/clave|secret|falla|vulner/i.test(x.regla) ? 30 : 0), titulo: x.regla, detalle: x.detalle, tema: s.titulo, lugares, porque: x.porque, regla: x.id, fuente: { url: x.enlace }, pedido: `Arregla esto en mi app: ${x.regla}. ${x.detalle}${x.donde?.length ? ` Dónde: ${x.donde.slice(0, 6).join(', ')}.` : ''} Que no cambie lo que hace.` })
+          u.push({ clave: `r${s.id}${x.id}`, tipo: 'reglas', peso: 90 + (URGENTES.has(x.id) ? 30 : 0), titulo: x.regla, detalle: x.detalle, tema: s.titulo, lugares, porque: x.porque, regla: x.id, fuente: { url: x.enlace }, pedido: `Arregla esto en mi app: ${x.regla}. ${x.detalle}${x.donde?.length ? ` Dónde: ${x.donde.slice(0, 6).join(', ')}.` : ''} Que no cambie lo que hace.` })
         }
   }
   if (d.lim) {
@@ -111,7 +123,7 @@ export function hallazgos(d: Datos, t: T, grupoPrueba: (g: string) => string): H
     for (const x of r?.reglas ?? [])
       if (x.estado === 'falta') {
         const lugares = r!.problemas.filter((p) => p.regla === x.id).map((p) => ({ ruta: p.archivo, linea: p.linea, nota: p.explicacion }))
-        u.push({ clave: `l${x.id}`, tipo: 'limpio', peso: 50 + Math.min(x.problemas, 30), titulo: x.regla, detalle: t('pantalla-revisar.revisar.lugares_del_codigo', { n: x.problemas }), tema: x.tema, lugares, regla: x.id, fuente: { url: x.enlace }, pedido: `Ordena el código de mi app para cumplir esta regla: ${x.regla}. Hay ${x.problemas} lugares. Que no cambie lo que hace.` })
+        u.push({ clave: `l${x.id}`, tipo: 'limpio', peso: 50 + Math.min(x.problemas, 30), titulo: textoLimpio(t, x), detalle: t('pantalla-revisar.revisar.lugares_del_codigo', { n: x.problemas }), tema: temaLimpio(t, x), lugares, regla: x.id, fuente: { url: x.enlace }, pedido: `Ordena el código de mi app para cumplir esta regla: ${x.regla}. Hay ${x.problemas} lugares. Que no cambie lo que hace.` })
       }
   }
   if (!d.deCarpeta && d.rev) {

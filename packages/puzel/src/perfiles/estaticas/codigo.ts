@@ -7,6 +7,7 @@ import { lstatSync } from 'node:fs'
 import { join } from 'node:path'
 import { leer, listar } from '../detectar'
 import type { EstadoPerfil, ReglaPerfil } from '../tipos'
+import { t as tr } from '../../idioma'
 
 export type Meta = Record<string, { regla: string; porque: string; enlace: string }>
 /** Arma el constructor de reglas de un perfil a partir de su tabla de textos. */
@@ -106,7 +107,7 @@ export function buscar(fs: Fuente[], re: RegExp, original = false): Visto[] {
   return fuera
 }
 export const hay = (fs: Fuente[], re: RegExp, original = false) => fs.some((f) => (original ? f.texto : f.limpio).search(re) >= 0)
-export const lugar = (v: Visto) => `${v.archivo}, renglón ${v.linea}`
+export const lugar = (v: Visto) => tr('motor-barrido.lugar.renglon', { archivo: v.archivo, linea: v.linea })
 
 /** Desde `desde`, el bloque entre la primera «{» y su «}» (en texto sin comentarios). */
 export function bloqueLlaves(t: string, desde: number): { inicio: number; fin: number } | null {
