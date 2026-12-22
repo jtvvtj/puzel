@@ -2,10 +2,15 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
-## Próxima versión
+## 0.7.1
 
+- **Puzel vuelve solo.** Si su motor se corta, lo enciende de nuevo y te devuelve a la pantalla donde estabas, con tus terminales. Prueba tres veces; si no resulta, te avisa. El trabajo de la IA no se retoma solo, porque gasta: tú eliges «Seguir».
+- **Inglés y chino más completos.** Quedaban textos en español en las reglas, las piezas, la arquitectura, la ciberseguridad, el catálogo y los avisos.
+- **Errores de la IA en claro.** Antes podía salir «Unexpected server error» y nada más. Ahora Puzel dice qué pasó y qué hacer, sin mostrar claves. Además, ya no hace falta bajar la lista de modelos cada vez que la IA parte, que podía hacerla fallar.
+- **Aviso de poco espacio.** Puzel avisa cuando a tu disco le quedan menos de 2 GB. En Windows, la guía explica [cómo evitar que Linux lo llene](docs/escritorio.md#si-puzel-se-cierra-o-el-disco-c-se-llena-solo).
 - **Descargas firmadas.** Cada versión lleva la firma de Puzel, y el programa solo se actualiza a versiones que la traen.
-- **Mac:** el armado del instalador ya no falla si el sistema está ocupado.
+- **Conectar:** cada servicio se ve con su logo o con el ícono de su sitio.
+- **Arreglos:** una clave subida al repositorio sale como «Urgente» en los tres idiomas; el armado del instalador de Mac ya no falla si el sistema está ocupado; y se actualizó `domutils`, que se volvía muy lento con documentos muy anidados.
 
 ## 0.7.0
 
