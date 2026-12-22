@@ -204,7 +204,15 @@ if (para.includes('mac')) {
   symlinkSync('/Applications', join(caja, 'Aplicaciones'))
   const sale = join(dist, arch === 'arm64' ? 'Puzel-Mac-AppleSilicon.dmg' : 'Puzel-Mac-Intel.dmg')
   rmSync(sale, { force: true })
-  corre('hdiutil', ['create', '-quiet', '-volname', 'Puzel', '-srcfolder', caja, '-ov', '-format', 'UDZO', sale])
+  // hdiutil falla a veces porque el sistema todavía está mirando la carpeta: se espera y se intenta de nuevo
+  for (let i = 1; ; i++)
+    try {
+      corre('hdiutil', ['create', '-quiet', '-volname', 'Puzel', '-srcfolder', caja, '-ov', '-format', 'UDZO', sale])
+      break
+    } catch (e) {
+      if (i === 5) throw e
+      await new Promise((ok) => setTimeout(ok, i * 5000))
+    }
   rmSync(caja, { recursive: true, force: true })
   listo(sale)
   if (!process.argv.includes('--carpeta')) rmSync(raiz, { recursive: true, force: true })
