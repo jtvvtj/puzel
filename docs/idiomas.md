@@ -1,5 +1,15 @@
 # Puzel en español, inglés y chino
 
+La pantalla, los avisos y los mensajes del programa están en **español, inglés y chino simplificado**. Al abrirlo por primera vez usa el idioma de tu computador, y se cambia cuando quieras en **Ajustes**.
+
+<p align="center">
+  <img src="../assets/capturas/idioma-chino.webp" alt="La página Apps ya hechas con Puzel en chino simplificado" width="80%">
+</p>
+
+Todavía en español: estas guías, los requisitos y condiciones de cada ficha de la Tienda, y parte de las descripciones del catálogo de apps (se están traduciendo). El [README](../README.md) está en inglés.
+
+## Guía para traducir
+
 Guía para pasar los textos de Puzel a claves y traducirlos, la hagas tú o un asistente de IA. Base: `apps/studio/src/lib/idioma.ts` (pantalla) y `data/idiomas/{es,en,zh}.json` (los textos).
 
 ## Reglas al pasar textos a claves (pantalla)
