@@ -1605,7 +1605,7 @@ export class Taller {
       const t = traducir(l)
       if (t.error) ref = t.ref ?? ''
       if (t.error) error = limiteAgotado(t.error) ? avisoLimite(agente, modelo) : t.error
-      else if (t.tokens) error = '' // siguió trabajando después del tropiezo
+      else if (t.tokens) error = ref = registro = '' // siguió trabajando después del tropiezo: ya no explica nada
       quieto = 0
       const p = this.leer(id)
       if (!Object.keys(t).length && !p.lento) return

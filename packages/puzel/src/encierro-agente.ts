@@ -57,13 +57,14 @@ export function credencial(agente: AgentName, modelo: string, env: NodeJS.Proces
  * prestada parte vacía: sin esto la baja de nuevo cada vez y, si esa bajada falla, no conoce los modelos más nuevos que
  * él y se cae con un error que no dice nada. Con su fecha original: si ya está vieja, OpenCode intenta renovarla.
  */
-export function catalogo(modelo: string, env: NodeJS.ProcessEnv = process.env): { texto: string; fecha: Date } | null {
+export function catalogo(modelo: string, env: NodeJS.ProcessEnv = process.env, elegido = modelo): { texto: string; fecha: Date } | null {
   const f = join(env.XDG_CACHE_HOME || join(env.HOME ?? homedir(), '.cache'), 'opencode', 'models.json')
   const todos = leerJson(f)
   if (!todos || typeof todos !== 'object') return null
-  const [servicio, ...resto] = modelo.split('/')
+  const servicio = modelo.split('/')[0]
+  const [suyo, ...resto] = elegido.split('/')
   // si no trae el modelo elegido no sirve: que baje la de hoy
-  if (modelo && !todos[servicio!]?.models?.[resto.join('/')]) return null
+  if (elegido && !todos[suyo!]?.models?.[resto.join('/')]) return null
   const suyos = Object.fromEntries(Object.entries(todos).filter(([k]) => (modelo ? k === servicio : /^opencode(-go)?$/.test(k))))
   return Object.keys(suyos).length ? { texto: JSON.stringify(suyos), fecha: statSync(f).mtime } : null
 }
@@ -111,7 +112,7 @@ export interface Encerrado {
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(noAisla())
   const cred = credencial(agente, modelo)
   const exe = programa(agente)
@@ -139,7 +140,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       mkdirSync(dirname(join(casa, f)), { recursive: true })
       writeFileSync(join(casa, f), t, { mode: 0o600 })
     }
-    const lista = agente === 'opencode' && !o.archivos?.[CATALOGO] ? catalogo(modelo) : null
+    const lista = agente === 'opencode' && !o.archivos?.[CATALOGO] ? catalogo(modelo, process.env, o.elegido ?? modelo) : null
     if (lista) {
       mkdirSync(dirname(join(casa, CATALOGO)), { recursive: true })
       writeFileSync(join(casa, CATALOGO), lista.texto)

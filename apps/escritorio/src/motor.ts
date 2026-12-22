@@ -27,14 +27,29 @@ const noAlcanza = (idioma: Idioma): Record<Sistema, string> => ({
   linux: texto(idioma, 'motor.no_alcanza.linux'),
   mac: texto(idioma, 'motor.no_alcanza.mac'),
 })
+const RESPONDER = 30_000
 /** Windows demora un instante en ver un servidor recién encendido en WSL: se espera a que los dos contesten. */
 async function responde(m: Motor, idioma: Idioma, sigue: () => boolean) {
-  for (let i = 0; i < 100 && sigue(); i++) {
-    const r = await Promise.all([m.studio, m.taller].map((p) => fetch(p.url, { headers: { 'x-puzel-llave': p.llave } }).then(() => true, () => false)))
+  // con tope: un puerto que acepta y no contesta (la red de WSL a medio levantar) dejaría esto esperando para siempre
+  const fin = Date.now() + RESPONDER
+  for (let i = 0; i < 100 && Date.now() < fin && sigue(); i++) {
+    const r = await Promise.all([m.studio, m.taller].map((p) => fetch(p.url, { headers: { 'x-puzel-llave': p.llave }, signal: AbortSignal.timeout(2_000) }).then(() => true, () => false)))
     if (r.every(Boolean)) return
     await new Promise((x) => setTimeout(x, 100))
   }
   throw new Error(noAlcanza(idioma)[sistema()])
+}
+/**
+ * El motor anotado ya no está (se borró a mano o quedó a medias): vale la pena instalarlo de nuevo. Tiene que nombrar algo
+ * suyo: la configuración de la terminal de la persona también puede quejarse de archivos que no existen.
+ */
+export function faltaMotor(dicho: string, d: Donde): boolean {
+  const e = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const suya = d.puzel.split('/packages/')[0]!
+  return (
+    new RegExp(`(?:${e(d.node)}|${e(d.puzel)})['’"]?: (?:No such file or directory|No existe el (?:archivo|fichero) o el directorio)`).test(dicho) ||
+    (suya.length > 1 && new RegExp(`ENOENT[^'"]{0,120}['"]${e(suya)}/`).test(dicho))
+  )
 }
 /** Lo que demora el motor en guardar todo y salir cuando se cierra su entrada (él mismo se pone 8 segundos). */
 const SALIR = 9_000

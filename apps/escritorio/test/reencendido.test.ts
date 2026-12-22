@@ -2,7 +2,7 @@ import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Arranque } from '../src/arranque'
-import { Encendido } from '../src/motor'
+import { Encendido, faltaMotor } from '../src/motor'
 import { ESPERAS, PLAZO, proximo, Reencendido } from '../src/reencendido'
 
 /** Un reloj que solo avanza cuando se le dice. */
@@ -252,4 +252,16 @@ it('la pantalla de arranque cuenta por qué se enciende de nuevo, y sigue la cue
   expect(a.foto()).toMatchObject({ aviso: 'Se cortó', vez: 8 })
   a.falla({ simple: 'x' })
   expect(a.foto().aviso).toBeUndefined()
+})
+
+it('solo se instala de nuevo si lo que falta es del motor', () => {
+  const d = { node: '/home/ana/.local/share/puzel/motor/0.7.1/node/bin/node', puzel: '/home/ana/.local/share/puzel/motor/0.7.1/packages/puzel/bin/puzel.mjs' }
+  expect(faltaMotor(`env: ‘${d.node}’: No such file or directory`, d)).toBe(true)
+  expect(faltaMotor(`env: '${d.node}': No existe el archivo o el directorio`, d)).toBe(true)
+  expect(faltaMotor("ENOENT: no such file or directory, open '/home/ana/.local/share/puzel/motor/0.7.1/apps/studio/dist/index.html'", d)).toBe(true)
+  // la configuración de la persona, y otras fallas
+  expect(faltaMotor('bash: /home/ana/.cargo/env: No such file or directory', d)).toBe(false)
+  expect(faltaMotor(`/home/ana/.cargo/env: No such file or directory ${d.node} se cerró`, d)).toBe(false)
+  expect(faltaMotor("ENOENT: no such file or directory, open '/home/ana/Puzel/x.json'", d)).toBe(false)
+  expect(faltaMotor('spawn wsl.exe ENOENT', d)).toBe(false)
 })
