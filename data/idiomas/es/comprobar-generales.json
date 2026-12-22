@@ -228,5 +228,7 @@
   "comprobar-generales.salud.sin_rol_ve_lista": "alguien sin rol puede ver la lista de pacientes",
   "comprobar-generales.salud.solo_algunos_accesos": "solo se registran los accesos de algunas personas",
   "comprobar-generales.salud.tres_cambios": "3 cambios a la vez sobre la misma versión y se aceptaron {n}: se pisan entre sí",
-  "comprobar-generales.salud.version_vieja_responde": "guardar sobre una versión vieja responde {s}; se esperaba 409"
+  "comprobar-generales.salud.version_vieja_responde": "guardar sobre una versión vieja responde {s}; se esperaba 409",
+  "comprobar-generales.pantalla.y": "y",
+  "comprobar-generales.pantalla.en_lugar": "en {lugar}"
 }

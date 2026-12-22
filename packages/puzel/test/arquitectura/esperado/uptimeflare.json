@@ -1,0 +1,453 @@
+{
+ "id": "uptimeflare",
+ "repo": "lyc8503/UptimeFlare",
+ "url": "https://github.com/lyc8503/UptimeFlare",
+ "commit": "16041ac0bd56e3c0099add3832369bb9796fc438",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "Apache-2.0",
+ "categoria": "Serverless Cloudflare: Worker con cron + Durable Object + D1 + Next.js en Pages (edge) + Terraform",
+ "resumen": "Monitor de disponibilidad. Un Cloudflare Worker con Cron Trigger cada minuto revisa los monitores (fetch HTTP / TCP connect; opcionalmente desde otra ubicación vía Durable Object RemoteChecker o un proxy externo), guarda el estado compacto en D1 (tabla clave-valor) y manda notificaciones por webhook saliente (p. ej. Telegram). La página de estado es Next.js con runtime edge en Cloudflare Pages que lee el mismo D1. Infra declarada en Terraform (deploy.tf) y aplicada desde GitHub Actions; proxy/ es una función Express opcional para Vercel; Dockerfile para autoalojar.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador (página de estado)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "pages/index.tsx",
+     "linea": 74,
+     "extracto": "const compactedStateStr = await getFromStore(process.env as any, 'state')"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Next.js edge en Cloudflare Pages",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "funcion"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "pages/index.tsx",
+     "linea": 15,
+     "extracto": "export const runtime = 'experimental-edge'"
+    },
+    {
+     "archivo": "pages/api/data.ts",
+     "linea": 5,
+     "extracto": "export const runtime = 'edge'"
+    },
+    {
+     "archivo": "deploy.tf",
+     "linea": 73,
+     "extracto": "resource \"cloudflare_pages_project\" \"uptimeflare\" {"
+    }
+   ]
+  },
+  {
+   "id": "servidor:cron",
+   "nombre": "Worker con cron (cada minuto)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "cron",
+     "worker",
+     "funcion"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/src/index.ts",
+     "linea": 15,
+     "extracto": "async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {"
+    },
+    {
+     "archivo": "deploy.tf",
+     "linea": 69,
+     "extracto": "cron = \"* * * * *\" # every 1 minute, you can reduce the write counts by increase the worker settings of `kvWriteCooldownMinutes`"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "tipo": [
+      "worker",
+      "funcion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servidor:remote-checker",
+   "nombre": "Durable Object RemoteChecker",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "funcion"
+    ],
+    "proveedor": [
+     "cloudflare"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "worker/src/index.ts",
+     "linea": 248,
+     "extracto": "export class RemoteChecker extends DurableObject {"
+    },
+    {
+     "archivo": "deploy.tf",
+     "linea": 55,
+     "extracto": "name       = \"REMOTE_CHECKER_DO\""
+    }
+   ]
+  },
+  {
+   "id": "datos:d1",
+   "nombre": "Cloudflare D1",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "cloudflare",
+     "d1",
+     "sqlite"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/src/store.ts",
+     "linea": 10,
+     "extracto": "const stmt = env.UPTIMEFLARE_D1.prepare('SELECT value FROM uptimeflare WHERE key = ?')"
+    },
+    {
+     "archivo": "deploy.tf",
+     "linea": 24,
+     "extracto": "resource \"cloudflare_d1_database\" \"uptimeflare_d1\" {"
+    }
+   ]
+  },
+  {
+   "id": "terceros:webhook",
+   "nombre": "Webhook de notificación (configurable, p. ej. Telegram)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero",
+     "sms"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "worker/src/util.ts",
+     "linea": 82,
+     "extracto": "async function webhookNotify(webhook: WebhookConfig, message: string) {"
+    },
+    {
+     "archivo": "uptime.config.ts",
+     "linea": 77,
+     "extracto": "url: 'https://api.telegram.org/bot123456:ABCDEF/sendMessage',"
+    }
+   ]
+  },
+  {
+   "id": "servidor:proxy-vercel",
+   "nombre": "Proxy de chequeo (Express en Vercel, opcional)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "funcion",
+     "api"
+    ],
+    "proveedor": [
+     "vercel"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "proxy/api/index.js",
+     "linea": 6,
+     "extracto": "const express = require('express')"
+    },
+    {
+     "archivo": "proxy/vercel.json",
+     "linea": 1,
+     "extracto": "{ \"version\": 2, \"rewrites\": [{ \"source\": \"/(.*)\", \"destination\": \"/api\" }] }"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "pages/index.tsx",
+     "linea": 74,
+     "extracto": "const compactedStateStr = await getFromStore(process.env as any, 'state')"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:d1",
+   "protocolo": [
+    "sql",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "pages/api/data.ts",
+     "linea": 16,
+     "extracto": "await getFromStore(process.env as any, 'state')"
+    }
+   ]
+  },
+  {
+   "de": "servidor:cron",
+   "a": "datos:d1",
+   "protocolo": [
+    "sql",
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/src/index.ts",
+     "linea": 239,
+     "extracto": "await setToStore(env, 'state', state.getCompactedStateStr())"
+    }
+   ]
+  },
+  {
+   "de": "servidor:cron",
+   "a": "terceros:webhook",
+   "protocolo": [
+    "https",
+    "webhook"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "worker/src/index.ts",
+     "linea": 80,
+     "extracto": "await formatAndNotify(monitor, true, lastIncident.start[0], currentTimeSecond, 'OK')"
+    }
+   ],
+   "nota": "webhook SALIENTE (no entrante)"
+  },
+  {
+   "de": "servidor:cron",
+   "a": "servidor:remote-checker",
+   "protocolo": [
+    "interno",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "worker/src/index.ts",
+     "linea": 258,
+     "extracto": "const status = await getStatus(monitor)"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "tarea",
+   "nombre": "Revisar monitores cada minuto",
+   "disparador": "cron * * * * *",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:cron",
+     "a": "datos:d1",
+     "accion": "lee estado",
+     "evidencia": {
+      "archivo": "worker/src/index.ts",
+      "linea": 20,
+      "extracto": "const state = new CompactedMonitorStateWrapper(await getFromStore(env, 'state'))"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:cron",
+     "a": "servidor:remote-checker",
+     "accion": "chequea cada monitor",
+     "evidencia": {
+      "archivo": "worker/src/index.ts",
+      "linea": 258,
+      "extracto": "const status = await getStatus(monitor)"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:cron",
+     "a": "terceros:webhook",
+     "accion": "notifica caída/recuperación",
+     "evidencia": {
+      "archivo": "worker/src/index.ts",
+      "linea": 145,
+      "extracto": "await formatAndNotify("
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:cron",
+     "a": "datos:d1",
+     "accion": "guarda estado",
+     "evidencia": {
+      "archivo": "worker/src/index.ts",
+      "linea": 239,
+      "extracto": "await setToStore(env, 'state', state.getCompactedStateStr())"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "pagina",
+   "nombre": "Abrir la página de estado",
+   "disparador": "PAGE /",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "GET /",
+     "evidencia": {
+      "archivo": "pages/index.tsx",
+      "linea": 74,
+      "extracto": "const compactedStateStr = await getFromStore(process.env as any, 'state')"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:d1",
+     "accion": "lee estado",
+     "evidencia": {
+      "archivo": "pages/index.tsx",
+      "linea": 74,
+      "extracto": "const compactedStateStr = await getFromStore(process.env as any, 'state')"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no es AWS",
+   "coincide": {
+    "proveedor": [
+     "aws"
+    ]
+   }
+  },
+  {
+   "motivo": "el webhook es saliente: no hay un webhook ENTRANTE de un tercero",
+   "coincide": {
+    "interaccion": {
+     "protocolo": [
+      "webhook"
+     ],
+     "haciaServidor": true
+    }
+   }
+  },
+  {
+   "motivo": "no hay Postgres",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "terraform",
+   "cloudflare",
+   "github-actions",
+   "docker",
+   "vercel"
+  ],
+  "proveedor": "cloudflare",
+  "evidencia": [
+   {
+    "archivo": "deploy.tf",
+    "linea": 24,
+    "extracto": "resource \"cloudflare_d1_database\" \"uptimeflare_d1\" {"
+   },
+   {
+    "archivo": "deploy.tf",
+    "linea": 65,
+    "extracto": "resource \"cloudflare_workers_cron_trigger\" \"uptimeflare_worker_cron\" {"
+   },
+   {
+    "archivo": ".github/workflows/deploy.yml",
+    "linea": 15,
+    "extracto": "uses: hashicorp/setup-terraform@v3"
+   }
+  ]
+ },
+ "notasSenior": [
+  "Escritura a D1 cada minuto: límite de escrituras del plan gratis (kvWriteCooldownMinutes).",
+  "Estado completo en UNA fila clave-valor: contención y tamaño crecen con monitores/historial.",
+  "El workflow importa recursos a Terraform sin estado remoto: deriva posible.",
+  "Cron de un minuto: granularidad mínima de detección."
+ ],
+ "consola": {
+  "esperaNota": false,
+  "noSeSabe": [
+   "account_id real (variable)",
+   "dominio de la página"
+  ]
+ }
+}

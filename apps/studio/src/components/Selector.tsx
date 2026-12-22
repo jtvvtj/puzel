@@ -206,7 +206,7 @@ export function Selector({
           tamano === 'normal' && 'h-9 rounded-lg px-3 text-[13px] [&_svg]:size-4',
           tamano === 'grande' && 'h-11 rounded-lg px-3 text-sm [&_svg]:size-4',
           estilo === 'boton' && 'pz-gris font-medium',
-          estilo === 'campo' && 'border border-input bg-background text-foreground hover:border-ring/50',
+          estilo === 'campo' && 'bg-[var(--campo)] text-foreground hover:bg-[var(--boton-gris)]',
           estilo === 'plano' && 'text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground',
           className,
         )}
@@ -220,11 +220,11 @@ export function Selector({
         createPortal(
           <div
             ref={caja}
-            className={cn('puzel-pop fixed z-[1000] flex flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl', classNameMenu)}
+            className={cn('puzel-pop fixed z-[1000] flex flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-[0_8px_28px_rgb(0_0_0/0.3)]', classNameMenu)}
             style={{ left: lugar.left, top: lugar.top, bottom: lugar.bottom, minWidth: lugar.minWidth, maxWidth: lugar.maxWidth, maxHeight: lugar.alto }}
           >
             {conBuscador && (
-              <div className="flex shrink-0 items-center gap-2 border-b px-3">
+              <div className="flex shrink-0 items-center gap-2 bg-muted/60 px-3">
                 <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                 <input
                   ref={entrada}

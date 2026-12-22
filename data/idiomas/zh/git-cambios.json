@@ -78,6 +78,7 @@
   "git-cambios.notas.falta": "缺少{que}。",
   "git-cambios.notas.menos_renglones": "请标记更少的行（最多 {n} 行）。",
   "git-cambios.notas.no_entiende": "{que} 无效。",
+  "git-cambios.notas.no_entiende_color": "我不明白笔记的颜色。",
   "git-cambios.notas.no_entiende_estado": "我不明白笔记的状态。",
   "git-cambios.notas.no_entiende_ligada": "我不明白这条笔记关联到什么。",
   "git-cambios.notas.no_entiende_pedido": "我不明白这个请求。",

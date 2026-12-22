@@ -45,7 +45,7 @@ const ICONO: Record<string, Icono> = {
 /** La etiqueta chica de abajo: de dónde sale la imagen. */
 function Origen({ children, icono: I }: { children: string; icono: Icono }) {
   return (
-    <span className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-1 rounded-md border bg-card/90 px-1.5 py-0.5 text-xs text-muted-foreground backdrop-blur-sm">
+    <span className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-card/90 px-1.5 py-0.5 text-xs text-muted-foreground">
       <I className="size-3.5" aria-hidden /> {children}
     </span>
   )
@@ -78,8 +78,8 @@ function TerminalDibujada({ a, grande, className }: { a: ConVista; grande: boole
   const lineas = (a.ejemplo ?? '').split('\n')
   return (
     <div role="img" aria-label={t('pantalla-conectar-hechas.vista.ejemplo_alt', { nombre: a.nombre })} className={cn('relative flex w-full flex-col justify-center overflow-hidden bg-fondo', grande ? 'p-8' : 'p-3 pb-9', className)}>
-      <div className="flex max-h-full min-h-0 flex-col overflow-hidden rounded-lg border border-black/40 bg-[#16181d] shadow-sm" aria-hidden>
-        <div className="flex shrink-0 items-center gap-1.5 border-b border-white/10 bg-[#1f2228] px-3 py-1.5">
+      <div className="flex max-h-full min-h-0 flex-col overflow-hidden rounded-lg bg-[#16181d]" aria-hidden>
+        <div className="flex shrink-0 items-center gap-1.5 bg-[#1f2228] px-3 py-1.5">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
@@ -106,13 +106,13 @@ function Tarjeta({ a, grande, className }: { a: ConVista; grande: boolean; class
   const t = useT()
   const I = (a.cat && ICONO[a.cat]) || (a.terminal ? Terminal : AppWindow)
   const color = colorDe(a.lenguaje)
-  const estilo = { '--c': color, backgroundImage: 'radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--c) 22%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in oklab, var(--c) 6%, var(--color-card)), var(--color-card))' } as CSSProperties
+  const estilo = { '--c': color, backgroundColor: 'color-mix(in oklab, var(--c) 8%, var(--color-card))' } as CSSProperties
   return (
     <div role="img" aria-label={t('pantalla-conectar-hechas.vista.tarjeta_alt', { nombre: a.nombre })} style={estilo} className={cn('relative flex w-full flex-col justify-between overflow-hidden bg-card', grande ? 'gap-6 p-8' : 'gap-3 p-4', className)}>
       <div aria-hidden className="pointer-events-none absolute -right-6 -bottom-8 opacity-[0.07]" style={{ color }}>
         <I className={grande ? 'size-64' : 'size-36'} aria-hidden />
       </div>
-      <span aria-hidden className={cn('flex shrink-0 items-center justify-center rounded-xl border', grande ? 'size-16' : 'size-11')} style={{ color, backgroundColor: `color-mix(in oklab, ${color} 14%, var(--color-card))`, borderColor: `color-mix(in oklab, ${color} 30%, transparent)` }}>
+      <span aria-hidden className={cn('flex shrink-0 items-center justify-center rounded-xl', grande ? 'size-16' : 'size-11')} style={{ color, backgroundColor: `color-mix(in oklab, ${color} 14%, var(--color-card))` }}>
         <I className={grande ? 'size-8' : 'size-5.5'} aria-hidden />
       </span>
       <div aria-hidden className="relative min-w-0">

@@ -1,0 +1,276 @@
+{
+ "id": "atidone",
+ "repo": "atinux/atidone",
+ "url": "https://github.com/atinux/atidone",
+ "commit": "a6d849d97ade519f58ce9370bd211ed54c252ff7",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Nuxt (NuxtHub) + SQLite/Drizzle + GitHub OAuth, funciones de servidor",
+ "resumen": "Nuxt con NuxtHub: base SQLite (hub.db = sqlite, Drizzle; en producción NuxtHub la mapea a D1/Turso/libsql según dónde se despliegue — el repo no lo fija). Funciones de servidor RPC (@nuxthub/functions: defineQuery/defineForm) para CRUD de todos; sesión con nuxt-auth-utils y OAuth de GitHub.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/pages/todos.vue",
+     "linea": 7,
+     "extracto": "const { data: todos } = await useServerQuery(listTodos)"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Nuxt (Nitro) + funciones",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api",
+     "funcion"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/functions/todos.ts",
+     "linea": 7,
+     "extracto": "export const listTodos = defineQuery(async ({ event }) => {"
+    },
+    {
+     "archivo": "server/api/auth/github.get.ts",
+     "linea": 3,
+     "extracto": "export default defineOAuthGitHubEventHandler({"
+    }
+   ],
+   "tecnologia": "Nuxt + NuxtHub"
+  },
+  {
+   "id": "datos:sqlite",
+   "nombre": "SQLite (NuxtHub db, Drizzle)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "sqlite",
+     "nuxthub",
+     "libsql",
+     "cloudflare",
+     "turso"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "nuxt.config.ts",
+     "linea": 15,
+     "extracto": "db: 'sqlite'"
+    },
+    {
+     "archivo": "server/db/schema.ts",
+     "linea": 3,
+     "extracto": "export const todos = sqliteTable('todos', {"
+    }
+   ]
+  },
+  {
+   "id": "terceros:github",
+   "nombre": "GitHub OAuth",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "github"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/api/auth/github.get.ts",
+     "linea": 3,
+     "extracto": "export default defineOAuthGitHubEventHandler({"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/pages/todos.vue",
+     "linea": 7,
+     "extracto": "const { data: todos } = await useServerQuery(listTodos)"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:sqlite",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/functions/todos.ts",
+     "linea": 17,
+     "extracto": "const todos = await db.insert(schema.todos).values({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:github",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/api/auth/github.get.ts",
+     "linea": 3,
+     "extracto": "export default defineOAuthGitHubEventHandler({"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Entrar con GitHub",
+   "disparador": "GET /api/auth/github",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "GET /api/auth/github",
+     "evidencia": {
+      "archivo": "server/api/auth/github.get.ts",
+      "linea": 3,
+      "extracto": "export default defineOAuthGitHubEventHandler({"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:github",
+     "accion": "OAuth",
+     "evidencia": {
+      "archivo": "server/api/auth/github.get.ts",
+      "linea": 3,
+      "extracto": "export default defineOAuthGitHubEventHandler({"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "cliente:navegador",
+     "accion": "cookie de sesión",
+     "evidencia": {
+      "archivo": "server/api/auth/github.get.ts",
+      "linea": 5,
+      "extracto": "await setUserSession(event, { user })"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Crear tarea",
+   "disparador": "ACTION createTodo",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "formulario",
+     "evidencia": {
+      "archivo": "server/functions/todos.ts",
+      "linea": 14,
+      "extracto": "export const createTodo = defineForm(newTodoSchema, async ({ title }, { event, refresh }) => {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:sqlite",
+     "accion": "INSERT todos",
+     "evidencia": {
+      "archivo": "server/functions/todos.ts",
+      "linea": 17,
+      "extracto": "const todos = await db.insert(schema.todos).values({"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay Postgres",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres",
+     "supabase"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay pagos",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "github-actions"
+  ],
+  "nota": "CI solo lint/typecheck. NuxtHub no fija proveedor en el repo: recomendado; no afirmar Cloudflare D1 con confianza alta."
+ },
+ "notasSenior": [
+  "Destino de la base depende de dónde se despliegue NuxtHub (D1/Turso/libsql): el código no lo dice."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "noSeSabe": [
+   "proveedor/región real de la base SQLite en producción"
+  ]
+ }
+}

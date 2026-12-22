@@ -69,8 +69,8 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
     <article
       data-card-index={index}
       className={cn(
-        'group/card relative flex flex-col rounded-2xl border bg-card text-card-foreground shadow-xs transition-[box-shadow,border-color,transform] duration-200',
-        'hover:border-foreground/15 hover:shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] focus-within:border-foreground/20',
+        'group/card relative flex flex-col rounded-2xl bg-card text-card-foreground transition-[box-shadow,border-color,transform] duration-200',
+        'hover:bg-accent/60',
         'has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background',
         className,
       )}
@@ -83,7 +83,7 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
       onPointerLeave={(e) => e.pointerType === 'mouse' && deactivate()}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && deactivate()}
     >
-      <div className="relative overflow-hidden rounded-t-2xl border-b bg-muted/40" style={{ height: CARD_THUMB_H }}>
+      <div className="relative overflow-hidden rounded-t-2xl bg-muted/40" style={{ height: CARD_THUMB_H }}>
         <Thumb item={item} theme={theme} priority={index !== undefined && index < PRIORITY_THUMBS} />
         {live && (
           <div className={cn('absolute inset-0 bg-background transition-opacity duration-300', rendered ? 'opacity-100' : 'opacity-0')}>
@@ -91,7 +91,7 @@ export const ComponentCard = memo(function ComponentCard({ item, terms, index, c
           </div>
         )}
         {live && (
-          <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-background/85 px-2 py-0.5 text-[10px] font-medium text-foreground shadow-sm backdrop-blur">
+          <span className="pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-background/85 px-2 py-0.5 text-[10px] font-medium text-foreground">
             <Radio className={cn('size-3', rendered ? 'text-emerald-500' : 'animate-pulse text-muted-foreground')} />
             {rendered ? tr('piezas.tarjeta.en_vivo') : tr('piezas.comun.cargando')}
           </span>
@@ -164,7 +164,7 @@ export function CardButton({ label, onClick, children, pressed }: { label: strin
         e.stopPropagation()
         onClick()
       }}
-      className="grid size-8 place-items-center rounded-lg border bg-background/90 text-foreground shadow-sm backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4"
+      className="grid size-8 place-items-center rounded-lg bg-background/90 text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4"
     >
       {children}
     </button>
@@ -224,7 +224,7 @@ function ThumbFallback({ item, loading }: { item: ManifestEntry; loading: boolea
   return (
     <div className="puzel-dots absolute inset-0 grid place-items-center">
       <div className={cn('flex flex-col items-center gap-2 text-muted-foreground', loading && 'animate-pulse')}>
-        <span className="grid size-11 place-items-center rounded-xl border bg-card shadow-xs">
+        <span className="grid size-11 place-items-center rounded-xl bg-card">
           <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-5" />
         </span>
         {!loading && sinFoto.has(realId(item.id)) && <span className="px-6 text-center text-xs text-pretty">{t('piezas.tarjeta.pieza_base')}</span>}

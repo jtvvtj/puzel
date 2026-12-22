@@ -5,8 +5,7 @@
  */
 import { useState } from 'react'
 import { ArrowUpRight, Check, RefreshCw } from '@/components/icons'
-import { Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/components/piezas-ui'
-import { Muro } from '@/components/Puzle'
+import { Avance, Cabeza, Caja, Dicho, Espera, Lista, Pestanas, Punto, Renglon } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { t as tr, useT, locale } from '@/lib/idioma'
@@ -90,13 +89,13 @@ function Resultado({ r }: { r: ResultadoLimpio }) {
   return (
     <>
       {r.avisos.map((aviso) => <Dicho key={aviso} tono="aviso">{aviso}</Dicho>)}
-      <section className="flex flex-wrap items-center gap-x-10 gap-y-5 rounded-xl border bg-fondo p-6">
-        <p>
-          <span className="block text-5xl font-semibold tabular-nums">{r.puntaje.cumple}</span>
+      <section className="flex flex-col gap-3 rounded-xl bg-card px-5 py-4">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-mono text-3xl font-semibold tabular-nums">{r.puntaje.cumple}</span>
           <span className="text-muted-foreground">{t('pantalla-revisar.comun.reglas_cumplidas', { total: r.puntaje.total })}</span>
         </p>
-        <div className="min-w-0 flex-[1_1_320px]"><Muro hechas={r.puntaje.cumple} total={Math.max(r.puntaje.total, 1)} /></div>
-        <p className="basis-full text-sm text-muted-foreground">
+        <Avance hechas={r.puntaje.cumple} total={Math.max(r.puntaje.total, 1)} />
+        <p className="text-sm text-muted-foreground">
           {t('pantalla-revisar.limpio.revisados', { n: r.revisados })}{r.lenguajes.length ? t('pantalla-revisar.limpio.revisados_lenguajes', { lenguajes: r.lenguajes.map((l) => LENGUAJE[l] ?? l).join(', ') }) : ''}{t('pantalla-revisar.limpio.el_fecha', { fecha: cuando(r.cuando) })}
           {r.fuera.length > 0 && ` ${t('pantalla-revisar.limpio.no_revisados', { lista: r.fuera.map((f) => `${f.cuantos} de ${f.motivo}`).join(', ') })}`}
         </p>

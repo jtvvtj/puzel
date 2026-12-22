@@ -1,0 +1,366 @@
+{
+ "id": "consola-hostnames",
+ "repo": "sintética",
+ "url": "",
+ "commit": "sintetica",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT (sintética)",
+ "categoria": "SPA que solo deja hostnames de Railway/Supabase/Firebase/CloudFront/API Gateway/Vercel",
+ "resumen": "SPA Vite/React sin backend propio en el repo. Llama por fetch a una API en Railway, a Supabase REST, a Firebase Realtime Database, a una API Gateway de AWS (us-east-1) y usa imágenes de CloudFront; enlaza un panel en Vercel. Todo configurado a mano en cada panel.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "SPA",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/main.jsx",
+     "linea": 5,
+     "extracto": "productos().then((lista) => raiz.render(<ul>{lista.map((p) => <li key={p.id}><img src={foto(p.foto)} alt=\"\" />{p.nombre}</li>)}</ul>))"
+    }
+   ]
+  },
+  {
+   "id": "terceros:railway",
+   "nombre": "API en Railway",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ],
+    "proveedor": [
+     "railway"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 2,
+     "extracto": "export const API = 'https://tienda-api-production.up.railway.app'"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "proveedor": [
+      "railway"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terceros:supabase",
+   "nombre": "Supabase",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "supabase"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 3,
+     "extracto": "export const SUPABASE_URL = 'https://abcdefghijklmnop.supabase.co'"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "proveedor": [
+      "supabase"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terceros:firebase",
+   "nombre": "Firebase Realtime Database",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "firebase",
+     "google"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 4,
+     "extracto": "export const FIREBASE_DB = 'https://tienda-demo-default-rtdb.firebaseio.com'"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "proveedor": [
+      "firebase"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aws:cloudfront",
+   "nombre": "Amazon CloudFront",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "cdn"
+    ],
+    "proveedor": [
+     "aws",
+     "cloudfront"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 5,
+     "extracto": "export const IMAGENES = 'https://d111111abcdef8.cloudfront.net'"
+    }
+   ]
+  },
+  {
+   "id": "aws:apigateway",
+   "nombre": "API Gateway (us-east-1)",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "proxy",
+     "cdn"
+    ],
+    "proveedor": [
+     "aws",
+     "apigateway"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 6,
+     "extracto": "export const REPORTES = 'https://a1b2c3d4e5.execute-api.us-east-1.amazonaws.com/prod/reportes'"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "proveedor": [
+      "aws"
+     ]
+    },
+    {
+     "capa": "terceros",
+     "proveedor": [
+      "aws"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terceros:vercel",
+   "nombre": "Panel en Vercel",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web"
+    ],
+    "proveedor": [
+     "vercel"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 7,
+     "extracto": "export const ADMIN = 'https://tienda-admin.vercel.app'"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "proveedor": [
+      "vercel"
+     ]
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "terceros:railway",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 10,
+     "extracto": "const r = await fetch(`${API}/productos`)"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "terceros:supabase",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 15,
+     "extracto": "const r = await fetch(`${SUPABASE_URL}/rest/v1/opiniones?producto=eq.${encodeURIComponent(producto)}`, {"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "terceros:firebase",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 22,
+     "extracto": "const r = await fetch(`${FIREBASE_DB}/visitas.json`)"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "aws:apigateway",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 27,
+     "extracto": "const r = await fetch(REPORTES)"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "aws:cloudfront",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/servicios.js",
+     "linea": 31,
+     "extracto": "export const foto = (clave) => `${IMAGENES}/${clave}.webp`"
+    }
+   ]
+  }
+ ],
+ "flujos": [],
+ "prohibidos": [
+  {
+   "motivo": "confianza no puede ser alta: solo hay hostnames",
+   "coincide": {
+    "confianza": [
+     "alta"
+    ],
+    "proveedor": [
+     "railway",
+     "supabase",
+     "firebase",
+     "vercel",
+     "aws"
+    ]
+   }
+  },
+  {
+   "motivo": "no inventar plan/costo concreto sin marcarlo estimado",
+   "coincide": {
+    "unidadProveedor": [
+     "railway",
+     "supabase",
+     "firebase",
+     "aws",
+     "vercel"
+    ],
+    "costoNoEstimado": true
+   }
+  },
+  {
+   "motivo": "no inventar región para Railway/Supabase/Firebase",
+   "coincide": {
+    "proveedor": [
+     "railway",
+     "supabase",
+     "firebase"
+    ],
+    "conRegion": true
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [],
+  "nota": "nada declarado: recomendado"
+ },
+ "notasSenior": [
+  "Clave anónima de Supabase en el navegador: depende de RLS.",
+  "Cinco proveedores distintos para una SPA: muchos puntos de falla y paneles."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "origenEsperado": "codigo",
+  "confianzaEsperada": "baja",
+  "noSeSabe": [
+   "qué corre detrás de cada hostname",
+   "planes",
+   "regiones (salvo us-east-1 de API Gateway)"
+  ]
+ }
+}

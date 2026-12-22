@@ -95,7 +95,7 @@ export function SaveDialog() {
           </p>
         )}
         <form
-          className="mt-2 flex gap-2 border-t px-1 pt-3"
+          className="mt-2 flex gap-2 px-1 pt-3"
           onSubmit={(e) => {
             e.preventDefault()
             void createNew()
@@ -110,7 +110,7 @@ export function SaveDialog() {
             onChange={(e) => setName(e.target.value)}
             placeholder={t('piezas.guardar.nueva_coleccion')}
             maxLength={60}
-            className="h-9 min-w-0 flex-1 rounded-lg border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-[var(--campo)] px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           <Button type="submit" variant="primary" size="sm" disabled={!name.trim()} className="h-9">
             <Plus /> {t('piezas.guardar.crear')}

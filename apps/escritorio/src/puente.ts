@@ -60,5 +60,7 @@ contextBridge.exposeInMainWorld('puzelInicio', {
   ventana: (que: string) => ipcRenderer.send('ventana', que),
   sistema: sistema(),
   aviso: (f: (t: string) => void) => void ipcRenderer.on('aviso', (_, t: string) => f(String(t))),
+  // los pasos al abrir: el programa manda una foto entera cada vez que algo cambia
+  arranque: (f: (foto: unknown) => void) => void ipcRenderer.on('arranque', (_, x: unknown) => f(x)),
 })
 ipcRenderer.send('lista')

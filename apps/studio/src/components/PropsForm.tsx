@@ -5,7 +5,7 @@ import { useT } from '@/lib/idioma'
 import { Selector } from '@/components/Selector'
 
 const input =
-  'h-8 w-full min-w-0 rounded-lg border bg-background px-2.5 text-[13px] shadow-xs outline-none transition-[border-color,box-shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25'
+  'h-8 w-full min-w-0 rounded-lg bg-[var(--campo)] px-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 /** Formulario autogenerado desde item.props (playground del libro). */
 export function PropsForm({ fields, value, onChange }: { fields: Record<string, PropField>; value: Record<string, unknown>; onChange: (v: Record<string, unknown>) => void }) {
@@ -49,7 +49,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                   v ? 'bg-primary' : 'bg-input',
                 )}
               >
-                <span className={cn('absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform', Boolean(v) && 'translate-x-4')} />
+                <span className={cn('absolute top-0.5 left-0.5 size-4 rounded-full bg-white transition-transform', Boolean(v) && 'translate-x-4')} />
               </button>
             </div>
           )
@@ -96,7 +96,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                 <input
                   type="color"
                   aria-label={t('pantalla-resto-2.propsform.selector', { label })}
-                  className="h-8 w-10 shrink-0 cursor-pointer rounded-lg border bg-background p-0.5"
+                  className="h-8 w-10 shrink-0 cursor-pointer rounded-lg bg-[var(--campo)] p-0.5"
                   value={typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'}
                   onChange={(e) => set(k, e.target.value)}
                 />

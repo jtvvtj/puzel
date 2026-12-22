@@ -1,0 +1,377 @@
+{
+ "id": "wanderlust",
+ "repo": "krishnaacharyaa/wanderlust",
+ "url": "https://github.com/krishnaacharyaa/wanderlust",
+ "commit": "2d83720e4318a7f999d3f9d751013b105f0c805a",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Vite React SPA + API Express (como función de Vercel) + MongoDB + Redis",
+ "resumen": "Dos paquetes: frontend Vite/React (SPA, vercel.json con rewrite a /) y backend Express (backend/vercel.json lo despliega como función @vercel/node; server.ts también sirve en modo largo). MongoDB con Mongoose, Redis opcional como caché de lecturas de posts (cache-aside + invalidación al escribir), Google OAuth con Passport + JWT en cookies.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "SPA React (Vite)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "frontend/src/helpers/axios-instance.ts",
+     "linea": 6,
+     "extracto": "axiosInstance.defaults.baseURL = BASE_URL;"
+    },
+    {
+     "archivo": "frontend/vite.config.ts",
+     "linea": 1,
+     "extracto": "import { defineConfig, UserConfig } from 'vitest/config';"
+    }
+   ]
+  },
+  {
+   "id": "servidor:api",
+   "nombre": "API Express",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "funcion",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/app.ts",
+     "linea": 31,
+     "extracto": "app.use('/api/posts', postsRouter);"
+    },
+    {
+     "archivo": "backend/vercel.json",
+     "linea": 5,
+     "extracto": "\"src\": \"api/server.ts\","
+    }
+   ],
+   "tecnologia": "Express"
+  },
+  {
+   "id": "datos:mongodb",
+   "nombre": "MongoDB (Mongoose)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "mongodb",
+     "mongo"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/config/db.ts",
+     "linea": 6,
+     "extracto": "await mongoose.connect(MONGODB_URI as string, {"
+    }
+   ]
+  },
+  {
+   "id": "datos:cache",
+   "nombre": "Redis (caché)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache"
+    ],
+    "proveedor": [
+     "redis"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/services/redis.ts",
+     "linea": 8,
+     "extracto": "redis = await createClient({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:google",
+   "nombre": "Google OAuth",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "google"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/config/passport.ts",
+     "linea": 7,
+     "extracto": "new GoogleStrategy("
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:api",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "frontend/src/pages/home-page.tsx",
+     "linea": 14,
+     "extracto": "const res = await axiosInstance.get('/api/posts');"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:mongodb",
+   "protocolo": [
+    "sql",
+    "sdk",
+    "interno"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/controllers/posts-controller.ts",
+     "linea": 51,
+     "extracto": "post.save(), // Save the post"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:cache",
+   "protocolo": [
+    "redis"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/utils/cache-posts.ts",
+     "linea": 13,
+     "extracto": "const cachedData = await getRedisClient().get(cacheKey);"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "terceros:google",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "backend/routes/auth.ts",
+     "linea": 20,
+     "extracto": "router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "pagina",
+   "nombre": "Abrir la portada",
+   "disparador": "GET /api/posts",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "GET /api/posts",
+     "evidencia": {
+      "archivo": "frontend/src/pages/home-page.tsx",
+      "linea": 14,
+      "extracto": "const res = await axiosInstance.get('/api/posts');"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:cache",
+     "accion": "busca en caché",
+     "evidencia": {
+      "archivo": "backend/utils/cache-posts.ts",
+      "linea": 13,
+      "extracto": "const cachedData = await getRedisClient().get(cacheKey);"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "datos:mongodb",
+     "accion": "Post.find",
+     "evidencia": {
+      "archivo": "backend/controllers/posts-controller.ts",
+      "linea": 68,
+      "extracto": "const posts = await Post.find();"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Crear post",
+   "disparador": "POST /api/posts",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST /api/posts",
+     "evidencia": {
+      "archivo": "backend/routes/posts.ts",
+      "linea": 20,
+      "extracto": "router.post('/', authMiddleware, createPostHandler);"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:mongodb",
+     "accion": "save",
+     "evidencia": {
+      "archivo": "backend/controllers/posts-controller.ts",
+      "linea": 51,
+      "extracto": "post.save(), // Save the post"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "datos:cache",
+     "accion": "invalida claves",
+     "evidencia": {
+      "archivo": "backend/controllers/posts-controller.ts",
+      "linea": 52,
+      "extracto": "deleteDataFromCache(REDIS_KEYS.ALL_POSTS), // Invalidate cache for all posts"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "cuenta",
+   "nombre": "Entrar con Google",
+   "disparador": "GET /api/auth/google",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "GET /api/auth/google",
+     "evidencia": {
+      "archivo": "backend/routes/auth.ts",
+      "linea": 20,
+      "extracto": "router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "terceros:google",
+     "accion": "OAuth",
+     "evidencia": {
+      "archivo": "backend/config/passport.ts",
+      "linea": 7,
+      "extracto": "new GoogleStrategy("
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay SQL relacional",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres",
+     "mysql",
+     "sqlite"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay cola/worker",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "vercel"
+  ],
+  "evidencia": [
+   {
+    "archivo": "backend/vercel.json",
+    "linea": 6,
+    "extracto": "\"use\": \"@vercel/node\""
+   },
+   {
+    "archivo": "frontend/vercel.json",
+    "linea": 2,
+    "extracto": "\"rewrites\": ["
+   }
+  ],
+  "nota": "Dos proyectos Vercel: SPA estática y Express como función @vercel/node."
+ },
+ "notasSenior": [
+  "Express en función serverless: conexión a Mongo/Redis por arranque en frío (api/server.ts conecta en cada instancia).",
+  "Caché con claves fijas e invalidación manual; sin TTL.",
+  "express-session con secret literal 'secret' (backend/app.ts:26).",
+  "Redis opcional: si falta, el cache-aside debe degradar."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "MongoDB (MONGODB_URI)",
+   "Redis (REDIS_URL)"
+  ],
+  "noSeSabe": [
+   "proveedor de Mongo (Atlas?) y de Redis",
+   "proyectos Vercel y sus variables"
+  ]
+ }
+}

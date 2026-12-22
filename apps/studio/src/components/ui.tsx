@@ -16,7 +16,7 @@ type Size = 'xs' | 'sm' | 'md' | 'lg' | 'icon' | 'icon-sm'
 
 export function btn({ variant = 'outline', size = 'sm', className }: { variant?: Variant; size?: Size; className?: string } = {}) {
   return cn(
-    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,opacity] select-none',
+    'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,opacity] select-none',
     'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
     'disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
     variant === 'primary' && 'pz-azul',
@@ -40,7 +40,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
 Button.displayName = 'Button'
 
 export const Kbd = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <kbd className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded border bg-muted px-1 font-sans text-[10px] font-medium text-muted-foreground', className)}>
+  <kbd className={cn('inline-flex h-5 min-w-5 items-center justify-center rounded bg-[var(--boton-gris)] px-1 font-sans text-[10px] font-medium text-muted-foreground', className)}>
     {children}
   </kbd>
 )
@@ -99,7 +99,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
       {open && (
         <div
           className={cn(
-            'flex flex-col overflow-hidden border bg-popover text-popover-foreground shadow-2xl',
+            'flex flex-col overflow-hidden bg-popover text-popover-foreground shadow-[0_10px_40px_rgb(0_0_0/0.35)]',
             side === 'center' && 'mx-auto mt-[12vh] w-[calc(100vw-2rem)] max-w-md rounded-2xl',
             side === 'top' && 'mx-auto mt-[10vh] w-[calc(100vw-2rem)] max-w-2xl rounded-2xl',
             (side === 'left' || side === 'right') && 'h-full w-[min(88vw,22rem)]',
@@ -124,7 +124,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
             </Button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
-          {footer && <div className="flex items-center justify-end gap-2 border-t bg-muted/30 px-5 py-3">{footer}</div>}
+          {footer && <div className="flex items-center justify-end gap-2 bg-muted/60 px-5 py-3">{footer}</div>}
         </div>
       )}
     </dialog>
@@ -184,7 +184,7 @@ export function Popover({
             els[(k + (e.key === 'ArrowDown' ? 1 : -1) + els.length) % els.length]?.focus()
           }}
           className={cn(
-            'puzel-pop absolute top-full z-50 mt-1.5 min-w-52 rounded-xl border bg-popover p-1 text-popover-foreground shadow-xl',
+            'puzel-pop absolute top-full z-50 mt-1.5 min-w-52 rounded-xl bg-popover p-1 text-popover-foreground shadow-[0_8px_28px_rgb(0_0_0/0.3)]',
             align === 'end' ? 'right-0' : 'left-0',
             className,
           )}
@@ -250,7 +250,7 @@ export function Highlight({ text, terms, className }: { text: string; terms?: st
 export function EmptyState({ icon, title, children, action, className }: { icon?: ReactNode; title: ReactNode; children?: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cn('mx-auto flex max-w-md flex-col items-center px-6 py-16 text-center', className)}>
-      {icon && <div className="mb-4 grid size-12 place-items-center rounded-2xl border bg-card text-muted-foreground shadow-xs [&_svg]:size-5">{icon}</div>}
+      {icon && <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-[var(--boton-gris)] text-muted-foreground [&_svg]:size-5">{icon}</div>}
       <h3 className="text-base font-semibold tracking-tight">{title}</h3>
       {children && <div className="mt-1.5 text-sm text-pretty text-muted-foreground">{children}</div>}
       {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
@@ -275,7 +275,7 @@ export function Toaster() {
   return (
     <div aria-live="polite" role="status" aria-label={tr('pantalla-resto-2.ui.notificaciones')} className="pointer-events-none fixed inset-x-0 bottom-12 z-[100] flex flex-col items-center gap-2 px-4">
       {list.map((t) => (
-        <div key={t.id} className="puzel-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl border bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-lg">
+        <div key={t.id} className="puzel-toast pointer-events-auto flex max-w-sm items-center gap-3 rounded-xl bg-popover px-4 py-2.5 text-sm text-popover-foreground shadow-[0_8px_28px_rgb(0_0_0/0.3)]">
           <span className="min-w-0 flex-1">{t.message}</span>
           {t.action && (
             <button type="button" onClick={t.action.onClick} className="shrink-0 text-xs font-semibold text-enlace hover:underline">

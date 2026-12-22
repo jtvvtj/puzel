@@ -117,10 +117,10 @@ export function Player({ onTour, onClose }: { onTour: () => void; onClose: () =>
 
   const outro: ReactNode = (
     <div className="flex justify-center gap-3">
-      <button type="button" onClick={onTour} className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[17px] font-semibold text-zinc-900 shadow-xl transition hover:scale-[1.03]">
+      <button type="button" onClick={onTour} className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[17px] font-semibold text-zinc-900 transition hover:scale-[1.03]">
         <Compass className="size-5" /> {tr('pantalla-lienzo.video.tour_pantalla')}
       </button>
-      <button type="button" onClick={onClose} className="rounded-full border border-white/25 bg-white/10 px-6 py-3 text-[17px] font-semibold text-white backdrop-blur transition hover:bg-white/20">
+      <button type="button" onClick={onClose} className="rounded-full bg-white/10 px-6 py-3 text-[17px] font-semibold text-white backdrop-blur transition hover:bg-white/20">
         {tr('pantalla-lienzo.video.empezar_armar')}
       </button>
       <button type="button" onClick={() => goChapter(0)} className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-[17px] font-medium text-white/75 hover:text-white">
@@ -134,7 +134,7 @@ export function Player({ onTour, onClose }: { onTour: () => void; onClose: () =>
       <div ref={shell} className={cn('flex min-w-0 flex-col', full && 'bg-black p-4')}>
         <div ref={box} className={cn('relative w-full', full ? 'min-h-0 flex-1' : 'aspect-video')}>
           <div
-            className="absolute top-1/2 left-1/2 overflow-hidden rounded-2xl shadow-[0_40px_120px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10"
+            className="absolute top-1/2 left-1/2 overflow-hidden rounded-2xl shadow-[0_12px_40px_rgb(0_0_0/0.45)]"
             style={{ width: STAGE.w * scale, height: STAGE.h * scale, transform: 'translate(-50%, -50%)' }}
             onClick={(e) => {
               // clic en el video = play/pausa (salvo en los botones del cierre)
@@ -179,7 +179,7 @@ export function Player({ onTour, onClose }: { onTour: () => void; onClose: () =>
       </div>
 
       {/* capítulos */}
-      <nav aria-label={tr('pantalla-lienzo.comun.capitulos')} className="min-h-0 overflow-y-auto rounded-2xl bg-white/[0.04] p-2 ring-1 ring-white/10">
+      <nav aria-label={tr('pantalla-lienzo.comun.capitulos')} className="min-h-0 overflow-y-auto rounded-2xl bg-white/[0.04] p-2">
         <p className="px-3 pt-2 pb-2 text-[11px] font-semibold tracking-wider text-white/50 uppercase">{tr('pantalla-lienzo.comun.capitulos')}</p>
         {tl.chapters.map((c, k) => {
           const active = k === chapter
@@ -261,9 +261,9 @@ function Scrubber({ tl, t, onSeek }: { tl: ReturnType<typeof buildTimeline>; t: 
           )
         })}
       </div>
-      <div className="pointer-events-none absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-md ring-2 ring-primary" style={{ left: `${(t / tl.total) * 100}%` }} />
+      <div className="pointer-events-none absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-primary" style={{ left: `${(t / tl.total) * 100}%` }} />
       {hover != null && hk >= 0 && (
-        <div className="pointer-events-none absolute bottom-7 -translate-x-1/2 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-[12px] whitespace-nowrap text-white shadow-xl ring-1 ring-white/10" style={{ left: `${(hover / tl.total) * 100}%` }}>
+        <div className="pointer-events-none absolute bottom-7 -translate-x-1/2 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-[12px] whitespace-nowrap text-white shadow-xl" style={{ left: `${(hover / tl.total) * 100}%` }}>
           <b className="font-semibold">{tl.chapters[hk]!.title}</b> <span className="text-white/60 tabular-nums">{fmt(hover)}</span>
         </div>
       )}

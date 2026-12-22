@@ -1,7 +1,7 @@
 # Logos oficiales de los servicios que Puzel nombra. Cada archivo está tal como lo entrega su dueño, sin cambios.
 # No los cubre la licencia MIT de Puzel: son marcas de sus dueños. Puzel no está asociado con ellos.
 # Agregar uno: leer sus reglas, bajar el archivo de su página oficial y anotarlo aquí. `<id>-oscuro.svg` va sobre fondo oscuro.
-revisado: 2026-12-21
+revisado: 2026-12-22
 
 con_logo:
   supabase: { nombre: Supabase, origen: https://supabase.com/brand-assets, regla: "Solo para nombrar a Supabase, sin cambiar el archivo ni el color. Supabase y su logo son marcas de Supabase Inc." }
@@ -18,16 +18,18 @@ con_logo:
   openrouter: { nombre: OpenRouter, origen: https://openrouter.ai/brand, regla: "El símbolo («glyph», color grape) de su página de marca, sin cambios: «Please don't stretch, recolor, or remix the marks».", permiso: 2026-12-21 }
   hugging-face: { nombre: Hugging Face, origen: https://huggingface.co/brand, regla: "hf-logo.svg de sus archivos de marca oficiales, sin cambios: «Download the official Hugging Face brand assets to use in your projects».", permiso: 2026-12-21 }
   opencode: { nombre: OpenCode, origen: https://opencode.ai/brand, regla: "Sin cambiar colores; para decir que funciona con OpenCode." }
+  claude: { nombre: Claude Code, origen: https://claude.com/icon.svg, regla: "Ícono público del sitio oficial (el de la pestaña de claude.com/product/claude-code), dibujado a PNG sin cambiarle nada más que el tamaño. Mismo criterio que la Tienda. Si Anthropic pide quitarlo, se quita.", permiso: 2026-12-22 }
+  codex: { nombre: Codex, origen: https://openai.com/favicon.svg, regla: "Ícono público del sitio oficial (el de la pestaña de openai.com/codex). Su SVG trae la versión clara y la oscura; se dibujaron las dos a PNG con los colores que él mismo declara. Mismo criterio que la Tienda. Si OpenAI pide quitarlo, se quita.", permiso: 2026-12-22 }
 
 # Su nombre, con un ícono neutro, hasta tener permiso escrito. Los correos están en docs/permisos-logos.md.
 solo_nombre:
-  openai: "Pide permiso para usar el logo (Codex, ChatGPT)."
+  openai: "Pide permiso para usar el logo (ChatGPT, la API). Codex usa el ícono público de su sitio (ver con_logo)."
   cloudflare: "El logo pide permiso; el nombre no."
   aws: "Pide aprobación previa; permite solo el nombre en texto."
   mongodb: "No permite aplicarlo a productos de otros."
   fly: "Pide autorización escrita."
   firebase: "No se puede usar en un producto de forma que sugiera respaldo."
-  anthropic: "Entrega los archivos para prensa, sin reglas publicadas para otros usos."
+  anthropic: "Entrega los archivos para prensa, sin reglas publicadas para otros usos. Claude Code usa el ícono público de su sitio (ver con_logo)."
   heroku: "Su página de marca no abre."
   docker: "Solo deja nombrarlo; el logo pide permiso escrito y un aviso de marca en el sitio."
   google-cloud: "Sus íconos son para diagramas y documentación; no dice que sirvan en un producto."

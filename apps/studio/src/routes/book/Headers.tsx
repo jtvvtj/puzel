@@ -30,9 +30,9 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
   }, [open, text, lib.library])
   const info = LICENSE_INFO[lib.licenseKind]
   return (
-    <section aria-labelledby="lib-title" className="mx-4 mt-4 overflow-hidden rounded-2xl border bg-card shadow-xs md:mx-6">
+    <section aria-labelledby="lib-title" className="mx-4 mt-4 overflow-hidden rounded-2xl bg-card md:mx-6">
       <div className="flex flex-wrap items-start gap-4 p-5">
-        <div className="grid size-12 shrink-0 place-items-center rounded-xl border bg-muted font-serif text-xl font-semibold">{lib.title.slice(0, 1)}</div>
+        <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted font-serif text-xl font-semibold">{lib.title.slice(0, 1)}</div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 id="lib-title" className="font-serif text-2xl font-semibold tracking-tight">
@@ -57,7 +57,7 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
         </div>
       </div>
       {hasLicenseText(lib.library) && (
-        <div className="border-t">
+        <div>
           <button
             type="button"
             aria-expanded={open}
@@ -68,7 +68,7 @@ export function LibraryHeader({ lib, count }: { lib: LibraryInfo; count: number 
             <ChevronDown className={cn('ml-auto size-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
           </button>
           {open && (
-            <pre className="max-h-80 overflow-auto border-t bg-muted/30 px-5 py-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">
+            <pre className="max-h-80 overflow-auto bg-muted/30 px-5 py-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">
               {text ?? tr('piezas.comun.cargando')}
             </pre>
           )}
@@ -116,7 +116,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
   }
 
   return (
-    <section aria-labelledby="col-title" className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4 shadow-xs md:mx-6 md:p-5">
+    <section aria-labelledby="col-title" className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-card p-4 md:mx-6 md:p-5">
       <div className={cn('grid size-11 shrink-0 place-items-center rounded-xl', kind === 'favorites' ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' : 'bg-primary/10 font-serif text-lg font-semibold text-enlace')}>
         {kind === 'favorites' ? <Heart className="size-5 fill-current" /> : title.slice(0, 1).toUpperCase()}
       </div>
@@ -136,7 +136,7 @@ export function CollectionHeader({ kind, collection, items }: ListHeaderProps) {
               onChange={(e) => setName(e.target.value)}
               onBlur={save}
               onKeyDown={(e) => e.key === 'Escape' && (setName(collection.name), setEditing(false))}
-              className="h-9 w-full max-w-sm rounded-lg border bg-background px-2.5 font-serif text-xl font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-9 w-full max-w-sm rounded-lg bg-[var(--campo)] px-2.5 font-serif text-xl font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </form>
         ) : (

@@ -1,0 +1,37 @@
+/* Colores gitDecoration.* de VS Code (extensions/git/package.json, «colors»: light / dark). Ningún tema por defecto
+   (Dark Modern, Light Modern, Dark+, Light+) los cambia. */
+:root {
+  --git-added: #587c0c;
+  --git-modified: #895503;
+  --git-deleted: #ad0707;
+  --git-renamed: #007100;
+  --git-untracked: #007100;
+  --git-ignored: #8e8e90;
+  --git-stage-modified: #895503;
+  --git-stage-deleted: #ad0707;
+  --git-conflicting: #ad0707;
+  --git-submodule: #1258a7;
+}
+.dark {
+  --git-added: #81b88b;
+  --git-modified: #e2c08d;
+  --git-deleted: #c74e39;
+  --git-renamed: #73c991;
+  --git-untracked: #73c991;
+  --git-ignored: #8c8c8c;
+  --git-stage-modified: #e2c08d;
+  --git-stage-deleted: #c74e39;
+  --git-conflicting: #e4676b;
+  --git-submodule: #8db9e2;
+}
+/* La letra de la derecha (iconlabel.css: .monaco-icon-label::after) y el punto de las carpetas (decorationsService.ts). */
+.git-letra { opacity: 0.75; font-size: 90%; font-weight: 600; margin: auto 16px 0 5px; text-align: center; flex-shrink: 0; }
+.git-burbuja { font-size: 14px; margin-right: 14px; opacity: 0.4; flex-shrink: 0; }
+/* menu.selectionBackground / Foreground (= list.activeSelection* de Dark Modern / Light Modern) */
+:root { --seleccion-menu: #e8e8e8; --seleccion-menu-texto: #000000; }
+.dark { --seleccion-menu: #04395e; --seleccion-menu-texto: #ffffff; }
+/* La rayita de las fechas repetidas de la línea de tiempo (timelinePane.css: .timeline-timestamp--duplicate::before) */
+.tiempo-repetido::before { content: ' '; position: absolute; right: 10px; top: 0; display: block; height: 100%; width: 1px; border-right: 1px solid currentColor; opacity: 0.25; }
+.fila-tiempo:hover .tiempo-repetido::before, .fila-tiempo[aria-selected='true'] .tiempo-repetido::before, .fila-tiempo:focus .tiempo-repetido::before { display: none; }
+.tiempo-repetido > span { visibility: hidden; display: inline-block; width: 10px; }
+.fila-tiempo:hover .tiempo-repetido > span, .fila-tiempo[aria-selected='true'] .tiempo-repetido > span, .fila-tiempo:focus .tiempo-repetido > span { visibility: visible; width: auto; }

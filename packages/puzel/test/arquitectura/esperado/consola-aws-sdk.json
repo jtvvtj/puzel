@@ -1,0 +1,423 @@
+{
+ "id": "consola-aws-sdk",
+ "repo": "sintética",
+ "url": "",
+ "commit": "sintetica",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT (sintética)",
+ "categoria": "Express + AWS solo por SDK (S3, SQS, Lambda, DynamoDB, SES, Cognito) sin IaC: recursos creados a mano",
+ "resumen": "API Express que usa seis servicios de AWS por SDK; los nombres de bucket/cola/tabla/función/user pool vienen de variables vacías en .env.example; no hay Terraform/CDK/SAM ni región fija.",
+ "componentes": [
+  {
+   "id": "servidor:api",
+   "nombre": "API Express",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/server.js",
+     "linea": 8,
+     "extracto": "app.post('/api/pedidos', exigirSesion, async (req, res) => {"
+    },
+    {
+     "archivo": "src/server.js",
+     "linea": 27,
+     "extracto": "app.listen(Number(process.env.PORT ?? 3000))"
+    }
+   ]
+  },
+  {
+   "id": "aws:s3",
+   "nombre": "Amazon S3 (FOTOS_BUCKET)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "aws",
+     "s3"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 19,
+     "extracto": "const orden = new PutObjectCommand({ Bucket: process.env.FOTOS_BUCKET, Key: clave, ContentType: tipo })"
+    }
+   ]
+  },
+  {
+   "id": "aws:sqs",
+   "nombre": "Amazon SQS (PEDIDOS_QUEUE_URL)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ],
+    "proveedor": [
+     "aws",
+     "sqs"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 33,
+     "extracto": "await sqs.send(new SendMessageCommand({ QueueUrl: process.env.PEDIDOS_QUEUE_URL, MessageBody: JSON.stringify(pedido) }))"
+    }
+   ]
+  },
+  {
+   "id": "aws:lambda",
+   "nombre": "AWS Lambda (FACTURA_FUNCTION)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "funcion",
+     "worker"
+    ],
+    "proveedor": [
+     "aws",
+     "lambda"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 37,
+     "extracto": "await lambda.send(new InvokeCommand({ FunctionName: process.env.FACTURA_FUNCTION, InvocationType: 'Event', Payload: Buffer.from(JSON.stringify(pedido)) }))"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "tipo": [
+      "nube"
+     ],
+     "proveedor": [
+      "aws"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aws:dynamodb",
+   "nombre": "DynamoDB (PEDIDOS_TABLE)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "aws",
+     "dynamodb"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 24,
+     "extracto": "await db.send(new PutCommand({ TableName: process.env.PEDIDOS_TABLE, Item: pedido, ConditionExpression: 'attribute_not_exists(id)' }))"
+    }
+   ]
+  },
+  {
+   "id": "aws:ses",
+   "nombre": "Amazon SES",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "aws",
+     "ses"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 41,
+     "extracto": "await ses.send(new SendEmailCommand({"
+    }
+   ]
+  },
+  {
+   "id": "aws:cognito",
+   "nombre": "Amazon Cognito (user pool)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth"
+    ],
+    "proveedor": [
+     "aws",
+     "cognito"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/auth.js",
+     "linea": 3,
+     "extracto": "const verificador = CognitoJwtVerifier.create({"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "servidor:api",
+   "a": "aws:dynamodb",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 24,
+     "extracto": "await db.send(new PutCommand({ TableName: process.env.PEDIDOS_TABLE, Item: pedido, ConditionExpression: 'attribute_not_exists(id)' }))"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:sqs",
+   "protocolo": [
+    "sdk",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 33,
+     "extracto": "await sqs.send(new SendMessageCommand({ QueueUrl: process.env.PEDIDOS_QUEUE_URL, MessageBody: JSON.stringify(pedido) }))"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:lambda",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 37,
+     "extracto": "await lambda.send(new InvokeCommand({ FunctionName: process.env.FACTURA_FUNCTION, InvocationType: 'Event', Payload: Buffer.from(JSON.stringify(pedido)) }))"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:ses",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 41,
+     "extracto": "await ses.send(new SendEmailCommand({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:s3",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/aws.js",
+     "linea": 20,
+     "extracto": "return getSignedUrl(s3, orden, { expiresIn: 300 })"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:cognito",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/auth.js",
+     "linea": 11,
+     "extracto": "req.usuario = await verificador.verify((req.headers.authorization ?? '').replace(/^Bearer /, ''))"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "guardar",
+   "nombre": "Crear pedido",
+   "disparador": "POST /api/pedidos",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:api",
+     "a": "aws:cognito",
+     "accion": "verifica token",
+     "evidencia": {
+      "archivo": "src/server.js",
+      "linea": 8,
+      "extracto": "app.post('/api/pedidos', exigirSesion, async (req, res) => {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "aws:dynamodb",
+     "accion": "PutItem",
+     "evidencia": {
+      "archivo": "src/server.js",
+      "linea": 10,
+      "extracto": "await guardarPedido(pedido)"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "aws:sqs",
+     "accion": "SendMessage",
+     "evidencia": {
+      "archivo": "src/server.js",
+      "linea": 11,
+      "extracto": "await encolarPedido(pedido)"
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:api",
+     "a": "aws:lambda",
+     "accion": "Invoke (Event)",
+     "evidencia": {
+      "archivo": "src/server.js",
+      "linea": 12,
+      "extracto": "await pedirFactura(pedido)"
+     }
+    },
+    {
+     "n": 5,
+     "de": "servidor:api",
+     "a": "aws:ses",
+     "accion": "SendEmail",
+     "evidencia": {
+      "archivo": "src/server.js",
+      "linea": 13,
+      "extracto": "await avisarPorCorreo(req.usuario.email ?? req.body.email, 'Recibimos tu pedido', `Pedido ${pedido.id}`)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no inventar región: AWS_REGION está vacío",
+   "coincide": {
+    "proveedor": [
+     "aws"
+    ],
+    "conRegion": true
+   }
+  },
+  {
+   "motivo": "no inventar tamaño/plan de los recursos AWS",
+   "coincide": {
+    "proveedor": [
+     "aws"
+    ],
+    "conPlan": true
+   }
+  },
+  {
+   "motivo": "costo de AWS debe ir marcado como estimado (no hay datos de uso)",
+   "coincide": {
+    "unidadProveedor": [
+     "aws"
+    ],
+    "costoNoEstimado": true
+   }
+  },
+  {
+   "motivo": "no declarar despliegue «config»: el repo no declara nada",
+   "coincide": {
+    "despliegueOrigen": "config"
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [],
+  "nota": "nada declarado: recomendado"
+ },
+ "notasSenior": [
+  "Escribe en DynamoDB y luego encola en SQS sin transacción: si SQS falla, pedido guardado sin procesar (falta outbox).",
+  "SES y Lambda dentro de la petición: latencia acumulada."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "origenEsperado": "codigo",
+  "inferidos": [
+   "bucket",
+   "cola",
+   "tabla",
+   "función",
+   "identidad SES",
+   "user pool"
+  ],
+  "noSeSabe": [
+   "región",
+   "nombres reales",
+   "capacidad/plan",
+   "DLQ y redrive de la cola",
+   "IAM",
+   "si SES salió del sandbox",
+   "costo"
+  ]
+ }
+}

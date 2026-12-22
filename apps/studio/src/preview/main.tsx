@@ -44,7 +44,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: number }, { er
   render() {
     if (this.state.error)
       return (
-        <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
+        <div className="m-4 rounded-md bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
           <b>{tr('catalogo-inicio.preview.error_renderizar', { id })}</b>
           <pre className="mt-1 whitespace-pre-wrap">{this.state.error.message}</pre>
         </div>
@@ -120,7 +120,7 @@ function Preview() {
   // sin esto un import roto (p. ej. un export que no existe) deja el preview en «cargando…» para siempre
   if (loadError)
     return (
-      <div className="m-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
+      <div className="m-4 rounded-md bg-red-500/10 p-3 font-mono text-xs text-red-600 dark:text-red-400">
         <b>{t('catalogo-inicio.preview.error_renderizar', { id })}</b>
         <pre className="mt-1 whitespace-pre-wrap">{loadError}</pre>
       </div>

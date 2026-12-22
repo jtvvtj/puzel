@@ -51,12 +51,11 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
         exit={{ opacity: 0 }}
       >
         <div className="absolute inset-0 bg-zinc-950/95 backdrop-blur-xl" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_15%_0%,rgb(249_115_22/0.18),transparent_70%),radial-gradient(40%_40%_at_100%_100%,rgb(99_102_241/0.2),transparent_70%)]" />
 
         <motion.div className="relative mx-auto flex min-h-0 w-full max-w-[1500px] flex-1 flex-col px-5 pt-4 pb-5 sm:px-8" initial={{ y: 24, scale: 0.98 }} animate={{ y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
           <header className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-4">
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-primary to-orange-400 shadow-lg shadow-primary/30">
+              <span className="grid size-10 place-items-center rounded-xl bg-primary">
                 <Lightbulb className="size-5 text-white" />
               </span>
               <div>
@@ -64,7 +63,7 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
                 <p className="text-[13px] text-white/55">{t('pantalla-lienzo.ayuda.bajada')}</p>
               </div>
             </div>
-            <div role="tablist" aria-label={t('pantalla-lienzo.ayuda.secciones_aria')} className="flex rounded-xl bg-white/5 p-1 ring-1 ring-white/10">
+            <div role="tablist" aria-label={t('pantalla-lienzo.ayuda.secciones_aria')} className="flex rounded-xl bg-white/5 p-1">
               {TABS.map((x) => (
                 <button
                   key={x.id}
@@ -80,7 +79,7 @@ export default function HelpCenter({ onClose, onTour, initialTab = 'video' }: { 
                 </button>
               ))}
             </div>
-            <button ref={closeRef} type="button" onClick={onClose} className="ml-auto grid size-9 place-items-center rounded-lg text-white/70 ring-1 ring-white/10 hover:bg-white/10 hover:text-white" aria-label={t('pantalla-lienzo.ayuda.cerrar_aria')}>
+            <button ref={closeRef} type="button" onClick={onClose} className="ml-auto grid size-9 place-items-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white" aria-label={t('pantalla-lienzo.ayuda.cerrar_aria')}>
               <X className="size-5" />
             </button>
           </header>
@@ -113,15 +112,15 @@ function TourIntro({ onTour }: { onTour: () => void }) {
           {t('pantalla-lienzo.ayuda.tour_intro1', { n: TOUR_STEPS.length })} <Kbd className="bg-white/10 text-white">→</Kbd> {t('pantalla-lienzo.ayuda.tour_intro2')}{' '}
           <Kbd className="bg-white/10 text-white">Esc</Kbd> {t('pantalla-lienzo.ayuda.tour_intro3')}
         </p>
-        <button type="button" onClick={onTour} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[16px] font-semibold text-zinc-900 shadow-xl transition hover:scale-[1.03]">
+        <button type="button" onClick={onTour} className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[16px] font-semibold text-zinc-900 transition hover:scale-[1.03]">
           <Compass className="size-5" /> {t('pantalla-lienzo.ayuda.empezar_tour')} <ArrowRight className="size-4" />
         </button>
       </div>
       <ol className="relative space-y-1.5">
-        <span className="absolute top-3 bottom-3 left-[15px] w-px bg-gradient-to-b from-primary via-white/20 to-transparent" />
+        <span className="absolute top-3 bottom-3 left-[15px] w-px bg-white/15" />
         {TOUR_STEPS.map((s, k) => (
           <motion.li key={s.title} className="relative flex gap-4 rounded-xl px-1 py-1.5" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * k }}>
-            <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-zinc-900 text-[12px] font-bold ring-1 ring-white/15 tabular-nums">{k + 1}</span>
+            <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-zinc-900 text-[12px] font-bold tabular-nums">{k + 1}</span>
             <span className="pt-1">
               <span className="block text-[14px] font-medium">{s.title}</span>
               <span className="line-clamp-1 text-[12px] text-white/50">{s.text}</span>
@@ -158,7 +157,7 @@ function Faq() {
         <h2 className="text-[13px] font-semibold tracking-wider text-white/50 uppercase">{t('pantalla-lienzo.ayuda.atajos_teclado')}</h2>
         <ul className="mt-3 space-y-2">
           {shortcuts().map(([keys, label]) => (
-            <li key={label} className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/10">
+            <li key={label} className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] px-4 py-3">
               <span className="text-[14px]">{label}</span>
               <span className="flex gap-1 [&_kbd]:bg-white/10 [&_kbd]:text-white">{keys}</span>
             </li>
@@ -185,7 +184,7 @@ function Faq() {
         <h2 className="text-[13px] font-semibold tracking-wider text-white/50 uppercase">{t('pantalla-lienzo.ayuda.preguntas_frecuentes')}</h2>
         <div className="mt-3 space-y-2">
           {faq().map(([q, a], k) => (
-            <div key={q} className="overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10">
+            <div key={q} className="overflow-hidden rounded-xl bg-white/[0.04]">
               <button type="button" onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k} className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-[15px] font-medium hover:bg-white/[0.03]">
                 {q}
                 <motion.span animate={{ rotate: open === k ? 180 : 0 }}>

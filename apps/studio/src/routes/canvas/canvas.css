@@ -4,16 +4,19 @@
  * de clase. El marco se dibuja con box-shadow (no ocupa espacio: no altera el cálculo de zoom
  * de Puck) y la "isla" con un pseudo-elemento que no captura clics.
  */
+.puzel-canvas {
+  --marco-aparato: #18181b;
+}
+.dark .puzel-canvas {
+  --marco-aparato: #3f3f46;
+}
+
 .puzel-canvas[data-device='phone'] [class*='_PuckCanvas-root_'] {
   margin-top: 18px;
   border-radius: 44px;
   overflow: hidden;
   outline: none;
-  box-shadow:
-    0 0 0 2px #3f3f46,
-    0 0 0 12px #18181b,
-    0 0 0 13px #52525b,
-    0 24px 60px 10px rgb(0 0 0 / 0.35);
+  box-shadow: 0 0 0 12px var(--marco-aparato);
 }
 
 .puzel-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::before {
@@ -50,10 +53,7 @@
   border-radius: 28px;
   overflow: hidden;
   outline: none;
-  box-shadow:
-    0 0 0 2px #3f3f46,
-    0 0 0 14px #18181b,
-    0 24px 60px 10px rgb(0 0 0 / 0.3);
+  box-shadow: 0 0 0 14px var(--marco-aparato);
 }
 
 .puzel-canvas[data-device='phone'] [class*='_PuckCanvas-inner_'],
@@ -145,4 +145,27 @@
     position: relative;
     z-index: 40;
   }
+}
+
+/*
+ * Estilo plano también en el modo estructura: sin contornos; las zonas de Puck (cabecera, barra de pestañas, paneles
+ * y lienzo) se separan por tono con los mismos colores del resto de Puzel. El foco del teclado y la selección quedan.
+ */
+.puzel-canvas,
+.dark .puzel-canvas {
+  --puck-color-border: transparent;
+  --puck-color-border-muted: transparent;
+  --puck-header-color-bg: var(--background);
+  --puck-pluginbar-color-bg: var(--background);
+  --puck-sidebar-left-color-bg: var(--background);
+  --puck-sidebar-right-color-bg: var(--background);
+  --puck-canvas-color-bg: var(--fondo);
+  --puck-field-color-bg: var(--campo);
+  --puck-field-color-border-hover: transparent;
+}
+.puzel-canvas [class*='_NavItem--active_'] > [class*='_NavItem-link_'] {
+  border-color: transparent;
+}
+.puzel-canvas [class*='_Input-checkboxInput_']:not(:checked) {
+  background: var(--boton-gris);
 }

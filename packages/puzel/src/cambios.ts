@@ -7,7 +7,7 @@
 import { existsSync, lstatSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { CLAVES } from './copia'
-import { correr, GitError, gitDirDe, identidad, type Salida } from './git'
+import { correr, esInterno, GitError, gitDirDe, identidad, SIN_INTERNOS, type Salida } from './git'
 import { t as tr } from './idioma'
 
 /** Las letras de VS Code: M cambiado, U nuevo sin seguir, A agregado, D borrado, R renombrado, C con choques. */
@@ -47,8 +47,9 @@ const anotar = (dir: string, args: string[], s: Salida) => {
   l.push(`> git ${args.filter((a) => !a.startsWith('--pathspec')).join(' ').slice(0, 200)}${s.err ? `\n${s.err.slice(0, 600)}` : ''}`)
   salidas.set(dir, l.slice(-200))
 }
-const LEEN = new Set(['status', 'for-each-ref', 'remote', 'rev-parse', 'rev-list', 'cat-file', 'log', 'show', 'stash-list', 'check-ref-format', 'config', '--no-optional-locks'])
-const g = (dir: string, args: string[], o: Parameters<typeof correr>[2] = {}): Salida => {
+const LEEN = new Set(['status', 'for-each-ref', 'remote', 'rev-parse', 'rev-list', 'cat-file', 'log', 'show', 'stash-list', 'check-ref-format', 'config', '--no-optional-locks', 'diff', 'diff-tree', 'ls-files', 'ls-tree', 'blame', 'symbolic-ref', 'merge-base', 'hash-object'])
+/** git con la configuración de la persona, anotado en «Mostrar salida de Git». Sin `aunqueFalle`, si falla lanza GitError. */
+export const g = (dir: string, args: string[], o: Parameters<typeof correr>[2] = {}): Salida => {
   const s = correr(dir, args, { persona: true, ...o, aunqueFalle: true })
   if (!LEEN.has(args[0]!) || !s.ok) anotar(dir, args, s)
   if (!s.ok && !o.aunqueFalle) throw new GitError(tr('git-cambios.cambios.git_no_pudo', { error: s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? '' }))
@@ -56,7 +57,6 @@ const g = (dir: string, args: string[], o: Parameters<typeof correr>[2] = {}): S
 }
 /** Datos y claves: el panel los muestra, pero nunca los guarda ni los sube. */
 export const esSecreto = (r: string) => /(^|\/)\.env($|\.(?!ejemplo$|example$|sample$))/.test(r) || /(^|\/)datos\//.test(r) || /\.(db|sqlite3?)(-\w+)?$/.test(r) || /\.(pem|key|p12|pfx)$/.test(r)
-const DE_PUZEL = /^\.puzel(\/|$)/
 const letraDe = (c: string): Letra => (c === 'A' ? 'A' : c === 'D' ? 'D' : c === 'R' || c === 'C' ? 'R' : 'M')
 const TIPO: Record<Letra, Tipo> = { M: 'cambiado', U: 'nuevo', A: 'nuevo', D: 'borrado', R: 'renombrado', C: 'choque' }
 
@@ -87,7 +87,7 @@ export function estado(dir: string): Estado {
       if (y !== '.') cambios.push({ ruta, letra: letraDe(y), secreto: false })
     }
   }
-  const limpiar = (xs: Entrada[]) => xs.filter((a) => !DE_PUZEL.test(a.ruta)).map((a) => ({ ...a, secreto: esSecreto(a.ruta) })).sort((a, b) => a.ruta.localeCompare(b.ruta))
+  const limpiar = (xs: Entrada[]) => xs.filter((a) => !esInterno(a.ruta)).map((a) => ({ ...a, secreto: esSecreto(a.ruta) })).sort((a, b) => a.ruta.localeCompare(b.ruta))
   const [p, c, ch] = [limpiar(preparados), limpiar(cambios), limpiar(choques)]
   const unidos = new Map<string, Archivo>()
   for (const a of [...ch, ...p, ...c]) if (!unidos.has(a.ruta)) unidos.set(a.ruta, { ruta: a.ruta, tipo: TIPO[a.letra], preparado: p.some((x) => x.ruta === a.ruta), secreto: a.secreto, ...(a.antes ? { antes: a.antes } : {}) })
@@ -105,7 +105,7 @@ export function estado(dir: string): Estado {
   }
 }
 /** Una dirección con usuario y clave adentro no se muestra entera. */
-const sinClave = (u: string) => u.replace(/\/\/[^/@\s]+@/, '//')
+export const sinClave = (u: string) => u.replace(/\/\/[^/@\s]+@/, '//')
 
 const rutaValida = (r: unknown): string => {
   if (typeof r !== 'string' || !r || r.length > 1000 || r.includes('\0')) throw new GitError(tr('git-cambios.cambios.archivo_no_en_lista'))
@@ -125,7 +125,7 @@ function pedidas(e: Estado, rutas: unknown, de: ('preparados' | 'cambios' | 'cho
 const lista = (xs: Entrada[]) => xs.flatMap((a) => (a.antes ? [a.antes, a.ruta] : [a.ruta])).map((r) => `:(literal)${r}`).join('\0')
 
 /** Lee un archivo de la carpeta, sin seguir enlaces ni salir de ella. */
-function leerDeLaCarpeta(dir: string, ruta: string, tope: number): string | null {
+export function leerDeLaCarpeta(dir: string, ruta: string, tope: number): string | null {
   const f = join(dir, ruta)
   if (!existsSync(f)) return null
   const st = lstatSync(f)
@@ -135,7 +135,7 @@ function leerDeLaCarpeta(dir: string, ruta: string, tope: number): string | null
   if (st.size > tope) throw new GitError('Este archivo es muy grande para mostrarlo aquí.')
   return readFileSync(f, 'utf8')
 }
-const blob = (dir: string, spec: string, tope: number): string | null => {
+export const blob = (dir: string, spec: string, tope: number): string | null => {
   const s = g(dir, ['cat-file', '-s', spec], { aunqueFalle: true })
   if (!s.ok) return null
   if (Number(s.out) > tope) throw new GitError('Este archivo es muy grande para mostrarlo aquí.')
@@ -226,7 +226,7 @@ export function resolver(dir: string, x: { ruta?: unknown; cual?: unknown }): Es
   return estado(dir)
 }
 
-const quien = (dir: string): Record<string, string> => {
+export const quien = (dir: string): Record<string, string> => {
   const yo = identidad(dir)
   const local = g(dir, ['config', '--get', 'user.name'], { aunqueFalle: true }).out.trim()
   return yo || local ? {} : { GIT_AUTHOR_NAME: 'Puzel', GIT_AUTHOR_EMAIL: 'puzel@localhost', GIT_COMMITTER_NAME: 'Puzel', GIT_COMMITTER_EMAIL: 'puzel@localhost' }
@@ -304,7 +304,7 @@ export function stash(dir: string, x: { que?: unknown; mensaje?: unknown }): Est
   if (x.que === 'guardar') {
     if (!e.archivos.length) throw new GitError(tr('git-cambios.cambios.sin_cambios_stash'))
     const m = typeof x.mensaje === 'string' ? x.mensaje.trim().slice(0, 200) : ''
-    g(dir, ['stash', 'push', '-q', '--include-untracked', ...(m ? ['-m', m] : []), '--', '.', ':(exclude,glob).puzel/**'])
+    g(dir, ['stash', 'push', '-q', '--include-untracked', ...(m ? ['-m', m] : []), '--', '.', ...SIN_INTERNOS])
   } else if (x.que === 'aplicar' || x.que === 'sacar') {
     if (!e.stashes) throw new GitError(tr('git-cambios.cambios.sin_stash'))
     const r = g(dir, ['stash', x.que === 'aplicar' ? 'apply' : 'pop', '-q'], { aunqueFalle: true })
@@ -335,7 +335,7 @@ export function revisarSubida(dir: string, e: Estado) {
     for (const [re, que] of CLAVES) if (re.test(linea)) throw new GitError(tr('git-cambios.cambios.no_subi_clave_cambio', { que }))
   }
 }
-const explicar = (err: string, que: string) => {
+export const explicar = (err: string, que: string) => {
   if (/Authentication failed|could not read Username|Permission denied|403|terminal prompts disabled|invalid credentials/i.test(err)) return tr('git-cambios.explicar.github_acceso')
   if (/rejected|non-fast-forward|fetch first/i.test(err)) return tr('git-cambios.explicar.github_cambios')
   if (/Could not resolve host|unable to access|timed out|Network/i.test(err)) return tr('git-cambios.explicar.sin_conexion')

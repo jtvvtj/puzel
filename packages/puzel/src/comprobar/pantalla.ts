@@ -9,6 +9,7 @@ import type { AddressInfo } from 'node:net'
 import { join, normalize, sep } from 'node:path'
 import type { BrowserContextOptions, Page } from '@playwright/test'
 import type { Falta } from '../partir/inventario'
+import { nombreDePagina } from '../diagnostico'
 import { t } from '../idioma'
 import { App, type Cliente, esperar, Servicios } from './arnes'
 import { conNavegador } from './generales'
@@ -16,6 +17,14 @@ import { sinEnlaces } from './codigo'
 
 const ANCHOS = [['el celular', 375, 780], ['la tablet', 820, 1100], ['el computador', 1280, 800]] as const
 const MAX_PAGINAS = 28
+/** Un «dónde» guardado con el formato viejo («/ en la tablet», «/precios, /blog en el celular») dicho en simple. */
+export function dondeEnSimple(donde: string): string {
+  const m = /^(\/[^\s,]*(?:, \/[^\s,]*)*)(?: en (.+))?$/.exec(donde.trim())
+  if (!m) return donde
+  const nombres = m[1]!.split(', ').map(nombreDePagina)
+  const texto = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} ${t('comprobar-generales.pantalla.y')} ${nombres.at(-1)}` : nombres[0]!
+  return (m[2] ? `${texto}, ${t('comprobar-generales.pantalla.en_lugar', { lugar: m[2] })}` : texto).replace(/^./, (c) => c.toUpperCase())
+}
 const LUGAR = (lugar: string) => (lugar === 'el celular' ? t('comprobar-generales.pantalla.lugar_celular') : lugar === 'la tablet' ? t('comprobar-generales.pantalla.lugar_tablet') : t('comprobar-generales.pantalla.lugar_computador'))
 
 /** Corre dentro de la página. Devuelve frases ya escritas para la persona. */
@@ -142,12 +151,26 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
   const capturas: string[] = []
   const vistas = new Map<string, string>()
   const patrones = o.paginas ?? []
-  const anota = (donde: string, que: string) => {
+  // «dónde» en simple («la portada (la página de inicio), en la tablet»), nunca la dirección técnica («/ en la tablet»)
+  const rutasDe = new Map<Falta, { rutas: string[]; lugar: string }>()
+  const dondeDe = (rutas: string[], lugar: string) => {
+    const nombres = rutas.map(nombreDePagina)
+    const texto = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} ${t('comprobar-generales.pantalla.y')} ${nombres.at(-1)}` : nombres[0]!
+    return (lugar ? `${texto}, ${t('comprobar-generales.pantalla.en_lugar', { lugar })}` : texto).replace(/^./, (c) => c.toUpperCase())
+  }
+  const anota = (ruta: string, que: string, lugar = '') => {
     const ya = faltas.find((f) => f.que === que)
-    if (!ya) return void faltas.push({ donde, que })
+    if (!ya) {
+      const f = { donde: dondeDe([ruta], lugar), que }
+      rutasDe.set(f, { rutas: [ruta], lugar })
+      return void faltas.push(f)
+    }
     // el mismo problema en otra página: se nombra también, para que se arregle en todas de una vez
-    const pagina = donde.split(' ')[0]!
-    if (!ya.donde.split(/[ ,]+/).includes(pagina) && ya.donde.length < 160) ya.donde += `, ${pagina}`
+    const r = rutasDe.get(ya)
+    if (r && !r.rutas.includes(ruta) && r.rutas.length < 4) {
+      r.rutas.push(ruta)
+      ya.donde = dondeDe(r.rutas, r.lugar)
+    }
   }
   try {
     if (conServidor) await app.iniciar()
@@ -214,7 +237,7 @@ export async function revisarPantalla(dir: string, o: { fotos?: string; paginas?
               const otra = await p.evaluate(mirar)
               v = v.filter((q) => otra.includes(q))
             }
-            for (const q of v) anota(`${ruta} en ${lugar ? LUGAR(lugar) : ''}`, q)
+            for (const q of v) anota(ruta, q, lugar ? LUGAR(lugar) : '')
           }
           return enlaces
         } catch (e) {

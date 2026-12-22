@@ -139,7 +139,7 @@ function Una({ id }: { id: string }) {
       {!ocupada && a.pausa === 'copia' && (
         <Caja className="overflow-hidden">
           <div className="flex flex-wrap items-start gap-5 p-5">
-            <Foto ruta={a.versiones[0]?.foto ? `/apps/${a.id}/foto/${a.versiones[0].id}/computador` : null} alt={tr('pantalla-tu-app.copia.alt')} sin={tr('pantalla-tu-app.copia.sin_foto')} className="aspect-[16/10] max-w-[560px] flex-[3_1_320px] rounded-lg border border-input" />
+            <Foto ruta={a.versiones[0]?.foto ? `/apps/${a.id}/foto/${a.versiones[0].id}/computador` : null} alt={tr('pantalla-tu-app.copia.alt')} sin={tr('pantalla-tu-app.copia.sin_foto')} className="aspect-[16/10] max-w-[560px] flex-[3_1_320px] rounded-lg" />
             <div className="min-w-0 flex-[2_1_260px] space-y-3">
               <h2 className="text-xl font-semibold">{tr('pantalla-tu-app.copia.es_la_que_querias')}</h2>
               <p className="text-muted-foreground">{tr('pantalla-tu-app.copia.asi_quedo_de', { repo: a.origen?.repo ?? tr('pantalla-tu-app.copia.la_original') })} {a.enSimple ? '' : a.error || tr('pantalla-tu-app.copia.partes_datos')}</p>
@@ -154,7 +154,7 @@ function Una({ id }: { id: string }) {
                 </div>
               )}
               {a.presupuestos && (
-                <div className="space-y-1.5 rounded-lg border border-input p-3 text-sm">
+                <div className="space-y-1.5 rounded-lg bg-fondo p-3 text-sm">
                   <h3 className="font-medium">{tr('pantalla-tu-app.copia.cuanto_costaria')}</h3>
                   {(op?.constructores.length ?? 0) > 1 && (
                     <div className="flex flex-wrap items-center gap-2">
@@ -272,14 +272,14 @@ function Avance({ a }: { a: AppT }) {
         <Numero titulo={tr('pantalla-tu-app.avance.uso_de_ia')} valor={a.costo > 0 ? `US$${a.costo.toFixed(2)}` : tr('pantalla-tu-app.avance.nada')} nota={a.modelo.endsWith('-free') ? tr('pantalla-tu-app.avance.es_gratis') : a.modelo.startsWith('opencode-go/') ? tr('pantalla-tu-app.avance.de_tu_plan') : undefined} />
       </div>
       <div className="flex flex-wrap items-stretch gap-5">
-        <section className="min-w-0 flex-[3_1_460px] rounded-xl border bg-fondo">
+        <section className="min-w-0 flex-[3_1_460px] rounded-xl bg-card">
           <Cabeza nota={a.ahora ? `${a.ahora.replace(/[.…]+$/, '')}…` : undefined}>{tr('pantalla-tu-app.avance.de_piezas', { n: puestas })}</Cabeza>
           <div className="p-5 sm:p-7">
             <Tablero piezas={piezas} cols={6} colsChico={3} alto={0.66} altoChico={0.46} semilla={11} etiqueta={tr('pantalla-tu-app.avance.etiqueta')} />
           </div>
         </section>
         <Caja className="flex-[2_1_290px]">
-          <ol className="divide-y px-5">
+          <ol className="px-5">
             {pasos.map(([p, i]) => (
               <li key={p} aria-current={i === a.paso ? 'step' : undefined} className={cn('flex items-center gap-3.5 py-3.5', i > a.paso && 'text-muted-foreground')}>
                 <Punto estado={i < a.paso ? 'listo' : i === a.paso ? 'ahora' : 'falta'} />
@@ -301,7 +301,7 @@ function AntesDespues({ a, ocupado, alAceptar, alVolver }: { a: AppT; ocupado: b
   const marco = (titulo: string, v: string, nueva: boolean) => (
     <figure className={cn('min-w-0', en === 'celular' ? 'w-[230px]' : 'flex-[1_1_320px]')}>
       <figcaption className={cn('mb-2 text-sm font-medium', nueva ? 'text-enlace' : 'text-muted-foreground')}>{titulo}</figcaption>
-      <Foto ruta={`/apps/${a.id}/foto/${v}/${en}`} alt={titulo} sin={tr('pantalla-tu-app.antes_despues.sin_foto')} className={cn('rounded-[3px] shadow-xl outline', en === 'celular' ? 'aspect-[375/780]' : 'aspect-[16/10]', nueva ? 'outline-2 outline-ring' : 'outline-input')} />
+      <Foto ruta={`/apps/${a.id}/foto/${v}/${en}`} alt={titulo} sin={tr('pantalla-tu-app.antes_despues.sin_foto')} className={cn('rounded-[3px]', en === 'celular' ? 'aspect-[375/780]' : 'aspect-[16/10]')} />
     </figure>
   )
   return (
@@ -311,7 +311,7 @@ function AntesDespues({ a, ocupado, alAceptar, alVolver }: { a: AppT; ocupado: b
         {marco(tr('pantalla-tu-app.antes_despues.antes'), p.antes, false)}
         {marco(tr('pantalla-tu-app.antes_despues.despues'), p.ahora, true)}
       </div>
-      <div className="flex flex-wrap items-center gap-3 border-t px-5 py-4">
+      <div className="flex flex-wrap items-center gap-3 px-5 py-4">
         <p className="flex-[1_1_240px] text-muted-foreground">{tr('pantalla-tu-app.antes_despues.explica')}</p>
         <Button size="md" disabled={ocupado} onClick={alVolver}>
           <Undo2 /> {tr('pantalla-tu-app.antes_despues.dejar_como_estaba')}
@@ -348,7 +348,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
         <ol className="max-h-[440px] space-y-3 overflow-y-auto px-5 py-5" aria-label={tr('pantalla-tu-app.charla.aria')} aria-live="polite">
           {a.charla.map((m, i) => (
             <li key={i} className={cn('flex', m.de === 'tu' && 'justify-end')}>
-              <div className={cn('max-w-[85%] rounded-xl px-4 py-2.5 text-base break-words whitespace-pre-wrap', m.de === 'tu' ? 'bg-primary text-primary-foreground' : 'border bg-background')}>
+              <div className={cn('max-w-[85%] rounded-xl px-4 py-2.5 text-base break-words whitespace-pre-wrap', m.de === 'tu' ? 'bg-primary text-primary-foreground' : 'bg-[var(--boton-gris)]')}>
                 <span className="sr-only">{m.de === 'tu' ? tr('pantalla-tu-app.charla.tu') : 'Puzel: '}</span>
                 {m.texto}
               </div>
@@ -366,7 +366,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
           <p className="text-muted-foreground">{tr('pantalla-tu-app.charla.vacio')}</p>
           <div className="flex flex-wrap gap-2">
             {['Pon la foto más grande', 'Agrega mi teléfono al final', '¿Cómo cambio un precio?'].map((x) => (
-              <button key={x} type="button" onClick={() => setTexto(x)} className="rounded-full border border-input px-3.5 py-1.5 text-sm hover:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+              <button key={x} type="button" onClick={() => setTexto(x)} className="cursor-pointer rounded-full bg-[var(--boton-gris)] px-3.5 py-1.5 text-sm hover:bg-[var(--boton-gris-encima)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                 {x}
               </button>
             ))}
@@ -431,7 +431,7 @@ export function Versiones({ a, ocupado, alVolver, todas }: { a: Pick<AppT, 'id' 
       </Cabeza>
       <Lista>
         {vs.slice(0, todas ? 30 : 4).map((v, i) => (
-          <Renglon key={v.id} antes={<Foto ruta={v.foto ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={tr('pantalla-tu-app.versiones.alt', { texto: v.texto })} sin={tr('pantalla-tu-app.versiones.sin_foto')} className={cn('h-14 !w-[90px] shrink-0 rounded-md border text-[11px] [&_svg]:size-4', i === 0 ? 'border-ring' : 'border-input')} />} titulo={<span className="line-clamp-2 font-medium">{v.texto}</span>} detalle={cuando(v.cuando)}>
+          <Renglon key={v.id} antes={<Foto ruta={v.foto ? `/apps/${a.id}/foto/${v.id}/computador` : null} alt={tr('pantalla-tu-app.versiones.alt', { texto: v.texto })} sin={tr('pantalla-tu-app.versiones.sin_foto')} className={cn('h-14 !w-[90px] shrink-0 rounded-md text-[11px] [&_svg]:size-4', i === 0 && 'outline-2 outline-offset-1 outline-ring')} />} titulo={<span className="line-clamp-2 font-medium">{v.texto}</span>} detalle={cuando(v.cuando)}>
             {i === 0 ? (
               <Etiqueta azul>{tr('pantalla-tu-app.versiones.la_de_ahora')}</Etiqueta>
             ) : (

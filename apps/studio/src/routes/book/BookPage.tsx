@@ -186,7 +186,7 @@ export function BookPage() {
       {/* barra lateral (desktop) */}
       <aside
         aria-label={tr('piezas.book.biblioteca_filtros')}
-        className={cn('hidden shrink-0 overflow-y-auto border-r bg-sidebar/60 transition-[width] duration-200 lg:block', sidebar ? 'w-64 px-3 pt-4' : 'w-0 overflow-hidden border-r-0 p-0')}
+        className={cn('hidden shrink-0 overflow-y-auto bg-sidebar/60 transition-[width] duration-200 lg:block', sidebar ? 'w-64 px-3 pt-4' : 'w-0 overflow-hidden p-0')}
         hidden={!sidebar}
       >
         {sidebar && filtersPanel}
@@ -210,7 +210,7 @@ export function BookPage() {
 
       <section ref={scrollRef} id="contenido" tabIndex={-1} data-scroll-restoration-id="book-grid" className="min-w-0 flex-1 overflow-y-auto outline-none" aria-label={tr('piezas.comun.piezas')}>
         {/* barra de búsqueda */}
-        <div className="sticky top-0 z-20 border-b bg-background/85 px-4 py-3 backdrop-blur-md md:px-6">
+        <div className="sticky top-0 z-20 bg-background px-4 py-3 md:px-6">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="hidden lg:inline-flex" onClick={() => setSidebar(!sidebar)} aria-label={sidebar ? tr('piezas.book.ocultar_filtros') : tr('piezas.book.mostrar_filtros')} title={sidebar ? tr('piezas.book.ocultar_filtros') : tr('piezas.book.mostrar_filtros')}>
               {sidebar ? <PanelLeftClose /> : <PanelLeftOpen />}
@@ -238,7 +238,7 @@ export function BookPage() {
                   }
                 }}
                 placeholder={tr('piezas.book.buscar_en', { n: bookItems.length.toLocaleString(locale()) })}
-                className="h-10 w-full rounded-xl border bg-card pr-24 pl-9 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 [&::-webkit-search-cancel-button]:hidden"
+                className="h-10 w-full rounded-xl bg-[var(--campo)] pr-24 pl-9 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {q ? (
                 <button type="button" onClick={() => (setQ(''), searchRef.current?.focus())} aria-label={tr('piezas.comun.borrar_busqueda')} className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">
@@ -268,7 +268,7 @@ export function BookPage() {
                 key={k + v}
                 type="button"
                 onClick={() => toggle(k, v)}
-                className="inline-flex items-center gap-1 rounded-full border bg-card py-0.5 pr-1.5 pl-2.5 font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="inline-flex items-center gap-1 rounded-full bg-card py-0.5 pr-1.5 pl-2.5 font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 aria-label={tr('piezas.book.quitar_filtro', { filtro: facetLabel(k, v) })}
               >
                 {facetLabel(k, v)} <X className="size-3 text-muted-foreground" />

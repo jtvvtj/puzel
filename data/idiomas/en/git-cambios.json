@@ -78,6 +78,7 @@
   "git-cambios.notas.falta": "{que} is missing.",
   "git-cambios.notas.menos_renglones": "Mark fewer lines (up to {n}).",
   "git-cambios.notas.no_entiende": "{que} isn't valid.",
+  "git-cambios.notas.no_entiende_color": "I didn't understand the note's color.",
   "git-cambios.notas.no_entiende_estado": "I didn't understand the note's state.",
   "git-cambios.notas.no_entiende_ligada": "I didn't understand what the note is linked to.",
   "git-cambios.notas.no_entiende_pedido": "I didn't understand the request.",

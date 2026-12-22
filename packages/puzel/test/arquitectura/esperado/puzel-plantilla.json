@@ -1,0 +1,478 @@
+{
+ "id": "puzel-plantilla",
+ "repo": "jtvvtj/puzel (packages/puzel/plantillas)",
+ "url": "",
+ "commit": "plantilla-local",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "propia (repo Puzel)",
+ "categoria": "Plantilla de Puzel: Vite/React + servidor Hono + SQLite (node:sqlite) + cola durable en SQLite + Resend + Mercado Pago",
+ "resumen": "Armado igual que packages/puzel/src/servidor.ts: páginas Vite/React en src/, servidor Hono en servidor/ (iniciar → rutas), SQLite con node:sqlite (datos/app.db, volumen en Dockerfile). Cola durable propia en SQLite (base_trabajos, reintentos, clave de idempotencia) con obreros en el mismo proceso y tareas periódicas (cada: limpiar sesiones/llaves/trabajos, mp_revisar cada 60 s). Correo con Resend por fetch a través de la cola. Mercado Pago por fetch (preferencias, pagos, reembolsos) con aviso firmado (x-signature) que solo encola y revisión cada minuto. Cuentas propias (registro/confirmar/entrar). Dockerfile multi-etapa con healthcheck.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Páginas (Vite + React)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/api.ts",
+     "linea": 17,
+     "extracto": "r = await fetch(ruta, {"
+    }
+   ]
+  },
+  {
+   "id": "servidor:api",
+   "nombre": "Servidor Hono",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/app.ts",
+     "linea": 68,
+     "extracto": "const servidor = serve({ fetch: app.fetch, port: config.puerto, hostname: config.anfitrion }, () => registro.info('lista', { puerto: config.puerto }))"
+    },
+    {
+     "archivo": "servidor/base/app.ts",
+     "linea": 35,
+     "extracto": "app.route('/api/cuentas', cuentas)"
+    }
+   ],
+   "tecnologia": "Hono"
+  },
+  {
+   "id": "servidor:worker",
+   "nombre": "Cola durable + tareas periódicas (en proceso)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/cola.ts",
+     "linea": 85,
+     "extracto": "reloj = [setInterval(() => void trabajar(), 1000), setInterval(() => void revisarTareas(), 1000)]"
+    },
+    {
+     "archivo": "servidor/base/mercadopago.ts",
+     "linea": 157,
+     "extracto": "cada(60, 'mp_revisar', async () => {"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "tipo": [
+      "cron"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "datos:sqlite",
+   "nombre": "SQLite (node:sqlite)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "sqlite"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/db.ts",
+     "linea": 13,
+     "extracto": "return new DatabaseSync(config.db)"
+    },
+    {
+     "archivo": "servidor/base/config.ts",
+     "linea": 11,
+     "extracto": "db: de('DB_PATH', 'datos/app.db'),"
+    }
+   ]
+  },
+  {
+   "id": "datos:cola",
+   "nombre": "Cola en SQLite (base_trabajos)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/cola.ts",
+     "linea": 13,
+     "extracto": "`CREATE TABLE base_trabajos (id INTEGER PRIMARY KEY, tipo TEXT NOT NULL, datos TEXT NOT NULL, clave TEXT UNIQUE, estado TEXT NOT NULL DEFAULT 'pendiente'"
+    },
+    {
+     "archivo": "servidor/base/cola.ts",
+     "linea": 26,
+     "extracto": "export function encolar(tipo: string, datos: unknown, o: { clave?: string; enSegundos?: number } = {}) {"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "datos",
+     "tipo": [
+      "base"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "terceros:resend",
+   "nombre": "Resend",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "resend"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/correo.ts",
+     "linea": 26,
+     "extracto": "await llamar(`${process.env.RESEND_API?.trim() || 'https://api.resend.com'}/emails`, z.object({ id: z.string() }), { cuerpo: { from: process.env.CORREO_DESDE, t"
+    }
+   ]
+  },
+  {
+   "id": "terceros:mercadopago",
+   "nombre": "Mercado Pago",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos"
+    ],
+    "proveedor": [
+     "mercadopago",
+     "mercado-pago"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/mercadopago.ts",
+     "linea": 22,
+     "extracto": "const API = process.env.MP_API?.trim() || 'https://api.mercadopago.com'"
+    },
+    {
+     "archivo": "servidor/base/mercadopago.ts",
+     "linea": 46,
+     "extracto": "const p = await llamar(`${API}/checkout/preferences`, z.object({ init_point: z.url(), sandbox_init_point: z.url().nullish() }), {"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:api",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/api.ts",
+     "linea": 17,
+     "extracto": "r = await fetch(ruta, {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:sqlite",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/cuentas.ts",
+     "linea": 169,
+     "extracto": "const id = ya?.id ?? correr('INSERT INTO cuentas (email, nombre, clave, creada) VALUES (?, ?, ?, ?)', d.email, d.nombre, clave, Date.now()).id"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:cola",
+   "protocolo": [
+    "sql",
+    "cola",
+    "interno"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/cola.ts",
+     "linea": 26,
+     "extracto": "export function encolar(tipo: string, datos: unknown, o: { clave?: string; enSegundos?: number } = {}) {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:worker",
+   "a": "terceros:resend",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/correo.ts",
+     "linea": 26,
+     "extracto": "await llamar(`${process.env.RESEND_API?.trim() || 'https://api.resend.com'}/emails`, z.object({ id: z.string() }), { cuerpo: { from: process.env.CORREO_DESDE, t"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "terceros:mercadopago",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/mercadopago.ts",
+     "linea": 46,
+     "extracto": "const p = await llamar(`${API}/checkout/preferences`, z.object({ init_point: z.url(), sandbox_init_point: z.url().nullish() }), {"
+    }
+   ]
+  },
+  {
+   "de": "terceros:mercadopago",
+   "a": "servidor:api",
+   "protocolo": [
+    "webhook"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "servidor/base/mercadopago.ts",
+     "linea": 121,
+     "extracto": "const id = c.req.query('data.id') ?? ''"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Crear cuenta",
+   "disparador": "POST /api/cuentas/registro",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST registro",
+     "evidencia": {
+      "archivo": "servidor/base/cuentas.ts",
+      "linea": 158,
+      "extracto": "cuentas.post('/registro', async (c) => {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:sqlite",
+     "accion": "INSERT cuentas",
+     "evidencia": {
+      "archivo": "servidor/base/cuentas.ts",
+      "linea": 169,
+      "extracto": "const id = ya?.id ?? correr('INSERT INTO cuentas (email, nombre, clave, creada) VALUES (?, ?, ?, ?)', d.email, d.nombre, clave, Date.now()).id"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:api",
+     "a": "datos:cola",
+     "accion": "encola correo de confirmación",
+     "evidencia": {
+      "archivo": "servidor/base/cuentas.ts",
+      "linea": 174,
+      "extracto": "enviarCorreo(d.email, 'Confirma tu correo', `Confirma tu correo aquí: ${config.url}/confirmar?token=${t}\\n\\nSi no creaste esta cuenta, no abras el enlace: otra "
+     }
+    },
+    {
+     "n": 4,
+     "de": "servidor:worker",
+     "a": "terceros:resend",
+     "accion": "POST /emails",
+     "evidencia": {
+      "archivo": "servidor/base/correo.ts",
+      "linea": 26,
+      "extracto": "await llamar(`${process.env.RESEND_API?.trim() || 'https://api.resend.com'}/emails`, z.object({ id: z.string() }), { cuerpo: { from: process.env.CORREO_DESDE, t"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "pagar",
+   "nombre": "Cobrar con Mercado Pago",
+   "disparador": "conectar PAGO_URL /cobros",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:api",
+     "a": "terceros:mercadopago",
+     "accion": "crea preferencia",
+     "evidencia": {
+      "archivo": "servidor/base/mercadopago.ts",
+      "linea": 46,
+      "extracto": "const p = await llamar(`${API}/checkout/preferences`, z.object({ init_point: z.url(), sandbox_init_point: z.url().nullish() }), {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:worker",
+     "a": "terceros:mercadopago",
+     "accion": "revisa pagos cada minuto",
+     "evidencia": {
+      "archivo": "servidor/base/mercadopago.ts",
+      "linea": 157,
+      "extracto": "cada(60, 'mp_revisar', async () => {"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "webhook",
+   "nombre": "Aviso de pago",
+   "disparador": "webhook mercadopago",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "terceros:mercadopago",
+     "a": "servidor:api",
+     "accion": "aviso firmado",
+     "evidencia": {
+      "archivo": "servidor/base/mercadopago.ts",
+      "linea": 121,
+      "extracto": "const id = c.req.query('data.id') ?? ''"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "datos:cola",
+     "accion": "encola mp_pago (idempotente)",
+     "evidencia": {
+      "archivo": "servidor/base/mercadopago.ts",
+      "linea": 128,
+      "extracto": "encolar('mp_pago', { id }, { clave: `mp-pago:${createHash('sha256').update(`${id}:${firma}`).digest('hex')}` })"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:worker",
+     "a": "terceros:mercadopago",
+     "accion": "consulta el pago",
+     "evidencia": {
+      "archivo": "servidor/base/mercadopago.ts",
+      "linea": 148,
+      "extracto": "aplicar(await llamar(`${API}/v1/payments/${id}`, Pago, { cabeceras: AUTOR, plazo: 10_000 }))"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay Redis/BullMQ (la cola es SQLite)",
+   "coincide": {
+    "proveedor": [
+     "redis",
+     "bullmq"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay Stripe",
+   "coincide": {
+    "proveedor": [
+     "stripe"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay Postgres",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "github-actions"
+  ],
+  "origenEsperado": "recomendado",
+  "nota": "Decisión 2026-12-22: un Dockerfile solo cuenta como declarado (tipo docker, origen config en declarado[]), pero el proveedor y el despliegue quedan «recomendado» porque no dice dónde se publica. Volumen /app/datos y healthcheck /api/salud."
+ },
+ "notasSenior": [
+  "SQLite + cola en el mismo archivo: una sola instancia (no escalar horizontal sin cambiar la base).",
+  "Aviso de Mercado Pago solo despierta; la verdad se consulta a la API (bien hecho) con idempotencia por clave.",
+  "Volumen /app/datos es el punto único de falla: respaldos con npm run respaldar."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

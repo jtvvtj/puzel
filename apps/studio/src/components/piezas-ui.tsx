@@ -25,17 +25,17 @@ export function Hoja({ titulo, bajada, acciones, ancho = 'max-w-[1120px]', child
     </div>
   )
 }
-export const Caja = ({ className, children }: { className?: string; children: ReactNode }) => <section className={cn('min-w-0 rounded-xl border bg-card', className)}>{children}</section>
+export const Caja = ({ className, children }: { className?: string; children: ReactNode }) => <section className={cn('min-w-0 rounded-xl bg-card', className)}>{children}</section>
 export function Cabeza({ children, nota, der }: { children: ReactNode; nota?: ReactNode; der?: ReactNode }) {
   return (
-    <div className="flex min-h-[54px] flex-wrap items-center gap-x-3 gap-y-2 border-b px-5 py-2.5">
+    <div className="flex min-h-[54px] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-2.5">
       <h2 className="text-base font-semibold">{children}</h2>
       {nota && <span className="text-sm text-muted-foreground">{nota}</span>}
       {der && <div className="ml-auto flex items-center gap-2">{der}</div>}
     </div>
   )
 }
-export const Lista = ({ children }: { children: ReactNode }) => <ul className="divide-y">{children}</ul>
+export const Lista = ({ children }: { children: ReactNode }) => <ul>{children}</ul>
 export function Renglon({ antes, titulo, detalle, children }: { antes?: ReactNode; titulo: ReactNode; detalle?: ReactNode; children?: ReactNode }) {
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-5 py-3.5">
@@ -52,25 +52,34 @@ export function Punto({ estado = 'listo' }: { estado?: 'listo' | 'ahora' | 'falt
   const t = useT()
   const texto = { listo: t('pantalla-marco.punto.listo'), ahora: t('pantalla-marco.punto.ahora'), falta: t('pantalla-marco.punto.falta'), mal: t('pantalla-marco.punto.mal') }[estado]
   return (
-    <span role="img" aria-label={texto} className={cn('grid size-6 shrink-0 place-items-center rounded-[7px]', estado === 'listo' && 'pz-azul', estado === 'ahora' && 'border-2 border-ring', estado === 'falta' && 'border border-dashed border-tenue', estado === 'mal' && 'border border-destructive text-destructive')}>
+    <span role="img" aria-label={texto} className={cn('grid size-6 shrink-0 place-items-center rounded-[7px]', estado === 'listo' && 'pz-azul', estado === 'ahora' && 'bg-ring/20', estado === 'falta' && 'bg-[var(--boton-gris)]', estado === 'mal' && 'bg-destructive/15 text-destructive')}>
       {estado === 'listo' && <Check className="size-3.5" />}
       {estado === 'ahora' && <span className="size-2 rounded-[2px] bg-ring" />}
       {estado === 'mal' && <AlertTriangle className="size-3.5" />}
     </span>
   )
 }
-export const Etiqueta = ({ children, azul }: { children: ReactNode; azul?: boolean }) => <span className={cn('inline-flex h-6 shrink-0 items-center rounded-md border border-input px-2 text-[13px] whitespace-nowrap', azul ? 'text-enlace' : 'text-muted-foreground')}>{children}</span>
+export const Etiqueta = ({ children, azul }: { children: ReactNode; azul?: boolean }) => <span className={cn('inline-flex h-6 shrink-0 items-center rounded-md bg-[var(--boton-gris)] px-2 text-[13px] whitespace-nowrap', azul ? 'text-enlace' : 'text-muted-foreground')}>{children}</span>
 export function Barra({ parte, className }: { parte: number; className?: string }) {
   return (
     <span className={cn('flex h-2 min-w-20 flex-1 gap-[3px]', className)} aria-hidden>
       <span className="rounded-[2px] bg-ring transition-[flex-basis] duration-500" style={{ flexBasis: `${Math.max(0, Math.min(100, parte))}%` }} />
-      <span className="flex-1 rounded-[2px] bg-input" />
+      <span className="flex-1 rounded-[2px] bg-[var(--boton-gris)]" />
+    </span>
+  )
+}
+/** Cuántas de cuántas, plano: un segmento por cada una (o una barra corrida si son muchas). El texto de al lado dice los números. */
+export function Avance({ hechas, total, className }: { hechas: number; total: number; className?: string }) {
+  if (total > 60) return <Barra parte={(hechas / Math.max(total, 1)) * 100} className={cn('w-full', className)} />
+  return (
+    <span aria-hidden className={cn('flex h-2 w-full gap-[2px]', className)}>
+      {Array.from({ length: Math.max(total, 1) }, (_, i) => <span key={i} className={cn('min-w-0 flex-1 rounded-[1px]', i < hechas ? 'bg-ring' : 'bg-[var(--boton-gris)]')} />)}
     </span>
   )
 }
 export function Numero({ titulo, valor, nota }: { titulo: string; valor: ReactNode; nota?: ReactNode }) {
   return (
-    <div className="min-w-0 flex-[1_1_160px] rounded-xl border bg-card px-5 py-4">
+    <div className="min-w-0 flex-[1_1_160px] rounded-xl bg-card px-5 py-4">
       <div className="text-sm text-muted-foreground">{titulo}</div>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-2xl font-semibold tracking-tight tabular-nums">
         {valor}
@@ -81,7 +90,7 @@ export function Numero({ titulo, valor, nota }: { titulo: string; valor: ReactNo
 }
 export function Dicho({ tono = 'mal', titulo, children, der }: { tono?: 'mal' | 'aviso' | 'azul'; titulo?: ReactNode; children?: ReactNode; der?: ReactNode }) {
   return (
-    <div role={tono === 'mal' ? 'alert' : 'status'} className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border px-5 py-4', tono === 'mal' && 'border-destructive bg-destructive/8', tono === 'aviso' && 'border-aviso/70 bg-card', tono === 'azul' && 'border-ring bg-card')}>
+    <div role={tono === 'mal' ? 'alert' : 'status'} className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl px-5 py-4', tono === 'mal' && 'bg-destructive/10', tono === 'aviso' && 'bg-aviso/10', tono === 'azul' && 'bg-ring/10')}>
       <div className="min-w-0 flex-[1_1_280px]">
         {titulo && <div className="font-semibold">{titulo}</div>}
         {children && <div className="break-words text-foreground/85">{children}</div>}
@@ -93,9 +102,9 @@ export function Dicho({ tono = 'mal', titulo, children, der }: { tono?: 'mal' | 
 export function Pestanas<T extends string>({ opciones, valor, alCambiar, etiqueta }: { opciones: [T, ReactNode][]; valor: T; alCambiar: (v: T) => void; etiqueta: string }) {
   const id = useId()
   return (
-    <div role="radiogroup" aria-label={etiqueta} className="inline-flex max-w-full flex-wrap gap-0.5 self-start rounded-[10px] border bg-fondo p-[3px]">
+    <div role="radiogroup" aria-label={etiqueta} className="inline-flex max-w-full flex-wrap gap-0.5 self-start rounded-[10px] bg-fondo p-[3px]">
       {opciones.map(([v, t]) => (
-        <label key={v} className={cn('relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[7px] px-3 text-sm font-medium whitespace-nowrap select-none has-focus-visible:outline-2 has-focus-visible:outline-ring [&_svg]:size-4', v === valor ? 'pz-gris' : 'border border-transparent text-muted-foreground hover:text-foreground')}>
+        <label key={v} className={cn('relative inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[7px] px-3 text-sm font-medium whitespace-nowrap select-none has-focus-visible:outline-2 has-focus-visible:outline-ring [&_svg]:size-4', v === valor ? 'bg-[var(--pestana-activa)] text-foreground' : 'text-muted-foreground hover:text-foreground')}>
           <input type="radio" name={id} className="sr-only" checked={v === valor} onChange={() => alCambiar(v)} />
           {t}
         </label>
@@ -103,7 +112,7 @@ export function Pestanas<T extends string>({ opciones, valor, alCambiar, etiquet
     </div>
   )
 }
-export const entrada = 'w-full min-w-0 rounded-[9px] border border-input bg-background px-3.5 py-2.5 text-base dark:bg-fondo shadow-[inset_0_1px_3px_rgb(0_0_0/0.15)] outline-none placeholder:text-tenue focus-visible:ring-2 focus-visible:ring-ring dark:shadow-[inset_0_1px_3px_rgb(0_0_0/0.35)]'
+export const entrada = 'w-full min-w-0 rounded-[9px] bg-[var(--campo)] px-3.5 py-2.5 text-base outline-none placeholder:text-tenue focus-visible:ring-2 focus-visible:ring-ring'
 
 /** Una foto que se pide al taller. Si no hay, lo dice: nunca una imagen inventada. */
 export function Foto({ ruta, alt, sin = tr('pantalla-marco.foto.sin'), className }: { ruta: string | null; alt: string; sin?: string; className?: string }) {

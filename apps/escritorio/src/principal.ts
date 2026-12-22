@@ -5,7 +5,7 @@ import { isIP } from 'node:net'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, nativeTheme, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
 import { rutaParaLinux } from './rutas'
 import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
@@ -14,7 +14,8 @@ import { apagar, compartible, compartidas, compartir, encender, estado } from '.
 import { Encendido, leerDonde, type Motor } from './motor'
 import { limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
-import { idiomaDe, texto } from './textos'
+import { idiomaDe, texto, TEXTOS } from './textos'
+import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
 
 const AQUI = __dirname
 /** El idioma que ve la persona en los avisos y diálogos del programa. */
@@ -228,11 +229,13 @@ async function abrirEnMac(v: BrowserWindow | null, p: string): Promise<string | 
   if (response !== 0) return null
   motor?.apaga()
   motor = sabe = null
+  nuevoArranque().empieza('revisar')
   partida({})
   try {
     await compartir(LIMA, YAML, r, homedir(), undefined, idioma)
     void parte()
   } catch (e) {
+    falla(e, 'linux')
     partida({ error: e instanceof Error ? e.message.slice(0, 400) : texto(idioma, 'error.abrir_carpeta') })
   }
   return null
@@ -328,20 +331,75 @@ let sabe: Motor | null = null
 const YAML = join(DATOS, 'maquina.yaml')
 const CARPETAS = join(DATOS, 'carpetas.json')
 const partida = (q: Record<string, string>) => void principal?.loadFile(join(AQUI, 'partida.html'), { query: q })
+/** Los pasos que se ven al abrir (ver arranque.ts): cada cambio va a la página de arranque, si es la que se está viendo. */
+let arr: Arranque | null = null
+const enPartida = () => !!principal && !principal.isDestroyed() && principal.webContents.getURL().split('?')[0] === PARTIDA
+const nuevoArranque = (copiar = false) => (arr = new Arranque({ linux: !!LIMA, copiar, version: app.getVersion(), sistema: dondeCorre(S) }, (f) => enPartida() && principal!.webContents.send('arranque', f)))
+/** Los errores que el programa ya dice en simple; lo demás va a «Ver detalles». */
+const SIMPLES = Object.entries(TEXTOS[idioma]).filter(([k]) => /^(motor|error|comun|inicio|maquina)\./.test(k)).map(([, v]) => v)
+const falla = (e: unknown, id?: PasoId) => arr?.falla(separaError(e instanceof Error ? e.message : String(e ?? ''), SIMPLES), id)
+/** Solo en las pruebas: frena un paso (PUZEL_PRUEBA_PAUSA=abrir:20000) o hace fallar el encendido una vez (PUZEL_PRUEBA_FALLA=1), para sacar fotos. */
+const PAUSA = PRUEBA ? (process.env.PUZEL_PRUEBA_PAUSA ?? '') : ''
+let fallaDePrueba = PRUEBA && !!process.env.PUZEL_PRUEBA_FALLA
+const frena = (id: PasoId) => {
+  const [p, ms] = PAUSA.split(':')
+  return p === id ? new Promise((x) => setTimeout(x, Math.min(Number(ms) || 0, 300_000))) : Promise.resolve()
+}
 async function parte(ia = '') {
   const w = principal!
+  if (!arr?.sigue()) nuevoArranque()
+  const a = arr!
+  a.empieza('revisar')
   const donde = leerDonde(join(DATOS, 'motor.json'))
   const paquete = paqueteDe(AQUI)
+  a.motor = donde?.version ?? paquete?.version ?? ''
   // la primera vez, o después de actualizar: se deja el motor nuevo
-  if (!donde || (paquete && donde.version && donde.version !== paquete.version)) return partida(donde ? { actualiza: '1' } : { primera: '1' })
-  motor = new Encendido(donde, () => principal && partida({ error: texto(idioma, 'error.motor_cerrado') }), LIMA, LIMA ? () => encender(LIMA, YAML, undefined, homedir(), idioma) : undefined)
+  if (!donde || (paquete && donde.version && donde.version !== paquete.version)) {
+    a.conCopia()
+    a.motor = paquete?.version ?? a.motor
+    a.termina('revisar')
+    return partida(donde ? { actualiza: '1' } : { primera: '1' })
+  }
+  await frena('revisar')
+  a.termina('revisar')
+  motor = new Encendido(
+    donde,
+    () => {
+      if (!principal) return
+      nuevoArranque().motor = donde.version ?? ''
+      falla(new Error(texto(idioma, 'error.motor_cerrado')), 'encender')
+      partida({ error: texto(idioma, 'error.motor_cerrado') })
+    },
+    LIMA,
+    LIMA
+      ? async () => {
+          a.empieza('linux')
+          await encender(LIMA, YAML, undefined, homedir(), idioma)
+          a.termina('linux')
+        }
+      : undefined,
+  )
   try {
-    const m = (sabe = await motor.enciende(idioma))
+    if (fallaDePrueba) {
+      fallaDePrueba = false
+      a.empieza('encender')
+      await new Promise((x) => setTimeout(x, 900))
+      throw new Error('connect ECONNREFUSED 127.0.0.1:4317 (prueba)')
+    }
+    const m = (sabe = await motor.enciende(idioma, (q) => a.empieza(q)))
+    a.termina('esperar')
+    a.empieza('abrir')
+    await frena('abrir')
     terminales().postMessage({ t: 'config', distro: donde.distro ?? '', raiz: m.carpeta, nodo: m.nodo, bin: m.bin })
     if (!w.isDestroyed()) await w.loadURL(`${ORIGEN}/${ia ? `?ia=${ia}` : ''}`)
+    a.termina('abrir')
   } catch (e) {
     // si el motor anotado ya no está (se borró a mano o quedó a medias), se instala de nuevo en vez de mostrar el error
     const falta = e instanceof Error && /No such file or directory|ENOENT/.test(e.message)
+    if (falta) {
+      nuevoArranque(true).motor = paquete?.version ?? ''
+      arr!.termina('revisar')
+    } else falla(e)
     if (!w.isDestroyed()) partida(falta ? { actualiza: '1' } : { error: e instanceof Error ? e.message.slice(0, 400) : texto(idioma, 'error.no_pude_partir') })
   }
 }
@@ -351,14 +409,31 @@ ipcMain.handle('inicio', async (e, que: string, x: unknown) => {
   if (!principal || e.sender !== principal.webContents || e.senderFrame !== e.sender.mainFrame || e.senderFrame.url.split('?')[0] !== PARTIDA) return null
   const donde = () => leerDonde(join(DATOS, 'motor.json'))!
   const aviso = (t: string) => e.sender.send('aviso', t)
+  if (que === 'estado') return arr?.foto() ?? null
   if (que === 'hayWsl') return LIMA ? (await estado(LIMA)) !== 'falta' : (await distros()).length > 0
   if (que === 'prepararWsl') return LIMA ? encender(LIMA, YAML, aviso, homedir(), idioma) : prepararWsl(idioma)
   if (que === 'motor') {
     const p = paqueteDe(AQUI)
     if (!p) throw new Error(texto(idioma, 'error.sin_motor'))
     mkdirSync(DATOS, { recursive: true })
-    if (LIMA) await encender(LIMA, YAML, aviso, homedir(), idioma)
-    await instalarMotor(p, DATOS, (n) => e.sender.send('avance', n), idioma)
+    if (arr?.fallo) arr.reintenta()
+    if (!arr?.sigue()) nuevoArranque(true)
+    const a = arr!
+    a.conCopia()
+    a.motor = p.version
+    try {
+      if (LIMA) {
+        a.empieza('linux')
+        await encender(LIMA, YAML, aviso, homedir(), idioma)
+        a.termina('linux')
+      }
+      a.empieza('copiar')
+      await instalarMotor(p, DATOS, (n) => (e.sender.send('avance', n), a.avance('copiar', n)), idioma)
+      a.termina('copiar')
+    } catch (x) {
+      falla(x)
+      throw x
+    }
     return true
   }
   if (que === 'navegador') return navegador(donde()).then(() => true)
@@ -379,7 +454,8 @@ void app.whenReady().then(async () => {
   await session.defaultSession.setProxy({ proxyRules: `http=127.0.0.1:${salida.puerto};https=127.0.0.1:${salida.puerto}`, proxyBypassRules: '127.0.0.1;localhost' })
   app.on('quit', salida.cerrar)
   terminales()
-  principal = ventana(null, { width: 1440, height: 900 })
+  // el fondo de la página de arranque, para que no se vea otro color antes de que se pinte
+  principal = ventana(null, { width: 1440, height: 900, backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1f22' : '#f7f8fa' })
   partida({})
   void parte()
   principal.on('close', (e) => {

@@ -75,7 +75,7 @@ function LivePreview({ lib, tall }: { lib: DownloadableLib; tall?: boolean }) {
         const io = new IntersectionObserver(([e]) => e?.isIntersecting && (setInView(true), io.disconnect()), { rootMargin: '200px' })
         io.observe(el)
       }}
-      className={cn('relative overflow-hidden rounded-xl border bg-gradient-to-br from-violet-500/15 via-fuchsia-500/10 to-sky-500/15', tall ? 'h-72' : 'h-40')}
+      className={cn('relative overflow-hidden rounded-xl bg-fondo', tall ? 'h-72' : 'h-40')}
     >
       {inView && (
         <iframe
@@ -89,7 +89,7 @@ function LivePreview({ lib, tall }: { lib: DownloadableLib; tall?: boolean }) {
           style={{ width: '250%', height: '250%', transform: 'scale(0.4)' }}
         />
       )}
-      <span className="absolute right-2 bottom-2 rounded-full bg-background/85 px-2 py-0.5 text-[11px] font-medium text-muted-foreground shadow-sm backdrop-blur">{t('pantalla-shell.librerias.en_vivo_desde', { host: new URL(lib.showcase).host })}</span>
+      <span className="absolute right-2 bottom-2 rounded-full bg-background/85 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{t('pantalla-shell.librerias.en_vivo_desde', { host: new URL(lib.showcase).host })}</span>
     </div>
   )
 }
@@ -113,7 +113,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
   }
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-xs" data-lib-card={lib.library}>
+    <article className="flex flex-col gap-3 rounded-2xl bg-card p-4" data-lib-card={lib.library}>
       <LivePreview lib={lib} />
       <div>
         <div className="flex items-center gap-2">
@@ -127,7 +127,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
         <p className="mt-1 text-sm text-muted-foreground">{lib.tagline}</p>
         <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={t('pantalla-shell.librerias.que_trae')}>
           {lib.highlights.map((h) => (
-            <li key={h} className="rounded-full border px-2 py-0.5 text-[11px]">
+            <li key={h} className="rounded-full bg-[var(--boton-gris)] px-2 py-0.5 text-[11px]">
               {h}
             </li>
           ))}
@@ -197,7 +197,7 @@ export function MoreLibraries({ variant }: { variant: 'banner' | 'full' }) {
   if (!pending.length && !job) return null
   return (
     <>
-      <div className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl border bg-gradient-to-r from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-4 py-3 md:mx-6" data-testid="more-libraries">
+      <div className="mx-4 mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-card px-4 py-3 md:mx-6" data-testid="more-libraries">
         <Sparkles className="size-5 shrink-0 text-enlace" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">{t('pantalla-shell.librerias.banner_titulo')}</p>

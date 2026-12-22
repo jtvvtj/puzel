@@ -105,23 +105,23 @@ export function ExportExpoButton({ getData, projectName = 'mi-app' }: { getData:
               }}
             />
             {result.excluded.length > 0 && (
-              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
+              <p className="rounded-md bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
                 {t('pantalla-lienzo.expo.excluidos', { n: result.excluded.length, ids: result.excluded.map((r) => r.id).join(', ') })}
               </p>
             )}
             <pre className="overflow-x-auto rounded-md bg-neutral-950 p-3 font-mono text-xs text-neutral-100">{result.commands.map((c) => c.command).join('\n')}</pre>
             {result.items.length === 0 && (
-              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
+              <p className="rounded-md bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
                 {t('pantalla-lienzo.expo.sin_nativo')}
               </p>
             )}
             {result.omitted.some((o) => o.reason !== 'restricted') && (
-              <p className="rounded-md border border-amber-500/40 bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
+              <p className="rounded-md bg-amber-500/10 p-2 text-amber-700 dark:text-amber-300">
                 {t('pantalla-lienzo.expo.omitidos', { n: result.omitted.filter((o) => o.reason !== 'restricted').length })}
               </p>
             )}
             {result.restricted.length > 0 && (
-              <p className="rounded-md border border-red-500/40 bg-red-500/10 p-2 text-red-700 dark:text-red-300">
+              <p className="rounded-md bg-red-500/10 p-2 text-red-700 dark:text-red-300">
                 {t('pantalla-lienzo.expo.incluye_privados', { n: result.restricted.length })}
               </p>
             )}

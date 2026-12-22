@@ -36,8 +36,8 @@ function Menu({ alto = 'h-9', alIr }: { alto?: string; alIr?: () => void }) {
           to={to}
           onClick={alIr}
           activeOptions={{ exact: to === '/' || to === '/mi' }}
-          className={cn(alto, 'flex items-center gap-3 rounded-lg border border-transparent px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
-          activeProps={{ className: '!border-border bg-card !text-foreground [&_svg]:text-enlace', 'aria-current': 'page' }}
+          className={cn(alto, 'flex items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-[var(--lado-encima)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none')}
+          activeProps={{ className: '!bg-[var(--lado-activo)] !text-foreground [&_svg]:text-enlace', 'aria-current': 'page' }}
         >
           <Icon className="size-[18px] shrink-0" aria-hidden />
           <span className="truncate">{label}</span>
@@ -142,7 +142,7 @@ export function AppShell() {
           </button>
             </span>
           </div>
-          <button type="button" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" className="mb-2 flex h-10 shrink-0 items-center gap-2.5 rounded-lg border border-input bg-card px-3 text-[15px] text-muted-foreground shadow-[inset_0_1px_0_var(--gbrillo)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+          <button type="button" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" className="mb-2 flex h-10 shrink-0 items-center gap-2.5 rounded-lg bg-[var(--campo)] px-3 text-[15px] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
             <Search className="size-[18px]" aria-hidden />
             {t('pantalla-shell.buscar')}
             <span className="ml-auto flex gap-0.5" aria-hidden>
@@ -152,7 +152,7 @@ export function AppShell() {
           </button>
           <Menu />
         </nav>
-        <header className="flex h-14 shrink-0 items-center gap-1 border-b px-4 lg:hidden">
+        <header className="flex h-14 shrink-0 items-center gap-1 bg-fondo px-4 lg:hidden">
           <Link to="/" className="flex items-center gap-2.5 text-[17px] font-semibold">
             <Logo /> Puzel
           </Link>
@@ -168,10 +168,10 @@ export function AppShell() {
             {theme === 'dark' ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
           </button>
         </header>
-        <main id="marco" className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background lg:rounded-[14px] lg:border">
+        <main id="marco" className="min-h-0 min-w-0 flex-1 overflow-hidden bg-background lg:rounded-[10px]">
           <Outlet />
         </main>
-        <nav aria-label={t('pantalla-shell.nav.secciones')} className="flex shrink-0 border-t bg-fondo px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <nav aria-label={t('pantalla-shell.nav.secciones')} className="flex shrink-0 bg-fondo px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
           {ABAJO.map(({ to, label, icon: Icon }) => (
             <Link key={to} to={to} activeOptions={{ exact: to === '/' }} className="flex h-[60px] flex-1 flex-col items-center justify-center gap-1 text-[13px] font-medium text-muted-foreground" activeProps={{ className: '!text-enlace', 'aria-current': 'page' }}>
               <Icon className="size-[21px]" aria-hidden />

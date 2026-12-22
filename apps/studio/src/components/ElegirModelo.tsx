@@ -23,10 +23,11 @@ const ORDEN: Grupo[] = ['gratis', 'plan', 'cuenta', 'uso']
 /** «DeepSeek V4.1 Flash, gratis» → «DeepSeek V4.1 Flash»: dentro de la lista, el encabezado ya dice cómo se paga. */
 const nombre = (o: OpcionIA) => o.titulo.split(',')[0]!.trim()
 
-/** El símbolo del programa: OpenCode con su logo oficial; Claude Code con el que pone en su propio título (✳). */
+/** El símbolo del programa: su logo (data/infra/logos: OpenCode el oficial; Claude Code y Codex el ícono público de su
+ *  sitio, ver docs/permisos-logos.md). Si se quita el archivo, Claude Code vuelve al ✳ de su título y los demás a un punto. */
 export function LogoIA({ agente, className }: { agente: string; className?: string }) {
-  if (agente === 'claude') return <span aria-hidden className={cn('grid w-4 shrink-0 place-items-center text-[15px] leading-none text-[#c96442] dark:text-[#e8be74]', className)}>✳</span>
-  const l = agente === 'opencode' ? logoDe('opencode') : null
+  const l = agente ? logoDe(agente) : null
+  if (!l?.claro && agente === 'claude') return <span aria-hidden className={cn('grid w-4 shrink-0 place-items-center text-[15px] leading-none text-[#c96442] dark:text-[#e8be74]', className)}>✳</span>
   if (l?.claro)
     return (
       <span aria-hidden className={cn('grid w-4 shrink-0 place-items-center', className)}>

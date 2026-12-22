@@ -167,3 +167,11 @@ describe('el taller muestra el diagnóstico y el presupuesto de la copia', () =>
     rmSync(raiz, { recursive: true, force: true })
   })
 })
+
+it('el «dónde» de un detalle se dice en simple, también el guardado con el formato viejo', async () => {
+  const { dondeEnSimple } = await import('../src/comprobar/pantalla')
+  expect(dondeEnSimple('/ en la tablet')).toBe('La portada (la página de inicio), en la tablet')
+  expect(dondeEnSimple('/precios, /blog/[slug] en el celular')).toBe('La página «precios» y la página de cada «blog», en el celular')
+  expect(dondeEnSimple('/contacto')).toBe('La página «contacto»')
+  expect(dondeEnSimple('La portada (la página de inicio), en la tablet')).toBe('La portada (la página de inicio), en la tablet')
+})

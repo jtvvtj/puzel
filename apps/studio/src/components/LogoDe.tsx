@@ -27,7 +27,7 @@ export function LogoDe({ nombre }: { nombre: string }) {
           {l.oscuro && <img src={l.oscuro} alt="" className="max-h-6 max-w-12 not-dark:hidden" />}
         </>
       ) : (
-        <span className="grid size-8 place-items-center rounded-lg border border-input text-muted-foreground"><Globe className="size-4" /></span>
+        <span className="grid size-8 place-items-center rounded-lg bg-[var(--boton-gris)] text-muted-foreground"><Globe className="size-4" /></span>
       )}
     </span>
   )

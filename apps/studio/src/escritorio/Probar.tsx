@@ -8,17 +8,18 @@ import { ElegirModelo } from '@/components/ElegirModelo'
 import { btn, Button, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { t as tr, useT } from '@/lib/idioma'
-import { andando, pedir, textoDe, useMia, type AppT, type Opciones, type Resumen } from '@/lib/taller'
+import { andando, detalleDe, pedir, textoDe, useMia, type AppT, type Opciones, type Resumen } from '@/lib/taller'
 import { pe } from './conexion'
 import { pedirEnTerminal } from './pedir'
 import { ICONOS_BOTON, LETRAS, svgDe } from './letras'
+import { VerDetalle } from './VerDetalle'
 
 /** La app abierta, con sus datos de prueba. */
 function useAbierta(id: string) {
-  const [x, setX] = useState<{ url: string | null; error: string }>({ url: null, error: '' })
+  const [x, setX] = useState<{ url: string | null; error: string; detalle: string }>({ url: null, error: '', detalle: '' })
   const abrir = useCallback(() => {
-    setX({ url: null, error: '' })
-    pedir<AppT>(`/apps/${id}/abrir`, {}).then((a) => setX({ url: a.vista?.url ?? null, error: '' }), (e) => setX({ url: null, error: textoDe(e) }))
+    setX({ url: null, error: '', detalle: '' })
+    pedir<AppT>(`/apps/${id}/abrir`, {}).then((a) => setX({ url: a.vista?.url ?? null, error: '', detalle: '' }), (e) => setX({ url: null, error: textoDe(e), detalle: detalleDe(e) }))
   }, [id])
   useEffect(abrir, [abrir])
   return { ...x, abrir }
@@ -44,7 +45,7 @@ export function Pagina({ url, titulo, ancho, alto, elegida, alCargar }: { url: s
   )
 }
 const Pie = ({ dice, children }: { dice: string; children: React.ReactNode }) => (
-  <div className="flex min-h-[66px] shrink-0 flex-wrap items-center gap-3 border-t bg-card px-6 py-3"><p className="min-w-0 flex-[1_1_240px] text-sm text-muted-foreground">{dice}</p>{children}</div>
+  <div className="flex min-h-[66px] shrink-0 flex-wrap items-center gap-3 bg-card px-6 py-3"><p className="min-w-0 flex-[1_1_240px] text-sm text-muted-foreground">{dice}</p>{children}</div>
 )
 
 // ---------------------------------------------------------------- letras e íconos
@@ -55,7 +56,7 @@ export function LetrasEnMiApp() {
   if (!app?.hecha) return <SinApp para={tr('pantalla-mapas.letras.sin_app')} />
   return <LetrasDe key={app.id} app={app} />
 }
-const tarjeta = (on: boolean) => cn('block w-full shrink-0 cursor-pointer rounded-[11px] border bg-card px-4 py-3 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', on ? 'border-ring ring-1 ring-ring' : 'hover:border-input')
+const tarjeta = (on: boolean) => cn('block w-full shrink-0 cursor-pointer rounded-[11px] bg-card px-4 py-3 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none', on ? 'bg-ring/15' : 'hover:bg-accent')
 const aBase64 = (b: ArrayBuffer) => {
   let s = ''
   const u = new Uint8Array(b)
@@ -64,7 +65,7 @@ const aBase64 = (b: ArrayBuffer) => {
 }
 function LetrasDe({ app }: { app: Resumen }) {
   const tr = useT()
-  const { url, error, abrir } = useAbierta(app.id)
+  const { url, error, detalle, abrir } = useAbierta(app.id)
   const [que, setQue] = useState<'letras' | 'iconos'>('letras')
   const [letra, setLetra] = useState<number | null>(null)
   const [icono, setIcono] = useState<number | null>(null)
@@ -105,7 +106,7 @@ function LetrasDe({ app }: { app: Resumen }) {
   const elegido = que === 'letras' ? l : i
   return (
     <div className="flex h-full min-h-0">
-      <aside className="flex w-[260px] shrink-0 flex-col gap-3 overflow-y-auto border-r p-4">
+      <aside className="flex w-[260px] shrink-0 flex-col gap-3 overflow-y-auto bg-fondo p-4">
         <h1 className="sr-only">{tr('pantalla-mapas.letras.aria_titulo')}</h1>
         <Pestanas etiqueta={tr('pantalla-mapas.comun.que_mirar')} valor={que} alCambiar={setQue} opciones={[['letras', <><L.Type /> {tr('pantalla-mapas.letras.letras')}</>], ['iconos', <><L.Heart /> {tr('pantalla-mapas.letras.iconos')}</>]]} />
         {que === 'letras' ? (
@@ -129,7 +130,7 @@ function LetrasDe({ app }: { app: Resumen }) {
       <section aria-label={tr('pantalla-mapas.comun.como_queda')} className="flex min-w-0 flex-1 flex-col">
         <div className="puzel-dots min-h-0 flex-1 overflow-auto bg-fondo p-6">
           {mal && <div className="mb-4"><Dicho>{mal}</Dicho></div>}
-          {error ? <Dicho der={<Button onClick={abrir}>{tr('pantalla-mapas.comun.intentar_de_nuevo')}</Button>}>{error}</Dicho> : !url ? <Espera>{tr('pantalla-mapas.comun.encendiendo_app')}</Espera> : <div className="flex gap-6"><Pagina url={url} ancho={1180} alto={1000} elegida titulo={que === 'letras' && l ? tr('pantalla-mapas.letras.vista_letra', { letra: l.nombre }) : i ? tr('pantalla-mapas.letras.vista_icono', { icono: i.nombre.toLowerCase() }) : tr('pantalla-mapas.letras.vista_actual')} alCargar={() => setVez((n) => n + 1)} /></div>}
+          {error ? <Dicho der={<Button onClick={abrir}>{tr('pantalla-mapas.comun.intentar_de_nuevo')}</Button>}>{error}<VerDetalle detalle={detalle} /></Dicho> : !url ? <Espera>{tr('pantalla-mapas.comun.encendiendo_app')}</Espera> : <div className="flex gap-6"><Pagina url={url} ancho={1180} alto={1000} elegida titulo={que === 'letras' && l ? tr('pantalla-mapas.letras.vista_letra', { letra: l.nombre }) : i ? tr('pantalla-mapas.letras.vista_icono', { icono: i.nombre.toLowerCase() }) : tr('pantalla-mapas.letras.vista_actual')} alCargar={() => setVez((n) => n + 1)} /></div>}
         </div>
         <Pie dice={elegido ? tr('pantalla-mapas.comun.prueba_aviso') : tr('pantalla-mapas.letras.elige')}>
           <Button size="md" disabled={!elegido || poniendo} onClick={() => (setLetra(null), setIcono(null))}>{tr('pantalla-mapas.letras.quitar')}</Button>
@@ -197,7 +198,7 @@ function ProbarEn({ app }: { app: Resumen }) {
       ) : (
         <>
           {p && <Dicho titulo={tr('pantalla-mapas.probar.no_resulto')} der={<Button size="md" disabled={haciendo} onClick={() => void hacer('dejarprueba')}>{tr('pantalla-mapas.probar.borrar')}</Button>}>{p.error || tr('pantalla-mapas.probar.a_medias')} {tr('pantalla-mapas.probar.app_igual')}</Dicho>}
-          {pieza && <div className="overflow-hidden rounded-xl border bg-card"><PreviewFrame id={pieza} height={320} lazy={false} showLoader /></div>}
+          {pieza && <div className="overflow-hidden rounded-xl bg-card"><PreviewFrame id={pieza} height={320} lazy={false} showLoader /></div>}
           <form className="space-y-4" onSubmit={(e) => (e.preventDefault(), texto.trim() && void hacer('probar', { texto, agente: con?.agente, modelo: con?.modelo }))}>
             <div><label htmlFor="que-probar" className="mb-2 block font-semibold">{tr('pantalla-mapas.probar.que_probar')}</label><textarea id="que-probar" rows={3} value={texto} onChange={(e) => setTexto(e.target.value)} className={entrada} placeholder={tr('pantalla-mapas.probar.placeholder')} /></div>
             <div className="flex flex-wrap items-end gap-3">
@@ -222,7 +223,7 @@ function Comparar({ app, p, error, ocupado, alUsar, alDejar }: { app: Resumen; p
   const bajo = useRef(p.cambios?.at(-1) ?? '')
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 flex-wrap items-center gap-3 border-b px-5 py-2.5">
+      <div className="flex shrink-0 flex-wrap items-center gap-3 bg-fondo px-5 py-2.5">
         <h1 className="sr-only">{tr('pantalla-mapas.comparar.antes_despues')}</h1>
         <Pestanas etiqueta={tr('pantalla-mapas.comun.que_mirar')} valor={vista} alCambiar={setVista} opciones={[['queda', <><L.Eye /> {tr('pantalla-mapas.comun.como_queda')}</>], ['ambas', <><L.PanelRight /> {tr('pantalla-mapas.comparar.antes_despues')}</>]]} />
         <Pestanas etiqueta={tr('pantalla-mapas.comparar.en_pantalla')} valor={en} alCambiar={setEn} opciones={[['todo', tr('pantalla-mapas.comparar.todo')], ['computador', <><L.Monitor /> {tr('pantalla-mapas.comparar.computador')}</>], ['tablet', <><L.Tablet /> {tr('pantalla-mapas.comparar.tablet')}</>], ['celular', <><L.Smartphone /> {tr('pantalla-mapas.comparar.celular')}</>]]} />

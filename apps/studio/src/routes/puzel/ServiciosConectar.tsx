@@ -82,7 +82,7 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {guias.map((s) => (
-              <li key={s.id} className="flex items-center gap-3 rounded-xl border bg-card px-4 py-3.5">
+              <li key={s.id} className="flex items-center gap-3 rounded-xl bg-card px-4 py-3.5">
                 <LogoDe nombre={s.nombre} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{s.nombre}</span>
@@ -99,7 +99,7 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
           <label className="block space-y-1.5">
             <span className="font-semibold">{t('pantalla-conectar-hechas.servicios.apodo_pregunta')}</span>
             <span className="block text-sm text-muted-foreground">{t('pantalla-conectar-hechas.servicios.apodo_ayuda')}</span>
-            <input autoFocus value={apodo} maxLength={30} onChange={(e) => setApodo(e.target.value)} className="h-10 w-full rounded-lg border border-input bg-background px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+            <input autoFocus value={apodo} maxLength={30} onChange={(e) => setApodo(e.target.value)} className="h-10 w-full rounded-lg bg-[var(--campo)] px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring" />
           </label>
           <p className="text-muted-foreground">{t('pantalla-conectar-hechas.servicios.abrir_sitio', { nombre: entrar?.s.nombre ?? '' })}</p>
           <div className="flex justify-end gap-2">
@@ -164,7 +164,7 @@ function ParaEstaApp({ servicios, cuentas }: { servicios: Servicio[]; cuentas: C
           )
         })}
       </Lista>
-      <p className="border-t px-5 py-3 text-sm text-muted-foreground">{t('pantalla-conectar-hechas.paraesta.aviso_cambio')}</p>
+      <p className="px-5 py-3 text-sm text-muted-foreground">{t('pantalla-conectar-hechas.paraesta.aviso_cambio')}</p>
     </Caja>
   )
 }

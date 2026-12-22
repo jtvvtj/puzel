@@ -84,7 +84,7 @@ function Todas() {
             etiqueta={tr('pantalla-conectar-hechas.hechas.de_que_tipo')}
             estilo="campo"
             tamano="grande"
-            className="h-[46px] min-w-0 flex-[0_1_260px] rounded-[9px] bg-fondo"
+            className="h-[46px] min-w-0 flex-[0_1_260px] rounded-[9px]"
             anchoMenu={320}
             buscador
             valor={tipo}
@@ -101,20 +101,20 @@ function Todas() {
       {!d.datos && !d.error && (
         <div role="status">
           <p className="text-muted-foreground">{q ? tr('pantalla-conectar-hechas.hechas.buscando_q', { q }) : tr('pantalla-conectar-hechas.hechas.buscando_apps')}{tipo ? tr('pantalla-conectar-hechas.hechas.buscando_tipo', { tipo }) : ''}…</p>
-          <div aria-hidden className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-[360px] rounded-xl border bg-card motion-safe:animate-pulse" />)}</div>
+          <div aria-hidden className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-[360px] rounded-xl bg-card motion-safe:animate-pulse" />)}</div>
         </div>
       )}
       {d.datos && !apps.length && <p className="text-muted-foreground">{tr('pantalla-conectar-hechas.hechas.sin_resultados')}</p>}
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {apps.map((a) => (
-          <li key={a.repo} className="flex flex-col overflow-hidden rounded-xl border bg-card">
-            <FotoAlVerla a={a} className="aspect-[16/10] overflow-hidden border-b bg-fondo" />
+          <li key={a.repo} className="flex flex-col overflow-hidden rounded-xl bg-card">
+            <FotoAlVerla a={a} className="aspect-[16/10] overflow-hidden bg-fondo" />
             <div className="flex flex-1 flex-col gap-3 p-4">
               <div>
                 <h2 className="font-semibold break-words">{a.nombre}</h2>
                 <p className="text-sm text-muted-foreground">{a.tipos.filter((t) => !a.terminal || t !== TERMINAL).slice(0, 2).join(' · ') || (a.camino === 'conecta' ? tr('pantalla-conectar-hechas.hechas.app_web') : tr('pantalla-conectar-hechas.hechas.programa'))}{a.lenguaje ? ` · ${a.lenguaje}` : ''}</p>
               </div>
-              {a.terminal && <p className="flex items-center gap-1.5 self-start rounded-md border px-2 py-0.5 text-sm font-medium"><Terminal className="size-4" aria-hidden /> {tr('pantalla-conectar-hechas.hechas.programa_terminal')}</p>}
+              {a.terminal && <p className="flex items-center gap-1.5 self-start rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-sm font-medium"><Terminal className="size-4" aria-hidden /> {tr('pantalla-conectar-hechas.hechas.programa_terminal')}</p>}
               {a.marcas?.map((x) => <p key={x} className="flex gap-1.5 rounded-md bg-amber-500/10 px-2 py-1 text-sm text-amber-900 dark:text-amber-100"><AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden /> {x}</p>)}
               {a.queEs && <p className="line-clamp-3 text-sm">{a.que}</p>}
               <p className={cn('flex items-center gap-1.5 text-sm font-medium', a.camino === 'conecta' ? 'text-enlace' : 'text-foreground/80')}>{a.camino === 'conecta' ? <Plus className="size-4" aria-hidden /> : <FolderOpen className="size-4" aria-hidden />}{CAMINO[a.camino].titulo}</p>
@@ -164,7 +164,7 @@ function Una({ repo }: { repo: string }) {
     >
       <div className="flex flex-wrap items-start gap-6">
         <div className="min-w-0 flex-[3_1_460px] space-y-3">
-          <VistaApp a={a} grande className="aspect-[16/10] overflow-hidden rounded-xl border border-input" />
+          <VistaApp a={a} grande className="aspect-[16/10] overflow-hidden rounded-xl bg-fondo" />
           <QueSeVe a={a} />
         </div>
         <div className="min-w-0 flex-[2_1_300px] space-y-4">

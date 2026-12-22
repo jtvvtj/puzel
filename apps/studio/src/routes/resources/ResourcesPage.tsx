@@ -44,12 +44,12 @@ const CATEGORY_TINT: Record<ResourceCategoryId, string> = {
 }
 
 const LICENSE_STYLE: Record<LicenseKind, { badge: string; dot: string }> = {
-  libre: { badge: 'bg-emerald-500/10 text-emerald-800 ring-emerald-600/20 dark:text-emerald-300 dark:ring-emerald-400/25', dot: 'bg-emerald-500' },
-  atribucion: { badge: 'bg-amber-500/10 text-amber-800 ring-amber-600/25 dark:text-amber-300 dark:ring-amber-400/25', dot: 'bg-amber-500' },
-  restringida: { badge: 'bg-orange-500/10 text-orange-800 ring-orange-600/25 dark:text-orange-300 dark:ring-orange-400/25', dot: 'bg-orange-500' },
-  propietaria: { badge: 'bg-violet-500/10 text-violet-800 ring-violet-600/20 dark:text-violet-300 dark:ring-violet-400/25', dot: 'bg-violet-500' },
-  'sin-licencia': { badge: 'bg-rose-500/10 text-rose-800 ring-rose-600/20 dark:text-rose-300 dark:ring-rose-400/25', dot: 'bg-rose-500' },
-  varia: { badge: 'bg-sky-500/10 text-sky-800 ring-sky-600/20 dark:text-sky-300 dark:ring-sky-400/25', dot: 'bg-sky-500' },
+  libre: { badge: 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  atribucion: { badge: 'bg-amber-500/10 text-amber-800 dark:text-amber-300', dot: 'bg-amber-500' },
+  restringida: { badge: 'bg-orange-500/10 text-orange-800 dark:text-orange-300', dot: 'bg-orange-500' },
+  propietaria: { badge: 'bg-violet-500/10 text-violet-800 dark:text-violet-300', dot: 'bg-violet-500' },
+  'sin-licencia': { badge: 'bg-rose-500/10 text-rose-800 dark:text-rose-300', dot: 'bg-rose-500' },
+  varia: { badge: 'bg-sky-500/10 text-sky-800 dark:text-sky-300', dot: 'bg-sky-500' },
 }
 
 const LICENSE_ORDER: LicenseKind[] = ['libre', 'atribucion', 'restringida', 'varia', 'propietaria', 'sin-licencia']
@@ -230,7 +230,7 @@ export function ResourcesPage() {
       </div>
 
       {/* Barra de búsqueda y filtros */}
-      <div className="sticky top-0 z-20 border-y bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      <div className="sticky top-0 z-20 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="mx-auto w-full max-w-7xl space-y-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <label className="relative block min-w-0 flex-1">
@@ -243,7 +243,7 @@ export function ResourcesPage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={tr('pantalla-recursos.buscar.placeholder')}
                 title={tr('pantalla-recursos.buscar.ejemplos')}
-                className="h-10 w-full rounded-lg border bg-background pr-16 pl-9 text-sm outline-none placeholder:text-muted-foreground/80 focus:ring-2 focus:ring-ring/40 [&::-webkit-search-cancel-button]:hidden"
+                className="h-10 w-full rounded-lg bg-[var(--campo)] pr-16 pl-9 text-sm outline-none placeholder:text-muted-foreground/80 focus:ring-2 focus:ring-ring/40 [&::-webkit-search-cancel-button]:hidden"
               />
               {query ? (
                 <button
@@ -255,7 +255,7 @@ export function ResourcesPage() {
                   <X className="size-4" />
                 </button>
               ) : (
-                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground sm:block">/</kbd>
+                <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded bg-muted px-1.5 font-mono text-[10px] text-muted-foreground sm:block">/</kbd>
               )}
             </label>
             <div className="hidden flex-wrap items-center gap-2 md:flex">
@@ -292,8 +292,8 @@ export function ResourcesPage() {
                 aria-pressed={licenses.has(k)}
                 title={LICENSE_KIND_INFO[k].hint}
                 className={cn(
-                  'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors',
-                  licenses.has(k) ? 'border-foreground/30 bg-foreground text-background' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+                  'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition-colors',
+                  licenses.has(k) ? 'bg-foreground text-background' : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground',
                 )}
               >
                 <span className={cn('size-1.5 rounded-full', LICENSE_STYLE[k].dot)} />
@@ -359,11 +359,11 @@ export function ResourcesPage() {
           </p>
 
           {sections.length === 0 ? (
-            <div className="flex flex-col items-center rounded-xl border border-dashed px-6 py-16 text-center">
+            <div className="flex flex-col items-center rounded-xl bg-card px-6 py-16 text-center">
               <Search className="size-8 text-muted-foreground/60" />
               <p className="mt-3 font-medium">{tr('pantalla-recursos.vacio.titulo')}</p>
               <p className="mt-1 text-sm text-muted-foreground">{tr('pantalla-recursos.vacio.texto')}</p>
-              <button type="button" onClick={clearAll} className="mt-4 rounded-md border px-3 py-1.5 text-sm hover:bg-accent">
+              <button type="button" onClick={clearAll} className="pz-gris mt-4 rounded-md px-3 py-1.5 text-sm">
                 {tr('pantalla-recursos.filtros.limpiar')}
               </button>
             </div>
@@ -386,7 +386,7 @@ export function ResourcesPage() {
                       </div>
                     </div>
                     {callout && (
-                      <div className="mb-4 flex gap-2.5 rounded-lg border border-sky-500/25 bg-sky-500/5 p-3 text-sm text-foreground/90">
+                      <div className="mb-4 flex gap-2.5 rounded-lg bg-sky-500/5 p-3 text-sm text-foreground/90">
                         <Info className="mt-0.5 size-4 shrink-0 text-sky-600 dark:text-sky-400" />
                         <p className="text-pretty">{callout}</p>
                       </div>
@@ -405,7 +405,7 @@ export function ResourcesPage() {
           <div className="mt-12 lg:hidden">
             <LicenseLegend defaultOpen />
           </div>
-          <p className="mt-10 border-t pt-6 text-xs text-pretty text-muted-foreground">
+          <p className="mt-10 pt-6 text-xs text-pretty text-muted-foreground">
             {tr('pantalla-recursos.pie.texto')}{' '}
             <code className="rounded bg-muted px-1 py-0.5 font-mono">docs/licencias.md</code> {tr('pantalla-recursos.pie.avisos')} <code className="rounded bg-muted px-1 py-0.5 font-mono">THIRD_PARTY_NOTICES.md</code>.
           </p>
@@ -422,7 +422,7 @@ function ResourceCard({ r }: { r: Resource }) {
   const warn = r.licenseKind === 'sin-licencia' || r.licenseKind === 'restringida' || r.excluded
   const host = hostOf(r.url)
   return (
-    <article className="group relative flex flex-col rounded-xl border bg-card p-4 text-card-foreground shadow-xs transition-[box-shadow,border-color] hover:border-foreground/20 hover:shadow-md">
+    <article className="group relative flex flex-col rounded-xl bg-card p-4 text-card-foreground transition-colors">
       <div className="flex items-start gap-3">
         <span className={cn('grid size-10 shrink-0 place-items-center rounded-lg text-sm font-semibold', CATEGORY_TINT[r.category])} aria-hidden>
           {initials(r.name) || <Icon className="size-4" />}
@@ -441,7 +441,7 @@ function ResourceCard({ r }: { r: Resource }) {
       <div className="mt-3 flex flex-wrap gap-1.5">
         <span
           title={LICENSE_KIND_INFO[r.licenseKind].hint}
-          className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset', LICENSE_STYLE[r.licenseKind].badge)}
+          className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium', LICENSE_STYLE[r.licenseKind].badge)}
         >
           <span className={cn('size-1.5 rounded-full', LICENSE_STYLE[r.licenseKind].dot)} />
           {LICENSE_KIND_INFO[r.licenseKind].label}
@@ -514,7 +514,7 @@ function ResourceCard({ r }: { r: Resource }) {
 function LicenseLegend({ defaultOpen = false }: { defaultOpen?: boolean }) {
   const tr = useT()
   return (
-    <details className="group mt-6 rounded-lg border p-3 text-xs open:bg-muted/30" open={defaultOpen}>
+    <details className="group mt-6 rounded-lg p-3 text-xs open:bg-muted/30" open={defaultOpen}>
       <summary className="cursor-pointer list-none font-medium select-none [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-1.5">
           <Scale className="size-3.5" /> {tr('pantalla-recursos.leyenda.titulo')}
@@ -557,8 +557,8 @@ function Toggle({ active, onClick, icon: Icon, children }: { active: boolean; on
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors',
-        active ? 'border-foreground/30 bg-foreground text-background' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+        'inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm transition-colors',
+        active ? 'bg-foreground text-background' : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground',
       )}
     >
       {Icon && <Icon className="size-4" />}
@@ -574,8 +574,8 @@ function MiniToggle({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs whitespace-nowrap transition-colors md:hidden',
-        active ? 'border-foreground/30 bg-foreground text-background' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+        'inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs whitespace-nowrap transition-colors md:hidden',
+        active ? 'bg-foreground text-background' : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground',
       )}
     >
       {children}
@@ -591,8 +591,8 @@ function CategoryChip({ active, onClick, count, children }: { active: boolean; o
       aria-pressed={active}
       disabled={count === 0 && !active}
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs whitespace-nowrap transition-colors disabled:opacity-40',
-        active ? 'border-foreground/30 bg-foreground text-background' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+        'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs whitespace-nowrap transition-colors disabled:opacity-40',
+        active ? 'bg-foreground text-background' : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground',
       )}
     >
       {children}

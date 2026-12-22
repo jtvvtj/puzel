@@ -28,7 +28,7 @@ it('guarda, compara y vuelve atrás sin tocar los datos ni las claves', () => {
   pon('.puzel/taller.json', '{"fase":"b"}')
   expect(cambio(r, 'tienda', a.id)).toBe(true)
   guardarVersion(r, 'tienda', 'Con favoritos')
-  expect(volverA(r, 'tienda', a.id)).toEqual({ paquetes: false })
+  expect(volverA(r, 'tienda', a.id)).toEqual({ paquetes: false, configIA: [] })
   expect(readFileSync(join(d, 'src/page.tsx'), 'utf8')).toBe('uno')
   expect(existsSync(join(d, 'src/nuevo.tsx'))).toBe(false)
   expect(readFileSync(join(d, 'datos/app.db'), 'utf8')).toBe('pedidos 1 y 2')

@@ -152,7 +152,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
 
       <motion.div
         ref={card}
-        className="absolute rounded-2xl border bg-popover p-5 text-popover-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]"
+        className="absolute rounded-2xl bg-popover p-5 text-popover-foreground shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]"
         style={{ width: CARD_W }}
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1, left: pos.left, top: pos.top }}
@@ -194,7 +194,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
             type="button"
             data-primary
             onClick={() => (last ? onClose() : setK(k + 1))}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-[13px] font-semibold text-primary-foreground shadow-sm hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-[13px] font-semibold text-primary-foreground hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             {last ? t('pantalla-lienzo.comun.listo') : t('pantalla-lienzo.tour.siguiente')} {!last && <ArrowRight className="size-4" />}
           </button>

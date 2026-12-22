@@ -239,6 +239,21 @@ for (const l of libraries) {
   lines.push('')
 }
 
+// Código que Puzel copia fuera del registry: su licencia pide incluir el aviso y el texto completo.
+const vscodeLicense = join(repoRoot, 'apps', 'studio', 'src', 'escritorio', 'scm', 'LICENSE-vscode.txt')
+if (!existsSync(vscodeLicense)) throw new Error(`falta ${vscodeLicense}: el código copiado de VS Code exige su licencia`)
+lines.push('## Código copiado en el programa', '')
+lines.push('### Visual Studio Code (Code - OSS)', '')
+lines.push('- **Archivos:** `apps/studio/src/escritorio/scm/quick-diff.ts` y `apps/studio/src/escritorio/scm/grafico-carriles.ts`, adaptados de VS Code.')
+lines.push('- **Repositorio:** <https://github.com/microsoft/vscode>')
+lines.push('- **Licencia:** MIT — Permisiva', '')
+lines.push('<details>', '<summary>Texto de la licencia (MIT)</summary>', '', '```text')
+lines.push(readFileSync(vscodeLicense, 'utf8').replace(/\r\n/g, '\n').trim(), '```', '', '</details>', '')
+lines.push('### Codicons', '')
+lines.push('- **Uso:** íconos del Control de código, del paquete `@vscode/codicons`. © Microsoft Corporation, sin cambios.')
+lines.push('- **Repositorio:** <https://github.com/microsoft/vscode-codicons>')
+lines.push('- **Licencia:** íconos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) y código MIT. Los textos completos vienen dentro del paquete.', '')
+
 lines.push('## Dependencias npm del registry')
 lines.push('')
 lines.push('Paquetes que los componentes importan en tiempo de ejecución (`packages/registry/package.json`). Sus licencias viajan dentro de cada paquete en `node_modules`.')

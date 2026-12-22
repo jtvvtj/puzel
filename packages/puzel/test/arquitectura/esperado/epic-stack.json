@@ -1,0 +1,584 @@
+{
+ "id": "epic-stack",
+ "repo": "epicweb-dev/epic-stack",
+ "url": "https://github.com/epicweb-dev/epic-stack",
+ "commit": "1b0bf39785545136971523622891b27db2654850",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Remix / React Router 7 (framework) sobre Express + Prisma SQLite con LiteFS en Fly.io",
+ "resumen": "Servidor Express propio (server/index.ts) que monta React Router 7 SSR (sucesor de Remix). SQLite vía Prisma replicada con LiteFS (lease en Consul de Fly) + segunda SQLite de caché (node:sqlite) y LRU en memoria. Correo con Resend por fetch, imágenes en almacenamiento S3-compatible (Tigris de Fly, firmado SigV4 a mano por fetch), OAuth de GitHub, Sentry en servidor y navegador. Deploy declarado: Fly.io (fly.toml + Dockerfile + GitHub Actions staging/producción).",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/entry.client.tsx",
+     "linea": 6,
+     "extracto": "void import('./utils/monitoring.client.tsx').then(({ init }) => init())"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Express + React Router SSR",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/index.ts",
+     "linea": 24,
+     "extracto": "const app = express()"
+    },
+    {
+     "archivo": "server/index.ts",
+     "linea": 194,
+     "extracto": "app.use(await import(BUILD_PATH).then((mod) => mod.app))"
+    }
+   ],
+   "tecnologia": "Express + React Router 7"
+  },
+  {
+   "id": "datos:sqlite",
+   "nombre": "SQLite (Prisma) replicada con LiteFS",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "sqlite",
+     "litefs",
+     "prisma"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "prisma/schema.prisma",
+     "linea": 10,
+     "extracto": "provider = \"sqlite\""
+    },
+    {
+     "archivo": "other/litefs.yml",
+     "linea": 1,
+     "extracto": "# Documented example: https://github.com/superfly/litefs/blob/dec5a7353292068b830001bd2df4830e646f6a2f/cmd/litefs/etc/litefs.yml"
+    }
+   ]
+  },
+  {
+   "id": "datos:cache",
+   "nombre": "Caché SQLite + LRU",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/cache.server.ts",
+     "linea": 3,
+     "extracto": "import { DatabaseSync } from 'node:sqlite'"
+    },
+    {
+     "archivo": "app/utils/cache.server.ts",
+     "linea": 16,
+     "extracto": "import { LRUCache } from 'lru-cache'"
+    }
+   ]
+  },
+  {
+   "id": "datos:archivos",
+   "nombre": "Almacenamiento S3-compatible (Tigris)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "tigris",
+     "fly",
+     "s3",
+     "aws"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/storage.server.ts",
+     "linea": 5,
+     "extracto": "const STORAGE_ENDPOINT = process.env.AWS_ENDPOINT_URL_S3"
+    },
+    {
+     "archivo": "app/utils/storage.server.ts",
+     "linea": 14,
+     "extracto": "const uploadResponse = await fetch(url, {"
+    }
+   ],
+   "nota": "AWS_ENDPOINT_URL_S3 apunta a fly.storage.tigris.dev: NO es Amazon S3"
+  },
+  {
+   "id": "terceros:resend",
+   "nombre": "Resend",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "resend"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/email.server.ts",
+     "linea": 55,
+     "extracto": "const response = await fetch('https://api.resend.com/emails', {"
+    }
+   ]
+  },
+  {
+   "id": "terceros:github",
+   "nombre": "GitHub OAuth",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "github"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/providers/github.server.ts",
+     "linea": 55,
+     "extracto": "return new GitHubStrategy("
+    }
+   ]
+  },
+  {
+   "id": "obs:sentry",
+   "nombre": "Sentry",
+   "coincide": {
+    "capa": "observabilidad",
+    "tipo": [
+     "errores"
+    ],
+    "proveedor": [
+     "sentry"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/utils/monitoring.ts",
+     "linea": 10,
+     "extracto": "Sentry.init({"
+    },
+    {
+     "archivo": "app/utils/monitoring.client.tsx",
+     "linea": 4,
+     "extracto": "Sentry.init({"
+    }
+   ]
+  },
+  {
+   "id": "borde:proxy",
+   "nombre": "Proxy LiteFS / Fly proxy",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "proxy",
+     "cdn"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "other/litefs.yml",
+     "linea": 1,
+     "extracto": "# Documented example: https://github.com/superfly/litefs/blob/dec5a7353292068b830001bd2df4830e646f6a2f/cmd/litefs/etc/litefs.yml"
+    },
+    {
+     "archivo": "fly.toml",
+     "linea": 1,
+     "extracto": "app = \"epic-stack-template\""
+    }
+   ]
+  },
+  {
+   "id": "terceros:pwnedpasswords",
+   "nombre": "Have I Been Pwned (Pwned Passwords)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero",
+     "auth"
+    ],
+    "proveedor": [
+     "pwnedpasswords",
+     "haveibeenpwned"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "app/utils/auth.server.ts",
+     "linea": 277,
+     "extracto": "`https://api.pwnedpasswords.com/range/${prefix}`,"
+    },
+    {
+     "archivo": "app/routes/_auth/reset-password.tsx",
+     "linea": 50,
+     "extracto": "const isCommonPassword = await checkIsCommonPassword(password)"
+    }
+   ],
+   "nota": "consulta k-anonimato del hash SHA-1 al registrar/cambiar clave; timeout 1 s y falla abierta"
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "server/index.ts",
+     "linea": 194,
+     "extracto": "app.use(await import(BUILD_PATH).then((mod) => mod.app))"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:sqlite",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/routes/users/$username/notes/+shared/note-editor.server.tsx",
+     "linea": 100,
+     "extracto": "const updatedNote = await prisma.note.upsert({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:cache",
+   "protocolo": [
+    "sql",
+    "interno"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "app/utils/cache.server.ts",
+     "linea": 26,
+     "extracto": "function createDatabase(tryAgain = true): DatabaseSync {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:archivos",
+   "protocolo": [
+    "https",
+    "sdk",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/storage.server.ts",
+     "linea": 14,
+     "extracto": "const uploadResponse = await fetch(url, {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:resend",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/email.server.ts",
+     "linea": 55,
+     "extracto": "const response = await fetch('https://api.resend.com/emails', {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:github",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/utils/providers/github.server.ts",
+     "linea": 64,
+     "extracto": "const userResponse = await fetch('https://api.github.com/user', {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "obs:sentry",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "server/utils/monitoring.ts",
+     "linea": 10,
+     "extracto": "Sentry.init({"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Crear cuenta",
+   "disparador": "POST /signup",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "envía correo de registro",
+     "evidencia": {
+      "archivo": "app/routes/_auth/signup.tsx",
+      "linea": 73,
+      "extracto": "const response = await sendEmail({"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:resend",
+     "accion": "manda código de verificación",
+     "evidencia": {
+      "archivo": "app/utils/email.server.ts",
+      "linea": 55,
+      "extracto": "const response = await fetch('https://api.resend.com/emails', {"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "datos:sqlite",
+     "accion": "crea usuario y sesión",
+     "evidencia": {
+      "archivo": "app/utils/auth.server.ts",
+      "linea": 169,
+      "extracto": "const user = await prisma.user.create({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Guardar nota con imágenes",
+   "disparador": "ACTION nota",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "envía formulario",
+     "evidencia": {
+      "archivo": "app/routes/users/$username/notes/+shared/note-editor.server.tsx",
+      "linea": 38,
+      "extracto": "const note = await prisma.note.findUnique({"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:archivos",
+     "accion": "sube imagen (PUT firmado)",
+     "evidencia": {
+      "archivo": "app/routes/users/$username/notes/+shared/note-editor.server.tsx",
+      "linea": 59,
+      "extracto": "objectKey: await uploadNoteImage(userId, noteId, i.file),"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "datos:sqlite",
+     "accion": "upsert de la nota",
+     "evidencia": {
+      "archivo": "app/routes/users/$username/notes/+shared/note-editor.server.tsx",
+      "linea": 100,
+      "extracto": "const updatedNote = await prisma.note.upsert({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "archivo",
+   "nombre": "Servir imagen",
+   "disparador": "GET /resources/images",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "pide imagen",
+     "evidencia": {
+      "archivo": "app/routes/resources/images.tsx",
+      "linea": 47,
+      "extracto": "getSignedGetRequestInfo(objectKey)"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:archivos",
+     "accion": "GET firmado",
+     "evidencia": {
+      "archivo": "app/routes/resources/images.tsx",
+      "linea": 47,
+      "extracto": "getSignedGetRequestInfo(objectKey)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no es Postgres ni MySQL",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres",
+     "mysql",
+     "supabase"
+    ]
+   }
+  },
+  {
+   "motivo": "no es Amazon S3 aunque use variables AWS_*: es Tigris",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "aws"
+    ],
+    "servicioRe": "Amazon S3"
+   }
+  },
+  {
+   "motivo": "no hay Stripe",
+   "coincide": {
+    "capa": "terceros",
+    "proveedor": [
+     "stripe"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay worker ni cola",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "fly",
+   "docker",
+   "github-actions"
+  ],
+  "proveedor": "fly",
+  "region": "sjc",
+  "evidencia": [
+   {
+    "archivo": "fly.toml",
+    "linea": 2,
+    "extracto": "primary_region = \"sjc\""
+   }
+  ]
+ },
+ "notasSenior": [
+  "SQLite con LiteFS: una sola instancia primaria escribe (lease Consul); réplicas de lectura redirigen escrituras (fly-replay). Escalar escrituras = límite duro.",
+  "Volumen de Fly (/data) es punto único de falla por máquina; backups dependen de LiteFS/Fly.",
+  "Caché en SQLite local + LRU por instancia: no compartida entre réplicas.",
+  "Tigris vía variables AWS_*: un detector ingenuo diría «Amazon S3».",
+  "Resend vía fetch sin SDK: hay que detectarlo por hostname api.resend.com."
+ ],
+ "consola": {
+  "esperaNota": false,
+  "noSeSabe": [
+   "bucket real (BUCKET_NAME viene de fly storage create, no está en el repo)"
+  ]
+ }
+}

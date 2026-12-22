@@ -1,0 +1,551 @@
+{
+ "id": "koel",
+ "repo": "koel/koel",
+ "url": "https://github.com/koel/koel",
+ "commit": "daaaeb3ae088d6ef664e6a2b3578f6126983e8da",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Laravel + Vue SPA, muy configurable: base SQL a elección, almacenamiento local/S3/Dropbox/SFTP/WebDAV, integraciones de música, broadcasting Pusher/Reverb, cron de Laravel",
+ "resumen": "Servidor de música personal. Laravel (API + web + API Subsonic) con SPA Vue. Base por defecto MySQL (configurable a MariaDB/Postgres/SQLite). QUEUE_CONNECTION=sync por defecto: los jobs (transcodificar, analizar audio, scrobble…) corren dentro de la petición salvo que se configure database/redis/sqs. Scheduler de Laravel con tareas diarias (scan, prune, podcasts). Almacenamiento de canciones local por defecto; opcional S3-compatible, Dropbox, SFTP, WebDAV. Integraciones opcionales por clave: Last.fm, Spotify, YouTube, MusicBrainz, Ticketmaster, ipinfo. Búsqueda TNTSearch local (Algolia/Meilisearch opcionales). Broadcasting Pusher/Reverb opcional. Sentry opcional. Sin despliegue declarado salvo releases.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "SPA Vue",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "resources/assets/js/app.ts",
+     "linea": 19,
+     "extracto": "const app = createApp(App)"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Laravel",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "routes/api.base.php",
+     "linea": 217,
+     "extracto": "Route::post('upload', UploadSongController::class);"
+    }
+   ],
+   "tecnologia": "Laravel"
+  },
+  {
+   "id": "servidor:cron",
+   "nombre": "Scheduler de Laravel (diario)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "cron"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "routes/console.php",
+     "linea": 6,
+     "extracto": "Schedule::job(new RunCommandJob('koel:scan'))->daily()->skip("
+    },
+    {
+     "archivo": "routes/console.php",
+     "linea": 9,
+     "extracto": "Schedule::job(new RunCommandJob('koel:prune'))->daily();"
+    }
+   ]
+  },
+  {
+   "id": "datos:mysql",
+   "nombre": "MySQL (configurable)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "mysql",
+     "mariadb",
+     "postgres",
+     "sqlite"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/database.php",
+     "linea": 24,
+     "extracto": "'default' => env('DB_CONNECTION', 'mysql'),"
+    },
+    {
+     "archivo": ".env.example",
+     "linea": 28,
+     "extracto": "DB_CONNECTION=mysql"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "datos",
+     "tipo": [
+      "base"
+     ],
+     "idRe": "^datos:sql$"
+    }
+   ],
+   "nota": "el motor puede no nombrar el motor SQL; se acepta datos:sql pero se pide nombrarlo (DB_CONNECTION=mysql)"
+  },
+  {
+   "id": "datos:archivos",
+   "nombre": "Canciones: local (S3/Dropbox/SFTP/WebDAV opcionales)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "local",
+     "aws",
+     "s3",
+     "dropbox"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": ".env.example",
+     "linea": 51,
+     "extracto": "STORAGE_DRIVER=local"
+    },
+    {
+     "archivo": "app/Services/SongStorages/S3UploadUrlSigner.php",
+     "linea": 6,
+     "extracto": "use Aws\\S3\\S3Client;"
+    }
+   ]
+  },
+  {
+   "id": "terceros:lastfm",
+   "nombre": "Last.fm",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero"
+    ],
+    "proveedor": [
+     "lastfm"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "config/koel.php",
+     "linea": 156,
+     "extracto": "'endpoint' => 'https://ws.audioscrobbler.com/2.0',"
+    },
+    {
+     "archivo": "app/Services/Integrations/LastfmService.php",
+     "linea": 28,
+     "extracto": "class LastfmService implements Encyclopedia, Scrobbler"
+    }
+   ]
+  },
+  {
+   "id": "terceros:spotify",
+   "nombre": "Spotify",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero"
+    ],
+    "proveedor": [
+     "spotify"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "app/Services/Integrations/SpotifyService.php",
+     "linea": 18,
+     "extracto": "return config('koel.services.spotify.client_id') && config('koel.services.spotify.client_secret');"
+    }
+   ]
+  },
+  {
+   "id": "terceros:youtube",
+   "nombre": "YouTube Data API",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero"
+    ],
+    "proveedor": [
+     "youtube",
+     "google"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "config/koel.php",
+     "linea": 151,
+     "extracto": "'endpoint' => 'https://www.googleapis.com/youtube/v3',"
+    },
+    {
+     "archivo": "app/Services/Integrations/YouTubeService.php",
+     "linea": 75,
+     "extracto": "$connector = new YouTubeConnector($apiKey);"
+    }
+   ]
+  },
+  {
+   "id": "terceros:musicbrainz",
+   "nombre": "MusicBrainz",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero"
+    ],
+    "proveedor": [
+     "musicbrainz"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "config/koel.php",
+     "linea": 145,
+     "extracto": "'endpoint' => 'https://musicbrainz.org/ws/2',"
+    }
+   ]
+  },
+  {
+   "id": "terceros:ticketmaster",
+   "nombre": "Ticketmaster",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero"
+    ],
+    "proveedor": [
+     "ticketmaster"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "config/koel.php",
+     "linea": 172,
+     "extracto": "'endpoint' => 'https://app.ticketmaster.com/discovery/v2',"
+    }
+   ]
+  },
+  {
+   "id": "servidor:ws",
+   "nombre": "Broadcasting (Pusher / Reverb, opcional)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "tiempo-real"
+    ],
+    "proveedor": [
+     "pusher",
+     "reverb"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "config/broadcasting.php",
+     "linea": 18,
+     "extracto": "'default' => env('BROADCAST_CONNECTION', env('PUSHER_APP_KEY') ? 'pusher' : 'null'),"
+    },
+    {
+     "archivo": "config/broadcasting.php",
+     "linea": 48,
+     "extracto": "'pusher' => ["
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "terceros",
+     "tipo": [
+      "tercero"
+     ],
+     "proveedor": [
+      "pusher"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "obs:sentry",
+   "nombre": "Sentry (opcional)",
+   "coincide": {
+    "capa": "observabilidad",
+    "tipo": [
+     "errores"
+    ],
+    "proveedor": [
+     "sentry"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": ".env.example",
+     "linea": 355,
+     "extracto": "SENTRY_LARAVEL_DSN="
+    }
+   ]
+  },
+  {
+   "id": "terceros:oauth-google",
+   "nombre": "Google SSO (Socialite, opcional)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "google"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "config/services.php",
+     "linea": 47,
+     "extracto": "'google' => ["
+    },
+    {
+     "archivo": ".env.example",
+     "linea": 310,
+     "extracto": "SSO_GOOGLE_CLIENT_ID="
+    }
+   ],
+   "nota": "solo si SSO_GOOGLE_CLIENT_ID; también hay OIDC genérico (app/Socialite/OpenIDConnect)"
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "routes/api.base.php",
+     "linea": 217,
+     "extracto": "Route::post('upload', UploadSongController::class);"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:mysql",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "config/database.php",
+     "linea": 69,
+     "extracto": "'mysql' => ["
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:lastfm",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "app/Services/Integrations/LastfmService.php",
+     "linea": 31,
+     "extracto": "private readonly LastfmConnector $connector,"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:spotify",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "app/Services/Integrations/SpotifyService.php",
+     "linea": 18,
+     "extracto": "return config('koel.services.spotify.client_id') && config('koel.services.spotify.client_secret');"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "archivo",
+   "nombre": "Subir canción",
+   "disparador": "POST /api/upload",
+   "obligatorio": false,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "POST upload",
+     "evidencia": {
+      "archivo": "routes/api.base.php",
+      "linea": 217,
+      "extracto": "Route::post('upload', UploadSongController::class);"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:archivos",
+     "accion": "guarda archivo",
+     "evidencia": {
+      "archivo": "routes/api.base.php",
+      "linea": 217,
+      "extracto": "Route::post('upload', UploadSongController::class);"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "datos:mysql",
+     "accion": "crea canción",
+     "evidencia": {
+      "archivo": "routes/api.base.php",
+      "linea": 217,
+      "extracto": "Route::post('upload', UploadSongController::class);"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tarea",
+   "nombre": "Escaneo diario de la biblioteca",
+   "disparador": "schedule daily",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:cron",
+     "a": "datos:archivos",
+     "accion": "koel:scan",
+     "evidencia": {
+      "archivo": "routes/console.php",
+      "linea": 6,
+      "extracto": "Schedule::job(new RunCommandJob('koel:scan'))->daily()->skip("
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:cron",
+     "a": "datos:mysql",
+     "accion": "actualiza canciones",
+     "evidencia": {
+      "archivo": "routes/console.php",
+      "linea": 6,
+      "extracto": "Schedule::job(new RunCommandJob('koel:scan'))->daily()->skip("
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "QUEUE_CONNECTION=sync: no inventar un worker dedicado con confianza alta",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ],
+    "confianza": [
+     "alta"
+    ]
+   }
+  },
+  {
+   "motivo": "no mostrar integraciones opcionales como «funciona» sin clave",
+   "coincide": {
+    "capa": "terceros",
+    "estado": [
+     "funciona"
+    ],
+    "proveedor": [
+     "spotify",
+     "lastfm",
+     "youtube",
+     "ticketmaster"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "github-actions"
+  ],
+  "nota": "workflows de pruebas y release (no despliegue): recomendado; README propone Docker oficial aparte (otro repo)."
+ },
+ "notasSenior": [
+  "Jobs síncronos por defecto: transcodificar/analizar dentro de la petición → timeouts; con cola real hace falta `queue:work` (no declarado).",
+  "Scheduler requiere `schedule:run` en el cron del sistema (no declarado).",
+  "Muchas integraciones opcionales: el diagrama debe distinguir configuradas vs disponibles."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "noSeSabe": [
+   "qué drivers/integraciones están activos en el .env real",
+   "dónde corre la base"
+  ]
+ }
+}

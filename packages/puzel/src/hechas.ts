@@ -46,15 +46,17 @@ const textosMarca = (m: AvisoMarca | null): string[] => [
   ...(m?.archivada ? [t('servicios-gasto.hechas.marca_archivada')] : []),
   ...(m?.licenciaCambio ? [m.licencia ? t('servicios-gasto.hechas.marca_licencia', { licencia: m.licencia }) : t('servicios-gasto.hechas.marca_sin_licencia')] : []),
 ]
+/** El buscador de texto tarda más de medio segundo en armarse: solo cuando alguien escribe algo. */
+const elBuscador = (ys: Fila[]) => (buscador ??= new AppFinder(ys))
 function cargar() {
   if (!filas) {
     const x = JSON.parse(readFileSync(APPS_INDEX_PATH, 'utf8')) as { rows: Fila[] }
     const ys = x.rows.filter((a) => (conecta(a) || seAbre(a)) && !marcas()(a)?.oculta)
     conectan = new Set(ys.filter(conecta).map((a) => a.r))
     filas = ys
-    buscador = new AppFinder(ys)
+    buscador = undefined
   }
-  return { filas, buscador: buscador!, conectan: conectan! }
+  return { filas, conectan: conectan! }
 }
 /** Nombres en simple; varias categorías del catálogo pueden tener el mismo nombre (games y juegos). */
 const CATEGORIA: Record<string, string> = {
@@ -157,7 +159,7 @@ export function hechas(q = '', tipo = '', desde = 0, camino: Camino | '' = ''): 
   const c = cargar()
   const cats = Object.hasOwn(CATEGORIA, tipo) ? [tipo] : Object.entries(CATEGORIA).filter(([, n]) => n === tipo).map(([id]) => id) // el id fijo (programas-base) o el nombre en el idioma actual
   const orden = (a: Fila) => (c.conectan.has(a.r) ? 100 : 0) + (a.k === 'template' ? 8 : 0) + a.sc
-  const base = q.trim() ? c.buscador.find(q, null, 240).map((h) => h.app as Fila) : [...c.filas].sort((a, b) => orden(b) - orden(a))
+  const base = q.trim() ? elBuscador(c.filas).find(q, null, 240).map((h) => h.app as Fila) : [...c.filas].sort((a, b) => orden(b) - orden(a))
   // pidió algo conocido («una tienda»): primero las que de verdad son eso
   const quiere = wantedCategories(fold(q))
   const xs = base

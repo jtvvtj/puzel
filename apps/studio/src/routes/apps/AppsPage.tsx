@@ -199,7 +199,7 @@ function LoadingSkeleton() {
   const t = useT()
   return (
     <div className="flex h-full" aria-busy="true" aria-live="polite">
-      <div className="hidden w-64 shrink-0 space-y-4 border-r p-4 lg:block">
+      <div className="hidden w-64 shrink-0 space-y-4 p-4 lg:block">
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className="h-16 animate-pulse rounded-lg bg-muted" />
         ))}
@@ -208,7 +208,7 @@ function LoadingSkeleton() {
         <p className="mb-4 text-sm text-muted-foreground">{t('catalogo-inicio.pagina.cargando')}</p>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 9 }, (_, i) => (
-            <div key={i} className="animate-pulse rounded-xl border bg-card" style={{ height: CARD_H }} />
+            <div key={i} className="animate-pulse rounded-xl bg-card" style={{ height: CARD_H }} />
           ))}
         </div>
       </div>
@@ -283,7 +283,7 @@ function Catalog({ index, marcaDe }: { index: IndexFile; marcaDe: MarcaDe }) {
     <div className="flex h-full">
       <aside
         aria-label={t('catalogo-inicio.pagina.filtros_catalogo')}
-        className={cn('hidden shrink-0 overflow-y-auto border-r bg-sidebar/60 lg:block', sidebar ? 'w-72 px-4 pt-4' : 'w-0 overflow-hidden border-r-0 p-0')}
+        className={cn('hidden shrink-0 overflow-y-auto bg-sidebar/60 lg:block', sidebar ? 'w-72 px-4 pt-4' : 'w-0 overflow-hidden p-0')}
         hidden={!sidebar}
       >
         {sidebar && filtersPanel}
@@ -336,7 +336,7 @@ function Catalog({ index, marcaDe }: { index: IndexFile; marcaDe: MarcaDe }) {
         </header>
 
         {/* barra de búsqueda */}
-        <div className="sticky top-0 z-20 border-y bg-background/85 px-4 py-3 backdrop-blur-md md:px-6">
+        <div className="sticky top-0 z-20 bg-background/85 px-4 py-3 backdrop-blur-md md:px-6">
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
@@ -370,7 +370,7 @@ function Catalog({ index, marcaDe }: { index: IndexFile; marcaDe: MarcaDe }) {
                   }
                 }}
                 placeholder={t('catalogo-inicio.pagina.buscar_placeholder')}
-                className="h-9 w-full rounded-lg border bg-card pr-3 pl-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 w-full rounded-lg bg-[var(--campo)] pr-3 pl-9 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
             <Selector etiqueta={t('catalogo-inicio.pagina.ordenar_por')} estilo="campo" className="font-normal" anchoMenu={200} valor={sort} onCambio={(v) => setSort(v as Sort)} opciones={(Object.keys(SORT_LABELS) as Sort[]).map((k) => ({ valor: k, texto: SORT_LABELS[k] }))} />
@@ -430,7 +430,7 @@ function NoResults({ q, hasFilters, onClear, onQuery }: { q: string; hasFilters:
       <span className="block">{t('catalogo-inicio.pagina.prueba_menos')}</span>
       <span className="mt-3 flex flex-wrap justify-center gap-1.5">
         {ideas.map((i) => (
-          <button key={i} type="button" onClick={() => onQuery(i)} className="rounded-full border bg-card px-2.5 py-0.5 text-xs hover:bg-accent">
+          <button key={i} type="button" onClick={() => onQuery(i)} className="rounded-full bg-card px-2.5 py-0.5 text-xs hover:bg-accent">
             {i}
           </button>
         ))}

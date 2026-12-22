@@ -23,7 +23,7 @@ type WorkerOut = { id: number; ok: true; files: Record<string, string> } | { id:
 const editorTheme = EditorView.theme({
   '&': { fontSize: '13px', height: '100%' },
   '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.6' },
-  '.cm-gutters': { backgroundColor: 'transparent', borderRight: '1px solid var(--border)' },
+  '.cm-gutters': { backgroundColor: 'transparent', border: 'none' },
   '&.cm-focused': { outline: 'none' },
 })
 
@@ -127,8 +127,8 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card shadow-xs">
-      <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
+    <div className="overflow-hidden rounded-2xl bg-card">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-2">
         <div role="tablist" aria-label={t('pantalla-shell.editor.archivo_a_editar')} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {editable.map((f) => (
             <button
@@ -170,7 +170,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
       </div>
 
       <div className="grid min-h-0 lg:grid-cols-2">
-        <div className="h-[420px] min-w-0 overflow-hidden border-b lg:h-[560px] lg:border-r lg:border-b-0">
+        <div className="h-[420px] min-w-0 overflow-hidden lg:h-[560px]">
           {originals ? (
             <CodeMirror
               ref={cm}
@@ -200,7 +200,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
         role="status"
         aria-live="polite"
         className={cn(
-          'flex items-start gap-2 border-t px-3 py-2 text-xs',
+          'flex items-start gap-2 px-3 py-2 text-xs',
           status.kind === 'error' ? 'bg-destructive/5 text-destructive' : 'text-muted-foreground',
         )}
       >

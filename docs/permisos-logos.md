@@ -150,7 +150,39 @@ Estas empresas no publican una dirección para esto. Va el mismo correo, por el 
 > Thank you,
 > [TU NOMBRE]
 
-## Tienda de conexiones (agregado 2026-12-21)
+## Tienda de conexiones: el ícono público de cada sitio (2026-12-22)
+
+En la Tienda, cada conexión se muestra con el ícono que la propia empresa publica en su sitio, el mismo que sale en la
+pestaña del navegador (favicon, apple-touch-icon o el del manifest). Es lo que hacen los navegadores y los buscadores
+para identificar un sitio. Puzel no vende nada: el ícono solo ayuda a reconocer el servicio para que más personas lo
+usen con su propia cuenta. Se muestra chico (40×40), sin cambiarle nada más que el tamaño, junto a su nombre.
+
+- Si hay logo oficial con permiso (`data/infra/logos/`, p. ej. Telegram, OpenRouter, Resend, Stripe), se usa ese.
+- Los íconos están en `data/conexiones/iconos/<id>.png` (64×64). En `fuentes.json` está de qué página salió cada uno,
+  la dirección exacta del archivo y la fecha. Los sitios oficiales de donde se toman están en `sitios.yml`.
+- Si no se pudo conseguir, la pantalla dibuja las iniciales en un cuadrado del color del tipo (no es un archivo).
+- Se bajan de nuevo con `npx tsx scripts/iconos-conexiones.ts` desde `packages/puzel` (no corre en el CI).
+
+**Si una empresa pide quitar su ícono, se quita:** borrar `data/conexiones/iconos/<id>.png`, su línea en
+`fuentes.json` (dentro de `iconos`) y su línea en `sitios.yml` (para que el script no lo vuelva a bajar). La Tienda
+pasa sola a mostrar sus iniciales.
+
+## Claude Code y Codex: el ícono público de su sitio (2026-12-22)
+
+Con el mismo criterio de la Tienda, Claude Code y Codex se muestran con el ícono que su propio sitio publica en la
+pestaña del navegador, chico y junto a su nombre (Conectar, Ajustes «Quién escribe», la lista para elegir la IA y la
+terminal). No se dibujaron a mano:
+
+- **Claude Code** → `data/infra/logos/claude.png`, de `https://claude.com/icon.svg` (el ícono de claude.com/product/claude-code).
+- **Codex** → `data/infra/logos/codex.png` y `codex-oscuro.png`, de `https://openai.com/favicon.svg` (el ícono de
+  openai.com/codex). Ese SVG trae su versión clara y su versión oscura; se dibujaron las dos con sus propios colores.
+
+Los SVG se limpiaron (sin scripts, estilos ni enlaces) y se guardaron como PNG; están anotados en
+`data/infra/logos/logos.yml` (`con_logo`). Los correos de abajo para OpenAI y Anthropic siguen sirviendo si se quiere
+el permiso escrito. **Si alguna de las dos empresas pide quitarlo, se quita:** borrar el PNG y su línea en `logos.yml`,
+y la pantalla vuelve sola al símbolo anterior.
+
+## Tienda de conexiones: logos de marca (agregado 2026-12-21)
 
 Servicios del catálogo `data/conexiones/conexiones.yml` cuyo logo hoy va con ícono neutro. Hasta que respondan,
 la tienda muestra solo su nombre. Cuando digan que sí: en ese archivo cambia `logo.estado` a `permitido`, pon `archivo`

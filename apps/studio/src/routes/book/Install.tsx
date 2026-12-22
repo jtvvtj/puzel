@@ -39,12 +39,12 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
 
   let step = 0
   return (
-    <section aria-labelledby="install-title" className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs">
-      <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
+    <section aria-labelledby="install-title" className="min-w-0 overflow-hidden rounded-2xl bg-card">
+      <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <h2 id="install-title" className="flex items-center gap-2 text-sm font-semibold">
           <Terminal className="size-4 text-muted-foreground" /> {t('piezas.instalar.titulo')}
         </h2>
-        <div role="radiogroup" aria-label={t('piezas.instalar.gestor_paquetes')} className="ml-auto flex rounded-lg border bg-muted/50 p-0.5">
+        <div role="radiogroup" aria-label={t('piezas.instalar.gestor_paquetes')} className="ml-auto flex rounded-lg bg-muted/50 p-0.5">
           {PMS.map((p) => (
             <button
               key={p}
@@ -54,7 +54,7 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
               onClick={() => setPm(p)}
               className={cn(
                 'h-6 rounded-md px-2 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-                pm === p && 'bg-background font-medium text-foreground shadow-xs',
+                pm === p && 'bg-background font-medium text-foreground',
               )}
             >
               {p}
@@ -87,14 +87,14 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
               {regDeps.map((d) =>
                 typeof d === 'string' ? (
                   <li key={d}>
-                    <code className="rounded-md border bg-muted/50 px-2 py-0.5 font-mono text-xs">{d}</code>
+                    <code className="rounded-md bg-muted/50 px-2 py-0.5 font-mono text-xs">{d}</code>
                   </li>
                 ) : (
                   <li key={d.id}>
                     <Link
                       to="/book/$lib/$name"
                       params={{ lib: d.library, name: d.name }}
-                      className="inline-flex items-center gap-1 rounded-md border bg-background px-2 py-0.5 text-xs font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className="inline-flex items-center gap-1 rounded-md bg-background px-2 py-0.5 text-xs font-medium hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       {d.title} <span className="text-muted-foreground">· {libTitle(d.library)}</span>
                     </Link>
@@ -129,11 +129,11 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
             </p>
           )}
           {usesCn && (
-            <details className="group rounded-lg border bg-background">
+            <details className="group rounded-lg bg-background">
               <summary className="cursor-pointer list-none px-3 py-2 text-xs font-medium select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                 <span className="mr-1 inline-block transition-transform group-open:rotate-90">›</span> {t('piezas.instalar.utilidad')} <code className="font-mono">cn()</code> (lib/utils.ts)
               </summary>
-              <div className="relative border-t">
+              <div className="relative">
                 <pre className="overflow-x-auto p-3 font-mono text-xs leading-relaxed">{CN_SNIPPET}</pre>
                 <CopyButton text={CN_SNIPPET} className="absolute top-2 right-2" />
               </div>
@@ -148,7 +148,7 @@ export function InstallSteps({ item }: { item: ManifestEntry }) {
 function Step({ n, icon, title, children }: { n: number; icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
     <li className="relative flex gap-3">
-      <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border bg-background text-[11px] font-semibold tabular-nums">
+      <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-background text-[11px] font-semibold tabular-nums">
         {n}
       </span>
       <div className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ function Step({ n, icon, title, children }: { n: number; icon: React.ReactNode; 
 
 function Command({ text }: { text: string }) {
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-lg border bg-muted/40 py-1.5 pr-1.5 pl-3">
+    <div className="flex min-w-0 items-center gap-2 rounded-lg bg-muted/40 py-1.5 pr-1.5 pl-3">
       <span aria-hidden className="font-mono text-xs text-muted-foreground select-none">
         $
       </span>

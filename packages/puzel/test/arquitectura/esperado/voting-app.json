@@ -1,0 +1,398 @@
+{
+ "id": "voting-app",
+ "repo": "dockersamples/example-voting-app",
+ "url": "https://github.com/dockersamples/example-voting-app",
+ "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "Apache-2.0",
+ "categoria": "Microservicios políglotas: Flask + Redis (cola) + worker .NET + Postgres + Node/Socket.io (compose, swarm, k8s)",
+ "resumen": "vote (Python/Flask) recibe el voto y hace RPUSH a la lista «votes» de Redis; worker (.NET) hace LPOP en bucle y hace INSERT/UPDATE en Postgres; result (Node/Express + Socket.io) consulta Postgres cada 1 s y emite «scores» por WebSocket a los navegadores. Declara docker-compose, docker-stack (swarm) y manifiestos k8s; seed-data genera votos de carga.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "result/views/app.js",
+     "linea": 2,
+     "extracto": "var socket = io.connect();"
+    }
+   ]
+  },
+  {
+   "id": "compose:vote",
+   "nombre": "vote (Flask)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "vote/app.py",
+     "linea": 24,
+     "extracto": "@app.route(\"/\", methods=['POST','GET'])"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "idRe": "vote"
+    }
+   ],
+   "tecnologia": "Python/Flask"
+  },
+  {
+   "id": "compose:worker",
+   "nombre": "worker (.NET)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/Program.cs",
+     "linea": 40,
+     "extracto": "string json = redis.ListLeftPopAsync(\"votes\").Result;"
+    }
+   ],
+   "tecnologia": "C#/.NET"
+  },
+  {
+   "id": "compose:result",
+   "nombre": "result (Node + Socket.io)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "tiempo-real"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "result/server.js",
+     "linea": 49,
+     "extracto": "io.sockets.emit(\"scores\", JSON.stringify(votes));"
+    },
+    {
+     "archivo": "result/server.js",
+     "linea": 74,
+     "extracto": "server.listen(port, function () {"
+    }
+   ],
+   "tecnologia": "Node/Express + Socket.io"
+  },
+  {
+   "id": "datos:redis",
+   "nombre": "Redis (lista votes)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola",
+     "cache"
+    ],
+    "proveedor": [
+     "redis"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "vote/app.py",
+     "linea": 37,
+     "extracto": "redis.rpush('votes', data)"
+    },
+    {
+     "archivo": "docker-compose.yml",
+     "linea": 55,
+     "extracto": "image: redis:alpine"
+    }
+   ]
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/Program.cs",
+     "linea": 138,
+     "extracto": "command.CommandText = \"INSERT INTO votes (id, vote) VALUES (@id, @vote)\";"
+    },
+    {
+     "archivo": "docker-compose.yml",
+     "linea": 65,
+     "extracto": "image: postgres:15-alpine"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "compose:vote",
+   "protocolo": [
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "vote/app.py",
+     "linea": 24,
+     "extracto": "@app.route(\"/\", methods=['POST','GET'])"
+    }
+   ]
+  },
+  {
+   "de": "compose:vote",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "vote/app.py",
+     "linea": 37,
+     "extracto": "redis.rpush('votes', data)"
+    }
+   ]
+  },
+  {
+   "de": "compose:worker",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/Program.cs",
+     "linea": 40,
+     "extracto": "string json = redis.ListLeftPopAsync(\"votes\").Result;"
+    }
+   ]
+  },
+  {
+   "de": "compose:worker",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "worker/Program.cs",
+     "linea": 138,
+     "extracto": "command.CommandText = \"INSERT INTO votes (id, vote) VALUES (@id, @vote)\";"
+    }
+   ]
+  },
+  {
+   "de": "compose:result",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "result/server.js",
+     "linea": 44,
+     "extracto": "client.query('SELECT vote, COUNT(id) AS count FROM votes GROUP BY vote', [], function(err, result) {"
+    }
+   ]
+  },
+  {
+   "de": "compose:result",
+   "a": "cliente:navegador",
+   "protocolo": [
+    "websocket"
+   ],
+   "modo": "asincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "result/server.js",
+     "linea": 49,
+     "extracto": "io.sockets.emit(\"scores\", JSON.stringify(votes));"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "guardar",
+   "nombre": "Votar",
+   "disparador": "POST / (vote)",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "compose:vote",
+     "accion": "POST voto",
+     "evidencia": {
+      "archivo": "vote/app.py",
+      "linea": 32,
+      "extracto": "if request.method == 'POST':"
+     }
+    },
+    {
+     "n": 2,
+     "de": "compose:vote",
+     "a": "datos:redis",
+     "accion": "RPUSH votes",
+     "evidencia": {
+      "archivo": "vote/app.py",
+      "linea": 37,
+      "extracto": "redis.rpush('votes', data)"
+     }
+    },
+    {
+     "n": 3,
+     "de": "compose:worker",
+     "a": "datos:redis",
+     "accion": "LPOP votes",
+     "evidencia": {
+      "archivo": "worker/Program.cs",
+      "linea": 40,
+      "extracto": "string json = redis.ListLeftPopAsync(\"votes\").Result;"
+     }
+    },
+    {
+     "n": 4,
+     "de": "compose:worker",
+     "a": "datos:postgres",
+     "accion": "INSERT/UPDATE votes",
+     "evidencia": {
+      "archivo": "worker/Program.cs",
+      "linea": 138,
+      "extracto": "command.CommandText = \"INSERT INTO votes (id, vote) VALUES (@id, @vote)\";"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tiempo-real",
+   "nombre": "Ver resultados en vivo",
+   "disparador": "socket.io scores",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "compose:result",
+     "a": "datos:postgres",
+     "accion": "SELECT COUNT cada 1 s",
+     "evidencia": {
+      "archivo": "result/server.js",
+      "linea": 44,
+      "extracto": "client.query('SELECT vote, COUNT(id) AS count FROM votes GROUP BY vote', [], function(err, result) {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "compose:result",
+     "a": "cliente:navegador",
+     "accion": "emit scores",
+     "evidencia": {
+      "archivo": "result/server.js",
+      "linea": 49,
+      "extracto": "io.sockets.emit(\"scores\", JSON.stringify(votes));"
+     }
+    },
+    {
+     "n": 3,
+     "de": "cliente:navegador",
+     "a": "compose:result",
+     "accion": "escucha scores",
+     "evidencia": {
+      "archivo": "result/views/app.js",
+      "linea": 12,
+      "extracto": "socket.on('scores', function (json) {"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay terceros",
+   "coincide": {
+    "capa": "terceros"
+   }
+  },
+  {
+   "motivo": "seed-data es generador de carga, no un servicio de producción",
+   "coincide": {
+    "capa": "servidor",
+    "nombreRe": "(?i)seed",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "compose",
+   "docker",
+   "k8s",
+   "github-actions"
+  ],
+  "nota": "también docker-stack.yml (swarm)"
+ },
+ "notasSenior": [
+  "Redis como cola sin durabilidad: LPOP sin ack, votos se pierden si el worker cae tras sacar el voto.",
+  "result hace polling a Postgres cada 1 s por instancia: con N réplicas N×consultas; mejor LISTEN/NOTIFY o pub/sub.",
+  "Socket.io con varias réplicas necesita sticky sessions o adaptador Redis.",
+  "Credenciales postgres:postgres en el código de result y worker."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

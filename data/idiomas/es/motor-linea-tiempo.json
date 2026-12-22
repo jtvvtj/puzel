@@ -1,0 +1,7 @@
+{
+  "motor-linea-tiempo.antes_restaurar": "Antes de restaurar {archivo}",
+  "motor-linea-tiempo.momento_no_existe": "Ese momento ya no está en el historial.",
+  "motor-linea-tiempo.no_existia": "En ese momento el archivo todavía no existía: no hay nada que restaurar.",
+  "motor-linea-tiempo.no_restaurable": "Este archivo no se puede restaurar aquí (es muy grande o no es texto).",
+  "motor-linea-tiempo.ruta_mala": "Ese archivo no tiene historial que se pueda mostrar aquí."
+}

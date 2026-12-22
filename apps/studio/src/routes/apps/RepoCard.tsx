@@ -19,7 +19,7 @@ export function TierBadge({ tier, observations = 0, className }: { tier: Tier; o
   const info = TIER_INFO[tier]
   if (tier === 'T0')
     return (
-      <span title={info.hint} className={cn('rounded-full border border-dashed px-2 py-0.5 text-[11px] text-muted-foreground', className)}>
+      <span title={info.hint} className={cn('rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground', className)}>
         {t('catalogo-inicio.comun.indexado')}
       </span>
     )
@@ -84,7 +84,7 @@ export function RepoCard({ r, index, onOpen, marca }: { r: IndexRow; index: numb
   const act = activityOf(r.pu)
   const plats = platformGroupsOf(r.p)
   return (
-    <article data-card-index={index} className="group relative flex h-full flex-col gap-2 rounded-xl border bg-card p-4 transition-shadow hover:shadow-md focus-within:ring-2 focus-within:ring-ring">
+    <article data-card-index={index} className="group relative flex h-full flex-col gap-2 rounded-xl bg-card p-4 transition-colors focus-within:ring-2 focus-within:ring-ring">
       <header className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-[15px] font-semibold">
@@ -135,9 +135,9 @@ export function RepoCard({ r, index, onOpen, marca }: { r: IndexRow; index: numb
             <Sparkles className="size-3" aria-hidden /> {t('catalogo-inicio.comun.top')}
           </span>
         )}
-        <span className="shrink-0 rounded-full border px-2 py-0.5 text-[11px]">{KIND_LABELS[r.k]}</span>
+        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px]">{KIND_LABELS[r.k]}</span>
         {plats.slice(0, 2).map((p) => (
-          <span key={p} className="shrink-0 rounded-full border px-2 py-0.5 text-[11px] text-muted-foreground">
+          <span key={p} className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
             {PLATFORM_GROUPS[p].label}
           </span>
         ))}

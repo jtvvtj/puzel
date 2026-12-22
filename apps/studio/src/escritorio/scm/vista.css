@@ -1,0 +1,131 @@
+/* La vista «Control de código fuente» y su barra de estado, con los colores de VS Code Dark Modern / Light Modern
+   (extensions/theme-defaults/themes + valores por defecto del registro, ver docs/scm/vscode-referencia.md §2.5).
+   Los fondos de la barra lateral son los de Puzel; lo demás (listas, caja, botón, contador, letras) es de VS Code. */
+:root {
+  --scm-hover: #f2f2f2;
+  --scm-sel: #e8e8e8;
+  --scm-sel-texto: #000000;
+  --scm-sel-inactiva: #e4e6f1;
+  --scm-foco: #005fb8;
+  --scm-boton: #005fb8;
+  --scm-boton-hover: #0258a8;
+  --scm-boton-borde: #0000001a;
+  --scm-boton-separador: #ffffff66;
+  --scm-insignia: #cccccc;
+  --scm-insignia-texto: #3b3b3b;
+  --scm-caja: #ffffff;
+  --scm-caja-borde: #cecece;
+  --scm-caja-texto: #3b3b3b;
+  --scm-caja-pista: #767676;
+  --scm-barra-hover: #b8b8b850;
+  --scm-rapida: #f8f8f8;
+  --scm-rapida-foco: #005fb8;
+  --scm-rapida-foco-texto: #ffffff;
+  --scm-rapida-borde: #e5e5e5;
+  --scm-descripcion: #3b3b3b;
+  --scm-estado-hover: #1f1f1f11;
+  --scm-separador: #3b3b3b33;
+  --scm-dialogo: #f8f8f8;
+  --scm-aviso: #bf8803;
+}
+.dark {
+  --scm-hover: #2a2d2e;
+  --scm-sel: #04395e;
+  --scm-sel-texto: #ffffff;
+  --scm-sel-inactiva: #37373d;
+  --scm-foco: #0078d4;
+  --scm-boton: #0078d4;
+  --scm-boton-hover: #026ec1;
+  --scm-boton-borde: #ffffff1a;
+  --scm-boton-separador: #ffffff66;
+  --scm-insignia: #616161;
+  --scm-insignia-texto: #f8f8f8;
+  --scm-caja: #313131;
+  --scm-caja-borde: #3c3c3c;
+  --scm-caja-texto: #cccccc;
+  --scm-caja-pista: #989898;
+  --scm-barra-hover: #5a5d5e50;
+  --scm-rapida: #222222;
+  --scm-rapida-foco: #04395e;
+  --scm-rapida-foco-texto: #ffffff;
+  --scm-rapida-borde: #313131;
+  --scm-descripcion: #9d9d9d;
+  --scm-estado-hover: #f1f1f133;
+  --scm-separador: #cccccc33;
+  --scm-dialogo: #202020;
+  --scm-aviso: #cca700;
+}
+
+/* filas del árbol (scm.css + tree.css + list.css) */
+.scm-fila { height: 22px; line-height: 22px; display: flex; align-items: center; padding-right: 12px; cursor: pointer; user-select: none; outline: none; position: relative; }
+.scm-fila:hover { background: var(--scm-hover); }
+.scm-arbol:focus-within .scm-fila[aria-selected='true'] { background: var(--scm-sel); color: var(--scm-sel-texto); }
+.scm-fila[aria-selected='true'] { background: var(--scm-sel-inactiva); }
+.scm-arbol:focus .scm-fila.scm-foco, .scm-arbol:focus-within .scm-fila.scm-foco { outline: 1px solid var(--scm-foco); outline-offset: -1px; }
+.scm-arbol:focus-within .scm-fila[aria-selected='true'] .scm-letra { color: inherit !important; }
+.scm-arbol:focus-within .scm-fila[aria-selected='true'] .scm-desc { color: inherit; }
+.scm-giro { width: 16px; padding-right: 6px; box-sizing: content-box; display: flex; justify-content: center; flex-shrink: 0; font-size: 10px; }
+.scm-giro .codicon { font-size: 16px; transition: transform 0.1s; }
+.scm-giro.plegada .codicon { transform: rotate(-90deg); }
+.scm-acciones { display: none; align-items: center; margin-left: auto; }
+.scm-fila:hover .scm-acciones, .scm-fila.scm-foco .scm-acciones { display: flex; }
+.scm-accion { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; color: inherit; cursor: pointer; }
+.scm-accion:hover { background: var(--scm-barra-hover); }
+.scm-accion:disabled { opacity: 0.4; cursor: default; }
+.scm-accion .codicon { font-size: 16px; }
+.scm-letra { min-width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; opacity: 0.75; margin-right: 3px; flex-shrink: 0; margin-left: 2px; }
+.scm-desc { margin-left: 0.5em; font-size: 0.9em; opacity: 0.7; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+:root:not(.dark) .scm-desc { opacity: 0.95; color: var(--scm-descripcion); }
+.scm-contador { min-width: 16px; height: 16px; padding: 0 4px; margin: 0 3px 0 6px; border-radius: 11px; background: var(--scm-insignia); color: var(--scm-insignia-texto); font-size: 11px; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; flex-shrink: 0; box-sizing: border-box; }
+.scm-tachado { text-decoration: line-through; }
+
+/* título de la barra lateral y encabezados de panel (part.css, paneview.css) */
+.scm-titulo { height: 35px; display: flex; align-items: center; padding-left: 20px; padding-right: 8px; flex-shrink: 0; }
+.scm-titulo h2 { font-size: 11px; font-weight: 400; text-transform: uppercase; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }
+.scm-herr { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 5px; cursor: pointer; color: inherit; flex-shrink: 0; }
+.scm-herr:hover { background: var(--scm-barra-hover); }
+.scm-herr:disabled { opacity: 0.4; cursor: default; }
+.scm-herr .codicon { font-size: 16px; }
+.scm-panel { height: 22px; display: flex; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; border-top: 1px solid var(--border); flex-shrink: 0; outline: none; padding-right: 8px; user-select: none; }
+.scm-panel:focus-visible { outline: 1px solid var(--scm-foco); outline-offset: -1px; }
+.scm-panel .codicon { margin: 0 2px; }
+
+/* caja de mensaje y botón (scm.css, button.css) */
+.scm-caja { width: 100%; box-sizing: border-box; border: 1px solid var(--scm-caja-borde); background: var(--scm-caja); color: var(--scm-caja-texto); border-radius: 4px; padding: 2px 6px; font: inherit; font-size: 13px; line-height: 20px; resize: none; overflow-y: auto; outline: none; display: block; }
+.scm-caja::placeholder { color: var(--scm-caja-pista); }
+.scm-caja:focus { outline: 1px solid var(--scm-foco); outline-offset: -1px; }
+.scm-caja:disabled { opacity: 0.6; }
+.scm-boton { height: 28px; display: flex; align-items: center; justify-content: center; gap: 0; padding: 4px 8px; border: 1px solid var(--scm-boton-borde); background: var(--scm-boton); color: #fff; font-size: 12px; line-height: 16px; border-radius: 4px; cursor: pointer; min-width: 0; box-sizing: border-box; }
+.scm-boton:hover:not(:disabled) { background: var(--scm-boton-hover); }
+.scm-boton:disabled { opacity: 0.4; cursor: default; }
+.scm-boton:focus-visible { outline: 1px solid var(--scm-foco); outline-offset: 2px; }
+.scm-boton .codicon { margin: 0 0.2em; font-size: 16px; }
+.scm-boton .scm-flecha { font-size: small !important; margin: 0 4px 0 0; }
+
+/* barra de estado (statusbarpart.css) */
+.scm-estado { height: 22px; line-height: 22px; padding: 0 5px; margin: 0 3px; display: flex; align-items: center; gap: 4px; font-size: 12px; border-radius: 0; cursor: pointer; white-space: nowrap; color: inherit; }
+.scm-estado:hover:not(:disabled) { background: var(--scm-estado-hover); color: var(--foreground); }
+.scm-estado:disabled { cursor: default; }
+.scm-estado:focus-visible { outline: 1px solid var(--scm-foco); outline-offset: -1px; }
+.scm-estado .codicon { font-size: 14px; }
+
+/* entrada rápida (quickInput.css) */
+.scm-rapida { background: var(--scm-rapida); border: 1px solid var(--scm-rapida-borde); border-radius: 6px; box-shadow: 0 0 8px 2px rgb(0 0 0 / 0.36); color: var(--foreground); }
+.scm-rapida input { height: 26px; width: 100%; box-sizing: border-box; background: var(--scm-caja); color: var(--scm-caja-texto); border: 1px solid var(--scm-caja-borde); border-radius: 2px; padding: 0 6px; font: inherit; font-size: 13px; outline: none; }
+.scm-rapida input:focus { outline: 1px solid var(--scm-foco); outline-offset: -1px; border-color: transparent; }
+.scm-rapida input::placeholder { color: var(--scm-caja-pista); }
+.scm-op { display: flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 11px; cursor: pointer; border-radius: 3px; margin: 0 6px; font-size: 13px; }
+.scm-op[aria-selected='true'] { background: var(--scm-rapida-foco); color: var(--scm-rapida-foco-texto); }
+.scm-op[aria-selected='true'] .scm-desc { color: inherit; opacity: 0.85; }
+.scm-sep { display: flex; justify-content: flex-end; font-size: 11px; padding: 0 17px; margin-top: 4px; border-top: 1px solid var(--scm-separador); height: 22px; line-height: 22px; opacity: 0.8; }
+
+/* Las barras de desplazamiento de las listas de VS Code: 10 px, rectas, sin flechas, y solo con el mouse encima (scrollbarSlider.*) */
+.scm-corre { scrollbar-width: auto; scrollbar-color: auto; }
+.scm-corre::-webkit-scrollbar { width: 10px; background: transparent; }
+.scm-corre::-webkit-scrollbar-button { display: none; }
+.scm-corre::-webkit-scrollbar-thumb { background: transparent; }
+.scm-corre:hover::-webkit-scrollbar-thumb { background: rgba(100, 100, 100, 0.4); }
+.dark .scm-corre:hover::-webkit-scrollbar-thumb { background: rgba(121, 121, 121, 0.4); }
+.scm-corre::-webkit-scrollbar-thumb:hover, .dark .scm-corre::-webkit-scrollbar-thumb:hover { background: rgba(100, 100, 100, 0.7); }
+.scm-corre::-webkit-scrollbar-thumb:active { background: rgba(0, 0, 0, 0.6); }
+.dark .scm-corre::-webkit-scrollbar-thumb:active { background: rgba(191, 191, 191, 0.4); }

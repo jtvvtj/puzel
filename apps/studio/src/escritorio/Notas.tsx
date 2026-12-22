@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { dondeEnPalabras, irA, ligadaEnPalabras, pedirALaIa, useNotas, type Ligada, type NotaT } from '@/lib/notas'
 import { textoDe } from '@/lib/taller'
+import { TableroNotas } from './notas/TableroNotas'
 
 /** Las notas de una app, leídas una vez al entrar y cuando se vuelve a la ventana. */
 export function useNotasDe(app: string | null | undefined) {
@@ -30,7 +31,7 @@ export function useNotasDe(app: string | null | undefined) {
 export const Puntito = ({ n, className }: { n: number; className?: string }) =>
   n > 0 ? <span title={tr('pantalla-archivos.notas.notas_pendientes', { n })} aria-label={tr('pantalla-archivos.notas.notas_pendientes', { n })} className={cn('inline-grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#f5b544] px-1 text-[11px] leading-none font-bold text-[#17191d] tabular-nums', className)}>{n}</span> : null
 
-/** «Anotar»: abre un cuadro para escribir la nota, ya ligada a lo que se está mirando. */
+/** «Anotar»: abre el tablero de notas (escritorio/notas/TableroNotas.tsx), con la nota nueva ya ligada a lo que se está mirando. */
 export function Anotar({ app, ligada, className, etiqueta = tr('pantalla-archivos.comun.anotar'), conPagina, children }: { app: string; ligada: Ligada | (() => Ligada); className?: string; etiqueta?: string; conPagina?: boolean; children?: React.ReactNode }) {
   const [abierto, setAbierto] = useState<Ligada | null>(null)
   return (
@@ -38,7 +39,7 @@ export function Anotar({ app, ligada, className, etiqueta = tr('pantalla-archivo
       <button type="button" className={className} onClick={() => setAbierto(typeof ligada === 'function' ? ligada() : ligada)} title={tr('pantalla-archivos.notas.dejar_nota')}>
         {children ?? <><StickyNote className="size-4" aria-hidden /> {etiqueta}</>}
       </button>
-      {abierto && <CuadroNota app={app} ligada={abierto} conPagina={conPagina} alCerrar={() => setAbierto(null)} />}
+      {abierto && <TableroNotas app={app} ligada={abierto} conPagina={conPagina} alCerrar={() => setAbierto(null)} />}
     </>
   )
 }
@@ -72,14 +73,14 @@ function CuadroNota({ app, ligada, nota, conPagina, alCerrar }: { app: string; l
         {conPagina ? (
           <label className="block">
             <span className="mb-1 block text-sm font-medium">{t('pantalla-archivos.notas.en_que_pagina')}</span>
-            <input value={pagina} onChange={(e) => setPagina(e.target.value)} maxLength={300} placeholder="/carrito" className="h-10 w-full rounded-lg border border-input bg-background px-3 font-mono text-sm outline-none focus-visible:border-ring" />
+            <input value={pagina} onChange={(e) => setPagina(e.target.value)} maxLength={300} placeholder="/carrito" className="h-10 w-full rounded-md bg-[var(--campo)] px-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
           </label>
         ) : (
           <p className="text-sm text-muted-foreground">{t('pantalla-archivos.notas.va_ligada')} <span className="font-medium text-foreground">{ligadaEnPalabras(l)}</span></p>
         )}
         <label className="block">
           <span className="sr-only">{t('pantalla-archivos.notas.que_anotar')}</span>
-          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={5} placeholder={t('pantalla-archivos.notas.ejemplo_nota')} onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && void listo()} className="w-full rounded-lg border border-input bg-background px-3 py-2 text-[15px] outline-none focus-visible:border-ring" />
+          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={2000} rows={5} placeholder={t('pantalla-archivos.notas.ejemplo_nota')} onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && void listo()} className="w-full rounded-md bg-[var(--campo)] px-3 py-2 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-ring" />
         </label>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <div className="flex justify-end gap-2">
@@ -134,18 +135,18 @@ function Notas({ app, nombre, abierta }: { app: string; nombre: string; abierta:
       ) : !notas ? (
         <Espera>{t('pantalla-archivos.notas.leyendo')}</Espera>
       ) : !ver.length ? (
-        <div className="rounded-xl border border-dashed px-6 py-10 text-center text-muted-foreground">
+        <div className="rounded-md bg-card px-6 py-10 text-center text-muted-foreground">
           {notas.length ? t('pantalla-archivos.notas.no_hay_asi') : t('pantalla-archivos.notas.vacio', { anotar: t('pantalla-archivos.comun.anotar') })}
         </div>
       ) : (
-        <ul className="divide-y rounded-xl border bg-card" aria-label={t('pantalla-archivos.notas.titulo')}>
+        <ul className="space-y-px overflow-hidden rounded-md" aria-label={t('pantalla-archivos.notas.titulo')}>
           {ver.map((n) => {
             const aviso = dondeEnPalabras(n)
             const hecha = n.estado === 'hecha'
             const destino = n.ligada.tipo !== 'app' && !(abierta && n.ligada.tipo === 'pieza')
             return (
-              <li key={n.id} className="flex items-start gap-3 px-4 py-3.5">
-                <button type="button" aria-pressed={hecha} aria-label={hecha ? t('pantalla-archivos.notas.hecha_marcar_pendiente') : t('pantalla-archivos.notas.pendiente_marcar_hecha')} title={hecha ? t('pantalla-archivos.notas.marcar_pendiente') : t('pantalla-archivos.notas.marcar_hecha')} onClick={() => hacer(cambiar(app, n.id, { estado: hecha ? 'pendiente' : 'hecha' }))} className={cn('mt-0.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full border', hecha ? 'border-enlace bg-enlace/15 text-enlace' : 'border-input text-muted-foreground hover:text-foreground')}>
+              <li key={n.id} className="flex items-start gap-3 bg-card px-4 py-3.5">
+                <button type="button" aria-pressed={hecha} aria-label={hecha ? t('pantalla-archivos.notas.hecha_marcar_pendiente') : t('pantalla-archivos.notas.pendiente_marcar_hecha')} title={hecha ? t('pantalla-archivos.notas.marcar_pendiente') : t('pantalla-archivos.notas.marcar_hecha')} onClick={() => hacer(cambiar(app, n.id, { estado: hecha ? 'pendiente' : 'hecha' }))} className={cn('mt-0.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full', hecha ? 'bg-enlace/15 text-enlace' : 'bg-[var(--boton-gris)] text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground')}>
                   {hecha ? <Check className="size-4" aria-hidden /> : <Circle className="size-3 opacity-0" aria-hidden />}
                 </button>
                 <div className="min-w-0 flex-1">

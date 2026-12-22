@@ -19,7 +19,9 @@ for (const f of ['principal', 'terminales', 'puente'])
   await build({ entryPoints: [join(aqui, 'src', `${f}.ts`)], outfile: join(app, `${f}.cjs`), bundle: true, platform: 'node', format: 'cjs', target: 'node24', external: ['electron', 'node-pty'], legalComments: 'none', logLevel: 'warning' })
 for (const f of ['puzel.bashrc', plataforma.startsWith('win32') ? 'puzel.ico' : 'puzel.png']) cpSync(join(aqui, 'recursos', f), join(app, f))
 // la página de partida solo corre su propio programa
-const p = readFileSync(join(aqui, 'recursos', 'partida.html'), 'utf8').replace(/\r\n/g, '\n')
+// con sus letras adentro (Inter y JetBrains Mono, solo las latinas): la página no puede bajar nada
+const letra = (familia: string, paquete: string, archivo: string) => `@font-face{font-family:"${familia}";font-weight:100 900;font-display:block;src:url(data:font/woff2;base64,${readFileSync(join(dirname(createRequire(import.meta.url).resolve(`${paquete}/package.json`)), 'files', archivo)).toString('base64')}) format("woff2")}`
+const p = readFileSync(join(aqui, 'recursos', 'partida.html'), 'utf8').replace(/\r\n/g, '\n').replace('/*LETRAS*/', () => letra('Inter Variable', '@fontsource-variable/inter', 'inter-latin-wght-normal.woff2') + letra('JetBrains Mono Variable', '@fontsource-variable/jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2'))
 writeFileSync(join(app, 'partida.html'), p.replace('HUELLA', `sha256-${createHash('sha256').update(/<script>([\s\S]*)<\/script>/.exec(p)![1]!).digest('base64')}`))
 // node-pty trae sus partes de Windows y Mac ya hechas; la de Linux se compila una vez aquí
 const pty = dirname(createRequire(import.meta.url).resolve('node-pty/package.json'))

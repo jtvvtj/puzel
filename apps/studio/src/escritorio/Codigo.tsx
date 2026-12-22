@@ -4,17 +4,19 @@ import CodeMirror, { Decoration, EditorView, StateEffect, StateField, type Decor
 import { css } from '@codemirror/lang-css'
 import { html } from '@codemirror/lang-html'
 import { javascript } from '@codemirror/lang-javascript'
-import { HighlightStyle, syntaxHighlighting } from '@codemirror/language'
+import { HighlightStyle, foldGutter, syntaxHighlighting } from '@codemirror/language'
 import { tags as t } from '@lezer/highlight'
-import { Button } from '@/components/ui'
+import { Button, toast } from '@/components/ui'
 import { Espera } from '@/components/piezas-ui'
 import { cn } from '@/lib/cn'
 import { useT } from '@/lib/idioma'
 import { useTheme } from '@/lib/theme'
 import { pedir, textoDe, useMia } from '@/lib/taller'
 import { IR } from '@/lib/notas'
-import { diferencias, resumir } from './diferencias'
-import { margenGit, ponerBase } from './margen-git'
+import { VisorDiferencias } from './scm/EditorDiferencias'
+import { configMargen, margenGit, ponerBases } from './margen-git'
+import { aBloque, type Bases, type Mapeo } from './scm/quick-diff'
+import { SCM_CAMBIO, alCambiarScm, avisarScm } from './scm/evento'
 
 interface Abierto { texto: string; huella: string; nuevos: [number, number][]; soloLectura: boolean; binario?: boolean; imagen?: string }
 type Guardado = { estado: 'guardando' } | { estado: 'bien' } | { estado: 'mal' | 'error'; texto: string } | null
@@ -32,7 +34,7 @@ const nuevosCampo = StateField.define<DecorationSet>({
   },
   provide: (f) => EditorView.decorations.from(f),
 })
-const tema = EditorView.theme({
+export const tema = EditorView.theme({
   '&': { backgroundColor: 'transparent', height: '100%', fontSize: '14px' },
   '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: 'var(--tenue)' },
   '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.65' },
@@ -42,7 +44,7 @@ const tema = EditorView.theme({
   '&.cm-focused': { outline: 'none' },
   '.cm-cursor': { borderLeftColor: 'var(--foreground)' },
 })
-const colores = (oscuro: boolean) => {
+export const colores = (oscuro: boolean) => {
   const [clave, texto, dato, gris] = oscuro ? ['#62b4d8', '#e8be74', '#a6d5e9', '#85898c'] : ['#1f6a8c', '#805300', '#2b5d73', '#667177']
   return syntaxHighlighting(HighlightStyle.define([
     { tag: [t.keyword, t.modifier, t.operatorKeyword, t.definitionKeyword, t.moduleKeyword], color: clave },
@@ -52,7 +54,7 @@ const colores = (oscuro: boolean) => {
     { tag: [t.tagName, t.typeName, t.className], color: 'var(--foreground)', fontWeight: '500' },
   ]))
 }
-const lenguaje = (r: string): Extension[] => (/\.(tsx?|jsx?|mjs|cjs|json)$/.test(r) ? [javascript({ jsx: true, typescript: /\.tsx?$/.test(r) })] : /\.css$/.test(r) ? [css()] : /\.(html|svg)$/.test(r) ? [html()] : [])
+export const lenguaje = (r: string): Extension[] => (/\.(tsx?|jsx?|mjs|cjs|json)$/.test(r) ? [javascript({ jsx: true, typescript: /\.tsx?$/.test(r) })] : /\.css$/.test(r) ? [css()] : /\.(html|svg)$/.test(r) ? [html()] : [])
 
 /**
  * `activo`: es la pestaña que se ve (solo esa mira cada 3 segundos si cambió afuera).
@@ -99,14 +101,24 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
   useEffect(() => {
     if (a && vista.current) vista.current.dispatch({ effects: ponerNuevos.of(a.nuevos) })
   }, [a])
-  // las marcas del margen (como VS Code): contra el último commit; se vuelve a mirar cuando el archivo cambia o se guarda
+  // las marcas del margen (Quick Diff de VS Code): contra el índice y, lo ya almacenado, contra el último commit. Se vuelve
+  // a pedir al guardar, al volver a la ventana, cuando otra parte de Puzel almacena o confirma, y cada 5 s si se ve.
   const huella = a?.huella
+  const traerBases = useCallback(async () => {
+    const b = await pedirBases(id, ruta).catch(() => undefined)
+    if (b !== undefined) vista.current?.dispatch({ effects: ponerBases.of(b) })
+  }, [id, ruta])
   useEffect(() => {
-    if (!huella) return
-    let vivo = true
-    void pedir<{ texto: string | null }>(`/apps/${id}/ultimo-commit?ruta=${encodeURIComponent(ruta)}`).then((b) => vivo && vista.current?.dispatch({ effects: ponerBase.of(b.texto) }), () => {})
-    return () => void (vivo = false)
-  }, [id, ruta, huella])
+    if (huella) void traerBases()
+  }, [huella, traerBases])
+  useEffect(() => {
+    if (!activo) return
+    const otra = () => void traerBases()
+    const reloj = setInterval(() => document.visibilityState === 'visible' && otra(), 5000)
+    window.addEventListener('focus', otra)
+    const sin = alCambiarScm((d) => (!d.app || d.app === id) && otra())
+    return () => (clearInterval(reloj), window.removeEventListener('focus', otra), sin())
+  }, [activo, traerBases, id])
 
   const sucio = !!a && texto !== a.texto
   useEffect(() => onSucio?.(sucio), [sucio, onSucio])
@@ -174,6 +186,22 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
     }
   }, [id, ruta, ponerA, ponerAfuera, mirar])
 
+  // «Almacenar cambio provisionalmente» desde el peek: VS Code almacena lo que se ve; aquí se guarda primero si hace falta
+  const almacenar = useRef<(m: Mapeo) => Promise<void>>(async () => {})
+  almacenar.current = async (m: Mapeo) => {
+    try {
+      if (ya.current.a && ya.current.texto !== ya.current.a.texto) await guardar()
+      await pedir(`/apps/${id}/scm/almacenar-bloque`, { ruta, bloques: [aBloque(m)] })
+      avisarScm({ app: id })
+      await traerBases()
+    } catch (e) {
+      toast(textoDe(e))
+      throw e
+    }
+  }
+  const guardarYa = useRef(() => {})
+  guardarYa.current = () => void guardar()
+
   const ext = useMemo(
     () => [
       ...lenguaje(ruta),
@@ -181,6 +209,8 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
       colores(oscuro),
       nuevosCampo,
       margenGit,
+      foldGutter(),
+      configMargen.of({ nombre: ruta.split('/').pop() ?? ruta, oscuro, internas: [...lenguaje(ruta), tema, colores(oscuro)], almacenar: (m) => almacenar.current(m), guardar: () => guardarYa.current() }),
       EditorView.contentAttributes.of({ 'aria-label': tr('pantalla-archivos.codigo.aria', { ruta }) }),
       EditorView.updateListener.of((u) => {
         if (!u.selectionSet) return
@@ -192,7 +222,6 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
     ],
     [ruta, oscuro, tr],
   )
-  const dif = useMemo(() => (verDif && afuera ? resumir(diferencias(texto, afuera.texto)) : []), [verDif, afuera, texto])
 
   if (error && !a) return <Mensaje>{error}</Mensaje>
   if (!a) return <Espera>{tr('pantalla-archivos.comun.abriendo')}</Espera>
@@ -234,18 +263,9 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
         </div>
       )}
       {verDif && afuera && (
-        <div aria-label={tr('pantalla-archivos.codigo.diferencias')} className="min-h-0 flex-1 overflow-auto py-2 font-mono text-[13px] leading-[1.65]">
-          <div className="flex gap-4 px-4 pb-2 font-sans text-xs text-muted-foreground"><span><span className="text-destructive">−</span> {tr('pantalla-archivos.codigo.lo_tuyo')}</span><span><span className="text-enlace">+</span> {tr('pantalla-archivos.codigo.lo_nuevo')}</span></div>
-          {dif.map((r, i) =>
-            r.tipo === 'salto' ? (
-              <div key={i} className="px-4 py-0.5 font-sans text-xs text-muted-foreground">{tr('pantalla-archivos.codigo.renglones_iguales', { n: r.cuantos })}</div>
-            ) : (
-              <div key={i} className={cn('px-4 whitespace-pre-wrap', r.tipo === 'sale' && 'bg-destructive/12', r.tipo === 'entra' && 'bg-ring/18')}>
-                <span className="inline-block w-4 select-none text-muted-foreground">{r.tipo === 'sale' ? '−' : r.tipo === 'entra' ? '+' : ' '}</span>
-                {r.texto || ' '}
-              </div>
-            ),
-          )}
+        <div aria-label={tr('pantalla-archivos.codigo.diferencias')} className="flex min-h-0 flex-1 flex-col">
+          <div className="flex shrink-0 gap-4 border-b px-4 py-1.5 text-xs text-muted-foreground"><span><span className="text-destructive">−</span> {tr('pantalla-archivos.codigo.lo_tuyo')}</span><span><span className="text-enlace">+</span> {tr('pantalla-archivos.codigo.lo_nuevo')}</span></div>
+          <VisorDiferencias original={texto} modificado={afuera.texto} ruta={ruta} vista="auto" tituloOriginal={tr('pantalla-archivos.codigo.lo_tuyo')} tituloModificado={tr('pantalla-archivos.codigo.lo_nuevo')} />
         </div>
       )}
       {a.imagen ? (
@@ -275,11 +295,30 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
             })
           }}
           extensions={ext}
-          basicSetup={{ foldGutter: true, highlightActiveLine: true, autocompletion: !a.soloLectura, lineNumbers: true, searchKeymap: true }}
+          basicSetup={{ foldGutter: false, highlightActiveLine: true, autocompletion: !a.soloLectura, lineNumbers: true, searchKeymap: true }}
         />
       )}
     </div>
   )
+}
+
+/** Lo escucha el margen y lo avisan las demás partes del control de código cuando almacenan, quitan o confirman algo (scm/evento.ts). */
+export { SCM_CAMBIO }
+/**
+ * Contra qué se compara el margen, como la extensión git de VS Code: la fuente principal es el índice (null si el
+ * archivo no está en Git: sin marcas); la secundaria, el último commit, solo si el archivo tiene algo almacenado.
+ */
+async function pedirBases(app: string, ruta: string): Promise<Bases | null> {
+  const r = encodeURIComponent(ruta)
+  try {
+    const [i, h] = await Promise.all(['indice', 'head'].map((de) => pedir<{ texto: string | null }>(`/apps/${app}/scm/original?ruta=${r}&de=${de}`)))
+    if (i!.texto === null) return null
+    return { arbol: i!.texto, indice: h!.texto === i!.texto ? null : (h!.texto ?? '') }
+  } catch {
+    // motor sin las rutas scm/: lo de antes, solo contra el último commit
+    const b = await pedir<{ texto: string | null }>(`/apps/${app}/ultimo-commit?ruta=${r}`)
+    return b.texto === null ? null : { arbol: b.texto, indice: null }
+  }
 }
 
 /** Si «Notas» pidió abrir este archivo en unos renglones, se toman (una sola vez). */

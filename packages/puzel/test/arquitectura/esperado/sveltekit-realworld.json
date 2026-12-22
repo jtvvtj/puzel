@@ -1,0 +1,232 @@
+{
+ "id": "sveltekit-realworld",
+ "repo": "sveltejs/realworld",
+ "url": "https://github.com/sveltejs/realworld",
+ "commit": "df796708040f5200ec572b28ab7f88ecee5794dd",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "SvelteKit (BFF) que consume una API externa (RealWorld)",
+ "resumen": "SvelteKit con adapter-vercel. NO tiene base propia: todos los load/actions del servidor llaman a https://api.realworld.show/api con fetch; la sesión es un JWT de la API guardado en cookie «jwt». Despliegue declarado: Vercel (adapter).",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/app.html",
+     "linea": 1,
+     "extracto": "<!doctype html>"
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "SvelteKit SSR (BFF)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "funcion",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/hooks.server.js",
+     "linea": 3,
+     "extracto": "const jwt = event.cookies.get('jwt');"
+    },
+    {
+     "archivo": "src/routes/login/+page.server.js",
+     "linea": 14,
+     "extracto": "const body = await api.post('users/login', {"
+    }
+   ]
+  },
+  {
+   "id": "terceros:realworld-api",
+   "nombre": "API RealWorld (api.realworld.show)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/api.js",
+     "linea": 3,
+     "extracto": "const base = 'https://api.realworld.show/api';"
+    },
+    {
+     "archivo": "src/lib/api.js",
+     "linea": 17,
+     "extracto": "const res = await fetch(`${base}/${path}`, opts);"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "tipo": [
+      "api"
+     ]
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/routes/login/+page.server.js",
+     "linea": 14,
+     "extracto": "const body = await api.post('users/login', {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:realworld-api",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/api.js",
+     "linea": 17,
+     "extracto": "const res = await fetch(`${base}/${path}`, opts);"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "cuenta",
+   "nombre": "Entrar",
+   "disparador": "ACTION /login",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "envía formulario",
+     "evidencia": {
+      "archivo": "src/routes/login/+page.server.js",
+      "linea": 14,
+      "extracto": "const body = await api.post('users/login', {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "terceros:realworld-api",
+     "accion": "POST users/login",
+     "evidencia": {
+      "archivo": "src/lib/api.js",
+      "linea": 17,
+      "extracto": "const res = await fetch(`${base}/${path}`, opts);"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "cliente:navegador",
+     "accion": "cookie jwt",
+     "evidencia": {
+      "archivo": "src/routes/login/+page.server.js",
+      "linea": 26,
+      "extracto": "cookies.set('jwt', value, { path: '/' });"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "pagina",
+   "nombre": "Abrir la portada",
+   "disparador": "PAGE /",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:web",
+     "a": "terceros:realworld-api",
+     "accion": "GET articles + tags",
+     "evidencia": {
+      "archivo": "src/routes/+page.server.js",
+      "linea": 19,
+      "extracto": "api.get(`${endpoint}?${q}`, locals.user?.token),"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no tiene base de datos propia",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ]
+   }
+  },
+  {
+   "motivo": "no tiene caché ni cola",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache",
+     "cola"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "vercel"
+  ],
+  "evidencia": [
+   {
+    "archivo": "svelte.config.js",
+    "linea": 1,
+    "extracto": "import adapter from '@sveltejs/adapter-vercel';"
+   }
+  ],
+  "nota": "adapter-vercel en svelte.config.js declara Vercel"
+ },
+ "notasSenior": [
+  "Toda la disponibilidad depende de la API externa (punto único de falla).",
+  "Cookie jwt sin httpOnly/secure explícitos; hooks decodifica con atob sin verificar firma (el servidor confía en la cookie)."
+ ],
+ "consola": {
+  "esperaNota": false
+ }
+}

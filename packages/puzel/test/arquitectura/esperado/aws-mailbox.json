@@ -1,0 +1,591 @@
+{
+ "id": "aws-mailbox",
+ "repo": "harryzcy/mailbox",
+ "url": "https://github.com/harryzcy/mailbox",
+ "commit": "44ba38c03de26426fa0aa473e35d89dd04706812",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "AWS serverless con Terraform (OpenTofu): API Gateway HTTP + Lambdas Go + DynamoDB + S3 + SES (entrada y salida) + SQS + webhook; con recursos que se pasan por variable (creados a mano)",
+ "resumen": "Buzón de correo sin servidores. Entrada: regla de recepción SES guarda el correo en el bucket S3 de correos y dispara la Lambda emailReceive (asíncrona), que lee de S3, guarda metadatos en DynamoDB, envía notificación a SQS y un webhook saliente (WEBHOOK_URL). API: API Gateway HTTP → una Lambda Go por ruta (emails list/get/send/trash…, threads). Envío: SES v2. Terraform declara API, Lambdas, roles, DynamoDB (solo si no se pasa una existente), SQS (+DLQ), firma de código y bucket de artefactos; el bucket de CORREOS, el conjunto de reglas SES y el dominio verificado vienen de afuera (variables aws_s3_bucket_override, ses_receipt_rule_set_name): configurados a mano.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Cliente de la API (web aparte)",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador",
+     "movil"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 5,
+     "extracto": "resource \"aws_apigatewayv2_api\" \"mailbox_api\" {"
+    }
+   ]
+  },
+  {
+   "id": "aws:apigateway",
+   "nombre": "API Gateway HTTP",
+   "coincide": {
+    "capa": "borde",
+    "tipo": [
+     "proxy",
+     "cdn",
+     "middleware"
+    ],
+    "proveedor": [
+     "aws",
+     "apigateway"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 5,
+     "extracto": "resource \"aws_apigatewayv2_api\" \"mailbox_api\" {"
+    },
+    {
+     "archivo": "main.tf",
+     "linea": 312,
+     "extracto": "resource \"aws_apigatewayv2_route\" \"routes\" {"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "tipo": [
+      "api"
+     ],
+     "proveedor": [
+      "aws"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aws:lambda",
+   "nombre": "Lambdas Go de la API",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "funcion",
+     "api"
+    ],
+    "proveedor": [
+     "aws",
+     "lambda"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 268,
+     "extracto": "resource \"aws_lambda_function\" \"functions\" {"
+    },
+    {
+     "archivo": "api/emails/list/main.go",
+     "linea": 1,
+     "extracto": "package main"
+    }
+   ]
+  },
+  {
+   "id": "aws:lambda:emailReceive",
+   "nombre": "Lambda emailReceive",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "funcion",
+     "worker"
+    ],
+    "proveedor": [
+     "aws",
+     "lambda"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "functions/emailReceive/main.go",
+     "linea": 32,
+     "extracto": "func handler(ctx context.Context, sesEvent events.SimpleEmailEvent) error {"
+    },
+    {
+     "archivo": "main.tf",
+     "linea": 216,
+     "extracto": "resource \"aws_lambda_function\" \"email_receive\" {"
+    }
+   ]
+  },
+  {
+   "id": "aws:dynamodb",
+   "nombre": "DynamoDB (mailbox)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "aws",
+     "dynamodb"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/email/save.go",
+     "linea": 96,
+     "extracto": "_, err = client.PutItem(ctx, &dynamodb.PutItemInput{"
+    },
+    {
+     "archivo": "main.tf",
+     "linea": 329,
+     "extracto": "resource \"aws_dynamodb_table\" \"mailbox_table\" {"
+    }
+   ]
+  },
+  {
+   "id": "aws:s3",
+   "nombre": "S3 (correos crudos)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "aws",
+     "s3"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/datasource/storage/s3.go",
+     "linea": 49,
+     "extracto": "GetObject(ctx context.Context, params *s3.GetObjectInput, optFns ...func(*s3.Options)) (*s3.GetObjectOutput, error)"
+    },
+    {
+     "archivo": "variables.tf",
+     "linea": 19,
+     "extracto": "variable \"aws_s3_bucket_override\" {"
+    }
+   ],
+   "nota": "bucket NO creado por Terraform: aws_s3_bucket_override"
+  },
+  {
+   "id": "aws:ses",
+   "nombre": "Amazon SES (recibir y enviar)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "aws",
+     "ses"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/email/send.go",
+     "linea": 84,
+     "extracto": "input := &sesv2.SendEmailInput{"
+    },
+    {
+     "archivo": "main.tf",
+     "linea": 423,
+     "extracto": "resource \"aws_ses_receipt_rule\" \"receive\" {"
+    }
+   ]
+  },
+  {
+   "id": "aws:sqs",
+   "nombre": "SQS notificaciones (+DLQ)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ],
+    "proveedor": [
+     "aws",
+     "sqs"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/hook/sqs.go",
+     "linea": 54,
+     "extracto": "resp, err := api.SendMessage(ctx, &sqs.SendMessageInput{"
+    },
+    {
+     "archivo": "main.tf",
+     "linea": 395,
+     "extracto": "resource \"aws_sqs_queue\" \"notifications\" {"
+    }
+   ]
+  },
+  {
+   "id": "terceros:webhook",
+   "nombre": "Webhook saliente (WEBHOOK_URL)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "tercero"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "internal/hook/webhook.go",
+     "linea": 35,
+     "extracto": "req, err := http.NewRequestWithContext(ctx, http.MethodPost, env.WebhookURL, body)"
+    }
+   ]
+  },
+  {
+   "id": "obs:cloudwatch",
+   "nombre": "CloudWatch Logs",
+   "coincide": {
+    "capa": "observabilidad",
+    "tipo": [
+     "logs"
+    ],
+    "proveedor": [
+     "aws",
+     "cloudwatch"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 10,
+     "extracto": "resource \"aws_cloudwatch_log_group\" \"mailbox_api_access_logs\" {"
+    },
+    {
+     "archivo": "main.tf",
+     "linea": 205,
+     "extracto": "resource \"aws_cloudwatch_log_group\" \"function_logs\" {"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "aws:apigateway",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 5,
+     "extracto": "resource \"aws_apigatewayv2_api\" \"mailbox_api\" {"
+    }
+   ]
+  },
+  {
+   "de": "aws:apigateway",
+   "a": "aws:lambda",
+   "protocolo": [
+    "interno",
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 303,
+     "extracto": "resource \"aws_apigatewayv2_integration\" \"integrations\" {"
+    }
+   ]
+  },
+  {
+   "de": "aws:lambda",
+   "a": "aws:dynamodb",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/email/save.go",
+     "linea": 96,
+     "extracto": "_, err = client.PutItem(ctx, &dynamodb.PutItemInput{"
+    }
+   ]
+  },
+  {
+   "de": "aws:lambda",
+   "a": "aws:s3",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/datasource/storage/s3.go",
+     "linea": 49,
+     "extracto": "GetObject(ctx context.Context, params *s3.GetObjectInput, optFns ...func(*s3.Options)) (*s3.GetObjectOutput, error)"
+    }
+   ]
+  },
+  {
+   "de": "aws:lambda",
+   "a": "aws:ses",
+   "protocolo": [
+    "sdk"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/email/send.go",
+     "linea": 84,
+     "extracto": "input := &sesv2.SendEmailInput{"
+    }
+   ]
+  },
+  {
+   "de": "aws:ses",
+   "a": "aws:lambda:emailReceive",
+   "protocolo": [
+    "interno",
+    "sdk"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "main.tf",
+     "linea": 437,
+     "extracto": "lambda_action {"
+    }
+   ]
+  },
+  {
+   "de": "aws:lambda:emailReceive",
+   "a": "aws:sqs",
+   "protocolo": [
+    "sdk",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "internal/hook/sqs.go",
+     "linea": 54,
+     "extracto": "resp, err := api.SendMessage(ctx, &sqs.SendMessageInput{"
+    }
+   ]
+  },
+  {
+   "de": "aws:lambda:emailReceive",
+   "a": "terceros:webhook",
+   "protocolo": [
+    "https",
+    "webhook"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "internal/hook/webhook.go",
+     "linea": 35,
+     "extracto": "req, err := http.NewRequestWithContext(ctx, http.MethodPost, env.WebhookURL, body)"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "webhook",
+   "nombre": "Recibir correo",
+   "disparador": "SES receipt rule",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "aws:ses",
+     "a": "aws:s3",
+     "accion": "guarda el correo (s3_action)",
+     "evidencia": {
+      "archivo": "main.tf",
+      "linea": 432,
+      "extracto": "s3_action {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "aws:ses",
+     "a": "aws:lambda:emailReceive",
+     "accion": "invoca (Event)",
+     "evidencia": {
+      "archivo": "main.tf",
+      "linea": 437,
+      "extracto": "lambda_action {"
+     }
+    },
+    {
+     "n": 3,
+     "de": "aws:lambda:emailReceive",
+     "a": "aws:s3",
+     "accion": "lee el correo",
+     "evidencia": {
+      "archivo": "functions/emailReceive/main.go",
+      "linea": 105,
+      "extracto": "emailResult, err := storage.S3.GetEmail(ctx, s3.NewFromConfig(cfg), ses.Mail.MessageID)"
+     }
+    },
+    {
+     "n": 4,
+     "de": "aws:lambda:emailReceive",
+     "a": "aws:sqs",
+     "accion": "notificación",
+     "evidencia": {
+      "archivo": "functions/emailReceive/main.go",
+      "linea": 132,
+      "extracto": "sqsErr := hook.SendSQS(ctx, sqs.NewFromConfig(cfg), hook.EmailReceipt{"
+     }
+    },
+    {
+     "n": 5,
+     "de": "aws:lambda:emailReceive",
+     "a": "terceros:webhook",
+     "accion": "POST webhook",
+     "evidencia": {
+      "archivo": "functions/emailReceive/main.go",
+      "linea": 140,
+      "extracto": "webhookErr := hook.SendWebhook(ctx, &hook.Hook{"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "guardar",
+   "nombre": "Enviar correo",
+   "disparador": "POST /emails/{id}/send",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "aws:apigateway",
+     "accion": "POST",
+     "evidencia": {
+      "archivo": "main.tf",
+      "linea": 312,
+      "extracto": "resource \"aws_apigatewayv2_route\" \"routes\" {"
+     }
+    },
+    {
+     "n": 2,
+     "de": "aws:lambda",
+     "a": "aws:ses",
+     "accion": "SendEmail v2",
+     "evidencia": {
+      "archivo": "internal/email/send.go",
+      "linea": 57,
+      "extracto": "newMessageID, err := sendEmailViaSES(ctx, client, email)"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no hay servidor siempre encendido",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay Postgres/Redis",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres",
+     "redis"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "terraform",
+   "github-actions"
+  ],
+  "proveedor": "aws",
+  "region": "us-west-2",
+  "evidencia": [
+   {
+    "archivo": "terraform.tf",
+    "linea": 6,
+    "extracto": "region       = \"us-west-2\""
+   },
+   {
+    "archivo": "main.tf",
+    "linea": 5,
+    "extracto": "resource \"aws_apigatewayv2_api\" \"mailbox_api\" {"
+   }
+  ]
+ },
+ "notasSenior": [
+  "Recursos pasados por variable (bucket de correos, rule set SES, tabla existente) no están en el IaC: existen en la cuenta, configurados a mano.",
+  "DynamoDB PROVISIONED con capacidad 3: throttling con 10× tráfico.",
+  "emailReceive invocada en modo Event con DLQ: reintentos pueden duplicar notificaciones (falta idempotencia por MessageID).",
+  "Estado de Terraform en S3 con bucket fuera del repo."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "bucket de correos (S3_BUCKET / aws_s3_bucket_override)",
+   "conjunto de reglas SES",
+   "dominio verificado en SES"
+  ],
+  "noSeSabe": [
+   "nombre real del bucket de correos",
+   "dominio/identidad SES y si está fuera del sandbox",
+   "URL del webhook"
+  ]
+ }
+}

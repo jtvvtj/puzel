@@ -128,3 +128,23 @@ it('por el taller: crear, listar, marcar hecha y borrar; también en una carpeta
     server.close()
   }
 })
+
+it('guarda el color del papel, y las notas viejas sin color quedan amarillas', () => {
+  const { raiz, d, pon } = app()
+  pon('src/a.ts', 'x\n')
+  const sinColor = crearNota(raiz, 'tienda', d, { texto: 'sin color' })
+  expect(sinColor.color).toBe('amarillo')
+  const rosada = crearNota(raiz, 'tienda', d, { texto: 'rosada', color: 'rosado', ligada: { tipo: 'archivo', ruta: 'src/a.ts' } })
+  expect(rosada.color).toBe('rosado')
+  expect(() => crearNota(raiz, 'tienda', d, { texto: 'mal', color: 'fucsia' })).toThrow(/color/)
+  expect(() => crearNota(raiz, 'tienda', d, { texto: 'mal', color: 3 })).toThrow(/color/)
+  expect(cambiarNota(raiz, 'tienda', rosada.id, { color: 'verde' }).color).toBe('verde')
+  expect(() => cambiarNota(raiz, 'tienda', rosada.id, { color: '#ff0000' })).toThrow(/color/)
+  // una nota guardada antes de que hubiera colores (o con un color que alguien escribió a mano)
+  const f = join(raiz, '.puzel', 'notas', 'tienda.json')
+  const guardado = JSON.parse(readFileSync(f, 'utf8')) as { notas: Record<string, unknown>[] }
+  delete guardado.notas[0]!.color
+  guardado.notas[1]!.color = 'morado'
+  writeFileSync(f, JSON.stringify(guardado))
+  expect(notasDe(raiz, 'tienda').map((n) => n.color)).toEqual(['amarillo', 'amarillo'])
+})

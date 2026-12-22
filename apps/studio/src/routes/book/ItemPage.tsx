@@ -53,7 +53,7 @@ function ItemLoading({ entry }: { entry: ManifestIndexEntry }) {
     <div className="mx-auto w-full max-w-6xl px-4 py-6" aria-busy="true">
       <h1 className="text-2xl font-semibold tracking-tight">{entry.title}</h1>
       <p className="mt-1 text-muted-foreground">{entry.description}</p>
-      <div className="mt-6 h-[420px] animate-pulse rounded-2xl border bg-muted/40" role="status" aria-label={tr('piezas.item.cargando_pieza')} />
+      <div className="mt-6 h-[420px] animate-pulse rounded-2xl bg-muted/40" role="status" aria-label={tr('piezas.item.cargando_pieza')} />
     </div>
   )
 }
@@ -158,20 +158,20 @@ function ItemView({ item }: { item: ManifestEntry }) {
             <h1 className="font-serif text-3xl font-semibold tracking-tight text-balance md:text-4xl">{item.title}</h1>
             {item.description && <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-pretty text-muted-foreground">{item.description}</p>}
             <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-              <Link to="/book" search={{ lib: item.library }} className="rounded-full border bg-card px-2.5 py-0.5 font-medium hover:bg-accent">
+              <Link to="/book" search={{ lib: item.library }} className="rounded-full bg-card px-2.5 py-0.5 font-medium hover:bg-accent">
                 {libTitle(item.library)}
               </Link>
               {item.categories.map((c) => (
-                <Link key={c} to="/book" search={{ cat: c }} className="inline-flex items-center gap-1 rounded-full border bg-card px-2.5 py-0.5 hover:bg-accent">
+                <Link key={c} to="/book" search={{ cat: c }} className="inline-flex items-center gap-1 rounded-full bg-card px-2.5 py-0.5 hover:bg-accent">
                   <CategoryIcon category={c} className="size-3 text-muted-foreground" />
                   {catLabel(c)}
                 </Link>
               ))}
-              {item.platforms.includes('mobile') && <span className="rounded-full border bg-card px-2.5 py-0.5">{tr('piezas.facetas.mobile')}</span>}
-              {item.runtime !== 'react' && <span className="rounded-full border bg-card px-2.5 py-0.5 font-mono">{item.runtime}</span>}
+              {item.platforms.includes('mobile') && <span className="rounded-full bg-card px-2.5 py-0.5">{tr('piezas.facetas.mobile')}</span>}
+              {item.runtime !== 'react' && <span className="rounded-full bg-card px-2.5 py-0.5 font-mono">{item.runtime}</span>}
               <LicenseBadge kind={item.source.licenseKind} />
               {item.status === 'untested' && (
-                <span title={tr('piezas.item.sin_probar_titulo')} className="rounded-full border border-dashed bg-card px-2.5 py-0.5 text-muted-foreground">
+                <span title={tr('piezas.item.sin_probar_titulo')} className="rounded-full bg-card px-2.5 py-0.5 text-muted-foreground">
                   {tr('piezas.comun.sin_probar')}
                 </span>
               )}
@@ -205,7 +205,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
         </header>
 
         {item.status === 'broken' && (
-          <div role="alert" className="mt-4 flex gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
+          <div role="alert" className="mt-4 flex gap-2 rounded-xl bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-200">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />
             <div>
               <b>{tr('piezas.item.no_se_ve_bien')}</b>{tr('piezas.item.oculta_libro')}
@@ -228,8 +228,8 @@ function ItemView({ item }: { item: ManifestEntry }) {
         <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-4">
           {tab === 'preview' && (
             <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-              <div className="min-w-0 overflow-hidden rounded-2xl border bg-card shadow-xs">
-                <div className="flex flex-wrap items-center gap-1.5 border-b px-2.5 py-2">
+              <div className="min-w-0 overflow-hidden rounded-2xl bg-card">
+                <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-2">
                   <Segmented
                     label={tr('piezas.item.viewport')}
                     value={vp}
@@ -291,7 +291,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                   <div
                     className={cn(
                       'mx-auto transition-[width] duration-300 ease-out',
-                      width && 'overflow-hidden border-neutral-900 bg-background shadow-2xl dark:border-neutral-700',
+                      width && 'overflow-hidden border-neutral-900 bg-background dark:border-neutral-700',
                       vp === 'mobile' && 'rounded-[2.25rem] border-[10px]',
                       vp === 'tablet' && 'rounded-2xl border-[8px]',
                     )}
@@ -314,7 +314,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                   </div>
                 </div>
                 {error && (
-                  <div role="alert" className="flex items-start gap-2 border-t bg-destructive/5 px-3 py-2 font-mono text-xs text-destructive">
+                  <div role="alert" className="flex items-start gap-2 bg-destructive/5 px-3 py-2 font-mono text-xs text-destructive">
                     <AlertTriangle className="mt-px size-3.5 shrink-0" />
                     <span className="min-w-0 flex-1 break-words">{error}</span>
                   </div>
@@ -344,7 +344,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
                   )}
                 </Card>
                 <Card title={tr('piezas.item.uso')} action={<CopyButton text={usage} className="h-7" />}>
-                  <CodeView code={usage} lang="tsx" maxHeight={220} bare className="-mx-4 -mb-4 border-t" />
+                  <CodeView code={usage} lang="tsx" maxHeight={220} bare className="-mx-4 -mb-4" />
                 </Card>
               </aside>
             </div>
@@ -355,7 +355,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
           {tab === 'playground' && (
             <Suspense
               fallback={
-                <div className="grid h-[560px] place-items-center rounded-2xl border bg-card text-sm text-muted-foreground">
+                <div className="grid h-[560px] place-items-center rounded-2xl bg-card text-sm text-muted-foreground">
                   <span className="flex items-center gap-2">
                     <Loader2 className="size-4 animate-spin" /> {tr('piezas.item.cargando_editor')}
                   </span>
@@ -396,7 +396,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
               )}
             </dl>
             {item.source.licenseKind === 'restricted' && (
-              <p role="note" className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-900 dark:text-rose-200">
+              <p role="note" className="mt-3 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-900 dark:text-rose-200">
                 <b className="font-semibold">{tr('piezas.item.uso_privado')}</b>{tr('piezas.item.uso_privado_texto')}
               </p>
             )}
@@ -436,7 +436,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
 
         {/* anterior / siguiente */}
         {(prev || next) && (
-          <nav aria-label={tr('piezas.item.piezas_vecinas')} className="mt-12 grid gap-3 border-t pt-6 sm:grid-cols-2">
+          <nav aria-label={tr('piezas.item.piezas_vecinas')} className="mt-12 grid gap-3 pt-6 sm:grid-cols-2">
             {prev ? <PagerCard item={prev} dir="prev" /> : <span />}
             {next && <PagerCard item={next} dir="next" />}
           </nav>
@@ -453,7 +453,7 @@ function ItemView({ item }: { item: ManifestEntry }) {
 
 function Card({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="min-w-0 overflow-hidden rounded-2xl border bg-card p-4 shadow-xs">
+    <section className="min-w-0 overflow-hidden rounded-2xl bg-card p-4">
       <div className="mb-3 flex min-h-7 items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">{title}</h2>
         {action}
@@ -467,7 +467,7 @@ function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange:
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   const tr = useT()
   return (
-    <div role="tablist" aria-label={tr('piezas.item.secciones_pieza')} className="mt-6 flex gap-1 border-b">
+    <div role="tablist" aria-label={tr('piezas.item.secciones_pieza')} className="mt-6 flex gap-1">
       {tabs.map((t, k) => (
         <button
           key={t.key}
@@ -490,8 +490,8 @@ function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange:
             refs.current[n]?.focus()
           }}
           className={cn(
-            '-mb-px flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors focus-visible:rounded-t-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4',
-            value === t.key ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+            'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-4',
+            value === t.key ? 'bg-card text-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
           )}
         >
           {t.icon}
@@ -514,7 +514,7 @@ function Segmented<T extends string>({
   options: { value: T; label: string; icon?: ReactNode; iconOnly?: boolean }[]
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex rounded-lg border bg-muted/50 p-0.5">
+    <div role="radiogroup" aria-label={label} className="flex rounded-lg bg-muted/50 p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
@@ -526,7 +526,7 @@ function Segmented<T extends string>({
           onClick={() => onChange(o.value)}
           className={cn(
             'flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-3.5',
-            value === o.value && 'bg-background text-foreground shadow-xs',
+            value === o.value && 'bg-background text-foreground',
           )}
         >
           {o.icon}
@@ -560,7 +560,7 @@ function PagerCard({ item, dir }: { item: ManifestIndexEntry; dir: 'prev' | 'nex
       to="/book/$lib/$name"
       params={{ lib: item.library, name: item.name }}
       className={cn(
-        'group flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-xs transition-colors hover:border-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+        'group flex items-center gap-3 rounded-2xl bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         dir === 'next' && 'sm:col-start-2 sm:flex-row-reverse sm:text-right',
       )}
     >

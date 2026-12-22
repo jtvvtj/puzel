@@ -119,7 +119,7 @@ function DrawerOverride() {
 
   return (
     <div className="flex flex-col gap-3 p-3 text-sm">
-      <label data-tour="search" className="flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
+      <label data-tour="search" className="flex items-center gap-2 rounded-md bg-[var(--campo)] px-2 py-1.5">
         <Search size={14} className="opacity-60" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('pantalla-lienzo.canvas.buscar_placeholder', { n: webItems.length })} className="w-full bg-transparent outline-none" />
       </label>

@@ -1,0 +1,2 @@
+MIT License — fixture sintética escrita para las pruebas de arquitectura de Puzel (2026-12-22).
+Representa una SPA que solo deja hostnames de Railway, Supabase, Firebase, CloudFront, API Gateway y Vercel en el código.

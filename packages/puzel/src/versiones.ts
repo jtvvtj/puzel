@@ -7,11 +7,12 @@
  * app, en .puzel/versiones/<id>.
  */
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { abiertaDe, carpetaDe } from './abiertas'
 import { sinEnlaces } from './comprobar/codigo'
-import { ARBOL_VACIO, correr, gitDirDe, GitError, identidad, revisarConfig, type Opciones } from './git'
+import { ARBOL_VACIO, correr, esInterno, gitDirDe, GitError, identidad, INTERNOS, revisarConfig, SIN_INTERNOS, type Opciones } from './git'
 import { t as tr } from './idioma'
 
 /** quien: «Tú», «Chat», «IA en la terminal», «Afuera»… (vacío en las de antes). archivos: los que cambió esa versión. */
@@ -115,13 +116,73 @@ export function guardarCopia(raiz: string, id: string, repo: string): boolean {
 /** Todo menos los datos y las claves, aunque la propia app diga que se ignore. */
 const anadir = (raiz: string, id: string) => {
   sinRepos(carpetaDe(raiz, id))
-  git(raiz, id, ['add', '-A', ...(abiertaDe(raiz, id) ? [] : ['--force']), '--', '.', ...fuera])
+  // en una carpeta abierta (sin --force), excluir por nombre algo que su .gitignore ya ignora (p. ej. .claude/) hace que
+  // `git add` termine con error aunque agregue lo demás: ahí no se excluyen por nombre y los saca la línea de abajo
+  const abierta = !!abiertaDe(raiz, id)
+  git(raiz, id, ['add', '-A', ...(abierta ? [] : ['--force']), '--', '.', ...fuera, ...(abierta ? [] : SIN_INTERNOS)])
+  // lo de Puzel y de las IA (DE_PUZEL) no entra, tampoco si un punto de antes lo había guardado
+  git(raiz, id, ['rm', '--cached', '-r', '-q', '-f', '--ignore-unmatch', '--', ...INTERNOS])
   // los ejemplos de configuración sí van: no traen claves
   for (const f of ['.env.ejemplo', '.env.example']) if (existsSync(join(carpetaDe(raiz, id), f))) git(raiz, id, ['add', '--force', '--', f])
 }
 const ultimoPunto = (raiz: string, id: string) => {
   const r = git(raiz, id, ['rev-parse', '--verify', '-q', `${REF}^{commit}`], undefined, true)
   return ID.test(r) ? r : null
+}
+
+// ── La configuración de las IA (no entra en los puntos) ─────────────────────────────────────────────────────────────
+/**
+ * Los archivos con los que una IA decide qué puede hacer sola: ganchos y permisos (.claude/), servidores MCP (.mcp.json),
+ * la configuración y los complementos de OpenCode. Los puntos de regreso no los guardan (no son de la app), así que volver
+ * atrás no los deshace: si una IA dejó ahí un gancho o un servidor nuevo, sigue ahí. Por eso cada punto anota su huella y
+ * «Volver a este momento» dice qué cambió desde entonces, sin borrar nada solo.
+ */
+const CONFIG_IA = ['.claude', '.opencode', '.mcp.json', 'opencode.json']
+export interface CambioConfigIA { ruta: string; como: 'nuevo' | 'cambiado' | 'borrado' }
+export function huellasConfigIA(dir: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  let n = 0
+  const ver = (rel: string) => {
+    if (n++ > 3000) return
+    const p = join(dir, rel)
+    let st
+    try {
+      st = lstatSync(p)
+    } catch {
+      return
+    }
+    if (st.isSymbolicLink()) out[rel] = 'enlace:' + readlinkSync(p)
+    else if (st.isDirectory()) {
+      for (const h of readdirSync(p)) if (h !== 'node_modules' && h !== '.git') ver(`${rel}/${h}`)
+    } else if (st.isFile()) out[rel] = st.size > 5_000_000 ? `grande:${st.size}:${st.mtimeMs}` : createHash('sha1').update(readFileSync(p)).digest('hex')
+  }
+  for (const r of CONFIG_IA) ver(r)
+  return out
+}
+export function compararConfigIA(antes: Record<string, string>, ahora: Record<string, string>): CambioConfigIA[] {
+  const xs: CambioConfigIA[] = []
+  for (const [r, h] of Object.entries(ahora)) if (!(r in antes)) xs.push({ ruta: r, como: 'nuevo' })
+    else if (antes[r] !== h) xs.push({ ruta: r, como: 'cambiado' })
+  for (const r of Object.keys(antes)) if (!(r in ahora)) xs.push({ ruta: r, como: 'borrado' })
+  return xs.sort((a, b) => (a.ruta < b.ruta ? -1 : 1))
+}
+const archivoConfigIA = (raiz: string, id: string) => join(base(raiz, id), 'config-ia.json')
+function leerConfigIA(raiz: string, id: string): Record<string, Record<string, string>> {
+  try {
+    const x = JSON.parse(readFileSync(archivoConfigIA(raiz, id), 'utf8'))
+    return x && typeof x === 'object' && !Array.isArray(x) ? x : {}
+  } catch {
+    return {}
+  }
+}
+/** La huella del punto se anota la primera vez que se guarda (cómo estaba en ese momento); se guardan las últimas 300. */
+function anotarConfigIA(raiz: string, id: string, h: string) {
+  const todo = leerConfigIA(raiz, id)
+  if (todo[h]) return
+  todo[h] = huellasConfigIA(carpetaDe(raiz, id))
+  const ks = Object.keys(todo)
+  for (const k of ks.slice(0, Math.max(0, ks.length - 300))) delete todo[k]
+  writeFileSync(archivoConfigIA(raiz, id), JSON.stringify(todo))
 }
 
 /** Guarda cómo está ahora. Si no cambió nada desde la última, devuelve esa. */
@@ -139,6 +200,7 @@ export function guardarVersion(raiz: string, id: string, texto: string, fotos?: 
     h = git(raiz, id, ['commit-tree', arbol, ...(antes ? ['-p', antes] : []), '-F', '-'], msj)
     git(raiz, id, ['update-ref', '-m', 'Puzel', REF, h, antes ?? ''])
   }
+  if (h) anotarConfigIA(raiz, id, h)
   for (const t of ['computador', 'celular']) if (fotos && existsSync(join(fotos, `${t}.png`))) copyFileSync(join(fotos, `${t}.png`), join(b, `${h}-${t}.png`))
   return versiones(raiz, id).find((v) => v.id === h)!
 }
@@ -156,13 +218,24 @@ export function versiones(raiz: string, id: string): Version[] {
     const [h, cuando, ...t] = cab!.split('\t')
     const sub = t.join(' ').replace(/\0/g, '')
     const q = /^\[([^\]]{1,40})\] (.*)$/.exec(sub)
-    const archivos = resto.join('\n').split('\0').map((x) => x.trim()).filter(Boolean)
+    const archivos = resto.join('\n').split('\0').map((x) => x.trim()).filter((x) => x && !esInterno(x))
     return { id: h!, cuando: cuando!, texto: (q ? q[2]! : sub).trim(), foto: existsSync(join(b, `${h}-computador.png`)), ...(q ? { quien: q[1] } : {}), archivos }
   })
 }
 
 /** Deja la carpeta igual a ese árbol, solo en lo que entra en los puntos (datos, claves y paquetes no se tocan). */
-const ponerArbol = (raiz: string, id: string, arbol: string) => git(raiz, id, ['read-tree', '--reset', '-u', arbol])
+const ponerArbol = (raiz: string, id: string, arbol: string) => git(raiz, id, ['read-tree', '--reset', '-u', sinInternos(raiz, id, arbol)])
+/** El mismo árbol sin lo de Puzel ni de las IA: los puntos de antes pudieron guardarlo, y volver no debe pisarlo. */
+function sinInternos(raiz: string, id: string, arbol: string): string {
+  const indice = join(base(raiz, id), 'indice-filtro')
+  try {
+    git(raiz, id, ['read-tree', arbol], undefined, false, { indice })
+    git(raiz, id, ['rm', '--cached', '-r', '-q', '-f', '--ignore-unmatch', '--', ...INTERNOS], undefined, false, { indice })
+    return git(raiz, id, ['write-tree'], undefined, false, { indice })
+  } finally {
+    rmSync(indice, { force: true })
+  }
+}
 
 /**
  * «Deshacer solo este cambio»: quita lo que hizo esa versión y deja lo que vino después, de quien sea. Si algo de después
@@ -199,7 +272,7 @@ export function cambiados(raiz: string, id: string): string[] {
   if (!v) return []
   sinEnlaces(carpetaDe(raiz, id))
   anadir(raiz, id)
-  return git(raiz, id, ['diff', '--no-ext-diff', '--cached', '--name-only', '-z', v.id]).split('\0').filter(Boolean)
+  return git(raiz, id, ['diff', '--no-ext-diff', '--cached', '--name-only', '-z', v.id]).split('\0').filter((x) => x && !esInterno(x))
 }
 export function renglonesNuevos(raiz: string, id: string, ruta: string): [desde: number, cuantos: number][] {
   const v = versiones(raiz, id)[1]
@@ -209,10 +282,15 @@ export function renglonesNuevos(raiz: string, id: string, ruta: string): [desde:
   return [...git(raiz, id, ['diff', '--no-ext-diff', '--no-textconv', '--cached', '-U0', v.id, '--', `:(literal)${ruta}`]).matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)].map((m): [number, number] => [Number(m[1]), m[2] === undefined ? 1 : Number(m[2])]).filter(([, n]) => n > 0)
 }
 
-/** Deja la app como estaba en esa versión (lo de ahora queda guardado). Dice si cambiaron los paquetes. */
-export function volverA(raiz: string, id: string, v: string): { paquetes: boolean } {
+/**
+ * Deja la app como estaba en esa versión (lo de ahora queda guardado). Dice si cambiaron los paquetes y qué archivos de
+ * configuración de las IA cambiaron desde ese punto (`configIA`; null si el punto es de antes de anotarlos). Esos no se tocan.
+ */
+export function volverA(raiz: string, id: string, v: string): { paquetes: boolean; configIA: CambioConfigIA[] | null } {
   if (!ID.test(v) || !versiones(raiz, id).some((x) => x.id === v)) throw new Error(tr('git-cambios.versiones.version_no_existe'))
   const de = versiones(raiz, id).find((x) => x.id === v)!
+  const entonces = leerConfigIA(raiz, id)[v]
+  const configIA = entonces ? compararConfigIA(entonces, huellasConfigIA(carpetaDe(raiz, id))) : null
   guardarVersion(raiz, id, 'Antes de volver atrás')
   const pj = join(carpetaDe(raiz, id), 'package.json')
   const antes = existsSync(pj) ? readFileSync(pj, 'utf8') : ''
@@ -222,7 +300,7 @@ export function volverA(raiz: string, id: string, v: string): { paquetes: boolea
   for (const [f, t] of propios) writeFileSync(f, t)
   const despues = guardarVersion(raiz, id, `Volví a: ${de.texto}`)
   for (const t of ['computador', 'celular']) if (existsSync(join(base(raiz, id), `${v}-${t}.png`)) && !existsSync(join(base(raiz, id), `${despues.id}-${t}.png`))) copyFileSync(join(base(raiz, id), `${v}-${t}.png`), join(base(raiz, id), `${despues.id}-${t}.png`))
-  return { paquetes: (existsSync(pj) ? readFileSync(pj, 'utf8') : '') !== antes }
+  return { paquetes: (existsSync(pj) ? readFileSync(pj, 'utf8') : '') !== antes, configIA }
 }
 export function fotoDe(raiz: string, id: string, v: string, en = 'computador'): Buffer | null {
   const f = join(base(raiz, id), `${v}-${en}.png`)

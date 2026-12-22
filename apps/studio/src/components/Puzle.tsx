@@ -111,4 +111,10 @@ export function Muro({ hechas, total, className }: { hechas: number; total: numb
     </svg>
   )
 }
-export const Logo = ({ className }: { className?: string }) => <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className={cn('size-6', className)} />
+/** El logo de Puzel: una pieza cuadrada con una muesca redonda hacia adentro en cada lado (mismo dibujo que src/assets/logo-puzel.svg). */
+export const LOGO_PIEZA = 'M2 2H9.5v1a2.5 2.5 0 0 0 5 0V2H22v7.5h-1a2.5 2.5 0 0 0 0 5h1V22h-7.5v-1a2.5 2.5 0 0 0-5 0v1H2v-7.5h1a2.5 2.5 0 0 0 0-5H2Z'
+export const Logo = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={cn('size-6 shrink-0 fill-[#2f6fd6] dark:fill-[#3d8fd1]', className)}>
+    <path d={LOGO_PIEZA} />
+  </svg>
+)

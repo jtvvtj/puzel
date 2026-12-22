@@ -47,14 +47,17 @@
   --enlace: #1f6a8c;
   --sidebar: #e9edef;
   --sidebar-border: #dde2e5;
-  /* botón gris con relieve */
-  --g1: #ffffff;
-  --g2: #e6ebee;
-  --gb: #b4bfc5;
-  --gt: #14181a;
-  --gbrillo: #ffffff;
-  --gtexto: 0 1px 0 rgb(255 255 255 / 0.8);
-  --gsombra: 0 1px 2px rgb(20 40 50 / 0.18), 0 3px 8px rgb(20 40 50 / 0.08);
+  /* botones planos: primario azul, secundario gris de tono, peligro rojo */
+  --boton: #2f6fd6;
+  --boton-encima: #295fbd;
+  --boton-gris: #dce2e5;
+  --boton-gris-encima: #cfd6da;
+  --boton-rojo: #a8352c;
+  --boton-rojo-encima: #8f2b23;
+  --campo: #e9eef1;
+  --pestana-activa: #ffffff;
+  --lado-activo: #ffffff;
+  --lado-encima: rgb(20 24 26 / 0.05);
   color-scheme: light;
 }
 
@@ -83,13 +86,16 @@
   --enlace: #62b4d8;
   --sidebar: #080909;
   --sidebar-border: #2a2b2c;
-  --g1: #5c6064;
-  --g2: #404448;
-  --gb: #7a7f83;
-  --gt: #ffffff;
-  --gbrillo: rgb(255 255 255 / 0.2);
-  --gtexto: 0 1px 1px rgb(0 0 0 / 0.45);
-  --gsombra: 0 1px 2px rgb(0 0 0 / 0.55), 0 3px 8px rgb(0 0 0 / 0.22);
+  --boton: #2f6fd6;
+  --boton-encima: #295fbd;
+  --boton-gris: #313336;
+  --boton-gris-encima: #3c3f43;
+  --boton-rojo: #a8352c;
+  --boton-rojo-encima: #b9433a;
+  --campo: #26282b;
+  --pestana-activa: #313336;
+  --lado-activo: #222427;
+  --lado-encima: rgb(255 255 255 / 0.05);
   color-scheme: dark;
 }
 
@@ -132,25 +138,23 @@ body {
 }
 
 @layer components {
-  /* botones con relieve: se hunden al apretarlos */
+  /* botones planos, como en un editor de código: relleno de color, sin borde, sin degradado ni sombra */
   .pz-azul,
   .pz-gris,
   .pz-rojo {
-    border: 1px solid var(--pb);
-    background: linear-gradient(180deg, var(--p1), var(--p2));
+    border: 0;
+    background: var(--p1);
     color: var(--pt);
-    text-shadow: var(--ps);
-    box-shadow: inset 0 1px 0 var(--ph), var(--gsombra);
   }
-  .pz-azul { --p1: #2c7fa5; --p2: #1d607f; --pb: #63b4d6; --pt: #fff; --ps: 0 1px 1px rgb(0 0 0 / 0.4); --ph: rgb(255 255 255 / 0.3); }
-  .pz-rojo { --p1: #b5443b; --p2: #8a2e26; --pb: #dd8178; --pt: #fff; --ps: 0 1px 1px rgb(0 0 0 / 0.4); --ph: rgb(255 255 255 / 0.26); }
-  .pz-gris { --p1: var(--g1); --p2: var(--g2); --pb: var(--gb); --pt: var(--gt); --ps: var(--gtexto); --ph: var(--gbrillo); }
+  .pz-azul { --p1: var(--boton); --p2: var(--boton-encima); --pt: #fff; }
+  .pz-rojo { --p1: var(--boton-rojo); --p2: var(--boton-rojo-encima); --pt: #fff; }
+  .pz-gris { --p1: var(--boton-gris); --p2: var(--boton-gris-encima); --pt: var(--foreground); }
   .pz-azul:hover,
   .pz-gris:hover,
-  .pz-rojo:hover { filter: brightness(1.08); }
+  .pz-rojo:hover,
   .pz-azul:active,
   .pz-gris:active,
-  .pz-rojo:active { background: var(--p2); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3); filter: none; }
+  .pz-rojo:active { background: var(--p2); }
   /* fondo punteado de los escenarios de preview */
   .puzel-dots {
     background-image: radial-gradient(color-mix(in oklch, var(--foreground) 11%, transparent) 1px, transparent 1px);
@@ -216,8 +220,7 @@ body {
   .puzel-range::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 999px;
-    background: var(--muted);
-    box-shadow: inset 0 0 0 1px var(--border);
+    background: var(--boton-gris);
   }
   .puzel-range::-moz-range-track {
     height: 4px;
@@ -231,15 +234,15 @@ body {
     height: 16px;
     border-radius: 999px;
     background: var(--background);
-    border: 2px solid var(--primary);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+    border: 0;
+    background: var(--primary);
   }
   .puzel-range::-moz-range-thumb {
     width: 12px;
     height: 12px;
     border-radius: 999px;
-    background: var(--background);
-    border: 2px solid var(--primary);
+    background: var(--primary);
+    border: 0;
   }
   .puzel-range:focus-visible {
     outline: 2px solid var(--ring);

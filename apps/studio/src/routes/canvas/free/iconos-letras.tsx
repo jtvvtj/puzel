@@ -44,12 +44,12 @@ export function BuscadorIconos({ alElegir, alCerrar }: { alElegir: (lucide: stri
   const [q, setQ] = useState('')
   const ver = ICONOS_BOTON.filter((x) => !q.trim() || `${x.nombre} ${x.busca}`.toLowerCase().includes(q.trim().toLowerCase()))
   return (
-    <section aria-label={t('pantalla-lienzo.iconos.elegir_aria')} className="rounded-xl border bg-card p-2.5" onKeyDown={(e) => e.key === 'Escape' && alCerrar()}>
+    <section aria-label={t('pantalla-lienzo.iconos.elegir_aria')} className="rounded-xl bg-card p-2.5" onKeyDown={(e) => e.key === 'Escape' && alCerrar()}>
       <div className="mb-2 flex items-center justify-between gap-2">
         <h4 className="text-[13px] font-semibold">{t('pantalla-lienzo.iconos.elige')}</h4>
         <button type="button" onClick={alCerrar} aria-label={t('pantalla-lienzo.iconos.cerrar_aria')} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent"><X className="size-4" /></button>
       </div>
-      <label className="mb-2 flex items-center gap-2 rounded-md border bg-background px-2 py-1.5">
+      <label className="mb-2 flex items-center gap-2 rounded-md bg-[var(--campo)] px-2 py-1.5">
         <Search size={14} className="opacity-60" aria-hidden />
         <input autoFocus type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('pantalla-lienzo.iconos.buscar_placeholder')} className="w-full bg-transparent outline-none" aria-label={t('pantalla-lienzo.iconos.buscar_aria')} />
       </label>
@@ -57,7 +57,7 @@ export function BuscadorIconos({ alElegir, alCerrar }: { alElegir: (lucide: stri
         {ver.map((x) => {
           const I = x.I as Icono
           return (
-            <button key={x.lucide} type="button" title={x.nombre} aria-label={t('pantalla-lienzo.iconos.agregar_aria', { nombre: x.nombre.toLowerCase() })} onClick={() => alElegir(x.lucide, x.nombre)} className="grid aspect-square place-items-center rounded-lg border bg-background hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+            <button key={x.lucide} type="button" title={x.nombre} aria-label={t('pantalla-lienzo.iconos.agregar_aria', { nombre: x.nombre.toLowerCase() })} onClick={() => alElegir(x.lucide, x.nombre)} className="grid aspect-square place-items-center rounded-lg bg-background hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
               <I className="size-5" aria-hidden />
             </button>
           )

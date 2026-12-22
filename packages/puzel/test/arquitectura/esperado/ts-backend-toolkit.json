@@ -1,0 +1,502 @@
+{
+ "id": "ts-backend-toolkit",
+ "repo": "muneebhashone/typescript-backend-toolkit",
+ "url": "https://github.com/muneebhashone/typescript-backend-toolkit",
+ "commit": "33050db22988cbf3d59c15b083b84cec74ba56bd",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Express/TypeScript + MongoDB + Redis + BullMQ (colas en proceso) + Socket.io + S3/R2 + correo multi-proveedor",
+ "resumen": "API Express con OpenAPI. MongoDB (Mongoose), Redis (ioredis) como caché y backend de BullMQ; colas declaradas con Queue() que crea también el Worker en el MISMO proceso. Cola de limpieza de sesiones repetida por cron (SESSION_CLEANUP_CRON). Cola ResetPasswordQueue declarada pero nunca se encola (forgetPassword solo guarda el código). Bull Board en /queues. Socket.io (plugin realtime). Archivos: S3 por defecto, R2 o local (STORAGE_PROVIDER). Correo: SMTP/Resend/Mailgun según configuración. Google OAuth por fetch. packages/create-tbk-app/templates/** son plantillas .hbs del generador, NO parte de la app.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Cliente de la API",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador",
+     "movil"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/plugins/realtime/handlers.ts",
+     "linea": 5,
+     "extracto": "io.on('connection', (socket) => {"
+    }
+   ]
+  },
+  {
+   "id": "servidor:api",
+   "nombre": "API Express",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "api",
+     "web"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/main.ts",
+     "linea": 27,
+     "extracto": "server.listen(selectedPort, () => {"
+    },
+    {
+     "archivo": "src/modules/upload/upload.router.ts",
+     "linea": 11,
+     "extracto": "uploadRouter.post("
+    }
+   ],
+   "tecnologia": "Express + TypeScript"
+  },
+  {
+   "id": "servidor:worker",
+   "nombre": "Workers BullMQ (en proceso)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "worker",
+     "cron"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/queue.ts",
+     "linea": 44,
+     "extracto": "const worker = new Worker<Payload>(name, handler, {"
+    },
+    {
+     "archivo": "src/queues/session-cleanup.queue.ts",
+     "linea": 67,
+     "extracto": "repeat: {"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "servidor",
+     "tipo": [
+      "cron"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servidor:ws",
+   "nombre": "Socket.io",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "tiempo-real"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/plugins/realtime/index.ts",
+     "linea": 23,
+     "extracto": "const io = new RealtimeServer(server, {"
+    },
+    {
+     "archivo": "src/plugins/realtime/handlers.ts",
+     "linea": 5,
+     "extracto": "io.on('connection', (socket) => {"
+    }
+   ]
+  },
+  {
+   "id": "datos:mongodb",
+   "nombre": "MongoDB (Mongoose)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "mongodb",
+     "mongo"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/database.ts",
+     "linea": 18,
+     "extracto": "await mongoose.connect(config.MONGO_DATABASE_URL);"
+    },
+    {
+     "archivo": "docker-compose.yml",
+     "linea": 3,
+     "extracto": "image: mongo:5.0.2"
+    }
+   ]
+  },
+  {
+   "id": "datos:redis",
+   "nombre": "Redis (caché + BullMQ)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cache",
+     "cola"
+    ],
+    "proveedor": [
+     "redis",
+     "bullmq"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/cache.ts",
+     "linea": 2,
+     "extracto": "import Redis from 'ioredis';"
+    },
+    {
+     "archivo": "src/lib/queue.ts",
+     "linea": 39,
+     "extracto": "const queue = new BullQueue<Payload>(name, {"
+    }
+   ],
+   "coincideTambien": [
+    {
+     "capa": "datos",
+     "tipo": [
+      "cola"
+     ]
+    },
+    {
+     "capa": "datos",
+     "tipo": [
+      "cache"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aws:s3",
+   "nombre": "Amazon S3 / Cloudflare R2",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "aws",
+     "s3",
+     "cloudflare",
+     "r2"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/storage.ts",
+     "linea": 59,
+     "extracto": "this.client = new S3Client(s3Config);"
+    },
+    {
+     "archivo": "src/lib/storage.ts",
+     "linea": 67,
+     "extracto": "const command = new PutObjectCommand({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:correo",
+   "nombre": "Correo (SMTP / Resend / Mailgun)",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "resend",
+     "mailgun",
+     "smtp",
+     "nodemailer"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/lib/email.ts",
+     "linea": 107,
+     "extracto": "this.transporter = nodemailer.createTransport({"
+    },
+    {
+     "archivo": "src/lib/email.ts",
+     "linea": 170,
+     "extracto": "this.client = new Resend(config.RESEND_API_KEY);"
+    },
+    {
+     "archivo": "src/lib/email.ts",
+     "linea": 45,
+     "extracto": "const mailgun = new Mailgun(formData);"
+    }
+   ],
+   "nota": "Proveedor elegido por configuración; además el correo de reset no se envía en ningún flujo"
+  },
+  {
+   "id": "terceros:google",
+   "nombre": "Google OAuth",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "auth",
+     "tercero"
+    ],
+    "proveedor": [
+     "google"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/utils/google-oauth.utils.ts",
+     "linea": 51,
+     "extracto": "const url = 'https://oauth2.googleapis.com/token';"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "servidor:api",
+   "a": "datos:mongodb",
+   "protocolo": [
+    "sdk",
+    "interno",
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/database.ts",
+     "linea": 18,
+     "extracto": "await mongoose.connect(config.MONGO_DATABASE_URL);"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/queues/session-cleanup.queue.ts",
+     "linea": 63,
+     "extracto": "await SessionCleanupQueue.add("
+    }
+   ]
+  },
+  {
+   "de": "servidor:worker",
+   "a": "datos:redis",
+   "protocolo": [
+    "redis",
+    "cola"
+   ],
+   "modo": "asincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/queue.ts",
+     "linea": 44,
+     "extracto": "const worker = new Worker<Payload>(name, handler, {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "aws:s3",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/lib/storage.ts",
+     "linea": 67,
+     "extracto": "const command = new PutObjectCommand({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:api",
+   "a": "terceros:google",
+   "protocolo": [
+    "https",
+    "rest"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "src/utils/google-oauth.utils.ts",
+     "linea": 51,
+     "extracto": "const url = 'https://oauth2.googleapis.com/token';"
+    }
+   ]
+  },
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:ws",
+   "protocolo": [
+    "websocket"
+   ],
+   "modo": "asincrona",
+   "acceso": "ambas",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "src/plugins/realtime/handlers.ts",
+     "linea": 5,
+     "extracto": "io.on('connection', (socket) => {"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "archivo",
+   "nombre": "Subir avatar",
+   "disparador": "POST /upload",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:api",
+     "accion": "POST multipart",
+     "evidencia": {
+      "archivo": "src/modules/upload/upload.router.ts",
+      "linea": 11,
+      "extracto": "uploadRouter.post("
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:api",
+     "a": "aws:s3",
+     "accion": "PutObject",
+     "evidencia": {
+      "archivo": "src/lib/storage.ts",
+      "linea": 67,
+      "extracto": "const command = new PutObjectCommand({"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tarea",
+   "nombre": "Limpieza de sesiones",
+   "disparador": "cron SESSION_CLEANUP_CRON",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:api",
+     "a": "datos:redis",
+     "accion": "agenda trabajo repetido",
+     "evidencia": {
+      "archivo": "src/queues/session-cleanup.queue.ts",
+      "linea": 63,
+      "extracto": "await SessionCleanupQueue.add("
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:worker",
+     "a": "datos:redis",
+     "accion": "procesa limpieza",
+     "evidencia": {
+      "archivo": "src/lib/queue.ts",
+      "linea": 44,
+      "extracto": "const worker = new Worker<Payload>(name, handler, {"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "no existe el flujo «olvidé contraseña → correo»: ResetPasswordQueue nunca se encola",
+   "coincide": {
+    "flujo": {
+     "tipo": [
+      "cuenta",
+      "tarea",
+      "otro"
+     ],
+     "nombreRe": "(?i)(reset|olvid|contrase|password)"
+    }
+   }
+  },
+  {
+   "motivo": "las plantillas .hbs de packages/create-tbk-app no son la app (no duplicar componentes desde ahí)",
+   "coincide": {
+    "evidenciaRe": "^packages/create-tbk-app/templates/"
+   }
+  },
+  {
+   "motivo": "no hay Postgres",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "postgres"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "compose",
+   "github-actions"
+  ],
+  "nota": "compose solo con mongo+redis (dev); workflows publican paquetes npm, no despliegan la app."
+ },
+ "notasSenior": [
+  "Workers BullMQ en el mismo proceso que la API: escalar la API escala workers; un trabajo pesado bloquea el event loop.",
+  "Redis compartido para caché y colas: maxmemory-policy debe ser noeviction o se pierden trabajos.",
+  "Socket.io con varias réplicas necesita adaptador Redis.",
+  "Cola de reset declarada y sin uso: deuda."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "bucket S3/R2 (AWS_S3_BUCKET / R2_BUCKET)"
+  ],
+  "noSeSabe": [
+   "bucket real, su región efectiva y permisos",
+   "proveedor de correo en producción",
+   "dónde corren Mongo y Redis"
+  ]
+ }
+}

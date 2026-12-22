@@ -1,0 +1,614 @@
+{
+ "id": "taxhacker",
+ "repo": "vas3k/TaxHacker",
+ "url": "https://github.com/vas3k/TaxHacker",
+ "commit": "97f8a59af4361b8e772752204617098e17f299e2",
+ "clonado": "2026-12-22",
+ "version": 1,
+ "licencia": "MIT",
+ "categoria": "Next.js + Prisma Postgres + Better Auth + LLMs (OpenAI/Gemini/Mistral) + Stripe + Resend + IMAP + cron en contenedor; deploy por SSH con compose",
+ "resumen": "App contable con IA. Next.js (app router, server actions y rutas API), Prisma → Postgres, Better Auth (OTP por correo con Resend), análisis de recibos con LLM vía LangChain (OpenAI, Google Gemini o Mistral según ajustes del usuario) con un limitador de concurrencia EN MEMORIA (no cola), archivos en disco local (UPLOAD_PATH, volumen), sincronización de correo IMAP (cron cada 5 min en contenedor «cron» aparte), Stripe (checkout, portal y webhook) para la versión nube, Sentry. Producción: docker-compose.production.yml (app + cron) desplegado por SSH desde GitHub Actions; Postgres NO está en el compose: vive en el host (host.docker.internal), instalado a mano.",
+ "componentes": [
+  {
+   "id": "cliente:navegador",
+   "nombre": "Navegador",
+   "coincide": {
+    "capa": "cliente",
+    "tipo": [
+     "navegador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/auth-client.ts",
+     "linea": 1,
+     "extracto": "import { createAuthClient } from \"better-auth/client\""
+    }
+   ]
+  },
+  {
+   "id": "servidor:web",
+   "nombre": "Next.js (app router)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "web",
+     "api"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/unsorted/analyze/route.ts",
+     "linea": 104,
+     "extracto": "const results = await analyzeTransaction(prompt, schema, attachments, file.id, user.id)"
+    },
+    {
+     "archivo": "app/api/stripe/webhook/route.ts",
+     "linea": 22,
+     "extracto": "event = stripeClient.webhooks.constructEvent(body, signature, config.stripe.webhookSecret)"
+    }
+   ],
+   "tecnologia": "Next.js"
+  },
+  {
+   "id": "servidor:cron",
+   "nombre": "Contenedor cron (sync de correo cada 5 min)",
+   "coincide": {
+    "capa": "servidor",
+    "tipo": [
+     "cron",
+     "worker"
+    ]
+   },
+   "origen": "config",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "etc/crontab",
+     "linea": 4,
+     "extracto": "*/5 * * * * set -a; . /etc/cron.env; cd /app && npm run email:sync >> /var/log/cron.log 2>&1"
+    },
+    {
+     "archivo": "docker-compose.production.yml",
+     "linea": 41,
+     "extracto": "entrypoint: [\"docker-cron-entrypoint.sh\"]"
+    }
+   ]
+  },
+  {
+   "id": "datos:postgres",
+   "nombre": "Postgres (Prisma)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "base"
+    ],
+    "proveedor": [
+     "postgres"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "prisma/schema.prisma",
+     "linea": 10,
+     "extracto": "provider = \"postgresql\""
+    }
+   ]
+  },
+  {
+   "id": "datos:archivos",
+   "nombre": "Disco local (UPLOAD_PATH)",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "archivos"
+    ],
+    "proveedor": [
+     "disco",
+     "local",
+     "computador"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/files.ts",
+     "linea": 7,
+     "extracto": "export const FILE_UPLOAD_PATH = path.resolve(process.env.UPLOAD_PATH || \"./uploads\")"
+    }
+   ]
+  },
+  {
+   "id": "terceros:openai",
+   "nombre": "OpenAI",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "ia"
+    ],
+    "proveedor": [
+     "openai"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "ai/providers/llmProvider.ts",
+     "linea": 59,
+     "extracto": "model = new ChatOpenAI({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:google",
+   "nombre": "Google Gemini",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "ia"
+    ],
+    "proveedor": [
+     "google",
+     "gemini"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "ai/providers/llmProvider.ts",
+     "linea": 65,
+     "extracto": "model = new ChatGoogleGenerativeAI({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:mistral",
+   "nombre": "Mistral",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "ia"
+    ],
+    "proveedor": [
+     "mistral"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "ai/providers/llmProvider.ts",
+     "linea": 3,
+     "extracto": "import { ChatMistralAI } from \"@langchain/mistralai\""
+    }
+   ]
+  },
+  {
+   "id": "terceros:stripe",
+   "nombre": "Stripe",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "pagos"
+    ],
+    "proveedor": [
+     "stripe"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/stripe/checkout/route.ts",
+     "linea": 23,
+     "extracto": "const session = await stripeClient.checkout.sessions.create({"
+    }
+   ]
+  },
+  {
+   "id": "terceros:resend",
+   "nombre": "Resend",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo"
+    ],
+    "proveedor": [
+     "resend"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/email.ts",
+     "linea": 7,
+     "extracto": "export const resend = new Resend(config.email.apiKey)"
+    }
+   ]
+  },
+  {
+   "id": "terceros:imap",
+   "nombre": "Buzón IMAP del usuario",
+   "coincide": {
+    "capa": "terceros",
+    "tipo": [
+     "correo",
+     "tercero"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "lib/email-sync/imap-client.ts",
+     "linea": 22,
+     "extracto": "const connection = await imaps.connect(buildImapConfig(config))"
+    }
+   ]
+  },
+  {
+   "id": "obs:sentry",
+   "nombre": "Sentry",
+   "coincide": {
+    "capa": "observabilidad",
+    "tipo": [
+     "errores"
+    ],
+    "proveedor": [
+     "sentry"
+    ]
+   },
+   "origen": "codigo",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "sentry.server.config.ts",
+     "linea": 7,
+     "extracto": "Sentry.init({"
+    }
+   ]
+  }
+ ],
+ "interacciones": [
+  {
+   "de": "cliente:navegador",
+   "a": "servidor:web",
+   "protocolo": [
+    "https",
+    "rest",
+    "rsc"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/unsorted/analyze/route.ts",
+     "linea": 104,
+     "extracto": "const results = await analyzeTransaction(prompt, schema, attachments, file.id, user.id)"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:postgres",
+   "protocolo": [
+    "sql"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/stripe/webhook/route.ts",
+     "linea": 98,
+     "extracto": "await updateUser(user.id, {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:openai",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "lectura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "ai/analyze.ts",
+     "linea": 25,
+     "extracto": "const response = await requestLLM(llmSettings, {"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:stripe",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/stripe/checkout/route.ts",
+     "linea": 23,
+     "extracto": "const session = await stripeClient.checkout.sessions.create({"
+    }
+   ]
+  },
+  {
+   "de": "terceros:stripe",
+   "a": "servidor:web",
+   "protocolo": [
+    "webhook"
+   ],
+   "modo": "asincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "app/api/stripe/webhook/route.ts",
+     "linea": 22,
+     "extracto": "event = stripeClient.webhooks.constructEvent(body, signature, config.stripe.webhookSecret)"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "terceros:resend",
+   "protocolo": [
+    "sdk",
+    "https"
+   ],
+   "modo": "sincrona",
+   "acceso": "escritura",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/email.ts",
+     "linea": 12,
+     "extracto": "return await resend.emails.send({"
+    }
+   ]
+  },
+  {
+   "de": "servidor:web",
+   "a": "datos:archivos",
+   "protocolo": [
+    "archivo"
+   ],
+   "modo": "sincrona",
+   "acceso": "ambas",
+   "obligatorio": true,
+   "evidencia": [
+    {
+     "archivo": "lib/files.ts",
+     "linea": 14,
+     "extracto": "return safePathJoin(FILE_UPLOAD_PATH, user.email)"
+    }
+   ]
+  },
+  {
+   "de": "servidor:cron",
+   "a": "terceros:imap",
+   "protocolo": [
+    "interno",
+    "https"
+   ],
+   "modo": "asincrona",
+   "acceso": "lectura",
+   "obligatorio": false,
+   "evidencia": [
+    {
+     "archivo": "lib/email-sync/imap-client.ts",
+     "linea": 22,
+     "extracto": "const connection = await imaps.connect(buildImapConfig(config))"
+    }
+   ]
+  }
+ ],
+ "flujos": [
+  {
+   "tipo": "ia",
+   "nombre": "Analizar recibo con IA",
+   "disparador": "POST /api/unsorted/analyze",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "cliente:navegador",
+     "a": "servidor:web",
+     "accion": "pide análisis",
+     "evidencia": {
+      "archivo": "app/api/unsorted/analyze/route.ts",
+      "linea": 104,
+      "extracto": "const results = await analyzeTransaction(prompt, schema, attachments, file.id, user.id)"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:archivos",
+     "accion": "lee el archivo",
+     "evidencia": {
+      "archivo": "lib/files.ts",
+      "linea": 14,
+      "extracto": "return safePathJoin(FILE_UPLOAD_PATH, user.email)"
+     }
+    },
+    {
+     "n": 3,
+     "de": "servidor:web",
+     "a": "terceros:openai",
+     "accion": "requestLLM",
+     "evidencia": {
+      "archivo": "ai/analyze.ts",
+      "linea": 25,
+      "extracto": "const response = await requestLLM(llmSettings, {"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "webhook",
+   "nombre": "Webhook de pago",
+   "disparador": "webhook stripe",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "terceros:stripe",
+     "a": "servidor:web",
+     "accion": "POST firmado",
+     "evidencia": {
+      "archivo": "app/api/stripe/webhook/route.ts",
+      "linea": 22,
+      "extracto": "event = stripeClient.webhooks.constructEvent(body, signature, config.stripe.webhookSecret)"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:web",
+     "a": "datos:postgres",
+     "accion": "actualiza usuario/plan",
+     "evidencia": {
+      "archivo": "app/api/stripe/webhook/route.ts",
+      "linea": 98,
+      "extracto": "await updateUser(user.id, {"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tarea",
+   "nombre": "Sincronizar correo",
+   "disparador": "cron */5 * * * *",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:cron",
+     "a": "terceros:imap",
+     "accion": "busca correos",
+     "evidencia": {
+      "archivo": "lib/email-sync/imap-client.ts",
+      "linea": 27,
+      "extracto": "const results = await connection.search(criteria, fetchOptions)"
+     }
+    },
+    {
+     "n": 2,
+     "de": "servidor:cron",
+     "a": "datos:postgres",
+     "accion": "guarda archivos/transacciones",
+     "evidencia": {
+      "archivo": "lib/email-sync/ingest.ts",
+      "linea": 1,
+      "extracto": "import { Prisma } from \"@/prisma/client\""
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "pagar",
+   "nombre": "Pagar",
+   "disparador": "POST /api/stripe/checkout",
+   "obligatorio": true,
+   "pasos": [
+    {
+     "n": 1,
+     "de": "servidor:web",
+     "a": "terceros:stripe",
+     "accion": "checkout session",
+     "evidencia": {
+      "archivo": "app/api/stripe/checkout/route.ts",
+      "linea": 23,
+      "extracto": "const session = await stripeClient.checkout.sessions.create({"
+     }
+    }
+   ]
+  }
+ ],
+ "prohibidos": [
+  {
+   "motivo": "el limitador de concurrencia es en memoria, no una cola externa",
+   "coincide": {
+    "capa": "datos",
+    "tipo": [
+     "cola"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay S3",
+   "coincide": {
+    "capa": "datos",
+    "proveedor": [
+     "aws",
+     "s3"
+    ]
+   }
+  },
+  {
+   "motivo": "no hay Redis",
+   "coincide": {
+    "proveedor": [
+     "redis"
+    ]
+   }
+  }
+ ],
+ "despliegue": {
+  "declarado": [
+   "docker",
+   "compose",
+   "github-actions"
+  ],
+  "evidencia": [
+   {
+    "archivo": "docker-compose.production.yml",
+    "linea": 26,
+    "extracto": "app:"
+   },
+   {
+    "archivo": ".github/workflows/deploy.yml",
+    "linea": 110,
+    "extracto": "printf '%s\\n' \"$SSH_KEY\" > \"$RUNNER_TEMP/deploy.key\""
+   }
+  ],
+  "nota": "Deploy por SSH a un servidor propio; nginx en etc/nginx; Postgres en el host fuera del compose."
+ },
+ "notasSenior": [
+  "Postgres en el host, fuera del IaC/compose: backups y versión desconocidos.",
+  "Archivos en disco local: un solo servidor; sin réplica ni CDN.",
+  "Llamadas a LLM síncronas dentro de la petición con limitador en memoria: con varias instancias el límite no es global; timeouts largos.",
+  "Webhook de Stripe sin registro de event.id (idempotencia por upsert)."
+ ],
+ "consola": {
+  "esperaNota": true,
+  "inferidos": [
+   "Postgres del host (DATABASE_URL apunta a host.docker.internal)"
+  ],
+  "noSeSabe": [
+   "servidor real, su proveedor y tamaño",
+   "nginx/TLS configurado en el host",
+   "backups"
+  ]
+ }
+}

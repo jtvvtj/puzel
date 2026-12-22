@@ -146,9 +146,14 @@ exec "$d/puzel/puzel" --no-sandbox "$@"
     mkdirSync(join(d, 'opt'), { recursive: true })
     corre('cp', ['-a', va, join(d, 'opt', 'Puzel')])
     mkdirSync(join(d, 'usr/share/applications'), { recursive: true })
-    mkdirSync(join(d, 'usr/share/icons/hicolor/512x512/apps'), { recursive: true })
     writeFileSync(join(d, 'usr/share/applications/puzel.desktop'), escritorio('/opt/Puzel/puzel'))
-    cpSync(join(aqui, 'recursos', 'puzel.png'), join(d, 'usr/share/icons/hicolor/512x512/apps/puzel.png'))
+    // el ícono en cada tamaño del tema (los chicos con su dibujo ajustado, ver icono.mts) y el dibujo escalable
+    for (const n of [16, 24, 32, 48, 64, 128, 256, 512]) {
+      mkdirSync(join(d, `usr/share/icons/hicolor/${n}x${n}/apps`), { recursive: true })
+      cpSync(join(aqui, 'recursos', 'hicolor', `${n}.png`), join(d, `usr/share/icons/hicolor/${n}x${n}/apps/puzel.png`))
+    }
+    mkdirSync(join(d, 'usr/share/icons/hicolor/scalable/apps'), { recursive: true })
+    cpSync(join(aqui, 'recursos', 'puzel.svg'), join(d, 'usr/share/icons/hicolor/scalable/apps/puzel.svg'))
     const kb = execFileSync('du', ['-sk', d], { encoding: 'utf8' }).split('\t')[0]
     writeFileSync(join(d, 'DEBIAN/control'), `Package: puzel\nVersion: ${version}\nArchitecture: ${deb}\nMaintainer: Puzel <noreply@users.noreply.github.com>\nInstalled-Size: ${kb}\nDepends: libgtk-3-0 | libgtk-3-0t64, libnss3, libgbm1, libasound2 | libasound2t64, libxss1, libxtst6, xdg-utils\nSection: devel\nPriority: optional\nHomepage: https://github.com/jtvvtj/puzel\nDescription: Crea apps con IA, por piezas\n Puzel arma tu app con piezas probadas y una IA que trabaja encerrada.\n`)
     // instalado, el aislamiento de Electron funciona siempre: su ayudante tiene que ser del sistema

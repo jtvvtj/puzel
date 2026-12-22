@@ -1,0 +1,7 @@
+{
+  "motor-linea-tiempo.antes_restaurar": "还原 {archivo} 之前",
+  "motor-linea-tiempo.momento_no_existe": "历史记录里已经没有那个时间点了。",
+  "motor-linea-tiempo.no_existia": "那个时间点这个文件还不存在：没有可以还原的内容。",
+  "motor-linea-tiempo.no_restaurable": "这个文件不能在这里还原（太大或者不是文本）。",
+  "motor-linea-tiempo.ruta_mala": "这个文件没有可以在这里显示的历史记录。"
+}
